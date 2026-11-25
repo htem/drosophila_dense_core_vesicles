@@ -1,12 +1,49 @@
 <p align="center"><img src="docs/images/logo.png" width="96" alt="A dense core vesicle in electron microscopy"></p>
 
-<h1 align="center">drosophila_dense_core_vesicles</h1>
+<div align="center">
 
-Code for the paper "Dense core vesicles map neuropeptide signaling across the fly brain-and-cord".
+# drosophila_dense_core_vesicles
+
+### *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord*
+
+**First authors:** Yervand Azatian, Kevin M. Delgado
+**Corresponding authors:** Meet Zandawala, [Alexander Shakeel Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en), [Wei-Chung Allen Lee](https://scholar.google.com/citations?user=y2s07ssAAAAJ&hl=en)
+
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-to%20come-bd2c00?style=flat)](#citation)
+[![Harvard Dataverse](https://img.shields.io/badge/Dataverse-10.7910%2FDVN%2FAJTJKJ-orange?style=flat)](https://doi.org/10.7910/DVN/AJTJKJ)
+[![dcvdetect](https://img.shields.io/badge/code-dcvdetect-1f6feb?style=flat)](https://github.com/htem/dcvdetect)
+
+</div>
 
 Work in progress: this repository is private and not yet populated.
 
 Neuropeptides are the largest class of neuromodulators, but how neuropeptide use is organized across a nervous system is largely unknown. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, describes where in each neuron the DCVs sit, and relates DCV-rich neurons to the synaptic wiring diagram. The summary below follows the paper's seven main figures. For methods, supplements and authors, see the paper.
+
+## What is in this repository
+
+Every figure panel and every number quoted in the paper can be traced to the script that made it. The analysis reads its large inputs (detections, connectome tables) from the Harvard Dataverse deposit, one file at a time as a script needs it, or from the Google Cloud bucket for those with access.
+
+```
+drosophila_dense_core_vesicles/
+├── dcv_analysis/            # Analysis and figure code for the paper
+│   ├── R/
+│   │   ├── startup/         # Paths, data loaders, colors, theme; sourced by every script
+│   │   ├── process/         # Expensive steps whose outputs are cached to data/
+│   │   ├── analysis/        # Analyses behind single panels or numbers
+│   │   ├── figures/         # panels_*.R: one function per panel; assemble_manuscript.R builds the pages
+│   │   └── text/            # numbers.R: every number quoted in the paper, written to numbers.csv
+│   ├── python/              # DCV appearance, triage, fetching data (fetch_data.py) and checks/
+│   ├── o2/                  # Steps run on the HMS O2 cluster (whole-cell detections, networks)
+│   ├── data/                # Small inputs and cached outputs; PROVENANCE.tsv names the producer of each
+│   ├── settings/            # Colors, gene panels, data_sources.csv (where every external file lives)
+│   ├── figures/             # figure_N/: the assembled pages, and links/ with every panel and its legend text
+│   ├── manuscript/          # Legends, Supplemental Data and the numbers table
+│   ├── dataverse/           # Manifest, per-file documentation and upload scripts for the deposit
+│   └── build_paper.sh       # Rebuilds the paper: caches, panels, pages, then numbers
+├── dcv_gt/                  # Ground-truth annotation tools and review tables
+├── dcv_segmentation/        # Training, inference and evaluation of the DCV detectors
+└── docs/images/             # Images in this README
+```
 
 ## Related resources
 
@@ -28,8 +65,8 @@ This repository is one of four resources from the paper.
 - Neuroendocrine and motor neurons have the highest DCV density, and optic lobe intrinsic neurons and glia the lowest. Across 32 nerve-cord hemilineages, DCV density rises with the expression of neuropeptide-processing genes.
 
 <p align="center">
-<img src="docs/images/fig1_vesicle_map_banc.png" width="260" alt="Map of all DCV detections in BANC, brain above and nerve cord below, colored by detections per bin as a percentile; the central brain and much of the nerve cord are bright, the optic lobes and neck connective dark">
-<img src="docs/images/fig1_threshold_separation.png" width="520" alt="Violin plots of soma DCV density for known neuropeptidergic cell types and all other cell types, in BANC brain, BANC nerve cord and FAFB brain; known types such as Ilp2, PDF and DSK lie above the DCV-rich threshold and visual types Mi1 and T4 lie below it">
+<img src="docs/images/fig1_vesicle_map_banc.png" width="240" alt="Map of all DCV detections in BANC, brain above and nerve cord below, colored by detections per bin as a percentile; the central brain and much of the nerve cord are bright, the optic lobes and neck connective dark">
+<img src="docs/images/fig1_threshold_separation.png" width="400" alt="Violin plots of soma DCV density for known neuropeptidergic cell types and all other cell types, in BANC brain, BANC nerve cord and FAFB brain; known types such as Ilp2, PDF and DSK lie above the DCV-rich threshold and visual types Mi1 and T4 lie below it">
 </p>
 
 ## Figure 2. DCV appearance is characteristic of a cell type
@@ -42,8 +79,8 @@ This repository is one of four resources from the paper.
 - A second network, trained on cell types with protein-level evidence, names several neuropeptides above chance in held-out cell types.
 
 <p align="center">
-<img src="docs/images/fig2_pooling_retrieval.png" width="300" alt="Line plot of the fraction of held-out neurons whose nearest neuron is of their own cell type, against the number of DCVs pooled per neuron from 1 to all; the trained network rises well above the untrained network, the hand features and the shuffled baseline">
-<img src="docs/images/fig2_peptide_classifier.png" width="330" alt="Per-neuropeptide F1 scores of the supervised classifier on held-out cell types against a null range; SIFamide, CNMamide, ITP, leucokinin and others are significant">
+<img src="docs/images/fig2_pooling_retrieval.png" width="200" alt="Line plot of the fraction of held-out neurons whose nearest neuron is of their own cell type, against the number of DCVs pooled per neuron from 1 to all; the trained network rises well above the untrained network, the hand features and the shuffled baseline">
+<img src="docs/images/fig2_peptide_classifier.png" width="300" alt="Per-neuropeptide F1 scores of the supervised classifier on held-out cell types against a null range; SIFamide, CNMamide, ITP, leucokinin and others are significant">
 </p>
 
 ## Figure 3. Neuropeptidergic DCVs concentrate near presynaptic sites, and a few cell types hold large pools away from them
@@ -55,8 +92,10 @@ This repository is one of four resources from the paper.
 - Clock neurons, SIFamide neurons and the central complex types EL and EPG hold far larger extrasynaptic pools than their synaptic load predicts. In s-LNvs, none of 59 hand-marked DCV fusion sites lay within 0.2 µm of the neuron's own T-bars, and fusion (omega) profiles were found on s-LNv boutons.
 
 <p align="center">
-<img src="docs/images/fig3_presynapse_distance.png" width="420" alt="Percentage of NP-DCVs and of cable in bins of distance from the neuron's own presynapses, for axon and dendrite; axonal NP-DCVs peak at 0 to 1 micrometer, well above the share of cable there, and fall off beyond 1 micrometer">
-<img src="docs/images/fig3_two_pools.png" width="560" alt="Scatter of NP-DCVs per micrometer away from synapses against NP-DCVs per micrometer near own synapses, one point per cell type, with a robust fit; SIFa, l-LNv, DN1a, s-LNv, EL and EPG lie well above the line">
+<img src="docs/images/fig3_presynapse_distance.png" width="400" alt="Percentage of NP-DCVs and of cable in bins of distance from the neuron's own presynapses, for axon and dendrite; axonal NP-DCVs peak at 0 to 1 micrometer, well above the share of cable there, and fall off beyond 1 micrometer">
+</p>
+<p align="center">
+<img src="docs/images/fig3_two_pools.png" width="533" alt="Scatter of NP-DCVs per micrometer away from synapses against NP-DCVs per micrometer near own synapses, one point per cell type, with a robust fit; SIFa, l-LNv, DN1a, s-LNv, EL and EPG lie well above the line">
 </p>
 
 ## Figure 4. Neuroendocrine neurons and a third of motor neuron types are DCV-rich, and neuroendocrine neurons of brain and cord share interoceptive input
@@ -68,8 +107,8 @@ This repository is one of four resources from the paper.
 - Ascending and descending neurons connect directly to neuroendocrine neurons in both brain and nerve cord, and could supply this shared input.
 
 <p align="center">
-<img src="docs/images/fig4_proctolin_enrichment.png" width="300" alt="Enrichment of neuropeptide and amine genes in motor neuron transcriptomes over other neurons, central brain and nerve cord; proctolin (Proc) is the most enriched gene in both">
-<img src="docs/images/fig4_an_dn_input.png" width="520" alt="Heatmap of the share of input that each ascending or descending neuron type provides to each visceral/circulatory cell type in the brain and nerve cord, with bars above showing the total ascending and descending share per target">
+<img src="docs/images/fig4_proctolin_enrichment.png" width="256" alt="Enrichment of neuropeptide and amine genes in motor neuron transcriptomes over other neurons, central brain and nerve cord; proctolin (Proc) is the most enriched gene in both">
+<img src="docs/images/fig4_an_dn_input.png" width="533" alt="Heatmap of the share of input that each ascending or descending neuron type provides to each visceral/circulatory cell type in the brain and nerve cord, with bars above showing the total ascending and descending share per target">
 </p>
 
 ## Figure 5. Neurons close to internal senses and to visceral outputs tend to be DCV-rich
@@ -80,8 +119,8 @@ This repository is one of four resources from the paper.
 - Traced backward from efferents, the neurons that most influence neuroendocrine neurons and crop and pharynx motor neurons tend to be DCV-rich; those upstream of skeletal motor neurons do not.
 
 <p align="center">
-<img src="docs/images/fig5_sensory_channels.png" width="300" alt="Spearman correlation between influence and DCV density for each sensory channel; internal-organ channels such as pharyngeal taste, aorta and gut mechanosensation are positive, and proprioceptive, auditory and visual channels are negative">
-<img src="docs/images/fig5_efferent_classes.png" width="300" alt="Spearman correlation between influence on each efferent class and DCV density; neurosecretory and crop and pharynx motor classes are positive, and leg, wing and neck motor classes are slightly negative">
+<img src="docs/images/fig5_sensory_channels.png" width="302" alt="Spearman correlation between influence and DCV density for each sensory channel; internal-organ channels such as pharyngeal taste, aorta and gut mechanosensation are positive, and proprioceptive, auditory and visual channels are negative">
+<img src="docs/images/fig5_efferent_classes.png" width="302" alt="Spearman correlation between influence on each efferent class and DCV density; neurosecretory and crop and pharynx motor classes are positive, and leg, wing and neck motor classes are slightly negative">
 </p>
 
 ## Figure 6. DCV-rich neurons preferentially connect to one another
@@ -92,7 +131,7 @@ This repository is one of four resources from the paper.
 - DCV-rich interneurons lie on short paths from sensors to effectors, for example from leg proprioceptors to tibia flexor motor neurons, and from pharyngeal and enteric sensors to the motor neurons of the pharyngeal pump.
 
 <p align="center">
-<img src="docs/images/fig6_percentile_wiring.png" width="340" alt="Heatmap of observed over expected connections between source and target neurons binned by soma DCV percentile; the most DCV-rich and the most DCV-poor bins each connect to themselves about twice as often as expected">
+<img src="docs/images/fig6_percentile_wiring.png" width="347" alt="Heatmap of observed over expected connections between source and target neurons binned by soma DCV percentile; the most DCV-rich and the most DCV-poor bins each connect to themselves about twice as often as expected">
 </p>
 <p align="center">
 <img src="docs/images/fig6_scg_gallery.png" width="800" alt="Gallery of the 35 shared connectivity groups of DCV-rich cell types, each shown as rendered neurons in the brain or nerve cord, with its known neuropeptides and bars of sensory influence by body part">
@@ -107,22 +146,77 @@ This repository is one of four resources from the paper.
 - SCGs had larger, selective effects, mostly on targets that combine several senses, such as the central complex, clock neurons, dopaminergic neurons and neuroendocrine neurons. For 32 of 35 SCGs, drive shifted toward the senses that drive that SCG itself (median Spearman ρ 0.47, against 0.05 for mismatched pairs).
 
 <p align="center">
-<img src="docs/images/fig7_gain_schematic.png" width="640" alt="Schematic of the model: with the DCV-rich modulator off, a readout neuron receives 47% of its drive from a green channel and 53% from a blue channel; with the modulator on, raising the gain of its partner by 1.34 shifts the split to 55% and 45%">
-<img src="docs/images/fig7_scg_reallocation.png" width="420" alt="Heatmap of sensory drive reallocated at each target group, motor, visceral/circulatory and brain, when the partners of each of the 35 shared connectivity groups are gained">
+<img src="docs/images/fig7_gain_schematic.png" width="533" alt="Schematic of the model: with the DCV-rich modulator off, a readout neuron receives 47% of its drive from a green channel and 53% from a blue channel; with the modulator on, raising the gain of its partner by 1.34 shifts the split to 55% and 45%">
+</p>
+<p align="center">
+<img src="docs/images/fig7_scg_reallocation.png" width="393" alt="Heatmap of sensory drive reallocated at each target group, motor, visceral/circulatory and brain, when the partners of each of the 35 shared connectivity groups are gained">
 </p>
 
-## Layout
+## The Dataverse deposit
 
-| Directory | Contents |
-|---|---|
-| `dcv_analysis/` | Analysis and figure code: one script per figure panel, and the numbers quoted in the paper |
-| `dcv_gt/` | Ground-truth annotation tools and review tables |
-| `dcv_segmentation/` | Training and evaluation of the DCV detectors |
+[doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) (draft until publication) holds the data behind the paper, about 1.5 TB. Each file has its own description in `documentation/`: its purpose, how it was made, and every column.
 
-The analysis reads its inputs from the Harvard Dataverse deposit, one file at a time as a script needs it (from the Google Cloud bucket instead, for those with access). Per-neuron DCV counts, densities and volumes are also in Supplemental Data 1 and 2 of the paper.
+```
+AJTJKJ/
+├── README.md                        # Where to start, glossary, identifiers, from a detection to the EM
+├── documentation/                   # One page per file
+├── dcv_detections/
+│   ├── banc/, fafb/                 # Every detection: soma scores, whole-cell detections (one row per
+│   │                                #   2D section), NP-DCV class calls, compartments, axonal density
+│   ├── banc/volumes/, fafb/volumes/ # Detector probability and instance volumes (zarr, zipped in parts)
+│   ├── thresholds/                  # DCV-rich cuts: cell body (both connectomes) and axonal (sensory)
+│   └── models/                      # Trained detector weights
+├── dcv_data/
+│   ├── ground_truth/                # Hand-annotated soma and whole-cell DCVs, both connectomes
+│   ├── connectome_snapshots/        # The FAFB v783 and BANC v888 tables the analysis read
+│   └── derived/                     # Supplemental Data and Information, annotations, neuropeptide
+│                                    #   ground truth, clusters, influence, figure inputs, numbers.csv
+├── drosophila_neuropeptides/        # Snapshot of the neuropeptide ground truth used
+└── dcv_analysis/, dcv_gt/, dcv_segmentation/   # Snapshots of this repository's code
+```
 
-## How to cite
+The EM itself is not re-hosted: BANC and FAFB images are on BossDB (links in the deposit README). Single-cell atlases from other groups are not deposited; the code fetches them from GEO.
 
-The bioRxiv preprint is to come. Until then, cite the Harvard Dataverse deposit, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ).
+## Citation
+
+Please cite the paper and the Dataverse deposit:
+
+> Azatian Y, Delgado KM, Gerhard S, McKim TH, Salman F, Chang Z, Shin J, Anastassatos D, Chen S, Gauthey W, Yacharn E, Joroff J, Xue E, Maggio R, Jefferis GSXE, Zandawala M, Bates AS, Lee W-CA (2026).
+> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (to come).
+
+```bibtex
+@article{azatian2026dcv,
+  author  = {Azatian, Yervand and Delgado, Kevin M. and Gerhard, Stephan and McKim, Theresa H. and Salman, Farzaan and Chang, Zeyu and Shin, Joel and Anastassatos, Diego and Chen, Selina and Gauthey, Wayan and Yacharn, Erika and Joroff, Jenna and Xue, Enxi and Maggio, Rosalinda and Jefferis, Gregory S. X. E. and Zandawala, Meet and Bates, Alexander Shakeel and Lee, Wei-Chung Allen},
+  title   = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord},
+  journal = {bioRxiv},
+  year    = {2026},
+  note    = {Preprint to come}
+}
+
+@misc{azatian2026dcvdata,
+  author = {Azatian, Yervand and Delgado, Kevin M. and others},
+  title  = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord: data},
+  year   = {2026},
+  doi    = {10.7910/DVN/AJTJKJ},
+  url    = {https://doi.org/10.7910/DVN/AJTJKJ},
+  note   = {Harvard Dataverse}
+}
+```
+
+## Acknowledgements
+
+This codebase was led by [Alexander Shakeel Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en) with Kevin M. Delgado, in the lab of [Wei-Chung Allen Lee](https://www.lee.hms.harvard.edu/) at Harvard Medical School, working with Meet Zandawala and with the support of [Rachel I. Wilson](https://neuro.hms.harvard.edu/faculty-staff/rachel-wilson). The detectors began with Yervand Azatian (cell bodies) and Stephan Gerhard (whole cells).
+
+This work was inspired by the thesis work of Hannah Somhegyi. We thank Michael Pankratz, Dick Nässel, Isabel Beets and Anthony Crown for discussions and comments on the manuscript; Arie Matsliah for making the results available through FlyWire Codex; Eric Perlman and Jasper Phelps for maintaining the BANC data infrastructure in CAVE; Noah Pettit for the FAFB mitochondrion segmentation and the BANC mitochondrion-to-neuron assignment; Diane-Yayra Adjavon, Mala Murthy and Jan Funke for feedback on DCV detection; Sven Dorkenwald for advice on DCV discrimination; Ramin Khajeh for feedback on the modeling; Erika Dona, Sebastian Cachero, Anthony Azevedo, Yichen Luo, Yerbol Kurmangaliyev and Orkun Akin for discussions of neuropeptide identity and gene expression; Minsu Kim, Paul L. Tang and Emily Ye for ground-truth annotation; Ian Orchard and Angela Lange for the proctolin antibody; Shu Kondo, Tatsuo Okubo and Yi Rao for sharing published light microscopy data; and Erin Allen, Yerbol Kurmangaliyev, Weiwei Liu, Shuqiang Li and Neşet Özel for sharing processed single-cell transcriptomic data. The full author contributions are in the paper.
+
+The work rests on the FAFB/FlyWire and BANC connectomes, their proofreading and annotation communities, and the tools (CAVE, Neuroglancer, FlyWire Codex) built around them. It benefited from the O2 High-Performance Compute Cluster of the Research Computing Group at Harvard Medical School.
+
+### Funding
+
+**NIH** R01NS121874 (W.-C.A.L.); **FWO** Odysseus Type I grant WIRED2FEED G0ASQ25N and **KU Leuven** C+ grant CPC1/26/008 (M.Z.); a **Wellcome Trust** Sir Henry Wellcome Postdoctoral Fellowship (222782/Z/21/Z) and a **Warren Alpert** Distinguished Scholar award (A.S.B.); a **W. M. Keck Foundation** award and an **NINDS** R35 award to Mala Murthy (W.G.). Stocks from the Bloomington Drosophila Stock Center (NIH P40OD018537) were used in this study.
+
+## License
+
+The data in the Dataverse deposit are released under CC BY 4.0; FAFB images are CC BY-NC 4.0.
 
 <p align="center"><img src="docs/images/banner.png" width="640" alt="DNp27: a DCV-rich descending neuron with its dense core vesicles, from Supplemental Information 2"></p>
