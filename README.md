@@ -79,8 +79,7 @@ This repository is one of four resources from the paper.
 - A second network, trained on cell types with protein-level evidence, names several neuropeptides above chance in held-out cell types.
 
 <p align="center">
-<img src="docs/images/fig2_pooling_retrieval.png" width="200" alt="Line plot of the fraction of held-out neurons whose nearest neuron is of their own cell type, against the number of DCVs pooled per neuron from 1 to all; the trained network rises well above the untrained network, the hand features and the shuffled baseline">
-<img src="docs/images/fig2_peptide_classifier.png" width="300" alt="Per-neuropeptide F1 scores of the supervised classifier on held-out cell types against a null range; SIFamide, CNMamide, ITP, leucokinin and others are significant">
+<img src="docs/images/fig2_classes_and_peptides.png" width="820" alt="Left, the UMAP of whole-cell DCV metric classes for BANC, colored by NP-evidence score with the 6 non-neuropeptidergic classes in gray, the densest position of each DCV-rich cell type as red dots, and the same layout tiled with EM crops. Right, per-neuropeptide maximum F1 of the supervised CNN on held-out neurons against a cell-type permutation null; ITP, NPF, EH, leucokinin, AstC, SIFamide and others are significant">
 </p>
 
 ## Figure 3. Neuropeptidergic DCVs concentrate near presynaptic sites, and a few cell types hold large pools away from them
