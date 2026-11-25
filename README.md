@@ -8,6 +8,17 @@ Work in progress: this repository is private and not yet populated.
 
 Neuropeptides are the largest class of neuromodulators, but how neuropeptide use is organized across a nervous system is largely unknown. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, describes where in each neuron the DCVs sit, and relates DCV-rich neurons to the synaptic wiring diagram. The summary below follows the paper's seven main figures. For methods, supplements and authors, see the paper.
 
+## Related resources
+
+This repository is one of four resources from the paper.
+
+| Resource | What it holds | Where |
+|---|---|---|
+| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo DOI on release |
+| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo DOI on release |
+| DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes and the paper's tables | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
+| `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818144](https://doi.org/10.5281/zenodo.20818144) |
+
 ## Figure 1. Cell body DCV density identifies neuropeptidergic neurons
 
 - Convolutional networks, one per connectome, trained on hand-labeled cell bodies and whole-cell cutouts, found 437 million DCVs: 211,439,033 in FAFB and 225,168,143 in BANC.
