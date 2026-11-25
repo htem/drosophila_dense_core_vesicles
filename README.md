@@ -111,19 +111,15 @@ This repository is one of four resources from the paper.
 <img src="docs/images/fig7_scg_reallocation.png" width="420" alt="Heatmap of sensory drive reallocated at each target group, motor, visceral/circulatory and brain, when the partners of each of the 35 shared connectivity groups are gained">
 </p>
 
-## Data
+## Layout
 
 | Directory | Contents |
 |---|---|
-| `dcv_analysis/` | Analysis and figure code |
-| `dcv_gt/` | Ground-truth annotations and review tables |
-| `dcv_segmentation/` | Models for detecting and segmenting dense core vesicles |
+| `dcv_analysis/` | Analysis and figure code: one script per figure panel, and the numbers quoted in the paper |
+| `dcv_gt/` | Ground-truth annotation tools and review tables |
+| `dcv_segmentation/` | Training and evaluation of the DCV detectors |
 
-Data: Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) (draft, not yet published). The deposit holds every detected vesicle with its position and measurements, per-neuron DCV scores, the DCV-rich thresholds, the shared connectivity groups, the annotated ground truth and the detector weights. Per-neuron DCV counts, densities and volumes are also in Supplemental Data 1 and 2 of the paper.
-
-## Code
-
-Analysis and figure code is in `dcv_analysis/`; ground truth and the detection models are in `dcv_gt/` and `dcv_segmentation/`. The dcvdetect Python package, for running the DCV detectors on new EM data, is at [github.com/htem/dcvdetect](https://github.com/htem/dcvdetect) and will be public on publication.
+The analysis reads its inputs from the Harvard Dataverse deposit, one file at a time as a script needs it (from the Google Cloud bucket instead, for those with access). Per-neuron DCV counts, densities and volumes are also in Supplemental Data 1 and 2 of the paper.
 
 ## How to cite
 
