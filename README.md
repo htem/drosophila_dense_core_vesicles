@@ -12,6 +12,8 @@
 [![bioRxiv](https://img.shields.io/badge/bioRxiv-to%20come-bd2c00?style=flat)](#citation)
 [![Harvard Dataverse](https://img.shields.io/badge/Dataverse-10.7910%2FDVN%2FAJTJKJ-orange?style=flat)](https://doi.org/10.7910/DVN/AJTJKJ)
 [![dcvdetect](https://img.shields.io/badge/code-dcvdetect-1f6feb?style=flat)](https://github.com/htem/dcvdetect)
+[![License: MIT](https://img.shields.io/badge/code-MIT-green?style=flat)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey?style=flat)](https://creativecommons.org/licenses/by/4.0/)
 
 </div>
 
@@ -216,6 +218,6 @@ The work rests on the FAFB/FlyWire and BANC connectomes, their proofreading and 
 
 ## License
 
-The data in the Dataverse deposit are released under CC BY 4.0; FAFB images are CC BY-NC 4.0.
+The code in this repository is released under the MIT License ([LICENSE](LICENSE)). The data in the Dataverse deposit are released under CC BY 4.0. FAFB electron microscopy, including the EM in the images in this README, is CC BY-NC 4.0.
 
 <p align="center"><img src="docs/images/banner.png" width="640" alt="DNp27: a DCV-rich descending neuron with its dense core vesicles, from Supplemental Information 2"></p>
