@@ -1,0 +1,9 @@
+dataset,arm,form,target,thres1,thres3,thres4,seed_thres,thres_small,kmd_threshold,f1_all_46,n_settings
+banc,vesiclepy,kmdinst,tunedvox,-9.0,-9.0,-9.0,-9.0,-9.0,0.3,0.42533769133900473,7
+banc,vesiclepy,kmdinst,tunedves,-9.0,-9.0,-9.0,-9.0,-9.0,0.3,0.18339040188762146,7
+fafb,vesiclepy,kmdinst,tunedvox,-9.0,-9.0,-9.0,-9.0,-9.0,0.5,0.728278581387243,7
+fafb,vesiclepy,kmdinst,tunedves,-9.0,-9.0,-9.0,-9.0,-9.0,0.5,0.5508824687071088,7
+banc,vesiclepy_ft,kmdinst,tunedvox,-9.0,-9.0,-9.0,-9.0,-9.0,0.7,0.7369411796811295,7
+banc,vesiclepy_ft,kmdinst,tunedves,-9.0,-9.0,-9.0,-9.0,-9.0,0.8,0.597351091877749,7
+fafb,vesiclepy_ft,kmdinst,tunedvox,-9.0,-9.0,-9.0,-9.0,-9.0,0.6,0.8305034249506161,7
+fafb,vesiclepy_ft,kmdinst,tunedves,-9.0,-9.0,-9.0,-9.0,-9.0,0.7,0.7832425031498341,7

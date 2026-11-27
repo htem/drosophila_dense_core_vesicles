@@ -1,0 +1,5 @@
+dataset,report_arm,n_inst_8sec,n_cv,n_dv,n_dvh,n_raw_floor,n_dc_floor,removed_as_clear_on_gt_sections,fraction_removed
+banc,vesiclepy_scratch_dc_default,11971,4182,7200,589,10842,7162,3680,0.3394207710754473
+banc,vesiclepy_scratch_dc_tuned,20505,6417,12100,1988,18254,12654,5600,0.30678207516160844
+fafb,vesiclepy_scratch_dc_default,10110,617,8861,632,9144,8658,486,0.0531496062992126
+fafb,vesiclepy_scratch_dc_tuned,12984,1141,10209,1634,11492,10593,899,0.07822833275321964

@@ -1,0 +1,6 @@
+nucleus_id,fafb_root_id,fafb_cell_type,super_class,side,fafb_region,fafb_soma_dcv_density,fafb_soma_dcv_count,dcv_score_percentile_100,banc_counterpart,vintage
+5629275,720575940617767764,FS1B,central_brain_intrinsic,right,central_brain,0.0041504163592284175,264.0,94.4,720575941658817816,v1 (instance_seg_v1_16nm); matches the overlay and the BANC reports
+1954914,720575940638842745,Pm01,optic_lobe_intrinsic,left,optic_lobe,0.0003558435115405514,32.0,54.8,720575941557013761,v1 (instance_seg_v1_16nm); matches the overlay and the BANC reports
+1331680,720575940633448915,Mi9,optic_lobe_intrinsic,left,optic_lobe,0.0008304052603631187,55.0,80.0,720575941450613429,v1 (instance_seg_v1_16nm); matches the overlay and the BANC reports
+959329,720575940625181112,Mi9,optic_lobe_intrinsic,left,optic_lobe,0.0009212532117084445,59.0,81.6,720575941561320975,v1 (instance_seg_v1_16nm); matches the overlay and the BANC reports
+1135928,720575940613395222,Sm01,optic_lobe_intrinsic,left,optic_lobe,0.0008580455650439443,49.0,80.6,720575941461044947,v1 (instance_seg_v1_16nm); matches the overlay and the BANC reports

@@ -1,0 +1,9 @@
+WK_name,status,zarr_shape_zyx
+fafbdcvsyn001,original pass,100x325x325
+fafbdcvsyn002,original pass,100x325x325
+fafbdcvsyn003,original pass,100x325x325
+fafbdcvsyn004,original pass,100x325x325
+fafbdcvsyn005,revised,100x325x325
+fafbdcvsyn006,"revised, sections 0-11 only",12x500x500
+fafbdcvsyn007,"revised, sections 0-11 only",12x500x500
+fafbdcvsyn008,expert reference,100x500x500

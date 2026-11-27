@@ -1,0 +1,5 @@
+dataset,report_arm,n_inst_8sec,n_cv,n_dv,n_dvh,n_raw_floor,n_dc_floor,removed_as_clear_on_gt_sections,fraction_removed
+banc,vesiclepy_ft_dc_default,11323,4071,6626,626,10174,6606,3568,0.3506978572832711
+banc,vesiclepy_ft_dc_tuned,20416,6536,11871,2009,17534,12008,5526,0.31515911942511693
+fafb,vesiclepy_ft_dc_default,10070,670,8811,590,9017,8508,509,0.05644892979926805
+fafb,vesiclepy_ft_dc_tuned,13614,1332,10590,1692,11450,10506,944,0.08244541484716157

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neuron 720575940652415734</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(17,17,17,0.96);
+      border-bottom: 1px solid #333;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+
+    .control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1c1c1c;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #2a2a2a;
+    }
+
+    .control label {
+      font-size: 13px;
+      color: #ccc;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 220px;
+    }
+
+    .btn {
+      cursor: pointer;
+      background: #2a2a2a;
+      color: #eee;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 950px;
+      margin: 24px auto;
+      gap: 30px;
+      padding: 0 16px 32px;
+    }
+
+    .slice {
+      background: #1b1b1b;
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #bbb;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .viewer {
+      position: relative;
+      width: 100%;
+      background: black;
+      border-radius: 12px;
+      overflow: hidden;
+      display: inline-block;
+      line-height: 0;
+    }
+
+    .viewer img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .raw-img {
+      position: relative;
+      z-index: 1;
+      cursor: zoom-in;
+    }
+
+    .seg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: 0.45;
+      visibility: visible;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+
+    .seg-off {
+      visibility: hidden;
+      opacity: 0 !important;
+    }
+
+    .hint {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .modal-stack {
+      position: relative;
+      display: inline-block;
+      max-width: 95vw;
+      max-height: 90vh;
+      line-height: 0;
+    }
+
+    .modal-stack img {
+      display: block;
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+
+    .modal-seg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: 0.45;
+      visibility: visible;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="title">Neuron 720575940652415734</div>
+
+    <div class="control">
+      <label>Slice</label>
+      <button class="btn" onclick="prevSlice()">←</button>
+      <input id="sliceSlider" type="range" min="0" max="4" value="0"
+             oninput="goToIndex(parseInt(this.value))"/>
+      <button class="btn" onclick="nextSlice()">→</button>
+      <div id="sliceLabel" class="hint"></div>
+    </div>
+
+    <div class="control">
+      <label>
+        <input type="checkbox" id="toggleSeg" checked onchange="toggleSegmentation()">
+        Show segmentation
+      </label>
+    </div>
+
+    <div class="control">
+      <label>Overlay opacity</label>
+      <input type="range" id="opacitySlider" min="0" max="100" value="45"
+             oninput="setOpacity(this.value)">
+      <div id="opacityLabel" class="hint">45%</div>
+    </div>
+
+    <div class="control">
+      <div class="hint">←/→ navigate • click image to zoom • Home/End jump</div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <div class="slice" id="card-0" data-index="0" data-slice="12">
+      <div class="meta">
+        <div><b>Slice</b> 12</div>
+        <div>720575940652415734_slice_012_raw.png</div>
+      </div>
+
+      <div class="viewer">
+        <img class="raw-img"
+             src="images/720575940652415734_slice_012_raw.png"
+             alt="720575940652415734_slice_012_raw.png"
+             onclick="openModal('images/720575940652415734_slice_012_raw.png', 'images/720575940652415734_slice_012_seg.png')">
+
+        <img class="seg-img"
+             src="images/720575940652415734_slice_012_seg.png"
+             alt="720575940652415734_slice_012_seg.png">
+      </div>
+    </div>
+
+    <div class="slice" id="card-1" data-index="1" data-slice="24">
+      <div class="meta">
+        <div><b>Slice</b> 24</div>
+        <div>720575940652415734_slice_024_raw.png</div>
+      </div>
+
+      <div class="viewer">
+        <img class="raw-img"
+             src="images/720575940652415734_slice_024_raw.png"
+             alt="720575940652415734_slice_024_raw.png"
+             onclick="openModal('images/720575940652415734_slice_024_raw.png', 'images/720575940652415734_slice_024_seg.png')">
+
+        <img class="seg-img"
+             src="images/720575940652415734_slice_024_seg.png"
+             alt="720575940652415734_slice_024_seg.png">
+      </div>
+    </div>
+
+    <div class="slice" id="card-2" data-index="2" data-slice="41">
+      <div class="meta">
+        <div><b>Slice</b> 41</div>
+        <div>720575940652415734_slice_041_raw.png</div>
+      </div>
+
+      <div class="viewer">
+        <img class="raw-img"
+             src="images/720575940652415734_slice_041_raw.png"
+             alt="720575940652415734_slice_041_raw.png"
+             onclick="openModal('images/720575940652415734_slice_041_raw.png', 'images/720575940652415734_slice_041_seg.png')">
+
+        <img class="seg-img"
+             src="images/720575940652415734_slice_041_seg.png"
+             alt="720575940652415734_slice_041_seg.png">
+      </div>
+    </div>
+
+    <div class="slice" id="card-3" data-index="3" data-slice="57">
+      <div class="meta">
+        <div><b>Slice</b> 57</div>
+        <div>720575940652415734_slice_057_raw.png</div>
+      </div>
+
+      <div class="viewer">
+        <img class="raw-img"
+             src="images/720575940652415734_slice_057_raw.png"
+             alt="720575940652415734_slice_057_raw.png"
+             onclick="openModal('images/720575940652415734_slice_057_raw.png', 'images/720575940652415734_slice_057_seg.png')">
+
+        <img class="seg-img"
+             src="images/720575940652415734_slice_057_seg.png"
+             alt="720575940652415734_slice_057_seg.png">
+      </div>
+    </div>
+
+    <div class="slice" id="card-4" data-index="4" data-slice="58">
+      <div class="meta">
+        <div><b>Slice</b> 58</div>
+        <div>720575940652415734_slice_058_raw.png</div>
+      </div>
+
+      <div class="viewer">
+        <img class="raw-img"
+             src="images/720575940652415734_slice_058_raw.png"
+             alt="720575940652415734_slice_058_raw.png"
+             onclick="openModal('images/720575940652415734_slice_058_raw.png', 'images/720575940652415734_slice_058_seg.png')">
+
+        <img class="seg-img"
+             src="images/720575940652415734_slice_058_seg.png"
+             alt="720575940652415734_slice_058_seg.png">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-stack" onclick="event.stopPropagation()">
+      <img id="modalRaw" src="" alt="raw zoom">
+      <img id="modalSeg" class="modal-seg" src="" alt="seg zoom">
+    </div>
+  </div>
+
+  <script>
+    const maxIndex = 4;
+    let currentIndex = 0;
+
+    function updateLabel() {
+      const card = document.getElementById(`card-${currentIndex}`);
+      const slice = card ? card.getAttribute("data-slice") : currentIndex;
+      document.getElementById("sliceLabel").textContent =
+        `Index ${currentIndex} (Slice ${slice})`;
+      document.getElementById("sliceSlider").value = currentIndex;
+    }
+
+    function goToIndex(i) {
+      currentIndex = Math.max(0, Math.min(maxIndex, i));
+      const el = document.getElementById(`card-${currentIndex}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      updateLabel();
+    }
+
+    function nextSlice() {
+      goToIndex(currentIndex + 1);
+    }
+
+    function prevSlice() {
+      goToIndex(currentIndex - 1);
+    }
+
+    function toggleSegmentation() {
+      const checked = document.getElementById("toggleSeg").checked;
+      const alpha = parseInt(document.getElementById("opacitySlider").value) / 100.0;
+
+      document.querySelectorAll(".seg-img").forEach(img => {
+        if (checked) {
+          img.classList.remove("seg-off");
+          img.style.opacity = alpha;
+        } else {
+          img.classList.add("seg-off");
+        }
+      });
+
+      const modalSeg = document.getElementById("modalSeg");
+      if (checked) {
+        modalSeg.classList.remove("seg-off");
+        modalSeg.style.opacity = alpha;
+      } else {
+        modalSeg.classList.add("seg-off");
+      }
+    }
+
+    function setOpacity(value) {
+      const alpha = value / 100.0;
+      const checked = document.getElementById("toggleSeg").checked;
+
+      document.getElementById("opacityLabel").textContent = `${value}%`;
+
+      document.querySelectorAll(".seg-img").forEach(img => {
+        if (checked) {
+          img.style.opacity = alpha;
+        }
+      });
+
+      const modalSeg = document.getElementById("modalSeg");
+      if (checked) {
+        modalSeg.style.opacity = alpha;
+      }
+    }
+
+    function openModal(rawSrc, segSrc) {
+      const modal = document.getElementById("modal");
+      const modalRaw = document.getElementById("modalRaw");
+      const modalSeg = document.getElementById("modalSeg");
+
+      modalRaw.src = rawSrc;
+      modalSeg.src = segSrc;
+
+      const checked = document.getElementById("toggleSeg").checked;
+      const alpha = parseInt(document.getElementById("opacitySlider").value) / 100.0;
+
+      if (checked) {
+        modalSeg.classList.remove("seg-off");
+        modalSeg.style.opacity = alpha;
+      } else {
+        modalSeg.classList.add("seg-off");
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+      document.getElementById("modalRaw").src = "";
+      document.getElementById("modalSeg").src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modalOpen = document.getElementById("modal").style.display === "flex";
+
+      if (modalOpen) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+
+      if (e.key === "ArrowRight") nextSlice();
+      else if (e.key === "ArrowLeft") prevSlice();
+      else if (e.key === "Home") goToIndex(0);
+      else if (e.key === "End") goToIndex(maxIndex);
+    });
+
+    updateLabel();
+    toggleSegmentation();
+    setOpacity(document.getElementById("opacitySlider").value);
+  </script>
+</body>
+</html>

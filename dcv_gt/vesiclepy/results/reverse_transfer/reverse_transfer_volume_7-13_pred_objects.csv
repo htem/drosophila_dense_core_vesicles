@@ -1,0 +1,9 @@
+note,arm,threshold,n_pred,n_on_large_vesicle,n_off,n_off_lt80nm,n_off_ge80nm,pred_diam_nm_median,n_vesiclepy_instances_in_volume
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",ours_fafb_v2_soma,0.5,17,2,15,13,2,66.33487669849642,
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",ours_fafb_v2_soma,0.8,12,1,11,11,0,65.7060917358216,
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",ours_banc_v2_soma,0.5,87,38,49,26,23,85.63795757533302,
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",ours_banc_v2_soma,0.8,59,26,33,22,11,78.17640190446718,
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",vesiclepy_all_vesicles_as_shipped_no_extra_clahe,0.5,647,541,106,29,77,196.5324269149646,707.0
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",vesiclepy_dense_core_as_shipped_no_extra_clahe,0.5,391,328,63,17,46,192.55320185000284,380.0
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",vesiclepy_all_vesicles_dcvdetect_default_clahe_again,0.5,654,542,112,31,81,196.84290545624418,700.0
+"predicted objects inside the neuron mask (no score margin), 50 nm floor; on = touches any labelled large-vesicle voxel",vesiclepy_dense_core_dcvdetect_default_clahe_again,0.5,393,329,64,17,47,192.76468264065124,387.0

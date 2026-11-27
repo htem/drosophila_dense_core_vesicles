@@ -1,0 +1,8 @@
+set,file,shape_zyx,voxel_nm_zyx,content,labels,n_labelled,used_here,note
+7-13,data/sample/vesicle_im_7-13_30-8-8.h5,80x1000x1000,30x8x8,EM,,,yes,already CLAHE-enhanced: md5-identical to ves_seg/sample/7-13_clahe.h5; raw EM not shipped
+7-13,data/sample/vesicle_big_7-13_30-8-8.h5,80x1000x1000,30x8x8,large-vesicle instance segmentation (ground truth; = ves_seg/sample/7-13_ves.h5),large vesicles any class,507 26-connected objects (254 uint8 ids),binary only,uint8 ids wrapped: 211 of 254 ids are 2-20 separate objects; 614 objects after KMD pipeline re-instancing; median largest-section diameter ~220 nm
+7-13,ves_analysis/sample/sample_data/7-13_mask.h5,80x1000x1000,30x8x8,neuron mask (ids 2 and 62),,,yes (scoring ROI),94% of vesicle voxels lie in the mask
+7-13,ves_analysis/sample/sample_data/7-13_lv_label.txt,,,id -> class (1 CV 169; 2 DV 43; 3 DVH 42),classifier output,254,no,id sets equal ves_cls/results/7-13/{CV;DV;DVH} (ves_cls predict output) made on patches centred on the wrapped ids' bounding boxes: not human labels
+SHL55,ves_cls/data/SHL55/{im;mask}.h5,2768x5x31x31,30x8x8,per-vesicle EM patches + the vesicle's own mask,,,yes,no full volume shipped
+SHL55,ves_cls/data/SHL55/label.h5,2853,,human class labels (1 CV; 2 DV; 3 DVH; 0 unlabelled),CV 629; DV 2094; DVH 34; unlabelled 11 (first 2768 entries),2757,yes,paired with patches by position as ves_cls does; VesiclePy's classifier reproduces its paper's 83.6% accuracy on them (0.836; n 2757)
+11-5,ves_cls/data/11-5/*,240x5x31x31,30x8x8,patches,none,0,no,no label file

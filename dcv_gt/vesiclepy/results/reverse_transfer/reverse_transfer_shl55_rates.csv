@@ -1,0 +1,52 @@
+set,arm,threshold,cls,n,called_dcv,rate,exact_class_rate,rule
+SHL55 patches (human labels),vesiclepy_classifier,,CV,629,200,0.3179650238473768,0.6820349761526232,VesiclePy classifier (ves_cls balanced_multi): called dense-core = DV or DVH
+SHL55 patches (human labels),vesiclepy_classifier,,DV,2094,1918,0.9159503342884432,0.89207258834766,VesiclePy classifier (ves_cls balanced_multi): called dense-core = DV or DVH
+SHL55 patches (human labels),vesiclepy_classifier,,DVH,34,20,0.5882352941176471,0.23529411764705882,VesiclePy classifier (ves_cls balanced_multi): called dense-core = DV or DVH
+SHL55 patches (human labels),ours_fafb_v2_soma,0.3,CV,629,60,0.09538950715421304,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.3,DV,2094,307,0.1466093600764088,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.3,DVH,34,2,0.058823529411764705,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.4,CV,629,59,0.09379968203497616,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.4,DV,2094,291,0.13896848137535817,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.4,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.5,CV,629,52,0.08267090620031796,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.5,DV,2094,268,0.1279847182425979,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.5,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.6,CV,629,45,0.07154213036565978,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.6,DV,2094,244,0.11652340019102196,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.6,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.7,CV,629,45,0.07154213036565978,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.7,DV,2094,212,0.10124164278892073,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.7,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.8,CV,629,42,0.06677265500794913,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.8,DV,2094,182,0.08691499522445081,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.8,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.9,CV,629,35,0.05564387917329094,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.9,DV,2094,141,0.0673352435530086,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.9,DVH,34,0,0.0,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.95,CV,629,28,0.04451510333863275,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.95,DV,2094,101,0.04823304680038205,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_fafb_v2_soma,0.95,DVH,34,0,0.0,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.3,CV,629,212,0.3370429252782194,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.3,DV,2094,79,0.03772683858643744,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.3,DVH,34,9,0.2647058823529412,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.4,CV,629,198,0.314785373608903,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.4,DV,2094,66,0.03151862464183381,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.4,DVH,34,8,0.23529411764705882,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.5,CV,629,192,0.3052464228934817,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.5,DV,2094,52,0.024832855778414518,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.5,DVH,34,8,0.23529411764705882,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.6,CV,629,185,0.29411764705882354,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.6,DV,2094,42,0.02005730659025788,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.6,DVH,34,8,0.23529411764705882,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.7,CV,629,171,0.2718600953895072,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.7,DV,2094,33,0.015759312320916905,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.7,DVH,34,7,0.20588235294117646,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.8,CV,629,159,0.2527821939586645,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.8,DV,2094,30,0.014326647564469915,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.8,DVH,34,7,0.20588235294117646,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.9,CV,629,106,0.1685214626391097,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.9,DV,2094,20,0.009551098376313277,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.9,DVH,34,5,0.14705882352941177,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.95,CV,629,51,0.08108108108108109,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.95,DV,2094,12,0.0057306590257879654,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
+SHL55 patches (human labels),ours_banc_v2_soma,0.95,DVH,34,1,0.029411764705882353,,patch predicted alone; called DCV when >=25% of the vesicle mask voxels >= threshold
