@@ -1,0 +1,148 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%j_%a.out
+#SBATCH --error=logs/%x_%j_%a.err
+#SBATCH --job-name=cell_instance_seg
+#SBATCH -c 12
+#SBATCH -t 3:30:00
+#SBATCH -p short
+#SBATCH --account=htem
+#SBATCH --mem=32G
+#SBATCH --array=0-352%20
+#
+# Whole-cell DCV instance segmentation + per-neuron attribution, BOTH DATASETS.
+#
+#   sbatch --export=ALL,DS=fafb generate_instance_seg_cell_level.job
+#   sbatch --export=ALL,DS=banc -J banc_cell_instance_seg --array=0-350%150 \
+#          generate_instance_seg_cell_level.job
+#
+# DS picks the dataset (default fafb). THE ARRAY AND JOB NAME MUST BE SET ON THE COMMAND
+# LINE for BANC: #SBATCH directives cannot read a shell variable, so the defaults above are
+# FAFB's. Getting this wrong is not silent -- the slab range decides which z are processed,
+# and a short array simply leaves the rest unprocessed, which `--resume` then mops up.
+#
+# No GPU: the prediction volume already exists, so this is watershed on CPU plus zarr and
+# segmentation reads. Runs on `short` with much more concurrency than the GPU partition.
+#
+# Tasks are re-runnable: a slab whose parquet shard exists is skipped, and shards are written
+# via temp file + rename, so a killed task never leaves a partial one that would be mistaken
+# for finished. Resubmit the same array to mop up timeouts. If tasks DO time out the fix is
+# --slices-per-task 10, not a longer walltime.
+#
+# --halo-z 1 reads 22 z to keep 20, so 10% halo overhead (was 30% at halo 3). Safe because
+# ownership is by CENTROID: an object spanning N sections reaches only ~(N-1)/2 past a
+# boundary, so halo 1 covers spans up to 3 -- 99.91% of DCVs (93% span a single section).
+# Measured z extent on BANC: median 1, max 4. Deeper slabs would amortise the halo further,
+# but every array in process_block is full-3D, so slab 50 needs ~2.4x the memory for a
+# further 6 points of overhead.
+#
+# --block-xy 4096 peaks at 13.2 GB RSS with --enriched (the 8 nm EM block, plus the allocator
+# not returning freed arrays between blocks), hence --mem=32G. short nodes are 32 cores /
+# 257 GB = 8 GB/core, so -c 12 entitles ~96 GB; memory is cheap in billing terms anyway
+# (CPU=1.0 vs Mem=0.0625/GB).
+#
+# RESOLUTION 16 nm (--pred-stride 2), deliberately, though 8 nm is more accurate. Against GT
+# at thr 0.8, 16 nm MERGES 15.4% of neuropil GT objects (1781 -> 1506) because syn DCVs are
+# only ~70 nm = 4.4 px at 16 nm, below what a watershed can split; soma DCVs are ~128 nm and
+# lose just 2.8%. The watershed parameters were in fact tuned at 8 nm (every WS/FINAL eval run
+# is stride=1), so 16 nm is also off-scale: SEED_MIN_DISTANCE=4 means 64 nm here rather than
+# the 32 nm it was tuned for. We stay at 16 nm because every previous BANC and FAFB run is
+# 16 nm and the deliverable is a CROSS-DATASET ratio, in which a systematic merge rate largely
+# cancels; mixing resolutions would inject a 15% artifact indistinguishable from biology.
+# 8 nm costs 4.2x compute and must be applied to BOTH datasets at once. Nothing is lost by
+# waiting -- inference stores probabilities and is resolution-independent, so only this CPU
+# pass would rerun, never the GPU work.
+#
+# THRESHOLD 0.8 in both datasets, chosen by SIZE FIDELITY. Instance F1 is nearly flat across
+# thresholds -- informative in itself, since it means the threshold is not merging or
+# splitting objects -- and the predicted/GT count ratio disagrees between the soma and syn
+# domains, so neither picks a value. Object SIZE does: median predicted/GT diameter 1.000
+# (FAFB) and mean 1.013 (BANC). Lower thresholds grow objects past their true extent; higher
+# ones erode them under the 50 nm GT floor. BANC 0.9 scores a better volume ratio only by
+# cancelling 8% mask erosion against 10% excess objects, which is not a calibration.
+#
+# Everything downstream of the threshold must be recomputed for a new one -- watershed labels,
+# every per-slice metric, the 3D IoU stitch, group_id and the label volume -- but NOT
+# inference, which is threshold-independent.
+#
+# NOTE FOR THE WRITE-UP, not for this job: the two datasets run SEPARATELY TRAINED v6
+# checkpoints, so a shared threshold does NOT give shared bias. At 0.8, BANC over-reports DCV
+# volume by ~16% while FAFB under-reports by ~6%, inflating a BANC/FAFB density ratio by
+# ~1.24x before any biology. No shared threshold removes it.
+#
+# Group-writable output: several people run these against one shared tree, and with the
+# default 022 umask another person's rerun cannot replace a shard this job wrote -- and the
+# failure lands at the END, after the compute is spent.
+umask 002
+
+unset PYTHONPATH
+module load conda/miniforge3/24.11.3-0
+conda activate ml
+
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+ROOT=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv
+
+case "${DS:-fafb}" in
+  fafb)
+    # Segmentation z spans [16, 7062) -> 7046 sections / 20 per task = 353 tasks (0-352).
+    # Sizing measured over ALL 354 tasks of the completed thr 0.5 run: 378 blocks each,
+    # runtime tracks tissue volume and so tracks z -- median 0.70 h, p90 1.43 h, max 1.62 h
+    # (mid-brain, tasks ~141-177); the z edges finish in 0.2 h. 278 task-hours total.
+    # The completed 0.5 run is parked at *_thr0.5 (label zarr + shard dir + concatenated
+    # parquet under outputs/metadata/fafbcell_thr0.5/shipping).
+    CFG=../configs/fafb_cell_783_v6.yaml
+    LABEL=$ROOT/outputs/bancdcvvol/fafb_cell_dcv_instance_16nm_v6_thr0.8.zarr
+    OUT=$ROOT/outputs/metadata/fafbcell_v6_thr0.8
+    EXTRA=()
+    ;;
+  banc)
+    # BANC segmentation z spans [0, 7010) with voxel_offset 0, so task t covers z [20t, 20t+20)
+    # -- the same indexing as the prediction zarr, unlike FAFB where the segmentation starts at
+    # z=16. Full CNS is --array=0-350.
+    #
+    # ONLY CLAMP THE ARRAY WHILE INFERENCE IS STILL RUNNING. A task that reads unwritten
+    # prediction chunks does NOT fail: the zarr fill_value is 0, so it quietly reports zero DCVs
+    # for those sections and writes a shard the resume logic then treats as finished. That is the
+    # one failure mode here that is silent and permanent. Completed shards are skipped, so
+    # extending the array later costs only the new slabs.
+    #
+    # --seg-mip 16 16 45 IS NOT OPTIONAL. The script defaults to 16 16 40 and reads the scale
+    # from the COMMAND LINE, not the config. BANC's z resolution is 45 nm; 40 does not resolve
+    # against any scale in this volume. The attribution rate is the check that it resolved:
+    # a 2-slice run at z3000 gave 99.2% of DCVs a root id (1.2% low purity, 47,936 neurons).
+    # A bad --seg-mip collapses that number.
+    #
+    # Everything reads LOCAL copies (423 GB segmentation, 5.9 TB 8 nm EM under
+    # /n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC). At 150 concurrent tasks the cloud
+    # versions would be far slower and a burden on a shared bucket. FAFB learned this expensively.
+    #
+    # Sizing measured on BANC itself (a z3000 2-slice run), not inherited from FAFB: the xy grid
+    # is 131072x147456 at 8 nm / 4096 = 1152 blocks per slab, 3x FAFB's 378 -- which looks
+    # alarming and is not, because process_block bails on `p.max() == 0` BEFORE the watershed and
+    # both volume reads, and all-zero chunks are absent from disk. Only 11-23% of blocks hold
+    # prediction (129-260 per slab), so real work is BELOW FAFB's 378; the nerve cord's empty
+    # margin is nearly free. 982 s for 2 slices -> ~1.5 h for 20. ~1.66 M DCVs and ~200 MB per
+    # shard, ~42 GB over the full array.
+    CFG=../configs/banc_cell_888_v6.yaml
+    LABEL=$ROOT/outputs/bancdcvvol/banc_cell_dcv_instance_16nm_v6_thr0.8.zarr
+    OUT=$ROOT/outputs/metadata/banccell_v6_thr0.8
+    EXTRA=(--seg-mip 16 16 45)
+    ;;
+  *)
+    echo "DS must be fafb or banc, not '${DS}'" >&2; exit 2 ;;
+esac
+
+echo "DS=${DS:-fafb}  config $CFG  array task ${SLURM_ARRAY_TASK_ID}"
+
+python3 generate_instance_seg_cell_level.py \
+    --config "$CFG" \
+    "${EXTRA[@]}" \
+    --slices-per-task 20 \
+    --pred-stride 2 \
+    --halo-z 1 \
+    --block-xy 4096 \
+    --n-jobs 12 \
+    --verbose \
+    --enriched \
+    --threshold 0.8 \
+    --label-zarr "$LABEL" \
+    --out-dir "$OUT"

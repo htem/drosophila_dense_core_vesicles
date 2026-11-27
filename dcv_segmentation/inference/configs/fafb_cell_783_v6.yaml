@@ -1,0 +1,111 @@
+paths:
+  base_user_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193
+  soma_metadata_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/fafb/fafb_783_soma_metadata
+  mask_zarr_name: masks_v1.zarr
+  bbox_file_name: bbox_v1.json
+  soma_metrics_name: soma_volume_metrics_v1.json
+meshes:
+  path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/meshes/fafb_783_neuron_meshes
+  nucleus_meshes_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/meshes/fafb_783_nucleus_meshes
+  chunk_size: 2
+  cpus: 8
+highres_em:
+  path: precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm
+  mip:
+  - 8
+  - 8
+  - 40
+  coord_offset:
+  - 8192
+  - 0
+  - 4
+lowres_em:
+  path: precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm
+  mip:
+  - 512
+  - 512
+  - 320
+  coord_offset:
+  - 128
+  - 0
+  - 0
+segmentation:
+  # Local copy of gs://flywire_v141_m783, verified identical to the bucket (same voxels
+  # on three test boxes, matching domains). Single-reader speed is a wash -- ~0.45s either
+  # way -- so this is not a throughput change. It is here because the array runs up to 100
+  # tasks at once: that much GCS traffic shares the cluster's outbound bandwidth with
+  # everyone else at HMS, bills egress to the bucket owner for data we already hold, and
+  # if it throttles we find out as slow tasks mid-run with no lever. NFS load we can see
+  # and throttle ourselves. Only the 16_16_40 scale was copied (the only one requested);
+  # a coarser --seg-mip would 404. Revert by restoring the gs:// path.
+  path: precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/flywire_v141_m783
+  mip:
+  - 64
+  - 64
+  - 40
+  use_caveclient: false
+nucleus_segmentation:
+  path: precomputed://gs://neuroglancer/drosophila_v0/nucleus/v5_z_intp_intp/seg
+  mip:
+  - 64
+  - 64
+  - 40
+global_dcvs:
+  path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol/fafb_dcv_pred_wholecell_v6_10192026.zarr
+  mip:
+  - 8
+  - 8
+  - 40
+soma_mask:
+  path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol/fafb_783_soma_roi_mask.zarr
+  res_xy_nm: 512
+  res_z_nm: 320
+  mask_shape:
+  - 1984
+  - 1152
+  - 883
+  radius_nm: 12000
+  z_slab_size: 100
+zarr:
+  zarr_shape:
+  - 140000
+  - 80000
+  - 8000
+model:
+  checkpoint: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/checkpoints/bancsyn/unet_20261019_0801_v2_fafbsoma_fafbsyn8nm_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt
+  inference_batch_size: 32
+  # 0.8 from size fidelity: median predicted DCV diameter / GT diameter is 1.000 here,
+  # in both the soma and syn validation sets. Instance F1 is nearly flat across thresholds
+  # (which is itself informative -- it means the threshold is not merging or splitting
+  # objects) and the count ratio disagrees between domains, so neither settles it; size
+  # does. Below 0.8 objects grow past their true extent, above it they erode under the
+  # 50 nm (6.25 px at 8 nm) floor the GT is filtered to.
+  probability_threshold: 0.8
+soma_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/fafb/data_files/fafb_783_meta_with_nucleusmeta.parquet
+# Which neurons --enriched-table-only keeps. NOT the nucleus table: that one is keyed on
+# nucleus id, so it holds 111,160 of 140,177 neurons and omits 99.4% of afferents (sensory
+# somata are outside the brain), which cost the thr0.5 run 20.5% of its objects. The plain
+# meta is the same table without the nucleus join, so it covers every proofread neuron.
+# soma_table_path stays as it is -- extract_neuron_dcvs.py needs nucleus_position_nm from it.
+full_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/fafb/data_files/fafb_783_meta.parquet
+soma_table_nucleusposition_colname: nucleus_position_nm
+soma_table_rootid_colname: fafb_783_id
+soma_table_nucleusid_colname: nucleus_id
+process_res_xy: 16
+process_res_mip:
+- 16
+- 16
+- 40
+nm_padding: 1000
+
+# Where the cell-level instance-seg shards live. assign_dcvs_to_somata.py and the table
+# builders read this; without it they fall back to FAFB's directory regardless of dataset.
+cell_shard_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/fafbcell_v6_thr0.8
+
+# The neuron membership table for build_cell_dcv_master.py: a DCV's root_id must
+# appear here or the object is dropped as an unproofread fragment. Deliberately the
+# .feather -- it is what produced the shipped fafb_783_dcv_master_reannot_v2.parquet, and
+# full_table_path above names a .parquet that DOES NOT EXIST on disk (so every consumer of
+# that key has been silently falling back or warning). Ids are strings here and are cast
+# to uint64 on read.
+neuron_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/fafb/data_files/fafb_783_meta.feather

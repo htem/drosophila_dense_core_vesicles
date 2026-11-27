@@ -1,0 +1,99 @@
+# BANC whole-CNS cell-level DCV instance segmentation, v6 model, threshold 0.8.
+#
+# The cell-level counterpart of banc_cns_v6.yaml (which produced the probabilities) and
+# the mirror of fafb_cell_783_v6.yaml. Everything reads from LOCAL copies: the GCS
+# segmentation and EM were pulled down because 150 concurrent tasks hammering a cloud
+# bucket is both slow and antisocial.
+#
+# Z RESOLUTION IS 45 nm, NOT 40. Every mip here ends in 45 and the job must pass
+# --seg-mip 16 16 45, because generate_instance_seg_cell_level.py takes the segmentation
+# scale from the COMMAND LINE (default 16 16 40) and not from this file. A 40 would not
+# resolve against this volume's scales at all.
+#
+# EM IS EM-4nm DECIMATED [::2,::2], the SAME rendering the predictions were made on
+# (banc_cns_v6.yaml reads it the same way). EM-sharded-8nm-jpegq75 also offers an 8 nm
+# grid and is phase-aligned (r=0.99), but jpeg q75 smooths: measured on tissue blocks it
+# runs ~3% lower in standard deviation. That lands directly on std_intensity,
+# contrast_mean, contrast_ratio and contrast_cnr -- the features
+# analyze_fafb_banc_vesicle_kind_umap_montage_combined.py feeds into the FAFB-vs-BANC
+# vesicle-kind UMAP, where a dataset-wide contrast shift reads as biology. The 4 nm read
+# costs ~13% of task runtime (0.11 h -> 0.20 h of a ~0.70 h task) and ~1.1 GB transient,
+# so the mismatch is not worth accepting. Requires the EM_DECIMATE support added to
+# generate_instance_seg_cell_level.py; inference.py already had its own.
+#
+# BOTH TABLE KEYS POINT AT _with_nucleusmeta. banc_888_meta.parquet carries banc_888_id
+# as a STRING; matching it against a uint64 from the segmentation silently yields no
+# rows, which is exactly how FAFB's region mapping came back all "<no region>". The
+# _with_nucleusmeta copy has the same 153,527 rows with an int64 key. Unlike FAFB there
+# is no soma/full distinction to preserve -- both files cover the same segments.
+
+paths:
+  base_user_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193
+  soma_metadata_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/banc/banc_888_soma_metadata
+  mask_zarr_name: masks_v1.zarr
+  bbox_file_name: bbox_v1.json
+  soma_metrics_name: soma_volume_metrics_v1.json
+
+meshes:
+  path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/meshes/banc_888_meshes
+  nucleus_meshes_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/meshes/banc_nucleus_meshes
+  chunk_size: 2
+  cpus: 8
+
+highres_em:
+  path: precomputed:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/EM-4nm
+  mip: [4, 4, 45]
+  decimate: 2
+
+segmentation:
+  path: precomputed:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/BANC_888_segmentation
+  mip: [16, 16, 45]
+  use_caveclient: false
+
+nucleus_segmentation:
+  path: precomputed://gs://zetta_lee_fly_cns_001_kisuk/final/nucleus/v1/seg
+  mip: [64, 64, 45]
+
+global_dcvs:
+  path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol/banc_dcv_pred_wholecns_v6_10202026.zarr
+  mip: [8, 8, 45]
+
+zarr:
+  zarr_shape: [131072, 147456, 7010]
+
+model:
+  checkpoint: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/checkpoints/bancsyn/unet_20261019_0908_v2_banc_bancsyn8nmraw_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt
+  inference_batch_size: 32
+  probability_threshold: 0.8
+
+soma_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/data_files/banc_888_meta_with_nucleusmeta.parquet
+full_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/data_files/banc_888_meta_with_nucleusmeta.parquet
+soma_table_nucleusposition_colname: nucleus_position_nm
+soma_table_rootid_colname: banc_888_id
+soma_table_nucleusid_colname: nucleus_id
+
+process_res_xy: 16
+process_res_mip: [16, 16, 45]
+nm_padding: 1000
+
+# Where the cell-level instance-seg shards live. assign_dcvs_to_somata.py and the table
+# builders read this; without it they fall back to FAFB's directory regardless of dataset.
+cell_shard_dir: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/banccell_v6_thr0.8
+
+# The neuron membership table for build_cell_dcv_master.py: a DCV's root_id must appear
+# here or the object is dropped as an unproofread fragment.
+#
+# THE FEATHER, NOT banc_888_meta.parquet. The two parquets (banc_888_meta and
+# banc_888_meta_with_nucleusmeta) are the SAME 153,527 rows -- identical across all 80
+# shared columns, differing only by an added nucleus_position_nm. The FEATHER is BANC's
+# full table: 188,508 rows, a strict superset, carrying 34,981 more segments including
+# 17,093 sensory neurons that are absent from both parquets because afferent somata sit
+# outside the CNS and the parquets are nucleus-keyed.
+#
+# This matters for SYMMETRY. fafb_783_cell_dcv_reannot_v2.parquet was built against FAFB's
+# feather (the full table), so building BANC's against a nucleus-keyed parquet made the
+# pair non-comparable: FAFB's master carried 6.96M sensory DCVs (3.3%) against BANC's
+# 0.15M (0.07%), an artifact of the table choice rather than of the data.
+# Measured on one mid-brain shard, the feather also recognises 4.0% more objects
+# (63.3% -> 67.3% of roots known). Ids are strings here and cast cleanly to uint64.
+neuron_table_path: /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/data_files/banc_888_meta.feather

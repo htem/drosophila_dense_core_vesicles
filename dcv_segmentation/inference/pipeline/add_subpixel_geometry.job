@@ -1,0 +1,93 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%j_%a.out
+#SBATCH --error=logs/%x_%j_%a.err
+#SBATCH --job-name=subpixel_geom
+#SBATCH -c 2
+#SBATCH -t 11:59:00
+#SBATCH -p short
+#SBATCH --account=htem
+#SBATCH --mem=12G
+#SBATCH --array=0-99%60
+#
+# Sub-pixel shape for an existing whole-cell export (add_subpixel_geometry.py), then, once every task is done,
+# build_subpixel_export.py and upload_subpixel_export.sh. Re-runnable: finished row-group shards are skipped.
+#
+#   sbatch --export=ALL,DS=banc,EXPORT=/path/to/banc_888_cell_dcv_v2_keepunattr.parquet \
+#          -J banc_subpixel --array=0-568%100 add_subpixel_geometry.job
+#   sbatch --export=ALL,DS=fafb,EXPORT=/path/to/fafb_783_cell_dcv_reannot_v2_keepunattr.parquet \
+#          -J fafb_subpixel --array=0-NNN%100 add_subpixel_geometry.job
+#
+# THE ARRAY MUST BE SET ON THE COMMAND LINE, one task per ROW GROUP of that export
+# (--array=0-$((n_row_groups-1))): `#SBATCH` cannot read a shell variable, and --ntasks below
+# is taken from SLURM_ARRAY_TASK_COUNT, so a short array silently leaves row groups unmeasured.
+# WALLTIME. A FULL row group (1,048,576 sections) takes 3.3-4.1 h with --em; a solo probe of one read
+# 3:46. The first BANC array was submitted at -t 6:00:00 on the strength of that probe and 129 tasks were
+# killed at exactly 6:00:00 -- every one of them a full row group, while the smaller groups finished. A
+# measured worst case is not headroom. 11:59 gives a full group ~3x its measured time. Row group sizes
+# are uneven (median 672k, max 1,048,576), so the tail is what the walltime has to cover, not the mean.
+#
+# NODES. The first BANC array: of 209 full row groups attempted at -t 6:00:00, 15 finished (3.3-4.1 h)
+# and 193 were killed. 182 of those 193 ran on compute-a, 11 on compute-b, and the solo probe that read
+# 3:46 ran on compute-b. The node family matters more than any flag here, and the elapsed times of the
+# SURVIVORS are not the distribution -- a 6 h limit only ever shows you the tasks that beat it. The
+# hostname is logged now so the next run can attribute this instead of inferring it from cancellations.
+#
+# CONCURRENCY. %60 rather than %100: every task reads the 4 nm EM, the segmentation and two zarrs off the
+# same NFS tree, and that contention is the variance that pushes a 3.8 h task past a 6 h limit.
+#
+# MEMORY. Peak RSS measured at 7.0 G with --em and --seg (24 G was asb's untested guess); 12 G schedules
+# sooner with several hundred tasks queued.
+#
+#   # when all tasks have finished (one shard per row group, no gaps):
+#   python build_subpixel_export.py --export $EXPORT --shards $OUT --out-dir $OUTDIR \
+#          --neuron-table <meta.feather> --neuron-id-col banc_888_id
+#   bash upload_subpixel_export.sh $OUTDIR/<stem>_subpixel.parquet
+#
+# --neuron-table is what turns the two votes into a decision (root_id_final, attribution);
+# without it the enclosure columns are written but nothing is decided.
+# --seg adds the ENCLOSURE VOTE: a 64 nm shell dilated around each DCV's own label, read on the flat
+# segmentation at the label grid. It recovers the DCVs whose own lumen the flat segmentation carved out
+# as a separate fragment, which the interior vote reads at purity ~1.0 and build_cell_dcv_master then
+# drops. On BANC row groups 190 and 380 it recovers 3.9-4.5% of all vesicles (12-15% of the objects the
+# interior vote loses), and where the interior vote already has an answer the shell agrees 99.8%.
+# Recovered DCVs are larger (92-96 nm against 72 nm), which is the mechanism: big vesicles are the ones
+# the segmentation carves out. RUN THIS AGAINST THE --keep-unattributed EXPORT -- the objects to be
+# recovered are exactly the ones the canonical export does not contain.
+#
+# Both datasets get the appearance columns from the EM. BANC also measures the 4 nm EM outline (em_<name>) and
+# measures appearance against it; FAFB has no 4 nm EM on this file system, so FAFB's appearance is measured on the
+# 8 nm EM against the 8 nm probability outline.
+# Every section is measured (not only KMD's is_rep), so build_subpixel_export.py can re-pick each DCV's
+# representative section on the sub-pixel area (is_rep_subpixel); KMD's is_rep is chosen on the 16 nm-stepped area.
+DS=${DS:-banc}
+V=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol
+EXPORT=${EXPORT:?set EXPORT to the whole-cell export parquet this run adds to}
+if [ "$DS" = banc ]; then
+    PRED=$V/banc_dcv_pred_wholecns_v6_10202026.zarr; LABEL=$V/banc_cell_dcv_instance_16nm_v6_thr0.8.zarr
+    EXTRA=(--em /n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/EM-4nm --em-nm 4
+           --seg precomputed:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/BANC_888_segmentation
+           --seg-mip 16 16 45)
+else
+    PRED=$V/fafb_dcv_pred_wholecell_v6_10192026.zarr; LABEL=$V/fafb_cell_dcv_instance_16nm_v6_thr0.8.zarr
+    EXTRA=(--em /n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm --em-nm 8 --em-offset 8192 0 4
+           --seg precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/flywire_v141_m783
+           --seg-mip 16 16 40)
+fi
+OUT=${OUT:-$V/subpixel_${DS}}
+umask 002
+unset PYTHONPATH
+module load conda/miniforge3/26.9.4-1
+conda activate ml
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+mkdir -p logs
+
+# NTASKS is the STRIDE over row groups, and it must equal the stride the whole run is split by --
+# NOT the size of this submission. add_subpixel_geometry.py walks range(task, n_row_groups, ntasks),
+# so a one-task probe submitted as --array=190-190 has SLURM_ARRAY_TASK_COUNT=1 and would process
+# row groups 190..568 instead of row group 190. For a probe, pass NTASKS=<the full array's size>.
+NTASKS=${NTASKS:-${SLURM_ARRAY_TASK_COUNT:-100}}
+RING=${RING:-64}
+echo "$(date +%T) $(hostname) task $SLURM_ARRAY_TASK_ID  stride $NTASKS  (array ${SLURM_ARRAY_TASK_COUNT:-?})  DS=$DS  ring ${RING}nm  out $OUT"
+python3 add_subpixel_geometry.py --export "$EXPORT" --pred "$PRED" --labels "$LABEL" --threshold 0.8 \
+    --out "$OUT" --task "$SLURM_ARRAY_TASK_ID" --ntasks "$NTASKS" \
+    --ring-nm "$RING" "${EXTRA[@]}"

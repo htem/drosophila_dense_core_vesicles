@@ -1,0 +1,81 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%j_%a.out
+#SBATCH --error=logs/%x_%j_%a.err
+#SBATCH --job-name=build_soma_dcv_coordinates
+#SBATCH -c 4
+#SBATCH -t 4:00:00
+#SBATCH -p short
+#SBATCH --account=htem
+#SBATCH --mem=32G
+#SBATCH --array=0-1
+
+# The per-soma DCV coordinate table with the full enriched metric set, one array task per
+# dataset: task 0 BANC, task 1 FAFB. Independent inputs and outputs, so they run together.
+#
+# This is step 3 of the soma chain. Steps 1 and 2 are already done, by
+# apply_boundary_merge_to_somata.py, which corrected the per-DCV assignment tables and
+# re-aggregated the density scores. This step is the expensive one: it streams every cell
+# shard (34 GB FAFB, 40 GB BANC) and inner-joins on group_id, so it belongs on a node.
+#
+# TWO INPUTS MUST BE THE CORRECTED ONES, and neither failure is loud:
+#
+#   --assignments  *_assignments_*_merged.parquet
+#       Its group_ids are already the SURVIVING ids. Passing the uncorrected table would
+#       join on ids that no longer exist in the remapped shard rows, so the losing copy's
+#       slices would simply go missing -- a quietly short table, not an error.
+#
+#   --boundary-merge  cell_dcv_boundary_merge_<ds>.parquet
+#       Without it a vesicle crossing a shard boundary appears twice and its shared
+#       sections are counted twice. The script REFUSES to run unless this is given or
+#       --no-boundary-merge is passed explicitly, because the old behaviour is the
+#       defective one and silence should not select it.
+#
+# WHY THIS READER CANNOT USE THE FILTERED CELL EXPORT INSTEAD. Detections here are claimed
+# by a SOMA MASK, not by root_id. The cell export's neuron filter would delete 8.7% of
+# FAFB's and 23.1% of BANC's soma rows -- mostly cytoplasm on unproofread fragments, which
+# is exactly the population the mask-based assignment exists to rescue. So it reads the raw
+# shards and applies the boundary join itself.
+#
+# THE DROP KEY IS THE POSITION, not (group_id, z). One vesicle is sometimes split by the 2D
+# watershed into two touching components on a single section (median separation 103 nm)
+# which the 3D stitch correctly reunites, so one object legitimately has several rows on a
+# section -- 1,242 such pairs in a single BANC shard, up to 7 rows. Keying on (group_id, z)
+# silently deletes real components; that mistake cost a full rebuild once already.
+#
+# SIZING. build_cell_dcv_master.job does the same streaming read and took ~42 min per
+# dataset at 4 GB RSS; this one additionally holds the assignment table (0.9-1.4 GB) and
+# the sidecar, so --mem 32G with -t 4:00:00 is comfortable. NOT RESUMABLE: a killed task
+# starts over, and the kill leaves a parquet with no footer, so verify that the output
+# OPENS rather than trusting the exit code.
+
+# Group-writable output: several people run these against one shared tree, and with the
+# default 022 umask another person's rerun cannot replace a file this job wrote.
+umask 002
+
+unset PYTHONPATH
+module load conda/miniforge3/24.11.3-0
+conda activate ml
+
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+mkdir -p logs
+
+L=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata
+
+case "$SLURM_ARRAY_TASK_ID" in
+  0) CFG=../configs/banc_cell_888_v6.yaml
+     ASG=$L/banc/banc_888_soma_dcv_assignments_v2_merged.parquet
+     LNK=$L/banc/cell_dcv_boundary_merge_banc.parquet
+     OUT=$L/banc/banc_888_soma_dcv_coordinates_enriched_metrics_v2_new.parquet ;;
+  1) CFG=../configs/fafb_cell_783_v6.yaml
+     ASG=$L/fafb/fafb_783_soma_dcv_assignments_v6_merged.parquet
+     LNK=$L/fafb/cell_dcv_boundary_merge_fafb.parquet
+     OUT=$L/fafb/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2_new.parquet ;;
+  *) echo "unexpected SLURM_ARRAY_TASK_ID=$SLURM_ARRAY_TASK_ID" >&2; exit 2 ;;
+esac
+
+echo "task $SLURM_ARRAY_TASK_ID  config $CFG"
+python3 build_fafb_soma_dcv_coordinates.py \
+    --config "$CFG" \
+    --assignments "$ASG" \
+    --boundary-merge "$LNK" \
+    --out "$OUT"

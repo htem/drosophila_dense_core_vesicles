@@ -1,0 +1,151 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%A_%a.out
+#SBATCH --error=logs/%x_%A_%a.err
+#SBATCH -J dcv_inference_v6
+#SBATCH -c 4
+#SBATCH -t 0-3:00
+#SBATCH -p gpu_connectomics
+#SBATCH --account=connectomics_contrib
+#SBATCH --gres=gpu:1
+#SBATCH --mem=36G
+#SBATCH --array=0-352%20
+# Requeue on node failure / preemption (NOT on timeout -- SLURM never requeues those,
+# use check_inference_progress.py to build the resubmit list instead). append keeps the
+# log from a requeued attempt instead of truncating the previous one.
+#SBATCH --requeue
+#SBATCH --open-mode=append
+
+# Whole-volume DCV inference, model v6 (filtered GT, focal fix, 2.5D z_context=3).
+# ONE FILE FOR BOTH DATASETS -- it was inference_v6.job + inference_banc_v6.job, which
+# differed in four lines and drifted in the comments. The dataset comes from DS:
+#
+#     sbatch --export=ALL,DS=fafb -J fafbdcv_v6 inference_v6.job
+#     sbatch --export=ALL,DS=banc -J bancdcv_v6 inference_v6.job
+#
+# THE ARRAY RANGE IS FAFB's AND BANC IS GUARDED, because #SBATCH directives are static
+# and the two volumes need different task counts. FAFB's local EM presents global z
+# [4, 7064) -- 7060 sections, 7060/20 exactly, so ids 0..352; id 352 starts at z 7044
+# and ends at EM_MAX_Z. BANC's EM-4nm is z [0, 7010), so ids 0..350 (task 350 covers
+# z 7000..7009). Tasks beyond a dataset's range exit 0 below rather than running and
+# finding nothing. To save the two idle BANC slots, submit it with --array=0-350%20.
+# %20 caps concurrency at 20 GPUs. Per-slice resume markers mean a requeued task
+# recomputes only what it did not finish.
+#
+# ---- TUNING (benchmarked on an 11 GB RTX 2080 Ti, 2112-tile slab, writes off)
+#     baseline inner1024 b32 margin64 cache256MB ....  99 s
+#     + --cache_mb 8000 ...............................  90 s
+#     + --channels-last ...............................  63 s
+#     + --inner-size 2048 --batch-size 8 ..............  54 s   <- these settings
+# channels_last is the single biggest win: it lets cuDNN use NHWC fp16 kernels instead
+# of transposing on every conv. inner 2048 cuts the share of compute spent on the 64 px
+# halo from 21% to 11.4%. batch 16 was 2.3x SLOWER despite fitting in 24 GB.
+#
+# ---- MEMORY. Tile area is (inner + 2*margin)^2 and activations scale with area x batch.
+# inner2048/b8 fits in ~9 GB; inner1536/b16 and inner1024/b64 both OOM on 11 GB. On a
+# larger card raise BATCH first, then INNER:
+#     24 GB  -> --inner-size 2048 --batch-size 16
+#     40 GB+ -> --inner-size 2048 --batch-size 32
+# Keep INNER a multiple of 16 after adding 2*margin, or the UNet's 4 pooling levels leave
+# the decoder concat mismatched (inference.py asserts this).
+#
+# ---- NODE FIT (gpu_connectomics: 48 CPU, 383 GB, 10x RTX 6000 24 GB per node). Fair
+# share per GPU is 4.8 CPU and 38 GB. -c and --mem decide how many tasks actually run at
+# once, and getting them wrong fails SILENTLY as a slow run:
+#   -c 12      -> 48/12 =  4 tasks/node ->  8 concurrent, not 20  (run takes ~16 h)
+#   -c 4       -> 48/4  = 12 slots/node -> GPU-limited to 10 -> 20 concurrent
+#   --mem 64G  -> 383/64 = 5 tasks/node; --mem 36G -> 10 tasks/node
+# Measured at inner 2048 with channels_last on the 24 GB card:
+#   batch 8 -> 8.8 GiB reserved     batch 16 -> 18.7 GiB     batch 24 -> OOM
+# The GRES advertises vram:no_consume, so SLURM does not decrement VRAM -- if anything
+# can share the card, use BATCH=12.
+#
+# ---- HOST RAM. This killed the first FAFB submission (OUT_OF_MEMORY at 48.00G of a 48G
+# request, ~70 s in). The loader returns float32, so one tile costs
+#     z_context * (INNER + 2*MARGIN)^2 * 4 = 3 * 2176^2 * 4 = 56.8 MB at INNER=2048
+# and the DataLoader holds WORKERS * PREFETCH batches in flight:
+#     56.8 MB * 8 *  4 * 1 =  1.8 GB      (these settings)
+#     56.8 MB * 8 * 12 * 6 = 32.7 GB      (what OOMed)
+# Workers are spawned, so each rebuilds its own tensorstore context: --cache_mb is
+# charged PER PROCESS. 8000 MB x 12 workers is ~96 GB of cache alone, and the cache was
+# worth only 9% in benchmarking, so it is set low deliberately. PREFETCH=1 (was 2) after
+# a third of the dense-band failures were OOM at 36 G ~47 min in -- well inside the time
+# limit, so the walltime bump does nothing for those. If you raise WORKERS or PREFETCH,
+# redo this arithmetic or raise --mem to match.
+#
+# ---- WALLTIME. 0-1:30 was sized from FAFB task 87 (z 1744-1763, sparse) at 19 min.
+# Mid-brain is ~3x denser: completed tasks there run 52-57 min, and ~20% of tasks 180-235
+# died at exactly 01:30. 3 h covers the dense band with margin.
+#
+# ---- PER-DATASET DIFFERENCES, and why each exists
+# FAFB  --write-threads 1
+#     This volume's tile grid starts at EM_MIN_X+MARGIN = 8256, which is 64 off the 512
+#     chunk grid, so ADJACENT TILES SHARE EDGE CHUNKS. Two write threads
+#     read-modify-writing the same chunk wedge each other -- z4807 hung with exactly two
+#     tiles left, x98368 y22592 and y24640, sharing 5 chunk files -- and the same race is
+#     how z 3892/3916/4161 ended up with chunks longer than their blosc headers claimed,
+#     permanently unwritable until deleted. One thread removes the race; writes average
+#     ~240 ms, so serialising costs minutes per section. The real fix is --chunk-align,
+#     which BANC uses, but changing the grid now would not match the 7,051 sections
+#     already written here.
+# BANC  --chunk-align 2048
+#     The chunk-aligned tile grid, which is why BANC does not need --write-threads 1.
+#     If a BANC section still will not mark, run repair_corrupt_chunks.py first: a
+#     SIGKILL mid-write leaves a chunk file longer than its blosc header claims, and
+#     every later write to it fails until the file is deleted.
+# BANC also reads EM-4nm and decimates [::2,::2] onto the 8 nm grid -- NOT the
+#     EM-sharded-8nm-jpegq75 volume the older banc configs use. Verified against the GT
+#     cutouts: decimated EM-4nm matches exactly, q75 differs by 8.1 grey levels with only
+#     4.5% of pixels identical. That means every tile READS 4x the bytes it uses and the
+#     EM is on NFS, so BANC's IO side is heavier than FAFB's; it is also 131072 x 147456
+#     against FAFB's 126976 x 73728, roughly 2x the xy area. The settings above were
+#     measured on FAFB -- re-time one task before trusting them for a fresh BANC run.
+
+set -euo pipefail
+
+# Group-writable output. Several people run these jobs against one shared output tree,
+# and with the default 022 umask a shard or zarr chunk written by one person is read-only
+# to everyone else -- so the next person's rerun of that task cannot replace it, and the
+# failure comes at the END of the work, after the compute is already spent.
+umask 002
+
+unset PYTHONPATH
+module load conda/miniforge3/24.11.3-0
+conda activate ml
+
+# Reduces allocator fragmentation; the large tiles are what provoke it.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+DS="${DS:-}"
+case "$DS" in
+  fafb) CONFIG=../configs/fafb_cell_783_v6.yaml; MAX_TASK=352; EXTRA=(--write-threads 1) ;;
+  banc) CONFIG=../configs/banc_cns_v6.yaml;      MAX_TASK=350; EXTRA=(--chunk-align 2048) ;;
+  *)    echo "set DS=fafb or DS=banc, e.g." >&2
+        echo "  sbatch --export=ALL,DS=banc -J bancdcv_v6 --array=0-350%20 $0" >&2
+        exit 2 ;;
+esac
+
+if [ "${SLURM_ARRAY_TASK_ID:-0}" -gt "$MAX_TASK" ]; then
+  echo "task $SLURM_ARRAY_TASK_ID is past $DS's last task ($MAX_TASK); nothing to do"
+  exit 0
+fi
+
+SLICES=20
+INNER=2048
+BATCH=8
+WORKERS=4
+PREFETCH=1
+CACHE_MB=1000
+
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+
+echo "dataset $DS  config $CONFIG  task $SLURM_ARRAY_TASK_ID of 0..$MAX_TASK"
+python3 inference.py \
+  --config "$CONFIG" \
+  --slices_per_task "$SLICES" \
+  --inner-size "$INNER" \
+  --batch-size "$BATCH" \
+  --channels-last \
+  --cache_mb "$CACHE_MB" \
+  --num_workers "$WORKERS" \
+  --prefetch_factor "$PREFETCH" \
+  "${EXTRA[@]}"

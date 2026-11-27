@@ -1,0 +1,90 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%j_%a.out
+#SBATCH --error=logs/%x_%j_%a.err
+#SBATCH --job-name=build_cell_dcv_master
+#SBATCH -c 4
+#SBATCH -t 4:00:00
+#SBATCH -p short
+#SBATCH --account=htem
+#SBATCH --mem=24G
+#SBATCH --array=0-1
+
+# The per-2D-slice cell DCV export and its boundary-merge sidecar, one array task per
+# dataset: task 0 BANC, task 1 FAFB. They touch different shard directories and
+# different outputs, so they are independent and run concurrently.
+#
+# WHY SLURM AND NOT A LOGIN SHELL. Nearly all the wall time is reading the shards (34 GB
+# FAFB, 40 GB BANC) and writing ~25 GB back, so this belongs on a compute node. It also
+# survives: two attempts from an interactive session were killed at ~60 min, at 300/351
+# and 225/353 shards, because that shell lives in a systemd login-session scope that is
+# torn down when the session closes. Neither nohup nor setsid nor systemd-run --user
+# escapes that cgroup. The kill leaves a parquet with no footer, so the partial output is
+# unreadable -- check the ARTEFACT, not the exit code.
+#
+# WHAT IT WRITES, per dataset:
+#   *_slices.parquet   one row per 2D detection. group_id groups the rows of one 3D
+#                      vesicle; is_rep marks that vesicle's max-area slice, so
+#                      df[df.is_rep] is the 3D view and reproduces the superseded
+#                      one-row-per-object layout exactly. n_slices, z_extent and
+#                      max_diameter_px are object-level, repeated on each row.
+#   cell_dcv_boundary_merge_<ds>.parquet
+#                      the shard-boundary join AS DATA, one row per duplicated slice:
+#                      from_group_id, to_group_id, global_x_nm, global_y_nm, z.
+#
+# WHY THE SIDECAR EXISTS. Each shard was segmented over its own z range with one section
+# of context, so a vesicle crossing a boundary is segmented TWICE, each copy clipped to
+# what that shard could see -- one vesicle, two group_ids, shared sections counted twice.
+# Measured: 0.05% of BANC objects, 0.07% of FAFB, but 35% of SOMATA contain at least one,
+# because a soma spans 110-220 sections against a 20-section shard. This export fixes it
+# internally, but assign_dcvs_to_somata.py and build_fafb_soma_dcv_coordinates.py read
+# the RAW shards and cannot read this export instead: its neuron filter would delete 8.7%
+# of FAFB's and 23.1% of BANC's soma rows, mostly cytoplasm on unproofread fragments,
+# which is exactly the population the mask-based soma assignment exists to rescue. So
+# they get the join as data and apply it themselves:
+#
+#     key  = ["group_id", "global_x_nm", "global_y_nm", "z"]
+#     dup  = set(map(tuple, lk[["from_group_id"] + key[1:]].values))
+#     rmap = dict(zip(lk.from_group_id, lk.to_group_id))
+#     d = d[~pd.Series(map(tuple, d[key].values), index=d.index).isin(dup)]
+#     d["group_id"] = d.group_id.replace(rmap)
+#
+# The drop key is the POSITION, not (group_id, z). (group_id, z) is not a key: a vesicle
+# is sometimes split by the 2D watershed into two touching components on one section
+# (median separation 103 nm) which the 3D stitch then correctly reunites, so one object
+# legitimately has several rows on a section -- 1,242 such pairs in a single BANC shard,
+# up to 7 rows. Keying on it silently deletes real components.
+#
+# SIZING. Measured on the killed runs: ~4 GB RSS, ~70 min per dataset when two ran
+# concurrently against the same filesystem; a compute node should better that. -t 4:00:00
+# is generous against the longer of those. --mem 24G is ~6x the observed peak; the memory
+# high-water mark is one shard (~1.5M rows x 36 columns) concatenated with the held-back
+# rows from the previous shard.
+#
+# NOT RESUMABLE. A killed task must start over, which is why the walltime is generous. If
+# tasks do time out, the fix is to split the shard list, not to raise -t.
+
+# Group-writable output: several people run these against one shared tree, and with the
+# default 022 umask another person's rerun cannot replace a file this job wrote.
+umask 002
+
+unset PYTHONPATH
+module load conda/miniforge3/24.11.3-0
+conda activate ml
+
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+mkdir -p logs
+
+L=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata
+
+case "$SLURM_ARRAY_TASK_ID" in
+  0) CFG=../configs/banc_cell_888_v6.yaml
+     OUT=$L/banc/banc_888_cell_dcv_v2_slices.parquet
+     LNK=$L/banc/cell_dcv_boundary_merge_banc.parquet ;;
+  1) CFG=../configs/fafb_cell_783_v6.yaml
+     OUT=$L/fafb/fafb_783_cell_dcv_reannot_v2_slices.parquet
+     LNK=$L/fafb/cell_dcv_boundary_merge_fafb.parquet ;;
+  *) echo "unexpected SLURM_ARRAY_TASK_ID=$SLURM_ARRAY_TASK_ID" >&2; exit 2 ;;
+esac
+
+echo "task $SLURM_ARRAY_TASK_ID  config $CFG"
+python3 build_cell_dcv_master.py --config "$CFG" --out "$OUT" --links-out "$LNK"

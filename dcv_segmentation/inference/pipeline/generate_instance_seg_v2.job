@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --output=logs/%x_%j_%a.out
+#SBATCH --error=logs/%x_%j_%a.err
+#SBATCH --job-name=generate_instance_seg_v2
+#SBATCH -c 12
+#SBATCH -t 03:30:00
+#SBATCH -p short
+#SBATCH --mem=32G
+#SBATCH --array=0-19
+
+# overall goal -> #SBATCH --array=0-154%20
+
+unset PYTHONPATH
+module load conda/miniforge3/24.11.3-0
+conda activate ml
+
+cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+python3 generate_per_soma_instance_seg_v2.py \
+    --config ../configs/fafb_783.yaml \
+    --table_batch_size 100 \
+    --skip_oom

@@ -1,0 +1,354 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+.vscode/
+
+# utils/ IS IGNORED WHOLE (2026-11-25), scripts included. It previously used a
+# descend-then-negate block to track the 8 .py/.job files (50 KB) while ignoring what
+# they generate -- precomputedbboxs/ alone holds ~260k files. Now that the scripts are
+# local-only too, one line does it, and `git status` no longer descends at all.
+# The 8 files stay in history: `git show a0a77b1:utils/<name>`.
+utils/
+
+# Ignore a few in-progress projects
+inference/pipeline/logs/
+inference/service/
+
+notebook/figures/
+
+spinal_cord_test/
+
+dcv/
+
+dcv-gt/
+
+drosophila_neuropeptides/
+
+# C extensions
+*.so
+
+# Custom
+train/checkpoints/
+train/convertmodel/
+# train/dataset/ holds ONLY .lst split definitions (64 files, 122 KB) and they are
+# tracked: they are the sole record of which cutouts are in which fold, and without
+# them the CV numbers in eval/README.md cannot be reproduced even with the deposited
+# checkpoints and ground truth in hand. Descend-then-negate, so the dir must NOT carry
+# a trailing slash or git stops before reading the negations.
+train/dataset/*
+!train/dataset/*/
+!train/dataset/**/*.lst
+train/runs/
+train/logs/
+train/__pycache__/
+
+# wk_datasets/ IS IGNORED WHOLE, scripts included (ASB, 2026-11-09), as groundtruth/ is below.
+# The carve-out this replaces tracked 2 files: create_wk_datasets.py and
+# create_wk_datasets_from_local.py, 32 KB, the recipes for building the webKnossos datasets.
+# Nothing imports them, and history keeps them (`git show <rev>:wk_datasets/<file>`), but a
+# fresh clone no longer carries them -- so back them up off this filesystem.
+wk_datasets/
+
+results/
+prev_results/
+
+# eval/ outputs are mostly regenerable, but the reported numbers are small and worth
+# tracking so the tables and the figure can be rebuilt without a GPU. eval/results/ is
+# caught by the bare `results/` above, so re-include the dir, ignore its contents, then
+# allow back the specific files. Re-including the DIR first is what matters: a bare
+# `eval/results/` would stop git descending and the negations below would never be read.
+# (utils/validation/ and groundtruth/ used this same pattern until they were ignored whole.)
+eval/logs/
+eval/results_*/
+!eval/results/
+eval/results/**
+!eval/results/**/
+!eval/results/**/*.csv
+!eval/results/**/*_summary.json
+!eval/results/**/*_counts.json
+!eval/results/**/model_comparison_*.json
+!eval/results/**/m7_pr_sweep_*.json
+# The per-subdirectory READMEs (instancing_grid_check/) are under 1 KB and eval/README.md
+# points at them by name, so they must survive a clone.
+!eval/results/**/README.md
+# Excluded on purpose: *_per_soma.parquet (2.5 MB of prediction rows, regenerable and
+# published as Google Sheets) and *_pr_curve.png (eval/figures/ is local-only now, so
+# no rendered plot reaches a clone; the *_pr_curve.csv beside it carries the numbers).
+# eval/figures/ IS IGNORED WHOLE (2026-11-27). 68 files / 36 MB of rendered plots, the
+# largest 4.8 MB. A comment above used to say it was "deliberately NOT ignored (paper
+# figure)"; the figures are kept local now and reach the paper from there, not from a
+# clone. `git show <rev>:eval/figures/<name>` recovers one.
+eval/figures/
+
+eval/stephan_fafb_cell_dcv/predictions/
+
+outputs/
+
+# Exploratory notebooks and the large per-DCV metric feathers beside them; nothing
+# here is tracked, and several files exceed GitHub's 100 MB limit.
+notebooks/
+
+meshes/
+
+figure_dump/
+
+# groundtruth/ IS IGNORED WHOLE, scripts and configs included (ASB, 2026-11-09).
+#
+# This replaces an extension-based carve-out that tracked 23 files: 17 .py, 5 .yaml and the
+# README, 150 KB in all. No GT DATA was ever tracked -- it was already ignored -- so what this
+# change removes from the repo is the PIPELINE SOURCE, not the data.
+#
+# WHAT THAT COSTS, recorded because the old rule existed to prevent it: the three
+# *_soma_subvolumes.yaml recipes were the only record of how each cutout set was built (EM and
+# segmentation sources, resolutions, box size, how stale root ids are handled). Nothing is lost
+# from history -- `git log --full-history -- groundtruth/` still has every version, and
+# `git show <rev>:groundtruth/<file>` restores one -- but a fresh clone no longer carries them,
+# so the provenance of the ground truth now lives only on this filesystem. Back it up elsewhere.
+#
+# A trailing slash is correct HERE precisely because nothing is re-included: git skips the
+# directory without descending, which is what makes `git status` fast over a tree this large.
+# If anything under groundtruth/ ever needs tracking again, this must become `groundtruth/*`
+# plus `!groundtruth/*/` first, or the negation can never be reached.
+groundtruth/
+
+inference/*errors*/
+inference/*meshes*/
+inference/*mesh*/
+inference/*metadata*/
+inference/__pycache__/
+inference/uploaded/
+inference/logs/
+
+# inference/configs/ — ONLY THE TWO DEPLOYED CONFIGS ARE TRACKED (2026-11-25).
+# These are the ones every published export was produced with, and the ones
+# DATA_REPORT.md lists as core. Everything else in the directory is a local or
+# exploratory run (aedes, crantb, banc_888, fafb_cell_783, fafb_cell_783_localem)
+# and new configs are hidden by default — add a negation here to publish one.
+#
+# KNOWN CONSEQUENCE: three tracked files still name configs that are now hidden, so
+# they will not run from a fresh clone.
+#   eval/scripts/plot_banc_threshold_compare.py:81   opens banc_cns_v6.yaml
+#   inference/pipeline/inference_v6.job:121          banc) case uses banc_cns_v6.yaml
+#   inference/pipeline/generate_instance_seg_v2.job:19  --config fafb_783.yaml
+# (generate_instance_seg_cell_level.py names fafb_cell_783_localem.yaml in its usage
+# examples only, so that one is cosmetic.)
+inference/configs/*
+!inference/configs/banc_cell_888_v6.yaml
+!inference/configs/fafb_cell_783_v6.yaml
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# UV
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#pdm.lock
+#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
+#   in version control.
+#   https://pdm.fming.dev/latest/usage/project/#working-with-version-control
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#  and can be added to the global gitignore or merged into this file.  For a more nuclear
+#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
+#.idea/
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Cursor  
+#  Cursor is an AI-powered code editor.`.cursorignore` specifies files/directories to 
+#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
+#  refer to https://docs.cursor.com/context/ignore-files
+.cursorignore
+.cursorindexingignore
+
+
+
+# Subdirectories that can be ignored
+skills/
+papers/
+report/
+
+# misc/ is the local junk drawer: dated backup tarballs plus superseded output_pred/,
+# outputs/, train_results/ and spinal_cord_test/ trees. Never belonged in the repo.
+misc/
+
+# analysis/ IS IGNORED WHOLE (2026-11-25), scripts included. 446 files / 153 MB were
+# tracked, nearly all of it rendered output: dcv_neuropeptides 85 MB, dcv_whole_cell
+# 30 MB, np_metrics 16 MB, peptide_cnn 19 MB. This supersedes the three narrower rules
+# that used to live above (analysis/dcv_neuropeptides/data/,
+# analysis/dcv_density_scores/data/, analysis/dcv_whole_cell/_cache/) and the
+# analysis/np_classification/ rule that sat among the inference/ entries.
+#
+# The files stay on disk and in history -- `git show 48ccec5:analysis/<path>` recovers
+# any of them -- but a fresh clone will NOT have them. DATA_REPORT.md lists several as
+# deposit items (analysis/peptide_cnn/train.py + run_reg28_*.sh, analysis/*/README.md),
+# so whatever the paper needs has to reach the reader some other way.
+analysis/
+
+# DATA_CATALOG.md IS IGNORED (2026-11-25). It is the internal working catalog: GCS bucket
+# paths, absolute /n/ filesystem paths, superseded export generations and the join hazards
+# behind them. Kept local. DATA_REPORT.md is the public-facing counterpart and IS tracked.
+# `git show eb04659:DATA_CATALOG.md` recovers the last tracked version.
+DATA_CATALOG.md
+
+# eval/v1/ IS IGNORED WHOLE (2026-11-25), scripts and numbers included. 29 files / 575 KB:
+# 10 .py, 12 .csv, 6 .json and the README, the verbatim record of how the v1 models were
+# evaluated. Its own README says the numbers are superseded and must not be quoted, and
+# nothing tracked references it. `git show 50f9219:eval/v1/<file>` recovers one.
+eval/v1/
+
+# train/archived/ IS IGNORED WHOLE (2026-11-25). 12 files / 135 KB: the pre-v2 training
+# scripts (train.py, train_3d.py, train_dcv_unet.py, train_latest.py, train_synonly.py,
+# train_v1.py) and the neurometry/ helpers. The live trainer is train/train_v2.py; nothing
+# tracked imports any of these. `git show a871607:train/archived/<file>` recovers one.
+train/archived/

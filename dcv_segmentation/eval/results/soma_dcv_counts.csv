@@ -1,0 +1,9 @@
+dataset,region,somata,dcvs
+BANC,central_brain,38653,32917726
+BANC,ventral_nerve_cord,22242,22565068
+BANC,optic_lobe,92111,15359051
+BANC,unassigned,2,17
+FAFB,central_brain,32054,27832026
+FAFB,optic_lobe,78363,12208776
+FAFB,neck_connective,1376,6060635
+FAFB,unassigned,817,940457
