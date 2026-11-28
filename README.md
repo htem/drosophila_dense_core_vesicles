@@ -183,7 +183,7 @@ The EM itself is not re-hosted: BANC and FAFB images are on BossDB (links in the
 Please cite the paper and the Dataverse deposit:
 
 > Azatian Y, Delgado KM, Gerhard S, McKim TH, Salman F, Chang Z, Anastassatos D, Chen S, Shin J, Gauthey W, Yacharn E, Joroff J, Xue E, Maggio R, Jefferis GSXE, Zandawala M, Bates AS, Lee W-CA (2026).
-> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (to come).
+> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (2026), DOI to be added.
 
 ```bibtex
 @article{azatian2026dcv,
@@ -191,7 +191,7 @@ Please cite the paper and the Dataverse deposit:
   title   = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord},
   journal = {bioRxiv},
   year    = {2026},
-  note    = {Preprint to come}
+  note    = {Preprint; DOI to be added}
 }
 
 @misc{azatian2026dcvdata,

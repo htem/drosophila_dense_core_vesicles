@@ -99,11 +99,6 @@
   ],
   "related_identifiers": [
     {
-      "relation": "isSupplementTo",
-      "identifier": "10.1101/BIORXIV-DOI-PLACEHOLDER-DCV-PAPER",
-      "resource_type": "publication-preprint"
-    },
-    {
       "relation": "references",
       "identifier": "10.7910/DVN/AJTJKJ",
       "resource_type": "dataset"
