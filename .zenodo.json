@@ -1,0 +1,127 @@
+{
+  "title": "drosophila_dense_core_vesicles: analysis code for \"Dense core vesicles map neuropeptide signaling across the fly brain-and-cord\"",
+  "description": "Analysis and figure code for the paper \"Dense core vesicles map neuropeptide signaling across the fly brain-and-cord\" (Azatian, Delgado et al., 2026). The paper detects dense core vesicles (DCVs) automatically in two Drosophila melanogaster connectomes, FAFB (a whole adult brain) and BANC (an adult brain and nerve cord), uses DCV density to find neurons that are likely to be neuropeptidergic, describes where in each neuron the DCVs sit, and relates DCV-rich neurons to the synaptic wiring diagram. Every figure panel and every number quoted in the paper can be traced to the script that made it. Large inputs (DCV detections, connectome tables) are read from the Harvard Dataverse deposit doi:10.7910/DVN/AJTJKJ. DCVs were detected with dcvdetect (https://github.com/htem/dcvdetect); neuropeptide ground truth is drosophila_neuropeptides (doi:10.5281/zenodo.20818143).",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Azatian, Yervand",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA",
+      "orcid": "0000-0001-7424-8533"
+    },
+    {
+      "name": "Delgado, Kevin M.",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA",
+      "orcid": "0009-0006-7504-0826"
+    },
+    {
+      "name": "Gerhard, Stephan",
+      "affiliation": "Aware LLC, Zurich, Switzerland",
+      "orcid": "0000-0003-4454-6171"
+    },
+    {
+      "name": "McKim, Theresa H.",
+      "affiliation": "Department of Biology, University of Nevada Reno, Reno, NV, USA; Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA",
+      "orcid": "0000-0002-8501-6487"
+    },
+    {
+      "name": "Salman, Farzaan",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA",
+      "orcid": "0009-0001-2937-807X"
+    },
+    {
+      "name": "Chang, Zeyu",
+      "affiliation": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+    },
+    {
+      "name": "Anastassatos, Diego",
+      "affiliation": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+    },
+    {
+      "name": "Chen, Selina",
+      "affiliation": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+    },
+    {
+      "name": "Shin, Joel",
+      "affiliation": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+    },
+    {
+      "name": "Gauthey, Wayan",
+      "affiliation": "Princeton Neuroscience Institute, Princeton University, Princeton, NJ, USA"
+    },
+    {
+      "name": "Yacharn, Erika",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    },
+    {
+      "name": "Joroff, Jenna",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    },
+    {
+      "name": "Xue, Enxi",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    },
+    {
+      "name": "Maggio, Rosalinda",
+      "affiliation": "Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany"
+    },
+    {
+      "name": "Jefferis, Gregory S. X. E.",
+      "affiliation": "Neurobiology Division, MRC Laboratory of Molecular Biology, Cambridge, UK; Department of Zoology, University of Cambridge, Cambridge, UK",
+      "orcid": "0000-0002-0587-9355"
+    },
+    {
+      "name": "Zandawala, Meet",
+      "affiliation": "Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA; Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA; Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany; Department of Biology, KU Leuven, Leuven, Belgium",
+      "orcid": "0000-0001-6498-2208"
+    },
+    {
+      "name": "Bates, Alexander Shakeel",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA",
+      "orcid": "0000-0002-1195-0445"
+    },
+    {
+      "name": "Lee, Wei-Chung Allen",
+      "affiliation": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA; F.M. Kirby Neurobiology Center, Boston Children's Hospital, Harvard Medical School, Boston, MA, USA",
+      "orcid": "0000-0002-4618-295X"
+    }
+  ],
+  "keywords": [
+    "Drosophila",
+    "connectomics",
+    "dense core vesicles",
+    "neuropeptides",
+    "neuromodulation",
+    "electron microscopy",
+    "FAFB",
+    "BANC"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.1101/BIORXIV-DOI-PLACEHOLDER-DCV-PAPER",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.7910/DVN/AJTJKJ",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.5281/zenodo.20818143",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://github.com/htem/dcvdetect",
+      "resource_type": "software"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.1038/s41586-026-10735-w",
+      "resource_type": "publication-article"
+    }
+  ]
+}
