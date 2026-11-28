@@ -187,7 +187,7 @@ Please cite the paper and the Dataverse deposit:
 
 ```bibtex
 @article{azatian2026dcv,
-  author  = {Azatian, Yervand and Delgado, Kevin M. and Gerhard, Stephan and McKim, Theresa H. and Salman, Farzaan and Chang, Zeyu and Anastassatos, Diego and Chen, Selina and Shin, Joel and Gauthey, Wayan and Yacharn, Erika and Joroff, Jenna and Xue, Enxi and Maggio, Rosalinda and Jefferis, Gregory S. X. E. and Zandawala, Meet and Bates, Alexander Shakeel and Lee, Wei-Chung Allen},
+  author  = {Azatian, Yervand and Delgado, Kevin M. and Gerhard, Stephan and McKim, Theresa H. and Salman, Farzaan and Chang, Zeyu and Anastassatos, Diego and Chen, Selina and Shin, Joel and Gauthey, Wayan and Yacharn, Erika and Joroff, Jenna and Xue, Enxi and Maggio, Rosalinda and Jefferis, Gregory S.X.E. and Zandawala, Meet and Bates, Alexander Shakeel and Lee, Wei-Chung Allen},
   title   = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord},
   journal = {bioRxiv},
   year    = {2026},
