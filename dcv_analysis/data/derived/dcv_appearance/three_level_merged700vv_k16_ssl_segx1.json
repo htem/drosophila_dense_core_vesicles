@@ -1,0 +1,274 @@
+{
+  "section": 72,
+  "store": "/n/data1/hms/neurobio/wilson/dcv_ssl/merged700vv",
+  "tag": "merged700vv",
+  "k": 16,
+  "seed": 42,
+  "n_crops": 119149,
+  "n_neurons": 222,
+  "n_cell_types": 72,
+  "n_perm": 5000,
+  "n_sim": 1000,
+  "hand_metric_reference": {
+    "neuron_observed_sd_range": [
+      0.092,
+      0.12
+    ],
+    "neuron_simulated_sd_range": [
+      0.06,
+      0.063
+    ],
+    "neuron_ratio_approx": 2.0,
+    "celltype_within": 0.363,
+    "celltype_between": 0.4,
+    "celltype_ratio": 0.91,
+    "note": "Hand-metric reference values measured by the laptop. The cell-type ratio 0.91 is the bar for mission goal 3: a materially lower learned ratio is the result."
+  },
+  "probe_log_equiv_diam_r2": 0.5299,
+  "residualised_on_log_diam": false,
+  "levels": {
+    "vesicle": {
+      "question": "are there discrete vesicle classes?",
+      "statistic": "split-half ARI",
+      "null": "copula (marginal + rank-correlation matched)",
+      "real_mean": 0.5862,
+      "real_sd": 0.0953,
+      "null_mean": 0.1725,
+      "null_sd": 0.0198,
+      "delta": 0.4137,
+      "sep_in_null_sd": 20.89,
+      "ranges_overlap": false,
+      "survives_null": true,
+      "n_used": 40000
+    },
+    "neuron": {
+      "question": "do neurons draw from different class distributions?",
+      "statistic": "SD across neurons of each class fraction",
+      "null": "per-neuron multinomial at the pooled class distribution, vesicle count fixed",
+      "observed_sd_mean": 0.0414,
+      "observed_sd_range": [
+        0.0238,
+        0.0966
+      ],
+      "simulated_sd_mean": 0.0136,
+      "simulated_sd_range": [
+        0.0115,
+        0.0157
+      ],
+      "ratio_mean": 3.007,
+      "ratio_range": [
+        1.936,
+        6.841
+      ],
+      "n_classes_above_null_p95": 16,
+      "p": 0.001,
+      "survives_null": true,
+      "vesicles_per_neuron_range": [
+        42,
+        700
+      ],
+      "per_class": [
+        {
+          "class": 0,
+          "observed_sd": 0.032,
+          "simulated_sd": 0.0144,
+          "null_p95": 0.0165,
+          "ratio": 2.221
+        },
+        {
+          "class": 1,
+          "observed_sd": 0.0966,
+          "simulated_sd": 0.0141,
+          "null_p95": 0.0159,
+          "ratio": 6.841
+        },
+        {
+          "class": 2,
+          "observed_sd": 0.0238,
+          "simulated_sd": 0.0115,
+          "null_p95": 0.0131,
+          "ratio": 2.082
+        },
+        {
+          "class": 3,
+          "observed_sd": 0.0422,
+          "simulated_sd": 0.0129,
+          "null_p95": 0.0146,
+          "ratio": 3.263
+        },
+        {
+          "class": 4,
+          "observed_sd": 0.0487,
+          "simulated_sd": 0.0145,
+          "null_p95": 0.0164,
+          "ratio": 3.356
+        },
+        {
+          "class": 5,
+          "observed_sd": 0.0397,
+          "simulated_sd": 0.0135,
+          "null_p95": 0.0153,
+          "ratio": 2.942
+        },
+        {
+          "class": 6,
+          "observed_sd": 0.0365,
+          "simulated_sd": 0.0124,
+          "null_p95": 0.0141,
+          "ratio": 2.944
+        },
+        {
+          "class": 7,
+          "observed_sd": 0.0366,
+          "simulated_sd": 0.0147,
+          "null_p95": 0.0167,
+          "ratio": 2.489
+        },
+        {
+          "class": 8,
+          "observed_sd": 0.0396,
+          "simulated_sd": 0.0129,
+          "null_p95": 0.0147,
+          "ratio": 3.074
+        },
+        {
+          "class": 9,
+          "observed_sd": 0.0278,
+          "simulated_sd": 0.0115,
+          "null_p95": 0.0131,
+          "ratio": 2.415
+        },
+        {
+          "class": 10,
+          "observed_sd": 0.0434,
+          "simulated_sd": 0.0144,
+          "null_p95": 0.0163,
+          "ratio": 3.015
+        },
+        {
+          "class": 11,
+          "observed_sd": 0.0297,
+          "simulated_sd": 0.0129,
+          "null_p95": 0.0146,
+          "ratio": 2.302
+        },
+        {
+          "class": 12,
+          "observed_sd": 0.073,
+          "simulated_sd": 0.0157,
+          "null_p95": 0.0179,
+          "ratio": 4.666
+        },
+        {
+          "class": 13,
+          "observed_sd": 0.0276,
+          "simulated_sd": 0.0142,
+          "null_p95": 0.0161,
+          "ratio": 1.936
+        },
+        {
+          "class": 14,
+          "observed_sd": 0.0288,
+          "simulated_sd": 0.0135,
+          "null_p95": 0.0152,
+          "ratio": 2.131
+        },
+        {
+          "class": 15,
+          "observed_sd": 0.0359,
+          "simulated_sd": 0.0147,
+          "null_p95": 0.0166,
+          "ratio": 2.444
+        }
+      ]
+    },
+    "cell_type": {
+      "question": "do neurons of one type resemble each other more than neurons in general?",
+      "statistic": "mean within-type / mean overall neuron-profile distance",
+      "null": "permutation of cell-type labels over neurons",
+      "within": 0.1333,
+      "overall": 0.2323,
+      "ratio": 0.5738,
+      "null_mean": 1.0001,
+      "null_sd": 0.0377,
+      "p": 0.0002,
+      "survives_null": true,
+      "hand_metric_reference_ratio": 0.91,
+      "beats_hand_metrics": true,
+      "improvement_vs_hand": 0.3362
+    }
+  },
+  "summary": {
+    "levels_surviving_own_null": [
+      "vesicle",
+      "neuron",
+      "cell_type"
+    ],
+    "n_levels_surviving": 3,
+    "celltype_ratio_learned": 0.5738,
+    "celltype_ratio_hand": 0.91
+  },
+  "npz": "/home/ab714/dcv/data/dcv_new/three_level_merged700vv_k16_ssl_segx1.npz",
+  "hand_feature_names": [
+    "int_mean",
+    "int_std",
+    "int_skew",
+    "int_kurt",
+    "int_p05",
+    "int_p25",
+    "int_p50",
+    "int_p75",
+    "int_p95",
+    "int_iqr",
+    "disc_mean",
+    "annulus_mean",
+    "contrast",
+    "core_mean",
+    "shell_mean",
+    "core_shell_ratio",
+    "ring1",
+    "ring2",
+    "ring3",
+    "ring4",
+    "radial_slope",
+    "grad_mean",
+    "grad_std",
+    "edge_sharp",
+    "block_std",
+    "entropy",
+    "z_change",
+    "equiv_diam",
+    "local_med",
+    "local_iqr",
+    "mask_frac"
+  ],
+  "section70_decodability": {
+    "path": "/home/ab714/dcv/data/dcv_new/class_hand_decodability_merged700vv_k16.json",
+    "auc_by_class": [
+      0.9093,
+      0.9192,
+      0.8193,
+      0.8173,
+      0.9528,
+      0.8975,
+      0.8736,
+      0.8058,
+      0.8764,
+      0.9373,
+      0.8887,
+      0.8707,
+      0.8068,
+      0.9561,
+      0.8163,
+      0.8238
+    ],
+    "least_decodable_shown": [
+      7,
+      12,
+      14,
+      3,
+      2,
+      15
+    ]
+  }
+}

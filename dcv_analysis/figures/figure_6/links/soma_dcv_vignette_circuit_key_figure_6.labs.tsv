@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Key to the circuit diagrams"
+"subtitle"	"Edge color and dash: the presynaptic type's transmitter. Edge width: the share of the target's input, log scale. Node shape: afferent, intrinsic or efferent. Node fill: the type's soma NP-DCV percentile, stepping at the NP-DCV threshold. Black rings: the focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model."
+"caption"	

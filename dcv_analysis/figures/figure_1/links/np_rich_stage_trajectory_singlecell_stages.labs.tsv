@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Cells with Nplp1 across development (2,817 UMI)"
+"subtitle"	"One rule at every stage: >= 1 Nplp1 read after thinning each cell to 2,817 UMI; shallower cells excluded. Embryo: elav+ cells of whole embryos (Seroka et al. 2022). Nerve cord: Cachero et al. 2026. Optic lobe: Kurmangaliyev et al. 2020 (W1118 and DGRP). Adult central brain: Allen et al. 2026. Region changes with stage across datasets."
+"caption"	

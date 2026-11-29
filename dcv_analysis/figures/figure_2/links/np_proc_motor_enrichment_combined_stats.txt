@@ -1,0 +1,120 @@
+Proctolin enrichment in motor neurons, two atlases
+--------------------------------------------------
+Date: 2026-11-24 23:40:32
+Motor call: rhea & futsch & twit all detected (Nguyen et al. 2024), the same
+definition behind mn_brain_n and mn_vnc_any_peptide_frac.
+Genes restricted to settings/np_gene_panel.csv; every scored gene is ranked (no
+detection floor) on DEPTH-MATCHED enrichment; fractions are depth-matched too.
+ci_lo/ci_hi: 95% log-scale interval on the ratio of detection fractions.
+Detection rule: detected = at least 1 read in a cell (after depth matching to 1,071 UMI (brain) and 6,383 UMI (nerve cord)).
+Drawn ranking: genes detected in at least 5% of motor neurons (depth-matched); the table below lists every
+scored gene, with drawn_floor marking those that pass.
+
+brain: 36% of motor vs 6.6% of other, 5.54x (95% CI 5.23-5.86), rank 1 of 14; nerve cord: 17% of motor vs 4.9% of other, 3.47x (95% CI 3.36-3.59), rank 1 of 4
+
+|region     |gene_class   |gene      |drawn_floor | frac_mn| frac_other| enrichment| ci_lo| ci_hi|
+|:----------|:------------|:---------|:-----------|-------:|----------:|----------:|-----:|-----:|
+|brain      |amine        |Trh       |FALSE       |   0.032|      0.009|       3.71|  2.95|  4.67|
+|brain      |amine        |VGlut     |TRUE        |   0.278|      0.152|       1.83|  1.71|  1.95|
+|brain      |amine        |Vmat      |TRUE        |   0.062|      0.058|       1.07|  0.91|  1.26|
+|brain      |amine        |Tdc2      |FALSE       |   0.008|      0.008|       0.96|  0.61|  1.53|
+|brain      |amine        |Tbh       |FALSE       |   0.037|      0.040|       0.94|  0.77|  1.17|
+|brain      |amine        |ple       |FALSE       |   0.016|      0.021|       0.80|  0.58|  1.10|
+|brain      |amine        |Ddc       |TRUE        |   0.422|      0.589|       0.72|  0.68|  0.75|
+|brain      |amine        |VAChT     |TRUE        |   0.226|      0.335|       0.67|  0.62|  0.73|
+|brain      |amine        |Gad1      |TRUE        |   0.115|      0.218|       0.53|  0.47|  0.59|
+|brain      |amine        |Hn        |FALSE       |   0.002|      0.004|       0.49|  0.18|  1.30|
+|brain      |amine        |Tdc1      |FALSE       |   0.000|      0.001|       0.41|  0.06|  2.94|
+|brain      |neuropeptide |Proc      |TRUE        |   0.364|      0.066|       5.54|  5.23|  5.86|
+|brain      |neuropeptide |Ilp7      |FALSE       |   0.010|      0.002|       5.32|  3.48|  8.15|
+|brain      |neuropeptide |Ilp3      |TRUE        |   0.052|      0.012|       4.26|  3.56|  5.10|
+|brain      |neuropeptide |CNMa      |FALSE       |   0.006|      0.002|       2.86|  1.65|  4.94|
+|brain      |neuropeptide |Ilp5      |TRUE        |   0.062|      0.022|       2.85|  2.42|  3.36|
+|brain      |neuropeptide |Akh       |FALSE       |   0.006|      0.002|       2.52|  1.46|  4.36|
+|brain      |neuropeptide |Lk        |FALSE       |   0.009|      0.004|       2.50|  1.62|  3.84|
+|brain      |neuropeptide |Ilp2      |TRUE        |   0.082|      0.043|       1.89|  1.64|  2.17|
+|brain      |neuropeptide |ITP       |TRUE        |   0.087|      0.051|       1.69|  1.48|  1.94|
+|brain      |neuropeptide |Crz       |FALSE       |   0.046|      0.028|       1.66|  1.37|  2.00|
+|brain      |neuropeptide |Gpb5      |TRUE        |   0.132|      0.082|       1.62|  1.45|  1.80|
+|brain      |neuropeptide |Hug       |FALSE       |   0.035|      0.023|       1.52|  1.22|  1.89|
+|brain      |neuropeptide |CCAP      |FALSE       |   0.001|      0.001|       1.52|  0.49|  4.73|
+|brain      |neuropeptide |Ptth      |FALSE       |   0.000|      0.000|       1.46|  0.20| 10.52|
+|brain      |neuropeptide |Ms        |TRUE        |   0.100|      0.079|       1.27|  1.12|  1.44|
+|brain      |neuropeptide |Tk        |TRUE        |   0.054|      0.042|       1.27|  1.06|  1.51|
+|brain      |neuropeptide |AstA      |FALSE       |   0.020|      0.016|       1.26|  0.94|  1.68|
+|brain      |neuropeptide |AstC      |FALSE       |   0.037|      0.030|       1.24|  1.01|  1.54|
+|brain      |neuropeptide |Dh44      |TRUE        |   0.051|      0.042|       1.21|  1.01|  1.45|
+|brain      |neuropeptide |Pdf       |FALSE       |   0.019|      0.016|       1.16|  0.86|  1.56|
+|brain      |neuropeptide |sNPF      |TRUE        |   0.170|      0.153|       1.11|  1.02|  1.22|
+|brain      |neuropeptide |Mip       |FALSE       |   0.022|      0.020|       1.10|  0.83|  1.45|
+|brain      |neuropeptide |amn       |FALSE       |   0.020|      0.019|       1.04|  0.78|  1.40|
+|brain      |neuropeptide |Ilp6      |FALSE       |   0.005|      0.005|       1.00|  0.55|  1.81|
+|brain      |neuropeptide |Dsk       |FALSE       |   0.022|      0.024|       0.93|  0.71|  1.22|
+|brain      |neuropeptide |NPF       |FALSE       |   0.017|      0.019|       0.88|  0.64|  1.21|
+|brain      |neuropeptide |Capa      |FALSE       |   0.014|      0.019|       0.77|  0.54|  1.08|
+|brain      |neuropeptide |Ilp4      |FALSE       |   0.000|      0.001|       0.77|  0.11|  5.48|
+|brain      |neuropeptide |spab      |TRUE        |   0.153|      0.205|       0.74|  0.67|  0.82|
+|brain      |neuropeptide |Trissin   |FALSE       |   0.007|      0.010|       0.72|  0.44|  1.18|
+|brain      |neuropeptide |Dh31      |TRUE        |   0.087|      0.123|       0.71|  0.62|  0.81|
+|brain      |neuropeptide |AstCC     |FALSE       |   0.001|      0.001|       0.69|  0.17|  2.79|
+|brain      |neuropeptide |Lst       |FALSE       |   0.003|      0.004|       0.69|  0.31|  1.54|
+|brain      |neuropeptide |Eh        |FALSE       |   0.004|      0.005|       0.67|  0.33|  1.34|
+|brain      |neuropeptide |Nplp2     |TRUE        |   0.050|      0.080|       0.62|  0.52|  0.75|
+|brain      |neuropeptide |Orcokinin |FALSE       |   0.014|      0.023|       0.61|  0.43|  0.86|
+|brain      |neuropeptide |SIFa      |FALSE       |   0.013|      0.022|       0.59|  0.41|  0.84|
+|brain      |neuropeptide |FMRFa     |FALSE       |   0.006|      0.010|       0.58|  0.33|  0.99|
+|brain      |neuropeptide |Nplp1     |TRUE        |   0.089|      0.167|       0.53|  0.47|  0.61|
+|brain      |neuropeptide |CCHa2     |FALSE       |   0.012|      0.023|       0.52|  0.35|  0.75|
+|brain      |neuropeptide |Ilp1      |FALSE       |   0.000|      0.001|       0.51|  0.07|  3.63|
+|brain      |neuropeptide |natalisin |FALSE       |   0.001|      0.003|       0.50|  0.16|  1.56|
+|brain      |neuropeptide |CCHa1     |FALSE       |   0.002|      0.005|       0.49|  0.20|  1.18|
+|brain      |neuropeptide |Nplp3     |FALSE       |   0.004|      0.010|       0.39|  0.20|  0.75|
+|brain      |neuropeptide |Gpa2      |FALSE       |   0.000|      0.001|       0.38|  0.05|  2.71|
+|brain      |neuropeptide |RYa       |FALSE       |   0.015|      0.045|       0.34|  0.24|  0.47|
+|brain      |neuropeptide |Burs      |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|brain      |neuropeptide |ETH       |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|brain      |neuropeptide |Ilp8      |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|brain      |neuropeptide |Nplp4     |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|brain      |neuropeptide |Pburs     |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|brain      |neuropeptide |SP        |FALSE       |   0.000|      0.000|       0.00|  0.00|  0.00|
+|nerve cord |amine        |Tdc2      |FALSE       |   0.020|      0.007|       2.86|  2.58|  3.17|
+|nerve cord |amine        |Tdc1      |FALSE       |   0.001|      0.001|       1.84|  1.26|  2.67|
+|nerve cord |amine        |Ddc       |FALSE       |   0.042|      0.028|       1.52|  1.42|  1.62|
+|nerve cord |amine        |Vmat      |FALSE       |   0.044|      0.030|       1.44|  1.35|  1.54|
+|nerve cord |amine        |Trh       |FALSE       |   0.007|      0.005|       1.41|  1.19|  1.67|
+|nerve cord |amine        |Tbh       |TRUE        |   0.244|      0.246|       0.99|  0.97|  1.02|
+|nerve cord |amine        |ple       |FALSE       |   0.036|      0.038|       0.93|  0.87|  1.00|
+|nerve cord |amine        |Hn        |FALSE       |   0.005|      0.006|       0.90|  0.74|  1.08|
+|nerve cord |neuropeptide |Proc      |TRUE        |   0.172|      0.049|       3.47|  3.36|  3.59|
+|nerve cord |neuropeptide |natalisin |FALSE       |   0.001|      0.000|       2.83|  1.77|  4.54|
+|nerve cord |neuropeptide |Mip       |FALSE       |   0.025|      0.015|       1.66|  1.52|  1.81|
+|nerve cord |neuropeptide |Trissin   |FALSE       |   0.005|      0.003|       1.63|  1.34|  1.98|
+|nerve cord |neuropeptide |CCAP      |FALSE       |   0.029|      0.019|       1.52|  1.40|  1.65|
+|nerve cord |neuropeptide |amn       |FALSE       |   0.022|      0.016|       1.40|  1.28|  1.53|
+|nerve cord |neuropeptide |Burs      |FALSE       |   0.023|      0.017|       1.34|  1.23|  1.47|
+|nerve cord |neuropeptide |SP        |FALSE       |   0.000|      0.000|       1.32|  0.30|  5.74|
+|nerve cord |neuropeptide |AstA      |FALSE       |   0.045|      0.034|       1.30|  1.22|  1.39|
+|nerve cord |neuropeptide |Crz       |FALSE       |   0.003|      0.003|       1.26|  0.99|  1.60|
+|nerve cord |neuropeptide |Ilp3      |FALSE       |   0.001|      0.001|       1.26|  0.84|  1.89|
+|nerve cord |neuropeptide |AstC      |FALSE       |   0.020|      0.017|       1.23|  1.12|  1.35|
+|nerve cord |neuropeptide |Ilp2      |FALSE       |   0.007|      0.006|       1.19|  1.01|  1.39|
+|nerve cord |neuropeptide |ITP       |FALSE       |   0.025|      0.021|       1.18|  1.08|  1.28|
+|nerve cord |neuropeptide |Dh44      |FALSE       |   0.016|      0.014|       1.13|  1.01|  1.26|
+|nerve cord |neuropeptide |Ms        |FALSE       |   0.009|      0.008|       1.12|  0.98|  1.29|
+|nerve cord |neuropeptide |Dh31      |TRUE        |   0.064|      0.057|       1.12|  1.06|  1.18|
+|nerve cord |neuropeptide |NPF       |FALSE       |   0.001|      0.001|       1.11|  0.76|  1.63|
+|nerve cord |neuropeptide |Orcokinin |FALSE       |   0.026|      0.026|       1.03|  0.95|  1.12|
+|nerve cord |neuropeptide |sNPF      |TRUE        |   0.075|      0.073|       1.02|  0.98|  1.07|
+|nerve cord |neuropeptide |CCHa1     |FALSE       |   0.007|      0.007|       0.99|  0.84|  1.16|
+|nerve cord |neuropeptide |Nplp1     |TRUE        |   0.310|      0.327|       0.95|  0.93|  0.97|
+|nerve cord |neuropeptide |SIFa      |FALSE       |   0.002|      0.002|       0.92|  0.67|  1.24|
+|nerve cord |neuropeptide |FMRFa     |FALSE       |   0.025|      0.028|       0.91|  0.84|  0.99|
+|nerve cord |neuropeptide |Pdf       |FALSE       |   0.004|      0.005|       0.90|  0.74|  1.11|
+|nerve cord |neuropeptide |Tk        |FALSE       |   0.025|      0.029|       0.87|  0.80|  0.94|
+|nerve cord |neuropeptide |CNMa      |FALSE       |   0.004|      0.005|       0.84|  0.69|  1.03|
+|nerve cord |neuropeptide |Capa      |FALSE       |   0.043|      0.053|       0.82|  0.77|  0.88|
+|nerve cord |neuropeptide |Eh        |FALSE       |   0.002|      0.003|       0.82|  0.62|  1.10|
+|nerve cord |neuropeptide |Lk        |FALSE       |   0.031|      0.040|       0.79|  0.73|  0.85|
+|nerve cord |neuropeptide |Ilp5      |FALSE       |   0.000|      0.000|       0.75|  0.37|  1.53|
+|nerve cord |neuropeptide |Hug       |FALSE       |   0.007|      0.010|       0.74|  0.63|  0.86|
+|nerve cord |neuropeptide |Dsk       |FALSE       |   0.000|      0.000|       0.62|  0.15|  2.59|

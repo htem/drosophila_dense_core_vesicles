@@ -1,0 +1,41 @@
+ds,cls,quantity,pairs,r
+banc,opposite side,rn_load,170,0.334690230701494
+banc,same side,rn_load,122,0.228778403646221
+fafb-banc,FAFB vs BANC,rn_load,419,-0.00993309360577547
+fafb,same side,rn_load,48,0.0303633402128493
+fafb,opposite side,rn_load,65,0.146935860163371
+banc,opposite side,rn_load_w,170,0.348610741117296
+banc,same side,rn_load_w,122,0.253033369615682
+fafb-banc,FAFB vs BANC,rn_load_w,419,-0.0334528150784134
+fafb,same side,rn_load_w,48,0.0146219578259738
+fafb,opposite side,rn_load_w,65,0.232544043785466
+banc,opposite side,rn_n200,170,0.26403931848732
+banc,same side,rn_n200,122,0.105734681777035
+fafb-banc,FAFB vs BANC,rn_n200,419,-0.0513807237700683
+fafb,same side,rn_n200,48,-0.121862209118097
+fafb,opposite side,rn_n200,65,0.0437004775646007
+banc,opposite side,oth_load,170,0.491135290478928
+banc,same side,oth_load,122,0.486328557274743
+fafb-banc,FAFB vs BANC,oth_load,419,0.0560596729029453
+fafb,same side,oth_load,48,0.760209997480093
+fafb,opposite side,oth_load,65,0.631341342167344
+banc,opposite side,oth_load_w,170,0.531396481945936
+banc,same side,oth_load_w,122,0.548687889337787
+fafb-banc,FAFB vs BANC,oth_load_w,419,0.103856308734237
+fafb,same side,oth_load_w,48,0.79446520124343
+fafb,opposite side,oth_load_w,65,0.68561511065745
+banc,opposite side,dens_um,170,0.137646703433261
+banc,same side,dens_um,122,0.19943375854535
+fafb-banc,FAFB vs BANC,dens_um,419,0.020844751630689
+fafb,same side,dens_um,48,0.633756412692748
+fafb,opposite side,dens_um,65,0.584941274317183
+banc,opposite side,dens_um3,170,0.109406720751621
+banc,same side,dens_um3,122,0.0600836174109851
+fafb-banc,FAFB vs BANC,dens_um3,419,-0.733051236187579
+fafb,same side,dens_um3,48,0.488050597227282
+fafb,opposite side,dens_um3,65,0.345027902507425
+banc,opposite side,ratio_w,170,0.0317705058154902
+banc,same side,ratio_w,122,0.0250572878154639
+fafb-banc,FAFB vs BANC,ratio_w,419,-0.075960315169623
+fafb,same side,ratio_w,48,0.00309104711976357
+fafb,opposite side,ratio_w,65,0.280550142719774

@@ -1,0 +1,118 @@
+region,atlas,cohort,stage,rule,n_cells,n_cells_ds,n_cells_ds_allen,med_nUMI,target_depth,target_depth_allen,frac_np_rich,frac_np_rich_ds,frac_np_rich_ds_allen,frac_also_any_peptide,n_peptide_genes,n_processing_genes
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,>=1 of 4 processing genes + Cadps,162709,147774,162709,5094,2759,1071,0.745275,0.509521,0.189498,0.734156,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,>=2 of 4 processing genes + Cadps,162709,147774,162709,5094,2759,1071,0.420893,0.187685,0.0347614,0.764014,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,>=3 of 4 processing genes + Cadps,162709,147774,162709,5094,2759,1071,0.161392,0.0402101,0.00347246,0.802323,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,>=4 of 4 processing genes + Cadps,162709,147774,162709,5094,2759,1071,0.0338396,0.00400612,0.00016594,0.840356,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),162709,147774,162709,5094,2759,1071,0.0394078,0.0160786,0.00315901,0.755459,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,manuscript rule variant: identity = dimm only,162709,147774,162709,5094,2759,1071,0.00778691,0.00452042,0.00124148,0.809787,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,manuscript rule variant: identity = CrebA only,162709,147774,162709,5094,2759,1071,0.0331574,0.012289,0.00201587,0.746247,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,broad peptidergic panel: amon & svr & Cadps,162709,147774,162709,5094,2759,1071,0.180543,0.059882,0.00920662,0.780807,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,162709,147774,162709,5094,2759,1071,0.0277243,0.0038031,0.000239692,0.822212,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,>=1 of 4 processing genes + Cadps,25413,22819,25413,4700,2759,1071,0.603628,0.381656,0.11923,0.642047,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,>=2 of 4 processing genes + Cadps,25413,22819,25413,4700,2759,1071,0.2276,0.0802402,0.01271,0.676867,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,>=3 of 4 processing genes + Cadps,25413,22819,25413,4700,2759,1071,0.050486,0.00955344,0.000668949,0.723305,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,>=4 of 4 processing genes + Cadps,25413,22819,25413,4700,2759,1071,0.00515484,0.000876463,0,0.801527,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),25413,22819,25413,4700,2759,1071,0.034077,0.0172225,0.00334474,0.726328,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,manuscript rule variant: identity = dimm only,25413,22819,25413,4700,2759,1071,0.0137331,0.0094658,0.00232165,0.773639,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,manuscript rule variant: identity = CrebA only,25413,22819,25413,4700,2759,1071,0.0240035,0.00964109,0.0012592,0.701639,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,broad peptidergic panel: amon & svr & Cadps,25413,22819,25413,4700,2759,1071,0.0889309,0.0284412,0.00401369,0.678319,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),24h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,25413,22819,25413,4700,2759,1071,0.0136151,0.00197204,0.00011805,0.739884,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,>=1 of 4 processing genes + Cadps,14306,13567,14306,5865.5,2759,1071,0.630015,0.330803,0.102055,0.756352,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,>=2 of 4 processing genes + Cadps,14306,13567,14306,5865.5,2759,1071,0.244373,0.0605145,0.00852789,0.778604,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,>=3 of 4 processing genes + Cadps,14306,13567,14306,5865.5,2759,1071,0.0547323,0.0062652,0.000489305,0.800766,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,>=4 of 4 processing genes + Cadps,14306,13567,14306,5865.5,2759,1071,0.00678037,0.000147417,0,0.835052,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),14306,13567,14306,5865.5,2759,1071,0.0487907,0.0170266,0.00293583,0.782235,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,manuscript rule variant: identity = dimm only,14306,13567,14306,5865.5,2759,1071,0.012652,0.00751824,0.00118831,0.79558,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,manuscript rule variant: identity = CrebA only,14306,13567,14306,5865.5,2759,1071,0.0371872,0.00972949,0.00174752,0.776316,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,broad peptidergic panel: amon & svr & Cadps,14306,13567,14306,5865.5,2759,1071,0.101286,0.0197538,0.00265623,0.78882,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),36h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,14306,13567,14306,5865.5,2759,1071,0.0219488,0.00213754,0.000139801,0.821656,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,>=1 of 4 processing genes + Cadps,57002,54183,57002,5486,2759,1071,0.695414,0.401768,0.120031,0.761806,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,>=2 of 4 processing genes + Cadps,57002,54183,57002,5486,2759,1071,0.335971,0.0984995,0.0131048,0.801316,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,>=3 of 4 processing genes + Cadps,57002,54183,57002,5486,2759,1071,0.0996105,0.0118856,0.000806989,0.84484,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,>=4 of 4 processing genes + Cadps,57002,54183,57002,5486,2759,1071,0.0140346,0.000498311,3.50865e-05,0.885,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),57002,54183,57002,5486,2759,1071,0.053735,0.0191388,0.00399986,0.743062,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,manuscript rule variant: identity = dimm only,57002,54183,57002,5486,2759,1071,0.00992948,0.0052415,0.00170169,0.833922,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,manuscript rule variant: identity = CrebA only,57002,54183,57002,5486,2759,1071,0.0453668,0.0147094,0.00245605,0.728538,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,broad peptidergic panel: amon & svr & Cadps,57002,54183,57002,5486,2759,1071,0.145679,0.0344573,0.00387706,0.810573,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),48h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,57002,54183,57002,5486,2759,1071,0.0274201,0.00228854,0.000122803,0.845809,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,>=1 of 4 processing genes + Cadps,10284,9496,10284,5716,2759,1071,0.806593,0.531803,0.173084,0.825196,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,>=2 of 4 processing genes + Cadps,10284,9496,10284,5716,2759,1071,0.505154,0.179023,0.0276157,0.841001,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,>=3 of 4 processing genes + Cadps,10284,9496,10284,5716,2759,1071,0.195935,0.031171,0.00233372,0.852109,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,>=4 of 4 processing genes + Cadps,10284,9496,10284,5716,2759,1071,0.0365616,0.00242207,9.72384e-05,0.867021,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),10284,9496,10284,5716,2759,1071,0.0525088,0.0187447,0.00281991,0.787037,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,manuscript rule variant: identity = dimm only,10284,9496,10284,5716,2759,1071,0.00563983,0.00347515,0.000875146,0.827586,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,manuscript rule variant: identity = CrebA only,10284,9496,10284,5716,2759,1071,0.0482303,0.016112,0.00194477,0.782258,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,broad peptidergic panel: amon & svr & Cadps,10284,9496,10284,5716,2759,1071,0.227635,0.0573926,0.00894594,0.85818,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),60h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,10284,9496,10284,5716,2759,1071,0.0366589,0.00431761,0.000291715,0.872679,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,>=1 of 4 processing genes + Cadps,26217,24028,26217,5191,2759,1071,0.901438,0.725903,0.311515,0.738586,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,>=2 of 4 processing genes + Cadps,26217,24028,26217,5191,2759,1071,0.655796,0.352797,0.0687722,0.76252,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,>=3 of 4 processing genes + Cadps,26217,24028,26217,5191,2759,1071,0.311744,0.0849426,0.00797193,0.803989,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,>=4 of 4 processing genes + Cadps,26217,24028,26217,5191,2759,1071,0.0759431,0.0075745,0.000419575,0.847313,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),26217,24028,26217,5191,2759,1071,0.0188809,0.00774097,0.00217416,0.816162,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,manuscript rule variant: identity = dimm only,26217,24028,26217,5191,2759,1071,0.00312774,0.00108207,0.000686577,0.804878,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,manuscript rule variant: identity = CrebA only,26217,24028,26217,5191,2759,1071,0.016783,0.00707508,0.00152573,0.825,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,broad peptidergic panel: amon & svr & Cadps,26217,24028,26217,5191,2759,1071,0.304459,0.116656,0.0194912,0.781759,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),72h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,26217,24028,26217,5191,2759,1071,0.0345577,0.0052855,0.000610291,0.806843,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,>=1 of 4 processing genes + Cadps,8664,7639,8664,4454,2759,1071,0.888042,0.75468,0.321445,0.698466,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,>=2 of 4 processing genes + Cadps,8664,7639,8664,4454,2759,1071,0.668513,0.42283,0.0852955,0.726692,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,>=3 of 4 processing genes + Cadps,8664,7639,8664,4454,2759,1071,0.356302,0.125278,0.0113112,0.769031,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,>=4 of 4 processing genes + Cadps,8664,7639,8664,4454,2759,1071,0.101339,0.0170179,0.000692521,0.824601,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),8664,7639,8664,4454,2759,1071,0.033241,0.0172797,0.00242382,0.760417,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,manuscript rule variant: identity = dimm only,8664,7639,8664,4454,2759,1071,0.000807941,0.000130907,0.00011542,0.571429,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,manuscript rule variant: identity = CrebA only,8664,7639,8664,4454,2759,1071,0.0325485,0.0171488,0.0023084,0.765957,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,broad peptidergic panel: amon & svr & Cadps,8664,7639,8664,4454,2759,1071,0.269506,0.117031,0.0188135,0.748608,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),84h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,8664,7639,8664,4454,2759,1071,0.0409741,0.00837806,0.00023084,0.828169,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,>=1 of 4 processing genes + Cadps,20823,16042,20823,3695,2759,1071,0.847524,0.752462,0.325073,0.707616,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,>=2 of 4 processing genes + Cadps,20823,16042,20823,3695,2759,1071,0.570139,0.39515,0.078663,0.728689,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,>=3 of 4 processing genes + Cadps,20823,16042,20823,3695,2759,1071,0.251693,0.106034,0.00787591,0.773707,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,>=4 of 4 processing genes + Cadps,20823,16042,20823,3695,2759,1071,0.0592134,0.012966,0.000336167,0.807786,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),20823,16042,20823,3695,2759,1071,0.022187,0.0136517,0.00249724,0.746753,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,manuscript rule variant: identity = dimm only,20823,16042,20823,3695,2759,1071,0.00115257,0.000374018,4.80238e-05,0.916667,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,manuscript rule variant: identity = CrebA only,20823,16042,20823,3695,2759,1071,0.0215627,0.0132776,0.00244921,0.743875,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,broad peptidergic panel: amon & svr & Cadps,20823,16042,20823,3695,2759,1071,0.225952,0.113639,0.0178168,0.750903,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),neurons (class N),96h,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,20823,16042,20823,3695,2759,1071,0.0312155,0.0082284,0.000288143,0.798462,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,>=1 of 4 processing genes + Cadps,166684,151248,166684,5125,2759,1071,0.745968,0.505944,0.18763,0.734327,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,>=2 of 4 processing genes + Cadps,166684,151248,166684,5125,2759,1071,0.423508,0.185926,0.0342804,0.763812,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,>=3 of 4 processing genes + Cadps,166684,151248,166684,5125,2759,1071,0.163141,0.0397361,0.00340765,0.801456,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,>=4 of 4 processing genes + Cadps,166684,151248,166684,5125,2759,1071,0.0343344,0.00392732,0.000161983,0.837673,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),166684,151248,166684,5125,2759,1071,0.0427516,0.0163043,0.00322766,0.757648,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,manuscript rule variant: identity = dimm only,166684,151248,166684,5125,2759,1071,0.00762521,0.00443642,0.00121187,0.808812,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,manuscript rule variant: identity = CrebA only,166684,151248,166684,5125,2759,1071,0.0366262,0.012582,0.00211178,0.750041,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,broad peptidergic panel: amon & svr & Cadps,166684,151248,166684,5125,2759,1071,0.180269,0.059009,0.00907106,0.78105,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),"neurons + photoreceptors (N, R)",all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,166684,151248,166684,5125,2759,1071,0.0283291,0.0037422,0.000233976,0.822745,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,>=1 of 4 processing genes + Cadps,15689,13528,15689,5623,2759,1071,0.222003,0.0612064,0.0140226,0.784094,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,>=2 of 4 processing genes + Cadps,15689,13528,15689,5623,2759,1071,0.0694117,0.00946186,0.000764867,0.85124,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,>=3 of 4 processing genes + Cadps,15689,13528,15689,5623,2759,1071,0.0112818,0.000813128,6.37389e-05,0.881356,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,>=4 of 4 processing genes + Cadps,15689,13528,15689,5623,2759,1071,0.00172095,7.39208e-05,0,0.888889,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),15689,13528,15689,5623,2759,1071,0.0946523,0.00990538,0.00133852,0.841077,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,manuscript rule variant: identity = dimm only,15689,13528,15689,5623,2759,1071,0.000254956,7.39208e-05,6.37389e-05,0.75,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,manuscript rule variant: identity = CrebA only,15689,13528,15689,5623,2759,1071,0.0944611,0.00990538,0.00127478,0.840756,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,broad peptidergic panel: amon & svr & Cadps,15689,13528,15689,5623,2759,1071,0.0115367,0.0017741,0.000191217,0.861878,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),glia (class G),all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,15689,13528,15689,5623,2759,1071,0.00267703,0.000147842,0,0.857143,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,>=1 of 4 processing genes + Cadps,3975,3474,3975,9829,2759,1071,0.77434,0.353771,0.111195,0.741066,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,>=2 of 4 processing genes + Cadps,3975,3474,3975,9829,2759,1071,0.530566,0.111111,0.0145912,0.757231,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,>=3 of 4 processing genes + Cadps,3975,3474,3975,9829,2759,1071,0.234717,0.019574,0.000754717,0.777063,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,>=4 of 4 processing genes + Cadps,3975,3474,3975,9829,2759,1071,0.0545912,0.000575705,0,0.769585,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),3975,3474,3975,9829,2759,1071,0.179623,0.0259067,0.00603774,0.777311,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,manuscript rule variant: identity = dimm only,3975,3474,3975,9829,2759,1071,0.00100629,0.000863558,0,0.5,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,manuscript rule variant: identity = CrebA only,3975,3474,3975,9829,2759,1071,0.178616,0.0250432,0.00603774,0.778873,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,broad peptidergic panel: amon & svr & Cadps,3975,3474,3975,9829,2759,1071,0.169057,0.0218768,0.00352201,0.791667,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),photoreceptors (class R),all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,3975,3474,3975,9829,2759,1071,0.0530818,0.00115141,0,0.834123,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,>=1 of 4 processing genes + Cadps,11354,9585,11354,6605,2759,1071,0.245816,0.0784559,0.0221948,0.680043,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,>=2 of 4 processing genes + Cadps,11354,9585,11354,6605,2759,1071,0.0913335,0.0139802,0.00167342,0.729026,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,>=3 of 4 processing genes + Cadps,11354,9585,11354,6605,2759,1071,0.0191122,0.00260824,8.80747e-05,0.801843,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,>=4 of 4 processing genes + Cadps,11354,9585,11354,6605,2759,1071,0.00237802,0.00010433,8.80747e-05,0.851852,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),11354,9585,11354,6605,2759,1071,0.135283,0.0179447,0.00193764,0.69401,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,manuscript rule variant: identity = dimm only,11354,9585,11354,6605,2759,1071,0.000880747,0,0,0.9,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,manuscript rule variant: identity = CrebA only,11354,9585,11354,6605,2759,1071,0.13493,0.0179447,0.00193764,0.693211,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,broad peptidergic panel: amon & svr & Cadps,11354,9585,11354,6605,2759,1071,0.0206095,0.00479917,0.000528448,0.747863,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),unannotated (class C),all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,11354,9585,11354,6605,2759,1071,0.00598908,0.000417319,8.80747e-05,0.852941,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,>=1 of 4 processing genes + Cadps,193727,174361,193727,5187,2759,1071,0.674222,0.447938,0.163875,0.734495,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,>=2 of 4 processing genes + Cadps,193727,174361,193727,5187,2759,1071,0.375363,0.162783,0.0296551,0.764625,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,>=3 of 4 processing genes + Cadps,193727,174361,193727,5187,2759,1071,0.142401,0.0346752,0.00294228,0.801972,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,>=4 of 4 processing genes + Cadps,193727,174361,193727,5187,2759,1071,0.0298203,0.0034182,0.000144533,0.837978,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA),193727,174361,193727,5187,2759,1071,0.0523778,0.0158981,0.00299907,0.760225,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,manuscript rule variant: identity = dimm only,193727,174361,193727,5187,2759,1071,0.00663305,0.00385407,0.00104787,0.809339,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,manuscript rule variant: identity = CrebA only,193727,174361,193727,5187,2759,1071,0.0470714,0.0126691,0.00203379,0.755236,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,broad peptidergic panel: amon & svr & Cadps,193727,174361,193727,5187,2759,1071,0.157247,0.0515884,0.00785125,0.781276,52,4
+optic lobe,Kurmangaliyev et al. 2020 (GSE156455),all cells,all,broad peptidergic panel + Pal1: amon & svr & Cadps & Pal1,193727,174361,193727,5187,2759,1071,0.0249423,0.00328055,0.000206476,0.823469,52,4

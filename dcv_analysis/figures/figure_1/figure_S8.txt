@@ -1,0 +1,26 @@
+Figure S8. Per-gene expression against DCV density, six datasets. Related to Figure 2.
+
+The gene-level companion to Figure S6. One row per cell type in six dataset blocks; one column
+per gene in four family blocks. Fill is the type's expression as a fold change over that
+atlas's own mean. The neurosecretory (NSC) block holds four clusters of the Allen et al. 2026
+neuroendocrine cells (c03 DILP, c08 DMS, c06 ITP, c19 DH44), each the cluster that best
+expresses the class's marker genes, as in McKim et al. (DH44: Dh44, CG13248, CG13743, Lkr and
+Phm); the cell-type names are inferred.
+
+(a) One row per cell type in six dataset blocks, ordered within a block by DCV density (soma
+NP-DCV density in the soma blocks, axonal DCV density in the ORN block); one column per gene in
+family blocks -- the curated neuropeptides, the known machinery, the machinery-tracking genes
+and the Arc capsids -- with the columns inside a block ordered by Ward.D2 linkage on the
+correlation between genes' expression profiles across cell types; a block of fewer than three
+genes keeps the expression ordering. The bracket after each type's name gives its DCV
+percentile within its dataset, bold marks DCV-rich types, and an asterisk marks a label the
+atlas itself flags as uncertain. The gold-brown dashed rule is the NP-DCV threshold, drawn
+where a block has types on both sides of it. Fill is the type's mean expression as a fold
+change over that atlas's own mean; gray cells are genes the atlas does not measure, not a fold
+change of one. Nothing is drawn beneath the columns. The Spearman correlation of each gene's
+type-mean expression with the block's DCV measure, against the family-wise chance level from
+2,000 shuffles of the whole displayed gene set, is reported per dataset in the accompanying
+sidecar. No neuropeptide gene clears chance in any of the six datasets; one machinery-tracking
+gene, ple, clears it in the mushroom-body block.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

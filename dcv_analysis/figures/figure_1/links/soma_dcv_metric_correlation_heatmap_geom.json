@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 3.1,
+  "left": 1.4968,
+  "right": 10.7061,
+  "top": 2.3615,
+  "bottom": 2.3615,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_metric_correlation_heatmap",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

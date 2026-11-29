@@ -1,0 +1,94 @@
+Whole-cell NP-DCV packets at cable features, calibrated against shuffled NP-DCVs (BANC drawn; FAFB in this sidecar)
+-------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 01:46:28
+
+Drawn (BANC): near nucleus, uniform shuffle 1.70 [1.33, 2.35] P 0.0784 (n.s.); near nucleus, caliber-preserving shuffle 0.99 [0.73, 1.43] P 0.98 (n.s.); bouton, uniform shuffle 1.77 [1.63, 1.91] P 0.0392; bouton, caliber-preserving shuffle 0.60 [0.58, 0.62] P 0.0392; branch point, uniform shuffle 1.04 [0.90, 1.18] P 0.549 (n.s.); branch point, caliber-preserving shuffle 0.34 [0.32, 0.37] P 0.0392; mitochondrion, uniform shuffle 1.41 [1.37, 1.45] P 0.0392; mitochondrion, caliber-preserving shuffle 1.11 [1.10, 1.13] P 0.0392; own presynapse, uniform shuffle 1.40 [1.36, 1.44] P 0.0392; own presynapse, caliber-preserving shuffle 1.09 [1.07, 1.11] P 0.0392
+FAFB (not drawn): near nucleus, uniform shuffle 1.01 [0.60, 1.66] P 0.863 (n.s.); near nucleus, caliber-preserving shuffle 1.16 [1.04, 1.31] P 0.0392; bouton, uniform shuffle 1.42 [1.28, 1.59] P 0.0392; bouton, caliber-preserving shuffle 0.98 [0.96, 0.99] P 0.0392; branch point, uniform shuffle 0.86 [0.79, 0.96] P 0.0784 (n.s.); branch point, caliber-preserving shuffle 0.42 [0.40, 0.44] P 0.0392; mitochondrion, uniform shuffle 1.90 [1.80, 2.04] P 0.0392; mitochondrion, caliber-preserving shuffle 0.95 [0.93, 0.96] P 0.0392; own presynapse, uniform shuffle 1.56 [1.45, 1.73] P 0.0392; own presynapse, caliber-preserving shuffle 1.02 [1.01, 1.04] P 0.0392
+BANC somaex_cap1: observed 0.592 of NP-DCVs outside the soma zone in packets (pooled; median per neuron 0.464) vs 0.007 [0.007, 0.007] under the uniform shuffle (P 0.0196; 1150 neurons, 50 shuffles)
+BANC somaex_cap1: observed 0.592 of NP-DCVs outside the soma zone in packets (pooled; median per neuron 0.464) vs 0.064 [0.063, 0.065] under the caliber-preserving shuffle (P 0.0196; 1150 neurons, 50 shuffles)
+FAFB somaex_cap1: observed 0.720 of NP-DCVs outside the soma zone in packets (pooled; median per neuron 0.573) vs 0.003 [0.003, 0.003] under the uniform shuffle (P 0.0196; 1188 neurons, 50 shuffles)
+FAFB somaex_cap1: observed 0.720 of NP-DCVs outside the soma zone in packets (pooled; median per neuron 0.573) vs 0.418 [0.417, 0.418] under the caliber-preserving shuffle (P 0.0196; 1188 neurons, 50 shuffles)
+Producer: R/figures/panels_fig3_v4_trunk.R panel_wc_features; caller python/presynapse/f3r_trunk_wholecell.py (defaults SOMA_EXCLUDE = True,
+CAP_UM = 1); calibration python/presynapse/packet_calibration.py (O2, packet_calibration_20261124/run.sh) and python/presynapse/packet_calibration_summary.py
+(data/derived/packet_calibration/packet_calibration_features.csv, packet_calibration_share.csv, packet_calibration.json).
+PACKETS: soma-zone NP-DCVs (nearest skeleton node <= 5 um geodesic or <= 10 um Euclidean from the root) are dropped; the rest go to
+the nearest skeleton piece outside the soma zone. Poisson scan on the piece tree (window +-0.5 um geodesic; baseline = median window
+density within 10 um, floored at 0.5x the neuron mean; P < 1e-4); each significant stretch is split into packets of <= 1 um of
+cable, grown greedily from its highest-count piece; packets with >= 5 NP-DCVs are kept.
+RATIO: per feature, O/E = summed packets at the feature / summed local chance (20 pieces within 10 um geodesic of the packet peak,
+same window radius); calibrated ratio = observed O/E / O/E of the packets called on shuffled NP-DCVs (same caller, same local chance).
+Shuffles: NP-DCVs redistributed within each SWC compartment label, in proportion to piece length (uniform) or length x radius^2
+(caliber-preserving). 95% CI from 200 resamples of cell types (BANC fafb_cell_type, then cell_type); P = one-sided permutation P
+of the observed O/E against the shuffle O/Es. Not significant = CI spans 1 or P >= 0.05 (drawn gray).
+Features: own presynapse within 1 um of a window piece; mitochondrion within 0.5 um; branch point after nat::prune_twigs(5 um);
+bouton = axonal swelling (radius > 1.5x the median within 5 um, 0.5-3 um long) with >= 1 own presynapse; near nucleus = within
+10 um of the nucleus surface.
+Sample: BANC 1150, FAFB 1188 neurons after the efferent rule, drawn at random with a fixed seed from the cohort; 50 shuffles per model.
+Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py, flow == "efferent" in raw dataset metadata): excluded BANC 50 neurons, 42 types (DLM1-4, DNg28, DProN2, DProN4, DVM1a-c, DVM3a-b, EFFabg12, EFFabg14, EFFabg28, EFFabg37, ENXXX012, ENXXX226, MN1, MN2Db, MN7, MNhm42, MNx01, PS2, PSI, SEZ_NSC_CAPA, accessory_tibia_flexor_A, accessory_tibia_flexor_B, accessory_trochanter_flexor, femur_reductor, hDVM MN, hi1 MN, l_NSC_ITP, long_tendon_muscle_B, long_tendon_muscle_B_femur, long_tendon_muscle_ltm_B, m_NSC_DILP, m_NSC_DMS, pleural_remotor_and_abductor_MesoLN_dorsal_5, sternal_adductor_MetaAN, sternal_anterior_rotator, sternal_anterior_rotator_ventrolateral_ribbon, sternal_posterior_rotator, sternotrochanter_extensor, sternotrochanter_extensor_ventrolateral_ribbon, tergopleural_promotor_pleural_promotor, +2 more); FAFB 12 neurons, 11 types (CB0810, CB0901, DNg28, MN4a, MN7, SEZ_NSC_Hugin, VCvN1,VCvN2, l_NSC_CRZ, l_NSC_unknown, m_NSC_DILP, m_NSC_DMS). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Full cohort, observed packets against local chance only (python/presynapse/f3r_trunk_wholecell_stats.py):
+BANC: 12,161 neurons (primary-neurite cohort, soma root); 1,688,455 whole-cell packets on 11,991 neurons (99%); median 73 per neuron with any; NP-DCVs in packets median share 0.468 (pooled 0.603); soma-zone NP-DCVs excluded before the scan median share 0.279; packet cable median 0.94 um (component before the 1 um split median 3.17 um); packet size median 10; window radius median 0.60 um; nat branch points per neuron median 32; axon cable share median 0.32; nucleus source {'table': 12158, 'soma_centre': 3}
+BANC swellings k 1.3: 425,943 (334,025 boutons, 91,918 without presynapse) on 11,341 neurons; overlap a packet: boutons 0.287, presynapse-free 0.017; MH risk ratio (neuron x cable x peak-ratio strata) 13.28 [11.63, 15.62] over 3,394 cell types (bootstrap units)
+BANC swellings k 1.5: 192,673 (155,072 boutons, 37,601 without presynapse) on 9,863 neurons; overlap a packet: boutons 0.287, presynapse-free 0.012; MH risk ratio (neuron x cable x peak-ratio strata) 16.17 [13.18, 20.17] over 2,238 cell types (bootstrap units)
+BANC swellings k 2.0: 26,710 (22,603 boutons, 4,107 without presynapse) on 3,359 neurons; overlap a packet: boutons 0.267, presynapse-free 0.006; MH risk ratio (neuron x cable x peak-ratio strata) 24.09 [14.70, 44.58] over 437 cell types (bootstrap units)
+FAFB: 11,088 neurons (primary-neurite cohort, soma root); 2,123,120 whole-cell packets on 10,877 neurons (98%); median 117 per neuron with any; NP-DCVs in packets median share 0.577 (pooled 0.705); soma-zone NP-DCVs excluded before the scan median share 0.233; packet cable median 0.83 um (component before the 1 um split median 3.30 um); packet size median 12; window radius median 0.50 um; nat branch points per neuron median 62; axon cable share median 0.26; nucleus source {'table': 10770, 'soma_centre': 318}
+FAFB swellings k 1.3: 853,972 (380,229 boutons, 473,743 without presynapse) on 10,053 neurons; overlap a packet: boutons 0.598, presynapse-free 0.180; MH risk ratio (neuron x cable x peak-ratio strata) 4.03 [3.67, 4.43] over 3,490 cell types (bootstrap units)
+FAFB swellings k 1.5: 709,461 (386,774 boutons, 322,687 without presynapse) on 10,052 neurons; overlap a packet: boutons 0.640, presynapse-free 0.249; MH risk ratio (neuron x cable x peak-ratio strata) 3.56 [3.27, 3.90] over 3,453 cell types (bootstrap units)
+FAFB swellings k 2.0: 443,982 (308,538 boutons, 135,444 without presynapse) on 9,969 neurons; overlap a packet: boutons 0.710, presynapse-free 0.398; MH risk ratio (neuron x cable x peak-ratio strata) 2.60 [2.41, 2.80] over 3,133 cell types (bootstrap units)
+Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py, flow == "efferent" in raw dataset metadata): excluded BANC 591 neurons, 218 types (AN_GNG_132, AN_GNG_90, CB0750, CB0804, CB0810, CB0873, CB0886, CB2748, CvN1,CvN2, CvN10, CvN11, CvN3, CvN4, CvN5, CvN6, CvN7, CvN9, CvNA1, CvNA2, DLM1-4, DLM5, DNg28, DProN2, DProN3a, DProN3b, DProN4, DProN5, DProN6, DProN7, DProN8, DProN9, DVM1a-c, DVM2a-b, DVM3a-b, EA00B022, EA06B010, EAXXX079, EFFabg04, EFFabg07, EFFabg08, +178 more); FAFB 131 neurons, 49 types (CB0723, CB0804, CB0810, CB0873, CB0886, CB0901, CB2748, CvN1,CvN2, CvN10, CvN11, CvN3, CvN4, CvN5, CvN6, CvN7, CvN9, DNg28, MN1, MN10, MN11D, MN12D, MN13, MN2Da, MN2Db, MN2V, MN3L, MN3M, MN4a, MN4b, MN5, MN6, MN7, MN8, MN9, MNx01, MNx02, MNx04, MNx05, SEZ_NSC_CAPA, SEZ_NSC_Hugin, +9 more). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+AGREEMENT RULE (pre-stated): keep a row only if FAFB and BANC agree in direction and |log2 FAFB - log2 BANC| < 1 (main model, chance on the local cable).
+  bouton: FAFB 2.95, BANC 2.45, |log2 diff| 0.27, same direction True -> KEEP
+  bouton_vs_swell: FAFB 3.56, BANC 16.17, |log2 diff| 2.18, same direction True -> DROP
+  branch: FAFB 0.99, BANC 1.13, |log2 diff| 0.19, same direction False -> DROP
+  caliber: FAFB 1.85, BANC 1.07, |log2 diff| 0.79, same direction True -> KEEP
+  mito: FAFB 1.97, BANC 1.47, |log2 diff| 0.42, same direction True -> KEEP
+  nucleus: FAFB 1.60, BANC 1.63, |log2 diff| 0.03, same direction True -> KEEP
+  postsyn: FAFB 0.99, BANC 1.14, |log2 diff| 0.21, same direction False -> DROP
+  presyn: FAFB 2.05, BANC 1.45, |log2 diff| 0.50, same direction True -> KEEP
+  banc presyn vs cable: 1.45 [1.44, 1.46] (obs 0.919, chance 0.635; 1,688,455 packets, 11,991 neurons)
+  banc presyn vs same caliber: 1.32 [1.32, 1.33] (obs 0.919, chance 0.695; 1,575,023 packets, 11,979 neurons)
+  banc postsyn vs cable: 1.14 [1.14, 1.15] (obs 0.598, chance 0.523; 1,688,455 packets, 11,991 neurons)
+  banc postsyn vs same caliber: 1.14 [1.14, 1.15] (obs 0.597, chance 0.522; 1,575,023 packets, 11,979 neurons)
+  banc mito vs cable: 1.47 [1.46, 1.48] (obs 0.889, chance 0.603; 1,688,455 packets, 11,991 neurons)
+  banc mito vs same caliber: 1.36 [1.35, 1.37] (obs 0.891, chance 0.654; 1,575,023 packets, 11,979 neurons)
+  banc branch vs cable: 1.13 [1.11, 1.16] (obs 0.104, chance 0.092; 1,688,455 packets, 11,991 neurons)
+  banc branch vs same caliber: 1.15 [1.13, 1.17] (obs 0.108, chance 0.094; 1,575,023 packets, 11,979 neurons)
+  banc bouton vs cable: 2.45 [2.42, 2.48] (obs 0.067, chance 0.027; 1,688,455 packets, 11,991 neurons)
+  banc bouton vs same caliber: 1.60 [1.59, 1.61] (obs 0.068, chance 0.043; 1,575,023 packets, 11,979 neurons)
+  banc nucleus vs cable: 1.63 [1.46, 1.84] (obs 0.003, chance 0.002; 1,688,455 packets, 11,991 neurons)
+  banc nucleus vs same caliber: 1.44 [1.32, 1.56] (obs 0.003, chance 0.002; 1,575,023 packets, 11,979 neurons)
+  banc nucleus_5um vs same soma distance: 1.18 [0.79, 1.77] (obs 0.000, chance 0.000; 1,688,455 packets, 11,991 neurons)
+  banc nucleus_5um vs cable: 2.50 [0.98, 10.00] (obs 0.000, chance 0.000; 1,688,455 packets, 11,991 neurons)
+  banc nucleus_10um vs same soma distance: 1.00 [0.98, 1.02] (obs 0.003, chance 0.003; 1,688,455 packets, 11,991 neurons)
+  banc nucleus_10um vs cable: 1.63 [1.48, 1.84] (obs 0.003, chance 0.002; 1,688,455 packets, 11,991 neurons)
+  banc nucleus_15um vs same soma distance: 1.00 [0.99, 1.02] (obs 0.006, chance 0.006; 1,688,455 packets, 11,991 neurons)
+  banc nucleus_15um vs cable: 1.15 [1.13, 1.18] (obs 0.006, chance 0.006; 1,688,455 packets, 11,991 neurons)
+  banc bouton_k1.3 vs cable: 2.21 [2.19, 2.24] (obs 0.129, chance 0.058; 1,688,455 packets, 11,991 neurons)
+  banc bouton_k2.0 vs cable: 2.82 [2.75, 2.90] (obs 0.010, chance 0.004; 1,688,455 packets, 11,991 neurons)
+  banc swell0_k1.3 vs cable: 0.27 [0.24, 0.32] (obs 0.001, chance 0.005; 1,688,455 packets, 11,991 neurons)
+  banc swell0_k1.5 vs cable: 0.27 [0.23, 0.31] (obs 0.001, chance 0.002; 1,688,455 packets, 11,991 neurons)
+  banc swell0_k2.0 vs cable: 0.35 [0.22, 0.51] (obs 0.000, chance 0.000; 1,688,455 packets, 11,991 neurons)
+  banc caliber vs cable: 1.07 [1.06, 1.07] (obs nan, chance nan; 1,688,455 packets, 11,991 neurons)
+  fafb presyn vs cable: 2.05 [2.01, 2.08] (obs 0.734, chance 0.359; 2,123,120 packets, 10,877 neurons)
+  fafb presyn vs same caliber: 1.31 [1.29, 1.32] (obs 0.736, chance 0.563; 2,040,428 packets, 10,866 neurons)
+  fafb postsyn vs cable: 0.99 [0.97, 1.00] (obs 0.375, chance 0.381; 2,123,120 packets, 10,877 neurons)
+  fafb postsyn vs same caliber: 1.02 [1.01, 1.02] (obs 0.376, chance 0.370; 2,040,428 packets, 10,866 neurons)
+  fafb mito vs cable: 1.97 [1.94, 2.00] (obs 0.871, chance 0.442; 2,123,120 packets, 10,877 neurons)
+  fafb mito vs same caliber: 1.19 [1.18, 1.21] (obs 0.870, chance 0.730; 2,040,428 packets, 10,866 neurons)
+  fafb branch vs cable: 0.99 [0.97, 1.02] (obs 0.078, chance 0.079; 2,123,120 packets, 10,877 neurons)
+  fafb branch vs same caliber: 0.60 [0.59, 0.62] (obs 0.079, chance 0.131; 2,040,428 packets, 10,866 neurons)
+  fafb bouton vs cable: 2.95 [2.91, 2.99] (obs 0.248, chance 0.084; 2,123,120 packets, 10,877 neurons)
+  fafb bouton vs same caliber: 1.45 [1.43, 1.48] (obs 0.249, chance 0.172; 2,040,428 packets, 10,866 neurons)
+  fafb nucleus vs cable: 1.60 [1.51, 1.68] (obs 0.002, chance 0.001; 2,123,120 packets, 10,877 neurons)
+  fafb nucleus vs same caliber: 1.52 [1.46, 1.62] (obs 0.002, chance 0.001; 2,040,428 packets, 10,866 neurons)
+  fafb nucleus_5um vs same soma distance: 1.43 [nan, nan] (obs 0.000, chance 0.000; 2,115,819 packets, 10,855 neurons)
+  fafb nucleus_5um vs cable: 0.74 [nan, nan] (obs 0.000, chance 0.000; 2,123,120 packets, 10,877 neurons)
+  fafb nucleus_10um vs same soma distance: 0.99 [0.96, 1.02] (obs 0.001, chance 0.001; 2,115,819 packets, 10,855 neurons)
+  fafb nucleus_10um vs cable: 1.60 [1.53, 1.69] (obs 0.002, chance 0.001; 2,123,120 packets, 10,877 neurons)
+  fafb nucleus_15um vs same soma distance: 1.05 [1.02, 1.08] (obs 0.005, chance 0.005; 2,115,819 packets, 10,855 neurons)
+  fafb nucleus_15um vs cable: 1.12 [1.11, 1.15] (obs 0.006, chance 0.005; 2,123,120 packets, 10,877 neurons)
+  fafb bouton_k1.3 vs cable: 2.65 [2.62, 2.68] (obs 0.216, chance 0.082; 2,123,120 packets, 10,877 neurons)
+  fafb bouton_k2.0 vs cable: 3.62 [3.58, 3.64] (obs 0.243, chance 0.067; 2,123,120 packets, 10,877 neurons)
+  fafb swell0_k1.3 vs cable: 1.24 [1.17, 1.32] (obs 0.066, chance 0.053; 2,123,120 packets, 10,877 neurons)
+  fafb swell0_k1.5 vs cable: 1.79 [1.71, 1.85] (obs 0.066, chance 0.037; 2,123,120 packets, 10,877 neurons)
+  fafb swell0_k2.0 vs cable: 3.05 [2.99, 3.10] (obs 0.051, chance 0.017; 2,123,120 packets, 10,877 neurons)
+  fafb caliber vs cable: 1.85 [1.83, 1.87] (obs nan, chance nan; 2,123,120 packets, 10,877 neurons)

@@ -1,0 +1,4 @@
+n_pairs_same,obs_same,obs_other,null_mean,p_one_sided,readout,source,n_units,n_genes,effect_other_minus_same,matched_random_sets_effect_median,np_effect_percentile_among_random_sets
+143,0.0983060064372715,0.17271435072036778,0.1703225381656211,9.999000099990002e-05,density,BANC soma DCVs,120,,,,
+137,0.08119094239079505,0.12046210880287236,0.11941344568585376,9.999000099990002e-05,np_mix,BANC soma DCVs,116,,,,
+132,0.7585689626071545,1.0172632449218282,1.008829666126979,0.0004997501249375312,np_gene_profile (1 - Pearson r),"Cachero atlas, mature cells",105,52.0,0.25869428231467373,0.32039380947279994,0.007

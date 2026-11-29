@@ -1,0 +1,37 @@
+{
+ "page": "figures/figure_1/figure_1",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_1()'",
+ "builder_body_md5": "d09237c9dc26b661efd41b19ac657ca7",
+ "written": "2026-11-29T11:56:58",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/pipeline_schematic_main.pdf": "d8b8b4fa883eacc824a914968bed8890",
+  "figures/figure_1/links/cell_dcv_vesicle_map_banc_main.pdf": "4c146fff493cc24f59669645da6246cf",
+  "figures/figure_1/links/soma_dcv_vesicle_map_fafb_main.pdf": "b9c50ac7f504deb3aa1b9b251f236137",
+  "figures/figure_1/links/cell_dcv_vesicle_map_fafb_main.pdf": "92c36f2838922303a88419a5dc516bed",
+  "figures/figure_1/links/soma_dcv_em_exemplars_fafb_main.pdf": "55649ca0d8ad01ebc4654e1fb8fa9d71",
+  "figures/figure_1/links/cell_dcv_em_exemplars_presyn_fafb_main.pdf": "aea8559a8c4351641d67eac5b593c1bf",
+  "figures/figure_1/links/soma_dcv_lr_hemisphere_combined_main.pdf": "4d898c34df903df1c2fe0c9e57cf403b",
+  "figures/figure_1/links/soma_dcv_fafb_vs_banc_overlay_main.pdf": "46eb043e4207a7cad1ff706965c85b39",
+  "figures/figure_1/links/soma_dcv_vs_presyn_dcv_fafb_main.pdf": "24020ac97bf2b24fc35096bbbcfd74f4",
+  "figures/figure_1/links/cell_dcv_neuropil_direct_vs_soma_imputed_banc_main.pdf": "8fd13ce6e00581fb9dab276a1905c71b",
+  "figures/figure_2/links/cell_dcv_triage_map_banc_main.pdf": "50cf3230951e18215888d197d5a770ca",
+  "figures/figure_2/links/cell_dcv_triage_size_banc_main.pdf": "19a28ca3ab3c83730610e57282134f14",
+  "figures/figure_2/links/cell_dcv_triage_test_banc_main.pdf": "ceea0054a0ab741c4c944118b53e64c7"
+ },
+ "slot_check": {
+  "cell_dcv_em_exemplars_presyn_fafb": "declared 3.425 in, placed 3.425 in",
+  "cell_dcv_neuropil_direct_vs_soma_imputed_banc": "declared 1.617 in, placed 1.617 in",
+  "cell_dcv_triage_map_banc": "declared 4.852 in, placed 4.852 in",
+  "cell_dcv_triage_size_banc": "declared 1.998 in, placed 1.998 in",
+  "cell_dcv_triage_test_banc": "declared 6.850 in, placed 6.850 in",
+  "cell_dcv_vesicle_map_banc": "declared 1.427 in, placed 1.427 in",
+  "cell_dcv_vesicle_map_fafb": "declared 1.427 in, placed 1.427 in",
+  "pipeline_schematic": "declared 2.854 in, placed 2.854 in",
+  "soma_dcv_em_exemplars_fafb": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_fafb_vs_banc_overlay": "declared 1.617 in, placed 1.617 in",
+  "soma_dcv_lr_hemisphere_combined": "declared 1.998 in, placed 1.998 in",
+  "soma_dcv_vesicle_map_fafb": "declared 1.427 in, placed 1.427 in",
+  "soma_dcv_vs_presyn_dcv_fafb": "declared 1.617 in, placed 1.617 in"
+ }
+}

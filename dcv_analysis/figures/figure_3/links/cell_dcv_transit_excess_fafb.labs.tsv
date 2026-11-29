@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Where the away-from-presynapse pool sits on traffic-bearing cable"
+"subtitle"	"Per neuron, whether the NP-DCVs sitting AWAY from that neuron's own presynapses lie on cable carrying traffic from the soma out to the release sites, as an excess over what the cable's own volume and its distance from the soma predict. Points are neurons, violins their distribution, boxes the interquartile range; arms are ordered from the soma outwards. `Perisomatic` is cable within 5 µm of the skeleton root, not an SWC soma label -- the soma blob is not skeletonized. Median excess, with the percentage of neurons above zero: perisomatic +0.055 (61.9%), primary neurite +0.209 (86.7%), linker +0.384 (93.6%), axon +0.002 (53.0%), dendrite -0.149 (4.2%). Arms have different cohorts, between 6,831 and 6,952 neurons; missing values are dropped, not counted as negatives."
+"caption"	

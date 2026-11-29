@@ -1,0 +1,20 @@
+feature,block,lr_rho_banc,lr_p95_banc,lr_types_banc,lr_rho_fafb,lr_p95_fafb,lr_types_fafb,bf_rho,bf_p95,bf_types,finite_share_banc,finite_share_fafb,replicates,score,eligible,decision
+cal_mean,intensity,0.7275,0.02307,5341,0.8754,0.01827,6972,0.549,0.01953,7082,1,1,True,0.549,True,USED
+cal_p10,intensity,0.7154,0.01921,5341,0.8666,0.01783,6972,0.4961,0.01944,7082,1,1,True,0.4961,True,USED
+cal_p90,intensity,0.6878,0.02017,5341,0.8525,0.02005,6972,0.5194,0.01815,7082,1,1,True,0.5194,True,USED
+cal_min,intensity,0.6911,0.02027,5341,0.8559,0.02034,6972,0.4333,0.0159,7082,1,1,True,0.4333,True,USED
+cal_spread,intensity,0.4366,0.02464,5341,0.6515,0.01877,6972,-0.2215,0.01832,7082,1,1,False,-0.2215,True,"does not replicate (L-R in BANC and FAFB, BANC-FAFB, above shuffled p95)"
+cv,intensity,0.5631,0.02109,5341,0.7978,0.01999,6972,0.3757,0.02121,7082,1,1,True,0.3757,True,USED
+ring_cv,intensity,0.4286,0.0199,5341,0.7102,0.01685,6972,0.3382,0.01967,7082,1,1,True,0.3382,True,USED
+contrast_ratio,intensity,0.7275,0.021,5341,0.8755,0.01896,6972,0.549,0.01591,7082,1,1,True,0.549,True,near-duplicate of cal_mean (|rho| 1.000 > 0.95)
+contrast_cnr,intensity,0.6316,0.02317,5341,0.7704,0.01894,6972,0.4809,0.01999,7082,1,1,True,0.4809,True,USED
+darkness,dense_core,0.7047,0.02281,5341,0.8894,0.01813,6972,0.5835,0.02018,7082,1,1,True,0.5835,True,USED
+core_shell_ratio,dense_core_partial,0.4053,0.02207,5341,0.8563,0.01765,6972,0.4425,0.01965,7082,1,0.9997,True,0.4053,False,undefined where erosion leaves no core
+raw_mean,raw_intensity,0.7685,0.0186,5341,0.8666,0.01893,6972,0.6227,0.02102,7082,1,1,True,0.6227,True,USED
+raw_core,raw_intensity,0.7706,0.02299,5341,0.8917,0.0165,6972,0.6693,0.01753,7082,1,1,True,0.6693,True,USED
+raw_shell,raw_intensity,0.7453,0.02018,5341,0.846,0.01815,6972,0.5567,0.02188,7082,1,1,True,0.5567,True,near-duplicate of raw_mean (|rho| 0.954 > 0.95)
+log_diam,mask_shape,0.7403,0.02002,5341,0.8202,0.01903,6972,0.6018,0.01643,7082,1,1,True,0.6018,False,mask shape: carries the 16 nm mask lattice (VERDICT.md)
+eccentricity,mask_shape,0.1878,0.02237,5341,0.494,0.02003,6972,0.1808,0.01598,7082,1,1,True,0.1808,False,mask shape: carries the 16 nm mask lattice (VERDICT.md)
+axis_ratio,mask_shape,0.1875,0.02252,5341,0.4931,0.01778,6972,0.1805,0.0196,7082,1,1,True,0.1805,False,mask shape: carries the 16 nm mask lattice (VERDICT.md)
+circularity,mask_shape,0.4209,0.02168,5341,0.6918,0.01765,6972,0.476,0.01822,7082,1,1,True,0.4209,False,mask shape: carries the 16 nm mask lattice (VERDICT.md)
+core_frac,mask_shape,0.7432,0.01946,5341,0.8176,0.02316,6972,0.5996,0.01836,7082,1,1,True,0.5996,False,mask shape: carries the 16 nm mask lattice (VERDICT.md)

@@ -1,0 +1,23 @@
+{
+ "date": "2026-11-28",
+ "dataset": "fafb_root",
+ "threshold_dataset": "fafb",
+ "threshold": 0.00643929051249,
+ "threshold_source": "data/peptidergic_threshold.json",
+ "threshold_fitted_on": "dcv/banc_888_soma_dcv_density_scores_v2.parquet (dcv_density_score)",
+ "soma_vintage": "v2",
+ "density_metric": "soma_np_dcv_density",
+ "soma_file": "/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final2/repo/data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet",
+ "soma_md5": "a53a4fb14e7a20c0aee509024e616feb",
+ "np_carve": "NONE (all detections; the paper's density since 2026-10-28, ROADMAP \u00a7688h)",
+ "per_neuron": "panel_utils.paper_soma_density (port of the R loader: no-soma NA-out, FAFB largest soma per root, SA_ resolution, glia/unknown dropped)",
+ "min_neurons": 1,
+ "n_types": 8003,
+ "n_rich": 1748,
+ "n_rich_neurons": 7119,
+ "n_rich_connectivity_types_pooled": 1726,
+ "n_loader_rows": 137992,
+ "n_neurons_typed_scored": 109523,
+ "rule": "a cell type is DCV-rich iff the MEDIAN soma DCV density (NP-DCV soma density when the threshold is fitted on it, ROADMAP \u00a7790; otherwise all detections unless DCV_NP_CARVEOUT=1) of its neurons with density > 0 exceeds that dataset's threshold (the paper's rule, R/analysis/celltype_rich_current.R; connectivity types NOT pooled here)",
+ "producer": "o2/scripts/build_dcv_rich_cohort.py"
+}

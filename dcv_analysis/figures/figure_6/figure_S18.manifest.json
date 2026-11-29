@@ -1,0 +1,27 @@
+{
+ "page": "figures/figure_6/figure_S18",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_6_supplement()'",
+ "builder_body_md5": "2efc56a87d0c7827fbda44d6078b5386",
+ "written": "2026-11-29T02:18:10",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_6/links/soma_dcv_connectivity_umap_datasets_combined_main.pdf": "e3f49af26f2c45127982b583ee70be1d",
+  "figures/figure_6/links/soma_dcv_connectivity_umap_groundtruth_combined_main.pdf": "a1da910bdd24f295feb432694bff3f2d",
+  "figures/figure_6/links/soma_dcv_connectivity_umap_superclass_combined_main.pdf": "53174221dccd661847d6b210776307d5",
+  "figures/figure_6/links/soma_dcv_matched_pair_distance_combined_main.pdf": "6dafdf6cc4a3ce6a008a3601178a46a3",
+  "figures/figure_6/links/soma_dcv_cluster_characterisation_banc_main.pdf": "9ec2cb119335b465e7764dec46747651",
+  "figures/figure_6/links/soma_dcv_same_peptide_anatomy_banc_main.pdf": "9eae70582389ab3de9db5607ec78f88d",
+  "figures/figure_6/links/soma_dcv_same_peptide_influence_banc_main.pdf": "409d9b506f0735bbce65914b56a334e9",
+  "figures/figure_6/links/soma_dcv_same_peptide_heterogeneity_banc_main.pdf": "74a3259051446e5b0a40c3b9c26d10b9"
+ },
+ "slot_check": {
+  "soma_dcv_cluster_characterisation_banc": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_connectivity_umap_datasets_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_connectivity_umap_groundtruth_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_connectivity_umap_superclass_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_matched_pair_distance_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_same_peptide_anatomy_banc": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_same_peptide_heterogeneity_banc": "declared 4.567 in, placed 4.567 in",
+  "soma_dcv_same_peptide_influence_banc": "declared 2.283 in, placed 2.283 in"
+ }
+}

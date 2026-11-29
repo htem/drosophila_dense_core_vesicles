@@ -1,0 +1,5 @@
+label_a,label_b,similarity
+bottom decile,bottom decile,1.0
+bottom decile,marked false,0.0
+marked false,bottom decile,0.0
+marked false,marked false,1.0

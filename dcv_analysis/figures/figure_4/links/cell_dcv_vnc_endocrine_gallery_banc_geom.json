@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 5.8727,
+  "left": 1.403,
+  "right": 9.3792,
+  "top": 1.8168,
+  "bottom": 5.8727,
+  "n_panels": 16,
+  "x_axis": false,
+  "asset": "cell_dcv_vnc_endocrine_gallery_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

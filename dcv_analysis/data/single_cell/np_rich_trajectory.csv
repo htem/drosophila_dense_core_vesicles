@@ -1,0 +1,16 @@
+point,order,stage_class,region,dataset,cell_set,rule,n_cells_total,n_cells_kept,n_cells,frac_np_rich
+embryo stage 12,-2,embryonic,whole embryo (elav+),Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),Nplp1 >= 1 read at 2817 UMI,20038,10830,4424,0.00249
+embryo stage 14,-1,embryonic,whole embryo (elav+),Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),Nplp1 >= 1 read at 2817 UMI,28045,10142,3979,0.00377
+embryo stage 16,0,embryonic,whole embryo (elav+),Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),Nplp1 >= 1 read at 2817 UMI,24044,5017,1606,0.01806
+6 h APF,7,pupal,ventral nerve cord,Cachero et al. 2026,mature hemilineage-annotated cells,Nplp1 >= 1 read at 2817 UMI,46595,46595,46595,0.13583002468075975
+24 h APF,25,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",Nplp1 >= 1 read at 2817 UMI,32382,28683,28683,0.04323118223337866
+24 h APF,25,pupal,ventral nerve cord,Cachero et al. 2026,mature hemilineage-annotated cells,Nplp1 >= 1 read at 2817 UMI,75002,75002,75002,0.159529079224554
+36 h APF,37,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP cells, pooled",Nplp1 >= 1 read at 2817 UMI,19993,18378,18378,0.03623898139079334
+36 h APF,37,pupal,ventral nerve cord,Cachero et al. 2026,mature hemilineage-annotated cells,Nplp1 >= 1 read at 2817 UMI,29032,29032,29032,0.21290300358225409
+48 h APF,49,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",Nplp1 >= 1 read at 2817 UMI,67447,62714,62714,0.0427496252830309
+48 h APF,49,pupal,ventral nerve cord,Cachero et al. 2026,mature hemilineage-annotated cells,Nplp1 >= 1 read at 2817 UMI,68035,68035,68035,0.25244359520834864
+60 h APF,61,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP cells, pooled",Nplp1 >= 1 read at 2817 UMI,11935,10826,10826,0.05800849806022538
+72 h APF,73,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",Nplp1 >= 1 read at 2817 UMI,30071,27121,27121,0.10110246672320342
+84 h APF,85,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP cells, pooled",Nplp1 >= 1 read at 2817 UMI,9240,8020,8020,0.10448877805486284
+96 h APF,97,pupal,optic lobe,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",Nplp1 >= 1 read at 2817 UMI,22659,17198,17198,0.13222467728805676
+adult,100,adult,central brain,Allen et al. 2026,central-brain cells of the S5d table,Nplp1 >= 1 read at 2817 UMI,28925,28642,28642,0.21573214161022275

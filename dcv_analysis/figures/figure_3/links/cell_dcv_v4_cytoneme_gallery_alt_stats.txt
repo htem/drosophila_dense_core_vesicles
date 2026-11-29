@@ -1,0 +1,21 @@
+Soma processes segmented from the mesh, with every NP-DCV (Figure 3d)
+---------------------------------------------------------------------
+Date: 2026-11-29 02:23:33
+
+Producer: R/figures/panels_s11_cytoneme_survey.R build_cytoneme_gallery_alt (Figure 3d, 6/28); processes python/cytonemes/cytoneme_mesh_processes.py.
+Rule (one for every tile, ASB 2026-11-12 'colour the processes themselves'): mesh = the neuron's mesh within R_surf + 6 um of the soma centre
+(survey centre and calibrated surface R_surf, as the NP-DCV screen), light grey, faces back to front. Soma processes from the MESH, not from
+NP-DCVs: the soma-connected mesh is voxelised (0.08 um) and opened with a 0.5-um-radius ball (what remains is soma-scale tissue); a
+soma process is a removed (thin) piece that touches the soma (or the primary neurite within 1 um of the surface), stands >= 0.5 um off
+the soma tissue (nat::prune_twigs, 0.5 um), has an equivalent cross-section radius < 0.5 um, is not a flat lamella (local planarity
+< 2.5), leaves through a NECK (widest soma contact <= 1.2 um) and is ELONGATED (length >= 2 x its diameter): tubes, not the broad lobes
+and ruffles of large somata (ASB 2026-11-13); a tube that leaves a lobe is cut from it at 0.5-2 um off the soma and kept if it runs
+>= 1 um past the cut with its own neck. The primary neurite (mesh within its radius + 0.4 um of the survey's skeleton main path) is excluded. Processes sky blue (Okabe-Ito
+#56B4E9); every NP-DCV within 6 um of the surface in the NP-DCV colour of 3a, on top (those inside the soma surface beneath the nucleus).
+Plane: up = the mesh process with the most NP-DCVs, right = the primary neurite.
+Tiles: s-LNv_b (BANC 720575941505232578; CAVE mesh and exemplar points of the recall-audit O2 job 9b007358), DNc02 720575940625733351,
+KCg-m 720575940606967730, OCC02b 720575940632231193, Dm20 720575940618322833, DNc01 720575940632991815 (FAFB v783). IbSpsP is not
+drawn: it failed the S11 EM merge check (two automated roots, a junction block across a membrane; possible false merge).
+FAFB nucleus = CAVE nuclei_v1 (783) bounding-box ellipsoid; BANC nucleus = the nucleus segmentation mesh. Scale bar 2 um per tile.
+Screen recall on these tiles (mesh-rule processes reaching the 2-3 um shell that the NP-DCV screen called; gallery_mesh_recall.csv):
+s-LNv_b 1 of 3 (processes found by the mesh rule 4; called by the screen 4, mesh-confirmed 4; without NP-DCVs: 3); DNc02 4 of 6 (processes found by the mesh rule 7; called by the screen 11, mesh-confirmed 9; without NP-DCVs: 6); KCg-m 2 of 2 (processes found by the mesh rule 5; called by the screen 2, mesh-confirmed 2; without NP-DCVs: 2;3;4); OCC02b 2 of 2 (processes found by the mesh rule 3; called by the screen 2, mesh-confirmed 1; without NP-DCVs: none); Dm20 1 of 1 (processes found by the mesh rule 3; called by the screen 1, mesh-confirmed 1; without NP-DCVs: none); DNc01 1 of 4 (processes found by the mesh rule 10; called by the screen 6, mesh-confirmed 3; without NP-DCVs: 5;6;7;8;9)

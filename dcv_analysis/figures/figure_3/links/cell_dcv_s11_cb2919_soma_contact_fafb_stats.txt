@@ -1,0 +1,10 @@
+CB2919 soma processes and the somata they run against (FAFB)
+------------------------------------------------------------
+Date: 2026-11-12 15:27:43
+
+States (ASB 2026-11-11), read on O2 by authenticated GET (o2jump login node): right 4576848520937472 (CB2919 720575940643031240 + CB2280 720575940630442783, which ASB called CB2880; FlyWire 783 meta types it CB2280, SLPal5); left 5910288948264960 and 5528453084872704 (CB2919 720575940623486090 + LHAV6a3 720575940617498324; the third state adds CB2532 720575940612631445; both left states also select KCg-m 720575940603882720, ~160 um away, not drawn). The states carry no segment colours, so the hues are ours.
+Meshes: FlyWire v783 (flywire_v141_m783) within 14 um of the CB2919 soma centre (O2 job 88be3190), drawn within a 9 um half-window in the plane of the CB2919 centre, the first highlighted soma centre and z; back to front.
+Grey: every neuron whose soma (survey soma, 1.25 R of its centre) lies within 100 nm of a CB2919 mesh-confirmed process or of the cable at ASB's crosshairs: right 5, left 7. Gold: NP-DCVs of the confirmed processes (right procs 0,1,2, left procs 0,1,2) and of the crosshair cable (NP-DCVs within 0.35 um of its segments; right 46, left 77).
+Crosshair cable (O2 job 3654b8fb, 'site' probes): own segment within 3 um of each state's crosshair, >= 0.25 um past the survey soma surface; right: 3.4 um long, 0.25-2.1 um past the surface, 2.9-4.6 um from the primary-neurite path, ~0.35 um wide; 2.1 um of it within 100 nm of the CB2280 soma, 31 NP-DCVs there.
+Missing meshes (not fetched in the run: no called process of this CB2919 apposes them): right ; left .
+Per-process contacts, NP-DCVs and synapses: data/derived/cytoneme_contacts/cb2919_neighbourhood_fafb.csv.

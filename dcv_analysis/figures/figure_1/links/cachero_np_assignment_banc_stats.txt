@@ -1,0 +1,24 @@
+Neuropeptide breadth across VNC hemilineages (Cachero et al. 2026)
+------------------------------------------------------------------
+Date: 2026-11-28 10:29:12
+
+34 hemilineages with >= 20 mature cells; 12 curated neuropeptides detected above the 20% cutoff in at least one.
+22 of the 34 curated neuropeptides never reach the cutoff in ANY hemilineage, so the 'combinatorial' code is drawn from a small subset.
+Modal number of neuropeptides above the cutoff per hemilineage = 2; in 20 of the 32 BANC-matched hemilineages the set is exactly {nplp1, arc1}.
+Cutoff-robust restrictions (one hemilineage at >= 3 of 0.1/0.15/0.2/0.25/0.3, and >= 2x the runner-up): astc -> 27X (2.0x); itp -> 27X (3.3x); mip -> 10B (3.1x).
+Calls that do NOT survive cutoff sensitivity are reported as such on the panel rather than as findings.
+
+|peptide_gene | n_hl| n_cut_one|top_h | top_frac| runner_frac| fold|robust |kind                          |
+|:------------|----:|---------:|:-----|--------:|-----------:|----:|:------|:-----------------------------|
+|arc1         |   34|         0|15B   |    0.610|       0.386| 1.58|FALSE  |near-universal                |
+|asta         |    1|         1|05B   |    0.220|       0.166| 1.32|FALSE  |restricted at one cutoff only |
+|astc         |    1|         3|27X   |    0.260|       0.127| 2.04|TRUE   |restricted (cutoff-robust)    |
+|capa         |    1|         1|15B   |    0.206|       0.185| 1.11|FALSE  |restricted at one cutoff only |
+|dh31         |    2|         2|09B   |    0.437|       0.238| 1.84|FALSE  |intermediate                  |
+|fmrfa        |    2|         1|27X   |    0.257|       0.204| 1.26|FALSE  |intermediate                  |
+|itp          |    1|         4|27X   |    0.368|       0.112| 3.28|TRUE   |restricted (cutoff-robust)    |
+|lk           |    1|         1|27X   |    0.212|       0.163| 1.30|FALSE  |restricted at one cutoff only |
+|mip          |    1|         3|10B   |    0.236|       0.076| 3.11|TRUE   |restricted (cutoff-robust)    |
+|nplp1        |   34|         0|09B   |    0.938|       0.854| 1.10|FALSE  |near-universal                |
+|proc         |    3|         2|15B   |    0.688|       0.242| 2.84|FALSE  |intermediate                  |
+|snpf         |    6|         1|09B   |    0.395|       0.297| 1.33|FALSE  |intermediate                  |

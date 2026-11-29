@@ -1,0 +1,48 @@
+DCV-rich share along each sensory channel's specificity rank (BANC, silenced, adjusted influence)
+-------------------------------------------------------------------------------------------------
+Date: 2026-11-28 10:33:33
+
+Channels: 34 silenced cell_function x body-region channels (9 internal organ, 25 external surface), >= 1 seed in the influence graph
+FLAGGED (< 4 seeds; open point in the rho panel, dagger in the profile strips): aorta (CB0991) (2 seeds of 5 labeled); nociception, neck & thorax (2 seeds of 2 labeled); AC neurons (hemolymph) (3 seeds of 3 labeled); gustatory tactile, legs (2 seeds of 2 labeled); proprioception, head (2 seeds of 2 labeled)
+Neurons: 88,121 non-afferent BANC neurons with a soma DCV score; 20 equal-count rank bins per channel
+DCV-rich: cell type median soma NP-DCV density > 0.007137 (BANC NP-DCV threshold); overall 7.4% of these neurons
+Not a channel: gustatory, hemolymph (0 of 1 labeled neurons in the influence graph (< 1 seed); SLP444)
+Not a channel: proprioception, abdomen (solved (2 of 2 labeled neurons in the graph) but reaches no target: no outgoing edge of >= 5 synapses; SNpp54)
+Shown (20 of 34): every internal-organ channel (9) and each external modality's largest body region (11)
+Omitted from this panel (in data/derived/sensory_rank_dcv_region_summary.csv and the _all panel): nociception, neck & thorax; gustatory, abdomen; gustatory, head; tactile, head; nociception, wing & haltere; tactile, abdomen; nociception, legs; tactile, wing & haltere; gustatory, wing & haltere; proprioception, wing & haltere; proprioception, neck & thorax; tactile, neck & thorax; tactile, eye; proprioception, head
+Gray line: neurons ranked by mean adjusted influence over all 34 channels; specificity = influence from the channel minus the mean over the other 33
+oxygenation, abdomen: seeds 19; top 5% 36.3% rich, top 25% 16.6%, bottom 25% 2.7%
+gustatory, pharynx: seeds 46; top 5% 36.2% rich, top 25% 17.9%, bottom 25% 2.4%
+aorta (CB0991): seeds 2; top 5% 35.8% rich, top 25% 18.0%, bottom 25% 2.6%
+ISN (hemolymph): seeds 4; top 5% 35.7% rich, top 25% 16.9%, bottom 25% 3.0%
+mechano., gut: seeds 23; top 5% 35.0% rich, top 25% 17.5%, bottom 25% 2.6%
+gustatory, gut: seeds 39; top 5% 33.9% rich, top 25% 16.7%, bottom 25% 3.2%
+nociception, neck & thorax: seeds 2; top 5% 32.8% rich, top 25% 16.0%, bottom 25% 2.9%
+gustatory, abdomen: seeds 55; top 5% 32.2% rich, top 25% 15.6%, bottom 25% 3.2%
+gustatory, head: seeds 261; top 5% 29.5% rich, top 25% 17.1%, bottom 25% 2.6%
+SPSN (uterus): seeds 6; top 5% 29.1% rich, top 25% 16.1%, bottom 25% 3.2%
+tactile, head: seeds 462; top 5% 28.6% rich, top 25% 14.9%, bottom 25% 3.1%
+mechano., repro. tract: seeds 28; top 5% 27.7% rich, top 25% 15.1%, bottom 25% 3.2%
+AC neurons (hemolymph): seeds 3; top 5% 25.2% rich, top 25% 17.6%, bottom 25% 2.3%
+tactile, pharynx: seeds 47; top 5% 20.9% rich, top 25% 14.8%, bottom 25% 4.0%
+nociception, abdomen: seeds 122; top 5% 20.8% rich, top 25% 14.5%, bottom 25% 3.1%
+gustatory, legs: seeds 775; top 5% 20.1% rich, top 25% 13.8%, bottom 25% 2.7%
+hygrosensory, head: seeds 90; top 5% 19.5% rich, top 25% 17.1%, bottom 25% 1.4%
+nociception, wing & haltere: seeds 8; top 5% 18.7% rich, top 25% 13.9%, bottom 25% 3.7%
+tactile, abdomen: seeds 735; top 5% 18.5% rich, top 25% 12.5%, bottom 25% 3.4%
+gustatory tactile, legs: seeds 2; top 5% 18.4% rich, top 25% 13.1%, bottom 25% 2.8%
+thermosensory, head: seeds 28; top 5% 18.1% rich, top 25% 15.5%, bottom 25% 2.3%
+nociception, legs: seeds 36; top 5% 17.0% rich, top 25% 14.1%, bottom 25% 3.4%
+tactile, wing & haltere: seeds 320; top 5% 11.5% rich, top 25% 9.3%, bottom 25% 5.3%
+gustatory, wing & haltere: seeds 302; top 5% 11.4% rich, top 25% 10.1%, bottom 25% 5.1%
+tactile, legs: seeds 3146; top 5% 10.9% rich, top 25% 9.6%, bottom 25% 4.7%
+proprioception, wing & haltere: seeds 615; top 5% 8.9% rich, top 25% 8.5%, bottom 25% 7.5%
+proprioception, neck & thorax: seeds 137; top 5% 8.5% rich, top 25% 8.5%, bottom 25% 6.2%
+proprioception, legs: seeds 1146; top 5% 8.1% rich, top 25% 8.9%, bottom 25% 6.0%
+tactile, neck & thorax: seeds 292; top 5% 7.0% rich, top 25% 8.6%, bottom 25% 6.8%
+auditory, head: seeds 985; top 5% 6.2% rich, top 25% 9.1%, bottom 25% 8.4%
+olfactory, head: seeds 2955; top 5% 6.0% rich, top 25% 15.9%, bottom 25% 2.2%
+tactile, eye: seeds 575; top 5% 5.0% rich, top 25% 7.7%, bottom 25% 9.6%
+proprioception, head: seeds 2; top 5% 3.7% rich, top 25% 7.2%, bottom 25% 10.0%
+visual, eye: seeds 1834; top 5% 0.4% rich, top 25% 0.6%, bottom 25% 13.1%
+producer: R/process/sensory_modality_rank_influence.R; R/figures/panels_sensory_rank_dcv.R

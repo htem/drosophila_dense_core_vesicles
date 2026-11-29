@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Extrasynaptic against presynaptic NP-DCV load, by cell type (FAFB)"
+"subtitle"	"Type medians, 1624 soma DCV-rich brain-intrinsic types (every type; size = neurons). x: NP-DCVs <= 1 um from an own presynapse per um of that cable; y: NP-DCVs > 1 um from every own presynapse per um of that cable; soma excluded. Line: robust MM fit weighted by neurons, slope 0.76. Gold: 135 types above the line (residual CI > 0, top decile); solid: 74 also in BANC's top quartile. Rings: the Figure 3 call-out list (SIFa not fitted). Efferent neurons excluded (own presynapses incomplete)."
+"caption"	

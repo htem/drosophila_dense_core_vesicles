@@ -1,0 +1,30 @@
+{
+ "page": "figures/figure_3/figure_S11",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement_placement()'",
+ "builder_body_md5": "d3d4929caa414ffc661044c367c4c7b1",
+ "written": "2026-11-28T09:12:13",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_3/links/cell_dcv_v4_pn_transit_combined_main.pdf": "933cad0dfcc7d56394cc2e9644a3759f",
+  "figures/figure_3/links/cell_dcv_s13v3_size_distance_fafb_main.pdf": "f8d99001497dff89016a184b0d41a53a",
+  "figures/figure_3/links/cell_dcv_s13v3_class_compartments_fafb_main.pdf": "10f95bd0682adc7fcc05aa67fa87b6fc",
+  "figures/figure_3/links/cell_dcv_s13v3_placement_axes_fafb_main.pdf": "f8753c37eb5b9d8d51283bba700f87c7",
+  "figures/figure_3/links/cell_dcv_al_schematic_main.pdf": "016bdcfbdf609795ebab583b3cf648c3",
+  "figures/figure_3/links/cell_dcv_v4_exemplar_pn_zoom_fafb_main.pdf": "3b6cadd53f3a0ae01ac97a13f02a572a",
+  "figures/figure_3/links/cell_dcv_s13v3_al_density_combined_main.pdf": "9ec98896bc27494e12c511fa55c3a276",
+  "figures/figure_3/links/cell_dcv_v4_al_class_fold_combined_main.pdf": "5c209d335ea973e6cbc07c40acb49707",
+  "figures/figure_3/links/cell_dcv_v4_al_circuit_bands_combined_main.pdf": "2635c0fc3bf33878489213fac7230453",
+  "figures/figure_3/links/cell_dcv_al_rn_az_robustness_combined_main.pdf": "be97e8ad6eae1ec6a0cb89d3c6ede28b",
+  "figures/figure_3/links/cell_dcv_al_tbar_dcv_distance_combined_main.pdf": "cc3b02118eef4497a6b4b905ea795ec1",
+  "figures/figure_3/links/cell_dcv_al_glom_rn_enrich_combined_main.pdf": "e74100f45f3d61bf52c7c1860b02744f",
+  "figures/figure_3/links/cell_dcv_v3_partner_exemplar_combined_main.pdf": "8aef9aa27d977d993e30f841699fe725"
+ },
+ "slot_check": {
+  "cell_dcv_s13v3_al_density_combined": "declared 3.180 in, placed 3.180 in",
+  "cell_dcv_s13v3_class_compartments_fafb": "declared 2.997 in, placed 2.997 in",
+  "cell_dcv_s13v3_placement_axes_fafb": "declared 6.850 in, placed 6.850 in",
+  "cell_dcv_s13v3_size_distance_fafb": "declared 2.141 in, placed 2.141 in",
+  "cell_dcv_v4_al_class_fold_combined": "declared 1.712 in, placed 1.712 in",
+  "cell_dcv_v4_pn_transit_combined": "declared 1.712 in, placed 1.712 in"
+ }
+}

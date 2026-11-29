@@ -1,0 +1,28 @@
+aso_type,n_samples,connectome_cell_type,resolved_by
+KC-α/β,3,KCab,"broad class, expanded here"
+KC-α/β,3,KCab-p,"broad class, expanded here"
+KC-γ,7,KCg-m,"broad class, expanded here"
+KC-γ,7,KCg-d,"broad class, expanded here"
+KC-γ,7,KCg-s1,"broad class, expanded here"
+KC-γ,7,KCg-s2,"broad class, expanded here"
+KC-γ,7,KCg-s3,"broad class, expanded here"
+MB-APL,5,APL,"broad class, expanded here"
+MB-DPM,2,DPM,"broad class, expanded here"
+MBON-α1,1,MBON07,class + compartment
+MBON-α3,1,MBON14,class + compartment
+MBON-α′3,3,MBON16,"broad class, expanded here"
+MBON-α′3,3,MBON17,"broad class, expanded here"
+MBON-β1>α,1,MBON06,class + compartment
+MBON-γ1pedc>α/β,3,MBON11,class + compartment
+MBON-γ5β′2a,3,MBON01,class + compartment
+PAM-α1,2,PAM11,class + compartment
+PAM-β′2a,3,PAM02,class + compartment
+PAM-γ3,3,PAM12,class + compartment
+PAM-γ4<γ1γ2,3,PAM07,class + compartment
+PAM-γ5,4,PAM01,class + compartment
+"PMA-β1, PAM-β2",2,PAM10,"comma-split, class inherited"
+"PMA-β1, PAM-β2",2,PAM04,"comma-split, class inherited"
+PPL1-α3,2,PPL106,class + compartment
+PPL1-α′2α2,2,PPL105,class + compartment
+PPL1-γ1pedc,2,PPL101,class + compartment
+PPL1-γ2 α′1,3,PPL103,class + compartment

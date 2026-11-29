@@ -1,0 +1,21 @@
+{
+ "page": "figures/figure_5/figure_S17",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_5_supplement()'",
+ "builder_body_md5": "80a9497d75a1b2996db41367b8153b2d",
+ "written": "2026-11-29T01:48:26",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_5/links/sensory_rank_dcv_spec_banc_region_main.pdf": "37af87304e379d77b4c44381561a070d",
+  "figures/figure_5/links/efferent_rank_dcv_spec_banc_main.pdf": "e35d806cad7abe62b364de39b484bcbb",
+  "figures/figure_5/links/afferent_wiring_inputs_banc_main.pdf": "d047f76f82eab21851527fcb6148e827",
+  "figures/figure_5/links/afferent_wiring_targets_fafb_main.pdf": "901954a5eac1eaa354b32c1c877b07a4",
+  "figures/figure_5/links/afferent_wiring_inputs_fafb_main.pdf": "9988f0d9b9183ab0545bdc7ecde8e43d"
+ },
+ "slot_check": {
+  "afferent_wiring_inputs_banc": "declared 2.283 in, placed 2.283 in",
+  "afferent_wiring_inputs_fafb": "declared 2.283 in, placed 2.283 in",
+  "afferent_wiring_targets_fafb": "declared 2.283 in, placed 2.283 in",
+  "efferent_rank_dcv_spec_banc": "declared 6.850 in, placed 6.850 in",
+  "sensory_rank_dcv_spec_banc_region": "declared 6.850 in, placed 6.850 in"
+ }
+}

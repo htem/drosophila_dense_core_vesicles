@@ -1,0 +1,27 @@
+{
+ "page": "figures/figure_6/figure_6",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_6()'",
+ "builder_body_md5": "9a04438eca15ea96f9ef39ed615a614d",
+ "written": "2026-11-29T04:44:12",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_6/links/soma_dcv_percentile_connectivity_banc_main.pdf": "9a78606baa1a96bac9dd88a1a7c147e6",
+  "figures/figure_6/links/soma_dcv_same_peptide_cosine_banc_main.pdf": "a791eca949df63d00f284b87e82f19de",
+  "figures/figure_6/links/soma_dcv_connectivity_umap_combined_main.pdf": "e3eeb5d0fa8a1d7f57f201ac8d5f4609",
+  "figures/figure_6/links/soma_dcv_cluster_morphology_influence_combined_main.pdf": "35aa0a9d9d173ca22db6b81cd987e34e",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw_main.pdf": "854c3bef0eb3cc0a7f1fd1f65663558c",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw_main.pdf": "3dd2dd08578e6f53a31ab98aa8cc5773",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw_main.pdf": "ec8c1e323363c650f4b30145ec8c3d84",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_key_figure_6_main.pdf": "5df7fcd3f938801e209864b005906d5e"
+ },
+ "slot_check": {
+  "soma_dcv_cluster_morphology_influence_combined": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_connectivity_umap_combined": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_percentile_connectivity_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_same_peptide_cosine_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_key_figure_6": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw": "declared 2.283 in, placed 2.283 in"
+ }
+}

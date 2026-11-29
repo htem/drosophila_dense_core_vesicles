@@ -1,0 +1,10 @@
+FAFB AL sites of AL-circuit neurons: 511,645; LENIENT (>= 1 AL-circuit partner) 504,805 (98.7%); STRICT (and every partner identified) 504,791 (98.7% of all, 100.0% of LENIENT). Partner rows at AL sites: 756,331, identified 100.0%.
+BANC AL sites of AL-circuit neurons: 1,565,139; LENIENT (>= 1 AL-circuit partner) 1,040,078 (66.5%); STRICT (and every partner identified) 463,029 (29.6% of all, 44.5% of LENIENT). Partner rows at AL sites: 3,252,015, identified 48.2%.
+LENIENT FAFB uPN dendrite -> ORN (98 PNs, 1421 sites): load_250 1.39 [1.09-1.70]; <= 0.2 um 1.74 [1.31-2.24]; 0.2-1 um 1.42 [1.10-1.74]; > 1 um 0.78 [0.66-0.91].
+STRICT FAFB uPN dendrite -> ORN (98 PNs, 1421 sites): load_250 1.39 [1.10-1.69]; <= 0.2 um 1.74 [1.33-2.24]; 0.2-1 um 1.42 [1.11-1.73]; > 1 um 0.78 [0.67-0.91].
+LENIENT BANC uPN dendrite -> ORN (142 PNs, 2133 sites): load_250 1.17 [1.00-1.36]; <= 0.2 um 1.47 [1.23-1.72]; 0.2-1 um 1.16 [0.97-1.36]; > 1 um 0.87 [0.81-0.93].
+STRICT BANC uPN dendrite -> ORN (108 PNs, 1130 sites): load_250 1.06 [0.88-1.25]; <= 0.2 um 1.46 [1.19-1.71]; 0.2-1 um 1.02 [0.83-1.23]; > 1 um 0.79 [0.72-0.86].
+LENIENT FAFB-BANC agreement over 35 class pairs passing in both: Spearman of log2 fold over pairs x bands 0.50; per band b1 0.53 (|diff| 0.143), b2 0.62 (|diff| 0.086), b3 0.40 (|diff| 0.067); mean |log2 FAFB - log2 BANC| 0.098; load_250 Spearman 0.60.
+STRICT FAFB-BANC agreement over 32 class pairs passing in both: Spearman of log2 fold over pairs x bands 0.40; per band b1 0.29 (|diff| 0.144), b2 0.59 (|diff| 0.083), b3 0.42 (|diff| 0.074); mean |log2 FAFB - log2 BANC| 0.100; load_250 Spearman 0.63.
+Matched set (32 pairs passing in both datasets under both rules), LENIENT: Spearman 0.54, mean |log2 diff| 0.085.
+Matched set (32 pairs passing in both datasets under both rules), STRICT: Spearman 0.40, mean |log2 diff| 0.100.

@@ -1,0 +1,8 @@
+EM of NP-DCV-filled soma processes against neighbouring somata (FAFB)
+---------------------------------------------------------------------
+Date: 2026-11-12 15:26:41
+
+Tiles (left to right): 720575940643031240_s4576848520937472_720575940630442783_1; 720575940643031240_s4576848520937472_720575940630442783_2; 720575940623486090_p2_720575940617498324_0; 720575940623486090_p2_720575940617498324_1; 720575940625733351_p0_720575940618694827_0; 720575940625733351_p6_720575940618694827_1.
+Site names: <source root>_<probe>_<apposed root>_<k>; probe s<state> = cable at ASB's crosshair, p<j> = mesh-confirmed process j; k = 20/50/80% along the contact's geodesic span; centre = that soma-contact segment's centroid (FlyWire nm in data/derived/cytoneme_contacts/o2/sites.csv).
+EM: FlyWire-aligned FAFB v14 (bossdb flywire/fafbv14, mip 1 = 8 nm), one section (z = round(z_nm / 40)), central 1.6 um of a 2 um crop, contrast 0.5-99.5th percentile. Outlines: FlyWire v783 flat segmentation (16 nm, upsampled x2): source pink, apposed neuron orange. Arrows: NP-DCVs of the source on that section (|z - section| <= 60 nm; final-chain NP table). Bar 500 nm. O2 job f0a6422b.
+By eye (report section 2b): right CB2919 | CB2280, the process sits in dark multilamellar glial sheaths and is separated from the CB2280 soma by them over most of its outline; left CB2919 | LHAV6a3, membranes directly apposed along part of the upper edge, a dark sheath on the other side; SIFa | IPC, direct membrane apposition along parts of the contact, thick glial lamellae alongside.

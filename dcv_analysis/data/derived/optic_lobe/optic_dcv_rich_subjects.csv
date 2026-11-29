@@ -1,0 +1,8 @@
+"cell_type","super_class","known_peptides","known_peptides_evidence","fafb_med","fafb_n","fafb_rich","banc_med","banc_n","banc_rich"
+"Li11","optic_lobe_intrinsic",,,0.0085329534383472,62,TRUE,0.0137939478915847,41,TRUE
+"MLt5","optic_lobe_intrinsic","astc","gene_expression",0.0161017029529305,61,TRUE,0.0136324959779733,24,TRUE
+"Sm35","optic_lobe_intrinsic",,,0.00807313207246082,6,TRUE,0.0123663938806278,2,TRUE
+"Pm09","optic_lobe_intrinsic","asta","protein_expression",0.0149377053489388,70,TRUE,0.0121761741049492,8,TRUE
+"Sm15","optic_lobe_intrinsic","ccha1","gene_expression",0.0323446795866555,110,TRUE,0.0115728756324502,26,TRUE
+"Li03","optic_lobe_intrinsic",,,0.00698099644547223,80,TRUE,0.010255718385174,33,TRUE
+"MeMe_e09","optic_lobe_intrinsic",,,0.0100414237959858,2,TRUE,0.00822657077436217,1,TRUE

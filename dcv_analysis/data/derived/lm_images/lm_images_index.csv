@@ -1,0 +1,13 @@
+dataset,peptide,k,label,file,px_w,px_h,um_per_px,width_um,top_in,x0_in,x1_in,source_pdf
+fafb,CNMa,1,,data/derived/lm_images/fafb_CNMa.png,1019,501,0.57582,586.8,0.518,3.668,6.315,data/external/meet_galleries/fafb_np_gallery.pdf
+fafb,CAPA,1,,data/derived/lm_images/fafb_CAPA.png,974,485,0.61886,602.8,2.234,3.666,6.329,data/external/meet_galleries/fafb_np_gallery.pdf
+fafb,Trissin,1,,data/derived/lm_images/fafb_Trissin.png,1025,564,0.49995,512.5,3.925,3.668,6.33,data/external/meet_galleries/fafb_np_gallery.pdf
+fafb,CCHa1,1,,data/derived/lm_images/fafb_CCHa1.png,1025,561,0.57582,590.2,5.748,3.668,6.33,data/external/meet_galleries/fafb_np_gallery.pdf
+banc,FMRFa,1,,data/derived/lm_images/banc_FMRFa.png,1025,605,0.46384,475.4,0.256,3.574,6.236,data/external/meet_galleries/banc_np_gallery.pdf
+banc,CAPA,1,,data/derived/lm_images/banc_CAPA.png,1025,493,0.41749,427.9,1.865,3.574,6.236,data/external/meet_galleries/banc_np_gallery.pdf
+banc,ITP,1,,data/derived/lm_images/banc_ITP_1.png,1025,601,0.40653,416.7,3.594,3.574,6.236,data/external/meet_galleries/banc_np_gallery.pdf
+banc,ITP,2,,data/derived/lm_images/banc_ITP_2.png,1025,803,0.40653,416.7,5.188,3.574,6.236,data/external/meet_galleries/banc_np_gallery.pdf
+manc,Lk,1,Lk > GFP,data/derived/lm_images/manc_Lk.png,680,1020,0.41427,281.7,9.487,9.473,11.173,data/external/meet_galleries/manc_mnad_gallery.pdf
+banc,CCHa1,1,,data/derived/lm_images/banc_CCHa1.png,460,770,0.64103,294.9,6.688,3.574,6.236,figures/figure_1/links/manual/ccha1_m_vnc_deng.png
+fafb,AstA,1,,data/derived/lm_images/fafb_AstA.png,612,855,0.34722,212.5,7.248,3.668,6.315,figures/figure_1/links/manual/asta_optic_lobe_deng.png
+fafb,AstC,1,,data/derived/lm_images/fafb_AstC.png,350,525,0.46296,162.0,8.748,3.668,6.315,figures/figure_1/links/manual/astc_optic_lobe_deng.png

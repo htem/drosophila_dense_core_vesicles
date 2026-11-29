@@ -1,0 +1,38 @@
+Arbour proximity to DNc01/02 DCVs, by SIFaR-known cell type
+-----------------------------------------------------------
+Date: 2026-11-01 14:54:07
+
+Date: 2026-11-01
+Source: data/sifa/sifa_dcv_distance_to_types_fafb.csv (R/analysis/sifa_dcv_distance_to_types.R)
+Background: 1402 neurons, within-2um share median 0.003, IQR 0.000-0.024
+  central brain, split-GAL4 RNA-seq: ρ = −0.45, P = 0.15, 12 types
+  optic lobe, Kurmangaliyev 2020: ρ = +0.10, P = 0.48, 52 types (16 drawn)
+Types drawn (rank, type, SIFaR level, n neurons, median share):
+  central brain, split-GAL4 RNA-seq | 1 ExR1 | 4.22 | n=4 | 0.037
+  central brain, split-GAL4 RNA-seq | 2 hDeltaK | 4.18 | n=29 | 0.006
+  central brain, split-GAL4 RNA-seq | 3 FB6A | 4.04 | n=4 | 0.014
+  central brain, split-GAL4 RNA-seq | 4 PPL1 | 3.38 | n=15 | 0.003
+  central brain, split-GAL4 RNA-seq | 5 KC | 3.04 | n=150 | 0.003
+  central brain, split-GAL4 RNA-seq | 6 PAM | 2.34 | n=145 | 0.000
+  central brain, split-GAL4 RNA-seq | 7 Delta7 | 2.10 | n=40 | 0.061
+  central brain, split-GAL4 RNA-seq | 8 PEG | 1.37 | n=20 | 0.054
+  central brain, split-GAL4 RNA-seq | 9 EPG | 1.34 | n=45 | 0.065
+  central brain, split-GAL4 RNA-seq | 10 PEN2 | 0.98 | n=22 | 0.151
+  central brain, split-GAL4 RNA-seq | 11 FB7A | 0.41 | n=5 | 0.040
+  central brain, split-GAL4 RNA-seq | 12 ER5 | 0.00 | n=20 | 0.007
+  optic lobe, Kurmangaliyev 2020 | 1 Dm9 | 3.05 | n=59 | 0.033
+  optic lobe, Kurmangaliyev 2020 | 2 L5 | 0.52 | n=59 | 0.077
+  optic lobe, Kurmangaliyev 2020 | 3 Mi1 | 0.36 | n=60 | 0.063
+  optic lobe, Kurmangaliyev 2020 | 4 Dm2 | 0.31 | n=60 | 0.029
+  optic lobe, Kurmangaliyev 2020 | 5 L4 | 0.29 | n=56 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 6 L2 | 0.21 | n=59 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 7 LLPC1 | 0.19 | n=60 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 8 Tm20 | 0.19 | n=60 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 9 Lawf2 | 0.03 | n=54 | 0.011
+  optic lobe, Kurmangaliyev 2020 | 10 Dm12 | 0.02 | n=55 | 0.014
+  optic lobe, Kurmangaliyev 2020 | 11 LC10a | 0.02 | n=58 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 12 LC4 | 0.02 | n=59 | 0.025
+  optic lobe, Kurmangaliyev 2020 | 13 Lawf1 | 0.00 | n=48 | 0.018
+  optic lobe, Kurmangaliyev 2020 | 14 LLPC2 | 0.00 | n=56 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 15 LLPC3 | 0.00 | n=56 | 0.000
+  optic lobe, Kurmangaliyev 2020 | 16 LPC2 | 0.00 | n=60 | 0.000

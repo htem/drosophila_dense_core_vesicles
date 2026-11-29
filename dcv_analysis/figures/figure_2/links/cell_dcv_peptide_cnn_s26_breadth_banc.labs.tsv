@@ -1,0 +1,3 @@
+label	text
+title	Significant outputs against DCVs per neuron, and carriers against look-alike non-carriers.
+subtitle	Left, outputs significant when each neuron is capped at n random DCVs, median and range over 20 draws. Right, each carrier type of a passing output paired with its nearest non-carrier type in the unsupervised CNN embedding.

@@ -1,0 +1,11 @@
+{
+ "date": "2026-09-10",
+ "n_rows": 61057041,
+ "pcs": 8,
+ "blocks": "pc1-8: midline-learned linear map W_v of the 8 metric PCs (InfoNCE, positives = same type other side), rows unit-normalised",
+ "source": "/home/ab714/dcv/data/dcv_new/midline_vesicle_map_midline_d8.npz",
+ "seed": 42,
+ "family": "_midline",
+ "control_of": null,
+ "note": "ROADMAP \u00a7538.44 P1/P2 (\u00a7538.45): row-aligned to appearance_space_full_detections.parquet and to appearance_full_cells; same 59 row groups, nucleus_id equality asserted per group"
+}

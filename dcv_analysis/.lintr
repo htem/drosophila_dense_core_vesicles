@@ -1,0 +1,14 @@
+linters: linters_with_defaults(
+    defaults = list(),
+    T_and_F_symbol_linter(),
+    seq_linter(),
+    equals_na_linter(),
+    vector_logic_linter(),
+    class_equals_linter(),
+    unreachable_code_linter(),
+    absolute_path_linter(),
+    duplicate_argument_linter(except = c("mutate", "transmute", "summarise", "summarize")),
+    sprintf_linter(),
+    undesirable_function_linter(fun = list(setwd = "build paths from the repo root instead"))
+  )
+encoding: "UTF-8"

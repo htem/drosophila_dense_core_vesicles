@@ -1,0 +1,3 @@
+label	text
+title	Cell types that carry each neuropeptide on the cell-type map.
+subtitle	The map of Figure 2e (BANC, 9,881 cell types), once per neuropeptide: in color, cell types with protein-level evidence for it; dark gray, the other 102 cell types with protein-level neuropeptide evidence; light gray, the rest. Neuropeptides with at least 4 carrier types on the map, most carriers first. q, mean cosine among the carrier types in the network's 64-d space against random sets of NP cell types with the carriers' super classes (5,000 draws; BH over the 9 neuropeptides with at least 4 carrier types; 3 at q < 0.05).

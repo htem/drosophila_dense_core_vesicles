@@ -1,0 +1,9 @@
+cell_type,super_class,n_total,n_apposed,frac_apposed,both_hemis,n_sides_present,med_enrich_app,med_obs_app,med_pct_own_app,med_q_app,med_obs_all,hemi_ok,core,sifaR_log1p,level,syn_to_sifa,syn_from_sifa,wired_partner,kind
+CB0168,central_brain_intrinsic,2,2,1,TRUE,2,92.26631094463085,41.5,0.05792397070866516,2.355488580723257e-52,41.5,TRUE,TRUE,NA,NA,352,13,TRUE,wired synaptic partner
+AN_multi_80,ascending,2,2,1,TRUE,2,40.275903344201495,26,0.04699906018083417,1.763115916363743e-26,26,TRUE,TRUE,NA,NA,529,40,TRUE,wired synaptic partner
+DL5_adPN,central_brain_intrinsic,2,2,1,TRUE,2,2.7400667425405896,52.5,0.01226957441033812,1.4765535830768615e-6,52.5,TRUE,TRUE,NA,NA,13,5,FALSE,non-wired volume candidate
+lLN2P,central_brain_intrinsic,26,26,1,TRUE,2,2.655643344804832,31,0.01382951436388509,0.00544064603916955,31,TRUE,TRUE,NA,NA,94,150,FALSE,non-wired volume candidate
+VP1m_l2PN,central_brain_intrinsic,2,2,1,TRUE,2,2.471807448542047,35,0.01202185547818927,7.033394937441e-4,35,TRUE,TRUE,NA,NA,4,0,FALSE,non-wired volume candidate
+M_vPNml50,central_brain_intrinsic,3,3,1,TRUE,2,2.428385487768616,20,0.01227747084100675,0.0226513491056694,20,TRUE,TRUE,NA,NA,0,0,FALSE,non-wired volume candidate
+DC1_adPN,central_brain_intrinsic,2,2,1,TRUE,2,2.3476196066227137,32,0.01107890163267287,0.04419571734201275,32,TRUE,TRUE,NA,NA,8,1,FALSE,non-wired volume candidate
+lLN2T,central_brain_intrinsic,11,11,1,TRUE,2,2.1078978670308253,29,0.01108986615678776,0.0154832295623064,29,TRUE,TRUE,NA,NA,60,87,FALSE,non-wired volume candidate

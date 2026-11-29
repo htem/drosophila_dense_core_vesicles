@@ -1,0 +1,18 @@
+Neuropeptide precursor genes per neuron, adult central brain (Allen et al. 2026)
+--------------------------------------------------------------------------------
+Date: 2026-11-22 16:54:22
+
+Population: neurons with >= 1 of 52 neuropeptide precursor genes, n = 181,637 of 288,018 neurons (63.1%).
+Rule: a precursor gene counts in a neuron at >= 2 reads (arm 'main' of python/np_multiplicity_allen.py).
+Bars: neurons with 1, 2, 3, 4 and >= 5 different precursor genes, as a share of the 181,637.
+Two or more genes: 85,581 of 181,637 neurons = 47.1% (summary frac_multi_of_np = 0.4712).
+The producer's other arms (one_read, no_Nplp1, depth_matched, depth_q1, depth_q2, depth_q3, depth_q4, rule, rule_one_read) are not drawn.
+Source: data/derived/np_multiplicity/np_multiplicity_hist.csv and data/derived/np_multiplicity/np_multiplicity_summary.csv, read as written; nothing is recomputed here.
+
+|genes_per_neuron | neurons| share_pct|
+|:----------------|-------:|---------:|
+|1                |   96056|      52.9|
+|2                |   51406|      28.3|
+|3                |   21730|      12.0|
+|4                |    8278|       4.6|
+|>= 5             |    4167|       2.3|

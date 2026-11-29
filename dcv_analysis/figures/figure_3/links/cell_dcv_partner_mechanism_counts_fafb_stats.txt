@@ -1,0 +1,21 @@
+How each DCV-rich presynaptic type separates its partners (FAFB v2)
+-------------------------------------------------------------------
+
+Date: 2026-11-29 12:18:34
+Producer: R/figures/panels_within_neuron_placement.R
+
+722 testable types.
+
+partner identity only        permissive   13   (one criterion; the word is kept for numbers.R's parser)
+both routes                  permissive    5   (one criterion; the word is kept for numbers.R's parser)
+axon/dendrite split only     permissive  148   (one criterion; the word is kept for numbers.R's parser)
+no detectable preference     permissive  556   (one criterion; the word is kept for numbers.R's parser)
+
+Compartment route available in 201 types (>= 50 synapses in each compartment and >= half the
+tested partner types compartment-exclusive, >= 95% of the type's synapses onto them in one).
+Within one compartment: Kruskal-Wallis across partner types (each reached by >= 2 member neurons),
+loads centerd within neuron x compartment, BH q < 0.05 in the axon or the dendrite arm.
+Split: Mann-Whitney of axonal vs dendritic connections (centerd within neuron), BH over available types.
+Rebuilt 2026-10-15 without the spatial null (ASB decision D3); the old permissive/strict pair is retired.
+Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Source: data/fafb/fafb_783_partner_targeting_by_celltype.csv (mech_class).

@@ -1,0 +1,22 @@
+{
+  "n": 127151,
+  "n_low": 116426,
+  "auc_err_share_for_low": 0.918,
+  "auc_mix_umap_position_for_low": 0.973,
+  "spearman_err_share_vs_density_pct": -0.543,
+  "err_share_median_low": 0.257,
+  "err_share_median_rich": 0.152,
+  "space": "corpus descriptor (32-d whitened; kNN vote in full space, drawn as PC1/2)",
+  "pc_var_explained": [
+    0.2628,
+    0.2105
+  ],
+  "nonnp_classes": [
+    3,
+    7,
+    10,
+    13,
+    14
+  ],
+  "rich_threshold": 0.009476469417622
+}

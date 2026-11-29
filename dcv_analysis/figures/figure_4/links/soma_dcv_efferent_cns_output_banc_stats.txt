@@ -1,0 +1,22 @@
+Efferent neurons that synapse back into the CNS (BANC)
+------------------------------------------------------
+
+Date: 2026-11-29 01:41:32
+Producer: R/figures/panels_efferent_cns_output.R
+Source: data/banc/efferent_cns_output.csv (python/influence/efferent_cns_output.py)
+y: soma NP-DCV density = soma DCV density from manuscript/supplemental_data/supplemental_data_file_1.csv (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)
+NP-DCV threshold drawn (BANC, data/peptidergic_threshold.rds): 0.007137
+Drawn (CNS output >= 1 and soma NP-DCV density > 0): 211; CNS output but no soma NP-DCV or no score: 0
+
+Efferent neurons total: 1,031
+  by class: motor 805, visceral_circulatory 226, ascending_visceral_circulatory   0
+
+With >= 1 CNS output synapse on a connection of >= 5 synapses: 211 (20.5%)
+Reaching >= 10 CNS output synapses: 117 (11.3%)
+Reaching >= 50 CNS output synapses: 25 (2.4%)
+Reaching >= 100 CNS output synapses: 16 (1.6%)
+Median efferent CNS output synapses: 0
+
+THE BIOLOGICAL CHECK: PSI, the peripherally synapsing interneuron, is the cell this
+measurement should rediscover without being told about it, and it is in the top band.
+  PSI CNS output synapses per neuron: 220, 215

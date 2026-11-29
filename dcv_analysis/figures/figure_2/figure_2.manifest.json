@@ -1,0 +1,18 @@
+{
+ "page": "figures/figure_2/figure_2",
+ "assembler": "assemble.py figure_2 figure_S2 figure_S9",
+ "assembler_src": "o2/fig2_step3/assemble.py",
+ "assembler_md5": "da6ecdcfcce7ee03c7091286cf884db8",
+ "written": "2026-11-29T14:49:19",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_2/links/cell_dcv_celltype_profile_banc_sp_main.png": "669063904d901ce9316877372110b0b7",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_banc_main.png": "cd9436764b1a237a84559cb0931e6908",
+  "figures/figure_2/links/cell_dcv_rd_exemplars_banc_main.png": "e6c93ed9d64b16892e6c9ab0d6177cec",
+  "figures/figure_2/links/cell_dcv_rd_pooling_banc_main.png": "da012098b43405430f7d00b5723b33f8",
+  "figures/figure_2/links/cell_dcv_rd_type_map_banc_main.png": "5a33b22e1f356af62199d2c55329ce9b",
+  "figures/figure_2/links/soma_dcv_density_by_superclass_banc_main.png": "224b77a91b86ab980338e14926c026d5",
+  "figures/figure_2/links/soma_dcv_known_peptides_cluster_banc_main.png": "5ae2825ef47cafd32d1b2ecd704c91c6",
+  "figures/figure_2/links/soma_dcv_threshold_separation_main.png": "dc88fbb6c48c16ba966d1ad2751ee692"
+ }
+}

@@ -1,0 +1,24 @@
+Date: 2026-11-29
+producer: o2/scripts/figure5_d_map.py --suffix _fafbcellsp --dataset fafb_root --label-table /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models/fafb/map_calls_merged.parquet --label-col call --label-scorer all
+triage mode: calls (ROADMAP §759); detections table /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/frozen_npthr_20261128/tree/data/dcv_new/appearance_space_fafbcellsp_full_detections.parquet
+montage tiles forced to a class that is the majority in no cell (cell -> class code): {(11, 7): 3}
+source: "/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models/fafb/map_calls_merged.parquet"
+label_col: "call"
+scorer: "all"
+labels_read: 6256029
+crops_joined_to_detection: 945022
+coverage: 1.0
+crops_per_label: {"NP": 714215, "non-NP": 115554, "5-HT": 88014, "OA": 27239}
+crops_unlabelled: 0
+pixels_gray_not_called: 0
+pixels_called: 327819
+region_overlay: {"n_classes": 18, "boundary_pixels": 5353, "crops_unclassed": 0, "display_order": "class_display_order_fafbcellsp.csv"}
+crops: 945022
+neurons: 690
+classes: 4
+err_flag_share: 0.0000
+montage cells drawn: 298 of 416
+layout: data/dcv_new/figure_2_d_layout_fafbcellsp.parquet (FIXED)
+type dots: 1699 cell types; table /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/npthr/fig2_type_mode_positions_fafb_sp_npthr.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
+type dots off the map: 0
+type dots at the mode: bin 0.5% of the diagonal, Gaussian sigma 1%

@@ -1,0 +1,283 @@
+{
+  "date": "2026-10-06",
+  "banc_source": "data/dcv_new/class_metric_heatmap.csv",
+  "fafb_source": "data/dcv_new/class_metric_heatmap_fafbcell.csv",
+  "n_banc_classes": 15,
+  "n_fafb_classes": 29,
+  "metrics_matched_on": [
+    "axis_ratio",
+    "cal_contrast",
+    "cal_p50",
+    "cal_spread",
+    "circularity",
+    "contrast_cnr",
+    "core_frac",
+    "eccentricity",
+    "equiv_diam",
+    "shell_mean"
+  ],
+  "n_perm": 5000,
+  "seed": 42,
+  "null_best_p95": 0.9152866900128266,
+  "pairs": [
+    {
+      "banc_class": 13,
+      "fafb_class": 21,
+      "pearson_r": 0.9700232882882693,
+      "beats_null_p95": true,
+      "p_vs_null": 0.0014,
+      "banc_non_np": true,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 4,
+      "fafb_class": 9,
+      "pearson_r": 0.8985193452859612,
+      "beats_null_p95": false,
+      "p_vs_null": 0.0832,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 11,
+      "fafb_class": 14,
+      "pearson_r": 0.8940947911798507,
+      "beats_null_p95": false,
+      "p_vs_null": 0.0916,
+      "banc_non_np": true,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 12,
+      "fafb_class": 15,
+      "pearson_r": 0.8913263360450132,
+      "beats_null_p95": false,
+      "p_vs_null": 0.0986,
+      "banc_non_np": true,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 9,
+      "fafb_class": 20,
+      "pearson_r": 0.8865765734437915,
+      "beats_null_p95": false,
+      "p_vs_null": 0.1126,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 3,
+      "fafb_class": 23,
+      "pearson_r": 0.8703168825633665,
+      "beats_null_p95": false,
+      "p_vs_null": 0.164,
+      "banc_non_np": false,
+      "fafb_non_np": true
+    },
+    {
+      "banc_class": 8,
+      "fafb_class": 13,
+      "pearson_r": 0.7999060199250754,
+      "beats_null_p95": false,
+      "p_vs_null": 0.4736,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 7,
+      "fafb_class": 0,
+      "pearson_r": 0.7649997762473343,
+      "beats_null_p95": false,
+      "p_vs_null": 0.635,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 1,
+      "fafb_class": 6,
+      "pearson_r": 0.7648864415097404,
+      "beats_null_p95": false,
+      "p_vs_null": 0.6354,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    },
+    {
+      "banc_class": 6,
+      "fafb_class": 2,
+      "pearson_r": 0.7080996184728592,
+      "beats_null_p95": false,
+      "p_vs_null": 0.8412,
+      "banc_non_np": false,
+      "fafb_non_np": false
+    }
+  ],
+  "n_mutual": 10,
+  "n_mutual_beating_null": 1,
+  "nonnp_agreement": {
+    "n_pairs": 10,
+    "n_agree": 6,
+    "banc_nonnp": "5/15",
+    "fafb_nonnp": "6/29",
+    "per_pair_chance": 0.5977011494252875,
+    "p_all_agree": null
+  },
+  "unpaired_larger_side": [
+    {
+      "fafb_class": 27,
+      "best_banc": 13,
+      "pearson_r": 0.8888174213037725,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 16,
+      "best_banc": 12,
+      "pearson_r": 0.8865481584960792,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 26,
+      "best_banc": 13,
+      "pearson_r": 0.8865293310429451,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 8,
+      "best_banc": 9,
+      "pearson_r": 0.8771763213891954,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 25,
+      "best_banc": 11,
+      "pearson_r": 0.8481303701732898,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 22,
+      "best_banc": 11,
+      "pearson_r": 0.8385541291856544,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 10,
+      "best_banc": 4,
+      "pearson_r": 0.8104093495631146,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 4,
+      "best_banc": 3,
+      "pearson_r": 0.7832143997250608,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 11,
+      "best_banc": 8,
+      "pearson_r": 0.7793352740702852,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 19,
+      "best_banc": 8,
+      "pearson_r": 0.7357664514242938,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 12,
+      "best_banc": 8,
+      "pearson_r": 0.7176644953469806,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 24,
+      "best_banc": 11,
+      "pearson_r": 0.7169468105354371,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 7,
+      "best_banc": 6,
+      "pearson_r": 0.703701076587779,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 18,
+      "best_banc": 6,
+      "pearson_r": 0.7014556940317414,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 1,
+      "best_banc": 4,
+      "pearson_r": 0.6974812790363344,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 5,
+      "best_banc": 13,
+      "pearson_r": 0.6895808010133038,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 17,
+      "best_banc": 12,
+      "pearson_r": 0.6791746811459917,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 3,
+      "best_banc": 3,
+      "pearson_r": 0.6691139664834003,
+      "banc_already_matched": true,
+      "beats_null": false,
+      "kind": "points at a matched BANC class but below the null"
+    },
+    {
+      "fafb_class": 28,
+      "best_banc": 14,
+      "pearson_r": 0.35333128992423624,
+      "banc_already_matched": false,
+      "beats_null": false,
+      "kind": "best partner is an unmatched BANC class"
+    }
+  ],
+  "n_unpaired_toward_matched": 18,
+  "n_unpaired_splits": 0,
+  "share_of_banc_classes_matched": 0.06666666666666667,
+  "share_of_fafb_classes_matched": 0.034482758620689655,
+  "conclusion": "10 mutual best partners were found between BANC's 15 classes and FAFB's 29; 1 of them beat the metric-permutation null's p95 of 0.915 (per-pair p from 0.0014 to 0.0014, correlations 0.970 to 0.970). That is 1 of 15 BANC classes (7%) and 1 of 29 FAFB classes (3%) with a cross-connectome partner. A class outside that set is not shown to reproduce, so a quantitative claim indexed by its number is a within-connectome claim. This is the cross-dataset test of the CLASSES that review_figure_6.md M5 says the paper does not have. The larger vocabulary's unmatched share is NOT a failure to reproduce: mutual-best matching admits at most min(K) pairs, and 18 of 19 unpaired FAFB classes have their best partner in a BANC class that already has one (0 beating the null), which is a finer cut of reproduced structure rather than structure BANC lacks. Independently, non-NP status -- never an input to the matching -- agrees on 6/10 pairs against a per-pair chance of 0.598, which is an out-of-sample check on the correspondence."
+}

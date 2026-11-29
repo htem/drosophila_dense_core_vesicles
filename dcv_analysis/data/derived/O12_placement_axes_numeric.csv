@@ -1,0 +1,41 @@
+comp,predictor,quintile,x_median,x_q25,x_q75,rel_rate,n_neurons,x_unit,rel_rate_recomputed,variant
+axon,log_r,1,56,46.5,61,0.10,6878,"nm (radius, linear)",0.10,log_r[nrad]/cablequint
+axon,log_r,2,112,109,114.5,0.08,6875,"nm (radius, linear)",0.08,log_r[nrad]/cablequint
+axon,log_r,3,151.5,150,153,0.13,6872,"nm (radius, linear)",0.13,log_r[nrad]/cablequint
+axon,log_r,4,205.7,202,210,0.43,6872,"nm (radius, linear)",0.43,log_r[nrad]/cablequint
+axon,log_r,5,407.5,377,436,4.26,6861,"nm (radius, linear)",4.26,log_r[nrad]/cablequint
+axon,strahler,1,1,1,1,0.78,6879,order,0.78,strahler[s_all]/orders1-5+
+axon,strahler,2,2,2,2,1.42,6875,order,1.42,strahler[s_all]/orders1-5+
+axon,strahler,3,3,3,3,1.03,6814,order,1.03,strahler[s_all]/orders1-5+
+axon,strahler,4,4,4,4,0.66,5766,order,0.66,strahler[s_all]/orders1-5+
+axon,strahler,5,5,5,5,0.50,1677,order,0.50,strahler[s_all]/orders1-5+
+axon,norm_str,1,0,0,0,0.79,6879,0-1,0.79,"norm_str[s_all,segmax]/fixed0.2_floor"
+axon,norm_str,2,0.3333,0.25,0.3333,1.43,5766,0-1,1.43,"norm_str[s_all,segmax]/fixed0.2_floor"
+axon,norm_str,3,0.5,0.5,0.5,1.15,2725,0-1,1.15,"norm_str[s_all,segmax]/fixed0.2_floor"
+axon,norm_str,4,0.6667,0.6667,0.75,0.90,5766,0-1,0.90,"norm_str[s_all,segmax]/fixed0.2_floor"
+axon,norm_str,5,1,1,1,0.55,6875,0-1,0.55,"norm_str[s_all,segmax]/fixed0.2_floor"
+axon,geo_um,1,151.4,133.7,160.7,0.62,3866,um,0.62,geo_um/cablequint
+axon,geo_um,2,190.2,183.1,198,0.84,4687,um,0.84,geo_um/cablequint
+axon,geo_um,3,227.4,219.4,234.3,1.00,4655,um,1.00,geo_um/cablequint
+axon,geo_um,4,272.9,260.6,287.3,1.12,3755,um,1.12,geo_um/cablequint
+axon,geo_um,5,351.1,329.6,393.9,1.42,2027,um,1.42,geo_um/cablequint
+dendrite,log_r,1,52,49,54,0.07,6938,"nm (radius, linear)",0.07,log_r[nrad]/cablequint
+dendrite,log_r,2,94,93,95,0.07,6937,"nm (radius, linear)",0.07,log_r[nrad]/cablequint
+dendrite,log_r,3,127,126,128,0.13,6936,"nm (radius, linear)",0.13,log_r[nrad]/cablequint
+dendrite,log_r,4,172,170,174,0.37,6935,"nm (radius, linear)",0.37,log_r[nrad]/cablequint
+dendrite,log_r,5,282,266,300,4.35,6925,"nm (radius, linear)",4.35,log_r[nrad]/cablequint
+dendrite,strahler,1,1,1,1,0.55,6939,order,0.55,strahler[s_all]/orders1-5+
+dendrite,strahler,2,2,2,2,1.30,6935,order,1.30,strahler[s_all]/orders1-5+
+dendrite,strahler,3,3,3,3,1.29,6905,order,1.29,strahler[s_all]/orders1-5+
+dendrite,strahler,4,4,4,4,1.23,6680,order,1.23,strahler[s_all]/orders1-5+
+dendrite,strahler,5,5,5,5,1.16,4821,order,1.16,strahler[s_all]/orders1-5+
+dendrite,norm_str,1,0,0,0,0.62,6939,0-1,0.62,"norm_str[s_all,segmax]/fixed0.2_floor"
+dendrite,norm_str,2,0.25,0.25,0.3333,1.28,6680,0-1,1.28,"norm_str[s_all,segmax]/fixed0.2_floor"
+dendrite,norm_str,3,0.5,0.4,0.5,1.27,5046,0-1,1.27,"norm_str[s_all,segmax]/fixed0.2_floor"
+dendrite,norm_str,4,0.75,0.6667,0.75,1.26,6680,0-1,1.26,"norm_str[s_all,segmax]/fixed0.2_floor"
+dendrite,norm_str,5,1,1,1,1.14,6935,0-1,1.14,"norm_str[s_all,segmax]/fixed0.2_floor"
+dendrite,geo_um,1,110,100.1,116.3,0.63,5478,um,0.63,geo_um/cablequint
+dendrite,geo_um,2,139.5,136.4,142.9,0.85,5849,um,0.85,geo_um/cablequint
+dendrite,geo_um,3,166.3,162.7,169.6,0.95,5746,um,0.95,geo_um/cablequint
+dendrite,geo_um,4,196.9,189.8,203.9,1.06,5024,um,1.06,geo_um/cablequint
+dendrite,geo_um,5,239.8,232,257.7,1.52,3046,um,1.52,geo_um/cablequint

@@ -1,0 +1,106 @@
+section,key,value,note
+threshold,packet_share_cut,0.29946027310968876,"2-component GMM on share of off-synapse NP-DCVs in packets; BIC 1 comp -11181, 2 comp -11573; means 0.20, 0.46"
+threshold,log10_density_cut,-0.6817003493989902,"2-component GMM on log10 off-synapse NP-DCVs per um, compartments below the packet cut (n 7174); BIC 1 comp 7354, 2 comp 7321; means -0.97, -0.40"
+check,all_continuous_median_g0,3.0148895813335823,"pair correlation, 0-0.5 um, observed / uniform"
+check,all_continuous_median_cv_ratio,1.5002971569797254,gap CV / same on uniform placements
+check,all_continuous_n,1564,
+check,all_packets_median_g0,7.345173738096984,"pair correlation, 0-0.5 um, observed / uniform"
+check,all_packets_median_cv_ratio,2.7220822979325394,gap CV / same on uniform placements
+check,all_packets_n,17556,
+check,all_sparse_median_g0,4.655732630752979,"pair correlation, 0-0.5 um, observed / uniform"
+check,all_sparse_median_cv_ratio,1.3564196204087187,gap CV / same on uniform placements
+check,all_sparse_n,1400,
+check,off_continuous_median_g0,3.2063841646389557,"pair correlation, 0-0.5 um, observed / uniform"
+check,off_continuous_median_cv_ratio,1.5049366815817828,gap CV / same on uniform placements
+check,off_continuous_n,3496,
+check,off_packets_median_g0,7.567397907433607,"pair correlation, 0-0.5 um, observed / uniform"
+check,off_packets_median_cv_ratio,1.9750938521643235,gap CV / same on uniform placements
+check,off_packets_n,12898,
+check,off_sparse_median_g0,4.791651504505612,"pair correlation, 0-0.5 um, observed / uniform"
+check,off_sparse_median_cv_ratio,1.415617928340008,gap CV / same on uniform placements
+check,off_sparse_n,3678,
+share_off,axon|packets,0.7654789719626168,n compartments 6848
+share_off,axon|continuous,0.11214953271028037,n compartments 6848
+share_off,axon|sparse,0.1223714953271028,n compartments 6848
+share_off,dendrite|packets,0.60215672178289,n compartments 6955
+share_off,dendrite|continuous,0.05492451473759885,n compartments 6955
+share_off,dendrite|sparse,0.34291876347951117,n compartments 6955
+share_off,pnl|packets,0.5039965121348641,n compartments 6881
+share_off,pnl|continuous,0.3409388170324081,n compartments 6881
+share_off,pnl|sparse,0.1550646708327278,n compartments 6881
+share_off,all compartments|packets,0.6235737768323342,n compartments 20684
+share_off,all compartments|continuous,0.1690195320054148,n compartments 20684
+share_off,all compartments|sparse,0.20740669116225102,n compartments 20684
+share_all,axon|packets,0.9804607757363663,n compartments 6858
+share_all,axon|continuous,0.013269174686497522,n compartments 6858
+share_all,axon|sparse,0.006270049577136191,n compartments 6858
+share_all,dendrite|packets,0.8344827586206897,n compartments 6960
+share_all,dendrite|continuous,0.016522988505747127,n compartments 6960
+share_all,dendrite|sparse,0.14899425287356322,n compartments 6960
+share_all,pnl|packets,0.7301264351111757,n compartments 6881
+share_all,pnl|continuous,0.19735503560528994,n compartments 6881
+share_all,pnl|sparse,0.07251852928353437,n compartments 6881
+share_all,all compartments|packets,0.8481569157930334,n compartments 20699
+share_all,all compartments|continuous,0.0755592057587323,n compartments 20699
+share_all,all compartments|sparse,0.07628387844823421,n compartments 20699
+neuron_off,median_share_in_packets,0.40372670807453415,n neurons 6975
+neuron_off,median_share_null,0.0,mean 0.0035; same rule on 3 uniform placements; Wilcoxon obs vs null P 0
+neuron_off,median_share_cal,0.2939914163090129,calibre null; its own null share median 0.000
+neuron_off,frac_neurons_with_packet,0.9825089605734767,
+neuron_all,median_share_in_packets,0.6841746248294679,n neurons 6975
+neuron_all,median_share_null,0.0,mean 0.0015; same rule on 3 uniform placements; Wilcoxon obs vs null P 0
+neuron_all,median_share_cal,0.3770801166580889,calibre null; its own null share median 0.000
+neuron_all,frac_neurons_with_packet,0.9998566308243727,
+packet_off,axon|dcv_per_packet,16.0,IQR 10-29; n packets 70401
+packet_off,axon|extent_um,1.3592451810836792,IQR 1.20-2.37
+packet_off,axon|gap_um,10.888695504547629,path distance to the nearest other packet centre
+packet_off,dendrite|dcv_per_packet,15.0,IQR 9-29; n packets 67638
+packet_off,dendrite|extent_um,2.1037869453430176,IQR 1.26-4.32
+packet_off,dendrite|gap_um,10.629194910382939,path distance to the nearest other packet centre
+packet_off,pnl|dcv_per_packet,14.0,IQR 8-25; n packets 20426
+packet_off,pnl|extent_um,2.2129960656166077,IQR 1.23-4.47
+packet_off,pnl|gap_um,11.668010493797334,path distance to the nearest other packet centre
+packet_off,all compartments|dcv_per_packet,15.0,IQR 9-29; n packets 158465
+packet_off,all compartments|extent_um,1.4468533992767334,IQR 1.23-4.10
+packet_off,all compartments|gap_um,10.86131795832242,path distance to the nearest other packet centre
+varicosity_off,axon|rel,1.4225512480937372,matched 0.923; neurons 6247; packet > matched in 0.99; Wilcoxon P 0
+varicosity_off,axon|rel_swc,1.4886060314332035,matched 0.888; neurons 6247; packet > matched in 0.99; Wilcoxon P 0
+varicosity_off,axon|locmax,0.21621621621621623,matched 0.140; neurons 6247; packet > matched in 0.63; Wilcoxon P 4e-211
+varicosity_off,axon|pre_per_um,0.0,matched 0.000; neurons 6247; packet > matched in 0.11; Wilcoxon P 2.9e-17
+varicosity_off,dendrite|rel,1.4618468771960031,matched 0.984; neurons 5990; packet > matched in 0.96; Wilcoxon P 0
+varicosity_off,dendrite|rel_swc,1.5671084410504241,matched 0.966; neurons 5990; packet > matched in 0.95; Wilcoxon P 0
+varicosity_off,dendrite|locmax,0.2857142857142857,matched 0.150; neurons 5990; packet > matched in 0.68; Wilcoxon P 4.6e-298
+varicosity_off,dendrite|pre_per_um,0.0,matched 0.000; neurons 5990; packet > matched in 0.08; Wilcoxon P 0.011
+varicosity_off,pnl|rel,1.2427312459513284,matched 1.009; neurons 5974; packet > matched in 0.91; Wilcoxon P 0
+varicosity_off,pnl|rel_swc,1.257059134162378,matched 1.013; neurons 5974; packet > matched in 0.88; Wilcoxon P 0
+varicosity_off,pnl|locmax,0.5,matched 0.200; neurons 5974; packet > matched in 0.72; Wilcoxon P 0
+varicosity_off,pnl|pre_per_um,0.0,matched 0.000; neurons 5974; packet > matched in 0.07; Wilcoxon P 0.0087
+varicosity_off,all compartments|rel,1.399470093088035,matched 0.963; neurons 6798; packet > matched in 0.99; Wilcoxon P 0
+varicosity_off,all compartments|rel_swc,1.4625192461576908,matched 0.943; neurons 6798; packet > matched in 0.99; Wilcoxon P 0
+varicosity_off,all compartments|locmax,0.29411764705882354,matched 0.154; neurons 6798; packet > matched in 0.83; Wilcoxon P 0
+varicosity_off,all compartments|pre_per_um,0.0,matched 0.000; neurons 6798; packet > matched in 0.04; Wilcoxon P 1.7e-07
+varicosity_all,axon|rel,2.0795911848524167,matched 1.016; neurons 6768; packet > matched in 1.00; Wilcoxon P 0
+varicosity_all,axon|rel_swc,2.337652633879017,matched 1.017; neurons 6768; packet > matched in 1.00; Wilcoxon P 0
+varicosity_all,axon|locmax,0.4780193236714976,matched 0.132; neurons 6768; packet > matched in 0.98; Wilcoxon P 0
+varicosity_all,axon|pre_per_um,3.000452923674576,matched 0.347; neurons 6768; packet > matched in 0.99; Wilcoxon P 0
+varicosity_all,dendrite|rel,1.931560735784825,matched 1.016; neurons 6486; packet > matched in 0.98; Wilcoxon P 0
+varicosity_all,dendrite|rel_swc,2.213998867140581,matched 1.012; neurons 6486; packet > matched in 0.97; Wilcoxon P 0
+varicosity_all,dendrite|locmax,0.39869281045751637,matched 0.150; neurons 6486; packet > matched in 0.86; Wilcoxon P 0
+varicosity_all,dendrite|pre_per_um,1.0808537870699109,matched 0.000; neurons 6486; packet > matched in 0.77; Wilcoxon P 0
+varicosity_all,pnl|rel,1.4593529221331774,matched 1.016; neurons 6416; packet > matched in 0.96; Wilcoxon P 0
+varicosity_all,pnl|rel_swc,1.4964128449572769,matched 1.023; neurons 6416; packet > matched in 0.94; Wilcoxon P 0
+varicosity_all,pnl|locmax,0.5,matched 0.182; neurons 6416; packet > matched in 0.79; Wilcoxon P 0
+varicosity_all,pnl|pre_per_um,0.0,matched 0.000; neurons 6416; packet > matched in 0.45; Wilcoxon P 0
+varicosity_all,all compartments|rel,2.011202987208044,matched 1.015; neurons 6918; packet > matched in 1.00; Wilcoxon P 0
+varicosity_all,all compartments|rel_swc,2.2644876597924286,matched 1.015; neurons 6918; packet > matched in 1.00; Wilcoxon P 0
+varicosity_all,all compartments|locmax,0.4556258790436005,matched 0.141; neurons 6918; packet > matched in 0.99; Wilcoxon P 0
+varicosity_all,all compartments|pre_per_um,2.2757699185343827,matched 0.176; neurons 6918; packet > matched in 0.97; Wilcoxon P 0
+repro,axon|within_type,0.6271004298554123,"shuffled 0.614; permutation P 0.147; neurons 6848, types with >= 2 1585"
+repro,axon|left_right,0.822268326417704,"types 1446; shuffled 0.719; permutation P 0.000999; Spearman of type-median packet share L vs R 0.55, P 4.6e-115"
+repro,dendrite|within_type,0.5961296970087259,"shuffled 0.483; permutation P 0.000999; neurons 6955, types with >= 2 1609"
+repro,dendrite|left_right,0.7278350515463917,"types 1455; shuffled 0.544; permutation P 0.000999; Spearman of type-median packet share L vs R 0.61, P 8e-147"
+repro,pnl|within_type,0.527857935627081,"shuffled 0.394; permutation P 0.000999; neurons 6881, types with >= 2 1586"
+repro,pnl|left_right,0.6012396694214877,"types 1452; shuffled 0.434; permutation P 0.000999; Spearman of type-median packet share L vs R 0.38, P 7.7e-51"
+exemplar,continuous,720575940632922338,"SLP016; rule: pnl, >= 30 off-synapse NP-DCVs, nearest the pattern median in SD-scaled (log10 density, packet share)"
+exemplar,packets,720575940637288782,"CB3399; rule: pnl, >= 30 off-synapse NP-DCVs, nearest the pattern median in SD-scaled (log10 density, packet share)"
+exemplar,sparse,720575940627942010,"WED094a; rule: pnl, >= 30 off-synapse NP-DCVs, nearest the pattern median in SD-scaled (log10 density, packet share)"

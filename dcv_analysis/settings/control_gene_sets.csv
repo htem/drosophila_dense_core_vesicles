@@ -1,0 +1,5 @@
+gene,set,alt,description
+GlyS,glycogen,,"Glycogen synthase (CG6904): builds glycogen. Control for DCV detections being glycogen granules (Saez et al. 2014; Sinadinos et al. 2014; ASB 2026-11-24)."
+GlyP,glycogen,,"Glycogen phosphorylase (CG7254): breaks glycogen down. Same control."
+Glycogenin,glycogen,Gyg,"Glycogenin (CG9480): primes each glycogen granule. Older FlyBase symbol Gyg, the spelling in the Cachero et al. 2026 tables."
+Hmgs,mevalonate,,"HMG-CoA synthase (CG4311): mevalonate (isoprenoid and sterol) pathway, NOT glycogen metabolism, so it is its own set. Added beside the glycogen genes at ASB's request (2026-11-24, 'hMGS')."

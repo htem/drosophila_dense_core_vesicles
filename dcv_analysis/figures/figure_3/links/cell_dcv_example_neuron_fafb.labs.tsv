@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Presynapses fill the axon; the dendrite takes the input (FAFB 720575940608029707)"
+"subtitle"	"Segmentation mesh split by the skeleton's compartment labels transferred to the nearest mesh vertex: axon, dendrite, linker and primary neurite; boundary faces are gray. The nucleus (near-black) is its own mesh from the FAFB nucleus segmentation. 1,280 presynapses and 535 postsynapses drawn; the neuron's 21,517 DCV detections are not overlaid here -- the companion density panel shows them. Mesh decimated to 30,000 faces for drawing. Anterior view, dorsal up, turned 8 deg counter-clockwise in the image plane so the arbour fills the slot (Figure 3a/b, 2026-11-11)."
+"caption"	

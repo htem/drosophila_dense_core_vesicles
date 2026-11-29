@@ -1,0 +1,10 @@
+cell_type,order,share,share_pct,neurons,dcvs,sc,split,separation,in_fafb
+l_NSC_ITP,1,0.827,99.9,9,13580,visceral_circulatory,test,,True
+CB1026,2,0.139,97.0,6,7155,central_brain_intrinsic,test,1.315,True
+DNp62,3,0.117,96.0,2,18374,descending,test,0.99,True
+MLt5,4,0.214,98.8,27,5600,optic_lobe_intrinsic,test,0.865,True
+DNp27,5,0.111,95.7,2,14505,descending,test,0.575,True
+Li11,6,0.136,96.9,36,2323,optic_lobe_intrinsic,test,0.498,True
+SLP403,7,0.131,96.6,4,1661,central_brain_intrinsic,test,0.277,True
+lLN2P,8,,,8,,central_brain_intrinsic,,,True
+IN14A006,9,,,4,,ventral_nerve_cord_intrinsic,,,False

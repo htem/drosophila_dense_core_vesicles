@@ -1,0 +1,12 @@
+{
+  "w_in": 5.3022,
+  "h_in": 3.2,
+  "left": 1.2613,
+  "right": 5.2469,
+  "top": 0.254,
+  "bottom": 2.4747,
+  "n_panels": 3,
+  "x_axis": true,
+  "asset": "cell_rule_calibration_combined_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

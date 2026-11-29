@@ -1,0 +1,12 @@
+{
+  "w_in": 5.1422,
+  "h_in": 12.2323,
+  "left": 0,
+  "right": 5.1422,
+  "top": 0,
+  "bottom": 12.2323,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "lmem_np_gallery_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

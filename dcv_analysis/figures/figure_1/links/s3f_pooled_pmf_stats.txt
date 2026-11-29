@@ -1,0 +1,38 @@
+Pooled cargo and machinery detections per cell, ten arms at one depth
+---------------------------------------------------------------------
+Date: 2026-11-09 22:34:19
+
+Every cell thinned to 2,817 UMI, the common depth reachable by all ten arms. The count is
+DISTINCT genes detected from the pooled set of neuropeptide precursors plus processing
+machinery, so it is a count of detections and not an expression level.
+
+THE GENE POOLS DIFFER SEVERAL-FOLD AND THAT CAPS THE COUNT BEFORE ANY BIOLOGY: 57-58 genes
+for the five fly arms, 17 (ant), 18 (bee), 22-23 (mosquito) and 76 (spider). A cell cannot
+detect a gene its annotation does not name. The repertoire-matched comparison, which
+subsamples every arm to a common pool, is in data/derived/s3e_peptide_diversity.csv and shows that
+most of the apparent species difference is pool size -- the spider's median of 5 falls to
+1.83 at a 17-gene pool against the fly nerve cord's 0.00.
+
+SO THIS PANEL IS A DESCRIPTION OF WHAT EACH DATASET CONTAINS, not a species comparison. It is
+the fly arms' relation to each other that is interpretable without a pool correction, all
+five sharing a 57-58 gene pool: the adult central brain sits highest (median 5) and the
+embryo lowest (median 1), with larva, pupal optic and adult nerve cord between at 2.
+
+Modality differs too: ant, bee and mosquito are single-NUCLEUS, the rest whole-cell.
+
+THE PANEL IS CLIPPED AT k = 17 of the table's 20. Mass beyond it: 0.304% of cells for the
+spider, 0.002% for the fly central brain, exactly zero for the other eight arms.
+
+
+|    |arm                          |group | pool_genes| n_cells| median|
+|:---|:----------------------------|:-----|----------:|-------:|------:|
+|1   |fly embryo (Seroka)          |fly   |         57|   25989|      1|
+|22  |fly larva (Cocanougher)      |fly   |         58|     852|      2|
+|43  |fly optic, pupal (Kurm.)     |fly   |         58|  172940|      2|
+|85  |fly nerve cord (Cachero)     |fly   |         58|  302765|      2|
+|127 |honeybee brain (Li)          |sp    |         18|     879|      3|
+|106 |ant brain (Li)               |sp    |         17|   22194|      4|
+|64  |fly central brain (Allen 26) |fly   |         58|  143646|      5|
+|169 |mosquito cord (t011)         |sp    |         23|   11562|      5|
+|148 |mosquito brain (t010)        |sp    |         22|   42843|      6|
+|190 |spider brain (Jin)           |sp    |         76|   14486|      7|

@@ -1,0 +1,29 @@
+quantity,n_pn,term,var,share
+rn_load,259,side-specific,0,0
+rn_load,259,animal-specific type,0.516298747941271,0.231507732327657
+rn_load,259,shared type (both animals),0,0
+rn_load,259,individual PN,1.71385893513146,0.768492267672343
+rn_load_w,259,side-specific,0,0
+rn_load_w,259,animal-specific type,0.474406267341881,0.270244222743134
+rn_load_w,259,shared type (both animals),0,0
+rn_load_w,259,individual PN,1.28106610696601,0.729755777256866
+rn_n200,259,side-specific,0,0
+rn_n200,259,animal-specific type,0.761713641580111,0.150955314713891
+rn_n200,259,shared type (both animals),0,0
+rn_n200,259,individual PN,4.28424080542829,0.849044685286109
+oth_load,259,side-specific,0.0499993554306545,0.104848178715344
+oth_load,259,animal-specific type,0.155831858038899,0.326777942645026
+oth_load,259,shared type (both animals),0.17068874782741,0.357932700987069
+oth_load,259,individual PN,0.10035389615362,0.21044117765256
+oth_load_w,259,side-specific,0.0543521394435001,0.105864797501241
+oth_load_w,259,animal-specific type,0.163186321868681,0.31784741311901
+oth_load_w,259,shared type (both animals),0.20294224191205,0.395282312056924
+oth_load_w,259,individual PN,0.0929301824184961,0.181005477322825
+dens_um,259,side-specific,0.0961442775657492,0.155746418252404
+dens_um,259,animal-specific type,0.131879173102701,0.213634231520312
+dens_um,259,shared type (both animals),0.0679154962344526,0.110017939186417
+dens_um,259,individual PN,0.321373981667544,0.520601411040866
+ratio_w,259,side-specific,0,0
+ratio_w,259,animal-specific type,0.276115316119028,0.188755145751195
+ratio_w,259,shared type (both animals),0,0
+ratio_w,259,individual PN,1.18670740598565,0.811244854248806

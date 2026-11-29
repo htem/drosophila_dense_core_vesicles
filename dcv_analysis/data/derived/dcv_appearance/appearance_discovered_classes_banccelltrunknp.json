@@ -1,0 +1,33 @@
+{
+ "date": "2026-10-23",
+ "k": 17,
+ "K": 17,
+ "n_detections": 2006587,
+ "suffix": "_banccelltrunknp",
+ "pcs": 6,
+ "method": "leiden-2D ADOPTED (ROADMAP 470c, ASB: 'Go with Leiden in 2D'; _banccelltrunknp vocabulary, ROADMAP 468.3/470f): leiden (RBConfiguration) res 0.027 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b; propagated to the corpus by 1-NN in 6-PC space via the layout crops",
+ "shares": [
+  0.17639,
+  0.15172,
+  0.11842,
+  0.11334,
+  0.10074,
+  0.09005,
+  0.06276,
+  0.06003,
+  0.04772,
+  0.02457,
+  0.0152,
+  0.01491,
+  0.01214,
+  0.00371,
+  0.00332,
+  0.00321,
+  0.00179
+ ],
+ "ari_vs_pc_graph_on_layout": NaN,
+ "K_discovered": true,
+ "K_source": "discovered: Leiden res swept on the 30-NN graph over the FIXED 2D layout, largest res with K(>=1%) in the 9-14 band -> res 0.06 (ROADMAP 470b.1/470c)",
+ "lineage": "supersedes the PC-graph Leiden K=11 vocabulary (git history)",
+ "seed": 42
+}

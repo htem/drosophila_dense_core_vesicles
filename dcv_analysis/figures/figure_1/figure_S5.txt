@@ -1,0 +1,113 @@
+Figure S5. Developmental origin, the fan-shaped body, the size controls, which neuronal metrics track somatic DCV density, and the transcriptome across hemilineages. Related to Figure 1.
+
+Developmental groupings of soma DCV density, the size control, the survey of neuronal metrics,
+and the single-cell readout that tracks vesicle load across hemilineages. Absolute densities
+differ between connectomes, so every comparison between them is made within a connectome. (a)
+Soma NP-DCV density of fan-shaped body layers and cell-type families in FAFB; color, the
+neuropeptide reported for the type; filled circles, protein-level evidence; open triangles, RNA
+evidence only. (b) Soma NP-DCV density against soma volume, per neuron, in each connectome.
+Shade, number of neurons per hexagon; black line, least-squares fit on log axes. (c) Spearman ρ
+of each neuronal metric with DCV density, per neuron, in four readouts: soma DCV density and
+DCVs outside the soma per μm of cable, in FAFB and in BANC. Outlined cells, |ρ| ≥ 0.1; dash,
+not measured. Abbreviations: axon-dend., axon-dendrite; 1° dend., primary dendrite; mito.,
+mitochondria; vol., volume. (d) The hemilineages with the highest and lowest median soma NP-DCV
+density in each region (central brain in FAFB and BANC, BANC nerve cord), and the BANC nerves
+ranked by DCVs per μm of cable; fill, region. (e) Each gene's correlation, across nerve-cord
+hemilineages, with median soma DCV density; dashed lines, permutation thresholds. Gene ontology
+terms (3,062) ranked by their genes' correlations: highest, V-type ATPase, glycolysis,
+trans-Golgi clathrin coats; lowest, RNA splicing. (f) Nplp1 detection against median soma
+NP-DCV density, one point per nerve-cord hemilineage. (g) Detection of each
+processing-machinery gene and Nplp1 in four other arthropods, beside the Drosophila range;
+n.o., no ortholog mapped; †, amidation enzyme. (h) Number of neuropeptide-precursor and
+machinery genes detected per cell, in each atlas, at a common sequencing depth; solid lines,
+Drosophila; dashed lines, other arthropods. Each atlas's gene pool caps its count. On the soma
+NP-DCV density axes of (a), (b), (d) and (f), dotted lines are percentiles of soma NP-DCV
+density and the gold-brown dashed line is the NP-DCV threshold.
+
+(a) Central complex: soma NP-DCV density by fan-shaped body layer and by cell-type family
+(FAFB). TWO halves of one axis. LEFT, fan-shaped body tangential types (FB1x-FB9x) by LAYER
+(ventral FBl1 -> dorsal FBl9): a tangential neuron lives in its layer, so the layer is a
+property of the cell. RIGHT, the columnar and ring families by FAMILY -- they span layers, so a
+layer axis would be a claim their neurons do not support. Violin + boxplot per column. Neurons
+per column: FBl1 26, FBl2 82, FBl3 38, FBl4 69, FBl5 85, FBl6 127, FBl7 94, FBl8 37, FBl9 31,
+PFN 433, hDelta 186, ER 278, vDelta 382, FC 233, PFL 49, FS 287, FR 37, EPG 51, PEG 19, PEN 42,
+ExR 26, EL 17. Axis floor at the 1st percentile of FAFB soma NP-DCV density (0.00028); 1
+neuron(s) below it drawn at the floor. Dashed gold-brown: NP-DCV threshold. Dotted: 1st-99th
+percentiles of all FAFB scored somata, labeled on the right. Colored points (six most frequent
+peptides; the rest gray, 'other'): FB neurons with a known peptide, colored by (first listed)
+peptide. Shape: filled circle = protein-level evidence, open triangle = RNA only. Most FB
+peptide assignments come from EASI-FISH, an RNA method; the protein-level points are hDeltaK
+(30 neurons). That is why the points sit largely below the line: the threshold was fitted by
+cell-type ROC on protein/immuno types. Points under the threshold here are a difference in
+evidence type, not a failure of the threshold.
+
+(b) Soma NP-DCV density tracks soma size in both connectomes. The size control for the metric
+survey below it (c): a metric that correlates with DCV density must beat this baseline before
+it is read as biology. Both volumes are in cubic micrometers, from each connectome's soma
+segmentation. Hexagon shade: number of neurons (darker = more), log scale. Black line:
+least-squares fit on log axes; dashed gold-brown: that connectome's NP-DCV threshold; dotted:
+its 1st-99th percentiles of soma NP-DCV density (NP-DCV volume / soma volume). FAFB BANC.
+
+(c) Spearman correlation of DCV density with each neuronal metric, PER NEURON. One detector,
+read out two ways in each connectome: soma DCV density, and the DCVs outside the soma (inside a
+neuropil, so soma, primary neurite and rind are excluded) per micrometer of cable, on the same
+neurons. Metrics that scale with size enter per micrometer of cable. Mitochondria are
+host-mapped counts per micrometer of cable, and the excess is the residual of log count on log
+cable, log caliber and log input and output synapses. In the output-synapse column and the
+excess fit, efferent neurons are excluded: their axons leave the dataset, so their own
+presynapses are incomplete. Outlined is |rho| >= 0.1; there is no significance test, because at
+this n every cell would pass one. The closing rule is measured ACROSS CELL TYPES rather than
+across neurons: no metric reproducing across both connectomes survives partialling out soma
+volume.
+
+(d) Soma NP-DCV density by hemilineage, both connectomes. Top 15 and bottom 6 hemilineages per
+panel by median soma NP-DCV density (n ≥ 20), FAFB central brain | BANC central brain | BANC
+nerve cord | BANC nerves; fill = region (central brain, gnathal ganglion, nerve cord). Dashed
+gold-brown: NP-DCV threshold for that facet's measurement; no threshold on the nerve facet.
+Dotted: that connectome's 1st-99th percentiles of soma NP-DCV density (soma facets only).
+Densities are NOT comparable between datasets in absolute terms (~4x scale difference), which
+is why the x scales are free and no hemilineage is compared across panels. Axis clipped at the
+0.2nd percentile; 55 neurons fall below the view but are included in every violin and box.
+Black dots: neurons with protein-level peptide evidence. THE FOURTH PANEL IS A DIFFERENT
+MEASUREMENT: nerve neurons are afferent or efferent and have no soma in the volume, so soma DCV
+is undefined for all of them; BANC nerves are shown on neuropeptidergic whole-cell DCVs per
+micrometer of cable instead, with no DCV-rich cut (none is fitted on that measure). Left and
+right copies of a nerve are pooled. Nerves with n ≥ 20 are drawn, colored by region: gnathal
+ganglion for the pharyngeal, accessory pharyngeal and maxillary-labial nerves, otherwise the
+region of most of their neurons.
+
+(e) Every gene against vesicle load, across nerve-cord hemilineages. Spearman rho of each
+gene's per-hemilineage expression against BANC median soma DCV DENSITY, 32 hemilineages, over
+the genes detected in >= 5% of cells in at least half of them. Density not count: x is counts
+per 10,000 UMI, a concentration, and a DCV count is a total (count vs soma volume rho +0.92;
+density +0.56). Dashed is BH q = 0.05. At n = 32 the hits are not independent, so read them as
+one axis. DOTTED VERTICAL is the family-wise permutation bar (|rho| >= 0.71, 2,000
+max-statistic draws): 297 genes clear BH (109 of them uncharacterized or repeat features, left
+unlabeled) but only 22 clear it, one of them curated. Read the 297 genes clearing the bar carry
+about 4 independent dimensions between them, not 297.
+
+(f) Nplp1 detection against vesicle load across nerve-cord hemilineages. One point per
+hemilineage, the developmental unit shared by the adult connectome (BANC) and the pupal
+transcriptome (Cachero, mature cells). x, the percentage of a hemilineage's cells with Nplp1
+detected after thinning to a common depth, with counts summed over the four pupal stages. y,
+the hemilineage's median soma DCV density in BANC. Point size, the hemilineage's BANC neuron
+count; purple, hemilineages that contain a neuron with a literature-reported neuropeptide;
+dashed ring, hemilineages that contain efferent neurons. Gray line, least-squares fit on log
+axes without 27X, a small hemilineage of undetermined identity. Gray bars, bootstrap 95%
+interval on each median. Dotted lines, percentiles of soma DCV density over all scored BANC
+neurons; gold-brown dashed line, the DCV-rich threshold. Labeled points are the
+known-neuropeptidergic hemilineages and the extremes of each axis. Spearman ρ = 0.74 over 32
+hemilineages (bootstrap 95% CI 0.52–0.86); 0.72 without 27X.
+
+(g) Machinery-gene detection in four other arthropods, against the fly. Percentage of neurons
+detecting each processing-machinery gene and Nplp1 in single-cell atlases of four other
+arthropods (color and shape, species), beside the fly's own range. Gray bar: fly optic-brain
+range; |: fly nerve cord; n.o.: no ortholog; †: amidation enzyme.
+
+(h) How many cargo and machinery genes one cell detects, per atlas. Pooled count of
+neuropeptide precursors plus processing machinery detected per cell at a common 2,817 UMI
+depth, ten arms; Drosophila solid, other arthropods dashed; fly arms in grays. Each arm's gene
+pool caps its count (57-58 fly, 17-23 ant, honeybee and mosquito, 76 spider), so this describes
+what each dataset contains, not a species comparison.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

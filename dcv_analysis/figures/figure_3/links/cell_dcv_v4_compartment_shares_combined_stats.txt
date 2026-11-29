@@ -1,0 +1,46 @@
+Date: 2026-11-11
+Producer: R/figures/f3r_comp_panels.R
+Arm drawn: main. Input data/derived/f3r_comp/f3r_comp_pooled.csv (R/analysis/f3r_compartment_shares.R).
+Legend: Share of all mapped NP-DCVs by compartment, FAFB and BANC. Every neuron with at least one NP-DCV on the final call; roots annotated glia, trachea or not a neuron are left out. Each NP-DCV takes the compartment of the nearest 0.5 um piece of its neuron's split skeleton; soma = within 5 um geodesic (via the nearest skeleton node) or 10 um Euclidean of the skeleton root. Unsplit: neurons whose skeleton carries neither an axon nor a dendrite label, and unlabelled nodes. No skeleton: neurons with NP-DCVs but no skeleton. Drawn as one segment, undetermined = unsplit + no skeleton (ASB 2026-11-10).
+POOLED SHARES (drawn)
+FAFB: soma 22.8%; primary neurite 1.7%; linker 4.4%; dendrite 23.3%; axon 47.4%; unsplit 0.1%; no skeleton 0.2% (n = 158,177,149 NP-DCVs on 139,258 roots, 138,825 with a skeleton)
+BANC: soma 26.3%; primary neurite 1.1%; linker 3.2%; dendrite 24.4%; axon 42.6%; unsplit 0.1%; no skeleton 2.2% (n = 156,193,027 NP-DCVs on 174,594 roots, 157,449 with a skeleton)
+PER-NEURON MEDIAN SHARE (neurons with a skeleton; arm main)
+FAFB: soma 34.3%; primary neurite 1.1%; linker 4.6%; dendrite 11.6%; axon 28.9%; unsplit 0.0%
+BANC: soma 27.9%; primary neurite 1.2%; linker 4.2%; dendrite 23.9%; axon 31.6%; unsplit 0.0%
+SENSITIVITY ARMS (pooled)
+  all_roots:
+    FAFB: soma 22.4%; primary neurite 1.7%; linker 4.3%; dendrite 22.9%; axon 46.5%; unsplit 0.1%; no skeleton 2.1% (n = 161,219,790 NP-DCVs on 144,520 roots, 138,825 with a skeleton)
+    BANC: soma 26.0%; primary neurite 1.1%; linker 3.2%; dendrite 24.2%; axon 42.1%; unsplit 0.1%; no skeleton 3.3% (n = 158,122,480 NP-DCVs on 186,735 roots, 158,117 with a skeleton)
+  strict_split:
+    FAFB: soma 22.8%; primary neurite 1.6%; linker 4.3%; dendrite 18.7%; axon 43.3%; unsplit 8.9%; no skeleton 0.2% (n = 158,177,149 NP-DCVs on 139,258 roots, 138,825 with a skeleton)
+    BANC: soma 26.3%; primary neurite 1.1%; linker 3.2%; dendrite 23.2%; axon 39.0%; unsplit 5.0%; no skeleton 2.2% (n = 156,193,027 NP-DCVs on 174,594 roots, 157,449 with a skeleton)
+  soma_afferent:
+    FAFB: soma 21.7%; primary neurite 1.7%; linker 4.4%; dendrite 23.3%; axon 48.5%; unsplit 0.1%; no skeleton 0.2% (n = 158,177,149 NP-DCVs on 139,258 roots, 138,825 with a skeleton)
+    BANC: soma 26.2%; primary neurite 1.1%; linker 3.2%; dendrite 24.4%; axon 42.7%; unsplit 0.1%; no skeleton 2.2% (n = 156,193,027 NP-DCVs on 174,594 roots, 157,449 with a skeleton)
+  skeleton_only:
+    FAFB: soma 22.9%; primary neurite 1.7%; linker 4.4%; dendrite 23.4%; axon 47.5%; unsplit 0.1% (n = 157,809,401 NP-DCVs on 138,825 roots, 138,825 with a skeleton)
+    BANC: soma 26.9%; primary neurite 1.2%; linker 3.3%; dendrite 25.0%; axon 43.6%; unsplit 0.1% (n = 152,759,026 NP-DCVs on 157,449 roots, 157,449 with a skeleton)
+CHECKS
+  fafb | NP-DCV soma share, pooled, this rule (all roots) | 0.2238 | 
+  fafb | NP-DCV soma share, pooled, this rule (skeletonised roots) | 0.2286 | 
+  fafb | all-detection share NOT in a neuropil, outside-soma table (all its roots) | 0.3182 | 
+  fafb | all-detection share NOT in a neuropil, outside-soma table (roots shared with this table) | 0.3182 | 
+  fafb | NP-DCV soma share, this rule (roots shared with the outside-soma table) | 0.2238 | 
+  fafb | roots shared / this table / outside-soma table |  | 144520 / 144520 / 144646
+  banc | NP-DCV soma share, pooled, this rule (all roots) | 0.2604 | 
+  banc | NP-DCV soma share, pooled, this rule (skeletonised roots) | 0.2691 | 
+  banc | all-detection share NOT in a neuropil, outside-soma table (all its roots) | 0.2978 | 
+  banc | all-detection share NOT in a neuropil, outside-soma table (roots shared with this table) | 0.2978 | 
+  banc | NP-DCV soma share, this rule (roots shared with the outside-soma table) | 0.2604 | 
+  banc | roots shared / this table / outside-soma table |  | 186735 / 186735 / 189739
+  fafb | f3r_pools neuron x comp rows (status ok; axon, dendrite, pnl) | 2.137200e+04 | 
+  fafb | of which found here | 2.137200e+04 | 
+  fafb | of which n_all identical | 2.137200e+04 | 
+  fafb | max |difference| | 0.000000e+00 | 
+  fafb |   NP-DCVs in those rows, f3r_pools / here |  | 32965409 / 32965409
+  banc | f3r_pools neuron x comp rows (status ok; axon, dendrite, pnl) | 2.178900e+04 | 
+  banc | of which found here | 2.178900e+04 | 
+  banc | of which n_all identical | 2.178900e+04 | 
+  banc | max |difference| | 0.000000e+00 | 
+  banc |   NP-DCVs in those rows, f3r_pools / here |  | 34745519 / 34745519

@@ -1,0 +1,2 @@
+title	Each labeled cell type's DCVs, as the network sees them
+subtitle	Per labeled cell type and the held-out motor neurons, the 5 DCVs nearest the type's mean feature, from different neurons where the type has enough (otherwise the next nearest, neurons repeating); the input as the network saw it (cytoplasm-normalised EM inside the segmentation dilated 24 nm, black outside). 256 nm per tile.

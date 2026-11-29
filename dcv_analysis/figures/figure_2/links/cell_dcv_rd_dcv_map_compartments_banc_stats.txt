@@ -1,0 +1,3 @@
+Date: 2026-11-26
+producer: o2/fig2_redirect/panels_rd.py --dataset banc
+compartment counts: {"axon": 40000, "dendrite": 40000, "linker": 40000, "primary_neurite": 40000, "soma": 40000}

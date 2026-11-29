@@ -1,0 +1,3 @@
+dataset,prep_neurons,measured_pn30,included,rich_measured,rich_included,excluded_lt_min,share_rich_included,share_rich_excluded,median_n_np_included,median_n_np_excluded,median_n_pn_included,median_n_pn_excluded,src
+fafb,129377,82181,6072,6953,6072,881,1,1,3914,1192,35,6,data/cache/f3r_trunk_pn/pn5/pn5_dcv_fafb.parquet
+banc,149949,102474,3506,6639,3506,3133,1,1,5607,1696,62,0,data/cache/f3r_trunk_pn/banc/pn_dcv_s_preview.parquet

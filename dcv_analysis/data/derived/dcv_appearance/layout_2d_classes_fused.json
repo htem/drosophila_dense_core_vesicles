@@ -1,0 +1,26 @@
+{
+ "date": "2026-09-09",
+ "k": 15,
+ "k_at_1pct": 14,
+ "method": "leiden (RBConfiguration) res 0.09 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b",
+ "shares": [
+  0.1097,
+  0.10351,
+  0.10232,
+  0.09434,
+  0.08753,
+  0.08048,
+  0.07221,
+  0.07085,
+  0.06123,
+  0.05627,
+  0.04256,
+  0.03923,
+  0.03789,
+  0.03484,
+  0.00704
+ ],
+ "ari_vs_production": 0.4543,
+ "seed": 42,
+ "n_crops": 471988
+}

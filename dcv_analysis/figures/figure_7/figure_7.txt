@@ -1,0 +1,23 @@
+Figure 7. A DCV-rich neuron that raises its partners' gain reallocates sensory drive.
+
+Influence is the steady state of a linear model of the unsigned, input-normalized connectome
+(largest eigenvalue 0.852), one sensory channel driven at a time with the others silenced. A
+modulator raises the gain of its direct postsynaptic partners 1.34-fold. Drive reallocated: the
+share of a readout neuron's summed influence that changes channel. (a) Toy network solved with
+the same model. (b, c) FAFB olfactory subnetwork, 61 channels, read out at lateral horn output
+neurons and Kenyon cells. (d-f) BANC. Efferent neurons are excluded as modulators: their axons
+leave the dataset, so their own presynapses are incomplete.
+
+(a)
+
+(b)
+
+(c)
+
+(d)
+
+(e)
+
+(f)
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

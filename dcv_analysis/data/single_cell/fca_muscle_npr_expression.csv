@@ -1,0 +1,352 @@
+annotation,tissue,gene,mean_expr,frac_pos,n_cells
+adult alary muscle,body,InR,2.6687052,0.8165875045670442,2737
+adult alary muscle,body,AstA-R1,0.07870783,0.0350748995250274,2737
+adult alary muscle,body,AstA-R2,0.013915195,0.0054804530507855,2737
+adult alary muscle,body,Proc-R,2.0772977,0.7058823529411765,2737
+adult alary muscle,body,AkhR,0.004025982,0.0018268176835951,2737
+adult alary muscle,body,Pdfr,0.017616546,0.0080379978078187,2737
+adult alary muscle,body,SPR,0.008416705,0.0036536353671903,2737
+adult alary muscle,body,sNPF-R,0.014249758,0.0065765436609426,2737
+adult alary muscle,body,NPFR,0.007788973,0.0029229082937522,2737
+adult alary muscle,body,Lgr1,0.0031776703,0.0014614541468761,2737
+adult alary muscle,body,Lgr3,0.0,0.0,2737
+adult alary muscle,body,Lgr4,0.006322943,0.0025575447570332,2737
+adult alary muscle,body,AstC-R1,0.032601282,0.0124223602484472,2737
+adult alary muscle,body,AstC-R2,0.00079712505,0.000365363536719,2737
+adult alary muscle,body,CNMaR,0.13628538,0.0588235294117647,2737
+adult alary muscle,body,FMRFaR,0.5605021,0.2250639386189258,2737
+adult alary muscle,body,TrissinR,0.45610124,0.185970040189989,2737
+adult alary muscle,body,RYa-R,0.050836638,0.0233832663500182,2737
+adult alary muscle,body,Dh31-R,0.08856566,0.0383631713554987,2737
+adult alary muscle,body,CCAP-R,0.004283393,0.0018268176835951,2737
+adult alary muscle,body,MsR1,0.004506567,0.0018268176835951,2737
+adult alary muscle,body,MsR2,1.489763,0.4884910485933504,2737
+adult alary muscle,body,Dh44-R1,0.0009180391,0.000365363536719,2737
+adult alary muscle,body,Dh44-R2,0.097509205,0.0438436244062842,2737
+adult alary muscle,body,PK1-R,0.0016624255,0.000730727073438,2737
+adult alary muscle,body,PK2-R1,0.00047029371,0.000365363536719,2737
+adult alary muscle,body,PK2-R2,0.00558998,0.0025575447570332,2737
+adult alary muscle,body,TkR86C,0.0008322764,0.000365363536719,2737
+adult alary muscle,body,TkR99D,0.0,0.0,2737
+adult alary muscle,body,CCKLR-17D1,0.0,0.0,2737
+adult alary muscle,body,CCKLR-17D3,0.0,0.0,2737
+adult alary muscle,body,ETHR,0.0130801555,0.0058458165875045,2737
+adult alary muscle,body,CCHa1-R,0.0032169984,0.0014614541468761,2737
+adult alary muscle,body,CCHa2-R,0.0006309472,0.000365363536719,2737
+adult alary muscle,body,CrzR,0.0006770363,0.000365363536719,2737
+adult alary muscle,body,SIFaR,0.0017821676,0.000730727073438,2737
+adult alary muscle,body,hec,0.0016210268,0.000730727073438,2737
+adult alary muscle,body,rk,0.1847281,0.0694190719766167,2737
+adult alary muscle,body,Lkr,0.0,0.0,2737
+adult heart ventral longitudinal muscle,body,InR,2.101173,0.6964285714285714,112
+adult heart ventral longitudinal muscle,body,AstA-R1,0.040597886,0.0267857142857142,112
+adult heart ventral longitudinal muscle,body,AstA-R2,0.3632606,0.1339285714285714,112
+adult heart ventral longitudinal muscle,body,Proc-R,1.6388626,0.5714285714285714,112
+adult heart ventral longitudinal muscle,body,AkhR,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,Pdfr,0.3228381,0.0982142857142857,112
+adult heart ventral longitudinal muscle,body,SPR,0.023100043,0.0089285714285714,112
+adult heart ventral longitudinal muscle,body,sNPF-R,0.3216936,0.1428571428571428,112
+adult heart ventral longitudinal muscle,body,NPFR,0.012539415,0.0089285714285714,112
+adult heart ventral longitudinal muscle,body,Lgr1,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,Lgr3,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,Lgr4,0.14468224,0.0625,112
+adult heart ventral longitudinal muscle,body,AstC-R1,0.084634915,0.0357142857142857,112
+adult heart ventral longitudinal muscle,body,AstC-R2,0.012539415,0.0089285714285714,112
+adult heart ventral longitudinal muscle,body,CNMaR,0.20689972,0.1160714285714285,112
+adult heart ventral longitudinal muscle,body,FMRFaR,0.22470914,0.0982142857142857,112
+adult heart ventral longitudinal muscle,body,TrissinR,0.42716214,0.1875,112
+adult heart ventral longitudinal muscle,body,RYa-R,0.07211762,0.0357142857142857,112
+adult heart ventral longitudinal muscle,body,Dh31-R,0.2805644,0.125,112
+adult heart ventral longitudinal muscle,body,CCAP-R,0.31697026,0.0892857142857142,112
+adult heart ventral longitudinal muscle,body,MsR1,0.5007393,0.1607142857142857,112
+adult heart ventral longitudinal muscle,body,MsR2,0.10013919,0.0357142857142857,112
+adult heart ventral longitudinal muscle,body,Dh44-R1,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,Dh44-R2,0.38677183,0.1785714285714285,112
+adult heart ventral longitudinal muscle,body,PK1-R,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,PK2-R1,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,PK2-R2,0.064879246,0.0357142857142857,112
+adult heart ventral longitudinal muscle,body,TkR86C,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,TkR99D,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,CCKLR-17D1,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,CCKLR-17D3,0.019909648,0.0089285714285714,112
+adult heart ventral longitudinal muscle,body,ETHR,0.08581932,0.0446428571428571,112
+adult heart ventral longitudinal muscle,body,CCHa1-R,0.05881198,0.0267857142857142,112
+adult heart ventral longitudinal muscle,body,CCHa2-R,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,CrzR,0.05398148,0.0178571428571428,112
+adult heart ventral longitudinal muscle,body,SIFaR,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,hec,0.0,0.0,112
+adult heart ventral longitudinal muscle,body,rk,0.06817854,0.0267857142857142,112
+adult heart ventral longitudinal muscle,body,Lkr,0.0,0.0,112
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,InR,2.58608,0.9411764705882352,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,AstA-R1,0.07983547,0.088235294117647,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,AstA-R2,0.13098487,0.088235294117647,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Proc-R,2.853901,0.9411764705882352,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,AkhR,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Pdfr,0.5043499,0.1764705882352941,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,SPR,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,sNPF-R,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,NPFR,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Lgr1,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Lgr3,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Lgr4,0.0631908,0.0588235294117647,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,AstC-R1,0.04896263,0.0588235294117647,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,AstC-R2,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CNMaR,0.23153277,0.1764705882352941,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,FMRFaR,0.16975504,0.1470588235294117,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,TrissinR,0.37073395,0.2352941176470588,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,RYa-R,0.054013405,0.0294117647058823,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Dh31-R,1.2534698,0.5,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CCAP-R,0.01609917,0.0294117647058823,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,MsR1,0.11565223,0.0294117647058823,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,MsR2,0.13460462,0.0588235294117647,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Dh44-R1,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Dh44-R2,0.97860986,0.5294117647058824,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,PK1-R,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,PK2-R1,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,PK2-R2,0.041797176,0.0294117647058823,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,TkR86C,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,TkR99D,0.01609917,0.0294117647058823,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CCKLR-17D1,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CCKLR-17D3,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,ETHR,0.23373187,0.1176470588235294,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CCHa1-R,0.2812711,0.1764705882352941,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CCHa2-R,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,CrzR,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,SIFaR,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,hec,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,rk,0.0,0.0,34
+"cardiomyocyte, working adult heart muscle (non-ostia)",body,Lkr,0.0,0.0,34
+indirect flight muscle,body,InR,1.3505938,0.4452566871573351,18057
+indirect flight muscle,body,AstA-R1,0.06680494,0.0248657030514481,18057
+indirect flight muscle,body,AstA-R2,0.0020575617,0.0007753225895774,18057
+indirect flight muscle,body,Proc-R,0.62471473,0.2245666500526111,18057
+indirect flight muscle,body,AkhR,0.011172782,0.0043196544276457,18057
+indirect flight muscle,body,Pdfr,0.066662185,0.0243672813867198,18057
+indirect flight muscle,body,SPR,0.012951529,0.0046519355374646,18057
+indirect flight muscle,body,sNPF-R,0.014999594,0.0058702996068006,18057
+indirect flight muscle,body,NPFR,0.0012103533,0.0004430414797585,18057
+indirect flight muscle,body,Lgr1,0.0034293348,0.0013845046242454,18057
+indirect flight muscle,body,Lgr3,0.00036973617,0.0001661405549094,18057
+indirect flight muscle,body,Lgr4,0.012699056,0.0047626959074043,18057
+indirect flight muscle,body,AstC-R1,0.002644836,0.0009968433294567,18057
+indirect flight muscle,body,AstC-R2,0.0016751352,0.0006091820346679,18057
+indirect flight muscle,body,CNMaR,0.1181831,0.0444149083457938,18057
+indirect flight muscle,body,FMRFaR,0.3767305,0.1355706928061139,18057
+indirect flight muscle,body,TrissinR,0.013152666,0.0050395968322534,18057
+indirect flight muscle,body,RYa-R,0.02366893,0.0093592512598992,18057
+indirect flight muscle,body,Dh31-R,0.006664805,0.0024921083236418,18057
+indirect flight muscle,body,CCAP-R,0.0050129895,0.0017167857340643,18057
+indirect flight muscle,body,MsR1,0.0037250877,0.0014398848092152,18057
+indirect flight muscle,body,MsR2,0.002715117,0.0009968433294567,18057
+indirect flight muscle,body,Dh44-R1,0.0004418344,0.0001661405549094,18057
+indirect flight muscle,body,Dh44-R2,0.012273448,0.0047073157224345,18057
+indirect flight muscle,body,PK1-R,0.0020305521,0.0008307027745472,18057
+indirect flight muscle,body,PK2-R1,0.0008640715,0.0003322811098189,18057
+indirect flight muscle,body,PK2-R2,0.001493647,0.0005538018496981,18057
+indirect flight muscle,body,TkR86C,0.00040008337,0.0001661405549094,18057
+indirect flight muscle,body,TkR99D,0.0009478255,0.0003322811098189,18057
+indirect flight muscle,body,CCKLR-17D1,0.00014656983,5.53801849698178e-05,18057
+indirect flight muscle,body,CCKLR-17D3,0.001201845,0.0004984216647283,18057
+indirect flight muscle,body,ETHR,0.0014146736,0.0005538018496981,18057
+indirect flight muscle,body,CCHa1-R,0.0025892458,0.0011076036993963,18057
+indirect flight muscle,body,CCHa2-R,0.00078133657,0.0003322811098189,18057
+indirect flight muscle,body,CrzR,0.0041478206,0.0016614055490945,18057
+indirect flight muscle,body,SIFaR,0.0004580471,0.0001661405549094,18057
+indirect flight muscle,body,hec,0.00015352054,5.53801849698178e-05,18057
+indirect flight muscle,body,rk,0.001321438,0.0004984216647283,18057
+indirect flight muscle,body,Lkr,0.0010574629,0.0003876612947887,18057
+leg muscle motor neuron,body,InR,0.9969303,0.5654596100278552,359
+leg muscle motor neuron,body,AstA-R1,0.75485164,0.3649025069637883,359
+leg muscle motor neuron,body,AstA-R2,0.0,0.0,359
+leg muscle motor neuron,body,Proc-R,0.0029878463,0.0027855153203342,359
+leg muscle motor neuron,body,AkhR,0.014212494,0.011142061281337,359
+leg muscle motor neuron,body,Pdfr,0.3879971,0.2061281337047353,359
+leg muscle motor neuron,body,SPR,0.31740358,0.1587743732590529,359
+leg muscle motor neuron,body,sNPF-R,0.1764833,0.1002785515320334,359
+leg muscle motor neuron,body,NPFR,0.14759824,0.0891364902506963,359
+leg muscle motor neuron,body,Lgr1,0.011280424,0.0055710306406685,359
+leg muscle motor neuron,body,Lgr3,0.031375952,0.0194986072423398,359
+leg muscle motor neuron,body,Lgr4,0.38320634,0.1894150417827298,359
+leg muscle motor neuron,body,AstC-R1,0.17556153,0.0863509749303621,359
+leg muscle motor neuron,body,AstC-R2,0.10351812,0.0584958217270195,359
+leg muscle motor neuron,body,CNMaR,0.32277668,0.192200557103064,359
+leg muscle motor neuron,body,FMRFaR,0.6828728,0.3732590529247911,359
+leg muscle motor neuron,body,TrissinR,0.19788484,0.1309192200557103,359
+leg muscle motor neuron,body,RYa-R,0.13168132,0.0919220055710306,359
+leg muscle motor neuron,body,Dh31-R,0.37847352,0.2144846796657381,359
+leg muscle motor neuron,body,CCAP-R,0.27630678,0.1504178272980501,359
+leg muscle motor neuron,body,MsR1,0.20961648,0.1058495821727019,359
+leg muscle motor neuron,body,MsR2,0.08176358,0.0529247910863509,359
+leg muscle motor neuron,body,Dh44-R1,0.06926793,0.0417827298050139,359
+leg muscle motor neuron,body,Dh44-R2,0.0220544,0.0139275766016713,359
+leg muscle motor neuron,body,PK1-R,0.029143238,0.0167130919220055,359
+leg muscle motor neuron,body,PK2-R1,0.008968526,0.0055710306406685,359
+leg muscle motor neuron,body,PK2-R2,0.035826143,0.022284122562674,359
+leg muscle motor neuron,body,TkR86C,0.09115231,0.0584958217270195,359
+leg muscle motor neuron,body,TkR99D,0.05217732,0.0278551532033426,359
+leg muscle motor neuron,body,CCKLR-17D1,0.040538885,0.0250696378830083,359
+leg muscle motor neuron,body,CCKLR-17D3,0.052122016,0.0334261838440111,359
+leg muscle motor neuron,body,ETHR,0.02026243,0.011142061281337,359
+leg muscle motor neuron,body,CCHa1-R,0.18251316,0.1030640668523676,359
+leg muscle motor neuron,body,CCHa2-R,0.080739185,0.0557103064066852,359
+leg muscle motor neuron,body,CrzR,0.07147245,0.0334261838440111,359
+leg muscle motor neuron,body,SIFaR,0.17224158,0.0919220055710306,359
+leg muscle motor neuron,body,hec,0.025312124,0.0167130919220055,359
+leg muscle motor neuron,body,rk,0.5461039,0.2144846796657381,359
+leg muscle motor neuron,body,Lkr,0.030608095,0.0194986072423398,359
+muscle cell,body,InR,1.7963737,0.5742050117233294,54592
+muscle cell,body,AstA-R1,0.075678356,0.0293999120750293,54592
+muscle cell,body,AstA-R2,0.06421663,0.0241060961313012,54592
+muscle cell,body,Proc-R,1.0629071,0.3668486225087925,54592
+muscle cell,body,AkhR,0.0043163802,0.0017768171160609,54592
+muscle cell,body,Pdfr,0.25223142,0.0750476260257913,54592
+muscle cell,body,SPR,0.012834419,0.0048541910902696,54592
+muscle cell,body,sNPF-R,0.04689494,0.0188489155920281,54592
+muscle cell,body,NPFR,0.028532721,0.010587631887456,54592
+muscle cell,body,Lgr1,0.0042988746,0.0018134525205158,54592
+muscle cell,body,Lgr3,0.00034091144,0.000128223915592,54592
+muscle cell,body,Lgr4,0.026163474,0.0106425849941383,54592
+muscle cell,body,AstC-R1,0.062080033,0.0225857268464243,54592
+muscle cell,body,AstC-R2,0.00789007,0.0026927022274325,54592
+muscle cell,body,CNMaR,0.17583178,0.0663100820633059,54592
+muscle cell,body,FMRFaR,0.54660314,0.1972999706916764,54592
+muscle cell,body,TrissinR,0.22826196,0.0821732121922626,54592
+muscle cell,body,RYa-R,0.043168288,0.0177132180539273,54592
+muscle cell,body,Dh31-R,0.06271251,0.0240328253223915,54592
+muscle cell,body,CCAP-R,0.045667034,0.0143244431418522,54592
+muscle cell,body,MsR1,0.024523307,0.0075102579132473,54592
+muscle cell,body,MsR2,0.054206602,0.0184276084407971,54592
+muscle cell,body,Dh44-R1,0.00026439075,0.0001099062133645,54592
+muscle cell,body,Dh44-R2,0.069362916,0.0279344958968347,54592
+muscle cell,body,PK1-R,0.004500768,0.0018684056271981,54592
+muscle cell,body,PK2-R1,0.0028979229,0.0011173798358733,54592
+muscle cell,body,PK2-R2,0.05366615,0.0205890973036342,54592
+muscle cell,body,TkR86C,0.0002682869,0.0001099062133645,54592
+muscle cell,body,TkR99D,0.013545985,0.0057883939038686,54592
+muscle cell,body,CCKLR-17D1,0.00020204124,9.158851113716295e-05,54592
+muscle cell,body,CCKLR-17D3,0.0012615744,0.0005128956623681,54592
+muscle cell,body,ETHR,0.021116015,0.0082063305978898,54592
+muscle cell,body,CCHa1-R,0.036356896,0.0139580890973036,54592
+muscle cell,body,CCHa2-R,0.003567435,0.0015386869871043,54592
+muscle cell,body,CrzR,0.0043983995,0.0019416764361078,54592
+muscle cell,body,SIFaR,0.0003803557,0.0001465416178194,54592
+muscle cell,body,hec,0.0009825361,0.0004029894490035,54592
+muscle cell,body,rk,0.05071653,0.0174018171160609,54592
+muscle cell,body,Lkr,0.0015141187,0.0006044841735052,54592
+visceral muscle of the crop,body,InR,1.7856661,0.6465968586387435,764
+visceral muscle of the crop,body,AstA-R1,0.08629871,0.0405759162303664,764
+visceral muscle of the crop,body,AstA-R2,0.2446322,0.1073298429319371,764
+visceral muscle of the crop,body,Proc-R,0.86698616,0.3193717277486911,764
+visceral muscle of the crop,body,AkhR,0.009895545,0.0039267015706806,764
+visceral muscle of the crop,body,Pdfr,3.2130759,0.8573298429319371,764
+visceral muscle of the crop,body,SPR,0.015491925,0.0052356020942408,764
+visceral muscle of the crop,body,sNPF-R,0.008482632,0.0039267015706806,764
+visceral muscle of the crop,body,NPFR,0.0064222524,0.0026178010471204,764
+visceral muscle of the crop,body,Lgr1,0.018833335,0.0091623036649214,764
+visceral muscle of the crop,body,Lgr3,0.0,0.0,764
+visceral muscle of the crop,body,Lgr4,0.40231937,0.168848167539267,764
+visceral muscle of the crop,body,AstC-R1,0.6421695,0.256544502617801,764
+visceral muscle of the crop,body,AstC-R2,0.0055784043,0.0026178010471204,764
+visceral muscle of the crop,body,CNMaR,0.23170395,0.1007853403141361,764
+visceral muscle of the crop,body,FMRFaR,0.15582754,0.0693717277486911,764
+visceral muscle of the crop,body,TrissinR,0.70198065,0.2643979057591623,764
+visceral muscle of the crop,body,RYa-R,0.09442479,0.0445026178010471,764
+visceral muscle of the crop,body,Dh31-R,0.5053624,0.200261780104712,764
+visceral muscle of the crop,body,CCAP-R,0.052531097,0.0170157068062827,764
+visceral muscle of the crop,body,MsR1,3.7794585,0.8848167539267016,764
+visceral muscle of the crop,body,MsR2,1.1284244,0.418848167539267,764
+visceral muscle of the crop,body,Dh44-R1,0.0,0.0,764
+visceral muscle of the crop,body,Dh44-R2,0.6767799,0.2840314136125654,764
+visceral muscle of the crop,body,PK1-R,0.0059108674,0.0026178010471204,764
+visceral muscle of the crop,body,PK2-R1,0.028057316,0.0117801047120418,764
+visceral muscle of the crop,body,PK2-R2,0.45640084,0.193717277486911,764
+visceral muscle of the crop,body,TkR86C,0.0,0.0,764
+visceral muscle of the crop,body,TkR99D,0.42577922,0.1793193717277487,764
+visceral muscle of the crop,body,CCKLR-17D1,0.0,0.0,764
+visceral muscle of the crop,body,CCKLR-17D3,0.0,0.0,764
+visceral muscle of the crop,body,ETHR,0.08378398,0.0366492146596858,764
+visceral muscle of the crop,body,CCHa1-R,0.055145796,0.0222513089005235,764
+visceral muscle of the crop,body,CCHa2-R,0.055311363,0.0248691099476439,764
+visceral muscle of the crop,body,CrzR,0.0,0.0,764
+visceral muscle of the crop,body,SIFaR,0.0,0.0,764
+visceral muscle of the crop,body,hec,0.0036782378,0.0013089005235602,764
+visceral muscle of the crop,body,rk,0.16832967,0.0641361256544502,764
+visceral muscle of the crop,body,Lkr,0.0,0.0,764
+visceral muscle of the midgut,body,InR,2.2488737,0.8128980891719745,1256
+visceral muscle of the midgut,body,AstA-R1,0.1082346,0.0628980891719745,1256
+visceral muscle of the midgut,body,AstA-R2,1.666712,0.6130573248407644,1256
+visceral muscle of the midgut,body,Proc-R,0.75584185,0.3184713375796178,1256
+visceral muscle of the midgut,body,AkhR,0.0043875435,0.0023885350318471,1256
+visceral muscle of the midgut,body,Pdfr,1.9635638,0.6098726114649682,1256
+visceral muscle of the midgut,body,SPR,0.013116906,0.0071656050955414,1256
+visceral muscle of the midgut,body,sNPF-R,0.023942444,0.0111464968152866,1256
+visceral muscle of the midgut,body,NPFR,0.59100986,0.250796178343949,1256
+visceral muscle of the midgut,body,Lgr1,0.036386766,0.0214968152866242,1256
+visceral muscle of the midgut,body,Lgr3,0.0,0.0,1256
+visceral muscle of the midgut,body,Lgr4,1.3677682,0.5222929936305732,1256
+visceral muscle of the midgut,body,AstC-R1,1.2999659,0.4912420382165605,1256
+visceral muscle of the midgut,body,AstC-R2,1.2416811,0.3343949044585987,1256
+visceral muscle of the midgut,body,CNMaR,0.15201312,0.0820063694267515,1256
+visceral muscle of the midgut,body,FMRFaR,0.22717336,0.1130573248407643,1256
+visceral muscle of the midgut,body,TrissinR,0.41509432,0.197452229299363,1256
+visceral muscle of the midgut,body,RYa-R,0.10303831,0.0573248407643312,1256
+visceral muscle of the midgut,body,Dh31-R,0.24919896,0.1042993630573248,1256
+visceral muscle of the midgut,body,CCAP-R,0.6648105,0.1687898089171974,1256
+visceral muscle of the midgut,body,MsR1,0.040422343,0.0151273885350318,1256
+visceral muscle of the midgut,body,MsR2,0.1671871,0.0788216560509554,1256
+visceral muscle of the midgut,body,Dh44-R1,0.0,0.0,1256
+visceral muscle of the midgut,body,Dh44-R2,0.5430325,0.268312101910828,1256
+visceral muscle of the midgut,body,PK1-R,0.007217334,0.0039808917197452,1256
+visceral muscle of the midgut,body,PK2-R1,0.0073510758,0.0039808917197452,1256
+visceral muscle of the midgut,body,PK2-R2,0.44036874,0.2054140127388535,1256
+visceral muscle of the midgut,body,TkR86C,0.0,0.0,1256
+visceral muscle of the midgut,body,TkR99D,0.43235156,0.2213375796178344,1256
+visceral muscle of the midgut,body,CCKLR-17D1,0.0,0.0,1256
+visceral muscle of the midgut,body,CCKLR-17D3,0.0010249871,0.000796178343949,1256
+visceral muscle of the midgut,body,ETHR,0.07687224,0.037420382165605,1256
+visceral muscle of the midgut,body,CCHa1-R,0.2979407,0.1242038216560509,1256
+visceral muscle of the midgut,body,CCHa2-R,0.060532957,0.0342356687898089,1256
+visceral muscle of the midgut,body,CrzR,0.0023468263,0.001592356687898,1256
+visceral muscle of the midgut,body,SIFaR,0.0015968493,0.000796178343949,1256
+visceral muscle of the midgut,body,hec,0.33072335,0.1353503184713375,1256
+visceral muscle of the midgut,body,rk,0.12315948,0.0493630573248407,1256
+visceral muscle of the midgut,body,Lkr,0.0011883094,0.000796178343949,1256
+skeletal muscle of head,head,InR,1.8313251733779907,0.6410817772054089,7765
+skeletal muscle of head,head,AstA-R1,0.4093281328678131,0.17321313586606568,7765
+skeletal muscle of head,head,AstA-R2,0.01165719609707594,0.00592401802962009,7765
+skeletal muscle of head,head,Proc-R,1.236899495124817,0.46439150032195753,7765
+skeletal muscle of head,head,AkhR,0.015732141211628914,0.0074694140373470705,7765
+skeletal muscle of head,head,Pdfr,0.2678302526473999,0.12569220862846103,7765
+skeletal muscle of head,head,SPR,0.25741058588027954,0.11191242755956214,7765
+skeletal muscle of head,head,sNPF-R,0.16778314113616943,0.08229233741146169,7765
+skeletal muscle of head,head,NPFR,0.015247037634253502,0.00901481004507405,7765
+skeletal muscle of head,head,Lgr1,0.018128758296370506,0.010173857050869286,7765
+skeletal muscle of head,head,Lgr3,0.005048559978604317,0.002704443013522215,7765
+skeletal muscle of head,head,Lgr4,0.029232412576675415,0.015453960077269801,7765
+skeletal muscle of head,head,AstC-R1,0.14233124256134033,0.06928525434642627,7765
+skeletal muscle of head,head,AstC-R2,0.057283248752355576,0.03168061815840309,7765
+skeletal muscle of head,head,CNMaR,0.2359640896320343,0.11165486155827431,7765
+skeletal muscle of head,head,FMRFaR,0.4278477728366852,0.18119768190598842,7765
+skeletal muscle of head,head,TrissinR,0.1519903838634491,0.07649710238248551,7765
+skeletal muscle of head,head,RYa-R,0.09173330664634705,0.049839021249195106,7765
+skeletal muscle of head,head,Dh31-R,0.18718084692955017,0.07726980038634901,7765
+skeletal muscle of head,head,CCAP-R,0.05056856572628021,0.022537025112685124,7765
+skeletal muscle of head,head,MsR1,0.06290455907583237,0.03374114616870573,7765
+skeletal muscle of head,head,MsR2,0.03281375393271446,0.019446233097231164,7765
+skeletal muscle of head,head,Dh44-R1,0.024723341688513756,0.014810045074050225,7765
+skeletal muscle of head,head,Dh44-R2,0.0706067606806755,0.03953638119768191,7765
+skeletal muscle of head,head,PK1-R,0.0037508471868932247,0.002446877012234385,7765
+skeletal muscle of head,head,PK2-R1,0.005834191106259823,0.0037347070186735352,7765
+skeletal muscle of head,head,PK2-R2,0.02331259660422802,0.011719253058596266,7765
+skeletal muscle of head,head,TkR86C,0.04195674881339073,0.023567289117836447,7765
+skeletal muscle of head,head,TkR99D,0.04487114027142525,0.026142949130714747,7765
+skeletal muscle of head,head,CCKLR-17D1,0.024621086195111275,0.015325177076625885,7765
+skeletal muscle of head,head,CCKLR-17D3,0.022640567272901535,0.01262073406310367,7765
+skeletal muscle of head,head,ETHR,0.01831001788377762,0.00952994204764971,7765
+skeletal muscle of head,head,CCHa1-R,0.035662323236465454,0.01622665808113329,7765
+skeletal muscle of head,head,CCHa2-R,0.01250111497938633,0.0072118480360592405,7765
+skeletal muscle of head,head,CrzR,0.030762434005737305,0.015196394075981971,7765
+skeletal muscle of head,head,SIFaR,0.04960324615240097,0.029877656149388282,7765
+skeletal muscle of head,head,hec,0.012690363451838493,0.0072118480360592405,7765
+skeletal muscle of head,head,rk,0.039788730442523956,0.020218931101094656,7765
+skeletal muscle of head,head,Lkr,0.01860690861940384,0.01004507405022537,7765

@@ -1,0 +1,99 @@
+{
+ "dcvs": 4537500,
+ "neurons": 7815,
+ "types": 1843,
+ "rows_midline_removed": 101172,
+ "rows_usable": 4690942,
+ "share_flagged": 0.010627289785292591,
+ "dcvs_per_type_q50": 874.0,
+ "dcvs_per_neuron_q50": 173.0,
+ "dataset": "fafb",
+ "two_sided_types": 1814,
+ "min_dcv_per_neuron": 20,
+ "axes": {
+  "diameter": {
+   "lr_spearman": 0.8036643069650018,
+   "eta2_type": 0.852627694606781,
+   "lr_rank_dist_median": 0.09481808158765159,
+   "wrong_rank_dist_median": 0.29162072767364944
+  },
+  "darkness": {
+   "lr_spearman": 0.8603863884981822,
+   "eta2_type": 0.8520188927650452,
+   "lr_rank_dist_median": 0.08103638368246967,
+   "wrong_rank_dist_median": 0.30154355016538037
+  },
+  "centre_edge": {
+   "lr_spearman": 0.9195727709709869,
+   "eta2_type": 0.8760106563568115,
+   "lr_rank_dist_median": 0.06008820286659311,
+   "wrong_rank_dist_median": 0.28721058434399116
+  },
+  "rim": {
+   "lr_spearman": 0.7292280332816423,
+   "eta2_type": 0.7686290144920349,
+   "lr_rank_dist_median": 0.11907386990077175,
+   "wrong_rank_dist_median": 0.28776185226019846
+  },
+  "contrast": {
+   "lr_spearman": 0.9014024650016002,
+   "eta2_type": 0.8585705161094666,
+   "lr_rank_dist_median": 0.06477398015435504,
+   "wrong_rank_dist_median": 0.30705622932745313
+  },
+  "core_frac": {
+   "lr_spearman": 0.8561720677974244,
+   "eta2_type": 0.8385722637176514,
+   "lr_rank_dist_median": 0.07938257993384781,
+   "wrong_rank_dist_median": 0.30209481808158767
+  },
+  "halo_frac": {
+   "lr_spearman": 0.8685185986436005,
+   "eta2_type": 0.8257222771644592,
+   "lr_rank_dist_median": 0.08324145534729877,
+   "wrong_rank_dist_median": 0.28831312017640576
+  },
+  "edge_sharp": {
+   "lr_spearman": 0.7174880694232346,
+   "eta2_type": 0.7640112638473511,
+   "lr_rank_dist_median": 0.11631753031973541,
+   "wrong_rank_dist_median": 0.3125689084895259
+  },
+  "axis_ratio": {
+   "lr_spearman": 0.38683393743525046,
+   "eta2_type": 0.44305211305618286,
+   "lr_rank_dist_median": 0.19762954796030874,
+   "wrong_rank_dist_median": 0.30402425578831316
+  },
+  "solidity": {
+   "lr_spearman": 0.7399595625319859,
+   "eta2_type": 0.7269225120544434,
+   "lr_rank_dist_median": 0.1127342888643881,
+   "wrong_rank_dist_median": 0.2938257993384785
+  },
+  "tex_sd": {
+   "lr_spearman": 0.676709999664223,
+   "eta2_type": 0.7067992091178894,
+   "lr_rank_dist_median": 0.12761852260198453,
+   "wrong_rank_dist_median": 0.2968577728776185
+  },
+  "tex_hf": {
+   "lr_spearman": 0.548877617109774,
+   "eta2_type": 0.6119467616081238,
+   "lr_rank_dist_median": 0.15876515986769568,
+   "wrong_rank_dist_median": 0.2952039691289967
+  },
+  "core_off": {
+   "lr_spearman": 0.7756137993057771,
+   "eta2_type": 0.7506131529808044,
+   "lr_rank_dist_median": 0.10143329658213894,
+   "wrong_rank_dist_median": 0.2979603087100331
+  }
+ },
+ "anchors_lr_spearman": {
+  "anchor_cyto": 0.4361572063468273,
+  "anchor_memb": 0.6038182495604286,
+  "anchor_range": 0.6086699011597707
+ },
+ "neurons_per_side_median": 1.0
+}

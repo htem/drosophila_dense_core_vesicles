@@ -1,0 +1,20 @@
+FAFB-CELL DCVs around fusion (omega) sites, docked DCVs and presynapses in the same scored stretches (7 s-LNv_b)
+----------------------------------------------------------------------------------------------------------------
+Date: 2026-11-07 06:54:52
+
+Sites: 59 omega, 89 docked, 467 presynapses (within 3 um of an annotated site)
+r =  250 nm, omega - presynapse: mean 1.00 vs 2.25, permutation p = 0
+r =  250 nm, docked - presynapse: mean 0.85 vs 2.25, permutation p = 0
+r =  250 nm, omega - docked: mean 1.00 vs 0.85, permutation p = 0.516
+r =  500 nm, omega - presynapse: mean 7.51 vs 7.56, permutation p = 0.937
+r =  500 nm, docked - presynapse: mean 6.67 vs 7.56, permutation p = 0.111
+r =  500 nm, omega - docked: mean 7.51 vs 6.67, permutation p = 0.449
+r = 1000 nm, omega - presynapse: mean 40.59 vs 32.28, permutation p = 0
+r = 1000 nm, docked - presynapse: mean 30.03 vs 32.28, permutation p = 0.275
+r = 1000 nm, omega - docked: mean 40.59 vs 30.03, permutation p = 0.0302
+r = 2000 nm, omega - presynapse: mean 94.17 vs 88.99, permutation p = 0.443
+r = 2000 nm, docked - presynapse: mean 61.42 vs 88.99, permutation p = 0
+r = 2000 nm, omega - docked: mean 94.17 vs 61.42, permutation p = 0.0046
+Intervals: 95%, resampling neurons (2,000); p: target labels permuted within neuron (5,000)
+Caveat: at 250 nm, hand-annotated points sit on the membrane while FlyWire presynapse points sit at the T-bar
+producer: python/fig3_omega_slnv_sites.py (counts, tests); R/figures/panels_fig3_omega_slnv.R (panel)

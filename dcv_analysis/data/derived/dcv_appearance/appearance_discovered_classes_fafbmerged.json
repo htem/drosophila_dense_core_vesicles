@@ -1,0 +1,32 @@
+{
+ "date": "2026-09-11",
+ "k": 16,
+ "K": 16,
+ "n_detections": 46892606,
+ "suffix": "_fafbmerged",
+ "pcs": 6,
+ "method": "leiden-2D ADOPTED (ROADMAP 470c, ASB: 'Go with Leiden in 2D'; _fafbmerged vocabulary, ROADMAP 468.3/470f): leiden (RBConfiguration) res 0.06 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b; propagated to the corpus by 1-NN in 6-PC space via the layout crops",
+ "shares": [
+  0.09556,
+  0.09283,
+  0.08547,
+  0.0839,
+  0.07546,
+  0.06981,
+  0.06841,
+  0.0689,
+  0.06763,
+  0.06532,
+  0.05361,
+  0.0509,
+  0.0453,
+  0.04121,
+  0.03346,
+  0.00222
+ ],
+ "ari_vs_pc_graph_on_layout": NaN,
+ "K_discovered": true,
+ "K_source": "discovered: Leiden res swept on the 30-NN graph over the FIXED 2D layout, largest res with K(>=1%) in the 9-14 band -> res 0.06 (ROADMAP 470b.1/470c)",
+ "lineage": "supersedes the PC-graph Leiden K=11 vocabulary (git history)",
+ "seed": 42
+}

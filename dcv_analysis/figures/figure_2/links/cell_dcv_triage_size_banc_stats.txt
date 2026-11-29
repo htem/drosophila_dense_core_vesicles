@@ -1,0 +1,13 @@
+Date: 2026-11-26
+producer: o2/fig2_step3/class_size_density.py --dataset banc --by-call --slot-in 1.45 --height-in 1.3
+family: banccellsp (diameter source: the step-1 shards, the fit outline)
+counts: data/dcv_new/fig2_triage_diam_counts_banc.csv
+label tables: ["/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models/banc/np_calls_merged.parquet"]; scorer all; labelled DCVs 4841195; found in the shards 4841195
+detections drawn: 4841195
+bandwidth_log10: 0.00371 (Silverman per dataset: {'banc': 0.0031300377972797513, 'fafb': 0.0037070014609058345}; datasets used: ['banc', 'fafb'])
+x range nm: 45.2 to 138.8
+call NP: n=3111904 share=0.6428 q25=77.4 median=86.2 q75=96.5 peak_nm=85.3
+call non-NP: n=1024443 share=0.2116 q25=69.5 median=75.3 q75=82.0 peak_nm=74.4
+call 5-HT: n=431323 share=0.0891 q25=69.5 median=75.2 q75=82.1 peak_nm=74.0
+call OA: n=273525 share=0.0565 q25=81.3 median=93.1 q75=106.3 peak_nm=94.4
+labels: 5-HT 74 nm; non-NP 74 nm; NP 85 nm; OA 94 nm

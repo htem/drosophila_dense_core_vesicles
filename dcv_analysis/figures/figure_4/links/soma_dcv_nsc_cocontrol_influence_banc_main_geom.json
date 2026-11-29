@@ -1,0 +1,12 @@
+{
+  "w_in": 5.3022,
+  "h_in": 6.4,
+  "left": 0.0553,
+  "right": 5.2469,
+  "top": 0.0553,
+  "bottom": 5.9412,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "soma_dcv_nsc_cocontrol_influence_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

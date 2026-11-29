@@ -1,0 +1,13 @@
+gallery,dataset,id,label,R_surf_um,n_mesh,n_mesh_reach2,n_mesh_with_np,n_mesh_shell2,n_called,n_called_on_mesh_proc,n_confirmed,n_mesh_found,n_mesh_found_confirmed,recall_reach2,recall_reach2_shell2,no_np,calls_off_process
+fig3e,banc,720575941505232578,s-LNv_b,3.98,4,3,3,1,4,1,4,1,1,0.33,1.0,3,0:thick / other outside mesh;2:thick / other outside mesh;3:thick / other outside mesh
+fig3e,fafb,720575940625733351,DNc02,6.0,7,6,6,4,11,4,9,4,4,0.67,1.0,6,0:thick / other outside mesh;1:thick / other outside mesh;5:thick / other outside mesh;6:thick / other outside mesh;9:soma;10:thick / other outside mesh;12:thick / other outside mesh
+fig3e,fafb,720575940606967730,KCg-m,2.28,5,2,2,2,2,2,2,2,2,1.0,1.0,2;3;4,
+fig3e,fafb,720575940632231193,OCC02b,2.1,3,2,3,2,2,2,1,2,1,1.0,1.0,,
+fig3e,fafb,720575940618322833,Dm20,2.31,3,1,3,1,1,1,1,1,1,1.0,1.0,,
+fig3e,fafb,720575940632991815,DNc01,5.73,10,4,5,1,6,1,3,1,1,0.25,1.0,5;6;7;8;9,3:off mesh;4:thick / other outside mesh;5:thick / other outside mesh;7:thick / other outside mesh;8:thick / other outside mesh
+s11,fafb,720575940629970704,TmY15,2.12,1,1,1,1,1,1,1,1,1,1.0,1.0,,
+s11,fafb,720575940606967730,KCg-m,2.28,5,2,2,2,2,2,2,2,2,1.0,1.0,2;3;4,
+s11,fafb,720575940632231193,OCC02b,2.1,3,2,3,2,2,2,1,2,1,1.0,1.0,,
+s11,fafb,720575940618322833,Dm20,2.31,3,1,3,1,1,1,1,1,1,1.0,1.0,,
+s11,fafb,720575940631973089,s-LNv_b,3.91,1,0,0,0,1,0,1,0,0,,,0,1:thick / other outside mesh
+s11,fafb,720575940627669912,T1 (rejected),2.72,3,0,0,0,2,0,0,0,0,,,0;1;2,0:thick / other outside mesh;4:thick / other outside mesh

@@ -1,0 +1,19 @@
+{
+ "date": "2026-09-09",
+ "K": 15,
+ "method": "leiden-2D ADOPTED (ROADMAP 470c, ASB: 'Go with Leiden in 2D'): leiden (RBConfiguration) res 0.06 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b; propagated to the corpus by 1-NN in 6-PC space via the layout crops",
+ "min_per_side": 2,
+ "n_neurons": 90959,
+ "n_types": 3777,
+ "median_lr_distance": 0.017141696824503616,
+ "median_wrong_type_distance": 0.058610046820294026,
+ "distance_ratio": 0.29247028034395317,
+ "null_p5": 0.01444667046869239,
+ "n_null_pairs": 39990,
+ "seed": 42,
+ "n_types_beating_null_p5": 1574,
+ "frac_types_beating_null_p5": 0.416732856764628,
+ "test": "Mann-Whitney one-sided U (true-pair distance < wrong-type distance)",
+ "mannwhitney_u": 22773512.0,
+ "p_value": 0.0
+}

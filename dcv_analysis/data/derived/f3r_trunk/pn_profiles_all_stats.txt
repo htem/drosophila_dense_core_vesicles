@@ -1,0 +1,13 @@
+fafb positions: data/cache/f3r_trunk_pn/pn5/pn5_dcv_fafb.parquet
+banc positions: PREVIEW data/cache/f3r_trunk_pn/banc/pn_dcv_s_preview.parquet
+cohort all, MIN_N 10: FAFB PCA on 5456 types (>= 2 neurons); variance explained PC1 0.177 PC2 0.108 PC3 0.083
+fafb: 28125 neurons included, 6802 types; L-R rho PC1 0.44 PC2 0.32 (5157 types)
+banc: 12750 neurons included, 3656 types; L-R rho PC1 0.45 PC2 0.24 (1627 types)
+FAFB vs BANC (fafb_cell_type, >= 2 neurons each): rho PC1 0.32 PC2 0.16 (1484 types)
+fixed 2-um bins over the first 30 um (FAFB types >= 2): variance PC1 0.135; rho with relative PC1 0.54 (5452 types)
+vs current g (FAFB types): profile PC1 ~ g x (-PC1, packets) rho -0.67, ~ g y (PC2, density) 0.14; profile PC2 ~ g x -0.17, ~ g y 0.21 (847 types)
+pc1 low 10%: density in first / last 20% of PN 3.45 / 0.27; high 10%: 1.08 / 1.18; mid (bins 6-15) low 0.38 high 0.91
+pc2 low 10%: density in first / last 20% of PN 2.19 / 1.25; high 10%: 1.96 / 0.27; mid (bins 6-15) low 0.48 high 0.90
+fafb coverage: 129377 prep neurons, 82181 with a measured PN >= 30 um and soma root, 28125 included (DCV-rich 6072 of 6953 measured); share DCV-rich included 0.22 vs excluded 0.02; median total NP-DCVs included 1462 vs excluded 192
+banc coverage: 149949 prep neurons, 102474 with a measured PN >= 30 um and soma root, 12750 included (DCV-rich 3506 of 6639 measured); share DCV-rich included 0.27 vs excluded 0.03; median total NP-DCVs included 2893 vs excluded 343.5
+named: CB1342; AOTU059; Dm3p; Dm3v; Sm28; PAM14; SMP592; SLP114,SLP115; m_NSC_DILP; lLN2X12

@@ -1,0 +1,22 @@
+Date: 2026-10-16
+crops: 968191
+neurons: 573
+classes: 29
+err_flag_share: 0.0000
+montage cells drawn: 286 of 416
+layout: data/dcv_new/figure_2_d_layout_fafbcell.parquet (FIXED)
+canary placement (§470i item 8): 4317540 detections of 214 canary neurons absent from the layout sample placed by nearest layout crop in 6-PC space; median NN distance placed 0.2559 vs between in-sample crops 0.0645; table data/dcv_new/canary_placement_fafbcell.csv
+canary CB0878: n_in_sample=0 n_placed=242059 source=placed cx=-0.042 cy=-10.414
+canary SMP540: n_in_sample=0 n_placed=40397 source=placed cx=-2.228 cy=-4.414
+canary DN1pB: n_in_sample=0 n_placed=137609 source=placed cx=-4.374 cy=-4.375
+canary pC1c: n_in_sample=0 n_placed=43726 source=placed cx=-0.839 cy=-4.420
+canary CB0602: n_in_sample=0 n_placed=70595 source=placed cx=-4.299 cy=-4.399
+canary DN1pA: n_in_sample=0 n_placed=70803 source=placed cx=0.564 cy=-12.619
+canary l-LNv: n_in_sample=0 n_placed=643458 source=placed cx=-4.390 cy=-5.907
+canary CB0108: n_in_sample=0 n_placed=88614 source=placed cx=-1.533 cy=-4.476
+canary APDN3: n_in_sample=0 n_placed=77085 source=placed cx=-2.958 cy=-4.358
+canary SLP438: n_in_sample=0 n_placed=178972 source=placed cx=11.914 cy=-8.101
+canary EL: n_in_sample=0 n_placed=227695 source=placed cx=-2.255 cy=-5.873
+canary SMP095: n_in_sample=0 n_placed=14084 source=placed cx=0.408 cy=-12.602
+canary DN1a: n_in_sample=0 n_placed=67959 source=placed cx=-1.546 cy=-5.821
+super-class markers (ASB 2026-09-04): 27 motor circles, 11 visceral/circulatory triangles at the MEAN position of each DCV-rich type's detections (in-sample + placed); table data/dcv_new/superclass_marks_fafbcell.csv

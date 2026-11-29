@@ -1,0 +1,15 @@
+{
+ "page": "figures/figure_1/figure_S4",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_1_supplement_lmem()'",
+ "builder_body_md5": "23e77470977d6b03159c4803493e2576",
+ "written": "2026-11-29T02:26:17",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/lmem_np_gallery_fafb_main.png": "fee40b2875d06c09df2f88b5db135d32",
+  "figures/figure_1/links/lmem_np_gallery_banc_main.png": "86eec3d10c4b5bcb32d95281587a674a"
+ },
+ "slot_check": {
+  "lmem_np_gallery_banc": "declared 3.425 in, placed 3.425 in",
+  "lmem_np_gallery_fafb": "declared 3.425 in, placed 3.425 in"
+ }
+}

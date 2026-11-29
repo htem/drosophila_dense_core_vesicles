@@ -1,0 +1,12 @@
+{
+  "w_in": 3.4756,
+  "h_in": 5.3828,
+  "left": 0.9072,
+  "right": 3.4202,
+  "top": 1.8426,
+  "bottom": 4.3829,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "afferent_wiring_inputs_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

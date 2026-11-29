@@ -1,0 +1,3 @@
+Date: 2026-11-28
+producer: o2/fig2_redirect/npshare_rd.py
+{"region_counts": {"central_brain": 6134, "ventral_nerve_cord": 3240, "optic_lobe": 507}, "region_missing": 0, "region_share_median": 1.0}

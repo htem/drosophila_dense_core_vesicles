@@ -1,0 +1,211 @@
+arm,group,pool_genes,n_cells,k,pmf,median,mean,depth_umi
+fly embryo (Seroka),fly,57,25989,0,0.3917041825387664,1.0,,2817
+fly embryo (Seroka),fly,57,25989,1,0.3190580630266651,1.0,,2817
+fly embryo (Seroka),fly,57,25989,2,0.15679710646812112,1.0,,2817
+fly embryo (Seroka),fly,57,25989,3,0.07360806495055601,1.0,,2817
+fly embryo (Seroka),fly,57,25989,4,0.038477817538189234,1.0,,2817
+fly embryo (Seroka),fly,57,25989,5,0.015391127015275693,1.0,,2817
+fly embryo (Seroka),fly,57,25989,6,0.004117126476586248,1.0,,2817
+fly embryo (Seroka),fly,57,25989,7,0.0006156450806110278,1.0,,2817
+fly embryo (Seroka),fly,57,25989,8,0.0001154334526145677,1.0,,2817
+fly embryo (Seroka),fly,57,25989,9,0.0001154334526145677,1.0,,2817
+fly embryo (Seroka),fly,57,25989,10,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,11,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,12,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,13,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,14,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,15,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,16,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,17,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,18,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,19,0.0,1.0,,2817
+fly embryo (Seroka),fly,57,25989,20,0.0,1.0,,2817
+fly larva (Cocanougher),fly,58,852,0,0.13615023474178403,2.0,,2817
+fly larva (Cocanougher),fly,58,852,1,0.20305164319248825,2.0,,2817
+fly larva (Cocanougher),fly,58,852,2,0.21244131455399062,2.0,,2817
+fly larva (Cocanougher),fly,58,852,3,0.16784037558685447,2.0,,2817
+fly larva (Cocanougher),fly,58,852,4,0.11267605633802817,2.0,,2817
+fly larva (Cocanougher),fly,58,852,5,0.06690140845070422,2.0,,2817
+fly larva (Cocanougher),fly,58,852,6,0.04225352112676056,2.0,,2817
+fly larva (Cocanougher),fly,58,852,7,0.022300469483568074,2.0,,2817
+fly larva (Cocanougher),fly,58,852,8,0.02112676056338028,2.0,,2817
+fly larva (Cocanougher),fly,58,852,9,0.005868544600938967,2.0,,2817
+fly larva (Cocanougher),fly,58,852,10,0.007042253521126761,2.0,,2817
+fly larva (Cocanougher),fly,58,852,11,0.002347417840375587,2.0,,2817
+fly larva (Cocanougher),fly,58,852,12,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,13,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,14,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,15,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,16,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,17,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,18,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,19,0.0,2.0,,2817
+fly larva (Cocanougher),fly,58,852,20,0.0,2.0,,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,0,0.1131085925754597,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,1,0.23970163062333757,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,2,0.2658899040129525,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,3,0.20183878801896613,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,4,0.11147218688562507,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,5,0.04628194749624147,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,6,0.016011333410431365,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,7,0.00456227593384989,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,8,0.0008615704868740604,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,9,0.0001850352723487915,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,10,7.517057939169654e-05,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,11,1.1564704521799469e-05,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,12,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,13,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,14,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,15,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,16,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,17,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,18,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,19,0.0,2.0,2.19,2817
+"fly optic, pupal (Kurm.)",fly,58,172940,20,0.0,2.0,2.19,2817
+fly central brain (Allen 26),fly,58,143646,0,0.0011556186736839,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,1,0.0159489300084931,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,2,0.0558316973671387,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,3,0.118576222101555,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,4,0.168246940395138,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,5,0.189639808974841,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,6,0.164285813736547,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,7,0.117072525514111,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,8,0.0750734444398034,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,9,0.0452779750219289,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,10,0.0243027999387383,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,11,0.0132269607228882,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,12,0.006237556214583,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,13,0.0029725853835122,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,14,0.00136446542194,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,15,0.0005221168706403,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,16,0.0001949236317057,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,17,4.87309079264303e-05,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,18,6.96155827520432e-06,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,19,1.39231165504086e-05,5.0,5.45,2817
+fly central brain (Allen 26),fly,58,143646,20,0.0,5.0,5.45,2817
+fly nerve cord (Cachero),fly,58,302765,0,0.1398840685019735,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,1,0.28626162205010486,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,2,0.28331544267005765,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,3,0.17270490314270143,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,4,0.07506812214093439,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,5,0.027245553482073557,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,6,0.009188644658398427,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,7,0.0036001519330173567,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,8,0.0014268492064802734,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,9,0.0006870014697867983,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,10,0.0003071689263950589,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,11,0.00016844747576503228,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,12,0.0001023896421316863,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,13,2.6423133453338398e-05,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,14,9.908675045001899e-06,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,15,3.3028916816672997e-06,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,16,0.0,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,17,0.0,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,18,0.0,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,19,0.0,2.0,1.91,2817
+fly nerve cord (Cachero),fly,58,302765,20,0.0,2.0,1.91,2817
+ant brain (Li),sp,17,22194,0,0.0033792917004595,4.0,,2817
+ant brain (Li),sp,17,22194,1,0.0224384968910516,4.0,,2817
+ant brain (Li),sp,17,22194,2,0.0803820852482653,4.0,,2817
+ant brain (Li),sp,17,22194,3,0.167748040010814,4.0,,2817
+ant brain (Li),sp,17,22194,4,0.227809317833649,4.0,,2817
+ant brain (Li),sp,17,22194,5,0.206181850950707,4.0,,2817
+ant brain (Li),sp,17,22194,6,0.14963503649635,4.0,,2817
+ant brain (Li),sp,17,22194,7,0.0886275569973867,4.0,,2817
+ant brain (Li),sp,17,22194,8,0.0378030098224745,4.0,,2817
+ant brain (Li),sp,17,22194,9,0.0121203928989817,4.0,,2817
+ant brain (Li),sp,17,22194,10,0.00306389114175,4.0,,2817
+ant brain (Li),sp,17,22194,11,0.0007209155627647,4.0,,2817
+ant brain (Li),sp,17,22194,12,9.01144453455889e-05,4.0,,2817
+ant brain (Li),sp,17,22194,13,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,14,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,15,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,16,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,17,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,18,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,19,0.0,4.0,,2817
+ant brain (Li),sp,17,22194,20,0.0,4.0,,2817
+honeybee brain (Li),sp,18,879,0,0.0136518771331058,3.0,,2817
+honeybee brain (Li),sp,18,879,1,0.0455062571103527,3.0,,2817
+honeybee brain (Li),sp,18,879,2,0.177474402730375,3.0,,2817
+honeybee brain (Li),sp,18,879,3,0.281001137656428,3.0,,2817
+honeybee brain (Li),sp,18,879,4,0.287827076222981,3.0,,2817
+honeybee brain (Li),sp,18,879,5,0.138794084186576,3.0,,2817
+honeybee brain (Li),sp,18,879,6,0.0511945392491468,3.0,,2817
+honeybee brain (Li),sp,18,879,7,0.0045506257110352,3.0,,2817
+honeybee brain (Li),sp,18,879,8,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,9,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,10,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,11,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,12,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,13,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,14,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,15,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,16,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,17,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,18,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,19,0.0,3.0,,2817
+honeybee brain (Li),sp,18,879,20,0.0,3.0,,2817
+mosquito brain (t010),sp,22,42843,0,0.01559181196461499,6.0,,2817
+mosquito brain (t010),sp,22,42843,1,0.026048596036692108,6.0,,2817
+mosquito brain (t010),sp,22,42843,2,0.04266741357981467,6.0,,2817
+mosquito brain (t010),sp,22,42843,3,0.08519478094437831,6.0,,2817
+mosquito brain (t010),sp,22,42843,4,0.134374343533366,6.0,,2817
+mosquito brain (t010),sp,22,42843,5,0.18346054197885303,6.0,,2817
+mosquito brain (t010),sp,22,42843,6,0.191863314893915,6.0,,2817
+mosquito brain (t010),sp,22,42843,7,0.15486777303176716,6.0,,2817
+mosquito brain (t010),sp,22,42843,8,0.09772891720934575,6.0,,2817
+mosquito brain (t010),sp,22,42843,9,0.045981840674089114,6.0,,2817
+mosquito brain (t010),sp,22,42843,10,0.01678220479424877,6.0,,2817
+mosquito brain (t010),sp,22,42843,11,0.004434796816282707,6.0,,2817
+mosquito brain (t010),sp,22,42843,12,0.0009103003991317134,6.0,,2817
+mosquito brain (t010),sp,22,42843,13,7.002310762551643e-05,6.0,,2817
+mosquito brain (t010),sp,22,42843,14,2.334103587517214e-05,6.0,,2817
+mosquito brain (t010),sp,22,42843,15,0.0,6.0,,2817
+mosquito brain (t010),sp,22,42843,16,0.0,6.0,,2817
+mosquito brain (t010),sp,22,42843,17,0.0,6.0,,2817
+mosquito brain (t010),sp,22,42843,18,0.0,6.0,,2817
+mosquito brain (t010),sp,22,42843,19,0.0,6.0,,2817
+mosquito brain (t010),sp,22,42843,20,0.0,6.0,,2817
+mosquito cord (t011),sp,23,11562,0,0.005275903822868016,5.0,,2817
+mosquito cord (t011),sp,23,11562,1,0.026206538661131294,5.0,,2817
+mosquito cord (t011),sp,23,11562,2,0.07317073170731707,5.0,,2817
+mosquito cord (t011),sp,23,11562,3,0.14080608891195295,5.0,,2817
+mosquito cord (t011),sp,23,11562,4,0.17972669088393012,5.0,,2817
+mosquito cord (t011),sp,23,11562,5,0.2100847604220723,5.0,,2817
+mosquito cord (t011),sp,23,11562,6,0.17574814046012802,5.0,,2817
+mosquito cord (t011),sp,23,11562,7,0.10785331257567894,5.0,,2817
+mosquito cord (t011),sp,23,11562,8,0.05431586230755925,5.0,,2817
+mosquito cord (t011),sp,23,11562,9,0.019287320532779796,5.0,,2817
+mosquito cord (t011),sp,23,11562,10,0.005189413596263622,5.0,,2817
+mosquito cord (t011),sp,23,11562,11,0.0018162947586922678,5.0,,2817
+mosquito cord (t011),sp,23,11562,12,0.00043245113302196853,5.0,,2817
+mosquito cord (t011),sp,23,11562,13,8.64902266043937e-05,5.0,,2817
+mosquito cord (t011),sp,23,11562,14,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,15,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,16,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,17,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,18,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,19,0.0,5.0,,2817
+mosquito cord (t011),sp,23,11562,20,0.0,5.0,,2817
+spider brain (Jin),sp,76,14486,0,0.0044870909843987,7.0,,2817
+spider brain (Jin),sp,76,14486,1,0.0137374016291592,7.0,,2817
+spider brain (Jin),sp,76,14486,2,0.0323760872566616,7.0,,2817
+spider brain (Jin),sp,76,14486,3,0.0586083114731465,7.0,,2817
+spider brain (Jin),sp,76,14486,4,0.0896037553499931,7.0,,2817
+spider brain (Jin),sp,76,14486,5,0.115835979566478,7.0,,2817
+spider brain (Jin),sp,76,14486,6,0.125707579732155,7.0,,2817
+spider brain (Jin),sp,76,14486,7,0.125155322380229,7.0,,2817
+spider brain (Jin),sp,76,14486,8,0.114662432693635,7.0,,2817
+spider brain (Jin),sp,76,14486,9,0.0950572967002623,7.0,,2817
+spider brain (Jin),sp,76,14486,10,0.0746237746790004,7.0,,2817
+spider brain (Jin),sp,76,14486,11,0.0536379953058125,7.0,,2817
+spider brain (Jin),sp,76,14486,12,0.0387270468038106,7.0,,2817
+spider brain (Jin),sp,76,14486,13,0.0234019052878641,7.0,,2817
+spider brain (Jin),sp,76,14486,14,0.0143586911500759,7.0,,2817
+spider brain (Jin),sp,76,14486,15,0.0085599889548529,7.0,,2817
+spider brain (Jin),sp,76,14486,16,0.0056606378572414,7.0,,2817
+spider brain (Jin),sp,76,14486,17,0.0024161259146762,7.0,,2817
+spider brain (Jin),sp,76,14486,18,0.0017258042247687,7.0,,2817
+spider brain (Jin),sp,76,14486,19,0.0007593538588982,7.0,,2817
+spider brain (Jin),sp,76,14486,20,0.0005522573519259,7.0,,2817

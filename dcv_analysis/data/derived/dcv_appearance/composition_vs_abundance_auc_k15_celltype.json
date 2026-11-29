@@ -1,0 +1,41 @@
+{
+ "k": 15,
+ "seed": 42,
+ "label_level": "cell_type",
+ "cv_grouped_by_cell_type": true,
+ "cv": "3-fold stratified",
+ "model": "logistic regression, standardised",
+ "banc_threshold": 0.005990441,
+ "n_joined": 152261,
+ "n_scored": 91154,
+ "n_rich": 12410,
+ "rich_frac": 0.1361432301380082,
+ "auc_composition": 0.888798089260908,
+ "auc_count": 0.859252046315819,
+ "auc_composition_plus_count": 0.9219459995464901,
+ "auc_folds": {
+  "composition": [
+   0.8880466010343537,
+   0.9006307729368492,
+   0.8777168938115211
+  ],
+  "count": [
+   0.8737052802236595,
+   0.8787621867993848,
+   0.8252886719244128
+  ],
+  "composition_plus_count": [
+   0.9271694869789266,
+   0.9338317643580617,
+   0.9048367473024822
+  ]
+ },
+ "composition_minus_count": 0.029546042945089,
+ "spearman_ndet_density": 0.7386753404677299,
+ "label_caveat": "y is a PER-NEURON application of banc_threshold, matching the original claim and M6's recomputation. The paper's DCV-rich is a CELL-TYPE-level call on the type median (CLAUDE.md); a type-level rerun is still owed.",
+ "inputs": [
+  "data/dcv_new/appearance_class_neuron_shares.parquet",
+  "data/banc/banc_888_soma_dcv_density_scores.parquet",
+  "data/peptidergic_threshold.rds"
+ ]
+}

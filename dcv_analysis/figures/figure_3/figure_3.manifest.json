@@ -1,0 +1,35 @@
+{
+ "page": "figures/figure_3/figure_3",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3()'",
+ "builder_body_md5": "fd2e333523ac528402247102c246f099",
+ "written": "2026-11-29T02:42:07",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_3/links/cell_dcv_example_neuron_fafb_main.pdf": "5ff6a84f4a6f298c638d014d3cdada45",
+  "figures/figure_3/links/cell_dcv_example_neuron_density_fafb_main.pdf": "028a7ef9362ca6d429da685828f4402b",
+  "figures/figure_3/links/cell_dcv_v4_cytoneme_score_combined_main.pdf": "9b10d2e3d370cb848e2a5a251744a624",
+  "figures/figure_3/links/cell_dcv_v4_cytoneme_gallery_alt_main.pdf": "9fc20e919412fc72c1b78773903ab871",
+  "figures/figure_3/links/cell_dcv_v4_pn_strips_fafb_main.pdf": "03f809330a5dfeb0e94e4b83c1324e25",
+  "figures/figure_3/links/cell_dcv_v4_pn_packet_features_combined_main.pdf": "cb1aaf166ca38b294767d7a25865274d",
+  "figures/figure_3/links/cell_dcv_v4_compartment_volume_banc_main.pdf": "af631a152f45ad62f025de3b0a5064c4",
+  "figures/figure_3/links/cell_dcv_enrichment_decay_fafb_main.pdf": "ec36d8f0b232d3e930b69887d5379d50",
+  "figures/figure_3/links/cell_dcv_v4_pn_presyn_density_banc_main.pdf": "dcf1b7fb395fd29a66d29b2be46345f7",
+  "figures/figure_3/links/cell_dcv_v4_band_oe_by_type_fafb_main.pdf": "2e2614b81ab417b5727e600d469840e2",
+  "figures/figure_3/links/cell_dcv_v3_two_pools_by_type_fafb_main.pdf": "08ff58877c5e1011eb04d8c675a2550c",
+  "figures/figure_3/links/cell_dcv_v4_omega_em_fafb_main.pdf": "41d8e7f44c94cc14e602a61071fb1a93"
+ },
+ "slot_check": {
+  "cell_dcv_enrichment_decay_fafb": "declared 1.957 in, placed 1.957 in",
+  "cell_dcv_example_neuron_density_fafb": "declared 1.346 in, placed 1.346 in",
+  "cell_dcv_example_neuron_fafb": "declared 1.346 in, placed 1.346 in",
+  "cell_dcv_v3_two_pools_by_type_fafb": "declared 4.404 in, placed 4.404 in",
+  "cell_dcv_v4_band_oe_by_type_fafb": "declared 4.648 in, placed 4.648 in",
+  "cell_dcv_v4_compartment_volume_banc": "declared 1.223 in, placed 1.223 in",
+  "cell_dcv_v4_cytoneme_gallery_alt": "declared 1.468 in, placed 1.468 in",
+  "cell_dcv_v4_cytoneme_score_combined": "declared 2.691 in, placed 2.691 in",
+  "cell_dcv_v4_omega_em_fafb": "declared 2.446 in, placed 2.446 in",
+  "cell_dcv_v4_pn_packet_features_combined": "declared 1.468 in, placed 1.468 in",
+  "cell_dcv_v4_pn_presyn_density_banc": "declared 2.202 in, placed 2.202 in",
+  "cell_dcv_v4_pn_strips_fafb": "declared 2.202 in, placed 2.202 in"
+ }
+}

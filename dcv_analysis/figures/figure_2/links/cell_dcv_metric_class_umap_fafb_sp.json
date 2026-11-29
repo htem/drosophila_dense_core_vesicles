@@ -1,0 +1,15 @@
+{
+ "n_vesicles": 945022,
+ "n_neurons": 690,
+ "k": 18,
+ "nx": 26,
+ "ny": 16,
+ "cells": 416,
+ "cells_drawn": 298,
+ "min_per_cell": 6,
+ "occupied_frac": 0.7163,
+ "err_flag_share": 0.0,
+ "unassigned_share": 0.0,
+ "zoom_px": 56,
+ "layout": "data/dcv_new/figure_2_d_layout_fafbcellsp.parquet"
+}

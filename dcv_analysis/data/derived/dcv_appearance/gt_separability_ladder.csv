@@ -1,0 +1,7 @@
+representation,dims,n_neurons,n_types,silhouette,knn_top1,lr_median_r,n_lr_types
+counts_k11,11,207,35,-0.0947,0.5749,0.9891,32
+counts_res0.6,14,207,35,-0.0723,0.6522,0.9812,32
+counts_res1.0,19,207,35,-0.0708,0.6763,0.9729,32
+layout_density,105,207,35,-0.0483,0.6522,0.9672,32
+counts_2d_k15,15,207,35,-0.1055,0.6522,0.9792,32
+pc_stats,24,207,35,-0.0092,0.6184,0.9162,32

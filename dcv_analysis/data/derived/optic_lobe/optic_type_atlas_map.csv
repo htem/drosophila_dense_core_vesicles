@@ -1,0 +1,18 @@
+connectome_type,atlas_type2,atlas_key,source,note
+Pm09,Pm3,Matsliah_type,cell_types_V1.1a.tsv,"Matsliah_type is Pm09; Nern_type and type2 are Pm3; Schlegel_type is CB3856. A Schlegel-keyed join MISSES this type, which is the error ASB corrected twice. Ozel splits it further as Pm3a+Pm3b."
+Sm15,N131,type2,kurmangaliyev_email_2026,"Sm15 = Cm9 = N131 (Yerbol Kurmangaliyev, to ASB). N131 is an UNANNOTATED cluster: it appears in expr_V1.1a but NOT in cell_types_V1.1a.tsv, so no file in this repo can derive this row. CCHa1 345.21, sNPF 113.70."
+C2,C2,type2,cell_types_V1.1a.tsv,direct
+C3,C3,type2,cell_types_V1.1a.tsv,direct
+L4,L4,type2,cell_types_V1.1a.tsv,direct
+L5,L5,type2,cell_types_V1.1a.tsv,direct
+Tm9,Tm9,type2,cell_types_V1.1a.tsv,"direct; Ozel splits it as Tm9d+Tm9v, pooled over CELLS not over percentages"
+T1,T1,type2,cell_types_V1.1a.tsv,direct
+Sm10,,,unmapped,"no Sm nomenclature in cell_types_V1.1a.tsv; likely one of the 104 unannotated N-clusters -- ask Yerbol"
+Sm22,,,unmapped,"as Sm10"
+Li03,,,unmapped,"no Li nomenclature in the atlas table. Yerbol has called it sNPF-suspected, so he HAS a cluster for it -- ask for the id"
+Li11,,,unmapped,"as Li03"
+MLt5,,,unmapped,"no MLt nomenclature. Yerbol has called it AstC, so he HAS a cluster for it -- ask for the id"
+aMe4,,,unmapped,"no aMe nomenclature in the atlas table"
+s-LNv,,,unmapped,"clock neuron, not an optic-lobe intrinsic type; not expected in an optic atlas"
+LMTe01,,,unmapped,"no LMTe nomenclature"
+MTe51,,,unmapped,"no MTe nomenclature"

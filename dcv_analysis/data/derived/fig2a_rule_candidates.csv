@@ -1,0 +1,37 @@
+region,rule,kind,pct,n_cells_depth_matched,depth_umi,source,note
+optic lobe,dimm,detected,0.0765,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,CrebA,detected,1.8108,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,amon,detected,50.0701,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,svr,detected,26.2879,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,Phm,detected,17.6167,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,Pal1,detected,6.3185,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,Pal2,detected,50.0383,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,7B2,detected,83.7286,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,IA-2,detected,91.9982,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,Cadps,detected,91.2267,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,Nplp1,detected,14.416,15684,2817,kurmangaliyev_percell_np.csv.gz,
+optic lobe,any neuropeptide,any of 52 detected,63.7337,15684,2817,kurmangaliyev_percell_np.csv.gz,
+central brain,dimm,detected,0.1673,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,CrebA,detected,2.4251,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,amon,detected,54.6395,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,svr,detected,52.767,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,Phm,detected,25.7934,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,Pal1,detected,12.2733,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,Pal2,detected,46.5805,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,7B2,detected,97.0749,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,IA-2,detected,98.8235,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,Cadps,detected,78.4126,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,Nplp1,detected,29.6917,108202,2817,allen_percell_expr_brain.csv.gz,"ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900"
+central brain,any neuropeptide,any of 52 detected,91.161,108202,2817,allen_percell_expr_brain.csv.gz,
+nerve cord,dimm,detected,0.2378,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,CrebA,detected,1.2457,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,amon,detected,15.6574,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,svr,detected,26.0807,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,Phm,detected,8.7367,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,Pal1,detected,7.5586,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,Pal2,detected,9.9143,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,7B2,detected,44.3292,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,IA-2,detected,39.5996,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,Cadps,detected,78.4729,218664,2817,cachero_percell_scores.csv.gz,"recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI"
+nerve cord,Nplp1,detected,19.0847,292916,2817,cord_percell_scored_genes.csv.gz,"DIFFERENT CELL SET from the other cord rows (292,916 vs 218,664 rows); the two caches cannot be joined per cell"
+nerve cord,any neuropeptide,any of 52 detected,59.7531,86342,2817,cachero_percell_peptides.csv.gz,"per-peptide counts streamed from VNC.neurons.loom, LATEST PUPAL STAGE (48h) only as the optic arm is; pooling all four stages reads 53.37% vs 59.94%. The other cord rows stay stage-pooled: their cache has no Stage column"

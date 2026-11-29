@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"How many cargo and machinery genes one cell detects, per atlas"
+"subtitle"	"Pooled count of neuropeptide precursors plus processing machinery detected per cell at a common 2,817 UMI depth, ten arms; Drosophila solid, other arthropods dashed; fly arms in grays. Each arm's gene pool caps its count (57-58 fly, 17-23 ant, honeybee and mosquito, 76 spider), so this describes what each dataset contains, not a species comparison."
+"caption"	

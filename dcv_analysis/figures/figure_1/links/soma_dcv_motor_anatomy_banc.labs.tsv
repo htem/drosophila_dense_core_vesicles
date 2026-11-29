@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"DCV-rich motor neurons in BANC, by the body part they move"
+"subtitle"	"229 neurons in 67 DCV-rich motor cell types, 229 drawn, one tile per body part the cell moves, in a fixed grid (brain, then cord from the legs backwards). Color is the BANC cell class (key). The brain frame is the SEZ (GNG, PRW, SAD, AMMC), not the whole brain; geometry is cut at y = 325,000 nm, so a neuron appears only in the block its soma is in. All tiles are drawn at one scale. Scale bar 100 um. Effectors with fewer than 10 neurons are folded into 'other': 'antenna', 'antenna, scape', 'neck', 'unknown', 'uterus', 'wing'."
+"caption"	

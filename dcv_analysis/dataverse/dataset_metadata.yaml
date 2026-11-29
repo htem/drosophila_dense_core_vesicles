@@ -1,0 +1,73 @@
+# Dataset-level metadata for the DCV Harvard Dataverse deposit.
+# describe.py turns this (plus dataset_description.md) into dataset_metadata.json, the body
+# of the native-API "create dataset" call (wilson-lab-skills:harvard-dataverse cookbook).
+# Hand-edited. Every PLACEHOLDER must be replaced before upload.py --create-dataset will run.
+
+title: "Preprint version: Dense core vesicles map neuropeptide signaling across the fly brain-and-cord"
+authors:
+  # "Surname, Given" form, as Dataverse expects. Order = the paper's author order.
+  - name: "Azatian, Yervand"
+    affiliation: "Harvard Medical School"
+  - name: "Delgado, Kevin M."
+    affiliation: "Harvard Medical School"
+  - name: "Gerhard, Stephan"
+    affiliation: "Aware LLC"
+  - name: "McKim, Theresa H."
+    affiliation: "University of Nevada Reno"
+  - name: "Salman, Farzaan"
+    affiliation: "Harvard Medical School"
+  - name: "Chang, Zeyu"
+    affiliation: "University of Nevada Reno"
+  - name: "Shin, Joel"
+    affiliation: "University of Nevada Reno"
+  - name: "Anastassatos, Diego"
+    affiliation: "University of Nevada Reno"
+  - name: "Chen, Selina"
+    affiliation: "University of Nevada Reno"
+  - name: "Gauthey, Wayan"
+    affiliation: "Princeton University"
+  - name: "Yacharn, Erika"
+    affiliation: "Northeastern University"
+  - name: "Joroff, Jenna"
+    affiliation: "Northeastern University"
+  - name: "Xue, Enxi"
+    affiliation: "Northeastern University"
+  - name: "Somhegyi, Hannah"
+    affiliation: "Harvard Medical School"
+  - name: "Maggio, Rosalinda"
+    affiliation: "University of Würzburg"
+  - name: "Pettit, Noah"
+    affiliation: "Harvard Medical School"
+  - name: "Jefferis, Gregory S.X.E."
+    affiliation: "MRC Laboratory of Molecular Biology"
+  - name: "Zandawala, Meet"
+    affiliation: "University of Nevada Reno"
+  - name: "Bates, Alexander Shakeel"
+    affiliation: "Harvard Medical School"
+  - name: "Lee, Wei-Chung Allen"
+    affiliation: "Harvard Medical School"
+contact:
+  name: "Bates, Alexander Shakeel"
+  email: "Alexander_Bates@hms.harvard.edu"
+subject:
+  - "Medicine, Health and Life Sciences"
+keywords:
+  - "Drosophila melanogaster"
+  - "connectome"
+  - "dense core vesicle"
+  - "neuropeptide"
+  - "electron microscopy"
+  - "FAFB"
+  - "BANC"
+related_publication:
+  # Metadata only: update when the bioRxiv DOI exists, by editMetadata, without a new major version.
+  citation: "Azatian Y, Delgado KM, et al. (2026). Dense core vesicles map neuropeptide signaling across the fly brain-and-cord."
+  doi: ""
+  url: ""
+license:
+  # The BANC deposit (doi:10.7910/DVN/7WTH1N) is CC BY 4.0; match it unless told otherwise.
+  name: "CC BY 4.0"
+  uri: "http://creativecommons.org/licenses/by/4.0"
+# The dataset that this one builds on, cited in the description (Tier C, row C1).
+related_datasets:
+  - "BANC connectome v888, Harvard Dataverse doi:10.7910/DVN/7WTH1N"

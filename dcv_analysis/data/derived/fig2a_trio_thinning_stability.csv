@@ -1,0 +1,10 @@
+region,rule,n_seeds,rho_median,rho_min,rho_max,level_median
+nerve cord,trio >=2,30,0.7249,0.6873,0.7599,0.12138
+nerve cord,trio all3,30,0.6519,0.596,0.7254,0.00985
+nerve cord,amon,30,0.5246,0.4674,0.5828,0.15666
+central brain,trio >=2,30,0.4541,0.3489,0.6211,0.24986
+central brain,trio all3,30,0.3669,0.1203,0.6586,0.03052
+central brain,amon,30,0.1962,0.006,0.3414,0.21007
+optic lobe,trio >=2,30,0.2781,0.2204,0.3298,0.33224
+optic lobe,trio all3,30,0.2134,0.0608,0.3374,0.07213
+optic lobe,amon,30,-0.022,-0.1118,0.063,0.32857

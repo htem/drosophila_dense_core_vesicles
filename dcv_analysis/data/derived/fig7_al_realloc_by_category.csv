@@ -1,0 +1,897 @@
+modulator,readout,category,n_channels,share_change_pts
+CB1402,lateral horn,unlabelled,9,-0.15860228423766717
+CB1402,lateral horn,pheromone,5,-0.2736209371772843
+CB1402,lateral horn,aversive,5,0.22512993010630356
+CB1402,lateral horn,fruity,4,0.08363908857234117
+CB1402,lateral horn,plant matter,2,0.0762918136412361
+CB1402,lateral horn,decaying fruit,7,-0.17567604273958384
+CB1402,lateral horn,alcoholic fermentation,9,-0.42881938670529585
+CB1402,lateral horn,yeasty,9,1.0142589510438067
+CB1402,lateral horn,carbon dioxide,1,-0.11299856478612161
+CB1402,lateral horn,animal matter,2,0.07536014717241167
+CB1402,lateral horn,cooling (hygro),2,-0.06712887913101477
+CB1402,lateral horn,dry (hygro),1,-0.07083027490186612
+CB1402,lateral horn,humid (hygro),1,-0.028236354625981896
+CB1402,lateral horn,evaporation (therm),1,-0.06134072568066882
+CB1402,lateral horn,heating (therm),1,-0.054048850833934216
+CB1402,lateral horn,cooling (therm),2,-0.043377629716681805
+CB1402,Kenyon cells,unlabelled,9,-0.2485945437770171
+CB1402,Kenyon cells,pheromone,5,-0.2732593259763091
+CB1402,Kenyon cells,aversive,5,0.35036005932011466
+CB1402,Kenyon cells,fruity,4,0.04672154413594487
+CB1402,Kenyon cells,plant matter,2,0.0672718452438373
+CB1402,Kenyon cells,decaying fruit,7,-0.28884714253604793
+CB1402,Kenyon cells,alcoholic fermentation,9,-0.5976636150321026
+CB1402,Kenyon cells,yeasty,9,1.090104395295532
+CB1402,Kenyon cells,carbon dioxide,1,-0.06647867350917751
+CB1402,Kenyon cells,animal matter,2,0.09101873946828135
+CB1402,Kenyon cells,cooling (hygro),2,-0.04713313126154625
+CB1402,Kenyon cells,dry (hygro),1,-0.025207427897268746
+CB1402,Kenyon cells,humid (hygro),1,-0.014796585220599727
+CB1402,Kenyon cells,evaporation (therm),1,-0.04268722682978058
+CB1402,Kenyon cells,heating (therm),1,-0.019108296799841433
+CB1402,Kenyon cells,cooling (therm),2,-0.021700614624019184
+CB1432,lateral horn,unlabelled,9,0.3722278159770333
+CB1432,lateral horn,pheromone,5,-0.36411298493790023
+CB1432,lateral horn,aversive,5,0.21942203931866996
+CB1432,lateral horn,fruity,4,0.10247919159786457
+CB1432,lateral horn,plant matter,2,0.5547696606767958
+CB1432,lateral horn,decaying fruit,7,0.19579599687426275
+CB1432,lateral horn,alcoholic fermentation,9,-0.2596526222420132
+CB1432,lateral horn,yeasty,9,0.05273304104657209
+CB1432,lateral horn,carbon dioxide,1,-0.20885885824278339
+CB1432,lateral horn,animal matter,2,0.01764000200046378
+CB1432,lateral horn,cooling (hygro),2,-0.13606178161419397
+CB1432,lateral horn,dry (hygro),1,-0.15333195815313386
+CB1432,lateral horn,humid (hygro),1,-0.06165376121051463
+CB1432,lateral horn,evaporation (therm),1,-0.12720901070704402
+CB1432,lateral horn,heating (therm),1,-0.11615647573569889
+CB1432,lateral horn,cooling (therm),2,-0.08803029464837943
+CB1432,Kenyon cells,unlabelled,9,0.4291520152869912
+CB1432,Kenyon cells,pheromone,5,-0.2921140561960054
+CB1432,Kenyon cells,aversive,5,0.241434244980536
+CB1432,Kenyon cells,fruity,4,0.03307203035372222
+CB1432,Kenyon cells,plant matter,2,0.5082080313724838
+CB1432,Kenyon cells,decaying fruit,7,0.10294728454714835
+CB1432,Kenyon cells,alcoholic fermentation,9,-0.41347323463817975
+CB1432,Kenyon cells,yeasty,9,-0.1654519847521743
+CB1432,Kenyon cells,carbon dioxide,1,-0.11059626840348659
+CB1432,Kenyon cells,animal matter,2,0.023837242006139896
+CB1432,Kenyon cells,cooling (hygro),2,-0.09400369888993224
+CB1432,Kenyon cells,dry (hygro),1,-0.051395183941136555
+CB1432,Kenyon cells,humid (hygro),1,-0.031774989089149476
+CB1432,Kenyon cells,evaporation (therm),1,-0.09524856658086342
+CB1432,Kenyon cells,heating (therm),1,-0.03794602527409853
+CB1432,Kenyon cells,cooling (therm),2,-0.04664684078199938
+CB1619,lateral horn,unlabelled,9,-0.09244629909076911
+CB1619,lateral horn,pheromone,5,-0.5159724499518688
+CB1619,lateral horn,aversive,5,-0.09017433563819524
+CB1619,lateral horn,fruity,4,0.23740436100360945
+CB1619,lateral horn,plant matter,2,-0.0022084735332316696
+CB1619,lateral horn,decaying fruit,7,0.09456146160205817
+CB1619,lateral horn,alcoholic fermentation,9,1.0584166396990538
+CB1619,lateral horn,yeasty,9,0.2116338372550293
+CB1619,lateral horn,carbon dioxide,1,-0.2234092173982003
+CB1619,lateral horn,animal matter,2,0.028151222795583068
+CB1619,lateral horn,cooling (hygro),2,-0.14371495945726834
+CB1619,lateral horn,dry (hygro),1,-0.16186935751280374
+CB1619,lateral horn,humid (hygro),1,-0.06461940724529992
+CB1619,lateral horn,evaporation (therm),1,-0.13034101727084033
+CB1619,lateral horn,heating (therm),1,-0.11674175139511542
+CB1619,lateral horn,cooling (therm),2,-0.08867025386174207
+CB1619,Kenyon cells,unlabelled,9,-0.2684454041030563
+CB1619,Kenyon cells,pheromone,5,-0.5443201759344134
+CB1619,Kenyon cells,aversive,5,0.02581933815019183
+CB1619,Kenyon cells,fruity,4,0.22541470084180262
+CB1619,Kenyon cells,plant matter,2,-0.00045790582327838447
+CB1619,Kenyon cells,decaying fruit,7,0.12635876397520307
+CB1619,Kenyon cells,alcoholic fermentation,9,1.0805286354052563
+CB1619,Kenyon cells,yeasty,9,-0.1959458829637323
+CB1619,Kenyon cells,carbon dioxide,1,-0.11742050496431783
+CB1619,Kenyon cells,animal matter,2,0.028017424792923525
+CB1619,Kenyon cells,cooling (hygro),2,-0.09484994564004082
+CB1619,Kenyon cells,dry (hygro),1,-0.059548954968226105
+CB1619,Kenyon cells,humid (hygro),1,-0.02811482320740593
+CB1619,Kenyon cells,evaporation (therm),1,-0.10003450420208064
+CB1619,Kenyon cells,heating (therm),1,-0.03462670896834464
+CB1619,Kenyon cells,cooling (therm),2,-0.04237405239048598
+CB2141,lateral horn,unlabelled,9,-0.0672433633787525
+CB2141,lateral horn,pheromone,5,-0.2863372736988272
+CB2141,lateral horn,aversive,5,-0.1705266392500777
+CB2141,lateral horn,fruity,4,-0.07170792889391348
+CB2141,lateral horn,plant matter,2,-0.06920677002374927
+CB2141,lateral horn,decaying fruit,7,-0.004098201959630059
+CB2141,lateral horn,alcoholic fermentation,9,-0.2895417989434506
+CB2141,lateral horn,yeasty,9,-0.20749864073832627
+CB2141,lateral horn,carbon dioxide,1,0.2806443742505731
+CB2141,lateral horn,animal matter,2,-0.02281625066367065
+CB2141,lateral horn,cooling (hygro),2,0.26825712078892194
+CB2141,lateral horn,dry (hygro),1,0.01486398985797549
+CB2141,lateral horn,humid (hygro),1,0.08614630112692337
+CB2141,lateral horn,evaporation (therm),1,0.3531079508843533
+CB2141,lateral horn,heating (therm),1,0.1272308511355422
+CB2141,lateral horn,cooling (therm),2,0.05872627950610919
+CB2141,Kenyon cells,unlabelled,9,-0.08550943039142707
+CB2141,Kenyon cells,pheromone,5,-0.1792988023405479
+CB2141,Kenyon cells,aversive,5,-0.1207982289359608
+CB2141,Kenyon cells,fruity,4,-0.1479650994121831
+CB2141,Kenyon cells,plant matter,2,-0.04594712892161072
+CB2141,Kenyon cells,decaying fruit,7,-0.08621739499481475
+CB2141,Kenyon cells,alcoholic fermentation,9,-0.20626908543889086
+CB2141,Kenyon cells,yeasty,9,-0.2765904570676057
+CB2141,Kenyon cells,carbon dioxide,1,0.18229027234060888
+CB2141,Kenyon cells,animal matter,2,-0.025042191473380233
+CB2141,Kenyon cells,cooling (hygro),2,0.31571475543541994
+CB2141,Kenyon cells,dry (hygro),1,0.1107301648730452
+CB2141,Kenyon cells,humid (hygro),1,0.06633151986703646
+CB2141,Kenyon cells,evaporation (therm),1,0.30821485750190325
+CB2141,Kenyon cells,heating (therm),1,0.1073878952543558
+CB2141,Kenyon cells,cooling (therm),2,0.08296835370405037
+CB2731,lateral horn,unlabelled,9,-0.271531696146373
+CB2731,lateral horn,pheromone,5,-0.18433261870660078
+CB2731,lateral horn,aversive,5,-0.07143196106110994
+CB2731,lateral horn,fruity,4,0.10388747674798426
+CB2731,lateral horn,plant matter,2,0.31024232442889976
+CB2731,lateral horn,decaying fruit,7,-0.24081350986805672
+CB2731,lateral horn,alcoholic fermentation,9,-0.11596588887851857
+CB2731,lateral horn,yeasty,9,0.8943297085220719
+CB2731,lateral horn,carbon dioxide,1,-0.12412885601442109
+CB2731,lateral horn,animal matter,2,0.07102237013213965
+CB2731,lateral horn,cooling (hygro),2,-0.07607706228139377
+CB2731,lateral horn,dry (hygro),1,-0.08328963212782345
+CB2731,lateral horn,humid (hygro),1,-0.03293373390092567
+CB2731,lateral horn,evaporation (therm),1,-0.0696519639120986
+CB2731,lateral horn,heating (therm),1,-0.06202792151755285
+CB2731,lateral horn,cooling (therm),2,-0.047297035416219865
+CB2731,Kenyon cells,unlabelled,9,-0.35080301086241944
+CB2731,Kenyon cells,pheromone,5,-0.2087081384741043
+CB2731,Kenyon cells,aversive,5,0.0128055787073008
+CB2731,Kenyon cells,fruity,4,0.10657915416126562
+CB2731,Kenyon cells,plant matter,2,0.25539991608756013
+CB2731,Kenyon cells,decaying fruit,7,-0.36396760873055134
+CB2731,Kenyon cells,alcoholic fermentation,9,-0.19400930311017328
+CB2731,Kenyon cells,yeasty,9,0.8916421339025011
+CB2731,Kenyon cells,carbon dioxide,1,-0.06480221217295876
+CB2731,Kenyon cells,animal matter,2,0.08924354140748561
+CB2731,Kenyon cells,cooling (hygro),2,-0.04884762532839183
+CB2731,Kenyon cells,dry (hygro),1,-0.02756860867931512
+CB2731,Kenyon cells,humid (hygro),1,-0.013798722528958487
+CB2731,Kenyon cells,evaporation (therm),1,-0.043022526667326845
+CB2731,Kenyon cells,heating (therm),1,-0.01904455557044137
+CB2731,Kenyon cells,cooling (therm),2,-0.021098012141473294
+CSD,lateral horn,unlabelled,9,-0.3355939685129836
+CSD,lateral horn,pheromone,5,-1.238531052052955
+CSD,lateral horn,aversive,5,0.007382753486905563
+CSD,lateral horn,fruity,4,0.12601522458999986
+CSD,lateral horn,plant matter,2,0.21313692800618483
+CSD,lateral horn,decaying fruit,7,0.02801478690429139
+CSD,lateral horn,alcoholic fermentation,9,1.1552533289408733
+CSD,lateral horn,yeasty,9,1.5491467689091163
+CSD,lateral horn,carbon dioxide,1,-0.3734729295603598
+CSD,lateral horn,animal matter,2,-0.10714709176105397
+CSD,lateral horn,cooling (hygro),2,-0.011748930208124536
+CSD,lateral horn,dry (hygro),1,-0.24781241428460027
+CSD,lateral horn,humid (hygro),1,-0.1984881335079734
+CSD,lateral horn,evaporation (therm),1,0.016709200373057884
+CSD,lateral horn,heating (therm),1,-0.28283981316489754
+CSD,lateral horn,cooling (therm),2,-0.3000246581574836
+CSD,Kenyon cells,unlabelled,9,-0.6735446120982995
+CSD,Kenyon cells,pheromone,5,-0.8866820178409204
+CSD,Kenyon cells,aversive,5,0.08523934946566317
+CSD,Kenyon cells,fruity,4,-0.5954572527051883
+CSD,Kenyon cells,plant matter,2,0.23852948974547794
+CSD,Kenyon cells,decaying fruit,7,-0.3000377993463741
+CSD,Kenyon cells,alcoholic fermentation,9,1.0580851273030976
+CSD,Kenyon cells,yeasty,9,0.5126219541945103
+CSD,Kenyon cells,carbon dioxide,1,0.09439916294836065
+CSD,Kenyon cells,animal matter,2,-0.1604550055896051
+CSD,Kenyon cells,cooling (hygro),2,0.2793856885035429
+CSD,Kenyon cells,dry (hygro),1,0.15834952954278417
+CSD,Kenyon cells,humid (hygro),1,-0.035513672485320606
+CSD,Kenyon cells,evaporation (therm),1,0.18828221938675704
+CSD,Kenyon cells,heating (therm),1,0.08035799495965062
+CSD,Kenyon cells,cooling (therm),2,-0.043560155984131994
+DNc01,lateral horn,unlabelled,9,-0.13915121603831038
+DNc01,lateral horn,pheromone,5,-0.20171045846746039
+DNc01,lateral horn,aversive,5,-0.07953505174661724
+DNc01,lateral horn,fruity,4,-0.015014507349825325
+DNc01,lateral horn,plant matter,2,0.1736240671847655
+DNc01,lateral horn,decaying fruit,7,-0.05480140869503504
+DNc01,lateral horn,alcoholic fermentation,9,0.27605579003985037
+DNc01,lateral horn,yeasty,9,0.47497416799265907
+DNc01,lateral horn,carbon dioxide,1,-0.11796948790206115
+DNc01,lateral horn,animal matter,2,-0.02009649849665282
+DNc01,lateral horn,cooling (hygro),2,-0.03443523927616014
+DNc01,lateral horn,dry (hygro),1,-0.0657573643691943
+DNc01,lateral horn,humid (hygro),1,-0.034153377228694604
+DNc01,lateral horn,evaporation (therm),1,-0.051814409563161926
+DNc01,lateral horn,heating (therm),1,-0.05986681675411947
+DNc01,lateral horn,cooling (therm),2,-0.050348189329982404
+DNc01,Kenyon cells,unlabelled,9,-0.17192792137199164
+DNc01,Kenyon cells,pheromone,5,-0.14637642851508167
+DNc01,Kenyon cells,aversive,5,-0.08960744041539215
+DNc01,Kenyon cells,fruity,4,-0.1520799200849676
+DNc01,Kenyon cells,plant matter,2,0.1593936301945374
+DNc01,Kenyon cells,decaying fruit,7,-0.13646451449133412
+DNc01,Kenyon cells,alcoholic fermentation,9,0.22756814945849957
+DNc01,Kenyon cells,yeasty,9,0.42342874670207986
+DNc01,Kenyon cells,carbon dioxide,1,-0.043478638208481205
+DNc01,Kenyon cells,animal matter,2,-0.029544226253211965
+DNc01,Kenyon cells,cooling (hygro),2,0.009306203838209813
+DNc01,Kenyon cells,dry (hygro),1,-0.0012742839232676773
+DNc01,Kenyon cells,humid (hygro),1,-0.011306319145885127
+DNc01,Kenyon cells,evaporation (therm),1,-0.019683001537502437
+DNc01,Kenyon cells,heating (therm),1,-0.004722501724716853
+DNc01,Kenyon cells,cooling (therm),2,-0.013231534521495517
+LHPD4a1,lateral horn,unlabelled,9,0.13164859585426375
+LHPD4a1,lateral horn,pheromone,5,-0.508214591187584
+LHPD4a1,lateral horn,aversive,5,0.06214526297012338
+LHPD4a1,lateral horn,fruity,4,0.14497764170655295
+LHPD4a1,lateral horn,plant matter,2,0.33081480548010156
+LHPD4a1,lateral horn,decaying fruit,7,-0.3883119959687817
+LHPD4a1,lateral horn,alcoholic fermentation,9,0.17022064086488597
+LHPD4a1,lateral horn,yeasty,9,0.9722953431232072
+LHPD4a1,lateral horn,carbon dioxide,1,-0.2276475471996949
+LHPD4a1,lateral horn,animal matter,2,0.024074234486349298
+LHPD4a1,lateral horn,cooling (hygro),2,-0.14910041342994862
+LHPD4a1,lateral horn,dry (hygro),1,-0.16012966743140972
+LHPD4a1,lateral horn,humid (hygro),1,-0.0637575307453282
+LHPD4a1,lateral horn,evaporation (therm),1,-0.1274107017429401
+LHPD4a1,lateral horn,heating (therm),1,-0.11955820503859889
+LHPD4a1,lateral horn,cooling (therm),2,-0.09204587174119827
+LHPD4a1,Kenyon cells,unlabelled,9,0.3094616189030124
+LHPD4a1,Kenyon cells,pheromone,5,-0.5464245558863915
+LHPD4a1,Kenyon cells,aversive,5,0.29148877455614675
+LHPD4a1,Kenyon cells,fruity,4,-0.021820490366822293
+LHPD4a1,Kenyon cells,plant matter,2,0.272934000373051
+LHPD4a1,Kenyon cells,decaying fruit,7,-0.6397790778901865
+LHPD4a1,Kenyon cells,alcoholic fermentation,9,-0.07202242568331593
+LHPD4a1,Kenyon cells,yeasty,9,0.8648594002161153
+LHPD4a1,Kenyon cells,carbon dioxide,1,-0.12184873176347456
+LHPD4a1,Kenyon cells,animal matter,2,0.023520060495135605
+LHPD4a1,Kenyon cells,cooling (hygro),2,-0.10167969207308619
+LHPD4a1,Kenyon cells,dry (hygro),1,-0.05774544300081086
+LHPD4a1,Kenyon cells,humid (hygro),1,-0.029017952880168337
+LHPD4a1,Kenyon cells,evaporation (therm),1,-0.08939898317208839
+LHPD4a1,Kenyon cells,heating (therm),1,-0.0396382667606322
+LHPD4a1,Kenyon cells,cooling (therm),2,-0.0428882350664864
+OA-VUMa2,lateral horn,unlabelled,9,-0.2853226576034304
+OA-VUMa2,lateral horn,pheromone,5,-1.0666218823046547
+OA-VUMa2,lateral horn,aversive,5,-0.42342542933944305
+OA-VUMa2,lateral horn,fruity,4,-0.07721652618880026
+OA-VUMa2,lateral horn,plant matter,2,-0.1226080878408795
+OA-VUMa2,lateral horn,decaying fruit,7,0.10396256613934146
+OA-VUMa2,lateral horn,alcoholic fermentation,9,1.5895593469384985
+OA-VUMa2,lateral horn,yeasty,9,0.7662869591439285
+OA-VUMa2,lateral horn,carbon dioxide,1,-0.42374276984371434
+OA-VUMa2,lateral horn,animal matter,2,-0.02423902888864859
+OA-VUMa2,lateral horn,cooling (hygro),2,0.44477134984846134
+OA-VUMa2,lateral horn,dry (hygro),1,-0.014271317216243216
+OA-VUMa2,lateral horn,humid (hygro),1,-0.12087000747429666
+OA-VUMa2,lateral horn,evaporation (therm),1,0.026775366693866143
+OA-VUMa2,lateral horn,heating (therm),1,-0.17312066750451394
+OA-VUMa2,lateral horn,cooling (therm),2,-0.19991721455947192
+OA-VUMa2,Kenyon cells,unlabelled,9,-0.4707632432761216
+OA-VUMa2,Kenyon cells,pheromone,5,-0.6996741673920369
+OA-VUMa2,Kenyon cells,aversive,5,-0.3374739303744637
+OA-VUMa2,Kenyon cells,fruity,4,-0.7444165960657828
+OA-VUMa2,Kenyon cells,plant matter,2,-0.03497139139574059
+OA-VUMa2,Kenyon cells,decaying fruit,7,-0.1826069890101445
+OA-VUMa2,Kenyon cells,alcoholic fermentation,9,1.3633431989328464
+OA-VUMa2,Kenyon cells,yeasty,9,-0.14709939318308654
+OA-VUMa2,Kenyon cells,carbon dioxide,1,0.03568563687393352
+OA-VUMa2,Kenyon cells,animal matter,2,-0.054903177680228635
+OA-VUMa2,Kenyon cells,cooling (hygro),2,0.6106855076840632
+OA-VUMa2,Kenyon cells,dry (hygro),1,0.28808175144737685
+OA-VUMa2,Kenyon cells,humid (hygro),1,0.0019042264288395888
+OA-VUMa2,Kenyon cells,evaporation (therm),1,0.2143124464247311
+OA-VUMa2,Kenyon cells,heating (therm),1,0.14722475140520372
+OA-VUMa2,Kenyon cells,cooling (therm),2,0.010671369180610311
+ORN_DM1_src,lateral horn,unlabelled,9,-0.324918008788082
+ORN_DM1_src,lateral horn,pheromone,5,-0.8233112258352652
+ORN_DM1_src,lateral horn,aversive,5,-0.11846924275360254
+ORN_DM1_src,lateral horn,fruity,4,0.06786333773045061
+ORN_DM1_src,lateral horn,plant matter,2,-0.00768604688134443
+ORN_DM1_src,lateral horn,decaying fruit,7,0.021572927376417292
+ORN_DM1_src,lateral horn,alcoholic fermentation,9,1.1097772260764909
+ORN_DM1_src,lateral horn,yeasty,9,1.5529993043393564
+ORN_DM1_src,lateral horn,carbon dioxide,1,-0.4415636213385393
+ORN_DM1_src,lateral horn,animal matter,2,-0.07137105444174113
+ORN_DM1_src,lateral horn,cooling (hygro),2,0.02404856368580064
+ORN_DM1_src,lateral horn,dry (hygro),1,-0.2902557701510082
+ORN_DM1_src,lateral horn,humid (hygro),1,-0.14385039855312162
+ORN_DM1_src,lateral horn,evaporation (therm),1,-0.14923909790692322
+ORN_DM1_src,lateral horn,heating (therm),1,-0.18861493576993532
+ORN_DM1_src,lateral horn,cooling (therm),2,-0.21698195678895288
+ORN_DM1_src,Kenyon cells,unlabelled,9,-0.44801835915615607
+ORN_DM1_src,Kenyon cells,pheromone,5,-0.5237447926791025
+ORN_DM1_src,Kenyon cells,aversive,5,-0.08068440650475994
+ORN_DM1_src,Kenyon cells,fruity,4,-0.4922166186506563
+ORN_DM1_src,Kenyon cells,plant matter,2,0.0409825103634282
+ORN_DM1_src,Kenyon cells,decaying fruit,7,-0.17128912272630697
+ORN_DM1_src,Kenyon cells,alcoholic fermentation,9,0.6685735438456222
+ORN_DM1_src,Kenyon cells,yeasty,9,0.8480979360067307
+ORN_DM1_src,Kenyon cells,carbon dioxide,1,-0.06595947078722662
+ORN_DM1_src,Kenyon cells,animal matter,2,-0.10455932886876482
+ORN_DM1_src,Kenyon cells,cooling (hygro),2,0.2512166025378477
+ORN_DM1_src,Kenyon cells,dry (hygro),1,0.02932974649391577
+ORN_DM1_src,Kenyon cells,humid (hygro),1,-0.025375089390232263
+ORN_DM1_src,Kenyon cells,evaporation (therm),1,0.015272604381118542
+ORN_DM1_src,Kenyon cells,heating (therm),1,0.0880420553139478
+ORN_DM1_src,Kenyon cells,cooling (therm),2,-0.02966781017940419
+ORN_DM5_src,lateral horn,unlabelled,9,-0.10716142018058643
+ORN_DM5_src,lateral horn,pheromone,5,-0.27893442220342735
+ORN_DM5_src,lateral horn,aversive,5,-0.04978905945332802
+ORN_DM5_src,lateral horn,fruity,4,0.06727575070126623
+ORN_DM5_src,lateral horn,plant matter,2,0.0183960659473484
+ORN_DM5_src,lateral horn,decaying fruit,7,0.14393894709470803
+ORN_DM5_src,lateral horn,alcoholic fermentation,9,0.5048099628243142
+ORN_DM5_src,lateral horn,yeasty,9,0.5213614042872422
+ORN_DM5_src,lateral horn,carbon dioxide,1,-0.24638205987751313
+ORN_DM5_src,lateral horn,animal matter,2,-0.028659542133852356
+ORN_DM5_src,lateral horn,cooling (hygro),2,-0.022317729003314527
+ORN_DM5_src,lateral horn,dry (hygro),1,-0.1479894121732959
+ORN_DM5_src,lateral horn,humid (hygro),1,-0.07657864111903798
+ORN_DM5_src,lateral horn,evaporation (therm),1,-0.08400685929740241
+ORN_DM5_src,lateral horn,heating (therm),1,-0.09932960387940021
+ORN_DM5_src,lateral horn,cooling (therm),2,-0.11463338153371916
+ORN_DM5_src,Kenyon cells,unlabelled,9,-0.18654586941187745
+ORN_DM5_src,Kenyon cells,pheromone,5,-0.12248349171131413
+ORN_DM5_src,Kenyon cells,aversive,5,-0.026310447654609256
+ORN_DM5_src,Kenyon cells,fruity,4,-0.22070618422962499
+ORN_DM5_src,Kenyon cells,plant matter,2,0.035292998263682276
+ORN_DM5_src,Kenyon cells,decaying fruit,7,0.03055893504979145
+ORN_DM5_src,Kenyon cells,alcoholic fermentation,9,0.3514926566231345
+ORN_DM5_src,Kenyon cells,yeasty,9,0.15166696164448598
+ORN_DM5_src,Kenyon cells,carbon dioxide,1,-0.057992207254684014
+ORN_DM5_src,Kenyon cells,animal matter,2,-0.04909994624211246
+ORN_DM5_src,Kenyon cells,cooling (hygro),2,0.08795013981222904
+ORN_DM5_src,Kenyon cells,dry (hygro),1,0.009106903267333454
+ORN_DM5_src,Kenyon cells,humid (hygro),1,-0.017462015516199685
+ORN_DM5_src,Kenyon cells,evaporation (therm),1,-0.003301643031087372
+ORN_DM5_src,Kenyon cells,heating (therm),1,0.03943681478237991
+ORN_DM5_src,Kenyon cells,cooling (therm),2,-0.021603604391528527
+VP2+Z_lvPN,lateral horn,unlabelled,9,0.10152674683606903
+VP2+Z_lvPN,lateral horn,pheromone,5,-0.27602818584660793
+VP2+Z_lvPN,lateral horn,aversive,5,-0.0020740611957069423
+VP2+Z_lvPN,lateral horn,fruity,4,0.055136281356563024
+VP2+Z_lvPN,lateral horn,plant matter,2,-0.012874625430598086
+VP2+Z_lvPN,lateral horn,decaying fruit,7,-0.047152307186152
+VP2+Z_lvPN,lateral horn,alcoholic fermentation,9,0.2170139433266326
+VP2+Z_lvPN,lateral horn,yeasty,9,0.08668183875384275
+VP2+Z_lvPN,lateral horn,carbon dioxide,1,-0.06276540773729178
+VP2+Z_lvPN,lateral horn,animal matter,2,-0.023567777644221084
+VP2+Z_lvPN,lateral horn,cooling (hygro),2,-0.04865751423948728
+VP2+Z_lvPN,lateral horn,dry (hygro),1,-0.09935867226168502
+VP2+Z_lvPN,lateral horn,humid (hygro),1,-0.020136591438647544
+VP2+Z_lvPN,lateral horn,evaporation (therm),1,-0.024682735807021596
+VP2+Z_lvPN,lateral horn,heating (therm),1,0.1719004709817389
+VP2+Z_lvPN,lateral horn,cooling (therm),2,-0.014961402467426036
+VP2+Z_lvPN,Kenyon cells,unlabelled,9,0.04293831079148058
+VP2+Z_lvPN,Kenyon cells,pheromone,5,-0.15260341389416257
+VP2+Z_lvPN,Kenyon cells,aversive,5,0.032646044378836246
+VP2+Z_lvPN,Kenyon cells,fruity,4,-0.09865958774600331
+VP2+Z_lvPN,Kenyon cells,plant matter,2,0.011342663959516608
+VP2+Z_lvPN,Kenyon cells,decaying fruit,7,-0.11628672662959846
+VP2+Z_lvPN,Kenyon cells,alcoholic fermentation,9,0.16998131215996723
+VP2+Z_lvPN,Kenyon cells,yeasty,9,-0.14608445054602462
+VP2+Z_lvPN,Kenyon cells,carbon dioxide,1,0.04224241674965144
+VP2+Z_lvPN,Kenyon cells,animal matter,2,-0.034876944602439335
+VP2+Z_lvPN,Kenyon cells,cooling (hygro),2,0.03446357951370782
+VP2+Z_lvPN,Kenyon cells,dry (hygro),1,0.027126047194677403
+VP2+Z_lvPN,Kenyon cells,humid (hygro),1,0.012403869536852801
+VP2+Z_lvPN,Kenyon cells,evaporation (therm),1,0.03265270828108886
+VP2+Z_lvPN,Kenyon cells,heating (therm),1,0.13245650288240762
+VP2+Z_lvPN,Kenyon cells,cooling (therm),2,0.010257667970040948
+lLN10,lateral horn,unlabelled,9,0.2959682387041458
+lLN10,lateral horn,pheromone,5,-1.264369510893182
+lLN10,lateral horn,aversive,5,0.5054911745006165
+lLN10,lateral horn,fruity,4,0.11444830674870232
+lLN10,lateral horn,plant matter,2,-0.1467465677511202
+lLN10,lateral horn,decaying fruit,7,-0.03478427835785343
+lLN10,lateral horn,alcoholic fermentation,9,0.5328003696055281
+lLN10,lateral horn,yeasty,9,-0.12024600150993847
+lLN10,lateral horn,carbon dioxide,1,-0.07056805123812178
+lLN10,lateral horn,animal matter,2,-0.09686538316789417
+lLN10,lateral horn,cooling (hygro),2,0.4136862638559917
+lLN10,lateral horn,dry (hygro),1,0.058863105949027536
+lLN10,lateral horn,humid (hygro),1,-0.0813537702225804
+lLN10,lateral horn,evaporation (therm),1,0.20896059142502318
+lLN10,lateral horn,heating (therm),1,-0.09177462771389397
+lLN10,lateral horn,cooling (therm),2,-0.22350985993445105
+lLN10,Kenyon cells,unlabelled,9,0.14962998032013053
+lLN10,Kenyon cells,pheromone,5,-0.8892055062407968
+lLN10,Kenyon cells,aversive,5,0.51650470925322
+lLN10,Kenyon cells,fruity,4,-0.53687000838219
+lLN10,Kenyon cells,plant matter,2,-0.05007058807768995
+lLN10,Kenyon cells,decaying fruit,7,-0.28603251672742114
+lLN10,Kenyon cells,alcoholic fermentation,9,0.4594260931007388
+lLN10,Kenyon cells,yeasty,9,-1.1773735152020144
+lLN10,Kenyon cells,carbon dioxide,1,0.2648396373309046
+lLN10,Kenyon cells,animal matter,2,-0.14057662810165295
+lLN10,Kenyon cells,cooling (hygro),2,0.6897625933961773
+lLN10,Kenyon cells,dry (hygro),1,0.37141412190816586
+lLN10,Kenyon cells,humid (hygro),1,0.03121506246306075
+lLN10,Kenyon cells,evaporation (therm),1,0.35764055806499656
+lLN10,Kenyon cells,heating (therm),1,0.23400891248332745
+lLN10,Kenyon cells,cooling (therm),2,0.005687094411046409
+lLN2P_b,lateral horn,unlabelled,9,-0.2845097177417547
+lLN2P_b,lateral horn,pheromone,5,-1.2051372118593826
+lLN2P_b,lateral horn,aversive,5,-0.21732941283204732
+lLN2P_b,lateral horn,fruity,4,0.3456363882172291
+lLN2P_b,lateral horn,plant matter,2,0.13176985576440262
+lLN2P_b,lateral horn,decaying fruit,7,0.5822969328979815
+lLN2P_b,lateral horn,alcoholic fermentation,9,2.225244895545863
+lLN2P_b,lateral horn,yeasty,9,1.0499869503585861
+lLN2P_b,lateral horn,carbon dioxide,1,-0.7355960457445254
+lLN2P_b,lateral horn,animal matter,2,-0.06433611218901907
+lLN2P_b,lateral horn,cooling (hygro),2,0.08639993157409903
+lLN2P_b,lateral horn,dry (hygro),1,-0.5567804650945151
+lLN2P_b,lateral horn,humid (hygro),1,-0.27004459617329163
+lLN2P_b,lateral horn,evaporation (therm),1,-0.21002730248189322
+lLN2P_b,lateral horn,heating (therm),1,-0.4619888036970089
+lLN2P_b,lateral horn,cooling (therm),2,-0.41558528654472077
+lLN2P_b,Kenyon cells,unlabelled,9,-0.5327405921785342
+lLN2P_b,Kenyon cells,pheromone,5,-0.6402563941411025
+lLN2P_b,Kenyon cells,aversive,5,-0.11102524861073618
+lLN2P_b,Kenyon cells,fruity,4,-0.8516566999050115
+lLN2P_b,Kenyon cells,plant matter,2,0.21929452762111312
+lLN2P_b,Kenyon cells,decaying fruit,7,0.10685752864630145
+lLN2P_b,Kenyon cells,alcoholic fermentation,9,1.7097575073498956
+lLN2P_b,Kenyon cells,yeasty,9,-0.848044317878642
+lLN2P_b,Kenyon cells,carbon dioxide,1,0.02139403844491027
+lLN2P_b,Kenyon cells,animal matter,2,-0.14593950530835112
+lLN2P_b,Kenyon cells,cooling (hygro),2,0.5666268568682873
+lLN2P_b,Kenyon cells,dry (hygro),1,0.1839481056465014
+lLN2P_b,Kenyon cells,humid (hygro),1,-0.02350725469061801
+lLN2P_b,Kenyon cells,evaporation (therm),1,0.16038372330834738
+lLN2P_b,Kenyon cells,heating (therm),1,0.18393778282643092
+lLN2P_b,Kenyon cells,cooling (therm),2,0.0009699420012031917
+lLN2T_c,lateral horn,unlabelled,9,-0.30099341056689466
+lLN2T_c,lateral horn,pheromone,5,-1.5253413392158803
+lLN2T_c,lateral horn,aversive,5,-0.2978704962363792
+lLN2T_c,lateral horn,fruity,4,0.35667983601640557
+lLN2T_c,lateral horn,plant matter,2,0.2034075986599701
+lLN2T_c,lateral horn,decaying fruit,7,0.5208785818844348
+lLN2T_c,lateral horn,alcoholic fermentation,9,2.571364072729039
+lLN2T_c,lateral horn,yeasty,9,1.2224396269246658
+lLN2T_c,lateral horn,carbon dioxide,1,-0.6509217085116444
+lLN2T_c,lateral horn,animal matter,2,-0.04598302760644655
+lLN2T_c,lateral horn,cooling (hygro),2,0.11401401070105191
+lLN2T_c,lateral horn,dry (hygro),1,-0.6009428193295451
+lLN2T_c,lateral horn,humid (hygro),1,-0.3438852857757596
+lLN2T_c,lateral horn,evaporation (therm),1,-0.2682663578294912
+lLN2T_c,lateral horn,heating (therm),1,-0.4566503724014303
+lLN2T_c,lateral horn,cooling (therm),2,-0.4979289094420956
+lLN2T_c,Kenyon cells,unlabelled,9,-0.5499531888061185
+lLN2T_c,Kenyon cells,pheromone,5,-0.967536129084377
+lLN2T_c,Kenyon cells,aversive,5,-0.17282256743566582
+lLN2T_c,Kenyon cells,fruity,4,-0.8279879133664794
+lLN2T_c,Kenyon cells,plant matter,2,0.2766695948787291
+lLN2T_c,Kenyon cells,decaying fruit,7,0.0640835969904382
+lLN2T_c,Kenyon cells,alcoholic fermentation,9,2.112376987283915
+lLN2T_c,Kenyon cells,yeasty,9,-0.7585521926942389
+lLN2T_c,Kenyon cells,carbon dioxide,1,0.08816853163923247
+lLN2T_c,Kenyon cells,animal matter,2,-0.1407083117414077
+lLN2T_c,Kenyon cells,cooling (hygro),2,0.6041455238375326
+lLN2T_c,Kenyon cells,dry (hygro),1,0.12909597186574945
+lLN2T_c,Kenyon cells,humid (hygro),1,-0.0783635395268306
+lLN2T_c,Kenyon cells,evaporation (therm),1,0.12706748095715895
+lLN2T_c,Kenyon cells,heating (therm),1,0.16862505142515655
+lLN2T_c,Kenyon cells,cooling (therm),2,-0.07430889622278508
+lLN2T_e,lateral horn,unlabelled,9,-0.03988462922822417
+lLN2T_e,lateral horn,pheromone,5,-0.9131789698060546
+lLN2T_e,lateral horn,aversive,5,-0.28644997311093495
+lLN2T_e,lateral horn,fruity,4,0.401109820814073
+lLN2T_e,lateral horn,plant matter,2,0.09548675675506184
+lLN2T_e,lateral horn,decaying fruit,7,0.8843863465395455
+lLN2T_e,lateral horn,alcoholic fermentation,9,1.9916759367409655
+lLN2T_e,lateral horn,yeasty,9,1.0880799559724919
+lLN2T_e,lateral horn,carbon dioxide,1,-0.8964484301385016
+lLN2T_e,lateral horn,animal matter,2,-0.049775377894940284
+lLN2T_e,lateral horn,cooling (hygro),2,0.11292392658912581
+lLN2T_e,lateral horn,dry (hygro),1,-0.7454396998328705
+lLN2T_e,lateral horn,humid (hygro),1,-0.348260705615044
+lLN2T_e,lateral horn,evaporation (therm),1,-0.2505036248249106
+lLN2T_e,lateral horn,heating (therm),1,-0.5217773554750057
+lLN2T_e,lateral horn,cooling (therm),2,-0.5219439774847757
+lLN2T_e,Kenyon cells,unlabelled,9,-0.3576648488813138
+lLN2T_e,Kenyon cells,pheromone,5,-0.3587380367303482
+lLN2T_e,Kenyon cells,aversive,5,-0.19930297743540576
+lLN2T_e,Kenyon cells,fruity,4,-0.8144973882059108
+lLN2T_e,Kenyon cells,plant matter,2,0.1689113536315326
+lLN2T_e,Kenyon cells,decaying fruit,7,0.4247783656915432
+lLN2T_e,Kenyon cells,alcoholic fermentation,9,1.524329014080612
+lLN2T_e,Kenyon cells,yeasty,9,-0.9153607605005155
+lLN2T_e,Kenyon cells,carbon dioxide,1,-0.06404610953936746
+lLN2T_e,Kenyon cells,animal matter,2,-0.1412865502827077
+lLN2T_e,Kenyon cells,cooling (hygro),2,0.5871180567604396
+lLN2T_e,Kenyon cells,dry (hygro),1,0.03251452627020312
+lLN2T_e,Kenyon cells,humid (hygro),1,-0.07525861882037585
+lLN2T_e,Kenyon cells,evaporation (therm),1,0.12922649434871356
+lLN2T_e,Kenyon cells,heating (therm),1,0.1397997127857308
+lLN2T_e,Kenyon cells,cooling (therm),2,-0.08052223317282382
+lLN2X03,lateral horn,unlabelled,9,0.04058824072523745
+lLN2X03,lateral horn,pheromone,5,-1.1639317763338433
+lLN2X03,lateral horn,aversive,5,-0.2970990306136495
+lLN2X03,lateral horn,fruity,4,0.350501582651805
+lLN2X03,lateral horn,plant matter,2,0.04342137829698488
+lLN2X03,lateral horn,decaying fruit,7,0.7861207841544267
+lLN2X03,lateral horn,alcoholic fermentation,9,1.1776966734781182
+lLN2X03,lateral horn,yeasty,9,0.868994559514797
+lLN2X03,lateral horn,carbon dioxide,1,-0.7554462870361703
+lLN2X03,lateral horn,animal matter,2,-0.03730222769346792
+lLN2X03,lateral horn,cooling (hygro),2,0.4145085190603993
+lLN2X03,lateral horn,dry (hygro),1,-0.42991644017412006
+lLN2X03,lateral horn,humid (hygro),1,-0.2861703515891742
+lLN2X03,lateral horn,evaporation (therm),1,-0.021308188694212565
+lLN2X03,lateral horn,heating (therm),1,-0.37075724962969175
+lLN2X03,lateral horn,cooling (therm),2,-0.31990018611743776
+lLN2X03,Kenyon cells,unlabelled,9,-0.26552092542338745
+lLN2X03,Kenyon cells,pheromone,5,-0.5581100624497097
+lLN2X03,Kenyon cells,aversive,5,-0.1790525260249191
+lLN2X03,Kenyon cells,fruity,4,-0.917121942060886
+lLN2X03,Kenyon cells,plant matter,2,0.14768058366235348
+lLN2X03,Kenyon cells,decaying fruit,7,0.3082768776725799
+lLN2X03,Kenyon cells,alcoholic fermentation,9,0.8575167840148082
+lLN2X03,Kenyon cells,yeasty,9,-1.13921217062564
+lLN2X03,Kenyon cells,carbon dioxide,1,0.06286358970813515
+lLN2X03,Kenyon cells,animal matter,2,-0.12400596014595668
+lLN2X03,Kenyon cells,cooling (hygro),2,0.9016616021601915
+lLN2X03,Kenyon cells,dry (hygro),1,0.25710410833737773
+lLN2X03,Kenyon cells,humid (hygro),1,-0.02284050915557257
+lLN2X03,Kenyon cells,evaporation (therm),1,0.3248696984622902
+lLN2X03,Kenyon cells,heating (therm),1,0.2676930994395694
+lLN2X03,Kenyon cells,cooling (therm),2,0.0781977524287653
+v2LN30,lateral horn,unlabelled,9,0.09070199600553217
+v2LN30,lateral horn,pheromone,5,-0.7946213085286894
+v2LN30,lateral horn,aversive,5,-0.32623449733686016
+v2LN30,lateral horn,fruity,4,0.43868186974655043
+v2LN30,lateral horn,plant matter,2,0.11156908225904928
+v2LN30,lateral horn,decaying fruit,7,1.0974315995563002
+v2LN30,lateral horn,alcoholic fermentation,9,1.1644754068458985
+v2LN30,lateral horn,yeasty,9,1.259965745257734
+v2LN30,lateral horn,carbon dioxide,1,-0.6498676298651298
+v2LN30,lateral horn,animal matter,2,-0.00031625462703553783
+v2LN30,lateral horn,cooling (hygro),2,-0.0682649184267205
+v2LN30,lateral horn,dry (hygro),1,-0.5114957887758317
+v2LN30,lateral horn,humid (hygro),1,-0.34939813874048087
+v2LN30,lateral horn,evaporation (therm),1,-0.42240414607230253
+v2LN30,lateral horn,heating (therm),1,-0.5203277910709742
+v2LN30,lateral horn,cooling (therm),2,-0.5198952262270415
+v2LN30,Kenyon cells,unlabelled,9,-0.1904506456623424
+v2LN30,Kenyon cells,pheromone,5,-0.3152231431450323
+v2LN30,Kenyon cells,aversive,5,-0.16979776049002265
+v2LN30,Kenyon cells,fruity,4,-0.7153103298435332
+v2LN30,Kenyon cells,plant matter,2,0.1905022034397637
+v2LN30,Kenyon cells,decaying fruit,7,0.6402780771874057
+v2LN30,Kenyon cells,alcoholic fermentation,9,0.654490387232154
+v2LN30,Kenyon cells,yeasty,9,-0.5907941217684116
+v2LN30,Kenyon cells,carbon dioxide,1,0.07081750638492894
+v2LN30,Kenyon cells,animal matter,2,-0.07519659117507949
+v2LN30,Kenyon cells,cooling (hygro),2,0.4441959810363908
+v2LN30,Kenyon cells,dry (hygro),1,0.16782780015897486
+v2LN30,Kenyon cells,humid (hygro),1,-0.08496264726737976
+v2LN30,Kenyon cells,evaporation (therm),1,-0.02907835347253129
+v2LN30,Kenyon cells,heating (therm),1,0.10107262898977326
+v2LN30,Kenyon cells,cooling (therm),2,-0.0983709916050579
+v2LN32,lateral horn,unlabelled,9,0.013231617546782334
+v2LN32,lateral horn,pheromone,5,-0.13601883979025126
+v2LN32,lateral horn,aversive,5,-0.09469513790152528
+v2LN32,lateral horn,fruity,4,-0.022364175719605903
+v2LN32,lateral horn,plant matter,2,-0.03479908735551572
+v2LN32,lateral horn,decaying fruit,7,-0.059374232720911656
+v2LN32,lateral horn,alcoholic fermentation,9,-0.12163411712859426
+v2LN32,lateral horn,yeasty,9,-0.06443182668631016
+v2LN32,lateral horn,carbon dioxide,1,-0.0064974235132275
+v2LN32,lateral horn,animal matter,2,-0.01252554054092512
+v2LN32,lateral horn,cooling (hygro),2,-0.03727707129571655
+v2LN32,lateral horn,dry (hygro),1,0.07005387328164826
+v2LN32,lateral horn,humid (hygro),1,0.0671258830863992
+v2LN32,lateral horn,evaporation (therm),1,-0.045386650492617996
+v2LN32,lateral horn,heating (therm),1,0.3508862012745847
+v2LN32,lateral horn,cooling (therm),2,0.13370652795578614
+v2LN32,Kenyon cells,unlabelled,9,-0.034654801967364514
+v2LN32,Kenyon cells,pheromone,5,-0.050730624014242914
+v2LN32,Kenyon cells,aversive,5,-0.03583774589080874
+v2LN32,Kenyon cells,fruity,4,-0.05802286934521221
+v2LN32,Kenyon cells,plant matter,2,-0.008429589134300615
+v2LN32,Kenyon cells,decaying fruit,7,-0.04303774043556399
+v2LN32,Kenyon cells,alcoholic fermentation,9,-0.041064755967315514
+v2LN32,Kenyon cells,yeasty,9,-0.08336727057196772
+v2LN32,Kenyon cells,carbon dioxide,1,0.005845524249364156
+v2LN32,Kenyon cells,animal matter,2,-0.011917401105069706
+v2LN32,Kenyon cells,cooling (hygro),2,0.01689279804153644
+v2LN32,Kenyon cells,dry (hygro),1,0.06257315926078023
+v2LN32,Kenyon cells,humid (hygro),1,0.040858815530854554
+v2LN32,Kenyon cells,evaporation (therm),1,-0.000562657404009973
+v2LN32,Kenyon cells,heating (therm),1,0.1731653057973736
+v2LN32,Kenyon cells,cooling (therm),2,0.0682898529559456
+v2LN36,lateral horn,unlabelled,9,0.23701889449009617
+v2LN36,lateral horn,pheromone,5,1.574226564000952
+v2LN36,lateral horn,aversive,5,-0.4437445192525555
+v2LN36,lateral horn,fruity,4,0.18007648036387305
+v2LN36,lateral horn,plant matter,2,-0.03714604064621449
+v2LN36,lateral horn,decaying fruit,7,0.022649581074328094
+v2LN36,lateral horn,alcoholic fermentation,9,0.32038245833258205
+v2LN36,lateral horn,yeasty,9,-0.03719625818381239
+v2LN36,lateral horn,carbon dioxide,1,-0.4294593392517715
+v2LN36,lateral horn,animal matter,2,-0.03994232314372771
+v2LN36,lateral horn,cooling (hygro),2,-0.21454889104971597
+v2LN36,lateral horn,dry (hygro),1,-0.3016624570085236
+v2LN36,lateral horn,humid (hygro),1,-0.13332399016128266
+v2LN36,lateral horn,evaporation (therm),1,-0.28136521575420165
+v2LN36,lateral horn,heating (therm),1,-0.23994091423780997
+v2LN36,lateral horn,cooling (therm),2,-0.17602402957221558
+v2LN36,Kenyon cells,unlabelled,9,0.23203074594864428
+v2LN36,Kenyon cells,pheromone,5,1.6539785722346938
+v2LN36,Kenyon cells,aversive,5,-0.4394597296379853
+v2LN36,Kenyon cells,fruity,4,-0.0653079284001086
+v2LN36,Kenyon cells,plant matter,2,-0.0013027789501309922
+v2LN36,Kenyon cells,decaying fruit,7,-0.13356634793445046
+v2LN36,Kenyon cells,alcoholic fermentation,9,-0.03952299819082222
+v2LN36,Kenyon cells,yeasty,9,-0.694746245415846
+v2LN36,Kenyon cells,carbon dioxide,1,-0.13354647144335044
+v2LN36,Kenyon cells,animal matter,2,-0.057042680762800724
+v2LN36,Kenyon cells,cooling (hygro),2,-0.03236227221640959
+v2LN36,Kenyon cells,dry (hygro),1,-0.04072802533924009
+v2LN36,Kenyon cells,humid (hygro),1,-0.041418196099866834
+v2LN36,Kenyon cells,evaporation (therm),1,-0.14915239687275256
+v2LN36,Kenyon cells,heating (therm),1,-0.018380891798077257
+v2LN36,Kenyon cells,cooling (therm),2,-0.03947235512149307
+LH_C14,lateral horn,unlabelled,9,0.3251812734158212
+LH_C14,lateral horn,pheromone,5,-0.17733141470888025
+LH_C14,lateral horn,aversive,5,-0.1573176142736906
+LH_C14,lateral horn,fruity,4,-0.06427948234066173
+LH_C14,lateral horn,plant matter,2,-0.06285136658944429
+LH_C14,lateral horn,decaying fruit,7,0.004208008617639009
+LH_C14,lateral horn,alcoholic fermentation,9,-0.2616699763653843
+LH_C14,lateral horn,yeasty,9,-0.17661036826292872
+LH_C14,lateral horn,carbon dioxide,1,-0.0751975656632317
+LH_C14,lateral horn,animal matter,2,0.0685551422109788
+LH_C14,lateral horn,cooling (hygro),2,0.013424084238382109
+LH_C14,lateral horn,dry (hygro),1,0.00709206416582794
+LH_C14,lateral horn,humid (hygro),1,0.02689755265645625
+LH_C14,lateral horn,evaporation (therm),1,0.09365298519474691
+LH_C14,lateral horn,heating (therm),1,0.3616696549806609
+LH_C14,lateral horn,cooling (therm),2,0.07457702272370828
+LH_C14,Kenyon cells,unlabelled,9,0.31087651112638837
+LH_C14,Kenyon cells,pheromone,5,-0.10449057282473202
+LH_C14,Kenyon cells,aversive,5,-0.09000790455253649
+LH_C14,Kenyon cells,fruity,4,-0.09839065297908033
+LH_C14,Kenyon cells,plant matter,2,-0.03605452112702684
+LH_C14,Kenyon cells,decaying fruit,7,0.0635727523914824
+LH_C14,Kenyon cells,alcoholic fermentation,9,-0.18131403018344444
+LH_C14,Kenyon cells,yeasty,9,-0.1937334232256396
+LH_C14,Kenyon cells,carbon dioxide,1,-0.02236717931350325
+LH_C14,Kenyon cells,animal matter,2,0.07076185438774923
+LH_C14,Kenyon cells,cooling (hygro),2,0.04477887587780391
+LH_C14,Kenyon cells,dry (hygro),1,0.047477823790335855
+LH_C14,Kenyon cells,humid (hygro),1,0.011766387241451381
+LH_C14,Kenyon cells,evaporation (therm),1,0.0232532096177023
+LH_C14,Kenyon cells,heating (therm),1,0.13247021609286086
+LH_C14,Kenyon cells,cooling (therm),2,0.021400653680189043
+LH_C21,lateral horn,unlabelled,9,-0.012013008272979948
+LH_C21,lateral horn,pheromone,5,-0.034911684252306285
+LH_C21,lateral horn,aversive,5,-0.01252932287014133
+LH_C21,lateral horn,fruity,4,-0.008308106183715783
+LH_C21,lateral horn,plant matter,2,-0.0018124009169783028
+LH_C21,lateral horn,decaying fruit,7,-0.01904241191906185
+LH_C21,lateral horn,alcoholic fermentation,9,-0.040283140194671115
+LH_C21,lateral horn,yeasty,9,-0.013380026696707424
+LH_C21,lateral horn,carbon dioxide,1,0.000723822570299778
+LH_C21,lateral horn,animal matter,2,-0.0012491038057714505
+LH_C21,lateral horn,cooling (hygro),2,0.00920525122761844
+LH_C21,lateral horn,dry (hygro),1,0.003957287134613219
+LH_C21,lateral horn,humid (hygro),1,0.003877624631385131
+LH_C21,lateral horn,evaporation (therm),1,0.06676590335540027
+LH_C21,lateral horn,heating (therm),1,0.03837784822332912
+LH_C21,lateral horn,cooling (therm),2,0.02062146796968752
+LH_C21,Kenyon cells,unlabelled,9,-0.004402821385263345
+LH_C21,Kenyon cells,pheromone,5,-0.007695969653913678
+LH_C21,Kenyon cells,aversive,5,-0.0027783563643862122
+LH_C21,Kenyon cells,fruity,4,-0.006478075338817472
+LH_C21,Kenyon cells,plant matter,2,0.0004252107294329037
+LH_C21,Kenyon cells,decaying fruit,7,-0.006437520136987026
+LH_C21,Kenyon cells,alcoholic fermentation,9,-0.005881388919759987
+LH_C21,Kenyon cells,yeasty,9,-0.007902028207333043
+LH_C21,Kenyon cells,carbon dioxide,1,0.007738664507808933
+LH_C21,Kenyon cells,animal matter,2,-0.0005666769646037996
+LH_C21,Kenyon cells,cooling (hygro),2,0.003426339789884791
+LH_C21,Kenyon cells,dry (hygro),1,0.0026896457410266385
+LH_C21,Kenyon cells,humid (hygro),1,0.0016408629794956114
+LH_C21,Kenyon cells,evaporation (therm),1,0.014965895507530061
+LH_C21,Kenyon cells,heating (therm),1,0.00796117492103435
+LH_C21,Kenyon cells,cooling (therm),2,0.0032950427948505202
+LH_C22,lateral horn,unlabelled,9,-0.33107954388806293
+LH_C22,lateral horn,pheromone,5,-0.7638741553392487
+LH_C22,lateral horn,aversive,5,-0.31664463769316825
+LH_C22,lateral horn,fruity,4,0.14179559843545939
+LH_C22,lateral horn,plant matter,2,0.18692338239967987
+LH_C22,lateral horn,decaying fruit,7,0.6478849491248869
+LH_C22,lateral horn,alcoholic fermentation,9,0.3546525941676334
+LH_C22,lateral horn,yeasty,9,0.6297894454283426
+LH_C22,lateral horn,carbon dioxide,1,-0.07505389434044327
+LH_C22,lateral horn,animal matter,2,0.10585976899222521
+LH_C22,lateral horn,cooling (hygro),2,-0.15948868741500766
+LH_C22,lateral horn,dry (hygro),1,-0.22651317903260604
+LH_C22,lateral horn,humid (hygro),1,-0.08078627661257014
+LH_C22,lateral horn,evaporation (therm),1,-0.001812602082006877
+LH_C22,lateral horn,heating (therm),1,-0.014214492393763723
+LH_C22,lateral horn,cooling (therm),2,-0.09743826975134862
+LH_C22,Kenyon cells,unlabelled,9,-0.4295134924036055
+LH_C22,Kenyon cells,pheromone,5,-0.6175029623852397
+LH_C22,Kenyon cells,aversive,5,-0.18441428321707526
+LH_C22,Kenyon cells,fruity,4,-0.04477387544918743
+LH_C22,Kenyon cells,plant matter,2,0.13309388207436287
+LH_C22,Kenyon cells,decaying fruit,7,0.6856412778163113
+LH_C22,Kenyon cells,alcoholic fermentation,9,0.32135430022937395
+LH_C22,Kenyon cells,yeasty,9,0.061525004414094225
+LH_C22,Kenyon cells,carbon dioxide,1,-0.0012361873571291747
+LH_C22,Kenyon cells,animal matter,2,0.08521208629998381
+LH_C22,Kenyon cells,cooling (hygro),2,-0.014595474943416634
+LH_C22,Kenyon cells,dry (hygro),1,-0.008169148813294648
+LH_C22,Kenyon cells,humid (hygro),1,-0.02899406855888834
+LH_C22,Kenyon cells,evaporation (therm),1,0.0484429139684945
+LH_C22,Kenyon cells,heating (therm),1,0.04502877100978205
+LH_C22,Kenyon cells,cooling (therm),2,-0.05109874268456172
+LH_C29,lateral horn,unlabelled,9,-0.02073206076216484
+LH_C29,lateral horn,pheromone,5,-0.6539425930421046
+LH_C29,lateral horn,aversive,5,0.14001285216161857
+LH_C29,lateral horn,fruity,4,0.2285637520720879
+LH_C29,lateral horn,plant matter,2,0.1709728635157866
+LH_C29,lateral horn,decaying fruit,7,0.27061778734975395
+LH_C29,lateral horn,alcoholic fermentation,9,0.87151102793419
+LH_C29,lateral horn,yeasty,9,1.034771766383216
+LH_C29,lateral horn,carbon dioxide,1,-0.30869003429803926
+LH_C29,lateral horn,animal matter,2,0.07998825858513378
+LH_C29,lateral horn,cooling (hygro),2,-0.16011252083864647
+LH_C29,lateral horn,dry (hygro),1,-0.5281935476292348
+LH_C29,lateral horn,humid (hygro),1,-0.20903837859781899
+LH_C29,lateral horn,evaporation (therm),1,-0.2582773572481414
+LH_C29,lateral horn,heating (therm),1,-0.38479549161213294
+LH_C29,lateral horn,cooling (therm),2,-0.2726563239735039
+LH_C29,Kenyon cells,unlabelled,9,-0.12977483215196803
+LH_C29,Kenyon cells,pheromone,5,-0.40724683634438497
+LH_C29,Kenyon cells,aversive,5,0.04107988985790649
+LH_C29,Kenyon cells,fruity,4,-0.17295489352811716
+LH_C29,Kenyon cells,plant matter,2,0.1567006709109229
+LH_C29,Kenyon cells,decaying fruit,7,0.02688600687293221
+LH_C29,Kenyon cells,alcoholic fermentation,9,0.5529762189340719
+LH_C29,Kenyon cells,yeasty,9,0.10621795080505801
+LH_C29,Kenyon cells,carbon dioxide,1,0.020401434980644353
+LH_C29,Kenyon cells,animal matter,2,0.02982842406204615
+LH_C29,Kenyon cells,cooling (hygro),2,0.09576343367700318
+LH_C29,Kenyon cells,dry (hygro),1,-0.07324654941488513
+LH_C29,Kenyon cells,humid (hygro),1,-0.06145142023260046
+LH_C29,Kenyon cells,evaporation (therm),1,-0.06275323188844574
+LH_C29,Kenyon cells,heating (therm),1,-0.0623282079463821
+LH_C29,Kenyon cells,cooling (therm),2,-0.060098058593803946
+LH_C30,lateral horn,unlabelled,9,-0.008975358125220698
+LH_C30,lateral horn,pheromone,5,-1.1551829010306272
+LH_C30,lateral horn,aversive,5,-0.6205095451860361
+LH_C30,lateral horn,fruity,4,0.42219821995581364
+LH_C30,lateral horn,plant matter,2,0.16399386573946023
+LH_C30,lateral horn,decaying fruit,7,1.129651348427871
+LH_C30,lateral horn,alcoholic fermentation,9,0.7600871902254033
+LH_C30,lateral horn,yeasty,9,1.574549758349403
+LH_C30,lateral horn,carbon dioxide,1,-0.5649143485551615
+LH_C30,lateral horn,animal matter,2,0.1280030816623191
+LH_C30,lateral horn,cooling (hygro),2,-0.36215021802378916
+LH_C30,lateral horn,dry (hygro),1,-0.43832003859323826
+LH_C30,lateral horn,humid (hygro),1,-0.16326099192847668
+LH_C30,lateral horn,evaporation (therm),1,-0.33766186527283903
+LH_C30,lateral horn,heating (therm),1,-0.29907575430141736
+LH_C30,lateral horn,cooling (therm),2,-0.2284324433434672
+LH_C30,Kenyon cells,unlabelled,9,-0.15496178337050753
+LH_C30,Kenyon cells,pheromone,5,-1.041457435346459
+LH_C30,Kenyon cells,aversive,5,-0.6244901708961957
+LH_C30,Kenyon cells,fruity,4,0.35344889664855456
+LH_C30,Kenyon cells,plant matter,2,0.11068010003676004
+LH_C30,Kenyon cells,decaying fruit,7,0.9104214528948016
+LH_C30,Kenyon cells,alcoholic fermentation,9,0.5052943937236551
+LH_C30,Kenyon cells,yeasty,9,0.8509216211365387
+LH_C30,Kenyon cells,carbon dioxide,1,-0.24412790245630442
+LH_C30,Kenyon cells,animal matter,2,0.08113408007878038
+LH_C30,Kenyon cells,cooling (hygro),2,-0.19132674108260647
+LH_C30,Kenyon cells,dry (hygro),1,-0.13229127914291328
+LH_C30,Kenyon cells,humid (hygro),1,-0.05820309279281766
+LH_C30,Kenyon cells,evaporation (therm),1,-0.21239607675464173
+LH_C30,Kenyon cells,heating (therm),1,-0.06519883825786464
+LH_C30,Kenyon cells,cooling (therm),2,-0.08744722441878261
+LH_C31,lateral horn,unlabelled,9,0.35671828599197114
+LH_C31,lateral horn,pheromone,5,-0.9490038750779304
+LH_C31,lateral horn,aversive,5,0.47251365350137065
+LH_C31,lateral horn,fruity,4,-0.004109903303007579
+LH_C31,lateral horn,plant matter,2,0.26205413640130604
+LH_C31,lateral horn,decaying fruit,7,0.5932247385778416
+LH_C31,lateral horn,alcoholic fermentation,9,0.44022668912008595
+LH_C31,lateral horn,yeasty,9,1.0258023998821906
+LH_C31,lateral horn,carbon dioxide,1,-0.5645098429804555
+LH_C31,lateral horn,animal matter,2,0.10436072185687051
+LH_C31,lateral horn,cooling (hygro),2,-0.3391920006311112
+LH_C31,lateral horn,dry (hygro),1,-0.4544631242650715
+LH_C31,lateral horn,humid (hygro),1,-0.18549517455570386
+LH_C31,lateral horn,evaporation (therm),1,-0.19007742125234095
+LH_C31,lateral horn,heating (therm),1,-0.29248210656668777
+LH_C31,lateral horn,cooling (therm),2,-0.27556717669933006
+LH_C31,Kenyon cells,unlabelled,9,0.22779691948969935
+LH_C31,Kenyon cells,pheromone,5,-0.8620356704362528
+LH_C31,Kenyon cells,aversive,5,0.3395668061450868
+LH_C31,Kenyon cells,fruity,4,-0.4335184270777549
+LH_C31,Kenyon cells,plant matter,2,0.24027248872842158
+LH_C31,Kenyon cells,decaying fruit,7,0.34660309724628147
+LH_C31,Kenyon cells,alcoholic fermentation,9,0.20427290232874512
+LH_C31,Kenyon cells,yeasty,9,0.4949606767943084
+LH_C31,Kenyon cells,carbon dioxide,1,-0.23677957507526604
+LH_C31,Kenyon cells,animal matter,2,0.07059385372983187
+LH_C31,Kenyon cells,cooling (hygro),2,-0.11148199321037838
+LH_C31,Kenyon cells,dry (hygro),1,-0.06284396779498437
+LH_C31,Kenyon cells,humid (hygro),1,-0.05818620972351202
+LH_C31,Kenyon cells,evaporation (therm),1,-0.03544621702139755
+LH_C31,Kenyon cells,heating (therm),1,-0.027508740632784114
+LH_C31,Kenyon cells,cooling (therm),2,-0.09626594349005062
+LH_C32,lateral horn,unlabelled,9,-0.14990954746217697
+LH_C32,lateral horn,pheromone,5,-0.13626234353490438
+LH_C32,lateral horn,aversive,5,-0.11854563781756337
+LH_C32,lateral horn,fruity,4,-0.062116537020031115
+LH_C32,lateral horn,plant matter,2,-0.05230915520641314
+LH_C32,lateral horn,decaying fruit,7,0.07099400699798881
+LH_C32,lateral horn,alcoholic fermentation,9,0.9637059754319954
+LH_C32,lateral horn,yeasty,9,-0.15297901244554563
+LH_C32,lateral horn,carbon dioxide,1,-0.10658123142284785
+LH_C32,lateral horn,animal matter,2,-0.014607608006290917
+LH_C32,lateral horn,cooling (hygro),2,-0.009789063565262853
+LH_C32,lateral horn,dry (hygro),1,-0.04390823302480356
+LH_C32,lateral horn,humid (hygro),1,-0.032238390505352155
+LH_C32,lateral horn,evaporation (therm),1,-0.06170751724429108
+LH_C32,lateral horn,heating (therm),1,-0.05185479068779899
+LH_C32,lateral horn,cooling (therm),2,-0.04189091448670278
+LH_C32,Kenyon cells,unlabelled,9,-0.17661184830773038
+LH_C32,Kenyon cells,pheromone,5,-0.09872734902468853
+LH_C32,Kenyon cells,aversive,5,-0.1187507996364486
+LH_C32,Kenyon cells,fruity,4,-0.15829758862084173
+LH_C32,Kenyon cells,plant matter,2,-0.04178158906215852
+LH_C32,Kenyon cells,decaying fruit,7,-0.07387121419480414
+LH_C32,Kenyon cells,alcoholic fermentation,9,1.0947907380494115
+LH_C32,Kenyon cells,yeasty,9,-0.3192199296989543
+LH_C32,Kenyon cells,carbon dioxide,1,-0.03400013482830258
+LH_C32,Kenyon cells,animal matter,2,-0.020738916790718483
+LH_C32,Kenyon cells,cooling (hygro),2,7.788797844222872e-05
+LH_C32,Kenyon cells,dry (hygro),1,-0.002250987764222512
+LH_C32,Kenyon cells,humid (hygro),1,-0.00751187859892798
+LH_C32,Kenyon cells,evaporation (therm),1,-0.029337213629892986
+LH_C32,Kenyon cells,heating (therm),1,-0.0034888359367087605
+LH_C32,Kenyon cells,cooling (therm),2,-0.010280339933453245
+TRN_VP3b_src,lateral horn,unlabelled,9,-0.17010604873981708
+TRN_VP3b_src,lateral horn,pheromone,5,-0.3109788325678269
+TRN_VP3b_src,lateral horn,aversive,5,-0.1303779156647095
+TRN_VP3b_src,lateral horn,fruity,4,0.007073481016125989
+TRN_VP3b_src,lateral horn,plant matter,2,-0.04812959238497748
+TRN_VP3b_src,lateral horn,decaying fruit,7,-0.10385014468493001
+TRN_VP3b_src,lateral horn,alcoholic fermentation,9,-0.0628390440147647
+TRN_VP3b_src,lateral horn,yeasty,9,-0.05667476342119332
+TRN_VP3b_src,lateral horn,carbon dioxide,1,-0.12544508939282306
+TRN_VP3b_src,lateral horn,animal matter,2,-0.03078137048194111
+TRN_VP3b_src,lateral horn,cooling (hygro),2,0.32267741624607593
+TRN_VP3b_src,lateral horn,dry (hygro),1,-0.0184666137753512
+TRN_VP3b_src,lateral horn,humid (hygro),1,0.06534628017483761
+TRN_VP3b_src,lateral horn,evaporation (therm),1,-0.005006510626469426
+TRN_VP3b_src,lateral horn,heating (therm),1,0.032754568273336525
+TRN_VP3b_src,lateral horn,cooling (therm),2,0.6348041800444283
+TRN_VP3b_src,Kenyon cells,unlabelled,9,-0.17253315641522837
+TRN_VP3b_src,Kenyon cells,pheromone,5,-0.201884299313427
+TRN_VP3b_src,Kenyon cells,aversive,5,-0.0683980034690791
+TRN_VP3b_src,Kenyon cells,fruity,4,-0.15643158162381054
+TRN_VP3b_src,Kenyon cells,plant matter,2,-0.019777279995673983
+TRN_VP3b_src,Kenyon cells,decaying fruit,7,-0.11774580808920732
+TRN_VP3b_src,Kenyon cells,alcoholic fermentation,9,-0.014285504395303301
+TRN_VP3b_src,Kenyon cells,yeasty,9,-0.2710249665467519
+TRN_VP3b_src,Kenyon cells,carbon dioxide,1,-0.02358662811094287
+TRN_VP3b_src,Kenyon cells,animal matter,2,-0.03843213551756332
+TRN_VP3b_src,Kenyon cells,cooling (hygro),2,0.3311099918558934
+TRN_VP3b_src,Kenyon cells,dry (hygro),1,0.10944203657443892
+TRN_VP3b_src,Kenyon cells,humid (hygro),1,0.057607007132296745
+TRN_VP3b_src,Kenyon cells,evaporation (therm),1,0.0628624842754443
+TRN_VP3b_src,Kenyon cells,heating (therm),1,0.1354998159274499
+TRN_VP3b_src,Kenyon cells,cooling (therm),2,0.3875780277114646

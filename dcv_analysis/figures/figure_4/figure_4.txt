@@ -1,0 +1,78 @@
+Figure 4. Identifying the neuroendocrine cells of the brain and nerve cord, the neuropeptide of motor neurons, and what reaches them.
+
+Motor neurons are neuropeptidergic in their own right (a-c): proctolin is the neuropeptide most
+enriched in them, and a proctolin reporter and antibody mark motor neurons of the brain and
+cord. (d) How well the order of sensory influence agrees between the brain and nerve-cord cells
+of a class (Spearman rho over sensory streams, 95% bootstrap interval), visceral / circulatory
+cells against motor neurons. (e) The visceral / circulatory cells share the ascending and
+descending neurons that feed them (rows, ascending and descending cell types ordered by how
+many visceral / circulatory cell types they supply; bold names are DCV-rich cell types); (f)
+those neurons and cells drawn in BANC, frontal view: ascending green, descending pink, visceral
+/ circulatory black. Three cell types carry that signal across the neck (g, h, i), two
+ascending and one descending, each reaching endocrine output in both ganglia; a node is a CELL
+type and some pool several under one label; edge width is the share of the target's input on a
+log scale, so a hairline is a weak connection and not an absent one. The unlettered key gives
+the transmitter colors, the edge-width scale, node shape (afferent, intrinsic, efferent), node
+fill (the type's soma DCV percentile, bright = high, stepping at the DCV-rich cut), and the two
+black rings: a focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model.
+
+(a) Proctolin is the peptide motor neurons express, and the most enriched in the cord.
+Detection in MOTOR neurons over detection in all other neurons, gene by gene, in two
+independent atlases: adult central brain (Allen et al. 2026) and pupal nerve cord (Cachero et
+al. 2026). Motor neurons are rhea & futsch & twit, the manuscript's own call. Color is the
+cargo class: proctolin, other neuropeptide precursor, and amine or packaging gene. The classes
+are ranked SEPARATELY -- a vesicular transporter expressed in most neurons and a peptide
+expressed in a few do not share a baseline -- and the top eight precursors and top five amines
+are drawn per region. VGlut, VAChT and Gad1 appear for the brain only: the nerve-cord source
+carries no rows for them. Detection is DEPTH-MATCHED: motor and other cells are thinned to a
+common library size before counting, because the three-marker rule selects deeply sequenced
+cells and on raw detection every gene looks enriched; detected = at least 1 read in a cell
+(after depth matching to 1,071 UMI (brain) and 6,383 UMI (nerve cord)). Cells below that
+library size are left out. The motor call itself uses any read of rhea, futsch and twit. Genes
+detected in at least 5% of motor neurons are ranked (the full table is in the sidecar); point
+size is the fraction of motor neurons detecting the gene (key dots, 5% and 30%). Horizontal
+bars are 95% intervals on the ratio of detection fractions. Dashed line, no enrichment.
+
+(b) Proc-LexA > 13XLexAop2-GFP (green) with nc82 neuropil counterstain (magenta): brain, the
+boxed subesophageal zone enlarged below, and the nerve cord -- the reporter labels cells in
+both halves of the CNS. Scale bars 50 um, 25 um in the enlargement.
+
+(c) OK6-GAL4 > 10XUAS-RFP brain stained with an antibody against proctolin: anti-Proc (green)
+with nc82 (blue), RFP (magenta) with nc82, and the merge, with arrows on co-labeled cells --
+the protein-level confirmation. Scale bar 50 um.
+
+(d) Sensory influence agrees between brain and nerve cord more for visceral / circulatory cells
+than for motor neurons. The influence matrices of the supplement, averaged to one value per
+sensory stream (body part + detailed function) and ganglion: the mean over each cell type, then
+over the cell types (visceral / circulatory: 12 brain and 45 nerve-cord types; motor: 42 and
+163). Values are min-max within each cell type. Point: Spearman rho between the brain and
+nerve-cord values over sensory streams (visceral / circulatory 0.89, n = 92; motor 0.67, n =
+101). Bar: 95% bootstrap interval, 2000 draws of the streams with replacement.
+
+(e) Visceral/circulatory cell types share their ascending and descending inputs. Rows: the 20
+AN/DN cell types supplying at least 2% of the input of 3 or more of the 51 VC types together
+they carry a median 90% of a VC type's AN/DN input. Columns: every VC type, by total AN/DN
+share. Fill, share of the column's input synapses (connections >= 5 synapses). Bold, DCV-rich
+types. The types drawn in (h-j) are ANXXX202, DNp58.
+
+(f) The AN/DN rows and visceral / circulatory columns of (e), in BANC. Frontal view of brain
+and nerve cord. Every BANC neuron of the 20 AN/DN cell types (ascending 32 neurons, descending
+30) and the 51 visceral / circulatory cell types (208 neurons) of (e); neuropil gray.
+
+(g) EN-1 AN05B096 / AN05B097: two ascending neurons onto endocrine output in both ganglia
+(BANC). Fill = soma NP-DCV percentile of the cell type (bright = high); see the shared key.
+
+(h) EN-2 ANXXX202: a descending-driven ascending cell type onto endocrine output in both
+ganglia (BANC). Fill = soma NP-DCV percentile of the cell type (bright = high); see the shared
+key.
+
+(i) EN-3 DNp58: a descending neuron onto endocrine output in both ganglia (BANC). Fill = soma
+NP-DCV percentile of the cell type (bright = high); see the shared key.
+
+Key to the circuit diagrams. Edge color and dash: the presynaptic type's transmitter. Edge
+width: the share of the target's input, log scale. Node shape: afferent, intrinsic or efferent.
+Node fill: the type's soma NP-DCV percentile, stepping at the NP-DCV threshold (gray: no soma
+score). Black rings: the focus type, and a sensory type whose axon is DCV-rich in the FAFB cell
+model.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

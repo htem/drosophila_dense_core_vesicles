@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Soma NP-DCV density agrees across two connectomes"
+"subtitle"	"One point per shared cell type, its median in each connectome. Dashed y = x; the scales differ and the slope is below 1, so agreement is RANK-ORDER only -- which is why the panel prints the rank statistic (Spearman's rho over the shared cell types) above the R-squared. Axes are soma NP-DCV density (NP-DCV volume / soma volume). Dashed: the FAFB (vertical) and BANC (horizontal) NP-DCV thresholds; dotted: the 50th and 99th percentiles of scored neurons in each connectome."
+"caption"	

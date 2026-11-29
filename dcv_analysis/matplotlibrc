@@ -1,0 +1,9 @@
+# House font for every matplotlib panel (ASB figure review, 2026-10-15). Matplotlib reads this file from the
+# working directory, so it applies to every python panel script run from the repo root, locally and on O2.
+# The R panels draw in Helvetica; Arial is metric-identical and embeds cleanly as TrueType. Nimbus Sans and
+# Liberation Sans are the Helvetica/Arial clones a Linux node (O2) is likely to have; DejaVu Sans, matplotlib's
+# default and visibly wider, is the last resort only.
+font.family:      sans-serif
+font.sans-serif:  Arial, Helvetica, Nimbus Sans, Liberation Sans, DejaVu Sans
+pdf.fonttype:     42
+ps.fonttype:      42

@@ -1,0 +1,97 @@
+gene_dcv_size_control.py -- does gene vs soma DCV density survive size and depth control?
+partial controls: median BANC soma volume per unit; median Cachero nUMI per unit. Matched null: K = 200 genes nearest in (mean cp10k, detection) percentiles; set null 10,000 draws; bootstrap 5,000 unit resamples.
+
+=== hemilineage: 32 units with both modalities ===
+  covariates: rho(density, soma volume) = +0.424; rho(density, median nUMI) = -0.056; rho(soma volume, median nUMI) = +0.669; rho(density, size-adjusted density) = +0.951
+  universe: 19,310 genes detected in >= 10 units; 7,290 pass the S4e floor (>= 5% of cells in >= half the units)
+  scan [rho_raw      ]:  302 genes at BH q < 0.05 (157 positive); family-wise bar |rho| >= 0.709, 24 clear it
+  scan [rho_vol      ]:  759 genes at BH q < 0.05 (325 positive); family-wise bar |rho| >= 0.713, 48 clear it
+  scan [rho_vol_depth]:  555 genes at BH q < 0.05 (269 positive); family-wise bar |rho| >= 0.704, 48 clear it
+  scan [rho_sizeadj  ]:  409 genes at BH q < 0.05 (195 positive); family-wise bar |rho| >= 0.707, 41 clear it
+    of the 24 raw family-wise hits, 17 still clear the rho_vol bar
+    of the 24 raw family-wise hits, 13 still clear the rho_vol_depth bar
+    of the 24 raw family-wise hits, 20 still clear the rho_sizeadj bar
+  median rho over floor genes [rho_raw]: -0.005
+  median rho over floor genes [rho_vol]: -0.012
+  median rho over floor genes [rho_vol_depth]: -0.020
+  median rho over floor genes [rho_sizeadj]: -0.010
+  readout                                     rho_raw                rho_vol          rho_vol_depth            rho_sizeadj   rho(x,vol)
+  Nplp1                        +0.72 [+0.49,+0.87] n0.005 +0.78 [+0.56,+0.90] n0.005 +0.74 [+0.46,+0.88] n0.005 +0.82 [+0.64,+0.91] n0.005   +0.04
+  Pal2                         +0.71 [+0.45,+0.86] n0.010 +0.64 [+0.36,+0.82] n0.020 +0.52 [+0.15,+0.77] n0.040 +0.63 [+0.34,+0.81] n0.015   +0.47
+  amon                         +0.67 [+0.40,+0.84] n0.010 +0.63 [+0.33,+0.82] n0.025 +0.62 [+0.32,+0.83] n0.040 +0.67 [+0.39,+0.84] n0.015   +0.32
+  7B2                          +0.69 [+0.45,+0.86] n0.015 +0.67 [+0.38,+0.84] n0.020 +0.61 [+0.29,+0.82] n0.020 +0.68 [+0.43,+0.85] n0.015   +0.27
+  Rab3                         +0.74 [+0.52,+0.87] n0.005 +0.72 [+0.48,+0.86] n0.010 +0.80 [+0.62,+0.89] n0.005 +0.73 [+0.52,+0.84] n0.010   +0.25
+  CtsB1                        +0.79 [+0.58,+0.90] n0.005 +0.76 [+0.53,+0.89] n0.005 +0.74 [+0.46,+0.88] n0.005 +0.80 [+0.61,+0.90] n0.005   +0.30
+  Vha68-1                      +0.72 [+0.51,+0.83] n0.010 +0.74 [+0.53,+0.85] n0.005 +0.79 [+0.57,+0.87] n0.005 +0.73 [+0.54,+0.84] n0.010   +0.12
+  Vha16-1                      +0.66 [+0.39,+0.82] n0.010 +0.64 [+0.36,+0.81] n0.010 +0.73 [+0.50,+0.86] n0.005 +0.66 [+0.43,+0.81] n0.010   +0.22
+  dimm                         +0.00 [-0.37,+0.38] n0.637 -0.13 [-0.46,+0.21] n0.841 -0.05 [-0.41,+0.30] n0.687 -0.04 [-0.39,+0.32] n0.687   +0.27
+  svr                          +0.34 [-0.02,+0.62] n0.119 +0.42 [+0.06,+0.67] n0.095 +0.48 [+0.06,+0.71] n0.085 +0.40 [+0.06,+0.66] n0.100   -0.09
+  Phm                          +0.46 [+0.11,+0.73] n0.065 +0.42 [+0.07,+0.69] n0.085 +0.26 [-0.14,+0.61] n0.224 +0.46 [+0.13,+0.70] n0.055   +0.23
+  Cadps                        -0.26 [-0.55,+0.07] n0.895 -0.21 [-0.50,+0.14] n0.796 -0.08 [-0.44,+0.35] n0.577 -0.26 [-0.55,+0.08] n0.905   -0.18
+  CrebA                        +0.44 [+0.09,+0.70] n0.030 +0.43 [+0.05,+0.69] n0.119 +0.31 [-0.11,+0.64] n0.139 +0.40 [+0.04,+0.68] n0.090   +0.13
+  Nplp1 detected share (S4f)   +0.73 [+0.51,+0.86]        +0.80 [+0.59,+0.90]        +0.75 [+0.49,+0.88]        +0.82 [+0.67,+0.90]          +0.02
+  trio geo-mean (amon, Pal2, 7B2) +0.79 [+0.60,+0.89]        +0.75 [+0.54,+0.86]        +0.68 [+0.43,+0.84]        +0.75 [+0.55,+0.87]          +0.39
+  set [rho_raw      ] processing (Pal2, amon, 7B2)                               obs +0.694  null median +0.027  q95 +0.283  p 0.0001
+  set [rho_vol      ] processing (Pal2, amon, 7B2)                               obs +0.645  null median -0.011  q95 +0.293  p 0.0001
+  set [rho_vol_depth] processing (Pal2, amon, 7B2)                               obs +0.586  null median +0.016  q95 +0.318  p 0.0002
+  set [rho_sizeadj  ] processing (Pal2, amon, 7B2)                               obs +0.661  null median +0.005  q95 +0.277  p 0.0001
+  set [rho_raw      ] Nplp1 + processing                                         obs +0.701  null median +0.012  q95 +0.223  p 0.0001
+  set [rho_vol      ] Nplp1 + processing                                         obs +0.679  null median +0.002  q95 +0.250  p 0.0001
+  set [rho_vol_depth] Nplp1 + processing                                         obs +0.625  null median +0.015  q95 +0.262  p 0.0001
+  set [rho_sizeadj  ] Nplp1 + processing                                         obs +0.700  null median +0.001  q95 +0.228  p 0.0001
+  set [rho_raw      ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.725  null median -0.024  q95 +0.199  p 0.0001
+  set [rho_vol      ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.716  null median -0.053  q95 +0.213  p 0.0001
+  set [rho_vol_depth] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.764  null median -0.049  q95 +0.224  p 0.0001
+  set [rho_sizeadj  ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.732  null median -0.035  q95 +0.198  p 0.0001
+  set [rho_raw      ] all eight named positives                                  obs +0.713  null median -0.004  q95 +0.149  p 0.0001
+  set [rho_vol      ] all eight named positives                                  obs +0.698  null median -0.028  q95 +0.152  p 0.0001
+  set [rho_vol_depth] all eight named positives                                  obs +0.695  null median -0.016  q95 +0.165  p 0.0001
+  set [rho_sizeadj  ] all eight named positives                                  obs +0.716  null median -0.016  q95 +0.145  p 0.0001
+
+fine units: 120 BANC units >= 10 neurons; 105 with >= 20 mature Cachero cells
+
+=== hemilineage x neuromere: 105 units with both modalities ===
+  covariates: rho(density, soma volume) = +0.282; rho(density, median nUMI) = -0.015; rho(soma volume, median nUMI) = +0.518; rho(density, size-adjusted density) = +0.960
+  universe: 19,493 genes detected in >= 10 units; 7,250 pass the S4e floor (>= 5% of cells in >= half the units)
+  scan [rho_raw      ]: 1462 genes at BH q < 0.05 (899 positive); family-wise bar |rho| >= 0.418, 263 clear it
+  scan [rho_vol      ]: 1508 genes at BH q < 0.05 (843 positive); family-wise bar |rho| >= 0.418, 311 clear it
+  scan [rho_vol_depth]: 1419 genes at BH q < 0.05 (866 positive); family-wise bar |rho| >= 0.420, 283 clear it
+  scan [rho_sizeadj  ]: 1296 genes at BH q < 0.05 (771 positive); family-wise bar |rho| >= 0.418, 259 clear it
+    of the 263 raw family-wise hits, 215 still clear the rho_vol bar
+    of the 263 raw family-wise hits, 214 still clear the rho_vol_depth bar
+    of the 263 raw family-wise hits, 212 still clear the rho_sizeadj bar
+  median rho over floor genes [rho_raw]: +0.027
+  median rho over floor genes [rho_vol]: +0.016
+  median rho over floor genes [rho_vol_depth]: +0.018
+  median rho over floor genes [rho_sizeadj]: +0.019
+  readout                                     rho_raw                rho_vol          rho_vol_depth            rho_sizeadj   rho(x,vol)
+  Nplp1                        +0.55 [+0.39,+0.69] n0.010 +0.62 [+0.48,+0.73] n0.010 +0.60 [+0.45,+0.72] n0.010 +0.62 [+0.47,+0.74] n0.010   -0.13
+  Pal2                         +0.56 [+0.40,+0.69] n0.020 +0.52 [+0.36,+0.66] n0.025 +0.49 [+0.32,+0.64] n0.030 +0.53 [+0.36,+0.66] n0.025   +0.30
+  amon                         +0.54 [+0.38,+0.67] n0.010 +0.51 [+0.34,+0.65] n0.015 +0.51 [+0.34,+0.65] n0.020 +0.51 [+0.36,+0.65] n0.010   +0.23
+  7B2                          +0.61 [+0.47,+0.71] n0.010 +0.61 [+0.48,+0.71] n0.010 +0.61 [+0.47,+0.71] n0.010 +0.62 [+0.49,+0.72] n0.010   +0.10
+  Rab3                         +0.55 [+0.38,+0.69] n0.020 +0.53 [+0.35,+0.68] n0.025 +0.58 [+0.39,+0.72] n0.015 +0.52 [+0.34,+0.67] n0.020   +0.16
+  CtsB1                        +0.60 [+0.43,+0.73] n0.005 +0.58 [+0.41,+0.71] n0.010 +0.55 [+0.39,+0.69] n0.010 +0.59 [+0.44,+0.71] n0.010   +0.18
+  Vha68-1                      +0.57 [+0.43,+0.69] n0.015 +0.58 [+0.44,+0.70] n0.015 +0.60 [+0.45,+0.72] n0.015 +0.56 [+0.42,+0.67] n0.020   +0.03
+  Vha16-1                      +0.46 [+0.30,+0.60] n0.025 +0.47 [+0.30,+0.62] n0.025 +0.52 [+0.34,+0.66] n0.020 +0.48 [+0.31,+0.62] n0.025   +0.03
+  dimm                         +0.07 [-0.13,+0.26] n0.308 +0.02 [-0.18,+0.20] n0.483 +0.04 [-0.16,+0.23] n0.418 +0.03 [-0.17,+0.22] n0.423   +0.21
+  svr                          +0.24 [+0.05,+0.41] n0.154 +0.32 [+0.13,+0.48] n0.104 +0.34 [+0.16,+0.49] n0.100 +0.31 [+0.12,+0.47] n0.110   -0.21
+  Phm                          +0.47 [+0.29,+0.62] n0.040 +0.46 [+0.30,+0.61] n0.035 +0.44 [+0.27,+0.59] n0.040 +0.50 [+0.34,+0.63] n0.035   +0.10
+  Cadps                        -0.22 [-0.39,-0.05] n0.930 -0.19 [-0.36,+0.00] n0.900 -0.15 [-0.33,+0.04] n0.886 -0.20 [-0.37,-0.01] n0.940   -0.17
+  CrebA                        +0.27 [+0.06,+0.47] n0.055 +0.29 [+0.08,+0.47] n0.040 +0.26 [+0.04,+0.45] n0.045 +0.25 [+0.04,+0.44] n0.055   -0.02
+  set [rho_raw      ] processing (Pal2, amon, 7B2)                               obs +0.569  null median +0.034  q95 +0.237  p 0.0002
+  set [rho_vol      ] processing (Pal2, amon, 7B2)                               obs +0.545  null median +0.010  q95 +0.229  p 0.0001
+  set [rho_vol_depth] processing (Pal2, amon, 7B2)                               obs +0.535  null median +0.026  q95 +0.235  p 0.0001
+  set [rho_sizeadj  ] processing (Pal2, amon, 7B2)                               obs +0.553  null median +0.025  q95 +0.233  p 0.0001
+  set [rho_raw      ] Nplp1 + processing                                         obs +0.565  null median +0.036  q95 +0.211  p 0.0001
+  set [rho_vol      ] Nplp1 + processing                                         obs +0.564  null median +0.021  q95 +0.207  p 0.0001
+  set [rho_vol_depth] Nplp1 + processing                                         obs +0.552  null median +0.035  q95 +0.218  p 0.0001
+  set [rho_sizeadj  ] Nplp1 + processing                                         obs +0.570  null median +0.028  q95 +0.203  p 0.0001
+  set [rho_raw      ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.542  null median +0.028  q95 +0.199  p 0.0001
+  set [rho_vol      ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.541  null median +0.007  q95 +0.196  p 0.0001
+  set [rho_vol_depth] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.562  null median +0.018  q95 +0.202  p 0.0001
+  set [rho_sizeadj  ] release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)  obs +0.539  null median +0.017  q95 +0.192  p 0.0001
+  set [rho_raw      ] all eight named positives                                  obs +0.554  null median +0.032  q95 +0.155  p 0.0001
+  set [rho_vol      ] all eight named positives                                  obs +0.552  null median +0.014  q95 +0.144  p 0.0001
+  set [rho_vol_depth] all eight named positives                                  obs +0.557  null median +0.025  q95 +0.154  p 0.0001
+  set [rho_sizeadj  ] all eight named positives                                  obs +0.554  null median +0.023  q95 +0.146  p 0.0001
+  NB the fine units are not independent draws (neuromere copies of one hemilineage share lineage and type); read them as a check on the 32-unit result, not as extra power.

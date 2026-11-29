@@ -1,0 +1,24 @@
+cohort,kind,n_cells,n_sifar_pos,frac,n_sifar_ge2,frac_ge2
+neurons (class N),headline,162709,41954,25.78,19992,12.29
+glia (class G),other class,15689,580,3.7,118,0.75
+photoreceptors (class R),other class,3975,107,2.69,19,0.48
+unannotated (class C),other class,11354,483,4.25,122,1.07
+all cells,all,193727,43124,22.26,20251,10.45
+neurons 24h APF,stage,25413,302,1.19,24,0.09
+neurons 36h APF,stage,14306,936,6.54,137,0.96
+neurons 48h APF,stage,57002,10459,18.35,2550,4.47
+neurons 60h APF,stage,10284,4976,48.39,2123,20.64
+neurons 72h APF,stage,26217,17168,65.48,9692,36.97
+neurons 84h APF,stage,8664,7103,81.98,5313,61.32
+neurons 96h APF,stage,20823,1010,4.85,153,0.73
+neurons 24h APF | DGRP,stage x set,9429,289,3.07,22,0.23
+neurons 24h APF | W1118,stage x set,15984,13,0.08,2,0.01
+neurons 36h APF | DGRP,stage x set,14306,936,6.54,137,0.96
+neurons 48h APF | DGRP,stage x set,12585,2554,20.29,613,4.87
+neurons 48h APF | W1118,stage x set,44417,7905,17.8,1937,4.36
+neurons 60h APF | DGRP,stage x set,10284,4976,48.39,2123,20.64
+neurons 72h APF | DGRP,stage x set,9489,5744,60.53,2943,31.01
+neurons 72h APF | W1118,stage x set,16728,11424,68.29,6749,40.35
+neurons 84h APF | DGRP,stage x set,8664,7103,81.98,5313,61.32
+neurons 96h APF | DGRP,stage x set,8856,535,6.04,74,0.84
+neurons 96h APF | W1118,stage x set,11967,475,3.97,79,0.66

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Detection cores are darker than their surround in every DCV percentile bracket of both connectomes"
+"subtitle"	"Every soma detection (best plane): core (the mask eroded, sparing most of the membrane) / mean of the adjacent ring; median and IQR per soma DCV percentile bracket"
+"caption"	

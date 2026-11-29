@@ -1,0 +1,23 @@
+Brain-vs-cord rank-gap agreement test, neuroendocrine against motor (BANC)
+--------------------------------------------------------------------------
+
+Date: 2026-11-09 22:06:29
+Producer: R/figures/panels_efferent_agreement_test.R
+Source: data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
+Panel: soma_dcv_efferent_agreement_test_banc
+
+=== THE SURVIVING STATISTIC ===
+
+  sensory sub-classes paired: 108
+  median rank gap endocrine 4.0, motor 9.0
+  Wilcoxon signed-rank P = 2.79e-10
+
+WHY THIS ONE AND NOT THE RHO PAIR. A rank gap is computed WITHIN a class before the two
+classes are compared, so the global reachability term that a full-graph influence solve puts
+into every class's mean profile is subtracted out. The correlation of mean PROFILES is not:
+on the truncated series (K = 3, g = 0.5) it gave +0.69 endocrine against +0.06 motor, and on
+the full graph the paper uses, the same statistic saturates to
++0.974 against +0.951 -- a difference of 0.023, and the separation dies. Quote the rank gap.
+
+NB the unit is the SENSORY SUB-CLASS, not the neuron: each point is one sub-class, paired
+between a class's brain members and its cord members, so n is the number of sub-classes.

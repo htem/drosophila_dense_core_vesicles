@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Primary neurons more often express Nplp1 early in pupal development"
+"subtitle"	"Share of mature VNC cells with Nplp1 detected after thinning to 2,817 UMI: 21%, 23% and 18% of primary, early-secondary and secondary cells. Points are the same rate per hemilineage (>= 20 cells) -- the bar is over CELLS and the points over HEMILINEAGES, so a few large lineages pull a bar away from its own cloud. Wilcoxon signed-rank on per-hemilineage means, paired across the 33 hemilineages containing both classes, median P over 100 thinning seeds: 0.06 at all stages; 0.0011, 0.016, 0.29 and 0.5 at 6, 24, 36 and 48 h APF."
+"caption"	

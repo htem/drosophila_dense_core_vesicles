@@ -1,0 +1,45 @@
+"efferent_class","n_seed","n_soma","seed_dcv","seed_rich_frac","label","family","rho_type","rho_type_spec"
+"ab-PDF",10,10,0.0132834918058363,1,"ab-PDF","neurosecretory",0.134365965670327,0.342993150690837
+"abd_Dsx_OA",17,17,0.0133482927522746,0.823529411764706,"abd. Dsx OA","neurosecretory",0.115472987933412,0.348767813649403
+"abdomen_motor_neuron",171,170,0.00914868686185389,0.444444444444444,"abdomen MN","skeletal motor",-0.0480865568199952,-0.133709505488276
+"abdomen_neurosecretory_cell",90,90,0.013526216580676,0.744444444444444,"abdomen NSC","neurosecretory",0.127324948244914,0.362591394393746
+"abdomen_strand_neuron",2,2,0.0136470167237178,1,"abdominal strand","other",0.0792037503284211,0.211546470964773
+"antenna_motor_neuron",10,10,0.0122736076514711,0.8,"antenna MN","skeletal motor",-0.148456367135144,-0.33198948298056
+"corpus_allatum_neurosecretory_cell",6,5,0.0306012402926616,0.833333333333333,"corpus allatum NSC","neurosecretory",0.215511281630079,0.366616736111629
+"crop_motor_neuron",5,5,0.00424915352241973,0,"crop MN","visceral motor",0.13916960057206,0.355185979529706
+"digestive_tract_neurosecretory_cell (PI)",12,12,0.0778212537776832,1,"digestive tract NSC (PI)","neurosecretory",0.165565472698879,0.386130029739696
+"digestive_tract_neurosecretory_cell (SEZ)",2,1,0.00521547360109287,0,"digestive tract NSC (SEZ)","neurosecretory",0.128970833113009,0.361059231072206
+"eye_motor_neuron",4,4,0.00761610113988185,0,"eye MN","skeletal motor",-0.145318814035698,-0.261364466755834
+"front_leg_motor_neuron",139,139,0.00752573660352529,0.244604316546763,"front leg MN","skeletal motor",-0.13077751554564,-0.27303639761831
+"front_leg_neurosecretory_cell",2,2,0.0311651326308343,1,"front leg NSC","neurosecretory",-0.0202883910610337,-0.0492197996297874
+"haltere_motor_neuron",2,2,0.0211992415956455,1,"haltere MN","skeletal motor",0.0614151158235384,0.250969755140514
+"haltere_power_neuron",6,6,0.00965249965228714,0.333333333333333,"haltere power MN","skeletal motor",-0.161075283800509,-0.301259464567872
+"haltere_steering_neuron",15,15,0.00895426552312321,0.333333333333333,"haltere steering MN","skeletal motor",-0.205803605054305,-0.341768670637596
+"hind_leg_motor_neuron",130,128,0.00728008010060707,0.246153846153846,"hind leg MN","skeletal motor",-0.124814810641519,-0.253976283720994
+"hind_leg_neurosecretory_cell",2,2,0.0376678408000386,1,"hind leg NSC","neurosecretory",0.0283779893330223,0.134720502245688
+"middle_leg_motor_neuron",126,125,0.00681375178826896,0.19047619047619,"middle leg MN","skeletal motor",-0.135930391145774,-0.275005256309785
+"middle_leg_neurosecretory_cell",1,1,0.028645665304513,1,"middle leg NSC","neurosecretory",-0.00248669382433828,0.0267069073832334
+"neck_motor_neuron",13,13,0.00791841090215135,0.307692307692308,"neck MN","skeletal motor",-0.176778979542008,-0.360941567877053
+"neck_neurosecretory_cell",1,1,0.0187254230262135,1,"neck NSC","neurosecretory",0.017308009359653,0.100507753865259
+"neck_pitch_motor_neuron",8,8,0.00550123212445665,0.25,"neck pitch MN","skeletal motor",-0.165608244176514,-0.326095912295542
+"neck_roll_motor_neuron",12,12,0.0056791899930481,0,"neck roll MN","skeletal motor",-0.197417005685679,-0.373620325305152
+"neck_roll_pitch_motor_neuron",2,2,0.00821742892394663,0,"neck roll pitch MN","skeletal motor",-0.176785514479399,-0.351820921357866
+"neck_yaw_motor_neuron",14,14,0.00630230206780211,0.142857142857143,"neck yaw MN","skeletal motor",-0.174500454804533,-0.351906753769149
+"neurohemal_complex_neurosecretory_cell",6,5,0.0766890898335164,0.833333333333333,"neurohemal complex NSC","neurosecretory",0.0192776824229257,0.109414296041323
+"pharynx_motor_neuron",22,22,0.011029337863682,0.545454545454545,"pharynx MN","visceral motor",0.0429636426734826,0.222316391056565
+"proboscis_motor_neuron",35,33,0.0118969789030726,0.571428571428571,"proboscis MN","skeletal motor",-0.0525975094494242,-0.0842377141675772
+"prothorax_neurosecretory_cell",4,4,0.00925053698163159,0,"prothorax NSC","neurosecretory",-0.131548819781587,-0.306562405372621
+"retrocerebral_complex_neurosecretory_cell (PI)",22,21,0.108121803692493,0.954545454545455,"retrocerebral cx. NSC (PI)","neurosecretory",0.182506239563563,0.354867627333671
+"retrocerebral_complex_neurosecretory_cell (PL)",14,12,0.0168696586874715,0.857142857142857,"retrocerebral cx. NSC (PL)","neurosecretory",0.149214946032216,0.367688053217051
+"retrocerebral_complex_neurosecretory_cell (SEZ)",6,6,0.100354780315484,1,"retrocerebral cx. NSC (SEZ)","neurosecretory",0.0819012744572411,0.265742419777179
+"salivary_motor_neuron",2,2,0.00450699249037152,0,"salivary MN","visceral motor",0.102762458361946,0.325644293767319
+"spiracle_motor_neuron",18,18,0.00783213090330855,0,"spiracle MN","skeletal motor",0.0494138776722499,0.209599941617502
+"subesophageal_zone_neurosecretory_cell",3,3,0.175925005649283,1,"SEZ NSC","neurosecretory",0.000995698812220228,0.0689386390430774
+"uterus_motor_neuron",2,2,0.0148760330225614,1,"uterus MN","visceral motor",0.0393660840992968,0.168686110862977
+"ventral_nerve_cord_neurosecretory_cell",2,2,0.0139835889905416,0.5,"VNC NSC","neurosecretory",-0.194804618780496,-0.334675057976033
+"wing_motor_neuron",2,2,0.00481115642098956,0,"wing MN","skeletal motor",0.0162793525603182,0.150847742612255
+"wing_neurosecretory_cell",12,12,0.0266933418782951,0.833333333333333,"wing NSC","neurosecretory",-0.0413116828136607,-0.0813429875737149
+"wing_peripheral_intrinsic_neuron",2,2,0.00290365647546599,0,"wing periph. intrinsic","skeletal motor",-0.1561183935726,-0.251309787614488
+"wing_power_motor_neuron",24,24,0.00591405778067946,0,"wing power MN","skeletal motor",-0.150743808133827,-0.295388409617587
+"wing_steering_motor_neuron",24,24,0.00573385782773195,0,"wing steering MN","skeletal motor",-0.230938962741371,-0.352476707825319
+"wing_tension_motor_neuron",12,12,0.0102618398015641,0.5,"wing tension MN","skeletal motor",-0.173173728468544,-0.32307506124622

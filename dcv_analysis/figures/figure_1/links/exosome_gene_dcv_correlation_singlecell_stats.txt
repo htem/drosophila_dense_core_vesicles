@@ -1,0 +1,9 @@
+Exosome-biogenesis genes against per-hemilineage DCV density
+------------------------------------------------------------
+Date: 2026-11-14 08:44:14
+
+Source: data/single_cell/hemilineage_dcv_gene_scan.csv (32 nerve-cord hemilineages; Cachero et al. 2026 against BANC)
+neuropeptide processing: n = 8 genes; rho 0.46 to 0.79; detected in 49% to 93% of cells; q < 0.05 for 7
+monoamine: n = 4 genes; rho -0.40 to 0.13; detected in 7% to 49% of cells; q < 0.05 for 0
+exosome biogenesis: n = 20 genes; rho -0.39 to 0.53; detected in 9% to 96% of cells; q < 0.05 for 1
+lysosome: n = 4 genes; rho -0.05 to 0.69; detected in 52% to 92% of cells; q < 0.05 for 1

@@ -1,0 +1,2 @@
+# build_biorxiv_pdf.R output: ~85 MB, regenerable
+*.pdf

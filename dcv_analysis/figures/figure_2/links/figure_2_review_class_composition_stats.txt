@@ -1,0 +1,37 @@
+Date: 2026-09-09
+vocabulary: K=15 Leiden discovered classes (leiden-2D ADOPTED (ROADMAP 470c, ASB: 'Go with Leiden in 2D'): leiden (RBConfiguration) res 0.06 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b; propagated to the corpus by 1-NN in 6-PC space via the layout crops)
+reviewed neurons matched per-neuron (BANC fafb_match): 476 (348 rejected, 128 confirmed)
+detections in rejected neurons: 70,330 (ALL false positives)
+detections in confirmed neurons: 149,890
+
+NON-NP CLASS SHARE, internal [3, 7, 10, 13, 14] (display [10, 11, 12, 13, 14])
+  rejected neurons : 25.1% of detections
+  confirmed neurons: 19.6% of detections
+  per-neuron share, Mann-Whitney one-sided U = 28267, p = 3.32e-06
+  medians: rejected 0.265, confirmed 0.230
+
+DCV-SCORE-MATCHED (co-location control: rejected neurons are low-scoring by
+definition and class composition moves with abundance)
+band      n rej   share  n conf   share
+0-50        213   0.273       3   0.322
+50-70        78   0.249      13   0.289
+70-85        48   0.249      26   0.270
+85-99         9   0.226      86   0.197
+
+PER-CLASS (share of detections; ratio = rejected / confirmed)
+ class  nonNP  rejected  confirmed   ratio
+     0            0.036      0.036    1.00
+     1            0.084      0.068    1.23
+     2            0.083      0.090    0.93
+     3            0.089      0.119    0.75
+     4            0.072      0.093    0.78
+     5            0.030      0.033    0.91
+     6            0.088      0.110    0.80
+     7            0.106      0.122    0.87
+     8            0.062      0.054    1.15
+     9            0.098      0.080    1.22
+    10      *     0.006      0.003    2.16
+    11      *     0.017      0.014    1.25
+    12      *     0.058      0.048    1.21
+    13      *     0.081      0.062    1.30
+    14      *     0.089      0.069    1.29

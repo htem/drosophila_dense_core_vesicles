@@ -1,0 +1,12 @@
+{
+  "w_in": 5.3022,
+  "h_in": 3.492,
+  "left": 0.94,
+  "right": 5.2469,
+  "top": 1.5546,
+  "bottom": 2.6601,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_s12v2_slnv_fusion_bands_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

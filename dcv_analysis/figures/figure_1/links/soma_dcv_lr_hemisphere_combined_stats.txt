@@ -1,0 +1,6 @@
+Left against right soma DCV density per cell type, FAFB and BANC (figure 1 h)
+-----------------------------------------------------------------------------
+Date: 2026-11-29 01:37:04
+
+FAFB: lm on log2, R2 = 0.84, n = 7,528 cell types with both hemispheres
+BANC: lm on log2, R2 = 0.66, n = 8,589 cell types with both hemispheres

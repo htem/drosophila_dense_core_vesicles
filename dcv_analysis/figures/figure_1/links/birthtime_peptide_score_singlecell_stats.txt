@@ -1,0 +1,18 @@
+Nplp1 detection by birth order, thinned to 2,817 UMI (Cachero 2026, mature nerve-cord cells)
+--------------------------------------------------------------------------------------------
+Date: 2026-11-22 16:41:15
+
+Test: Wilcoxon signed-rank, primary vs secondary, on the per-hemilineage share of cells with Nplp1 detected, hemilineages with >= 20 cells in both classes at that depth and stage.
+Thinning: binomial per cell to 2,817 UMI, cells below it excluded. The panel draws seed 1 because three_region_rule_calibration.py thins with it, not because of its P.
+Seed spread: every test repeated over seeds 1-100; median, minimum and maximum P are below. Quote the median; a single seed is one draw.
+Seed 1, all stages: R P = 0.06522; producer (scipy) P = 0.06522.
+Primary is the deeper-sequenced class: p_native is the same test without thinning. Cells at or above the depth: primary 49,844, early secondary 9,817, secondary 159,001.
+Source: data/single_cell/cachero_birthtime_nplp1_thinning.csv, written by python/cachero_birthtime_scores.py.
+
+|scope      | n_hemilineages| primary_pct| secondary_pct| p_seed1| p_median|  p_min| p_max| n_seeds_below_0.05| n_seeds| p_native|
+|:----------|--------------:|-----------:|-------------:|-------:|--------:|------:|-----:|------------------:|-------:|--------:|
+|6 h APF    |             31|        17.5|          11.9|  0.0007|   0.0011| 0.0002| 0.012|                100|     100|   0.0000|
+|24 h APF   |             31|        18.7|          15.0|  0.0140|   0.0160| 0.0016| 0.098|                 93|     100|   0.0000|
+|36 h APF   |             30|        22.5|          20.7|  0.0840|   0.2900| 0.0071| 0.920|                  4|     100|   0.0580|
+|48 h APF   |             30|        25.0|          24.9|  0.5400|   0.5000| 0.1600| 0.950|                  0|     100|   0.0260|
+|all stages |             33|        20.8|          18.3|  0.0650|   0.0600| 0.0130| 0.220|                 43|     100|   0.0001|

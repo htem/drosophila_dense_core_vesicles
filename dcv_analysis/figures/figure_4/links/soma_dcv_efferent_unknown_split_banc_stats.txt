@@ -1,0 +1,55 @@
+Somatic DCV density of efferents with NO light-microscopy evidence, MANC MN* names marked (BANC)
+------------------------------------------------------------------------------------------------
+Date: 2026-11-12 14:23:41
+
+Producer: R/figures/panels_efferent_identity_split.R
+Same axis, same unit and the SAME FITTED CUT as soma_dcv_efferent_known_split_banc
+(fitted there on the light-microscopy-known types, applied here unchanged, so these
+counts are out-of-sample); see that sidecar for the sources and for the caveat.
+MN* mark: manc_cell_type begins 'MN' in data/banc/banc_888_annotations_cache.feather.
+
+=== THE HEADLINE: MN*-NAMED EFFERENT TYPES ABOVE THE FITTED ENDOCRINE CUT ===
+Within the no-light-microscopy-evidence set (205 cell types, 854 neurons):
+  MANC MN*-named:       81 cell types, 429 neurons; ABOVE threshold 15 types, 59 neurons
+  no MANC MN* name:    124 cell types, 425 neurons; ABOVE threshold 25 types, 72 neurons
+  of the 15 MN* types above, 5 are types BANC STILL CALLS MOTOR (11 neurons) --
+  these are the candidates for re-labeling. BANC's class for the whole above set:
+    motor 5, visceral_circulatory 10
+
+  WHICH NEURONS THE NEURON COUNT COUNTS. The unit is the CELL TYPE, and a type is
+  MN*-named if ANY of its neurons carries an MN* MANC name -- a name belongs to a type,
+  not to a neuron, and BANC leaves manc_cell_type empty for members it could not match.
+  So the 59 neurons above are ALL members of those 15 types; only 56 of them
+  individually carry an MN* MANC name (296 of the 429 in MN*-named types overall).
+  Both numbers are given because the looser one is the one drawn and quoted.
+  median of MN*-named types 0.00983 vs 0.00813 for the rest
+
+Wider and narrower readings of the same count, so the figure the manuscript quotes is
+unambiguous about which one it is:
+  (a) MANC name begins MN, unknown evidence only  : 15 types, 59 neurons  <- DRAWN
+  (b) MANC or BANC name begins MN, unknown only   : 19 types, 70 neurons
+  (c) MANC name begins MN, ALL efferents          : 16 types, 61 neurons
+
+Names of the drawn set (a):
+  EFFabg16, EFFabg30, EFFabg31, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg42, EFFabg44,
+  EFFabg48, EFFabg49, EFFabg50, MNad07, MNxm03, sternal_adductor_MesoLN_dorsal_5
+
+=== CROSS-CHECKS SUPPLIED WITH THE BRIEF, RECOMPUTED ===
+1. '18 of 88 MANC MN*-prefixed types are already visceral_circulatory in BANC
+    (75 of 308 neurons)'. REPRODUCED EXACTLY when the unit is BANC's own
+    cell_type: 88 types carry a MANC MN* name, 18 of them (75 of 308 neurons) are
+    visceral_circulatory. NOTE THE UNIT MATTERS: grouped by the MANC NAME instead
+    it is 86 types, of which 16 are visceral, 68 motor and 2 straddle both
+    BANC classes (MNad49, MNad54). The neuron counts agree either way.
+    The abdominal MNad* series is the whole of it: 16 of the 16 visceral types.
+2. 'EN00B016, EN00B019, ENXXX226 are EN*-named MANC types that BANC calls motor.'
+    REPRODUCED: EN00B016, EN00B019, ENXXX226.
+    Their BANC cell_types are EFFabg09, MNad53, ENXXX226 -- so two of the three were RENAMED, which is
+    why MANC names are not safe to hardcode (BANC renamed many), seen from the other side.
+3. 'EFFabg is not diagnostic -- it splits by NUMBER (01-34 motor, 35-50 neurosecretory).'
+    CONSISTENT here: of the EFFabg types in the drawn above-threshold set, 3 are
+    numbered 01-34 and 9 are 35-50, so the prefix alone would mis-sort 3 of them.
+    None falls outside the 01-50 range the rule describes.
+
+READ WITH (b). Above the cut is a flag for review, not a verdict: the cut is fitted, and
+(b) measures 6 of 40 light-microscopy-CONFIRMED motor types sitting above it even so.

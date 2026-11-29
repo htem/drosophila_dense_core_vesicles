@@ -1,0 +1,12 @@
+{
+  "w_in": 6.6722,
+  "h_in": 8.4049,
+  "left": 0.0138,
+  "right": 6.6584,
+  "top": 0.0174,
+  "bottom": 8.3875,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_s11_cytoneme_em_proof_combined_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

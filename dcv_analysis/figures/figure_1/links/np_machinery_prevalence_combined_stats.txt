@@ -1,0 +1,42 @@
+DCV-machinery gene prevalence: RAW detection fraction per gene, three datasets
+------------------------------------------------------------------------------
+Date: 2026-11-22 16:40:17
+
+Cells: 288,018 (Allen adult central brain, the series the manuscript quotes).
+RAW detection over ALL cells, >= 1 read. NOT depth-matched, deliberately: absolute
+prevalence cannot be computed on thinned counts. So these are the right ABSOLUTE
+numbers and are NOT comparable BETWEEN the three datasets, which differ in depth.
+dimm, adult central brain: 0.385% -- this is the value `dimm_adult_brain_frac` carries.
+A gene absent from an export simply has no bar for that dataset; the table shows which.
+
+|           |gene  |region     | percent|kind       |
+|:----------|:-----|:----------|-------:|:----------|
+|IA-2...1   |IA-2  |brain      |  98.144|release    |
+|7B2...2    |7B2   |brain      |  87.582|processing |
+|Cadps...3  |Cadps |brain      |  76.715|release    |
+|amon...4   |amon  |brain      |  55.312|processing |
+|svr...5    |svr   |brain      |  51.074|processing |
+|Pal2...6   |Pal2  |brain      |  47.321|processing |
+|Phm...7    |Phm   |brain      |  30.159|processing |
+|Pal1...8   |Pal1  |brain      |  14.488|processing |
+|CrebA...9  |CrebA |brain      |   3.532|fate       |
+|dimm...10  |dimm  |brain      |   0.385|fate       |
+|Cadps...11 |Cadps |nerve cord |  99.521|release    |
+|7B2...12   |7B2   |nerve cord |  91.611|processing |
+|svr...13   |svr   |nerve cord |  83.039|processing |
+|IA-2...14  |IA-2  |nerve cord |  73.555|release    |
+|amon...15  |amon  |nerve cord |  65.387|processing |
+|Phm...16   |Phm   |nerve cord |  49.685|processing |
+|Pal2...17  |Pal2  |nerve cord |  47.817|processing |
+|Pal1...18  |Pal1  |nerve cord |  45.867|processing |
+|dimm...19  |dimm  |nerve cord |   1.547|fate       |
+|Cadps...20 |Cadps |optic lobe |  86.798|release    |
+|7B2...21   |7B2   |optic lobe |  70.499|processing |
+|IA-2...22  |IA-2  |optic lobe |  63.174|release    |
+|amon...23  |amon  |optic lobe |  41.585|processing |
+|svr...24   |svr   |optic lobe |  34.468|processing |
+|Pal2...25  |Pal2  |optic lobe |  34.050|processing |
+|Phm...26   |Phm   |optic lobe |  22.241|processing |
+|Pal1...27  |Pal1  |optic lobe |  14.725|processing |
+|CrebA...28 |CrebA |optic lobe |   9.561|fate       |
+|dimm...29  |dimm  |optic lobe |   0.864|fate       |

@@ -1,0 +1,33 @@
+Every DCV-rich cell type, perturbed on its own (unsigned influence)
+-------------------------------------------------------------------
+Date: 2026-11-29 12:16:41
+
+1793 DCV-rich cell types in the BANC graph, each perturbed alone at gain x1.3416 on the unsigned operator.
+1650 stable, 0 rejected by the per-channel gate (a channel operator's spectral radius
+reaching 1 at this gain; operator pinned to rho = 0.8517), 29 with no partners at three
+synapses.
+Efferent rule: 114 wholly efferent types (411 neurons, flow == "efferent") are not perturbed and not drawn.
+24 sensory body part channels in, all 30,843 central-brain intrinsic neurons out. Effect size is the relative
+change in the influence field, sum|x - x0| / sum|x0|, which is unit-free.
+
+DISTRIBUTION: median 0.00058, 90th 0.0055, 99th 0.0571, max 0.5295 -- the top type is 909x
+the median, so the tail is where the biology is.
+
+3 OF THE TOP SEVEN (4 of the top ten) ARE ANTENNAL LOBE LOCAL NEURONS. Top seven: v2LN30, LHPV12a1, lLN10, v2LN36, OA-VUMa5, MB-C1, CSD.
+Rows 1-3 chose that family by hypothesis; this screen is run without being told anything
+about the antennal lobe.
+
+IS IT PARTNER COUNT? Spearman(effect, partners) = +0.597; log-log R2 = 0.362, so
+partner count explains 36% of the variance in log effect and 64% is something else.
+ON THE UNSIGNED OPERATOR THE RANKING IS PARTNER-COUNT DOMINATED: a non-negative operator
+cannot cancel, so a type's reach grows with the number of partners it scales. The
+size-residualised ranking below is the one to read for efficacy per partner.
+After residualising on partner count, 3 of the top 10 are antennal lobe local neurons.
+SIZE-RESIDUALISED TOP TEN: CB2976, CSD, OA-VUMa5, LHPD5c1, v2LN42c, v2LN30, l2LN22, OA-VUMa2, LHPD4b1a, LHAV5a2_a2.
+Among the top ten, MB-C1 has the most partners (958) and ranks 6; CSD has the fewest (100) and ranks 7.
+
+m_NSC_DILP, the insulin-producing neurosecretory cells, rank NA on the
+size-residualised measure with NA partners.
+
+This is a perturbation screen. The BANC cluster-by-effector panel beside it is a
+reachability map with no knob turned; the two answer different questions.

@@ -1,0 +1,21 @@
+{
+ "page": "figures/figure_5/figure_5",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_5()'",
+ "builder_body_md5": "c1f9ffab8986fb69ccb2aea5703ec791",
+ "written": "2026-11-29T01:48:10",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/cell_dcv_sensory_peptidergic_types_banc_main.pdf": "b2f75c8d7b3b6b9f591086aa0c488e8d",
+  "figures/figure_1/links/cell_dcv_sensory_examples_banc_main.pdf": "0ff84d4507311ca0feb00008b2ed8f4f",
+  "figures/figure_5/links/afferent_wiring_targets_banc_main.pdf": "7f28e44b5867fe8789f90c9ff6c2399e",
+  "figures/figure_5/links/sensory_rank_dcv_rho_banc_region_main.pdf": "bb734a3efd83b7d1f88a148bcc41b2f2",
+  "figures/figure_5/links/efferent_rank_dcv_rho_banc_main.pdf": "3aef3d8e8ab094176e1b798c1991b3a4"
+ },
+ "slot_check": {
+  "afferent_wiring_targets_banc": "declared 2.283 in, placed 2.283 in",
+  "cell_dcv_sensory_examples_banc": "declared 2.854 in, placed 2.854 in",
+  "cell_dcv_sensory_peptidergic_types_banc": "declared 4.567 in, placed 4.567 in",
+  "efferent_rank_dcv_rho_banc": "declared 1.998 in, placed 1.998 in",
+  "sensory_rank_dcv_rho_banc_region": "declared 1.998 in, placed 1.998 in"
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "w_in": 5.3022,
+  "h_in": 3.52,
+  "left": 0.7502,
+  "right": 4.3147,
+  "top": 0.1384,
+  "bottom": 2.127,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_s11_cytoneme_apposition_matrix_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

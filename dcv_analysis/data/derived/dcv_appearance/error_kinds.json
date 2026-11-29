@@ -1,0 +1,71 @@
+{
+ "error_kinds_internal": [
+  1,
+  4,
+  5
+ ],
+ "error_kinds_display": [
+  1,
+  3,
+  6
+ ],
+ "rule": "enrichment CI (95%, bootstrapped over NEURONS) clear of zero on all three neuron-level targets, AND membership of the smallest nested prefix whose err_share separates the kind-independent targets within 1 SE of the best (1-SE rule). Ranking and size use `review` and `bottom_decile` only -- `family` is built from kind counts and would be circular.",
+ "targets": {
+  "family": "non-neuropeptidergic repertoire families (encoder census; NOT kind-independent -- gate and cross-check only)",
+  "review": "somata a human rejected in FAFB, matched per neuron by fafb_match",
+  "bottom_decile": "bottom decile of soma DCV density (<= 0.00154691)"
+ },
+ "n_neurons": 138627,
+ "n_detections": 22540219,
+ "n_reviewed_neurons": 463,
+ "n_bottom_decile": 13824,
+ "soma_dcv_score_source": "data/banc/banc_888_soma_dcv_density_scores.parquet",
+ "auc_curve_peak_n": 7,
+ "auc_curve_peak": 0.7408,
+ "auc_se": 0.0103,
+ "auc_1se_floor": 0.7305,
+ "selected_n": 3,
+ "gate_failures_inside_selected_prefix": [],
+ "target_agreement_spearman": {
+  "family": {
+   "review": 0.979,
+   "bottom_decile": 0.935
+  },
+  "review": {
+   "family": 0.979,
+   "bottom_decile": 0.956
+  },
+  "bottom_decile": {
+   "family": 0.935,
+   "review": 0.956
+  }
+ },
+ "census_tag": "v3_ct",
+ "bootstrap_replicates": 2000,
+ "seed": 42,
+ "previous_live_internal": [
+  0,
+  1,
+  4,
+  5,
+  6,
+  12,
+  13
+ ],
+ "hand_picked_248_internal": [
+  0,
+  4,
+  5,
+  6,
+  13
+ ],
+ "added_vs_previous": [],
+ "removed_vs_previous": [
+  0,
+  6,
+  12,
+  13
+ ],
+ "producer": "o2/scripts/backport_error_kinds.py",
+ "roadmap": "310, 312, rewritten 332/334"
+}

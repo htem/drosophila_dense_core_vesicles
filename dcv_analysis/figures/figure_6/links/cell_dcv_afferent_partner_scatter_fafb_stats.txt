@@ -1,0 +1,13 @@
+Afferent DCV load against its partners' (FAFB)
+----------------------------------------------
+Date: 2026-11-02 13:43:05
+
+Date: 2026-11-02
+Afferents: 5,667 with a cell-DCV score, >= 3 partners at >= 5 synapses
+Pooled Spearman rho (afferent vs partners' DCV density): +0.389
+
+The within-nerve breakdown (old S15 g) was dropped 2026-10-07 (ASB). On FAFB v1 it showed the
+pooled value overstating the effect within the two antennal nerves. Quote the pooled number as pooled.
+
+MODEL: FAFB cell DCV reannot_v2 (covers afferents), NP kinds (fafbcellv2); density per um of cable.
+Source: data/fafb/afferent_partner_properties_fafb.csv

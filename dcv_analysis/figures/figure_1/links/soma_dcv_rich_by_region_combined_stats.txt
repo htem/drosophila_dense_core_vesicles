@@ -1,0 +1,100 @@
+DCV-rich rate by region: two connectomes, the afferent cell model, and the dimm-switch rule
+-------------------------------------------------------------------------------------------
+Date: 2026-11-28 11:59:04
+
+THE RULE is the SWITCH TERM (amon alone and the processing trio are the alternatives)
+-- Nplp1 detected after thinning every atlas
+to a common 2,817 UMI. The trio is still computed and its best form travels in
+data/single_cell/cord_rule_transfer.csv as an unchosen audit row, because the comparison
+between the two IS the argument.
+
+WHY. The trio measures CAPACITY, and capacity is regionally flat -- 7B2 is detected in
+88.7% of adult central-brain cells and 79.2% of optic cells at matched depth -- so it
+cannot explain a regional difference. Nplp1 measures whether the dimm-driven regulated-secretory
+programme is RUNNING: it is a direct dimm target (col > ap/eya > dimm > Nplp1; Gabilondo
+2016 PMID 27148744, Stratmann 2017 PMID 28414802), and dimm is near-absent in the adult
+optic lobe and sufficient, when misexpressed, to build dense-core vesicles in
+photoreceptors that have none.
+
+VINTAGE WARNING: the EM percentages typed into the prose below (24.7, 18.7, 6.4 and the
+mean |error| figures) are the pre-pin rates. The table further down is the pin (BANC 18.6, 13.1, 2.5). Do not quote the prose.
+
+THE HONEST TRADE, because it goes both ways. Against the trio at the same depth and the
+same populations, the switch term wins on LEVEL and loses on RANK in every region
+(pre-pin values, see the vintage warning; quote no fold from them):
+  level, mean |error| vs EM   trio 11.16 pts  ->  Nplp1 1.54 pts
+  rank agreement  cord  +0.772 -> +0.727 | brain +0.377 -> +0.349 | optic +0.500 -> +0.400
+That is the expected shape and not a defect: rank within a region is a CAPACITY gradient,
+which the trio measures better, while the level between regions is set by the SWITCH.
+Per-region level comparisons are deliberately not printed: write
+Nplp1 against the trio on level only, never as a regional readout or a fold.
+
+WHAT THIS RULE IS NOT. Nplp1 does NOT mark peptidergic cell types. Of 196 transcriptome
+cell types expressing another neuropeptide only 43% express Nplp1, all 20 ORN types
+express neuropeptides and none is Nplp1-positive, and across the 106 types with both an
+EM measure and a transcriptome its rank agreement with DCV density is Z +0.22, p 0.83
+(positive in 2 of 5 atlas arms, against the trio's 5 of 5 at p 0.0025). This bar is a
+REGIONAL rate from a switch reporter; the cell-type question is a different one and this
+panel does not answer it.
+
+region           FAFB soma   FAFB aff.   BANC soma transcriptome      rho
+optic lobe           1.3%       0.0%       2.7%         5.2%    +0.21
+central brain       20.1%      16.8%      17.9%        21.8%    +0.39
+nerve cord             --         --      12.9%        19.2%    +0.67
+embryo                 --         --         --         1.8%       --
+larva                  --         --         --        16.5%       --
+
+HISTORICAL, the amon -> trio step (2026-09-21), kept because it is why the trio was
+adopted and therefore why its failure is informative. Neither rule is drawn now.
+  rank agreement  cord +0.62 -> +0.77 | central brain +0.20 -> +0.38 | optic +0.13 -> +0.50
+  level           cord 15.6% -> 12.2% | central brain 20.8% -> 24.8% | optic 32.9% -> 33.3%
+The ORDERING improved in all three regions, which is what recommended the trio. The
+LEVEL improved only in the central brain, got worse in the cord, and left the optic-lobe
+level error unrepaired -- and that residual is what the switch term addresses.
+
+IS THAT THE THINNING DRAW? For the TRIO and amon, no -- measured below. For Nplp1 the
+30-draw sweep has NOT been run, so its drawn rho is a single seed-1 draw and its
+stability is UNMEASURED rather than established. Its LEVEL is stable to +/-0.05 pts over
+20 draws; the rank agreement is the untested quantity.
+The trio/amon comparison that follows: the rho drawn is the seed-1 draw; over 30 draws
+(data/derived/fig2a_trio_thinning_stability.csv) the medians and ranges are
+  nerve cord    trio +0.725 [+0.687,+0.760]   amon +0.525 [+0.467,+0.583]
+  central brain trio +0.454 [+0.349,+0.621]   amon +0.196 [+0.006,+0.341]
+  optic lobe    trio +0.278 [+0.220,+0.330]   amon -0.022 [-0.112,+0.063]
+The trio's range lies above amon's in 3 of 3 regions.
+The drawn cord rho is at the top of its range and the drawn brain rho is near its median.
+amon's optic-lobe rho crosses zero across draws; the trio's does not cross zero anywhere.
+
+ONE OPTIC RATE (ASB, 2026-09-21). The optic DCV-rich rate existed in this pipeline as
+four numbers -- 0.8% (FAFB census rule), 5.1% (BANC census rule), 6.1% (neuron-weighted
+over 525 named BANC types) and 9.2% (unweighted over the 40 types the transcriptome
+covers). The bar drawn and the rho printed under it were computed against different
+observed sets. Both soma bars are now the PER-NEURON rate on each connectome's own
+threshold, from data/single_cell/dcv_rich_region_rates.csv, which is the same quantity
+the rho's target uses. BANC is the reference connectome because it is the only one
+carrying all three regions, so brain, cord and optic share one threshold.
+  BANC thresholds: one value, 0.00713712. FAFB: 0.00643929.
+  For reference, the paper's CELL-TYPE-MEDIAN census rule on the same neurons:
+    BANC optic 0.7% | central brain 15.9% | nerve cord 11.2%
+    FAFB optic 0.9% | central brain 17.6%
+  The census rule runs LOWER in every region, by 1.1-1.5 points across BANC's three
+  and by 2.5 (central brain) and 0.5 (optic) in FAFB. Its denominator is a DIFFERENT
+  set rather than a subset -- BANC's annotated counts sit below the scored-soma counts
+  and FAFB's sit above them -- which is why it is not the bar here.
+
+DENOMINATORS. Soma bars: neurons with a scored somatic DCV density in that region
+  (BANC central_brain n=32,154; BANC optic_lobe n=74,968; BANC ventral_nerve_cord n=15,540; FAFB central_brain n=31,283; FAFB optic_lobe n=76,977).
+  Afferent bar: an UNWEIGHTED rate over sensory cell types -- an afferent soma is
+  peripheral, so the cell model calls a type rich, never an individual neuron.
+  Transcriptome bar: cell-weighted over the cells deep enough to thin.
+
+Sources: data/single_cell/dcv_rich_region_rates.csv (R/analysis/population_dcv_rich_fraction.R)
+         data/single_cell/cord_rule_transfer.csv (python/single_cell/three_region_rule_calibration.py)
+         data/derived/fig2a_trio_rule_forms.csv -- the two rejected detection forms
+         data/derived/fig2a_trio_thinning_stability.csv -- rho across 30 thinning draws
+
+|apply_region  |rule_gene      | n_populations| n_cells| predicted_frac_cellweighted| predicted_frac_pooled| observed_frac_pooled| observed_frac_neuronweighted| observed_region_rate| rho_pred_vs_observed| mean_abs_error|
+|:-------------|:--------------|-------------:|-------:|---------------------------:|---------------------:|--------------------:|----------------------------:|--------------------:|--------------------:|--------------:|
+|nerve cord    |Nplp1 detected |            32|  206046|                      0.1918|                0.2071|               0.1297|                       0.1166|               0.1313|               0.6661|         0.0953|
+|central brain |Nplp1 detected |            20|   26489|                      0.2175|                0.2107|               0.2618|                       0.1967|               0.1862|               0.3895|         0.1969|
+|optic lobe    |Nplp1 detected |            40|   75304|                      0.0523|                0.0889|               0.0371|                       0.0153|               0.0250|               0.2061|         0.0921|

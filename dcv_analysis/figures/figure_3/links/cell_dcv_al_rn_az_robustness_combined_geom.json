@@ -1,0 +1,12 @@
+{
+  "w_in": 2.9537,
+  "h_in": 3.14,
+  "left": 1.2152,
+  "right": 2.8983,
+  "top": 0.7857,
+  "bottom": 2.2729,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_al_rn_az_robustness_combined",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

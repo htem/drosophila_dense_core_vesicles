@@ -1,0 +1,28 @@
+{
+  "date": "2026-09-11",
+  "tol_nm": 120.0,
+  "tol_scale": null,
+  "box_pad_nm": 500.0,
+  "n_neurons": 110086,
+  "soma_detections": 23515574,
+  "cell_detections_in_soma_box": 20204434,
+  "both": 14749641,
+  "soma_model_only": 8765933,
+  "cell_model_only_in_soma": 5454793,
+  "both_share_of_soma": 0.6272286187868517,
+  "both_share_of_cell_in_box": 0.7300200045198,
+  "nn_distance_nm": {
+    "p5": 3.041381359100342,
+    "p25": 5.895484447479248,
+    "p50": 9.990001678466797,
+    "p75": 95.5895824432373,
+    "p90": 251.75384521484375,
+    "p95": 478.0299835205078,
+    "p99": 1763.2581298828081
+  },
+  "median_soma_radius_nm": 41.367063566611286,
+  "px_nm": 8.0,
+  "soma_source": "gs://brain-and-nerve-cord_exports/dcv/fafb_783_soma_dcv_coordinates_enriched_metrics.parquet",
+  "cell_source": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/fafbcell_thr0.5/shipping/fafb_783_cell_dcv_thr0.5_all.parquet",
+  "note": "one row per DETECTION at its largest section in both tables; match is MUTUAL nearest neighbour within tolerance; cell-model-only counted only inside the soma detector's own bounding box, padded by box_pad_nm"
+}

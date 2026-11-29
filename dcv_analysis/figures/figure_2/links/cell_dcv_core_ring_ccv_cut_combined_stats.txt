@@ -1,0 +1,4 @@
+Date: 2026-11-21
+producer: o2/fig2_step2b/ccv_panel.py
+BANC: histogram n = 8,608,479 NP-class tract detections (selection: 8,618,003); cut core/ring >= 1.19 removes 402,409 = 4.67% (select_2p.py); histogram mode 0.791
+FAFB: histogram n = 14,618,049 NP-class tract detections (selection: 14,635,386); cut core/ring >= 1.00 removes 593,856 = 4.06% (select_2p.py); histogram mode 0.776

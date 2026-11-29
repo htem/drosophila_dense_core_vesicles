@@ -1,0 +1,54 @@
+Calibrated per-cell rule against connectome DCV-rich rates, three regions
+-------------------------------------------------------------------------
+Date: 2026-11-09 22:04:10
+
+ONE global threshold per (region, gene), RATE-MATCHED -- set to call the same overall
+fraction of cells that region's connectome calls DCV-rich (an error-minimising
+threshold blanks the optic arm, whose base rate is low). The LEVEL is
+therefore matched by construction, so MAE is FITTED and only the ordering is a test
+(external review M3). Reported: Spearman of predicted
+vs observed proportions across populations.
+
+THE GREY BAR IS Nplp1 (ASB, 2026-09-28: "Drop the trio from panel e, and actually
+re-create e, should be 'correlates with Nplp1'"). It is drawn from rho_vs_switch: each
+gene's per-population mean expression against the per-population mean of Nplp1's own
+expression -- like for like, both sides population means of a continuous per-cell
+quantity over the same cells. Nplp1 against itself is blanked, being 1 by construction.
+
+WHAT THIS BAR USED TO BE, because the change is recent and a reader tracing it needs
+both. Until 2026-09-25 the reference was amon alone (ASB, 2026-09-21: 'In d we have
+correlates with amon, but we should have correlates with rule'); from 2026-09-25 to
+2026-09-28 it was the PROCESSING TRIO's geometric mean, amon x Pal2 x 7B2. Both columns
+are RETAINED in the CSV -- rho_vs_rule_gene and rho_vs_rule_score -- so either can be
+recovered without re-running the producer.
+
+THE RETIRED TRIO'S OWN ROW IS NO LONGER DRAWN on this panel either: with Nplp1 as the
+reference the composite is neither reference nor candidate, and it double-counts amon,
+Pal2 and 7B2, each of which keeps its own row. Its per-region values, which the panel's
+subtitle points here for:
+  region          predicts DCV-rich   vs Nplp1
+  nerve cord      +0.74               +0.49
+  central brain   +0.33               +0.34
+  optic lobe      +0.35               +0.36
+
+THE TRIO'S vs-CALL FORM IS COMPUTED AND NOT DRAWN, and here is why, per region:
+  nerve cord     vs SCORE (drawn) +0.49 to +0.87   vs CALL +0.13 to +0.59   over 19 genes
+  central brain  vs SCORE (drawn) +0.21 to +0.85   vs CALL -0.18 to +0.58   over 16 genes
+  optic lobe     vs SCORE (drawn) +0.05 to +0.87   vs CALL -0.02 to +0.67   over 16 genes
+The call form correlates a mean expression against a per-population RATE of cells with
+>= 2 of 3 detected, at each arm's native depth, so it compresses every gene toward zero
+and reads as dropout rather than co-expression.
+
+  nerve cord      32 populations  206,046 cells  best CG2269   rho +0.775  MAE 0.053  (20 of 20 genes scorable)
+  central brain   20 populations   26,676 cells  best CtsB1    rho +0.798  MAE 0.190  (15 of 17 genes scorable)
+  optic lobe      40 populations   83,664 cells  best Sfxn1-3  rho +0.633  MAE 0.059  (15 of 17 genes scorable)
+A BLANK ROW IS NOT A MISSING MEASUREMENT. It is a gene whose predicted proportions
+barely vary, so its rho is noise off a near-constant vector. Usually the gene is
+detected in fewer cells than the region has DCV-rich neurons: l(2)efl clears BH in (b),
+where a population MEAN is rank-correlated against DCV count, yet is detected in only
+1.5% of cord cells, so no threshold on it can call the 18% the connectome calls rich.
+ALL THREE ARMS ARE NOW cp10k, and every scored gene is measured per cell in all three
+(ASB, 2026-09-09). The brain comes from GSE298900's counts layer for that reason.
+Ambiguous mappings are POOLED ON BOTH SIDES (ASB, 2026-09-08).
+Source: data/single_cell/three_region_rule_calibration.csv
+  (python/three_region_rule_calibration.py)

@@ -1,0 +1,182 @@
+FCA sensory populations x NP genes (and identity markers)
+---------------------------------------------------------
+Date: 2026-11-09 22:18:35
+
+GSE218661 body + head; afca_annotation sensory patterns.
+Spab excluded from the peptide rows (Spatzle-family, not a neuropeptide).
+Aminergic block from python/fca_sensory_aminergic.py (same cells, verified n).
+Marker verification (frac positive), all populations x markers + aminergic:
+
+|annotation                       |tissue |gene  | frac_pos| n_cells|
+|:--------------------------------|:------|:-----|--------:|-------:|
+|gustatory receptor neuron        |body   |sNPF  |   0.0157|     701|
+|gustatory receptor neuron        |body   |ppk   |   0.0014|     701|
+|gustatory receptor neuron        |body   |nan   |   0.0000|     701|
+|gustatory receptor neuron        |body   |iav   |   0.0071|     701|
+|gustatory receptor neuron        |body   |nompC |   0.0043|     701|
+|gustatory receptor neuron        |body   |Piezo |   0.2910|     701|
+|gustatory receptor neuron        |body   |Orco  |   0.0014|     701|
+|gustatory receptor neuron        |body   |Ir25a |   0.3240|     701|
+|gustatory receptor neuron        |body   |Ir76b |   0.3650|     701|
+|gustatory receptor neuron        |body   |Gr64f |   0.0214|     701|
+|gustatory receptor neuron        |body   |Gr66a |   0.0014|     701|
+|gustatory receptor neuron        |body   |ninaE |   0.0029|     701|
+|mechanosensory neuron of haltere |body   |sNPF  |   0.0062|     645|
+|mechanosensory neuron of haltere |body   |ppk   |   0.0015|     645|
+|mechanosensory neuron of haltere |body   |nan   |   0.0031|     645|
+|mechanosensory neuron of haltere |body   |iav   |   0.0031|     645|
+|mechanosensory neuron of haltere |body   |nompC |   0.8390|     645|
+|mechanosensory neuron of haltere |body   |Piezo |   0.4640|     645|
+|mechanosensory neuron of haltere |body   |Orco  |   0.0000|     645|
+|mechanosensory neuron of haltere |body   |Ir25a |   0.0357|     645|
+|mechanosensory neuron of haltere |body   |Ir76b |   0.0046|     645|
+|mechanosensory neuron of haltere |body   |Gr64f |   0.0000|     645|
+|mechanosensory neuron of haltere |body   |Gr66a |   0.0015|     645|
+|mechanosensory neuron of haltere |body   |ninaE |   0.0031|     645|
+|pheromone-sensing neuron         |body   |sNPF  |   0.0356|     675|
+|pheromone-sensing neuron         |body   |ppk   |   0.0015|     675|
+|pheromone-sensing neuron         |body   |nan   |   0.0000|     675|
+|pheromone-sensing neuron         |body   |iav   |   0.0015|     675|
+|pheromone-sensing neuron         |body   |nompC |   0.0089|     675|
+|pheromone-sensing neuron         |body   |Piezo |   0.2340|     675|
+|pheromone-sensing neuron         |body   |Orco  |   0.0000|     675|
+|pheromone-sensing neuron         |body   |Ir25a |   0.3690|     675|
+|pheromone-sensing neuron         |body   |Ir76b |   0.0015|     675|
+|pheromone-sensing neuron         |body   |Gr64f |   0.0000|     675|
+|pheromone-sensing neuron         |body   |Gr66a |   0.0000|     675|
+|pheromone-sensing neuron         |body   |ninaE |   0.0015|     675|
+|Johnston organ neuron            |head   |sNPF  |   0.0516|    2483|
+|Johnston organ neuron            |head   |ppk   |   0.0012|    2483|
+|Johnston organ neuron            |head   |nan   |   0.0008|    2483|
+|Johnston organ neuron            |head   |iav   |   0.0024|    2483|
+|Johnston organ neuron            |head   |nompC |   0.3710|    2483|
+|Johnston organ neuron            |head   |Piezo |   0.2400|    2483|
+|Johnston organ neuron            |head   |Orco  |   0.0141|    2483|
+|Johnston organ neuron            |head   |Ir25a |   0.0064|    2483|
+|Johnston organ neuron            |head   |Ir76b |   0.0093|    2483|
+|Johnston organ neuron            |head   |Gr64f |   0.0008|    2483|
+|Johnston organ neuron            |head   |Gr66a |   0.0004|    2483|
+|Johnston organ neuron            |head   |ninaE |   0.4100|    2483|
+|auditory sensory neuron          |head   |sNPF  |   0.0514|    1614|
+|auditory sensory neuron          |head   |ppk   |   0.0006|    1614|
+|auditory sensory neuron          |head   |nan   |   0.0390|    1614|
+|auditory sensory neuron          |head   |iav   |   0.1010|    1614|
+|auditory sensory neuron          |head   |nompC |   0.3530|    1614|
+|auditory sensory neuron          |head   |Piezo |   0.3750|    1614|
+|auditory sensory neuron          |head   |Orco  |   0.0130|    1614|
+|auditory sensory neuron          |head   |Ir25a |   0.0037|    1614|
+|auditory sensory neuron          |head   |Ir76b |   0.0006|    1614|
+|auditory sensory neuron          |head   |Gr64f |   0.0000|    1614|
+|auditory sensory neuron          |head   |Gr66a |   0.0000|    1614|
+|auditory sensory neuron          |head   |ninaE |   0.5100|    1614|
+|olfactory receptor neuron        |head   |sNPF  |   0.4790|    5415|
+|olfactory receptor neuron        |head   |ppk   |   0.0015|    5415|
+|olfactory receptor neuron        |head   |nan   |   0.0006|    5415|
+|olfactory receptor neuron        |head   |iav   |   0.0011|    5415|
+|olfactory receptor neuron        |head   |nompC |   0.0041|    5415|
+|olfactory receptor neuron        |head   |Piezo |   0.2640|    5415|
+|olfactory receptor neuron        |head   |Orco  |   0.5390|    5415|
+|olfactory receptor neuron        |head   |Ir25a |   0.1780|    5415|
+|olfactory receptor neuron        |head   |Ir76b |   0.0947|    5415|
+|olfactory receptor neuron        |head   |Gr64f |   0.0567|    5415|
+|olfactory receptor neuron        |head   |Gr66a |   0.0039|    5415|
+|olfactory receptor neuron        |head   |ninaE |   0.4720|    5415|
+|outer photoreceptor cell         |head   |sNPF  |   0.0392|   21239|
+|outer photoreceptor cell         |head   |ppk   |   0.0007|   21239|
+|outer photoreceptor cell         |head   |nan   |   0.0002|   21239|
+|outer photoreceptor cell         |head   |iav   |   0.0015|   21239|
+|outer photoreceptor cell         |head   |nompC |   0.0031|   21239|
+|outer photoreceptor cell         |head   |Piezo |   0.2780|   21239|
+|outer photoreceptor cell         |head   |Orco  |   0.0074|   21239|
+|outer photoreceptor cell         |head   |Ir25a |   0.0033|   21239|
+|outer photoreceptor cell         |head   |Ir76b |   0.0024|   21239|
+|outer photoreceptor cell         |head   |Gr64f |   0.0004|   21239|
+|outer photoreceptor cell         |head   |Gr66a |   0.0001|   21239|
+|outer photoreceptor cell         |head   |ninaE |   0.9770|   21239|
+|photoreceptor cell R7            |head   |sNPF  |   0.0263|    2092|
+|photoreceptor cell R7            |head   |ppk   |   0.0000|    2092|
+|photoreceptor cell R7            |head   |nan   |   0.0005|    2092|
+|photoreceptor cell R7            |head   |iav   |   0.0000|    2092|
+|photoreceptor cell R7            |head   |nompC |   0.0005|    2092|
+|photoreceptor cell R7            |head   |Piezo |   0.3730|    2092|
+|photoreceptor cell R7            |head   |Orco  |   0.0091|    2092|
+|photoreceptor cell R7            |head   |Ir25a |   0.0038|    2092|
+|photoreceptor cell R7            |head   |Ir76b |   0.0019|    2092|
+|photoreceptor cell R7            |head   |Gr64f |   0.0000|    2092|
+|photoreceptor cell R7            |head   |Gr66a |   0.0005|    2092|
+|photoreceptor cell R7            |head   |ninaE |   0.8080|    2092|
+|photoreceptor cell R8            |head   |sNPF  |   0.0296|    3108|
+|photoreceptor cell R8            |head   |ppk   |   0.0039|    3108|
+|photoreceptor cell R8            |head   |nan   |   0.0003|    3108|
+|photoreceptor cell R8            |head   |iav   |   0.0003|    3108|
+|photoreceptor cell R8            |head   |nompC |   0.0019|    3108|
+|photoreceptor cell R8            |head   |Piezo |   0.2540|    3108|
+|photoreceptor cell R8            |head   |Orco  |   0.0090|    3108|
+|photoreceptor cell R8            |head   |Ir25a |   0.0016|    3108|
+|photoreceptor cell R8            |head   |Ir76b |   0.0022|    3108|
+|photoreceptor cell R8            |head   |Gr64f |   0.0003|    3108|
+|photoreceptor cell R8            |head   |Gr66a |   0.0006|    3108|
+|photoreceptor cell R8            |head   |ninaE |   0.7860|    3108|
+|Johnston organ neuron            |head   |Vmat  |   0.0185|    2483|
+|Johnston organ neuron            |head   |Trh   |   0.0000|    2483|
+|Johnston organ neuron            |head   |Tbh   |   0.0278|    2483|
+|Johnston organ neuron            |head   |Tdc2  |   0.0032|    2483|
+|Johnston organ neuron            |head   |ple   |   0.0044|    2483|
+|Johnston organ neuron            |head   |SerT  |   0.0036|    2483|
+|Johnston organ neuron            |head   |DAT   |   0.0028|    2483|
+|auditory sensory neuron          |head   |Vmat  |   0.0291|    1614|
+|auditory sensory neuron          |head   |Trh   |   0.0000|    1614|
+|auditory sensory neuron          |head   |Tbh   |   0.0223|    1614|
+|auditory sensory neuron          |head   |Tdc2  |   0.0019|    1614|
+|auditory sensory neuron          |head   |ple   |   0.0031|    1614|
+|auditory sensory neuron          |head   |SerT  |   0.0037|    1614|
+|auditory sensory neuron          |head   |DAT   |   0.0074|    1614|
+|olfactory receptor neuron        |head   |Vmat  |   0.0362|    5415|
+|olfactory receptor neuron        |head   |Trh   |   0.0011|    5415|
+|olfactory receptor neuron        |head   |Tbh   |   0.0349|    5415|
+|olfactory receptor neuron        |head   |Tdc2  |   0.0059|    5415|
+|olfactory receptor neuron        |head   |ple   |   0.0096|    5415|
+|olfactory receptor neuron        |head   |SerT  |   0.0061|    5415|
+|olfactory receptor neuron        |head   |DAT   |   0.0065|    5415|
+|outer photoreceptor cell         |head   |Vmat  |   0.0296|   21239|
+|outer photoreceptor cell         |head   |Trh   |   0.0023|   21239|
+|outer photoreceptor cell         |head   |Tbh   |   0.0222|   21239|
+|outer photoreceptor cell         |head   |Tdc2  |   0.0027|   21239|
+|outer photoreceptor cell         |head   |ple   |   0.0108|   21239|
+|outer photoreceptor cell         |head   |SerT  |   0.0060|   21239|
+|outer photoreceptor cell         |head   |DAT   |   0.0088|   21239|
+|photoreceptor cell R7            |head   |Vmat  |   0.0392|    2092|
+|photoreceptor cell R7            |head   |Trh   |   0.0005|    2092|
+|photoreceptor cell R7            |head   |Tbh   |   0.0253|    2092|
+|photoreceptor cell R7            |head   |Tdc2  |   0.0000|    2092|
+|photoreceptor cell R7            |head   |ple   |   0.0053|    2092|
+|photoreceptor cell R7            |head   |SerT  |   0.0048|    2092|
+|photoreceptor cell R7            |head   |DAT   |   0.0062|    2092|
+|photoreceptor cell R8            |head   |Vmat  |   0.0264|    3108|
+|photoreceptor cell R8            |head   |Trh   |   0.0019|    3108|
+|photoreceptor cell R8            |head   |Tbh   |   0.0193|    3108|
+|photoreceptor cell R8            |head   |Tdc2  |   0.0016|    3108|
+|photoreceptor cell R8            |head   |ple   |   0.0077|    3108|
+|photoreceptor cell R8            |head   |SerT  |   0.0032|    3108|
+|photoreceptor cell R8            |head   |DAT   |   0.0045|    3108|
+|gustatory receptor neuron        |body   |Vmat  |   0.0228|     701|
+|gustatory receptor neuron        |body   |Trh   |   0.0014|     701|
+|gustatory receptor neuron        |body   |Tbh   |   0.1110|     701|
+|gustatory receptor neuron        |body   |Tdc2  |   0.0014|     701|
+|gustatory receptor neuron        |body   |ple   |   0.0043|     701|
+|gustatory receptor neuron        |body   |SerT  |   0.0000|     701|
+|gustatory receptor neuron        |body   |DAT   |   0.0029|     701|
+|mechanosensory neuron of haltere |body   |Vmat  |   0.0062|     645|
+|mechanosensory neuron of haltere |body   |Trh   |   0.0000|     645|
+|mechanosensory neuron of haltere |body   |Tbh   |   0.0496|     645|
+|mechanosensory neuron of haltere |body   |Tdc2  |   0.0046|     645|
+|mechanosensory neuron of haltere |body   |ple   |   0.0078|     645|
+|mechanosensory neuron of haltere |body   |SerT  |   0.0000|     645|
+|mechanosensory neuron of haltere |body   |DAT   |   0.0046|     645|
+|pheromone-sensing neuron         |body   |Vmat  |   0.0133|     675|
+|pheromone-sensing neuron         |body   |Trh   |   0.0000|     675|
+|pheromone-sensing neuron         |body   |Tbh   |   0.0089|     675|
+|pheromone-sensing neuron         |body   |Tdc2  |   0.0044|     675|
+|pheromone-sensing neuron         |body   |ple   |   0.0074|     675|
+|pheromone-sensing neuron         |body   |SerT  |   0.0015|     675|
+|pheromone-sensing neuron         |body   |DAT   |   0.0044|     675|

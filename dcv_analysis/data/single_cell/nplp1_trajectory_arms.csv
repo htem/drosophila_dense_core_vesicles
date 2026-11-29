@@ -1,0 +1,16 @@
+region,stage,order,dataset,cell_set,n_cells_total,n_cells_kept,n_cells,depth_umi,frac_np_rich,source
+whole embryo (elav+),stage 12,-2.0,Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),20038,10830,4424,2817,0.00249,developmental_rule_arms.csv
+whole embryo (elav+),stage 14,-1.0,Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),28045,10142,3979,2817,0.00377,developmental_rule_arms.csv
+whole embryo (elav+),stage 16,0.0,Seroka et al. 2022,elav+ cells (elav >= 1 read after thinning),24044,5017,1606,2817,0.01806,developmental_rule_arms.csv
+ventral nerve cord,6 h APF,7.0,Cachero et al. 2026,mature hemilineage-annotated cells,46595,46595,46595,2817,0.13583002468075975,cachero_percell_birthtime.csv.gz
+ventral nerve cord,24 h APF,25.0,Cachero et al. 2026,mature hemilineage-annotated cells,75002,75002,75002,2817,0.159529079224554,cachero_percell_birthtime.csv.gz
+ventral nerve cord,36 h APF,37.0,Cachero et al. 2026,mature hemilineage-annotated cells,29032,29032,29032,2817,0.21290300358225406,cachero_percell_birthtime.csv.gz
+ventral nerve cord,48 h APF,49.0,Cachero et al. 2026,mature hemilineage-annotated cells,68035,68035,68035,2817,0.25244359520834864,cachero_percell_birthtime.csv.gz
+optic lobe,24 h APF,25.0,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",32382,28683,28683,2817,0.04323118223337866,percell_machinery_brain_optic.csv.gz
+optic lobe,36 h APF,37.0,Kurmangaliyev et al. 2020,"DGRP cells, pooled",19993,18378,18378,2817,0.03623898139079334,percell_machinery_brain_optic.csv.gz
+optic lobe,48 h APF,49.0,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",67447,62714,62714,2817,0.042749625283030904,percell_machinery_brain_optic.csv.gz
+optic lobe,60 h APF,61.0,Kurmangaliyev et al. 2020,"DGRP cells, pooled",11935,10826,10826,2817,0.058008498060225386,percell_machinery_brain_optic.csv.gz
+optic lobe,72 h APF,73.0,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",30071,27121,27121,2817,0.10110246672320342,percell_machinery_brain_optic.csv.gz
+optic lobe,84 h APF,85.0,Kurmangaliyev et al. 2020,"DGRP cells, pooled",9240,8020,8020,2817,0.10448877805486284,percell_machinery_brain_optic.csv.gz
+optic lobe,96 h APF,97.0,Kurmangaliyev et al. 2020,"DGRP+W1118 cells, pooled",22659,17198,17198,2817,0.13222467728805676,percell_machinery_brain_optic.csv.gz
+central brain,adult,100.0,Allen et al. 2026,central-brain cells of the S5d table,28925,28642,28642,2817,0.21573214161022275,percell_machinery_brain_optic.csv.gz

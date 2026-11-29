@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Which rule recovers the connectome's DCV-rich rate"
+"subtitle"	"Per region, the percentage of transcriptome cells each candidate rule calls peptidergic, against the connectome's own DCV-rich rate for that region (dotted line). All rules are depth-matched detection at a common 2,817 UMI. The optic dimm value is pupal 96 h, the latest stage available."
+"caption"	

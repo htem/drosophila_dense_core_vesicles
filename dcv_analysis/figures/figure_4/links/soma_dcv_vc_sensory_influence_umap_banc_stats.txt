@@ -1,0 +1,70 @@
+Visceral / circulatory cell types embedded on their sensory-influence profiles
+------------------------------------------------------------------------------
+Date: 2026-11-09 22:05:47
+
+Points: 57 VC cell types (the heatmap's rows); features: 92 retained sensory source groups.
+UMAP: uwot, metric cosine, n_neighbors 10, min_dist 0.25, seed 42; profiles ranked within type and centred.
+Cosine quartiles over type pairs: raw 0.972 / 0.983 / 0.990; ranked 0.703 / 0.837 / 0.911.
+DCV: median BANC soma density of the type's scored neurons, as a percentile of all 122669 scored BANC neurons; 57 of 57 types scored.
+Top 4 channels by cell_function_detailed (mean over types of the strongest source group): interoceptive (19.40); oxygenation (19.03); contractile (18.85); reproductive_tract_mechanosensation (17.95).
+
+
+|cell_type     |      u1|      u2| med_dens| n_scored|     pct|ganglion   |
+|:-------------|-------:|-------:|--------:|--------:|-------:|:----------|
+|CB2748        | -4.8554| -1.8691|   0.1759|        3| 99.9984|brain      |
+|DNg28         |  5.2535|  0.1514|   0.0052|        1| 74.4442|brain      |
+|EA00B006      | -5.4483| -1.8402|   0.0055|        1| 76.4961|nerve cord |
+|EA00B022      | -3.6085| -1.5688|   0.0187|        1| 97.9384|nerve cord |
+|EA06B010      | -5.3022| -1.3443|   0.0030|        2| 38.4889|nerve cord |
+|EAXXX079      | -5.7485| -2.3834|   0.0494|        2| 99.7677|nerve cord |
+|EFFabg35      |  2.4445|  1.9254|   0.0049|        1| 71.7606|nerve cord |
+|EFFabg36      |  3.3891|  0.8591|   0.0262|        8| 99.1163|nerve cord |
+|EFFabg37      |  3.9405|  0.8782|   0.0173|        4| 97.5780|nerve cord |
+|EFFabg38      |  3.4845|  1.2000|   0.0256|        7| 99.0576|nerve cord |
+|EFFabg39      |  0.0844|  0.8544|   0.0137|        4| 96.1791|nerve cord |
+|EFFabg40      | -0.1973|  0.6754|   0.0123|        7| 95.1870|nerve cord |
+|EFFabg41      |  0.8020|  1.2567|   0.0130|        6| 95.7381|nerve cord |
+|EFFabg42      |  0.2939|  0.5147|   0.0153|        2| 96.9479|nerve cord |
+|EFFabg43      | -0.2066|  1.0161|   0.0074|        3| 86.9975|nerve cord |
+|EFFabg44      |  1.6168|  0.9506|   0.0239|        7| 98.8644|nerve cord |
+|EFFabg45      |  0.9627|  0.7769|   0.0126|        4| 95.4593|nerve cord |
+|EFFabg46      |  2.2856|  2.2257|   0.0052|        6| 74.2828|nerve cord |
+|EFFabg47      |  1.8363|  0.7717|   0.0115|        4| 94.5194|nerve cord |
+|EFFabg48      |  0.5945|  0.9918|   0.0352|        8| 99.5565|nerve cord |
+|EFFabg49      |  2.6174|  0.7724|   0.0415|        5| 99.6617|nerve cord |
+|EFFabg50      | -0.3726|  0.4355|   0.0291|        2| 99.3095|nerve cord |
+|EN00B001      | -4.3646| -2.5797|   0.0209|        1| 98.4218|nerve cord |
+|EN00B003      | -0.1164|  0.0078|   0.0046|        1| 67.3373|nerve cord |
+|EN00B007      | -2.9676| -0.4043|   0.0193|        1| 98.0753|nerve cord |
+|EN00B008_T1   | -3.7623| -1.0839|   0.0339|        1| 99.5092|nerve cord |
+|EN00B008_T2   | -4.1461| -1.3913|   0.0286|        1| 99.2859|nerve cord |
+|EN00B008_T3   | -3.5291| -1.2042|   0.0377|        2| 99.5997|nerve cord |
+|EN00B010      |  0.6470| -0.2672|   0.0121|        1| 95.0101|nerve cord |
+|EN00B011      | -5.0396| -2.5163|   0.0267|        2| 99.1571|nerve cord |
+|EN00B013      |  2.0666|  1.5355|   0.0130|        1| 95.7169|nerve cord |
+|EN00B015      | -4.6147| -2.1823|   0.0367|        2| 99.5875|nerve cord |
+|EN00B015_T1   | -4.3818| -1.1182|   0.0284|        1| 99.2696|nerve cord |
+|EN00B016      |  0.1704| -0.1830|   0.0103|        1| 93.0912|nerve cord |
+|EN00B019      |  1.0618| -0.1021|   0.0122|        1| 95.1553|nerve cord |
+|EN00B024      | -2.4903| -0.5988|   0.0253|        1| 99.0348|nerve cord |
+|EN00B025      | -3.0304| -0.8560|   0.0220|        1| 98.6085|nerve cord |
+|EN00B026      | -1.8669| -0.3769|   0.0074|       13| 86.9600|nerve cord |
+|EN21X001      | -3.7143| -0.5915|   0.0093|        4| 91.5162|nerve cord |
+|EN27X010      | -5.7288| -2.0142|   0.0767|        5| 99.9266|nerve cord |
+|ENXXX012      | -2.5591| -0.7319|   0.0149|        3| 96.7604|nerve cord |
+|ENXXX128      |  2.9720|  1.3477|   0.0112|        1| 94.1713|nerve cord |
+|ENXXX286      |  2.0113|  2.1912|   0.0069|        2| 84.9636|nerve cord |
+|MNad07        |  2.2372|  1.1401|   0.0183|        1| 97.8316|nerve cord |
+|MNad09        |  1.6403|  2.0491|   0.0104|        2| 93.2045|nerve cord |
+|SEZ_NSC_CAPA  |  5.4193|  0.9975|   0.0196|        2| 98.1373|brain      |
+|SEZ_NSC_Hugin | -4.2404| -2.0082|   0.1050|        4| 99.9690|brain      |
+|ab-PDF        |  1.4369|  0.2075|   0.0133|       10| 95.9061|nerve cord |
+|l_NSC         |  4.6456|  0.8634|   0.0164|        7| 97.3270|brain      |
+|l_NSC_CRZ     |  4.8675|  1.2960|   0.0797|        4| 99.9380|brain      |
+|l_NSC_DH31    |  5.0228|  1.1409|   0.0306|        5| 99.3853|brain      |
+|l_NSC_ITP     |  4.2766|  1.0921|   0.0161|        1| 97.2389|brain      |
+|m-NSC         |  4.5643|  0.6053|   0.0691|        6| 99.9046|brain      |
+|m_NSC_DH44    |  5.1155|  0.2273|   0.0506|        6| 99.7832|brain      |
+|m_NSC_DILP    |  5.1049|  0.5745|   0.1109|       15| 99.9755|brain      |
+|m_NSC_DMS     |  4.8696|  0.0092|   0.1401|        6| 99.9886|brain      |
+|mesVUM-MJ     | -5.4432| -2.3249|   0.0133|        1| 95.9069|nerve cord |

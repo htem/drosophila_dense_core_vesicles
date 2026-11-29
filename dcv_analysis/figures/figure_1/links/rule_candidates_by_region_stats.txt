@@ -1,0 +1,109 @@
+Which transcriptomic rule recovers the connectome's DCV-rich rate, and how the others fail
+------------------------------------------------------------------------------------------
+Date: 2026-11-19 14:06:26
+
+WHAT THIS PANEL IS FOR. The switch rule drawn in panel (a) was chosen over these three,
+and until 2026-09-28 the page showed the winner without showing what it beat. Three of
+the four were drawn on this page at some point in the preceding three weeks.
+
+rule                 optic lobe  central brain     nerve cord
+dimm                      0.08%          0.17%          0.24%
+CrebA                     1.81%          2.43%          1.25%
+any neuropeptide         63.73%         91.16%         59.75%
+Nplp1                    14.42%         29.69%         19.08%
+amon                     50.07%         54.64%         15.66%
+svr                      26.29%         52.77%         26.08%
+Phm                      17.62%         25.79%          8.74%
+Pal1                      6.32%         12.27%          7.56%
+Pal2                     50.04%         46.58%          9.91%
+7B2                      83.73%         97.07%         44.33%
+IA-2                     92.00%         98.82%         39.60%
+Cadps                    91.23%         78.41%         78.47%
+OBSERVED (EM)             2.50%         18.62%         13.13%
+
+PER-ROW PROVENANCE (source, depth, and what was done about stage):
+  optic lobe     dimm               kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     CrebA              kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     amon               kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     svr                kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     Phm                kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     Pal1               kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     Pal2               kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     7B2                kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     IA-2               kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     Cadps              kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     Nplp1              kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  optic lobe     any neuropeptide   kurmangaliyev_percell_np.csv.gz                  2817 UMI
+  central brain  dimm               allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  CrebA              allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  amon               allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  svr                allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  Phm                allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  Pal1               allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  Pal2               allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  7B2                allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  IA-2               allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  Cadps              allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  Nplp1              allen_percell_expr_brain.csv.gz                  2817 UMI  |  ALLEN, per ASB 2026-09-25: the central-brain bar should be a high-coverage central-brain atlas, not a subset of Elkahlah GSE298900
+  central brain  any neuropeptide   allen_percell_expr_brain.csv.gz                  2817 UMI
+  nerve cord     dimm               cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     CrebA              cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     amon               cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     svr                cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     Phm                cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     Pal1               cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     Pal2               cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     7B2                cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     IA-2               cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     Cadps              cachero_percell_scores.csv.gz                    2817 UMI  |  recovered from log1p(cp10k) and thinned here; the cache's own _ds is 6,546 UMI
+  nerve cord     Nplp1              cord_percell_scored_genes.csv.gz                 2817 UMI  |  DIFFERENT CELL SET from the other cord rows (292,916 vs 218,664 rows); the two caches cannot be joined per cell
+  nerve cord     any neuropeptide   cachero_percell_peptides.csv.gz                  2817 UMI  |  per-peptide counts streamed from VNC.neurons.loom, LATEST PUPAL STAGE (48h) only as the optic arm is; pooling all four stages reads 53.37% vs 59.94%. The other cord rows stay stage-pooled: their cache has no Stage column
+
+AS FOLD OF THE OBSERVED RATE:
+  dimm                   0.0x       0.0x       0.0x
+  CrebA                  0.7x       0.1x       0.1x
+  any neuropeptide      25.5x       4.9x       4.6x
+  Nplp1                  5.8x       1.6x       1.5x
+  amon                  20.0x       2.9x       1.2x
+  svr                   10.5x       2.8x       2.0x
+  Phm                    7.0x       1.4x       0.7x
+  Pal1                   2.5x       0.7x       0.6x
+  Pal2                  20.0x       2.5x       0.8x
+  7B2                   33.5x       5.2x       3.4x
+  IA-2                  36.8x       5.3x       3.0x
+  Cadps                 36.5x       4.2x       6.0x
+
+THE TWO FAILURE MODES, which are opposite and both informative.
+  dimm UNDER-PREDICTS by two orders of magnitude. It is the fate-specifying switch, so on
+  the face of it, it should be the rule -- but it marks a fraction of a percent of adult
+  neurons against an observed 6-25%. The most likely reading is that dimm expression is
+  TRANSIENT: it specifies the fate and is then dispensable, which fits the smaller number
+  of c929-GAL4 neurons in the adult than the larva, and in the optic lobe fits the
+  dimm+ population being cleared by apoptosis before eclosion (Ozel et al. 2021, Fig 2).
+  A switch you can only catch while it is being thrown cannot count the cells it threw.
+  THE MACHINERY RULES OVER-PREDICT (fold of the observed rate per region: table above).
+  Processing capacity is close to universal -- 7B2 is detected in 88.7% of adult
+  central-brain cells and 79.2% of optic cells at this depth -- so a machinery rule
+  cannot separate regions that differ in how much neuropeptide they make.
+
+WHY Nplp1 SITS BETWEEN THEM. It is a direct transcriptional target of dimm
+(col > ap/eya > dimm > Nplp1; Gabilondo 2016, Stratmann 2017), so it reports that the
+switch WAS thrown without having to be caught in the act, and it is not part of the
+capacity that every neuron carries.
+
+WHAT THIS PANEL DOES NOT SHOW: 'HOW MUCH'. ASB's framing is that the switch says whether
+a neuron runs the programme and the machinery says how much cargo it then makes. This
+panel tests only the first, because a RATE is the quantity it compares. The second needs
+a graded measure per cell type, measured here on the 106 cell types carrying both an EM
+vesicle measure and a transcriptome (R/process/celltype_gene_correlates.R):
+  7B2    Z = +2.21, p = 0.027, q = 0.51, over 5 atlas arms
+  Pal2   Z = +1.71, p = 0.088, q = 0.57, over 5 atlas arms
+  amon   Z = +0.41, p = 0.685, q = 0.97, over 5 atlas arms
+  Nplp1  Z = -0.31, p = 0.759, q = 0.97, over 5 atlas arms
+  Strongest of 80 genes: svr, Z = +2.65. Lowest q = 0.51, so none clears a 10% false-discovery rate.
+This is a weak lean on a thin set, not a result, and it is reported that way.
+
+INPUTS. The three depth-matched rules are read from data/single_cell/cord_rule_transfer.csv
+so this panel and panel (a) cannot disagree about what a rule calls. dimm is read from
+data/derived/fig2_dimm_optic_test.csv. The observed rates are the same per-region rates panel
+(a) draws, from data/single_cell/dcv_rich_region_rates.csv.

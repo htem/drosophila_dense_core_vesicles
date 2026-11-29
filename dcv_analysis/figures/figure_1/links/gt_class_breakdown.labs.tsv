@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Ground truth covers the major cell classes in both connectomes"
+"subtitle"	"Annotated cell bodies per super class, as a population pyramid: FAFB extends left, BANC right, class names shared in the center. FAFB n = 46, BANC n = 46; in each dataset, the cutouts of the five cross-validation test folds. 'unannotated' are ground-truth somata with no super class in the meta. Bars are the PERCENTAGE of that dataset's ground truth, mirrored about zero so the two sides are directly comparable."
+"caption"	

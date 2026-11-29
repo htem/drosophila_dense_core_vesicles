@@ -1,0 +1,33 @@
+level,set,n_genes,statistic,observed_mean_rho,null_median,null_q95,null_p
+hemilineage,"processing (Pal2, amon, 7B2)",3,rho_raw,0.6937,0.0265,0.2832,0.0001
+hemilineage,"processing (Pal2, amon, 7B2)",3,rho_vol,0.6448,-0.0112,0.2926,0.0001
+hemilineage,"processing (Pal2, amon, 7B2)",3,rho_vol_depth,0.5864,0.0159,0.3177,0.0002
+hemilineage,"processing (Pal2, amon, 7B2)",3,rho_sizeadj,0.6612,0.0053,0.2772,0.0001
+hemilineage,Nplp1 + processing,4,rho_raw,0.7013,0.0123,0.2228,0.0001
+hemilineage,Nplp1 + processing,4,rho_vol,0.6793,0.0015,0.25,0.0001
+hemilineage,Nplp1 + processing,4,rho_vol_depth,0.6247,0.0146,0.2616,0.0001
+hemilineage,Nplp1 + processing,4,rho_sizeadj,0.7,0.0012,0.228,0.0001
+hemilineage,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_raw,0.7248,-0.0242,0.199,0.0001
+hemilineage,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_vol,0.7164,-0.0534,0.2129,0.0001
+hemilineage,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_vol_depth,0.7643,-0.0491,0.2244,0.0001
+hemilineage,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_sizeadj,0.7321,-0.0348,0.1976,0.0001
+hemilineage,all eight named positives,8,rho_raw,0.7131,-0.0041,0.1493,0.0001
+hemilineage,all eight named positives,8,rho_vol,0.6979,-0.0281,0.1517,0.0001
+hemilineage,all eight named positives,8,rho_vol_depth,0.6945,-0.0156,0.1651,0.0001
+hemilineage,all eight named positives,8,rho_sizeadj,0.716,-0.0161,0.1452,0.0001
+hemilineage x neuromere,"processing (Pal2, amon, 7B2)",3,rho_raw,0.5688,0.0343,0.2368,0.0002
+hemilineage x neuromere,"processing (Pal2, amon, 7B2)",3,rho_vol,0.545,0.0103,0.2286,0.0001
+hemilineage x neuromere,"processing (Pal2, amon, 7B2)",3,rho_vol_depth,0.5355,0.0255,0.2347,0.0001
+hemilineage x neuromere,"processing (Pal2, amon, 7B2)",3,rho_sizeadj,0.5533,0.0249,0.2328,0.0001
+hemilineage x neuromere,Nplp1 + processing,4,rho_raw,0.5651,0.0361,0.211,0.0001
+hemilineage x neuromere,Nplp1 + processing,4,rho_vol,0.5636,0.0214,0.2074,0.0001
+hemilineage x neuromere,Nplp1 + processing,4,rho_vol_depth,0.5517,0.0349,0.218,0.0001
+hemilineage x neuromere,Nplp1 + processing,4,rho_sizeadj,0.5695,0.0284,0.2034,0.0001
+hemilineage x neuromere,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_raw,0.5425,0.0282,0.1988,0.0001
+hemilineage x neuromere,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_vol,0.5407,0.0069,0.1965,0.0001
+hemilineage x neuromere,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_vol_depth,0.5616,0.0182,0.2022,0.0001
+hemilineage x neuromere,"release and acidification (Rab3, CtsB1, Vha68-1, Vha16-1)",4,rho_sizeadj,0.5387,0.0172,0.1919,0.0001
+hemilineage x neuromere,all eight named positives,8,rho_raw,0.5538,0.0321,0.1547,0.0001
+hemilineage x neuromere,all eight named positives,8,rho_vol,0.5521,0.0144,0.1436,0.0001
+hemilineage x neuromere,all eight named positives,8,rho_vol_depth,0.5566,0.0251,0.1537,0.0001
+hemilineage x neuromere,all eight named positives,8,rho_sizeadj,0.5541,0.0234,0.1458,0.0001

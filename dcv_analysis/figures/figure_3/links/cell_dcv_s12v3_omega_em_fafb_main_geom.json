@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 2.128,
+  "left": 0.1591,
+  "right": 10.6231,
+  "top": 0.2093,
+  "bottom": 1.9187,
+  "n_panels": 6,
+  "x_axis": false,
+  "asset": "cell_dcv_s12v3_omega_em_fafb_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

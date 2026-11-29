@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"The one ROC the data supports: against a human's Yes/No"
+"subtitle"	"Every other separation in this paper is measured against cell types with NO published peptide evidence, which means unlabeled, not negative. This curve is the exception: a reviewer judged 990 FAFB somata sampled across the whole score range, so it has real positives AND real negatives. Open circles mark where the paper's NP-DCV threshold (the DCV-rich cut) falls on each curve; the score is soma NP-DCV density. The per-CELL-TYPE curve (121 types with >= 2 reviewed neurons; positive if at least half Yes) is the unit the threshold is applied at and the unit that carries to BANC through shared type names; the per-neuron curve is the direct reading of the review. Drawn on the FAFB review only; the BANC review is in the bar panel beside it."
+"caption"	

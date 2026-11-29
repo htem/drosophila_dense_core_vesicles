@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Motor and neuroendocrine neurons by processing capacity"
+"subtitle"	"Per class, the share of neurons the connectome calls DCV-rich and the share of cells the trio rule calls positive. Gray lines mark each modality's all-neuron rate in that region, dashed EM and dotted RNA. *Neuroendocrine is BANC's neurosecretory cells on the EM side and dimm+ cells on the RNA side -- neither transcriptome names neuroendocrine cells, so the RNA row is a fate-marker proxy. RNA rates are detection after thinning each atlas to its own target depth, which differs between them, so they are comparable within an atlas and not between."
+"caption"	

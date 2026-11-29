@@ -1,0 +1,47 @@
+section,item,value,note
+cohort,n_neurons,11935,4211 cell types
+median,L,94.05,IQR 68.8-130
+median,n,59,IQR 40-94
+median,density,0.6547,IQR 0.439-1.04
+median,g0,3.019,IQR 2.21-4.46
+median,g0_trend,2.138,IQR 1.71-2.79
+median,g0_cal,1.968,IQR 1.32-2.95
+median,vmr,2.771,IQR 1.94-4.55
+median,n_packets,2,IQR 1-4
+median,share_in_packets,0.3258,IQR 0.192-0.458
+median,packet_extent_median_um,1.11,IQR 0.816-1.49
+median,packet_spacing_median_um,8.144,IQR 4.08-18.5
+median,spacing_cv,0.7481,IQR 0.44-1.1
+median,spacing_cv_null,0.7223,IQR 0.661-0.767
+median,wavelength_um,4.708,IQR 2.55-14.5
+median,A,0.7404,IQR 0.634-0.854
+median,periodicity_score,0.7169,IQR 0.593-0.868
+median,angle_to_z_deg,61.75,IQR 49.2-69.8
+share,clumped,0.9484,BH q < 0.05 of p_clump over 11935 neurons
+share,periodic,0.1072,"p < 0.05, 11935 neurons; 5% expected by chance; BH q < 0.05 in 0"
+share,periodic_pptrend,0.07549,"p < 0.05, 11935 neurons; 5% expected by chance; BH q < 0.05 in 0"
+share,periodic_trend,0.6383,"p < 0.05, 11935 neurons; 5% expected by chance; BH q < 0.05 in 6765"
+share,periodic_cal,0.426,"p < 0.05, 11935 neurons; 5% expected by chance; BH q < 0.05 in 3709"
+share,regular,0.0628,p_regular < 0.05 among 5223 neurons with >= 3 packets; 5% by chance
+share,packets_clustered,0.5303,spacing CV above its packet-preserving null median (>= 3 packets)
+share,p_clump_cal_lt_0.05_raw,0.6743,"g0 against the calibre null, uncorrected"
+share,p_clump_trend_lt_0.05_raw,0.8765,"g0 against the local-trend null, uncorrected"
+share,with_3plus_packets,0.4376,""
+periodic,median_wavelength_um,9.969,IQR 3.57-27.1
+periodic,median_A,0.8289,IQR 0.713-0.944
+periodic,median_wavelength_trend_um,4.734,IQR 2.86-8.04
+periodic,spearman_periodic_score_vs_n,-0.06757,does the periodicity score track NP-DCV count?
+super_class,central_brain_intrinsic,0.09107,n 7697; clumped 0.95; regular 0.03; median g0 3.14
+super_class,descending,0.102,n 745; clumped 0.96; regular 0.03; median g0 2.75
+super_class,motor,0.2195,n 82; clumped 0.98; regular 0.01; median g0 1.81
+super_class,optic_lobe_intrinsic,0.1436,n 2939; clumped 0.94; regular 0.02; median g0 2.84
+super_class,sensory,0.1071,n 28; clumped 0.96; regular 0.04; median g0 2.09
+super_class,visceral_circulatory,0.2549,n 51; clumped 1.00; regular 0.04; median g0 2.82
+super_class,visual_centrifugal,0.164,n 189; clumped 0.96; regular 0.04; median g0 2.50
+super_class,visual_projection,0.07426,n 202; clumped 0.87; regular 0.02; median g0 2.54
+sensitivity,bw0.25,0.16,share periodic (p < 0.05); primary 0.107; median packets 2 (primary 2); regular share 0.046 (primary 0.063)
+sensitivity,bw1,0.1168,share periodic (p < 0.05); primary 0.107; median packets 2 (primary 2); regular share 0.057 (primary 0.063)
+sensitivity,min3,0.04449,share periodic (p < 0.05); primary 0.107; median packets 4 (primary 2); regular share 0.052 (primary 0.063)
+sensitivity,min10,0.3608,share periodic (p < 0.05); primary 0.107; median packets 1 (primary 2); regular share 0.071 (primary 0.063)
+sensitivity,fold2,0.05982,share periodic (p < 0.05); primary 0.107; median packets 3 (primary 2); regular share 0.053 (primary 0.063)
+sensitivity,fold5,0.2488,share periodic (p < 0.05); primary 0.107; median packets 1 (primary 2); regular share 0.069 (primary 0.063)

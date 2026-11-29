@@ -1,0 +1,104 @@
+{
+ "family": "shared_banc_all",
+ "date": "2026-11-03",
+ "rule": "o2/fig2_step1/CALL_RULE.md amendment 2 (d45b5e1a3); call_v1 = fd223abbc + e6bc7a006",
+ "nboot": 1000,
+ "boot_unit": "neuron (review: FAFB segment)",
+ "corpus_shares": {
+  "soma": 0.1514870275394964,
+  "tract": 0.05457803812601826,
+  "poor": 0.00899498727331117
+ },
+ "calls": {
+  "unresolved": 19,
+  "non-NP": 6,
+  "NP": 5
+ },
+ "calls_v1": null,
+ "np_classes": [
+  13,
+  15,
+  17,
+  18,
+  21
+ ],
+ "np_display": [
+  13,
+  15,
+  17,
+  18,
+  21
+ ],
+ "np_share_of_detections": 0.15849115149360696,
+ "spearman_across_classes": {
+  "soma~tract": 0.6044493882091213,
+  "poor~review": 0.746384872080089,
+  "soma~poor": -0.28142380422691876
+ },
+ "doc_floor_log2": -0.0794106006658811,
+ "doc_rule_non_np": [
+  3,
+  5,
+  6,
+  7,
+  11,
+  14,
+  19,
+  20,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "prior_non_np_source": "ASB rulings of 2026-10-30 (old BANC 5, 8, revisit) and 2026-11-02 (old BANC 14, 17), carried by row overlap: figures/figure_2/class_display_order_shared.csv",
+ "calls_ruled": {
+  "unresolved": 19,
+  "non-NP": 6,
+  "NP": 5
+ },
+ "np_share_of_detections_ruled": 0.15849115149360696,
+ "build": {
+  "dataset": "banc",
+  "family": "shared_banc_all",
+  "population": "all",
+  "inputs": {
+   "classes": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/appearance_discovered_classes_banccelldark3.parquet",
+   "flags": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/detection_np_flag_banccelldark3_current.parquet",
+   "space": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/appearance_space_banccelldark3_full_detections.parquet",
+   "comps": "/n/data1/hms/neurobio/wilson/dcv_ssl/cell_dcv/banccell_compartments_20261027/banc_cell_dcv_compartments.parquet",
+   "scores": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/banc_888_soma_dcv_density_scores_v2.parquet",
+   "score_key": "banc_888_id"
+  },
+  "n_rows": 225168143,
+  "n_low_purity": 932289,
+  "n_unclassed": 0,
+  "n_kept": 224234228,
+  "compartment_counts": {
+   "axon": 100450964,
+   "dendrite": 71751829,
+   "linker": 7753387,
+   "no_skeleton": 6927758,
+   "other": 408604,
+   "primary_neurite": 4084473,
+   "soma": 32857213,
+   "(no row)": 0
+  },
+  "bottom_decile_cut": 0.0014250660600369997,
+  "n_neurons": 186923,
+  "n_neurons_scored": 152169,
+  "n_neurons_poor": 14568,
+  "K": 30,
+  "side_counts": {
+   "R": 94440,
+   "L": 92483
+  },
+  "review_neurons": {
+   "rows": 488,
+   "segments": 310,
+   "rejected": 356,
+   "confirmed": 132
+  }
+ }
+}

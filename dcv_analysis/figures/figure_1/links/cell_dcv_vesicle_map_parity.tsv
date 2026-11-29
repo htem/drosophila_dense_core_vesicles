@@ -1,0 +1,7 @@
+item	fafb	banc	difference
+detections counted	211439033	225168143	dataset size
+bin (um)	2.5981	2.7621	320 bins over each dataset's x extent, so 6% apart; a common bin needs a new pass over the exports on O2
+projection	max over one-bin slabs	max over one-bin slabs	none
+per detection	is_rep (widest section)	is_rep (widest section)	none
+color	dcv_pct, this map's occupied bins	dcv_pct, this map's occupied bins	none
+population	whole export, brain	whole export, brain + cord	brain-only volume; maps show where detections fall, not a matched-type comparison

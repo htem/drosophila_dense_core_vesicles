@@ -1,0 +1,10 @@
+BANC meshes of DCV-rich pharynx / neck / wing motor neurons (Figure 4d companion)
+Date: 2026-11-04 16:46:40
+threshold (median banc_soma_dcv_density): 0.0094923
+pharynx: 12 neurons drawn, 4 types (frame 334,951 nm wide; one frame size for all tiles)
+  MN10 x3;   MN11D x2;   MN12D x4;   MNx03 x3
+neck: 8 neurons drawn, 4 types (frame 334,951 nm wide; one frame size for all tiles)
+  CvN4 x2;   CvN9 x2;   CvNA2 x2;   DProN9 x2
+wing: 6 neurons drawn, 3 types (frame 334,951 nm wide; one frame size for all tiles)
+  tp1 x2;   tp2 x2;   tpn x2
+types are DCV-rich (cell-type median rule), NOT shown to express proctolin: no per-type proctolin call exists.

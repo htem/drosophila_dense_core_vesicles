@@ -1,0 +1,48 @@
+Date: 2026-10-27
+partition: figure 5(k)'s DRAWN communities (celltype_embedding.csv:h_community; lrproj_soft_cov_mean recipe, calibrated non-NP drop, Leiden r=0.7 by collapse-consistency -- NOT the retired census partition), verified identical to a re-derivation from the banked neuron vectors
+cell types drawn: 2,148; member neurons: 8,269; with a VERIFIED transmitter: 501; motor: 100; neuroendocrine: 49; verified-neuropeptide: 96
+sensory cell types in the cohort (S-F11; the loaders exclude sensory from every soma-DCV analysis, the §470e cohort does not -- deferred to ASB; (b)'s sensory row counts only super_class == sensory): 1 (SNpp54 (sensory))
+transmitter is neurotransmitter_VERIFIED throughout -- never the synister prediction, which reads the same EM texture the representation is built from
+
+focal community (most motor types): 4
+  neuroendocrine cell types   44 of 49 (89.8%) in community 3; max-share null 26.9% +- 4.4%; p = 5e-05 (20,000 permutations)
+  motor cell types            92 of 100 (92.0%); max-share null 25.5% +- 3.3%; p = 5e-05 (20,000 permutations)
+community 0 top enrichment: central_brain_intrinsic 1.4x; sensory 0.7x
+community 1 top enrichment: ascending 1.5x; descending 1.2x
+community 2 top enrichment: ventral_nerve_cord_intrinsic 2.4x; ascending 1.6x
+community 3 top enrichment: visceral_circulatory 6.3x; descending 3.8x
+community 4 top enrichment: motor 9.8x; ventral_nerve_cord_intrinsic 1.4x
+community 5 top enrichment: optic_lobe_intrinsic 2.4x; visual_projection 1.2x
+community 6 top enrichment: optic_lobe_intrinsic 1.4x; ventral_nerve_cord_intrinsic 1.3x
+community 7 top enrichment: central_brain_intrinsic 1.3x; sensory 1.0x
+focal enrichment folds: visceral_circulatory 0.9x; motor 9.8x
+  verified-aminergic types    0 of 50 (0.0%); the community holds 10.0% of NT-verified types; binomial p = 1
+  verified-neuropeptide       1.57% vs 4.47% across all drawn types; chi2 = 138.2, p = 1.2e-26
+
+THE NEUROENDOCRINE COMMUNITY (vc_community, most visceral_circulatory types): 3
+  (the aminergic test above is on the MOTOR community, where the amines are not; this is the community the legend's aminergic sentence describes -- §611q.9 / §636m)
+  verified-aminergic types    36 of 50 (72.0%) in community 3; the community holds 18.0% of NT-verified types; binomial p = 9.2e-17
+  density-matched CMH         chi2(1) = 81.6, p = 1.7e-19 (5 strata; community 3 vs the rest, soma-DCV-density quintiles)
+  excl. visceral_circulatory  25 of 39 in community 3; it holds 16.1% of the remaining NT-verified types; binomial p = 2.2e-11
+
+THE DENSITY-MATCHED CONTROL (kept: within the DCV-rich cohort the focal
+community could still simply be the densest slice). Cochran-Mantel-Haenszel,
+focal community vs the rest, stratified by soma-DCV-density quintile:
+  aminergic  chi2(1) = 4.0, p = 0.046 (5 strata)
+  motor      chi2(1) = 818.4, p = 5.4e-180 (5 strata)
+
+nerve-cord share of the focal community: 69.1% (all drawn types 26.6%; rank among the four communities, lowest first: [0, 7, 5, 1, 6, 3, 2, 4])
+
+LEFT-RIGHT reproducibility, NEURON-LEVEL communities (Leiden r=0.7 on the member-neuron vectors, 9 communities -- the same construction whose collapse selected (j)'s resolution): 1,561 two-sided cell types, 66.0% put both sides' majority in the same community, shuffled null 16.5% +- 0.9% (z = 55, p = 0.0005, 2,000 permutations)
+
+GT KNOWN-PEPTIDE TYPES drawn: 64 (known_peptides export, figure 2). Co-clustering: of GT type pairs sharing >= 1 peptide, 56.0% are in the same community (140/250 pairs) vs 51.8% +- 5.9% under community-label permutation; odds ratio 1.22 vs non-sharing pairs; p = 0.24 (20,000 permutations)
+
+ community   types  neurons  med density  motor  ver-NP %  ACh %  GABA %  Glu %  amin %
+         0     519     2343      0.01642      0      0.77   26.2   26.2   42.6     3.3
+         1     443     1350      0.01600      1      3.16   33.7   41.0   16.9     6.0
+         2     341     1310      0.01673      0      4.40   25.8   38.6   33.3     0.8
+         3     287      841      0.02875      6     17.42    8.9   31.1   11.1    40.0
+         4     191      721      0.01680     92      1.57   18.0   54.0   28.0     0.0
+         5     190      839      0.02623      0      3.16   11.8   26.5   35.3    17.6
+         6     144      785      0.01796      1      2.78   25.5   51.1   21.3     0.0
+         7      33       80      0.01428      0      0.00    0.0   25.0   50.0     0.0

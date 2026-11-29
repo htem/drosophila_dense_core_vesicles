@@ -1,0 +1,11 @@
+Figure 7a: toy network, drive reallocated when a DCV-rich modulator raises its partner's gain
+---------------------------------------------------------------------------------------------
+Date: 2026-11-14 11:26:55
+
+Same model as the figure (input-normalized W, one channel driven at a time, the other silenced), on a 6-node
+feedforward graph (R/figures/panels_f7_realloc.R .f7_toy): green -> Ig -> readout, blue -> Ib -> readout; the
+modulator synapses onto Ig only; gain x1.34 on Ig's row of W. Line width, synapse count. A feedforward W has no
+nonzero eigenvalue, so the figure's 0.852 rescaling does not apply.
+Readout share, modulator off: green 47.4%, blue 52.6%
+Readout share, modulator on:  green 54.7%, blue 45.3%
+Drive reallocated: 7.3%

@@ -1,0 +1,2 @@
+title	FAFB: DCV size within each metric class
+subtitle	Equivalent diameter of every classed whole-cell detection, one curve per metric class (numbers and colors as in the map; NP, 9 classes, top; non-NP, 9 classes in grays, bottom). Gaussian kernel density on log10 diameter, bandwidth 0.002 log10 units (Silverman's rule); each curve has unit area. Fewer than 0.5% of detections are below 47 nm. Right, every classed detection by class (209,546,977); NP classes above the line, 64% of detections; classes of 3% or more numbered.

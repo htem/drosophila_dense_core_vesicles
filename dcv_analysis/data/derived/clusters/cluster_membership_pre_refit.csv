@@ -1,0 +1,3406 @@
+dataset,cell_type,cluster,cluster_name
+BANC,aMe13,C1,accessory medulla clock
+BANC,aMe17a1,C1,accessory medulla clock
+BANC,aMe17a2,C1,accessory medulla clock
+BANC,aMe17c,C1,accessory medulla clock
+BANC,aMe3,C1,accessory medulla clock
+BANC,aMe4,C1,accessory medulla clock
+BANC,aMe8,C1,accessory medulla clock
+BANC,APDN3,C1,accessory medulla clock
+BANC,auto:Pm09,C1,accessory medulla clock
+BANC,CB1770,C1,accessory medulla clock
+BANC,CB1791,C1,accessory medulla clock
+BANC,CB3192,C1,accessory medulla clock
+BANC,CB3252,C1,accessory medulla clock
+BANC,CB3276,C1,accessory medulla clock
+BANC,cM08a,C1,accessory medulla clock
+BANC,cM08b,C1,accessory medulla clock
+BANC,cM08c,C1,accessory medulla clock
+BANC,cM09,C1,accessory medulla clock
+BANC,DN1a,C1,accessory medulla clock
+BANC,DN1pA,C1,accessory medulla clock
+BANC,DNp27,C1,accessory medulla clock
+BANC,l-LNv,C1,accessory medulla clock
+BANC,LNd_a,C1,accessory medulla clock
+BANC,MLt5,C1,accessory medulla clock
+BANC,MTe09,C1,accessory medulla clock
+BANC,MTe20,C1,accessory medulla clock
+BANC,Pm01,C1,accessory medulla clock
+BANC,Pm09,C1,accessory medulla clock
+BANC,s-LNv_a,C1,accessory medulla clock
+BANC,s-LNv_b,C1,accessory medulla clock
+BANC,SLP368,C1,accessory medulla clock
+BANC,Sm19,C1,accessory medulla clock
+BANC,SMP202,C1,accessory medulla clock
+BANC,SMP217,C1,accessory medulla clock
+BANC,SMP229,C1,accessory medulla clock
+BANC,SMP335,C1,accessory medulla clock
+BANC,SMP530,C1,accessory medulla clock
+FAFB,aMe10,C1,accessory medulla clock
+FAFB,aMe13,C1,accessory medulla clock
+FAFB,aMe17a1,C1,accessory medulla clock
+FAFB,aMe17a2,C1,accessory medulla clock
+FAFB,aMe17c,C1,accessory medulla clock
+FAFB,aMe22,C1,accessory medulla clock
+FAFB,aMe3,C1,accessory medulla clock
+FAFB,aMe4,C1,accessory medulla clock
+FAFB,aMe8,C1,accessory medulla clock
+FAFB,APDN3,C1,accessory medulla clock
+FAFB,CB1338,C1,accessory medulla clock
+FAFB,CB1770,C1,accessory medulla clock
+FAFB,CB1791,C1,accessory medulla clock
+FAFB,CB2438,C1,accessory medulla clock
+FAFB,CB3118,C1,accessory medulla clock
+FAFB,CB3252,C1,accessory medulla clock
+FAFB,CB3449,C1,accessory medulla clock
+FAFB,cLM01,C1,accessory medulla clock
+FAFB,cM08a,C1,accessory medulla clock
+FAFB,cM08b,C1,accessory medulla clock
+FAFB,cM09,C1,accessory medulla clock
+FAFB,DN1-l,C1,accessory medulla clock
+FAFB,DN1a,C1,accessory medulla clock
+FAFB,DN1pA,C1,accessory medulla clock
+FAFB,DNp27,C1,accessory medulla clock
+FAFB,l-LNv,C1,accessory medulla clock
+FAFB,LHPV5i1,C1,accessory medulla clock
+FAFB,LNd_a,C1,accessory medulla clock
+FAFB,LTe71,C1,accessory medulla clock
+FAFB,MLt5,C1,accessory medulla clock
+FAFB,MTe05,C1,accessory medulla clock
+FAFB,MTe06,C1,accessory medulla clock
+FAFB,MTe09,C1,accessory medulla clock
+FAFB,Pm09,C1,accessory medulla clock
+FAFB,s-LNv_a,C1,accessory medulla clock
+FAFB,s-LNv_b,C1,accessory medulla clock
+FAFB,SLP368,C1,accessory medulla clock
+FAFB,Sm21,C1,accessory medulla clock
+FAFB,Sm34,C1,accessory medulla clock
+FAFB,SMP202,C1,accessory medulla clock
+FAFB,SMP335,C1,accessory medulla clock
+FAFB,uncertain,C1,accessory medulla clock
+BANC,AVLP032,C2,superior brain relay
+BANC,AVLP496b,C2,superior brain relay
+BANC,CB0113,C2,superior brain relay
+BANC,CB0114,C2,superior brain relay
+BANC,CB0710,C2,superior brain relay
+BANC,CB0942,C2,superior brain relay
+BANC,CB1215,C2,superior brain relay
+BANC,CB1514,C2,superior brain relay
+BANC,CB1729,C2,superior brain relay
+BANC,CB1775,C2,superior brain relay
+BANC,CB1795,C2,superior brain relay
+BANC,CB2123,C2,superior brain relay
+BANC,CB2401,C2,superior brain relay
+BANC,CB2720,C2,superior brain relay
+BANC,CB3199,C2,superior brain relay
+BANC,CB3244,C2,superior brain relay
+BANC,LHPV10a1a,C2,superior brain relay
+BANC,LHPV8a1,C2,superior brain relay
+BANC,NPFL1-I,C2,superior brain relay
+BANC,oviDNa_b,C2,superior brain relay
+BANC,oviDNb,C2,superior brain relay
+BANC,PLP122,C2,superior brain relay
+BANC,PPL101,C2,superior brain relay
+BANC,PV7c11,C2,superior brain relay
+BANC,SIP073,C2,superior brain relay
+BANC,SIP089,C2,superior brain relay
+BANC,SLP212c,C2,superior brain relay
+BANC,SLP278,C2,superior brain relay
+BANC,SLP390,C2,superior brain relay
+BANC,SLP398a,C2,superior brain relay
+BANC,SLP398b,C2,superior brain relay
+BANC,SLPpm3_P01,C2,superior brain relay
+BANC,SMP038,C2,superior brain relay
+BANC,SMP044,C2,superior brain relay
+BANC,SMP047,C2,superior brain relay
+BANC,SMP081,C2,superior brain relay
+BANC,SMP170,C2,superior brain relay
+BANC,SMP198,C2,superior brain relay
+BANC,SMP203,C2,superior brain relay
+BANC,SMP237,C2,superior brain relay
+BANC,SMP248a,C2,superior brain relay
+BANC,SMP249,C2,superior brain relay
+BANC,SMP254,C2,superior brain relay
+BANC,SMP311,C2,superior brain relay
+BANC,SMP317a,C2,superior brain relay
+BANC,SMP317b,C2,superior brain relay
+BANC,SMP339,C2,superior brain relay
+BANC,SMP356,C2,superior brain relay
+BANC,SMP362,C2,superior brain relay
+BANC,SMP389b,C2,superior brain relay
+BANC,SMP512,C2,superior brain relay
+BANC,SMP527,C2,superior brain relay
+BANC,SMP532a,C2,superior brain relay
+BANC,SMP553,C2,superior brain relay
+BANC,SMP577,C2,superior brain relay
+BANC,"SMP579,SMP583",C2,superior brain relay
+BANC,SMP588,C2,superior brain relay
+BANC,SMP589,C2,superior brain relay
+BANC,SMP591,C2,superior brain relay
+FAFB,ATL004,C2,superior brain relay
+FAFB,AVLP496a,C2,superior brain relay
+FAFB,CB0113,C2,superior brain relay
+FAFB,CB0710,C2,superior brain relay
+FAFB,CB1001,C2,superior brain relay
+FAFB,CB1514,C2,superior brain relay
+FAFB,CB1532,C2,superior brain relay
+FAFB,CB1627,C2,superior brain relay
+FAFB,CB1699,C2,superior brain relay
+FAFB,CB1729,C2,superior brain relay
+FAFB,CB1775,C2,superior brain relay
+FAFB,CB2123,C2,superior brain relay
+FAFB,CB2217,C2,superior brain relay
+FAFB,CB2277,C2,superior brain relay
+FAFB,CB2479,C2,superior brain relay
+FAFB,CB2592,C2,superior brain relay
+FAFB,CB2689,C2,superior brain relay
+FAFB,CB2720,C2,superior brain relay
+FAFB,CB3043,C2,superior brain relay
+FAFB,CB3069,C2,superior brain relay
+FAFB,CB3093,C2,superior brain relay
+FAFB,CB3261,C2,superior brain relay
+FAFB,CB3310,C2,superior brain relay
+FAFB,CB3336,C2,superior brain relay
+FAFB,CB3470,C2,superior brain relay
+FAFB,CB3546,C2,superior brain relay
+FAFB,CB3779,C2,superior brain relay
+FAFB,CL018a,C2,superior brain relay
+FAFB,CL029b,C2,superior brain relay
+FAFB,CL162,C2,superior brain relay
+FAFB,LHPV10a1a,C2,superior brain relay
+FAFB,LHPV10a1b,C2,superior brain relay
+FAFB,NPFL1-I,C2,superior brain relay
+FAFB,oviDNa_a,C2,superior brain relay
+FAFB,oviDNa_b,C2,superior brain relay
+FAFB,oviDNb,C2,superior brain relay
+FAFB,PLP122,C2,superior brain relay
+FAFB,"SIP055,SLP245",C2,superior brain relay
+FAFB,SLP212a,C2,superior brain relay
+FAFB,SLP356a,C2,superior brain relay
+FAFB,SLP356b,C2,superior brain relay
+FAFB,SLP390,C2,superior brain relay
+FAFB,SLP393,C2,superior brain relay
+FAFB,SLP397,C2,superior brain relay
+FAFB,SLPpm3_P01,C2,superior brain relay
+FAFB,SMP001,C2,superior brain relay
+FAFB,SMP025a,C2,superior brain relay
+FAFB,SMP025b,C2,superior brain relay
+FAFB,SMP027,C2,superior brain relay
+FAFB,SMP038,C2,superior brain relay
+FAFB,SMP041,C2,superior brain relay
+FAFB,SMP047,C2,superior brain relay
+FAFB,SMP176,C2,superior brain relay
+FAFB,SMP193b,C2,superior brain relay
+FAFB,SMP203,C2,superior brain relay
+FAFB,SMP240,C2,superior brain relay
+FAFB,SMP246,C2,superior brain relay
+FAFB,SMP248a,C2,superior brain relay
+FAFB,SMP254,C2,superior brain relay
+FAFB,SMP311,C2,superior brain relay
+FAFB,SMP317b,C2,superior brain relay
+FAFB,SMP317c,C2,superior brain relay
+FAFB,SMP356,C2,superior brain relay
+FAFB,SMP357,C2,superior brain relay
+FAFB,SMP359,C2,superior brain relay
+FAFB,SMP362,C2,superior brain relay
+FAFB,SMP389b,C2,superior brain relay
+FAFB,SMP410,C2,superior brain relay
+FAFB,SMP411a,C2,superior brain relay
+FAFB,SMP411b,C2,superior brain relay
+FAFB,SMP420,C2,superior brain relay
+FAFB,SMP422,C2,superior brain relay
+FAFB,SMP424,C2,superior brain relay
+FAFB,SMP512,C2,superior brain relay
+FAFB,SMP516a,C2,superior brain relay
+FAFB,SMP527,C2,superior brain relay
+FAFB,SMP553,C2,superior brain relay
+FAFB,SMP567,C2,superior brain relay
+FAFB,SMP578,C2,superior brain relay
+FAFB,"SMP579,SMP583",C2,superior brain relay
+FAFB,SMP580,C2,superior brain relay
+FAFB,SMP588,C2,superior brain relay
+FAFB,SMP589,C2,superior brain relay
+FAFB,SMP590,C2,superior brain relay
+FAFB,SMP591,C2,superior brain relay
+BANC,CB0066,C3,circadian superior brain
+BANC,CB0269,C3,circadian superior brain
+BANC,CB1223,C3,circadian superior brain
+BANC,CB1713,C3,circadian superior brain
+BANC,CB1965,C3,circadian superior brain
+BANC,CB2291,C3,circadian superior brain
+BANC,CB2487,C3,circadian superior brain
+BANC,CB2643,C3,circadian superior brain
+BANC,CB2993,C3,circadian superior brain
+BANC,CB3017,C3,circadian superior brain
+BANC,CB3136,C3,circadian superior brain
+BANC,CB3432,C3,circadian superior brain
+BANC,CB3449,C3,circadian superior brain
+BANC,CB3621,C3,circadian superior brain
+BANC,CB3687,C3,circadian superior brain
+BANC,CL018a,C3,circadian superior brain
+BANC,CL029b,C3,circadian superior brain
+BANC,CL030,C3,circadian superior brain
+BANC,CL165,C3,circadian superior brain
+BANC,CL251,C3,circadian superior brain
+BANC,DNpe048,C3,circadian superior brain
+BANC,pC1c,C3,circadian superior brain
+BANC,SLP402_a,C3,circadian superior brain
+BANC,SMP036,C3,circadian superior brain
+BANC,SMP098_a,C3,circadian superior brain
+BANC,SMP102,C3,circadian superior brain
+BANC,SMP162b,C3,circadian superior brain
+BANC,SMP162c,C3,circadian superior brain
+BANC,SMP251,C3,circadian superior brain
+BANC,SMP253,C3,circadian superior brain
+BANC,SMP255,C3,circadian superior brain
+BANC,SMP272,C3,circadian superior brain
+BANC,SMP334,C3,circadian superior brain
+BANC,SMP372,C3,circadian superior brain
+BANC,SMP413,C3,circadian superior brain
+BANC,"SMP416,SMP417",C3,circadian superior brain
+BANC,SMP513,C3,circadian superior brain
+BANC,SMP515,C3,circadian superior brain
+BANC,SMP529,C3,circadian superior brain
+BANC,SMP596,C3,circadian superior brain
+BANC,SMPp&v1B_M02,C3,circadian superior brain
+FAFB,CB0060,C3,circadian superior brain
+FAFB,CB0066,C3,circadian superior brain
+FAFB,CB0269,C3,circadian superior brain
+FAFB,CB0272,C3,circadian superior brain
+FAFB,CB0532,C3,circadian superior brain
+FAFB,CB1011,C3,circadian superior brain
+FAFB,CB1049,C3,circadian superior brain
+FAFB,CB1054,C3,circadian superior brain
+FAFB,CB1214,C3,circadian superior brain
+FAFB,CB1215,C3,circadian superior brain
+FAFB,CB1223,C3,circadian superior brain
+FAFB,CB1228,C3,circadian superior brain
+FAFB,CB1345,C3,circadian superior brain
+FAFB,CB1497,C3,circadian superior brain
+FAFB,CB1529,C3,circadian superior brain
+FAFB,CB1700,C3,circadian superior brain
+FAFB,CB1712,C3,circadian superior brain
+FAFB,CB1713,C3,circadian superior brain
+FAFB,CB1807,C3,circadian superior brain
+FAFB,CB1897,C3,circadian superior brain
+FAFB,CB2040,C3,circadian superior brain
+FAFB,CB2118,C3,circadian superior brain
+FAFB,CB2291,C3,circadian superior brain
+FAFB,CB2362,C3,circadian superior brain
+FAFB,CB2450,C3,circadian superior brain
+FAFB,CB2487,C3,circadian superior brain
+FAFB,CB2490,C3,circadian superior brain
+FAFB,CB2535,C3,circadian superior brain
+FAFB,CB2572,C3,circadian superior brain
+FAFB,CB2587,C3,circadian superior brain
+FAFB,CB2643,C3,circadian superior brain
+FAFB,CB3017,C3,circadian superior brain
+FAFB,CB3199,C3,circadian superior brain
+FAFB,CB3249,C3,circadian superior brain
+FAFB,CB3432,C3,circadian superior brain
+FAFB,CB3501,C3,circadian superior brain
+FAFB,CB3580,C3,circadian superior brain
+FAFB,CB3687,C3,circadian superior brain
+FAFB,CL030,C3,circadian superior brain
+FAFB,CL165,C3,circadian superior brain
+FAFB,CL196a,C3,circadian superior brain
+FAFB,CL196b,C3,circadian superior brain
+FAFB,DNpe048,C3,circadian superior brain
+FAFB,PV7c11,C3,circadian superior brain
+FAFB,SLP278,C3,circadian superior brain
+FAFB,SLP402_a,C3,circadian superior brain
+FAFB,SMP036,C3,circadian superior brain
+FAFB,SMP044,C3,circadian superior brain
+FAFB,SMP162b,C3,circadian superior brain
+FAFB,SMP162c,C3,circadian superior brain
+FAFB,SMP237,C3,circadian superior brain
+FAFB,SMP251,C3,circadian superior brain
+FAFB,SMP253,C3,circadian superior brain
+FAFB,SMP255,C3,circadian superior brain
+FAFB,SMP266,C3,circadian superior brain
+FAFB,SMP272,C3,circadian superior brain
+FAFB,SMP279_c,C3,circadian superior brain
+FAFB,SMP317a,C3,circadian superior brain
+FAFB,SMP332b,C3,circadian superior brain
+FAFB,SMP334,C3,circadian superior brain
+FAFB,SMP339,C3,circadian superior brain
+FAFB,SMP345,C3,circadian superior brain
+FAFB,SMP372,C3,circadian superior brain
+FAFB,SMP413,C3,circadian superior brain
+FAFB,"SMP416,SMP417",C3,circadian superior brain
+FAFB,SMP495b,C3,circadian superior brain
+FAFB,SMP513,C3,circadian superior brain
+FAFB,SMP514,C3,circadian superior brain
+FAFB,SMP565,C3,circadian superior brain
+FAFB,SMP592,C3,circadian superior brain
+FAFB,SMP596,C3,circadian superior brain
+BANC,"ATL024,IB042",C4,dopaminergic superior brain
+BANC,CB0135,C4,dopaminergic superior brain
+BANC,CB0136,C4,dopaminergic superior brain
+BANC,CB0937,C4,dopaminergic superior brain
+BANC,CB1171,C4,dopaminergic superior brain
+BANC,CB1172,C4,dopaminergic superior brain
+BANC,CB1197,C4,dopaminergic superior brain
+BANC,CB1220,C4,dopaminergic superior brain
+BANC,CB1696,C4,dopaminergic superior brain
+BANC,CB1926,C4,dopaminergic superior brain
+BANC,CB2628,C4,dopaminergic superior brain
+BANC,CB2868_b,C4,dopaminergic superior brain
+BANC,CB3637,C4,dopaminergic superior brain
+BANC,CL008,C4,dopaminergic superior brain
+BANC,CL010,C4,dopaminergic superior brain
+BANC,CL042,C4,dopaminergic superior brain
+BANC,"CL123,CRE061",C4,dopaminergic superior brain
+BANC,CL303,C4,dopaminergic superior brain
+BANC,CL326,C4,dopaminergic superior brain
+BANC,cM03,C4,dopaminergic superior brain
+BANC,CRE025,C4,dopaminergic superior brain
+BANC,CRE027,C4,dopaminergic superior brain
+BANC,CRE048,C4,dopaminergic superior brain
+BANC,"CRE060,CRE067",C4,dopaminergic superior brain
+BANC,CRE066,C4,dopaminergic superior brain
+BANC,CRE068,C4,dopaminergic superior brain
+BANC,CRE081,C4,dopaminergic superior brain
+BANC,DGI,C4,dopaminergic superior brain
+BANC,FB4O,C4,dopaminergic superior brain
+BANC,LAL043a,C4,dopaminergic superior brain
+BANC,LAL155,C4,dopaminergic superior brain
+BANC,LHAD1f3c,C4,dopaminergic superior brain
+BANC,LHAV3i1,C4,dopaminergic superior brain
+BANC,LHPD2c7,C4,dopaminergic superior brain
+BANC,LHPD2d1,C4,dopaminergic superior brain
+BANC,MB-C1,C4,dopaminergic superior brain
+BANC,PPL103,C4,dopaminergic superior brain
+BANC,PPL107,C4,dopaminergic superior brain
+BANC,SIP047b,C4,dopaminergic superior brain
+BANC,SIP066,C4,dopaminergic superior brain
+BANC,SIP067,C4,dopaminergic superior brain
+BANC,SIP087,C4,dopaminergic superior brain
+BANC,SLP102,C4,dopaminergic superior brain
+BANC,SLP247,C4,dopaminergic superior brain
+BANC,SMP010,C4,dopaminergic superior brain
+BANC,SMP011a,C4,dopaminergic superior brain
+BANC,SMP056,C4,dopaminergic superior brain
+BANC,"SMP060,SMP374",C4,dopaminergic superior brain
+BANC,"SMP074,CL040",C4,dopaminergic superior brain
+BANC,SMP089,C4,dopaminergic superior brain
+BANC,SMP114,C4,dopaminergic superior brain
+BANC,SMP152,C4,dopaminergic superior brain
+BANC,SMP181,C4,dopaminergic superior brain
+BANC,SMP190,C4,dopaminergic superior brain
+BANC,SMP193b,C4,dopaminergic superior brain
+BANC,SMP210,C4,dopaminergic superior brain
+BANC,SMP504,C4,dopaminergic superior brain
+BANC,VES040,C4,dopaminergic superior brain
+FAFB,CB0135,C4,dopaminergic superior brain
+FAFB,CB0932,C4,dopaminergic superior brain
+FAFB,CB0937,C4,dopaminergic superior brain
+FAFB,CB0950,C4,dopaminergic superior brain
+FAFB,CB1016,C4,dopaminergic superior brain
+FAFB,CB1126,C4,dopaminergic superior brain
+FAFB,CB1167,C4,dopaminergic superior brain
+FAFB,CB1169,C4,dopaminergic superior brain
+FAFB,CB1171,C4,dopaminergic superior brain
+FAFB,CB1172,C4,dopaminergic superior brain
+FAFB,CB1220,C4,dopaminergic superior brain
+FAFB,CB1316,C4,dopaminergic superior brain
+FAFB,CB1393,C4,dopaminergic superior brain
+FAFB,CB1553,C4,dopaminergic superior brain
+FAFB,CB1683,C4,dopaminergic superior brain
+FAFB,CB1696,C4,dopaminergic superior brain
+FAFB,CB1815,C4,dopaminergic superior brain
+FAFB,CB1902,C4,dopaminergic superior brain
+FAFB,CB1967,C4,dopaminergic superior brain
+FAFB,CB2063,C4,dopaminergic superior brain
+FAFB,CB2146,C4,dopaminergic superior brain
+FAFB,CB2151,C4,dopaminergic superior brain
+FAFB,CB2399,C4,dopaminergic superior brain
+FAFB,CB2492,C4,dopaminergic superior brain
+FAFB,CB2577,C4,dopaminergic superior brain
+FAFB,CB2628,C4,dopaminergic superior brain
+FAFB,CB2668,C4,dopaminergic superior brain
+FAFB,CB2706,C4,dopaminergic superior brain
+FAFB,CB2736,C4,dopaminergic superior brain
+FAFB,CB2819,C4,dopaminergic superior brain
+FAFB,CB2937,C4,dopaminergic superior brain
+FAFB,CB2945,C4,dopaminergic superior brain
+FAFB,CB3003,C4,dopaminergic superior brain
+FAFB,CB3194,C4,dopaminergic superior brain
+FAFB,CB3257,C4,dopaminergic superior brain
+FAFB,CB3391,C4,dopaminergic superior brain
+FAFB,CB3604,C4,dopaminergic superior brain
+FAFB,CB3637,C4,dopaminergic superior brain
+FAFB,CB3653,C4,dopaminergic superior brain
+FAFB,CL008,C4,dopaminergic superior brain
+FAFB,CL009,C4,dopaminergic superior brain
+FAFB,CL010,C4,dopaminergic superior brain
+FAFB,CL011,C4,dopaminergic superior brain
+FAFB,CL042,C4,dopaminergic superior brain
+FAFB,"CL123,CRE061",C4,dopaminergic superior brain
+FAFB,CL303,C4,dopaminergic superior brain
+FAFB,CL326,C4,dopaminergic superior brain
+FAFB,CRE025,C4,dopaminergic superior brain
+FAFB,CRE027,C4,dopaminergic superior brain
+FAFB,CRE048,C4,dopaminergic superior brain
+FAFB,"CRE060,CRE067",C4,dopaminergic superior brain
+FAFB,CRE066,C4,dopaminergic superior brain
+FAFB,CRE068,C4,dopaminergic superior brain
+FAFB,CRE069,C4,dopaminergic superior brain
+FAFB,CRE081,C4,dopaminergic superior brain
+FAFB,CRE096,C4,dopaminergic superior brain
+FAFB,DGI,C4,dopaminergic superior brain
+FAFB,LAL100,C4,dopaminergic superior brain
+FAFB,LAL147c,C4,dopaminergic superior brain
+FAFB,LHCENT11,C4,dopaminergic superior brain
+FAFB,LHPD2c7,C4,dopaminergic superior brain
+FAFB,LHPD2d1,C4,dopaminergic superior brain
+FAFB,LHPV8a1,C4,dopaminergic superior brain
+FAFB,MB-C1,C4,dopaminergic superior brain
+FAFB,MBON21,C4,dopaminergic superior brain
+FAFB,OA-VUMa6,C4,dopaminergic superior brain
+FAFB,PPL106,C4,dopaminergic superior brain
+FAFB,PPL107,C4,dopaminergic superior brain
+FAFB,SIP041,C4,dopaminergic superior brain
+FAFB,SIP047b,C4,dopaminergic superior brain
+FAFB,SIP066,C4,dopaminergic superior brain
+FAFB,SIP087,C4,dopaminergic superior brain
+FAFB,SMP010,C4,dopaminergic superior brain
+FAFB,SMP011a,C4,dopaminergic superior brain
+FAFB,SMP011b,C4,dopaminergic superior brain
+FAFB,"SMP060,SMP374",C4,dopaminergic superior brain
+FAFB,"SMP074,CL040",C4,dopaminergic superior brain
+FAFB,SMP085,C4,dopaminergic superior brain
+FAFB,SMP089,C4,dopaminergic superior brain
+FAFB,SMP102,C4,dopaminergic superior brain
+FAFB,SMP114,C4,dopaminergic superior brain
+FAFB,SMP115,C4,dopaminergic superior brain
+FAFB,SMP152,C4,dopaminergic superior brain
+FAFB,SMP181,C4,dopaminergic superior brain
+FAFB,SMP188,C4,dopaminergic superior brain
+FAFB,SMP210,C4,dopaminergic superior brain
+FAFB,SMP248c,C4,dopaminergic superior brain
+FAFB,SMP429,C4,dopaminergic superior brain
+FAFB,SMP446a,C4,dopaminergic superior brain
+FAFB,SMP448,C4,dopaminergic superior brain
+FAFB,SMP476,C4,dopaminergic superior brain
+FAFB,SMP504,C4,dopaminergic superior brain
+FAFB,SMP542,C4,dopaminergic superior brain
+FAFB,SMP577,C4,dopaminergic superior brain
+FAFB,VES040,C4,dopaminergic superior brain
+BANC,ATL002,C5,antler and optic tubercle
+BANC,ATL008,C5,antler and optic tubercle
+BANC,"ATL017,ATL018",C5,antler and optic tubercle
+BANC,CB0629,C5,antler and optic tubercle
+BANC,CB0660,C5,antler and optic tubercle
+BANC,CB1648,C5,antler and optic tubercle
+BANC,CB2076,C5,antler and optic tubercle
+BANC,IB110,C5,antler and optic tubercle
+BANC,PLP028,C5,antler and optic tubercle
+BANC,SMP057,C5,antler and optic tubercle
+BANC,SMP066,C5,antler and optic tubercle
+BANC,SMP183,C5,antler and optic tubercle
+BANC,SMP185,C5,antler and optic tubercle
+BANC,SMP189,C5,antler and optic tubercle
+BANC,SMP284b,C5,antler and optic tubercle
+BANC,SMP495c,C5,antler and optic tubercle
+BANC,SMP595,C5,antler and optic tubercle
+BANC,SMP597,C5,antler and optic tubercle
+FAFB,AOTU011,C5,antler and optic tubercle
+FAFB,ATL008,C5,antler and optic tubercle
+FAFB,"ATL017,ATL018",C5,antler and optic tubercle
+FAFB,"ATL024,IB042",C5,antler and optic tubercle
+FAFB,ATL034,C5,antler and optic tubercle
+FAFB,ATL040,C5,antler and optic tubercle
+FAFB,CB0633,C5,antler and optic tubercle
+FAFB,CB0641,C5,antler and optic tubercle
+FAFB,CB0660,C5,antler and optic tubercle
+FAFB,CB1648,C5,antler and optic tubercle
+FAFB,CB1975,C5,antler and optic tubercle
+FAFB,CB2259,C5,antler and optic tubercle
+FAFB,CB2783,C5,antler and optic tubercle
+FAFB,CB2836,C5,antler and optic tubercle
+FAFB,CB3076,C5,antler and optic tubercle
+FAFB,CB3568,C5,antler and optic tubercle
+FAFB,CL031,C5,antler and optic tubercle
+FAFB,CL175,C5,antler and optic tubercle
+FAFB,IB110,C5,antler and optic tubercle
+FAFB,PLP028,C5,antler and optic tubercle
+FAFB,SIP017,C5,antler and optic tubercle
+FAFB,SLP398b,C5,antler and optic tubercle
+FAFB,SMP016_b,C5,antler and optic tubercle
+FAFB,SMP018,C5,antler and optic tubercle
+FAFB,SMP045,C5,antler and optic tubercle
+FAFB,SMP066,C5,antler and optic tubercle
+FAFB,SMP067,C5,antler and optic tubercle
+FAFB,SMP189,C5,antler and optic tubercle
+FAFB,SMP278a,C5,antler and optic tubercle
+FAFB,SMP340,C5,antler and optic tubercle
+FAFB,SMP441,C5,antler and optic tubercle
+FAFB,SMP445,C5,antler and optic tubercle
+FAFB,SMP458,C5,antler and optic tubercle
+FAFB,SMP459,C5,antler and optic tubercle
+FAFB,SMP495c,C5,antler and optic tubercle
+FAFB,SMP595,C5,antler and optic tubercle
+FAFB,SMP597,C5,antler and optic tubercle
+FAFB,SMPp&v1A_S03,C5,antler and optic tubercle
+FAFB,SMPp&v1B_M02,C5,antler and optic tubercle
+BANC,AVLP041,C6,ventrolateral to reproductive
+BANC,AVLP042,C6,ventrolateral to reproductive
+BANC,AVLP044_a,C6,ventrolateral to reproductive
+BANC,AVLP586,C6,ventrolateral to reproductive
+BANC,CB0653,C6,ventrolateral to reproductive
+BANC,CB0999,C6,ventrolateral to reproductive
+BANC,CB1113,C6,ventrolateral to reproductive
+BANC,CB1114,C6,ventrolateral to reproductive
+BANC,CB1437,C6,ventrolateral to reproductive
+BANC,CB1531,C6,ventrolateral to reproductive
+BANC,CB1594,C6,ventrolateral to reproductive
+BANC,CB1626,C6,ventrolateral to reproductive
+BANC,CB1812,C6,ventrolateral to reproductive
+BANC,CB1987,C6,ventrolateral to reproductive
+BANC,CB2032,C6,ventrolateral to reproductive
+BANC,CB2036,C6,ventrolateral to reproductive
+BANC,CB2133,C6,ventrolateral to reproductive
+BANC,CB2145,C6,ventrolateral to reproductive
+BANC,CB2215,C6,ventrolateral to reproductive
+BANC,CB2938,C6,ventrolateral to reproductive
+BANC,CB3221,C6,ventrolateral to reproductive
+BANC,CB3255,C6,ventrolateral to reproductive
+BANC,CB3762,C6,ventrolateral to reproductive
+BANC,CL027,C6,ventrolateral to reproductive
+BANC,CL126,C6,ventrolateral to reproductive
+BANC,CL142,C6,ventrolateral to reproductive
+BANC,DNp32,C6,ventrolateral to reproductive
+BANC,DNpe006,C6,ventrolateral to reproductive
+BANC,DNpe038,C6,ventrolateral to reproductive
+BANC,IN14B008,C6,ventrolateral to reproductive
+BANC,LHAD1f4a,C6,ventrolateral to reproductive
+BANC,LHAD1f4b,C6,ventrolateral to reproductive
+BANC,LHAD2c2,C6,ventrolateral to reproductive
+BANC,LHAV2p1,C6,ventrolateral to reproductive
+BANC,LHCENT13_c,C6,ventrolateral to reproductive
+BANC,LHPV4l1,C6,ventrolateral to reproductive
+BANC,LHPV6g1,C6,ventrolateral to reproductive
+BANC,PLP005,C6,ventrolateral to reproductive
+BANC,SLP027,C6,ventrolateral to reproductive
+BANC,SLP034,C6,ventrolateral to reproductive
+BANC,SLP056,C6,ventrolateral to reproductive
+BANC,SLP162b,C6,ventrolateral to reproductive
+BANC,SLP162c,C6,ventrolateral to reproductive
+BANC,SLP213,C6,ventrolateral to reproductive
+BANC,SLP274,C6,ventrolateral to reproductive
+BANC,SLP275,C6,ventrolateral to reproductive
+BANC,SLP288a,C6,ventrolateral to reproductive
+BANC,SLP288b,C6,ventrolateral to reproductive
+BANC,SLP288c,C6,ventrolateral to reproductive
+BANC,SLP298,C6,ventrolateral to reproductive
+BANC,SLP344,C6,ventrolateral to reproductive
+BANC,SLP345,C6,ventrolateral to reproductive
+BANC,SLP383,C6,ventrolateral to reproductive
+BANC,SLP438,C6,ventrolateral to reproductive
+BANC,VESa2_P01,C6,ventrolateral to reproductive
+FAFB,aSP-f3,C6,ventrolateral to reproductive
+FAFB,AVLP024b,C6,ventrolateral to reproductive
+FAFB,AVLP041,C6,ventrolateral to reproductive
+FAFB,AVLP042,C6,ventrolateral to reproductive
+FAFB,AVLP044_a,C6,ventrolateral to reproductive
+FAFB,AVLP044b,C6,ventrolateral to reproductive
+FAFB,AVLP584,C6,ventrolateral to reproductive
+FAFB,AVLP586,C6,ventrolateral to reproductive
+FAFB,CB0227,C6,ventrolateral to reproductive
+FAFB,CB0999,C6,ventrolateral to reproductive
+FAFB,CB1032,C6,ventrolateral to reproductive
+FAFB,CB1113,C6,ventrolateral to reproductive
+FAFB,CB1248,C6,ventrolateral to reproductive
+FAFB,CB1306,C6,ventrolateral to reproductive
+FAFB,CB1594,C6,ventrolateral to reproductive
+FAFB,CB1733,C6,ventrolateral to reproductive
+FAFB,CB1812,C6,ventrolateral to reproductive
+FAFB,CB1916,C6,ventrolateral to reproductive
+FAFB,CB2036,C6,ventrolateral to reproductive
+FAFB,CB2060,C6,ventrolateral to reproductive
+FAFB,CB2145,C6,ventrolateral to reproductive
+FAFB,CB2185,C6,ventrolateral to reproductive
+FAFB,CB2189,C6,ventrolateral to reproductive
+FAFB,CB2285,C6,ventrolateral to reproductive
+FAFB,CB2522,C6,ventrolateral to reproductive
+FAFB,CB2560,C6,ventrolateral to reproductive
+FAFB,CB2567,C6,ventrolateral to reproductive
+FAFB,CB2650,C6,ventrolateral to reproductive
+FAFB,CB2688,C6,ventrolateral to reproductive
+FAFB,CB2828,C6,ventrolateral to reproductive
+FAFB,CB2938,C6,ventrolateral to reproductive
+FAFB,CB2983,C6,ventrolateral to reproductive
+FAFB,CB3123,C6,ventrolateral to reproductive
+FAFB,CB3141,C6,ventrolateral to reproductive
+FAFB,CB3255,C6,ventrolateral to reproductive
+FAFB,CB3352,C6,ventrolateral to reproductive
+FAFB,CB3393,C6,ventrolateral to reproductive
+FAFB,CB3605,C6,ventrolateral to reproductive
+FAFB,CB3762,C6,ventrolateral to reproductive
+FAFB,CL027,C6,ventrolateral to reproductive
+FAFB,CL126,C6,ventrolateral to reproductive
+FAFB,CL136,C6,ventrolateral to reproductive
+FAFB,CL142,C6,ventrolateral to reproductive
+FAFB,CL283b,C6,ventrolateral to reproductive
+FAFB,CL283c,C6,ventrolateral to reproductive
+FAFB,DNpe038,C6,ventrolateral to reproductive
+FAFB,DNpe046,C6,ventrolateral to reproductive
+FAFB,FLA101f_b,C6,ventrolateral to reproductive
+FAFB,LHAD1a4c,C6,ventrolateral to reproductive
+FAFB,LHAD2c2,C6,ventrolateral to reproductive
+FAFB,LHAV2f2_a,C6,ventrolateral to reproductive
+FAFB,LHCENT13_a,C6,ventrolateral to reproductive
+FAFB,LHCENT13_b,C6,ventrolateral to reproductive
+FAFB,LHCENT13_c,C6,ventrolateral to reproductive
+FAFB,LHCENT13_d,C6,ventrolateral to reproductive
+FAFB,LHPV4l1,C6,ventrolateral to reproductive
+FAFB,mAL4,C6,ventrolateral to reproductive
+FAFB,mAL4I,C6,ventrolateral to reproductive
+FAFB,mAL5B,C6,ventrolateral to reproductive
+FAFB,PLP005,C6,ventrolateral to reproductive
+FAFB,"PLP084,PLP085",C6,ventrolateral to reproductive
+FAFB,PLP086b,C6,ventrolateral to reproductive
+FAFB,PLP087a,C6,ventrolateral to reproductive
+FAFB,SLP026,C6,ventrolateral to reproductive
+FAFB,SLP034,C6,ventrolateral to reproductive
+FAFB,SLP056,C6,ventrolateral to reproductive
+FAFB,SLP122,C6,ventrolateral to reproductive
+FAFB,SLP153,C6,ventrolateral to reproductive
+FAFB,SLP162c,C6,ventrolateral to reproductive
+FAFB,SLP248,C6,ventrolateral to reproductive
+FAFB,SLP274,C6,ventrolateral to reproductive
+FAFB,SLP275,C6,ventrolateral to reproductive
+FAFB,SLP285,C6,ventrolateral to reproductive
+FAFB,SLP288a,C6,ventrolateral to reproductive
+FAFB,SLP288b,C6,ventrolateral to reproductive
+FAFB,SLP288c,C6,ventrolateral to reproductive
+FAFB,SLP298,C6,ventrolateral to reproductive
+FAFB,SLP307,C6,ventrolateral to reproductive
+FAFB,SLP344,C6,ventrolateral to reproductive
+FAFB,SLP358,C6,ventrolateral to reproductive
+FAFB,SLP467b,C6,ventrolateral to reproductive
+FAFB,SLPpm3_P02,C6,ventrolateral to reproductive
+FAFB,VES030,C6,ventrolateral to reproductive
+BANC,aMe25,C7,optic lobe tangential
+BANC,auto:aMe1,C7,optic lobe tangential
+BANC,auto:LC28b,C7,optic lobe tangential
+BANC,auto:Li11,C7,optic lobe tangential
+BANC,auto:MLt5,C7,optic lobe tangential
+BANC,auto:Sm22,C7,optic lobe tangential
+BANC,auto:Sm23,C7,optic lobe tangential
+BANC,CB3034,C7,optic lobe tangential
+BANC,CB3342,C7,optic lobe tangential
+BANC,CB3344,C7,optic lobe tangential
+BANC,CB3571,C7,optic lobe tangential
+BANC,CB3676,C7,optic lobe tangential
+BANC,CL013,C7,optic lobe tangential
+BANC,CL026,C7,optic lobe tangential
+BANC,CL028,C7,optic lobe tangential
+BANC,CL107,C7,optic lobe tangential
+BANC,cLM01,C7,optic lobe tangential
+BANC,LC14b,C7,optic lobe tangential
+BANC,Li03,C7,optic lobe tangential
+BANC,Li11,C7,optic lobe tangential
+BANC,LTe23,C7,optic lobe tangential
+BANC,LTe35,C7,optic lobe tangential
+BANC,OA-VUMa3,C7,optic lobe tangential
+BANC,OA-VUMa6,C7,optic lobe tangential
+BANC,PLP004,C7,optic lobe tangential
+BANC,PLP130,C7,optic lobe tangential
+BANC,PLP180,C7,optic lobe tangential
+BANC,PLP215,C7,optic lobe tangential
+BANC,SLP003,C7,optic lobe tangential
+BANC,SLP136,C7,optic lobe tangential
+BANC,SLP269,C7,optic lobe tangential
+BANC,SLP395,C7,optic lobe tangential
+BANC,SLP447,C7,optic lobe tangential
+BANC,SLP465b,C7,optic lobe tangential
+BANC,Sm09,C7,optic lobe tangential
+BANC,Sm13,C7,optic lobe tangential
+BANC,Sm15,C7,optic lobe tangential
+BANC,Sm22,C7,optic lobe tangential
+BANC,Sm30,C7,optic lobe tangential
+BANC,Sm35,C7,optic lobe tangential
+BANC,Sm37,C7,optic lobe tangential
+FAFB,CB0335,C7,optic lobe tangential
+FAFB,CB0424,C7,optic lobe tangential
+FAFB,CB1950,C7,optic lobe tangential
+FAFB,CB2012,C7,optic lobe tangential
+FAFB,CB2216,C7,optic lobe tangential
+FAFB,CB2495,C7,optic lobe tangential
+FAFB,CB2652,C7,optic lobe tangential
+FAFB,CB2898,C7,optic lobe tangential
+FAFB,CB3571,C7,optic lobe tangential
+FAFB,CB3676,C7,optic lobe tangential
+FAFB,CL013,C7,optic lobe tangential
+FAFB,CL014,C7,optic lobe tangential
+FAFB,CL016,C7,optic lobe tangential
+FAFB,CL026,C7,optic lobe tangential
+FAFB,CL028,C7,optic lobe tangential
+FAFB,CL107,C7,optic lobe tangential
+FAFB,CL246,C7,optic lobe tangential
+FAFB,CL314,C7,optic lobe tangential
+FAFB,CL315,C7,optic lobe tangential
+FAFB,CL364,C7,optic lobe tangential
+FAFB,cM07,C7,optic lobe tangential
+FAFB,LTe23,C7,optic lobe tangential
+FAFB,LTe35,C7,optic lobe tangential
+FAFB,MeMe_e09,C7,optic lobe tangential
+FAFB,OA-VUMa3,C7,optic lobe tangential
+FAFB,PLP004,C7,optic lobe tangential
+FAFB,PLP069,C7,optic lobe tangential
+FAFB,PLP086a,C7,optic lobe tangential
+FAFB,PLP089b,C7,optic lobe tangential
+FAFB,PLP130,C7,optic lobe tangential
+FAFB,PLP180,C7,optic lobe tangential
+FAFB,PLP199,C7,optic lobe tangential
+FAFB,Pm13,C7,optic lobe tangential
+FAFB,SLP080,C7,optic lobe tangential
+FAFB,SLP120,C7,optic lobe tangential
+FAFB,SLP136,C7,optic lobe tangential
+FAFB,SLP206,C7,optic lobe tangential
+FAFB,SLP269,C7,optic lobe tangential
+FAFB,SLP380,C7,optic lobe tangential
+FAFB,SLP447,C7,optic lobe tangential
+FAFB,Sm15,C7,optic lobe tangential
+FAFB,Sm22,C7,optic lobe tangential
+FAFB,Sm27,C7,optic lobe tangential
+FAFB,Sm31,C7,optic lobe tangential
+FAFB,Sm35,C7,optic lobe tangential
+FAFB,Sm36,C7,optic lobe tangential
+FAFB,Tm32,C7,optic lobe tangential
+BANC,auto:CB2616,C8,lateral horn peptidergic output
+BANC,AVLP594,C8,lateral horn peptidergic output
+BANC,CB0943,C8,lateral horn peptidergic output
+BANC,CB1057,C8,lateral horn peptidergic output
+BANC,CB1059,C8,lateral horn peptidergic output
+BANC,CB1212,C8,lateral horn peptidergic output
+BANC,CB1326,C8,lateral horn peptidergic output
+BANC,CB1335,C8,lateral horn peptidergic output
+BANC,CB1416,C8,lateral horn peptidergic output
+BANC,CB1511,C8,lateral horn peptidergic output
+BANC,CB1984,C8,lateral horn peptidergic output
+BANC,CB2136,C8,lateral horn peptidergic output
+BANC,CB2179,C8,lateral horn peptidergic output
+BANC,CB2443,C8,lateral horn peptidergic output
+BANC,CB2616,C8,lateral horn peptidergic output
+BANC,CB2766,C8,lateral horn peptidergic output
+BANC,CB3055,C8,lateral horn peptidergic output
+BANC,CB3248,C8,lateral horn peptidergic output
+BANC,CB3555,C8,lateral horn peptidergic output
+BANC,CB3556,C8,lateral horn peptidergic output
+BANC,CB3698,C8,lateral horn peptidergic output
+BANC,CL023,C8,lateral horn peptidergic output
+BANC,CL133,C8,lateral horn peptidergic output
+BANC,CL135,C8,lateral horn peptidergic output
+BANC,DN1pB,C8,lateral horn peptidergic output
+BANC,DNg30,C8,lateral horn peptidergic output
+BANC,DNp25,C8,lateral horn peptidergic output
+BANC,DNpe046,C8,lateral horn peptidergic output
+BANC,LHAV3p1,C8,lateral horn peptidergic output
+BANC,LHPV4c4,C8,lateral horn peptidergic output
+BANC,LHPV6h1,C8,lateral horn peptidergic output
+BANC,LHPV6l2,C8,lateral horn peptidergic output
+BANC,PLP128,C8,lateral horn peptidergic output
+BANC,SLP001,C8,lateral horn peptidergic output
+BANC,SLP064,C8,lateral horn peptidergic output
+BANC,SLP070,C8,lateral horn peptidergic output
+BANC,SLP076,C8,lateral horn peptidergic output
+BANC,SLP270,C8,lateral horn peptidergic output
+BANC,SLP364,C8,lateral horn peptidergic output
+BANC,SLP403,C8,lateral horn peptidergic output
+BANC,SMP168,C8,lateral horn peptidergic output
+FAFB,AVLP594,C8,lateral horn peptidergic output
+FAFB,CB0943,C8,lateral horn peptidergic output
+FAFB,CB1059,C8,lateral horn peptidergic output
+FAFB,CB1242,C8,lateral horn peptidergic output
+FAFB,CB1243,C8,lateral horn peptidergic output
+FAFB,CB1443,C8,lateral horn peptidergic output
+FAFB,CB1947,C8,lateral horn peptidergic output
+FAFB,CB1984,C8,lateral horn peptidergic output
+FAFB,CB2136,C8,lateral horn peptidergic output
+FAFB,CB2179,C8,lateral horn peptidergic output
+FAFB,CB2360,C8,lateral horn peptidergic output
+FAFB,CB2443,C8,lateral horn peptidergic output
+FAFB,CB2575,C8,lateral horn peptidergic output
+FAFB,CB2616,C8,lateral horn peptidergic output
+FAFB,CB2648,C8,lateral horn peptidergic output
+FAFB,CB2766,C8,lateral horn peptidergic output
+FAFB,CB2970,C8,lateral horn peptidergic output
+FAFB,CB3173,C8,lateral horn peptidergic output
+FAFB,CB3203,C8,lateral horn peptidergic output
+FAFB,CB3224,C8,lateral horn peptidergic output
+FAFB,CB3555,C8,lateral horn peptidergic output
+FAFB,CB3556,C8,lateral horn peptidergic output
+FAFB,CB3603,C8,lateral horn peptidergic output
+FAFB,CB3869,C8,lateral horn peptidergic output
+FAFB,CB4130,C8,lateral horn peptidergic output
+FAFB,CL133,C8,lateral horn peptidergic output
+FAFB,CL135,C8,lateral horn peptidergic output
+FAFB,DNg30,C8,lateral horn peptidergic output
+FAFB,DNp24,C8,lateral horn peptidergic output
+FAFB,LHPV4c4,C8,lateral horn peptidergic output
+FAFB,LHPV6l2,C8,lateral horn peptidergic output
+FAFB,LHPV6m1,C8,lateral horn peptidergic output
+FAFB,PLP128,C8,lateral horn peptidergic output
+FAFB,SLP001,C8,lateral horn peptidergic output
+FAFB,SLP004,C8,lateral horn peptidergic output
+FAFB,SLP064,C8,lateral horn peptidergic output
+FAFB,SLP070,C8,lateral horn peptidergic output
+FAFB,SLP076,C8,lateral horn peptidergic output
+FAFB,SLP221,C8,lateral horn peptidergic output
+FAFB,SLP270,C8,lateral horn peptidergic output
+FAFB,SLP304b,C8,lateral horn peptidergic output
+FAFB,SLP364,C8,lateral horn peptidergic output
+FAFB,SLP374,C8,lateral horn peptidergic output
+FAFB,SLP375,C8,lateral horn peptidergic output
+FAFB,SLP403,C8,lateral horn peptidergic output
+FAFB,SMP168,C8,lateral horn peptidergic output
+FAFB,SMP529,C8,lateral horn peptidergic output
+BANC,CB0973,C9,visual to central complex
+BANC,CB1181,C9,visual to central complex
+BANC,CB1279,C9,visual to central complex
+BANC,CB1310,C9,visual to central complex
+BANC,CB1333,C9,visual to central complex
+BANC,CB1429,C9,visual to central complex
+BANC,CB1551,C9,visual to central complex
+BANC,CB1737,C9,visual to central complex
+BANC,CB2069,C9,visual to central complex
+BANC,CB2098,C9,visual to central complex
+BANC,CB2554,C9,visual to central complex
+BANC,CB2600,C9,visual to central complex
+BANC,CB2656,C9,visual to central complex
+BANC,CB2657,C9,visual to central complex
+BANC,CB2685,C9,visual to central complex
+BANC,CB3005,C9,visual to central complex
+BANC,CB3163,C9,visual to central complex
+BANC,CB3559,C9,visual to central complex
+BANC,CB3686,C9,visual to central complex
+BANC,CB3724,C9,visual to central complex
+BANC,CB3811,C9,visual to central complex
+BANC,CL255,C9,visual to central complex
+BANC,CL317,C9,visual to central complex
+BANC,FS4B,C9,visual to central complex
+BANC,FS4C,C9,visual to central complex
+BANC,LTe37,C9,visual to central complex
+BANC,LTe60,C9,visual to central complex
+BANC,LTe72,C9,visual to central complex
+BANC,PLP252,C9,visual to central complex
+BANC,SLP028c,C9,visual to central complex
+BANC,SLP065,C9,visual to central complex
+BANC,SLP069,C9,visual to central complex
+BANC,SLP083,C9,visual to central complex
+BANC,"SLP098,SLP133",C9,visual to central complex
+BANC,SLP208,C9,visual to central complex
+BANC,SLP223,C9,visual to central complex
+BANC,SLP224,C9,visual to central complex
+BANC,SLP300a,C9,visual to central complex
+BANC,SLP300b,C9,visual to central complex
+BANC,SLP365,C9,visual to central complex
+BANC,SLP462,C9,visual to central complex
+BANC,SMPp&v1B_H01,C9,visual to central complex
+FAFB,5-HT-IR  Tan,C9,visual to central complex
+FAFB,CB0373,C9,visual to central complex
+FAFB,CB0973,C9,visual to central complex
+FAFB,CB1057,C9,visual to central complex
+FAFB,CB1154,C9,visual to central complex
+FAFB,CB1178,C9,visual to central complex
+FAFB,CB1188,C9,visual to central complex
+FAFB,CB1191,C9,visual to central complex
+FAFB,CB1212,C9,visual to central complex
+FAFB,CB1249,C9,visual to central complex
+FAFB,CB1281,C9,visual to central complex
+FAFB,CB1284,C9,visual to central complex
+FAFB,CB1307,C9,visual to central complex
+FAFB,CB1332,C9,visual to central complex
+FAFB,CB1333,C9,visual to central complex
+FAFB,CB1335,C9,visual to central complex
+FAFB,CB1352,C9,visual to central complex
+FAFB,CB1429,C9,visual to central complex
+FAFB,CB1467,C9,visual to central complex
+FAFB,CB1551,C9,visual to central complex
+FAFB,CB1617,C9,visual to central complex
+FAFB,CB1685,C9,visual to central complex
+FAFB,CB1720,C9,visual to central complex
+FAFB,CB1726,C9,visual to central complex
+FAFB,CB1838,C9,visual to central complex
+FAFB,CB1884,C9,visual to central complex
+FAFB,CB1887,C9,visual to central complex
+FAFB,CB2016,C9,visual to central complex
+FAFB,CB2069,C9,visual to central complex
+FAFB,CB2098,C9,visual to central complex
+FAFB,CB2297,C9,visual to central complex
+FAFB,CB2346,C9,visual to central complex
+FAFB,CB2533,C9,visual to central complex
+FAFB,CB2563,C9,visual to central complex
+FAFB,CB2657,C9,visual to central complex
+FAFB,CB2685,C9,visual to central complex
+FAFB,CB2738,C9,visual to central complex
+FAFB,CB2760,C9,visual to central complex
+FAFB,CB2779,C9,visual to central complex
+FAFB,CB2850,C9,visual to central complex
+FAFB,CB2856,C9,visual to central complex
+FAFB,CB2879,C9,visual to central complex
+FAFB,CB2899,C9,visual to central complex
+FAFB,CB2904,C9,visual to central complex
+FAFB,CB2948,C9,visual to central complex
+FAFB,CB3038,C9,visual to central complex
+FAFB,CB3041,C9,visual to central complex
+FAFB,CB3081,C9,visual to central complex
+FAFB,CB3087,C9,visual to central complex
+FAFB,CB3155,C9,visual to central complex
+FAFB,CB3163,C9,visual to central complex
+FAFB,CB3180,C9,visual to central complex
+FAFB,CB3281,C9,visual to central complex
+FAFB,CB3344,C9,visual to central complex
+FAFB,CB3479,C9,visual to central complex
+FAFB,CB3678,C9,visual to central complex
+FAFB,CB3691,C9,visual to central complex
+FAFB,CB3698,C9,visual to central complex
+FAFB,CL234,C9,visual to central complex
+FAFB,CL255,C9,visual to central complex
+FAFB,CL352,C9,visual to central complex
+FAFB,cM03,C9,visual to central complex
+FAFB,FS4B,C9,visual to central complex
+FAFB,FS4C,C9,visual to central complex
+FAFB,"LHPV4c3, LHPV4c4",C9,visual to central complex
+FAFB,LTe72,C9,visual to central complex
+FAFB,M_lvPNm37,C9,visual to central complex
+FAFB,MTe15,C9,visual to central complex
+FAFB,PLP252,C9,visual to central complex
+FAFB,SLP028c,C9,visual to central complex
+FAFB,SLP062,C9,visual to central complex
+FAFB,SLP065,C9,visual to central complex
+FAFB,SLP069,C9,visual to central complex
+FAFB,SLP083,C9,visual to central complex
+FAFB,"SLP109,SLP143",C9,visual to central complex
+FAFB,SLP202,C9,visual to central complex
+FAFB,SLP207,C9,visual to central complex
+FAFB,SLP208,C9,visual to central complex
+FAFB,SLP211,C9,visual to central complex
+FAFB,SLP223,C9,visual to central complex
+FAFB,SLP224,C9,visual to central complex
+FAFB,SLP226,C9,visual to central complex
+FAFB,SLP257,C9,visual to central complex
+FAFB,SLP273,C9,visual to central complex
+FAFB,SLP300b,C9,visual to central complex
+FAFB,SLP302a,C9,visual to central complex
+FAFB,SLP302b,C9,visual to central complex
+FAFB,SLP355,C9,visual to central complex
+FAFB,SLP359,C9,visual to central complex
+FAFB,SLP363,C9,visual to central complex
+FAFB,SLP365,C9,visual to central complex
+FAFB,SLP366,C9,visual to central complex
+FAFB,SLP444,C9,visual to central complex
+FAFB,SLP458,C9,visual to central complex
+FAFB,SLP465b,C9,visual to central complex
+FAFB,SMP095,C9,visual to central complex
+FAFB,SMPp&v1B_H01,C9,visual to central complex
+BANC,CB0294,C10,superior brain to central complex
+BANC,CB0575,C10,superior brain to central complex
+BANC,CB0965,C10,superior brain to central complex
+BANC,CB1226,C10,superior brain to central complex
+BANC,CB1406,C10,superior brain to central complex
+BANC,CB1443,C10,superior brain to central complex
+BANC,CB1539,C10,superior brain to central complex
+BANC,CB1617,C10,superior brain to central complex
+BANC,CB1837,C10,superior brain to central complex
+BANC,CB2814,C10,superior brain to central complex
+BANC,CB2894,C10,superior brain to central complex
+BANC,CB2928,C10,superior brain to central complex
+BANC,CB3048,C10,superior brain to central complex
+BANC,CB3050,C10,superior brain to central complex
+BANC,CB3069,C10,superior brain to central complex
+BANC,CB3354,C10,superior brain to central complex
+BANC,CB3546,C10,superior brain to central complex
+BANC,CB3890,C10,superior brain to central complex
+BANC,LHCENT6,C10,superior brain to central complex
+BANC,LHPD2d2,C10,superior brain to central complex
+BANC,LHPV5e2,C10,superior brain to central complex
+BANC,LHPV5l1,C10,superior brain to central complex
+BANC,SIP006,C10,superior brain to central complex
+BANC,SIP076,C10,superior brain to central complex
+BANC,"SIP078,SIP080",C10,superior brain to central complex
+BANC,SLP032,C10,superior brain to central complex
+BANC,SLP067,C10,superior brain to central complex
+BANC,SLP150,C10,superior brain to central complex
+BANC,SLP281,C10,superior brain to central complex
+BANC,SLP396,C10,superior brain to central complex
+BANC,SLP405,C10,superior brain to central complex
+BANC,SMP046,C10,superior brain to central complex
+BANC,SMP087,C10,superior brain to central complex
+BANC,SMP095,C10,superior brain to central complex
+BANC,SMP107,C10,superior brain to central complex
+BANC,SMP186,C10,superior brain to central complex
+BANC,SMP191,C10,superior brain to central complex
+BANC,SMP250,C10,superior brain to central complex
+BANC,SMP252,C10,superior brain to central complex
+BANC,SMP257,C10,superior brain to central complex
+BANC,SMP379,C10,superior brain to central complex
+BANC,SMP535,C10,superior brain to central complex
+FAFB,CB0394,C10,superior brain to central complex
+FAFB,CB0575,C10,superior brain to central complex
+FAFB,CB0965,C10,superior brain to central complex
+FAFB,CB0971,C10,superior brain to central complex
+FAFB,CB1226,C10,superior brain to central complex
+FAFB,CB1365,C10,superior brain to central complex
+FAFB,CB1406,C10,superior brain to central complex
+FAFB,CB1539,C10,superior brain to central complex
+FAFB,CB1589,C10,superior brain to central complex
+FAFB,CB1679,C10,superior brain to central complex
+FAFB,CB2003,C10,superior brain to central complex
+FAFB,CB2315,C10,superior brain to central complex
+FAFB,CB2363,C10,superior brain to central complex
+FAFB,CB2517,C10,superior brain to central complex
+FAFB,CB2746,C10,superior brain to central complex
+FAFB,CB2814,C10,superior brain to central complex
+FAFB,CB2894,C10,superior brain to central complex
+FAFB,CB2928,C10,superior brain to central complex
+FAFB,CB3050,C10,superior brain to central complex
+FAFB,CB3084,C10,superior brain to central complex
+FAFB,CB3230,C10,superior brain to central complex
+FAFB,CB3354,C10,superior brain to central complex
+FAFB,CB3410,C10,superior brain to central complex
+FAFB,CB3551,C10,superior brain to central complex
+FAFB,CB3772,C10,superior brain to central complex
+FAFB,CB3889,C10,superior brain to central complex
+FAFB,CB3890,C10,superior brain to central complex
+FAFB,CL018b,C10,superior brain to central complex
+FAFB,FS4A,C10,superior brain to central complex
+FAFB,LHAV1d2,C10,superior brain to central complex
+FAFB,LHAV6c1b,C10,superior brain to central complex
+FAFB,LHCENT6,C10,superior brain to central complex
+FAFB,LHPV5e2,C10,superior brain to central complex
+FAFB,LHPV5l1,C10,superior brain to central complex
+FAFB,SIP006,C10,superior brain to central complex
+FAFB,"SIP078,SIP080",C10,superior brain to central complex
+FAFB,SLP028b,C10,superior brain to central complex
+FAFB,SLP032,C10,superior brain to central complex
+FAFB,SLP075,C10,superior brain to central complex
+FAFB,SLP102,C10,superior brain to central complex
+FAFB,SLP103,C10,superior brain to central complex
+FAFB,SLP265a,C10,superior brain to central complex
+FAFB,SLP265b,C10,superior brain to central complex
+FAFB,SLP281,C10,superior brain to central complex
+FAFB,SLP340,C10,superior brain to central complex
+FAFB,SLP395,C10,superior brain to central complex
+FAFB,SLP396,C10,superior brain to central complex
+FAFB,SLP405,C10,superior brain to central complex
+FAFB,SMP167,C10,superior brain to central complex
+FAFB,SMP170,C10,superior brain to central complex
+FAFB,SMP183,C10,superior brain to central complex
+FAFB,SMP186,C10,superior brain to central complex
+FAFB,SMP215c,C10,superior brain to central complex
+FAFB,SMP250,C10,superior brain to central complex
+FAFB,SMP252,C10,superior brain to central complex
+FAFB,SMP379,C10,superior brain to central complex
+FAFB,SMP535,C10,superior brain to central complex
+BANC,aSP-f4,C11,superior protocerebral association
+BANC,CB0969,C11,superior protocerebral association
+BANC,CB1035,C11,superior protocerebral association
+BANC,CB1073,C11,superior protocerebral association
+BANC,CB1150,C11,superior protocerebral association
+BANC,CB1155,C11,superior protocerebral association
+BANC,CB1170,C11,superior protocerebral association
+BANC,CB1174,C11,superior protocerebral association
+BANC,CB1179,C11,superior protocerebral association
+BANC,CB1309,C11,superior protocerebral association
+BANC,CB1419,C11,superior protocerebral association
+BANC,CB1462,C11,superior protocerebral association
+BANC,CB1501,C11,superior protocerebral association
+BANC,CB1567,C11,superior protocerebral association
+BANC,CB1698,C11,superior protocerebral association
+BANC,CB1861,C11,superior protocerebral association
+BANC,CB1928,C11,superior protocerebral association
+BANC,CB1991,C11,superior protocerebral association
+BANC,CB2232,C11,superior protocerebral association
+BANC,CB2302,C11,superior protocerebral association
+BANC,CB2421,C11,superior protocerebral association
+BANC,CB2505,C11,superior protocerebral association
+BANC,CB2952,C11,superior protocerebral association
+BANC,CB3145,C11,superior protocerebral association
+BANC,CB3175,C11,superior protocerebral association
+BANC,CB3285,C11,superior protocerebral association
+BANC,CB3697,C11,superior protocerebral association
+BANC,LHAD2e1,C11,superior protocerebral association
+BANC,mAL_f1,C11,superior protocerebral association
+BANC,SIP088,C11,superior protocerebral association
+BANC,SLP025b,C11,superior protocerebral association
+BANC,SLP041,C11,superior protocerebral association
+BANC,SLP071,C11,superior protocerebral association
+BANC,SLP157,C11,superior protocerebral association
+BANC,SLP290,C11,superior protocerebral association
+BANC,SLP421,C11,superior protocerebral association
+BANC,SMP027,C11,superior protocerebral association
+BANC,SMP084,C11,superior protocerebral association
+BANC,SMP085,C11,superior protocerebral association
+BANC,SMP106,C11,superior protocerebral association
+BANC,SMP193a,C11,superior protocerebral association
+FAFB,aSP-f4,C11,superior protocerebral association
+FAFB,CB1035,C11,superior protocerebral association
+FAFB,CB1073,C11,superior protocerebral association
+FAFB,CB1089,C11,superior protocerebral association
+FAFB,CB1153,C11,superior protocerebral association
+FAFB,CB1174,C11,superior protocerebral association
+FAFB,CB1175,C11,superior protocerebral association
+FAFB,CB1179,C11,superior protocerebral association
+FAFB,CB1309,C11,superior protocerebral association
+FAFB,CB1419,C11,superior protocerebral association
+FAFB,CB1462,C11,superior protocerebral association
+FAFB,CB1494,C11,superior protocerebral association
+FAFB,CB1567,C11,superior protocerebral association
+FAFB,CB1628,C11,superior protocerebral association
+FAFB,CB1670,C11,superior protocerebral association
+FAFB,CB1698,C11,superior protocerebral association
+FAFB,CB1861,C11,superior protocerebral association
+FAFB,CB1931,C11,superior protocerebral association
+FAFB,CB2013,C11,superior protocerebral association
+FAFB,CB2112,C11,superior protocerebral association
+FAFB,CB2214,C11,superior protocerebral association
+FAFB,CB2232,C11,superior protocerebral association
+FAFB,CB2273,C11,superior protocerebral association
+FAFB,CB2302,C11,superior protocerebral association
+FAFB,CB2335,C11,superior protocerebral association
+FAFB,CB2393,C11,superior protocerebral association
+FAFB,CB2421,C11,superior protocerebral association
+FAFB,CB2505,C11,superior protocerebral association
+FAFB,CB2726,C11,superior protocerebral association
+FAFB,CB2756,C11,superior protocerebral association
+FAFB,CB2952,C11,superior protocerebral association
+FAFB,CB3145,C11,superior protocerebral association
+FAFB,CB3168,C11,superior protocerebral association
+FAFB,CB3210,C11,superior protocerebral association
+FAFB,CB3285,C11,superior protocerebral association
+FAFB,CB3380,C11,superior protocerebral association
+FAFB,CB3553,C11,superior protocerebral association
+FAFB,CB3664,C11,superior protocerebral association
+FAFB,CB3697,C11,superior protocerebral association
+FAFB,CB3874,C11,superior protocerebral association
+FAFB,CB4220,C11,superior protocerebral association
+FAFB,LHAD2e1,C11,superior protocerebral association
+FAFB,mAL_f1,C11,superior protocerebral association
+FAFB,SLP025b,C11,superior protocerebral association
+FAFB,SLP041,C11,superior protocerebral association
+FAFB,SLP071,C11,superior protocerebral association
+FAFB,SLP101,C11,superior protocerebral association
+FAFB,SLP157,C11,superior protocerebral association
+FAFB,SLP212c,C11,superior protocerebral association
+FAFB,SLP240_a,C11,superior protocerebral association
+FAFB,SLP240_b,C11,superior protocerebral association
+FAFB,SLP241,C11,superior protocerebral association
+FAFB,SLP279,C11,superior protocerebral association
+FAFB,SLP290,C11,superior protocerebral association
+FAFB,SLP327,C11,superior protocerebral association
+FAFB,SLP345,C11,superior protocerebral association
+FAFB,SLP377,C11,superior protocerebral association
+FAFB,SLP421,C11,superior protocerebral association
+FAFB,SMP084,C11,superior protocerebral association
+FAFB,SMP107,C11,superior protocerebral association
+FAFB,SMP191,C11,superior protocerebral association
+FAFB,SMP193a,C11,superior protocerebral association
+BANC,CB0223,C12,lateral horn to superior brain
+BANC,CB1154,C12,lateral horn to superior brain
+BANC,CB1392,C12,lateral horn to superior brain
+BANC,CB1506,C12,lateral horn to superior brain
+BANC,CB1593,C12,lateral horn to superior brain
+BANC,CB1610,C12,lateral horn to superior brain
+BANC,CB1838,C12,lateral horn to superior brain
+BANC,CB2105,C12,lateral horn to superior brain
+BANC,CB2298,C12,lateral horn to superior brain
+BANC,CB2626,C12,lateral horn to superior brain
+BANC,CB2915,C12,lateral horn to superior brain
+BANC,CB3012,C12,lateral horn to superior brain
+BANC,CB3539,C12,lateral horn to superior brain
+BANC,CB3553,C12,lateral horn to superior brain
+BANC,CB3695,C12,lateral horn to superior brain
+BANC,CB3966,C12,lateral horn to superior brain
+BANC,SLP012,C12,lateral horn to superior brain
+BANC,SLP019,C12,lateral horn to superior brain
+BANC,SLP024a,C12,lateral horn to superior brain
+BANC,SLP060,C12,lateral horn to superior brain
+BANC,SLP061,C12,lateral horn to superior brain
+BANC,SLP363,C12,lateral horn to superior brain
+BANC,"SMP049,SMP076",C12,lateral horn to superior brain
+BANC,SMP096,C12,lateral horn to superior brain
+BANC,SMP105_a,C12,lateral horn to superior brain
+FAFB,CB0024,C12,lateral horn to superior brain
+FAFB,CB0223,C12,lateral horn to superior brain
+FAFB,CB1150,C12,lateral horn to superior brain
+FAFB,CB1170,C12,lateral horn to superior brain
+FAFB,CB1181,C12,lateral horn to superior brain
+FAFB,CB1254,C12,lateral horn to superior brain
+FAFB,CB1279,C12,lateral horn to superior brain
+FAFB,CB1310,C12,lateral horn to superior brain
+FAFB,CB1372,C12,lateral horn to superior brain
+FAFB,CB1392,C12,lateral horn to superior brain
+FAFB,CB1440,C12,lateral horn to superior brain
+FAFB,CB1501,C12,lateral horn to superior brain
+FAFB,CB1506,C12,lateral horn to superior brain
+FAFB,CB1593,C12,lateral horn to superior brain
+FAFB,CB1608,C12,lateral horn to superior brain
+FAFB,CB1610,C12,lateral horn to superior brain
+FAFB,CB1653,C12,lateral horn to superior brain
+FAFB,CB1820,C12,lateral horn to superior brain
+FAFB,CB1905,C12,lateral horn to superior brain
+FAFB,CB1923,C12,lateral horn to superior brain
+FAFB,CB1991,C12,lateral horn to superior brain
+FAFB,CB2029,C12,lateral horn to superior brain
+FAFB,CB2105,C12,lateral horn to superior brain
+FAFB,CB2148,C12,lateral horn to superior brain
+FAFB,CB2166,C12,lateral horn to superior brain
+FAFB,CB2298,C12,lateral horn to superior brain
+FAFB,CB2437,C12,lateral horn to superior brain
+FAFB,CB2466,C12,lateral horn to superior brain
+FAFB,CB2541,C12,lateral horn to superior brain
+FAFB,CB2626,C12,lateral horn to superior brain
+FAFB,CB2715,C12,lateral horn to superior brain
+FAFB,CB2803,C12,lateral horn to superior brain
+FAFB,CB2915,C12,lateral horn to superior brain
+FAFB,CB2955,C12,lateral horn to superior brain
+FAFB,CB2992,C12,lateral horn to superior brain
+FAFB,CB3005,C12,lateral horn to superior brain
+FAFB,CB3055,C12,lateral horn to superior brain
+FAFB,CB3175,C12,lateral horn to superior brain
+FAFB,CB3193,C12,lateral horn to superior brain
+FAFB,CB3236,C12,lateral horn to superior brain
+FAFB,CB3318,C12,lateral horn to superior brain
+FAFB,CB3399,C12,lateral horn to superior brain
+FAFB,CB3539,C12,lateral horn to superior brain
+FAFB,CB3601,C12,lateral horn to superior brain
+FAFB,CB3695,C12,lateral horn to superior brain
+FAFB,CB3789,C12,lateral horn to superior brain
+FAFB,CB3966,C12,lateral horn to superior brain
+FAFB,CB4233,C12,lateral horn to superior brain
+FAFB,SLP012,C12,lateral horn to superior brain
+FAFB,SLP016,C12,lateral horn to superior brain
+FAFB,SLP019,C12,lateral horn to superior brain
+FAFB,SLP024a,C12,lateral horn to superior brain
+FAFB,SLP024b,C12,lateral horn to superior brain
+FAFB,SLP024c,C12,lateral horn to superior brain
+FAFB,SLP024d,C12,lateral horn to superior brain
+FAFB,SLP025a,C12,lateral horn to superior brain
+FAFB,SLP060,C12,lateral horn to superior brain
+FAFB,SLP061,C12,lateral horn to superior brain
+FAFB,"SLP104,SLP205",C12,lateral horn to superior brain
+FAFB,SLP204,C12,lateral horn to superior brain
+FAFB,SLPpm3_S01,C12,lateral horn to superior brain
+FAFB,SMP096,C12,lateral horn to superior brain
+FAFB,SMP105_a,C12,lateral horn to superior brain
+FAFB,SMP276,C12,lateral horn to superior brain
+BANC,ALIN7,C13,antennal lobe local
+BANC,CB1664,C13,antennal lobe local
+BANC,CB2060,C13,antennal lobe local
+BANC,CB3623,C13,antennal lobe local
+BANC,CSD,C13,antennal lobe local
+BANC,DNc02,C13,antennal lobe local
+BANC,l2LN22,C13,antennal lobe local
+BANC,LHPV4g1,C13,antennal lobe local
+BANC,lLN10,C13,antennal lobe local
+BANC,lLN2P_b,C13,antennal lobe local
+BANC,lLN2T_c,C13,antennal lobe local
+BANC,lLN2T_e,C13,antennal lobe local
+BANC,lLN2X03,C13,antennal lobe local
+BANC,lLN2X05,C13,antennal lobe local
+BANC,OA-VUMa2,C13,antennal lobe local
+BANC,OA-VUMa5,C13,antennal lobe local
+BANC,v2LN30,C13,antennal lobe local
+BANC,v2LN32,C13,antennal lobe local
+BANC,v2LN36,C13,antennal lobe local
+BANC,v2LN39a,C13,antennal lobe local
+BANC,v2LN42a,C13,antennal lobe local
+BANC,v2LN42b,C13,antennal lobe local
+BANC,VP1m+VP2_lvPN1,C13,antennal lobe local
+FAFB,CB1401,C13,antennal lobe local
+FAFB,CB1473,C13,antennal lobe local
+FAFB,CB1874,C13,antennal lobe local
+FAFB,CB2471,C13,antennal lobe local
+FAFB,CB2744,C13,antennal lobe local
+FAFB,CB2786,C13,antennal lobe local
+FAFB,CB3172,C13,antennal lobe local
+FAFB,CSD,C13,antennal lobe local
+FAFB,DNc01,C13,antennal lobe local
+FAFB,DNc02,C13,antennal lobe local
+FAFB,DNp32,C13,antennal lobe local
+FAFB,l2LN22,C13,antennal lobe local
+FAFB,lLN10,C13,antennal lobe local
+FAFB,lLN2P_b,C13,antennal lobe local
+FAFB,lLN2P_c,C13,antennal lobe local
+FAFB,lLN2T_c,C13,antennal lobe local
+FAFB,lLN2T_e,C13,antennal lobe local
+FAFB,lLN2X03,C13,antennal lobe local
+FAFB,lLN2X06,C13,antennal lobe local
+FAFB,OA-VUMa2,C13,antennal lobe local
+FAFB,v2LN30,C13,antennal lobe local
+FAFB,v2LN32,C13,antennal lobe local
+FAFB,v2LN39a,C13,antennal lobe local
+FAFB,v2LN42a,C13,antennal lobe local
+FAFB,v2LN42b,C13,antennal lobe local
+FAFB,v2LN42c,C13,antennal lobe local
+FAFB,VP1m+VP2_lvPN1,C13,antennal lobe local
+BANC,CB0311,C14,lateral horn local
+BANC,CB0367,C14,lateral horn local
+BANC,CB1106,C14,lateral horn local
+BANC,CB1115,C14,lateral horn local
+BANC,CB1201,C14,lateral horn local
+BANC,CB1210,C14,lateral horn local
+BANC,CB1218,C14,lateral horn local
+BANC,CB1249,C14,lateral horn local
+BANC,CB1341,C14,lateral horn local
+BANC,CB1381,C14,lateral horn local
+BANC,CB1387,C14,lateral horn local
+BANC,CB1448,C14,lateral horn local
+BANC,CB1515,C14,lateral horn local
+BANC,CB1518,C14,lateral horn local
+BANC,CB1595,C14,lateral horn local
+BANC,CB1646,C14,lateral horn local
+BANC,CB1687,C14,lateral horn local
+BANC,CB1722,C14,lateral horn local
+BANC,CB1846,C14,lateral horn local
+BANC,CB1953,C14,lateral horn local
+BANC,CB1981,C14,lateral horn local
+BANC,CB2048,C14,lateral horn local
+BANC,CB2129,C14,lateral horn local
+BANC,CB2141,C14,lateral horn local
+BANC,CB2148,C14,lateral horn local
+BANC,CB2297,C14,lateral horn local
+BANC,CB2480,C14,lateral horn local
+BANC,CB2738,C14,lateral horn local
+BANC,CB2750,C14,lateral horn local
+BANC,CB2862,C14,lateral horn local
+BANC,CB2920,C14,lateral horn local
+BANC,CB3107,C14,lateral horn local
+BANC,CB3260,C14,lateral horn local
+BANC,CB3290,C14,lateral horn local
+BANC,CB3293,C14,lateral horn local
+BANC,CB3361,C14,lateral horn local
+BANC,CB3548,C14,lateral horn local
+BANC,CB3723,C14,lateral horn local
+BANC,CRE069,C14,lateral horn local
+BANC,LHAV2d1,C14,lateral horn local
+BANC,LHAV3a1_c,C14,lateral horn local
+BANC,LHAV3c1,C14,lateral horn local
+BANC,LHAV4b2,C14,lateral horn local
+BANC,LHAV4d1,C14,lateral horn local
+BANC,LHAV4g17,C14,lateral horn local
+BANC,LHAV5e1,C14,lateral horn local
+BANC,LHPV1c1,C14,lateral horn local
+BANC,LHPV2a4,C14,lateral horn local
+BANC,LHPV2a5,C14,lateral horn local
+BANC,LHPV4b3,C14,lateral horn local
+BANC,"LHPV4c3, LHPV4c4",C14,lateral horn local
+BANC,LHPV4h3,C14,lateral horn local
+BANC,LHPV6a3,C14,lateral horn local
+BANC,LHPV6l1,C14,lateral horn local
+BANC,LHPV6o1,C14,lateral horn local
+FAFB,CB0286,C14,lateral horn local
+FAFB,CB0367,C14,lateral horn local
+FAFB,CB0938,C14,lateral horn local
+FAFB,CB0939,C14,lateral horn local
+FAFB,CB0972,C14,lateral horn local
+FAFB,CB1115,C14,lateral horn local
+FAFB,CB1117,C14,lateral horn local
+FAFB,CB1160,C14,lateral horn local
+FAFB,CB1195,C14,lateral horn local
+FAFB,CB1201,C14,lateral horn local
+FAFB,CB1210,C14,lateral horn local
+FAFB,CB1218,C14,lateral horn local
+FAFB,CB1286,C14,lateral horn local
+FAFB,CB1293,C14,lateral horn local
+FAFB,CB1341,C14,lateral horn local
+FAFB,CB1375,C14,lateral horn local
+FAFB,CB1387,C14,lateral horn local
+FAFB,CB1402,C14,lateral horn local
+FAFB,CB1432,C14,lateral horn local
+FAFB,CB1448,C14,lateral horn local
+FAFB,CB1518,C14,lateral horn local
+FAFB,CB1619,C14,lateral horn local
+FAFB,CB1646,C14,lateral horn local
+FAFB,CB1701,C14,lateral horn local
+FAFB,CB1704,C14,lateral horn local
+FAFB,CB1722,C14,lateral horn local
+FAFB,CB1752,C14,lateral horn local
+FAFB,CB1757,C14,lateral horn local
+FAFB,CB1782,C14,lateral horn local
+FAFB,CB1846,C14,lateral horn local
+FAFB,CB1953,C14,lateral horn local
+FAFB,CB2141,C14,lateral horn local
+FAFB,CB2159,C14,lateral horn local
+FAFB,CB2208,C14,lateral horn local
+FAFB,CB2224,C14,lateral horn local
+FAFB,CB2452,C14,lateral horn local
+FAFB,CB2467,C14,lateral horn local
+FAFB,CB2480,C14,lateral horn local
+FAFB,CB2707,C14,lateral horn local
+FAFB,CB2729,C14,lateral horn local
+FAFB,CB2733,C14,lateral horn local
+FAFB,CB2749,C14,lateral horn local
+FAFB,CB2750,C14,lateral horn local
+FAFB,CB2758,C14,lateral horn local
+FAFB,CB2765,C14,lateral horn local
+FAFB,CB2770,C14,lateral horn local
+FAFB,CB2851,C14,lateral horn local
+FAFB,CB2862,C14,lateral horn local
+FAFB,CB2908,C14,lateral horn local
+FAFB,CB2918,C14,lateral horn local
+FAFB,CB2920,C14,lateral horn local
+FAFB,CB2923,C14,lateral horn local
+FAFB,CB3045,C14,lateral horn local
+FAFB,CB3047,C14,lateral horn local
+FAFB,CB3075,C14,lateral horn local
+FAFB,CB3094,C14,lateral horn local
+FAFB,CB3133,C14,lateral horn local
+FAFB,CB3149,C14,lateral horn local
+FAFB,CB3160,C14,lateral horn local
+FAFB,CB3181,C14,lateral horn local
+FAFB,CB3248,C14,lateral horn local
+FAFB,CB3290,C14,lateral horn local
+FAFB,CB3291,C14,lateral horn local
+FAFB,CB3293,C14,lateral horn local
+FAFB,CB3504,C14,lateral horn local
+FAFB,CB3723,C14,lateral horn local
+FAFB,CB3727,C14,lateral horn local
+FAFB,CB3729,C14,lateral horn local
+FAFB,DSKMP3,C14,lateral horn local
+FAFB,LHAD1b3,C14,lateral horn local
+FAFB,LHAV2d1,C14,lateral horn local
+FAFB,LHAV2n1,C14,lateral horn local
+FAFB,LHAV3a1_c,C14,lateral horn local
+FAFB,LHAV3c1,C14,lateral horn local
+FAFB,LHAV3e3a,C14,lateral horn local
+FAFB,LHAV4b2,C14,lateral horn local
+FAFB,LHAV4d1,C14,lateral horn local
+FAFB,LHAV4e4,C14,lateral horn local
+FAFB,LHAV4g17,C14,lateral horn local
+FAFB,LHAV5a2_a1,C14,lateral horn local
+FAFB,LHAV5e1,C14,lateral horn local
+FAFB,LHAV6b4,C14,lateral horn local
+FAFB,LHAV7a7,C14,lateral horn local
+FAFB,LHPD4a1,C14,lateral horn local
+FAFB,LHPD4b1a,C14,lateral horn local
+FAFB,LHPD4b1b,C14,lateral horn local
+FAFB,LHPV1c1,C14,lateral horn local
+FAFB,LHPV2a1_c,C14,lateral horn local
+FAFB,LHPV2a1_d,C14,lateral horn local
+FAFB,LHPV2a4,C14,lateral horn local
+FAFB,LHPV2a5,C14,lateral horn local
+FAFB,LHPV2b5,C14,lateral horn local
+FAFB,LHPV4b3,C14,lateral horn local
+FAFB,LHPV4e1,C14,lateral horn local
+FAFB,LHPV4h3,C14,lateral horn local
+FAFB,LHPV5b1,C14,lateral horn local
+FAFB,LHPV6a10,C14,lateral horn local
+FAFB,LHPV6a3,C14,lateral horn local
+FAFB,LHPV6h1,C14,lateral horn local
+FAFB,LHPV6l1,C14,lateral horn local
+FAFB,LHPV6o1,C14,lateral horn local
+FAFB,mAL6,C14,lateral horn local
+FAFB,PPL203,C14,lateral horn local
+FAFB,SLP149,C14,lateral horn local
+FAFB,SLP313,C14,lateral horn local
+FAFB,SMP509b,C14,lateral horn local
+BANC,CB0972,C15,glutamatergic lateral horn
+BANC,CB1100,C15,glutamatergic lateral horn
+BANC,CB1104,C15,glutamatergic lateral horn
+BANC,CB1156,C15,glutamatergic lateral horn
+BANC,CB1413,C15,glutamatergic lateral horn
+BANC,CB1503,C15,glutamatergic lateral horn
+BANC,CB1619,C15,glutamatergic lateral horn
+BANC,CB1629,C15,glutamatergic lateral horn
+BANC,CB1735,C15,glutamatergic lateral horn
+BANC,CB1909,C15,glutamatergic lateral horn
+BANC,CB1939,C15,glutamatergic lateral horn
+BANC,CB2029,C15,glutamatergic lateral horn
+BANC,CB2199,C15,glutamatergic lateral horn
+BANC,CB2243,C15,glutamatergic lateral horn
+BANC,CB2470,C15,glutamatergic lateral horn
+BANC,CB2476,C15,glutamatergic lateral horn
+BANC,CB2739,C15,glutamatergic lateral horn
+BANC,CB2911,C15,glutamatergic lateral horn
+BANC,CB2914,C15,glutamatergic lateral horn
+BANC,CB2976,C15,glutamatergic lateral horn
+BANC,CB3021,C15,glutamatergic lateral horn
+BANC,CB3124,C15,glutamatergic lateral horn
+BANC,CB3160,C15,glutamatergic lateral horn
+BANC,CB3190,C15,glutamatergic lateral horn
+BANC,CB3341,C15,glutamatergic lateral horn
+BANC,CB3424,C15,glutamatergic lateral horn
+BANC,CB3570,C15,glutamatergic lateral horn
+BANC,CB3608,C15,glutamatergic lateral horn
+BANC,l2LN19,C15,glutamatergic lateral horn
+BANC,LHAD3a10,C15,glutamatergic lateral horn
+BANC,LHAV2k10,C15,glutamatergic lateral horn
+BANC,LHAV4a1_b,C15,glutamatergic lateral horn
+BANC,LHCENT12a,C15,glutamatergic lateral horn
+BANC,LHCENT13_a,C15,glutamatergic lateral horn
+BANC,LHCENT2,C15,glutamatergic lateral horn
+BANC,LHCENT9,C15,glutamatergic lateral horn
+BANC,LHPD3a2,C15,glutamatergic lateral horn
+BANC,LHPD4b1a,C15,glutamatergic lateral horn
+BANC,LHPD4d1,C15,glutamatergic lateral horn
+BANC,LHPD5c1,C15,glutamatergic lateral horn
+BANC,LHPV12a1,C15,glutamatergic lateral horn
+BANC,LHPV4a10,C15,glutamatergic lateral horn
+BANC,LHPV6a1,C15,glutamatergic lateral horn
+BANC,LHPV7a1a,C15,glutamatergic lateral horn
+BANC,SLP375,C15,glutamatergic lateral horn
+FAFB,CB1067,C15,glutamatergic lateral horn
+FAFB,CB1100,C15,glutamatergic lateral horn
+FAFB,CB1104,C15,glutamatergic lateral horn
+FAFB,CB1114,C15,glutamatergic lateral horn
+FAFB,CB1134,C15,glutamatergic lateral horn
+FAFB,CB1217,C15,glutamatergic lateral horn
+FAFB,CB1247,C15,glutamatergic lateral horn
+FAFB,CB1258,C15,glutamatergic lateral horn
+FAFB,CB1275,C15,glutamatergic lateral horn
+FAFB,CB1363,C15,glutamatergic lateral horn
+FAFB,CB1413,C15,glutamatergic lateral horn
+FAFB,CB1437,C15,glutamatergic lateral horn
+FAFB,CB1461,C15,glutamatergic lateral horn
+FAFB,CB1483,C15,glutamatergic lateral horn
+FAFB,CB1509,C15,glutamatergic lateral horn
+FAFB,CB1570,C15,glutamatergic lateral horn
+FAFB,CB1577,C15,glutamatergic lateral horn
+FAFB,CB1661,C15,glutamatergic lateral horn
+FAFB,CB1850,C15,glutamatergic lateral horn
+FAFB,CB1859,C15,glutamatergic lateral horn
+FAFB,CB1860,C15,glutamatergic lateral horn
+FAFB,CB1909,C15,glutamatergic lateral horn
+FAFB,CB1939,C15,glutamatergic lateral horn
+FAFB,CB1945,C15,glutamatergic lateral horn
+FAFB,CB1981,C15,glutamatergic lateral horn
+FAFB,CB2053,C15,glutamatergic lateral horn
+FAFB,CB2089,C15,glutamatergic lateral horn
+FAFB,CB2107,C15,glutamatergic lateral horn
+FAFB,CB2111,C15,glutamatergic lateral horn
+FAFB,CB2243,C15,glutamatergic lateral horn
+FAFB,CB2249,C15,glutamatergic lateral horn
+FAFB,CB2292,C15,glutamatergic lateral horn
+FAFB,CB2378,C15,glutamatergic lateral horn
+FAFB,CB2387,C15,glutamatergic lateral horn
+FAFB,CB2470,C15,glutamatergic lateral horn
+FAFB,CB2476,C15,glutamatergic lateral horn
+FAFB,CB2677,C15,glutamatergic lateral horn
+FAFB,CB2691,C15,glutamatergic lateral horn
+FAFB,CB2725,C15,glutamatergic lateral horn
+FAFB,CB2731,C15,glutamatergic lateral horn
+FAFB,CB2739,C15,glutamatergic lateral horn
+FAFB,CB2755,C15,glutamatergic lateral horn
+FAFB,CB2757,C15,glutamatergic lateral horn
+FAFB,CB2767,C15,glutamatergic lateral horn
+FAFB,CB2773,C15,glutamatergic lateral horn
+FAFB,CB2782,C15,glutamatergic lateral horn
+FAFB,CB2798,C15,glutamatergic lateral horn
+FAFB,CB2813,C15,glutamatergic lateral horn
+FAFB,CB2854,C15,glutamatergic lateral horn
+FAFB,CB2914,C15,glutamatergic lateral horn
+FAFB,CB2976,C15,glutamatergic lateral horn
+FAFB,CB2984,C15,glutamatergic lateral horn
+FAFB,CB3012,C15,glutamatergic lateral horn
+FAFB,CB3107,C15,glutamatergic lateral horn
+FAFB,CB3117,C15,glutamatergic lateral horn
+FAFB,CB3148,C15,glutamatergic lateral horn
+FAFB,CB3190,C15,glutamatergic lateral horn
+FAFB,CB3221,C15,glutamatergic lateral horn
+FAFB,CB3424,C15,glutamatergic lateral horn
+FAFB,CB3477,C15,glutamatergic lateral horn
+FAFB,CB3510,C15,glutamatergic lateral horn
+FAFB,CB4141,C15,glutamatergic lateral horn
+FAFB,LHAD1a4b,C15,glutamatergic lateral horn
+FAFB,LHAV3k5,C15,glutamatergic lateral horn
+FAFB,LHAV4j1,C15,glutamatergic lateral horn
+FAFB,LHAV4l1,C15,glutamatergic lateral horn
+FAFB,LHAV5a2_a4,C15,glutamatergic lateral horn
+FAFB,LHCENT1,C15,glutamatergic lateral horn
+FAFB,LHCENT12a,C15,glutamatergic lateral horn
+FAFB,LHCENT12b,C15,glutamatergic lateral horn
+FAFB,LHCENT2,C15,glutamatergic lateral horn
+FAFB,LHPD3a2,C15,glutamatergic lateral horn
+FAFB,LHPD4d1,C15,glutamatergic lateral horn
+FAFB,LHPV12a1,C15,glutamatergic lateral horn
+FAFB,LHPV4a10,C15,glutamatergic lateral horn
+FAFB,LHPV4a7b,C15,glutamatergic lateral horn
+FAFB,LHPV4a8,C15,glutamatergic lateral horn
+FAFB,LHPV4b1,C15,glutamatergic lateral horn
+FAFB,LHPV4d3,C15,glutamatergic lateral horn
+FAFB,LHPV5c1,C15,glutamatergic lateral horn
+FAFB,LHPV6a1,C15,glutamatergic lateral horn
+FAFB,LHPV7a1b,C15,glutamatergic lateral horn
+FAFB,SLP287,C15,glutamatergic lateral horn
+FAFB,SLP291,C15,glutamatergic lateral horn
+BANC,CB0483,C16,cholinergic lateral horn output
+BANC,CB1060,C16,cholinergic lateral horn output
+BANC,CB1442,C16,cholinergic lateral horn output
+BANC,CB2087,C16,cholinergic lateral horn output
+BANC,CB2097,C16,cholinergic lateral horn output
+BANC,CB2292,C16,cholinergic lateral horn output
+BANC,CB2446,C16,cholinergic lateral horn output
+BANC,CB2482,C16,cholinergic lateral horn output
+BANC,CB2532,C16,cholinergic lateral horn output
+BANC,CB2679,C16,cholinergic lateral horn output
+BANC,CB2744,C16,cholinergic lateral horn output
+BANC,CB2927,C16,cholinergic lateral horn output
+BANC,CB3030,C16,cholinergic lateral horn output
+BANC,CB3664,C16,cholinergic lateral horn output
+BANC,LHAD1a4c,C16,cholinergic lateral horn output
+BANC,LHAV3e6,C16,cholinergic lateral horn output
+BANC,LHAV5a2_a2,C16,cholinergic lateral horn output
+BANC,LHAV5a2_b,C16,cholinergic lateral horn output
+BANC,LHPV6d1,C16,cholinergic lateral horn output
+BANC,PLP068,C16,cholinergic lateral horn output
+BANC,SIP046,C16,cholinergic lateral horn output
+BANC,SLP044_d,C16,cholinergic lateral horn output
+BANC,SLP066,C16,cholinergic lateral horn output
+BANC,SLP149,C16,cholinergic lateral horn output
+BANC,SLP244,C16,cholinergic lateral horn output
+BANC,SLP464,C16,cholinergic lateral horn output
+BANC,SMP105_b,C16,cholinergic lateral horn output
+FAFB,CB0483,C16,cholinergic lateral horn output
+FAFB,CB0948,C16,cholinergic lateral horn output
+FAFB,CB0968,C16,cholinergic lateral horn output
+FAFB,CB0996,C16,cholinergic lateral horn output
+FAFB,CB1015,C16,cholinergic lateral horn output
+FAFB,CB1246,C16,cholinergic lateral horn output
+FAFB,CB1389,C16,cholinergic lateral horn output
+FAFB,CB1441,C16,cholinergic lateral horn output
+FAFB,CB1442,C16,cholinergic lateral horn output
+FAFB,CB1512,C16,cholinergic lateral horn output
+FAFB,CB1604,C16,cholinergic lateral horn output
+FAFB,CB1629,C16,cholinergic lateral horn output
+FAFB,CB1637,C16,cholinergic lateral horn output
+FAFB,CB1663,C16,cholinergic lateral horn output
+FAFB,CB1687,C16,cholinergic lateral horn output
+FAFB,CB1735,C16,cholinergic lateral horn output
+FAFB,CB1737,C16,cholinergic lateral horn output
+FAFB,CB1821,C16,cholinergic lateral horn output
+FAFB,CB1979,C16,cholinergic lateral horn output
+FAFB,CB1987,C16,cholinergic lateral horn output
+FAFB,CB2007,C16,cholinergic lateral horn output
+FAFB,CB2026,C16,cholinergic lateral horn output
+FAFB,CB2048,C16,cholinergic lateral horn output
+FAFB,CB2087,C16,cholinergic lateral horn output
+FAFB,CB2096,C16,cholinergic lateral horn output
+FAFB,CB2172,C16,cholinergic lateral horn output
+FAFB,CB2226,C16,cholinergic lateral horn output
+FAFB,CB2240,C16,cholinergic lateral horn output
+FAFB,CB2247,C16,cholinergic lateral horn output
+FAFB,CB2336,C16,cholinergic lateral horn output
+FAFB,CB2446,C16,cholinergic lateral horn output
+FAFB,CB2532,C16,cholinergic lateral horn output
+FAFB,CB2598,C16,cholinergic lateral horn output
+FAFB,CB2637,C16,cholinergic lateral horn output
+FAFB,CB2679,C16,cholinergic lateral horn output
+FAFB,CB2693,C16,cholinergic lateral horn output
+FAFB,CB2790,C16,cholinergic lateral horn output
+FAFB,CB2797,C16,cholinergic lateral horn output
+FAFB,CB2889,C16,cholinergic lateral horn output
+FAFB,CB2892,C16,cholinergic lateral horn output
+FAFB,CB2895,C16,cholinergic lateral horn output
+FAFB,CB2911,C16,cholinergic lateral horn output
+FAFB,CB2919,C16,cholinergic lateral horn output
+FAFB,CB2991,C16,cholinergic lateral horn output
+FAFB,CB3021,C16,cholinergic lateral horn output
+FAFB,CB3023,C16,cholinergic lateral horn output
+FAFB,CB3030,C16,cholinergic lateral horn output
+FAFB,CB3048,C16,cholinergic lateral horn output
+FAFB,CB3085,C16,cholinergic lateral horn output
+FAFB,CB3130,C16,cholinergic lateral horn output
+FAFB,CB3134b,C16,cholinergic lateral horn output
+FAFB,CB3182,C16,cholinergic lateral horn output
+FAFB,CB3280,C16,cholinergic lateral horn output
+FAFB,CB3284,C16,cholinergic lateral horn output
+FAFB,CB3288,C16,cholinergic lateral horn output
+FAFB,CB3304,C16,cholinergic lateral horn output
+FAFB,CB3319,C16,cholinergic lateral horn output
+FAFB,CB3347,C16,cholinergic lateral horn output
+FAFB,CB3448,C16,cholinergic lateral horn output
+FAFB,CB3454,C16,cholinergic lateral horn output
+FAFB,CB3617,C16,cholinergic lateral horn output
+FAFB,CB3733,C16,cholinergic lateral horn output
+FAFB,LHAV3e6,C16,cholinergic lateral horn output
+FAFB,LHAV3i1,C16,cholinergic lateral horn output
+FAFB,LHAV3j1,C16,cholinergic lateral horn output
+FAFB,LHAV5a2_a2,C16,cholinergic lateral horn output
+FAFB,LHAV5a2_a3,C16,cholinergic lateral horn output
+FAFB,LHAV5a2_b,C16,cholinergic lateral horn output
+FAFB,LHAV5a2_d,C16,cholinergic lateral horn output
+FAFB,LHAV6a1,C16,cholinergic lateral horn output
+FAFB,LHAV6a3,C16,cholinergic lateral horn output
+FAFB,LHPV4b9,C16,cholinergic lateral horn output
+FAFB,LHPV6d1,C16,cholinergic lateral horn output
+FAFB,LHPV7b1,C16,cholinergic lateral horn output
+FAFB,PLP068,C16,cholinergic lateral horn output
+FAFB,"SIP014,SIP016",C16,cholinergic lateral horn output
+FAFB,SIP046,C16,cholinergic lateral horn output
+FAFB,SLP011,C16,cholinergic lateral horn output
+FAFB,SLP044_d,C16,cholinergic lateral horn output
+FAFB,SLP066,C16,cholinergic lateral horn output
+FAFB,SLP158,C16,cholinergic lateral horn output
+FAFB,SLP244,C16,cholinergic lateral horn output
+FAFB,SLP385,C16,cholinergic lateral horn output
+FAFB,SLP404,C16,cholinergic lateral horn output
+FAFB,SLP464,C16,cholinergic lateral horn output
+FAFB,SMP105_b,C16,cholinergic lateral horn output
+FAFB,SMP106,C16,cholinergic lateral horn output
+BANC,auto:hDeltaF,C17,central complex peptidergic
+BANC,ExR3,C17,central complex peptidergic
+BANC,FB1A,C17,central complex peptidergic
+BANC,FB1B,C17,central complex peptidergic
+BANC,FB1E,C17,central complex peptidergic
+BANC,FB2I_a,C17,central complex peptidergic
+BANC,FB3A,C17,central complex peptidergic
+BANC,FB4C,C17,central complex peptidergic
+BANC,FB4L,C17,central complex peptidergic
+BANC,FB5AB,C17,central complex peptidergic
+BANC,FB5I,C17,central complex peptidergic
+BANC,FB5K,C17,central complex peptidergic
+BANC,FB5Y,C17,central complex peptidergic
+BANC,FB6A,C17,central complex peptidergic
+BANC,FB6C,C17,central complex peptidergic
+BANC,FB6I,C17,central complex peptidergic
+BANC,FB6N,C17,central complex peptidergic
+BANC,FB6O,C17,central complex peptidergic
+BANC,FB6Z,C17,central complex peptidergic
+BANC,FB7A,C17,central complex peptidergic
+BANC,FB7H,C17,central complex peptidergic
+BANC,FB7J,C17,central complex peptidergic
+BANC,FB7K,C17,central complex peptidergic
+BANC,FB7L,C17,central complex peptidergic
+BANC,"FB8A,FB8H",C17,central complex peptidergic
+BANC,FB8I,C17,central complex peptidergic
+BANC,FB9B,C17,central complex peptidergic
+BANC,FR1,C17,central complex peptidergic
+BANC,hDeltaD,C17,central complex peptidergic
+BANC,hDeltaE,C17,central complex peptidergic
+BANC,hDeltaF,C17,central complex peptidergic
+BANC,hDeltaG,C17,central complex peptidergic
+BANC,hDeltaK,C17,central complex peptidergic
+BANC,hDeltaL,C17,central complex peptidergic
+BANC,PFGs,C17,central complex peptidergic
+BANC,SA1,C17,central complex peptidergic
+BANC,SA2,C17,central complex peptidergic
+BANC,SA3,C17,central complex peptidergic
+BANC,SAF,C17,central complex peptidergic
+FAFB,CB1595,C17,central complex peptidergic
+FAFB,CB2969,C17,central complex peptidergic
+FAFB,CB3191,C17,central complex peptidergic
+FAFB,ExR3,C17,central complex peptidergic
+FAFB,FB1A,C17,central complex peptidergic
+FAFB,FB1B,C17,central complex peptidergic
+FAFB,FB1E,C17,central complex peptidergic
+FAFB,FB1F,C17,central complex peptidergic
+FAFB,FB2F_d,C17,central complex peptidergic
+FAFB,FB3A,C17,central complex peptidergic
+FAFB,FB4L,C17,central complex peptidergic
+FAFB,FB5K,C17,central complex peptidergic
+FAFB,FB5L,C17,central complex peptidergic
+FAFB,FB6A,C17,central complex peptidergic
+FAFB,FB6A_c,C17,central complex peptidergic
+FAFB,FB6C,C17,central complex peptidergic
+FAFB,FB6D,C17,central complex peptidergic
+FAFB,FB6E,C17,central complex peptidergic
+FAFB,FB6I,C17,central complex peptidergic
+FAFB,FB6N,C17,central complex peptidergic
+FAFB,FB6O,C17,central complex peptidergic
+FAFB,FB6Z,C17,central complex peptidergic
+FAFB,FB7A,C17,central complex peptidergic
+FAFB,FB7J,C17,central complex peptidergic
+FAFB,FB7K,C17,central complex peptidergic
+FAFB,FB8E,C17,central complex peptidergic
+FAFB,FB9A,C17,central complex peptidergic
+FAFB,FB9B,C17,central complex peptidergic
+FAFB,hDeltaD,C17,central complex peptidergic
+FAFB,hDeltaE,C17,central complex peptidergic
+FAFB,hDeltaK,C17,central complex peptidergic
+FAFB,hDeltaL,C17,central complex peptidergic
+FAFB,SA1,C17,central complex peptidergic
+FAFB,SA2,C17,central complex peptidergic
+FAFB,SA3,C17,central complex peptidergic
+FAFB,SAF,C17,central complex peptidergic
+FAFB,SLP300a,C17,central complex peptidergic
+BANC,cM07,C18,leg neuromere interneurons
+BANC,IN01A069,C18,leg neuromere interneurons
+BANC,IN09A056,C18,leg neuromere interneurons
+BANC,IN09A057,C18,leg neuromere interneurons
+BANC,IN09A069,C18,leg neuromere interneurons
+BANC,IN09A071,C18,leg neuromere interneurons
+BANC,IN09A072,C18,leg neuromere interneurons
+BANC,IN09A079,C18,leg neuromere interneurons
+BANC,IN09A081,C18,leg neuromere interneurons
+BANC,IN09A083,C18,leg neuromere interneurons
+BANC,IN09A084,C18,leg neuromere interneurons
+BANC,IN09A088,C18,leg neuromere interneurons
+BANC,IN09A089,C18,leg neuromere interneurons
+BANC,IN09A090,C18,leg neuromere interneurons
+BANC,IN09A092,C18,leg neuromere interneurons
+BANC,IN09A096,C18,leg neuromere interneurons
+BANC,IN12B003,C18,leg neuromere interneurons
+BANC,IN14A037,C18,leg neuromere interneurons
+BANC,IN14A050,C18,leg neuromere interneurons
+BANC,IN14A084,C18,leg neuromere interneurons
+BANC,AN_AVLP_GNG_5,C19,abdominal motor
+BANC,AN_FLA_GNG_1,C19,abdominal motor
+BANC,AN_FLA_PRW_2,C19,abdominal motor
+BANC,AN_GNG_5,C19,abdominal motor
+BANC,AN_SMP_3,C19,abdominal motor
+BANC,AN_VES_GNG_6,C19,abdominal motor
+BANC,AN01A021,C19,abdominal motor
+BANC,AstA1,C19,abdominal motor
+BANC,CMU,C19,abdominal motor
+BANC,DNp24,C19,abdominal motor
+BANC,EFFabg06,C19,abdominal motor
+BANC,EFFabg07,C19,abdominal motor
+BANC,EFFabg08,C19,abdominal motor
+BANC,EFFabg10,C19,abdominal motor
+BANC,EFFabg12,C19,abdominal motor
+BANC,EFFabg14,C19,abdominal motor
+BANC,EFFabg16,C19,abdominal motor
+BANC,EFFabg17,C19,abdominal motor
+BANC,EFFabg25,C19,abdominal motor
+BANC,EFFabg26,C19,abdominal motor
+BANC,EFFabg27,C19,abdominal motor
+BANC,EFFabg29,C19,abdominal motor
+BANC,EFFabg30,C19,abdominal motor
+BANC,EFFabg31,C19,abdominal motor
+BANC,EFFabg32,C19,abdominal motor
+BANC,EFFabg33,C19,abdominal motor
+BANC,EFFabg96f,C19,abdominal motor
+BANC,ENXXX012,C19,abdominal motor
+BANC,IN00A027,C19,abdominal motor
+BANC,IN01A029,C19,abdominal motor
+BANC,IN02A044,C19,abdominal motor
+BANC,IN05B019,C19,abdominal motor
+BANC,IN05B033,C19,abdominal motor
+BANC,IN05B094,C19,abdominal motor
+BANC,IN06A063,C19,abdominal motor
+BANC,IN12A024,C19,abdominal motor
+BANC,IN19A099,C19,abdominal motor
+BANC,IN19B068,C19,abdominal motor
+BANC,IN23B012,C19,abdominal motor
+BANC,IN23B016,C19,abdominal motor
+BANC,INXXX065,C19,abdominal motor
+BANC,INXXX129,C19,abdominal motor
+BANC,INXXX137,C19,abdominal motor
+BANC,INXXX161,C19,abdominal motor
+BANC,INXXX276,C19,abdominal motor
+BANC,INXXX281,C19,abdominal motor
+BANC,INXXX290,C19,abdominal motor
+BANC,INXXX295,C19,abdominal motor
+BANC,INXXX300,C19,abdominal motor
+BANC,INXXX301,C19,abdominal motor
+BANC,INXXX331,C19,abdominal motor
+BANC,INXXX339,C19,abdominal motor
+BANC,INXXX341,C19,abdominal motor
+BANC,INXXX370,C19,abdominal motor
+BANC,INXXX381,C19,abdominal motor
+BANC,INXXX390,C19,abdominal motor
+BANC,INXXX405,C19,abdominal motor
+BANC,INXXX406,C19,abdominal motor
+BANC,INXXX412,C19,abdominal motor
+BANC,INXXX427,C19,abdominal motor
+BANC,INXXX438,C19,abdominal motor
+BANC,INXXX443,C19,abdominal motor
+BANC,INXXX449,C19,abdominal motor
+BANC,INXXX450,C19,abdominal motor
+BANC,INXXX810_f,C19,abdominal motor
+BANC,INXXX816_f,C19,abdominal motor
+BANC,INXXX835_f,C19,abdominal motor
+BANC,INXXX842_f,C19,abdominal motor
+BANC,INXXX863_f,C19,abdominal motor
+BANC,INXXX867_f,C19,abdominal motor
+BANC,INXXX880_f,C19,abdominal motor
+BANC,INXXX894_f,C19,abdominal motor
+BANC,INXXX899_f,C19,abdominal motor
+BANC,INXXX902_f,C19,abdominal motor
+BANC,INXXX903_f,C19,abdominal motor
+BANC,INXXX905_f,C19,abdominal motor
+BANC,INXXX909_f,C19,abdominal motor
+BANC,INXXX923_f,C19,abdominal motor
+BANC,INXXX938_f,C19,abdominal motor
+BANC,INXXX939_f,C19,abdominal motor
+BANC,INXXX943_f,C19,abdominal motor
+BANC,INXXX949_f,C19,abdominal motor
+BANC,INXXX954_f,C19,abdominal motor
+BANC,INXXX955_f,C19,abdominal motor
+BANC,INXXX966_f,C19,abdominal motor
+BANC,INXXX967_f,C19,abdominal motor
+BANC,INXXX991_f,C19,abdominal motor
+BANC,MNxm02,C19,abdominal motor
+BANC,SMP033,C19,abdominal motor
+BANC,SNpp54,C19,abdominal motor
+FAFB,AstA1,C19,abdominal motor
+FAFB,DNg70,C19,abdominal motor
+FAFB,PAL01,C19,abdominal motor
+FAFB,SMP452,C19,abdominal motor
+BANC,ab-PDF,C20,abdominal neurosecretory
+BANC,AN_FLA_GNG_2,C20,abdominal neurosecretory
+BANC,AN_FLA_SMP_2,C20,abdominal neurosecretory
+BANC,AN_GNG_204,C20,abdominal neurosecretory
+BANC,AN_GNG_70,C20,abdominal neurosecretory
+BANC,AN_multi_1,C20,abdominal neurosecretory
+BANC,AN_multi_124,C20,abdominal neurosecretory
+BANC,AN_SAD_GNG_2,C20,abdominal neurosecretory
+BANC,AN_SMP_FLA_1,C20,abdominal neurosecretory
+BANC,AN09A005,C20,abdominal neurosecretory
+BANC,AN27X013,C20,abdominal neurosecretory
+BANC,CV1008,C20,abdominal neurosecretory
+BANC,DNg33,C20,abdominal neurosecretory
+BANC,DNge172,C20,abdominal neurosecretory
+BANC,DNpe034,C20,abdominal neurosecretory
+BANC,EFFabg36,C20,abdominal neurosecretory
+BANC,EFFabg38,C20,abdominal neurosecretory
+BANC,EFFabg39,C20,abdominal neurosecretory
+BANC,EFFabg40,C20,abdominal neurosecretory
+BANC,EFFabg41,C20,abdominal neurosecretory
+BANC,EFFabg42,C20,abdominal neurosecretory
+BANC,EFFabg44,C20,abdominal neurosecretory
+BANC,EFFabg45,C20,abdominal neurosecretory
+BANC,EFFabg47,C20,abdominal neurosecretory
+BANC,EFFabg48,C20,abdominal neurosecretory
+BANC,EFFabg49,C20,abdominal neurosecretory
+BANC,EFFabg50,C20,abdominal neurosecretory
+BANC,EFFabg95f,C20,abdominal neurosecretory
+BANC,IN05B013,C20,abdominal neurosecretory
+BANC,IN10B011,C20,abdominal neurosecretory
+BANC,INXXX158,C20,abdominal neurosecretory
+BANC,INXXX183,C20,abdominal neurosecretory
+BANC,INXXX184,C20,abdominal neurosecretory
+BANC,INXXX221,C20,abdominal neurosecretory
+BANC,INXXX233,C20,abdominal neurosecretory
+BANC,INXXX239,C20,abdominal neurosecretory
+BANC,INXXX240,C20,abdominal neurosecretory
+BANC,INXXX245,C20,abdominal neurosecretory
+BANC,INXXX265,C20,abdominal neurosecretory
+BANC,INXXX302,C20,abdominal neurosecretory
+BANC,INXXX345,C20,abdominal neurosecretory
+BANC,INXXX385,C20,abdominal neurosecretory
+BANC,INXXX386,C20,abdominal neurosecretory
+BANC,INXXX926_f,C20,abdominal neurosecretory
+BANC,INXXX942_f,C20,abdominal neurosecretory
+BANC,INXXX968_f,C20,abdominal neurosecretory
+BANC,MNad09,C20,abdominal neurosecretory
+BANC,MNad53,C20,abdominal neurosecretory
+BANC,MNxm03,C20,abdominal neurosecretory
+FAFB,DNg33,C20,abdominal neurosecretory
+BANC,DNg93,C21,leg motor neurons
+BANC,DNge024,C21,leg motor neurons
+BANC,femur_reductor,C21,leg motor neurons
+BANC,femur_reductor_dorsomedial_ribbon,C21,leg motor neurons
+BANC,IN01A036,C21,leg motor neurons
+BANC,IN03A024,C21,leg motor neurons
+BANC,IN03A040,C21,leg motor neurons
+BANC,IN03A079,C21,leg motor neurons
+BANC,IN04B046,C21,leg motor neurons
+BANC,IN04B056,C21,leg motor neurons
+BANC,IN04B064,C21,leg motor neurons
+BANC,IN04B086,C21,leg motor neurons
+BANC,IN04B106,C21,leg motor neurons
+BANC,IN08A010,C21,leg motor neurons
+BANC,IN08A012,C21,leg motor neurons
+BANC,IN08A017,C21,leg motor neurons
+BANC,IN08A022,C21,leg motor neurons
+BANC,IN08A024,C21,leg motor neurons
+BANC,IN08A039,C21,leg motor neurons
+BANC,IN08A041,C21,leg motor neurons
+BANC,IN08A044,C21,leg motor neurons
+BANC,IN08A049,C21,leg motor neurons
+BANC,IN10B012,C21,leg motor neurons
+BANC,IN12B038,C21,leg motor neurons
+BANC,IN12B057,C21,leg motor neurons
+BANC,IN13A015,C21,leg motor neurons
+BANC,IN14A006,C21,leg motor neurons
+BANC,IN14A008,C21,leg motor neurons
+BANC,IN14A009,C21,leg motor neurons
+BANC,IN14A031,C21,leg motor neurons
+BANC,IN14A032,C21,leg motor neurons
+BANC,IN14A033,C21,leg motor neurons
+BANC,IN14A034,C21,leg motor neurons
+BANC,IN14A035,C21,leg motor neurons
+BANC,IN14A045,C21,leg motor neurons
+BANC,IN14A048,C21,leg motor neurons
+BANC,IN14A054,C21,leg motor neurons
+BANC,IN16B037,C21,leg motor neurons
+BANC,IN16B039,C21,leg motor neurons
+BANC,IN16B040,C21,leg motor neurons
+BANC,IN16B060,C21,leg motor neurons
+BANC,IN19A003,C21,leg motor neurons
+BANC,IN19A005,C21,leg motor neurons
+BANC,IN19A008,C21,leg motor neurons
+BANC,IN19A027,C21,leg motor neurons
+BANC,IN19A062,C21,leg motor neurons
+BANC,IN19A101,C21,leg motor neurons
+BANC,IN21A001,C21,leg motor neurons
+BANC,IN21A009,C21,leg motor neurons
+BANC,IN26X003,C21,leg motor neurons
+BANC,INXXX135,C21,leg motor neurons
+BANC,INXXX194,C21,leg motor neurons
+BANC,INXXX219,C21,leg motor neurons
+BANC,INXXX962_f,C21,leg motor neurons
+BANC,sternal_anterior_rotator,C21,leg motor neurons
+BANC,sternal_anterior_rotator_miller_31,C21,leg motor neurons
+BANC,sternal_anterior_rotator_ventrolateral_ribbon,C21,leg motor neurons
+BANC,tibia_extensor_SETi,C21,leg motor neurons
+BANC,accessory_tibia_flexor_A_out_of_bundle,C22,leg premotor
+BANC,AN_GNG_101,C22,leg premotor
+BANC,AN_GNG_108,C22,leg premotor
+BANC,AN_GNG_111,C22,leg premotor
+BANC,AN_GNG_151,C22,leg premotor
+BANC,AN_GNG_152,C22,leg premotor
+BANC,AN_GNG_192,C22,leg premotor
+BANC,AN_GNG_28,C22,leg premotor
+BANC,AN_GNG_75,C22,leg premotor
+BANC,AN_GNG_PRW_4,C22,leg premotor
+BANC,AN_GNG_SAD_27,C22,leg premotor
+BANC,AN_GNG_SAD_28,C22,leg premotor
+BANC,AN_GNG_SAD_29,C22,leg premotor
+BANC,AN_GNG_SAD_6,C22,leg premotor
+BANC,AN_multi_83,C22,leg premotor
+BANC,AN05B036,C22,leg premotor
+BANC,CB0184,C22,leg premotor
+BANC,CB0512,C22,leg premotor
+BANC,CB3412,C22,leg premotor
+BANC,CB3812,C22,leg premotor
+BANC,DNg65,C22,leg premotor
+BANC,DNg68,C22,leg premotor
+BANC,DNg98,C22,leg premotor
+BANC,DNge075,C22,leg premotor
+BANC,DNge102,C22,leg premotor
+BANC,DNge142,C22,leg premotor
+BANC,DNpe007,C22,leg premotor
+BANC,DNpe029,C22,leg premotor
+BANC,DNpe030,C22,leg premotor
+BANC,DNxl114,C22,leg premotor
+BANC,EN27X010,C22,leg premotor
+BANC,IN00A009,C22,leg premotor
+BANC,IN01B001,C22,leg premotor
+BANC,IN01B081,C22,leg premotor
+BANC,IN04B082,C22,leg premotor
+BANC,IN05B017,C22,leg premotor
+BANC,IN05B020,C22,leg premotor
+BANC,IN05B021,C22,leg premotor
+BANC,IN05B022,C22,leg premotor
+BANC,IN05B024,C22,leg premotor
+BANC,IN06B020,C22,leg premotor
+BANC,IN08B019,C22,leg premotor
+BANC,IN09B005,C22,leg premotor
+BANC,IN09B006,C22,leg premotor
+BANC,IN09B008,C22,leg premotor
+BANC,IN09B043,C22,leg premotor
+BANC,IN09B044,C22,leg premotor
+BANC,IN09B045,C22,leg premotor
+BANC,IN09B046,C22,leg premotor
+BANC,IN09B048,C22,leg premotor
+BANC,IN09B050,C22,leg premotor
+BANC,IN09B051,C22,leg premotor
+BANC,IN09B053,C22,leg premotor
+BANC,IN12B011,C22,leg premotor
+BANC,IN12B022,C22,leg premotor
+BANC,IN12B029,C22,leg premotor
+BANC,IN12B032,C22,leg premotor
+BANC,IN12B035,C22,leg premotor
+BANC,IN12B059,C22,leg premotor
+BANC,IN12B062,C22,leg premotor
+BANC,IN12B065,C22,leg premotor
+BANC,IN12B071,C22,leg premotor
+BANC,IN12B073,C22,leg premotor
+BANC,IN12B075,C22,leg premotor
+BANC,IN12B081,C22,leg premotor
+BANC,IN13B007,C22,leg premotor
+BANC,IN13B011,C22,leg premotor
+BANC,IN13B015,C22,leg premotor
+BANC,IN13B017,C22,leg premotor
+BANC,IN13B029,C22,leg premotor
+BANC,IN13B042,C22,leg premotor
+BANC,IN14A020,C22,leg premotor
+BANC,IN14A113,C22,leg premotor
+BANC,IN16B076,C22,leg premotor
+BANC,IN19A044,C22,leg premotor
+BANC,IN19A046,C22,leg premotor
+BANC,IN19A048,C22,leg premotor
+BANC,IN19A055,C22,leg premotor
+BANC,IN19A058,C22,leg premotor
+BANC,IN19A059,C22,leg premotor
+BANC,IN19A110,C22,leg premotor
+BANC,IN19A113,C22,leg premotor
+BANC,INXXX359,C22,leg premotor
+BANC,LgAG1,C22,leg premotor
+BANC,long_tendon_muscle_B,C22,leg premotor
+BANC,long_tendon_muscle_B_tibia,C22,leg premotor
+BANC,long_tendon_muscle_ltm_B,C22,leg premotor
+BANC,mAL6,C22,leg premotor
+BANC,SA_VTV_PDMN_1,C22,leg premotor
+BANC,SLP455,C22,leg premotor
+BANC,trochanter_flexor_posterior_soma,C22,leg premotor
+BANC,trochanter_flexor_posterior_soma_ProAN,C22,leg premotor
+BANC,VESa2_H04,C22,leg premotor
+FAFB,CB0008,C22,leg premotor
+FAFB,CB0159,C22,leg premotor
+FAFB,CB0184,C22,leg premotor
+FAFB,CB0512,C22,leg premotor
+FAFB,CB3703,C22,leg premotor
+FAFB,CB3812,C22,leg premotor
+FAFB,DNg68,C22,leg premotor
+FAFB,DNge142,C22,leg premotor
+FAFB,DNpe007,C22,leg premotor
+FAFB,DNpe030,C22,leg premotor
+FAFB,VESa2_H04,C22,leg premotor
+BANC,AN_FLA_VES_1,C23,wing and haltere motor
+BANC,AN_GNG_SAD_20,C23,wing and haltere motor
+BANC,AN_GNG_SAD_23,C23,wing and haltere motor
+BANC,AN_multi_78,C23,wing and haltere motor
+BANC,AN_multi_81,C23,wing and haltere motor
+BANC,AN_multi_89,C23,wing and haltere motor
+BANC,AN06A010,C23,wing and haltere motor
+BANC,auto:SA_DMT_DMetaN_6,C23,wing and haltere motor
+BANC,dMS10,C23,wing and haltere motor
+BANC,DNg22,C23,wing and haltere motor
+BANC,DNg26,C23,wing and haltere motor
+BANC,DProN9,C23,wing and haltere motor
+BANC,hi2 MN,C23,wing and haltere motor
+BANC,hiii2 MN,C23,wing and haltere motor
+BANC,IN02A035,C23,wing and haltere motor
+BANC,IN02A051,C23,wing and haltere motor
+BANC,IN03B043,C23,wing and haltere motor
+BANC,IN03B046,C23,wing and haltere motor
+BANC,IN03B049,C23,wing and haltere motor
+BANC,IN03B052,C23,wing and haltere motor
+BANC,IN03B055,C23,wing and haltere motor
+BANC,IN03B056,C23,wing and haltere motor
+BANC,IN03B062,C23,wing and haltere motor
+BANC,IN03B063,C23,wing and haltere motor
+BANC,IN03B067,C23,wing and haltere motor
+BANC,IN03B071,C23,wing and haltere motor
+BANC,IN03B075,C23,wing and haltere motor
+BANC,IN03B079,C23,wing and haltere motor
+BANC,IN03B082,C23,wing and haltere motor
+BANC,IN03B083,C23,wing and haltere motor
+BANC,IN03B084,C23,wing and haltere motor
+BANC,IN03B085,C23,wing and haltere motor
+BANC,IN03B088,C23,wing and haltere motor
+BANC,IN03B089,C23,wing and haltere motor
+BANC,IN03B091,C23,wing and haltere motor
+BANC,IN03B093,C23,wing and haltere motor
+BANC,IN06A033,C23,wing and haltere motor
+BANC,IN06A036,C23,wing and haltere motor
+BANC,IN06A040,C23,wing and haltere motor
+BANC,IN06A047,C23,wing and haltere motor
+BANC,IN06A051,C23,wing and haltere motor
+BANC,IN06A083,C23,wing and haltere motor
+BANC,IN06A104,C23,wing and haltere motor
+BANC,IN06A108,C23,wing and haltere motor
+BANC,IN06A114,C23,wing and haltere motor
+BANC,IN06A120,C23,wing and haltere motor
+BANC,IN06A129,C23,wing and haltere motor
+BANC,IN06A130,C23,wing and haltere motor
+BANC,IN06B040,C23,wing and haltere motor
+BANC,IN06B070,C23,wing and haltere motor
+BANC,IN06B074,C23,wing and haltere motor
+BANC,IN06B085,C23,wing and haltere motor
+BANC,IN07B039,C23,wing and haltere motor
+BANC,IN11B015,C23,wing and haltere motor
+BANC,IN17A056,C23,wing and haltere motor
+BANC,IN17A057,C23,wing and haltere motor
+BANC,IN17A060,C23,wing and haltere motor
+BANC,IN17A063,C23,wing and haltere motor
+BANC,IN17A067,C23,wing and haltere motor
+BANC,IN17A072,C23,wing and haltere motor
+BANC,IN17A077,C23,wing and haltere motor
+BANC,IN17A080,C23,wing and haltere motor
+BANC,IN17A083,C23,wing and haltere motor
+BANC,IN17A084,C23,wing and haltere motor
+BANC,IN17A085,C23,wing and haltere motor
+BANC,IN17A097,C23,wing and haltere motor
+BANC,IN17A111,C23,wing and haltere motor
+BANC,IN17A112,C23,wing and haltere motor
+BANC,IN18B026,C23,wing and haltere motor
+BANC,IN19A047,C23,wing and haltere motor
+BANC,IN19A093,C23,wing and haltere motor
+BANC,IN19B040,C23,wing and haltere motor
+BANC,IN19B055,C23,wing and haltere motor
+BANC,IN19B058,C23,wing and haltere motor
+BANC,IN19B064,C23,wing and haltere motor
+BANC,IN19B066,C23,wing and haltere motor
+BANC,INXXX119,C23,wing and haltere motor
+BANC,INXXX133,C23,wing and haltere motor
+BANC,INXXX142,C23,wing and haltere motor
+BANC,INXXX347,C23,wing and haltere motor
+BANC,INXXX825_f,C23,wing and haltere motor
+BANC,MNhl59,C23,wing and haltere motor
+BANC,MNhl87,C23,wing and haltere motor
+BANC,MNhl88,C23,wing and haltere motor
+BANC,tp1,C23,wing and haltere motor
+BANC,tp2,C23,wing and haltere motor
+BANC,tpn,C23,wing and haltere motor
+BANC,AN_multi_92,C24,neurosecretory input
+BANC,CB0270,C24,neurosecretory input
+BANC,CB0387,C24,neurosecretory input
+BANC,CB0555,C24,neurosecretory input
+BANC,CB0586,C24,neurosecretory input
+BANC,CB0878,C24,neurosecretory input
+BANC,CB0993,C24,neurosecretory input
+BANC,CB1008,C24,neurosecretory input
+BANC,CB1011,C24,neurosecretory input
+BANC,CB1026,C24,neurosecretory input
+BANC,CB1049,C24,neurosecretory input
+BANC,CB1338,C24,neurosecretory input
+BANC,CB1423,C24,neurosecretory input
+BANC,CB1449,C24,neurosecretory input
+BANC,CB1508,C24,neurosecretory input
+BANC,CB1537,C24,neurosecretory input
+BANC,CB1586,C24,neurosecretory input
+BANC,CB1709,C24,neurosecretory input
+BANC,CB1951,C24,neurosecretory input
+BANC,CB2165,C24,neurosecretory input
+BANC,CB2274,C24,neurosecretory input
+BANC,CB2280,C24,neurosecretory input
+BANC,CB2284,C24,neurosecretory input
+BANC,CB2490,C24,neurosecretory input
+BANC,CB2588,C24,neurosecretory input
+BANC,CB2610,C24,neurosecretory input
+BANC,CB2636,C24,neurosecretory input
+BANC,CB2809,C24,neurosecretory input
+BANC,CB3413,C24,neurosecretory input
+BANC,CB3485,C24,neurosecretory input
+BANC,CB3527,C24,neurosecretory input
+BANC,CB3564,C24,neurosecretory input
+BANC,CB3566,C24,neurosecretory input
+BANC,CB3612,C24,neurosecretory input
+BANC,CB3627,C24,neurosecretory input
+BANC,CB3764,C24,neurosecretory input
+BANC,FLA101f_a,C24,neurosecretory input
+BANC,FLA101f_b,C24,neurosecretory input
+BANC,FLA101f_d,C24,neurosecretory input
+BANC,l_NSC_DH31,C24,neurosecretory input
+BANC,SMP083,C24,neurosecretory input
+BANC,SMP093,C24,neurosecretory input
+BANC,SMP103,C24,neurosecretory input
+BANC,SMP172,C24,neurosecretory input
+BANC,"SMP338,SMP534",C24,neurosecretory input
+BANC,SMP526,C24,neurosecretory input
+BANC,SMP537,C24,neurosecretory input
+BANC,SMP540,C24,neurosecretory input
+BANC,"SMP602,SMP094",C24,neurosecretory input
+FAFB,CB0270,C24,neurosecretory input
+FAFB,CB0351,C24,neurosecretory input
+FAFB,CB0699,C24,neurosecretory input
+FAFB,CB0878,C24,neurosecretory input
+FAFB,CB0993,C24,neurosecretory input
+FAFB,CB1009,C24,neurosecretory input
+FAFB,CB1026,C24,neurosecretory input
+FAFB,CB1449,C24,neurosecretory input
+FAFB,CB1508,C24,neurosecretory input
+FAFB,CB1537,C24,neurosecretory input
+FAFB,CB1586,C24,neurosecretory input
+FAFB,CB1829,C24,neurosecretory input
+FAFB,CB1951,C24,neurosecretory input
+FAFB,CB2021,C24,neurosecretory input
+FAFB,CB2138,C24,neurosecretory input
+FAFB,CB2274,C24,neurosecretory input
+FAFB,CB2280,C24,neurosecretory input
+FAFB,CB2588,C24,neurosecretory input
+FAFB,CB2610,C24,neurosecretory input
+FAFB,CB2636,C24,neurosecretory input
+FAFB,CB2843,C24,neurosecretory input
+FAFB,CB3106,C24,neurosecretory input
+FAFB,CB3485,C24,neurosecretory input
+FAFB,CB3492,C24,neurosecretory input
+FAFB,CB3527,C24,neurosecretory input
+FAFB,CL037,C24,neurosecretory input
+FAFB,DNpe034,C24,neurosecretory input
+FAFB,FLA101f_d,C24,neurosecretory input
+FAFB,l_NSC_DH31,C24,neurosecretory input
+FAFB,SMP093,C24,neurosecretory input
+FAFB,SMP103,C24,neurosecretory input
+FAFB,SMP172,C24,neurosecretory input
+FAFB,"SMP338,SMP534",C24,neurosecretory input
+FAFB,SMP344a,C24,neurosecretory input
+FAFB,SMP509a,C24,neurosecretory input
+FAFB,SMP540,C24,neurosecretory input
+FAFB,"SMP602,SMP094",C24,neurosecretory input
+BANC,AN_multi_3,C25,pars intercerebralis
+BANC,CB0032,C25,pars intercerebralis
+BANC,CB0094,C25,pars intercerebralis
+BANC,CB0288,C25,pars intercerebralis
+BANC,CB0532,C25,pars intercerebralis
+BANC,CB0736,C25,pars intercerebralis
+BANC,CB1071,C25,pars intercerebralis
+BANC,CB1081,C25,pars intercerebralis
+BANC,CB1095,C25,pars intercerebralis
+BANC,CB1230,C25,pars intercerebralis
+BANC,CB1344,C25,pars intercerebralis
+BANC,CB1369,C25,pars intercerebralis
+BANC,CB1718,C25,pars intercerebralis
+BANC,CB1925,C25,pars intercerebralis
+BANC,CB1949,C25,pars intercerebralis
+BANC,CB2157,C25,pars intercerebralis
+BANC,CB2422,C25,pars intercerebralis
+BANC,CB3270,C25,pars intercerebralis
+BANC,CB3272,C25,pars intercerebralis
+BANC,CB3312,C25,pars intercerebralis
+BANC,CB3473,C25,pars intercerebralis
+BANC,CB3505,C25,pars intercerebralis
+BANC,CB3529,C25,pars intercerebralis
+BANC,CB3534,C25,pars intercerebralis
+BANC,CB3636,C25,pars intercerebralis
+BANC,CB3650,C25,pars intercerebralis
+BANC,CB3696,C25,pars intercerebralis
+BANC,DNg27,C25,pars intercerebralis
+BANC,EFFabg37,C25,pars intercerebralis
+BANC,IN03B054,C25,pars intercerebralis
+BANC,l_NSC_unknown,C25,pars intercerebralis
+BANC,m_NSC_DILP,C25,pars intercerebralis
+BANC,m_NSC_unknown,C25,pars intercerebralis
+BANC,SMP276,C25,pars intercerebralis
+BANC,SMP307,C25,pars intercerebralis
+BANC,SMP598,C25,pars intercerebralis
+BANC,SMP746,C25,pars intercerebralis
+FAFB,CB0288,C25,pars intercerebralis
+FAFB,CB0453,C25,pars intercerebralis
+FAFB,CB0985,C25,pars intercerebralis
+FAFB,CB1071,C25,pars intercerebralis
+FAFB,CB1081,C25,pars intercerebralis
+FAFB,CB1230,C25,pars intercerebralis
+FAFB,CB1344,C25,pars intercerebralis
+FAFB,CB1369,C25,pars intercerebralis
+FAFB,CB1390,C25,pars intercerebralis
+FAFB,CB1925,C25,pars intercerebralis
+FAFB,CB1930,C25,pars intercerebralis
+FAFB,CB2017,C25,pars intercerebralis
+FAFB,CB2080,C25,pars intercerebralis
+FAFB,CB2349,C25,pars intercerebralis
+FAFB,CB2422,C25,pars intercerebralis
+FAFB,CB2520,C25,pars intercerebralis
+FAFB,CB3270,C25,pars intercerebralis
+FAFB,CB3272,C25,pars intercerebralis
+FAFB,CB3312,C25,pars intercerebralis
+FAFB,CB3473,C25,pars intercerebralis
+FAFB,CB3502,C25,pars intercerebralis
+FAFB,CB3529,C25,pars intercerebralis
+FAFB,CB3600,C25,pars intercerebralis
+FAFB,CB3627,C25,pars intercerebralis
+FAFB,CB3696,C25,pars intercerebralis
+FAFB,DNg27,C25,pars intercerebralis
+FAFB,l_NSC_unknown,C25,pars intercerebralis
+FAFB,m_NSC_DILP,C25,pars intercerebralis
+FAFB,m_NSC_unknown,C25,pars intercerebralis
+FAFB,SMP598,C25,pars intercerebralis
+BANC,AN_GNG_PRW_2,C26,pharyngeal motor
+BANC,AN_GNG_PRW_3,C26,pharyngeal motor
+BANC,AN_multi_72,C26,pharyngeal motor
+BANC,CB0008,C26,pharyngeal motor
+BANC,CB0016,C26,pharyngeal motor
+BANC,CB0097,C26,pharyngeal motor
+BANC,CB0130,C26,pharyngeal motor
+BANC,CB0159,C26,pharyngeal motor
+BANC,CB0161,C26,pharyngeal motor
+BANC,CB0176,C26,pharyngeal motor
+BANC,CB0219,C26,pharyngeal motor
+BANC,CB0276,C26,pharyngeal motor
+BANC,CB0296,C26,pharyngeal motor
+BANC,CB0323,C26,pharyngeal motor
+BANC,CB0354,C26,pharyngeal motor
+BANC,CB0364,C26,pharyngeal motor
+BANC,CB0422,C26,pharyngeal motor
+BANC,CB0437,C26,pharyngeal motor
+BANC,CB0438,C26,pharyngeal motor
+BANC,CB0445,C26,pharyngeal motor
+BANC,CB0459,C26,pharyngeal motor
+BANC,CB0521,C26,pharyngeal motor
+BANC,CB0559,C26,pharyngeal motor
+BANC,CB0571,C26,pharyngeal motor
+BANC,CB0638,C26,pharyngeal motor
+BANC,CB0753,C26,pharyngeal motor
+BANC,CB0770,C26,pharyngeal motor
+BANC,CB0775,C26,pharyngeal motor
+BANC,CB0797,C26,pharyngeal motor
+BANC,CB0799,C26,pharyngeal motor
+BANC,CB0809,C26,pharyngeal motor
+BANC,CB0823,C26,pharyngeal motor
+BANC,CB0853,C26,pharyngeal motor
+BANC,CB0874,C26,pharyngeal motor
+BANC,CB0963,C26,pharyngeal motor
+BANC,CB1040,C26,pharyngeal motor
+BANC,CB1097,C26,pharyngeal motor
+BANC,CB1120,C26,pharyngeal motor
+BANC,CB1232,C26,pharyngeal motor
+BANC,CB1568,C26,pharyngeal motor
+BANC,CB1822,C26,pharyngeal motor
+BANC,CB1974,C26,pharyngeal motor
+BANC,CB1985,C26,pharyngeal motor
+BANC,CB2355,C26,pharyngeal motor
+BANC,CB2403,C26,pharyngeal motor
+BANC,CB2516,C26,pharyngeal motor
+BANC,CB2526,C26,pharyngeal motor
+BANC,CB2551,C26,pharyngeal motor
+BANC,CB2926,C26,pharyngeal motor
+BANC,CB3256,C26,pharyngeal motor
+BANC,CB3659,C26,pharyngeal motor
+BANC,CB3699,C26,pharyngeal motor
+BANC,CB3813,C26,pharyngeal motor
+BANC,CB4058,C26,pharyngeal motor
+BANC,DNde007,C26,pharyngeal motor
+BANC,DNg103,C26,pharyngeal motor
+BANC,DNg63,C26,pharyngeal motor
+BANC,IN01B073,C26,pharyngeal motor
+BANC,IN01B074,C26,pharyngeal motor
+BANC,MN10,C26,pharyngeal motor
+BANC,MN11D,C26,pharyngeal motor
+BANC,MN12D,C26,pharyngeal motor
+BANC,MNx03,C26,pharyngeal motor
+BANC,SMP545,C26,pharyngeal motor
+BANC,VES047,C26,pharyngeal motor
+FAFB,CB0110,C26,pharyngeal motor
+FAFB,CB0114,C26,pharyngeal motor
+FAFB,CB0130,C26,pharyngeal motor
+FAFB,CB0176,C26,pharyngeal motor
+FAFB,CB0219,C26,pharyngeal motor
+FAFB,CB0240,C26,pharyngeal motor
+FAFB,CB0250,C26,pharyngeal motor
+FAFB,CB0276,C26,pharyngeal motor
+FAFB,CB0296,C26,pharyngeal motor
+FAFB,CB0298,C26,pharyngeal motor
+FAFB,CB0302,C26,pharyngeal motor
+FAFB,CB0323,C26,pharyngeal motor
+FAFB,CB0354,C26,pharyngeal motor
+FAFB,CB0364,C26,pharyngeal motor
+FAFB,CB0422,C26,pharyngeal motor
+FAFB,CB0437,C26,pharyngeal motor
+FAFB,CB0438,C26,pharyngeal motor
+FAFB,CB0521,C26,pharyngeal motor
+FAFB,CB0548,C26,pharyngeal motor
+FAFB,CB0583,C26,pharyngeal motor
+FAFB,CB0648,C26,pharyngeal motor
+FAFB,CB0716,C26,pharyngeal motor
+FAFB,CB0770,C26,pharyngeal motor
+FAFB,CB0775,C26,pharyngeal motor
+FAFB,CB0797,C26,pharyngeal motor
+FAFB,CB0801,C26,pharyngeal motor
+FAFB,CB0809,C26,pharyngeal motor
+FAFB,CB0811,C26,pharyngeal motor
+FAFB,CB0823,C26,pharyngeal motor
+FAFB,CB0853,C26,pharyngeal motor
+FAFB,CB0877,C26,pharyngeal motor
+FAFB,CB0883,C26,pharyngeal motor
+FAFB,CB0884,C26,pharyngeal motor
+FAFB,CB0902,C26,pharyngeal motor
+FAFB,CB0906,C26,pharyngeal motor
+FAFB,CB1093,C26,pharyngeal motor
+FAFB,CB1097,C26,pharyngeal motor
+FAFB,CB1120,C26,pharyngeal motor
+FAFB,CB1232,C26,pharyngeal motor
+FAFB,CB1822,C26,pharyngeal motor
+FAFB,CB1974,C26,pharyngeal motor
+FAFB,CB1985,C26,pharyngeal motor
+FAFB,CB2265,C26,pharyngeal motor
+FAFB,CB2299,C26,pharyngeal motor
+FAFB,CB2355,C26,pharyngeal motor
+FAFB,CB2403,C26,pharyngeal motor
+FAFB,CB2455,C26,pharyngeal motor
+FAFB,CB2526,C26,pharyngeal motor
+FAFB,CB2551,C26,pharyngeal motor
+FAFB,CB2702,C26,pharyngeal motor
+FAFB,CB2780,C26,pharyngeal motor
+FAFB,CB2811,C26,pharyngeal motor
+FAFB,CB2926,C26,pharyngeal motor
+FAFB,CB3256,C26,pharyngeal motor
+FAFB,CB3325,C26,pharyngeal motor
+FAFB,CB3378,C26,pharyngeal motor
+FAFB,CB3463,C26,pharyngeal motor
+FAFB,CB3474,C26,pharyngeal motor
+FAFB,CB3632,C26,pharyngeal motor
+FAFB,CB3645,C26,pharyngeal motor
+FAFB,CB3659,C26,pharyngeal motor
+FAFB,CB3670,C26,pharyngeal motor
+FAFB,CB3699,C26,pharyngeal motor
+FAFB,CB3813,C26,pharyngeal motor
+FAFB,CB4055,C26,pharyngeal motor
+FAFB,DNde007,C26,pharyngeal motor
+FAFB,DNge005,C26,pharyngeal motor
+FAFB,DNp62,C26,pharyngeal motor
+FAFB,MN10,C26,pharyngeal motor
+FAFB,MN11D,C26,pharyngeal motor
+FAFB,MN12D,C26,pharyngeal motor
+FAFB,OA-VPM3,C26,pharyngeal motor
+BANC,AN_FLA_PRW_1,C27,neurosecretory and visceral
+BANC,AN_GNG_SAD_5,C27,neurosecretory and visceral
+BANC,AN_multi_77,C27,neurosecretory and visceral
+BANC,AN_PRW_FLA_1,C27,neurosecretory and visceral
+BANC,CB0071,C27,neurosecretory and visceral
+BANC,CB0099,C27,neurosecretory and visceral
+BANC,CB0153,C27,neurosecretory and visceral
+BANC,CB0232,C27,neurosecretory and visceral
+BANC,CB0298,C27,neurosecretory and visceral
+BANC,CB0317,C27,neurosecretory and visceral
+BANC,CB0579,C27,neurosecretory and visceral
+BANC,CB0704,C27,neurosecretory and visceral
+BANC,CB0722,C27,neurosecretory and visceral
+BANC,CB0895,C27,neurosecretory and visceral
+BANC,CB1022,C27,neurosecretory and visceral
+BANC,CB1037,C27,neurosecretory and visceral
+BANC,CB1096,C27,neurosecretory and visceral
+BANC,CB1267,C27,neurosecretory and visceral
+BANC,CB1295,C27,neurosecretory and visceral
+BANC,CB1297,C27,neurosecretory and visceral
+BANC,CB1814,C27,neurosecretory and visceral
+BANC,CB2142,C27,neurosecretory and visceral
+BANC,CB2231,C27,neurosecretory and visceral
+BANC,CB2506,C27,neurosecretory and visceral
+BANC,CB2573,C27,neurosecretory and visceral
+BANC,CB3156,C27,neurosecretory and visceral
+BANC,CB3267,C27,neurosecretory and visceral
+BANC,CB3438,C27,neurosecretory and visceral
+BANC,CB3500,C27,neurosecretory and visceral
+BANC,CB3656,C27,neurosecretory and visceral
+BANC,CB3658,C27,neurosecretory and visceral
+BANC,CB3713,C27,neurosecretory and visceral
+BANC,DNg80,C27,neurosecretory and visceral
+BANC,DNp65,C27,neurosecretory and visceral
+BANC,DNpe035,C27,neurosecretory and visceral
+BANC,DNpe036,C27,neurosecretory and visceral
+BANC,l_NSC_CRZ,C27,neurosecretory and visceral
+BANC,m_NSC_DH44,C27,neurosecretory and visceral
+BANC,m_NSC_DMS,C27,neurosecretory and visceral
+BANC,SEZ_NSC_CAPA,C27,neurosecretory and visceral
+BANC,SMP285,C27,neurosecretory and visceral
+BANC,"SMP538,SMP599",C27,neurosecretory and visceral
+FAFB,CB0041,C27,neurosecretory and visceral
+FAFB,CB0071,C27,neurosecretory and visceral
+FAFB,CB0138,C27,neurosecretory and visceral
+FAFB,CB0153,C27,neurosecretory and visceral
+FAFB,CB0217,C27,neurosecretory and visceral
+FAFB,CB0232,C27,neurosecretory and visceral
+FAFB,CB0317,C27,neurosecretory and visceral
+FAFB,CB0579,C27,neurosecretory and visceral
+FAFB,CB0722,C27,neurosecretory and visceral
+FAFB,CB0840,C27,neurosecretory and visceral
+FAFB,CB0895,C27,neurosecretory and visceral
+FAFB,CB0975,C27,neurosecretory and visceral
+FAFB,CB1022,C27,neurosecretory and visceral
+FAFB,CB1037,C27,neurosecretory and visceral
+FAFB,CB1095,C27,neurosecretory and visceral
+FAFB,CB1096,C27,neurosecretory and visceral
+FAFB,CB1267,C27,neurosecretory and visceral
+FAFB,CB1297,C27,neurosecretory and visceral
+FAFB,CB1643,C27,neurosecretory and visceral
+FAFB,CB1814,C27,neurosecretory and visceral
+FAFB,CB2142,C27,neurosecretory and visceral
+FAFB,CB2303,C27,neurosecretory and visceral
+FAFB,CB2468,C27,neurosecretory and visceral
+FAFB,CB2506,C27,neurosecretory and visceral
+FAFB,CB2573,C27,neurosecretory and visceral
+FAFB,CB2968,C27,neurosecretory and visceral
+FAFB,CB3156,C27,neurosecretory and visceral
+FAFB,CB3267,C27,neurosecretory and visceral
+FAFB,CB3300,C27,neurosecretory and visceral
+FAFB,CB3500,C27,neurosecretory and visceral
+FAFB,CB3656,C27,neurosecretory and visceral
+FAFB,CB3658,C27,neurosecretory and visceral
+FAFB,CB3713,C27,neurosecretory and visceral
+FAFB,DNg80,C27,neurosecretory and visceral
+FAFB,DNp58,C27,neurosecretory and visceral
+FAFB,DNp65,C27,neurosecretory and visceral
+FAFB,l_NSC_CRZ,C27,neurosecretory and visceral
+FAFB,m_NSC_DH44,C27,neurosecretory and visceral
+FAFB,m_NSC_DMS,C27,neurosecretory and visceral
+FAFB,SEZ_NSC_CAPA,C27,neurosecretory and visceral
+FAFB,SLP068,C27,neurosecretory and visceral
+FAFB,SMP285,C27,neurosecretory and visceral
+FAFB,"SMP538,SMP599",C27,neurosecretory and visceral
+FAFB,SMP746,C27,neurosecretory and visceral
+BANC,AVLP024c,C28,lateral brain descending
+BANC,AVLP031,C28,lateral brain descending
+BANC,AVLP107,C28,lateral brain descending
+BANC,AVLP155,C28,lateral brain descending
+BANC,AVLP290b,C28,lateral brain descending
+BANC,AVLP302,C28,lateral brain descending
+BANC,AVLP303,C28,lateral brain descending
+BANC,AVLP304,C28,lateral brain descending
+BANC,AVLP305,C28,lateral brain descending
+BANC,AVLP344,C28,lateral brain descending
+BANC,AVLP381,C28,lateral brain descending
+BANC,AVLP441,C28,lateral brain descending
+BANC,AVLP580,C28,lateral brain descending
+BANC,AVLP584,C28,lateral brain descending
+BANC,CB1377,C28,lateral brain descending
+BANC,CB1810,C28,lateral brain descending
+BANC,CB2547,C28,lateral brain descending
+BANC,CB2769,C28,lateral brain descending
+BANC,CB2995,C28,lateral brain descending
+BANC,CB3104,C28,lateral brain descending
+BANC,CB3366,C28,lateral brain descending
+BANC,CB3598,C28,lateral brain descending
+BANC,CB3651,C28,lateral brain descending
+BANC,DNg104,C28,lateral brain descending
+BANC,DNp29,C28,lateral brain descending
+BANC,DNp30,C28,lateral brain descending
+BANC,OA-VPM4,C28,lateral brain descending
+BANC,SLP130,C28,lateral brain descending
+FAFB,AVLP019,C28,lateral brain descending
+FAFB,AVLP024c,C28,lateral brain descending
+FAFB,AVLP026,C28,lateral brain descending
+FAFB,AVLP027,C28,lateral brain descending
+FAFB,AVLP098,C28,lateral brain descending
+FAFB,AVLP100,C28,lateral brain descending
+FAFB,AVLP101,C28,lateral brain descending
+FAFB,AVLP108,C28,lateral brain descending
+FAFB,AVLP155,C28,lateral brain descending
+FAFB,AVLP302,C28,lateral brain descending
+FAFB,AVLP303,C28,lateral brain descending
+FAFB,AVLP304,C28,lateral brain descending
+FAFB,AVLP305,C28,lateral brain descending
+FAFB,AVLP314,C28,lateral brain descending
+FAFB,AVLP397,C28,lateral brain descending
+FAFB,AVLP441,C28,lateral brain descending
+FAFB,CB1007,C28,lateral brain descending
+FAFB,CB1069,C28,lateral brain descending
+FAFB,CB1187,C28,lateral brain descending
+FAFB,CB1259,C28,lateral brain descending
+FAFB,CB1377,C28,lateral brain descending
+FAFB,CB1520,C28,lateral brain descending
+FAFB,CB1724,C28,lateral brain descending
+FAFB,CB1875,C28,lateral brain descending
+FAFB,CB1903,C28,lateral brain descending
+FAFB,CB2006,C28,lateral brain descending
+FAFB,CB2433,C28,lateral brain descending
+FAFB,CB2538,C28,lateral brain descending
+FAFB,CB2547,C28,lateral brain descending
+FAFB,CB2623,C28,lateral brain descending
+FAFB,CB3218,C28,lateral brain descending
+FAFB,CB3366,C28,lateral brain descending
+FAFB,CB3484,C28,lateral brain descending
+FAFB,CB3545,C28,lateral brain descending
+FAFB,CB3651,C28,lateral brain descending
+FAFB,DNg104,C28,lateral brain descending
+FAFB,DNp29,C28,lateral brain descending
+FAFB,SLP130,C28,lateral brain descending
+BANC,AN_multi_82,C29,ascending to lateral brain
+BANC,aSP-g1,C29,ascending to lateral brain
+BANC,AVLP009,C29,ascending to lateral brain
+BANC,AVLP029,C29,ascending to lateral brain
+BANC,AVLP030,C29,ascending to lateral brain
+BANC,AVLP045,C29,ascending to lateral brain
+BANC,AVLP047,C29,ascending to lateral brain
+BANC,AVLP049,C29,ascending to lateral brain
+BANC,AVLP076,C29,ascending to lateral brain
+BANC,AVLP079,C29,ascending to lateral brain
+BANC,AVLP083,C29,ascending to lateral brain
+BANC,AVLP087,C29,ascending to lateral brain
+BANC,AVLP108,C29,ascending to lateral brain
+BANC,AVLP158,C29,ascending to lateral brain
+BANC,AVLP215,C29,ascending to lateral brain
+BANC,AVLP219b,C29,ascending to lateral brain
+BANC,AVLP219c,C29,ascending to lateral brain
+BANC,AVLP244,C29,ascending to lateral brain
+BANC,AVLP433_b,C29,ascending to lateral brain
+BANC,AVLP434_a,C29,ascending to lateral brain
+BANC,AVLP471,C29,ascending to lateral brain
+BANC,AVLP474,C29,ascending to lateral brain
+BANC,AVLP520,C29,ascending to lateral brain
+BANC,AVLP567,C29,ascending to lateral brain
+BANC,AVLP570,C29,ascending to lateral brain
+BANC,CB0580,C29,ascending to lateral brain
+BANC,CB0992,C29,ascending to lateral brain
+BANC,CB1189,C29,ascending to lateral brain
+BANC,CB1273,C29,ascending to lateral brain
+BANC,CB1444,C29,ascending to lateral brain
+BANC,CB1899,C29,ascending to lateral brain
+BANC,CB1995,C29,ascending to lateral brain
+BANC,CB2189,C29,ascending to lateral brain
+BANC,CB2196,C29,ascending to lateral brain
+BANC,CB2264,C29,ascending to lateral brain
+BANC,CB2342,C29,ascending to lateral brain
+BANC,CB2542,C29,ascending to lateral brain
+BANC,CB2637,C29,ascending to lateral brain
+BANC,CB2645,C29,ascending to lateral brain
+BANC,CB3268,C29,ascending to lateral brain
+BANC,CB3464,C29,ascending to lateral brain
+BANC,CB3530,C29,ascending to lateral brain
+BANC,CL080,C29,ascending to lateral brain
+BANC,CL093,C29,ascending to lateral brain
+BANC,CL094,C29,ascending to lateral brain
+BANC,CL108,C29,ascending to lateral brain
+BANC,CL114,C29,ascending to lateral brain
+BANC,CL115,C29,ascending to lateral brain
+BANC,CL201,C29,ascending to lateral brain
+BANC,CL256,C29,ascending to lateral brain
+BANC,CL257,C29,ascending to lateral brain
+BANC,CL348,C29,ascending to lateral brain
+BANC,DNp62,C29,ascending to lateral brain
+BANC,LHAD1j1,C29,ascending to lateral brain
+BANC,LHAD2c3a,C29,ascending to lateral brain
+BANC,LHAD2c3b,C29,ascending to lateral brain
+BANC,SIP025,C29,ascending to lateral brain
+BANC,SLP059,C29,ascending to lateral brain
+BANC,"SLP114,SLP115",C29,ascending to lateral brain
+BANC,SLP131,C29,ascending to lateral brain
+BANC,SLP188,C29,ascending to lateral brain
+BANC,SLP189,C29,ascending to lateral brain
+FAFB,AVLP021,C29,ascending to lateral brain
+FAFB,AVLP022,C29,ascending to lateral brain
+FAFB,AVLP030,C29,ascending to lateral brain
+FAFB,AVLP045,C29,ascending to lateral brain
+FAFB,AVLP047,C29,ascending to lateral brain
+FAFB,AVLP049,C29,ascending to lateral brain
+FAFB,AVLP076,C29,ascending to lateral brain
+FAFB,AVLP079,C29,ascending to lateral brain
+FAFB,AVLP087,C29,ascending to lateral brain
+FAFB,AVLP107,C29,ascending to lateral brain
+FAFB,AVLP180,C29,ascending to lateral brain
+FAFB,AVLP186,C29,ascending to lateral brain
+FAFB,"AVLP190,AVLP191",C29,ascending to lateral brain
+FAFB,AVLP212,C29,ascending to lateral brain
+FAFB,AVLP215,C29,ascending to lateral brain
+FAFB,AVLP218a,C29,ascending to lateral brain
+FAFB,AVLP218b,C29,ascending to lateral brain
+FAFB,AVLP219a,C29,ascending to lateral brain
+FAFB,AVLP219b,C29,ascending to lateral brain
+FAFB,AVLP219c,C29,ascending to lateral brain
+FAFB,AVLP244,C29,ascending to lateral brain
+FAFB,AVLP433_b,C29,ascending to lateral brain
+FAFB,AVLP434_a,C29,ascending to lateral brain
+FAFB,AVLP461,C29,ascending to lateral brain
+FAFB,AVLP471,C29,ascending to lateral brain
+FAFB,AVLP474,C29,ascending to lateral brain
+FAFB,AVLP498,C29,ascending to lateral brain
+FAFB,AVLP520,C29,ascending to lateral brain
+FAFB,AVLP521,C29,ascending to lateral brain
+FAFB,AVLP567,C29,ascending to lateral brain
+FAFB,AVLP574,C29,ascending to lateral brain
+FAFB,CB0580,C29,ascending to lateral brain
+FAFB,CB0992,C29,ascending to lateral brain
+FAFB,CB1116,C29,ascending to lateral brain
+FAFB,CB1189,C29,ascending to lateral brain
+FAFB,CB1273,C29,ascending to lateral brain
+FAFB,CB1523,C29,ascending to lateral brain
+FAFB,CB1534,C29,ascending to lateral brain
+FAFB,CB1716,C29,ascending to lateral brain
+FAFB,CB1810,C29,ascending to lateral brain
+FAFB,CB2057,C29,ascending to lateral brain
+FAFB,CB2068,C29,ascending to lateral brain
+FAFB,CB2196,C29,ascending to lateral brain
+FAFB,CB2383,C29,ascending to lateral brain
+FAFB,CB2459,C29,ascending to lateral brain
+FAFB,CB2542,C29,ascending to lateral brain
+FAFB,CB2645,C29,ascending to lateral brain
+FAFB,CB2902,C29,ascending to lateral brain
+FAFB,CB2951,C29,ascending to lateral brain
+FAFB,CB2966,C29,ascending to lateral brain
+FAFB,CB2995,C29,ascending to lateral brain
+FAFB,CB2996,C29,ascending to lateral brain
+FAFB,CB3125,C29,ascending to lateral brain
+FAFB,CB3166,C29,ascending to lateral brain
+FAFB,CB3269,C29,ascending to lateral brain
+FAFB,CB3315,C29,ascending to lateral brain
+FAFB,CB3386,C29,ascending to lateral brain
+FAFB,CB3414,C29,ascending to lateral brain
+FAFB,CB3450,C29,ascending to lateral brain
+FAFB,CB3503,C29,ascending to lateral brain
+FAFB,CB3530,C29,ascending to lateral brain
+FAFB,CB3532,C29,ascending to lateral brain
+FAFB,CB3671,C29,ascending to lateral brain
+FAFB,CB3907,C29,ascending to lateral brain
+FAFB,CB3908,C29,ascending to lateral brain
+FAFB,CL023,C29,ascending to lateral brain
+FAFB,CL077,C29,ascending to lateral brain
+FAFB,CL080,C29,ascending to lateral brain
+FAFB,CL093,C29,ascending to lateral brain
+FAFB,CL094,C29,ascending to lateral brain
+FAFB,CL095,C29,ascending to lateral brain
+FAFB,CL108,C29,ascending to lateral brain
+FAFB,CL110,C29,ascending to lateral brain
+FAFB,CL201,C29,ascending to lateral brain
+FAFB,CL256,C29,ascending to lateral brain
+FAFB,CL257,C29,ascending to lateral brain
+FAFB,CL265,C29,ascending to lateral brain
+FAFB,CL348,C29,ascending to lateral brain
+FAFB,CRE079,C29,ascending to lateral brain
+FAFB,DNp30,C29,ascending to lateral brain
+FAFB,LHAD2c1,C29,ascending to lateral brain
+FAFB,LHAD2c3a,C29,ascending to lateral brain
+FAFB,LHAD2c3b,C29,ascending to lateral brain
+FAFB,LHAD2c3c,C29,ascending to lateral brain
+FAFB,LHAV4c2,C29,ascending to lateral brain
+FAFB,SIP025,C29,ascending to lateral brain
+FAFB,SLP033,C29,ascending to lateral brain
+FAFB,SLP059,C29,ascending to lateral brain
+FAFB,"SLP114,SLP115",C29,ascending to lateral brain
+FAFB,SLP131,C29,ascending to lateral brain
+FAFB,SLP188,C29,ascending to lateral brain
+FAFB,SLP189,C29,ascending to lateral brain
+FAFB,SLP304a,C29,ascending to lateral brain
+BANC,AN_multi_76,C30,ascending to superior brain
+BANC,AVLP046,C30,ascending to superior brain
+BANC,AVLP048,C30,ascending to superior brain
+BANC,AVLP089,C30,ascending to superior brain
+BANC,AVLP268,C30,ascending to superior brain
+BANC,AVLP439,C30,ascending to superior brain
+BANC,AVLP574,C30,ascending to superior brain
+BANC,CB0029,C30,ascending to superior brain
+BANC,CB0684,C30,ascending to superior brain
+BANC,CB0946,C30,ascending to superior brain
+BANC,CB0967,C30,ascending to superior brain
+BANC,CB0976,C30,ascending to superior brain
+BANC,CB1016,C30,ascending to superior brain
+BANC,CB1603,C30,ascending to superior brain
+BANC,CB1789,C30,ascending to superior brain
+BANC,CB2671,C30,ascending to superior brain
+BANC,CB2745,C30,ascending to superior brain
+BANC,CB3308,C30,ascending to superior brain
+BANC,CB3603,C30,ascending to superior brain
+BANC,CB3751,C30,ascending to superior brain
+BANC,CL110,C30,ascending to superior brain
+BANC,CL112,C30,ascending to superior brain
+BANC,CL160,C30,ascending to superior brain
+BANC,CL187,C30,ascending to superior brain
+BANC,"CL231,CL238",C30,ascending to superior brain
+BANC,CL290,C30,ascending to superior brain
+BANC,"CRZ01,CRZ02",C30,ascending to superior brain
+BANC,IB094,C30,ascending to superior brain
+BANC,IB115,C30,ascending to superior brain
+BANC,LHAD2c1,C30,ascending to superior brain
+BANC,PLP007,C30,ascending to superior brain
+BANC,SLP062,C30,ascending to superior brain
+BANC,SLP137,C30,ascending to superior brain
+BANC,SLP158,C30,ascending to superior brain
+BANC,SMP169,C30,ascending to superior brain
+BANC,SMP273,C30,ascending to superior brain
+BANC,SMP427,C30,ascending to superior brain
+BANC,SMP451b,C30,ascending to superior brain
+BANC,"SMP501,SMP502",C30,ascending to superior brain
+BANC,VES012,C30,ascending to superior brain
+FAFB,AVLP046,C30,ascending to superior brain
+FAFB,AVLP048,C30,ascending to superior brain
+FAFB,AVLP089,C30,ascending to superior brain
+FAFB,CB0029,C30,ascending to superior brain
+FAFB,CB0084,C30,ascending to superior brain
+FAFB,CB0684,C30,ascending to superior brain
+FAFB,CB0946,C30,ascending to superior brain
+FAFB,CB0976,C30,ascending to superior brain
+FAFB,CB1083,C30,ascending to superior brain
+FAFB,CB1227,C30,ascending to superior brain
+FAFB,CB1262,C30,ascending to superior brain
+FAFB,CB1396,C30,ascending to superior brain
+FAFB,CB1408,C30,ascending to superior brain
+FAFB,CB1444,C30,ascending to superior brain
+FAFB,CB1576,C30,ascending to superior brain
+FAFB,CB1603,C30,ascending to superior brain
+FAFB,CB1808,C30,ascending to superior brain
+FAFB,CB2059,C30,ascending to superior brain
+FAFB,CB2082,C30,ascending to superior brain
+FAFB,CB2156,C30,ascending to superior brain
+FAFB,CB2188,C30,ascending to superior brain
+FAFB,CB2220,C30,ascending to superior brain
+FAFB,CB2401,C30,ascending to superior brain
+FAFB,CB2500,C30,ascending to superior brain
+FAFB,CB2671,C30,ascending to superior brain
+FAFB,CB2745,C30,ascending to superior brain
+FAFB,CB2808,C30,ascending to superior brain
+FAFB,CB2816,C30,ascending to superior brain
+FAFB,CB2954,C30,ascending to superior brain
+FAFB,CB2967,C30,ascending to superior brain
+FAFB,CB2982,C30,ascending to superior brain
+FAFB,CB2988,C30,ascending to superior brain
+FAFB,CB3049,C30,ascending to superior brain
+FAFB,CB3187,C30,ascending to superior brain
+FAFB,CB3226,C30,ascending to superior brain
+FAFB,CB3253,C30,ascending to superior brain
+FAFB,CB3276,C30,ascending to superior brain
+FAFB,CB3308,C30,ascending to superior brain
+FAFB,CB3517,C30,ascending to superior brain
+FAFB,CB3578,C30,ascending to superior brain
+FAFB,CB3900,C30,ascending to superior brain
+FAFB,CL152,C30,ascending to superior brain
+FAFB,CL160a,C30,ascending to superior brain
+FAFB,CL160b,C30,ascending to superior brain
+FAFB,CL177,C30,ascending to superior brain
+FAFB,CL186,C30,ascending to superior brain
+FAFB,CL187,C30,ascending to superior brain
+FAFB,CL195,C30,ascending to superior brain
+FAFB,"CL231,CL238",C30,ascending to superior brain
+FAFB,CL239,C30,ascending to superior brain
+FAFB,CL290,C30,ascending to superior brain
+FAFB,CL293,C30,ascending to superior brain
+FAFB,CL359,C30,ascending to superior brain
+FAFB,"CRZ01,CRZ02",C30,ascending to superior brain
+FAFB,IB094,C30,ascending to superior brain
+FAFB,IB115,C30,ascending to superior brain
+FAFB,PLP006,C30,ascending to superior brain
+FAFB,PLP174,C30,ascending to superior brain
+FAFB,PS146,C30,ascending to superior brain
+FAFB,SIP031,C30,ascending to superior brain
+FAFB,SLP137,C30,ascending to superior brain
+FAFB,SLP456,C30,ascending to superior brain
+FAFB,SMP427,C30,ascending to superior brain
+FAFB,"SMP501,SMP502",C30,ascending to superior brain
+FAFB,VES012,C30,ascending to superior brain
+BANC,CB0224,C31,wedge and AMMC
+BANC,CB0723,C31,wedge and AMMC
+BANC,CB1145,C31,wedge and AMMC
+BANC,CB1231,C31,wedge and AMMC
+BANC,CB1353,C31,wedge and AMMC
+BANC,CB1439,C31,wedge and AMMC
+BANC,CB1750,C31,wedge and AMMC
+BANC,CB1914,C31,wedge and AMMC
+BANC,CB2503,C31,wedge and AMMC
+BANC,CB3200,C31,wedge and AMMC
+BANC,CB3200b,C31,wedge and AMMC
+BANC,CB3343,C31,wedge and AMMC
+BANC,CB3745,C31,wedge and AMMC
+BANC,CB4230,C31,wedge and AMMC
+BANC,PLP142,C31,wedge and AMMC
+BANC,PLP217,C31,wedge and AMMC
+BANC,PPM1202,C31,wedge and AMMC
+BANC,"PS141,PS147",C31,wedge and AMMC
+BANC,PS238,C31,wedge and AMMC
+BANC,SAD093,C31,wedge and AMMC
+BANC,"SMP292,SMP293,SMP584",C31,wedge and AMMC
+BANC,WED006,C31,wedge and AMMC
+BANC,WED070,C31,wedge and AMMC
+BANC,WED094c,C31,wedge and AMMC
+BANC,WED096b,C31,wedge and AMMC
+BANC,WED096c,C31,wedge and AMMC
+BANC,WED098,C31,wedge and AMMC
+BANC,WED101,C31,wedge and AMMC
+BANC,WED102,C31,wedge and AMMC
+BANC,WED165,C31,wedge and AMMC
+FAFB,CB0224,C31,wedge and AMMC
+FAFB,CB0442,C31,wedge and AMMC
+FAFB,CB1098,C31,wedge and AMMC
+FAFB,CB1353,C31,wedge and AMMC
+FAFB,CB1420,C31,wedge and AMMC
+FAFB,CB1750,C31,wedge and AMMC
+FAFB,CB2074,C31,wedge and AMMC
+FAFB,CB2149,C31,wedge and AMMC
+FAFB,CB2312,C31,wedge and AMMC
+FAFB,CB2503,C31,wedge and AMMC
+FAFB,CB2785,C31,wedge and AMMC
+FAFB,CB2913,C31,wedge and AMMC
+FAFB,CB3140,C31,wedge and AMMC
+FAFB,CB3738,C31,wedge and AMMC
+FAFB,CB3739,C31,wedge and AMMC
+FAFB,CB3745,C31,wedge and AMMC
+FAFB,CB3747,C31,wedge and AMMC
+FAFB,CB3798,C31,wedge and AMMC
+FAFB,CB3941,C31,wedge and AMMC
+FAFB,CB4187,C31,wedge and AMMC
+FAFB,CB4229,C31,wedge and AMMC
+FAFB,CB4230,C31,wedge and AMMC
+FAFB,CL161a,C31,wedge and AMMC
+FAFB,CvN3,C31,wedge and AMMC
+FAFB,DNbe004,C31,wedge and AMMC
+FAFB,DNg02_b,C31,wedge and AMMC
+FAFB,DNg26,C31,wedge and AMMC
+FAFB,DNg36_a,C31,wedge and AMMC
+FAFB,IB025,C31,wedge and AMMC
+FAFB,IB026,C31,wedge and AMMC
+FAFB,PLP039,C31,wedge and AMMC
+FAFB,PLP217,C31,wedge and AMMC
+FAFB,PS112,C31,wedge and AMMC
+FAFB,PS238,C31,wedge and AMMC
+FAFB,PS249,C31,wedge and AMMC
+FAFB,PS267,C31,wedge and AMMC
+FAFB,PS268,C31,wedge and AMMC
+FAFB,PS269,C31,wedge and AMMC
+FAFB,SAD093,C31,wedge and AMMC
+FAFB,SMPp&v1B_M01,C31,wedge and AMMC
+FAFB,WED006,C31,wedge and AMMC
+FAFB,WED070,C31,wedge and AMMC
+FAFB,WED094a,C31,wedge and AMMC
+FAFB,WED094b,C31,wedge and AMMC
+FAFB,WED094c,C31,wedge and AMMC
+FAFB,WED096b,C31,wedge and AMMC
+FAFB,WED096c,C31,wedge and AMMC
+FAFB,WED098,C31,wedge and AMMC
+FAFB,WED101,C31,wedge and AMMC
+FAFB,WED165,C31,wedge and AMMC
+FAFB,WEDPN10B,C31,wedge and AMMC
+BANC,AVLP533,C32,posterior wedge association
+BANC,CB0978,C32,posterior wedge association
+BANC,CB0980,C32,posterior wedge association
+BANC,CB0986,C32,posterior wedge association
+BANC,CB1065,C32,posterior wedge association
+BANC,CB1159,C32,posterior wedge association
+BANC,CB1744,C32,posterior wedge association
+BANC,CB1781,C32,posterior wedge association
+BANC,CB1816,C32,posterior wedge association
+BANC,CB1826,C32,posterior wedge association
+BANC,CB1948,C32,posterior wedge association
+BANC,CB2139,C32,posterior wedge association
+BANC,CB2238,C32,posterior wedge association
+BANC,CB2384,C32,posterior wedge association
+BANC,CB3024,C32,posterior wedge association
+BANC,CB3103,C32,posterior wedge association
+BANC,CB3173,C32,posterior wedge association
+BANC,CB3655,C32,posterior wedge association
+BANC,CL234,C32,posterior wedge association
+BANC,LHPV6q1,C32,posterior wedge association
+BANC,PLP124,C32,posterior wedge association
+BANC,SAD030,C32,posterior wedge association
+BANC,SLP463,C32,posterior wedge association
+BANC,SMP373,C32,posterior wedge association
+BANC,WEDPN10A,C32,posterior wedge association
+BANC,WEDPN12,C32,posterior wedge association
+FAFB,AVLP533,C32,posterior wedge association
+FAFB,CB0342,C32,posterior wedge association
+FAFB,CB0390,C32,posterior wedge association
+FAFB,CB0980,C32,posterior wedge association
+FAFB,CB0986,C32,posterior wedge association
+FAFB,CB1065,C32,posterior wedge association
+FAFB,CB1145,C32,posterior wedge association
+FAFB,CB1198,C32,posterior wedge association
+FAFB,CB1744,C32,posterior wedge association
+FAFB,CB1781,C32,posterior wedge association
+FAFB,CB1816,C32,posterior wedge association
+FAFB,CB1948,C32,posterior wedge association
+FAFB,CB1969,C32,posterior wedge association
+FAFB,CB2076,C32,posterior wedge association
+FAFB,CB2139,C32,posterior wedge association
+FAFB,CB2873,C32,posterior wedge association
+FAFB,CB3024,C32,posterior wedge association
+FAFB,CB3054,C32,posterior wedge association
+FAFB,CB3071,C32,posterior wedge association
+FAFB,CB3095,C32,posterior wedge association
+FAFB,CB3103,C32,posterior wedge association
+FAFB,CB3119,C32,posterior wedge association
+FAFB,CB3174,C32,posterior wedge association
+FAFB,CB3192,C32,posterior wedge association
+FAFB,CB3245,C32,posterior wedge association
+FAFB,CB3480,C32,posterior wedge association
+FAFB,CB3552,C32,posterior wedge association
+FAFB,CB3655,C32,posterior wedge association
+FAFB,CB3760,C32,posterior wedge association
+FAFB,CB4238,C32,posterior wedge association
+FAFB,CL252,C32,posterior wedge association
+FAFB,CL253,C32,posterior wedge association
+FAFB,CvN9,C32,posterior wedge association
+FAFB,LHPV6q1,C32,posterior wedge association
+FAFB,"PLP026,PLP027",C32,posterior wedge association
+FAFB,PLP042c,C32,posterior wedge association
+FAFB,PLP046b,C32,posterior wedge association
+FAFB,PLP124,C32,posterior wedge association
+FAFB,SLP463,C32,posterior wedge association
+FAFB,SMP033,C32,posterior wedge association
+FAFB,SMP373,C32,posterior wedge association
+FAFB,"WED080,WED083,WED084,WED087",C32,posterior wedge association
+FAFB,WED082,C32,posterior wedge association
+FAFB,WED092c,C32,posterior wedge association
+FAFB,WEDPN10A,C32,posterior wedge association
+FAFB,WEDPN12,C32,posterior wedge association
+BANC,AVLP449,C33,central complex output
+BANC,CB2748,C33,central complex output
+BANC,DNg34,C33,central complex output
+BANC,DNge135,C33,central complex output
+BANC,DNge138,C33,central complex output
+BANC,EN00B008_T3,C33,central complex output
+BANC,EN00B015,C33,central complex output
+BANC,FB2E,C33,central complex output
+BANC,FB2F_b,C33,central complex output
+BANC,FB2G,C33,central complex output
+BANC,FB2G_a,C33,central complex output
+BANC,"FB2J_a,FB2J_c",C33,central complex output
+BANC,FB2M,C33,central complex output
+BANC,FB5W,C33,central complex output
+BANC,"FC1A,FC1B,FC1F",C33,central complex output
+BANC,"FC1C,FC1E",C33,central complex output
+BANC,FC1D,C33,central complex output
+BANC,OA-AL2b1,C33,central complex output
+BANC,OA-AL2i1,C33,central complex output
+BANC,OA-AL2i2,C33,central complex output
+BANC,OA-AL2i3,C33,central complex output
+BANC,OA-AL2i4,C33,central complex output
+BANC,OA-VPM3,C33,central complex output
+BANC,OA-VUMa4,C33,central complex output
+BANC,P6-8P9,C33,central complex output
+BANC,PFNa,C33,central complex output
+BANC,PS150,C33,central complex output
+BANC,SEZ_NSC_Hugin,C33,central complex output
+FAFB,AVLP449,C33,central complex output
+FAFB,CB0446,C33,central complex output
+FAFB,CB0804,C33,central complex output
+FAFB,CB1330,C33,central complex output
+FAFB,CB1435,C33,central complex output
+FAFB,CB1825,C33,central complex output
+FAFB,CB2748,C33,central complex output
+FAFB,DNge135,C33,central complex output
+FAFB,DNge138,C33,central complex output
+FAFB,FB2F_b,C33,central complex output
+FAFB,FB2G_a,C33,central complex output
+FAFB,"FB2J_a,FB2J_c",C33,central complex output
+FAFB,FB2J_b,C33,central complex output
+FAFB,"FC1C,FC1E",C33,central complex output
+FAFB,FC1D,C33,central complex output
+FAFB,FLA100f,C33,central complex output
+FAFB,Lat,C33,central complex output
+FAFB,OA-AL2b1,C33,central complex output
+FAFB,OA-AL2i4,C33,central complex output
+FAFB,OA-VUMa4,C33,central complex output
+FAFB,PFL1,C33,central complex output
+FAFB,"PS143,PS149",C33,central complex output
+FAFB,PS150,C33,central complex output
+FAFB,PS150a,C33,central complex output
+FAFB,SEZ_NSC_Hugin,C33,central complex output
+BANC,AN_multi_24,C34,inferior brain descending
+BANC,AVLP044b,C34,inferior brain descending
+BANC,AVLP461,C34,inferior brain descending
+BANC,CB0039,C34,inferior brain descending
+BANC,CB0060,C34,inferior brain descending
+BANC,CB0191,C34,inferior brain descending
+BANC,CB0204,C34,inferior brain descending
+BANC,CB0433,C34,inferior brain descending
+BANC,CB0456,C34,inferior brain descending
+BANC,CB0538,C34,inferior brain descending
+BANC,CB0602,C34,inferior brain descending
+BANC,CB0606,C34,inferior brain descending
+BANC,CB0828,C34,inferior brain descending
+BANC,CB0894,C34,inferior brain descending
+BANC,CB2343,C34,inferior brain descending
+BANC,CB2666,C34,inferior brain descending
+BANC,CB3897,C34,inferior brain descending
+BANC,CB3899,C34,inferior brain descending
+BANC,CL208,C34,inferior brain descending
+BANC,CL210,C34,inferior brain descending
+BANC,CL214,C34,inferior brain descending
+BANC,CL235,C34,inferior brain descending
+BANC,CL237,C34,inferior brain descending
+BANC,CL265,C34,inferior brain descending
+BANC,DNge082,C34,inferior brain descending
+BANC,DNp43,C34,inferior brain descending
+BANC,DSKMP3,C34,inferior brain descending
+BANC,H01,C34,inferior brain descending
+BANC,IB031,C34,inferior brain descending
+BANC,IB058,C34,inferior brain descending
+BANC,IB066,C34,inferior brain descending
+BANC,IB118,C34,inferior brain descending
+BANC,LAL082,C34,inferior brain descending
+BANC,LAL089,C34,inferior brain descending
+BANC,LAL121,C34,inferior brain descending
+BANC,LAL128,C34,inferior brain descending
+BANC,LAL147a,C34,inferior brain descending
+BANC,LHCENT11,C34,inferior brain descending
+BANC,PPM1201,C34,inferior brain descending
+BANC,PS046,C34,inferior brain descending
+BANC,PS097,C34,inferior brain descending
+BANC,PS172,C34,inferior brain descending
+BANC,SLP319,C34,inferior brain descending
+BANC,SMP469a,C34,inferior brain descending
+BANC,SMP482,C34,inferior brain descending
+BANC,SMP510a,C34,inferior brain descending
+BANC,SMP510b,C34,inferior brain descending
+BANC,VES018,C34,inferior brain descending
+BANC,VES021,C34,inferior brain descending
+BANC,VES024a,C34,inferior brain descending
+BANC,VES045,C34,inferior brain descending
+BANC,VES046,C34,inferior brain descending
+BANC,VES049,C34,inferior brain descending
+BANC,VES050,C34,inferior brain descending
+BANC,"VES051,VES052",C34,inferior brain descending
+BANC,VES058,C34,inferior brain descending
+FAFB,AOTU039,C34,inferior brain descending
+FAFB,AVLP460,C34,inferior brain descending
+FAFB,CB0101,C34,inferior brain descending
+FAFB,CB0191,C34,inferior brain descending
+FAFB,CB0204,C34,inferior brain descending
+FAFB,CB0433,C34,inferior brain descending
+FAFB,CB0456,C34,inferior brain descending
+FAFB,CB0539,C34,inferior brain descending
+FAFB,CB0602,C34,inferior brain descending
+FAFB,CB0609,C34,inferior brain descending
+FAFB,CB0649,C34,inferior brain descending
+FAFB,CB0828,C34,inferior brain descending
+FAFB,CB0894,C34,inferior brain descending
+FAFB,CB0931,C34,inferior brain descending
+FAFB,CB0984,C34,inferior brain descending
+FAFB,CB1767,C34,inferior brain descending
+FAFB,CB2043,C34,inferior brain descending
+FAFB,CB2343,C34,inferior brain descending
+FAFB,CB2391,C34,inferior brain descending
+FAFB,CB2620,C34,inferior brain descending
+FAFB,CB2666,C34,inferior brain descending
+FAFB,CB2942,C34,inferior brain descending
+FAFB,CB3394,C34,inferior brain descending
+FAFB,CB3623,C34,inferior brain descending
+FAFB,CB3897,C34,inferior brain descending
+FAFB,CB3899,C34,inferior brain descending
+FAFB,CL155,C34,inferior brain descending
+FAFB,CL176,C34,inferior brain descending
+FAFB,CL210,C34,inferior brain descending
+FAFB,CL210_a,C34,inferior brain descending
+FAFB,CL214,C34,inferior brain descending
+FAFB,CL235,C34,inferior brain descending
+FAFB,CL237,C34,inferior brain descending
+FAFB,DNa14,C34,inferior brain descending
+FAFB,DNg98,C34,inferior brain descending
+FAFB,DNge082,C34,inferior brain descending
+FAFB,DNge099,C34,inferior brain descending
+FAFB,DNge120,C34,inferior brain descending
+FAFB,DNge129,C34,inferior brain descending
+FAFB,DNp43,C34,inferior brain descending
+FAFB,DNp59,C34,inferior brain descending
+FAFB,H01,C34,inferior brain descending
+FAFB,IB007,C34,inferior brain descending
+FAFB,IB031,C34,inferior brain descending
+FAFB,IB058,C34,inferior brain descending
+FAFB,IB059b,C34,inferior brain descending
+FAFB,IB062,C34,inferior brain descending
+FAFB,IB114,C34,inferior brain descending
+FAFB,LAL043a,C34,inferior brain descending
+FAFB,LAL082,C34,inferior brain descending
+FAFB,LAL088,C34,inferior brain descending
+FAFB,LAL089,C34,inferior brain descending
+FAFB,LAL147a,C34,inferior brain descending
+FAFB,PLP042b,C34,inferior brain descending
+FAFB,PS046,C34,inferior brain descending
+FAFB,PS096,C34,inferior brain descending
+FAFB,PS097,C34,inferior brain descending
+FAFB,PS172,C34,inferior brain descending
+FAFB,PS186,C34,inferior brain descending
+FAFB,PS187,C34,inferior brain descending
+FAFB,SLP455,C34,inferior brain descending
+FAFB,SMP055,C34,inferior brain descending
+FAFB,"SMP063,SMP064",C34,inferior brain descending
+FAFB,SMP065,C34,inferior brain descending
+FAFB,SMP068,C34,inferior brain descending
+FAFB,SMP442,C34,inferior brain descending
+FAFB,SMP469a,C34,inferior brain descending
+FAFB,SMP482,C34,inferior brain descending
+FAFB,SMP510a,C34,inferior brain descending
+FAFB,SMP510b,C34,inferior brain descending
+FAFB,SMP511,C34,inferior brain descending
+FAFB,VES010,C34,inferior brain descending
+FAFB,VES013,C34,inferior brain descending
+FAFB,VES018,C34,inferior brain descending
+FAFB,VES021,C34,inferior brain descending
+FAFB,VES024a,C34,inferior brain descending
+FAFB,VES024b,C34,inferior brain descending
+FAFB,VES045,C34,inferior brain descending
+FAFB,VES046,C34,inferior brain descending
+FAFB,VES049,C34,inferior brain descending
+FAFB,"VES051,VES052",C34,inferior brain descending
+BANC,AN_GNG_82,C35,proboscis and neck motor
+BANC,AN_VES_GNG_5,C35,proboscis and neck motor
+BANC,AN08B109,C35,proboscis and neck motor
+BANC,CB0106,C35,proboscis and neck motor
+BANC,CB0108,C35,proboscis and neck motor
+BANC,CB0213,C35,proboscis and neck motor
+BANC,CB0254,C35,proboscis and neck motor
+BANC,CB0509,C35,proboscis and neck motor
+BANC,CB0539,C35,proboscis and neck motor
+BANC,CB0663,C35,proboscis and neck motor
+BANC,CB0750,C35,proboscis and neck motor
+BANC,CB0869,C35,proboscis and neck motor
+BANC,CB0873,C35,proboscis and neck motor
+BANC,CB0886,C35,proboscis and neck motor
+BANC,CB0922,C35,proboscis and neck motor
+BANC,CB1440,C35,proboscis and neck motor
+BANC,CB2517,C35,proboscis and neck motor
+BANC,CB2619,C35,proboscis and neck motor
+BANC,CB2700,C35,proboscis and neck motor
+BANC,CB3236,C35,proboscis and neck motor
+BANC,CvN4,C35,proboscis and neck motor
+BANC,CvN9,C35,proboscis and neck motor
+BANC,CvNA2,C35,proboscis and neck motor
+BANC,DNg36_a,C35,proboscis and neck motor
+BANC,DNge081,C35,proboscis and neck motor
+BANC,DNge104,C35,proboscis and neck motor
+BANC,DNge105,C35,proboscis and neck motor
+BANC,DNge147,C35,proboscis and neck motor
+BANC,EL,C35,proboscis and neck motor
+BANC,EPG,C35,proboscis and neck motor
+BANC,ExR4,C35,proboscis and neck motor
+BANC,ExR7,C35,proboscis and neck motor
+BANC,ExR8,C35,proboscis and neck motor
+BANC,IN00A045,C35,proboscis and neck motor
+BANC,IN01A003,C35,proboscis and neck motor
+BANC,IN02A034,C35,proboscis and neck motor
+BANC,IN02A055,C35,proboscis and neck motor
+BANC,IN07B020,C35,proboscis and neck motor
+BANC,IN09A044,C35,proboscis and neck motor
+BANC,IN09A053,C35,proboscis and neck motor
+BANC,IN09A091,C35,proboscis and neck motor
+BANC,IN09A093,C35,proboscis and neck motor
+BANC,IN09B022,C35,proboscis and neck motor
+BANC,IN12B087,C35,proboscis and neck motor
+BANC,IN12B090,C35,proboscis and neck motor
+BANC,IN17B001,C35,proboscis and neck motor
+BANC,IN17B003,C35,proboscis and neck motor
+BANC,IN18B037,C35,proboscis and neck motor
+BANC,IN18B040,C35,proboscis and neck motor
+BANC,IN19A057,C35,proboscis and neck motor
+BANC,IN19A063,C35,proboscis and neck motor
+BANC,IN19A071,C35,proboscis and neck motor
+BANC,IN19A076,C35,proboscis and neck motor
+BANC,IN19A081,C35,proboscis and neck motor
+BANC,IN19A083,C35,proboscis and neck motor
+BANC,IN20A.22A084,C35,proboscis and neck motor
+BANC,IN20A.22A090,C35,proboscis and neck motor
+BANC,IN20A.22A092,C35,proboscis and neck motor
+BANC,IN27X005,C35,proboscis and neck motor
+BANC,INXXX004,C35,proboscis and neck motor
+BANC,INXXX078,C35,proboscis and neck motor
+BANC,INXXX444,C35,proboscis and neck motor
+BANC,LAL013,C35,proboscis and neck motor
+BANC,MN1,C35,proboscis and neck motor
+BANC,MN2Da,C35,proboscis and neck motor
+BANC,MN2Db,C35,proboscis and neck motor
+BANC,MN6,C35,proboscis and neck motor
+BANC,MN7,C35,proboscis and neck motor
+BANC,MN8,C35,proboscis and neck motor
+BANC,MN9,C35,proboscis and neck motor
+BANC,MNhm42,C35,proboscis and neck motor
+BANC,MNx04,C35,proboscis and neck motor
+BANC,MTe10,C35,proboscis and neck motor
+BANC,MTe15,C35,proboscis and neck motor
+BANC,OA-VUMa1,C35,proboscis and neck motor
+BANC,PS052,C35,proboscis and neck motor
+BANC,PS082,C35,proboscis and neck motor
+BANC,PVLP011,C35,proboscis and neck motor
+BANC,PVLP140,C35,proboscis and neck motor
+BANC,"SLP104,SLP205",C35,proboscis and neck motor
+BANC,SMP592,C35,proboscis and neck motor
+BANC,trochanter_extensor_LinJ,C35,proboscis and neck motor
+FAFB,CB0106,C35,proboscis and neck motor
+FAFB,CB0108,C35,proboscis and neck motor
+FAFB,CB0149,C35,proboscis and neck motor
+FAFB,CB0213,C35,proboscis and neck motor
+FAFB,CB0509,C35,proboscis and neck motor
+FAFB,CB0522,C35,proboscis and neck motor
+FAFB,CB0538,C35,proboscis and neck motor
+FAFB,CB0663,C35,proboscis and neck motor
+FAFB,CB0750,C35,proboscis and neck motor
+FAFB,CB0786,C35,proboscis and neck motor
+FAFB,CB0891,C35,proboscis and neck motor
+FAFB,CB0922,C35,proboscis and neck motor
+FAFB,CvN11,C35,proboscis and neck motor
+FAFB,CvN4,C35,proboscis and neck motor
+FAFB,CvN7,C35,proboscis and neck motor
+FAFB,DNg22,C35,proboscis and neck motor
+FAFB,DNg76,C35,proboscis and neck motor
+FAFB,DNg93,C35,proboscis and neck motor
+FAFB,DNg94,C35,proboscis and neck motor
+FAFB,DNge009,C35,proboscis and neck motor
+FAFB,DNge024,C35,proboscis and neck motor
+FAFB,DNge081,C35,proboscis and neck motor
+FAFB,DNge104,C35,proboscis and neck motor
+FAFB,DNge105,C35,proboscis and neck motor
+FAFB,EL,C35,proboscis and neck motor
+FAFB,EPG,C35,proboscis and neck motor
+FAFB,ExR8,C35,proboscis and neck motor
+FAFB,Li03,C35,proboscis and neck motor
+FAFB,Li09,C35,proboscis and neck motor
+FAFB,Li11,C35,proboscis and neck motor
+FAFB,MN1,C35,proboscis and neck motor
+FAFB,MN2Da,C35,proboscis and neck motor
+FAFB,MN3L,C35,proboscis and neck motor
+FAFB,MN3M,C35,proboscis and neck motor
+FAFB,MN4a,C35,proboscis and neck motor
+FAFB,MN6,C35,proboscis and neck motor
+FAFB,MN7,C35,proboscis and neck motor
+FAFB,MN8,C35,proboscis and neck motor
+FAFB,MN9,C35,proboscis and neck motor
+FAFB,MNx04,C35,proboscis and neck motor
+FAFB,MTe10,C35,proboscis and neck motor
+FAFB,OA-VUMa1,C35,proboscis and neck motor
+FAFB,PS082,C35,proboscis and neck motor
+FAFB,PS084,C35,proboscis and neck motor
+FAFB,PVLP140,C35,proboscis and neck motor
+FAFB,VCvN3,C35,proboscis and neck motor

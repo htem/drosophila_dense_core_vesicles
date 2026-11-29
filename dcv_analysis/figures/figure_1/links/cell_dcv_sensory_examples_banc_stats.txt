@@ -1,0 +1,15 @@
+Figure 5(b): example neurons of the most DCV-rich brain and nerve-cord afferent types, with an EM inset at one bouton
+---------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-09 19:45:08
+
+Types ranked on the BANC axonal cut's type medians (data/cell_dcv_threshold_banc.rds), all detections per um3 of axon.
+Neuron: right side, most input + output connections. Dots: every NP whole-cell detection (fig3final flags), one glyph size per view (not to scale).
+Inset: the axonal NP-DCV with a presynapse within 1 um and the most axonal NP-DCVs within 1 um (3D); the section near it holding a presynapse with the most NP-DCV profiles; 2 um field (o2/scripts/fig5_bouton_insets.py).
+Inset masks: filled, NP-DCV profiles on the drawn section; dashed outlines, the neuron's NP-DCVs on the sections immediately above and below that the drawn section does not cut (ASB 2026-11-09).
+
+|cell_type |where         |        f|root_id            | n_syn| n_type| n_np_dcv|
+|:---------|:-------------|--------:|:------------------|-----:|------:|--------:|
+|CB4246    |central brain | 121.8131|720575941638595701 |  1134|      3|     8238|
+|SAxx02    |nerve cord    | 170.8846|720575941474229297 |  2326|     11|    28487|
+|SNcb01    |central brain | 117.3593|720575941577853273 |  1333|      7|     9153|
+|SNabg11   |nerve cord    | 153.8336|720575941538040306 |  2638|     12|     9802|

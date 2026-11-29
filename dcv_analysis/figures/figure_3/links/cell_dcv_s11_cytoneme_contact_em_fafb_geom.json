@@ -1,0 +1,12 @@
+{
+  "w_in": 3.9322,
+  "h_in": 6.72,
+  "left": 0,
+  "right": 3.9322,
+  "top": 0.0711,
+  "bottom": 6.6489,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_s11_cytoneme_contact_em_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

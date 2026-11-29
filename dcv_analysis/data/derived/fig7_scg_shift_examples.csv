@@ -1,0 +1,16 @@
+cluster,cluster_name,sensory,effector,before_pct,after_pct,d
+C32,antennal lobe local,antenna,CX output,32.67638967832873,51.07873061992287,18.40234094159414
+C32,antennal lobe local,antenna,circadian neurons,66.05106602444386,81.39953155228334,15.34846552783948
+C32,antennal lobe local,antenna,corpus_allatum (visceral),12.96626257109702,24.213078947285,11.246816376187969
+C32,antennal lobe local,retina,CX input,30.07369348647438,18.926701196649752,-11.14699228982463
+C8,proboscis motor and leg premotor,middle_leg,CX output,27.122367575209278,34.472940842614555,7.350573267405281
+C8,proboscis motor and leg premotor,antenna,CX output,32.67638967832873,22.39647414036623,-10.27991553796249
+C2,pharyngeal and neurosecretory,anterior_digestive_tract,crop (motor),66.47781161837497,56.46634796422904,-10.01146365414593
+C2,pharyngeal and neurosecretory,pharynx,crop (motor),18.90971438619756,23.82360059887115,4.91388621267358
+C2,pharyngeal and neurosecretory,antenna,PAM DANs,72.90687813875076,62.11467738675077,-10.79220075199998
+C1,DH44 neurosecretory,antenna,retrocerebral_complex (visceral),42.48082661848201,32.857174347462184,-9.62365227101982
+C13,pars lateralis and clock,antenna,retrocerebral_complex (visceral),42.48082661848201,30.07573859035084,-12.40508802813116
+C12,clock and insulin-producing,antenna,retrocerebral_complex (visceral),42.48082661848201,38.51944316568922,-3.96138345279278
+C4,abdominal motor,abdomen,reproductive_tract (visceral),31.421801986671937,40.42293106514284,9.0011290784709
+C5,abdominal neurosecretory,abdomen,reproductive_tract (visceral),31.421801986671937,37.30020432278765,5.87840233611571
+C14,accessory medulla clock,retina,circadian neurons,15.140918825689582,19.07938547835173,3.93846665266214

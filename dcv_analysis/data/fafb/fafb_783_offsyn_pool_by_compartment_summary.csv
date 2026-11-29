@@ -1,0 +1,49 @@
+convention,cohort,cls,n_neurons,pooled,per_neuron_median,per_neuron_mean,lead_frac,note
+"A all off-synapse DCVs, 4 SWC classes",all,axon,6930,0.23861711377952277,0.22158262655711636,0.23742624996241707,0.141991341991342,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",all,dendrite,6930,0.35268893534248086,0.15392557138328772,0.2018172012645262,0.11096681096681096,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",all,linker,6930,0.04366203936774606,0.04231848822824754,0.05556136625977539,0.001875901875901876,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",all,pn,6930,0.36503191151025033,0.5164604062590314,0.5051951825132813,0.7451659451659451,the arbour lane's convention (perisomatic kept)
+B perisomatic<=5um as its own class,all,perisomatic<=5um,6930,0.2921239197386163,0.4576653554828912,0.45347339487386146,0.6841269841269841,nothing dropped
+B perisomatic<=5um as its own class,all,axon,6930,0.2385008670712216,0.2215306470504949,0.2373231033609984,0.1795093795093795,nothing dropped
+B perisomatic<=5um as its own class,all,dendrite,6930,0.3303092813892277,0.1508692096511126,0.18870979925880094,0.1163059163059163,nothing dropped
+B perisomatic<=5um as its own class,all,linker,6930,0.04365600543203727,0.04231848822824754,0.05555118369790026,0.002886002886002886,nothing dropped
+B perisomatic<=5um as its own class,all,pn,6930,0.0954099263688971,0.04405933986558633,0.06494251880843893,0.01717171717171717,nothing dropped
+"C perisomatic<=5um DROPPED, trunk = linker+pn",all,axon,6930,0.33692460265524865,0.4317172614241886,0.4290228330539392,0.5425685425685426,the transit lane's convention
+"C perisomatic<=5um DROPPED, trunk = linker+pn",all,dendrite,6930,0.46662020458052605,0.3087806967447173,0.33781473508715754,0.3414141414141414,the transit lane's convention
+"C perisomatic<=5um DROPPED, trunk = linker+pn",all,trunk (linker+pn),6930,0.19645519276422532,0.20066964535671494,0.2331624318589034,0.11601731601731602,the transit lane's convention
+B perisomatic<=10um as its own class,all,perisomatic<=10um,6930,0.3774345328655129,0.4887080940864196,0.4868086337314676,0.7378066378066378,nothing dropped
+B perisomatic<=10um as its own class,all,axon,6930,0.2384015474215017,0.2215306470504949,0.23728766392932163,0.1621933621933622,nothing dropped
+B perisomatic<=10um as its own class,all,dendrite,6930,0.29328793535380115,0.15006969334926323,0.18202620756527563,0.09422799422799423,nothing dropped
+B perisomatic<=10um as its own class,all,linker,6930,0.04364970450802279,0.04231848822824754,0.0555409014316069,0.0025974025974025974,nothing dropped
+B perisomatic<=10um as its own class,all,pn,6930,0.0472262798511615,0.027777777777777776,0.03833659334232827,0.0031746031746031746,nothing dropped
+"C perisomatic<=10um DROPPED, trunk = linker+pn",all,axon,6930,0.3829341009208305,0.4581787713132891,0.4500849219334826,0.5678210678210678,the transit lane's convention
+"C perisomatic<=10um DROPPED, trunk = linker+pn",all,dendrite,6930,0.4710957334394599,0.32487660185567363,0.35210541324530487,0.3565656565656566,the transit lane's convention
+"C perisomatic<=10um DROPPED, trunk = linker+pn",all,trunk (linker+pn),6930,0.1459701656397096,0.16666666666666666,0.19780966482121254,0.07561327561327562,the transit lane's convention
+D off-synapse fraction WITHIN compartment (>=10 DCVs),all,axon,6730,0.14744220489772705,0.11501624838454522,0.13753770047359004,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),all,dendrite,6873,0.44954036963722604,0.39909297052154197,0.48523099046660007,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),all,linker,6504,0.5264151708660246,0.6258695002773866,0.6365216585204705,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),all,pn,6742,0.9853989883235728,1.0,0.9895844013040235,,fraction of the compartment's DCVs > 1 um from an own presynapse
+"A all off-synapse DCVs, 4 SWC classes",n_pre>=20 & n_dcv>=100,axon,6836,0.2595594032972757,0.22389084795801215,0.24046315283594133,0.14379754242246928,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",n_pre>=20 & n_dcv>=100,dendrite,6836,0.2989611831588239,0.15283343464348384,0.19396604286009853,0.10196021064950263,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",n_pre>=20 & n_dcv>=100,linker,6836,0.04732409198583304,0.04279477627400831,0.056041241143867236,0.0017554125219426564,the arbour lane's convention (perisomatic kept)
+"A all off-synapse DCVs, 4 SWC classes",n_pre>=20 & n_dcv>=100,pn,6836,0.3941553215580673,0.5178438650173476,0.5095295631600929,0.7524868344060854,the arbour lane's convention (perisomatic kept)
+B perisomatic<=5um as its own class,n_pre>=20 & n_dcv>=100,perisomatic<=5um,6836,0.3085681513297798,0.45913173286347064,0.4550373464199554,0.6891456992393212,nothing dropped
+B perisomatic<=5um as its own class,n_pre>=20 & n_dcv>=100,axon,6836,0.259432544209984,0.22384655899634337,0.24035858789330952,0.1818314803978935,nothing dropped
+B perisomatic<=5um as its own class,n_pre>=20 & n_dcv>=100,dendrite,6836,0.2831810664939161,0.1495229731230605,0.18341857556459656,0.10942071386775892,nothing dropped
+B perisomatic<=5um as its own class,n_pre>=20 & n_dcv>=100,linker,6836,0.04731750720087027,0.04279477627400831,0.05603091856431858,0.0027794031597425397,nothing dropped
+B perisomatic<=5um as its own class,n_pre>=20 & n_dcv>=100,pn,6836,0.10150073076544978,0.044419216454779004,0.0651545715578199,0.01682270333528379,nothing dropped
+"C perisomatic<=5um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,axon,6836,0.3752105789007716,0.4357629703601337,0.43445021963662367,0.54959040374488,the transit lane's convention
+"C perisomatic<=5um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,dendrite,6836,0.4095574524640966,0.3061412373474437,0.3314142623872794,0.33543007606787595,the transit lane's convention
+"C perisomatic<=5um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,trunk (linker+pn),6836,0.21523196863513183,0.20162949688039294,0.23413551797609702,0.114979520187244,the transit lane's convention
+B perisomatic<=10um as its own class,n_pre>=20 & n_dcv>=100,perisomatic<=10um,6836,0.3771733359563698,0.4878136377207833,0.48597198140872166,0.7390286717378584,nothing dropped
+B perisomatic<=10um as its own class,n_pre>=20 & n_dcv>=100,axon,6836,0.2593241574840481,0.22384655899634337,0.24032266114352596,0.16427735517846695,nothing dropped
+B perisomatic<=10um as its own class,n_pre>=20 & n_dcv>=100,dendrite,6836,0.26548023215504335,0.14885112801969874,0.1792461621162722,0.09128145114101814,nothing dropped
+B perisomatic<=10um as its own class,n_pre>=20 & n_dcv>=100,linker,6836,0.047310631053741,0.04279477627400831,0.056020494909343015,0.00248683440608543,nothing dropped
+B perisomatic<=10um as its own class,n_pre>=20 & n_dcv>=100,pn,6836,0.05071164335079777,0.027975401347326095,0.038438700422137206,0.002925687536571094,nothing dropped
+"C perisomatic<=10um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,axon,6836,0.4163664988271631,0.4615516017975875,0.4557739951884225,0.5751901696898771,the transit lane's convention
+"C perisomatic<=10um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,dendrite,6836,0.42625058861713405,0.3215565362015533,0.3457885931654094,0.3504973668812171,the transit lane's convention
+"C perisomatic<=10um DROPPED, trunk = linker+pn",n_pre>=20 & n_dcv>=100,trunk (linker+pn),6836,0.15738291255570286,0.1674642791720095,0.19843741164616813,0.0743124634289058,the transit lane's convention
+D off-synapse fraction WITHIN compartment (>=10 DCVs),n_pre>=20 & n_dcv>=100,axon,6715,0.14703973044388652,0.11482568544634549,0.13649105659872132,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),n_pre>=20 & n_dcv>=100,dendrite,6781,0.3882234119737718,0.3944223107569721,0.4790140660790199,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),n_pre>=20 & n_dcv>=100,linker,6486,0.5248790109924201,0.625,0.6359704000646179,,fraction of the compartment's DCVs > 1 um from an own presynapse
+D off-synapse fraction WITHIN compartment (>=10 DCVs),n_pre>=20 & n_dcv>=100,pn,6719,0.9852653235187613,1.0,0.9895656180668919,,fraction of the compartment's DCVs > 1 um from an own presynapse

@@ -1,0 +1,52 @@
+Alignment of each DCV-rich group's sensory input with the senses that gain drive when its partners' gain is raised
+------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 12:19:01
+
+Model: BANC, gain x1.34 at the partners of each of 35 shared connectivity groups (SCGs; drawn as C1-C35) of DCV-rich cell types.
+Per SCG: Spearman rho over 24 sensory body parts between input specificity (a sense's share of the SCG's own sensory input minus its mean share over SCGs) and the mean shift in that sense's share of drive over 46 target groups (percentage points, centred per sense over SCGs).
+Efferent rule (rule 17b): the flow table is Figure 7e's (fig6_cluster_sensory_effector_flow_unsigned_sil.csv), in which efferent member neurons are not sources; counts in the f7ce_realloc sidecar.
+Points (matched, an SCG's inputs against its own shifts): n = 35; median rho 0.3922; range -0.3870 to 0.7600; 31 of 35 positive.
+Band and dashed line (mismatched, one SCG's inputs against another's shifts): n = 1,190 ordered pairs; 5th percentile -0.4597, median 0.0283, 95th percentile 0.5341.
+Matched SCGs above the mismatched median: 31 of 35; above the mismatched 95th percentile: 12 of 35; below its 5th percentile: 0.
+Permutation P (mean matched rho against 10,000 shuffled pairings of inputs with shifts, seed 0; data/derived/fig7_scg_shift_stats.csv, alignment_perm_p): 9.999e-05. Not drawn.
+Solid line: zero. The band's ends are type-7 quantiles (R default) of the 1,190 mismatched rho values.
+Named on the plot: C32 (antennal lobe; table name 'antennal lobe local'); C8 (proboscis, leg premotor; table name 'proboscis motor and leg premotor'); C2 (pharyngeal, neurosecretory; table name 'pharyngeal and neurosecretory'); C1 (DH44 neurosecretory; table name 'DH44 neurosecretory').
+Source: data/derived/fig7_scg_shift_alignment_null.csv, data/derived/fig7_scg_shift_by_scg.csv and data/derived/fig7_scg_shift_stats.csv, read as written by python/influence/fig7_scg_shift_summary.py; nothing is recomputed from the model here.
+
+| rank|group |name                                   |     rho|named_on_plot |
+|----:|:-----|:--------------------------------------|-------:|:-------------|
+|    1|C24   |lateral horn to superior brain         | -0.3870|              |
+|    2|C20   |lobula tangential to lateral brain     | -0.2852|              |
+|    3|C16   |lateral posterior clock and descending | -0.1913|              |
+|    4|C25   |subesophageal zone projection          | -0.1165|              |
+|    5|C28   |fan-shaped body and round body         |  0.1096|              |
+|    6|C15   |circadian superior brain               |  0.1452|              |
+|    7|C23   |medulla centrifugal                    |  0.1948|              |
+|    8|C7    |inferior brain descending              |  0.2070|              |
+|    9|C33   |dorsal clock neurons                   |  0.2096|              |
+|   10|C27   |fan-shaped body columnar               |  0.2200|              |
+|   11|C3    |pharyngeal motor                       |  0.2374|              |
+|   12|C30   |lateral horn local and output          |  0.2504|              |
+|   13|C18   |lateral brain descending               |  0.2930|              |
+|   14|C12   |clock and insulin-producing            |  0.3139|              |
+|   15|C13   |pars lateralis and clock               |  0.3148|              |
+|   16|C26   |lateral horn peptidergic output        |  0.3783|              |
+|   17|C35   |central complex peptidergic            |  0.3835|              |
+|   18|C31   |lateral horn local                     |  0.3922|              |
+|   19|C14   |accessory medulla clock                |  0.3939|              |
+|   20|C19   |lateral horn centrifugal               |  0.4183|              |
+|   21|C5    |abdominal neurosecretory               |  0.5165|              |
+|   22|C21   |fan-shaped body output                 |  0.5252|              |
+|   23|C4    |abdominal motor                        |  0.5330|              |
+|   24|C29   |cholinergic lateral horn               |  0.5478|              |
+|   25|C9    |leg premotor                           |  0.5617|              |
+|   26|C1    |DH44 neurosecretory                    |  0.5870|yes           |
+|   27|C6    |optic lobe intrinsic                   |  0.5974|              |
+|   28|C34   |wedge projection                       |  0.6191|              |
+|   29|C22   |dopaminergic superior brain            |  0.6287|              |
+|   30|C10   |wing and haltere motor                 |  0.6843|              |
+|   31|C17   |ventrolateral brain output             |  0.6870|              |
+|   32|C11   |leg motor neurons                      |  0.6878|              |
+|   33|C8    |proboscis motor and leg premotor       |  0.7261|yes           |
+|   34|C2    |pharyngeal and neurosecretory          |  0.7409|yes           |
+|   35|C32   |antennal lobe local                    |  0.7600|yes           |

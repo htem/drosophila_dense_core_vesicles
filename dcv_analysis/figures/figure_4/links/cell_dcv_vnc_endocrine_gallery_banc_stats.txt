@@ -1,0 +1,16 @@
+Nerve-cord endocrine gallery (rendered meshes, one tile per cell type, grouped by peptide class)
+------------------------------------------------------------------------------------------------
+Date: 2026-11-12 14:26:01
+
+Tiles drawn: 17 (16 cell types plus 1 key tile(s)), 3 rows of 6, saved 10.78 x 5.87 in.
+Neurons drawn: 35 across 16 roster types.
+Neurons per type (not printed on the tiles since 2026-11-09): EFFabg36 4, EFFabg38 4, EFFabg39 2, EFFabg44 3, EFFabg47 2, EFFabg48 4, EFFabg49 3, EN00B001 1, EN00B008_T2 1, EN00B008_T3 1, EN00B011 1, EN00B015 2, EN00B015_T1 1, EN00B025 1, EN27X010 2, ENXXX012 3.
+PEPTIDE CLASSES (tile order, largest block first): octopaminergic = 8 type(s); leucokinin (ABLK) = 6 type(s); CAPA = 1 type(s); FMRFa = 1 type(s). The assignment is the collaborators', from light microscopy -- immunostaining and driver-line anatomy, Deng et al. 2019 (octopaminergic EN/EFFabg types) and Zandawala et al. 2021 (ABLK/leucokinin, CAPA, FMRFa). It is TRANSCRIBED from the manuscript into VEG_CLASS, not derived from any measurement in this repo.
+ROSTER vs PAGE: 16 of the 19 roster types are drawn. EN00B008_T1, EN00B024, EFFabg50 are NOT drawn: banc_888 annotates every member of each as left-side and this page draws the right hemisphere. The manuscript's four-class sentence lists all 19 names, so the text and the page disagree on the count until either VEG_SIDE_FALLBACK is set TRUE (costs a grid row) or the sentence is cut.
+Highest-DCV nerve-cord visceral/circulatory types of 43, median soma DCV density: EN27X010 0.0767, EFFabg49 0.0415.
+SHARED DRAWING WINDOW. All tiles share one surface and one rotation, so they are one block and are drawn with the same coord_equal(xlim, ylim, expand = FALSE); until 2026-09-22 each ended in a bare coord_equal() and framed itself, so the cord silhouette drew at a different size in every tile.
+Window BANC nerve cord (vnc view), 16 endocrine tile(s): x [-1040790, -439820], y [-877694, -266515] (rotated nm, the frame every tile of this block shares); label band 137113 data units = 0.410 in for up to 2 label line(s); tile ink 1.83 in tall at 1.54 in wide; the drawn neurons take the frame to 1.13x x / 1.94x y of the neuropil surface's own extent.
+DCVs drawn: whole-cell NP-DCVs on the final class call (fig3final flags), data/banc/s15_gallery_np_dcv_final.csv.gz; one vintage for every tile.
+Tiles with no DCV drawn: none.
+Neurons gray (house mark_dark colour), NP-DCV detections amber (dcv_em, whole cell), at most 800 drawn per tile (uniform subsample), dot size 0.1. The count-colour breaks (VEG_BREAKS) are no longer used by this page.
+Faces per neuron: 12% of each mesh, floored at 40000, so the largest arbors are not drawn faintest.

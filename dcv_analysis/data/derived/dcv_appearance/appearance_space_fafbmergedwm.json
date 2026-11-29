@@ -1,0 +1,53 @@
+{
+ "tag": "fafbmergedwm",
+ "date": "2026-09-11",
+ "sources": {
+  "soma": "data/dcv_new/appearance_features_fafbsoma_b3.parquet",
+  "cell": "data/dcv_new/appearance_features_fafbcell_full.parquet"
+ },
+ "n_available": {
+  "soma": 23446303,
+  "cell": 199990360
+ },
+ "imbalance_before_balancing": 8.529718309961277,
+ "per_source_drawn": 23446303,
+ "n_detections": 46892606,
+ "n_soma_final": 23446303,
+ "n_cell_final": 23446303,
+ "features": [
+  "cal_spread",
+  "equiv_diam",
+  "cal_p50",
+  "cal_contrast",
+  "contrast_cnr",
+  "shell_mean",
+  "core_frac"
+ ],
+ "dropped_no_transfer": [
+  "eccentricity",
+  "axis_ratio",
+  "circularity"
+ ],
+ "normalise_mode": "all",
+ "rank_normalised_within_model": [
+  "cal_spread",
+  "equiv_diam",
+  "cal_p50",
+  "cal_contrast",
+  "contrast_cnr",
+  "shell_mean",
+  "core_frac"
+ ],
+ "explained_variance_ratio": [
+  0.5278238496894928,
+  0.262252062919329,
+  0.123195898724157,
+  0.07092145215506593,
+  0.014644005329547906,
+  0.0011627311824015875,
+  5.836425500138815e-15
+ ],
+ "seed": 42,
+ "policy": "feature set and normalisation from C2's paired-detector measurement on 14.7 M vesicles found by both models; balance from C3 and ASB's 2026-09-11 'we can do sample balanced'",
+ "producer": "o2/scripts/figure5cell_merged_space.py"
+}

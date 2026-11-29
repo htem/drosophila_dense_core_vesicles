@@ -1,0 +1,99 @@
+Figure S3. Exemplar cell types across the DCV range, in both connectomes. Related to Figure 1.
+
+What the DCV-rich threshold of Figure 1 picks out, shown as neurons: three exemplar cell types
+per class in each connectome. Meshes are gray with the type's median soma DCV percentile within
+its own dataset under the name (bold names: DCV-rich types); only NP-DCVs are drawn (amber);
+circular insets are real EM through one soma, NP-DCVs masked. Scale bars: 100 µm for the
+anatomy (first tile of each connectome), 500 nm for the EM (every inset).
+
+(a) FAFB brain cell types with published evidence of neuropeptide expression (citations in
+Supplemental Data 3). Each rendering shows the type's member neurons as gray segmentation
+meshes behind that type's individual cell-model NP-DCV detections (amber); the circular inset
+is real EM through one soma, each NP-DCV a translucent mask of its own instance and detections
+of non-NP kinds left unmasked, so some dark vesicles carry no mask (scale bar, 500 nm).
+SEZ_NSC_Hugin (FAFB). known peptidergic. 3 of the 3 soma-DCV-scored neurons of the type, drawn
+plainly from segmentation meshes, with their 57,444 NP-DCV detections (cell model) as dots (a
+uniform random 15,000 of them drawn, so the marks do not tile the arbor solid). Type median
+soma DCV density 0.0864 (>99th percentile within FAFB); known peptide(s): hug. DNc01 (FAFB).
+known peptidergic. 2 of the 2 soma-DCV-scored neurons of the type, drawn plainly from
+segmentation meshes, with their 350,327 NP-DCV detections (cell model) as dots (a uniform
+random 15,000 of them drawn, so the marks do not tile the arbor solid). Type median soma DCV
+density 0.0137 (98th percentile within FAFB); known peptide(s): sifa. AstA1 (FAFB). known
+peptidergic. 2 of the 2 soma-DCV-scored neurons of the type, drawn plainly from segmentation
+meshes, with their 82,117 NP-DCV detections (cell model) as dots (a uniform random 15,000 of
+them drawn, so the marks do not tile the arbor solid). Type median soma DCV density 0.0139
+(98th percentile within FAFB); known peptide(s): asta.
+
+(b) FAFB cell types ABOVE the DCV-rich threshold with no published neuropeptide assignment, top
+three by median density: candidate neuropeptidergic discoveries (Supplemental Data 3). DGI
+(FAFB). above threshold, no known peptide. 2 of the 2 soma-DCV-scored neurons of the type,
+drawn plainly from segmentation meshes, with their 524,081 NP-DCV detections (cell model) as
+dots (a uniform random 15,000 of them drawn, so the marks do not tile the arbor solid). Type
+median soma DCV density 0.0991 (>99th percentile within FAFB). cM08a (FAFB). above threshold,
+no known peptide. 4 of the 5 soma-DCV-scored neurons of the type, drawn plainly from
+segmentation meshes, with their 703,681 NP-DCV detections (cell model) as dots (a uniform
+random 15,000 of them drawn, so the marks do not tile the arbor solid). Type median soma DCV
+density 0.062 (>99th percentile within FAFB). SLP363 (FAFB). above threshold, no known peptide.
+2 of the 2 soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with
+their 20,134 NP-DCV detections (cell model) as dots (a uniform random 15,000 of them drawn, so
+the marks do not tile the arbor solid). Type median soma DCV density 0.052 (>99th percentile
+within FAFB).
+
+(c) The FAFB negative end, chosen by the data: cell types whose median somatic DCV density sits
+below the 5th percentile of the cell-type distribution (n >= 4, one region), lowest first.
+CB1725 (FAFB). bottom 5th percentile. 4 of the 4 soma-DCV-scored neurons of the type, drawn
+plainly from segmentation meshes, with their 3,058 NP-DCV detections (cell model) as dots. Type
+median soma DCV density 0.000647 (3rd percentile within FAFB). CB2712 (FAFB). bottom 5th
+percentile. 4 of the 5 soma-DCV-scored neurons of the type, drawn plainly from segmentation
+meshes, with their 1,765 NP-DCV detections (cell model) as dots. Type median soma DCV density
+0.000869 (7th percentile within FAFB). TuBu01a (FAFB). bottom 5th percentile. 4 of the 4
+soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their 1,295
+NP-DCV detections (cell model) as dots. Type median soma DCV density 0.000871 (7th percentile
+within FAFB).
+
+(d) BANC nerve-cord cell types with evidence of neuropeptide expression, protein-level except
+AN27X013 (ITP, driver-line match), highest median density first; gray member meshes behind the
+type's whole-cell NP-DCV detections (amber), circular EM inset through one soma. AN27X013's
+ascending axon leaves the frame toward the brain. EN27X010 (BANC). known peptidergic. 5 of the
+5 soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their
+106,534 NP-DCV detections (cell model) as dots (a uniform random 15,000 of them drawn, so the
+marks do not tile the arbor solid). Type median soma DCV density 0.0767 (>99th percentile
+within BANC); known peptide(s): fmrfa. AN27X013 (BANC). known peptidergic. 4 of the 4
+soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their 156,643
+NP-DCV detections (cell model) as dots (a uniform random 15,000 of them drawn, so the marks do
+not tile the arbor solid). Type median soma DCV density 0.0288 (99th percentile within BANC);
+known peptide(s): itp. EFFabg47 (BANC). known peptidergic. 4 of the 4 soma-DCV-scored neurons
+of the type, drawn plainly from segmentation meshes, with their 34,344 NP-DCV detections (cell
+model) as dots (a uniform random 15,000 of them drawn, so the marks do not tile the arbor
+solid). Type median soma DCV density 0.0115 (94th percentile within BANC); known peptide(s):
+dh44, lk.
+
+(e) BANC nerve-cord cell types ABOVE the DCV-rich threshold with no published neuropeptide
+assignment, top three by median density (Supplemental Data 3, banc_vnc tier). IN12B029, which
+would otherwise be shown, is left out: its EM appears to hold many dense core vesicles the
+detector missed. IN13B029 (BANC). above threshold, no known peptide. 6 of the 6 soma-DCV-scored
+neurons of the type, drawn plainly from segmentation meshes, with their 129,266 NP-DCV
+detections (cell model) as dots (a uniform random 15,000 of them drawn, so the marks do not
+tile the arbor solid). Type median soma DCV density 0.0847 (>99th percentile within BANC).
+IN13B017 (BANC). above threshold, no known peptide. 6 of the 6 soma-DCV-scored neurons of the
+type, drawn plainly from segmentation meshes, with their 161,936 NP-DCV detections (cell model)
+as dots (a uniform random 15,000 of them drawn, so the marks do not tile the arbor solid). Type
+median soma DCV density 0.0685 (>99th percentile within BANC). IN12B032 (BANC). above
+threshold, no known peptide. 5 of the 5 soma-DCV-scored neurons of the type, drawn plainly from
+segmentation meshes, with their 47,451 NP-DCV detections (cell model) as dots (a uniform random
+15,000 of them drawn, so the marks do not tile the arbor solid). Type median soma DCV density
+0.0684 (>99th percentile within BANC).
+
+(f) The BANC nerve-cord negative end: cell types whose median somatic DCV density sits below
+the 5th percentile of the cell-type distribution (n >= 4, one region), lowest first. Their EM
+insets hold few or no NP-DCVs. AN07B060 (BANC). bottom 5th percentile. 6 of the 8
+soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their 2,453
+NP-DCV detections (cell model) as dots. Type median soma DCV density 0.00142 (5th percentile
+within BANC). AN08B071 (BANC). bottom 5th percentile. 6 of the 6 soma-DCV-scored neurons of the
+type, drawn plainly from segmentation meshes, with their 3,389 NP-DCV detections (cell model)
+as dots. Type median soma DCV density 0.00146 (5th percentile within BANC). IN07B080 (BANC).
+bottom 5th percentile. 6 of the 7 soma-DCV-scored neurons of the type, drawn plainly from
+segmentation meshes, with their 1,375 NP-DCV detections (cell model) as dots. Type median soma
+DCV density 0.00162 (7th percentile within BANC).
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

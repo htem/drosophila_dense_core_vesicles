@@ -1,0 +1,5 @@
+dataset,group,n,n_with_np_dcv,pct_with_np_dcv,pct_with_10_np_dcvs,pct_with_2_np_dcvs,pct_with_3_np_dcvs,pct_with_4_np_dcvs,pct_with_5_np_dcvs,median_np_dcvs
+banc,neurons,175758,174789,99.45,97.95,99.14,98.88,98.67,98.47,232.0
+banc,glia,12750,11946,93.69,74.45,89.9,86.69,83.88,81.82,52.0
+fafb,neurons,139408,139326,99.94,99.31,99.91,99.87,99.81,99.75,213.0
+fafb,glia,5429,5191,95.62,78.65,93.65,91.86,89.72,87.71,68.0

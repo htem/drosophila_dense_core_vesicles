@@ -1,0 +1,40 @@
+LM-EM matches, FAFB: neuropeptide cell types (M. Zandawala)
+-----------------------------------------------------------
+Date: 2026-11-29 02:20:26
+
+Rows: 6 peptides; mesh scale 0.60 of Meet's render (one scale per column; mesh scale bar 100 um under the last row)
+Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/peptidergic_threshold.rds, dcv_rich_types()): DN1pA, SEZ_NSC_CAPA, SLP374, DNp27, Sm15, Pm09, MLt5
+Row CNMa: ISN; DN1pA; LM image(s): data/derived/lm_images/fafb_CNMa.png (field width 587 um); scale bars 50 um
+Row CAPA: SEZ_NSC_CAPA; SLP374; LM image(s): data/derived/lm_images/fafb_CAPA.png (field width 603 um); scale bars 50 um
+Row Trissin: DNp27; LM image(s): data/derived/lm_images/fafb_Trissin.png (field width 512 um); scale bars 50 um
+Row CCHa1: Sm15; LM image(s): data/derived/lm_images/fafb_CCHa1.png (field width 590 um); scale bars 50 um
+Row AstA: Pm05; Pm09; LM image(s): data/derived/lm_images/fafb_AstA.png (field width 212 um); scale bars 50 um
+Row AstC: MLt5; LM image(s): data/derived/lm_images/fafb_AstC.png (field width 162 um); scale bars 50 um
+Row CNMa neurons per type: ISN n = 4; DN1pA n = 8
+Row CAPA neurons per type: SEZ_NSC_CAPA n = 2; SLP374 n = 2
+Row Trissin neurons per type: DNp27 n = 2
+Row CCHa1 neurons per type: Sm15 n = 116
+Row AstA neurons per type: Pm05 n = 148; Pm09 n = 73
+Row AstC neurons per type: MLt5 n = 68
+Row CNMa EM inset: ISN, soma 720575940617785817 (the type's neuron with the most somatic detections), section 1752, 12 NP-DCV masks; 0.62 in on the page, bl
+Row CAPA EM inset: SEZ_NSC_CAPA, soma 720575940620829878 (the type's neuron with the most somatic detections), section 4743, 15 NP-DCV masks; 0.59 in on the page, bl
+Row Trissin EM inset: DNp27, soma 720575940628731140 (the type's neuron with the most somatic detections), section 5547, 78 NP-DCV masks; 0.48 in on the page, tr
+Row CCHa1 EM inset: Sm15, soma 720575940631932943 (the type's neuron with the most somatic detections), section 3121, 40 NP-DCV masks; 0.64 in on the page, free
+Row AstA EM inset: Pm09, soma 720575940631362553 (the type's neuron with the most somatic detections), section 5189, 33 NP-DCV masks; 0.64 in on the page, free
+Row AstC EM inset: MLt5, soma 720575940628601621 (the type's neuron with the most somatic detections), section 5380, 19 NP-DCV masks; 0.64 in on the page, free
+EM insets: python/build_exemplar_em_insets.py lmem_fafb (S2's builder and style: 3 um field, one section, NP-DCV masks of the v6 instance volume in dcv_em amber, white 500 nm bar) from data/derived/dcv_appearance/fafb_lmem_em_coords.csv (o2/scripts/export_em_coords_v6.py insets_lmem_fafb, DCV_EM_NP_ONLY=1); S2's size and overlap rule (0.64 to 0.46 in, clear of the neuron's ink)
+Row CNMa NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): ISN 29,439 of 32,558 detections NP, 1,906 drawn; DN1pA 86,421 of 90,330 detections NP, 5,645 drawn
+Row CAPA NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): SEZ_NSC_CAPA  58,613 of  63,079 detections NP, 2,048 drawn; SLP374 150,001 of 152,715 detections NP, 5,503 drawn
+Row Trissin NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): DNp27 662,933 of 719,230 detections NP, 7,551 drawn
+Row CCHa1 NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): Sm15 145,026 of 155,441 detections NP, 7,551 drawn
+Row AstA NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): Pm05 545,386 of 778,114 detections NP, 4,791 drawn; Pm09 317,595 of 387,971 detections NP, 2,760 drawn
+Row AstC NP-DCVs (whole-cell v2, is_np of fig3final_fafbcellcore3; np_dcv_final_fafb.parquet): MLt5 167,849 of 205,776 detections NP, 7,551 drawn
+Row CNMa view: brain
+Row CAPA view: brain
+Row Trissin view: brain
+Row CCHa1 view: brain
+Row AstA view: brain
+Row AstC view: brain
+Meshes REDRAWN here: rendered meshes (filled, outlined mesh faces, decimated to 30000 faces; 20000-vertex clouds set the window), dark grey #505050 (first type) / light grey #8C8C8C (second type), NP-DCVs amber / blue; at most 7,551 detections drawn per row (uniform subsample, S2's cap scaled by tile area); members from fafb.meta (cell_type); cell types per peptide from Meet's final page (FAFB: LNd_b out of the ground truth); one scale per column
+Source: data/external/meet_galleries/fafb_np_gallery.pdf (M. Zandawala, final 2026-10-23)
+producer: R/analysis/thm/{fafb,banc}_np_gallery.R (Meet's rows, LM placement); python/em_panels/extract_lm_images.py (LM images, scales); o2/scripts/gallery_np_final_extract.py (NP-DCV extract); R/figures/panels_lmem_galleries.R (redraw, layout, labels)

@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 2.6,
+  "left": 1.2365,
+  "right": 10.7269,
+  "top": 0.254,
+  "bottom": 1.9009,
+  "n_panels": 3,
+  "x_axis": true,
+  "asset": "rule_candidates_by_region_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

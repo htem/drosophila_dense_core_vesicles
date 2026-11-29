@@ -1,0 +1,81 @@
+Date: 2026-11-26
+producer: o2/fig2_redirect/pool_rd.py --dataset banc
+{
+ "dataset": "banc",
+ "rows_mask": "/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/redirect/banc/runs/sup_q64b_heldout_mask.parquet",
+ "neurons": 1492,
+ "types": 399,
+ "n_max": 64,
+ "K": 256,
+ "draws": 10,
+ "null_top1": 0.002640750670241287,
+ "null_top1_q975": 0.006032171581769437,
+ "null_top10": 0.025770777479892763,
+ "by_n": {
+  "1": {
+   "top1_mean": 0.004758713136729223,
+   "top1_min": 0.0013404825737265416,
+   "top1_max": 0.00804289544235925,
+   "top10_mean": 0.042359249329758715,
+   "top10_min": 0.03820375335120643,
+   "top10_max": 0.045576407506702415
+  },
+  "2": {
+   "top1_mean": 0.007439678284182305,
+   "top1_min": 0.004021447721179625,
+   "top1_max": 0.010723860589812333,
+   "top10_mean": 0.05127345844504021,
+   "top10_min": 0.04222520107238606,
+   "top10_max": 0.06568364611260054
+  },
+  "4": {
+   "top1_mean": 0.011997319034852547,
+   "top1_min": 0.006032171581769437,
+   "top1_max": 0.020107238605898123,
+   "top10_mean": 0.08089812332439679,
+   "top10_min": 0.06568364611260054,
+   "top10_max": 0.09316353887399464
+  },
+  "8": {
+   "top1_mean": 0.021380697050938337,
+   "top1_min": 0.014075067024128687,
+   "top1_max": 0.028150134048257374,
+   "top10_mean": 0.11809651474530831,
+   "top10_min": 0.10656836461126006,
+   "top10_max": 0.13941018766756033
+  },
+  "16": {
+   "top1_mean": 0.04128686327077748,
+   "top1_min": 0.030831099195710455,
+   "top1_max": 0.048927613941018765,
+   "top10_mean": 0.1876675603217158,
+   "top10_min": 0.15951742627345844,
+   "top10_max": 0.20911528150134048
+  },
+  "32": {
+   "top1_mean": 0.0760053619302949,
+   "top1_min": 0.06166219839142091,
+   "top1_max": 0.0871313672922252,
+   "top10_mean": 0.2898123324396783,
+   "top10_min": 0.27010723860589814,
+   "top10_max": 0.31769436997319034
+  },
+  "64": {
+   "top1_mean": 0.132171581769437,
+   "top1_min": 0.12131367292225201,
+   "top1_max": 0.15281501340482573,
+   "top10_mean": 0.41836461126005364,
+   "top10_min": 0.40013404825737264,
+   "top10_max": 0.44168900804289546
+  },
+  "all": {
+   "top1_mean": 0.3847184986595174,
+   "top1_min": 0.3847184986595174,
+   "top1_max": 0.3847184986595174,
+   "top10_mean": 0.6809651474530831,
+   "top10_min": 0.6809651474530831,
+   "top10_max": 0.6809651474530831
+  }
+ },
+ "rule": "NEURON VECTOR from n DCVs: occupancy over the K = 256 codebook of levels_rd.py (MiniBatchKMeans, seed 0, on training-type DCVs; soft\n          assignment over the 8 nearest centres, temperature the median nearest-centre distance), the mean over the n DCVs, square root\n          (Hellinger) -- the representation of figure 2(g, h), but over n randomly drawn DCVs, ignoring compartment.\nTEST      held-out (split \"test\") neurons with >= N_MAX DCVs, of cell types with >= 2 such neurons. For n in N_GRID and all DCVs: each\n          neuron's nearest other held-out neuron by cosine; share of own cell type (top 1) and share with an own-type neuron in the 10\n          nearest. 10 draws of the n DCVs per neuron (mean, range). Null: cell-type labels shuffled across the neurons (100 draws, at n = all).\nWrites $DCV_2P_ROOT/<ds>/pool_rd/{pool.csv, summary.json} and the panel cell_dcv_rd_pooling_<ds>.  Usage: pool_rd.py --dataset banc"
+}

@@ -1,0 +1,31 @@
+{
+ "banc": {
+  "neurons_run": 1200,
+  "neurons_after_efferent_rule": 1150,
+  "permutations_per_model": 50,
+  "rows": 116150,
+  "soma_zone_share_of_np_median": 0.27323039662689746
+ },
+ "fafb": {
+  "neurons_run": 1200,
+  "neurons_after_efferent_rule": 1188,
+  "permutations_per_model": 50,
+  "rows": 119988,
+  "soma_zone_share_of_np_median": 0.23421707990368762
+ },
+ "producer": "python/presynapse/packet_calibration.py (O2) + python/presynapse/packet_calibration_summary.py (laptop)",
+ "caller": "python/f3r_trunk_wholecell.call_packets at its defaults: soma-zone NP-DCVs removed first (a5 rule: nearest node <= 5 um geodesic or <= 10 um Euclidean from the root); Poisson scan (window 0.5 um, baseline W 10 um floored 0.5 x mean, alpha 1e-4); each significant stretch split into packets of <= 1 um cable, >= 5 NP-DCVs (variant somaex_cap1)",
+ "o2_run": "packet_calibration_20261124/run.sh, sbatch arrays 60668901 (BANC) and 60668902 (FAFB), short -A wilson, 80 tasks x 15 neurons, B = 50; 26 CPU hours",
+ "nulls": {
+  "uni": "redistributed within SWC label, probability proportional to piece length",
+  "vol": "redistributed within SWC label, probability proportional to piece length x radius^2"
+ },
+ "local_chance": "K = 20 pieces within 10 um geodesic of the peak, same radius R; same caliber = null pieces in the window radius tercile",
+ "p_values": "shares: one-sided permutation P = (1 + #null >= observed) / (B + 1); features: two-sided permutation P = 2 x the smaller one-sided P of the observed O/E against the shuffle O/Es (capped at 1; minimum 2 / (B + 1))",
+ "bootstrap": "200 resamples of cell types (FAFB cell_type, BANC fafb_cell_type then cell_type; untyped neurons their own unit)",
+ "seeds": {
+  "shuffle_and_local_chance": "20261124 + 1000 x task + neuron index",
+  "bootstrap": 20261124
+ },
+ "efferent_rule": "Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py, flow == \"efferent\" in raw dataset metadata): excluded BANC 50 neurons, 42 types (DLM1-4, DNg28, DProN2, DProN4, DVM1a-c, DVM3a-b, EFFabg12, EFFabg14, EFFabg28, EFFabg37, ENXXX012, ENXXX226, MN1, MN2Db, MN7, MNhm42, MNx01, PS2, PSI, SEZ_NSC_CAPA, accessory_tibia_flexor_A, accessory_tibia_flexor_B, accessory_trochanter_flexor, femur_reductor, hDVM MN, hi1 MN, l_NSC_ITP, long_tendon_muscle_B, long_tendon_muscle_B_femur, long_tendon_muscle_ltm_B, m_NSC_DILP, m_NSC_DMS, pleural_remotor_and_abductor_MesoLN_dorsal_5, sternal_adductor_MetaAN, sternal_anterior_rotator, sternal_anterior_rotator_ventrolateral_ribbon, sternal_posterior_rotator, sternotrochanter_extensor, sternotrochanter_extensor_ventrolateral_ribbon, tergopleural_promotor_pleural_promotor, +2 more); FAFB 12 neurons, 11 types (CB0810, CB0901, DNg28, MN4a, MN7, SEZ_NSC_Hugin, VCvN1,VCvN2, l_NSC_CRZ, l_NSC_unknown, m_NSC_DILP, m_NSC_DMS). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
+}

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"A few ascending and descending neurons supply neuroendocrine cells in both ganglia"
+"subtitle"	"Per neuroendocrine (visceral/circulatory) cell type, the share of its TOTAL input synapses coming from ascending and descending neurons, on connections of five synapses or more. Types taking under 2% of their input from AN/DN are not drawn, and each ganglion is capped at its top 12 (27 further types dropped). The denominator is every input the type has, not only its AN/DN input."
+"caption"	

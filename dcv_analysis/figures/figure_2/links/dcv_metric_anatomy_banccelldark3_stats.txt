@@ -1,0 +1,16 @@
+Date: 2026-11-26
+soma: 720575941472733451
+slice_z: 4092
+label: 20434733149
+diameter_nm: 176.0
+major_nm: 222.7
+minor_nm: 141.5
+contrast_mean: 60.21
+mask_mean (drawn image): 83.48  n_px: 95
+core_mean (drawn image): 92.31  n_px: 65
+shell_mean (drawn image): 64.33  n_px: 30
+ring_mean (drawn image): 140.80  n_px: 71
+printed labels: drawn image core 92.31, shell 64.33, ring 140.80
+masks: banc_cell_dcv_instance_16nm_v6_thr0.8.zarr (v6 (BANC _v2 exports); label == export group_id); DIL=2 ERO=1 at 16 nm (the pipeline's 2 / 1 at 16 nm)
+EM cross-check (drawn vs export): {20434733149: {'z': 4092, 'drawn': {'mean': 83.476318359375, 'ring': 140.7957763671875, 'core': 92.31153869628906}, 'export': {'mean': 83.21315789473684, 'ring': 143.4258064516129, 'core': 95.21138211382114}}}
+geometry reused from htem/dcv-segmentation analyze_banc_feature_families_em.py (KMD Doyle)

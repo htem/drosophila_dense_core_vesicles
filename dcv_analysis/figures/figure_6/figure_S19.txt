@@ -1,0 +1,61 @@
+Figure S19. Six further DCV-rich circuits, and the full cluster influence matrix. Related to Figure 6.
+
+Six DCV-rich circuits beyond the three of Figure 6e-g, drawn the same way and in the connectome
+each was built from: optic lobe (a, b, FAFB), central brain (c, d, BANC) and nerve cord (e, f,
+BANC). The unlettered key also decodes Figure 6e-g. Nodes are cell types and some pool several
+types under one label; edges are summed synapses over both hemispheres. Node fill is the cell
+type's soma DCV percentile and its ramp steps at the DCV-rich cut, so the bar is deliberately
+non-linear. A black ring marks a focus type and a black-ringed triangle an afferent whose
+axonal DCV clears the cell-model cut, a FAFB-only measurement applied to shared type names. The
+rows are a hand-drawn schematic rather than a computed hierarchy, so an edge may run upward.
+(g) Every DCV-rich cluster against every sensory group and effector group, seed-normalized
+adjusted influence, the matrix that Figure 6d summarizes. In the cluster-to-effector block,
+efferent neurons are excluded as seeds but kept as targets: their axons leave the dataset, so
+their own presynapses are incomplete. Color keys of (g): the two blocks carry separate scales
+because they measure different quantities. Left block (viridis, 'from sensory'): influence of
+each sensory source group on the cluster; right block (magma, 'to effectors'): influence of the
+cluster on each effector group; both are log(influence per source neuron), each on its own
+range, and pale blue cells were not measured. The upper strip marks the block (orange, sensory
+to cluster; pink, cluster to effector); the lower strip gives the source's body part or the
+effector's class, labeled beneath; the strip beside the rows gives the cluster's region (red,
+central brain; teal, optic lobe; green, ventral nerve cord).
+
+(a) aMe4, a cholinergic accessory-medulla type, taking retinal input through Mi15 and aMe10 and
+from the extra-retinal eyelet directly, and supplying 21-28% of l-LNv input.
+
+(b) cM08b, a visual centrifugal neuron taking antennal cold-sensing input via the clock neuron
+DN1a and writing back onto the medulla.
+
+(c) CB2506 and CB1022, receiving the enteric afferents ENS3 and ENS4 and converging with four
+further types onto the DH44 neurosecretory cells.
+
+(d) DNg26, taking abdominal afferents and splitting its output between the wing steering motor
+neurons PS1 and tp2 and, two synapses on, the hugin neurosecretory cells.
+
+(e) IN17A085, taking 16-30% of its input from the wing proprioceptor SNpp16 and sending 15% of
+its output to the tpn wing motor neuron.
+
+(f) INXXX390, carrying abdominal touch and taste onto the abdominal motor neurons
+EFFabg29/30/31.
+
+Key to the vignettes: node shape gives flow (triangle sensory, circle interneuron, diamond
+effector), fill gives DCV density, and a black ring marks the focus type.
+
+(g) One influence map: what reaches the DCV-rich clusters, and what they reach. Rows are the 34
+DCV-rich connectivity clusters, named. Columns are 94 sensory source groups and 41 effector
+groups, marked by the upper strip; the lower strip is the source's body part or the effector's
+class. Values are SEED-NORMALISED adjusted influence, log(influence / n source neurons) + 24;
+nothing is rescaled per row or column. THE TWO BLOCKS CARRY SEPARATE COLOUR SCALES -- magma for
+cluster-to-effector, viridis for sensory-to-cluster, each on its own range -- because they
+measure different quantities and a shared bar invited a comparison across the join that means
+nothing. The upper strip marks the block (sensory / efferent), the lower strip the body part or
+effector class, the row strip the region. Pale blue is not measured. In the cluster-to-effector
+block, efferent neurons are excluded: their axons leave the dataset, so their own presynapses
+are incomplete (seeds are each cluster's non-efferent members; efferents stay as effector
+targets). Rows are grouped by region -- the strip beside them -- and clustered (euclidean,
+ward.D2) within each region, on the merged matrix rather than on either half; columns are
+grouped by the lower strip and clustered within that group, and neither axis is clustered
+across its blocks. NB a DESCRIPTION, not a comparison: the model was run on DCV-rich targets
+only, so there is no non-DCV-rich row.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

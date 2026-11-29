@@ -1,0 +1,109 @@
+metric,label
+int_mean,mean interior intensity
+int_std,interior intensity s.d.
+int_skew,interior intensity skewness
+int_kurt,interior intensity kurtosis
+int_p05,interior intensity 5th pct
+int_p25,interior intensity 25th pct
+int_p50,median interior intensity
+int_p75,interior intensity 75th pct
+int_p95,interior intensity 95th pct
+int_iqr,interior intensity IQR
+disc_mean,whole-vesicle mean intensity
+annulus_mean,surround mean intensity
+contrast,vesicle-surround contrast
+core_mean,core mean intensity
+shell_mean,shell mean intensity
+core_shell_ratio,core / shell intensity ratio
+ring1,radial intensity ring 1 (inner)
+ring2,radial intensity ring 2
+ring3,radial intensity ring 3
+ring4,radial intensity ring 4 (outer)
+radial_slope,centre-to-edge intensity slope
+grad_mean,mean intensity gradient
+grad_std,intensity gradient s.d.
+edge_sharp,membrane edge sharpness
+block_std,coarse texture variability
+entropy,intensity entropy
+z_change,adjacent-plane change
+equiv_diam,vesicle diameter
+eccentricity,vesicle eccentricity
+local_med,local background intensity
+local_iqr,local background IQR
+mask_frac,segmented fraction of field
+cal_core,normalized core intensity
+cal_disc,normalized vesicle intensity
+cal_p25,normalized intensity 25th pct
+cal_p50,normalized median intensity
+cal_p75,normalized intensity 75th pct
+cal_spread,normalized intensity spread
+cal_contrast,normalized vesicle-surround contrast
+contrast_cnr,vesicle-surround contrast-to-noise
+core_frac,core fraction of vesicle
+axis_ratio,minor / major axis ratio
+circularity,vesicle circularity
+z_density,z density
+total_cargo_area,total cargo area
+dcv_count,DCV count
+z_span,z span
+contrast_cnr_p90,contrast-to-noise (p90)
+contrast_cnr_mean,contrast-to-noise
+core_mean_intensity_p90,core intensity (p90)
+dist_from_center_std,distance from centre (s.d.)
+avg_membrane_contrast,membrane contrast
+mean_intensity_p90,mean intensity (p90)
+core_area_fraction,core fraction
+core_mean_intensity_mean,core intensity
+avg_dist_from_center,distance from centre
+mean_intensity_mean,mean intensity
+min_intensity_p90,min intensity (p90)
+contrast_mean_mean,contrast
+minor_axis_length_std,minor axis (s.d.)
+equivalent_diameter_area_std,vesicle diameter (s.d.)
+contrast_mean_p90,contrast (p90)
+eccentricity_mean,eccentricity
+major_axis_length_std,major axis (s.d.)
+core_mean_intensity_std,core intensity (s.d.)
+avg_nnd,nearest-neighbour distance
+shell_mean_intensity_p90,shell intensity (p90)
+perimeter_std,perimeter (s.d.)
+eccentricity_p90,eccentricity (p90)
+contrast_ratio_mean,contrast ratio
+mean_intensity_std,mean intensity (s.d.)
+area_std,vesicle area (s.d.)
+shell_mean_intensity_std,shell intensity (s.d.)
+contrast_ratio_p90,contrast ratio (p90)
+contrast_cnr_std,contrast-to-noise (s.d.)
+avg_core_shell_ratio,core / shell ratio
+pop_avg_roundness,roundness
+area_cv,vesicle area CV
+min_intensity_std,min intensity (s.d.)
+shell_mean_intensity_mean,shell intensity
+min_intensity_mean,min intensity
+max_intensity_std,max intensity (s.d.)
+std_intensity_std,intensity s.d. (s.d.)
+major_axis_length_p90,major axis (p90)
+ring_mean_intensity_std,surround intensity (s.d.)
+equivalent_diameter_area_p90,vesicle diameter (p90)
+minor_axis_length_p90,minor axis (p90)
+perimeter_p90,perimeter (p90)
+area_p90,vesicle area (p90)
+contrast_mean_std,contrast (s.d.)
+ring_std_intensity_mean,surround s.d.
+max_intensity_mean,max intensity
+eccentricity_std,eccentricity (s.d.)
+dark_vesicle_ratio,dark vesicle ratio
+major_axis_length_mean,major axis
+std_intensity_p90,intensity s.d. (p90)
+max_intensity_p90,max intensity (p90)
+contrast_ratio_std,contrast ratio (s.d.)
+perimeter_mean,perimeter
+std_intensity_mean,intensity s.d.
+area_mean,vesicle area
+equivalent_diameter_area_mean,vesicle diameter
+ring_std_intensity_p90,surround s.d. (p90)
+ring_std_intensity_std,surround s.d. (s.d.)
+minor_axis_length_mean,minor axis
+ring_mean_intensity_mean,surround intensity
+ring_mean_intensity_p90,surround intensity (p90)
+nnd_cv,nearest-neighbour CV

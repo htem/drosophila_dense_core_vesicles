@@ -1,0 +1,7 @@
+Soma DCV density per shared cell type, FAFB against BANC (figure 1 i)
+---------------------------------------------------------------------
+Date: 2026-11-29 01:36:59
+
+Shared cell types: 7,382
+Spearman rho over cell types: 0.78
+log-log lm R2: 0.66

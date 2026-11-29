@@ -1,0 +1,12 @@
+{
+  "w_in": 3.0189,
+  "h_in": 8.6,
+  "left": 2.1943,
+  "right": 2.9635,
+  "top": 0.0553,
+  "bottom": 7.7329,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "efferent_rank_dcv_rho_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

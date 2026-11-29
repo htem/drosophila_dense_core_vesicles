@@ -1,0 +1,72 @@
+Visceral-control ANs and DNs: how much of their traffic touches efferent neurons (BANC)
+--------------------------------------------------------------------------------------
+
+Date: 2026-11-09 22:06:19
+Producer: R/figures/panels_visceral_control_budget.R
+Sources: data/banc/banc_super_cluster.csv; data/banc/banc_888_edgelist_simple_v3.feather
+Panels: soma_dcv_visceral_control_output_budget_banc, ...input_budget_banc
+
+Members: 91 neurons in 26 cell types (67 ascending, 24 descending)
+Cell types drawn: 26 (a type needs >= 3 synapses in a direction)
+
+OUTPUT -- share of each type's outgoing synapses landing on an efferent neuron,
+ordered as the panel orders them (most efferent-directed first):
+  DNpe036           efferent  56.1%   brain   4.8%   cord  51.3%
+  DNge172           efferent  51.4%   brain   0.8%   cord  50.6%
+  DNp65             efferent  32.8%   brain   3.2%   cord  29.6%
+  DNp48             efferent  31.8%   brain   3.6%   cord  28.3%
+  ANXXX202          efferent  28.5%   brain   5.3%   cord  23.2%
+  ANXXX136          efferent  16.8%   brain   1.2%   cord  15.6%
+  ANXXX139          efferent  16.8%   brain  11.4%   cord   5.4%
+  AN27X017          efferent  15.6%   brain  15.3%   cord   0.4%
+  DNp25             efferent  11.8%   brain   8.1%   cord   3.7%
+  AN09B037          efferent   8.9%   brain   7.4%   cord   1.6%
+  DNpe033           efferent   8.8%   brain   8.1%   cord   0.7%
+  DNpe035           efferent   8.4%   brain   2.7%   cord   5.7%
+  DNpe053           efferent   5.5%   brain   1.5%   cord   4.1%
+  ANXXX308          efferent   5.0%   brain   2.0%   cord   3.0%
+  AN08B113          efferent   4.6%   brain   3.4%   cord   1.1%
+  DNge135           efferent   4.2%   brain   0.7%   cord   3.6%
+  AN05B101          efferent   4.1%   brain   3.8%   cord   0.2%
+  AN27X013          efferent   2.1%   brain   0.7%   cord   1.4%
+  AN27X009          efferent   1.6%   brain   1.4%   cord   0.2%
+  AN09B018          efferent   1.4%   brain   0.8%   cord   0.7%
+  AN09A005          efferent   1.2%   brain   0.3%   cord   0.9%
+  DNg102            efferent   0.6%   brain   0.0%   cord   0.5%
+  DNpe048           efferent   0.3%   brain   0.3%   cord   0.0%
+  ANXXX019          (not drawn -- under the 3-synapse floor)
+  ANXXX090          (not drawn -- under the 3-synapse floor)
+  AN_multi_124      (not drawn -- under the 3-synapse floor)
+
+INPUT -- share of each type's incoming synapses arriving from a SENSORY neuron
+(a different classification from the output block above, by design):
+  DNpe036           efferent  17.6%   brain  17.2%   cord   0.4%
+  DNge172           efferent  19.8%   brain  17.9%   cord   1.9%
+  DNp65             efferent  35.4%   brain  35.2%   cord   0.2%
+  DNp48             efferent   0.6%   brain   0.2%   cord   0.4%
+  ANXXX202          efferent  27.9%   brain   6.1%   cord  21.8%
+  ANXXX136          efferent  23.5%   brain   9.1%   cord  14.5%
+  ANXXX139          efferent   8.0%   brain   4.8%   cord   3.2%
+  AN27X017          efferent   8.0%   brain   4.8%   cord   3.2%
+  DNp25             efferent   4.2%   brain   3.7%   cord   0.5%
+  AN09B037          efferent  38.7%   brain   2.3%   cord  36.4%
+  DNpe033           efferent   1.1%   brain   1.1%   cord   0.0%
+  DNpe035           efferent  11.3%   brain  10.6%   cord   0.7%
+  DNpe053           efferent   0.1%   brain   0.0%   cord   0.0%
+  ANXXX308          efferent   1.2%   brain   0.1%   cord   1.1%
+  AN08B113          efferent   2.5%   brain   0.1%   cord   2.5%
+  DNge135           efferent   0.4%   brain   0.4%   cord   0.0%
+  AN05B101          efferent   5.7%   brain   3.0%   cord   2.6%
+  AN27X013          efferent   4.2%   brain   2.9%   cord   1.2%
+  AN27X009          efferent   4.0%   brain   0.1%   cord   3.9%
+  AN09B018          efferent  45.6%   brain   8.6%   cord  37.0%
+  AN09A005          efferent   2.2%   brain   1.5%   cord   0.7%
+  DNg102            efferent   0.2%   brain   0.0%   cord   0.2%
+  DNpe048           efferent   0.3%   brain   0.3%   cord   0.0%
+  ANXXX019          efferent   4.6%   brain   0.0%   cord   4.6%
+  ANXXX090          efferent  11.0%   brain   0.0%   cord  11.0%
+  AN_multi_124      efferent   5.6%   brain   3.6%   cord   2.0%
+
+NB the four bar categories sum to 1 by construction: partners that are neither brain nor
+nerve-cord efferent are DRAWN, split into annotated non-efferent and unclassified, rather
+than dropped -- so a low efferent share here is a real budget, not a missing denominator.

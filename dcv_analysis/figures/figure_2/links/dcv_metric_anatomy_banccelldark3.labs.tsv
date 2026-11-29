@@ -1,0 +1,2 @@
+title	What a hand metric measures
+subtitle	BANC whole-cell detections, neuron 720575941472733451 (DNp32), the SAME vesicle as the plane-choice and metric-vector panels, drawn on its measured (largest-area) section. Masks are the whole-cell model's own v6 instance segmentation (each voxel's label is the detection's group_id; nothing re-thresholded), not a schematic. A dense core vesicle is DARKER than its surround.

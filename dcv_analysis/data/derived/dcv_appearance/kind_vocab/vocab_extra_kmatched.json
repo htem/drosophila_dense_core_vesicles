@@ -1,0 +1,21 @@
+{
+ "date": "2026-10-16",
+ "producer": "hand-written by the O10 benchmark-review step (vocab_choice.json untouched)",
+ "note": "extra vocabularies scored by kind_vocab_benchmark.py --extra-choice; NOT part of the choice",
+ "vocabularies": [
+  {
+   "vid": "C_raw6_k15",
+   "arm": "C",
+   "space": "raw6",
+   "setting": 15.0,
+   "K": 15,
+   "assign_space": "raw6",
+   "role": "C matched-K raw6 (benchmark review, not a choice)",
+   "reason": "added after review: K-matched trio confounded K with feature space (A, B_raw6_r0.4 raw6; C_white6_k15 whitened). Scored, never chosen.",
+   "headline": false,
+   "composition_path": "/home/ab714/dcv/data/dcv_new/kind_vocab/banc_kind_C_raw6_k15_composition.csv.gz",
+   "split_ari_median": 0.5518101173183935,
+   "seed_ari_median": 0.6644286901722847
+  }
+ ]
+}

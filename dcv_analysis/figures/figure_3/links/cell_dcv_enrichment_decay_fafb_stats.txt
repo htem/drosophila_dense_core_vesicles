@@ -1,0 +1,15 @@
+NP-DCVs only (is_np, cut033) -- NP-DCVs against distance from the neuron's own nearest presynapse (FAFB v2)
+-----------------------------------------------------------------------------------------------------------
+
+Date: 2026-11-28 11:20:10
+Producer: R/figures/panels_within_neuron_placement.R
+
+NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin under the final call (flags detection_np_flag_fig3final_fafbcellcore3.parquet, log2 cut 0.33); O2 run fig3_np_rebuild/run_final_20261107; reproduced with an explicit is_np filter.
+At a presynapse-bearing node: axon 53.1% of its NP-DCVs on 10.7% of its cable; dendrite 30.7% on 2.58%.
+Beyond 50 um: axon 0.12% of its NP-DCVs, dendrite 12.28%.
+Ratio of vesicle share to cable share at the node is the enrichment; bands are geodesic along the arbor.
+Beyond 1 um GEODESIC (bands 1-2 to >50, i.e. 1 - bands 0 and 0-1): axon 17.2% of its NP-DCVs, dendrite 46.7%.
+The Results' "46% of DCVs were more than 1 um from any of the neuron's presynaptic sites" is NOT this panel's geodesic band: it is cell_dcv_extrasynaptic_frac, the EUCLIDEAN distance from each NP-DCV to the nearest own presynaptic point, > 1 um, pooled over the whole cell: 20,680,850 of 44,587,658 NP-DCVs = 46.4% in 7,064 neurons (data/fafb/cell_dcv_extrasynaptic_pooled.csv; same cohort as this panel before its gates).
+Brackets above the plot: the figure 3 positional bands, within 0.2 um of the T-bar, perisynaptic 0.2-1 um, extrasynaptic > 1 um from the neuron's own nearest presynapse. The <= 0.2 um bracket is dashed because the '0' bin is NOT a 0.2 um band: it is an NP-DCV whose nearest SWC node (snap limit 3 um) carries at least one own presynapse, so it holds everything within roughly one node spacing (and the skeleton's radius) of a release site. The '0-1' bin (geodesic, node to node) therefore stands for the perisynaptic band and '1-2' to '>50' for the extrasynaptic band only approximately; the bands themselves are Euclidean distances to the presynaptic point elsewhere in figure 3.
+Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 0 neurons. The cohort rule (python/fig3_enrichment_decay.py cohort_lane1: super_class central_brain_intrinsic or descending) admits no flow efferent neuron (checked by python/checks/check_presyn_efferent.py); the producer now also filters flow explicitly.
+Source: data/derived/fig4_arbour_enrichment_decay.csv (columns obs_pooled, cab_pooled).

@@ -1,0 +1,15 @@
+Date: 2026-11-27
+producer: o2/fig2_redirect/panels_rd.py --dataset banc
+types 9881; motor 143; neuroendocrine 39
+clusters: Leiden (RB configuration, resolution 0.7) on the cosine 15-nearest-neighbor graph of the cell types, the resolution giving about 8 clusters (median pairwise ARI 0.61 over 20 seeds; partition of the medoid seed); seed 1; 8 clusters; sizes A1 2085, A2 2042, A3 1744, A4 1232, A5 995, A6 972, A7 581, A8 230
+population: all cell types with >= 2 neurons (alltypes_rd.py); {"types": 9881, "types_prod": 1652, "types_added": 8229, "types_dcv_rich": 1696, "types_other": 8185, "neurons": 22529, "neurons_prod": 6071, "neurons_added": 16458, "dcvs": 3141265, "dcvs_prod": 2376484, "dcvs_added": 764781}
+resolution sweep (Leiden (RB configuration, cosine 15-NN graph) at each resolution of [0.1, 0.2, 0.3, 0.5, 0.7, 0.9], seeds 0-19; chosen: resolution 0.7, the resolution giving about 8 clusters, chosen to resolve related cell types (stability across the seeds reported, not optimised); partition: the medoid seed's (highest mean ARI to the other seeds)):
+ resolution  seeds  clusters_median  clusters_min  clusters_max  clusters_ge1pct_median  ari_pairwise_median  ari_pairwise_q10  medoid_seed  medoid_mean_ari  chosen
+        0.1     20              1.0             1             2                     1.0             1.000000          0.000000            0         0.894737   False
+        0.2     20              3.0             2             3                     3.0             0.550582          0.383050           15         0.662661   False
+        0.3     20              3.5             3             5                     3.5             0.656324          0.503537            5         0.725010   False
+        0.5     20              6.0             5             7                     6.0             0.627264          0.521443            3         0.671502   False
+        0.7     20              8.0             7             9                     8.0             0.611252          0.527932            1         0.664329    True
+        0.9     20              9.5             9            12                     9.5             0.574174          0.475175            8         0.617025   False
+production types' clusters vs the DCV-rich map's: ARI 0.338
+written /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/redirect/banc/levels_rd_set_k64_type_q64b/type_clusters.parquet

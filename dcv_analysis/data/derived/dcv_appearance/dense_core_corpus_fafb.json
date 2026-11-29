@@ -1,0 +1,86 @@
+{
+ "dataset": "fafb",
+ "source": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet",
+ "gcs": "brain-and-nerve-cord_exports/dcv/fafb_783_soma_dcv_coordinates_enriched_metrics.parquet",
+ "tag": "fafb",
+ "n_detection_rows": 63815936,
+ "n_vesicles_best_plane": 47027232,
+ "n_neurons": 112547,
+ "ring_ratio_q05_25_50_75_95": [
+  0.5629,
+  0.7208,
+  0.8034,
+  0.8716,
+  0.976
+ ],
+ "frac_darker_than_ring": 0.967078011310553,
+ "frac_core_darker_than_ring": 0.9276235730720334,
+ "n_with_core": 43643934,
+ "by_dcv_percentile": {
+  "(0, 1]": {
+   "n": 180043,
+   "median": 0.8033,
+   "frac_darker": 0.9894,
+   "n_core": 137220,
+   "median_core": 0.7867,
+   "frac_core_darker": 0.7389
+  },
+  "(1, 5]": {
+   "n": 1098379,
+   "median": 0.8178,
+   "frac_darker": 0.9829,
+   "n_core": 868448,
+   "median_core": 0.8094,
+   "frac_core_darker": 0.7543
+  },
+  "(5, 25]": {
+   "n": 2631861,
+   "median": 0.8371,
+   "frac_darker": 0.9633,
+   "n_core": 2256476,
+   "median_core": 0.8547,
+   "frac_core_darker": 0.7786
+  },
+  "(25, 50]": {
+   "n": 4357664,
+   "median": 0.8382,
+   "frac_darker": 0.9614,
+   "n_core": 3832849,
+   "median_core": 0.8591,
+   "frac_core_darker": 0.7958
+  },
+  "(50, 75]": {
+   "n": 6199457,
+   "median": 0.8344,
+   "frac_darker": 0.9636,
+   "n_core": 5553335,
+   "median_core": 0.8541,
+   "frac_core_darker": 0.8143
+  },
+  "(75, 95]": {
+   "n": 12714268,
+   "median": 0.801,
+   "frac_darker": 0.9756,
+   "n_core": 11890481,
+   "median_core": 0.8077,
+   "frac_core_darker": 0.8797
+  },
+  "(95, 99]": {
+   "n": 7855076,
+   "median": 0.7855,
+   "frac_darker": 0.9788,
+   "n_core": 7541262,
+   "median_core": 0.7868,
+   "frac_core_darker": 0.9135
+  },
+  "(99, 100]": {
+   "n": 11990484,
+   "median": 0.7567,
+   "frac_darker": 0.9533,
+   "n_core": 11563863,
+   "median_core": 0.735,
+   "frac_core_darker": 0.8838
+  }
+ },
+ "seconds": 118.4
+}

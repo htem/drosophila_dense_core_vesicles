@@ -1,0 +1,12 @@
+{
+  "w_in": 5.3022,
+  "h_in": 4.25,
+  "left": 0.5461,
+  "right": 5.2469,
+  "top": 4.475,
+  "bottom": 4.475,
+  "n_panels": 5,
+  "x_axis": false,
+  "asset": "soma_dcv_rich_by_region_combined",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

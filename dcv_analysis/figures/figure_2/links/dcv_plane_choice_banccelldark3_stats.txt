@@ -1,0 +1,14 @@
+Date: 2026-11-26
+soma: 720575941472733451
+vesicle group_id: 20434733149
+sections: 4 (z=[4091, 4092, 4093, 4094])
+chosen z: 4092 by MAXIMUM AREA (== maximum diameter)
+chosen area: 380.0 px (8 nm-equivalent; 2*sqrt(area/pi)*8 nm = the diameter below)
+chosen equivalent_diameter_area: 176.0 nm
+corpus: 225250251 vesicles from 253799392 section rows (EXACT, all row groups)
+mean sections per DCV: 1.1267
+sections=1: 88.48%
+sections=2: 10.61%
+sections=3: 0.73%
+sections=4: 0.14%
+sections=5+: 0.04%

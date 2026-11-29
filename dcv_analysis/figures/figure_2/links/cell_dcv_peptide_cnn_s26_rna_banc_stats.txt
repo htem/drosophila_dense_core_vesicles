@@ -1,0 +1,86 @@
+Date: 2026-11-26
+producer: o2/fig2_step2m/assemble_s26.py
+{
+ "n_pairs": 17,
+ "n_types": 15,
+ "n_outputs_with_pairs": 5,
+ "n_outputs_tested_auc": 4,
+ "n_outputs_q05": 0,
+ "share_above_median": 0.35294117647058826,
+ "n_above_median": 6,
+ "share_above_thr": 0.0,
+ "n_above_thr": 0,
+ "bg_above_thr_median_over_outputs": 0.005681818181818182,
+ "median_pct": 29.093198992443327,
+ "by_evidence": [
+  {
+   "evidence": "EASI-FISH",
+   "n": 8,
+   "median_pct": 21.36478131440348,
+   "above_median": 1,
+   "above_thr": 0
+  },
+  {
+   "evidence": "EASI-FISH;RNA-seq",
+   "n": 1,
+   "median_pct": 62.08201892744479,
+   "above_median": 1,
+   "above_thr": 0
+  },
+  {
+   "evidence": "MCFO;transgenics",
+   "n": 2,
+   "median_pct": 49.34000115144934,
+   "above_median": 1,
+   "above_thr": 0
+  },
+  {
+   "evidence": "scRNA-seq",
+   "n": 5,
+   "median_pct": 14.033983637507866,
+   "above_median": 2,
+   "above_thr": 0
+  },
+  {
+   "evidence": "transgenics",
+   "n": 1,
+   "median_pct": 74.95280050346129,
+   "above_median": 1,
+   "above_thr": 0
+  }
+ ],
+ "protein_check_outputs_ge95": 10,
+ "protein_check_outputs": 12
+}
+      n_carriers  n_bg  threshold  bg_median     thr_pct  bg_above_thr       auc         p   null_lo   null_hi         q
+output                                                                                                                    
+astc           5  1585   0.525214   0.394417   98.296530      0.017035  0.340820  0.883279  0.240744  0.749789  0.977006
+capa           0  1590   0.685382   0.594166   99.119497      0.008805       NaN       NaN       NaN       NaN       NaN
+cnma           0  1590   0.631977   0.415101  100.000000      0.000000       NaN       NaN       NaN       NaN       NaN
+crz            0  1590   0.627623   0.557038   98.867925      0.011321       NaN       NaN       NaN       NaN       NaN
+dh31           2  1588   0.511172   0.408416   98.866499      0.011335  0.157746  0.956761  0.113964  0.892963  0.977006
+dh44           7  1584   0.566996   0.392303   99.431818      0.005682  0.287698  0.977006  0.291824  0.711943  0.977006
+dsk            0  1590   0.690664   0.626583   99.496855      0.005031       NaN       NaN       NaN       NaN       NaN
+eh             0  1590   0.699638   0.634582   98.930818      0.010692       NaN       NaN       NaN       NaN       NaN
+hug            1  1589   0.544387   0.380737  100.000000      0.000000       NaN       NaN       NaN       NaN       NaN
+itp            2  1589   0.770250   0.406715  100.000000      0.000000  0.444934  0.603349  0.115796  0.892385  0.977006
+lk             0  1588   0.617981   0.344294   99.874055      0.001259       NaN       NaN       NaN       NaN       NaN
+ms             0  1590   0.679657   0.501008  100.000000      0.000000       NaN       NaN       NaN       NaN       NaN
+   ctype output    gt_names          evidence                                source confidence  n_neurons  training_type              alias_of    score       pct  rank  n_bg  above_median  above_thr  n_neurons_scored  n_models
+   DNg26 astc       DNg26  MCFO;transgenics      Cheong et al., 2023;Pankratz lab          3          4          False                   NaN 0.264442  0.630915  1576  1585         False      False                 4        18
+    FB4L astc        FB4L         EASI-FISH                    Wolff et al., 2024          2          5          False                   NaN 0.333274 11.861199  1398  1585         False      False                 5        18
+    FB6A astc FB6A;FB6A_c EASI-FISH;RNA-seq Wolff et al., 2024;Wolff et al., 2025        1;2          7          False                   NaN 0.409359 62.082019   602  1585          True      False                 7        18
+    MLt5 astc        MLt5         scRNA-seq Kurmangaliyev, pers. comm. 2026-09-02          1          8          False                   NaN 0.466999 90.031546   159  1585          True      False                 8        18
+ hDeltaK astc     hDeltaK         EASI-FISH                    Wolff et al., 2024          2         14           True                   NaN 0.309900  5.804416  1494  1585         False      False                14         3
+    FB4O dh31        FB4O         EASI-FISH                    Wolff et al., 2024          2          6          False                   NaN 0.386439 29.093199  1127  1588         False      False                 6        18
+    PFGs dh31        PFGs         EASI-FISH                    Wolff et al., 2024          2          8          False                   NaN 0.324085  2.455919  1550  1588         False      False                 8        18
+  CB1215 dh44      CB1215         scRNA-seq                 Reinhard et al., 2023          1          5           True                   NaN 0.335473  6.881313  1476  1584         False      False                 5         3
+    DN1a dh44        DN1a         scRNA-seq                 Reinhard et al., 2023          1          4          False                   NaN 0.408663 62.436869   596  1584          True      False                 4        18
+    FB4L dh44        FB4L         EASI-FISH                    Wolff et al., 2024          2          5          False                   NaN 0.393064 50.694444   782  1584          True      False                 5        18
+    FB7J dh44        FB7J         EASI-FISH                    Wolff et al., 2024          2          5          False                   NaN 0.372552 32.638889  1068  1584         False      False                 5        18
+  PV7c11 dh44      PV7c11         scRNA-seq                 Reinhard et al., 2023          1          2           True                   NaN 0.321307  1.893939  1555  1584         False      False                 2         3
+ hDeltaD dh44     hDeltaD         EASI-FISH                    Wolff et al., 2024          2          8          False                   NaN 0.350000 13.636364  1369  1584         False      False                 8        18
+ hDeltaE dh44     hDeltaE         EASI-FISH                    Wolff et al., 2024          2          3          False                   NaN 0.373505 33.207071  1059  1584         False      False                 3        18
+   DNg26  hug       DNg26  MCFO;transgenics      Cheong et al., 2023;Pankratz lab          3          4          False                   NaN 0.450184 98.049087    32  1589          True      False                 4        18
+AN27X013  itp    AN27X013       transgenics                         Zandawala Lab          3          4          False AN09A005;AN_multi_124 0.423676 74.952801   399  1589          True      False                 4        18
+   s-LNv  itp     s-LNv_a         scRNA-seq                 Reinhard et al., 2023          1          9           True                   NaN 0.388808 14.033984  1367  1589         False      False                 7         3

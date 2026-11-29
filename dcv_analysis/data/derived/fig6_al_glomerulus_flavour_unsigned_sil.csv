@@ -1,0 +1,1221 @@
+channel,modulator,z,cat,modality,chan_order,mod_mean
+ORN_D,VP2+Z_lvPN,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,VP2+Z_lvPN,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,VP2+Z_lvPN,0.0,aversive,olfactory,2,0.0
+ORN_DA3,VP2+Z_lvPN,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,VP2+Z_lvPN,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,VP2+Z_lvPN,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,VP2+Z_lvPN,0.0,aversive,olfactory,6,0.0
+ORN_DC2,VP2+Z_lvPN,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,VP2+Z_lvPN,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,VP2+Z_lvPN,0.0,aversive,olfactory,9,0.0
+ORN_DL1,VP2+Z_lvPN,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,VP2+Z_lvPN,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,VP2+Z_lvPN,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,VP2+Z_lvPN,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,VP2+Z_lvPN,0.0,aversive,olfactory,14,0.0
+ORN_DL5,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,VP2+Z_lvPN,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,VP2+Z_lvPN,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,VP2+Z_lvPN,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,VP2+Z_lvPN,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,VP2+Z_lvPN,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,VP2+Z_lvPN,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,VP2+Z_lvPN,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,VP2+Z_lvPN,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,VP2+Z_lvPN,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,VP2+Z_lvPN,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,VP2+Z_lvPN,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,VP2+Z_lvPN,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,VP2+Z_lvPN,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,VP2+Z_lvPN,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,VP2+Z_lvPN,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,VP2+Z_lvPN,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,VP2+Z_lvPN,0.0,aversive,olfactory,36,0.0
+ORN_VC4,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,VP2+Z_lvPN,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,VP2+Z_lvPN,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,VP2+Z_lvPN,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,VP2+Z_lvPN,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,VP2+Z_lvPN,0.0,fruity,olfactory,43,0.0
+ORN_VM3,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,VP2+Z_lvPN,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,VP2+Z_lvPN,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,VP2+Z_lvPN,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,VP2+Z_lvPN,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,VP2+Z_lvPN,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,VP2+Z_lvPN,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,VP2+Z_lvPN,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,VP2+Z_lvPN,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,VP2+Z_lvPN,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,VP2+Z_lvPN,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,VP2+Z_lvPN,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,VP2+Z_lvPN,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,VP2+Z_lvPN,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,VP2+Z_lvPN,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,VP2+Z_lvPN,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,VP2+Z_lvPN,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,lLN10,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,lLN10,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,lLN10,0.0,aversive,olfactory,2,0.0
+ORN_DA3,lLN10,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,lLN10,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,lLN10,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,lLN10,0.0,aversive,olfactory,6,0.0
+ORN_DC2,lLN10,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,lLN10,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,lLN10,0.0,aversive,olfactory,9,0.0
+ORN_DL1,lLN10,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,lLN10,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,lLN10,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,lLN10,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,lLN10,0.0,aversive,olfactory,14,0.0
+ORN_DL5,lLN10,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,lLN10,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,lLN10,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,lLN10,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,lLN10,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,lLN10,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,lLN10,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,lLN10,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,lLN10,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,lLN10,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,lLN10,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,lLN10,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,lLN10,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,lLN10,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,lLN10,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,lLN10,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,lLN10,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,lLN10,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,lLN10,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,lLN10,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,lLN10,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,lLN10,0.0,aversive,olfactory,36,0.0
+ORN_VC4,lLN10,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,lLN10,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,lLN10,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,lLN10,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,lLN10,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,lLN10,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,lLN10,0.0,fruity,olfactory,43,0.0
+ORN_VM3,lLN10,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,lLN10,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,lLN10,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,lLN10,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,lLN10,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,lLN10,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,lLN10,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,lLN10,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,lLN10,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,lLN10,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,lLN10,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,lLN10,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,lLN10,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,lLN10,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,lLN10,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,lLN10,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,lLN10,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,lLN2P_b,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,lLN2P_b,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,lLN2P_b,0.0,aversive,olfactory,2,0.0
+ORN_DA3,lLN2P_b,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,lLN2P_b,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,lLN2P_b,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,lLN2P_b,0.0,aversive,olfactory,6,0.0
+ORN_DC2,lLN2P_b,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,lLN2P_b,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,lLN2P_b,0.0,aversive,olfactory,9,0.0
+ORN_DL1,lLN2P_b,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,lLN2P_b,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,lLN2P_b,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,lLN2P_b,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,lLN2P_b,0.0,aversive,olfactory,14,0.0
+ORN_DL5,lLN2P_b,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,lLN2P_b,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,lLN2P_b,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,lLN2P_b,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,lLN2P_b,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,lLN2P_b,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,lLN2P_b,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,lLN2P_b,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,lLN2P_b,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,lLN2P_b,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,lLN2P_b,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,lLN2P_b,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,lLN2P_b,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,lLN2P_b,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,lLN2P_b,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,lLN2P_b,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,lLN2P_b,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,lLN2P_b,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,lLN2P_b,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,lLN2P_b,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,lLN2P_b,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,lLN2P_b,0.0,aversive,olfactory,36,0.0
+ORN_VC4,lLN2P_b,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,lLN2P_b,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,lLN2P_b,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,lLN2P_b,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,lLN2P_b,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,lLN2P_b,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,lLN2P_b,0.0,fruity,olfactory,43,0.0
+ORN_VM3,lLN2P_b,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,lLN2P_b,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,lLN2P_b,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,lLN2P_b,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,lLN2P_b,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,lLN2P_b,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,lLN2P_b,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,lLN2P_b,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,lLN2P_b,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,lLN2P_b,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,lLN2P_b,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,lLN2P_b,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,lLN2P_b,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,lLN2P_b,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,lLN2P_b,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,lLN2P_b,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,lLN2P_b,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,lLN2T_c,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,lLN2T_c,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,lLN2T_c,0.0,aversive,olfactory,2,0.0
+ORN_DA3,lLN2T_c,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,lLN2T_c,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,lLN2T_c,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,lLN2T_c,0.0,aversive,olfactory,6,0.0
+ORN_DC2,lLN2T_c,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,lLN2T_c,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,lLN2T_c,0.0,aversive,olfactory,9,0.0
+ORN_DL1,lLN2T_c,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,lLN2T_c,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,lLN2T_c,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,lLN2T_c,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,lLN2T_c,0.0,aversive,olfactory,14,0.0
+ORN_DL5,lLN2T_c,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,lLN2T_c,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,lLN2T_c,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,lLN2T_c,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,lLN2T_c,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,lLN2T_c,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,lLN2T_c,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,lLN2T_c,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,lLN2T_c,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,lLN2T_c,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,lLN2T_c,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,lLN2T_c,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,lLN2T_c,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,lLN2T_c,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,lLN2T_c,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,lLN2T_c,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,lLN2T_c,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,lLN2T_c,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,lLN2T_c,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,lLN2T_c,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,lLN2T_c,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,lLN2T_c,0.0,aversive,olfactory,36,0.0
+ORN_VC4,lLN2T_c,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,lLN2T_c,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,lLN2T_c,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,lLN2T_c,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,lLN2T_c,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,lLN2T_c,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,lLN2T_c,0.0,fruity,olfactory,43,0.0
+ORN_VM3,lLN2T_c,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,lLN2T_c,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,lLN2T_c,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,lLN2T_c,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,lLN2T_c,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,lLN2T_c,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,lLN2T_c,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,lLN2T_c,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,lLN2T_c,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,lLN2T_c,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,lLN2T_c,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,lLN2T_c,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,lLN2T_c,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,lLN2T_c,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,lLN2T_c,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,lLN2T_c,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,lLN2T_c,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,lLN2T_e,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,lLN2T_e,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,lLN2T_e,0.0,aversive,olfactory,2,0.0
+ORN_DA3,lLN2T_e,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,lLN2T_e,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,lLN2T_e,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,lLN2T_e,0.0,aversive,olfactory,6,0.0
+ORN_DC2,lLN2T_e,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,lLN2T_e,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,lLN2T_e,0.0,aversive,olfactory,9,0.0
+ORN_DL1,lLN2T_e,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,lLN2T_e,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,lLN2T_e,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,lLN2T_e,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,lLN2T_e,0.0,aversive,olfactory,14,0.0
+ORN_DL5,lLN2T_e,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,lLN2T_e,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,lLN2T_e,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,lLN2T_e,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,lLN2T_e,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,lLN2T_e,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,lLN2T_e,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,lLN2T_e,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,lLN2T_e,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,lLN2T_e,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,lLN2T_e,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,lLN2T_e,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,lLN2T_e,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,lLN2T_e,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,lLN2T_e,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,lLN2T_e,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,lLN2T_e,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,lLN2T_e,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,lLN2T_e,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,lLN2T_e,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,lLN2T_e,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,lLN2T_e,0.0,aversive,olfactory,36,0.0
+ORN_VC4,lLN2T_e,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,lLN2T_e,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,lLN2T_e,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,lLN2T_e,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,lLN2T_e,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,lLN2T_e,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,lLN2T_e,0.0,fruity,olfactory,43,0.0
+ORN_VM3,lLN2T_e,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,lLN2T_e,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,lLN2T_e,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,lLN2T_e,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,lLN2T_e,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,lLN2T_e,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,lLN2T_e,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,lLN2T_e,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,lLN2T_e,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,lLN2T_e,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,lLN2T_e,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,lLN2T_e,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,lLN2T_e,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,lLN2T_e,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,lLN2T_e,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,lLN2T_e,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,lLN2T_e,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,lLN2X03,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,lLN2X03,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,lLN2X03,0.0,aversive,olfactory,2,0.0
+ORN_DA3,lLN2X03,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,lLN2X03,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,lLN2X03,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,lLN2X03,0.0,aversive,olfactory,6,0.0
+ORN_DC2,lLN2X03,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,lLN2X03,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,lLN2X03,0.0,aversive,olfactory,9,0.0
+ORN_DL1,lLN2X03,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,lLN2X03,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,lLN2X03,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,lLN2X03,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,lLN2X03,0.0,aversive,olfactory,14,0.0
+ORN_DL5,lLN2X03,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,lLN2X03,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,lLN2X03,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,lLN2X03,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,lLN2X03,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,lLN2X03,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,lLN2X03,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,lLN2X03,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,lLN2X03,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,lLN2X03,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,lLN2X03,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,lLN2X03,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,lLN2X03,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,lLN2X03,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,lLN2X03,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,lLN2X03,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,lLN2X03,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,lLN2X03,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,lLN2X03,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,lLN2X03,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,lLN2X03,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,lLN2X03,0.0,aversive,olfactory,36,0.0
+ORN_VC4,lLN2X03,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,lLN2X03,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,lLN2X03,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,lLN2X03,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,lLN2X03,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,lLN2X03,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,lLN2X03,0.0,fruity,olfactory,43,0.0
+ORN_VM3,lLN2X03,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,lLN2X03,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,lLN2X03,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,lLN2X03,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,lLN2X03,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,lLN2X03,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,lLN2X03,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,lLN2X03,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,lLN2X03,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,lLN2X03,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,lLN2X03,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,lLN2X03,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,lLN2X03,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,lLN2X03,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,lLN2X03,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,lLN2X03,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,lLN2X03,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,v2LN30,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,v2LN30,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,v2LN30,0.0,aversive,olfactory,2,0.0
+ORN_DA3,v2LN30,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,v2LN30,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,v2LN30,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,v2LN30,0.0,aversive,olfactory,6,0.0
+ORN_DC2,v2LN30,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,v2LN30,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,v2LN30,0.0,aversive,olfactory,9,0.0
+ORN_DL1,v2LN30,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,v2LN30,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,v2LN30,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,v2LN30,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,v2LN30,0.0,aversive,olfactory,14,0.0
+ORN_DL5,v2LN30,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,v2LN30,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,v2LN30,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,v2LN30,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,v2LN30,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,v2LN30,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,v2LN30,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,v2LN30,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,v2LN30,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,v2LN30,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,v2LN30,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,v2LN30,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,v2LN30,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,v2LN30,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,v2LN30,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,v2LN30,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,v2LN30,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,v2LN30,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,v2LN30,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,v2LN30,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,v2LN30,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,v2LN30,0.0,aversive,olfactory,36,0.0
+ORN_VC4,v2LN30,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,v2LN30,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,v2LN30,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,v2LN30,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,v2LN30,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,v2LN30,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,v2LN30,0.0,fruity,olfactory,43,0.0
+ORN_VM3,v2LN30,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,v2LN30,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,v2LN30,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,v2LN30,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,v2LN30,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,v2LN30,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,v2LN30,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,v2LN30,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,v2LN30,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,v2LN30,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,v2LN30,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,v2LN30,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,v2LN30,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,v2LN30,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,v2LN30,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,v2LN30,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,v2LN30,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,v2LN32,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,v2LN32,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,v2LN32,0.0,aversive,olfactory,2,0.0
+ORN_DA3,v2LN32,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,v2LN32,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,v2LN32,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,v2LN32,0.0,aversive,olfactory,6,0.0
+ORN_DC2,v2LN32,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,v2LN32,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,v2LN32,0.0,aversive,olfactory,9,0.0
+ORN_DL1,v2LN32,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,v2LN32,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,v2LN32,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,v2LN32,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,v2LN32,0.0,aversive,olfactory,14,0.0
+ORN_DL5,v2LN32,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,v2LN32,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,v2LN32,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,v2LN32,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,v2LN32,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,v2LN32,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,v2LN32,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,v2LN32,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,v2LN32,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,v2LN32,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,v2LN32,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,v2LN32,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,v2LN32,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,v2LN32,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,v2LN32,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,v2LN32,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,v2LN32,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,v2LN32,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,v2LN32,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,v2LN32,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,v2LN32,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,v2LN32,0.0,aversive,olfactory,36,0.0
+ORN_VC4,v2LN32,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,v2LN32,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,v2LN32,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,v2LN32,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,v2LN32,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,v2LN32,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,v2LN32,0.0,fruity,olfactory,43,0.0
+ORN_VM3,v2LN32,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,v2LN32,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,v2LN32,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,v2LN32,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,v2LN32,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,v2LN32,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,v2LN32,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,v2LN32,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,v2LN32,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,v2LN32,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,v2LN32,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,v2LN32,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,v2LN32,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,v2LN32,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,v2LN32,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,v2LN32,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,v2LN32,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,v2LN36,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,v2LN36,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,v2LN36,0.0,aversive,olfactory,2,0.0
+ORN_DA3,v2LN36,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,v2LN36,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,v2LN36,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,v2LN36,0.0,aversive,olfactory,6,0.0
+ORN_DC2,v2LN36,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,v2LN36,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,v2LN36,0.0,aversive,olfactory,9,0.0
+ORN_DL1,v2LN36,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,v2LN36,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,v2LN36,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,v2LN36,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,v2LN36,0.0,aversive,olfactory,14,0.0
+ORN_DL5,v2LN36,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,v2LN36,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,v2LN36,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,v2LN36,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,v2LN36,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,v2LN36,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,v2LN36,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,v2LN36,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,v2LN36,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,v2LN36,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,v2LN36,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,v2LN36,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,v2LN36,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,v2LN36,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,v2LN36,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,v2LN36,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,v2LN36,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,v2LN36,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,v2LN36,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,v2LN36,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,v2LN36,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,v2LN36,0.0,aversive,olfactory,36,0.0
+ORN_VC4,v2LN36,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,v2LN36,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,v2LN36,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,v2LN36,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,v2LN36,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,v2LN36,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,v2LN36,0.0,fruity,olfactory,43,0.0
+ORN_VM3,v2LN36,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,v2LN36,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,v2LN36,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,v2LN36,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,v2LN36,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,v2LN36,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,v2LN36,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,v2LN36,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,v2LN36,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,v2LN36,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,v2LN36,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,v2LN36,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,v2LN36,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,v2LN36,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,v2LN36,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,v2LN36,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,v2LN36,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,ORN_DM1_src,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,ORN_DM1_src,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,ORN_DM1_src,0.0,aversive,olfactory,2,0.0
+ORN_DA3,ORN_DM1_src,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,ORN_DM1_src,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,ORN_DM1_src,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,ORN_DM1_src,0.0,aversive,olfactory,6,0.0
+ORN_DC2,ORN_DM1_src,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,ORN_DM1_src,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,ORN_DM1_src,0.0,aversive,olfactory,9,0.0
+ORN_DL1,ORN_DM1_src,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,ORN_DM1_src,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,ORN_DM1_src,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,ORN_DM1_src,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,ORN_DM1_src,0.0,aversive,olfactory,14,0.0
+ORN_DL5,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,ORN_DM1_src,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,ORN_DM1_src,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,ORN_DM1_src,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,ORN_DM1_src,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,ORN_DM1_src,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,ORN_DM1_src,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,ORN_DM1_src,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,ORN_DM1_src,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,ORN_DM1_src,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,ORN_DM1_src,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,ORN_DM1_src,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,ORN_DM1_src,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,ORN_DM1_src,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,ORN_DM1_src,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,ORN_DM1_src,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,ORN_DM1_src,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,ORN_DM1_src,0.0,aversive,olfactory,36,0.0
+ORN_VC4,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,ORN_DM1_src,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,ORN_DM1_src,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,ORN_DM1_src,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,ORN_DM1_src,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,ORN_DM1_src,0.0,fruity,olfactory,43,0.0
+ORN_VM3,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,ORN_DM1_src,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,ORN_DM1_src,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,ORN_DM1_src,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,ORN_DM1_src,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,ORN_DM1_src,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,ORN_DM1_src,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,ORN_DM1_src,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,ORN_DM1_src,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,ORN_DM1_src,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,ORN_DM1_src,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,ORN_DM1_src,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,ORN_DM1_src,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,ORN_DM1_src,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,ORN_DM1_src,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,ORN_DM1_src,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,ORN_DM1_src,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,ORN_DM5_src,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,ORN_DM5_src,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,ORN_DM5_src,0.0,aversive,olfactory,2,0.0
+ORN_DA3,ORN_DM5_src,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,ORN_DM5_src,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,ORN_DM5_src,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,ORN_DM5_src,0.0,aversive,olfactory,6,0.0
+ORN_DC2,ORN_DM5_src,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,ORN_DM5_src,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,ORN_DM5_src,0.0,aversive,olfactory,9,0.0
+ORN_DL1,ORN_DM5_src,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,ORN_DM5_src,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,ORN_DM5_src,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,ORN_DM5_src,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,ORN_DM5_src,0.0,aversive,olfactory,14,0.0
+ORN_DL5,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,ORN_DM5_src,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,ORN_DM5_src,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,ORN_DM5_src,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,ORN_DM5_src,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,ORN_DM5_src,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,ORN_DM5_src,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,ORN_DM5_src,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,ORN_DM5_src,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,ORN_DM5_src,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,ORN_DM5_src,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,ORN_DM5_src,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,ORN_DM5_src,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,ORN_DM5_src,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,ORN_DM5_src,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,ORN_DM5_src,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,ORN_DM5_src,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,ORN_DM5_src,0.0,aversive,olfactory,36,0.0
+ORN_VC4,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,ORN_DM5_src,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,ORN_DM5_src,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,ORN_DM5_src,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,ORN_DM5_src,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,ORN_DM5_src,0.0,fruity,olfactory,43,0.0
+ORN_VM3,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,ORN_DM5_src,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,ORN_DM5_src,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,ORN_DM5_src,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,ORN_DM5_src,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,ORN_DM5_src,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,ORN_DM5_src,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,ORN_DM5_src,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,ORN_DM5_src,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,ORN_DM5_src,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,ORN_DM5_src,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,ORN_DM5_src,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,ORN_DM5_src,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,ORN_DM5_src,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,ORN_DM5_src,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,ORN_DM5_src,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,ORN_DM5_src,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CSD,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CSD,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CSD,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CSD,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CSD,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CSD,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CSD,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CSD,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CSD,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CSD,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CSD,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CSD,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CSD,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CSD,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CSD,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CSD,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CSD,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CSD,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CSD,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CSD,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CSD,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CSD,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CSD,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CSD,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CSD,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CSD,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CSD,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CSD,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CSD,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CSD,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CSD,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CSD,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CSD,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CSD,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CSD,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CSD,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CSD,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CSD,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CSD,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CSD,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CSD,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CSD,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CSD,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CSD,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CSD,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CSD,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CSD,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CSD,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CSD,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CSD,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CSD,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CSD,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CSD,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CSD,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CSD,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CSD,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CSD,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CSD,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CSD,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CSD,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CSD,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CB1432,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CB1432,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CB1432,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CB1432,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CB1432,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CB1432,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CB1432,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CB1432,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CB1432,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CB1432,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CB1432,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CB1432,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CB1432,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CB1432,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CB1432,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CB1432,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CB1432,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CB1432,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CB1432,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CB1432,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CB1432,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CB1432,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CB1432,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CB1432,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CB1432,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CB1432,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CB1432,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CB1432,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CB1432,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CB1432,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CB1432,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CB1432,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CB1432,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CB1432,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CB1432,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CB1432,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CB1432,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CB1432,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CB1432,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CB1432,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CB1432,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CB1432,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CB1432,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CB1432,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CB1432,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CB1432,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CB1432,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CB1432,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CB1432,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CB1432,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CB1432,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CB1432,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CB1432,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CB1432,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CB1432,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CB1432,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CB1432,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CB1432,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CB1432,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CB1432,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CB1432,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,OA-VUMa2,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,OA-VUMa2,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,OA-VUMa2,0.0,aversive,olfactory,2,0.0
+ORN_DA3,OA-VUMa2,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,OA-VUMa2,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,OA-VUMa2,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,OA-VUMa2,0.0,aversive,olfactory,6,0.0
+ORN_DC2,OA-VUMa2,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,OA-VUMa2,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,OA-VUMa2,0.0,aversive,olfactory,9,0.0
+ORN_DL1,OA-VUMa2,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,OA-VUMa2,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,OA-VUMa2,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,OA-VUMa2,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,OA-VUMa2,0.0,aversive,olfactory,14,0.0
+ORN_DL5,OA-VUMa2,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,OA-VUMa2,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,OA-VUMa2,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,OA-VUMa2,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,OA-VUMa2,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,OA-VUMa2,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,OA-VUMa2,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,OA-VUMa2,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,OA-VUMa2,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,OA-VUMa2,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,OA-VUMa2,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,OA-VUMa2,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,OA-VUMa2,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,OA-VUMa2,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,OA-VUMa2,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,OA-VUMa2,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,OA-VUMa2,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,OA-VUMa2,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,OA-VUMa2,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,OA-VUMa2,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,OA-VUMa2,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,OA-VUMa2,0.0,aversive,olfactory,36,0.0
+ORN_VC4,OA-VUMa2,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,OA-VUMa2,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,OA-VUMa2,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,OA-VUMa2,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,OA-VUMa2,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,OA-VUMa2,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,OA-VUMa2,0.0,fruity,olfactory,43,0.0
+ORN_VM3,OA-VUMa2,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,OA-VUMa2,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,OA-VUMa2,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,OA-VUMa2,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,OA-VUMa2,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,OA-VUMa2,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,OA-VUMa2,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,OA-VUMa2,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,OA-VUMa2,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,OA-VUMa2,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,OA-VUMa2,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,OA-VUMa2,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,OA-VUMa2,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,OA-VUMa2,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,OA-VUMa2,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,OA-VUMa2,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,OA-VUMa2,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CB1402,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CB1402,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CB1402,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CB1402,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CB1402,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CB1402,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CB1402,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CB1402,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CB1402,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CB1402,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CB1402,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CB1402,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CB1402,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CB1402,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CB1402,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CB1402,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CB1402,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CB1402,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CB1402,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CB1402,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CB1402,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CB1402,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CB1402,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CB1402,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CB1402,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CB1402,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CB1402,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CB1402,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CB1402,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CB1402,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CB1402,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CB1402,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CB1402,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CB1402,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CB1402,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CB1402,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CB1402,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CB1402,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CB1402,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CB1402,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CB1402,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CB1402,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CB1402,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CB1402,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CB1402,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CB1402,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CB1402,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CB1402,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CB1402,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CB1402,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CB1402,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CB1402,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CB1402,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CB1402,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CB1402,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CB1402,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CB1402,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CB1402,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CB1402,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CB1402,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CB1402,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,LHPD4a1,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,LHPD4a1,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,LHPD4a1,0.0,aversive,olfactory,2,0.0
+ORN_DA3,LHPD4a1,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,LHPD4a1,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,LHPD4a1,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,LHPD4a1,0.0,aversive,olfactory,6,0.0
+ORN_DC2,LHPD4a1,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,LHPD4a1,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,LHPD4a1,0.0,aversive,olfactory,9,0.0
+ORN_DL1,LHPD4a1,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,LHPD4a1,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,LHPD4a1,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,LHPD4a1,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,LHPD4a1,0.0,aversive,olfactory,14,0.0
+ORN_DL5,LHPD4a1,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,LHPD4a1,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,LHPD4a1,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,LHPD4a1,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,LHPD4a1,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,LHPD4a1,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,LHPD4a1,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,LHPD4a1,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,LHPD4a1,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,LHPD4a1,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,LHPD4a1,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,LHPD4a1,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,LHPD4a1,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,LHPD4a1,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,LHPD4a1,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,LHPD4a1,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,LHPD4a1,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,LHPD4a1,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,LHPD4a1,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,LHPD4a1,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,LHPD4a1,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,LHPD4a1,0.0,aversive,olfactory,36,0.0
+ORN_VC4,LHPD4a1,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,LHPD4a1,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,LHPD4a1,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,LHPD4a1,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,LHPD4a1,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,LHPD4a1,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,LHPD4a1,0.0,fruity,olfactory,43,0.0
+ORN_VM3,LHPD4a1,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,LHPD4a1,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,LHPD4a1,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,LHPD4a1,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,LHPD4a1,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,LHPD4a1,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,LHPD4a1,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,LHPD4a1,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,LHPD4a1,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,LHPD4a1,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,LHPD4a1,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,LHPD4a1,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,LHPD4a1,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,LHPD4a1,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,LHPD4a1,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,LHPD4a1,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,LHPD4a1,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CB1619,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CB1619,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CB1619,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CB1619,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CB1619,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CB1619,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CB1619,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CB1619,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CB1619,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CB1619,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CB1619,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CB1619,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CB1619,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CB1619,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CB1619,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CB1619,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CB1619,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CB1619,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CB1619,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CB1619,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CB1619,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CB1619,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CB1619,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CB1619,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CB1619,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CB1619,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CB1619,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CB1619,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CB1619,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CB1619,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CB1619,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CB1619,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CB1619,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CB1619,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CB1619,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CB1619,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CB1619,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CB1619,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CB1619,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CB1619,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CB1619,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CB1619,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CB1619,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CB1619,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CB1619,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CB1619,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CB1619,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CB1619,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CB1619,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CB1619,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CB1619,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CB1619,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CB1619,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CB1619,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CB1619,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CB1619,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CB1619,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CB1619,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CB1619,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CB1619,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CB1619,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CB2141,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CB2141,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CB2141,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CB2141,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CB2141,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CB2141,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CB2141,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CB2141,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CB2141,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CB2141,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CB2141,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CB2141,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CB2141,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CB2141,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CB2141,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CB2141,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CB2141,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CB2141,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CB2141,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CB2141,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CB2141,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CB2141,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CB2141,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CB2141,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CB2141,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CB2141,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CB2141,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CB2141,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CB2141,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CB2141,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CB2141,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CB2141,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CB2141,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CB2141,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CB2141,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CB2141,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CB2141,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CB2141,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CB2141,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CB2141,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CB2141,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CB2141,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CB2141,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CB2141,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CB2141,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CB2141,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CB2141,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CB2141,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CB2141,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CB2141,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CB2141,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CB2141,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CB2141,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CB2141,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CB2141,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CB2141,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CB2141,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CB2141,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CB2141,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CB2141,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CB2141,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,CB2731,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,CB2731,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,CB2731,0.0,aversive,olfactory,2,0.0
+ORN_DA3,CB2731,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,CB2731,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,CB2731,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,CB2731,0.0,aversive,olfactory,6,0.0
+ORN_DC2,CB2731,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,CB2731,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,CB2731,0.0,aversive,olfactory,9,0.0
+ORN_DL1,CB2731,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,CB2731,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,CB2731,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,CB2731,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,CB2731,0.0,aversive,olfactory,14,0.0
+ORN_DL5,CB2731,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,CB2731,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,CB2731,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,CB2731,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,CB2731,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,CB2731,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,CB2731,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,CB2731,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,CB2731,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,CB2731,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,CB2731,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,CB2731,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,CB2731,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,CB2731,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,CB2731,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,CB2731,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,CB2731,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,CB2731,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,CB2731,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,CB2731,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,CB2731,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,CB2731,0.0,aversive,olfactory,36,0.0
+ORN_VC4,CB2731,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,CB2731,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,CB2731,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,CB2731,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,CB2731,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,CB2731,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,CB2731,0.0,fruity,olfactory,43,0.0
+ORN_VM3,CB2731,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,CB2731,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,CB2731,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,CB2731,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,CB2731,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,CB2731,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,CB2731,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,CB2731,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,CB2731,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,CB2731,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,CB2731,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,CB2731,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,CB2731,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,CB2731,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,CB2731,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,CB2731,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,CB2731,0.0,cooling (therm),thermosensory,60,0.0
+ORN_D,DNc01,0.0,unlabelled,olfactory,0,0.0
+ORN_DA1,DNc01,0.0,pheromone,olfactory,1,0.0
+ORN_DA2,DNc01,0.0,aversive,olfactory,2,0.0
+ORN_DA3,DNc01,0.0,fruity,olfactory,3,0.0
+ORN_DA4l,DNc01,0.0,unlabelled,olfactory,4,0.0
+ORN_DA4m,DNc01,0.0,unlabelled,olfactory,5,0.0
+ORN_DC1,DNc01,0.0,aversive,olfactory,6,0.0
+ORN_DC2,DNc01,0.0,plant matter,olfactory,7,0.0
+ORN_DC3,DNc01,0.0,pheromone,olfactory,8,0.0
+ORN_DC4,DNc01,0.0,aversive,olfactory,9,0.0
+ORN_DL1,DNc01,0.0,fruity,olfactory,10,0.0
+ORN_DL2d,DNc01,0.0,decaying fruit,olfactory,11,0.0
+ORN_DL2v,DNc01,0.0,decaying fruit,olfactory,12,0.0
+ORN_DL3,DNc01,0.0,pheromone,olfactory,13,0.0
+ORN_DL4,DNc01,0.0,aversive,olfactory,14,0.0
+ORN_DL5,DNc01,0.0,alcoholic fermentation,olfactory,15,0.0
+ORN_DM1,DNc01,0.0,yeasty,olfactory,16,0.0
+ORN_DM2,DNc01,0.0,alcoholic fermentation,olfactory,17,0.0
+ORN_DM3,DNc01,0.0,yeasty,olfactory,18,0.0
+ORN_DM4,DNc01,0.0,yeasty,olfactory,19,0.0
+ORN_DM5,DNc01,0.0,yeasty,olfactory,20,0.0
+ORN_DM6,DNc01,0.0,unlabelled,olfactory,21,0.0
+ORN_DP1l,DNc01,0.0,alcoholic fermentation,olfactory,22,0.0
+ORN_DP1m,DNc01,0.0,alcoholic fermentation,olfactory,23,0.0
+ORN_V,DNc01,0.0,carbon dioxide,olfactory,24,0.0
+ORN_VA1d,DNc01,0.0,pheromone,olfactory,25,0.0
+ORN_VA1v,DNc01,0.0,pheromone,olfactory,26,0.0
+ORN_VA2,DNc01,0.0,alcoholic fermentation,olfactory,27,0.0
+ORN_VA3,DNc01,0.0,yeasty,olfactory,28,0.0
+ORN_VA4,DNc01,0.0,yeasty,olfactory,29,0.0
+ORN_VA5,DNc01,0.0,animal matter,olfactory,30,0.0
+ORN_VA6,DNc01,0.0,yeasty,olfactory,31,0.0
+ORN_VA7l,DNc01,0.0,animal matter,olfactory,32,0.0
+ORN_VA7m,DNc01,0.0,unlabelled,olfactory,33,0.0
+ORN_VC1,DNc01,0.0,plant matter,olfactory,34,0.0
+ORN_VC2,DNc01,0.0,yeasty,olfactory,35,0.0
+ORN_VC3,DNc01,0.0,aversive,olfactory,36,0.0
+ORN_VC4,DNc01,0.0,alcoholic fermentation,olfactory,37,0.0
+ORN_VC5,DNc01,0.0,decaying fruit,olfactory,38,0.0
+ORN_VL1,DNc01,0.0,decaying fruit,olfactory,39,0.0
+ORN_VL2a,DNc01,0.0,decaying fruit,olfactory,40,0.0
+ORN_VL2p,DNc01,0.0,alcoholic fermentation,olfactory,41,0.0
+ORN_VM1,DNc01,0.0,decaying fruit,olfactory,42,0.0
+ORN_VM2,DNc01,0.0,fruity,olfactory,43,0.0
+ORN_VM3,DNc01,0.0,alcoholic fermentation,olfactory,44,0.0
+ORN_VM4,DNc01,0.0,decaying fruit,olfactory,45,0.0
+ORN_VM5d,DNc01,0.0,fruity,olfactory,46,0.0
+ORN_VM5v,DNc01,0.0,yeasty,olfactory,47,0.0
+ORN_VM6l,DNc01,0.0,unlabelled,olfactory,48,0.0
+ORN_VM6m,DNc01,0.0,unlabelled,olfactory,49,0.0
+ORN_VM6v,DNc01,0.0,unlabelled,olfactory,50,0.0
+ORN_VM7d,DNc01,0.0,alcoholic fermentation,olfactory,51,0.0
+ORN_VM7v,DNc01,0.0,unlabelled,olfactory,52,0.0
+HRN_VP1d,DNc01,0.0,cooling (hygro),hygrosensory,53,0.0
+HRN_VP1l,DNc01,0.0,cooling (hygro),hygrosensory,54,0.0
+HRN_VP4,DNc01,0.0,dry (hygro),hygrosensory,55,0.0
+HRN_VP5,DNc01,0.0,humid (hygro),hygrosensory,56,0.0
+TRN_VP1m,DNc01,0.0,evaporation (therm),thermosensory,57,0.0
+TRN_VP2,DNc01,0.0,heating (therm),thermosensory,58,0.0
+TRN_VP3a,DNc01,0.0,cooling (therm),thermosensory,59,0.0
+TRN_VP3b,DNc01,0.0,cooling (therm),thermosensory,60,0.0

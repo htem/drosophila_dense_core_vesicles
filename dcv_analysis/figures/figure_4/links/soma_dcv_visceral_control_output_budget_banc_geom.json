@@ -1,0 +1,12 @@
+{
+  "w_in": 3.9322,
+  "h_in": 5.8494,
+  "left": 1.0236,
+  "right": 3.9045,
+  "top": 2.2238,
+  "bottom": 4.6693,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_visceral_control_output_budget_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

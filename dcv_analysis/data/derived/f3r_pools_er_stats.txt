@@ -1,0 +1,477 @@
+f3r_pools_enhancement  Date: 2026-11-28 10:23:13
+Scored compartments need >= 5 own presynapses in the compartment, >= 2 um presynaptic cable and >= 10 um eligible cable.
+
+== PER NEURON (core: brain-intrinsic neurons of DCV-rich cell types, >= 20 presynapse rows)
+  FAFB axon     n  6485
+     ER band 1+2 (<= 1 um)    cal median 3.15 [IQR 2.23-4.64]  raw median 13.94 [IQR 9.53-19.87]  nearby-shaft median 3.04 [IQR 2.21-4.31];  > 1 in 99.2%, >= 2.55 in 65.8%
+     ER band 1 AZ (<= 0.2 um) cal median 0.29 [IQR 0.17-0.53]  [0.1 um median 0.03 [IQR 0.01-0.07]; 0.3 um median 0.79 [IQR 0.50-1.30]]  nearby-shaft median 0.28 [IQR 0.16-0.49];  > 1 in 7.4%; zero in 9
+     ER band 2 peri (0.2-1)   cal median 2.82 [IQR 2.04-4.10]  nearby-shaft median 2.72 [IQR 2.01-3.81];  > 1 in 98.7%
+     share of the <= 1 um pool within 0.2 um: median 0.10 [IQR 0.07-0.14]
+  FAFB dendrite n  5440
+     ER band 1+2 (<= 1 um)    cal median 4.00 [IQR 2.75-6.31]  raw median 14.69 [IQR 9.68-22.82]  nearby-shaft median 3.58 [IQR 2.50-5.37];  > 1 in 97.5%, >= 2.55 in 79.2%
+     ER band 1 AZ (<= 0.2 um) cal median 0.51 [IQR 0.27-0.94]  [0.1 um median 0.06 [IQR 0.01-0.14]; 0.3 um median 1.20 [IQR 0.73-1.98]]  nearby-shaft median 0.44 [IQR 0.23-0.80];  > 1 in 22.6%; zero in 235
+     ER band 2 peri (0.2-1)   cal median 3.43 [IQR 2.34-5.38]  nearby-shaft median 3.07 [IQR 2.15-4.62];  > 1 in 96.2%
+     share of the <= 1 um pool within 0.2 um: median 0.12 [IQR 0.08-0.18]
+  FAFB pnl      n  3222
+     ER band 1+2 (<= 1 um)    cal median 5.26 [IQR 3.15-8.98]  raw median 13.19 [IQR 7.33-22.36]  nearby-shaft median 3.84 [IQR 2.31-6.61];  > 1 in 96.8%, >= 2.55 in 82.8%
+     ER band 1 AZ (<= 0.2 um) cal median 0.50 [IQR 0.24-1.06]  [0.1 um median 0.03 [IQR 0.00-0.14]; 0.3 um median 1.32 [IQR 0.68-2.52]]  nearby-shaft median 0.36 [IQR 0.15-0.77];  > 1 in 26.3%; zero in 202
+     ER band 2 peri (0.2-1)   cal median 4.55 [IQR 2.71-7.99]  nearby-shaft median 3.40 [IQR 2.02-5.78];  > 1 in 95.1%
+     share of the <= 1 um pool within 0.2 um: median 0.10 [IQR 0.06-0.17]
+  FAFB arbour   n  6511
+     ER band 1+2 (<= 1 um)    cal median 5.58 [IQR 3.81-8.21]  raw median 20.95 [IQR 14.66-30.19]  nearby-shaft median 3.79 [IQR 2.78-5.23];  > 1 in 99.8%, >= 2.55 in 92.2%
+     ER band 1 AZ (<= 0.2 um) cal median 0.56 [IQR 0.34-0.92]  [0.1 um median 0.06 [IQR 0.03-0.13]; 0.3 um median 1.48 [IQR 0.94-2.37]]  nearby-shaft median 0.37 [IQR 0.22-0.62];  > 1 in 22.0%; zero in 2
+     ER band 2 peri (0.2-1)   cal median 4.92 [IQR 3.41-7.27]  nearby-shaft median 3.37 [IQR 2.50-4.60];  > 1 in 99.8%
+     share of the <= 1 um pool within 0.2 um: median 0.10 [IQR 0.08-0.14]
+  BANC axon     n  4629
+     ER band 1+2 (<= 1 um)    cal median 11.03 [IQR 7.20-16.33]  raw median 12.43 [IQR 8.17-18.72]  nearby-shaft median 10.68 [IQR 6.98-15.93];  > 1 in 99.9%, >= 2.55 in 98.7%
+     ER band 1 AZ (<= 0.2 um) cal median 3.72 [IQR 2.26-5.90]  [0.1 um median 0.90 [IQR 0.52-1.49]; 0.3 um median 6.36 [IQR 3.97-9.93]]  nearby-shaft median 3.60 [IQR 2.19-5.78];  > 1 in 94.3%; zero in 5
+     ER band 2 peri (0.2-1)   cal median 7.21 [IQR 4.69-10.51]  nearby-shaft median 6.99 [IQR 4.52-10.23];  > 1 in 99.8%
+     share of the <= 1 um pool within 0.2 um: median 0.35 [IQR 0.29-0.41]
+  BANC dendrite n  4692
+     ER band 1+2 (<= 1 um)    cal median 6.80 [IQR 4.09-10.33]  raw median 8.03 [IQR 4.71-12.65]  nearby-shaft median 6.62 [IQR 4.04-10.11];  > 1 in 97.3%, >= 2.55 in 88.2%
+     ER band 1 AZ (<= 0.2 um) cal median 2.06 [IQR 1.04-3.40]  [0.1 um median 0.52 [IQR 0.24-0.87]; 0.3 um median 3.48 [IQR 1.85-5.65]]  nearby-shaft median 2.01 [IQR 1.03-3.31];  > 1 in 76.4%; zero in 115
+     ER band 2 peri (0.2-1)   cal median 4.58 [IQR 2.91-6.98]  nearby-shaft median 4.46 [IQR 2.86-6.79];  > 1 in 95.9%
+     share of the <= 1 um pool within 0.2 um: median 0.31 [IQR 0.24-0.37]
+  BANC pnl      n  3607
+     ER band 1+2 (<= 1 um)    cal median 3.78 [IQR 1.80-7.43]  raw median 5.33 [IQR 2.18-11.59]  nearby-shaft median 3.35 [IQR 1.64-7.02];  > 1 in 89.1%, >= 2.55 in 63.5%
+     ER band 1 AZ (<= 0.2 um) cal median 0.86 [IQR 0.25-2.17]  [0.1 um median 0.17 [IQR 0.00-0.54]; 0.3 um median 1.56 [IQR 0.49-3.73]]  nearby-shaft median 0.79 [IQR 0.22-2.04];  > 1 in 46.4%; zero in 352
+     ER band 2 peri (0.2-1)   cal median 2.71 [IQR 1.40-5.27]  nearby-shaft median 2.46 [IQR 1.30-4.89];  > 1 in 84.3%
+     share of the <= 1 um pool within 0.2 um: median 0.25 [IQR 0.13-0.35]
+  BANC arbour   n  4796
+     ER band 1+2 (<= 1 um)    cal median 10.20 [IQR 7.31-13.83]  raw median 12.74 [IQR 8.59-18.46]  nearby-shaft median 9.69 [IQR 6.94-13.33];  > 1 in 99.8%, >= 2.55 in 98.5%
+     ER band 1 AZ (<= 0.2 um) cal median 3.38 [IQR 2.23-4.89]  [0.1 um median 0.82 [IQR 0.52-1.21]; 0.3 um median 5.76 [IQR 3.89-8.12]]  nearby-shaft median 3.23 [IQR 2.12-4.69];  > 1 in 94.7%; zero in 0
+     ER band 2 peri (0.2-1)   cal median 6.68 [IQR 4.84-9.07]  nearby-shaft median 6.36 [IQR 4.60-8.74];  > 1 in 99.6%
+     share of the <= 1 um pool within 0.2 um: median 0.34 [IQR 0.29-0.39]
+  calibre matching (FAFB core arbours): Spearman(raw, cal) +0.885; median cal / raw 0.268 (bands 1+2), 0.260 (band 1)
+
+== FAFB arbour ER_near: 813 core types (>= 3 neurons): type medians median 5.94 [IQR 4.17-8.13]; 99.9% of types > 1; 95.7% >= 2.55; types with every neuron > 1: 808 (99.4%); types whose bootstrap 95% CI lies above 1: 812; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.787 (P = 4.3e-119) over 560 types with >= 2 neurons per side
+     m_NSC_DH44     neurosecretory  n   4  ER  0.21 [ 0.10,  0.32]  core percentile   0.0  neurons > 1:   0%  L  0.22 R  0.19
+     SEZ_NSC_Hugin  neurosecretory  n   1  ER  0.41 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     m_NSC_DILP     neurosecretory  n  15  ER  0.46 [ 0.22,  0.71]  core percentile   0.0  neurons > 1:   7%  L  0.46 R  0.38
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  0.53 [   NA,    NA]  core percentile   0.1  neurons > 1:   0%  L    NA R    NA
+     l_NSC_DH31     neurosecretory  n   6  ER  0.67 [ 0.22,  1.91]  core percentile   0.1  neurons > 1:  17%  L  0.35 R  0.73
+     m_NSC_DMS      neurosecretory  n   5  ER  0.85 [ 0.00,  4.88]  core percentile   0.1  neurons > 1:  40%  L    NA R  2.42
+     CB2748         neurosecretory  n   1  ER  1.10 [   NA,    NA]  core percentile   0.1  neurons > 1: 100%  L    NA R    NA
+     DNc01          descending      n   1  ER  1.54 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     EL             core            n  11  ER  1.71 [ 1.47,  1.84]  core percentile   0.4  neurons > 1: 100%  L  1.74 R  1.60
+     s-LNv          core            n   9  ER  1.73 [ 1.65,  2.05]  core percentile   0.5  neurons > 1: 100%  L  1.66 R  1.77
+     DNc02          descending      n   1  ER  1.88 [   NA,    NA]  core percentile   0.9  neurons > 1: 100%  L    NA R    NA
+     DN1pA          core            n   7  ER  2.31 [ 2.10,  2.60]  core percentile   2.8  neurons > 1: 100%  L  2.57 R  2.10
+     DN1a           core            n   4  ER  2.35 [ 1.72,  2.42]  core percentile   3.2  neurons > 1: 100%  L  2.38 R  2.05
+     l_NSC_CRZ      neurosecretory  n   5  ER  2.70 [ 1.15,  4.33]  core percentile   5.7  neurons > 1: 100%  L  3.05 R  2.41
+     l-LNv          core            n   7  ER  2.79 [ 2.75,  2.97]  core percentile   6.2  neurons > 1: 100%  L  2.77 R  2.81
+     EPG            core            n  45  ER  3.58 [ 3.18,  3.94]  core percentile  15.5  neurons > 1: 100%  L  3.83 R  3.33
+   group core_few_presynapses   8 types: median type ER 2.03, 88% > 1
+   group descending       42 types: median type ER 4.51, 93% > 1
+   group motor            16 types: median type ER 0.72, 38% > 1
+   group neurosecretory    8 types: median type ER 0.60, 25% > 1
+
+== FAFB arbour ER_az: 813 core types (>= 3 neurons): type medians median 0.54 [IQR 0.35-0.86]; 19.1% of types > 1; 0.9% >= 2.55; types with every neuron > 1: 68 (8.4%); types whose bootstrap 95% CI lies above 1: 80; below 1: 522
+   LEFT-RIGHT: Spearman of log type ER +0.813 (P = 2.3e-133) over 560 types with >= 2 neurons per side
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  0.00 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     SEZ_NSC_Hugin  neurosecretory  n   1  ER  0.00 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     m_NSC_DILP     neurosecretory  n  15  ER  0.00 [ 0.00,  0.02]  core percentile   0.0  neurons > 1:   0%  L  0.00 R  0.00
+     m_NSC_DMS      neurosecretory  n   5  ER  0.00 [ 0.00,  0.24]  core percentile   0.0  neurons > 1:   0%  L    NA R  0.09
+     m_NSC_DH44     neurosecretory  n   4  ER  0.00 [ 0.00,  0.02]  core percentile   0.0  neurons > 1:   0%  L  0.00 R  0.01
+     l_NSC_DH31     neurosecretory  n   6  ER  0.03 [ 0.00,  0.15]  core percentile   0.0  neurons > 1:   0%  L  0.00 R  0.10
+     DN1a           core            n   4  ER  0.09 [ 0.07,  0.10]  core percentile   0.7  neurons > 1:   0%  L  0.09 R  0.08
+     DNc01          descending      n   1  ER  0.10 [   NA,    NA]  core percentile   1.0  neurons > 1:   0%  L    NA R    NA
+     l-LNv          core            n   7  ER  0.13 [ 0.13,  0.15]  core percentile   2.1  neurons > 1:   0%  L  0.13 R  0.13
+     DNc02          descending      n   1  ER  0.14 [   NA,    NA]  core percentile   2.7  neurons > 1:   0%  L    NA R    NA
+     EL             core            n  11  ER  0.16 [ 0.15,  0.18]  core percentile   4.2  neurons > 1:   0%  L  0.17 R  0.16
+     s-LNv          core            n   9  ER  0.18 [ 0.11,  0.21]  core percentile   4.7  neurons > 1:   0%  L  0.17 R  0.21
+     DN1pA          core            n   7  ER  0.18 [ 0.14,  0.20]  core percentile   5.0  neurons > 1:   0%  L  0.19 R  0.18
+     l_NSC_CRZ      neurosecretory  n   5  ER  0.27 [ 0.02,  0.38]  core percentile  13.9  neurons > 1:   0%  L  0.31 R  0.16
+     CB2748         neurosecretory  n   1  ER  0.36 [   NA,    NA]  core percentile  26.3  neurons > 1:   0%  L    NA R    NA
+     EPG            core            n  45  ER  0.57 [ 0.50,  0.59]  core percentile  52.5  neurons > 1:   4%  L  0.60 R  0.52
+   group core_few_presynapses   8 types: median type ER 0.21, 0% > 1
+   group descending       42 types: median type ER 0.43, 31% > 1
+   group motor            16 types: median type ER 0.06, 0% > 1
+   group neurosecretory    8 types: median type ER 0.00, 0% > 1
+
+== FAFB arbour ER_peri: 813 core types (>= 3 neurons): type medians median 5.27 [IQR 3.80-7.25]; 99.9% of types > 1; 94.0% >= 2.55; types with every neuron > 1: 806 (99.1%); types whose bootstrap 95% CI lies above 1: 812; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.787 (P = 3.5e-119) over 560 types with >= 2 neurons per side
+     m_NSC_DH44     neurosecretory  n   4  ER  0.20 [ 0.10,  0.32]  core percentile   0.0  neurons > 1:   0%  L  0.22 R  0.18
+     SEZ_NSC_Hugin  neurosecretory  n   1  ER  0.41 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     m_NSC_DILP     neurosecretory  n  15  ER  0.44 [ 0.21,  0.76]  core percentile   0.1  neurons > 1:   7%  L  0.45 R  0.30
+     l_NSC_DH31     neurosecretory  n   6  ER  0.52 [ 0.22,  1.89]  core percentile   0.1  neurons > 1:  17%  L  0.35 R  0.63
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  0.53 [   NA,    NA]  core percentile   0.1  neurons > 1:   0%  L    NA R    NA
+     CB2748         neurosecretory  n   1  ER  0.74 [   NA,    NA]  core percentile   0.1  neurons > 1:   0%  L    NA R    NA
+     m_NSC_DMS      neurosecretory  n   5  ER  0.85 [ 0.00,  4.64]  core percentile   0.1  neurons > 1:  40%  L    NA R  2.33
+     DNc01          descending      n   1  ER  1.44 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     s-LNv          core            n   9  ER  1.52 [ 1.48,  1.88]  core percentile   0.4  neurons > 1:  89%  L  1.48 R  1.56
+     EL             core            n  11  ER  1.54 [ 1.32,  1.62]  core percentile   0.5  neurons > 1: 100%  L  1.57 R  1.42
+     DNc02          descending      n   1  ER  1.74 [   NA,    NA]  core percentile   1.4  neurons > 1: 100%  L    NA R    NA
+     DN1pA          core            n   7  ER  2.13 [ 1.92,  2.41]  core percentile   3.3  neurons > 1: 100%  L  2.40 R  1.92
+     DN1a           core            n   4  ER  2.26 [ 1.65,  2.32]  core percentile   3.9  neurons > 1: 100%  L  2.28 R  1.97
+     l_NSC_CRZ      neurosecretory  n   5  ER  2.43 [ 1.12,  3.95]  core percentile   5.2  neurons > 1: 100%  L  2.73 R  2.25
+     l-LNv          core            n   7  ER  2.67 [ 2.62,  2.82]  core percentile   7.6  neurons > 1: 100%  L  2.64 R  2.68
+     EPG            core            n  45  ER  3.00 [ 2.68,  3.32]  core percentile  11.4  neurons > 1: 100%  L  3.21 R  2.79
+   group core_few_presynapses   8 types: median type ER 2.01, 75% > 1
+   group descending       42 types: median type ER 3.83, 93% > 1
+   group motor            16 types: median type ER 0.65, 38% > 1
+   group neurosecretory    8 types: median type ER 0.53, 12% > 1
+
+== FAFB arbour ER_near_local: 813 core types (>= 3 neurons): type medians median 3.77 [IQR 2.96-4.97]; 99.9% of types > 1; 85.4% >= 2.55; types with every neuron > 1: 802 (98.6%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.679 (P = 5.6e-77) over 560 types with >= 2 neurons per side
+   group core_few_presynapses   8 types: median type ER 1.91, 62% > 1
+   group descending       41 types: median type ER 3.94, 98% > 1
+   group motor            16 types: median type ER 1.67, 75% > 1
+   group neurosecretory    8 types: median type ER 1.36, 50% > 1
+
+== FAFB arbour ER_az_local: 813 core types (>= 3 neurons): type medians median 0.34 [IQR 0.22-0.55]; 6.5% of types > 1; 0.0% >= 2.55; types with every neuron > 1: 15 (1.8%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.811 (P = 4.3e-132) over 560 types with >= 2 neurons per side
+   group core_few_presynapses   8 types: median type ER 0.11, 12% > 1
+   group descending       41 types: median type ER 0.33, 17% > 1
+   group motor            16 types: median type ER 0.14, 6% > 1
+   group neurosecretory    8 types: median type ER 0.01, 0% > 1
+
+== FAFB axon ER_near: 812 core types (>= 3 neurons): type medians median 3.08 [IQR 2.36-4.22]; 99.9% of types > 1; 68.7% >= 2.55; types with every neuron > 1: 783 (96.4%); types whose bootstrap 95% CI lies above 1: 798; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.634 (P = 3.4e-64) over 560 types with >= 2 neurons per side
+     axon s-LNv    ER  1.16 [ 0.91,  1.79]  pct   0.5
+     axon l-LNv    ER  1.69 [ 1.39,  1.89]  pct   4.3
+     axon DN1a     ER  1.96 [ 1.54,  2.35]  pct  10.7
+     axon DN1pA    ER  1.87 [ 1.68,  2.20]  pct   9.0
+     axon EPG      ER  2.77 [ 2.44,  3.09]  pct  38.8
+   group core_few_presynapses   3 types: median type ER 0.75, 33% > 1
+
+== FAFB axon ER_az: 812 core types (>= 3 neurons): type medians median 0.26 [IQR 0.17-0.46]; 4.7% of types > 1; 0.1% >= 2.55; types with every neuron > 1: 8 (1.0%); types whose bootstrap 95% CI lies above 1: 9; below 1: 708
+   LEFT-RIGHT: Spearman of log type ER +0.777 (P = 2.4e-114) over 560 types with >= 2 neurons per side
+     axon s-LNv    ER  0.10 [ 0.06,  0.12]  pct   6.3
+     axon l-LNv    ER  0.10 [ 0.08,  0.13]  pct   8.1
+     axon DN1a     ER  0.08 [ 0.06,  0.11]  pct   2.7
+     axon DN1pA    ER  0.15 [ 0.12,  0.20]  pct  20.6
+     axon EPG      ER  0.45 [ 0.37,  0.60]  pct  74.6
+   group core_few_presynapses   3 types: median type ER 0.00, 33% > 1
+
+== FAFB axon ER_peri: 812 core types (>= 3 neurons): type medians median 2.78 [IQR 2.16-3.73]; 99.8% of types > 1; 60.2% >= 2.55; types with every neuron > 1: 774 (95.3%); types whose bootstrap 95% CI lies above 1: 792; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.605 (P = 4.2e-57) over 560 types with >= 2 neurons per side
+   group core_few_presynapses   3 types: median type ER 0.75, 33% > 1
+
+== FAFB dendrite ER_near: 642 core types (>= 3 neurons): type medians median 4.05 [IQR 3.16-5.65]; 98.8% of types > 1; 86.4% >= 2.55; types with every neuron > 1: 591 (92.1%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.628 (P = 8.3e-47) over 414 types with >= 2 neurons per side
+   group core_few_presynapses   5 types: median type ER 3.45, 100% > 1
+   group descending       42 types: median type ER 4.51, 93% > 1
+   group motor            16 types: median type ER 0.72, 38% > 1
+   group neurosecretory    7 types: median type ER 0.53, 14% > 1
+
+== FAFB dendrite ER_az: 642 core types (>= 3 neurons): type medians median 0.53 [IQR 0.32-0.86]; 19.9% of types > 1; 1.1% >= 2.55; types with every neuron > 1: 29 (4.5%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.669 (P = 4.3e-55) over 414 types with >= 2 neurons per side
+   group core_few_presynapses   5 types: median type ER 0.00, 20% > 1
+   group descending       42 types: median type ER 0.43, 31% > 1
+   group motor            16 types: median type ER 0.06, 0% > 1
+   group neurosecretory    7 types: median type ER 0.00, 0% > 1
+
+== FAFB dendrite ER_peri: 642 core types (>= 3 neurons): type medians median 3.45 [IQR 2.65-4.81]; 98.1% of types > 1; 77.7% >= 2.55; types with every neuron > 1: 565 (88.0%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.620 (P = 2.8e-45) over 414 types with >= 2 neurons per side
+   group core_few_presynapses   5 types: median type ER 2.20, 100% > 1
+   group descending       42 types: median type ER 3.83, 93% > 1
+   group motor            16 types: median type ER 0.65, 38% > 1
+   group neurosecretory    7 types: median type ER 0.52, 14% > 1
+
+== BANC arbour ER_near: 569 core types (>= 3 neurons): type medians median 10.33 [IQR 8.07-12.95]; 99.8% of types > 1; 99.5% >= 2.55; types with every neuron > 1: 562 (98.8%); types whose bootstrap 95% CI lies above 1: 567; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.663 (P = 4.6e-42) over 322 types with >= 2 neurons per side
+     l_NSC          neurosecretory  n   8  ER  0.76 [ 0.51,  3.89]  core percentile   0.0  neurons > 1:  38%  L  1.14 R  0.61
+     EN00B025       neurosecretory  n   1  ER  0.79 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B001       neurosecretory  n   1  ER  0.92 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EN00B024       neurosecretory  n   1  ER  0.98 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EN00B008_T1    neurosecretory  n   1  ER  0.98 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EN00B011       neurosecretory  n   2  ER  1.09 [   NA,    NA]  core percentile   0.2  neurons > 1:  50%  L    NA R    NA
+     EFFabg38       neurosecretory  n   6  ER  1.12 [ 1.00,  1.93]  core percentile   0.2  neurons > 1:  83%  L  1.04 R  1.19
+     EFFabg44       neurosecretory  n   7  ER  1.15 [ 0.42,  1.99]  core percentile   0.2  neurons > 1:  57%  L  1.20 R  1.15
+     m-NSC          neurosecretory  n   8  ER  1.19 [ 0.57,  3.49]  core percentile   0.2  neurons > 1:  62%  L  1.00 R  1.39
+     EFFabg47       neurosecretory  n   4  ER  1.21 [ 0.93,  2.58]  core percentile   0.2  neurons > 1:  75%  L  1.80 R  1.17
+     EFFabg36       neurosecretory  n   8  ER  1.23 [ 1.09,  1.57]  core percentile   0.2  neurons > 1:  88%  L  1.56 R  1.09
+     m_NSC_DH44     neurosecretory  n   6  ER  1.29 [ 0.98,  1.98]  core percentile   0.2  neurons > 1:  83%  L  1.34 R    NA
+     EN00B008_T3    neurosecretory  n   2  ER  1.29 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     ENXXX012       neurosecretory  n   3  ER  1.32 [ 0.97,  1.75]  core percentile   0.2  neurons > 1:  67%  L    NA R  1.36
+     EFFabg37       neurosecretory  n   4  ER  1.49 [ 1.24,  1.84]  core percentile   0.2  neurons > 1: 100%  L  1.49 R  1.54
+     EFFabg49       neurosecretory  n   5  ER  1.51 [ 0.71, 23.67]  core percentile   0.2  neurons > 1:  80%  L  1.02 R  1.64
+     EN00B019       neurosecretory  n   1  ER  1.51 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     MNad07         neurosecretory  n   1  ER  1.53 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     mesVUM-MJ      neurosecretory  n   1  ER  1.55 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     m_NSC_DMS      neurosecretory  n   6  ER  1.60 [ 0.84,  3.33]  core percentile   0.2  neurons > 1:  67%  L  1.60 R  2.17
+     ab-PDF         neurosecretory  n  10  ER  1.62 [ 1.09,  2.97]  core percentile   0.2  neurons > 1:  90%  L  2.08 R  1.62
+     EN00B007       neurosecretory  n   1  ER  1.64 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     l_NSC_ITP      neurosecretory  n   6  ER  1.65 [ 0.86,  3.61]  core percentile   0.2  neurons > 1:  67%  L  1.77 R  1.43
+     EFFabg41       neurosecretory  n   6  ER  1.74 [ 1.01,  2.83]  core percentile   0.2  neurons > 1:  83%  L  2.23 R  1.01
+     EFFabg45       neurosecretory  n   4  ER  1.74 [ 1.09,  2.72]  core percentile   0.2  neurons > 1: 100%  L    NA R  1.74
+     CB2748         neurosecretory  n   4  ER  1.77 [ 1.39,  2.28]  core percentile   0.2  neurons > 1: 100%  L  1.77 R  1.84
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  1.79 [   NA,    NA]  core percentile   0.2  neurons > 1:  50%  L    NA R    NA
+     EFFabg48       neurosecretory  n   8  ER  1.84 [ 1.25,  3.09]  core percentile   0.2  neurons > 1:  88%  L  2.63 R  1.50
+     EN00B008_T2    neurosecretory  n   1  ER  1.87 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     SEZ_NSC_Hugin  neurosecretory  n   4  ER  1.89 [ 1.19,  4.95]  core percentile   0.2  neurons > 1: 100%  L  1.44 R  3.51
+     EN00B015       neurosecretory  n   2  ER  2.08 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R  2.08
+     EN00B015_T1    neurosecretory  n   1  ER  2.09 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EN27X010       neurosecretory  n   5  ER  2.17 [ 1.38,  3.41]  core percentile   0.4  neurons > 1: 100%  L  2.17 R  2.28
+     EA00B022       neurosecretory  n   1  ER  2.20 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EFFabg42       neurosecretory  n   2  ER  2.20 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EN00B010       neurosecretory  n   1  ER  2.22 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EFFabg39       neurosecretory  n   4  ER  2.35 [ 1.66,  4.66]  core percentile   0.5  neurons > 1: 100%  L  3.16 R  2.35
+     ENXXX128       neurosecretory  n   1  ER  2.57 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R    NA
+     EL             core            n  16  ER  2.61 [ 2.26,  2.94]  core percentile   0.7  neurons > 1: 100%  L  2.84 R  2.55
+     DN1pA          core            n   9  ER  2.81 [ 2.20,  3.28]  core percentile   0.9  neurons > 1: 100%  L  2.81 R  2.78
+     EFFabg40       neurosecretory  n   7  ER  2.83 [ 2.22,  3.48]  core percentile   0.9  neurons > 1: 100%  L  2.83 R  2.83
+     l_NSC_DH31     neurosecretory  n   4  ER  2.84 [ 0.29,  4.80]  core percentile   0.9  neurons > 1:  75%  L    NA R  1.11
+     m_NSC_DILP     neurosecretory  n  15  ER  2.86 [ 1.39,  4.70]  core percentile   0.9  neurons > 1:  93%  L  2.77 R  2.86
+     EN00B013       neurosecretory  n   1  ER  3.38 [   NA,    NA]  core percentile   1.2  neurons > 1: 100%  L    NA R    NA
+     ENXXX          neurosecretory  n   1  ER  3.45 [   NA,    NA]  core percentile   1.2  neurons > 1: 100%  L    NA R    NA
+     s-LNv          core            n  10  ER  3.77 [ 3.42,  5.48]  core percentile   1.6  neurons > 1: 100%  L  5.34 R  3.70
+     EAXXX079       neurosecretory  n   2  ER  3.80 [   NA,    NA]  core percentile   1.6  neurons > 1: 100%  L    NA R    NA
+     DN1a           core            n   4  ER  3.95 [ 2.69,  4.70]  core percentile   1.8  neurons > 1: 100%  L  3.07 R  4.58
+     DNc02          descending      n   2  ER  4.31 [   NA,    NA]  core percentile   2.3  neurons > 1: 100%  L  4.31 R    NA
+     DNc01          descending      n   2  ER  4.63 [   NA,    NA]  core percentile   3.2  neurons > 1: 100%  L    NA R    NA
+     DN1pB          core            n   4  ER  5.31 [ 4.35,  6.79]  core percentile   4.7  neurons > 1: 100%  L  5.80 R  5.08
+     EFFabg50       neurosecretory  n   2  ER  6.05 [   NA,    NA]  core percentile   8.4  neurons > 1: 100%  L  6.05 R    NA
+     EPG            core            n  45  ER  6.38 [ 5.87,  7.44]  core percentile  10.9  neurons > 1: 100%  L  6.38 R  6.26
+     l-LNv          core            n   6  ER  7.86 [ 6.50,  9.66]  core percentile  23.0  neurons > 1: 100%  L  7.31 R  9.60
+     l_NSC_CRZ      neurosecretory  n   4  ER  9.83 [ 5.48, 11.05]  core percentile  45.9  neurons > 1: 100%  L  7.98 R 10.12
+     MNad09         neurosecretory  n   2  ER 25.90 [   NA,    NA]  core percentile  99.6  neurons > 1: 100%  L    NA R 25.90
+   group core_few_presynapses  28 types: median type ER 1.77, 82% > 1
+   group descending       46 types: median type ER 12.97, 100% > 1
+   group motor            67 types: median type ER 1.29, 81% > 1
+   group neurosecretory   47 types: median type ER 1.74, 89% > 1
+   group other            56 types: median type ER 12.66, 98% > 1
+   group vnc_intrinsic   317 types: median type ER 10.46, 100% > 1
+
+== BANC arbour ER_az: 569 core types (>= 3 neurons): type medians median 3.31 [IQR 2.45-4.51]; 97.2% of types > 1; 73.3% >= 2.55; types with every neuron > 1: 482 (84.7%); types whose bootstrap 95% CI lies above 1: 516; below 1: 6
+   LEFT-RIGHT: Spearman of log type ER +0.742 (P = 1.3e-57) over 322 types with >= 2 neurons per side
+     l_NSC          neurosecretory  n   8  ER  0.03 [ 0.00,  0.48]  core percentile   0.0  neurons > 1:  12%  L  0.06 R  0.00
+     l_NSC_ITP      neurosecretory  n   6  ER  0.04 [ 0.01,  0.06]  core percentile   0.0  neurons > 1:   0%  L  0.03 R  0.05
+     ENXXX012       neurosecretory  n   3  ER  0.04 [ 0.02,  0.10]  core percentile   0.0  neurons > 1:   0%  L    NA R  0.06
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  0.05 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EFFabg45       neurosecretory  n   4  ER  0.05 [ 0.03,  0.09]  core percentile   0.0  neurons > 1:   0%  L    NA R  0.05
+     CB2748         neurosecretory  n   4  ER  0.06 [ 0.04,  0.12]  core percentile   0.0  neurons > 1:   0%  L  0.08 R  0.06
+     SEZ_NSC_Hugin  neurosecretory  n   4  ER  0.07 [ 0.05,  0.25]  core percentile   0.0  neurons > 1:   0%  L  0.05 R  0.16
+     EN00B001       neurosecretory  n   1  ER  0.07 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EFFabg47       neurosecretory  n   4  ER  0.07 [ 0.03,  0.22]  core percentile   0.0  neurons > 1:   0%  L  0.06 R  0.14
+     EN00B025       neurosecretory  n   1  ER  0.07 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B007       neurosecretory  n   1  ER  0.08 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B008_T1    neurosecretory  n   1  ER  0.09 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     m_NSC_DILP     neurosecretory  n  15  ER  0.09 [ 0.07,  0.24]  core percentile   0.0  neurons > 1:   7%  L  0.09 R  0.13
+     EFFabg37       neurosecretory  n   4  ER  0.09 [ 0.07,  0.12]  core percentile   0.0  neurons > 1:   0%  L  0.09 R  0.10
+     EN00B008_T2    neurosecretory  n   1  ER  0.09 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B011       neurosecretory  n   2  ER  0.09 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B010       neurosecretory  n   1  ER  0.10 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EFFabg44       neurosecretory  n   7  ER  0.10 [ 0.09,  0.33]  core percentile   0.0  neurons > 1:   0%  L  0.18 R  0.10
+     mesVUM-MJ      neurosecretory  n   1  ER  0.10 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EFFabg36       neurosecretory  n   8  ER  0.13 [ 0.11,  0.17]  core percentile   0.0  neurons > 1:   0%  L  0.14 R  0.13
+     m_NSC_DH44     neurosecretory  n   6  ER  0.13 [ 0.09,  0.31]  core percentile   0.0  neurons > 1:   0%  L  0.11 R    NA
+     EFFabg38       neurosecretory  n   6  ER  0.14 [ 0.10,  0.25]  core percentile   0.0  neurons > 1:   0%  L  0.13 R  0.15
+     l_NSC_DH31     neurosecretory  n   4  ER  0.15 [ 0.01,  1.68]  core percentile   0.0  neurons > 1:  25%  L    NA R  0.16
+     m_NSC_DMS      neurosecretory  n   6  ER  0.15 [ 0.05,  0.78]  core percentile   0.0  neurons > 1:   0%  L  0.13 R  0.53
+     EN00B024       neurosecretory  n   1  ER  0.16 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     MNad07         neurosecretory  n   1  ER  0.17 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B019       neurosecretory  n   1  ER  0.18 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     EN00B008_T3    neurosecretory  n   2  ER  0.18 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R    NA
+     m-NSC          neurosecretory  n   8  ER  0.20 [ 0.05,  0.28]  core percentile   0.0  neurons > 1:   0%  L  0.13 R  0.22
+     EN00B015       neurosecretory  n   2  ER  0.21 [   NA,    NA]  core percentile   0.0  neurons > 1:   0%  L    NA R  0.21
+     ab-PDF         neurosecretory  n  10  ER  0.22 [ 0.15,  0.41]  core percentile   0.0  neurons > 1:  10%  L  0.66 R  0.22
+     EFFabg42       neurosecretory  n   2  ER  0.24 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EFFabg48       neurosecretory  n   8  ER  0.25 [ 0.10,  0.33]  core percentile   0.2  neurons > 1:  12%  L  0.31 R  0.19
+     EN27X010       neurosecretory  n   5  ER  0.25 [ 0.09,  0.33]  core percentile   0.2  neurons > 1:   0%  L  0.23 R  0.29
+     EFFabg49       neurosecretory  n   5  ER  0.25 [ 0.09,  2.99]  core percentile   0.2  neurons > 1:  20%  L  0.20 R  0.25
+     EFFabg41       neurosecretory  n   6  ER  0.33 [ 0.21,  0.65]  core percentile   0.2  neurons > 1:   0%  L  0.49 R  0.21
+     ENXXX          neurosecretory  n   1  ER  0.34 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     ENXXX128       neurosecretory  n   1  ER  0.34 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EL             core            n  16  ER  0.41 [ 0.37,  0.44]  core percentile   0.4  neurons > 1:   0%  L  0.40 R  0.41
+     EA00B022       neurosecretory  n   1  ER  0.44 [   NA,    NA]  core percentile   0.4  neurons > 1:   0%  L    NA R    NA
+     EN00B015_T1    neurosecretory  n   1  ER  0.51 [   NA,    NA]  core percentile   0.4  neurons > 1:   0%  L    NA R    NA
+     DN1pA          core            n   9  ER  0.52 [ 0.43,  0.72]  core percentile   0.5  neurons > 1:  11%  L  0.52 R  0.57
+     EFFabg39       neurosecretory  n   4  ER  0.57 [ 0.17,  1.46]  core percentile   0.7  neurons > 1:  25%  L  0.93 R  0.46
+     EFFabg40       neurosecretory  n   7  ER  0.62 [ 0.33,  0.88]  core percentile   0.7  neurons > 1:  14%  L  0.61 R  0.75
+     DN1a           core            n   4  ER  0.71 [ 0.46,  0.89]  core percentile   1.4  neurons > 1:   0%  L  0.51 R  0.88
+     DNc02          descending      n   2  ER  0.83 [   NA,    NA]  core percentile   1.6  neurons > 1:   0%  L  0.83 R    NA
+     EAXXX079       neurosecretory  n   2  ER  0.84 [   NA,    NA]  core percentile   1.6  neurons > 1:   0%  L    NA R    NA
+     l-LNv          core            n   6  ER  0.88 [ 0.68,  1.12]  core percentile   1.9  neurons > 1:  17%  L  0.73 R  0.99
+     DNc01          descending      n   2  ER  0.90 [   NA,    NA]  core percentile   2.1  neurons > 1:   0%  L    NA R    NA
+     s-LNv          core            n  10  ER  0.91 [ 0.77,  1.04]  core percentile   2.3  neurons > 1:  30%  L  0.96 R  0.85
+     EFFabg50       neurosecretory  n   2  ER  0.93 [   NA,    NA]  core percentile   2.3  neurons > 1:  50%  L  0.93 R    NA
+     EN00B013       neurosecretory  n   1  ER  0.98 [   NA,    NA]  core percentile   2.6  neurons > 1:   0%  L    NA R    NA
+     l_NSC_CRZ      neurosecretory  n   4  ER  1.25 [ 0.75,  1.38]  core percentile   4.6  neurons > 1:  75%  L  1.06 R  1.25
+     DN1pB          core            n   4  ER  1.62 [ 1.43,  1.88]  core percentile   9.5  neurons > 1: 100%  L  1.65 R  1.62
+     EPG            core            n  45  ER  2.27 [ 2.07,  2.58]  core percentile  22.0  neurons > 1: 100%  L  2.26 R  2.32
+     MNad09         neurosecretory  n   2  ER  6.41 [   NA,    NA]  core percentile  94.0  neurons > 1:  50%  L    NA R  6.41
+   group core_few_presynapses  28 types: median type ER 0.11, 14% > 1
+   group descending       46 types: median type ER 3.23, 87% > 1
+   group motor            67 types: median type ER 0.16, 0% > 1
+   group neurosecretory   47 types: median type ER 0.15, 4% > 1
+   group other            56 types: median type ER 3.57, 89% > 1
+   group vnc_intrinsic   317 types: median type ER 2.67, 90% > 1
+
+== BANC arbour ER_peri: 569 core types (>= 3 neurons): type medians median 6.74 [IQR 5.32-8.46]; 99.8% of types > 1; 98.6% >= 2.55; types with every neuron > 1: 553 (97.2%); types whose bootstrap 95% CI lies above 1: 563; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.643 (P = 5.4e-39) over 322 types with >= 2 neurons per side
+     EN00B025       neurosecretory  n   1  ER  0.71 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     l_NSC          neurosecretory  n   8  ER  0.73 [ 0.57,  2.23]  core percentile   0.2  neurons > 1:  38%  L  1.11 R  0.61
+     EN00B024       neurosecretory  n   1  ER  0.82 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EN00B001       neurosecretory  n   1  ER  0.85 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EN00B008_T1    neurosecretory  n   1  ER  0.89 [   NA,    NA]  core percentile   0.2  neurons > 1:   0%  L    NA R    NA
+     EFFabg44       neurosecretory  n   7  ER  0.99 [ 0.41,  1.67]  core percentile   0.2  neurons > 1:  43%  L  1.04 R  0.99
+     EFFabg38       neurosecretory  n   6  ER  0.99 [ 0.89,  1.68]  core percentile   0.2  neurons > 1:  50%  L  0.91 R  1.05
+     EN00B011       neurosecretory  n   2  ER  1.00 [   NA,    NA]  core percentile   0.2  neurons > 1:  50%  L    NA R    NA
+     m-NSC          neurosecretory  n   8  ER  1.03 [ 0.43,  2.89]  core percentile   0.2  neurons > 1:  50%  L  0.87 R  1.16
+     EFFabg47       neurosecretory  n   4  ER  1.07 [ 0.87,  2.54]  core percentile   0.2  neurons > 1:  50%  L  1.74 R  1.03
+     EFFabg36       neurosecretory  n   8  ER  1.11 [ 0.98,  1.60]  core percentile   0.2  neurons > 1:  62%  L  1.43 R  0.98
+     EN00B008_T3    neurosecretory  n   2  ER  1.11 [   NA,    NA]  core percentile   0.2  neurons > 1:  50%  L    NA R    NA
+     m_NSC_DH44     neurosecretory  n   6  ER  1.16 [ 0.82,  1.73]  core percentile   0.2  neurons > 1:  67%  L  1.25 R    NA
+     EFFabg49       neurosecretory  n   5  ER  1.25 [ 0.63, 20.68]  core percentile   0.2  neurons > 1:  60%  L  0.81 R  1.42
+     ENXXX012       neurosecretory  n   3  ER  1.27 [ 0.94,  1.65]  core percentile   0.2  neurons > 1:  67%  L    NA R  1.30
+     EN00B019       neurosecretory  n   1  ER  1.33 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     MNad07         neurosecretory  n   1  ER  1.36 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     EFFabg37       neurosecretory  n   4  ER  1.39 [ 1.11,  1.77]  core percentile   0.2  neurons > 1: 100%  L  1.39 R  1.44
+     ab-PDF         neurosecretory  n  10  ER  1.40 [ 0.88,  2.02]  core percentile   0.2  neurons > 1:  70%  L  1.42 R  1.40
+     EFFabg41       neurosecretory  n   6  ER  1.41 [ 0.81,  2.59]  core percentile   0.2  neurons > 1:  67%  L  1.77 R  0.79
+     mesVUM-MJ      neurosecretory  n   1  ER  1.45 [   NA,    NA]  core percentile   0.2  neurons > 1: 100%  L    NA R    NA
+     m_NSC_DMS      neurosecretory  n   6  ER  1.49 [ 0.75,  2.55]  core percentile   0.2  neurons > 1:  67%  L  1.49 R  1.64
+     EN00B007       neurosecretory  n   1  ER  1.56 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EN00B015_T1    neurosecretory  n   1  ER  1.58 [   NA,    NA]  core percentile   0.4  neurons > 1: 100%  L    NA R    NA
+     EFFabg48       neurosecretory  n   8  ER  1.60 [ 1.07,  2.80]  core percentile   0.4  neurons > 1:  88%  L  2.46 R  1.26
+     l_NSC_ITP      neurosecretory  n   6  ER  1.62 [ 0.84,  3.56]  core percentile   0.4  neurons > 1:  67%  L  1.74 R  1.38
+     EFFabg45       neurosecretory  n   4  ER  1.68 [ 1.06,  2.65]  core percentile   0.5  neurons > 1: 100%  L    NA R  1.68
+     CB2748         neurosecretory  n   4  ER  1.69 [ 1.33,  2.22]  core percentile   0.5  neurons > 1: 100%  L  1.69 R  1.78
+     SEZ_NSC_CAPA   neurosecretory  n   2  ER  1.73 [   NA,    NA]  core percentile   0.5  neurons > 1:  50%  L    NA R    NA
+     EA00B022       neurosecretory  n   1  ER  1.76 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R    NA
+     EN00B008_T2    neurosecretory  n   1  ER  1.78 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R    NA
+     SEZ_NSC_Hugin  neurosecretory  n   4  ER  1.83 [ 1.13,  4.69]  core percentile   0.5  neurons > 1: 100%  L  1.39 R  3.35
+     EN27X010       neurosecretory  n   5  ER  1.85 [ 1.29,  3.18]  core percentile   0.5  neurons > 1: 100%  L  1.85 R  2.00
+     EN00B015       neurosecretory  n   2  ER  1.87 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R  1.87
+     EFFabg39       neurosecretory  n   4  ER  1.89 [ 1.26,  3.20]  core percentile   0.5  neurons > 1: 100%  L  2.23 R  1.89
+     l_NSC_DH31     neurosecretory  n   4  ER  1.92 [ 0.28,  4.67]  core percentile   0.5  neurons > 1:  50%  L    NA R  0.96
+     EFFabg42       neurosecretory  n   2  ER  1.96 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R    NA
+     EN00B010       neurosecretory  n   1  ER  2.12 [   NA,    NA]  core percentile   0.5  neurons > 1: 100%  L    NA R    NA
+     EL             core            n  16  ER  2.19 [ 1.89,  2.48]  core percentile   0.7  neurons > 1: 100%  L  2.39 R  2.14
+     EFFabg40       neurosecretory  n   7  ER  2.21 [ 1.71,  2.86]  core percentile   0.7  neurons > 1: 100%  L  2.21 R  2.17
+     ENXXX128       neurosecretory  n   1  ER  2.22 [   NA,    NA]  core percentile   0.7  neurons > 1: 100%  L    NA R    NA
+     DN1pA          core            n   9  ER  2.29 [ 1.93,  3.76]  core percentile   1.1  neurons > 1: 100%  L  2.29 R  2.21
+     EN00B013       neurosecretory  n   1  ER  2.40 [   NA,    NA]  core percentile   1.4  neurons > 1: 100%  L    NA R    NA
+     m_NSC_DILP     neurosecretory  n  15  ER  2.64 [ 1.35,  4.56]  core percentile   1.6  neurons > 1:  93%  L  2.68 R  2.64
+     EAXXX079       neurosecretory  n   2  ER  2.97 [   NA,    NA]  core percentile   1.8  neurons > 1: 100%  L    NA R    NA
+     s-LNv          core            n  10  ER  2.99 [ 2.64,  4.56]  core percentile   1.9  neurons > 1: 100%  L  4.43 R  2.81
+     ENXXX          neurosecretory  n   1  ER  3.11 [   NA,    NA]  core percentile   1.9  neurons > 1: 100%  L    NA R    NA
+     DN1a           core            n   4  ER  3.25 [ 2.23,  3.81]  core percentile   2.8  neurons > 1: 100%  L  2.56 R  3.70
+     DNc02          descending      n   2  ER  3.48 [   NA,    NA]  core percentile   3.5  neurons > 1: 100%  L  3.48 R    NA
+     DNc01          descending      n   2  ER  3.73 [   NA,    NA]  core percentile   5.6  neurons > 1: 100%  L    NA R    NA
+     DN1pB          core            n   4  ER  3.77 [ 2.77,  4.92]  core percentile   6.0  neurons > 1: 100%  L  4.14 R  3.47
+     EPG            core            n  45  ER  4.04 [ 3.75,  4.67]  core percentile   7.9  neurons > 1: 100%  L  4.31 R  3.96
+     EFFabg50       neurosecretory  n   2  ER  5.12 [   NA,    NA]  core percentile  21.1  neurons > 1: 100%  L  5.12 R    NA
+     l-LNv          core            n   6  ER  7.01 [ 5.80,  8.54]  core percentile  54.3  neurons > 1: 100%  L  6.57 R  8.34
+     l_NSC_CRZ      neurosecretory  n   4  ER  8.59 [ 4.74,  9.67]  core percentile  76.1  neurons > 1: 100%  L  6.92 R  8.87
+     MNad09         neurosecretory  n   2  ER 19.49 [   NA,    NA]  core percentile  99.6  neurons > 1: 100%  L    NA R 19.49
+   group core_few_presynapses  28 types: median type ER 1.72, 79% > 1
+   group descending       46 types: median type ER 8.23, 100% > 1
+   group motor            67 types: median type ER 1.13, 69% > 1
+   group neurosecretory   47 types: median type ER 1.58, 83% > 1
+   group other            56 types: median type ER 8.89, 98% > 1
+   group vnc_intrinsic   317 types: median type ER 7.58, 100% > 1
+
+== BANC arbour ER_near_local: 569 core types (>= 3 neurons): type medians median 9.62 [IQR 7.62-12.36]; 99.8% of types > 1; 99.1% >= 2.55; types with every neuron > 1: 563 (98.9%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.614 (P = 9.7e-35) over 322 types with >= 2 neurons per side
+   group core_few_presynapses  27 types: median type ER 1.84, 74% > 1
+   group descending       46 types: median type ER 11.28, 100% > 1
+   group motor            67 types: median type ER 1.40, 93% > 1
+   group neurosecretory   47 types: median type ER 1.62, 96% > 1
+   group other            56 types: median type ER 11.82, 98% > 1
+   group vnc_intrinsic   317 types: median type ER 10.31, 100% > 1
+
+== BANC arbour ER_az_local: 569 core types (>= 3 neurons): type medians median 3.25 [IQR 2.31-4.31]; 97.0% of types > 1; 69.1% >= 2.55; types with every neuron > 1: 475 (83.5%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.723 (P = 3.1e-53) over 322 types with >= 2 neurons per side
+   group core_few_presynapses  27 types: median type ER 0.08, 7% > 1
+   group descending       46 types: median type ER 2.92, 85% > 1
+   group motor            67 types: median type ER 0.18, 1% > 1
+   group neurosecretory   47 types: median type ER 0.18, 6% > 1
+   group other            56 types: median type ER 3.17, 89% > 1
+   group vnc_intrinsic   317 types: median type ER 2.64, 90% > 1
+
+== BANC axon ER_near: 559 core types (>= 3 neurons): type medians median 11.19 [IQR 8.53-14.69]; 100.0% of types > 1; 99.5% >= 2.55; types with every neuron > 1: 556 (99.5%); types whose bootstrap 95% CI lies above 1: 558; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.559 (P = 5.4e-27) over 312 types with >= 2 neurons per side
+     axon s-LNv    ER  4.86 [ 4.25,  7.20]  pct   4.1
+     axon l-LNv    ER  9.02 [ 7.46, 12.63]  pct  29.9
+     axon DN1a     ER  4.59 [ 2.52,  6.68]  pct   3.0
+     axon DN1pA    ER  3.05 [ 2.86,  9.05]  pct   0.7
+     axon EPG      ER 13.07 [ 9.17, 15.48]  pct  64.6
+   group core_few_presynapses   2 types: median type ER 0.67, 50% > 1
+   group descending       46 types: median type ER 14.18, 100% > 1
+   group neurosecretory    1 types: median type ER 3.86, 100% > 1
+   group other            56 types: median type ER 17.58, 98% > 1
+   group vnc_intrinsic   316 types: median type ER 11.42, 100% > 1
+
+== BANC axon ER_az: 559 core types (>= 3 neurons): type medians median 3.75 [IQR 2.60-5.28]; 97.3% of types > 1; 76.6% >= 2.55; types with every neuron > 1: 468 (83.7%); types whose bootstrap 95% CI lies above 1: 499; below 1: 5
+   LEFT-RIGHT: Spearman of log type ER +0.650 (P = 7.1e-39) over 312 types with >= 2 neurons per side
+     axon s-LNv    ER  1.20 [ 1.01,  1.41]  pct   4.3
+     axon l-LNv    ER  1.04 [ 0.68,  1.55]  pct   2.9
+     axon DN1a     ER  0.83 [ 0.40,  1.19]  pct   1.6
+     axon DN1pA    ER  0.64 [ 0.54,  1.11]  pct   1.4
+     axon EPG      ER  4.04 [ 3.55,  7.32]  pct  55.5
+   group core_few_presynapses   2 types: median type ER 0.00, 0% > 1
+   group descending       46 types: median type ER 3.17, 85% > 1
+   group neurosecretory    1 types: median type ER 0.87, 0% > 1
+   group other            56 types: median type ER 5.18, 89% > 1
+   group vnc_intrinsic   316 types: median type ER 3.02, 89% > 1
+
+== BANC axon ER_peri: 559 core types (>= 3 neurons): type medians median 7.33 [IQR 5.67-9.49]; 100.0% of types > 1; 98.6% >= 2.55; types with every neuron > 1: 553 (98.9%); types whose bootstrap 95% CI lies above 1: 557; below 1: 0
+   LEFT-RIGHT: Spearman of log type ER +0.525 (P = 1.6e-23) over 312 types with >= 2 neurons per side
+   group core_few_presynapses   2 types: median type ER 0.67, 50% > 1
+   group descending       46 types: median type ER 9.77, 100% > 1
+   group neurosecretory    1 types: median type ER 2.99, 100% > 1
+   group other            56 types: median type ER 11.56, 98% > 1
+   group vnc_intrinsic   316 types: median type ER 8.46, 100% > 1
+
+== BANC dendrite ER_near: 565 core types (>= 3 neurons): type medians median 6.62 [IQR 4.60-9.12]; 99.5% of types > 1; 94.2% >= 2.55; types with every neuron > 1: 482 (85.3%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.386 (P = 1.2e-12) over 316 types with >= 2 neurons per side
+   group core_few_presynapses  11 types: median type ER 1.41, 64% > 1
+   group descending       46 types: median type ER 4.87, 98% > 1
+   group motor            67 types: median type ER 1.29, 81% > 1
+   group neurosecretory   47 types: median type ER 1.74, 89% > 1
+   group other            55 types: median type ER 8.32, 100% > 1
+   group vnc_intrinsic   316 types: median type ER 6.90, 99% > 1
+
+== BANC dendrite ER_az: 565 core types (>= 3 neurons): type medians median 1.96 [IQR 1.25-2.91]; 83.2% of types > 1; 33.5% >= 2.55; types with every neuron > 1: 210 (37.2%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.420 (P = 6.6e-15) over 316 types with >= 2 neurons per side
+   group core_few_presynapses  11 types: median type ER 0.11, 9% > 1
+   group descending       46 types: median type ER 1.19, 59% > 1
+   group motor            67 types: median type ER 0.16, 0% > 1
+   group neurosecretory   47 types: median type ER 0.15, 4% > 1
+   group other            55 types: median type ER 2.05, 67% > 1
+   group vnc_intrinsic   316 types: median type ER 1.60, 71% > 1
+
+== BANC dendrite ER_peri: 565 core types (>= 3 neurons): type medians median 4.50 [IQR 3.33-6.13]; 99.3% of types > 1; 88.5% >= 2.55; types with every neuron > 1: 449 (79.5%); types whose bootstrap 95% CI lies above 1: NA; below 1: NA
+   LEFT-RIGHT: Spearman of log type ER +0.366 (P = 1.9e-11) over 316 types with >= 2 neurons per side
+   group core_few_presynapses  11 types: median type ER 0.96, 45% > 1
+   group descending       46 types: median type ER 3.43, 98% > 1
+   group motor            67 types: median type ER 1.13, 69% > 1
+   group neurosecretory   47 types: median type ER 1.58, 83% > 1
+   group other            55 types: median type ER 5.98, 100% > 1
+   group vnc_intrinsic   316 types: median type ER 5.24, 99% > 1
+
+== FAFB vs BANC, arbour ER_near: Spearman +0.497 (P = 8.7e-23) over 343 shared core types; median type ER FAFB 6.09, BANC 10.11
+== FAFB vs BANC, arbour ER_az: Spearman +0.432 (P = 4.8e-17) over 343 shared core types; median type ER FAFB 0.53, BANC 3.25
+== FAFB vs BANC, arbour ER_peri: Spearman +0.493 (P = 2e-22) over 343 shared core types; median type ER FAFB 5.52, BANC 6.73
+== FAFB vs BANC, axon ER_near: Spearman +0.351 (P = 3.6e-11) over 336 shared core types; median type ER FAFB 3.00, BANC 10.96
+== FAFB vs BANC, axon ER_az: Spearman +0.384 (P = 3e-13) over 336 shared core types; median type ER FAFB 0.25, BANC 3.77
+== FAFB vs BANC, axon ER_peri: Spearman +0.316 (P = 3.3e-09) over 336 shared core types; median type ER FAFB 2.72, BANC 7.26
+== FAFB: Spearman(log type ER_near, two-pool residual) -0.840 (P = 2.6e-217) over 813 types
+== BANC: Spearman(log type ER_near, two-pool residual) -0.768 (P = 1e-111) over 569 types
+
+== PRESYNAPSE-CENTRED: share of own presynaptic points whose nearest own arbour NP-DCV is < 0.2 / 0.2-1 / 1-3 / > 3 um (arbour)
+  FAFB neurons 6511: medians < 0.2 0.541, 0.2-1 0.446, 1-3 0.005, > 3 0.002; types 813: median share < 0.2 um 0.564 [IQR 0.454-0.678]; L-R Spearman of the < 0.2 share +0.907 (560 types)
+     s-LNv      < 0.2 0.75  0.2-1 0.25  1-3 0.00  > 3 0.00
+     l-LNv      < 0.2 0.89  0.2-1 0.10  1-3 0.01  > 3 0.00
+     DN1a       < 0.2 0.73  0.2-1 0.27  1-3 0.00  > 3 0.00
+     DN1pA      < 0.2 0.55  0.2-1 0.45  1-3 0.00  > 3 0.00
+     EPG        < 0.2 0.23  0.2-1 0.70  1-3 0.04  > 3 0.00
+     EL         < 0.2 0.62  0.2-1 0.34  1-3 0.03  > 3 0.00
+  BANC neurons 4797: medians < 0.2 0.574, 0.2-1 0.406, 1-3 0.008, > 3 0.003; types 569: median share < 0.2 um 0.578 [IQR 0.467-0.678]; L-R Spearman of the < 0.2 share +0.885 (322 types)
+     s-LNv      < 0.2 0.60  0.2-1 0.39  1-3 0.00  > 3 0.00
+     l-LNv      < 0.2 0.87  0.2-1 0.11  1-3 0.01  > 3 0.02
+     DN1a       < 0.2 0.70  0.2-1 0.30  1-3 0.00  > 3 0.00
+     DN1pA      < 0.2 0.71  0.2-1 0.28  1-3 0.00  > 3 0.00
+     DN1pB      < 0.2 0.70  0.2-1 0.30  1-3 0.00  > 3 0.00
+     EPG        < 0.2 0.33  0.2-1 0.65  1-3 0.01  > 3 0.00
+     EL         < 0.2 0.62  0.2-1 0.33  1-3 0.03  > 3 0.00
+
+== TWO POOLS with x split: band-1 (AZ) and band-2 (perisynaptic) NP-DCVs per um of presynaptic cable, vs extrasynaptic per um
+  FAFB x = az_um   813 types: Spearman +0.602, slope 0.73; L-R residual +0.869 (560 types)
+  FAFB x = peri_um 813 types: Spearman +0.799, slope 0.73; L-R residual +0.833 (560 types)
+  BANC x = az_um   569 types: Spearman +0.633, slope 0.56; L-R residual +0.813 (322 types)
+  BANC x = peri_um 569 types: Spearman +0.730, slope 0.70; L-R residual +0.721 (322 types)

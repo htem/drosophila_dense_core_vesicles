@@ -1,0 +1,2 @@
+title	FAFB: DCV size by triage call
+subtitle	Equivalent diameter of the 5,338,716 whole-cell DCVs called by the triage network, one curve per call (NP, non-NP, 5-HT, OA; colors as in the map). Gaussian kernel density on log10 diameter, bandwidth 0.004 log10 units (Silverman's rule, the larger of the two datasets); each curve has unit area. Fewer than 0.5% of these DCVs are below 46 nm. Right, the calls' shares of these DCVs.

@@ -1,0 +1,11 @@
+banc_class,fafb_class,pearson_r,beats_null_p95,p_vs_null,banc_non_np,fafb_non_np
+13,21,0.9700232882882693,True,0.0014,True,False
+4,9,0.8985193452859612,False,0.0832,False,False
+11,14,0.8940947911798507,False,0.0916,True,False
+12,15,0.8913263360450132,False,0.0986,True,False
+9,20,0.8865765734437915,False,0.1126,False,False
+3,23,0.8703168825633665,False,0.164,False,True
+8,13,0.7999060199250754,False,0.4736,False,False
+7,0,0.7649997762473343,False,0.635,False,False
+1,6,0.7648864415097404,False,0.6354,False,False
+6,2,0.7080996184728592,False,0.8412,False,False

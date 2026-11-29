@@ -1,0 +1,5 @@
+pn groups fafb, 2026-11-10 02:46
+neurons 11935, types with >= 3 neurons 849
+population medians: density 0.655 / um, g0 3.02, g0_cal 1.97, share in packets 0.33, CV2 0.93 (null 0.91), grad log2 fold -2.49
+shares: speckled 0.052, packets 0.702, continuous 0.247; regular (p_cv2 < 0.05, >= 3 packets) 0.046; pptrend periodic 0.075; soma-heavy 0.652, distal-heavy 0.098
+k_best 4 (VEV)

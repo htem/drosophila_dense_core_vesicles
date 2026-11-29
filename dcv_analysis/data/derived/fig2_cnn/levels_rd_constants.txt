@@ -1,0 +1,2 @@
+# The DCV-mixedness sampling constants of levels_rd.py (O2 cluster script, not distributed), copied verbatim; numbers.R reads the line below.
+KS, K_DRAW, N_MIX, N_DRAW, KNN = (64, 256, 1024), 256, 40, 20, 10

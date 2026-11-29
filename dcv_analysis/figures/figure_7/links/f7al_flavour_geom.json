@@ -1,0 +1,12 @@
+{
+  "w_in": 7.1289,
+  "h_in": 3,
+  "left": 1.3285,
+  "right": 6.9905,
+  "top": 0.1384,
+  "bottom": 1.7025,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "f7al_flavour",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

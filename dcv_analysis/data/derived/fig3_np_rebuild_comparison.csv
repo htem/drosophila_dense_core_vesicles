@@ -1,0 +1,138 @@
+name,before,after,previous_o2_run,cause,cited_in_doc_20261105,applied
+hemi_gene_rho,0.663,0.747,0.747,older (sheet_reconcile),False,False
+hemi_rho_amon,0.622,0.658,0.658,older (sheet_reconcile),False,False
+hemi_rho_7b2,0.592,0.65,0.65,older (sheet_reconcile),False,False
+hemi_rho_best_peptide,0.38,0.646,0.646,older (sheet_reconcile),False,False
+hemi_rho_fwer,0.579,0.581,0.581,older (sheet_reconcile),False,False
+cell_rule_cord_rho,0.76,0.78,0.78,older (sheet_reconcile),False,False
+cell_rule_brain_rho,0.69,0.8,0.8,older (sheet_reconcile),False,False
+cell_rule_optic_rho,0.56,0.63,0.63,older (sheet_reconcile),False,False
+cord_rule_threshold,0.912,1.08,1.08,older (sheet_reconcile),False,False
+dcv_rich_segregation_rho_extra,-0.19,-0.189,-0.19,cut or commits since 11-05 O2 run,False,True
+dcv_rich_segregation_rho_dist,-0.169,-0.163,-0.169,cut or commits since 11-05 O2 run,False,True
+ad_load_population_n,"78,500","78,508","78,500",cut or commits since 11-05 O2 run,False,True
+ad_load_population_axon,0.287,0.302,0.287,cut or commits since 11-05 O2 run,False,True
+ad_load_population_dendrite,0.186,0.198,0.186,cut or commits since 11-05 O2 run,False,True
+ad_dnn_population_axon,457,450,457,cut or commits since 11-05 O2 run,False,True
+ad_dnn_population_dendrite,536,523,536,cut or commits since 11-05 O2 run,False,True
+f3i_channel_wedge_types,29,31,29,cut or commits since 11-05 O2 run,True,True
+f3i_channel_zero_dend_types,6,5,6,cut or commits since 11-05 O2 run,True,True
+fig3c_cohort_neurons,"6,816","6,817",,cut or commits since 11-05 O2 run,True,True
+cell_dcv_extrasynaptic_frac,45.7%,47.4%,45.7%,cut or commits since 11-05 O2 run,True,True
+cell_dcv_extrasynaptic_clustering_index,1,0.99,1,cut or commits since 11-05 O2 run,False,True
+sifa_dcv_total,"591,074","683,123","591,074",cut or commits since 11-05 O2 run,True,True
+partner_contrast_median_fold,2.1-fold,2.0-fold,2.1-fold,cut or commits since 11-05 O2 run,False,True
+partner_contrast_max_fold,7.7-fold,7.4-fold,7.7-fold,cut or commits since 11-05 O2 run,False,True
+cell_dcv_partner_contrast_types,38,37,38,cut or commits since 11-05 O2 run,True,True
+demand_scaling_neurons_axon_fafb,"6,774","6,776","6,774",cut or commits since 11-05 O2 run,True,True
+demand_scaling_rho_axon_fafb,-0.247,-0.248,-0.247,cut or commits since 11-05 O2 run,False,True
+demand_scaling_rho_dend_fafb,+0.047,+0.043,+0.047,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_median_frac,45.5%,46.9%,45.5%,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_iqr,36–58%,37–59%,36-58%,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_axon_frac,16.5%,16.7%,16.5%,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_dend_frac,52.4%,54.3%,52.4%,cut or commits since 11-05 O2 run,False,True
+fig6_screen_types_fafb,"1,878","1,843","1,843",older (sheet_reconcile),False,False
+fig6_unstable_measured,231,213,213,older (sheet_reconcile),True,False
+fig6_unstable_bounded,"1,636","1,621","1,621",older (sheet_reconcile),True,False
+s4f_nplp1_max_fold_error,2.3,5.8,5.8,older (sheet_reconcile),False,False
+s4f_trio_optic_overcall_fold,5.4,13.7,13.7,older (sheet_reconcile),False,False
+f3d_transit_n_min,"6,774","6,776","6,774",cut or commits since 11-05 O2 run,True,True
+f3d_transit_n_max,"6,891","6,892","6,891",cut or commits since 11-05 O2 run,True,True
+f3d_transit_median_perisomatic,+0.054,+0.055,+0.054,cut or commits since 11-05 O2 run,False,True
+f3d_transit_median_primary_neurite,+0.208,+0.209,+0.208,cut or commits since 11-05 O2 run,False,True
+f3d_transit_median_dendrite,-0.149,-0.150,-0.149,cut or commits since 11-05 O2 run,False,True
+f3e_demand_scaling_p_axon,5e-95,1e-95,5e-95,cut or commits since 11-05 O2 run,False,True
+f3e_demand_scaling_p_dend,2e-04,5e-04,2e-04,cut or commits since 11-05 O2 run,False,True
+f3f_excess_median_type,+11.7,+11.6,+11.7,cut or commits since 11-05 O2 run,True,True
+f3f_types_above_chance,95%,96%,94.6%,cut or commits since 11-05 O2 run,True,True
+f3f_neurons_above_chance,88.3%,89.1%,88.3%,cut or commits since 11-05 O2 run,False,True
+offsyn_cluster_ratio,1.54,1.57,1.54,cut or commits since 11-05 O2 run,False,True
+f3g_partner_spread_dend,1.55,1.54,1.55,cut or commits since 11-05 O2 run,False,True
+f3i_channel_types,268,279,268,cut or commits since 11-05 O2 run,True,True
+f3i_channel_wedge_types_drawn,23,26,23,cut or commits since 11-05 O2 run,True,True
+ad_load_tertile_hi,0.73,0.72,0.73,cut or commits since 11-05 O2 run,False,True
+s12a_detections_smp168,"19,667","20,884","19,667",cut or commits since 11-05 O2 run,False,True
+s12a_detections_epg,"3,157","3,408","3,157",cut or commits since 11-05 O2 run,False,True
+s12a_detections_llnv,"122,924","146,617","122,924",cut or commits since 11-05 O2 run,False,True
+s12b_cluster_cable_neurons,"6,886","6,891",6886,cut or commits since 11-05 O2 run,True,True
+s12d_cluster_cargo_crz,10%,9%,10%,cut or commits since 11-05 O2 run,False,True
+f3e_offsyn_null_epg,32%,30%,32%,cut or commits since 11-05 O2 run,False,True
+f3e_above_null_epg,15 of 43,18 of 43,15 of 43,cut or commits since 11-05 O2 run,False,True
+f3e_offsyn_null_lln2p,19%,18%,19%,cut or commits since 11-05 O2 run,False,True
+s12e_types_split_only,154,153,154,cut or commits since 11-05 O2 run,False,True
+s12e_types_within_compartment,13,12,13,cut or commits since 11-05 O2 run,False,True
+s12e_types_none,577,579,577,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_frac_0p5um,67%,68%,67%,cut or commits since 11-05 O2 run,False,True
+cell_dcv_extrasynaptic_frac_2um,39%,41%,39%,cut or commits since 11-05 O2 run,False,True
+offsyn_cluster_share_median,36%,35%,36%,cut or commits since 11-05 O2 run,True,True
+offsyn_cluster_share_null_median,23%,22%,23%,cut or commits since 11-05 O2 run,True,True
+offsyn_cluster_cohort_neurons,"6,914","6,915","6,914",cut or commits since 11-05 O2 run,True,True
+arbour_dcv_rounder_pct,96%,98%,96%,cut or commits since 11-05 O2 run,False,True
+arbour_dcv_shape_neurons,"6,764","6,767","6,764",cut or commits since 11-05 O2 run,False,True
+size_gradient_neurons_min,"6,582","6,614","6,582",cut or commits since 11-05 O2 run,False,True
+size_gradient_neurons_max,"6,764","6,767","6,764",cut or commits since 11-05 O2 run,False,True
+slnv_dcv_density_at_fusion,3.9,3.8,3.9,cut or commits since 11-05 O2 run,True,True
+slnv_dcv_density_at_postsyn,0.4,0.3,0.4,cut or commits since 11-05 O2 run,False,True
+gsz_rho_density_volume,0.40,0.42,0.42,older (sheet_reconcile),False,False
+gsz_partial_min,0.53,0.52,0.52,older (sheet_reconcile),True,False
+gsz_partial_max,0.77,0.80,0.80,older (sheet_reconcile),True,False
+gsz_raw_min,0.63,0.66,0.66,older (sheet_reconcile),False,False
+gsz_pal2_partial,0.53,0.52,0.52,older (sheet_reconcile),False,False
+gsz_pal2_partial_ci,0.16–0.76,0.15–0.77,0.15-0.77,older (sheet_reconcile),False,False
+gsz_dimm_partial,-0.01,-0.05,-0.05,older (sheet_reconcile),False,False
+gsz_gene_null_p_max,0.035,0.040,0.040,older (sheet_reconcile),False,False
+gsz_set_partial_mean,0.68,0.69,0.69,older (sheet_reconcile),False,False
+gsz_set_null_q95,0.16,0.17,0.17,older (sheet_reconcile),False,False
+al_rn_density_banc,0.67,0.78,0.67,cut or commits since 11-05 O2 run,False,True
+al_pn_density_banc,0.53,0.64,0.53,cut or commits since 11-05 O2 run,False,True
+al_ln_density_banc,0.73,0.83,0.73,cut or commits since 11-05 O2 run,False,True
+al_rn_density_fafb,0.60,0.65,0.60,cut or commits since 11-05 O2 run,False,True
+al_pn_density_fafb,0.57,0.62,0.57,cut or commits since 11-05 O2 run,False,True
+al_ln_density_fafb,0.81,0.89,0.81,cut or commits since 11-05 O2 run,False,True
+al_pn_enriched_n,25,24,25,cut or commits since 11-05 O2 run,False,True
+al_ln_dcv_poor_n,13,14,13,cut or commits since 11-05 O2 run,False,True
+fig6_sens_screen_spearman_min,0.91,0.90,0.90,older (sheet_reconcile),False,False
+fig6_sens_screen_alln_first_settings,8 of 12,9 of 12,9 of 12,older (sheet_reconcile),False,False
+fig6_sens_screen_alln_top10_range,1–10,1–5,1-5,older (sheet_reconcile),False,False
+fig6_sens_banc_spearman_min,0.94,0.96,0.96,older (sheet_reconcile),False,False
+fig6_sens_banc_claims_kept,10 of 10,7 of 7,7 of 7,older (sheet_reconcile),False,False
+offsyn_np_pct,46%,47%,46%,cut or commits since 11-05 O2 run,False,True
+offsyn_nonnp_pct,36%,26%,36%,cut or commits since 11-05 O2 run,False,True
+offsyn_np_dilated_pct,43%,45%,43%,cut or commits since 11-05 O2 run,False,True
+offsyn_np_2um_pct,39%,41%,39%,cut or commits since 11-05 O2 run,False,True
+presyn_enrich_np,5.0,4.8,5.0,cut or commits since 11-05 O2 run,False,True
+presyn_enrich_nonnp,6.0,6.8,6.0,cut or commits since 11-05 O2 run,False,True
+offsyn_np_higher_neurons_pct,91%,98%,91%,cut or commits since 11-05 O2 run,False,True
+s15al_ln_sd_fafb,0.42,0.41,0.42,cut or commits since 11-05 O2 run,False,True
+s15al_ln_type_rho,0.79,0.81,0.79,cut or commits since 11-05 O2 run,True,True
+s15al_pn_dend_axon_p,6.1 × 10⁻⁹,9.2 × 10⁻⁸,6.1e-09,cut or commits since 11-05 O2 run,True,True
+s15al_pn_enriched_q_n,19,20,19,cut or commits since 11-05 O2 run,True,True
+s15al_upn_enriched_q_n,17,18,17,cut or commits since 11-05 O2 run,True,True
+s15al_ln_poor_n,13,14,13,cut or commits since 11-05 O2 run,True,True
+f3v_banc_glom_enriched_n,3,1,3,cut or commits since 11-05 O2 run,False,True
+f3f_cohort_neurons,"6,914","6,915","6,914",cut or commits since 11-05 O2 run,True,True
+f3f_cohort_types,"2,327","2,328","2,327",cut or commits since 11-05 O2 run,True,True
+f3x_pn_cluster_share,48.8%,42.0%,48.8%,cut or commits since 11-05 O2 run,True,True
+f3x_pn_null_share,28.9%,23.1%,28.9%,cut or commits since 11-05 O2 run,True,True
+f3x_e_cluster_share,37.5%,38.0%,37.5%,cut or commits since 11-05 O2 run,True,True
+f3x_e_null_share,20.2%,17.5%,20.2%,cut or commits since 11-05 O2 run,True,True
+nonnp_diam_max_nm_fafb,88,63,88,cut or commits since 11-05 O2 run,False,True
+f3m_fafb_clust_vs_scat_p,0.0014,7.7e-17,7.7e-17,older (sheet_reconcile),False,False
+f3m_banc_clust_vs_scat_p,0.59,1.9e-08,1.9e-08,older (sheet_reconcile),False,False
+f4f_brain_cord_rho_vc,0.94,0.89,0.89,older (sheet_reconcile),False,False
+f4f_brain_cord_rho_motor,0.75,0.67,0.67,older (sheet_reconcile),False,False
+f4f_modalities_n,14,92,92,older (sheet_reconcile),False,False
+fig2_vision_dcvs_banc,"2,099,311","1,894,037","1,894,037","FIG2/VISION, NOT FINAL: older or machine (same as the 11-05 O2 run)",True,False
+fig2_vision_neurons_banc,"7,116","7,060","7,060","FIG2/VISION, NOT FINAL: older or machine (same as the 11-05 O2 run)",True,False
+fig2_vision_types_banc,"1,930","1,929","1,929","FIG2/VISION, NOT FINAL: older or machine (same as the 11-05 O2 run)",True,False
+s12k_exemplar_clustered_pct,7%,9%,7%,cut or commits since 11-05 O2 run,True,True
+s12k_exemplar_null_pct,0.5%,0.4%,0.5%,cut or commits since 11-05 O2 run,True,True
+s12l_ipcs_cv,12,11,12,cut or commits since 11-05 O2 run,True,True
+s12l_cv_median,0.72,0.67,0.72,cut or commits since 11-05 O2 run,True,True
+s12l_cv_null_median,0.82,0.83,0.82,cut or commits since 11-05 O2 run,True,True
+s12l_cv_p,0.08,0.02,0.08,cut or commits since 11-05 O2 run,True,True
+s12l_edge_ipcs_cv,10,7,10,cut or commits since 11-05 O2 run,True,True
+s12l_edge_cv_median,0.69,0.63,0.69,cut or commits since 11-05 O2 run,True,True
+s12l_edge_cv_p,0.07,0.03,0.07,cut or commits since 11-05 O2 run,True,True
+s13b_input_dist_clusters_nm,"2,345","2,369",,cut or commits since 11-05 O2 run,True,True
+s13b_input_dist_rest_nm,"2,083","2,102",,cut or commits since 11-05 O2 run,True,True

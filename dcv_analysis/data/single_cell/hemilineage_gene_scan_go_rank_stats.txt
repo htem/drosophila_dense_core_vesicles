@@ -1,0 +1,75 @@
+Date: 2026-11-19
+Script: python/single_cell/go_rank_enrichment_gene_scan.py
+Metric: rho_dcv_density; universe = 7,290 scanned genes, 6,123 with a GO annotation; 32 hemilineages (rho re-derived, max |diff| from the scan 5.0e-05)
+GAF rows 170,725 (913 NOT-qualified dropped); terms tested 3,062 (10-500 genes)
+Null: density permuted across hemilineages, 10,000 draws (seed 20261119); smallest attainable p 1.0e-04; smallest observed p 0.0016
+Terms at BH q < 0.05: 0 (0 at high rho, 0 at low rho)
+Terms at permutation p < 0.05 (uncorrected): 94 (81 high, 13 low)
+
+## biological_process: highest AUC (members' rho above the rest)
+  vacuolar acidification (GO:0007035) n=10 AUC=0.92 p_perm=0.017 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Rbcn-3B;Vha36-1;Vha55;Rbcn-3A
+  nucleoside diphosphate catabolic process (GO:0009134) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  purine ribonucleoside diphosphate catabolic process (GO:0009181) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  ADP catabolic process (GO:0046032) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  ADP metabolic process (GO:0046031) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  purine nucleoside diphosphate catabolic process (GO:0009137) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  glycolytic process (GO:0006096) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  ribonucleoside diphosphate catabolic process (GO:0009191) n=11 AUC=0.89 p_perm=0.079 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Pgm1;Gapdh1
+  hexose catabolic process (GO:0019320) n=15 AUC=0.87 p_perm=0.047 q=1 | Hex-A;Pgi;Pgk;Tpi;Eno;Gapdh2;Galt;Pgm1
+  gluconeogenesis (GO:0006094) n=12 AUC=0.86 p_perm=0.022 q=1 | Got1;Pgi;Pgk;Tpi;Eno;Gapdh2;Dic1;Mdh1
+  hexose biosynthetic process (GO:0019319) n=12 AUC=0.86 p_perm=0.022 q=1 | Got1;Pgi;Pgk;Tpi;Eno;Gapdh2;Dic1;Mdh1
+  monosaccharide biosynthetic process (GO:0046364) n=12 AUC=0.86 p_perm=0.022 q=1 | Got1;Pgi;Pgk;Tpi;Eno;Gapdh2;Dic1;Mdh1
+## biological_process: lowest AUC
+  spliceosomal snRNP assembly (GO:0000387) n=15 AUC=0.19 p_perm=0.046 q=1
+  alternative mRNA splicing, via spliceosome (GO:0000380) n=13 AUC=0.22 p_perm=0.026 q=1
+  transcription initiation-coupled chromatin remodeling (GO:0045815) n=12 AUC=0.24 p_perm=0.13 q=1
+  positive regulation of gene expression, epigenetic (GO:0141137) n=13 AUC=0.24 p_perm=0.14 q=1
+  RNA splicing, via transesterification reactions with bulged adenosine as nucleophile (GO:0000377) n=188 AUC=0.26 p_perm=0.058 q=1
+  mRNA splicing, via spliceosome (GO:0000398) n=188 AUC=0.26 p_perm=0.058 q=1
+## molecular_function: highest AUC (members' rho above the rest)
+  ATPase-coupled ion transmembrane transporter activity (GO:0042625) n=14 AUC=0.87 p_perm=0.047 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;Vha55;VhaPPA1-1;Vha13
+  proton-transporting ATPase activity, rotational mechanism (GO:0046961) n=14 AUC=0.87 p_perm=0.047 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;Vha55;VhaPPA1-1;Vha13
+  ATPase activity, coupled to transmembrane movement of ions, rotational mechanism (GO:0044769) n=14 AUC=0.87 p_perm=0.047 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;Vha55;VhaPPA1-1;Vha13
+  oxidoreductase activity, acting on the aldehyde or oxo group of donors (GO:0016903) n=10 AUC=0.84 p_perm=0.0016 q=1 | P5CDh1;Aldh-III;Gapdh2;CG31075;Gapdh1;CG9467;CG17896;Ssadh
+  ATPase-coupled monoatomic cation transmembrane transporter activity (GO:0019829) n=22 AUC=0.82 p_perm=0.034 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;SERCA;Vha55;VhaPPA1-1
+  intramolecular oxidoreductase activity (GO:0016860) n=21 AUC=0.77 p_perm=0.025 q=1 | Pgi;CaBP1;CG5793;CG6028;Tpi;GstS1;CG5554;Gip
+  neuropeptide activity (GO:0160041) n=11 AUC=0.76 p_perm=0.2 q=1 | Nplp1;Capa;amn;Proc;Orcokinin;AstA;ITP;Lk
+  clathrin-cargo adaptor activity (GO:0035615) n=11 AUC=0.76 p_perm=0.046 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;AP-2mu;AP-2alpha;Afti;AP-1gamma;Gga
+  neuropeptide hormone activity (GO:0005184) n=10 AUC=0.74 p_perm=0.22 q=1 | Nplp1;Capa;amn;Proc;AstA;ITP;Lk;Burs
+  ATPase-coupled transmembrane transporter activity (GO:0042626) n=41 AUC=0.74 p_perm=0.031 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;CG1824;Vha36-1;SERCA;CG4822
+  carboxylic acid transmembrane transporter activity (GO:0046943) n=47 AUC=0.72 p_perm=0.015 q=1 | Sfxn1-3;GC1;CG1607;CG5535;Fatp1;CG13384;CG1907;Gat
+  symporter activity (GO:0015293) n=25 AUC=0.72 p_perm=0.096 q=1 | GC1;NaPi-III;CG10804;CG12773;Mvl;Gat;CG10444;CG43066
+## molecular_function: lowest AUC
+  snRNA binding (GO:0017069) n=13 AUC=0.25 p_perm=0.1 q=1
+  Hsp70 protein binding (GO:0030544) n=14 AUC=0.28 p_perm=0.047 q=1
+  pre-mRNA binding (GO:0036002) n=17 AUC=0.29 p_perm=0.22 q=1
+  ATP-dependent chromatin remodeler activity (GO:0140658) n=13 AUC=0.29 p_perm=0.27 q=1
+  demethylase activity (GO:0032451) n=11 AUC=0.30 p_perm=0.11 q=1
+  histone H3 reader activity (GO:0140006) n=12 AUC=0.31 p_perm=0.32 q=1
+## cellular_component: highest AUC (members' rho above the rest)
+  plasma membrane proton-transporting V-type ATPase complex (GO:0033181) n=11 AUC=0.89 p_perm=0.038 q=1 | VhaSFD;Vha16-1;Vha36-1;Vha55;VhaPPA1-1;Vha13;VhaAC39-1;VhaM9.7-b
+  vacuolar proton-transporting V-type ATPase complex (GO:0016471) n=16 AUC=0.88 p_perm=0.034 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;ATP6AP2;Vha55;VhaPPA1-1
+  proton-transporting V-type ATPase complex (GO:0033176) n=16 AUC=0.88 p_perm=0.034 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;ATP6AP2;Vha55;VhaPPA1-1
+  clathrin-coated pit (GO:0005905) n=12 AUC=0.82 p_perm=0.048 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;Chc;lap;AP-2mu;AP-2alpha;Eps-15
+  cation-transporting ATPase complex (GO:0090533) n=21 AUC=0.80 p_perm=0.036 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;ATP6AP2;Vha55;VhaPPA1-1
+  ATPase dependent transmembrane transport complex (GO:0098533) n=21 AUC=0.80 p_perm=0.036 q=1 | Vha68-1;VhaSFD;Vha16-1;Vha100-1;Vha36-1;ATP6AP2;Vha55;VhaPPA1-1
+  clathrin coat of trans-Golgi network vesicle (GO:0030130) n=11 AUC=0.79 p_perm=0.023 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;Chc;AP-2mu;AP-2alpha;Afti;Clc
+  trans-Golgi network transport vesicle membrane (GO:0012510) n=11 AUC=0.79 p_perm=0.023 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;Chc;AP-2mu;AP-2alpha;Afti;Clc
+  Golgi-associated vesicle membrane (GO:0030660) n=19 AUC=0.76 p_perm=0.033 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;Chc;AP-2mu;alphaCOP;gammaCOP;AP-2alpha
+  AP-type membrane coat adaptor complex (GO:0030119) n=13 AUC=0.75 p_perm=0.035 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;AP-2mu;AP-2alpha;Afti;g;rb
+  clathrin adaptor complex (GO:0030131) n=10 AUC=0.75 p_perm=0.052 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;AP-2mu;AP-2alpha;Afti;AP-1gamma;cm
+  clathrin coat (GO:0030118) n=16 AUC=0.74 p_perm=0.095 q=1 | AP-1sigma;AP-1-2beta;AP-2sigma;Chc;AP-2mu;AP-2alpha;Eps-15;Afti
+## cellular_component: lowest AUC
+  Prp19 complex (GO:0000974) n=11 AUC=0.10 p_perm=0.0029 q=1
+  U12-type spliceosomal complex (GO:0005689) n=10 AUC=0.14 p_perm=0.033 q=1
+  post-mRNA release spliceosomal complex (GO:0071014) n=10 AUC=0.17 p_perm=0.027 q=1
+  U2-type spliceosomal complex (GO:0005684) n=32 AUC=0.20 p_perm=0.064 q=1
+  spliceosomal tri-snRNP complex (GO:0097526) n=21 AUC=0.22 p_perm=0.1 q=1
+  U2 snRNP (GO:0005686) n=19 AUC=0.22 p_perm=0.07 q=1
+
+## named terms (S4e legend)
+  vacuolar acidification (GO:0007035) n=10 AUC=0.92 p_perm=0.017 q=1
+  glycolytic process (GO:0006096) n=11 AUC=0.89 p_perm=0.079 q=1
+  neuropeptide activity (GO:0160041) n=11 AUC=0.76 p_perm=0.2 q=1
+  clathrin coat of trans-Golgi network vesicle (GO:0030130) n=11 AUC=0.79 p_perm=0.023 q=1
+  mRNA splicing, via spliceosome (GO:0000398) n=188 AUC=0.26 p_perm=0.058 q=1

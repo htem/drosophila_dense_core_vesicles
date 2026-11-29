@@ -1,0 +1,70 @@
+Date: 2026-10-24
+cross-matched cell types (BANC fafb_cell_type <-> FAFB cell_type, >= 3 neurons each side): 19
+metrics ranked: 65; beating a pairing-shuffled null: 48
+
+metric                                 rho  null p95  beats
+z_density                            0.975     0.460    yes
+total_cargo_area                     0.974     0.449    yes
+dcv_count                            0.968     0.444    yes
+z_span                               0.882     0.479    yes
+contrast_cnr_p90                     0.875     0.468    yes
+contrast_cnr_mean                    0.842     0.467    yes
+core_mean_intensity_p90              0.835     0.444    yes
+avg_membrane_contrast                0.826     0.453    yes
+dist_from_center_std                 0.826     0.469    yes
+mean_intensity_p90                   0.823     0.439    yes
+core_area_fraction                   0.810     0.434    yes
+avg_dist_from_center                 0.793     0.474    yes
+core_mean_intensity_mean             0.793     0.450    yes
+min_intensity_p90                    0.789     0.451    yes
+mean_intensity_mean                  0.789     0.467    yes
+contrast_mean_mean                   0.786     0.455    yes
+minor_axis_length_std                0.784     0.455    yes
+equivalent_diameter_area_std         0.782     0.469    yes
+contrast_mean_p90                    0.760     0.468    yes
+eccentricity_mean                    0.758     0.463    yes
+major_axis_length_std                0.754     0.456    yes
+core_mean_intensity_std              0.754     0.462    yes
+avg_nnd                              0.747     0.442    yes
+shell_mean_intensity_p90             0.737     0.453    yes
+perimeter_std                        0.737     0.440    yes
+eccentricity_p90                     0.735     0.483    yes
+contrast_ratio_mean                  0.723     0.439    yes
+mean_intensity_std                   0.718     0.465    yes
+area_std                             0.697     0.451    yes
+shell_mean_intensity_std             0.675     0.462    yes
+contrast_ratio_p90                   0.670     0.437    yes
+contrast_cnr_std                     0.651     0.430    yes
+avg_core_shell_ratio                 0.649     0.455    yes
+pop_avg_roundness                    0.642     0.458    yes
+area_cv                              0.639     0.472    yes
+min_intensity_std                    0.611     0.446    yes
+shell_mean_intensity_mean            0.595     0.446    yes
+min_intensity_mean                   0.591     0.463    yes
+max_intensity_std                    0.583     0.467    yes
+std_intensity_std                    0.577     0.462    yes
+major_axis_length_p90                0.567     0.453    yes
+ring_mean_intensity_std              0.563     0.463    yes
+equivalent_diameter_area_p90         0.560     0.465    yes
+minor_axis_length_p90                0.558     0.441    yes
+perimeter_p90                        0.553     0.444    yes
+area_p90                             0.549     0.463    yes
+contrast_mean_std                    0.542     0.467    yes
+ring_std_intensity_mean              0.472     0.437    yes
+max_intensity_mean                   0.447     0.450       
+eccentricity_std                     0.444     0.467       
+dark_vesicle_ratio                   0.404     0.493       
+major_axis_length_mean               0.383     0.491       
+std_intensity_p90                    0.361     0.460       
+max_intensity_p90                    0.310     0.465       
+contrast_ratio_std                   0.282     0.451       
+std_intensity_mean                   0.246     0.442       
+perimeter_mean                       0.246     0.470       
+area_mean                            0.209     0.469       
+equivalent_diameter_area_mean        0.200     0.455       
+ring_std_intensity_p90               0.175     0.463       
+ring_std_intensity_std               0.119     0.418       
+minor_axis_length_mean               0.097     0.475       
+ring_mean_intensity_mean             0.075     0.430       
+ring_mean_intensity_p90             -0.153     0.427       
+nnd_cv                              -0.407     0.442       

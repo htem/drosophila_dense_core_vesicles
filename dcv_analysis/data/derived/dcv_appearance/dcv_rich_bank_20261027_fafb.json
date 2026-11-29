@@ -1,0 +1,14 @@
+{
+ "date": "2026-11-06",
+ "dataset": "fafb",
+ "threshold": 0.006716306652303,
+ "n_types": 8003,
+ "n_rich_types": 1885,
+ "n_neurons": 137992,
+ "n_neurons_of_rich_types": 8029,
+ "soma_file": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/fafb_783_soma_dcv_density_scores_reannot_v2.parquet",
+ "soma_md5": "a53a4fb14e7a20c0aee509024e616feb",
+ "np_carve": false,
+ "producer": "o2/oneshots/write_dcv_rich_bank_20261027.py",
+ "rule": "type DCV-rich iff median soma DCV density (all detections) of its scored neurons > threshold; connectivity types NOT pooled"
+}

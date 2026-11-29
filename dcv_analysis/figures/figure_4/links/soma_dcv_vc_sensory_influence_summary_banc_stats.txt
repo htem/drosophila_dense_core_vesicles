@@ -1,0 +1,215 @@
+Which senses drive the visceral / circulatory cells, by ganglion
+----------------------------------------------------------------
+Date: 2026-11-09 22:55:37
+
+Source matrix: 57 VC cell types x 92 retained source groups (the S24 heatmap).
+Cell types by ganglion: brain 12, nerve cord 45.
+Modalities drawn: 105. Source groups per modality: amino_acids, Ir94e [labellum] 1; auditory_low_frequency [antenna] 1; aversive [labellum] 1; bitter, Gr33a [front_leg] 1; bitter, Gr33a [hind_leg] 1; bitter, Gr33a [labellum] 1; bitter, Gr33a [middle_leg] 1; bitter, Gr66a [abdominal_wall] 1; contact_pheromone, ppk23, ppk25 [front_leg] 1; contractile [aorta] 1; cooling, Ir21a [antenna] 1; cooling, Ir40a [antenna] 1; direction [antenna] 1; direction [front_leg] 1; direction [hind_leg] 1; direction [middle_leg] 1; dry, Ir40a [antenna] 1; evaporation, Ir68a [antenna] 1; fatty_acids, Gr64e [labral_or_ventral_cibarial_sense_organ, pharynx] 1; gustatory [anterior_digestive_tract] 1; gustatory [dorsal_cibarial_sense_organ, pharynx] 1; gustatory [labellum] 1; gustatory [labral_or_ventral_cibarial_sense_organ, pharynx] 1; gustatory [middle_leg] 1; heating, Gr28a [antenna] 1; humid, Ir68a [antenna] 1; ingested_material, Ir10a [labral_or_ventral_cibarial_sense_organ, pharynx] 1; ingested_material, Ir10a, Ir100a [dorsal_cibarial_sense_organ, pharynx] 1; ingested_material, Ir60d [labral_or_ventral_cibarial_sense_organ, pharynx] 1; ingested_material, Ir67c [labral_or_ventral_cibarial_sense_organ, pharynx] 1; internal_thermosensory [hemolymph] 1; interoceptive [hemolymph_sensory] 1; joint_angle [coxa,front_leg] 1; joint_angle [front_leg,trochanter] 1; joint_angle [front_leg] 1; joint_angle [hind_leg] 1; joint_angle [middle_leg] 1; joint_angle [prosternal_organ] 1; joint_angle [wing_tegula] 1; mechanical_strain [antenna] 1; mechanical_strain [front_leg] 1; mechanical_strain [haltere] 1; mechanical_strain [thorax] 1; mechanical_strain [wing_base] 1; mechanical_strain [wing_tegula] 1; mechanical_strain [wing] 1; oxygenation [abdomen] 1; position [front_leg] 1; position [hind_leg] 1; position [middle_leg] 1; ppk23, ppk25 [front_leg] 1; proprioception [haltere] 1; proprioception [middle_leg] 1; putative_nociception [abdomen] 1; putative_nociception [front_leg] 1; putative_nociception [hind_leg] 1; putative_nociception [middle_leg] 1; putative_nociception [thorax] 1; putative_nociception [wing] 1; reproductive_tract_chemosensation [uterus] 1; reproductive_tract_mechanosensation [reproductive_tract] 1; sugar, Gr5a, Ir60d [labellum] 1; sugar, Gr64f [labellum] 1; sugar, low_salt, Gr64f, Ir56b [front_leg] 1; sugar, low_salt, Gr64f, Ir56b [hind_leg] 1; sugar, low_salt, Gr64f, Ir56b [labellum] 1; sugar, low_salt, Gr64f, Ir56b [middle_leg] 1; tactile [abdomen] 1; tactile [antenna] 1; tactile [eye] 1; tactile [frontal] 1; tactile [frontoorbital] 1; tactile [haltere] 1; tactile [labellum] 1; tactile [labral_sense_organ_or_fishtrap_bristles, pharynx] 1; tactile [ocellar] 1; tactile [orbital] 1; tactile [postocellar] 1; tactile [thorax] 1; tactile [vibrissa] 1; tactile [wing_margin] 1; unknown_mechanosensory [anterior_digestive_tract] 1; unknown_sensory [abdomen] 1; vibro_position [antenna] 1; vibro_position [middle_leg] 1; vibro_position [wing_base] 1; vibro_position [wing_tegula] 1; vibro_tactile [hind_leg] 1; vibro_tactile [middle_leg] 1; vibro_tactile [neck] 1; water, ppk28 [labellum] 1; water, ppk28 [labral_or_ventral_cibarial_sense_organ, pharynx] 1.
+Value: min-max-per-cell-type influence, mean over the modality's source groups per cell type,
+then mean over the ganglion's cell types.
+
+MOTOR FACET (added 2026-10-16), the same recipe on klass == motor:
+Motor source matrix: 205 motor cell types x 101 retained source groups.
+Motor cell types by ganglion: brain 42, nerve cord 163.
+Motor source groups per modality: amino_acids, Ir94e [labellum] 1; auditory_low_frequency [antenna] 1; aversive [labellum] 1; bitter, Gr33a [front_leg] 1; bitter, Gr33a [hind_leg] 1; bitter, Gr33a [labellum] 1; bitter, Gr33a [middle_leg] 1; bitter, Gr66a [abdominal_wall] 1; contact_pheromone, ppk23, ppk25 [front_leg] 1; contractile [aorta] 1; cooling, Ir21a [antenna] 1; direction [front_leg] 1; direction [hind_leg] 1; direction [middle_leg] 1; dry, Ir40a [antenna] 1; evaporation, Ir68a [antenna] 1; fatty_acids, Gr64e [labral_or_ventral_cibarial_sense_organ, pharynx] 1; fatty_acids, Ir56d, Gr64e [labellum] 1; gustatory [anterior_digestive_tract] 1; gustatory [dorsal_cibarial_sense_organ, pharynx] 1; gustatory [labellum] 1; gustatory [labral_or_ventral_cibarial_sense_organ, pharynx] 1; gustatory [middle_leg] 1; heating, Gr28a [antenna] 1; heavy_metal, Ir47a [labellum] 1; humid, Ir68a [antenna] 1; ingested_material, Ir10a [labral_or_ventral_cibarial_sense_organ, pharynx] 1; ingested_material, Ir10a, Ir100a [dorsal_cibarial_sense_organ, pharynx] 1; ingested_material, Ir60d [labral_or_ventral_cibarial_sense_organ, pharynx] 1; ingested_material, Ir67c [labral_or_ventral_cibarial_sense_organ, pharynx] 1; interoceptive [hemolymph_sensory] 1; joint_angle [coxa,front_leg] 1; joint_angle [front_leg,trochanter] 1; joint_angle [front_leg] 1; joint_angle [hind_leg] 1; joint_angle [middle_leg] 1; joint_angle [prosternal_organ] 1; joint_angle [wing_tegula] 1; mechanical_strain [antenna] 1; mechanical_strain [front_leg] 1; mechanical_strain [haltere] 1; mechanical_strain [hind_leg] 1; mechanical_strain [middle_leg] 1; mechanical_strain [thorax] 1; mechanical_strain [wing_base] 1; mechanical_strain [wing_tegula] 1; mechanical_strain [wing] 1; oxygenation [abdomen] 1; position [front_leg] 1; position [hind_leg] 1; position [middle_leg] 1; ppk23 [middle_leg] 1; ppk23, ppk25 [front_leg] 1; ppk23, ppk25 [hind_leg] 1; ppk23, ppk25 [middle_leg] 1; proprioception [haltere] 1; proprioception [middle_leg] 1; putative_nociception [abdomen] 1; putative_nociception [front_leg] 1; putative_nociception [hind_leg] 1; putative_nociception [middle_leg] 1; putative_nociception [thorax] 1; putative_nociception [wing] 1; reproductive_tract_chemosensation [uterus] 1; reproductive_tract_mechanosensation [reproductive_tract] 1; sugar, Gr5a, Ir60d [labellum] 1; sugar, Gr64f [labellum] 1; sugar, low_salt, Gr64f, Ir56b [front_leg] 1; sugar, low_salt, Gr64f, Ir56b [hind_leg] 1; sugar, low_salt, Gr64f, Ir56b [labellum] 1; sugar, low_salt, Gr64f, Ir56b [middle_leg] 1; tactile [abdomen] 1; tactile [antenna] 1; tactile [eye] 1; tactile [frontal] 1; tactile [haltere] 1; tactile [haustellum] 1; tactile [hind_leg] 1; tactile [labellum] 1; tactile [labral_sense_organ_or_fishtrap_bristles, pharynx] 1; tactile [middle_leg] 1; tactile [ocellar] 1; tactile [orbital] 1; tactile [postocellar] 1; tactile [thorax] 1; tactile [vibrissa] 1; tactile [wing_margin] 1; unknown_mechanosensory [anterior_digestive_tract] 1; unknown_sensory [abdomen] 1; vibro_position [antenna] 1; vibro_position [hind_leg] 1; vibro_position [middle_leg] 1; vibro_position [wing_base] 1; vibro_position [wing_tegula] 1; vibro_tactile [front_leg] 1; vibro_tactile [hind_leg] 1; vibro_tactile [middle_leg] 1; vibro_tactile [neck] 1; vibro_tactile [wheelers_organ] 1; water, ppk28 [labellum] 1; water, ppk28 [labral_or_ventral_cibarial_sense_organ, pharynx] 1.
+
+Brain vs nerve-cord Spearman rho over modalities: visceral / circulatory 0.891 (n = 92), motor 0.667 (n = 101).
+95% bootstrap intervals (2000 draws of the sensory streams with replacement, seed 1, one draw shared by both classes): visceral / circulatory 0.826 to 0.932, motor 0.524 to 0.776.
+Difference (visceral / circulatory - motor): 0.224, 95% bootstrap interval 0.121 to 0.348; share of draws with motor >= visceral / circulatory: 0.0000.
+
+
+|class                  |modality                                                                   |  brain| nerve cord|
+|:----------------------|:--------------------------------------------------------------------------|------:|----------:|
+|visceral / circulatory |interoceptive [hemolymph_sensory]                                          | 0.9610|     0.9210|
+|visceral / circulatory |contractile [aorta]                                                        | 0.9426|     0.8473|
+|visceral / circulatory |oxygenation [abdomen]                                                      | 0.8747|     0.8870|
+|visceral / circulatory |unknown_mechanosensory [anterior_digestive_tract]                          | 0.7627|     0.6718|
+|visceral / circulatory |fatty_acids, Gr64e [labral_or_ventral_cibarial_sense_organ, pharynx]       | 0.7258|     0.6359|
+|visceral / circulatory |water, ppk28 [labral_or_ventral_cibarial_sense_organ, pharynx]             | 0.6760|     0.5741|
+|visceral / circulatory |ingested_material, Ir10a [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.6717|     0.5790|
+|visceral / circulatory |ingested_material, Ir10a, Ir100a [dorsal_cibarial_sense_organ, pharynx]    | 0.6696|     0.5661|
+|visceral / circulatory |reproductive_tract_mechanosensation [reproductive_tract]                   | 0.6602|     0.8057|
+|visceral / circulatory |ingested_material, Ir67c [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.6581|     0.6731|
+|visceral / circulatory |cooling, Ir21a [antenna]                                                   | 0.6541|     0.6694|
+|visceral / circulatory |ingested_material, Ir60d [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.6171|     0.5205|
+|visceral / circulatory |gustatory [anterior_digestive_tract]                                       | 0.5868|     0.4654|
+|visceral / circulatory |tactile [labral_sense_organ_or_fishtrap_bristles, pharynx]                 | 0.5855|     0.5119|
+|visceral / circulatory |heating, Gr28a [antenna]                                                   | 0.5735|     0.5577|
+|visceral / circulatory |tactile [eye]                                                              | 0.5720|     0.6667|
+|visceral / circulatory |gustatory [labral_or_ventral_cibarial_sense_organ, pharynx]                | 0.5705|     0.4859|
+|visceral / circulatory |putative_nociception [thorax]                                              | 0.5657|     0.5945|
+|visceral / circulatory |bitter, Gr66a [abdominal_wall]                                             | 0.5512|     0.6021|
+|visceral / circulatory |sugar, Gr5a, Ir60d [labellum]                                              | 0.5454|     0.4236|
+|visceral / circulatory |putative_nociception [middle_leg]                                          | 0.5380|     0.6013|
+|visceral / circulatory |unknown_sensory [abdomen]                                                  | 0.5360|     0.6081|
+|visceral / circulatory |evaporation, Ir68a [antenna]                                               | 0.5317|     0.4953|
+|visceral / circulatory |putative_nociception [front_leg]                                           | 0.5315|     0.5794|
+|visceral / circulatory |gustatory [dorsal_cibarial_sense_organ, pharynx]                           | 0.5310|     0.4415|
+|visceral / circulatory |aversive [labellum]                                                        | 0.5289|     0.4426|
+|visceral / circulatory |tactile [haltere]                                                          | 0.5170|     0.4700|
+|visceral / circulatory |reproductive_tract_chemosensation [uterus]                                 | 0.5098|     0.5921|
+|visceral / circulatory |sugar, low_salt, Gr64f, Ir56b [hind_leg]                                   | 0.5095|     0.5695|
+|visceral / circulatory |putative_nociception [wing]                                                | 0.5093|     0.5912|
+|visceral / circulatory |bitter, Gr33a [front_leg]                                                  | 0.5036|     0.4790|
+|visceral / circulatory |dry, Ir40a [antenna]                                                       | 0.5005|     0.4754|
+|visceral / circulatory |tactile [ocellar]                                                          | 0.4957|     0.5767|
+|visceral / circulatory |gustatory [labellum]                                                       | 0.4894|     0.3827|
+|visceral / circulatory |water, ppk28 [labellum]                                                    | 0.4884|     0.4345|
+|visceral / circulatory |humid, Ir68a [antenna]                                                     | 0.4878|     0.4601|
+|visceral / circulatory |putative_nociception [hind_leg]                                            | 0.4827|     0.5596|
+|visceral / circulatory |sugar, low_salt, Gr64f, Ir56b [middle_leg]                                 | 0.4777|     0.5125|
+|visceral / circulatory |cooling, Ir40a [antenna]                                                   | 0.4756|     0.4280|
+|visceral / circulatory |bitter, Gr33a [middle_leg]                                                 | 0.4698|     0.4627|
+|visceral / circulatory |tactile [labellum]                                                         | 0.4673|     0.4161|
+|visceral / circulatory |mechanical_strain [thorax]                                                 | 0.4594|     0.5081|
+|visceral / circulatory |sugar, low_salt, Gr64f, Ir56b [front_leg]                                  | 0.4586|     0.4848|
+|visceral / circulatory |bitter, Gr33a [labellum]                                                   | 0.4499|     0.3480|
+|visceral / circulatory |tactile [antenna]                                                          | 0.4386|     0.5523|
+|visceral / circulatory |amino_acids, Ir94e [labellum]                                              | 0.4287|     0.3674|
+|visceral / circulatory |joint_angle [coxa,front_leg]                                               | 0.4230|     0.4942|
+|visceral / circulatory |mechanical_strain [antenna]                                                | 0.4203|     0.4904|
+|visceral / circulatory |internal_thermosensory [hemolymph]                                         | 0.4195|     0.3549|
+|visceral / circulatory |putative_nociception [abdomen]                                             | 0.4150|     0.4996|
+|visceral / circulatory |bitter, Gr33a [hind_leg]                                                   | 0.3943|     0.4417|
+|visceral / circulatory |sugar, low_salt, Gr64f, Ir56b [labellum]                                   | 0.3923|     0.3629|
+|visceral / circulatory |gustatory [middle_leg]                                                     | 0.3922|     0.3934|
+|visceral / circulatory |joint_angle [middle_leg]                                                   | 0.3897|     0.4608|
+|visceral / circulatory |sugar, Gr64f [labellum]                                                    | 0.3852|     0.3250|
+|visceral / circulatory |vibro_position [wing_tegula]                                               | 0.3813|     0.4445|
+|visceral / circulatory |joint_angle [front_leg]                                                    | 0.3784|     0.4401|
+|visceral / circulatory |tactile [orbital]                                                          | 0.3763|     0.4413|
+|visceral / circulatory |joint_angle [prosternal_organ]                                             | 0.3757|     0.4360|
+|visceral / circulatory |joint_angle [hind_leg]                                                     | 0.3747|     0.4561|
+|visceral / circulatory |proprioception [haltere]                                                   | 0.3740|     0.3867|
+|visceral / circulatory |mechanical_strain [wing_base]                                              | 0.3718|     0.4163|
+|visceral / circulatory |contact_pheromone, ppk23, ppk25 [front_leg]                                | 0.3625|     0.3729|
+|visceral / circulatory |vibro_position [wing_base]                                                 | 0.3614|     0.4044|
+|visceral / circulatory |joint_angle [wing_tegula]                                                  | 0.3607|     0.4112|
+|visceral / circulatory |joint_angle [front_leg,trochanter]                                         | 0.3585|     0.4227|
+|visceral / circulatory |auditory_low_frequency [antenna]                                           | 0.3464|     0.3901|
+|visceral / circulatory |tactile [thorax]                                                           | 0.3445|     0.4100|
+|visceral / circulatory |mechanical_strain [front_leg]                                              | 0.3392|     0.3945|
+|visceral / circulatory |vibro_tactile [middle_leg]                                                 | 0.3231|     0.3656|
+|visceral / circulatory |ppk23, ppk25 [front_leg]                                                   | 0.3218|     0.3512|
+|visceral / circulatory |tactile [postocellar]                                                      | 0.3190|     0.3835|
+|visceral / circulatory |mechanical_strain [wing_tegula]                                            | 0.3159|     0.3509|
+|visceral / circulatory |vibro_tactile [hind_leg]                                                   | 0.3151|     0.3641|
+|visceral / circulatory |direction [hind_leg]                                                       | 0.3080|     0.3823|
+|visceral / circulatory |tactile [frontal]                                                          | 0.3079|     0.3563|
+|visceral / circulatory |position [front_leg]                                                       | 0.3056|     0.3564|
+|visceral / circulatory |vibro_position [antenna]                                                   | 0.3046|     0.3274|
+|visceral / circulatory |proprioception [middle_leg]                                                | 0.2976|     0.3448|
+|visceral / circulatory |direction [middle_leg]                                                     | 0.2939|     0.3491|
+|visceral / circulatory |vibro_tactile [neck]                                                       | 0.2895|     0.3222|
+|visceral / circulatory |vibro_position [middle_leg]                                                | 0.2852|     0.3522|
+|visceral / circulatory |position [hind_leg]                                                        | 0.2851|     0.3612|
+|visceral / circulatory |tactile [vibrissa]                                                         | 0.2847|     0.3442|
+|visceral / circulatory |position [middle_leg]                                                      | 0.2839|     0.3454|
+|visceral / circulatory |direction [front_leg]                                                      | 0.2714|     0.3215|
+|visceral / circulatory |mechanical_strain [wing]                                                   | 0.2659|     0.3164|
+|visceral / circulatory |tactile [wing_margin]                                                      | 0.2539|     0.2930|
+|visceral / circulatory |direction [antenna]                                                        | 0.2449|     0.2533|
+|visceral / circulatory |tactile [frontoorbital]                                                    | 0.2377|     0.2860|
+|visceral / circulatory |tactile [abdomen]                                                          | 0.2369|     0.3088|
+|visceral / circulatory |mechanical_strain [haltere]                                                | 0.1864|     0.1954|
+|motor                  |interoceptive [hemolymph_sensory]                                          | 0.8730|     0.8528|
+|motor                  |contractile [aorta]                                                        | 0.8538|     0.7557|
+|motor                  |tactile [eye]                                                              | 0.8447|     0.8418|
+|motor                  |tactile [labral_sense_organ_or_fishtrap_bristles, pharynx]                 | 0.8089|     0.5427|
+|motor                  |oxygenation [abdomen]                                                      | 0.7731|     0.7385|
+|motor                  |fatty_acids, Gr64e [labral_or_ventral_cibarial_sense_organ, pharynx]       | 0.7630|     0.5915|
+|motor                  |ingested_material, Ir10a, Ir100a [dorsal_cibarial_sense_organ, pharynx]    | 0.7530|     0.5404|
+|motor                  |ingested_material, Ir10a [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.7376|     0.5557|
+|motor                  |ingested_material, Ir67c [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.7243|     0.6734|
+|motor                  |cooling, Ir21a [antenna]                                                   | 0.7131|     0.7352|
+|motor                  |tactile [ocellar]                                                          | 0.6927|     0.7047|
+|motor                  |water, ppk28 [labral_or_ventral_cibarial_sense_organ, pharynx]             | 0.6665|     0.4991|
+|motor                  |reproductive_tract_mechanosensation [reproductive_tract]                   | 0.6299|     0.7841|
+|motor                  |tactile [antenna]                                                          | 0.6237|     0.5622|
+|motor                  |sugar, low_salt, Gr64f, Ir56b [hind_leg]                                   | 0.6156|     0.6939|
+|motor                  |gustatory [anterior_digestive_tract]                                       | 0.6092|     0.3553|
+|motor                  |joint_angle [coxa,front_leg]                                               | 0.6059|     0.6797|
+|motor                  |unknown_mechanosensory [anterior_digestive_tract]                          | 0.5976|     0.4912|
+|motor                  |joint_angle [front_leg]                                                    | 0.5880|     0.6016|
+|motor                  |sugar, Gr5a, Ir60d [labellum]                                              | 0.5837|     0.3622|
+|motor                  |sugar, low_salt, Gr64f, Ir56b [middle_leg]                                 | 0.5790|     0.6127|
+|motor                  |joint_angle [prosternal_organ]                                             | 0.5781|     0.5669|
+|motor                  |ingested_material, Ir60d [labral_or_ventral_cibarial_sense_organ, pharynx] | 0.5758|     0.4085|
+|motor                  |putative_nociception [middle_leg]                                          | 0.5706|     0.6733|
+|motor                  |tactile [labellum]                                                         | 0.5685|     0.4434|
+|motor                  |putative_nociception [front_leg]                                           | 0.5662|     0.6062|
+|motor                  |gustatory [dorsal_cibarial_sense_organ, pharynx]                           | 0.5628|     0.4276|
+|motor                  |gustatory [labral_or_ventral_cibarial_sense_organ, pharynx]                | 0.5613|     0.4429|
+|motor                  |heating, Gr28a [antenna]                                                   | 0.5510|     0.5685|
+|motor                  |mechanical_strain [antenna]                                                | 0.5482|     0.6484|
+|motor                  |sugar, low_salt, Gr64f, Ir56b [front_leg]                                  | 0.5453|     0.5584|
+|motor                  |bitter, Gr33a [front_leg]                                                  | 0.5409|     0.5091|
+|motor                  |joint_angle [front_leg,trochanter]                                         | 0.5323|     0.5882|
+|motor                  |joint_angle [middle_leg]                                                   | 0.5240|     0.6417|
+|motor                  |water, ppk28 [labellum]                                                    | 0.5222|     0.4018|
+|motor                  |sugar, low_salt, Gr64f, Ir56b [labellum]                                   | 0.5179|     0.3775|
+|motor                  |tactile [haustellum]                                                       | 0.5176|     0.3525|
+|motor                  |tactile [orbital]                                                          | 0.5164|     0.5439|
+|motor                  |bitter, Gr33a [middle_leg]                                                 | 0.5107|     0.4897|
+|motor                  |mechanical_strain [front_leg]                                              | 0.5033|     0.5370|
+|motor                  |putative_nociception [wing]                                                | 0.4991|     0.6329|
+|motor                  |putative_nociception [hind_leg]                                            | 0.4956|     0.5899|
+|motor                  |aversive [labellum]                                                        | 0.4935|     0.3585|
+|motor                  |putative_nociception [thorax]                                              | 0.4871|     0.5364|
+|motor                  |tactile [postocellar]                                                      | 0.4807|     0.4885|
+|motor                  |humid, Ir68a [antenna]                                                     | 0.4799|     0.4647|
+|motor                  |evaporation, Ir68a [antenna]                                               | 0.4776|     0.4697|
+|motor                  |sugar, Gr64f [labellum]                                                    | 0.4697|     0.2934|
+|motor                  |joint_angle [hind_leg]                                                     | 0.4627|     0.6390|
+|motor                  |amino_acids, Ir94e [labellum]                                              | 0.4559|     0.3373|
+|motor                  |tactile [frontal]                                                          | 0.4557|     0.4369|
+|motor                  |dry, Ir40a [antenna]                                                       | 0.4556|     0.4436|
+|motor                  |tactile [vibrissa]                                                         | 0.4534|     0.4340|
+|motor                  |vibro_position [wing_tegula]                                               | 0.4519|     0.5587|
+|motor                  |gustatory [labellum]                                                       | 0.4400|     0.2900|
+|motor                  |position [front_leg]                                                       | 0.4396|     0.5051|
+|motor                  |heavy_metal, Ir47a [labellum]                                              | 0.4395|     0.2537|
+|motor                  |tactile [thorax]                                                           | 0.4368|     0.5399|
+|motor                  |unknown_sensory [abdomen]                                                  | 0.4243|     0.5947|
+|motor                  |gustatory [middle_leg]                                                     | 0.4195|     0.4273|
+|motor                  |contact_pheromone, ppk23, ppk25 [front_leg]                                | 0.4089|     0.4290|
+|motor                  |auditory_low_frequency [antenna]                                           | 0.4086|     0.4613|
+|motor                  |putative_nociception [abdomen]                                             | 0.3993|     0.5411|
+|motor                  |mechanical_strain [thorax]                                                 | 0.3962|     0.5684|
+|motor                  |bitter, Gr33a [labellum]                                                   | 0.3953|     0.2612|
+|motor                  |mechanical_strain [wing_base]                                              | 0.3919|     0.5053|
+|motor                  |vibro_position [wing_base]                                                 | 0.3877|     0.4860|
+|motor                  |bitter, Gr66a [abdominal_wall]                                             | 0.3876|     0.4376|
+|motor                  |bitter, Gr33a [hind_leg]                                                   | 0.3838|     0.4156|
+|motor                  |tactile [haltere]                                                          | 0.3819|     0.5502|
+|motor                  |vibro_position [middle_leg]                                                | 0.3728|     0.5044|
+|motor                  |position [middle_leg]                                                      | 0.3723|     0.4981|
+|motor                  |fatty_acids, Ir56d, Gr64e [labellum]                                       | 0.3679|     0.1600|
+|motor                  |direction [hind_leg]                                                       | 0.3666|     0.4766|
+|motor                  |vibro_tactile [middle_leg]                                                 | 0.3656|     0.4333|
+|motor                  |ppk23, ppk25 [front_leg]                                                   | 0.3653|     0.4195|
+|motor                  |reproductive_tract_chemosensation [uterus]                                 | 0.3621|     0.4617|
+|motor                  |direction [middle_leg]                                                     | 0.3596|     0.4453|
+|motor                  |vibro_tactile [hind_leg]                                                   | 0.3533|     0.4429|
+|motor                  |proprioception [middle_leg]                                                | 0.3508|     0.4688|
+|motor                  |position [hind_leg]                                                        | 0.3496|     0.5102|
+|motor                  |vibro_position [antenna]                                                   | 0.3466|     0.3905|
+|motor                  |direction [front_leg]                                                      | 0.3426|     0.4410|
+|motor                  |joint_angle [wing_tegula]                                                  | 0.3364|     0.4903|
+|motor                  |vibro_tactile [neck]                                                       | 0.3125|     0.3863|
+|motor                  |ppk23, ppk25 [middle_leg]                                                  | 0.3074|     0.3724|
+|motor                  |ppk23, ppk25 [hind_leg]                                                    | 0.2917|     0.3597|
+|motor                  |vibro_tactile [wheelers_organ]                                             | 0.2865|     0.3513|
+|motor                  |ppk23 [middle_leg]                                                         | 0.2826|     0.3519|
+|motor                  |tactile [wing_margin]                                                      | 0.2595|     0.3610|
+|motor                  |vibro_tactile [front_leg]                                                  | 0.2572|     0.3270|
+|motor                  |proprioception [haltere]                                                   | 0.2563|     0.4272|
+|motor                  |mechanical_strain [wing]                                                   | 0.2546|     0.3631|
+|motor                  |tactile [middle_leg]                                                       | 0.2483|     0.3574|
+|motor                  |mechanical_strain [hind_leg]                                               | 0.2450|     0.3423|
+|motor                  |mechanical_strain [wing_tegula]                                            | 0.2138|     0.3689|
+|motor                  |vibro_position [hind_leg]                                                  | 0.1957|     0.3101|
+|motor                  |tactile [abdomen]                                                          | 0.1888|     0.3406|
+|motor                  |mechanical_strain [haltere]                                                | 0.1700|     0.2737|
+|motor                  |tactile [hind_leg]                                                         | 0.1374|     0.2788|
+|motor                  |mechanical_strain [middle_leg]                                             | 0.0771|     0.2510|

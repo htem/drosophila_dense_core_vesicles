@@ -1,0 +1,28 @@
+{
+ "dataset": "banc",
+ "detections_file": "banc_888_cell_dcv_v2.parquet",
+ "rows": 253749465,
+ "is_rep_rows": 225168143,
+ "in_labelled_cube": 161694474,
+ "in_neuropil": 158119963,
+ "frac_in_neuropil": 0.7022306126137924,
+ "neurons": 189739,
+ "label_source": "banc_888_synapses_v3_enriched.parquet",
+ "synapse_xyz": [
+  "presyn_x",
+  "presyn_y",
+  "presyn_z"
+ ],
+ "cube_nm": 2000.0,
+ "min_votes": 3,
+ "min_share": 0.5,
+ "occupied_cubes": 2904671,
+ "labelled_cubes": 2652998,
+ "neuropil_cubes": 2589021,
+ "holdout_n": 19883153,
+ "holdout_labelled": 0.9972962034743684,
+ "holdout_accuracy": 0.9901840666529732,
+ "holdout_source_outside": 0.011822471013525872,
+ "soma_assigned_checked": 29360128,
+ "soma_assigned_in_neuropil": 0.03707848276410784
+}
