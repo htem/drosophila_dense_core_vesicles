@@ -34,16 +34,18 @@ drosophila_dense_core_vesicles/
 │   │   ├── analysis/        # Analyses behind single panels or numbers
 │   │   ├── figures/         # panels_*.R: one function per panel; assemble_manuscript.R builds the pages
 │   │   └── text/            # numbers.R: every number quoted in the paper, written to numbers.csv
-│   ├── python/              # DCV appearance, triage, fetching data (fetch_data.py) and checks/
+│   ├── python/              # Python analyses (DCV appearance, presynapses, influence, single cell), fetch_data.py and checks/
 │   ├── data/                # Small inputs and cached outputs, including those of O2 cluster scripts ("O2 script <name>"); PROVENANCE.tsv names the producer of each
 │   ├── settings/            # Colors, gene panels, data_sources.csv (where every external file lives)
 │   ├── figures/             # figure_N/: the assembled pages, and links/ with every panel and its legend text
-│   ├── manuscript/          # Legends, Supplemental Data and the numbers table
+│   ├── manuscript/          # Supplemental Data and Information, print/numbers.csv and the PDF builder
 │   ├── dataverse/           # Manifest, per-file documentation and upload scripts for the deposit
+│   ├── tests/               # Unit tests: Rscript tests/run_tests.R
 │   └── build_paper.sh       # Rebuilds the paper: caches, panels, pages, then numbers
 ├── dcv_gt/                  # Ground-truth annotation tools and review tables
 ├── dcv_segmentation/        # Training, inference and evaluation of the DCV detectors
-└── docs/images/             # Images in this README
+├── docs/images/             # Images in this README
+└── CITATION.cff, .zenodo.json  # Citation and archive metadata
 ```
 
 ## Related resources
@@ -88,7 +90,7 @@ This repository is one of four resources from the paper.
 
 ## Figure 3. Where neurons keep neuropeptide vesicles: soma, primary neurite, at synapses and away from synapses
 
-- Some neurons carry neuropeptidergic dense core vesicles (NP-DCVs) out of the soma in cytonemes, thin soma processes other than the primary neurite. In FAFB, 26% of neurons of DCV-rich cell types have an NP-DCV-carrying soma process, against 12% of a DCV-poor reference sample. All SIFamide (SIFa) neurons and 80% of small ventrolateral clock neurons (s-LNvs) have one.
+- Some neurons carry neuropeptidergic dense core vesicles (NP-DCVs) out of the soma in cytonemes, thin soma processes other than the primary neurite that carry at least 5 NP-DCVs. In FAFB, 16% of neurons of DCV-rich cell types have a cytoneme, against 4% of a DCV-poor reference sample. All SIFamide (SIFa) neurons and 40% of small ventrolateral clock neurons (s-LNvs) have one.
 - 99.8% of FAFB DCV-rich neurons carry NP-DCVs on the primary neurite. NP-DCVs cluster in packets: in BANC, 60% of NP-DCVs outside the soma lie in packets of at least 5 NP-DCVs within 1 µm of cable, against 0.68% when each neuron's NP-DCVs are shuffled uniformly along its cable.
 - In BANC, the axon holds 1.7 times its share of cell volume in NP-DCVs, and the soma 1.0 times.
 - NP-DCVs pile up at the neuron's own presynaptic sites. In FAFB, the axon holds 53% of its NP-DCVs at presynapse-bearing skeleton nodes, on 11% of its cable.
