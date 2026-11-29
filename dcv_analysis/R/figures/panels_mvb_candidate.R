@@ -4,7 +4,7 @@
 #
 #   cell_dcv_s11_mvb_candidate_banc   supplement 11, half width: top row, ASB's seed in six consecutive 45 nm sections; bottom row,
 #                                     six of ASB's further candidates (one section each). BANC EM 8 nm (native 4 nm, 2 x 2 mean), 800 nm
-#                                     field; host outline faint (amber), mitochondria-model outline (cyan); arrow from the upper right = the
+#                                     field; host outline faint (amber); no mitochondria-model outline (ASB 2026-11-29); arrow from the upper right = the
 #                                     candidate MVB, arrow from the lower left = a model-labelled mitochondrion beside the seed.
 #
 # INPUTS data/derived/mvb_candidate/seed_tiles/ (python/presynapse/mvb_seed_tiles.py, from O2 script mvb_mito_pool.py seed_crop.npz)
@@ -31,7 +31,6 @@ panel_mvb_candidate <- function(stem = "cell_dcv_s11_mvb_candidate_banc", slot_w
     x0 <- (tl$col[k] - 1) * (1 + GAP); y1 <- -(tl$row[k] - 1) * (1 + RGAP); y0 <- y1 - 1
     p <- p + annotation_raster(grDevices::as.raster(rd(tl$em[k])), x0, x0 + 1, y0, y1)
     p <- p + annotation_raster(edge(tl$host[k], paper_col("dcv_em"), 0.45), x0, x0 + 1, y0, y1, interpolate = FALSE)
-    if (isTRUE(as.logical(tl$mito_any[k]))) p <- p + annotation_raster(edge(tl$mito[k], paper_col("mito_model_em"), 0.9), x0, x0 + 1, y0, y1, interpolate = FALSE)
     if (tl$row[k] == 1) lab[[k]] <- data.frame(x = x0 + 0.5, y = y1 + 0.03, lab = tl$label[k])
     if (!is.na(tl$body_x[k])) {         # arrow (closed head) from the upper right onto the body's edge
       bx <- x0 + tl$body_x[k]; by <- y1 - tl$body_y[k]; o <- tl$body_r[k] / sqrt(2) + 0.02
@@ -59,7 +58,7 @@ panel_mvb_candidate <- function(stem = "cell_dcv_s11_mvb_candidate_banc", slot_w
   w_in <- house_w(slot_w); h_in <- w_in * (H_U + TOP) / W_U
   sub <- paste(sprintf("BANC EM, 8 nm px (native 4 nm, 2 x 2 mean), %d nm field. Top: ASB's seed in m_NSC_DMS, six consecutive 45 nm sections (z %d-%d).", fld, min(s1$z), max(s1$z)),
                "Bottom: six further candidates (ASB), one section each, five in one IPC and one in a second IPC (m_NSC_DILP).",
-               "Amber: host outline (BANC v888 flat segmentation, 16 nm). Cyan: mitochondria-model label (250423_mito, 16 nm); the bottom-right body has none.",
+               "Amber: host outline (BANC v888 flat segmentation, 16 nm). The mitochondria-model label (250423_mito, 16 nm) is not drawn; it covers five of the six bottom-row bodies.",
                "Arrows from the upper right: candidate MVB (each is its own segment); arrows from the lower left: a model-labelled mitochondrion beside the seed.")
   p_draft <- p + labs(title = "Candidate multivesicular bodies labelled as mitochondria (BANC neurosecretory cells)", subtitle = sub) +
     theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold"), plot.subtitle = element_text(size = pt_theme(HOUSE_PT$text)))

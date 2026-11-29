@@ -517,7 +517,7 @@ if (banc.annotations.loaded) {
   message("BANC DCV data loaded without cell type annotations.")
 }
 
-# ---- NP-DCV soma density (ASB 2026-11-28, ROADMAP §790): the metric the DCV-rich threshold is fitted on ----
+# ---- NP-DCV soma density (ASB 2026-11-28): the metric the DCV-rich threshold is fitted on ----
 # banc_soma_np_dcv_density = banc_soma_dcv_density x NP share (R/startup/np_dcv_density.R), joined on banc_root_id (the v888 id
 # the triage scores carry); after the afferent NA-out, so the exclusions carry. Both banc.dcv and banc.dcv.all get it.
 if (!exists("attach_np_dcv_density")) source("R/startup/np_dcv_density.R")

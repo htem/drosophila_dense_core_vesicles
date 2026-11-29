@@ -40,7 +40,7 @@ def main():
     sets = pd.read_csv(SETS, dtype={"root_id": str})
     inf = feather.read_table(INF).to_pandas()
     inf["root_id"] = inf["root_id"].astype(str)
-    # --strict: remove control neurons at or above the paper's cut (see docstring). NP median vs NP cut (ROADMAP §790).
+    # --strict: remove control neurons at or above the paper's cut (see docstring). NP median vs NP cut.
     if STRICT:
         tj = json.load(open(os.path.join(ROOT, "data", "peptidergic_threshold.json")))
         if tj.get("density_metric") != "soma_np_dcv_density" or "ct_median_np_dcv" not in sets.columns:

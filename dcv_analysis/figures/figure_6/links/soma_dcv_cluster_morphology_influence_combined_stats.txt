@@ -1,7 +1,7 @@
 DCV-rich connectivity clusters: morphology with influence shares by body part
 -----------------------------------------------------------------------------
-Date: 2026-11-29 04:42:53
-cluster_names_md5: 1864df3760435900e4e6ae5adb8bda83  cluster_membership_md5: 4ecaf563133ba9f2c087490f53880763
+Date: 2026-11-29 16:46:30
+cluster_names_csv_md5: 746ca0065ad90eccaf3c3d2494712398  cluster_membership_md5: 4ecaf563133ba9f2c087490f53880763
 
 Tiles: 35 clusters (29 brain, 6 nerve cord); one scale, 0.234 authored in per 100 um (0.147 drawn).
 Render: 30000 faces per neuron, 3.4 px/um downsampled 3x, coverage^0.36.

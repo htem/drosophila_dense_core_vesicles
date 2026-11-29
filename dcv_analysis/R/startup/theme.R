@@ -148,25 +148,6 @@ compact_legend <- function(gap_pt = 2) {
 # Ordinal percentile labels: 1 -> "1st", 2 -> "2nd", 3 -> "3rd", else "<n>th"
 # (fixes the "1th" that plain paste0(x, "th") produces). Used by percentile
 # reference-line helpers across the panel scripts.
-#' Require a large local input, or skip the panel loudly.
-#'
-#' The big detection feathers and vesicle parquets are gitignored and absent from a fresh
-#' clone (README, "Data you need, and where it lives"). Reading one that is not there gives
-#' an arrow error naming a temp path, several frames deep, with nothing saying which FIGURE
-#' died or that the cause is a missing download. A collaborator hit exactly that shape of
-#' failure in the loader; these are the same trap in the panel builders.
-#'
-#' Returns TRUE when the file is present. When it is absent it warns, naming the panel and
-#' the file, and returns FALSE so the caller can `return(invisible(NULL))`.
-require_big_input <- function(path, what = "this panel") {
-  if (file.exists(path)) return(TRUE)
-  warning(what, ": required input ABSENT -- ", path, "\n",
-          "  It is a large gitignored file, so a fresh clone will not have it. See README.md ",
-          "('Data you need, and where it lives').\n",
-          "  SKIPPING rather than failing partway through with an arrow error that names ",
-          "neither the panel nor the download.", call. = FALSE)
-  FALSE
-}
 
 #' Percentile reference lines, as a layer plus their labels.
 #' The signature move of the house style: the reader can read a percentile straight off
@@ -662,13 +643,6 @@ cell_type_from_connectivity <- function(x) {
 # (j)" from 2026-08-25.
 FIG4_PAIR_PANEL_IN <- 2.05
 
-#' theme_paper() plus the fixed square panel box shared by figure 4(g) and 4(h).
-theme_fig4_pair <- function() {
-  theme_paper() +
-    ggplot2::theme(panel.widths  = grid::unit(FIG4_PAIR_PANEL_IN, "in"),
-                   panel.heights = grid::unit(FIG4_PAIR_PANEL_IN, "in"))
-}
-
 # ---------------------------------------------------------------------------
 # DCV-rich cell types are named in BOLD RED, wherever they appear as axis labels
 # ---------------------------------------------------------------------------
@@ -688,9 +662,9 @@ theme_fig4_pair <- function() {
 #   theme(axis.text.x = element_text(colour = st$colour, face = st$face))
 # element_text() recycles vectors over the breaks in order, so `levels` must be the axis's
 # levels in draw order.
-# THE METRIC IS SOMA NP-DCV DENSITY since ASB 2026-11-28 (ROADMAP §790): the RDS names the column the cut was fitted on
+# THE METRIC IS SOMA NP-DCV DENSITY since ASB 2026-11-28: the RDS names the column the cut was fitted on
 # (thr$density_col_fafb / thr$density_col_banc). Every DCV-rich call reads the column through dcv_rich_cut(), which
-# stops when the RDS predates §790 -- an NP-DCV cut applied to all-DCV density would mark too many types rich.
+# stops when the RDS was fitted on all-DCV density -- an NP-DCV cut applied to all-DCV density would mark too many types rich.
 # The DCV-poor set (all-DCV bottom 5%) does NOT use this.
 dcv_rich_cut <- function(dataset = c("fafb", "banc"), thr = NULL) {
   dataset <- match.arg(dataset)
@@ -698,7 +672,7 @@ dcv_rich_cut <- function(dataset = c("fafb", "banc"), thr = NULL) {
   col <- thr[[paste0("density_col_", dataset)]]
   if (is.null(col) || length(col) != 1L || is.na(col) || !nzchar(col))
     stop("dcv_rich_cut(): data/peptidergic_threshold.rds has no `density_col_", dataset, "` field, so it predates the ",
-         "NP-DCV switch (ROADMAP §790). Rerun R/process/compute_threshold.R; never apply the cut to all-DCV density.",
+         "NP-DCV switch. Rerun R/process/compute_threshold.R; never apply the cut to all-DCV density.",
          call. = FALSE)
   cut <- if (dataset == "banc") thr$banc_threshold else thr$threshold
   if (is.null(cut) || !is.finite(cut)) stop("dcv_rich_cut(): no finite ", dataset, " threshold in the RDS.", call. = FALSE)
@@ -833,38 +807,23 @@ cluster_names <- function(path = CLUSTER_NAMES_CSV) {
   digest::digest(key, algo = "md5")
 }
 
-#' md5 of the cluster NAMES actually in force, or NA when none are applied.
-#'
-#' DELIBERATELY NOT the same thing as `.cluster_membership_fingerprint()`, and the difference is
-#' the whole point of this function (added 2026-09-03). That one hashes the EMBEDDING -- the
-#' cluster -> cell_type membership read from the joint UMAP rds -- because a name is only valid
-#' for the clustering it was written for. It never reads `cluster_names.csv`.
-#'
-#' So it cannot see a NAME being edited. `build_cluster_anatomy_gallery()` takes ~45 min and reads
-#' the names once, at the start; a name corrected WHILE a run is in flight leaves the finished page
-#' with a stale name, while membership, the membership fingerprint and every mtime look fine.
-#'
-#' Hashing the applied names closes that gap. A long build stamps this into its `*_stats.txt`
-#' and a later check compares it with the live value; a mismatch means "the names moved under
-#' this asset", which is the one thing the mtimes cannot say.
-#'
-#' Returns NA when `cluster_names()` applies nothing (the membership guard already fired) -- an
-#' asset built with bare `C7` tags has no name state to go stale, so there is nothing to stamp.
-.cluster_names_digest <- function() {
-  nm <- tryCatch(cluster_names(), error = function(e) NULL)
-  if (is.null(nm) || !length(nm)) return(NA_character_)
-  digest::digest(sort(paste0(names(nm), "\t", unname(nm))), algo = "md5")
-}
-
 #' One line naming the cluster-name state an asset was built against, for a `*_stats.txt`.
 #'
 #' Carries BOTH digests because they fail in different directions and a reader needs to tell
 #' them apart: `membership` moving means the clustering was rebuilt and the names may no longer
 #' describe these neurons at all; `names` moving means the clustering is the same and someone
 #' re-worded a label. The first invalidates the analysis, the second only the lettering.
+#'
+#' The names hash is the md5 of the FILE's bytes (2026-11-29): it equals `md5 data/derived/clusters/cluster_names.csv`, which
+#' is how an audit checks it. It used to be the md5 of the sorted "Cn<TAB>name" lines applied under the same
+#' key, so a correct stamp read as a mismatch to anyone comparing it with the file; the checker that knew the difference
+#' (R/process/check_cluster_name_stamp.R) was removed in aeac5733bf. The file hash also moves on an evidence-only edit, which
+#' errs towards a rebuild. The membership hash equals the content of data/derived/clusters/cluster_names.fingerprint
+#' (R/process/cluster_names.R writes the same digest there).
 cluster_name_stamp <- function() {
-  sprintf("cluster_names_md5: %s  cluster_membership_md5: %s",
-          .cluster_names_digest(), .cluster_membership_fingerprint())
+  f <- CLUSTER_NAMES_CSV
+  sprintf("cluster_names_csv_md5: %s  cluster_membership_md5: %s",
+          if (file.exists(f)) unname(tools::md5sum(f)) else NA_character_, .cluster_membership_fingerprint())
 }
 
 #' Display label for a cluster tag: "C7 central complex steering".

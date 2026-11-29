@@ -1,7 +1,7 @@
 Sensory -> DCV-rich cluster -> effector influence, one matrix (BANC)
 --------------------------------------------------------------------
-Date: 2026-11-29 02:17:13
-cluster_names_md5: 1864df3760435900e4e6ae5adb8bda83  cluster_membership_md5: 4ecaf563133ba9f2c087490f53880763
+Date: 2026-11-29 16:43:35
+cluster_names_csv_md5: 746ca0065ad90eccaf3c3d2494712398  cluster_membership_md5: 4ecaf563133ba9f2c087490f53880763
 
 Rows: the DCV-rich connectivity clusters, named from data/derived/clusters/cluster_names.csv.
 Sensory block: 94 of 143 source groups (cell_function_detailed [body part], fallback cell_function; 430 seeded cell-type x body-part combos of >= 2 neurons; sensory neurons with neither label are not seeded but ARE silenced), over 6,126 DCV-rich target neurons in clusters with >= 5 measured targets.

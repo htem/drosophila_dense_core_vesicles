@@ -173,13 +173,6 @@ resolve_gene_symbols <- function(wanted, available, aliases = NULL, context = ""
   out
 }
 
-#' {gene = alt spellings} from settings/np_gene_panel.csv's `alt` column.
-np_panel_aliases <- function(path = "settings/np_gene_panel.csv") {
-  p <- utils::read.csv(path, stringsAsFactors = FALSE)
-  p <- p[!is.na(p$alt) & nzchar(p$alt), , drop = FALSE]
-  stats::setNames(lapply(p$alt, function(a) trimws(strsplit(a, ";")[[1]])), p$gene)
-}
-
 #' Non-peptide control gene sets from settings/control_gene_sets.csv (ASB 2026-11-24): `glycogen` (GlyS, GlyP,
 #' Glycogenin) and `mevalonate` (Hmgs), each its own labelled set, never merged into machinery. The python twin is
 #' control_gene_sets() in python/build_single_cell_np_tables.py.

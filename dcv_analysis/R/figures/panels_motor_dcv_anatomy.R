@@ -49,7 +49,7 @@ MESH_DIR     <- dcv_mesh_cache("banc")
 #' Every DCV-rich BANC motor neuron. DCV-rich is a CELL-TYPE call on the median --
 #' never per neuron -- and the threshold is the one computed once in R/process/compute_threshold.R.
 .mn_select <- function() {
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the DCV-rich call on soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the DCV-rich call on soma NP-DCV density
   m <- banc.dcv %>%
     dplyr::filter(super_class %in% "motor", !is.na(banc_soma_dcv_density), banc_soma_dcv_density > 0)
   # NEUROSECRETORY CELLS ARE NOT MOTOR NEURONS (ASB, 2026-08-31: "Some non-motor neurons seem

@@ -24,7 +24,9 @@
 #                 fate of an MVB);
 #   monoamine  -- the vesicular transporter Vmat and the synthesis enzymes ple (TH), Ddc and
 #                 Tbh (ASB 2026-11-13: beside the Results' Vmat sentence). Trh and Tdc2 are not
-#                 in the scan (it keeps genes detected in every hemilineage), so they cannot be shown;
+#                 in the scan (it keeps genes detected in at least 5% of cells in at least half the
+#                 hemilineages; python/single_cell/hemilineage_dcv_gene_scan.py MIN_DET_FRAC), so they
+#                 cannot be shown;
 #   glycogen   -- GlyS, GlyP, Glycogenin (Gyg in the scan) from settings/control_gene_sets.csv
 #                 (ASB 2026-11-24): the Doc argues DCV detections are not glycogen granules (Saez et
 #                 al. 2014; Sinadinos et al. 2014), so glycogen metabolism is a control beside the

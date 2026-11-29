@@ -13,7 +13,7 @@
 # Joined on root_888 = banc_root_id, the key matching the most neurons (root_id, the LIVE root, matches 13% fewer).
 #   Rscript R/analysis/cns_network_dcv_richness.R  -> data/banc/cns_network_dcv_richness.csv
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
-# the cut is on soma NP-DCV density (ROADMAP §790): the type call and frac_above_cut read NPCOL; median_density stays all-DCV
+# the cut is on soma NP-DCV density: the type call and frac_above_cut read NPCOL; median_density stays all-DCV
 .rc <- dcv_rich_cut("banc"); thr <- .rc$cut; NPCOL <- .rc$col
 # DCV_BANC_META: a local copy of the same GCS meta feather (O2 has no gcsfs). Named loudly so a run on it is visible.
 .meta_local <- Sys.getenv("DCV_BANC_META", "")

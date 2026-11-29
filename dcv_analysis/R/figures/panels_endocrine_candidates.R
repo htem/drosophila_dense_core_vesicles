@@ -58,5 +58,5 @@ ECAND_CLASSES <- c("motor", "visceral_circulatory", "ascending",
             "corner is undefined.", call. = FALSE)
     return(NA_real_)
   }
-  dcv_rich_cut("banc", readRDS(p))$cut   # a cut on soma NP-DCV density (ROADMAP §790); see .ecand_read() for the y column
+  dcv_rich_cut("banc", readRDS(p))$cut   # a cut on soma NP-DCV density; see .ecand_read() for the y column
 }

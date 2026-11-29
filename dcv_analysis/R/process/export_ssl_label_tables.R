@@ -45,11 +45,11 @@ loud <- function(from, to, why) {
 stopifnot(dir.exists(OUT_DIR))
 
 thr <- readRDS("data/peptidergic_threshold.rds")
-# OPTION A (ASB 2026-11-28, ROADMAP §790): the encoder's label population stays on the ALL-DCV cut it was trained with.
+# OPTION A (ASB 2026-11-28): the encoder's label population stays on the ALL-DCV cut it was trained with.
 # The exported $threshold / $banc_threshold are now NP-DCV cuts; this script labels all-DCV soma density, so it reads
-# the kept all-DCV fit. Stops if the RDS predates §790 (no $all_dcv_threshold_*).
+# the kept all-DCV fit. Stops if the RDS has no $all_dcv_threshold_* fields.
 if (is.null(thr$all_dcv_threshold_fafb) || is.null(thr$all_dcv_threshold_banc))
-  stop("export_ssl_label_tables: the threshold RDS has no all_dcv_threshold_* fields (§790).")
+  stop("export_ssl_label_tables: the threshold RDS has no all_dcv_threshold_* fields.")
 thr$threshold <- thr$all_dcv_threshold_fafb; thr$banc_threshold <- thr$all_dcv_threshold_banc
 message(sprintf("ALL-DCV thresholds (Option A) from data/peptidergic_threshold.rds: FAFB %.3e  BANC %.3e",
                 thr$threshold, thr$banc_threshold))

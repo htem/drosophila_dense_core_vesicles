@@ -30,7 +30,7 @@ MIN_SUBSET <- 10
   SYN <- "data/fafb/fafb_783_synapses.parquet"
   stopifnot(file.exists(cell_dcv_path()), file.exists(SYN))
 
-  # NP-DCV rule (§790): DCV-rich is a CELL-TYPE call (rule 16), type median soma NP-DCV density above the NP cut, via the
+  # NP-DCV rule: DCV-rich is a CELL-TYPE call (rule 16), type median soma NP-DCV density above the NP cut, via the
   # shared dcv_rich_call_types(); the cohort is every neuron of those types, not neurons individually above the cut.
   rich_types <- dcv_rich_call_types(fafb.meta, "fafb", pool_connectivity = FALSE)
   if (!length(rich_types)) stop("panels_dcv_extrasynaptic_clusters: no DCV-rich FAFB type -- check the NP-DCV threshold and loader.")

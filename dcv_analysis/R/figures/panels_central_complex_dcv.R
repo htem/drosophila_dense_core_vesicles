@@ -79,7 +79,7 @@ cx_neuron_table <- function() {
   if (!exists("fafb.meta")) stop("fafb.meta not loaded; source R/startup/load_light.R first")
   ctmap <- cx_celltype_map()
 
-  # `soma_dcv_density` here holds SOMA NP-DCV DENSITY, the metric the DCV-rich cut is fitted on (ROADMAP §790), so the
+  # `soma_dcv_density` here holds SOMA NP-DCV DENSITY, the metric the DCV-rich cut is fitted on, so the
   # threshold drawn on the panel sits on its own metric
   fafb.meta %>%
     mutate(soma_dcv_density = .data[[dcv_rich_density_col("fafb")]]) %>%

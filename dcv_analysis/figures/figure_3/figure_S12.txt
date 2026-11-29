@@ -27,9 +27,9 @@ none here.
 mitochondria. Top, a dense body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC
 720575941470714891; voxel 122894, 18141, 3840 at 4 x 4 x 45 nm), in six consecutive 45 nm
 sections. It has dense, untextured content and no cristae, small clear vesicles lie beside it,
-and the mitochondria model labels its interior (cyan) in the first four of these sections; the
-label ends before the body does. Arrows from the upper right mark the body; arrows from the
-lower left, a mitochondrion with cristae, for comparison. Bottom, six further candidates in two
+and the mitochondria model labels its interior in the first four of these sections; the label
+ends before the body does. Arrows from the upper right mark the body; arrows from the lower
+left, a mitochondrion with cristae, for comparison. Bottom, six further candidates in two
 insulin-producing cells (m_NSC_DILP), one section each; the model labels five of them. Electron
 microscopy at 8 nm per pixel; amber, host cell outline; scale bar, 200 nm. We suspect these
 bodies are MVBs or lysosomes; their identity is not confirmed.

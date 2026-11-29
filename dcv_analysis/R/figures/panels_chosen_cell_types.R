@@ -75,7 +75,7 @@ EXEMPLAR_EXCLUDE <- data.frame(
 #'   bottom 5th pct     type median below the 5th percentile of type medians
 #' BANC is restricted to the nerve cord, FAFB is the brain. KCs excluded.
 chosen_exemplar_table <- function(ds, n_known = 6, n_unknown = 6, n_bottom = 3) {
-  # DCV-rich = the paper's type call on soma NP-DCV density (ROADMAP §790), dataset-wide, unpooled
+  # DCV-rich = the paper's type call on soma NP-DCV density, dataset-wide, unpooled
   .rich_np <- dcv_rich_call_types(if (ds$name == "fafb") fafb.meta else banc.dcv, ds$name, pool_connectivity = FALSE)
   scope <- if (ds$name == "banc") "vnc" else "brain"
   seed <- CHOSEN$cell_type[CHOSEN$dataset == ds$name & grepl("^known", CHOSEN$group)]
@@ -232,7 +232,7 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
     ds$meta$density
   }
   ds$pct_domain <- dom[is.finite(dom) & dom > 0]
-  # DCV-rich types (the paper's call on soma NP-DCV density, ROADMAP §790): the type name is set bold.
+  # DCV-rich types (the paper's call on soma NP-DCV density): the type name is set bold.
   ds$rich_types <- dcv_rich_call_types(if (dataset == "fafb") fafb.meta else banc.dcv, dataset, pool_connectivity = FALSE)
   # Mode: "dots" if a coordinate table exists (a file test, not a query), else "density".
   # `force_mode` lets a page ask for density even where dots are possible: the two answer

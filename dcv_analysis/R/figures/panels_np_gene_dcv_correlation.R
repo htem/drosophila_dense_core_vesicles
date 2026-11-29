@@ -65,7 +65,7 @@ NGD_CLIP <- 4
 #' read from the RDS and never typed. ORN rows are axonal (per-um threshold), CX/PN somatic.
 #' STOPS if a threshold is absent -- a row label that silently draws unmarked where it should
 #' be marked would look intended while being wrong.
-#' Soma arms are called on the type's soma NP-DCV density (`dcv_np_density`, ROADMAP §790).
+#' Soma arms are called on the type's soma NP-DCV density (`dcv_np_density`).
 .ngd_dcv_rich <- function(arm, dcv_density, dcv_np_density) {
   th_soma <- dcv_rich_cut("fafb")$cut
   th_axon <- readRDS("data/cell_dcv_threshold.rds")$threshold
@@ -73,14 +73,14 @@ NGD_CLIP <- 4
 }
 
 #' The measure a row is called, ordered and correlated on: soma arms use the type's soma NP-DCV density
-#' (ROADMAP §790), ORN rows axonal DCV density per um (the measure their own threshold is fitted on).
+#', ORN rows axonal DCV density per um (the measure their own threshold is fitted on).
 .ngd_row_density <- function(arm, dcv_density, dcv_np_density) {
   ifelse(arm == "ORN", dcv_density, dcv_np_density)
 }
 
 #' Percentile helpers for the row labels. ecdf of the type value within the reference distribution.
 .ngd_ecdf_soma <- function(x) {
-  # soma NP-DCV density since 2026-11-28 (ROADMAP §790): the soma rows are called, ordered and bracketed on it
+  # soma NP-DCV density since 2026-11-28: the soma rows are called, ordered and bracketed on it
   ref <- suppressWarnings(as.numeric(fafb.meta[[dcv_rich_density_col("fafb")]])); ref <- ref[is.finite(ref) & ref > 0]
   if (!length(ref)) stop("panels_np_gene_dcv_correlation: no FAFB soma densities for the row percentiles")
   stats::ecdf(ref)(x)
@@ -248,32 +248,6 @@ ngd_load <- function() {
   tm
 }
 
-#' Per-arm Spearman of every gene's type-level expression against DCV density
-#'
-#' The discovery statistic: for each dataset arm, each gene\'s rho against DCV count across that
-#' arm\'s cell types, together with the PERMUTATION FAMILY-WISE chance level -- the 95th centile
-#' of the largest |rho| seen when the DCV counts are shuffled. A gene counts as discovered only
-#' if it clears that, not the per-gene 0.05, because the search looks at every gene at once.
-#'
-#' @param tm output of ngd_load(); @param B shuffles.
-ngd_gene_stats <- function(tm, B = 2000) {
-  arm_lv <- intersect(c("ORN", "CX", "PN", "OPTIC", "MB", "PI"), unique(tm$arm))
-  lapply(arm_lv, function(a) {
-    w <- tm %>% dplyr::filter(arm == a) %>%
-      dplyr::select(cell_type, gene, mean_norm_type) %>%
-      tidyr::pivot_wider(names_from = gene, values_from = mean_norm_type)
-    # soma arms on soma NP-DCV density, ORN on axonal DCV density (the rows' own measure, .ngd_row_density)
-    y <- tm %>% dplyr::filter(arm == a) %>% dplyr::distinct(cell_type, arm, dcv_density, dcv_np_density) %>%
-      dplyr::mutate(row_density = .ngd_row_density(arm, dcv_density, dcv_np_density))
-    m <- as.matrix(w[, -1]); rownames(m) <- w$cell_type
-    r <- .ngd_arm(m, y$row_density[match(rownames(m), y$cell_type)], B = B)
-    tibble::tibble(arm = a, gene = names(r$rho), rho = unname(r$rho),
-                   fwer_threshold = r$thresh, n_types = nrow(m))
-  }) %>% dplyr::bind_rows() %>%
-    dplyr::left_join(dplyr::distinct(tm, gene, family), by = "gene") %>%
-    dplyr::mutate(clears = abs(rho) > fwer_threshold)
-}
-
 if (!exists(".hx_not_measured")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w, .hx_not_measured)
 build_np_gene_dcv_correlation_panel <- function() {
   tm <- ngd_load(); dropped <- attr(tm, "dropped")
@@ -326,7 +300,7 @@ build_np_gene_dcv_correlation_panel <- function() {
 
   # ---- row order: dataset block (matching (c) ORN, (d) CX, (e) PN), within a block by DCV
   # count descending, so the question is visible; label = type (count), RED if DCV-rich ----
-  # SOMA ROWS ON SOMA NP-DCV DENSITY (2026-11-28, ROADMAP §790): the DCV-rich call and its dashed divide read that
+  # SOMA ROWS ON SOMA NP-DCV DENSITY (2026-11-28): the DCV-rich call and its dashed divide read that
   # column, so the rows are ordered, coloured and bracketed on it too, or the divide would not fall between rows.
   # ORN rows stay on axonal DCV density, the measure their own threshold is fitted on.
   rl <- tm_rows %>% dplyr::distinct(arm, cell_type, dcv_density, dcv_np_density, dcv_rich) %>%
@@ -509,7 +483,7 @@ build_np_gene_dcv_correlation_panel <- function() {
     geom_hline(yintercept = seq_len(nrow(rl)) + 0.5, colour = "white", linewidth = 0.18) +
     geom_hline(yintercept = as.numeric(blk) + 0.5, colour = "grey15", linewidth = 0.5) +
     # the dashed rule is KEYED on the legend line (review should-fix S6 a: it was unexplained);
-    # key reads 'NP-DCV threshold' (soma blocks are called on soma NP-DCV density, ROADMAP §790)
+    # key reads 'NP-DCV threshold' (soma blocks are called on soma NP-DCV density)
     { if (nrow(rich_line)) list(geom_segment(data = rich_line, inherit.aes = FALSE,
         aes(x = 0.5, xend = nrow(ord) + 0.5, y = y, yend = y, linetype = "NP-DCV threshold"),
         colour = house_col("accent"), linewidth = 0.55),

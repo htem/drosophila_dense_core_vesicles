@@ -72,7 +72,7 @@ by_scg.to_csv(os.path.join(D, "fig7_scg_shift_by_scg.csv"))
 by_t = pd.DataFrame({"mean_moved_pp": M.mean(axis=0), "effective_senses": enc[M.columns], "top_sense": base.idxmax(axis=1)[M.columns],
                      "top_share": base.max(axis=1)[M.columns], "n_scg_largest_here": M.idxmax(axis=1).value_counts().reindex(M.columns).fillna(0).astype(int)})
 by_t.sort_values("mean_moved_pp", ascending=False).to_csv(os.path.join(D, "fig7_scg_shift_by_target.csv"))
-# Examples the Results and the Figure 7 legend name, in the refit clustering (laptop1 2d3579ff2, ROADMAP §790; ASB: new clusters, new
+# Examples the Results and the Figure 7 legend name, in the refit clustering (laptop1 2d3579ff2; ASB: new clusters, new
 # names, nothing inherited). Ids are those of the refit; values are re-solved. Chosen 2026-11-29 as the refit groups that carry the same
 # effect the text names (antennal lobe local C32; proboscis motor and leg premotor C8; pharyngeal and neurosecretory C2; the
 # neurosecretory groups C1, C13, C12 at the retrocerebral complex; abdominal C4, C5; accessory medulla clock C14).

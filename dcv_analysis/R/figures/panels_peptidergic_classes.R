@@ -89,34 +89,6 @@ SENSORY_N_LABEL <- 24
     TRUE                                            ~ "other")
 }
 
-#' Complete a colour vector for categories the fixed palette does not name.
-#' The fallback chain can produce any body-part or nerve string. A category that
-#' settings/paper_colours.csv names (exactly, or with spaces as underscores, or as a prefix of
-#' a CSV key such as "aorta" -> "aorta_hemolymph") takes the CSV colour; only a category the
-#' CSV does not carry gets a ramp colour, and that is warned so the key can be added.
-.fill_missing_cols <- function(cols, levels_present) {
-  miss <- setdiff(levels_present, names(cols))
-  if (!length(miss)) return(cols[names(cols) %in% levels_present])
-  .csv_key <- function(lv) {
-    cand <- c(lv, gsub(" ", "_", lv))
-    hit <- cand[cand %in% names(paper.cols)]
-    if (!length(hit)) hit <- grep(paste0("^", gsub(" ", "_", lv), "(_|$)"), names(paper.cols), value = TRUE)
-    if (length(hit)) unname(paper.cols[[hit[1]]]) else NA_character_
-  }
-  from_csv <- vapply(miss, .csv_key, character(1))
-  still <- miss[is.na(from_csv)]
-  if (length(still))
-    warning("panels_peptidergic_classes: no palette key for ", paste(still, collapse = ", "),
-            " -- ramp colour used; add the key to settings/paper_colours.csv.", call. = FALSE)
-  extra <- stats::setNames(
-    # the LAST-RESORT ramp for a label with no palette key, and it warns above when it fires.
-    # Its three stops live in the CSV like everything else (ASB, 2026-08-28) -- a hex here was a
-    # second, invisible definition, which is the defect the palette rule exists to stop.
-    grDevices::colorRampPalette(unname(paper.cols[paste0("fallback_ramp_", 1:3)]))(
-      max(length(still), 1))[seq_along(still)], still)
-  c(cols[names(cols) %in% levels_present], from_csv[!is.na(from_csv)], extra)
-}
-
 panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAGE_W) {
   # `slot_in`: the page slot the panel is saved for (figure 5(a) BANC: 8/12 since ASB 2026-11-09, sharing row 1 with (c)).
   # ONE FUNCTION, BOTH CONNECTOMES (ASB, 2026-10-23: "Make sure the afferent DCV-rich analysis and

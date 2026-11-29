@@ -221,7 +221,7 @@ if (file.exists(CACHERO_SCORES) && file.exists(CACHERO_MOTOR)) {
 
 # ---- the EM measurement these estimates are compared against ---------------------------
 # The EM is the reference (ASB): BANC rows computed here, in the same table, atlas = "BANC (EM)".
-.rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density (ROADMAP §790)
+.rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density
 bx <- banc.dcv %>%
   dplyr::filter(!is.na(banc_soma_dcv_density), banc_soma_dcv_density > 0,
                 banc_region %in% c("central_brain", "ventral_nerve_cord")) %>%

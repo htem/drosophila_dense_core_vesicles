@@ -14,11 +14,11 @@ cell-DCV detections are not overlaid here -- the companion density panel shows t
 (b) The same neuron colored by local DCV density -- detections per micrometre of cable in a 2
 micrometre geodesic window, so the denominator is cable rather than node count.
 
-(c) Share of each cell type's neurons with an NP-DCV soma process, types ranked (FAFB), against
-the share expected from the type's soma NP-DCVs (gray curve). A cytoneme is a thin soma
-process, other than the primary neurite, that carries at least one NP-DCV (Methods). Dashed
-line, non-DCV-rich reference types; gray band, 95% CI of the non-DCV-rich share. Dagger,
-possible segmentation merge error. Brown, clock neurons. Gold, SIFa.
+(c) Share of each cell type's neurons with a cytoneme, types ranked (FAFB), against the share
+expected from the type's soma NP-DCVs (gray curve). A cytoneme is a thin soma process, other
+than the primary neurite, that carries at least five NP-DCVs (Methods). Dashed line,
+non-DCV-rich reference types; gray band, 95% CI of the non-DCV-rich share. Dagger, possible
+segmentation merge error. Brown, clock neurons. Gold, SIFa.
 
 (d) Examples from six cell types: s-LNv_b in BANC and DNc02, KCg-m (γ Kenyon cell), OCC02b,
 Dm20 and DNc01 in FAFB. Processes sky blue, NP-DCVs gold-brown; scale bar 2 µm per tile.

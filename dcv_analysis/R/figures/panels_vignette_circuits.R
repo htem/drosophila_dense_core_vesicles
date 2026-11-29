@@ -144,7 +144,7 @@ edge_width_scale <- function(k) {
 }
 
 # --- soma NP-DCV percentile per cell type, the census recipe -------------------------------
-# ON SOMA NP-DCV DENSITY since 2026-11-28 (ROADMAP §790): the DCV-rich cut the fill steps at is fitted on that
+# ON SOMA NP-DCV DENSITY since 2026-11-28: the DCV-rich cut the fill steps at is fitted on that
 # column (dcv_rich_density_col()), so the fill and the step are one metric.
 .np_col_fafb <- dcv_rich_density_col("fafb", readRDS("data/peptidergic_threshold.rds"))
 .np_col_banc <- dcv_rich_density_col("banc", readRDS("data/peptidergic_threshold.rds"))

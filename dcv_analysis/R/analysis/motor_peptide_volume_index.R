@@ -26,7 +26,7 @@
 suppressMessages({ source("R/startup/load_light.R"); source("R/startup/load_meta.R"); library(dplyr) })
 
 thr <- readRDS("data/peptidergic_threshold.rds")
-# the cut is on soma NP-DCV density (ROADMAP §790): dcv_rich and fold_over_cut use med_np_density; med_density stays all-DCV
+# the cut is on soma NP-DCV density: dcv_rich and fold_over_cut use med_np_density; med_density stays all-DCV
 .rc <- dcv_rich_cut("banc", thr); cut_b <- .rc$cut; NPCOL <- .rc$col
 if (!NPCOL %in% names(banc.dcv)) stop("motor_peptide_volume_index: banc.dcv has no `", NPCOL, "`.")
 message("BANC soma cut ", signif(cut_b, 4))

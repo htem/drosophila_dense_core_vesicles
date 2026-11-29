@@ -134,7 +134,7 @@ CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered"
                 colour = house_col("ink")))
 }
 
-#' TRUE when the cell type is DCV-rich: median FAFB soma NP-DCV density (ROADMAP §790) over its neurons above data/peptidergic_threshold.rds
+#' TRUE when the cell type is DCV-rich: median FAFB soma NP-DCV density over its neurons above data/peptidergic_threshold.rds
 #' (the house marking of a DCV-rich type name is bold black). Needs fafb.meta from load_light.R; warns and returns FALSE
 #' without it.
 .cxm_dcv_rich <- function(type) {

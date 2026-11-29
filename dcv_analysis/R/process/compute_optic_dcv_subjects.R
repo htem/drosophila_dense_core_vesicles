@@ -38,7 +38,7 @@ ODS_B_OUT <- "data/derived/optic_lobe/optic_known_peptide_dcv_status.csv"
     stop("optic subjects: ", p, " is absent. The DCV-rich call is defined by that file and ",
          "a threshold is never recomputed in a figure or its inputs.")
   th <- readRDS(p)
-  # cuts on soma NP-DCV density (ROADMAP §790); .ods_dataset_medians() is passed the matching columns
+  # cuts on soma NP-DCV density; .ods_dataset_medians() is passed the matching columns
   out <- list(fafb = dcv_rich_cut("fafb", th)$cut, banc = dcv_rich_cut("banc", th)$cut,
               fafb_col = dcv_rich_cut("fafb", th)$col, banc_col = dcv_rich_cut("banc", th)$col)
   if (!is.numeric(out$fafb) || !is.finite(out$fafb) ||
@@ -49,7 +49,7 @@ ODS_B_OUT <- "data/derived/optic_lobe/optic_known_peptide_dcv_status.csv"
   out
 }
 
-#' Per-cell-type median soma NP-DCV density (the DCV-rich metric, ROADMAP §790), n and DCV-rich call (median > threshold) for one
+#' Per-cell-type median soma NP-DCV density (the DCV-rich metric), n and DCV-rich call (median > threshold) for one
 #' dataset. Returns NULL with a warning if the dataset is not loaded.
 .ods_dataset_medians <- function(d, ct_col, dens_col, thr, what) {
   if (is.null(d)) {

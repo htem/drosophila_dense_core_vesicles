@@ -86,7 +86,7 @@ motor_dcv_data <- function() {
 panel_motor_dcv_stripplot <- function() {
   d <- motor_dcv_data()
   # The subtitle keeps "somatic DCV score (n = " verbatim: numbers.R greps it for efferent_scored_neurons.
-  # THE AXIS IS SOMA NP-DCV DENSITY (ROADMAP §790), the metric the drawn DCV-rich cut is fitted on, so line and axis are
+  # THE AXIS IS SOMA NP-DCV DENSITY, the metric the drawn DCV-rich cut is fitted on, so line and axis are
   # one metric. `dens` holds it; a neuron with no NP-DCV in its soma cannot sit on the log axis and is counted in the sidecar.
   .dc <- dcv_rich_density_col("banc")
   d$dens <- suppressWarnings(as.numeric(d[[.dc]]))

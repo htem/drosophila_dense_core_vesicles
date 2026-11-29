@@ -172,7 +172,7 @@ df <- df |>
 
 # --- DCV-rich threshold + fraction of cell types (per dataset) ---------------
 thr <- readRDS("data/peptidergic_threshold.rds")
-# The density the DCV-rich cut is fitted on (soma NP-DCV density since 2026-11-28, ROADMAP §790). Every type or neuron
+# The density the DCV-rich cut is fitted on (soma NP-DCV density since 2026-11-28). Every type or neuron
 # call against thr$threshold / thr$banc_threshold uses THESE columns, never the all-DCV soma_dcv_density.
 FD <- dcv_rich_density_col("fafb", thr); BD <- dcv_rich_density_col("banc", thr)
 if (!FD %in% names(fafb.meta) || !BD %in% names(banc.dcv))
@@ -1746,7 +1746,7 @@ if (is.null(umapj)) {
     add_row("umap_joint_null_dist", round(mt$med_null, 2), "auto", "Median distance in the joint FAFB and BANC connectivity embedding between FAFB and BANC copies of randomly paired DCV-rich cell types, the null for the matched-type distance.") |>
     add_row("umap_joint_matched_p", signif(mt$p, 2), "auto", "Permutation P for matched versus randomly paired FAFB and BANC cell-type distances in the joint connectivity embedding, 200 permutations (smallest attainable P is 1/201).")
 }
-# Since 2026-11-28/29 (ASB, ROADMAP §790: "new clusters, new names") the embedding is REFITTED on the NP-DCV DCV-rich types,
+# Since 2026-11-28/29 (ASB: "new clusters, new names") the embedding is REFITTED on the NP-DCV DCV-rich types,
 # with its own C1..Cn and names; R/process/cluster_match_refit.R records the old -> new overlap ($cluster_match), for the
 # Doc's remapping only. The 2026-11-12 nearest-neighbour assignment ($membership_update) does not apply to a refitted map,
 # so its rows are written only when a map still carries it.
@@ -2343,7 +2343,7 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
     if (is.null(sc) || all(is.na(sc)))
       warning("numbers.R: the ", toupper(dataset), " review carries no usable score column, so ",
               "its rates describe an empty cut.", call. = FALSE)
-    # Since 2026-11-28 the cut is on soma NP-DCV density (ROADMAP §790), so the reviewed neurons are scored on that
+    # Since 2026-11-28 the cut is on soma NP-DCV density, so the reviewed neurons are scored on that
     # density, joined through the id their live density resolved through (as panels_manual_review.R does for the ROC).
     if (dataset == "banc") {
       key <- as.character(d$nucleus_id); ref_id <- as.character(banc.dcv$banc_id); ref_v <- banc.dcv[[BD]]
@@ -3656,7 +3656,7 @@ local({
         add_row("fafb_concordance_sens", sprintf("%.0f%%", 100 * th$fafb_concordance_sens), "auto",
                 "Share of FAFB's own protein-level positive cell types above the BANC-derived FAFB cut: the independent check on FAFB. Methods.")
     }
-    # ---- since 2026-11-28 the threshold is fitted on soma NP-DCV density (ROADMAP §790); the same rule on all-DCV density is
+    # ---- since 2026-11-28 the threshold is fitted on soma NP-DCV density; the same rule on all-DCV density is
     # kept in the RDS (th$all_dcv, th$all_dcv_comparison_<ds>) for the Methods comparison ----
     if (is.null(th$all_dcv) || is.null(th$all_dcv_comparison_banc)) {
       warning("numbers.R: data/peptidergic_threshold.rds has no all-DCV comparison (fitted before 2026-11-28?) -- all_dcv_threshold_* rows NOT written.",
@@ -5084,6 +5084,30 @@ source("R/text/numbers_fig7_scg_shift.R", local = TRUE)  # which senses each SCG
 source("R/text/numbers_fig3_cg.R", local = TRUE)  # Figure 3c volume -> NP-DCV shares and 3g primary neurite vs near-presynapse density (BANC; 2026-11-19)
 # --- Antennal-lobe projection neurons: NP-DCV load at T-bars onto receptor neurons (Figure 3k, 3p; Figure S11j) ---------
 source("R/text/numbers_f3r_glom_lr.R", local = TRUE)
+# --- Antennal-lobe PN exemplar load ratio and the PN counts behind the T-bar distance analysis (2026-11-29) -----------
+# Inputs: data/derived/f3r_alrow/v3/f3r_alrow_v3_exemplar.csv (R/analysis/f3r_alrow_load_tables.R; the exemplar's loads are
+# computed from its own NP-DCVs and T-bars, so they do not depend on the DCV-rich cohort) and
+# data/derived/f3r_glom_lr/tbar_distance/f3r_tdd_g.csv (R/analysis/f3r_al_tbar_dcv_distance.R). A missing table skips its rows.
+local({
+  f_ex <- "data/derived/f3r_alrow/v3/f3r_alrow_v3_exemplar.csv"
+  if (!file.exists(f_ex)) warning("numbers.R: missing ", f_ex, " -- al_exemplar_pn_rn_load_ratio skipped", call. = FALSE) else {
+    ex <- utils::read.csv(f_ex, colClasses = c(pre = "character"), stringsAsFactors = FALSE)
+    r <- ex$ratio[ex$pre == "720575940624661552"]
+    stopifnot(length(r) == 1, is.finite(r))
+    df <<- add_row(df, "al_exemplar_pn_rn_load_ratio", format(signif(r, 2), nsmall = 1, trim = TRUE), "auto",
+      "FAFB VM5v_adPN exemplar (root 720575940624661552): mean NP-DCV load (sum exp(-d/250 nm) over own NP-DCVs) at its dendritic T-bars onto receptor neurons over that at its dendritic T-bars onto identified other partners. Figure S11f legend.")
+  }
+  f_g <- "data/derived/f3r_glom_lr/tbar_distance/f3r_tdd_g.csv"
+  if (!file.exists(f_g)) warning("numbers.R: missing ", f_g, " -- glom_lr_tdd_n_pn_* skipped", call. = FALSE) else {
+    g <- utils::read.csv(f_g, stringsAsFactors = FALSE)
+    for (ds in c("fafb", "banc")) {
+      n <- unique(g$n_pn[g$dataset == ds & g$cls == "al_row" & g$set == "np"])
+      stopifnot(length(n) == 1, is.finite(n))
+      df <<- add_row(df, sprintf("glom_lr_tdd_n_pn_%s", ds), format(n, big.mark = ","), "auto", sprintf(
+        "%s: antennal lobe projection neurons with a skeleton entering the NP-DCV distance-from-synapse analysis. Methods, Figure S11k.", toupper(ds)))
+    }
+  }
+})
 # --- Figure 3 / S12 Doc rewrite (2026-11-10): legend and Methods rows -----------
 source("R/text/numbers_fig3_rewrite.R", local = TRUE)
 # --- Whole-cell NP-DCV packets, recalibrated (ASB 2026-11-24): soma-zone NP-DCVs excluded before the scan,
@@ -5697,7 +5721,7 @@ df <- df |>
 # (loops, shared blocks) or feeds a kept row, so it still runs; the rows are dropped from numbers.csv and the Sheet at the write.
 # Rows whose code emitted nothing else were deleted with their code instead. Add a name here to cut a row.
 .cut_rows <- c(
-  # the NP-adjusted threshold check, retired when the threshold itself moved to NP-DCV density (ROADMAP §790, 2026-11-28);
+  # the NP-adjusted threshold check, retired when the threshold itself moved to NP-DCV density (2026-11-28);
   # its comparison now runs the other way, as the all_dcv_threshold_* rows
   paste0("np_adjusted_threshold_", rep(c("rich_types_jaccard", "auc", "changed_near_cut_pct"), each = 2), "_", c("banc", "fafb")),
   # manual placeholders that were never filled; listed so the Sheet merge below does not bring them back
@@ -5757,9 +5781,9 @@ df <- df |>
   "cnn_types40", "cnn_types64", "cocontrol_influence_fill", "compartment_np_n_banc", "compartment_np_n_fafb",
   "cord_dcv_rich_region", "creba_adult_brain_frac", "cx_np_expr_dcv_rho", "cyt_census_or_raw_banc", "cyt_census_or_raw_fafb",
   "cyt_census_proc_len_median_banc", "cyt_census_proc_len_median_fafb", "cyt_census_ref_neurons_banc",
-  "cyt_census_ref_neurons_fafb", "cyt_census_ref_share_banc", "cyt_census_ref_share_ci_banc", "cyt_census_ref_share_ci_fafb",
-  "cyt_census_rich_neurons_banc", "cyt_census_rich_neurons_fafb", "cyt_census_rich_share_banc",
-  "cyt_census_rich_share_ci_banc", "cyt_census_rich_share_ci_fafb", "cyt_census_rich_share_fafb",
+  "cyt_census_ref_neurons_fafb", "cyt_census_ref_share_ci_banc", "cyt_census_ref_share_ci_fafb",
+  "cyt_census_rich_neurons_banc", "cyt_census_rich_neurons_fafb",
+  "cyt_census_rich_share_ci_banc", "cyt_census_rich_share_ci_fafb",
   "cyt_census_share_DNc01_banc", "cyt_census_share_DNc01_fafb", "cyt_census_share_DNc02_banc", "cyt_census_share_DNc02_fafb",
   "cyt_census_share_sLNv_a_banc", "cyt_census_share_sLNv_a_fafb", "cyt_census_share_sLNv_b_banc",
   "cyt_census_share_sLNv_b_fafb", "cyt_census_types_banc", "cyt_census_types_fafb", "cyt_survey_lr_rho_resid_banc",
@@ -5902,9 +5926,9 @@ df <- df |>
   "cns_net_rich_inferior_brain", "cns_net_rich_lateral_brain", "cns_net_rich_leg_vnc",
   "cns_net_rich_motor_efferent_", "cns_net_rich_olfactory", "cns_net_rich_optic_lobe_intrinsic",
   "cns_net_rich_posterior_brain", "cns_net_rich_superior_brain", "cns_net_rich_visceral_circulatory_efferent_",
-  "cns_net_rich_visual", "cocontrol_direct_fill", "cyt_exp_dm20_banc", "cyt_exp_dm20_fafb", "cyt_exp_dn1pa_banc",
-  "cyt_exp_dn1pa_fafb", "cyt_exp_epg_banc", "cyt_exp_epg_fafb", "cyt_exp_occ02b_banc", "cyt_exp_occ02b_fafb",
-  "cyt_exp_sifa_banc", "cyt_exp_slnv_banc", "cyt_survey_Dm20_exp_banc", "cyt_survey_Dm20_exp_fafb",
+  "cns_net_rich_visual", "cocontrol_direct_fill", "cyt_exp_dm20_banc", "cyt_exp_dn1pa_banc",
+  "cyt_exp_epg_banc", "cyt_exp_epg_fafb", "cyt_exp_occ02b_banc",
+  "cyt_exp_sifa_banc", "cyt_survey_Dm20_exp_banc", "cyt_survey_Dm20_exp_fafb",
   "cyt_survey_Dm20_prev_banc", "cyt_survey_Dm20_prev_fafb", "cyt_survey_IbSpsP_exp_banc",
   "cyt_survey_IbSpsP_exp_fafb", "cyt_survey_IbSpsP_prev_banc", "cyt_survey_IbSpsP_prev_fafb",
   "cyt_survey_KCgm_exp_banc", "cyt_survey_KCgm_exp_fafb", "cyt_survey_KCgm_prev_banc", "cyt_survey_KCgm_prev_fafb",
@@ -5942,7 +5966,9 @@ df <- df |>
   "slnv_share_median_llnv", "slnv_share_median_poor", "slnv_share_median_rich", "slnv_share_median_slnv",
   "soma_density_vs_mito_count_rho_banc", "soma_pile_lr_rho_banc", "soma_pile_lr_rho_fafb",
   "srd_region_rho_internal_median", "sup_rna_auc_astc", "sup_rna_auc_dh31", "sup_rna_auc_dh44", "sup_rna_auc_itp",
-  "sup_rna_auc_sifa", "sup_rna_auc_snpf")
+  "sup_rna_auc_sifa", "sup_rna_auc_snpf",
+  # built by the cytoneme census blocks (ASB 2026-11-29 cut at >= 5 NP-DCVs), not cited in the Doc
+  "cyt_named_pos_sifa_fafb", "cyt_named_pos_slnv_fafb", "cyt_named_pos_dn1pa_fafb", "cyt_named_pos_occ02b_fafb", "cyt_named_pos_dm20_fafb", "cyt_named_n_epg_fafb", "cyt_named_pos_epg_fafb", "cyt_named_n_llnv_fafb", "cyt_named_pos_llnv_fafb", "cyt_named_n_sifa_banc", "cyt_named_pos_sifa_banc", "cyt_named_pos_slnv_banc", "cyt_named_n_dn1pa_banc", "cyt_named_pos_dn1pa_banc", "cyt_named_n_occ02b_banc", "cyt_named_pos_occ02b_banc", "cyt_named_n_dm20_banc", "cyt_named_pos_dm20_banc", "cyt_named_n_epg_banc", "cyt_named_pos_epg_banc", "cyt_named_n_llnv_banc", "cyt_named_pos_llnv_banc", "cyt_k10_slnv_banc", "cyt_k10_exp_slnv_fafb", "cyt_k10_exp_sifa_fafb", "cyt_k10_exp_occ02b_fafb", "cyt_k10_exp_dm20_fafb", "cyt_k10_exp_dn1pa_fafb", "cyt_k10_exp_epg_fafb", "cyt_k10_exp_slnv_banc", "cyt_k10_exp_sifa_banc", "cyt_k10_exp_occ02b_banc", "cyt_k10_exp_dm20_banc", "cyt_k10_exp_dn1pa_banc", "cyt_k10_exp_epg_banc")
 .carry_rows <- integer(0)   # row indices of the carried block, for the de-duplication before the CSV write
 .prev_csv <- "manuscript/print/numbers.csv"
 if (file.exists(.prev_csv) && !identical(Sys.getenv("DCV_NUMBERS_DROP_MISSING"), "1")) {
@@ -5972,7 +5998,19 @@ if (file.exists(.prev_csv) && !identical(Sys.getenv("DCV_NUMBERS_DROP_MISSING"),
                      # 2026-11-24: the whole-cell packet caller was fixed and recalibrated; these described the old caller
                      # (their Doc links are replaced by the packet_* rows).
                      "np_in_packets_banc", "np_in_packets_fafb", "bouton_swell_banc",
-                     "vesiclepy_fafb_n_gt", "vesiclepy_banc_n_gt", "vesiclepy_fafb_ours_vesicle_precision", "vesiclepy_banc_ours_vesicle_precision", "vesiclepy_fafb_ft_vesicle_precision", "vesiclepy_banc_ft_vesicle_precision", "vesiclepy_reverse_fafb_detected_t03", "vesiclepy_reverse_banc_detected_t03", "vesiclepy_reverse_vpy_recall", "vesiclepy_reverse_vpy_precision")
+                     "vesiclepy_fafb_n_gt", "vesiclepy_banc_n_gt", "vesiclepy_fafb_ours_vesicle_precision", "vesiclepy_banc_ours_vesicle_precision", "vesiclepy_fafb_ft_vesicle_precision", "vesiclepy_banc_ft_vesicle_precision", "vesiclepy_reverse_fafb_detected_t03", "vesiclepy_reverse_banc_detected_t03", "vesiclepy_reverse_vpy_recall", "vesiclepy_reverse_vpy_precision",
+                     # 2026-11-29 (ASB minor fixes): SCG-shift example rows named by the PRE-refit cluster numbers. The refit
+                     # renumbered the clusters; numbers_fig7_scg_shift.R now writes these examples as c32, c8, c2,
+                     # c1, c13, c12, c4, c5 and c14, so these names were only ever carried forward.
+                     paste0("scg_shift_c13_antenna_", rep(c("cxout", "clock", "ca"), each = 2), c("_before", "_after")),
+                     paste0("scg_shift_c22_midleg_cxout", c("_before", "_after")),
+                     paste0("scg_shift_c35_retina_cxout", c("_before", "_after")),
+                     paste0("scg_shift_c26_", rep(c("enteric", "pharynx"), each = 2), "_crop", c("_before", "_after")),
+                     paste0("scg_shift_c27_antenna_rcc", c("_before", "_after")),
+                     paste0("scg_shift_c19_abdomen_repro", c("_before", "_after")),
+                     # 2026-11-29: the nearest-neighbour assignment rows exist only for a map carrying $membership_update (the
+                     # pre-refit map); the refitted map has none, so the block above writes nothing and the rows must not carry.
+                     "umap_joint_assigned_types", "umap_joint_dropped_types", "umap_joint_assign_loo_pct")
   .carry <- .carry[!.carry$variable_name %in% c(.retired_rows, .cut_rows), , drop = FALSE]
   # ASB 2026-11-24: automated membrane-apposition (dmc_*, mdn_*) and blind MVB-scoring (mvb_blind_*) results cut from
   # the paper; their emitters are no longer sourced, so retire every row with those prefixes.

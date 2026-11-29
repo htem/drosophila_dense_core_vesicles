@@ -38,7 +38,7 @@ build_f7st_margin <- function(slot_in = PAGE_W * 4.5 / 12, min_share = 0.02) {
   f <- f[pmax(f$share_in_effector_baseline, f$share_in_effector_perturbed) >= min_share, ]
   f$pp <- 100 * f$share_in_effector_change
   f$eff <- gsub("_", " ", f$effector_body_part); f$sen <- gsub("_", " ", f$sensory_body_part)
-  # MOTOR / VISCERAL AS TWO ROW GROUPS, not a "(motor)" suffix on every label (§662d type pass, 2026-10-16):
+  # MOTOR / VISCERAL AS TWO ROW GROUPS, not a "(motor)" suffix on every label (2026-10-16):
   # the suffix made the row labels the widest thing in a 1/3-page panel, which is why they had been set at
   # 3.4 pt drawn. The group strip carries it once, and the labels and call-outs can sit at the 5 pt floor.
   # never "visceral" alone (ASB 2026-10-30)
@@ -48,7 +48,7 @@ build_f7st_margin <- function(slot_in = PAGE_W * 4.5 / 12, min_share = 0.02) {
   # "anterior digestive tract" / "reproductive tract" take 1.39 / 1.15 in of the 2.5 in plot width and leave the
   # dots about 0.2 in; abbreviated they leave about 0.7 in.
   f$sen <- sub("anterior digestive tract", "ant. dig. tract", f$sen)   # the long name clipped at the left edge
-  f$sen <- sub("^reproductive tract$", "repr. tract", f$sen)   # likewise at 5 pt (§662d, 2026-10-16)
+  f$sen <- sub("^reproductive tract$", "repr. tract", f$sen)   # likewise at 5 pt (2026-10-16)
   up <- do.call(rbind, lapply(split(f, f$eff), function(g) g[which.max(g$pp), ]))
   dn <- do.call(rbind, lapply(split(f, f$eff), function(g) g[which.min(g$pp), ]))
   # rows ordered by the total re-weighting (promotion minus demotion), largest at the top

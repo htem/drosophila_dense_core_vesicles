@@ -87,15 +87,6 @@ EAT_SRC <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silen
 # saved a panel at 5.47 in for a 2.74 in slot, which halves its apparent text size and moved the
 # whole page from 8.95 in to 8.22 in -- with no error anywhere, because a panel that does not fill
 # its slot is legitimate. Text scale is a contract with two ends: saved width and placed slot.
-# P value as plotmath: "P = 2.8 x 10^-10", italic P (house notation; local helper, see the migration report). The
-# exponent is set in textstyle(): a default plotmath superscript is 0.7 x, i.e. 4.2 pt under a 6 pt label, below
-# the 5 pt floor (Helvetica has no Unicode superscript minus or digits 0, 4-9, so those cannot stand in).
-.hx_p_plotmath <- function(p, digits = 2) {
-  if (p >= 1e-3) return(sprintf("italic(P) == '%s'", formatC(p, digits = digits, format = "fg")))
-  e <- floor(log10(p)); m <- signif(p / 10^e, digits)
-  sprintf("italic(P) == '%s' %%*%% 10^textstyle('\u2212%d')", format(m, nsmall = digits - 1), abs(e))
-}
-
 build_efferent_agreement_test <- function(slot_in = 3 / 12 * PAGE_W) {
   d <- .eat_data()
   w <- d %>% dplyr::select(klass, sens, gap) %>%

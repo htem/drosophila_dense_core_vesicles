@@ -898,7 +898,6 @@ not_measured,#F2F2F2,misc,very_light_grey
 cyt_source,#E0218A,marker,pink
 cyt_partner,#F28E2B,marker,orange
 cyt_partner_b,#2A9D8F,marker,teal
-mito_model_em,#35C9DD,marker,mito_model_cyan_on_em
 detector_ours,#DC267F,detector,magenta
 detector_vesiclepy_zeroshot,#648FFF,detector,cornflower_blue
 detector_vesiclepy_zeroshot_all,#B9CCFF,detector,pale_blue

@@ -50,7 +50,7 @@ SPD_HM <- 2.45                    # `_main`; matches SVC_HM / ROW4_HM
 soma_vs_presyn_stats <- function() {
   meta <- get0("fafb.meta", ifnotfound = NULL)
   if (is.null(meta)) stop("soma_vs_presyn_stats(): fafb.meta not loaded -- source load_meta.R.")
-  # x is SOMA NP-DCV DENSITY, the DCV-rich threshold's metric (thr$density_col_fafb, ROADMAP §790), so the cut drawn on
+  # x is SOMA NP-DCV DENSITY, the DCV-rich threshold's metric (thr$density_col_fafb), so the cut drawn on
   # the axis is on the axis's own metric
   scol <- dcv_rich_density_col("fafb")
   need <- c("root_783", scol, "dcv_count", "total_outputs", "cell_type", "flow")

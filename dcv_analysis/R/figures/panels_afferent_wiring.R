@@ -89,7 +89,7 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
   # The partner axis is SOMA DCV density, so it carries the soma DCV-rich cut and the within-dataset percentile guides
   # of the per-neuron soma distribution (aesthetic review 2026-11-04), only those inside the plotted range (a guide
   # outside it would stretch the axis).
-  # ON SOMA NP-DCV DENSITY since 2026-11-28 (ROADMAP §790): the partner values are NP-DCV (R/process/afferent_wiring_export.R),
+  # ON SOMA NP-DCV DENSITY since 2026-11-28: the partner values are NP-DCV (R/process/afferent_wiring_export.R),
   # and so are the cut and the percentile guides, read from the column the cut was fitted on.
   .rc <- dcv_rich_cut(ds)
   soma <- (if (ds == "banc") banc.dcv else fafb.meta)[[.rc$col]]

@@ -560,25 +560,9 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   }, character(1))
 }
 
-.ifh_norm_text <- function(mode) {
-  if (mode == "minmax")
-    "each COLUMN (target) min-max rescaled to 0-1 on its own, so a column reads as which sources matter most to that target and columns are not comparable in magnitude"
-  else
-    "log(median raw influence) + 24, one scale for the whole matrix, saturated at the 1st and 99th percentiles"
-}
-
 ########################################################################
 #### Build                                                            ####
 ########################################################################
-
-#' Height of an asset: the two annotation tracks, the rows at their pitch, and the rotated
-#' column-label band (8 pt type, ~0.06 in per character plus a margin).
-.ifh_height <- function(n_rows, col_labels, col_pt = 8) {
-  # The label band scales with the label SIZE: 0.06 in per character is the 8 pt figure, and the
-  # merged panel draws its column names at ~4 pt, so charging 8 pt would reserve ~1.5 in of blank
-  # band under the matrix.
-  IFH_DENDRO_IN + IFH_STRIP_IN + n_rows * IFH_ROW_IN + 0.06 * col_pt / 8 * max(nchar(col_labels)) + 0.25
-}
 
 
 ########################################################################

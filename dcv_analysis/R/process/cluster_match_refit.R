@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # ---------------------------------------------------------------------------
-# RECORD of how the refitted connectivity clusters relate to the pre-refit ones (ASB 2026-11-28/29, ROADMAP §790).
+# RECORD of how the refitted connectivity clusters relate to the pre-refit ones (ASB 2026-11-28/29).
 # The DCV-rich call moved to soma NP-DCV density and the joint embedding of DCV-rich types was refitted
 # (R/figures/panels_dcv_connectivity_umap.R, same parameters and seeds). ASB's ruling: "New clusters, new names" -- the
 # refit keeps its own C1..Cn (centroid-dendrogram order, the production numbering) and its own names
@@ -12,7 +12,7 @@
 # maximising total Jaccard (clue::solve_LSAP). Split / merge flags: an old cluster is SPLIT when >= 2 refit clusters each
 # hold >= 25% of its members; a refit cluster is a MERGE when it holds >= 25% of each of >= 2 old clusters.
 #
-# ONE-SHOT RECORD (§790 review fix): the pre-refit membership is a tracked CSV, written once from commit e401c116b (the last
+# ONE-SHOT RECORD: the pre-refit membership is a tracked CSV, written once from commit e401c116b (the last
 # pre-refit embedding, 2026-10-24 fit + 2026-11-12 assignment, and its approved names), so the record no longer needs that commit.
 # build_paper.sh skips this step once cluster_refit_match.csv exists. The rds is rewritten only with --write.
 # Inputs : data/banc/banc_dcv_connectivity_umap_joint.rds          (the refit)

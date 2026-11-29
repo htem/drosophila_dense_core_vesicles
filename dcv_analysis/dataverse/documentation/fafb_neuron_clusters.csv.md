@@ -1,8 +1,8 @@
 ---
 filename: fafb_neuron_clusters.csv
-size_bytes: 693591
-size_human: 693.6 KB
-md5: 0e1331af4a49084aa65c18d9cb1f3c95
+size_bytes: 647737
+size_human: 647.7 KB
+md5: f56a195e63b230a18f5cedb88709d7ac
 nrows: null
 ncols: null
 content_type: text/csv

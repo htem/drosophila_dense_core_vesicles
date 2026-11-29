@@ -1,14 +1,14 @@
 {
  "page": "figures/figure_3/figure_S10",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement()'",
- "builder_body_md5": "8514c04456aa4a14903abdbd22919b4a",
- "written": "2026-11-29T02:26:10",
+ "builder_body_md5": "ea25f310f6cb7f7e04444e26ef27c607",
+ "written": "2026-11-29T16:53:58",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_3/links/cell_dcv_s11_cytoneme_survey_rank_combined_main.pdf": "e47fd16e88989da7aba889501b161811",
+  "figures/figure_3/links/cell_dcv_s11_cytoneme_survey_rank_combined_main.pdf": "5afefb43e94bd2c6b78b90f74a5ba67b",
   "figures/figure_3/links/cell_dcv_s11_cytoneme_apposition_matrix_fafb_main.pdf": "7154aa77db412d3a66d37e2982425f91",
   "figures/figure_3/links/cell_dcv_s11_cytoneme_em_proof_combined_main.pdf": "58082f43b9ec37f8b006f39efc4f5e3f",
-  "figures/figure_3/links/cell_dcv_s11_cb2919_soma_contact_fafb_main.pdf": "8de45788ad22dde13e7e5d7d6568be51",
+  "figures/figure_3/links/cell_dcv_s11_cb2919_soma_contact_fafb_main.pdf": "3b22c58bc40e67af8f02022aedc8c452",
   "figures/figure_3/links/cell_dcv_s11_cytoneme_contact_em_fafb_main.pdf": "1d9fa5c481cbc245b2180242d28a73cc"
  },
  "slot_check": {

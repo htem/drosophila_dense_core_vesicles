@@ -50,7 +50,7 @@ ANNOT = os.path.join(DATA, "banc_888_annotations_cache.feather")
 DCV = os.path.join(DATA, "banc_888_soma_dcv_density_scores_v2.parquet")   # v2 soma export (gs://brain-and-nerve-cord_exports/dcv/)
 
 NP_SHARE = os.path.join(ROOT, "data", "derived", "np_dcv_soma_density_banc.csv.gz")   # per-nucleus NP share
-# DCV-rich cut (ROADMAP §790): the NP cut, compared with type medians of soma NP-DCV density; read from the one source.
+# DCV-rich cut: the NP cut, compared with type medians of soma NP-DCV density; read from the one source.
 _tj = json.load(open(os.path.join(ROOT, "data", "peptidergic_threshold.json")))
 if _tj.get("density_metric") != "soma_np_dcv_density":
     raise SystemExit(f"data/peptidergic_threshold.json density_metric={_tj.get('density_metric')!r}; this script "

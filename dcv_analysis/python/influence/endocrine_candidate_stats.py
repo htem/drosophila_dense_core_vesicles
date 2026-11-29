@@ -25,7 +25,7 @@ EL = "data/banc/banc_888_edgelist_simple_v3.feather"
 # so densities and cuts come from the same export.
 PARQ = "data/banc/banc_888_soma_dcv_density_scores_v2.parquet"
 OUT = "data/banc/endocrine_candidate_stats.csv"
-# NP share per neuron (ROADMAP §790): the DCV-rich cut is on soma NP-DCV density = soma density x NP share
+# NP share per neuron: the DCV-rich cut is on soma NP-DCV density = soma density x NP share
 NP_SHARE = "data/derived/np_dcv_soma_density_banc.csv.gz"
 
 

@@ -7,6 +7,7 @@
 #       soma centre, CB2919 pink, the neuron(s) ASB highlighted in his states orange / teal, every other neuron whose SOMA lies
 #       within 100 nm of a CB2919 process light grey; NP-DCVs of the mesh-confirmed processes gold; dashed circle = survey soma
 #       surface. View: the plane holding the CB2919 soma centre, the highlighted soma centre and z.
+#       Each neuron is a translucent silhouette with an opaque rim (CSC_ALPHA; ASB 2026-11-29), so processes over or behind a soma show.
 #   cell_dcv_s11_cytoneme_apposition_matrix_fafb   ~14/24 x 1.8 in. Source cell types with mesh-confirmed processes (top rows) x
 #       cell types whose soma lies within 100 nm of those processes; fill = apposition per source neuron (um, log); dot = the
 #       two types are synaptically connected (filled >= 5 synapses in some pair, open fewer); black frame = above the local-soma
@@ -24,10 +25,44 @@ CSC_SIDES <- list(
   left  = list(cb = "720575940623486090", hl = c("720575940617498324", "720575940612631445"), hl_type = c("LHAV6a3", "CB2532"),
                state = "5910288948264960; 5528453084872704"))
 
+CSC_ALPHA <- c(other = 0.35, hl1 = 0.5, hl2 = 0.5, cb = 0.55)   # silhouette fill alpha by role (rims opaque)
+
 .csc_mesh <- function(cen, id) {
   fv <- file.path(CSC_MESH, sprintf("mesh_%s_%s_v.csv.gz", cen, id))
   if (!file.exists(fv)) return(NULL)
   list(v = as.matrix(utils::read.csv(fv)), f = as.matrix(utils::read.csv(sub("_v.csv", "_f.csv", fv, fixed = TRUE))))
+}
+
+# Translucent silhouettes (ASB 2026-11-29 minor fixes: "the somas need a little translucency, it is unclear what is being shown").
+# Per-triangle alpha does not work: a projected mesh overlaps itself many times, so the triangles stack back to opaque. Each
+# neuron is instead drawn once as a flat silhouette (its triangles filled into a mask on an off-screen device), and the
+# silhouettes are composited back to front by the neuron's mean depth: fill at the role's alpha, rim (1 px edge) opaque in
+# the same colour, so a process that runs over or behind a soma stays visible and each outline stays legible.
+.csc_silhouettes <- function(P, fills, alphas, xlim, ylim, ppu = 40) {
+  nx <- round(diff(xlim) * ppu); ny <- round(diff(ylim) * ppu)
+  P$nid <- sub(" .*", "", as.character(P$g))
+  ord <- stats::aggregate(dep ~ nid + role, P, mean); ord <- ord[order(ord$dep), ]   # back (low depth) to front
+  rgb_pm <- array(0, c(ny, nx, 3)); A <- matrix(0, ny, nx)
+  tf <- tempfile(fileext = ".png"); on.exit(unlink(tf), add = TRUE)
+  for (k in seq_len(nrow(ord))) {
+    d <- P[P$nid == ord$nid[k], ]
+    grDevices::png(tf, width = nx, height = ny, bg = "transparent", type = "cairo", antialias = "none")
+    graphics::par(mar = c(0, 0, 0, 0)); graphics::plot.new(); graphics::plot.window(xlim, ylim, xaxs = "i", yaxs = "i")
+    xs <- split(d$x, d$g, drop = TRUE); ys <- split(d$y, d$g, drop = TRUE)
+    graphics::polygon(unlist(lapply(xs, function(v) c(v, NA))), unlist(lapply(ys, function(v) c(v, NA))), col = "black", border = "black", lwd = 0.5)
+    grDevices::dev.off()
+    m <- png::readPNG(tf)[, , 4] > 0.5
+    if (!any(m)) next
+    inner <- m & rbind(m[-1, ], FALSE) & rbind(FALSE, m[-ny, ]) & cbind(m[, -1], FALSE) & cbind(FALSE, m[, -nx])
+    a <- ifelse(m & !inner, 1, ifelse(m, alphas[[ord$role[k]]], 0))
+    cc <- grDevices::col2rgb(fills[[ord$role[k]]]) / 255
+    for (ch in 1:3) rgb_pm[, , ch] <- a * cc[ch] + (1 - a) * rgb_pm[, , ch]
+    A <- a + (1 - a) * A
+  }
+  sa <- pmax(A, 1e-9)
+  ras <- grDevices::rgb(pmin(1, rgb_pm[, , 1] / sa), pmin(1, rgb_pm[, , 2] / sa), pmin(1, rgb_pm[, , 3] / sa), A)
+  dim(ras) <- c(ny, nx)
+  grDevices::as.raster(ras)
 }
 
 .csc_tile <- function(side, L = 9, labels_above = FALSE) {
@@ -85,7 +120,7 @@ CSC_SIDES <- list(
   }))
   if (is.null(mc)) mc <- data.frame(x = numeric(), y = numeric(), role = character())
   p <- ggplot2::ggplot() +
-    ggplot2::geom_polygon(data = P, ggplot2::aes(x, y, group = g, fill = role, colour = role), linewidth = 0.03, alpha = 0.9) +
+    ggplot2::annotation_raster(.csc_silhouettes(P, fills, CSC_ALPHA, c(-L, L), c(-L, YTOP)), -L, L, -L, YTOP, interpolate = TRUE) +
     ggplot2::geom_path(data = circ, ggplot2::aes(x, y), linetype = "dashed", linewidth = 0.25, colour = house_col("ref")) +
     ggplot2::geom_path(data = mc, ggplot2::aes(x, y, colour = role), linewidth = 0.5) +
     ggplot2::geom_point(data = pts, ggplot2::aes(x, y), colour = paper_col("dcv_em"), size = 0.55, stroke = 0) +

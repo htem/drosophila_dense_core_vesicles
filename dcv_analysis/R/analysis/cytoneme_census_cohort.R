@@ -19,8 +19,8 @@ for (ds in c("fafb", "banc")) {
   N <- read.csv(sprintf("data/derived/cytoneme_survey/cytoneme_survey_neurons_%s.csv.gz", ds), colClasses = c(id = "character"))
   N <- N[N$pn_ok %in% c(TRUE, "True") & !is.na(N$cell_type) & N$cell_type != "" & N$flow != "afferent", ]
   N$cell_type <- sub("^auto:", "", N$cell_type)
-  # the cut is on soma NP-DCV density (ROADMAP §790): survey density x the neuron's NP share (R/startup/np_dcv_density.R)
-  if (is.null(thr[[paste0("density_col_", ds)]])) stop("cytoneme_census_cohort: the threshold RDS predates the NP-DCV switch (§790).")
+  # the cut is on soma NP-DCV density: survey density x the neuron's NP share (R/startup/np_dcv_density.R)
+  if (is.null(thr[[paste0("density_col_", ds)]])) stop("cytoneme_census_cohort: the threshold RDS predates the NP-DCV switch.")
   th <- if (ds == "fafb") thr$threshold else thr$banc_threshold
   N <- attach_np_dcv_density(N, ds, id_col = "id", dens_col = "dcv_density_score", out_col = "np_dcv_density", share_col = "np_share")
   sc <- N[N$dcv_density_score > 0 & !is.na(N$np_dcv_density), ]

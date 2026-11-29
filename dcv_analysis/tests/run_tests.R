@@ -1,4 +1,4 @@
-# Unit tests for the pure functions behind the paper's numbers (llm/bugs.md 6.5).
+# Unit tests for the pure functions behind the paper's numbers.
 #   Rscript tests/run_tests.R          # from the repo root; exit 1 on any failure
 # build_paper.sh runs this at stage 0.
 suppressMessages(library(testthat))

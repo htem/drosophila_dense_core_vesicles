@@ -20,17 +20,6 @@ suppressMessages({ library(dplyr); library(readr) })
 
 PEP_CLASS_LEVELS <- c("sensory peptidergic", "intrinsic peptidergic", "efferent peptidergic")
 
-#' Named colours for the three classes (and "other"), from settings/paper_colours.csv.
-pep_class_cols <- function(include_other = TRUE) {
-  need <- c("peptidergic_sensory", "peptidergic_intrinsic", "peptidergic_efferent")
-  if (!exists("paper.cols")) stop("peptidergic_classes.R needs the palette: source R/startup/get_colours.R")
-  miss <- setdiff(c(need, if (include_other) "peptidergic_other"), names(paper.cols))
-  if (length(miss)) stop("settings/paper_colours.csv is missing: ", paste(miss, collapse = ", "))
-  out <- stats::setNames(unname(paper.cols[need]), PEP_CLASS_LEVELS)
-  if (include_other) out <- c(out, other = unname(paper.cols[["peptidergic_other"]]))
-  out
-}
-
 #' Anatomical class (sensory / intrinsic / efferent) of every neuron, independent of DCV.
 #' Returns a factor; NA where neither `flow` nor `super_class` decides it.
 neuron_flow_class <- function(data) {
@@ -73,7 +62,7 @@ peptidergic_class <- function(data, dataset = c("fafb", "banc"),
     if (!file.exists(p)) stop("peptidergic_class: ", p, " absent -- run R/process/compute_threshold.R")
     thr <- readRDS(p)
   }
-  # The DCV-rich call is on soma NP-DCV density (ROADMAP §790); dcv_rich_cut() stops if the RDS predates it.
+  # The DCV-rich call is on soma NP-DCV density; dcv_rich_cut() stops if the RDS predates it.
   .rc <- dcv_rich_cut(dataset, thr)
   soma_col <- .rc$col
   soma_thr <- .rc$cut
@@ -173,18 +162,6 @@ peptidergic_class <- function(data, dataset = c("fafb", "banc"),
   }
 
   factor(out, levels = PEP_CLASS_LEVELS)
-}
-
-#' Print a census of flow classes and peptidergic classes; returns the classes invisibly.
-pep_class_summary <- function(data, dataset = c("fafb", "banc"), ...) {
-  dataset <- match.arg(dataset)
-  cl <- peptidergic_class(data, dataset, ...)
-  fc <- neuron_flow_class(data)
-  message(sprintf("%s: %s neurons; flow classes %s",
-                  toupper(dataset), format(nrow(data), big.mark = ","),
-                  paste(sprintf("%s=%s", levels(fc), tabulate(fc, nlevels(fc))), collapse = " ")))
-  print(table(cl, useNA = "ifany"))
-  invisible(cl)
 }
 
 

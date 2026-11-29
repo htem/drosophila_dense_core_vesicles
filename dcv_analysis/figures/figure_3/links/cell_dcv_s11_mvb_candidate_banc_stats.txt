@@ -1,6 +1,6 @@
 Candidate MVBs labelled as mitochondria (BANC)
 ----------------------------------------------
-Date: 2026-11-28 09:18:07
+Date: 2026-11-29 16:10:14
 
 Producer: R/figures/panels_mvb_candidate.R; tiles python/presynapse/mvb_seed_tiles.py; crops o2/scripts/mvb_mito_pool.py (O2 job 125d0d2c; data/derived/mvb_candidate/o2_pool).
 Seed: ASB state 5089650457182208; BANC voxel (122894, 18141, 3840) at 4 x 4 x 45 nm; host m_NSC_DMS 720575941470714891; body segment 720575941473426967; model object 25938780.

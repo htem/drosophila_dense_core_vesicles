@@ -12,7 +12,7 @@
 #   EVERY neuron of the dataset with a cable length (zero detections kept). Percentile = 100 x the share of all
 #   neurons with density <= the neuron's (ecdf). Per class: the median of its neurons' percentiles.
 # DCV-RICH: the paper's call -- dcv_rich_celltypes() (panels_dcv_rich_counts.R) on SOMA NP-DCV density (loader column
-#   thr$density_col_<ds>, ROADMAP §790) over the whole dataset, cut at data/peptidergic_threshold.rds (BANC: banc_threshold, the reference cut; FAFB: threshold,
+#   thr$density_col_<ds>) over the whole dataset, cut at data/peptidergic_threshold.rds (BANC: banc_threshold, the reference cut; FAFB: threshold,
 #   the kappa-matched cut); a type is DCV-rich iff its median soma density exceeds the cut. Applied to CELL types:
 #   connectivity types (`_` + one lower-case letter) are pooled, as on S14 (a cell type is
 #   the unit); the unpooled count is written beside it. A type's class is the modal class of its antennal lobe
@@ -62,7 +62,7 @@ for (ds in names(W)) {
   message(sprintf("%s: %d neurons in the reference; %d antennal lobe neurons, %d in the S14(a) table, %d joined, max |density diff| %.3g",
                   ds, nrow(w), nrow(al), nrow(s15), nrow(j), max(abs(j$density - j$d15))))
   # soma DCV-rich call on the whole dataset, cell types pooled and unpooled
-  # soma NP-DCV density from the loaders (fafb.meta / banc.dcv), the table the threshold is fitted on (ROADMAP §790;
+  # soma NP-DCV density from the loaders (fafb.meta / banc.dcv), the table the threshold is fitted on (
   # R/process/compute_threshold.R reads the same frames, and thr$soma_md5 records their soma exports). The 10-27 pin bank
   # (dcv_rich_bank_20261027) is the networks' population (Option A) and carries all-DCV density only, so it is no longer used here.
   rc <- dcv_rich_cut(tolower(ds), thr); col <- rc$col; cut <- rc$cut

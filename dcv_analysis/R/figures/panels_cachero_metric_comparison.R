@@ -24,7 +24,7 @@ CACH_DIR <- dcv_ext("cachero_et_al_2026")
 # Per VNC hemilineage (>= min_n scored neurons): BANC soma DCV median, q90, CV, skew of
 # log density, and fraction above the DCV-rich threshold.
 banc_hemilineage_dcv <- function(min_n = 10) {
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density
   VNC_SC <- c("ascending", "ventral_nerve_cord_intrinsic", "motor", "visceral_circulatory",
               "ascending_visceral_circulatory")
   bc <- banc.dcv %>% mutate(super_class = ifelse(super_class == "ascending_visceral_circulatory",

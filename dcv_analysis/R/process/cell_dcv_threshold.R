@@ -3,7 +3,7 @@
 ########################################################################
 # Sensory afferents have peripheral somata, so the soma model cannot score them. This fits a
 # separate DCV-rich cut on a cell-DCV metric measured on the AXON (an afferent in the volume is
-# axon), as ASB specified (2026-08-05): positives = neurons of soma-DCV DCV-rich cell types (soma NP-DCV density since §790),
+# axon), as ASB specified (2026-08-05): positives = neurons of soma-DCV DCV-rich cell types (soma NP-DCV density),
 # negatives = clearly poor types, cut = Youden's J at cell-type level, mirroring
 # R/process/compute_threshold.R. The fitted cut is then applied to sensory cell types.
 # Inputs:  data/fafb/fafb_783_axonal_dcv_density.csv (R/process/axonal_dcv_density.R) or, for
@@ -38,7 +38,7 @@ CDT_OUT_BANC     <- "data/cell_dcv_threshold_banc.rds"
 .cdt_banc_groups <- function(den) {
   if (!exists("banc.dcv") || !exists("banc.meta.all"))
     stop("cell_dcv_threshold(banc): banc.dcv / banc.meta.all not loaded -- source R/startup/load_meta.R.")
-  # soma NP-DCV density and its cut (ROADMAP §790); dcv_rich_cut() stops on a pre-§790 RDS
+  # soma NP-DCV density and its cut; dcv_rich_cut() stops on a threshold RDS fitted on all-DCV density
   rc <- dcv_rich_cut("banc")
   cut <- rc$cut; dc <- rc$col
   if (!dc %in% names(banc.dcv)) stop("cell_dcv_threshold(banc): banc.dcv has no `", dc, "` (NP-DCV soma density).")
@@ -137,7 +137,7 @@ compute_cell_dcv_threshold <- function(dataset = c("fafb", "banc")) {
       dplyr::mutate(cell_type = dplyr::if_else(is.na(.ct), NA_character_, .ct)) %>%
       dplyr::select(-.ct) %>%
       dplyr::filter(!is.na(cell_type), cell_type != "")
-    # RE-GROUPED HERE ON THE CURRENT SOMA CALL (soma NP-DCV density, ROADMAP §790), by the BANC rule: DCV-rich = type
+    # RE-GROUPED HERE ON THE CURRENT SOMA CALL (soma NP-DCV density), by the BANC rule: DCV-rich = type
     # median above the cut, clearly poor = below half of it, n >= 2. The density table's `grp` was drawn on O2 under the
     # all-DCV cut; its measured neurons are re-labelled, not re-sampled (a fresh O2 run of axonal_dcv_density.R re-samples).
     # Sensory rows keep their label.

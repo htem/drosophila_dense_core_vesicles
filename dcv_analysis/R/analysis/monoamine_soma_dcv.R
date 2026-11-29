@@ -24,7 +24,7 @@
 #     dopaminergic) otherwise dominates the comparison.
 # A cell type is "verified aminergic" when more than half of its scored neurons carry an amine in
 # `neurotransmitter_verified`. DCV-rich calls are the paper's: dcv_rich_types() (R/startup/theme.R), a type whose
-# median soma NP-DCV density (thr$density_col_*, ROADMAP §790) over its scored neurons exceeds the dataset's threshold;
+# median soma NP-DCV density (thr$density_col_*) over its scored neurons exceeds the dataset's threshold;
 # `dens` stays the all-DCV soma density, the quantity the questions below rank. The universe is every
 # non-sensory cell type with a scored neuron. Neuropeptide evidence is read from the DCV-rich census.
 #
@@ -39,13 +39,12 @@ OUTD <- "data/derived/monoamine_soma_dcv"; dir.create(OUTD, showWarnings = FALSE
 CENSUS <- "data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv"
 stopifnot(file.exists(CENSUS))
 cz <- readr::read_csv(CENSUS, show_col_types = FALSE)
-istrue <- function(x) toupper(as.character(x)) %in% c("TRUE", "1")
 ver_amine <- function(x) vapply(strsplit(tolower(ifelse(is.na(x), "", x)), ","),
                                 function(v) paste(sort(intersect(trimws(v), AMINES)), collapse = "+"), "")
 has_ver <- function(x) !is.na(x) & nzchar(trimws(x))
 mode1 <- function(x) { x <- x[!is.na(x) & nzchar(x)]; if (!length(x)) NA_character_ else names(sort(table(x), decreasing = TRUE))[1] }
 
-# rich_all_dcv (Option A, ROADMAP §790 review fix): the same type call on ALL-DCV soma density with the all-DCV cut
+# rich_all_dcv (Option A): the same type call on ALL-DCV soma density with the all-DCV cut
 # ($all_dcv_threshold_*). The triage network's 'ser' class (O2 script fig2_final/triage/triage_labels.py) is built from it and the
 # networks are not retrained, so it must not move with the NP switch; `rich` is the paper's NP-DCV call.
 THR_ALL_DCV <- local({

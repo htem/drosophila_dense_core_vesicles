@@ -94,7 +94,7 @@ GT_NT_ALL <- c("acetylcholine", "glutamate", "gaba", "glycine", "dopamine",
 GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
 
 #' banc.dcv with `banc_soma_dcv_density` holding SOMA NP-DCV DENSITY, the metric the dashed DCV-rich cut on the soma
-#' facet is fitted on (thr$density_col_banc, ROADMAP §790): one metric for the facet, the cut and its statistics.
+#' facet is fitted on (thr$density_col_banc): one metric for the facet, the cut and its statistics.
 .nt_banc_dcv <- function() dplyr::mutate(banc.dcv, banc_soma_dcv_density = .data[[dcv_rich_density_col("banc")]])
 
 .nt_known_banc <- function(path = GT_NT_PATH) {

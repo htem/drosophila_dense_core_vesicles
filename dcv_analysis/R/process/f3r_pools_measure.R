@@ -93,7 +93,7 @@ if (stage == "cohort") {
   # (the a5 DCV floor; the >= 20 presynapse floor is applied in analysis). FAFB neurons also carry `in_fig3`, membership
   # of the figure-3 packet cohort (the a5 cohort of run_final_20261107), which is what the packet table validates.
   fm <- fafb.meta |> dplyr::mutate(id = as.character(root_783), ctype = pool(cell_type))
-  # the DCV-rich call is on soma NP-DCV density (ROADMAP §790); type_soma_density is that type median
+  # the DCV-rich call is on soma NP-DCV density; type_soma_density is that type median
   .rf <- dcv_rich_cut("fafb", thr); .rb <- dcv_rich_cut("banc", thr)
   fr <- rich_call(fm, .rf$col, .rf$cut)
   npf <- np[np$dataset == "FAFB", c("id", "n_np")]

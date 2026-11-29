@@ -9,7 +9,7 @@ C2,pharyngeal and neurosecretory,anterior_digestive_tract,crop (motor),66.477811
 C2,pharyngeal and neurosecretory,pharynx,crop (motor),18.90971438619756,23.82360059887115,4.91388621267358
 C2,pharyngeal and neurosecretory,antenna,PAM DANs,72.90687813875076,62.11467738675077,-10.79220075199998
 C1,DH44 neurosecretory,antenna,retrocerebral_complex (visceral),42.48082661848201,32.857174347462184,-9.62365227101982
-C13,pars lateralis and clock,antenna,retrocerebral_complex (visceral),42.48082661848201,30.07573859035084,-12.40508802813116
+C13,pars lateralis neurosecretory,antenna,retrocerebral_complex (visceral),42.48082661848201,30.07573859035084,-12.40508802813116
 C12,clock and insulin-producing,antenna,retrocerebral_complex (visceral),42.48082661848201,38.51944316568922,-3.96138345279278
 C4,abdominal motor,abdomen,reproductive_tract (visceral),31.421801986671937,40.42293106514284,9.0011290784709
 C5,abdominal neurosecretory,abdomen,reproductive_tract (visceral),31.421801986671937,37.30020432278765,5.87840233611571

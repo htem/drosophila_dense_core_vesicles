@@ -52,7 +52,7 @@
 #' Soma-DCV reference lines for a scatter axis: the dataset's DCV-rich threshold (dashed, gold-brown) and dotted
 #' percentile guides of its scored neurons (unlabelled -- the legend names them). `x`/`y`: "fafb", "banc" or NULL.
 #' Use with coord_cartesian(xlim, ylim) so a line outside the view does not stretch the scale.
-#' The cut and the guides are on SOMA NP-DCV DENSITY (thr$density_col_*, ROADMAP §790): the axis they sit on must be too.
+#' The cut and the guides are on SOMA NP-DCV DENSITY (thr$density_col_*): the axis they sit on must be too.
 .hx_soma_refs <- function(x = NULL, y = NULL, pcts = c(50, 99)) {
   thr <- readRDS("data/peptidergic_threshold.rds")
   one <- function(w, axis) {
@@ -69,13 +69,6 @@
   }
   c(one(x, "x"), one(y, "y"))
 }
-
-#' stat_note() on a white ground (no border): on the figure 1 scatters the reference lines run under the note's
-#' top-left corner, and a bare note was crossed by them (review 2026-11-04).
-.hx_stat_note <- function(label, x = 0.03, y = 0.97, colour = house_col("ink"), drawn_pt = 6, hjust = 0, vjust = 1, ...)
-  ggplot2::annotate("label", x = I(x), y = I(y), label = label, hjust = hjust, vjust = vjust,
-                    size = pt_size(drawn_pt), colour = colour, lineheight = 0.95, fill = "white",
-                    border.colour = NA, label.padding = grid::unit(0.6, "pt"), label.r = grid::unit(0, "pt"), ...)
 
 #' NOT MEASURED, drawn as a pale gray STRIPED tile and keyed "absent from atlas" (ASB 2026-11-14: "hatched" is jargon) (ASB 2026-11-10: "why so much grey in Figure S6?").
 #' A mid-grey NA cell on a diverging heatmap reads as data and dominates the matrix where whole atlases lack a

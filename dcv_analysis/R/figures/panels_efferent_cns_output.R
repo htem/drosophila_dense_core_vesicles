@@ -69,7 +69,7 @@ ECO_SD_SRC <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
   j <- dplyr::left_join(d, np, by = "root_id")
   miss <- sum(is.na(j$soma_dcv_density) & j$cns_output_syn > 0)
   if (miss) warning("panels_efferent_cns_output: ", miss, " efferents with CNS output have no row in ", ECO_SD_SRC, call. = FALSE)
-  # THE y IS SOMA NP-DCV DENSITY (ROADMAP §790): the metric the DCV-rich threshold is fitted on, so the drawn cut and the
+  # THE y IS SOMA NP-DCV DENSITY: the metric the DCV-rich threshold is fitted on, so the drawn cut and the
   # axis are one metric. Taken on this table's own soma DCV density x the neuron's triage NP share (np_dcv_density.R).
   attach_np_dcv_density(j, "banc", "root_id", "soma_dcv_density", "soma_np_dcv_density", "np_share")
 }
@@ -82,7 +82,7 @@ ECO_SD_SRC <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
   ascending_visceral_circulatory = unname(paper.cols[["ascending_visceral_circulatory"]]))
 
 #' (3.7) CNS output against somatic DCV density, for the efferents that make any.
-#' y is soma NP-DCV density (ROADMAP §790): the soma DCV density of manuscript/supplemental_data/supplemental_data_file_1.csv
+#' y is soma NP-DCV density: the soma DCV density of manuscript/supplemental_data/supplemental_data_file_1.csv
 #' (ECO_SD_SRC), joined on root_id, x the neuron's triage NP share. The BANC NP-DCV threshold is drawn (dashed gold-brown,
 #' keyed). Bold names mark DCV-rich cell types.
 panel_efferent_cns_output <- function(d = NULL) {
@@ -126,7 +126,7 @@ panel_efferent_cns_output <- function(d = NULL) {
   rep_$.nx <- 0
   for (.k in names(.nud)) { .i <- rep_$.lab != "" & rep_$cell_type %in% .k; rep_$.nx[.i] <- .nud[[.k]][1]; rep_$.ny[.i] <- .nud[[.k]][2] }
   # THE NAMES ARE REPELLED (2026-11-07), with leaders.
-  thr_banc <- dcv_rich_cut("banc")$cut   # soma NP-DCV density (ROADMAP §790)
+  thr_banc <- dcv_rich_cut("banc")$cut   # soma NP-DCV density
   ggplot(on, aes(.data$cns_output_syn, .data$soma_np_dcv_density,
                  fill = .data$class_folded)) +
     # FILLED SHAPES WITH A THIN DARK OUTLINE (2026-10-16): the `motor` pink and `visceral_circulatory`

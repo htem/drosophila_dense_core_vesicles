@@ -170,17 +170,6 @@ house_heatmap <- function(d, x, y, fill, scale = c("seq", "div", "pct", "none"),
   p
 }
 
-#' Annotation strip for a heatmap axis: one row (or column) of tiles coloured by a category, drawn as its own plot so
-#' patchwork can align it. side = "top" | "left".
-house_heatmap_strip <- function(d, at, group, side = c("top", "left"), values = NULL) {
-  side <- match.arg(side); as <- rlang::as_name(rlang::enquo(at)); gs <- rlang::as_name(rlang::enquo(group))
-  aes_ <- if (side == "top") ggplot2::aes(.data[[as]], 1, fill = .data[[gs]]) else ggplot2::aes(1, .data[[as]], fill = .data[[gs]])
-  p <- ggplot2::ggplot(d, aes_) + ggplot2::geom_tile() + ggplot2::theme_void() + house_legend("bottom") +
-    ggplot2::theme(legend.text = ggplot2::element_text(size = pt_theme(HOUSE_PT$text)), legend.title = ggplot2::element_blank())
-  if (!is.null(values)) p <- p + ggplot2::scale_fill_manual(values = values, guide = guide_house_keys())
-  p
-}
-
 #' Category x count / share. `fill` optional (stacked unless position = "dodge"). Horizontal by default for named
 #' categories; counts print outside the bar end when `values = TRUE`.
 house_bar <- function(d, x, y, fill = NULL, position = c("stack", "dodge", "fill"), horizontal = TRUE, values = FALSE,
@@ -267,13 +256,6 @@ house_density <- function(d, x, group = NULL, colours = NULL, log_x = FALSE, adj
                                       min.segment.length = Inf, box.padding = 0.3, seed = 1, show.legend = FALSE) +
       ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.15)))
   }
-  p
-}
-house_hist <- function(d, x, bins = 40, fill = house_col("mark"), log_x = FALSE) {
-  xs <- rlang::as_name(rlang::enquo(x))
-  p <- ggplot2::ggplot(d, ggplot2::aes(.data[[xs]])) + ggplot2::geom_histogram(bins = bins, fill = fill, colour = "white", linewidth = 0.15) +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.05))) + theme_house(legend = "none")
-  if (log_x) p <- p + ggplot2::scale_x_log10(labels = log_labels_house)
   p
 }
 

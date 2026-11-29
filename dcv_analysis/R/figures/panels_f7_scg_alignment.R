@@ -29,8 +29,9 @@ F7SCG_NULL  <- file.path(F7SCG_DIR, "fig7_scg_shift_alignment_null.csv")
 F7SCG_BYSCG <- file.path(F7SCG_DIR, "fig7_scg_shift_by_scg.csv")
 F7SCG_STATS <- file.path(F7SCG_DIR, "fig7_scg_shift_stats.csv")
 F7SCG_N     <- 35L                                   # SCGs in the Figure 7 BANC model; the panel is not drawn for any other count
-# The four SCGs the Results name, with the short reader-facing name drawn beside each.
-F7SCG_NAMED <- c(C32 = "antennal lobe", C8 = "proboscis, leg premotor", C2 = "pharyngeal, neurosecretory", C1 = "DH44 neurosecretory")
+# The four SCGs the Results name. Each is drawn as "Cn <name>" with the name exactly as in data/derived/clusters/cluster_names.csv
+# (read through fig7_scg_shift_by_scg.csv, and checked against the CSV in f7scg_read()), never a hand-shortened form (ASB 2026-11-29).
+F7SCG_NAMED <- c("C32", "C8", "C2", "C1")
 
 #' Read the three tables and check them against each other. Stops (never draws) when a table is absent, when the matched
 #' count is not 35, or when the tables disagree with the producer's own summary.
@@ -57,10 +58,16 @@ f7scg_read <- function() {
   if (abs(s$med - stat("alignment_matched_median")) > 1e-9 || abs(s$mm_med - stat("alignment_mismatched_median")) > 1e-9 ||
       s$n_pos != stat("alignment_n_positive") || stat("n_scg") != F7SCG_N)
     stop("panels_f7_scg_alignment: medians / counts from ", F7SCG_NULL, " disagree with ", F7SCG_STATS, " -- not drawn.")
-  miss <- setdiff(names(F7SCG_NAMED), m$input_scg)
+  miss <- setdiff(F7SCG_NAMED, m$input_scg)
   if (length(miss)) stop("panels_f7_scg_alignment: named SCG(s) absent from the table: ", paste(miss, collapse = ", "))
-  m <- m %>% arrange(rho) %>% mutate(rank = row_number(), named = input_scg %in% names(F7SCG_NAMED),
-                                     label = ifelse(named, paste(input_scg, F7SCG_NAMED[input_scg]), ""))
+  # The by-SCG table carries the names it was summarised with; a name that has since changed in cluster_names.csv means the
+  # table is stale (rerun python/influence/fig7_scg_shift_summary.py), so stop rather than draw an old name.
+  live <- cluster_names()
+  stale <- m$input_scg[m$input_scg %in% names(live) & m$name != live[m$input_scg]]
+  if (length(stale)) stop("panels_f7_scg_alignment: names in ", F7SCG_BYSCG, " differ from ", CLUSTER_NAMES_CSV, " for ",
+                          paste(stale, collapse = ", "), " -- rerun python/influence/fig7_scg_shift_summary.py.")
+  m <- m %>% arrange(rho) %>% mutate(rank = row_number(), named = input_scg %in% F7SCG_NAMED,
+                                     label = ifelse(named, paste(input_scg, name), ""))
   s$n_above_mm_med <- sum(m$rho > s$mm_med); s$n_above_mm_hi <- sum(m$rho > s$mm_hi); s$n_below_mm_lo <- sum(m$rho < s$mm_lo)
   list(m = m, s = s)
 }
@@ -138,8 +145,8 @@ build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", sl
       sprintf("Permutation P (mean matched rho against 10,000 shuffled pairings of inputs with shifts, seed 0; %s, alignment_perm_p): %.4g. Not drawn.",
               F7SCG_STATS, s$perm_p),
       "Solid line: zero. The band's ends are type-7 quantiles (R default) of the 1,190 mismatched rho values.",
-      sprintf("Named on the plot: %s.", paste(sprintf("%s (%s; table name '%s')", names(F7SCG_NAMED), F7SCG_NAMED,
-                                                     m$name[match(names(F7SCG_NAMED), m$input_scg)]), collapse = "; ")),
+      sprintf("Named on the plot, with the names in %s: %s.", CLUSTER_NAMES_CSV,
+              paste(m$label[match(F7SCG_NAMED, m$input_scg)], collapse = "; ")),
       sprintf("Source: %s, %s and %s, read as written by python/influence/fig7_scg_shift_summary.py; nothing is recomputed from the model here.",
               F7SCG_NULL, F7SCG_BYSCG, F7SCG_STATS)),
     table = m %>% transmute(rank, group = input_scg, name, rho = round(rho, 4), named_on_plot = ifelse(named, "yes", "")) %>% as.data.frame())

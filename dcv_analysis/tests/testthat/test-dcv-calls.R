@@ -41,7 +41,7 @@ test_that("the committed threshold file carries the fields the paper uses", {
   expect_true(is.numeric(th$all_dcv$banc_threshold) && th$all_dcv$banc_threshold > 0)
 })
 
-test_that("dcv_rich_cut() pairs the cut with the NP-DCV column and refuses a pre-§790 RDS", {
+test_that("dcv_rich_cut() pairs the cut with the NP-DCV column and refuses an RDS fitted on all-DCV density", {
   # take only the helper's definition from theme.R (sourcing the whole theme pulls the plotting stack)
   ex <- parse(file.path(REPO, "R/startup/theme.R"))
   e <- new.env()

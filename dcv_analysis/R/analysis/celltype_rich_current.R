@@ -12,7 +12,7 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 ds <- commandArgs(TRUE)[1]
 if (!ds %in% c("fafb", "banc")) stop("celltype_rich_current.R: pass fafb or banc")
 thr <- readRDS("data/peptidergic_threshold.rds")
-# The cut is on soma NP-DCV density (ROADMAP §790); dcv_rich_cut() stops on a pre-§790 RDS.
+# The cut is on soma NP-DCV density; dcv_rich_cut() stops on a threshold RDS fitted on all-DCV density.
 .rc <- dcv_rich_cut(ds, thr)
 th <- .rc$cut
 stopifnot(is.numeric(th), length(th) == 1, th > 0)

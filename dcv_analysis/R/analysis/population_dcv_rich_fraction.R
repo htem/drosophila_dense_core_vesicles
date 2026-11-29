@@ -4,7 +4,7 @@
 # A per-cell expression rule is calibrated so the proportion of cells it calls matches the
 # connectome's DCV-rich fraction, in all three regions (ASB, 2026-09-08). This writes the target:
 # per population (BANC cord hemilineage, brain hemilineage, optic cell type), the fraction of
-# neurons with soma NP-DCV density > the dataset's threshold (read from peptidergic_threshold.rds; ROADMAP §790).
+# neurons with soma NP-DCV density > the dataset's threshold (read from peptidergic_threshold.rds).
 # FAFB optic is written too, labelled as a comparison only.
 #
 # Ambiguous Clowney <-> BANC hemilineage mappings are pooled on both sides to the coarser common
@@ -22,7 +22,7 @@ MIN_N <- 5
 
 thr <- readRDS("data/peptidergic_threshold.rds")
 message("thresholds: FAFB ", signif(thr$threshold, 4), "  BANC ", signif(thr$banc_threshold, 4))
-# The cuts are on soma NP-DCV density (ROADMAP §790): `frac_rich` compares THAT column, med_dcv_* stay all-DCV.
+# The cuts are on soma NP-DCV density: `frac_rich` compares THAT column, med_dcv_* stay all-DCV.
 BNP <- dcv_rich_density_col("banc", thr); FNP <- dcv_rich_density_col("fafb", thr)
 stopifnot(BNP %in% names(banc.dcv.all), FNP %in% names(fafb.meta))
 

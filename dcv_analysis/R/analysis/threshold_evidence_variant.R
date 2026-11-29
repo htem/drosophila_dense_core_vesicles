@@ -40,7 +40,7 @@ fit <- function(ct, label, train_region = NULL) {
 out <- list()
 for (ds in c("FAFB", "BANC")) {
   d <- if (ds == "FAFB") fafb.meta else banc.dcv
-  dc <- dcv_rich_density_col(tolower(ds))   # soma NP-DCV density, the paper's metric since ROADMAP §790
+  dc <- dcv_rich_density_col(tolower(ds))   # soma NP-DCV density, the paper's metric
   tr <- if (ds == "FAFB") NULL else setdiff(unique(na.omit(d$banc_region)), "ventral_nerve_cord")   # BANC calibrates on the brain, applied CNS-wide
   ev_all <- unique(na.omit(d$known_peptides_evidence))
   cat(sprintf("\n%s evidence vocabulary: %s\n", ds, paste(ev_all, collapse = ", ")))

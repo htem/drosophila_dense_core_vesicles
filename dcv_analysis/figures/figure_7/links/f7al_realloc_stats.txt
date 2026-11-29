@@ -1,6 +1,6 @@
-Figure 7c: 21 antennal-lobe modulators and 6 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure
+Figure 7c: 21 antennal-lobe modulators and 7 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 14:41:54
+Date: 2026-11-29 16:36:48
 
 Drive reallocated R = 1/2 sum_k |p'_k - p_k| x 100%, per readout neuron over 61 channels, mean over readout neurons.
 KC > LH in 20 of 28 modulators; paired Wilcoxon V = 339, p = 0.0013.

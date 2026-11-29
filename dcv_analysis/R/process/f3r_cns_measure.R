@@ -82,7 +82,7 @@ if (stage == "lookup") {
                                           col_select = c("fafb_783_id", "cell_type", "super_class", "flow", "side")))
   fm$id <- as.character(fm$fafb_783_id); fm$native <- pool(blank(fm$cell_type)); fm$key <- fm$native
   fl <- fafb.meta |> dplyr::mutate(ctype = pool(blank(cell_type)))
-  # the DCV-rich call is on soma NP-DCV density (ROADMAP §790)
+  # the DCV-rich call is on soma NP-DCV density
   .rf <- dcv_rich_cut("fafb", thr); .rb <- dcv_rich_cut("banc", thr)
   fr <- rich_tab(fl$root_783, fl$ctype, fl[[.rf$col]], .rf$cut)
   fm$rich <- fr$rich[match(fm$native, fr$ctype)]

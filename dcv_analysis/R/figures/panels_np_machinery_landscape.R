@@ -113,56 +113,6 @@ ALL_GENES  <- c(MACHINERY, RELEASE, FATE)
   list(cl = cl, prof = prof, rho = rho, n_clusters = nrow(cl), n_cells = sum(cl$n_cells))
 }
 
-#' MAIN panel: the machinery landscape across cell populations.
-
-#' Cachero VNC counterpart of the landscape (ASB, 2026-08-11: figure 3a must carry
-#' BOTH the Allen brain and the Cachero VNC data). Unit: pupal-VNC hemilineage.
-panel_machinery_landscape_vnc <- function() {
-  cp <- dcv_ext("cachero_et_al_2026", "cachero_machinery_vs_banc_dcv.csv")
-  if (!file.exists(cp)) { warning("VNC landscape: ", cp, " ABSENT -- SKIPPED."); return(NULL) }
-  m <- readr::read_csv(cp, show_col_types = FALSE)
-  genes <- c("amon", "Phm", "svr", "7B2", "Pal1", "Pal2", "Cadps", "dimm", "IA-2")
-  cols_have <- paste0("mean_", genes, "_ds")
-  genes <- genes[cols_have %in% names(m)]
-  score <- rowMeans(m[paste0("mean_", ORDER_PANEL, "_ds")])
-  m$pct <- 100 * rank(score) / nrow(m)
-  prof <- m %>%
-    dplyr::select(hemilineage, pct, dplyr::all_of(paste0("mean_", genes, "_ds"))) %>%
-    tidyr::pivot_longer(-c(hemilineage, pct), names_to = "gene", values_to = "expr") %>%
-    dplyr::mutate(gene = factor(sub("^mean_(.*)_ds$", "\\1", gene), levels = genes))
-  rho <- vapply(genes, function(g)
-    suppressWarnings(cor(score, m[[paste0("mean_", g, "_ds")]], method = "spearman")),
-    numeric(1))
-  cols <- sapply(genes, function(g) if (!is.na(paper.cols[g])) unname(paper.cols[g]) else unname(paper.cols[["mid_grey"]]))
-  lab <- prof %>% dplyr::group_by(gene) %>% dplyr::slice_max(pct, n = 1) %>% dplyr::ungroup() %>%
-    dplyr::mutate(txt = ifelse(as.character(gene) %in% ORDER_PANEL,
-                               sprintf("%s  (%+.2f, panel gene)", gene, rho[as.character(gene)]),
-                               sprintf("%s  (%+.2f)", gene, rho[as.character(gene)])))
-  ggplot(prof, aes(pct, expr, colour = gene)) +
-    geom_smooth(aes(group = gene), method = "loess", formula = y ~ x, span = 0.75,
-                se = FALSE, linewidth = 0.75) +
-    # 2.8 mm is 5.0 pt on the page, the Neuron 5 pt floor (check_type_size).
-    # These are gene labels repelled into the plot's right margin, so their size
-    # cannot collide with the curves -- ggrepel re-solves the layout, and the seed
-    # below keeps that layout reproducible.
-    ggrepel::geom_text_repel(data = lab, aes(label = txt, colour = gene), size = 2.8,
-                             direction = "y", hjust = 0, nudge_x = 3, segment.size = 0.2,
-                             segment.colour = "black", min.segment.length = 0, seed = 1,
-                             show.legend = FALSE) +
-    scale_colour_manual(values = cols, guide = "none") +
-    scale_x_continuous(limits = c(0, 148), breaks = seq(0, 100, 25),
-                       labels = function(x) ifelse(x > 100, "", paste0(x, "%"))) +
-    labs(title = "NERVE CORD (Cachero): the same machinery landscape holds",
-         subtitle = sprintf(paste("Cachero et al. pupal-VNC single cells collapsed to %d",
-                                  "hemilineages, ordered along x by the same %s",
-                                  "(depth-matched means); same encoding as the brain panel."),
-                            nrow(m), ORDER_LABEL),
-         x = "hemilineages (percentile)",
-         y = "mean depth-matched expression") +
-    theme_paper()
-}
-
-
 #' "The clear-cut result" (ASB): what each gene actually gates.
 panel_machinery_prevalence <- function(e_all) {
   # RAW detection over ALL cells: absolute prevalence must not be computed on thinned

@@ -18,7 +18,7 @@ b <- banc.meta.all %>%
                    cell_function, body_part_sensory, nerve, region,
                    fafb_cell_type = as.character(fafb_cell_type)) %>%
   dplyr::filter(!is.na(id), id != "") %>% dplyr::distinct(id, .keep_all = TRUE)
-# soma_dcv = soma NP-DCV density, the metric the partner DCV-rich cut is fitted on (ROADMAP §790); soma_dcv_all = all-DCV
+# soma_dcv = soma NP-DCV density, the metric the partner DCV-rich cut is fitted on; soma_dcv_all = all-DCV
 .rb <- dcv_rich_cut("banc"); .rf <- dcv_rich_cut("fafb")
 bd <- banc.dcv %>%
   dplyr::transmute(id = as.character(banc_888_id), soma_dcv = .data[[.rb$col]], soma_dcv_all = banc_soma_dcv_density) %>%

@@ -290,7 +290,7 @@ review_roc_data <- function(min_n = 2) {
          "column is missing, so cell_type cannot be joined on the id the density came through.",
          call. = FALSE)
   d$root <- as.character(d$.id_live)
-  # The ROC score is SOMA NP-DCV DENSITY (thr$density_col_fafb, ROADMAP §790), the metric the DCV-rich cut is fitted on,
+  # The ROC score is SOMA NP-DCV DENSITY (thr$density_col_fafb), the metric the DCV-rich cut is fitted on,
   # joined through the same resolved id as the cell type; the operating point is that cut.
   .npc <- dcv_rich_density_col("fafb")
   m <- fafb.meta[, c("root_783", "cell_type", .npc)]

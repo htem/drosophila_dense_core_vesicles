@@ -16,7 +16,7 @@ source("R/startup/load_meta.R")
 
 OUT <- "data/single_cell/unit_dcv_targets_fine.csv"
 MIN_N <- 10
-.rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density (ROADMAP §790)
+.rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density
 
 d <- banc.dcv.all %>%
   dplyr::filter(banc_region %in% "ventral_nerve_cord",

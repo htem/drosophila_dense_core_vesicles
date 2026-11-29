@@ -248,8 +248,12 @@ f7al_realloc_sidecar <- function() {
   w <- w[order(-w$`lateral horn`), ]
   ct <- suppressWarnings(stats::cor.test(log(w$n_partners), w$`lateral horn`, method = "spearman"))
   wt <- stats::wilcox.test(w$`Kenyon cells`, w$`lateral horn`, paired = TRUE)
+  # The header counts are read from the table (an "LH_Cn" row is a lateral-horn SCG pooled into one modulator), never typed:
+  # a typed "6" outlived the refit, which pools 7 (2026-11-29).
+  n_lh <- sum(grepl("^LH_C[0-9]+$", w$modulator)); n_al <- nrow(w) - n_lh
   write_stat_sidecar(file.path("figures", "figure_7", "links", "f7al_realloc"),
-    "Figure 7c: 21 antennal-lobe modulators and 6 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure", c(
+    sprintf("Figure 7c: %d antennal-lobe modulators and %d pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure",
+            n_al, n_lh), c(
     "Drive reallocated R = 1/2 sum_k |p'_k - p_k| x 100%, per readout neuron over 61 channels, mean over readout neurons.",
     sprintf("KC > LH in %d of %d modulators; paired Wilcoxon V = %.0f, p = %s.", sum(w$`Kenyon cells` > w$`lateral horn`), nrow(w),
             wt$statistic, format.pval(wt$p.value, digits = 2)),

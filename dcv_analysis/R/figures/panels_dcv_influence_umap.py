@@ -52,7 +52,7 @@ OUTDIR     = os.path.join(ROOT, "figures", "figure_6", "links")
 os.makedirs(OUTDIR, exist_ok=True)
 
 NP_SHARE   = os.path.join(ROOT, "data", "derived", "np_dcv_soma_density_banc.csv.gz")   # per-nucleus NP share
-# DCV-rich cut (ROADMAP §790): the NP cut from data/peptidergic_threshold.json, compared with type medians of soma
+# DCV-rich cut: the NP cut from data/peptidergic_threshold.json, compared with type medians of soma
 # NP-DCV density. Read from the one source; no env var and no fallback (a stale cut gives a believable wrong answer).
 _tj = json.load(open(os.path.join(ROOT, "data", "peptidergic_threshold.json")))
 if _tj.get("density_metric") != "soma_np_dcv_density":

@@ -46,7 +46,7 @@ EN_FIG  <- "figure_4"
 #' that sentence searched every `_stats.txt` and concluded the numbers were unsourced -- the
 #' absence was the SIDECAR, not the number.
 .en_efferent_rich_data <- function() {
-  rc <- dcv_rich_cut("banc"); th <- rc$cut   # soma NP-DCV density (ROADMAP §790)
+  rc <- dcv_rich_cut("banc"); th <- rc$cut   # soma NP-DCV density
   dc <- rc$col
   if (!dc %in% names(banc.dcv)) stop(".en_efferent_rich_data: banc.dcv has no `", dc, "`.", call. = FALSE)
   b <- banc.dcv %>%

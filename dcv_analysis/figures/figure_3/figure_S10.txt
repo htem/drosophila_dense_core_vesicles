@@ -1,16 +1,16 @@
 Figure S10. NP-DCV-filled processes leaving the soma. Related to Figure 3.
 
-(a) The share of neurons with an NP-DCV-carrying soma process, by cell type. (b) The somata the
-processes run against. (c) Each verified process in EM, continuous with its soma. (d, e)
-CB2919's processes against the somata of CB2280 and LHAV6a3, and SIFa against an IPC, in meshes
-and EM.
+(a) The share of neurons with a cytoneme, by cell type. (b) The somata the processes run
+against. (c) Each verified process in EM, continuous with its soma. (d, e) CB2919's processes
+against the somata of CB2280 and LHAV6a3, and SIFa against an IPC, in meshes and EM.
 
-(a) Share of each cell type's neurons with at least one soma process that carries an NP-DCV,
-from the neuron mesh (the census of Figure 3c), in FAFB and BANC: the mesh-confirmed types, the
-SIFa neurons (DNc01, DNc02) and clock neurons. Dot, share; line, 95% Wilson CI; size, neurons;
-types with 1-2 neurons in a connectome pale, as in Figure 3c. Dashed lines, each connectome's
-DCV-poor reference sample. BANC meshes yield more processes than FAFB meshes, so shares compare
-within a connectome, not across. Dagger, IbSpsP: unresolved at EM, a possible merge (c).
+(a) Share of each cell type's neurons with at least one cytoneme (a soma process carrying at
+least five NP-DCVs), from the neuron mesh (the census of Figure 3c), in FAFB and BANC: the
+mesh-confirmed types, the SIFa neurons (DNc01, DNc02) and clock neurons. Dot, share; line, 95%
+Wilson CI; size, neurons; types with 1-2 neurons in a connectome pale, as in Figure 3c. Dashed
+lines, each connectome's DCV-poor reference sample. BANC meshes yield more processes than FAFB
+meshes, so shares compare within a connectome, not across. Dagger, IbSpsP: unresolved at EM, a
+possible merge (c).
 
 (b) Which somata the processes run against (FAFB): source types with the most apposition (rows)
 and each row's two most-apposed soma types (columns); fill, µm of process within 100 nm of that

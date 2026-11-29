@@ -1445,7 +1445,7 @@ figure_1 <- function() {
   #   d soma_dcv_vesicle_map_fafb · e cell_dcv_vesicle_map_fafb · f soma_dcv_em_exemplars_fafb
   #   g cell_dcv_em_exemplars_presyn_fafb · h-k the four scatters · l cell_dcv_triage_map_banc (+ unlettered
   #   cell_dcv_triage_size_banc at its right) · m cell_dcv_triage_test_banc
-  # Figure 1-2 re-organisation (ASB 2026-11-28, llm/figure1-2-reorg.md): the old (l) soma_dcv_known_peptides_banc,
+  # Figure 1-2 re-organisation (ASB 2026-11-28): the old (l) soma_dcv_known_peptides_banc,
   # (m) soma_dcv_threshold_separation and (n) soma_dcv_density_by_superclass_banc moved to Figure 2 (built on O2 by
   # dcv-laptop1); the old Figure 2 (a, b), the triage map and the test of its calls, follow (k) here. One page only
   # (ASB: no two-page figures).
@@ -1749,6 +1749,11 @@ FIG3_DS_POS <- list(cell_dcv_example_neuron_fafb = list(fy = 0.055), cell_dcv_ex
                     cell_dcv_v4_pn_packet_features_combined = list(corner = "tl"),
                     cell_dcv_v4_pn_strips_fafb = list(fx = 1, fy = 0.79, hjust = 1, vjust = 0.5),
                     cell_dcv_v4_omega_em_fafb = list(fx = 0.45, fy = 0.94, hjust = 0.5, vjust = 0.5))
+# the cytoneme cutoff for legend prose (ASB 2026-11-29: >= 5 NP-DCVs on one soma process), read from its one home
+.cyt_min_np_word <- function() {
+  x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); k <- as.integer(x$value[x$key == "min_np"])
+  if (k <= 9) c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[k] else as.character(k)
+}
 figure_3 <- function() {
   .seq_reset()
   # Rows run soma -> primary neurite -> presynapses -> extrasynaptic (ASB 2026-11-29: "Re-arrange freely, but surgically alter
@@ -1796,9 +1801,9 @@ figure_3 <- function() {
   # legend entries written to agree with the Doc's Figure 3 legend (verification pass 2026-11-29; no counts here, they
   # change with the data and live in the sidecars and numbers.csv)
   txt1 <- list(NULL, NULL,
-    paste("Share of each cell type's neurons with an NP-DCV soma process, types ranked (FAFB), against the share expected from",
+    paste("Share of each cell type's neurons with a cytoneme, types ranked (FAFB), against the share expected from",
           "the type's soma NP-DCVs (gray curve). A cytoneme is a thin soma process, other than the primary neurite, that",
-          "carries at least one NP-DCV (Methods). Dashed line, non-DCV-rich reference types; gray band, 95% CI of the",
+          sprintf("carries at least %s NP-DCVs (Methods). Dashed line, non-DCV-rich reference types; gray band, 95%% CI of the", .cyt_min_np_word()),
           "non-DCV-rich share. Dagger, possible segmentation merge error. Brown, clock neurons. Gold, SIFa."),
     paste("Examples from six cell types: s-LNv_b in BANC and DNc02, KCg-m (\u03b3 Kenyon cell), OCC02b, Dm20 and DNc01 in FAFB.",
           "Processes sky blue, NP-DCVs gold-brown; scale bar 2 \u00b5m per tile."))
@@ -1881,7 +1886,8 @@ figure_6 <- function() {
   #   e-g three circuit vignettes, one per Results paragraph (the other six are on S19), ordered nerve
   #       cord first and vision last: e VNC2, f CB1, g OL2
   # Order in row 1 is mine (ASB may overrule): the map sits above the gallery that reads its clusters.
-  # soma_dcv_influence_merged_banc (the full cluster heatmap) is built but on no page.
+  # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S19g, placed by
+  # figure_6_supplement_cut().
   # (a) is the neuropil-composition panel (ASB, 2026-10-25), NOT the _degree asset: the v2
   # degree null (data/derived/A4_assortativity_matrix_degree_gcs.csv) agrees cell for cell and is cited in the legend.
   r1 <- c("soma_dcv_percentile_connectivity_banc", "soma_dcv_same_peptide_cosine_banc",
@@ -2241,7 +2247,7 @@ figure_3_supplement <- function() {
           "cell_dcv_s11_cytoneme_em_proof_combined", "cell_dcv_s11_cb2919_soma_contact_fafb", "cell_dcv_s11_cytoneme_contact_em_fafb")
   cols <- c(12, 12, 15, 9, 9)
   txt <- list(
-    paste("Share of each cell type's neurons with at least one soma process that carries an NP-DCV, from the neuron mesh (the",
+    paste("Share of each cell type's neurons with at least one cytoneme (a soma process carrying at least", .cyt_min_np_word(), "NP-DCVs), from the neuron mesh (the",
           "census of Figure 3c), in FAFB and BANC: the mesh-confirmed types, the SIFa neurons (DNc01, DNc02) and clock neurons.",
           "Dot, share; line, 95% Wilson CI; size, neurons; types with 1-2 neurons in a connectome pale, as in Figure 3c. Dashed",
           "lines, each connectome's DCV-poor reference sample. BANC meshes yield more processes than FAFB meshes, so shares compare",
@@ -2277,7 +2283,7 @@ figure_3_supplement <- function() {
   .check_composition(fig, design, "figure_3_supplement"); .check_tag_order(st, "figure_3_supplement")
   .save(.tags(fig), "3_supplement", PAGE_W, sum(hs), file = "supplement-10",
         title = "NP-DCV-filled processes leaving the soma",
-        lead = paste("(a) The share of neurons with an NP-DCV-carrying soma process, by cell type. (b) The somata the processes run against.",
+        lead = paste("(a) The share of neurons with a cytoneme, by cell type. (b) The somata the processes run against.",
                      "(c) Each verified process in EM, continuous with its soma. (d, e) CB2919's processes against the somata",
                      "of CB2280 and LHAV6a3, and SIFa against an IPC, in meshes and EM."))
 }
@@ -2302,7 +2308,7 @@ figure_3_supplement_membrane <- function() {
   mvb_txt <- paste("Candidate multivesicular bodies (MVBs) that the BANC mitochondria model labels as mitochondria. Top, a dense",
     "body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC 720575941470714891; voxel 122894, 18141, 3840 at",
     "4 x 4 x 45 nm), in six consecutive 45 nm sections. It has dense, untextured content and no cristae, small clear vesicles lie",
-    "beside it, and the mitochondria model labels its interior (cyan) in the first four of these sections; the label ends before the",
+    "beside it, and the mitochondria model labels its interior in the first four of these sections; the label ends before the",
     "body does. Arrows from the upper right mark the body; arrows from the lower left, a mitochondrion with cristae, for comparison. Bottom, six further candidates in two insulin-producing",
     "cells (m_NSC_DILP), one section each; the model labels five of them. Electron microscopy at 8 nm per pixel; amber, host cell",
     "outline; scale bar, 200 nm. We suspect these bodies are MVBs or lysosomes; their identity is not confirmed.")

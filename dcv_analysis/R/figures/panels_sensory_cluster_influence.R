@@ -104,27 +104,6 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
   keep
 }
 
-#' Drop sources that never reach any target strongly (repo's filter_weak_rows).
-.filter_weak_rows <- function(m, percentile = 0.50, what = "sources") {
-  thr <- stats::quantile(as.vector(m), percentile, na.rm = TRUE)
-  keep <- apply(m, 1, max, na.rm = TRUE) >= thr
-  message(sprintf("  weak-row filter (%s): threshold %.3f, removed %d, kept %d",
-                  what, thr, sum(!keep), sum(keep)))
-  m[keep, , drop = FALSE]
-}
-
-#' `function_label [body_part]`-style grouping for BANC cell types.
-.banc_function_label <- function() {
-  if (!exists("banc.meta.all")) stop("needs banc.meta.all")
-  banc.meta.all %>%
-    dplyr::filter(!is.na(cell_type), cell_type != "") %>%
-    dplyr::transmute(ct = as.character(cell_type),
-                     fl = dplyr::coalesce(as.character(cell_function_detailed),
-                                          as.character(cell_function))) %>%
-    dplyr::filter(!is.na(fl), fl != "") %>%
-    dplyr::distinct(ct, .keep_all = TRUE)
-}
-
 
 #' Canonical `settings/paper_colours.csv` key for a raw body-part label.
 #'
@@ -288,15 +267,6 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
             call. = FALSE)
     cols[is.na(cols)] <- unname(paper.cols[["mid_grey"]])
   }
-  cols
-}
-
-.network_strip_cols <- function(keys) {
-  k <- sort(unique(keys[!is.na(keys)]))
-  cols <- stats::setNames(unname(paper.cols[paste0("net_", k)]), k)
-  if (any(is.na(cols)))
-    warning("cluster network strip: no net_ colour for ",
-            paste(k[is.na(cols)], collapse = ", "), " -- grey.")
   cols
 }
 

@@ -36,7 +36,7 @@
   # warn_stats = TRUE: if banc.meta.all is absent the known set is EMPTY, and it says so.
   known_ct <- pe$.ecand_known(warn_stats = TRUE)
   ycol <- paste0("dcv_", stat); xcol <- paste0("out_conn_", stat)
-  # the DCV-rich call reads the type's soma NP-DCV density (ROADMAP §790), the metric the cut is fitted on
+  # the DCV-rich call reads the type's soma NP-DCV density, the metric the cut is fitted on
   npcol <- paste0("np_dcv_", stat)
   if (!npcol %in% names(d)) stop("numbers_endocrine_candidates: ", pe$ECAND_SRC, " has no `", npcol,
                                  "` -- rebuild it with python3 python/influence/endocrine_candidate_stats.py.", call. = FALSE)

@@ -60,7 +60,7 @@ vc_andn_sharing_data <- function(min_share = VC_MIN_SHARE, min_vc = VC_MIN_VC) {
   # DCV-rich AN/DN types (bold rows): the paper's type-level call on BANC soma DCV, connectivity types pooled
   rich <- character()
   if (exists("banc.dcv") && file.exists("data/peptidergic_threshold.rds")) {
-    .rc <- dcv_rich_cut("banc"); thr <- .rc$cut; .dc <- .rc$col   # soma NP-DCV density (ROADMAP §790)
+    .rc <- dcv_rich_cut("banc"); thr <- .rc$cut; .dc <- .rc$col   # soma NP-DCV density
     rich <- banc.dcv |>
       dplyr::filter(!is.na(cell_type), !is.na(.data[[.dc]]), .data[[.dc]] > 0) |>
       dplyr::mutate(ct = .vc_cell_type(cell_type)) |>

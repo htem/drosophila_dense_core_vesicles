@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_7/figure_S20",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-11-29T12:19:35",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_7_supplement()'",
+ "builder_body_md5": "19c27f2c415cf562d7a51d4c4e614dc9",
+ "written": "2026-11-29T16:45:55",
  "evidence": "assembled",
  "assets": {
   "figures/figure_7/links/f7sd_rejections_main.pdf": "e554ded1c1750dbfaf2da883ecbcc2d5",
@@ -13,7 +13,7 @@
   "figures/figure_7/links/f7al_departures_main.pdf": "1e8b5cf2a722d184ad3b58587466f294",
   "figures/figure_7/links/f7op_offpath_main.pdf": "c4dd26b3f55d9b55a31a78240d70d21c",
   "figures/figure_7/links/f7sens_effects_main.pdf": "f4e2b498f009ef4cca6b45839be20eaf",
-  "figures/figure_7/links/f7scg_alignment_main.pdf": "41e5077102b2fe80a2ab322a78883e64"
+  "figures/figure_7/links/f7scg_alignment_main.pdf": "384a72b9d1dbdf7ee3a5a41977c2dfa4"
  },
  "slot_check": {
   "f7al_connect": "declared 2.283 in, placed 2.283 in",

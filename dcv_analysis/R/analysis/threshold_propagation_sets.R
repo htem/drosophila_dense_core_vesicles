@@ -32,7 +32,7 @@ scen <- data.frame(
 # per-type medians, the paper's prevalence rule (KC included in the denominator, as in ct_rich_frac)
 tmed <- function(d, dens) d %>% dplyr::filter(!is.na(.data[[dens]]), .data[[dens]] > 0, !is.na(cell_type), cell_type != "") %>%
   dplyr::group_by(cell_type) %>% dplyr::summarise(md = stats::median(.data[[dens]]), n = dplyr::n(), .groups = "drop")
-# soma NP-DCV density, the metric of the cuts (ROADMAP §790)
+# soma NP-DCV density, the metric of the cuts
 ftm <- tmed(fafb.meta, dcv_rich_density_col("fafb", th0)); btm <- tmed(banc.dcv, dcv_rich_density_col("banc", th0))
 scen$fafb_types <- nrow(ftm); scen$banc_types <- nrow(btm)
 scen$fafb_rich_types <- vapply(scen$fafb_cut, function(t) sum(ftm$md > t), 0)

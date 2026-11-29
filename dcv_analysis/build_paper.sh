@@ -94,7 +94,7 @@ run_parallel () {  # run_parallel <label> <command...> -- <k/n>...: one copy of 
 
 s4_group () {  # s4_group <label>: the stage-4 group a builder runs in; builders that share an output share a group
   case "$1" in
-    # From the write audit of every stage-4 builder (2026-11-28, ROADMAP §790): files newer than a marker
+    # From the write audit of every stage-4 builder: files newer than a marker
     # touched before each builder, plus a grep of each output's stem in the other builders' sources.
     # Same output file written by both:
     "4a figure-2 core panels"|"4L manual review") echo g_manual_review ;;        # soma_dcv_manual_review_fafb*
@@ -201,61 +201,25 @@ if want 1; then
   # producer script git tracks? Reads the page manifests of the LAST assembly. Fails.
   run "0 panel producers"            python3 python/checks/check_panel_producers.py
   # 0t -- unit tests of the pure functions behind the paper's numbers (ari, dcv_pct, the DCV-rich call,
-  # the threshold contract; llm/bugs.md 6.5). Fails.
+  # the threshold contract). Fails.
   run "0t unit tests"                Rscript tests/run_tests.R
-  # 0a2 -- do figure pointers (README images, stage labels, legend references) resolve? Warns.
-  # every R/ or python/ script a comment cites exists, or says it was removed (llm/bugs.md B11)
-  # 0a3 -- do "figure N(x)" references drawn in panel titles/subtitles resolve? Reads the committed
-  # figure_N.txt files. Warns; a hit is a candidate to read, not an edit.
-  # 0a4 -- are the always-loaded instruction files still within budget? Fails.
   # 0-layout -- does each patchwork design match the plots handed to it? Fails: a surplus plot
   # makes patchwork drop panels silently.
   run "0-layout figure layouts"      python3 python/checks/check_figure_layouts.py
-  # 0-scale -- does each panel's ink fit its declared slot (else its text shrinks)? Warns.
-  # 0-width -- was each panel SAVED at slot_in / PANEL_SCALE (read from the assembler and the
-  # _main.pdf)? Warns; --strict fails.
-  # 0-comp -- can every page be assembled at all? Runs before the staleness checks, which compare
-  # files and cannot tell an unbuildable page from an unrebuilt one.
-  # 0-stale -- is any assembled page older than a panel it draws? Warns (mtimes are not content).
+  # 0-comp -- can every page be assembled at all?
   run "0-comp page compositions"     python3 python/checks/check_page_composition.py
-  # 0-stale2 -- content-hash page manifests, covering pages 0-stale cannot parse (the python
-  # figure-5 family and panel_group() pages). Prints its coverage; warns.
+  # 0-stale2 -- content-hash page manifests: is any page older than a panel it draws? Prints its
+  # coverage; warns.
   run "0-stale2 page manifests"      python3 python/checks/check_page_manifests.py
-  # 0-pop -- no reader names a retired NP-DCV population by path.
-  # 0-stale5 -- a sidecar header that names a page must name the page that draws it.
-  # 0-stale3 -- is a panel older than the DATA it reads (PROVENANCE.tsv consumers, git dates)?
-  # Warns and prints coverage; an input can change without moving a panel's numbers.
-  # 0-term -- house term rule: "neuropeptide"/"neuropeptidergic", not bare "peptide" (ASB,
-  # 2026-09-23). Warns; hits that are data values or factor levels must not be bulk-edited.
   # 0-shadow -- an untracked _main.png beats a newer tracked _main.pdf when panels are resolved
   # (.png is tried first), so a page can draw a stale panel. Renders the PDF, compares ink-box
   # scale. Warns; a hit is a panel to open.
   run "0-shadow untracked png"       python3 python/checks/check_shadow_panels.py
-  # 0-xref -- numbers.csv descriptions that quote another row's value, where that value has
-  # since changed. Warns; reads the committed CSV.
   # 0-ph -- does any assembled page carry a red PANEL MISSING placeholder? Fails on those.
   run "0-ph page placeholders"       python3 python/checks/check_page_placeholders.py
-  # 0a -- do manuscript/figure_legends.md legends still quote the numbers the built pages draw?
-  # Warns (an abridged legend is legitimate).
-  # 0a1 -- do the legends describe the panels each page builds, in both directions (letters
-  # claimed but not built, panels built but not described)? Warns; --strict fails.
-  # 0a1b -- do legend references to OTHER pages resolve (no self-reference, no unbuilt page)?
-  # Warns.
-  # 0a3 -- do the legends' "Figure N" call-outs point at pages that exist? Warns.
   # 0b -- does the build actually RUN each declared producer? Reports only files the build cannot
   # make and git does not carry.
   run "0b build-order check"         python3 python/checks/check_build_order.py --warn-only
-  # 0b -- cache freshness against GCS. Reports; skips without GCS credentials.
-  # 0c -- panel clipping: ink touching the canvas edge (a cut label can read as another value).
-  # Reports the last build's assets.
-  # 0c2 -- type size against the 5 pt floor, scaled by PANEL_SCALE (text geoms only). Reports.
-  # 0c3 -- stated counts of the curated gene panel (settings/np_gene_panel.csv) must agree
-  # wherever prose states them. Reports.
-  # 0d -- asset freshness: assets older than the builder source that draws them. Reports.
-  # 0d2 -- type size again, warn-only.
-  # 0d3 -- panels no page draws, measured from the filesystem. Warns.
-  # 0d4 -- pages not rebuilt since a panel they draw changed (parses the panel->page map).
-  # 0d5 -- legend producer signatures. Both advisory.
   # 1@0 -- keep NP vesicle kinds only in the per-vesicle tables (ASB, 2026-10-20): rewrites
   # banc_dcv_vesicle_features.parquet and fafb_783_cell_dcv_v2_detections.parquet, keeping
   # originals as *_all; idempotent. Must run before anything reads detections.
@@ -265,9 +229,9 @@ if want 1; then
   # 1b2 -- the connectivity embedding (data/banc/banc_dcv_connectivity_umap_joint.rds), read by
   # 1c, 1d, 1g and 1i. Depends on the DCV-rich call, so rebuild it whenever the threshold moves.
   run "1b2 connectivity embedding"     Rscript -e 'source("R/startup/load_light.R"); source("R/figures/panels_dcv_connectivity_umap.R"); invisible(dcv_connectivity_umap())'
-  # 1b3 -- carry cluster numbers and approved names across the refit by member overlap (ASB 2026-11-28, ROADMAP §790);
+  # 1b3 -- carry cluster numbers and approved names across the refit by member overlap (ASB 2026-11-28);
   # new clusters get provisional names in data/derived/clusters/cluster_names.csv.
-  # One-shot record (§790 review fix): skipped once its output exists; delete cluster_refit_match.csv to re-run it.
+  # One-shot record: skipped once its output exists; delete cluster_refit_match.csv to re-run it.
   if [ -f data/derived/clusters/cluster_refit_match.csv ]; then
     echo "== 1b3 cluster match across refit: skipped (data/derived/clusters/cluster_refit_match.csv exists; one-shot record)" | tee -a "$LOG"
   else
@@ -409,7 +373,7 @@ if want 4; then
   # page's slot. f3_slot_resave takes one section per process (its producers define overlapping globals).
   # s11_pages_resave gets explicit sections: its "score" default re-saves an asset no page draws.
   run "4R1 f3r_np re-save"           Rscript R/figures/f3r_np_resave.R
-  for s in ab c de fgj i k l; do   # "mem" retired 2026-11-24 (ROADMAP §786: membrane-apposition panels cut)
+  for s in ab c de fgj i k l; do
     run "4R2 figure 3 slot re-save ($s)"  Rscript R/figures/f3_slot_resave.R "$s"
   done
   run "4R3 S10/S11 slot re-saves"    Rscript R/figures/s11_pages_resave.R contacts fusion
@@ -417,7 +381,7 @@ fi
 
 if want 5; then
   # 5 -- the ALL_FIGURES pages. Each builder writes only its own page files (png, pdf, txt, manifest.json) and
-  # reads only saved panels (write audit of every builder, 2026-11-28, ROADMAP §790), so the pages are split
+  # reads only saved panels, so the pages are split
   # round-robin over 3 R sessions that run at once, each logging to build_paper.5_assemble-<k>.log; DCV_SERIAL=1 runs
   # them in one session as before. DCV_ASSEMBLY_ONLY=1: no page reads the metadata, so the sessions skip the
   # meta loaders (every page PNG checked byte-identical with and without it).

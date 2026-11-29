@@ -31,7 +31,7 @@
 
 .mc_dir_root <- file.path("data", "cache")
 .mc_loaders <- c("R/startup/fafb_load_meta.R", "R/startup/banc_load_meta.R")
-# Inputs fingerprinted whether or not the trace sees them open (§790 review fix): the NP-share tables the loaders multiply
+# Inputs fingerprinted whether or not the trace sees them open: the NP-share tables the loaders multiply
 # into soma NP-DCV density (np_dcv_density.R once read them through a gzfile() connection, which the read.csv trace cannot
 # record, so a rebuilt share file left the cache serving stale densities), and the NP-DCV threshold files every DCV-rich
 # call pairs with that density. A changed md5 misses; one appearing or vanishing misses.

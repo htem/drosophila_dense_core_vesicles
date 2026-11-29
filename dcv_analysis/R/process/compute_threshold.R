@@ -15,7 +15,7 @@
 # percentiles in each dataset (FAFB 80th vs BANC 90th) and inflated the FAFB
 # DCV-rich cell-type fraction to ~53%. The cell-type version puts both at ~13-15%.
 #
-# METRIC (ASB 2026-11-28, ROADMAP §790): soma NP-DCV density (soma DCV density x triage NP share), not all-DCV density.
+# METRIC (ASB 2026-11-28): soma NP-DCV density (soma DCV density x triage NP share), not all-DCV density.
 # The all-DCV fit of the same rule is kept in the RDS as `all_dcv` with stay/leave/join tables, for the Methods comparison.
 #
 # Run from repo root: Rscript R/process/compute_threshold.R
@@ -140,7 +140,7 @@ celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
        n_heldout_pos = n_train_pos_heldout, heldout_recall = heldout_recall)
 }
 
-# THE WHOLE RULE AS ONE FUNCTION OF THE DENSITY COLUMNS (ASB 2026-11-28, ROADMAP §790). Since 2026-11-28 the exported
+# THE WHOLE RULE AS ONE FUNCTION OF THE DENSITY COLUMNS (ASB 2026-11-28). Since 2026-11-28 the exported
 # threshold is fitted on soma NP-DCV density (soma DCV density x the neuron's triage NP share; R/startup/np_dcv_density.R,
 # Option A: the contrastive and supervised networks are not retrained). The same rule -- positives, BANC plateau start, FAFB
 # kappa concordance, bootstrap seeds -- is also fitted on all-DCV soma density and kept as `all_dcv` for the Methods comparison.
@@ -496,7 +496,7 @@ np_fit  <- fit_threshold_rule("soma_np_dcv_density", "banc_soma_np_dcv_density",
 all_fit <- fit_threshold_rule("soma_dcv_density", "banc_soma_dcv_density", "[all-DCV, comparison]")
 peptidergic.threshold <- np_fit
 peptidergic.threshold$density_metric <- paste(
-  "soma NP-DCV density (ASB 2026-11-28, ROADMAP §790): soma DCV density x the neuron's triage NP share (NP-called / called",
+  "soma NP-DCV density (ASB 2026-11-28): soma DCV density x the neuron's triage NP share (NP-called / called",
   "among its sampled whole-cell DCVs; soma-compartment share when >= 10 sampled soma DCVs, else whole-neuron; triage",
   "training-type neurons scored out-of-fold). Columns fafb.meta$soma_np_dcv_density, banc.dcv$banc_soma_np_dcv_density.")
 peptidergic.threshold$method <- paste("Metric: soma NP-DCV density since 2026-11-28 (all-DCV fit kept as `all_dcv`).",

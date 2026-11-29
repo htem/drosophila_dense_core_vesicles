@@ -1,13 +1,13 @@
 {
  "page": "figures/figure_2/figure_S9",
- "assembler": "assemble.py figure_2 figure_S2 figure_S9",
+ "assembler": "assemble.py figure_S9",
  "assembler_src": "o2/fig2_step3/assemble.py",
- "assembler_md5": "da6ecdcfcce7ee03c7091286cf884db8",
- "written": "2026-11-29T14:49:36",
+ "assembler_md5": "0eab2ffeccdf276642b54cb88690c5cf",
+ "written": "2026-11-29T16:46:27",
  "evidence": "assembled",
  "assets": {
   "figures/figure_2/links/cell_dcv_axes_reproducibility_combined_main.png": "0c74b2d134ac714bca997683f639920b",
-  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_breadth_banc_main.png": "e2ab12465407370194015f515ce3b686",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_breadth_banc_main.png": "225684805b96db62d731fd6f21b76b48",
   "figures/figure_2/links/cell_dcv_peptide_cnn_s26_coexpression_banc_main.png": "c42470e7e2033d062119aa4573a31d8e",
   "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_fafb_main.png": "09f4cae50497d2b3ead095bfee662089",
   "figures/figure_2/links/cell_dcv_peptide_cnn_s26_rna_banc_main.png": "a19ba2235808bd58b83225a23bc9a2c5",

@@ -19,7 +19,7 @@ suppressMessages({ library(ggplot2); library(dplyr); library(forcats); library(p
 # VNC neurons with a measured soma DCV density: VNC region or a VNC super_class, excluding
 # sensory/glia/trachea (no soma score). Returns list(d = data, thr = BANC DCV-rich threshold).
 vnc_dcv_set <- function() {
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # per-neuron shares above the cut read soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # per-neuron shares above the cut read soma NP-DCV density
   VNC_SC <- c("ascending", "ventral_nerve_cord_intrinsic", "motor",
               "visceral_circulatory", "ascending_visceral_circulatory")
   bc <- banc.dcv %>%

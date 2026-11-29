@@ -312,6 +312,10 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
     w <- strsplit(s, " ")[[1]]
     fits <- vapply(seq_len(length(w) - 1), function(k) str_pt(paste(w[1:k], collapse = " "), CIG_TXT_PT) <= room_pt, TRUE)
     k <- max(which(fits))
+    # A line 1 that fills its cell and ends on a short joining word reads on into the next title ("C17 ventrolateral brain
+    # to" against "C18", 2026-11-29): carry the word to line 2 when line 2 still fits.
+    if (k > 1 && w[k] %in% c("to", "and", "of") && str_pt(paste(w[1:k], collapse = " "), CIG_TXT_PT) > room_pt - CIG_TXT_PT &&
+        str_pt(paste(w[-(1:(k - 1))], collapse = " "), CIG_TXT_PT) <= room_pt - CIG_TXT_PT) k <- k - 1
     if (str_pt(paste(w[-(1:k)], collapse = " "), CIG_TXT_PT) > room_pt) stop("cluster morphology: the title of ", s, " needs three lines.")
     l1 <- paste(w[1:k], collapse = " "); l2 <- paste(w[-(1:k)], collapse = " ")
     # A SECOND LINE THAT FILLS ITS CELL READS ON INTO THE NEXT CELL'S TITLE (C11 "protocerebral association", 67 of 68 pt,

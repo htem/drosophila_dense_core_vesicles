@@ -52,7 +52,7 @@ ERD_FAMILY_LEVELS <- c("neurosecretory", "visceral motor", "skeletal motor", "ot
   stopifnot(file.exists(ERD_IN))
   inf <- arrow::read_parquet(ERD_IN) %>% dplyr::mutate(root_id = as.character(.data$root_id)) %>%
     dplyr::rename(modality = "efferent_class")
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the type call reads soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the type call reads soma NP-DCV density
   flow <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather", col_select = c("root_id", "flow")) %>%
     dplyr::mutate(root_id = as.character(.data$root_id))
   d <- banc.dcv %>% dplyr::transmute(root_id = as.character(.data$root_id), cell_type = .data$cell_type,

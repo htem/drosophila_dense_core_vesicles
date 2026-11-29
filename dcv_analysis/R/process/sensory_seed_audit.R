@@ -52,9 +52,9 @@ main <- function() {
   so <- arrow::read_parquet("data/banc/banc_888_soma_dcv_density_scores_v2.parquet", as_data_frame = FALSE) %>%
     dplyr::mutate(root_id = cast(.data$banc_888_id, arrow::utf8())) %>% dplyr::collect()
   so_all <- so %>% dplyr::filter(!is.na(.data$dcv_density_score))
-  # The BANC cut is on soma NP-DCV density (ROADMAP §790); this audit row is all-DCV, so it is compared with the kept all-DCV cut.
+  # The BANC cut is on soma NP-DCV density; this audit row is all-DCV, so it is compared with the kept all-DCV cut.
   thr_soma <- readRDS("data/peptidergic_threshold.rds")$all_dcv_threshold_banc
-  if (is.null(thr_soma)) stop("sensory_seed_audit: no all_dcv_threshold_banc in the threshold RDS (§790).")
+  if (is.null(thr_soma)) stop("sensory_seed_audit: no all_dcv_threshold_banc in the threshold RDS.")
   ao <- lab %>% dplyr::filter(.data$cell_type == "CB0991") %>%
     dplyr::select("root_id", "cell_type", "side", "nerve", "in_graph", "reason", "n_edges", "max_edge", "v888_cable_um", "v888_in", "v888_out") %>%
     dplyr::left_join(ax %>% dplyr::select(root_id = "id", "n_dcv_total", "n_dcv_axon", "n_dcv_soma", "axon_um3", "dcv_per_um3_axon"), by = "root_id") %>%

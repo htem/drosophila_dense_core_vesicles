@@ -95,7 +95,7 @@ build_soma_volume_control <- function() {
   .fv <- if ("soma_volume_um3" %in% names(fafb.meta)) "soma_volume_um3" else {
     warning("panels_soma_volume_control: fafb.meta has no soma_volume_um3 -- FELL BACK to the native soma_volume; ",
             "the x label is then wrong.", call. = FALSE); "soma_volume" }
-  # y is SOMA NP-DCV DENSITY, the metric the dashed DCV-rich cut is fitted on (thr$density_col_*, ROADMAP §790)
+  # y is SOMA NP-DCV DENSITY, the metric the dashed DCV-rich cut is fitted on (thr$density_col_*)
   pA <- .one(fafb.meta, .fv, dcv_rich_density_col("fafb", .thr), "FAFB", thr = .thr$threshold)
   pB <- .one(banc.dcv, "banc_soma_volume", dcv_rich_density_col("banc", .thr), "BANC", thr = .thr$banc_threshold)
   # The y title is drawn once, on FAFB (left): BANC shares its wording and the row (style spec 2026-11-09).

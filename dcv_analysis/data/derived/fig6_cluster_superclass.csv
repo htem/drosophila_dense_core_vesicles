@@ -5,25 +5,25 @@ C3,pharyngeal motor,33,central_brain_intrinsic,0.636,motor,0.364
 C4,abdominal motor,367,ventral_nerve_cord_intrinsic,0.777,motor,0.218
 C5,abdominal neurosecretory,143,visceral_circulatory,0.531,ventral_nerve_cord_intrinsic,0.322
 C6,optic lobe intrinsic,366,central_brain_intrinsic,0.525,optic_lobe_intrinsic,0.369
-C7,inferior brain descending,162,central_brain_intrinsic,0.988,descending,0.012
+C7,inferior brain,162,central_brain_intrinsic,0.988,descending,0.012
 C8,proboscis motor and leg premotor,464,ventral_nerve_cord_intrinsic,0.776,motor,0.151
 C9,leg premotor,163,ventral_nerve_cord_intrinsic,0.601,central_brain_intrinsic,0.215
 C10,wing and haltere motor,239,ventral_nerve_cord_intrinsic,0.912,motor,0.063
 C11,leg motor neurons,243,ventral_nerve_cord_intrinsic,0.815,motor,0.152
 C12,clock and insulin-producing,293,central_brain_intrinsic,0.877,visceral_circulatory,0.055
-C13,pars lateralis and clock,262,central_brain_intrinsic,0.908,visceral_circulatory,0.061
+C13,pars lateralis neurosecretory,262,central_brain_intrinsic,0.908,visceral_circulatory,0.061
 C14,accessory medulla clock,148,optic_lobe_intrinsic,0.514,visual_projection,0.318
-C15,circadian superior brain,173,central_brain_intrinsic,0.988,descending,0.012
-C16,lateral posterior clock and descending,135,central_brain_intrinsic,0.985,descending,0.015
-C17,ventrolateral brain output,157,central_brain_intrinsic,0.962,descending,0.038
-C18,lateral brain descending,122,central_brain_intrinsic,0.967,descending,0.033
+C15,superior medial protocerebrum local,173,central_brain_intrinsic,0.988,descending,0.012
+C16,superior medial protocerebrum output,135,central_brain_intrinsic,0.985,descending,0.015
+C17,ventrolateral brain to clamp,157,central_brain_intrinsic,0.962,descending,0.038
+C18,anterior ventrolateral brain,122,central_brain_intrinsic,0.967,descending,0.033
 C19,lateral horn centrifugal,142,central_brain_intrinsic,0.93,descending,0.028
-C20,lobula tangential to lateral brain,144,central_brain_intrinsic,0.979,visual_projection,0.021
+C20,superior and inferior clamp,144,central_brain_intrinsic,0.979,visual_projection,0.021
 C21,fan-shaped body output,260,central_brain_intrinsic,1.0,,0.0
 C22,dopaminergic superior brain,213,central_brain_intrinsic,1.0,,0.0
 C23,medulla centrifugal,161,central_brain_intrinsic,0.938,visual_centrifugal,0.037
-C24,lateral horn to superior brain,403,central_brain_intrinsic,1.0,,0.0
-C25,subesophageal zone projection,245,central_brain_intrinsic,0.992,descending,0.008
+C24,superior lateral protocerebrum,403,central_brain_intrinsic,1.0,,0.0
+C25,superior lateral and medial protocerebrum,245,central_brain_intrinsic,0.992,descending,0.008
 C26,lateral horn peptidergic output,93,central_brain_intrinsic,0.935,descending,0.065
 C27,fan-shaped body columnar,127,central_brain_intrinsic,1.0,,0.0
 C28,fan-shaped body and round body,36,central_brain_intrinsic,1.0,,0.0

@@ -16,7 +16,7 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 
 set.seed(1)
 OUT <- "data/banc/intrinsic_vs_neuroendocrine.csv"
-NPCOL <- dcv_rich_density_col("banc")   # the DCV-rich call is on soma NP-DCV density (ROADMAP §790)
+NPCOL <- dcv_rich_density_col("banc")   # the DCV-rich call is on soma NP-DCV density
 
 # Degrees come straight from the edgelist, with no super-class filter: filtering out
 # visceral_circulatory, motor and sensory neurons would drop every neurosecretory cell.

@@ -11,7 +11,7 @@ AUC is always reported beside composition's (without it the comparison is circul
 Label: default is each NEURON's own soma NP-DCV density (soma DCV density x its NP share) above the
 BANC NP cut (comparable to the original claim, but not the paper's DCV-rich definition). --type-level
 labels each neuron by its cell type's median soma NP-DCV density against the same cut (the paper's
-definition, ROADMAP §790), drops soma-out-of-volume neurons, and groups the CV folds by cell type.
+definition), drops soma-out-of-volume neurons, and groups the CV folds by cell type.
 CAVEAT: the NP share comes from the triage network's per-detection NP calls, which are themselves an
 appearance read-out, so composition now enters the label as well as the features; the count-only
 AUC beside it is the baseline, and the json says so.
@@ -42,7 +42,7 @@ ANNO = os.path.join(REPO, "data", "banc", "banc_888_annotations_cache.feather")
 NP_SHARE = os.path.join(REPO, "data", "derived", "np_dcv_soma_density_banc.csv.gz")
 # Neurons without an in-volume soma are excluded here (the loaders do this, but this script
 # reads the parquet directly).
-# The NP cut, compared with soma NP-DCV density (ROADMAP §790); read, never typed (a literal here went stale at 0.00599).
+# The NP cut, compared with soma NP-DCV density; read, never typed (a literal here went stale at 0.00599).
 _TJ = json.load(open(os.path.join(REPO, "data", "peptidergic_threshold.json")))
 if _TJ.get("density_metric") != "soma_np_dcv_density":
     sys.exit(f"FATAL: data/peptidergic_threshold.json density_metric={_TJ.get('density_metric')!r}; the label compares "

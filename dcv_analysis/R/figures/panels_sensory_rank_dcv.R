@@ -87,7 +87,7 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
   unreached <- inf %>% dplyr::group_by(.data$modality) %>% dplyr::summarise(r = any(.data$influence_raw > 0), .groups = "drop") %>%
     dplyr::filter(!.data$r) %>% dplyr::pull(.data$modality)
   inf <- inf %>% dplyr::filter(!(.data$modality %in% unreached))
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the type call reads soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the type call reads soma NP-DCV density
   d <- banc.dcv %>% dplyr::transmute(root_id = as.character(.data$root_id), cell_type = .data$cell_type,
                                      super_class = .data$super_class, density = .data$banc_soma_dcv_density,
                                      np_density = .data[[.rc$col]]) %>%

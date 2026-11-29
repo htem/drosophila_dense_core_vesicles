@@ -1330,7 +1330,7 @@ panel_neuropil_direct_vs_inferred <- function(np, dataset = c("fafb", "banc")) {
          # y, which it is not -- the two axes have different units. x is the presynapse-weighted mean of the parent
          # neurons' soma DCV density; the legend says so. (The asset stem keeps "imputed" as an identifier.)
          # the paper-wide unit on line 2 (review 2026-11-04; the asset is 2.56 in wide now); y one line, worded as j
-         # BANC x is soma NP-DCV density (ROADMAP §790; O2 script banc_neuropil_direct_vs_inferred.py): the threshold is fitted on it
+         # BANC x is soma NP-DCV density (O2 script banc_neuropil_direct_vs_inferred.py): the threshold is fitted on it
          x = if (dataset == "banc") axis_soma_np_dcv("parent-soma", soma = FALSE) else paste0("parent-soma DCV density\n", UNIT_SOMA_DCV),
          y = "DCVs\u00a0per\u00a0presynapse") +   # no-break spaces: see panels_soma_vs_presyn_dcv.R
     # THE SHARED FIGURE-1 SCATTER BOX (ASB, 2026-09-16). This panel is the fourth of the

@@ -625,7 +625,7 @@ save_panel(p_exem, "cell_dcv_cargo_location_exemplars_fafb", axis_one_line = TRU
 # split relabelled.
 TT_FILE <- "data/fafb/fafb_783_partner_targeting_by_celltype.csv"
 if (!file.exists(TT_FILE)) stop(TT_FILE, " is absent -- run python/presynapse/partner_load_contrast.py first.")
-# DCV-RICH here is the producer's call: type median soma NP-DCV density above the FAFB NP cut (ROADMAP §790).
+# DCV-RICH here is the producer's call: type median soma NP-DCV density above the FAFB NP cut.
 # EFFERENT RULE (rule 17b): the producer drops flow == efferent presynaptic neurons before the type stage and records the
 # count in its summary JSON (written by the same run); the line is carried into both sidecars below.
 .pl_json <- "data/fafb/fafb_783_partner_load_summary.json"

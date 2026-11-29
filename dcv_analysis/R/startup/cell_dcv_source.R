@@ -42,10 +42,6 @@ cell_dcv_neuropil <- function() {
   arrow::open_dataset(CELL_DCV_V2_NEUROPIL, format = "parquet")
 }
 
-#' Cell-DCV data for a sensory analysis: the production model (the reannot_v2 export covers
-#' afferents). Kept as an alias so sensory-arm callers read clearly.
-cell_dcv_sensory_open <- function() cell_dcv_open()
-
 #' The cell-DCV threshold a sensory analysis reads (production cut, per dataset); warns if it holds
 #' few sensory types.
 cell_dcv_sensory_threshold <- function(dataset = c("fafb", "banc")) {

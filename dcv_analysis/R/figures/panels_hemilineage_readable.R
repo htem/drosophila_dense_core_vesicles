@@ -30,7 +30,7 @@ hl_dataset <- function(which = c("fafb", "banc")) {
   which <- match.arg(which)
   if (which == "fafb") {
     list(name = "fafb", label = "FAFB", colour = unname(paper.cols[["fafb"]]),
-         data = fafb.meta, density = dcv_rich_density_col("fafb"))   # soma NP-DCV density, the cut's metric (ROADMAP §790)
+         data = fafb.meta, density = dcv_rich_density_col("fafb"))   # soma NP-DCV density, the cut's metric
   } else {
     list(name = "banc", label = "BANC", colour = unname(paper.cols[["banc"]]),
          data = banc.dcv, density = dcv_rich_density_col("banc"), facet_region = TRUE)

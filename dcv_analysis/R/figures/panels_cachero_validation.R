@@ -133,7 +133,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   # --- BANC per-hemilineage soma DCV (VNC) ---
   VNC_SC <- c("ascending", "ventral_nerve_cord_intrinsic", "intrinsic", "motor", "visceral_circulatory", "ascending_visceral_circulatory")
   # `banc_soma_dcv_density` here holds SOMA NP-DCV DENSITY, the metric the DCV-rich cut drawn on (a) is fitted on
-  # (thr$density_col_banc, ROADMAP §790): one metric for the axis, the cut and every statistic beside them
+  # (thr$density_col_banc): one metric for the axis, the cut and every statistic beside them
   bc <- banc.dcv %>% mutate(super_class = ifelse(super_class == "ascending_visceral_circulatory", "visceral_circulatory", super_class),
                             banc_soma_dcv_density_all = banc_soma_dcv_density,
                             banc_soma_dcv_density = .data[[dcv_rich_density_col("banc")]])

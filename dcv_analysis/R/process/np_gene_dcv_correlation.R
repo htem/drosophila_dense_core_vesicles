@@ -124,7 +124,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
       m <- fafb.meta %>% dplyr::filter(cell_type %in% members(t),
                                        is.finite(soma_dcv_density), soma_dcv_density > 0)
       # `soma_dcv_count` is the canonical count (not the legacy `soma_dcv_n`).
-      # third value: median soma NP-DCV density, the metric of the DCV-rich call (ROADMAP §790)
+      # third value: median soma NP-DCV density, the metric of the DCV-rich call
       if (!nrow(m)) c(NA_real_, NA_real_, NA_real_) else
         c(stats::median(m$soma_dcv_density), stats::median(m$soma_dcv_count, na.rm = TRUE),
           stats::median(m[[.npcol]], na.rm = TRUE))

@@ -40,7 +40,7 @@ set <- readr::read_csv(IN_CACHE, show_col_types = FALSE,
 # n >= 2, at most 3,000 neurons each), sensory = every sensory/afferent neuron. Same rule as
 # build_cell_dcv_coverage() in cell_dcv_threshold.R. Neurons already in IN_CACHE are sampled
 # first because their SWCs are cached.
-# The soma metric is NP-DCV density (ROADMAP §790): cut and column both from dcv_rich_cut(). RUN ON O2 against the
+# The soma metric is NP-DCV density: cut and column both from dcv_rich_cut(). RUN ON O2 against the
 # pinned 10-27 detections (the laptop's cell-DCV parquet is an older vintage with ~2x the per-neuron counts).
 .rc  <- dcv_rich_cut("fafb")
 .thr <- .rc$cut

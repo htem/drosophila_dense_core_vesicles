@@ -24,7 +24,7 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr); library(pRO
 set.seed(20261024)
 .HIGH_CONF_EVIDENCE <- "protein_expression"
 thr <- readRDS("data/peptidergic_threshold.rds")
-# The rule runs on soma NP-DCV density (ROADMAP §790), the column the exported cuts were fitted on.
+# The rule runs on soma NP-DCV density, the column the exported cuts were fitted on.
 FCOL <- dcv_rich_density_col("fafb", thr); BCOL <- dcv_rich_density_col("banc", thr)
 NB <- 1000L
 

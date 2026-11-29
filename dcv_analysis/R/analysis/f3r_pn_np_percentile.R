@@ -4,8 +4,8 @@
 ########################################################################
 # ASB 2026-11-10: "Our PNs are not DCV-rich. We should give the percentile placement ..."
 # Three measures, each against EVERY neuron of the dataset that has that measure, percentile = 100 x ecdf:
-#   soma      soma NP-DCV density (soma DCV density x the neuron's triage NP share; loader column thr$density_col_<ds>,
-#             ROADMAP §790) -- THE MEASURE THE DCV-RICH RULE CUTS (type median; data/peptidergic_threshold.rds: BANC
+#   soma      soma NP-DCV density (soma DCV density x the neuron's triage NP share; loader column thr$density_col_<ds>)
+#             -- THE MEASURE THE DCV-RICH RULE CUTS (type median; data/peptidergic_threshold.rds: BANC
 #             banc_threshold = plateau-start reference cut, FAFB threshold = kappa-matched).
 #   soma_np   NP-DCVs of the whole-cell model inside the soma compartment / soma volume, final per-detection NP call
 #             (manuscript/supplemental_data/supplemental_data_file_{1 BANC, 2 FAFB}.csv, np_soma_dcv_density).
@@ -44,7 +44,7 @@ for (ds in c("FAFB", "BANC")) {
   meta <- if (ds == "FAFB") fafb.meta %>% transmute(root_id = as.character(root_783), cell_type, cell_class, cell_sub_class, hemilineage)
           else banc.meta.all %>% transmute(root_id = as.character(root_id), cell_type, cell_class, cell_sub_class, hemilineage)
   meta <- meta %>% distinct(root_id, .keep_all = TRUE) %>% mutate(g5 = .g5(cell_class, cell_sub_class))
-  # THE RULE'S MEASURE IS SOMA NP-DCV DENSITY (ROADMAP §790): the loader column thr$density_col_<ds>, every scored neuron
+  # THE RULE'S MEASURE IS SOMA NP-DCV DENSITY: the loader column thr$density_col_<ds>, every scored neuron
   # (fafb.meta / banc.dcv.all). It replaces the 10-27 pin bank (all-DCV; kept as the networks' population, Option A).
   # Below, `soma_dcv_density` in `bank` CARRIES THAT NP-DCV DENSITY, so the rule code reads unchanged.
   rc <- dcv_rich_cut(tolower(ds), thr); cut <- rc$cut

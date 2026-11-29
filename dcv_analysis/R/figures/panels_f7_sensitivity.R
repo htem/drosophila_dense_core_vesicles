@@ -112,8 +112,7 @@ f7sens_banc_summary <- function(f = .f7sens_banc()) {
 
 # The cluster-target effects the text names (Results: the antennal lobe local group raises the antenna's share at the central complex and
 # the corpus allatum; Figure 7 legend: the abdominal groups move the reproductive tract's drive from the abdominal wall towards the abdomen):
-# each is a SHARE CHANGE (pp) of one sensory body part in one target's drive. Ids are those of the refit clustering (2d3579ff2, ROADMAP
-# §790; C32 antennal lobe local, C4 abdominal motor, C5 abdominal neurosecretory); ids from any other clustering do not carry over.
+# each is a SHARE CHANGE (pp) of one sensory body part in one target's drive. Ids are those of the connectivity clustering in data/derived/clusters (C32 antennal lobe local, C4 abdominal motor, C5 abdominal neurosecretory); ids from any other clustering do not carry over.
 F6SENS_BANC_CLAIMS <- data.frame(
   claim = c("C32 CX input: antenna share up", "C32 CX output: antenna share up",
             "C32 corpus allatum: antenna share up",

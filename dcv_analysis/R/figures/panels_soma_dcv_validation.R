@@ -18,7 +18,7 @@ if (!exists(".hx_scatter_box")) source("R/figures/house_track_fig1_helpers.R")  
 
 
 #' Standard dataset handle: one place that knows the FAFB/BANC column differences.
-#' `density` is SOMA NP-DCV DENSITY, the metric the DCV-rich threshold is fitted on (thr$density_col_*, ROADMAP §790), so
+#' `density` is SOMA NP-DCV DENSITY, the metric the DCV-rich threshold is fitted on (thr$density_col_*), so
 #' every panel here that draws the cut draws it on its own metric; `density_all` is the all-DCV soma density.
 dcv_dataset <- function(which = c("fafb", "banc")) {
   which <- match.arg(which)
@@ -480,7 +480,7 @@ kp_cross_dataset_rho <- function() {
   ifelse(is.na(out), x, out)
 }
 
-# colour_by = "super_class" (figure 1l) or "cluster" (figure 2, ASB 2026-11-28 re-organisation, ROADMAP §790): the
+# colour_by = "super_class" (figure 1l) or "cluster" (figure 2, ASB 2026-11-28 re-organisation): the
 # second colours each neuron by the appearance cluster (A1-An) of its cell type on the all-cell-types map of figure 2
 # (O2 script fig2_redirect/panels_rd.py DCV_RD_TYPE_POP=all; a copy of its type_clusters.parquet is `cluster_file`), in the
 # simclust_* colours the map uses. Cell types not on the map (fewer than two mapped neurons) are grey. The cluster
@@ -779,7 +779,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
 # Returns a list of the three with their n, plus super-class and per-neuron tables.
 cross_dataset_stats <- function() {
   stopifnot(exists("fafb.meta"), exists("banc.dcv"))
-  # soma NP-DCV density, the DCV-rich threshold's metric (ROADMAP §790): figure 1 (i) draws the cut on these axes
+  # soma NP-DCV density, the DCV-rich threshold's metric: figure 1 (i) draws the cut on these axes
   fcol <- dcv_rich_density_col("fafb"); bcol <- dcv_rich_density_col("banc")
   fafb.meta <- fafb.meta %>% dplyr::mutate(soma_dcv_density = .data[[fcol]])
   banc.dcv  <- banc.dcv  %>% dplyr::mutate(banc_soma_dcv_density = .data[[bcol]])
@@ -1320,11 +1320,11 @@ build_figure_2_panels <- function() {
        # 4-column width this panel had before the legend arrived.
        save_panel(panel_density_by_superclass(ds), paste0("soma_dcv_density_by_superclass_", w),
                # 14/24 of the page (ASB, 2026-09-21); re-measure the key if the width moves.
-                  # BANC: Figure 2 (c) since the ROADMAP §790 re-org, 0.56 of the python assembler's row (5.58 in saved)
+                  # BANC: Figure 2 (c), 0.56 of the python assembler's row (5.58 in saved)
                   if (w == "banc") 5.58 else .hx_w(SC_SLOT_IN), SC_H, h_main = if (w == "banc") FIG1_MN_HM else SC_HM,   # less the 8 pt tag gutter (O2 2026-11-01: drew at 0.620, PANEL SHRUNK)
-               # Both in figure_2/links: BANC is Figure 2 (c) since the §790 re-org (2026-11-28)
+               # Both in figure_2/links: BANC is Figure 2 (c)
                   fig = "figure_2"))   # shares a row with (b)
-    # BANC: the super-class version (old 1l) is off the page since the §790 re-org; it is still built for its _types/_neurons
+    # BANC: the super-class version (old 1l) is off the page; it is still built for its _types/_neurons
     # exports (figure 5, numbers.R), and Figure 2 (a) draws the cluster-coloured version instead
     if (w == "banc") {
       ok("known_peptides_banc_exports", invisible(panel_known_peptidergic(ds)))

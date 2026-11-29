@@ -50,8 +50,6 @@ house_highlight <- function(levels, highlight, other = house_col("context")) {
 #' (DCV percentile keeps `dcv_pct_fill()` / `dcv_pct_colour()`.)
 scale_fill_paper_seq <- function(...)
   ggplot2::scale_fill_gradient(low = house_col("seq_low"), high = house_col("seq_high"), ...)
-scale_colour_paper_seq <- function(...)
-  ggplot2::scale_colour_gradient(low = house_col("seq_low"), high = house_col("seq_high"), ...)
 
 #' The ONE diverging ramp (signed change, log2 enrichment, rank change): blue-white-red,
 #' symmetric about `midpoint`. Limits default to +/- the largest |value|, so 0 is always white
@@ -65,20 +63,6 @@ scale_colour_paper_div <- function(..., midpoint = 0, limits = .sym_limits(midpo
   ggplot2::scale_colour_gradient2(low = house_col("div_low"), mid = house_col("div_mid"),
                                   high = house_col("div_high"), midpoint = midpoint,
                                   limits = limits, oob = scales::squish, ...)
-
-#' The house key: INSIDE the plot, top-left, horizontal, no title. Add to a panel AFTER
-#' theme_paper(). `pos` is the inside anchor in npc. Prefer direct labels; use this only when a
-#' key is unavoidable.
-key_inside <- function(pos = c(0.02, 0.98), direction = "horizontal") {
-  ggplot2::theme(legend.position = "inside", legend.position.inside = pos,
-                 legend.justification = pos, legend.direction = direction,
-                 legend.title = ggplot2::element_blank(),
-                 legend.background = ggplot2::element_blank(),
-                 legend.margin = ggplot2::margin(0, 0, 0, 0),
-                 legend.key.size = grid::unit(7, "pt"),
-                 legend.key.spacing.x = grid::unit(3, "pt"),
-                 legend.key.spacing.y = grid::unit(0, "pt"))
-}
 
 #' The house statistics note: ONE line (or a few), top-left INSIDE the plot, at the house text
 #' size, in npc so it lands in the same place on every panel whatever the scales (log axes

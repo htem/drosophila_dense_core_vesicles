@@ -62,12 +62,12 @@ message(PUB_LINE)
 # ---- members and vectors --------------------------------------------------------------------------------
 thj <- jsonlite::fromJSON("data/peptidergic_threshold.json")
 THR <- as.numeric(thj$banc)
-# NP-DCV rule (§790): the json `banc` cut is fitted on soma NP-DCV density, so members are cut on the loader's
+# NP-DCV rule: the json `banc` cut is fitted on soma NP-DCV density, so members are cut on the loader's
 # banc_soma_np_dcv_density (soma DCV density x NP share, R/startup/np_dcv_density.R), as the producer's
 # paper_soma_density_by_id(). Guard both the metric and the soma vintage: either mismatch puts members on the wrong scale.
 if (!identical(thj$density_metric, "soma_np_dcv_density"))
   stop("cluster_robustness_repertoire: data/peptidergic_threshold.json density_metric is '", if (is.null(thj$density_metric)) "<absent>" else thj$density_metric,
-       "', not 'soma_np_dcv_density' -- the cut predates the NP-DCV switch (ROADMAP §790); rerun R/process/compute_threshold.R.")
+       "', not 'soma_np_dcv_density' -- the cut predates the NP-DCV switch; rerun R/process/compute_threshold.R.")
 if (!exists("banc.dcv.all")) suppressMessages(source("R/startup/load_light.R"))
 if (!grepl(banc.dcv.name, thj$soma_dcv_score, fixed = TRUE))
   stop("cluster_robustness_repertoire: the loader read ", banc.dcv.name, " but the threshold was fitted on ",

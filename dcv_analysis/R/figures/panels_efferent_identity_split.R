@@ -123,7 +123,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
             "evidence for fitting one at all.", call. = FALSE)
     return(NA_real_)
   }
-  # The paper's cut is on soma NP-DCV density (ROADMAP §790): compare it with the type's `dcv_np`, never `dcv`.
+  # The paper's cut is on soma NP-DCV density: compare it with the type's `dcv_np`, never `dcv`.
   dcv_rich_cut("banc", readRDS(f))$cut
 }
 
@@ -205,7 +205,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
               dcv = stats::median(.data$banc_soma_dcv_density),
               dcv_min = min(.data$banc_soma_dcv_density),
               dcv_max = max(.data$banc_soma_dcv_density),
-              # the paper's DCV-rich call: type median of soma NP-DCV density (ROADMAP §790)
+              # the paper's DCV-rich call: type median of soma NP-DCV density
               dcv_np = stats::median(.data[[dcv_rich_density_col("banc")]], na.rm = TRUE),
               mn_manc = any(.data$mn_manc), mn_any = any(.data$mn_any),
               manc_names = paste(sort(unique(stats::na.omit(.data$manc_cell_type))), collapse = "/"),
@@ -389,7 +389,7 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
   }
   # THE DASHED LINE IS NAMED IN THE KEY, not written on the plot (2026-11-09 style pass: no explanatory text on panels).
   # ONLY THE FITTED CUT IS DRAWN (2026-11-28, coordinator ruling B): the paper's DCV-rich threshold is fitted on soma
-  # NP-DCV density (ROADMAP §790) and this axis is ALL-DCV soma density, so drawing it here would put two metrics on one
+  # NP-DCV density and this axis is ALL-DCV soma density, so drawing it here would put two metrics on one
   # axis. The NP comparison stays in the sidecar; bold names still mark the DCV-rich call (type median NP-DCV density).
   cut_kinds <- c(fitted = "fitted cut (all-DCV)")
   cuts <- data.frame(kind = factor("fitted", levels = names(cut_kinds)), y = thr)
@@ -582,7 +582,7 @@ build_efferent_identity_split_panels <- function() {
       "Measured, not asserted. Against the PAPER'S threshold:",
       sprintf("  %d of %d known motor types (%.0f%%) are above it, and %d of %d known visceral types",
               pm_above, sb$n_motor_ct, 100 * pm_above / sb$n_motor_ct, pv_above, sb$n_vc_ct),
-      # both on soma NP-DCV density, the threshold's own metric (ROADMAP §790)
+      # both on soma NP-DCV density, the threshold's own metric
       sprintf("  are above it -- it lands at %s; the known-motor MEDIAN soma NP-DCV density is %.5f.",
               if (is.na(paper_thr)) "NA" else sprintf("%.5f", paper_thr),
               stats::median(b$dcv_np[b$evidence_class == "lm_motor"], na.rm = TRUE)),

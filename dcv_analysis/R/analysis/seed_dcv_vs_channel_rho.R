@@ -19,7 +19,7 @@
 seed_dcv_vs_channel_rho <- function() {
   calc_ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id))
-  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density (ROADMAP §790); type_rich reads soma_np
+  .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density; type_rich reads soma_np
 
   # ---- sensory channels (as the producer, function_region) ----
   reg <- utils::read.csv("settings/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")

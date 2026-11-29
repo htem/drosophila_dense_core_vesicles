@@ -61,7 +61,7 @@ UMAP_SEED    <- 42
   if (!file.exists(src)) stop("needs ", src)
   sys.source(src, envir = environment())
 
-  # NP-DCV rule (§790): the BANC cut is fitted on the column the RDS names (density_col_banc, soma NP-DCV density);
+  # NP-DCV rule: the BANC cut is fitted on the column the RDS names (density_col_banc, soma NP-DCV density);
   # dcv_rich_cut() stops if the RDS predates that field, and a missing loader column stops here.
   rc <- dcv_rich_cut("banc"); thr <- rc$cut
   if (!rc$col %in% names(banc.dcv))
@@ -157,7 +157,7 @@ UMAP_SEED    <- 42
   if (banc_key != "fafb_cell_type")
     warning("banc.dcv has no `fafb_cell_type`; falling back to `cell_type`, which agrees with ",
             "the FAFB ground truth only 91.3% of the time -- matched types WILL be scattered.")
-  # THE DCV-RICH CALL READS THE DENSITY THE THRESHOLD WAS FITTED ON (ASB 2026-11-28, ROADMAP §790: soma NP-DCV density,
+  # THE DCV-RICH CALL READS THE DENSITY THE THRESHOLD WAS FITTED ON (ASB 2026-11-28: soma NP-DCV density,
   # named in the threshold file as density_col_banc / density_col_fafb). `dens` stays the soma DCV density, which the
   # annotation columns below report; only the call (`dens_call`) moved.
   if (is.null(th$density_col_banc) || is.null(th$density_col_fafb))

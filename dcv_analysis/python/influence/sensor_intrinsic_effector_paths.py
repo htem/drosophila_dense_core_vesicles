@@ -68,7 +68,7 @@ def main():
 
     # DCV-rich is computed from the threshold, NOT read from the curated census: the census is
     # mostly DCV-rich types, so scoring against it measures its own composition.
-    # The paper's DCV-rich rule (ROADMAP §790): type median of soma NP-DCV density vs the NP cut, both from one fit.
+    # The paper's DCV-rich rule: type median of soma NP-DCV density vs the NP cut, both from one fit.
     import json
     import pyarrow as pa
     import pyarrow.parquet as pq

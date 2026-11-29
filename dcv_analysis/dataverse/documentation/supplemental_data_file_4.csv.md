@@ -1,14 +1,14 @@
 ---
 filename: supplemental_data_file_4.csv
-size_bytes: 327156
-size_human: 327.2 KB
-md5: 0214e4eca9815d4270c232b696d34121
+size_bytes: 361645
+size_human: 361.6 KB
+md5: 742b4ef2dc5bcb0e306872166a0b46b1
 nrows: null
 ncols: null
 content_type: text/csv
 id_columns: dataset;cell_type
 description: 'Supplemental Data 4: membership of the DCV-rich connectivity clusters, one row per connectome
-  and cell type. Serves Figure 6b, Figure S21 and Methods, "DCV-percentile wiring and connectivity clusters".
+  and cell type. Serves Figures 6c, 6d, S18 and S19g and Methods, "DCV-percentile wiring and connectivity clusters".
   Producer: R/process/cluster_membership_table.R, copied by R/process/build_supplemental_data.R.'
 categories:
 - Data
@@ -37,7 +37,7 @@ Producer `R/process/cluster_membership_table.R` (`data/derived/supplemental_data
 | `cluster_name` | text | Name of the cluster. |  |
 | `n_neurons` | integer | Neurons of the type. | count |
 | `median_soma_dcv_density` | double | Median soma DCV density of the type, counting all soma DCVs. Descriptive. | fraction |
-| `median_soma_np_dcv_density` | double | Median soma NP-DCV density of the type: the density the DCV-rich call uses. | fraction |
+| `median_soma_np_dcv_density` | double | Median soma NP-DCV density of the type (median over its neurons of the soma density counting only DCVs classed as neuropeptidergic, NP-DCVs). This is the density the DCV-rich call uses: a type is DCV-rich when this median lies above the threshold in `peptidergic_threshold.rds` (column `density_col_fafb` / `density_col_banc` there names the per-neuron column). Neurons with no scored soma or a density of 0 are left out of the median; NA where no neuron of the type is scored. | fraction of soma volume |
 | `top_nt` | text | Most common predicted transmitter. |  |
 | `flow` | text | `intrinsic` or `efferent`. |  |
 | `cross_connectome_matched` | boolean | TRUE if the type is embedded in both connectomes. | logical |

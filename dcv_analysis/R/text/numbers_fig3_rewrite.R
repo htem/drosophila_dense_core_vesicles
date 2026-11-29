@@ -210,16 +210,20 @@ local({
   for (ds in c("FAFB", "BANC")) {
     pat <- sprintf("%s [0-9,]+ neurons \\([^)]*\\): raw OR ([0-9.]+); adjusted OR ([0-9.]+ \\[[0-9.]+, [0-9.]+\\])", ds)
     put(sprintf("cyt_census_or_adj_%s", tolower(ds)), grab(cs, pat, 2),
-        sprintf("%s: odds of an NP-DCV-carrying soma process, DCV-rich vs DCV-poor reference, among neurons with >= 1 process, adjusted for soma-window NP-DCVs and process length (logistic; 95%% CI). Census sidecar.", ds))
+        sprintf("%s: odds of a cytoneme (soma process carrying >= cyt_min_np NP-DCVs), DCV-rich vs DCV-poor reference, among neurons with >= 1 process, adjusted for soma-window NP-DCVs and process length (logistic; 95%% CI). Census sidecar.", ds))
     put(sprintf("cyt_census_or_raw_%s", tolower(ds)), grab(cs, pat, 1), sprintf("%s: the same odds ratio unadjusted. Census sidecar.", ds))
     # cargo-matched expectation (round 2026-11-20c): rich-type neurons observed vs expected from soma NP-DCVs; named types
     pe <- sprintf("%s cargo-matched expectation: rich-type neurons observed ([0-9]+%%) positive vs expected ([0-9]+%%) \\(([0-9,]+) neurons\\)", ds)
-    put(sprintf("cyt_exp_rich_obs_%s", tolower(ds)), grab(cs, pe, 1), sprintf("%s: share of DCV-rich-type neurons with an NP-DCV-carrying soma process (observed). cell_dcv_v4_cytoneme_score_combined and cell_dcv_s11_cytoneme_survey_rank_combined legends. Census sidecar.", ds))
+    put(sprintf("cyt_exp_rich_obs_%s", tolower(ds)), grab(cs, pe, 1), sprintf("%s: share of DCV-rich-type neurons with a cytoneme (soma process carrying >= cyt_min_np NP-DCVs; observed). cell_dcv_v4_cytoneme_score_combined and cell_dcv_s11_cytoneme_survey_rank_combined legends. Census sidecar.", ds))
     put(sprintf("cyt_exp_rich_exp_%s", tolower(ds)), grab(cs, pe, 2), sprintf("%s: percentage of neurons of DCV-rich cell types expected to have an NP-DCV-carrying soma process, expected from each neuron's NP-DCV count in the soma window and its soma process length, by a logistic fit on DCV-poor reference neurons. cell_dcv_v4_cytoneme_score_combined and cell_dcv_s11_cytoneme_survey_rank_combined legends.", ds))
     for (ty in c("s-LNv", "SIFa", "OCC02b", "Dm20", "DN1pA", "EPG")) {
       pn <- sprintf("%s named \\(observed vs expected, n\\):.*?[ ;:]%s ([0-9]+%% vs [0-9]+%%) \\(", ds, gsub("-", "\\\\-", ty))
       put(sprintf("cyt_exp_%s_%s", tolower(gsub("-", "", ty)), tolower(ds)), grab(cs, pn, 1),
-          sprintf("%s: %s neurons with an NP-DCV-carrying soma process, observed vs expected from soma NP-DCVs. Census sidecar.", ds, ty))
+          sprintf("%s: %s neurons with a cytoneme (soma process carrying >= the cytoneme cut of NP-DCVs, cyt_min_np), observed vs expected from soma NP-DCVs. Census sidecar.", ds, ty))
+      # robustness line (ASB 2026-11-29): the same at the stricter cut (cyt_robust_np NP-DCVs), expectation refitted at that cut
+      pr <- sprintf("%s \\[robustness, >= [0-9]+ NP-DCVs\\] named \\(observed vs expected, n\\):.*?[ ;:]%s ([0-9]+%% vs [0-9]+%%) \\(", ds, gsub("-", "\\\\-", ty))
+      put(sprintf("cyt_k10_exp_%s_%s", tolower(gsub("-", "", ty)), tolower(ds)), grab(cs, pr, 1),
+          sprintf("%s: %s neurons with >= 1 soma process carrying >= cyt_robust_np NP-DCVs (robustness line), observed vs expected from soma NP-DCVs (model refitted at that cut). Methods. Census sidecar.", ds, ty))
     }
   }
   # Front matter (Highlights): the highlight's "96% newly reported"

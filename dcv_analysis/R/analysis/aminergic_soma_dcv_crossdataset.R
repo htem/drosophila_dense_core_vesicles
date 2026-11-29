@@ -49,7 +49,7 @@ one <- function(d, dens, thr, label) {
   dplyr::bind_rows(rows)
 }
 
-# density and cut are both soma NP-DCV density (ROADMAP §790): the threshold is fitted on that metric
+# density and cut are both soma NP-DCV density: the threshold is fitted on that metric
 .rf <- dcv_rich_cut("fafb", th); .rb <- dcv_rich_cut("banc", th)
 res <- dplyr::bind_rows(
   one(fafb.meta, .rf$col, .rf$cut, "FAFB"),

@@ -12,7 +12,7 @@ systematically high/low, and axon vs dendrite load for partners reached in both 
 
 Stage 2 (type_targeting; figure 3(h), S11(e)): per DCV-RICH
 presynaptic cell type (type median soma NP-DCV density -- canonical soma DCV score x the neuron's NP
-share -- above the FAFB NP cut, somata in the volume; ROADMAP §790). Cell and partner names are pooled
+share -- above the FAFB NP cut, somata in the volume). Cell and partner names are pooled
 from connectivity types (`_` + lower-case letter).
 
 EFFERENT RULE (CLAUDE.md rule 17b, ASB 2026-11-19): both stages score a neuron's OWN presynapses, so
@@ -133,7 +133,7 @@ def type_targeting(ps, meta):
     if tj.get("density_metric") != "soma_np_dcv_density":
         sys.exit(f"{THRESHOLD} density_metric={tj.get('density_metric')!r}; the DCV-rich call here compares soma NP-DCV "
                  "density, so the cut must be fitted on it.")
-    thr = float(tj["fafb"])   # the NP cut, compared with type medians of soma NP-DCV density (ROADMAP §790)
+    thr = float(tj["fafb"])   # the NP cut, compared with type medians of soma NP-DCV density
     meta = meta.copy()
     # use the CANONICAL score the threshold was fitted on, NOT the meta feather's legacy
     # `soma_dcv_density` (different scale, -1 = missing), times the neuron's NP share

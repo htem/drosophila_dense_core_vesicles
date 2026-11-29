@@ -75,7 +75,7 @@ AXIS_TITLE_MAX_LINES <- 2
 # "DCV / soma volume" and this one).
 UNIT_SOMA_DCV <- "(DCV volume / soma volume)"
 AXIS_SOMA_DCV <- paste("soma DCV density", UNIT_SOMA_DCV)
-# The DCV-rich threshold is fitted on soma NP-DCV density (ROADMAP §790, ASB 2026-11-28): every axis that draws the cut
+# The DCV-rich threshold is fitted on soma NP-DCV density (ASB 2026-11-28): every axis that draws the cut
 # carries this metric and these titles, so the line and the axis are one metric.
 # ONE TITLE, TWO LINES, EVERYWHERE (laptop1 review of Figure 2, 2026-11-29): line 1 the quantity, line 2 the unit.
 # axis_soma_np_dcv("left") / ("FAFB") / ("parent-soma", soma = FALSE) keep a side, dataset or parent prefix on line 1.

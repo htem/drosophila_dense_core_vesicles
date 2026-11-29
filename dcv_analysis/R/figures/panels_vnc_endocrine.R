@@ -7,7 +7,7 @@ source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(arrow); library(patchwork); library(forcats) })
 
 build_vnc_endocrine <- function() {
-  .rc <- dcv_rich_cut("banc"); banc_threshold <- .rc$cut   # cut on soma NP-DCV density (ROADMAP §790)
+  .rc <- dcv_rich_cut("banc"); banc_threshold <- .rc$cut   # cut on soma NP-DCV density
   VNC_SC <- c("ascending", "ventral_nerve_cord_intrinsic", "intrinsic", "motor",
               "visceral_circulatory", "ascending_visceral_circulatory")
 

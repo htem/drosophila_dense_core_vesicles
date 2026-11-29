@@ -31,7 +31,7 @@ i <- grep('th <- readRDS("data/peptidergic_threshold.rds")', src, fixed = TRUE)
 stopifnot(length(i) == 1)
 src[i] <- "th <- .THR_OVERRIDE"
 feat_fun <- eval(parse(text = src))
-# the override carries the threshold file's density columns too (ROADMAP §790: the call reads soma NP-DCV density);
+# the override carries the threshold file's density columns too (the call reads soma NP-DCV density);
 # without them .dcv_umap_features_joint() would stop rather than call on the all-DCV density
 .THR_OVERRIDE <- list(threshold = min(scen$fafb_cut), banc_threshold = min(scen$banc_cut),
                       density_col_fafb = th0$density_col_fafb, density_col_banc = th0$density_col_banc)

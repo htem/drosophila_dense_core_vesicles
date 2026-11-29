@@ -314,7 +314,7 @@ fafb.meta <- fafb.meta %>%
   dplyr::select(-.no_soma)
 rm(.no_soma_cols, .have, .absent)
 
-# ---- 7a. NP-DCV soma density (ASB 2026-11-28, ROADMAP §790): the metric the DCV-rich threshold is fitted on ----
+# ---- 7a. NP-DCV soma density (ASB 2026-11-28): the metric the DCV-rich threshold is fitted on ----
 # soma_np_dcv_density = soma_dcv_density x NP share (R/startup/np_dcv_density.R); after the NA-out above, so the exclusions carry.
 if (!exists("attach_np_dcv_density")) source("R/startup/np_dcv_density.R")
 fafb.meta <- attach_np_dcv_density(fafb.meta, "fafb", id_col = "root_783", dens_col = "soma_dcv_density",
