@@ -1,0 +1,11 @@
+AN/DN rows and VC columns of figure 4(e), rendered (BANC, frontal view)
+-----------------------------------------------------------------------
+Date: 2026-11-09 22:17:06
+
+Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_render); members from vc_andn_sharing_data() joined to banc.dcv.all.
+AN/DN cell types: 20 (connectivity types pooled); VC cell types: 51.
+Neurons: ascending 32 drawn of 32; descending 30 drawn of 30; visceral_circulatory 208 drawn of 208.
+Meshes: bancr::banc_read_neuron_meshes, decimated to 20000 faces (data/banc/cluster_meshes/<id>_f20000.rds).
+View: bancr:::banc_rotation_matrices[['main']]; surfaces banc_brain_neuropil.surf + banc_vnc_neuropil.surf.
+Colors: ascending #089c39, descending #FF1493 (paper_colours.csv keys), visceral / circulatory ink.
+Scale bar: 100 um.

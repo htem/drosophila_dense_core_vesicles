@@ -1,0 +1,12 @@
+{
+  "w_in": 10.45,
+  "h_in": 4,
+  "left": 0.9072,
+  "right": 10.3947,
+  "top": 0.0553,
+  "bottom": 1.9048,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_known_peptides_cluster_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

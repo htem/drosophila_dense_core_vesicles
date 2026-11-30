@@ -1,0 +1,28 @@
+{
+ "date": "2026-10-28",
+ "script": "O2 script build_soma_map_tables_v2.py",
+ "roadmap": "\u00a7688i",
+ "detections": "ALL (no NP carve-out; ASB \u00a7688h decision 2)",
+ "fafb": {
+  "export": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet",
+  "export_md5": "db624339128fd4ce4e757d8e2ee816f9",
+  "rows_export_2d": 63815936,
+  "rows_after_section_dedup": 63723535,
+  "rows_vesicles": 46997035,
+  "density_table_sum_dcv_3d_count": 47041894,
+  "vesicles_over_3d_count": 0.99905,
+  "table": "data/fafb/fafb_783_soma_dcv_map_v2.parquet",
+  "mb": 507.4
+ },
+ "banc": {
+  "export": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet",
+  "export_md5": "0b19d0374c65767dfe70213c1df55810",
+  "rows_export_2d": 86571582,
+  "rows_after_section_dedup": 86477514,
+  "rows_vesicles": 70784934,
+  "density_table_sum_dcv_3d_count": 70841862,
+  "vesicles_over_3d_count": 0.9992,
+  "table": "data/dcv_new/banc_soma_dcv_map_v2.parquet",
+  "mb": 830.9
+ }
+}

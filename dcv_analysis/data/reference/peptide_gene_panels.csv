@@ -1,0 +1,13 @@
+gene,tier,step,compartment,in_core,in_manuscript_rule,label,description
+dimm,fate,1,nucleus,FALSE,FALSE,Dimmed,"bHLH transcription factor; master regulator of the peptidergic secretory phenotype. Commits a cell to a DCV-using fate."
+CrebA,fate,1,nucleus,FALSE,FALSE,CrebA,"bZIP transcription factor driving general secretory capacity (ER/Golgi machinery). Raises how much a cell CAN secrete."
+amon,processing,3,trans-Golgi / immature DCV,TRUE,TRUE,amontillado (PC2),"Prohormone convertase 2. The main endoprotease cutting prepropeptide at dibasic sites. Almost every prohormone passes through it."
+Fur1,processing,3,trans-Golgi,FALSE,FALSE,Furin 1,"Furin-family convertase; general-secretory rather than DCV-dedicated, which is why the core rule excludes it."
+Fur2,processing,3,trans-Golgi,FALSE,FALSE,Furin 2,"Second furin; partially redundant with Fur1 and likewise general-secretory."
+7B2,processing,3,trans-Golgi / immature DCV,FALSE,FALSE,7B2,"Dedicated chaperone that folds and activates PC2. Without it amon is non-functional, so it reports on the same step."
+svr,processing,4,immature DCV,TRUE,TRUE,silver (CPD),"Carboxypeptidase D. Trims the basic residues amon leaves behind. The obligatory step after endoproteolysis."
+Phm,processing,5,maturing DCV,FALSE,TRUE,PHM,"Peptidylglycine alpha-hydroxylating monooxygenase. First half of C-terminal amidation."
+Pal1,processing,5,maturing DCV,FALSE,FALSE,PAL1,"Peptidyl-alpha-hydroxyglycine alpha-amidating lyase. Second half of amidation."
+Pal2,processing,5,maturing DCV,FALSE,TRUE,PAL2,"Second PAL. Amidation is required for bioactivity of a large fraction of fly peptides."
+Cadps,vesicle,6,mature DCV,TRUE,FALSE,CAPS,"Ca2+-dependent activator protein for secretion. Loads and primes DCVs specifically (not small clear vesicles). The closest molecular counterpart to what the EM actually measures."
+IA-2,vesicle,6,mature DCV,FALSE,FALSE,IA-2,"Dense-core-vesicle transmembrane phosphatase; a DCV structural marker rather than a processing enzyme."

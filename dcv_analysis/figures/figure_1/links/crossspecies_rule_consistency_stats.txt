@@ -1,0 +1,37 @@
+crossspecies_rule_consistency -- S4(e) at time of writing: does the rule's readout transfer to other arthropods?
+----------------------------------------------------------------------------------------------------------------
+Date: 2026-11-09 22:34:18
+
+WHAT IS PLOTTED. Percentage of neurons detecting each gene after binomial thinning to a
+common 2,817 UMI depth. Gray band, the fly's optic-to-central-brain range; gray tick, the
+fly nerve cord. One point per species; the spider is drawn as a diamond because it is the
+only arm with a published RECIPROCAL-BEST-HIT mapping (Jin 2023 supplementary data 1).
+A HOLLOW symbol left of zero means NO ORTHOLOG MAPPED -- not detected in zero cells.
+
+THE READING. 7B2 is the only gene consistent across the three insects. Every other gene
+spans far more than a conserved processing enzyme plausibly should between insect brains,
+so the spread is read as gene-assignment failure, not biology. The spider breaks even 7B2.
+
+THE CEILING OBJECTION (ASB, 2026-09-30: "Is it just that 7B2 is almost ubiquitous?").
+Tested on the logit scale, which makes a proportion near 0.8 comparable to one near 0.15.
+7B2 is rank 1 on BOTH scales. And amon is the internal control: it sits at a near-identical
+mean prevalence to 7B2, so the same ceiling compression is available to it, yet its logit
+spread is several times larger. Near-ubiquity therefore does not explain 7B2's tightness.
+
+WHAT THIS PANEL DOES NOT SUPPORT. A cross-species COUNT of peptidergic neurons. The rule is
+a relative instrument calibrated against a fly connectome at a fly-specific depth, and no
+connectome exists in any of these species, so a transferred absolute number is uncheckable
+in principle. See llm/records/other_insects_singlecell_notes_2026-11.md section 5.
+
+Per-gene values (%), and the spread among the three INSECTS on both scales:
+
+
+|gene  | fly_optic| fly_brain|   ant| honeybee| mosquito| spider| insect_spread| insect_logit_spread|
+|:-----|---------:|---------:|-----:|--------:|--------:|------:|-------------:|-------------------:|
+|7B2   |   83.7286|   97.0749| 68.88|    82.94|    78.79|  29.08|          14.1|                0.79|
+|amon  |   50.0701|   54.6395| 94.12|    67.92|    49.74|  87.08|          44.4|                2.78|
+|Phm   |   17.6167|   25.7934| 33.67|    13.77|    47.19|  47.13|          33.4|                1.72|
+|svr   |   26.2879|   52.7670|  6.20|     6.71|    42.67|   0.56|          36.5|                2.42|
+|Pal2  |   50.0383|   46.5805| 14.20|    16.27|    67.23|     NA|          53.0|                2.52|
+|Pal1  |    6.3185|   12.2733| 29.19|       NA|     0.30|  14.20|          28.9|                4.92|
+|Nplp1 |   14.4160|   29.6917| 15.50|     0.11|    53.05|   6.32|          52.9|                6.93|

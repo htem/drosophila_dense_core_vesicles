@@ -1,0 +1,12 @@
+{
+  "w_in": 3.4756,
+  "h_in": 8.3211,
+  "left": 0.5847,
+  "right": 3.4202,
+  "top": 4.9146,
+  "bottom": 7.7992,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_same_peptide_influence_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

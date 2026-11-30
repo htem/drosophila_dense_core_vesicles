@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Where the known peptidergic types sit in the connectivity space"
+"subtitle"	"The same joint embedding as (a). Types without protein-level neuropeptide evidence are pale gray; the 112 embedded cell types with PROTEIN-LEVEL evidence (immuno / protein expression; RNA-level assignments are excluded, because they are 76% of the known-neuropeptide set and the DCV threshold was never fitted to them) are colored by their first listed neuropeptide, the 8 commonest named and the rest dark gray (other). The 6 most peripheral of them are labeled, each once at the midpoint of its FAFB and BANC copies; the full list is in the sidecar. This is an orientation guide, not a claim: ground-truth types are scattered rather than confined to one region of the map, which is the honest picture and is why the clusters are read as a space rather than as neuropeptidergic-vs-not."
+"caption"	

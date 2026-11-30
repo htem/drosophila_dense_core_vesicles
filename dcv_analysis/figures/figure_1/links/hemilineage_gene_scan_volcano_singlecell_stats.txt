@@ -1,0 +1,19 @@
+Whole-transcriptome scan against per-hemilineage DCV density
+------------------------------------------------------------
+Date: 2026-11-09 22:04:07
+
+7,290 genes x 32 VNC hemilineages. Spearman rho vs BANC median soma DCV DENSITY
+(density, not count: mean_cp10k is already normalised by library size, which tracks
+cell volume, so pairing it with a count imports soma size.
+The gene family is the 7,290 clearing the
+detection floor of >=5% of cells in >=half the hemilineages, not all 19,310.)
+p is analytic (t-approximation on n-2 df) so that BH runs over the WHOLE family; a
+2,000-shuffle permutation p floors at 5.0e-4 and 5.0e-4 x 7,290 = 3.6, so no gene
+could ever reach q < 0.05 by permutation at this family size. The top 20 were checked
+against a permutation null and all sit at its floor.
+Every rho has a partial counterpart controlling per-hemilineage median nUMI; depth
+spans 3.3-fold and the partials barely move, so this is not a library-size artefact.
+CAUTION: n = 32 is small for a 7,290-gene scan, and the split-half column shows some
+hits can be unstable; read the split-half column beside any hit before quoting it.
+Source: data/derived/single_cell/hemilineage_dcv_gene_scan.csv
+  (python/single_cell/hemilineage_dcv_gene_scan.py)

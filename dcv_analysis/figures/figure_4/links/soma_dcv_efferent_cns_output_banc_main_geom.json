@@ -1,0 +1,12 @@
+{
+  "w_in": 4.3889,
+  "h_in": 2.8,
+  "left": 0.9072,
+  "right": 4.3335,
+  "top": 0.0553,
+  "bottom": 2.1009,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_efferent_cns_output_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

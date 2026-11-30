@@ -1,0 +1,16 @@
+dataset,group,cell_type
+fafb,known peptidergic,SEZ_NSC_Hugin
+fafb,known peptidergic,DNc01
+fafb,known peptidergic,AstA1
+fafb,known peptidergic,APDN3
+fafb,known peptidergic,EPG
+fafb,known peptidergic,m_NSC_DMS
+fafb,"above threshold, no known peptide",DGI
+fafb,"above threshold, no known peptide",cM08a
+fafb,"above threshold, no known peptide",SLP363
+fafb,"above threshold, no known peptide",CB0684
+fafb,"above threshold, no known peptide",CB1537
+fafb,"above threshold, no known peptide",SLP273
+fafb,bottom 5th percentile,CB1725
+fafb,bottom 5th percentile,CB2712
+fafb,bottom 5th percentile,TuBu01a

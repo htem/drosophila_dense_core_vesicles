@@ -1,0 +1,32 @@
+Date: 2026-11-22
+producer: o2/fig2_step3/class_size_density.py --dataset fafb --slot-in 1.55 --height-in 2.0
+family: fafbcellsp (diameter source: the fit outline, keymap_sp diam_fit_px)
+detections: 209546977
+classes: 18 (9 NP, 9 non-NP)
+occupied log10 bins of 0.0005: 1610
+bandwidth_log10: 0.00186
+bandwidth rule: Silverman's rule of thumb on log10 diameter, 0.9 min(SD, IQR/1.34) n^-1/5 over all classed detections of a dataset, the larger of the two datasets (BANC 0.00135, FAFB 0.00186; 1st percentiles BANC 57.5 nm, FAFB 47.3 nm); same value for all classes and both datasets
+x range nm: 46.6 to 144.5 (3 bandwidths below the pooled 0.5th percentile, 47.2 nm, to the pooled 99.5th; same in both facets and both datasets)
+smallest diameter value in this dataset: 38.13 nm
+classes with >= 0.85 of detections on one diameter value: 0
+class 0 NP: n=13139098 q25=62.0 median=69.1 q75=77.9 peak_nm=69.1 share_on_commonest_value=0.003
+class 1 NP: n=18625264 q25=75.3 median=82.1 q75=92.7 peak_nm=77.2 share_on_commonest_value=0.003
+class 2 NP: n=20823989 q25=55.5 median=59.5 q75=63.8 peak_nm=60.7 share_on_commonest_value=0.004
+class 3 NP: n=21806858 q25=65.2 median=69.9 q75=75.0 peak_nm=69.6 share_on_commonest_value=0.004
+class 4 NP: n=12859319 q25=62.7 median=68.0 q75=74.3 peak_nm=66.3 share_on_commonest_value=0.004
+class 5 NP: n=13712113 q25=83.7 median=90.9 q75=102.9 peak_nm=84.5 share_on_commonest_value=0.004
+class 6 NP: n=11697461 q25=60.8 median=66.6 q75=73.5 peak_nm=65.0 share_on_commonest_value=0.003
+class 7 NP: n=10952427 q25=76.6 median=84.3 q75=95.8 peak_nm=79.7 share_on_commonest_value=0.003
+class 8 non-NP: n=6786298 q25=83.9 median=96.3 q75=112.5 peak_nm=88.5 share_on_commonest_value=0.002
+class 9 NP: n=10042685 q25=66.1 median=72.4 q75=80.2 peak_nm=69.9 share_on_commonest_value=0.003
+class 10 non-NP: n=6911907 q25=49.5 median=52.3 q75=55.8 peak_nm=51.2 share_on_commonest_value=0.005
+class 11 non-NP: n=4554483 q25=58.2 median=67.1 q75=77.5 peak_nm=68.5 share_on_commonest_value=0.002
+class 12 non-NP: n=8942295 q25=54.8 median=59.2 q75=64.2 peak_nm=57.5 share_on_commonest_value=0.004
+class 13 non-NP: n=7842073 q25=69.8 median=76.9 q75=85.7 peak_nm=74.1 share_on_commonest_value=0.003
+class 14 non-NP: n=9106382 q25=49.5 median=52.3 q75=55.6 peak_nm=50.6 share_on_commonest_value=0.005
+class 15 non-NP: n=14539674 q25=62.9 median=67.5 q75=72.5 peak_nm=65.4 share_on_commonest_value=0.004
+class 16 non-NP: n=14257049 q25=51.0 median=54.0 q75=56.9 peak_nm=54.2 share_on_commonest_value=0.006
+class 17 non-NP: n=2947602 q25=63.0 median=71.2 q75=83.6 peak_nm=67.1 share_on_commonest_value=0.002
+labels: NP 3 70 nm; NP 2 57 nm; NP 5 85 nm; NP 4 64 nm; NP 1 83 nm; NP 9 65 nm; NP 6 57 nm; NP 7 72 nm; NP 0 82 nm; non-NP 16 54 nm; non-NP 14 48 nm; non-NP 10 47 nm; non-NP 15 65 nm; non-NP 12 63 nm; non-NP 13 75 nm; non-NP 17 63 nm; non-NP 11 75 nm; non-NP 8 89 nm
+shares of all classed detections (209546977; class inclusion table n_detections): NP 0.6378; 5 NP 0.0654; 1 NP 0.0889; 7 NP 0.0523; 0 NP 0.0627; 3 NP 0.1041; 4 NP 0.0614; 9 NP 0.0479; 2 NP 0.0994; 6 NP 0.0558; 8 non-NP 0.0324; 10 non-NP 0.0330; 11 non-NP 0.0217; 12 non-NP 0.0427; 13 non-NP 0.0374; 14 non-NP 0.0435; 15 non-NP 0.0694; 16 non-NP 0.0680; 17 non-NP 0.0141
+unlabelled (< 3%): 11 2.2%, 17 1.4%

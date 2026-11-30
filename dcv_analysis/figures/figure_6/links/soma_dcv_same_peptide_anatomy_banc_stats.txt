@@ -1,0 +1,21 @@
+Neurons that share a neuropeptide: counts per tile
+--------------------------------------------------
+Date: 2026-11-10 00:36:06
+
+15 neuropeptides over 66 BANC cell types; gray meshes, amber = whole-cell NP-DCV detections (data/si_gallery/s22a_np_dcv_final_sample.parquet, at most 2500 drawn per tile).
+Per tile (neuropeptide, cell types, neurons drawn, NP-DCV rows in the sample, drawn):
+  asta 11 70 4862 2500
+  astc 8 60 6587 2500
+  ccap 3 8 3930 2500
+  crz 3 9 4086 2500
+  dh31 5 25 4026 2500
+  dh44 8 29 2702 2500
+  dsk 3 8 3416 2500
+  eh 4 16 3981 2500
+  fmrfa 3 6 2730 2500
+  hug 3 16 3980 2500
+  lk 4 13 1869 1869
+  mip 3 18 3667 2500
+  ms 3 10 3421 2500
+  npf 8 56 4638 2500
+  snpf 6 34 8495 2500

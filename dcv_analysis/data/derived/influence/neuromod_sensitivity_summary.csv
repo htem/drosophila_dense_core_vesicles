@@ -1,0 +1,319 @@
+"arm","metric","pin","gain","value","n"
+"screen","spearman_vs_main",0.75,1.1583,0.974494521836464,1826
+"screen","top20_shared",0.75,1.1583,18,1826
+"screen","top50_shared",0.75,1.1583,39,1826
+"screen","alln_in_top10",0.75,1.1583,5,1826
+"screen","best_alln_rank",0.75,1.1583,1,1826
+"screen","spearman_vs_partners",0.75,1.1583,0.592420706272804,1826
+"screen","max_realloc_pct",0.75,1.1583,5.46817738924049,1826
+"screen","median_realloc_pct",0.75,1.1583,0.0644697922531961,1826
+"screen","n_solved",0.75,1.1583,1826,1826
+"screen","n_unstable",0.75,1.1583,0,1826
+"screen","n_main_top20_unstable",0.75,1.1583,0,1826
+"screen","spearman_vs_main",0.75,1.3416,0.976074755376677,1826
+"screen","top20_shared",0.75,1.3416,19,1826
+"screen","top50_shared",0.75,1.3416,39,1826
+"screen","alln_in_top10",0.75,1.3416,5,1826
+"screen","best_alln_rank",0.75,1.3416,1,1826
+"screen","spearman_vs_partners",0.75,1.3416,0.597536776173864,1826
+"screen","max_realloc_pct",0.75,1.3416,13.0628878565304,1826
+"screen","median_realloc_pct",0.75,1.3416,0.141773844613911,1826
+"screen","n_solved",0.75,1.3416,1826,1826
+"screen","n_unstable",0.75,1.3416,0,1826
+"screen","n_main_top20_unstable",0.75,1.3416,0,1826
+"screen","spearman_vs_main",0.75,1.554,0.977774464913005,1826
+"screen","top20_shared",0.75,1.554,19,1826
+"screen","top50_shared",0.75,1.554,39,1826
+"screen","alln_in_top10",0.75,1.554,5,1826
+"screen","best_alln_rank",0.75,1.554,1,1826
+"screen","spearman_vs_partners",0.75,1.554,0.604411553494022,1826
+"screen","max_realloc_pct",0.75,1.554,24.8209381151499,1826
+"screen","median_realloc_pct",0.75,1.554,0.234244544038362,1826
+"screen","n_solved",0.75,1.554,1826,1826
+"screen","n_unstable",0.75,1.554,0,1826
+"screen","n_main_top20_unstable",0.75,1.554,0,1826
+"screen","spearman_vs_main",0.851677,1.1583,0.999521421945288,1826
+"screen","top20_shared",0.851677,1.1583,19,1826
+"screen","top50_shared",0.851677,1.1583,48,1826
+"screen","alln_in_top10",0.851677,1.1583,5,1826
+"screen","best_alln_rank",0.851677,1.1583,1,1826
+"screen","spearman_vs_partners",0.851677,1.1583,0.647367995411149,1826
+"screen","max_realloc_pct",0.851677,1.1583,6.38185721406064,1826
+"screen","median_realloc_pct",0.851677,1.1583,0.092457055540922,1826
+"screen","n_solved",0.851677,1.1583,1826,1826
+"screen","n_unstable",0.851677,1.1583,0,1826
+"screen","n_main_top20_unstable",0.851677,1.1583,0,1826
+"screen","spearman_vs_main",0.851677,1.3416,1,1826
+"screen","top20_shared",0.851677,1.3416,20,1826
+"screen","top50_shared",0.851677,1.3416,50,1826
+"screen","alln_in_top10",0.851677,1.3416,5,1826
+"screen","best_alln_rank",0.851677,1.3416,1,1826
+"screen","spearman_vs_partners",0.851677,1.3416,0.653662775111576,1826
+"screen","max_realloc_pct",0.851677,1.3416,17.0445789892181,1826
+"screen","median_realloc_pct",0.851677,1.3416,0.203697290759289,1826
+"screen","n_solved",0.851677,1.3416,1826,1826
+"screen","n_unstable",0.851677,1.3416,0,1826
+"screen","n_main_top20_unstable",0.851677,1.3416,0,1826
+"screen","spearman_vs_main",0.851677,1.554,0.999160694419342,1824
+"screen","top20_shared",0.851677,1.554,19,1824
+"screen","top50_shared",0.851677,1.554,46,1824
+"screen","alln_in_top10",0.851677,1.554,5,1824
+"screen","best_alln_rank",0.851677,1.554,1,1824
+"screen","spearman_vs_partners",0.851677,1.554,0.660094234525845,1824
+"screen","max_realloc_pct",0.851677,1.554,41.8463194876541,1824
+"screen","median_realloc_pct",0.851677,1.554,0.340741000424293,1824
+"screen","n_solved",0.851677,1.554,1824,1824
+"screen","n_unstable",0.851677,1.554,2,1824
+"screen","n_main_top20_unstable",0.851677,1.554,0,1824
+"screen","spearman_vs_main",0.95,1.1583,0.962203059672882,1826
+"screen","top20_shared",0.95,1.1583,11,1826
+"screen","top50_shared",0.95,1.1583,33,1826
+"screen","alln_in_top10",0.95,1.1583,5,1826
+"screen","best_alln_rank",0.95,1.1583,2,1826
+"screen","spearman_vs_partners",0.95,1.1583,0.670471365986853,1826
+"screen","max_realloc_pct",0.95,1.1583,11.9504608175541,1826
+"screen","median_realloc_pct",0.95,1.1583,0.118391163739013,1826
+"screen","n_solved",0.95,1.1583,1826,1826
+"screen","n_unstable",0.95,1.1583,0,1826
+"screen","n_main_top20_unstable",0.95,1.1583,0,1826
+"screen","spearman_vs_main",0.95,1.3416,0.961940758575931,1824
+"screen","top20_shared",0.95,1.3416,12,1824
+"screen","top50_shared",0.95,1.3416,34,1824
+"screen","alln_in_top10",0.95,1.3416,5,1824
+"screen","best_alln_rank",0.95,1.3416,2,1824
+"screen","spearman_vs_partners",0.95,1.3416,0.675313830922446,1824
+"screen","max_realloc_pct",0.95,1.3416,32.8892099237114,1824
+"screen","median_realloc_pct",0.95,1.3416,0.259429920101902,1824
+"screen","n_solved",0.95,1.3416,1824,1824
+"screen","n_unstable",0.95,1.3416,2,1824
+"screen","n_main_top20_unstable",0.95,1.3416,0,1824
+"screen","spearman_vs_main",0.95,1.554,0.958443820750882,1818
+"screen","top20_shared",0.95,1.554,11,1818
+"screen","top50_shared",0.95,1.554,33,1818
+"screen","alln_in_top10",0.95,1.554,2,1818
+"screen","best_alln_rank",0.95,1.554,1,1818
+"screen","spearman_vs_partners",0.95,1.554,0.679431445302699,1818
+"screen","max_realloc_pct",0.95,1.554,36.8234804294831,1818
+"screen","median_realloc_pct",0.95,1.554,0.438136519169425,1818
+"screen","n_solved",0.95,1.554,1818,1818
+"screen","n_unstable",0.95,1.554,8,1818
+"screen","n_main_top20_unstable",0.95,1.554,4,1818
+"screen","spearman_vs_main",0.99,1.1583,0.900002984534744,1826
+"screen","top20_shared",0.99,1.1583,7,1826
+"screen","top50_shared",0.99,1.1583,26,1826
+"screen","alln_in_top10",0.99,1.1583,3,1826
+"screen","best_alln_rank",0.99,1.1583,2,1826
+"screen","spearman_vs_partners",0.99,1.1583,0.659403347610001,1826
+"screen","max_realloc_pct",0.99,1.1583,18.62907062983,1826
+"screen","median_realloc_pct",0.99,1.1583,0.107903513270434,1826
+"screen","n_solved",0.99,1.1583,1826,1826
+"screen","n_unstable",0.99,1.1583,0,1826
+"screen","n_main_top20_unstable",0.99,1.1583,0,1826
+"screen","spearman_vs_main",0.99,1.3416,0.900764882874627,1821
+"screen","top20_shared",0.99,1.3416,8,1821
+"screen","top50_shared",0.99,1.3416,28,1821
+"screen","alln_in_top10",0.99,1.3416,4,1821
+"screen","best_alln_rank",0.99,1.3416,1,1821
+"screen","spearman_vs_partners",0.99,1.3416,0.662684857499285,1821
+"screen","max_realloc_pct",0.99,1.3416,34.4992568965889,1821
+"screen","median_realloc_pct",0.99,1.3416,0.242836100361408,1821
+"screen","n_solved",0.99,1.3416,1821,1821
+"screen","n_unstable",0.99,1.3416,5,1821
+"screen","n_main_top20_unstable",0.99,1.3416,1,1821
+"screen","spearman_vs_main",0.99,1.554,0.899391198967916,1808
+"screen","top20_shared",0.99,1.554,4,1808
+"screen","top50_shared",0.99,1.554,25,1808
+"screen","alln_in_top10",0.99,1.554,1,1808
+"screen","best_alln_rank",0.99,1.554,1,1808
+"screen","spearman_vs_partners",0.99,1.554,0.663552473956586,1808
+"screen","max_realloc_pct",0.99,1.554,31.4591219163888,1808
+"screen","median_realloc_pct",0.99,1.554,0.408309935511958,1808
+"screen","n_solved",0.99,1.554,1808,1808
+"screen","n_unstable",0.99,1.554,18,1808
+"screen","n_main_top20_unstable",0.99,1.554,7,1808
+"banc","spearman_vs_main",0.75,1.1583,0.994917162090594,1190
+"banc","pearson_vs_main",0.75,1.1583,0.981710616807333,1190
+"banc","top10_cells_shared",0.75,1.1583,9,1190
+"banc","max_realloc_pct",0.75,1.1583,6.34368832186332,1190
+"banc","median_realloc_pct",0.75,1.1583,0.257285386885889,1190
+"banc","n_channel_solves",0.75,1.1583,840,1190
+"banc","n_channel_unstable",0.75,1.1583,0,1190
+"banc","n_clusters_any_unstable",0.75,1.1583,0,1190
+"banc","spearman_vs_main",0.75,1.3416,0.996644580129857,1190
+"banc","pearson_vs_main",0.75,1.3416,0.988938425461161,1190
+"banc","top10_cells_shared",0.75,1.3416,9,1190
+"banc","max_realloc_pct",0.75,1.3416,14.1147298565437,1190
+"banc","median_realloc_pct",0.75,1.3416,0.578194852148052,1190
+"banc","n_channel_solves",0.75,1.3416,840,1190
+"banc","n_channel_unstable",0.75,1.3416,0,1190
+"banc","n_clusters_any_unstable",0.75,1.3416,0,1190
+"banc","spearman_vs_main",0.75,1.554,0.997995938433802,1190
+"banc","pearson_vs_main",0.75,1.554,0.994417471200231,1190
+"banc","top10_cells_shared",0.75,1.554,8,1190
+"banc","max_realloc_pct",0.75,1.554,25.5450233707881,1190
+"banc","median_realloc_pct",0.75,1.554,1.01475174888023,1190
+"banc","n_channel_solves",0.75,1.554,840,1190
+"banc","n_channel_unstable",0.75,1.554,0,1190
+"banc","n_clusters_any_unstable",0.75,1.554,0,1190
+"banc","spearman_vs_main",0.851677,1.1583,0.999303531103713,1190
+"banc","pearson_vs_main",0.851677,1.1583,0.994819877651299,1190
+"banc","top10_cells_shared",0.851677,1.1583,9,1190
+"banc","max_realloc_pct",0.851677,1.1583,7.95218629380371,1190
+"banc","median_realloc_pct",0.851677,1.1583,0.341624150626226,1190
+"banc","n_channel_solves",0.851677,1.1583,840,1190
+"banc","n_channel_unstable",0.851677,1.1583,0,1190
+"banc","n_clusters_any_unstable",0.851677,1.1583,0,1190
+"banc","spearman_vs_main",0.851677,1.3416,1,1190
+"banc","pearson_vs_main",0.851677,1.3416,1,1190
+"banc","top10_cells_shared",0.851677,1.3416,10,1190
+"banc","max_realloc_pct",0.851677,1.3416,21.3197100012321,1190
+"banc","median_realloc_pct",0.851677,1.3416,0.78403333851315,1190
+"banc","n_channel_solves",0.851677,1.3416,840,1190
+"banc","n_channel_unstable",0.851677,1.3416,0,1190
+"banc","n_clusters_any_unstable",0.851677,1.3416,0,1190
+"banc","spearman_vs_main",0.851677,1.554,0.997412897743367,1156
+"banc","pearson_vs_main",0.851677,1.554,0.988928581425475,1156
+"banc","top10_cells_shared",0.851677,1.554,7,1156
+"banc","max_realloc_pct",0.851677,1.554,39.4666618285837,1156
+"banc","median_realloc_pct",0.851677,1.554,1.31852175619821,1156
+"banc","n_channel_solves",0.851677,1.554,840,1156
+"banc","n_channel_unstable",0.851677,1.554,24,1156
+"banc","n_clusters_any_unstable",0.851677,1.554,1,1156
+"banc","spearman_vs_main",0.95,1.1583,0.997325746008322,1190
+"banc","pearson_vs_main",0.95,1.1583,0.993590297472733,1190
+"banc","top10_cells_shared",0.95,1.1583,8,1190
+"banc","max_realloc_pct",0.95,1.1583,13.3022774840479,1190
+"banc","median_realloc_pct",0.95,1.1583,0.440560950741763,1190
+"banc","n_channel_solves",0.95,1.1583,840,1190
+"banc","n_channel_unstable",0.95,1.1583,0,1190
+"banc","n_clusters_any_unstable",0.95,1.1583,0,1190
+"banc","spearman_vs_main",0.95,1.3416,0.993663876654429,1156
+"banc","pearson_vs_main",0.95,1.3416,0.982547550308716,1156
+"banc","top10_cells_shared",0.95,1.3416,7,1156
+"banc","max_realloc_pct",0.95,1.3416,28.4035858371587,1156
+"banc","median_realloc_pct",0.95,1.3416,1.01730562651491,1156
+"banc","n_channel_solves",0.95,1.3416,840,1156
+"banc","n_channel_unstable",0.95,1.3416,24,1156
+"banc","n_clusters_any_unstable",0.95,1.3416,1,1156
+"banc","spearman_vs_main",0.95,1.554,0.975590881282112,1122
+"banc","pearson_vs_main",0.95,1.554,0.906677687232207,1122
+"banc","top10_cells_shared",0.95,1.554,4,1122
+"banc","max_realloc_pct",0.95,1.554,32.1824373210358,1122
+"banc","median_realloc_pct",0.95,1.554,1.77770764843223,1122
+"banc","n_channel_solves",0.95,1.554,840,1122
+"banc","n_channel_unstable",0.95,1.554,49,1122
+"banc","n_clusters_any_unstable",0.95,1.554,3,1122
+"banc","spearman_vs_main",0.99,1.1583,0.992654280847442,1190
+"banc","pearson_vs_main",0.99,1.1583,0.977971134859231,1190
+"banc","top10_cells_shared",0.99,1.1583,7,1190
+"banc","max_realloc_pct",0.99,1.1583,18.8731990151194,1190
+"banc","median_realloc_pct",0.99,1.1583,0.499784427705745,1190
+"banc","n_channel_solves",0.99,1.1583,840,1190
+"banc","n_channel_unstable",0.99,1.1583,0,1190
+"banc","n_clusters_any_unstable",0.99,1.1583,0,1190
+"banc","spearman_vs_main",0.99,1.3416,0.983712209411055,1156
+"banc","pearson_vs_main",0.99,1.3416,0.948068516169845,1156
+"banc","top10_cells_shared",0.99,1.3416,6,1156
+"banc","max_realloc_pct",0.99,1.3416,36.4284265240772,1156
+"banc","median_realloc_pct",0.99,1.3416,1.15070462470696,1156
+"banc","n_channel_solves",0.99,1.3416,840,1156
+"banc","n_channel_unstable",0.99,1.3416,24,1156
+"banc","n_clusters_any_unstable",0.99,1.3416,1,1156
+"banc","spearman_vs_main",0.99,1.554,0.963942629541278,1122
+"banc","pearson_vs_main",0.99,1.554,0.876467114786936,1122
+"banc","top10_cells_shared",0.99,1.554,3,1122
+"banc","max_realloc_pct",0.99,1.554,41.8553765770651,1122
+"banc","median_realloc_pct",0.99,1.554,2.13809151174376,1122
+"banc","n_channel_solves",0.99,1.554,840,1122
+"banc","n_channel_unstable",0.99,1.554,49,1122
+"banc","n_clusters_any_unstable",0.99,1.554,3,1122
+"al_mip","spearman_vs_main|lowered|lateral horn",0.75,1.1583,0.847840739361827,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.75,1.1583,5,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.75,1.1583,0.689445547789639,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.75,1.1583,5,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.75,1.1583,0.774883861838712,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.75,1.1583,6,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.75,1.1583,0.627791372231745,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.75,1.1583,5,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.75,1.3416,0.86301774542466,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.75,1.3416,9,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.75,1.3416,0.762092050381686,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.75,1.3416,9,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.75,1.3416,0.862284981416888,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.75,1.3416,8,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.75,1.3416,0.860527620341408,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.75,1.3416,7,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.75,1.554,0.822180414373985,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.75,1.554,13,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.75,1.554,0.753487276985906,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.75,1.554,12,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.75,1.554,0.915194800726751,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.75,1.554,16,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.75,1.554,0.957267789441727,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.75,1.554,14,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.851677,1.1583,0.860324057085774,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.851677,1.1583,7,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.851677,1.1583,0.839129138078587,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.851677,1.1583,4,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.851677,1.1583,0.87494016232486,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.851677,1.1583,6,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.851677,1.1583,0.812930347478457,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.851677,1.1583,4,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.851677,1.3416,1,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.851677,1.3416,11,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.851677,1.3416,1,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.851677,1.3416,9,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.851677,1.3416,1,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.851677,1.3416,12,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.851677,1.3416,1,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.851677,1.3416,10,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.851677,1.554,0.947095097702971,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.851677,1.554,15,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.851677,1.554,0.944995005458464,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.851677,1.554,13,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.851677,1.554,0.928423245615966,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.851677,1.554,16,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.851677,1.554,0.921093264992839,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.851677,1.554,17,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.95,1.1583,0.777415141262682,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.95,1.1583,6,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.95,1.1583,0.612794211972486,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.95,1.1583,5,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.95,1.1583,0.88396979932988,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.95,1.1583,9,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.95,1.1583,0.899435557543067,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.95,1.1583,9,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.95,1.3416,0.888444371296707,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.95,1.3416,10,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.95,1.3416,0.73151387884533,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.95,1.3416,6,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.95,1.3416,0.885167172698192,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.95,1.3416,13,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.95,1.3416,0.851429259990174,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.95,1.3416,16,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.95,1.554,0.927884360719123,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.95,1.554,17,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.95,1.554,0.817737597014278,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.95,1.554,10,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.95,1.554,NA,0
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.95,1.554,NA,0
+"al_mip","spearman_vs_main|lowered|lateral horn",0.99,1.1583,0.732404336626893,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.99,1.1583,8,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.99,1.1583,0.742355980218165,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.99,1.1583,5,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.99,1.1583,0.83720428454235,61
+"al_mip","max_abs_rank_change|raised|lateral horn",0.99,1.1583,8,61
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.99,1.1583,0.77130779143705,61
+"al_mip","max_abs_rank_change|raised|Kenyon cells",0.99,1.1583,8,61
+"al_mip","spearman_vs_main|lowered|lateral horn",0.99,1.3416,0.8426283883513,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.99,1.3416,12,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.99,1.3416,0.741923281042208,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.99,1.3416,7,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.99,1.3416,NA,0
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.99,1.3416,NA,0
+"al_mip","spearman_vs_main|lowered|lateral horn",0.99,1.554,0.922189538735149,61
+"al_mip","max_abs_rank_change|lowered|lateral horn",0.99,1.554,17,61
+"al_mip","spearman_vs_main|lowered|Kenyon cells",0.99,1.554,0.810446258217838,61
+"al_mip","max_abs_rank_change|lowered|Kenyon cells",0.99,1.554,10,61
+"al_mip","spearman_vs_main|raised|lateral horn",0.99,1.554,NA,0
+"al_mip","spearman_vs_main|raised|Kenyon cells",0.99,1.554,NA,0

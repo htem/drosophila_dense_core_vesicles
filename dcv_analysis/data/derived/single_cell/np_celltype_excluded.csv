@@ -1,0 +1,5 @@
+arm,cell_type,n_cells,reason
+CX,EL*,291,identity marked uncertain by the atlas (trailing asterisk)
+CX,PEN_a(PEN1)*,247,identity marked uncertain by the atlas (trailing asterisk)
+CX,PFGs*,278,identity marked uncertain by the atlas (trailing asterisk)
+CX,vDeltaM*,1180,identity marked uncertain by the atlas (trailing asterisk)

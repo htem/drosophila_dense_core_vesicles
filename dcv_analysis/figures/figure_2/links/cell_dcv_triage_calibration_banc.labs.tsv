@@ -1,0 +1,2 @@
+title	The NP threshold, fold by fold
+subtitle	BANC: the NP threshold t is the p(NP) that keeps 80% of held-out known-NP DCVs pooled over the five folds (t = 0.19). Above, per held-out fold, the share of known-NP DCVs at or above t (filled; gray, one dot per NP cell type in the fold) and the share of non-NP, 5-HT and OA DCVs at or above t (open); dashed, 80%. Below, the threshold each fold alone would give (dashed, the pooled t).

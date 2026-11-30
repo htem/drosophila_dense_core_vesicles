@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 4.201,
+  "left": 3.1572,
+  "right": 10.7269,
+  "top": 1.9404,
+  "bottom": 3.0088,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "fca_muscle_npr_expression_singlecell",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

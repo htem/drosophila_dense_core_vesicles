@@ -1,0 +1,34 @@
+FAFB: 109,406 neurons in 8,000 types; score_dcv median -0.11; null 95th pct 0.88, 99th pct 2.89 (cut-off); beyond the cut-off 1.1% (1,201); null beyond its own 99th 1.0% by construction; neurons with >= 1 process 9.0%; types with both sides 7,524, Spearman L-R of median score 0.35
+  fafb DNc01: n 2; score_dcv 2.97(r), 0.22(l); pct among matched 0.96, 0.84; beyond 1/2; processes 9, 6; NP-DCVs in processes 226, 76; matched mean NP-DCVs 28.0, 65.0
+  fafb DNc02: n 2; score_dcv -1.22(l), 2.08(r); pct among matched 0.50, 0.95; beyond 0/2; processes 3, 11; NP-DCVs in processes 14, 239; matched mean NP-DCVs 34.0, 55.7
+  fafb s-LNv_b: n 8; score_dcv -4.55(r), -4.44(r), -2.20(r), -1.00(l), -4.38(l), -2.70(r), -0.75(l), -4.15(l); pct among matched 0.19, 0.18, 0.44, 0.49, 0.20, 0.43, 0.66, 0.23; beyond 0/8; processes 0, 0, 1, 2, 0, 1, 1, 0; NP-DCVs in processes 0, 0, 6, 8, 0, 2, 5, 0; matched mean NP-DCVs 22.4, 20.7, 31.2, 17.0, 19.8, 18.6, 9.1, 16.8
+  fafb s-LNv_a: n 2; score_dcv -2.74(r), -0.76(l); pct among matched 0.42, 0.64; beyond 0/2; processes 1, 2; NP-DCVs in processes 5, 40; matched mean NP-DCVs 39.0, 68.5
+  fafb l-LNv: n 8; score_dcv 0.74(r), 0.00(l), 3.30(r), 0.67(l), 2.88(r), -6.70(l), 0.62(r), 3.08(l); pct among matched 0.88, 0.50, 0.98, 0.78, 0.98, 0.24, 0.86, 0.98; beyond 2/8; processes 3, 0, 11, 5, 6, 0, 4, 7; NP-DCVs in processes 87, 0, 568, 29, 460, 0, 73, 567; matched mean NP-DCVs 51.6, 0.0, 56.7, 17.9, 61.5, 103.2, 47.3, 65.9
+  fafb DN1pA: n 8; score_dcv 1.47(l), 3.81(r), 2.32(l), 3.32(r), 1.37(r), 1.09(l), -5.07(r), 0.73(l); pct among matched 0.86, 1.00, 0.94, 1.00, 0.87, 0.82, 0.35, 0.78; beyond 2/8; processes 3, 5, 4, 5, 4, 3, 0, 3; NP-DCVs in processes 81, 312, 106, 214, 67, 55, 0, 48; matched mean NP-DCVs 28.6, 21.3, 20.5, 20.6, 25.4, 25.3, 32.5, 28.5
+  fafb KCg-m: n 1999; median score_dcv -0.21; beyond 93/1999 (4.7%); median pct among matched 0.48
+  fafb OCC02b: n 15; score_dcv 3.02(r), 3.12(l), 2.81(l), 1.58(r), 1.78(l), 2.53(r), 2.18(l), -0.70(l), 2.44(l), -0.60(r), -0.75(r), 4.67(l), 4.66(r), -0.29(r), 3.06(r); pct among matched 0.98, 0.98, 1.00, 1.00, 0.94, 1.00, 0.98, 0.45, 0.96, 0.47, 0.48, 1.00, 1.00, 0.48, 0.98; beyond 5/15; processes 1, 1, 2, 1, 1, 1, 5, 0, 2, 0, 0, 2, 1, 0, 1; NP-DCVs in processes 13, 16, 6, 2, 6, 5, 21, 0, 16, 0, 0, 28, 34, 0, 11; matched mean NP-DCVs 0.7, 1.0, 0.0, 0.0, 1.0, 0.0, 3.9, 0.6, 2.1, 0.5, 0.7, 0.1, 0.4, 0.2, 0.4
+  fafb Dm20: n 87; median score_dcv 0.29; beyond 23/87 (26.4%); median pct among matched 0.85
+  fafb IbSpsP: n 30; median score_dcv 1.04; beyond 9/30 (30.0%); median pct among matched 0.90
+  fafb TmY15: n 250; median score_dcv -0.33; beyond 17/250 (6.8%); median pct among matched 0.48
+  fafb Lai: n 261; median score_dcv 0.73; beyond 25/261 (9.6%); median pct among matched 0.87
+  fafb CB2919: n 5; score_dcv 3.32(l), 5.66(l), -1.55(r), 5.09(l), 2.66(r); pct among matched 0.98, 1.00, 0.45, 1.00, 0.96; beyond 3/5; processes 2, 3, 0, 1, 3; NP-DCVs in processes 25, 92, 0, 33, 45; matched mean NP-DCVs 1.6, 0.8, 1.9, 0.0, 6.3
+  fafb MLt5: n 61; median score_dcv -0.06; beyond 10/61 (16.4%); median pct among matched 0.49
+  fafb T1: n 1159; median score_dcv 1.19; beyond 86/1159 (7.4%); median pct among matched 0.89
+  fafb L2: n 1318; median score_dcv -1.08; beyond 5/1318 (0.4%); median pct among matched 0.45
+BANC: 118,329 neurons in 10,965 types; score_dcv median -0.21; null 95th pct 1.53, 99th pct 3.01 (cut-off); beyond the cut-off 1.0% (1,209); null beyond its own 99th 1.0% by construction; neurons with >= 1 process 14.9%; types with both sides 8,367, Spearman L-R of median score 0.25
+  banc DNc01: n 1; score_dcv 1.20(r); pct among matched 0.86; beyond 0/1; processes 3; NP-DCVs in processes 71; matched mean NP-DCVs 30.4
+  banc DNc02: n 3; score_dcv 1.05(l), 0.45(l), 1.53(l); pct among matched 0.84, 0.78, 0.92; beyond 0/3; processes 4, 6, 6; NP-DCVs in processes 89, 41, 103; matched mean NP-DCVs 42.6, 29.7, 35.0
+  banc s-LNv_b: n 8; score_dcv 0.84(l), 0.47(r), 2.50(l), -1.64(l), -1.61(l), 0.70(r), -0.46(r), 0.77(r); pct among matched 0.85, 0.73, 0.98, 0.47, 0.41, 0.81, 0.60, 0.82; beyond 0/8; processes 4, 3, 2, 3, 1, 4, 1, 2; NP-DCVs in processes 58, 31, 98, 11, 11, 59, 24, 57; matched mean NP-DCVs 31.9, 22.1, 16.5, 36.4, 35.6, 36.0, 33.4, 33.1
+  banc s-LNv_a: n 2; score_dcv -5.20(r), -5.63(l); pct among matched 0.12, 0.12; beyond 0/2; processes 0, 0; NP-DCVs in processes 0, 0; matched mean NP-DCVs 35.7, 48.6
+  banc l-LNv: n 6; score_dcv -1.32(l), -1.42(r), -1.32(r), -0.72(l), 0.64(l), -6.32(r); pct among matched 0.54, 0.58, 0.62, 0.68, 0.78, 0.19; beyond 0/6; processes 2, 1, 1, 3, 3, 0; NP-DCVs in processes 33, 28, 29, 46, 128, 0; matched mean NP-DCVs 83.6, 76.7, 73.7, 76.7, 82.0, 79.1
+  banc DN1pA: n 9; score_dcv -1.04(l), 1.42(l), 2.03(l), -1.32(r), -0.43(r), -5.34(r), -5.00(r), 1.14(l), -1.33(l); pct among matched 0.64, 0.86, 0.94, 0.57, 0.60, 0.15, 0.21, 0.85, 0.54; beyond 0/9; processes 3, 3, 5, 2, 3, 0, 0, 5, 2; NP-DCVs in processes 15, 72, 209, 14, 13, 0, 0, 77, 19; matched mean NP-DCVs 32.0, 26.3, 50.6, 36.5, 17.8, 39.4, 30.9, 34.3, 49.3
+  banc KCg-m: n 1807; median score_dcv -0.53; beyond 86/1807 (4.8%); median pct among matched 0.45
+  banc OCC02b: n 6; score_dcv 1.27(l), -1.54(l), -0.44(r), 1.38(l), 3.32(l), 3.37(l); pct among matched 0.90, 0.41, 0.82, 0.87, 1.00, 0.99; beyond 2/6; processes 1, 0, 1, 2, 2, 2; NP-DCVs in processes 4, 0, 2, 5, 14, 25; matched mean NP-DCVs 1.1, 1.9, 3.1, 1.3, 0.5, 1.5
+  banc Dm20: n 37; median score_dcv 0.00; beyond 3/37 (8.1%); median pct among matched 0.50
+  banc IbSpsP: n 27; median score_dcv 0.43; beyond 4/27 (14.8%); median pct among matched 0.88
+  banc TmY15: n 65; median score_dcv -0.19; beyond 0/65 (0.0%); median pct among matched 0.48
+  banc Lai: n 23; median score_dcv -0.14; beyond 0/23 (0.0%); median pct among matched 0.49
+  banc CB2919: n 10; score_dcv 0.15(r), -0.53(l), 0.87(r), 4.81(l), -1.26(r), -0.60(r), -0.71(r), -1.46(l), 2.53(r), 1.10(r); pct among matched 0.85, 0.47, 0.83, 1.00, 0.40, 0.44, 0.45, 0.42, 0.98, 0.90; beyond 1/10; processes 1, 0, 1, 1, 0, 0, 0, 0, 1, 1; NP-DCVs in processes 2, 0, 4, 85, 0, 0, 0, 0, 20, 4; matched mean NP-DCVs 1.7, 0.4, 1.7, 2.1, 1.4, 0.5, 0.6, 1.8, 2.6, 1.3
+  banc MLt5: n 29; median score_dcv -0.57; beyond 1/29 (3.4%); median pct among matched 0.46
+  banc T1: n 825; median score_dcv 0.00; beyond 5/825 (0.6%); median pct among matched 0.50
+  banc L2: n 110; median score_dcv -0.06; beyond 2/110 (1.8%); median pct among matched 0.49

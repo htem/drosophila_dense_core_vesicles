@@ -1,0 +1,13 @@
+"set","y","x","rho","p","n","coef_group_rank","p_perm"
+"6d sensory channels","rho_type","seed axonal DCV density",0.722230710466005,1.42119409232307e-06,34,NA,NA
+"6d sensory channels","rho_type_spec","seed axonal DCV density",0.712146676852559,2.31806183144705e-06,34,NA,NA
+"6d sensory channels","rho_type","seed share in DCV-rich types",0.436435162870679,0.00986611482484371,34,NA,NA
+"6d sensory channels (>= 4 seeds)","rho_type","seed axonal DCV density",0.688669950738916,3.62435901022966e-05,29,NA,NA
+"6f efferent classes","rho_type","seed soma DCV density",0.425510923185342,0.00398281264142175,44,NA,NA
+"6f efferent classes","rho_type_spec","seed soma DCV density",0.392248062015504,0.00845242443694393,44,NA,NA
+"6f efferent classes","rho_type","seed share in DCV-rich types",0.460893064034301,0.00164113751241321,44,NA,NA
+"6f efferent classes (>= 4 seeds)","rho_type","seed soma DCV density",0.648943270300334,0.000104789879204489,30,NA,NA
+"6d internal vs external, adjusting seed DCV","rho_type",NA,NA,NA,34,8.98797250859107,0.0003999600039996
+"6d internal vs external, adjusting seed DCV","rho_type_spec",NA,NA,NA,34,9.24341351660939,0.0001999800019998
+"6f NSC vs skeletal motor, adjusting seed DCV","rho_type",NA,NA,NA,39,12.1724855082083,9.99900009999e-05
+"6f NSC vs skeletal motor, adjusting seed DCV","rho_type_spec",NA,NA,NA,39,12.5218372494358,0.0001999800019998

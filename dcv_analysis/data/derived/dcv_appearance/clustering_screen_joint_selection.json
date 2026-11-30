@@ -1,0 +1,13 @@
+{
+ "configs_scored": 34,
+ "configs_expected": 34,
+ "passing": [],
+ "selected": null,
+ "pass_counts": {
+  "T1": 0,
+  "T2": 0,
+  "T3": 24,
+  "T4": 4,
+  "not_collapsed": 34
+ }
+}

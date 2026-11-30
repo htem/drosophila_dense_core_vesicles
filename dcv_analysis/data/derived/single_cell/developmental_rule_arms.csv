@@ -1,0 +1,13 @@
+stage,region,dataset,source,cell_set,n_cells,n_cells_total,pct_retained_at_depth,median_umi,depth_umi,trio_ge2_pct,Nplp1_pct,dimm_pct,CrebA_pct,svr_pct,Phm_pct,drawn,note
+larva (L1),larva,GSE134722,Brunet Avalos 2019,elav+ neurons,1615,4708,60.2,4164,2817,61.981,16.471,0.495,5.449,34.056,38.762,True,neuron-restricted to match the other arms; elav+ because neither dataset ships a cell-class annotation
+larva (L1),larva,GSE134722,Brunet Avalos 2019,all cells,2833,4708,60.2,4164,2817,49.7,13.06,0.6,6.107,27.85,34.098,False,diagnostic only -- not commensurable with the neuron-restricted arms
+larva (L1),larva,GSE134722,Brunet Avalos 2019,repo+ glia,34,4708,60.2,4164,2817,26.471,8.824,0.0,14.706,11.765,26.471,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 12),embryo,GSE202987,Seroka 2022,elav+ neurons,4424,20038,54.0,3494,2817,0.0,0.249,0.542,31.239,11.528,11.483,False,neuron-restricted to match the other arms; elav+ because neither dataset ships a cell-class annotation
+embryo (stage 12),embryo,GSE202987,Seroka 2022,all cells,10830,20038,54.0,3494,2817,0.0,0.139,0.295,34.238,10.268,11.533,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 12),embryo,GSE202987,Seroka 2022,repo+ glia,88,20038,54.0,3494,2817,0.0,0.0,0.0,56.818,15.909,20.455,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 14),embryo,GSE202987,Seroka 2022,elav+ neurons,3979,28045,36.2,1370,2817,0.478,0.377,0.729,35.084,12.792,11.51,False,neuron-restricted to match the other arms; elav+ because neither dataset ships a cell-class annotation
+embryo (stage 14),embryo,GSE202987,Seroka 2022,all cells,10142,28045,36.2,1370,2817,0.187,0.187,0.375,41.175,10.254,11.408,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 14),embryo,GSE202987,Seroka 2022,repo+ glia,159,28045,36.2,1370,2817,0.0,0.0,0.0,41.509,10.063,6.918,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 16),embryo,GSE202987,Seroka 2022,elav+ neurons,1606,24044,20.9,896,2817,6.04,1.806,1.059,17.808,23.163,11.955,True,neuron-restricted to match the other arms; elav+ because neither dataset ships a cell-class annotation
+embryo (stage 16),embryo,GSE202987,Seroka 2022,all cells,5017,24044,20.9,896,2817,2.153,0.638,0.478,29.579,14.391,12.657,False,diagnostic only -- not commensurable with the neuron-restricted arms
+embryo (stage 16),embryo,GSE202987,Seroka 2022,repo+ glia,81,24044,20.9,896,2817,2.469,0.0,1.235,23.457,18.519,11.111,False,diagnostic only -- not commensurable with the neuron-restricted arms

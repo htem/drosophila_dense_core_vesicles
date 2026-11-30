@@ -1,0 +1,11 @@
+Figure S20: departure of the channel ranking from the unmanipulated network
+---------------------------------------------------------------------------
+Date: 2026-11-12 18:36:42
+
+Departure of the channel ranking from the unmanipulated network, per readout neuron then
+averaged, at the lateral horn (x) and the Kenyon cells (y), for each of the 20 AL modulators. Unsigned
+operator, other sensory channels silenced, pin 0.852; gain x1.3416, time constant x3. Dashed = equality.
+Table: data/derived/influence/al_neuromod_lhon_vs_kc_within_neuron_sil.csv (unsigned rows).
+  time constant, rank departure n=20 | lateral horn more 10, Kenyon cells more 10 | Wilcoxon p=0.84 | Spearman(LH, KC) 0.94
+  gain, rank departure         n=20 | lateral horn more 20, Kenyon cells more  0 | Wilcoxon p=1.9e-06 | Spearman(LH, KC) 1.00
+  gain, share moved            n=20 | lateral horn more  2, Kenyon cells more 18 | Wilcoxon p=1.9e-05 | Spearman(LH, KC) 0.99

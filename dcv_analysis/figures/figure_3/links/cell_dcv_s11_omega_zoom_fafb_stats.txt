@@ -1,0 +1,5 @@
+Date: 2026-11-29
+Producer: R/figures/panels_omega_flywire_profile.R (build_omega_zoom; Figure S11, 3.425 in slot; Figure 3j's zoom until 2026-11-19)
+Neurons: 720575940642237344, 720575940631973089 (both left s-LNv_b carrying sites 1, 2, 3, FlyWire v783, frontal view as S11 / 3j).
+Window: 92 x 74 um around the sites (full-resolution mesh crop); NP-DCVs in the window: 2308 (final FAFB NP table); sites ringed and numbered as in the five-site gallery; scale bar 5 um.
+CATMAID omega profiles (near-black dots) and docked DCVs (open circles): Hofbauer et al. / McKim annotations transformed FAFB14 -> FlyWire and matched to v783 roots (python/presynapse/omega_slnv.py -> data/derived/presynapse/omega_slnv_points.csv). On the drawn neurons: omega 720575940631973089 11, 720575940642237344 4 (15 of 59 annotated omega points; the rest sit on the other s-LNvs); docked 720575940631973089 7, 720575940642237344 19 (26 of 89).

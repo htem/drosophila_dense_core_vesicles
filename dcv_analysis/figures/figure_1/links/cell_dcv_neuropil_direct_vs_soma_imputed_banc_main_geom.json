@@ -1,0 +1,12 @@
+{
+  "w_in": 2.41,
+  "h_in": 2.45,
+  "left": 0.6447,
+  "right": 2.2947,
+  "top": 0.0827,
+  "bottom": 1.7327,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_neuropil_direct_vs_soma_imputed_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

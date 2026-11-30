@@ -1,0 +1,46 @@
+{
+ "noise": {
+  "mean": -0.29924,
+  "sd": 0.27246
+ },
+ "source": "BANC training crops of the final population, 20,000, seed 0",
+ "rule": "Measured once, on BANC TRAINING crops of the final population (split \"train\"; 20,000 drawn with seed 0): each crop is normalised as q64z\nnormalises it (EM / pn_ref - 1, pn_ref the 95th percentile of the real blurred surround), and its pixels OUTSIDE the own mask dilated 6 px\nare its normalised surround. noise.mean = the median over crops of the surround's mean; noise.sd = the median over crops of its SD.\nThe same is measured on FAFB and BANC test crops and written beside it (parity table), but only the BANC training values are used, in\nboth datasets. Writes data/dcv_new/fig2_q64z_noise.json. Usage: q64z_noise_2t.py   (CPU, O2; reads the population stores)",
+ "measured": [
+  {
+   "dataset": "banc",
+   "split": "train",
+   "crops": 20000,
+   "mean_median": -0.29923735558986664,
+   "sd_median": 0.27245935797691345,
+   "sd_q10": 0.20702779591083526,
+   "sd_q90": 0.3214122802019119
+  },
+  {
+   "dataset": "banc",
+   "split": "test",
+   "crops": 20000,
+   "mean_median": -0.30052274465560913,
+   "sd_median": 0.2695639729499817,
+   "sd_q10": 0.20462158620357512,
+   "sd_q90": 0.32076609432697295
+  },
+  {
+   "dataset": "fafb",
+   "split": "train",
+   "crops": 20000,
+   "mean_median": -0.15846596658229828,
+   "sd_median": 0.14568636566400528,
+   "sd_q10": 0.10088955387473106,
+   "sd_q90": 0.19181592017412186
+  },
+  {
+   "dataset": "fafb",
+   "split": "test",
+   "crops": 20000,
+   "mean_median": -0.15585944801568985,
+   "sd_median": 0.14322476089000702,
+   "sd_q10": 0.09935318976640702,
+   "sd_q90": 0.18676957935094834
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Co-control by sensory influence"
+"subtitle"	"38 endocrine cell types by 107 sensory sub-classes, 100% of cells filled. Silenced full-graph influence (every other sensory channel silenced while one is seeded), adjusted and seed-normalized. The raw cosine of these profiles SATURATES (quartiles 0.997 / 0.998 / 0.999), so each type's sub-classes are ranked within the type and centered before the cosine UMAP -- i.e. Spearman rho, quartiles 0.829 / 0.911 / 0.953; same-ganglion pairs mean 0.891 against 0.876 across."
+"caption"	

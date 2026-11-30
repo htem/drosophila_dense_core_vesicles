@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Whole-cell DCV detections, BANC"
+"subtitle"	"Frontal view, maximal projection. 225,168,143 detections (v2 export), each counted once at its widest section, in 2.76 um cubes; each pixel takes the densest cube along the viewing axis. 38,102 occupied bins, colored by their percentile among this map's own occupied bins. Scale bar 200 um."
+"caption"	

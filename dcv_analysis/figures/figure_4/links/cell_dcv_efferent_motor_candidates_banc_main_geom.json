@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 1.8676,
+  "left": 0,
+  "right": 10.7822,
+  "top": 0.02,
+  "bottom": 1.8476,
+  "n_panels": 5,
+  "x_axis": false,
+  "asset": "cell_dcv_efferent_motor_candidates_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

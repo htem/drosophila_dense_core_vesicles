@@ -1,0 +1,25 @@
+Figure 5. DCV-rich afferents and networks of internal senses and endocrine outputs.
+
+Afferent (sensory) neurons in BANC. A few types, mostly internal-organ and nociceptive sensors,
+carry many DCVs in their axons and wire onto DCV-rich targets; the neurons nearest
+internal-organ channels (d), and the neurons upstream of neurosecretory and visceral-motor
+outputs (e), are DCV-rich too.
+
+(a) Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical
+nerve.
+
+(b) Four DCV-rich afferent types: the neuron's mesh (gray), its whole-cell DCVs (gold) and its
+presynapses (red), with one marker size per view, not to scale; each view has its own scale
+bar. Right of each, EM of one axonal bouton: DCV masks on the section (gold), and dashed, those
+on the sections immediately above and below; bar 500 nm.
+
+(c) Afferent DCV density against that of its intrinsic targets.
+
+(d) Per sensory channel: influence onto downstream neurons against their DCV density.
+Internal-organ channels in the visceral hue of (a) and (c); open circles, channels with fewer
+than 4 seeds; bold, channels named in the text.
+
+(e) Per efferent class: influence of upstream neurons onto it against their DCV density.
+Neurosecretory cells (NSC) in the visceral / circulatory super-class hue.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Ground-truth somata across the BANC brain AND nerve cord"
+"subtitle"	"Drawn on the SAME physical window as (a) -- both panels span 1,000 um with coord_equal, and this panel gets twice the page width because it carries two facets, so one facet is the same size as (a). Any remaining size difference is projection, not scale: BANC is shown in its own rotation. Blue: the 46 BANC cell bodies annotated to train and evaluate the detector (45 drawn; 1 has no position in the annotation), of which 15 are in the nerve cord. Gray: the brain and nerve-cord neuropil meshes. Brain (frontal view) left, nerve cord (ventral view) right, each in its own rotation; a single frontal projection stacks the nerve cord behind the brain."
+"caption"	

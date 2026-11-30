@@ -1,0 +1,31 @@
+modulator,cell_type,cell_class,fafb_cell_class,n_neurons,source
+CB1402,CB1402,AL centrifugal,lateral_horn_local_neuron,3,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+CB1432,CB1432,AL centrifugal,lateral_horn_local_neuron,4,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+CB1619,CB1619,AL centrifugal,lateral_horn_local_neuron,4,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+CB2141,CB2141,AL centrifugal,other,3,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+CB2731,CB2731,AL centrifugal,lateral_horn_local_neuron,4,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+CSD,CSD,AL centrifugal,other,2,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+DNc01,DNc01,AL centrifugal,descending_neuron,2,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+LHPD4a1,LHPD4a1,AL centrifugal,lateral_horn_local_neuron,8,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+OA-VUMa2,OA-VUMa2,AL centrifugal,other,2,"data/derived/influence/al_neuromod_centrifugal_pool.csv (output into the AL >= 40%, >= 200 synapses)"
+ORN_DM1_rcp,ORN_DM1,olfactory_receptor_neuron,olfactory_receptor_neuron,68,data/fafb/fafb_783_meta_np.csv cell_class
+ORN_DM1_src,ORN_DM1,olfactory_receptor_neuron,olfactory_receptor_neuron,68,data/fafb/fafb_783_meta_np.csv cell_class
+ORN_DM5_rcp,ORN_DM5,olfactory_receptor_neuron,olfactory_receptor_neuron,42,data/fafb/fafb_783_meta_np.csv cell_class
+ORN_DM5_src,ORN_DM5,olfactory_receptor_neuron,olfactory_receptor_neuron,42,data/fafb/fafb_783_meta_np.csv cell_class
+VP2+Z_lvPN,CB3623,antennal_lobe_projection_neuron,antennal_lobe_projection_neuron,6,"data/fafb/fafb_783_meta_np.csv cell_class via CB3623, the swept cell type"
+lLN10,lLN10,antennal_lobe_local_neuron,antennal_lobe_local_neuron,2,data/fafb/fafb_783_meta_np.csv cell_class
+lLN2P_b,lLN2P_b,antennal_lobe_local_neuron,antennal_lobe_local_neuron,12,data/fafb/fafb_783_meta_np.csv cell_class
+lLN2T_c,lLN2T_c,antennal_lobe_local_neuron,antennal_lobe_local_neuron,3,data/fafb/fafb_783_meta_np.csv cell_class
+lLN2T_e,lLN2T_e,antennal_lobe_local_neuron,antennal_lobe_local_neuron,4,data/fafb/fafb_783_meta_np.csv cell_class
+lLN2X03,lLN2X03,antennal_lobe_local_neuron,antennal_lobe_local_neuron,6,data/fafb/fafb_783_meta_np.csv cell_class
+v2LN30,v2LN30,antennal_lobe_local_neuron,antennal_lobe_local_neuron,2,data/fafb/fafb_783_meta_np.csv cell_class
+v2LN32,v2LN32,antennal_lobe_local_neuron,antennal_lobe_local_neuron,2,data/fafb/fafb_783_meta_np.csv cell_class
+v2LN36,v2LN36,antennal_lobe_local_neuron,antennal_lobe_local_neuron,2,data/fafb/fafb_783_meta_np.csv cell_class
+TRN_VP3b_src,TRN_VP3b,thermosensory_receptor_neuron,thermosensory_receptor_neuron,2,"the one antennal receptor-neuron type DCV-rich by axonal cell-DCV density (data/thresholds/cell_dcv_threshold.rds); python/fig7_al_extra_modulators.py"
+LH_C14,DN1-l,lateral_horn_neuron,lateral_horn_neuron,2,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C21,SLP313,lateral_horn_neuron,lateral_horn_neuron,2,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C22,LHAV7a7; LHPV8a1; MB-C1,lateral_horn_neuron,lateral_horn_neuron,11,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C29,CB1134; CB1217; CB1483; CB1939; CB1981; CB2387; CB2731; CB2757; CB2798; CB2914; CB2984; LHAV6c1b; LHCENT1; LHCENT12a; LHCENT12b; LHCENT2; LHPV12a1; LHPV4a10,lateral_horn_neuron,lateral_horn_neuron,75,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C30,CB1247; CB2107; CB2111; CB2378; CB2691; CB2725; CB2739; CB2755; CB2782; CB2854; LHAV4j1; LHPV4a8; LHPV4b1,lateral_horn_neuron,lateral_horn_neuron,40,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C31,CB1160; CB1195; CB1258; CB1286; CB1293; CB1363; CB1402; CB1432; CB1619; CB2480; CB2707; CB2729; CB2770; CB2920; CB3047; LHAV4b2; LHAV4d1; LHPD4a1; LHPD4b1a; LHPD4b1b; LHPV2b5; LHPV4b3; LHPV5b1; LHPV6l1,lateral_horn_neuron,lateral_horn_neuron,126,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"
+LH_C32,CB1401,lateral_horn_neuron,lateral_horn_neuron,9,"DCV-rich lateral-horn types with >= 5% of output onto AL PNs, pooled by Figure 6 cluster (refit clusters, 2d3579ff2); python/influence/al_neuromod_extra_modulators.py"

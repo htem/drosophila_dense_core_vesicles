@@ -1,0 +1,12 @@
+{
+  "w_in": 4.6172,
+  "h_in": 3.2,
+  "left": 0.5876,
+  "right": 4.4789,
+  "top": 0.9866,
+  "bottom": 2.4623,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_s13v3_class_compartments_fafb_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

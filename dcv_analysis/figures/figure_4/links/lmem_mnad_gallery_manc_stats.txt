@@ -1,0 +1,16 @@
+MNad types matched to light microscopy (M. Zandawala): BANC meshes and one MANC soma EM field
+---------------------------------------------------------------------------------------------
+Date: 2026-11-09 22:56:46
+
+Types: 11 (MNad13, MNad59, MNad38, MNad27, MNad18, MNad21, MNad25, MNad52, MNad03, MNad07, MNad37); EM tile scale 0.53 of Meet's render
+BANC neurons drawn per type (manc_cell_type, malecns_cell_type or cell_type == the MNad name, ASB 2026-11-09; NBLAST-only and 'auto:' calls left out; banc_888): MNad13 12, MNad59 0, MNad38 1, MNad27 0, MNad18 11, MNad21 6, MNad25 4, MNad52 2, MNad03 8, MNad07 4, MNad37 0
+BANC neurons matched before the neck cut: MNad13 12, MNad59 0, MNad38 1, MNad27 0, MNad18 11, MNad21 6, MNad25 4, MNad52 2, MNad03 8, MNad07 4, MNad37 0
+Types with no BANC counterpart (n = 0) keep their tile, with the neuropil and the note "no BANC match"; tile titles give n, BANC neurons drawn
+MNad59, MNad37: no BANC neuron by any of seven routes (manc_cell_type, cell_type, malecns_cell_type, manc_match, manc_nblast_match, malecns_match, malecns_nblast_match; checked 2026-11-09)
+MNad27: no BANC match by type name. Three BANC neurons NBLAST-match MANC MNad27 (720575941628672825, 720575941632513004, 720575941513405786; BANC EFFabg36, EFFabg36, EFFabg38), but both type columns call them MNad18 (one MNad21 by malecns_cell_type), so they are drawn on those tiles, not on MNad27's
+BANC meshes: opaque dark grey #505050; window cut to COURT_vnc_MetaNM-T3 + COURT_vnc_ABDNM plus the drawn neurons (x [458505, 665140], y [-1011829, -683243] rotated nm, 206635 nm wide); mesh scale bar 100 um on the first tile
+EM fields 10 um across (MANC, one soma per type); scale bar 2 um
+EM circles cut from Meet's page by their own fitted ring, transparent outside it; ring diameters on his 300 dpi page, 857.8-864.3 px
+LM image: data/lm_images/manc_Lk.png, 'Lk > GFP', field 282 um wide; scale bar 50 um
+Source of the EM circles and LM image: data/meet_galleries/manc_mnad_gallery.pdf (M. Zandawala, final 2026-10-23)
+producer: R/figures/panels_lmem_galleries.R (BANC meshes via panels_cluster_anatomy_gallery.R, EM crops from Meet's page, layout, labels)

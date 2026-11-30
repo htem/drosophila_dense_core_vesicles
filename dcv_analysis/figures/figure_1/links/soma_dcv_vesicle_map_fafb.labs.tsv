@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Soma DCV detections, FAFB"
+"subtitle"	"Frontal view. 46,997,035 detections (v2 export), each counted once at its largest section, in 2.0 um columns through the whole brain. 50,355 occupied bins, colored by their percentile among this map's own occupied bins. Scale bar 200 um. The soma model detects only within somata, so it draws the soma rind."
+"caption"	

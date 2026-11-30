@@ -1,0 +1,130 @@
+###########################################################################
+####  S7(b): can a neuropeptidergic cell hear its own peptide?         ####
+###########################################################################
+# Auto-receptor analysis: whether a neuropeptide transcript and one of its de-orphaned receptors are
+# co-detected more often than chance, pair by pair.
+#
+# Nothing is re-derived here: `python/single_cell/autocrine_peptide_receptor.py` computes it and its outputs are
+# committed; this file only draws them, so there is one version of each number the text quotes.
+#
+#   source("R/startup/load_light.R"); source("R/figures/panels_autocrine_pairs.R")
+#   build_autocrine_pairs_panel()
+suppressMessages({ library(dplyr); library(ggplot2) })
+
+AC_SRC  <- "data/derived/single_cell/allen_autocrine_pairs.csv"
+AC_SUM  <- "data/derived/single_cell/allen_autocrine_summary.csv"
+AC_FIG  <- "figure_1"                    # S7 draws from figure_2/links
+AC_NAME <- "np_autocrine_pairs_singlecell"
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # local house helpers (.hx_w: gutter-net saved width)
+AC_W    <- .hx_w(PAGE_W)                 # full width less the 8 pt tag gutter, / 0.625
+# The pairs run along x, where the full page width gives each of the 49 a 0.22 in saved pitch --
+# room for 9 pt rotated names -- and the panel stays short so S7(a) can take the height its 59
+# gene labels need.
+AC_H    <- 2.3   # 2.3, leaving room for S7(c), the exosome genes; the plot band above 2x is mostly empty, labels keep their height
+
+build_autocrine_pairs_panel <- function() {
+  if (!file.exists(AC_SRC)) stop("panels_autocrine_pairs: ", AC_SRC, " ABSENT -- build it with ",
+                                 "python3 python/single_cell/autocrine_peptide_receptor.py")
+  d <- readr::read_csv(AC_SRC, show_col_types = FALSE, progress = FALSE)
+  s <- readr::read_csv(AC_SUM, show_col_types = FALSE, progress = FALSE)
+  getq <- function(q) { v <- s$value[s$quantity == q]; if (length(v)) as.numeric(v[1]) else NA_real_ }
+
+  # Significance is the panel's subject, so it is drawn rather than filtered away. The text asks whether
+  # co-occurrence beats chance, and 19 of the 49 pairs do not; hiding them would answer a different question.
+  # BH over the drawn pairs: the filter below is applied first so q is taken over exactly the pairs on the panel.
+  d <- d %>%
+    filter(is.finite(obs_over_exp), obs_over_exp > 0) %>%
+    mutate(pair = paste0(peptide, " -> ", receptor),
+           q_bh = stats::p.adjust(p_hypergeom_enriched, "BH"),
+           sig  = q_bh < 0.05,
+           # no statistic in the key: the test (BH q < 0.05, one-sided hypergeometric)
+           # is in the legend; every significant pair sits above chance, so "enriched" is exact
+           lab  = ifelse(sig, "enriched", "not enriched"),
+           # Confidence is drawn, not left to the legend. Without it a deorphanised pair and a
+           # best-guess one plot alike, which overstates how much of this rests on established
+           # pharmacology. `confidence` rides along in the producer's output from
+           # data/reference/peptide_receptor_pairs.csv (40 high, 9 medium among the scorable).
+           conf = factor(ifelse(confidence == "high", "deorphanized", "weaker evidence"),
+                         levels = c("deorphanized", "weaker evidence"))) %>%
+    filter(is.finite(obs_over_exp), obs_over_exp > 0) %>%
+    arrange(obs_over_exp) %>%
+    mutate(pair = factor(pair, levels = pair))
+  n_sig <- sum(d$sig); n_up <- sum(d$sig & d$obs_over_exp > 1)
+
+  p <- ggplot(d, aes(pair, obs_over_exp)) +
+    # Chance is the reference, so it is a drawn rule and not an axis label the reader must infer.
+    geom_hline(yintercept = 1, linewidth = 0.4, colour = unname(paper.cols[["dark_grey"]])) +
+    geom_segment(aes(y = 1, yend = obs_over_exp, xend = pair), linewidth = 0.3,
+                 colour = unname(paper.cols[["line_grey"]])) +
+    geom_point(aes(fill = lab, size = frac_pep_cells_with_receptor, shape = conf),
+               stroke = 0.25, colour = "grey25") +
+    # 21 circle / 24 triangle: both filled, so the significance fill still reads on either.
+    scale_shape_manual(values = c("deorphanized" = 21, "weaker evidence" = 24), name = NULL) +
+    # dark grey vs pale (house style): FAFB red is a dataset colour, not "significant"
+    scale_fill_manual(values = c("enriched" = house_col("mark_dark"),
+                                 "not enriched" = house_col("context")), name = NULL) +
+    # Peptide upright, receptor gene italic (FlyBase convention): "Ilp5/InR" is a
+    # product and a gene, so the label is plotmath, peptide in FlyBase case via np_symbol().
+    scale_x_discrete(labels = function(x) {
+      pr <- strsplit(as.character(x), " -> ", fixed = TRUE)
+      pep <- np_symbol(vapply(pr, `[`, "", 1)); rec <- vapply(pr, `[`, "", 2)
+      # 'peptide/receptor', receptor italic: the plotmath arrow drew from a non-Helvetica symbol font
+      parse(text = sprintf('plain("%s/")*italic("%s")', pep, rec))
+    }) +
+    scale_size_continuous(range = c(0.8, 3.0), name = "peptide+ cells also receptor+",   # One-line title
+                          labels = scales::percent_format(accuracy = 1)) +
+    labs(title = "Neuropeptide and cognate receptor co-detection, against chance",
+         subtitle = sprintf(paste(
+           "One point per curated peptide/receptor pair (%d scorable of %d in",
+           "data/reference/peptide_receptor_pairs.csv) in the Allen central-brain atlas. y is observed",
+           "co-detection over the independence expectation, so 1 is chance. %d of %d pairs clear",
+           "BH q < 0.05 (one-sided hypergeometric) and all %d of those sit above 1. Point size is the share of",
+           "peptide-expressing cells that also carry the receptor, which is 5-25%% for most pairs:",
+           "the enrichment is consistent but modest. Shape separates deorphanized pairs from those",
+           "resting on weaker evidence, so the two are not read as equally established."),
+           nrow(d), round(getq("n_pairs_scorable") + getq("n_pairs_unscorable")),
+           n_sig, nrow(d), n_up),
+         # 'obs / exp' (the full title does not fit); the legend defines it
+         # the meaning on the axis, the ratio in brackets (axes say what they measure, units in brackets)
+         y = "co-detection (obs / exp)", x = NULL) +
+    # The fill key loses its colour once `shape` is mapped: ggplot draws the fill guide with the
+    # default shape 19, which has no fill, so "not significant" and "P < 0.05" would be identical dark dots in the
+    # key. `override.aes` puts a fillable shape back.
+    # 49 pair names, none dropped: the 19 non-significant pairs are the point. The names run along x at a 0.22 in
+    # saved pitch, rotated to read bottom-up.
+    # the three keys on one line below
+    guides(fill  = guide_house_keys(nrow = 1, order = 1, override.aes = list(shape = 21, size = 2.6)),
+           # open swatches: filled grey70 would match the "not significant" key and the two would read as one
+           shape = guide_house_keys(nrow = 1, order = 2, override.aes = list(fill = "white", size = 2.6)),
+           size  = guide_house_keys(nrow = 1, order = 3)) +
+    theme_house(legend = "bottom") +
+    # pair names, 6 pt, Helvetica
+    theme(panel.grid.major.x = element_blank(), legend.spacing.x = grid::unit(.pu(6), "pt"),
+          axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))   # 90, never 60
+
+  save_panel(p, AC_NAME, AC_W, AC_H + label_block_height(plot_label_text(p), AC_W),
+             fig = AC_FIG, h_main = AC_H)   # two-line y title allowed; one line clips it
+
+  write_stat_sidecar(file.path("figures", AC_FIG, "links", AC_NAME),
+    "Autocrine capability: neuropeptide and cognate receptor co-detection (Allen central brain)", c(
+    sprintf("Pairs drawn: %d. Significant (one-sided hypergeometric, BH q < 0.05 over the drawn pairs): %d, of which above chance: %d.",
+            nrow(d), n_sig, n_up),
+    sprintf("Autocrine-capable share of all central-brain neurons: %.1f%% of %s.",
+            100 * getq("autocrine_capable_frac_all_neurons"),
+            format(s$n[s$quantity == "autocrine_capable_frac_all_neurons"][1], big.mark = ",")),
+    sprintf("Top pairs by obs/exp: %s",
+            paste(utils::tail(sprintf("%s %.2f", d$pair, d$obs_over_exp), 5), collapse = "; ")),
+    # Computed, not typed, so the count and the pairs above obs/exp 2 follow the data.
+    sprintf("ENRICHMENT IS MOSTLY MODEST -- %d of %d significant pairs sit below obs/exp 2 (above 2: %s),",
+            sum(d$sig & d$obs_over_exp < 2), n_sig,
+            paste(d$pair[d$obs_over_exp >= 2], collapse = ", ")),
+    "on co-detection rates of 5-25% for most pairs. The panel draws the non-significant pairs too, because the Doc's sentence asks",
+    "whether co-occurrence beats chance and hiding the ones that do not would answer a different",
+    "question.",
+    sprintf("Pair confidence IS drawn (shape): %d deorphanized, %d on weaker evidence.",
+            sum(d$conf == "deorphanized"), sum(d$conf == "weaker evidence")),
+    "Source: data/derived/single_cell/allen_autocrine_pairs.csv (python/single_cell/autocrine_peptide_receptor.py).",
+    "NOT re-derived here -- this file only draws the committed table."))
+  cat("wrote", AC_NAME, "-- OPEN THE PNG\n")
+  invisible(d)
+}

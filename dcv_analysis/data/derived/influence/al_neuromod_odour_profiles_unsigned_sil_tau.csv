@@ -1,0 +1,601 @@
+readout,modulator,n_set,category,modality,n_chan,cat,pct_base,pct_gain,pp_shift
+lateral horn,VP2+Z_lvPN,133,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,6.008252267106346,0.4652431986809555
+lateral horn,VP2+Z_lvPN,133,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.1281286067600975,0.5672877164056034
+lateral horn,VP2+Z_lvPN,133,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.299381698268761,0.5888087386644718
+lateral horn,VP2+Z_lvPN,133,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,5.995197856553997,0.5187345424567131
+lateral horn,VP2+Z_lvPN,133,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.332393122129313,0.5260570015310313
+lateral horn,VP2+Z_lvPN,133,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.256210497389393,0.5749198497755796
+lateral horn,VP2+Z_lvPN,133,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.363918658972246,0.590327012915639
+lateral horn,VP2+Z_lvPN,133,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,6.2447238252267105,0.5872629843363546
+lateral horn,VP2+Z_lvPN,133,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.121001648804624,0.48656224237428347
+lateral horn,VP2+Z_lvPN,133,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.420548227535033,0.5688169826875469
+lateral horn,VP2+Z_lvPN,133,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.151112943116236,0.4494641384995779
+lateral horn,VP2+Z_lvPN,133,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.77819455894476,0.6702802967848305
+lateral horn,VP2+Z_lvPN,133,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,6.0461665292662845,0.534253915910968
+lateral horn,VP2+Z_lvPN,133,heating,thermosensory,1,heating (thermo),5.690436933223423,6.802761747732896,1.1123248145094733
+lateral horn,VP2+Z_lvPN,133,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.218095630667767,0.7425185490519359
+lateral horn,lLN10,265,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,6.322464962901897,0.7794558944765058
+lateral horn,lLN10,265,aversive_volatile,olfactory,5,aversive,5.560840890354493,7.463264633140971,1.902423742786479
+lateral horn,lLN10,265,fruity_volatile,olfactory,4,fruity,5.710572959604289,7.024216817807089,1.3136438582027996
+lateral horn,lLN10,265,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.510552349546577,1.034089035449293
+lateral horn,lLN10,265,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,7.0841125898009665,1.2777764692026854
+lateral horn,lLN10,265,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,7.126953375469449,1.4456627278556362
+lateral horn,lLN10,265,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,7.0806357057799705,1.307044059723364
+lateral horn,lLN10,265,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,7.648062654575423,1.9906018136850667
+lateral horn,lLN10,265,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.589220939818631,0.9547815333882905
+lateral horn,lLN10,265,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,7.831121187139327,1.9793899422918408
+lateral horn,lLN10,265,dry,hygrosensory,1,dry (hygro),5.701648804616658,7.513973619126128,1.81232481450947
+lateral horn,lLN10,265,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.734707337180539,1.6267930750206094
+lateral horn,lLN10,265,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,7.394806265457546,1.8828936521022293
+lateral horn,lLN10,265,heating,thermosensory,1,heating (thermo),5.690436933223423,8.135779060181367,2.445342126957944
+lateral horn,lLN10,265,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.7394682605111305,1.2638911788953
+lateral horn,lLN2P_b,2144,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,10.014270403957132,4.471261335531741
+lateral horn,lLN2P_b,2144,aversive_volatile,olfactory,5,aversive,5.560840890354493,10.944789777411383,5.38394888705689
+lateral horn,lLN2P_b,2144,fruity_volatile,olfactory,4,fruity,5.710572959604289,10.82703009068425,5.11645713107996
+lateral horn,lLN2P_b,2144,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,11.379286892003291,5.902823577906007
+lateral horn,lLN2P_b,2144,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,11.278977741137679,5.472641620539399
+lateral horn,lLN2P_b,2144,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,11.670697077951822,5.9894064303380095
+lateral horn,lLN2P_b,2144,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,11.545218466611711,5.771626820555104
+lateral horn,lLN2P_b,2144,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,10.676875515251432,5.019414674361076
+lateral horn,lLN2P_b,2144,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,10.95373042044518,5.319291014014839
+lateral horn,lLN2P_b,2144,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,10.555770816158294,4.704039571310808
+lateral horn,lLN2P_b,2144,dry,hygrosensory,1,dry (hygro),5.701648804616658,10.484418796372626,4.782769991755968
+lateral horn,lLN2P_b,2144,humid,hygrosensory,1,humid (hygro),6.107914262159929,8.877864798021445,2.7699505358615157
+lateral horn,lLN2P_b,2144,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,10.76632316570486,5.254410552349543
+lateral horn,lLN2P_b,2144,heating,thermosensory,1,heating (thermo),5.690436933223423,10.43594394064304,4.745507007419618
+lateral horn,lLN2P_b,2144,cooling,thermosensory,2,cooling (thermo),6.47557708161583,9.410655399835122,2.935078318219291
+lateral horn,lLN2T_c,659,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,8.008227535037095,2.4652184666117036
+lateral horn,lLN2T_c,659,aversive_volatile,olfactory,5,aversive,5.560840890354493,8.84164056059356,3.2807996702390683
+lateral horn,lLN2T_c,659,fruity_volatile,olfactory,4,fruity,5.710572959604289,8.930853256389119,3.2202802967848303
+lateral horn,lLN2T_c,659,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,8.782213520197853,3.3057502061005692
+lateral horn,lLN2T_c,659,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,9.153915910964555,3.3475797903662743
+lateral horn,lLN2T_c,659,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,9.724704589172847,4.0434139415590336
+lateral horn,lLN2T_c,659,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,9.515576623614546,3.7419849775579386
+lateral horn,lLN2T_c,659,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,9.155812036273685,3.4983511953833295
+lateral horn,lLN2T_c,659,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,8.921764220939812,3.287324814509472
+lateral horn,lLN2T_c,659,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,8.984109645507004,3.1323784006595194
+lateral horn,lLN2T_c,659,dry,hygrosensory,1,dry (hygro),5.701648804616658,7.7835531739489054,2.081904369332247
+lateral horn,lLN2T_c,659,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.751277823577899,1.6433635614179698
+lateral horn,lLN2T_c,659,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,7.868713932399009,2.3568013190436927
+lateral horn,lLN2T_c,659,heating,thermosensory,1,heating (thermo),5.690436933223423,7.99196207749382,2.3015251442703972
+lateral horn,lLN2T_c,659,cooling,thermosensory,2,cooling (thermo),6.47557708161583,8.484192085737842,2.008615004122011
+lateral horn,lLN2T_e,1882,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,10.028491343775764,4.485482275350373
+lateral horn,lLN2T_e,1882,aversive_volatile,olfactory,5,aversive,5.560840890354493,10.129859851607586,4.569018961253093
+lateral horn,lLN2T_e,1882,fruity_volatile,olfactory,4,fruity,5.710572959604289,10.398031739488864,4.687458779884576
+lateral horn,lLN2T_e,1882,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,10.816900247320689,5.340436933223404
+lateral horn,lLN2T_e,1882,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,10.57205276174774,4.765716641149458
+lateral horn,lLN2T_e,1882,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,11.103059448566452,5.421768800952639
+lateral horn,lLN2T_e,1882,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,11.344439864431624,5.5708482183750165
+lateral horn,lLN2T_e,1882,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,9.456677658697437,3.799216817807081
+lateral horn,lLN2T_e,1882,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,10.667827699917563,5.033388293487224
+lateral horn,lLN2T_e,1882,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,10.44616652926628,4.594435284418795
+lateral horn,lLN2T_e,1882,dry,hygrosensory,1,dry (hygro),5.701648804616658,7.973330585325651,2.2716817807089926
+lateral horn,lLN2T_e,1882,humid,hygrosensory,1,humid (hygro),6.107914262159929,8.131121187139318,2.0232069249793883
+lateral horn,lLN2T_e,1882,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,9.848887056883756,4.336974443528439
+lateral horn,lLN2T_e,1882,heating,thermosensory,1,heating (thermo),5.690436933223423,8.155276174773284,2.4648392415498614
+lateral horn,lLN2T_e,1882,cooling,thermosensory,2,cooling (thermo),6.47557708161583,9.38202802967848,2.9064509480626506
+lateral horn,lLN2X03,705,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,9.054418796372627,3.5114097279472367
+lateral horn,lLN2X03,705,aversive_volatile,olfactory,5,aversive,5.560840890354493,9.347650453421272,3.786809563066779
+lateral horn,lLN2X03,705,fruity_volatile,olfactory,4,fruity,5.710572959604289,9.569826875515252,3.859253915910964
+lateral horn,lLN2X03,705,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,9.018239901071727,3.5417765869744438
+lateral horn,lLN2X03,705,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,9.859150865622427,4.052814745024146
+lateral horn,lLN2X03,705,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,9.612549235137855,3.9312585875240416
+lateral horn,lLN2X03,705,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,9.912343134560773,4.138751488504168
+lateral horn,lLN2X03,705,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,8.919373454245667,3.261912613355311
+lateral horn,lLN2X03,705,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,9.527246496290195,3.8928070898598546
+lateral horn,lLN2X03,705,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,11.486665292662817,5.63493404781533
+lateral horn,lLN2X03,705,dry,hygrosensory,1,dry (hygro),5.701648804616658,9.18260511129431,3.480956306677651
+lateral horn,lLN2X03,705,humid,hygrosensory,1,humid (hygro),6.107914262159929,8.93878812860676,2.8308738664468303
+lateral horn,lLN2X03,705,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,10.944888705688383,5.4329760923330666
+lateral horn,lLN2X03,705,heating,thermosensory,1,heating (thermo),5.690436933223423,9.662778235779069,3.9723413025556455
+lateral horn,lLN2X03,705,cooling,thermosensory,2,cooling (thermo),6.47557708161583,9.82856553998351,3.3529884583676792
+lateral horn,v2LN30,665,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,8.999447650453414,3.456438582028023
+lateral horn,v2LN30,665,aversive_volatile,olfactory,5,aversive,5.560840890354493,8.93158285243199,3.3707419620774965
+lateral horn,v2LN30,665,fruity_volatile,olfactory,4,fruity,5.710572959604289,9.658213107996696,3.9476401483924075
+lateral horn,v2LN30,665,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,8.716281945589447,3.239818631492162
+lateral horn,v2LN30,665,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,9.72073371805441,3.914397597456129
+lateral horn,v2LN30,665,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,9.191934597416868,3.5106439498030557
+lateral horn,v2LN30,665,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,9.618063570577995,3.844471924521391
+lateral horn,v2LN30,665,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,8.50585325638911,2.848392415498753
+lateral horn,v2LN30,665,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,9.3439200329761,3.7094806265457616
+lateral horn,v2LN30,665,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,8.803998351195377,2.952267106347891
+lateral horn,v2LN30,665,dry,hygrosensory,1,dry (hygro),5.701648804616658,8.146001648804619,2.4443528441879607
+lateral horn,v2LN30,665,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.820527617477332,1.7126133553174023
+lateral horn,v2LN30,665,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,7.70618301731245,2.194270403957134
+lateral horn,v2LN30,665,heating,thermosensory,1,heating (thermo),5.690436933223423,7.848021434460015,2.1575845012365917
+lateral horn,v2LN30,665,cooling,thermosensory,2,cooling (thermo),6.47557708161583,8.417065127782358,1.941488046166528
+lateral horn,v2LN32,59,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.6502308326463275,0.10722176422093703
+lateral horn,v2LN32,59,aversive_volatile,olfactory,5,aversive,5.560840890354493,5.671582852431993,0.11074196207749995
+lateral horn,v2LN32,59,fruity_volatile,olfactory,4,fruity,5.710572959604289,5.840055647155809,0.1294826875515207
+lateral horn,v2LN32,59,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,5.582069249793906,0.10560593569662213
+lateral horn,v2LN32,59,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,5.950771405017077,0.14443528441879597
+lateral horn,v2LN32,59,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,5.816314005679217,0.13502335806540286
+lateral horn,v2LN32,59,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,5.915402583127229,0.1418109370706232
+lateral horn,v2LN32,59,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.869744435284422,0.21228359439406574
+lateral horn,v2LN32,59,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,5.748454245671889,0.11401483924154876
+lateral horn,v2LN32,59,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.015828524319863,0.16409727947237673
+lateral horn,v2LN32,59,dry,hygrosensory,1,dry (hygro),5.701648804616658,5.990436933223414,0.28878812860675573
+lateral horn,v2LN32,59,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.653998351195378,0.5460840890354488
+lateral horn,v2LN32,59,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.63417147568013,0.12225886232481376
+lateral horn,v2LN32,59,heating,thermosensory,1,heating (thermo),5.690436933223423,6.585037098103877,0.8946001648804538
+lateral horn,v2LN32,59,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.024793899422921,0.54921681780709
+lateral horn,v2LN36,204,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,8.000354492992582,2.4573454245671913
+lateral horn,v2LN36,204,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.374154987633966,0.8133140972794717
+lateral horn,v2LN36,204,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.788592333058535,1.0780193734542456
+lateral horn,v2LN36,204,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.360325638911791,0.883862324814507
+lateral horn,v2LN36,204,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.795589447650454,0.9892533270521723
+lateral horn,v2LN36,204,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.709746267289545,1.0284556196757322
+lateral horn,v2LN36,204,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.745594027663279,0.972002381606673
+lateral horn,v2LN36,204,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,6.150700741962082,0.49323990107172566
+lateral horn,v2LN36,204,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.690230832646332,1.055791426215992
+lateral horn,v2LN36,204,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.548268755152513,0.6965375103050273
+lateral horn,v2LN36,204,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.254905193734539,0.5532563891178803
+lateral horn,v2LN36,204,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.5689612530915005,0.4610469909315711
+lateral horn,v2LN36,204,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.985531739488867,0.47361912613355095
+lateral horn,v2LN36,204,heating,thermosensory,1,heating (thermo),5.690436933223423,6.232440230832646,0.5420032976092228
+lateral horn,v2LN36,204,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.095115416323166,0.619538334707336
+lateral horn,ORN_DM1_src,142,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,6.175960428689195,0.6329513602638034
+lateral horn,ORN_DM1_src,142,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.488252267106351,0.9274113767518577
+lateral horn,ORN_DM1_src,142,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.751927040395714,1.041354080791424
+lateral horn,ORN_DM1_src,142,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.359830997526789,0.8833676834295043
+lateral horn,ORN_DM1_src,142,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.749917559769171,0.9435814391708893
+lateral horn,ORN_DM1_src,142,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.761422551983148,1.0801319043693336
+lateral horn,ORN_DM1_src,142,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,7.210341668956673,1.436750022900066
+lateral horn,ORN_DM1_src,142,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,6.269208573783999,0.6117477328936429
+lateral horn,ORN_DM1_src,142,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.349711459192081,0.7152720527617413
+lateral horn,ORN_DM1_src,142,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.976772464962911,1.125041220115425
+lateral horn,ORN_DM1_src,142,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.3122423742786475,0.6105935696619893
+lateral horn,ORN_DM1_src,142,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.705028854080783,0.597114591920854
+lateral horn,ORN_DM1_src,142,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,6.245094806265458,0.7331821929101414
+lateral horn,ORN_DM1_src,142,heating,thermosensory,1,heating (thermo),5.690436933223423,6.5244023083264695,0.8339653751030465
+lateral horn,ORN_DM1_src,142,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.139859851607574,0.6642827699917437
+lateral horn,ORN_DM5_src,58,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.956364385820273,0.4133553173948824
+lateral horn,ORN_DM5_src,58,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.009975267930747,0.4491343775762539
+lateral horn,ORN_DM5_src,58,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.269342539159114,0.558769579554824
+lateral horn,ORN_DM5_src,58,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,5.929760923330585,0.4532976092333012
+lateral horn,ORN_DM5_src,58,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.335225532917202,0.5288894123189218
+lateral horn,ORN_DM5_src,58,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.225675551891546,0.5443849042777322
+lateral horn,ORN_DM5_src,58,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.583278373179443,0.8096867271228362
+lateral horn,ORN_DM5_src,58,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.909975267930746,0.2525144270403903
+lateral horn,ORN_DM5_src,58,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.048206924979382,0.4137675185490419
+lateral horn,ORN_DM5_src,58,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.344208573784002,0.4924773289365163
+lateral horn,ORN_DM5_src,58,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.000865622423745,0.2992168178070864
+lateral horn,ORN_DM5_src,58,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.3697444352844155,0.2618301731244861
+lateral horn,ORN_DM5_src,58,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.843239901071718,0.33132728771640174
+lateral horn,ORN_DM5_src,58,heating,thermosensory,1,heating (thermo),5.690436933223423,6.082481450948062,0.39204451772463855
+lateral horn,ORN_DM5_src,58,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.784027205276169,0.3084501236603385
+lateral horn,CSD,285,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,6.592341302555648,1.0493322341302571
+lateral horn,CSD,285,aversive_volatile,olfactory,5,aversive,5.560840890354493,7.23899422918384,1.6781533388293455
+lateral horn,CSD,285,fruity_volatile,olfactory,4,fruity,5.710572959604289,7.5610469909315725,1.8504740313272823
+lateral horn,CSD,285,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,7.414880461665282,1.938417147567998
+lateral horn,CSD,285,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,7.398716287834183,1.5923801672359015
+lateral horn,CSD,285,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,7.452093065860585,1.7708024182467723
+lateral horn,CSD,285,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,7.958189062929378,2.1845974168727715
+lateral horn,CSD,285,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,7.146537510305024,1.4890766694146684
+lateral horn,CSD,285,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.81082028029679,1.1763808738664503
+lateral horn,CSD,285,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,7.518672712283598,1.666941467436112
+lateral horn,CSD,285,dry,hygrosensory,1,dry (hygro),5.701648804616658,7.09711459192085,1.3954657873041914
+lateral horn,CSD,285,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.143116240725477,1.0352019785655475
+lateral horn,CSD,285,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,7.215210222588636,1.7032976092333199
+lateral horn,CSD,285,heating,thermosensory,1,heating (thermo),5.690436933223423,6.964921681780703,1.2744847485572803
+lateral horn,CSD,285,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.6120156636438585,1.136438582028028
+lateral horn,CB1432,116,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.951813685078319,0.40880461665292833
+lateral horn,CB1432,116,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.3801813685078335,0.8193404781533404
+lateral horn,CB1432,116,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.251195383347074,0.5406224237427844
+lateral horn,CB1432,116,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.846826051112945,1.3703627370156606
+lateral horn,CB1432,116,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.436138264044282,0.6298021434460009
+lateral horn,CB1432,116,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.153375469451315,0.4720848218375009
+lateral horn,CB1432,116,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.337033983695155,0.5634423376385476
+lateral horn,CB1432,116,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.888746908491345,0.2312860676009887
+lateral horn,CB1432,116,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.429018961253089,0.7945795548227492
+lateral horn,CB1432,116,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.179822753503709,0.3280915086562226
+lateral horn,CB1432,116,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.008985985160761,0.30733718054410275
+lateral horn,CB1432,116,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.341220115416322,0.2333058532563923
+lateral horn,CB1432,116,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.805317394888706,0.2934047815333898
+lateral horn,CB1432,116,heating,thermosensory,1,heating (thermo),5.690436933223423,5.954822753503715,0.26438582028029156
+lateral horn,CB1432,116,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.7378606760099,0.26228359439407
+lateral horn,OA-VUMa2,386,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,7.009258037922509,1.4662489694971177
+lateral horn,OA-VUMa2,386,aversive_volatile,olfactory,5,aversive,5.560840890354493,7.296026380873866,1.7351854905193727
+lateral horn,OA-VUMa2,386,fruity_volatile,olfactory,4,fruity,5.710572959604289,7.4749278647980235,1.7643549051937342
+lateral horn,OA-VUMa2,386,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,7.1490313272877195,1.672568013190435
+lateral horn,OA-VUMa2,386,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,7.902655753150392,2.096319632552112
+lateral horn,OA-VUMa2,386,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,8.002551067142987,2.3212604195291733
+lateral horn,OA-VUMa2,386,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,7.871109279105983,2.0975176330493763
+lateral horn,OA-VUMa2,386,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,7.422959604286882,1.7654987633965264
+lateral horn,OA-VUMa2,386,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,7.617394888705687,1.9829554822753468
+lateral horn,OA-VUMa2,386,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,8.856347897774114,3.0046166529266283
+lateral horn,OA-VUMa2,386,dry,hygrosensory,1,dry (hygro),5.701648804616658,8.08738664468261,2.3857378400659517
+lateral horn,OA-VUMa2,386,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.910758450123661,1.802844187963732
+lateral horn,OA-VUMa2,386,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,7.598804616652927,2.086892003297611
+lateral horn,OA-VUMa2,386,heating,thermosensory,1,heating (thermo),5.690436933223423,7.6039159109645515,1.9134789777411285
+lateral horn,OA-VUMa2,386,cooling,thermosensory,2,cooling (thermo),6.47557708161583,8.409089035449306,1.9335119538334746
+lateral horn,CB1402,51,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.673907666941465,0.13089859851607386
+lateral horn,CB1402,51,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.012464962901893,0.4516240725474002
+lateral horn,CB1402,51,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.016910552349549,0.30633759274526007
+lateral horn,CB1402,51,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,5.884954657873051,0.4084913437757667
+lateral horn,CB1402,51,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,5.976404428218111,0.1700683076198306
+lateral horn,CB1402,51,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,5.884372996244389,0.20308234863057578
+lateral horn,CB1402,51,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.318100210680591,0.5445085646239836
+lateral horn,CB1402,51,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.782481450948063,0.1250206100577067
+lateral horn,CB1402,51,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.479657873042052,0.8452184666117128
+lateral horn,CB1402,51,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.020795548227534,0.1690643033800483
+lateral horn,CB1402,51,dry,hygrosensory,1,dry (hygro),5.701648804616658,5.864962901896121,0.16331409727946244
+lateral horn,CB1402,51,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.23705688375927,0.12914262159934076
+lateral horn,CB1402,51,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.671887881286067,0.15997526793075068
+lateral horn,CB1402,51,heating,thermosensory,1,heating (thermo),5.690436933223423,5.832976092333065,0.1425391591096421
+lateral horn,CB1402,51,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.611253091508656,0.1356760098928258
+lateral horn,LHPD4a1,121,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.833198680956306,0.2901896125309156
+lateral horn,LHPD4a1,121,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.20199505358615,0.6411541632316566
+lateral horn,LHPD4a1,121,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.517817394888701,0.8072444352844121
+lateral horn,LHPD4a1,121,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.483429513602631,1.0069661995053467
+lateral horn,LHPD4a1,121,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.161535743728651,0.35519962313036985
+lateral horn,LHPD4a1,121,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.326541174315285,0.6452505267014715
+lateral horn,LHPD4a1,121,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.661340111752312,0.8877484656957051
+lateral horn,LHPD4a1,121,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.9549051937345405,0.2974443528441846
+lateral horn,LHPD4a1,121,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.487592745259694,0.8531533388293542
+lateral horn,LHPD4a1,121,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.2009274525968685,0.3491962077493831
+lateral horn,LHPD4a1,121,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.042704039571316,0.3410552349546574
+lateral horn,LHPD4a1,121,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.38413025556472,0.27621599340479097
+lateral horn,LHPD4a1,121,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.8566364385820275,0.3447238252267111
+lateral horn,LHPD4a1,121,heating,thermosensory,1,heating (thermo),5.690436933223423,5.9768755152514474,0.2864385820280244
+lateral horn,LHPD4a1,121,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.767291838417142,0.2917147568013121
+lateral horn,CB1619,122,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.8462242374278635,0.30321516900247225
+lateral horn,CB1619,122,aversive_volatile,olfactory,5,aversive,5.560840890354493,6.134723825226712,0.5738829348722188
+lateral horn,CB1619,122,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.398361500412204,0.6877885408079145
+lateral horn,CB1619,122,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.060449299258034,0.5839859851607496
+lateral horn,CB1619,122,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.392615710752561,0.586279590154281
+lateral horn,CB1619,122,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.406242557479159,0.7249519098653457
+lateral horn,CB1619,122,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.395374187047721,0.6217825409911142
+lateral horn,CB1619,122,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.945836768342946,0.28837592745258966
+lateral horn,CB1619,122,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.526854905193734,0.8924154987633943
+lateral horn,CB1619,122,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.209934047815331,0.35820280296784546
+lateral horn,CB1619,122,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.0417147568013245,0.3400659521846663
+lateral horn,CB1619,122,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.40164880461665,0.29373454245672104
+lateral horn,CB1619,122,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.840643033800492,0.32873042044517575
+lateral horn,CB1619,122,heating,thermosensory,1,heating (thermo),5.690436933223423,5.999546578730421,0.3091096455069984
+lateral horn,CB1619,122,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.785779060181368,0.31020197856553766
+lateral horn,CB2141,106,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.907238252267106,0.36422918384171565
+lateral horn,CB2141,106,aversive_volatile,olfactory,5,aversive,5.560840890354493,5.977708161582853,0.41686727122836
+lateral horn,CB2141,106,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.11840478153339,0.40783182192910106
+lateral horn,CB2141,106,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,5.873248145094809,0.3967848309975257
+lateral horn,CB2141,106,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.356695324461191,0.5503592038629084
+lateral horn,CB2141,106,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.109123385545483,0.42783273793166887
+lateral horn,CB2141,106,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.194439864431619,0.42084821837501224
+lateral horn,CB2141,106,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,6.712036273701558,1.0545754328112018
+lateral horn,CB2141,106,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.029575432811209,0.395136026380869
+lateral horn,CB2141,106,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.796784830997526,0.9450535861500393
+lateral horn,CB2141,106,dry,hygrosensory,1,dry (hygro),5.701648804616658,6.298227535037096,0.596578730420438
+lateral horn,CB2141,106,humid,hygrosensory,1,humid (hygro),6.107914262159929,7.140065952184669,1.0321516900247394
+lateral horn,CB2141,106,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,6.607337180544105,1.0954245671887888
+lateral horn,CB2141,106,heating,thermosensory,1,heating (thermo),5.690436933223423,6.552885408079138,0.8624484748557153
+lateral horn,CB2141,106,cooling,thermosensory,2,cooling (thermo),6.47557708161583,7.450597691673531,0.9750206100577006
+lateral horn,CB2731,72,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.793899422918384,0.2508903544929925
+lateral horn,CB2731,72,aversive_volatile,olfactory,5,aversive,5.560840890354493,5.836966199505359,0.27612530915086586
+lateral horn,CB2731,72,fruity_volatile,olfactory,4,fruity,5.710572959604289,6.08424361088211,0.3736706512778205
+lateral horn,CB2731,72,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.1727122835944,0.6962489694971161
+lateral horn,CB2731,72,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,6.000052997291251,0.19371687669297075
+lateral horn,CB2731,72,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,6.040075112210314,0.35878446459650104
+lateral horn,CB2731,72,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.369368874232851,0.5957772281762438
+lateral horn,CB2731,72,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.831203627370157,0.17374278647980113
+lateral horn,CB2731,72,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,6.5255358615004155,0.891096455070076
+lateral horn,CB2731,72,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.059418796372631,0.20768755152514506
+lateral horn,CB2731,72,dry,hygrosensory,1,dry (hygro),5.701648804616658,5.900865622423747,0.19921681780708855
+lateral horn,CB2731,72,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.278070898598514,0.17015663643858492
+lateral horn,CB2731,72,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.709975267930745,0.1980626545754287
+lateral horn,CB2731,72,heating,thermosensory,1,heating (thermo),5.690436933223423,5.8695795548227645,0.17914262159934147
+lateral horn,CB2731,72,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.652658697444352,0.17708161582852178
+lateral horn,DNc01,39,pheromone_volatile,olfactory,5,pheromone,5.543009068425391,5.675746084089029,0.1327370156636391
+lateral horn,DNc01,39,aversive_volatile,olfactory,5,aversive,5.560840890354493,5.735943940643038,0.1751030502885449
+lateral horn,DNc01,39,fruity_volatile,olfactory,4,fruity,5.710572959604289,5.919651690024733,0.20907873042044356
+lateral horn,DNc01,39,plant_matter_volatile,olfactory,2,plant matter,5.476463314097284,6.037098103874698,0.5606347897774131
+lateral horn,DNc01,39,decaying_fruit_volatile,olfactory,7,decaying fruit,5.806336120598281,5.9808090919797445,0.17447297138146403
+lateral horn,DNc01,39,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.681290647613813,5.949303838050745,0.26801319043693184
+lateral horn,DNc01,39,yeasty_volatile,olfactory,9,yeasty,5.773591646056606,6.079454062471374,0.3058624164147671
+lateral horn,DNc01,39,carbon_dioxide_volatile,olfactory,1,carbon dioxide,5.657460840890356,5.761706512778235,0.10424567188787925
+lateral horn,DNc01,39,animal_matter_volatile,olfactory,2,animal matter,5.6344394064303405,5.7647980214344585,0.13035861500411894
+lateral horn,DNc01,39,cooling,hygrosensory,2,cooling (hygro),5.851731244847485,6.027988458367682,0.1762572135201963
+lateral horn,DNc01,39,dry,hygrosensory,1,dry (hygro),5.701648804616658,5.841467436108819,0.13981863149216078
+lateral horn,DNc01,39,humid,hygrosensory,1,humid (hygro),6.107914262159929,6.2021846661170645,0.09427040395713515
+lateral horn,DNc01,39,evaporation,thermosensory,1,evaporation (thermo),5.5119126133553165,5.64612530915087,0.1342126957955534
+lateral horn,DNc01,39,heating,thermosensory,1,heating (thermo),5.690436933223423,5.807502061005772,0.11706512778234934
+lateral horn,DNc01,39,cooling,thermosensory,2,cooling (thermo),6.47557708161583,6.592807089859852,0.11723000824402163
+Kenyon cell,VP2+Z_lvPN,133,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.990896791650558,0.3364669501352845
+Kenyon cell,VP2+Z_lvPN,133,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.056420564360257,0.4482412060301522
+Kenyon cell,VP2+Z_lvPN,133,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.829024932354078,0.3764954580595423
+Kenyon cell,VP2+Z_lvPN,133,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.013050831078468,0.41287205257054627
+Kenyon cell,VP2+Z_lvPN,133,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.079838754210621,0.33731846043404967
+Kenyon cell,VP2+Z_lvPN,133,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.9628119228621745,0.4110262852725211
+Kenyon cell,VP2+Z_lvPN,133,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,5.863132972555071,0.3847399390112899
+Kenyon cell,VP2+Z_lvPN,133,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.639795129493622,0.4893989176652527
+Kenyon cell,VP2+Z_lvPN,133,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,5.874922690374939,0.2926749130266679
+Kenyon cell,VP2+Z_lvPN,133,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.412905875531523,0.4441872825666975
+Kenyon cell,VP2+Z_lvPN,133,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.33319482025514,0.3672400463858079
+Kenyon cell,VP2+Z_lvPN,133,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.491679551604191,0.6810494781600536
+Kenyon cell,VP2+Z_lvPN,133,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.02579242365675,0.41269810591419365
+Kenyon cell,VP2+Z_lvPN,133,heating,thermosensory,1,heating (thermo),6.295361422497113,7.299603788171618,1.0042423656745054
+Kenyon cell,VP2+Z_lvPN,133,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.728551410900662,0.6548801700811748
+Kenyon cell,lLN10,265,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,6.639453034402787,0.9850231928875145
+Kenyon cell,lLN10,265,aversive_volatile,olfactory,5,aversive,5.608179358330105,7.686501739466553,2.0783223811364477
+Kenyon cell,lLN10,265,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.708347023579434,1.2558175492848986
+Kenyon cell,lLN10,265,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.923516621569372,1.3233378430614504
+Kenyon cell,lLN10,265,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,7.203559003810257,1.4610387100336872
+Kenyon cell,lLN10,265,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,7.0852413778293215,1.5334557402396678
+Kenyon cell,lLN10,265,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.705317184211648,1.226924150667866
+Kenyon cell,lLN10,265,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,8.757238113645153,2.606841901816783
+Kenyon cell,lLN10,265,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.661176072671029,1.078928295322759
+Kenyon cell,lLN10,265,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,8.48599729416312,2.5172787011982956
+Kenyon cell,lLN10,265,dry,hygrosensory,1,dry (hygro),5.965954773869332,8.320013529184408,2.3540587553150756
+Kenyon cell,lLN10,265,humid,hygrosensory,1,humid (hygro),6.810630073444138,9.142655585620398,2.3320255121762603
+Kenyon cell,lLN10,265,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,7.837939698492441,2.224845380749885
+Kenyon cell,lLN10,265,heating,thermosensory,1,heating (thermo),6.295361422497113,9.793911867027482,3.4985504445303697
+Kenyon cell,lLN10,265,cooling,thermosensory,2,cooling (thermo),7.073671240819487,9.199429841515268,2.1257586006957814
+Kenyon cell,lLN2P_b,2144,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,10.856693080788556,5.202263239273282
+Kenyon cell,lLN2P_b,2144,aversive_volatile,olfactory,5,aversive,5.608179358330105,11.74866834170853,6.140488983378425
+Kenyon cell,lLN2P_b,2144,fruity_volatile,olfactory,4,fruity,5.452529474294535,10.657465210668729,5.204935736374193
+Kenyon cell,lLN2P_b,2144,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,12.324995168148451,6.724816389640529
+Kenyon cell,lLN2P_b,2144,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,11.77341653321553,6.030896239438958
+Kenyon cell,lLN2P_b,2144,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,11.968569342438693,6.416783704849039
+Kenyon cell,lLN2P_b,2144,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,11.352575913756827,5.874182880213045
+Kenyon cell,lLN2P_b,2144,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,12.59779667568613,6.44740046385776
+Kenyon cell,lLN2P_b,2144,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,11.401352918438352,5.8191051410900805
+Kenyon cell,lLN2P_b,2144,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,11.758996907614993,5.790278314650166
+Kenyon cell,lLN2P_b,2144,dry,hygrosensory,1,dry (hygro),5.965954773869332,12.14306146115191,6.177106687282579
+Kenyon cell,lLN2P_b,2144,humid,hygrosensory,1,humid (hygro),6.810630073444138,11.430005798221858,4.61937572477772
+Kenyon cell,lLN2P_b,2144,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,11.950599149594114,6.337504831851557
+Kenyon cell,lLN2P_b,2144,heating,thermosensory,1,heating (thermo),6.295361422497113,13.148250869733184,6.8528894472360715
+Kenyon cell,lLN2P_b,2144,cooling,thermosensory,2,cooling (thermo),7.073671240819487,12.01776671820643,4.944095477386942
+Kenyon cell,lLN2T_c,659,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,8.987379203710855,3.332949362195582
+Kenyon cell,lLN2T_c,659,aversive_volatile,olfactory,5,aversive,5.608179358330105,9.83710668728258,4.228927328952475
+Kenyon cell,lLN2T_c,659,fruity_volatile,olfactory,4,fruity,5.452529474294535,8.966346153846162,3.513816679551625
+Kenyon cell,lLN2T_c,659,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,9.855977000386574,4.255798221878651
+Kenyon cell,lLN2T_c,659,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,9.832010326357059,4.089490032580486
+Kenyon cell,lLN2T_c,659,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,10.204922046128074,4.653136408538419
+Kenyon cell,lLN2T_c,659,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,9.485521625220123,4.0071285916763415
+Kenyon cell,lLN2T_c,659,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,11.312359876304585,5.1619636644762155
+Kenyon cell,lLN2T_c,659,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,9.453372632392735,3.8711248550444637
+Kenyon cell,lLN2T_c,659,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,10.43156648627755,4.462847893312725
+Kenyon cell,lLN2T_c,659,dry,hygrosensory,1,dry (hygro),5.965954773869332,9.500976034016219,3.5350212601468867
+Kenyon cell,lLN2T_c,659,humid,hygrosensory,1,humid (hygro),6.810630073444138,10.295429068419017,3.484798994974879
+Kenyon cell,lLN2T_c,659,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,9.28561074603789,3.6725164282953333
+Kenyon cell,lLN2T_c,659,heating,thermosensory,1,heating (thermo),6.295361422497113,10.751333591032074,4.455972168534961
+Kenyon cell,lLN2T_c,659,cooling,thermosensory,2,cooling (thermo),7.073671240819487,11.015273482798612,3.9416022419791243
+Kenyon cell,lLN2T_e,1882,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,11.192315423270195,5.537885581754921
+Kenyon cell,lLN2T_e,1882,aversive_volatile,olfactory,5,aversive,5.608179358330105,11.177135678391965,5.56895632006186
+Kenyon cell,lLN2T_e,1882,fruity_volatile,olfactory,4,fruity,5.452529474294535,10.506351468882883,5.053821994588347
+Kenyon cell,lLN2T_e,1882,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,11.968757247777347,6.368578469269426
+Kenyon cell,lLN2T_e,1882,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,11.356117124081957,5.613596830305384
+Kenyon cell,lLN2T_e,1882,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,11.683902418073268,6.1321167804836145
+Kenyon cell,lLN2T_e,1882,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,11.388978009706644,5.9105849761628635
+Kenyon cell,lLN2T_e,1882,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,11.801952068032469,5.651555856204099
+Kenyon cell,lLN2T_e,1882,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,11.288640316969447,5.706392539621176
+Kenyon cell,lLN2T_e,1882,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,11.910649400850406,5.94193080788558
+Kenyon cell,lLN2T_e,1882,dry,hygrosensory,1,dry (hygro),5.965954773869332,9.784335137224582,3.81838036335525
+Kenyon cell,lLN2T_e,1882,humid,hygrosensory,1,humid (hygro),6.810630073444138,10.814340935446475,4.003710862002338
+Kenyon cell,lLN2T_e,1882,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,11.281281407035214,5.668187089292658
+Kenyon cell,lLN2T_e,1882,heating,thermosensory,1,heating (thermo),6.295361422497113,11.072700038654846,4.777338616157733
+Kenyon cell,lLN2T_e,1882,cooling,thermosensory,2,cooling (thermo),7.073671240819487,12.116979126401272,5.043307885581785
+Kenyon cell,lLN2X03,705,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,10.010303440278303,4.35587359876303
+Kenyon cell,lLN2X03,705,aversive_volatile,olfactory,5,aversive,5.608179358330105,10.220862002319297,4.612682643989191
+Kenyon cell,lLN2X03,705,fruity_volatile,olfactory,4,fruity,5.452529474294535,9.500422787011994,4.0478933127174574
+Kenyon cell,lLN2X03,705,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,10.06790684190181,4.467728063393888
+Kenyon cell,lLN2X03,705,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,10.472642056436042,4.73012176265947
+Kenyon cell,lLN2X03,705,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,10.060821200017187,4.509035562427533
+Kenyon cell,lLN2X03,705,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,9.819330627496452,4.340937593952671
+Kenyon cell,lLN2X03,705,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,11.078846153846161,4.928449942017791
+Kenyon cell,lLN2X03,705,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,9.982576343254728,4.400328565906457
+Kenyon cell,lLN2X03,705,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,12.771443757247795,6.80272516428297
+Kenyon cell,lLN2X03,705,dry,hygrosensory,1,dry (hygro),5.965954773869332,10.715307305759577,4.749352531890245
+Kenyon cell,lLN2X03,705,humid,hygrosensory,1,humid (hygro),6.810630073444138,11.564427908774656,4.753797835330518
+Kenyon cell,lLN2X03,705,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,12.116370313103987,6.503275995361431
+Kenyon cell,lLN2X03,705,heating,thermosensory,1,heating (thermo),6.295361422497113,12.39499420177815,6.099632779281038
+Kenyon cell,lLN2X03,705,cooling,thermosensory,2,cooling (thermo),7.073671240819487,12.539355431001198,5.465684190181712
+Kenyon cell,v2LN30,665,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,9.718084654039433,4.063654812524161
+Kenyon cell,v2LN30,665,aversive_volatile,olfactory,5,aversive,5.608179358330105,9.716238886741385,4.10805952841128
+Kenyon cell,v2LN30,665,fruity_volatile,olfactory,4,fruity,5.452529474294535,9.449915442597588,3.9973859683030524
+Kenyon cell,v2LN30,665,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,9.671390606880554,4.071211828372633
+Kenyon cell,v2LN30,665,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,10.175256778397477,4.4327364846209045
+Kenyon cell,v2LN30,665,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,9.506894515311602,3.9551088777219476
+Kenyon cell,v2LN30,665,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,9.440120474165695,3.9617274406219156
+Kenyon cell,v2LN30,665,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,10.431300734441479,4.280904522613109
+Kenyon cell,v2LN30,665,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,9.741892153073081,4.1596443757248105
+Kenyon cell,v2LN30,665,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,10.099197912640108,4.130479319675283
+Kenyon cell,v2LN30,665,dry,hygrosensory,1,dry (hygro),5.965954773869332,9.53995941244682,3.5740046385774873
+Kenyon cell,v2LN30,665,humid,hygrosensory,1,humid (hygro),6.810630073444138,10.155904522613056,3.345274449168919
+Kenyon cell,v2LN30,665,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,8.878778507924249,3.265684190181693
+Kenyon cell,v2LN30,665,heating,thermosensory,1,heating (thermo),6.295361422497113,10.390220332431364,4.094858909934251
+Kenyon cell,v2LN30,665,cooling,thermosensory,2,cooling (thermo),7.073671240819487,10.744520680324706,3.6708494395052194
+Kenyon cell,v2LN32,59,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.745224197912645,0.09079435639737206
+Kenyon cell,v2LN32,59,aversive_volatile,olfactory,5,aversive,5.608179358330105,5.695635871666021,0.08745651333591606
+Kenyon cell,v2LN32,59,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.532407228449938,0.07987775415540255
+Kenyon cell,v2LN32,59,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,5.693974681097798,0.0937959025898758
+Kenyon cell,v2LN32,59,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,5.841373074162021,0.09885278038545005
+Kenyon cell,v2LN32,59,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.643255808959328,0.09147017136967456
+Kenyon cell,v2LN32,59,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,5.5704902718721705,0.0920972383283887
+Kenyon cell,v2LN32,59,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.299932354078083,0.14953614224971368
+Kenyon cell,v2LN32,59,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,5.651570351758785,0.06932257441051393
+Kenyon cell,v2LN32,59,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.098502126014685,0.12978353304985957
+Kenyon cell,v2LN32,59,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.181861229223029,0.21590645535369646
+Kenyon cell,v2LN32,59,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.343071124855044,0.5324410514109061
+Kenyon cell,v2LN32,59,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,5.709025898724392,0.09593158098183618
+Kenyon cell,v2LN32,59,heating,thermosensory,1,heating (thermo),6.295361422497113,7.046598376497861,0.7512369540007482
+Kenyon cell,v2LN32,59,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.564278121376116,0.4906068805566295
+Kenyon cell,v2LN36,204,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,8.30338809431775,2.6489582528024753
+Kenyon cell,v2LN36,204,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.578650947042905,0.9704715887127999
+Kenyon cell,v2LN36,204,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.513335910320814,1.060806436026278
+Kenyon cell,v2LN36,204,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.621115191341314,1.0209364128333926
+Kenyon cell,v2LN36,204,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.807757192556193,1.0652368987796206
+Kenyon cell,v2LN36,204,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.593282652579131,1.0414970149894782
+Kenyon cell,v2LN36,204,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.394291972683921,0.9158989391401402
+Kenyon cell,v2LN36,204,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.927995747970629,0.777599536142259
+Kenyon cell,v2LN36,204,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.67853691534595,1.0962891379976796
+Kenyon cell,v2LN36,204,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.826275608813304,0.8575570158484784
+Kenyon cell,v2LN36,204,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.779097410127573,0.8131426362582408
+Kenyon cell,v2LN36,204,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.634702357943559,0.8240722844994215
+Kenyon cell,v2LN36,204,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.22693274062621,0.6138384228836538
+Kenyon cell,v2LN36,204,heating,thermosensory,1,heating (thermo),6.295361422497113,7.24402783146503,0.9486664089679175
+Kenyon cell,v2LN36,204,cooling,thermosensory,2,cooling (thermo),7.073671240819487,8.053102048705071,0.979430807885584
+Kenyon cell,ORN_DM1_src,142,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,6.5186432160804015,0.864213374565128
+Kenyon cell,ORN_DM1_src,142,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.792562814070341,1.1843834557402357
+Kenyon cell,ORN_DM1_src,142,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.492754638577505,1.0402251642829696
+Kenyon cell,ORN_DM1_src,142,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.798821028218002,1.198642249710081
+Kenyon cell,ORN_DM1_src,142,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.8539842067480174,1.1114639129714459
+Kenyon cell,ORN_DM1_src,142,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.7505970021045405,1.1988113645148868
+Kenyon cell,ORN_DM1_src,142,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.883796117338824,1.405403083795043
+Kenyon cell,ORN_DM1_src,142,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,7.250318902203336,1.0999226903749664
+Kenyon cell,ORN_DM1_src,142,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.440529570931577,0.8582817935833065
+Kenyon cell,ORN_DM1_src,142,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,7.555136258214148,1.5864176652493223
+Kenyon cell,ORN_DM1_src,142,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.962408194820262,0.9964534209509299
+Kenyon cell,ORN_DM1_src,142,humid,hygrosensory,1,humid (hygro),6.810630073444138,8.070612678778511,1.2599826053343737
+Kenyon cell,ORN_DM1_src,142,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.647960958639359,1.0348666408968032
+Kenyon cell,ORN_DM1_src,142,heating,thermosensory,1,heating (thermo),6.295361422497113,7.9788654812524245,1.6835040587553118
+Kenyon cell,ORN_DM1_src,142,cooling,thermosensory,2,cooling (thermo),7.073671240819487,8.41756378044067,1.3438925396211827
+Kenyon cell,ORN_DM5_src,58,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,6.224213374565136,0.5697835330498625
+Kenyon cell,ORN_DM5_src,58,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.174990336296863,0.5668109779667565
+Kenyon cell,ORN_DM5_src,58,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.016321994588318,0.5637925202937819
+Kenyon cell,ORN_DM5_src,58,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.2030633938925375,0.6028846153846157
+Kenyon cell,ORN_DM5_src,58,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.365588933679392,0.6230686399028211
+Kenyon cell,ORN_DM5_src,58,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.16279689043508,0.611011252845427
+Kenyon cell,ORN_DM5_src,58,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.2765225701155325,0.7981295365717507
+Kenyon cell,ORN_DM5_src,58,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.608658678005409,0.4582624661770396
+Kenyon cell,ORN_DM5_src,58,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.068868380363355,0.4866206030150848
+Kenyon cell,ORN_DM5_src,58,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.6495313103981335,0.6808127174333083
+Kenyon cell,ORN_DM5_src,58,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.441515268650931,0.47556049478159856
+Kenyon cell,ORN_DM5_src,58,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.368573637417854,0.5579435639737165
+Kenyon cell,ORN_DM5_src,58,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.084180517974494,0.47108620023193826
+Kenyon cell,ORN_DM5_src,58,heating,thermosensory,1,heating (thermo),6.295361422497113,7.078527251642812,0.7831658291456991
+Kenyon cell,ORN_DM5_src,58,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.683629686896024,0.6099584460765377
+Kenyon cell,CSD,285,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,7.042759953614224,1.3883301120989506
+Kenyon cell,CSD,285,aversive_volatile,olfactory,5,aversive,5.608179358330105,7.656387707769599,2.048208349439495
+Kenyon cell,CSD,285,fruity_volatile,olfactory,4,fruity,5.452529474294535,7.272180614611503,1.8196511403169664
+Kenyon cell,CSD,285,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,7.883987243911869,2.283808465403947
+Kenyon cell,CSD,285,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,7.585744657352693,1.8432243635761227
+Kenyon cell,CSD,285,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,7.5563071769101935,2.0045215393205407
+Kenyon cell,CSD,285,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,7.646337456513326,2.167944422969545
+Kenyon cell,CSD,285,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,8.598540780827156,2.448144568998786
+Kenyon cell,CSD,285,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.96857363741787,1.386325860069599
+Kenyon cell,CSD,285,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,8.186625434866645,2.217906841901821
+Kenyon cell,CSD,285,dry,hygrosensory,1,dry (hygro),5.965954773869332,8.021182837263265,2.0552280633939324
+Kenyon cell,CSD,285,humid,hygrosensory,1,humid (hygro),6.810630073444138,8.83891573250869,2.0282856590645526
+Kenyon cell,CSD,285,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,7.755614611519127,2.1425202937765713
+Kenyon cell,CSD,285,heating,thermosensory,1,heating (thermo),6.295361422497113,8.603614224971023,2.308252802473911
+Kenyon cell,CSD,285,cooling,thermosensory,2,cooling (thermo),7.073671240819487,9.20560494781597,2.1319337069964828
+Kenyon cell,CB1432,116,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,6.160902589872437,0.5064727483571645
+Kenyon cell,CB1432,116,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.48620603015075,0.8780266718206444
+Kenyon cell,CB1432,116,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.029380073444145,0.5768505991496085
+Kenyon cell,CB1432,116,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.956653459605725,1.356474681097803
+Kenyon cell,CB1432,116,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.414572864321606,0.6720525705450348
+Kenyon cell,CB1432,116,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.060758922819226,0.508973285229573
+Kenyon cell,CB1432,116,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.037646566164152,0.5592535326203703
+Kenyon cell,CB1432,116,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.495013529184406,0.34461731735603607
+Kenyon cell,CB1432,116,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.464964244298414,0.8827164669501428
+Kenyon cell,CB1432,116,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.383958252802461,0.41523965983763667
+Kenyon cell,CB1432,116,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.424913026671813,0.45895825280248115
+Kenyon cell,CB1432,116,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.185678391959778,0.37504831851564013
+Kenyon cell,CB1432,116,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.0026478546579005,0.38955353691534444
+Kenyon cell,CB1432,116,heating,thermosensory,1,heating (thermo),6.295361422497113,6.727899110939285,0.43253768844217255
+Kenyon cell,CB1432,116,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.489577696173158,0.4159064553536709
+Kenyon cell,OA-VUMa2,386,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,7.0421434093544635,1.3877135678391908
+Kenyon cell,OA-VUMa2,386,aversive_volatile,olfactory,5,aversive,5.608179358330105,7.222245844607651,1.614066486277546
+Kenyon cell,OA-VUMa2,386,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.8479971975260865,1.3954677232315513
+Kenyon cell,OA-VUMa2,386,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,7.292897178198672,1.69271839969075
+Kenyon cell,OA-VUMa2,386,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,7.647011154674475,1.9044908608979032
+Kenyon cell,OA-VUMa2,386,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,7.638283296826013,2.0864976592363593
+Kenyon cell,OA-VUMa2,386,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,7.1993804492548055,1.7209874157110243
+Kenyon cell,OA-VUMa2,386,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,8.195960572091208,2.045564360262838
+Kenyon cell,OA-VUMa2,386,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,7.356609972941634,1.7743621955933624
+Kenyon cell,OA-VUMa2,386,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,8.98662060301509,3.0179020100502654
+Kenyon cell,OA-VUMa2,386,dry,hygrosensory,1,dry (hygro),5.965954773869332,8.623734054889832,2.6577792810205
+Kenyon cell,OA-VUMa2,386,humid,hygrosensory,1,humid (hygro),6.810630073444138,9.050164282953228,2.23953420950909
+Kenyon cell,OA-VUMa2,386,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,7.764814456899849,2.151720139157293
+Kenyon cell,OA-VUMa2,386,heating,thermosensory,1,heating (thermo),6.295361422497113,8.766669887901045,2.471308465403933
+Kenyon cell,OA-VUMa2,386,cooling,thermosensory,2,cooling (thermo),7.073671240819487,9.464191148047941,2.3905199072284535
+Kenyon cell,CB1402,51,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.847228449942025,0.1927986084267518
+Kenyon cell,CB1402,51,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.140197139543874,0.5320177812137687
+Kenyon cell,CB1402,51,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.790829145728636,0.3382996714341
+Kenyon cell,CB1402,51,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.087040974101283,0.48686219559336097
+Kenyon cell,CB1402,51,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,5.9738210282180075,0.23130073444143612
+Kenyon cell,CB1402,51,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.792162736760719,0.24037709917106664
+Kenyon cell,CB1402,51,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.048586951853273,0.570193918309492
+Kenyon cell,CB1402,51,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.347013915732513,0.19661770390414368
+Kenyon cell,CB1402,51,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.467177232315424,0.8849294549671534
+Kenyon cell,CB1402,51,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.2122439118670325,0.24352531890220774
+Kenyon cell,CB1402,51,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.23070158484731,0.2647468109779778
+Kenyon cell,CB1402,51,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.034306146115193,0.22367607267105516
+Kenyon cell,CB1402,51,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,5.862775415539228,0.2496810977966719
+Kenyon cell,CB1402,51,heating,thermosensory,1,heating (thermo),6.295361422497113,6.537611132585996,0.24224971008888296
+Kenyon cell,CB1402,51,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.308223811364514,0.2345525705450271
+Kenyon cell,LHPD4a1,121,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,6.0169733281793585,0.36254348666408537
+Kenyon cell,LHPD4a1,121,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.37552570545033,0.7673463471202238
+Kenyon cell,LHPD4a1,121,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.214374758407415,0.7618452841128798
+Kenyon cell,LHPD4a1,121,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.651724971008902,1.0515461925009806
+Kenyon cell,LHPD4a1,121,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.172100889060684,0.4295805952841119
+Kenyon cell,LHPD4a1,121,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.240604733067043,0.68881909547739
+Kenyon cell,LHPD4a1,121,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.414535283253872,0.9361422497100897
+Kenyon cell,LHPD4a1,121,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.585736374178594,0.435340162350224
+Kenyon cell,LHPD4a1,121,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.5470139157325065,0.9647661383842356
+Kenyon cell,LHPD4a1,121,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.438925396211827,0.47020680324700237
+Kenyon cell,LHPD4a1,121,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.475792423656731,0.5098376497873991
+Kenyon cell,LHPD4a1,121,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.251739466563583,0.4411093931194454
+Kenyon cell,LHPD4a1,121,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.098772709702334,0.4856783919597776
+Kenyon cell,LHPD4a1,121,heating,thermosensory,1,heating (thermo),6.295361422497113,6.764157325086955,0.46879590258984205
+Kenyon cell,LHPD4a1,121,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.541863161963674,0.46819192114418673
+Kenyon cell,CB1619,122,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.980786625434862,0.32635678391958933
+Kenyon cell,CB1619,122,aversive_volatile,olfactory,5,aversive,5.608179358330105,6.2307827599536045,0.6226034016234996
+Kenyon cell,CB1619,122,fruity_volatile,olfactory,4,fruity,5.452529474294535,6.139577696173163,0.6870482218786267
+Kenyon cell,CB1619,122,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.270192307692314,0.6700135291843927
+Kenyon cell,CB1619,122,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.411309293721348,0.6687889999447763
+Kenyon cell,CB1619,122,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,6.310568869990983,0.7587832324013288
+Kenyon cell,CB1619,122,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.08323991753639,0.6048468839926083
+Kenyon cell,CB1619,122,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.5319868573637505,0.3815906455353808
+Kenyon cell,CB1619,122,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.506295902589873,0.9240481252416015
+Kenyon cell,CB1619,122,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.4231445689988345,0.4544259760340097
+Kenyon cell,CB1619,122,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.429677232315432,0.4637224584460995
+Kenyon cell,CB1619,122,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.226024352531885,0.4153942790877476
+Kenyon cell,CB1619,122,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.001362582141472,0.38826826439891615
+Kenyon cell,CB1619,122,heating,thermosensory,1,heating (thermo),6.295361422497113,6.774603788171628,0.4792423656745157
+Kenyon cell,CB1619,122,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.520660997294157,0.4469897564746699
+Kenyon cell,CB2141,106,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.787458446076533,0.13302860456126026
+Kenyon cell,CB2141,106,aversive_volatile,olfactory,5,aversive,5.608179358330105,5.767895245458055,0.15971588712795076
+Kenyon cell,CB2141,106,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.589857943563968,0.13732846926943187
+Kenyon cell,CB2141,106,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,5.74806242752223,0.14788364901430873
+Kenyon cell,CB2141,106,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,6.037174885416095,0.29465459163952357
+Kenyon cell,CB2141,106,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.724697203968555,0.17291156637890076
+Kenyon cell,CB2141,106,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,5.628940643387875,0.1505476098440922
+Kenyon cell,CB2141,106,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.885977966756866,0.7355817549284964
+Kenyon cell,CB2141,106,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,5.720366254348654,0.13811847700038316
+Kenyon cell,CB2141,106,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.671076536528796,0.7023579435639711
+Kenyon cell,CB2141,106,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.452135678391948,0.486180904522616
+Kenyon cell,CB2141,106,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.639427908774655,0.8287978353305174
+Kenyon cell,CB2141,106,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,6.428739853111718,0.8156455353691623
+Kenyon cell,CB2141,106,heating,thermosensory,1,heating (thermo),6.295361422497113,6.927097023579438,0.6317356010823252
+Kenyon cell,CB2141,106,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.949637611132584,0.8759663703130967
+Kenyon cell,CB2731,72,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.9228333977580245,0.26840355624275125
+Kenyon cell,CB2731,72,aversive_volatile,olfactory,5,aversive,5.608179358330105,5.927620796289133,0.31944143795902846
+Kenyon cell,CB2731,72,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.8193322381136445,0.36680276381910915
+Kenyon cell,CB2731,72,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.253812330885196,0.6536335523772738
+Kenyon cell,CB2731,72,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,5.9489480368877325,0.20642774311116113
+Kenyon cell,CB2731,72,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.900258772494949,0.3484731349052961
+Kenyon cell,CB2731,72,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,6.041501309968636,0.5631082764248554
+Kenyon cell,CB2731,72,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.35905488983379,0.20865867800542048
+Kenyon cell,CB2731,72,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,6.4643361035949,0.8820883262466293
+Kenyon cell,CB2731,72,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.212171434093541,0.24345284112871646
+Kenyon cell,CB2731,72,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.228343641283333,0.2623888674140007
+Kenyon cell,CB2731,72,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.039157325086969,0.2285272516428316
+Kenyon cell,CB2731,72,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,5.862707769617316,0.24961345187475992
+Kenyon cell,CB2731,72,heating,thermosensory,1,heating (thermo),6.295361422497113,6.542124081948185,0.24676265945107279
+Kenyon cell,CB2731,72,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.313157131812911,0.23948589099342366
+Kenyon cell,DNc01,39,pheromone_volatile,olfactory,5,pheromone,5.654429841515273,5.8409837649787395,0.1865539234634664
+Kenyon cell,DNc01,39,aversive_volatile,olfactory,5,aversive,5.608179358330105,5.847817935833016,0.23963857750291062
+Kenyon cell,DNc01,39,fruity_volatile,olfactory,4,fruity,5.452529474294535,5.665899207576337,0.2133697332818012
+Kenyon cell,DNc01,39,plant_matter_volatile,olfactory,2,plant matter,5.600178778507922,6.196129686895993,0.5959509083880716
+Kenyon cell,DNc01,39,decaying_fruit_volatile,olfactory,7,decaying fruit,5.742520293776571,5.95034099066762,0.20782069689104812
+Kenyon cell,DNc01,39,alcoholic_fermentation_volatile,olfactory,9,alcoholic fermentation,5.551785637589654,5.85305695142378,0.3012713138341274
+Kenyon cell,DNc01,39,yeasty_volatile,olfactory,9,yeasty,5.478393033543782,5.812175192200312,0.33378215865653094
+Kenyon cell,DNc01,39,carbon_dioxide_volatile,olfactory,1,carbon dioxide,6.15039621182837,6.330392346347114,0.17999613451874463
+Kenyon cell,DNc01,39,animal_matter_volatile,olfactory,2,animal matter,5.582247777348271,5.74133649014301,0.15908871279473935
+Kenyon cell,DNc01,39,cooling,hygrosensory,2,cooling (hygro),5.968718592964825,6.216549091611898,0.24783049864707296
+Kenyon cell,DNc01,39,dry,hygrosensory,1,dry (hygro),5.965954773869332,6.189447236180933,0.2234924623116008
+Kenyon cell,DNc01,39,humid,hygrosensory,1,humid (hygro),6.810630073444138,7.008697332817916,0.19806725937377845
+Kenyon cell,DNc01,39,evaporation,thermosensory,1,evaporation (thermo),5.613094317742556,5.805778894472368,0.1926845767298122
+Kenyon cell,DNc01,39,heating,thermosensory,1,heating (thermo),6.295361422497113,6.527618863548517,0.232257441051404
+Kenyon cell,DNc01,39,cooling,thermosensory,2,cooling (thermo),7.073671240819487,7.301580015461907,0.2279087746424202

@@ -1,0 +1,46 @@
+body_part_sensory,region,internal
+antenna,head,FALSE
+maxillary_palp,head,FALSE
+labellum,head,FALSE
+haustellum,head,FALSE
+vibrissa,head,FALSE
+postorbital_ventral,head,FALSE
+postorbital_dorsal,head,FALSE
+frontoorbital,head,FALSE
+frontal,head,FALSE
+occipital_dorsal,head,FALSE
+postocellar,head,FALSE
+orbital,head,FALSE
+retina,eye,FALSE
+interommatidial,eye,FALSE
+eye,eye,FALSE
+ocelli,eye,FALSE
+ocellar,eye,FALSE
+interocellar,eye,FALSE
+front_leg,legs,FALSE
+middle_leg,legs,FALSE
+hind_leg,legs,FALSE
+"coxa,front_leg",legs,FALSE
+"front_leg,trochanter",legs,FALSE
+wing_margin,wing & haltere,FALSE
+wing_base,wing & haltere,FALSE
+wing,wing & haltere,FALSE
+wing_tegula,wing & haltere,FALSE
+haltere,wing & haltere,FALSE
+thorax,neck & thorax,FALSE
+neck,neck & thorax,FALSE
+prosternal_organ,neck & thorax,FALSE
+wheelers_organ,neck & thorax,FALSE
+metathoracic_chordotonal_organ,neck & thorax,FALSE
+abdomen,abdomen,FALSE
+abdominal_wall,abdomen,FALSE
+"labral_sense_organ_or_fishtrap_bristles, pharynx",pharynx,TRUE
+"labral_or_ventral_cibarial_sense_organ, pharynx",pharynx,TRUE
+"dorsal_cibarial_sense_organ, pharynx",pharynx,TRUE
+pharynx,pharynx,TRUE
+anterior_digestive_tract,gut,TRUE
+reproductive_tract,reproductive tract,TRUE
+uterus,uterus,TRUE
+aorta,aorta,TRUE
+hemolymph,haemolymph,TRUE
+hemolymph_sensory,haemolymph,TRUE

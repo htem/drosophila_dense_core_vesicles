@@ -1,0 +1,2 @@
+mito_id,volume_um3,centroid_x_vox16,centroid_y_vox16,centroid_z_vox16,bbox_bx_vox16,bbox_ex_vox16,bbox_by_vox16,bbox_ey_vox16,bbox_bz_vox16,bbox_ez_vox16,host_root_id,host_share,confidence,status,cell_type,super_class
+25938780,0.01018368,30729.0,4535.0,3836.0,30721,30738,4528,4543,3833,3841,720575941470714891,0.8790036,high,ok,m_NSC_DMS,visceral_circulatory

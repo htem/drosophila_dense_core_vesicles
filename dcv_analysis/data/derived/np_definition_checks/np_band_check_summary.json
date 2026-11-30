@@ -1,0 +1,41 @@
+{
+ "banc": {
+  "status": {
+   "ok": 6743,
+   "few rows": 130,
+   "no swc": 74,
+   "no cable": 1
+  },
+  "neurons_ok": 6743,
+  "capped_dcvs": 1725875,
+  "tri_np_dcvs": 1147411,
+  "core3_np_dcvs": 1327291,
+  "tri_np_share_pooled": 0.6648285652205403,
+  "paired_neurons": 4695,
+  "paired_types": 1248,
+  "spearman_tri_vs_core3": 0.9848565308320175,
+  "median_log2_oe_tri": 1.3639362578045682,
+  "median_log2_oe_core3": 1.3559797069481878,
+  "median_paired_diff_tri_minus_core3": 0.010018509110313323,
+  "wilcoxon_p": 2.2361349289529246e-33
+ },
+ "fafb": {
+  "status": {
+   "ok": 6670,
+   "few rows": 833
+  },
+  "neurons_ok": 6670,
+  "capped_dcvs": 1707258,
+  "tri_np_dcvs": 1398328,
+  "core3_np_dcvs": 1395753,
+  "tri_np_share_pooled": 0.8190490248105442,
+  "paired_neurons": 6496,
+  "paired_types": 1624,
+  "spearman_tri_vs_core3": 0.9860797482099012,
+  "median_log2_oe_tri": 1.0875311431538848,
+  "median_log2_oe_core3": 1.0677287955604848,
+  "median_paired_diff_tri_minus_core3": 0.01785933908580606,
+  "wilcoxon_p": 8.223371413847732e-238
+ },
+ "scoring": "loose (n >= 20, n_sites >= 5, n * e_near >= 5)"
+}

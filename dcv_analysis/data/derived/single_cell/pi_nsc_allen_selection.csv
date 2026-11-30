@@ -1,0 +1,5 @@
+cell_type,endo_cluster,n_cells,frac_dimm_detected,frac_dimm_detected_atlas,n_cells_atlas
+m_NSC_DILP,"c03-Ilp2,Ilp3,Ilp5",180,0.3,0.003847,288018
+m_NSC_DMS,c08-Ms,90,0.4444,0.003847,288018
+l_NSC_ITP,"c06-ITP,sNPF",103,0.1942,0.003847,288018
+m_NSC_DH44,"c19-Dh44,Ms",48,0.5833,0.003847,288018

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"How far apart the DCV+ and DCV− pools are"
+"subtitle"	"Difference between the two pools' mean DCV count, in pooled standard deviations, for each candidate. The partition is a two-component mixture on log DCV count, fitted per cell type and blind to everything else."
+"caption"	

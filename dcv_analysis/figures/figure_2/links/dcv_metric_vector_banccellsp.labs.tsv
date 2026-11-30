@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"What comes out: one vesicle's measurements against the dataset"
+"subtitle"	"The same DCV as the panels before it (BANC whole-cell detections, neuron 720575941472733451, group 20434733149, section z=4092). Each metric is drawn relative to its own reference mean, because the metrics are in different units and could not otherwise share an axis. The line at 1 is that mean over EVERY detection the model made, 214,473,253 vesicles, each at its largest section -- its s.e.m. is at most 0.04% of the mean, too small to draw, which is a fact about the reference rather than a drawing fault. Asterisked metrics are normalized to the surrounding tissue and so are comparable across staining and section depth. Metrics in the row order of the classes x metrics heatmap."
+"caption"	

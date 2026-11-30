@@ -1,0 +1,9 @@
+Visceral / circulatory cell types share their AN/DN inputs (BANC)
+-----------------------------------------------------------------
+Date: 2026-11-28 10:36:33
+
+Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_sharing); input data/derived/connectivity/nsc_andn_connectivity.csv.
+VC columns: brain 12, nerve cord 39 (total 51).
+AN/DN rows: 20 cell types supplying >= 2% of the input of >= 3 VC types; median 90% of a VC type's AN/DN input carried.
+VC types supplied per row: DNp48 17, DNp58 13, DNp68 13, DNpe036 13, DNge172 11, DNpe053 7, ANXXX202 6, AN27X017 5, ANXXX136 5, DNge135 5, AN05B097 4, DNpe034 4, ANXXX139 3, DNg32 3, DNg33 3, DNge049 3, DNge050 3, DNp65 3, DNpe044 3, DNpe047 3.
+Bold names: DCV-rich cell types (median soma NP-DCV density above the BANC threshold, data/thresholds/peptidergic_threshold.rds).

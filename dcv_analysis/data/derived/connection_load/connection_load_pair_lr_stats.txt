@@ -1,0 +1,39 @@
+f3r_conn_pair_lr.R  2026-11-29 15:25:57
+ARM = within, UNIT = type. Pair = presynaptic cell type (or hemilineage) x compartment x partner cell type (or hemilineage); connections >= 5 T-bar sites (>= 5 synapses); y = log2(connection load_250 / neuron x compartment mean); S = min(|mean left|, |mean right|) when the signs agree, else 0; null = partner labels shuffled within each neuron x compartment (999, then 99999 for pairs with <= 5 stage-1 exceedances); testable = >= 1 neuron(s) per side; BH within dataset over testable pairs, weighted by min(nL, nR).
+FAFB: stage 1 999 permutations; stage 2 99999 draws for the 218 pairs with <= 5 stage-1 exceedances.
+FAFB: q < 0.05, BH weighted by min(nL, nR) over all 24305 pairs: 9; old family (>= 2 a side, plain BH): 10 of 3962.
+FAFB: >= 1 neuron per side: 24305 pairs, q < 0.05 (BH over them) 5.
+FAFB: 24305 testable pairs (>= 1 neuron(s) per side) from 1405 DCV-rich cell types; Spearman left vs right over pairs 0.20 (shuffle null 0.020 +- 0.007; z = 27.5).
+FAFB: pairs with >= 2 neurons per side: 3962; Spearman left vs right 0.25.
+FAFB: pairs with >= 3 neurons per side: 1168; Spearman left vs right 0.33.
+FAFB: pairs with >= 5 neurons per side: 448; Spearman left vs right 0.42.
+FAFB: pairs with q < 0.05: 9 (0.0%; enriched 0, depleted 9), in 5 of 1405 cell types (0.4%). 
+FAFB: sign agreement left-right over all testable pairs 56.4% (shuffle null 50.8% +- 0.3); over pairs with both |log2| >= log2(1.5): 85.1% of 442.
+FAFB top pairs (cell type, compartment -> partner: fold left / right, q):
+  CL234, dendrite -> SMP044: 0.25 / 0.32, q = 0.024 (n 2 / 2)
+  Pm09, axon -> Pm04: 0.48 / 0.58, q = 0.019 (n 7 / 8)
+  EPG, dendrite -> ER4d: 0.59 / 0.41, q = 0.012 (n 13 / 15)
+  EPG, axon -> ER2: 0.43 / 0.60, q = 0.028 (n 7 / 3)
+  Pm09, dendrite -> Pm08: 0.49 / 0.60, q = 0.012 (n 8 / 7)
+  EPG, dendrite -> ER2: 0.70 / 0.66, q = 0.042 (n 21 / 18)
+  EPG, axon -> EPG: 0.67 / 0.70, q = 0.012 (n 12 / 12)
+  hDeltaK, axon -> hDeltaK: 0.76 / 0.75, q = 0.012 (n 9 / 7)
+  PFL1, axon -> PFL1: 0.78 / 0.80, q = 0.023 (n 7 / 5)
+BANC: stage 1 999 permutations; stage 2 99999 draws for the 124 pairs with <= 5 stage-1 exceedances.
+BANC: q < 0.05, BH weighted by min(nL, nR) over all 17753 pairs: 5; old family (>= 2 a side, plain BH): 6 of 2683.
+BANC: >= 1 neuron per side: 17753 pairs, q < 0.05 (BH over them) 5.
+BANC: 17753 testable pairs (>= 1 neuron(s) per side) from 958 DCV-rich cell types; Spearman left vs right over pairs 0.18 (shuffle null 0.017 +- 0.008; z = 21.4).
+BANC: pairs with >= 2 neurons per side: 2683; Spearman left vs right 0.23.
+BANC: pairs with >= 3 neurons per side: 807; Spearman left vs right 0.38.
+BANC: pairs with >= 5 neurons per side: 196; Spearman left vs right 0.63.
+BANC: pairs with q < 0.05: 5 (0.0%; enriched 0, depleted 5), in 1 of 958 cell types (0.1%). 
+BANC: sign agreement left-right over all testable pairs 56.5% (shuffle null 50.9% +- 0.4); over pairs with both |log2| >= log2(1.5): 81.2% of 276.
+BANC top pairs (cell type, compartment -> partner: fold left / right, q):
+  EPG, dendrite -> ER4m: 0.47 / 0.44, q = 0.003 (n 19 / 19)
+  EPG, dendrite -> ER2: 0.52 / 0.46, q = 0.003 (n 23 / 22)
+  EPG, dendrite -> ER4d: 0.53 / 0.49, q = 0.003 (n 23 / 22)
+  EPG, dendrite -> ER3w: 0.57 / 0.61, q = 0.003 (n 20 / 15)
+  EPG, dendrite -> ER1: 0.61 / 0.59, q = 0.003 (n 22 / 22)
+FAFB-BANC: FAFB pairs with q < 0.05 that are also testable in BANC: 4; same sign there 3; also q < 0.05 there 2.
+FAFB-BANC: BANC pairs with q < 0.05 that are also testable in FAFB: 5; same sign there 5; also q < 0.05 there 2.
+FAFB-BANC: pairs testable in both: 3567; Spearman of left-right mean log2 fold 0.21.

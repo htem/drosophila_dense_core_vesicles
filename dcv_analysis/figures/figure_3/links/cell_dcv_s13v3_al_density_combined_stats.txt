@@ -1,0 +1,25 @@
+Re-save of cell_dcv_v3_al_density_combined at its figure S12 v3 slot (R/figures/panels_arbor_placement_resave.R); statistics unchanged.
+Figure 3(i): NP-DCV density by antennal-lobe class
+--------------------------------------------------
+Date: 2026-11-08 22:18:36
+
+Whole-cell NP-DCVs (final call, run_cut033_20261105) per um of cable, data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz;
+classes from data/al/al_dcv_neuron_density.csv (receptor = ORN+HRN+TRN). Table: data/derived/al_tbar_load/al_tbar_load_density_summary.csv.
+LN mean +/- SD: FAFB 1.87 +/- 1.72, BANC 1.21 +/- 1.08 per um (highest mean and SD of the five classes in both datasets).
+SD of log10 density, LN vs receptor: FAFB 0.39 vs 0.32; BANC 0.34 vs 0.25.
+Somhegyi 2018 DM6 means (crosses; DM6 DCVs / DM6 path length, hand annotation): LN 1.60 +/- 0.83, ORN 0.32 (L) / 0.38 (R), PN 0.21.
+Her PN value is dendrite-only (DM6); ours is whole-cell (axon in LH and MB calyx included), so PN values are not like for like.
+Key: FAFB, BANC (box fill) and the cross, "DM6 (hand)" = Somhegyi 2018 DM6 class means, on one line below the plot; the legend should name Somhegyi 2018.
+
+|dataset |class         |    n|  mean|    sd|   cv| median|   q25|   q75| sd_log10|sd_log10_95ci |
+|:-------|:-------------|----:|-----:|-----:|----:|------:|-----:|-----:|--------:|:-------------|
+|BANC    |receptor      | 3077| 0.889| 0.502| 0.56|  0.779| 0.537| 1.120|    0.245|0.239-0.252   |
+|BANC    |uniglom. PN   |  272| 0.922| 0.505| 0.55|  0.885| 0.466| 1.290|    0.255|0.239-0.270   |
+|BANC    |multiglom. PN |  394| 0.706| 0.526| 0.75|  0.575| 0.389| 0.833|    0.249|0.230-0.269   |
+|BANC    |local         |  427| 1.210| 1.080| 0.89|  0.834| 0.481| 1.520|    0.343|0.324-0.360   |
+|BANC    |centrifugal   |   24| 0.858| 0.454| 0.53|  0.879| 0.440| 1.120|    0.264|0.199-0.308   |
+|FAFB    |receptor      | 2364| 0.845| 0.544| 0.64|  0.734| 0.447| 1.150|    0.320|0.308-0.333   |
+|FAFB    |uniglom. PN   |  278| 1.140| 0.673| 0.59|  1.060| 0.785| 1.340|    0.269|0.239-0.296   |
+|FAFB    |multiglom. PN |  399| 0.673| 0.622| 0.92|  0.460| 0.280| 0.784|    0.328|0.304-0.349   |
+|FAFB    |local         |  426| 1.870| 1.720| 0.92|  0.994| 0.587| 2.720|    0.390|0.371-0.406   |
+|FAFB    |centrifugal   |   24| 1.010| 0.551| 0.55|  0.908| 0.661| 1.190|    0.250|0.173-0.306   |

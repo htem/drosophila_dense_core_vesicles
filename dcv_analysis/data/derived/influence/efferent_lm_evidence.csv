@@ -1,0 +1,264 @@
+cell_type,banc_class,n_neurons,citation_keys,retained_keys,discounted_keys,evidence_class,basis
+accessory_tibia_flexor_B,motor,35,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+accessory_tibia_flexor_A,motor,25,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tibia_flexor,motor,25,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+femur_reductor,motor,20,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+long_tendon_muscle_B,motor,20,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+ENXXX226,motor,18,luo_et_al_2026;bates_et_al_2026,,luo_et_al_2026;bates_et_al_2026,none,joined_by:term; all_citations_discounted; parent_terms=motor_neuron; UNTRIAGED_KEYS:luo_et_al_2026
+EFFabg28,motor,14,,,,none,joined_by:term; no_citation_keys
+tarsus_depressor_B,motor,14,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+accessory_trochanter_flexor,motor,13,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg12,motor,12,,,,none,joined_by:term; no_citation_keys
+EFFabg13,motor,12,,,,none,joined_by:term; no_citation_keys
+femur_reductor_tiny,motor,11,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg10,motor,10,,,,none,joined_by:term; no_citation_keys
+EFFabg14,motor,10,,,,none,joined_by:term; no_citation_keys
+tergotrochanter_extensor,motor,10,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg19,motor,9,,,,none,joined_by:term; no_citation_keys
+DLM1-4,motor,8,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg21,motor,8,,,,none,joined_by:term; no_citation_keys
+long_tendon_muscle_B_femur,motor,8,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_posterior_rotator_MesoLN_dorsal_5,motor,8,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_posterior_rotator_dorsomedial_ribbon,motor,8,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CEM,motor,7,cui_et_al_2024,,cui_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:cui_et_al_2024
+EFFabg18,motor,7,,,,none,joined_by:term; no_citation_keys
+long_tendon_muscle_A,motor,7,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tarsus_levator_D,motor,7,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+DVM1a-c,motor,6,cheong_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg11,motor,6,,,,none,joined_by:term; no_citation_keys
+EFFabg96f,motor,6,,,,none,joined_by:term; no_citation_keys
+accessory_tibia_flexor_C,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+long_tendon_muscle_ltm_B,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternotrochanter_extensor_MesoLN_dorsal_3,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tarsus_depressor_dipalpha_ventralU,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergotrochanter_extensor_MetaAN,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tibia_extensor_FETi,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tibia_extensor_SETi,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_extensor_LinJ,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_MesoAN,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_ProAN,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_VProN,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_dorsomedial_ribbon,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_ventrolateral_ribbon,motor,6,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg97f,motor,5,,,,none,joined_by:term; no_citation_keys
+long_tendon_muscle_A_dipalpha,motor,5,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tibia_flexor_Fast,motor,5,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_extensor,motor,5,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+"CvN1,CvN2",motor,4,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+DVM2a-b,motor,4,cheong_et_al_2024;takemura_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;takemura_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+DVM3a-b,motor,4,cheong_et_al_2024;takemura_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;takemura_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg05,motor,4,,,,none,joined_by:term; no_citation_keys
+EFFabg16,motor,4,,,,none,joined_by:term; no_citation_keys
+EFFabg17,motor,4,,,,none,joined_by:term; no_citation_keys
+EFFabg20,motor,4,,,,none,joined_by:term; no_citation_keys
+EFFabg33,motor,4,,,,none,joined_by:term; no_citation_keys
+EFFabg95f,motor,4,,,,none,joined_by:term; no_citation_keys
+MN1,motor,4,mckellar_et_al_2020;schwarz_et_al_2017,mckellar_et_al_2020;schwarz_et_al_2017,,lm_motor,joined_by:term; retained:mckellar_et_al_2020|schwarz_et_al_2017; peripheral_target_type=muscle
+MN12D,motor,4,,,,none,joined_by:term; no_citation_keys
+MN4a,motor,4,,,,none,joined_by:term; no_citation_keys
+MN7,motor,4,mckellar_et_al_2020;schwarz_et_al_2017,mckellar_et_al_2020;schwarz_et_al_2017,,lm_motor,joined_by:term; retained:mckellar_et_al_2020|schwarz_et_al_2017; peripheral_target_type=muscle
+MNx01,motor,4,,,,none,joined_by:term; no_citation_keys
+"VCvN1,VCvN2",motor,4,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+accessory_tibia_flexor_A_out_of_bundle,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+hi1 MN,motor,4,cheong_et_al_2024;lacin_et_al_2019;ehrhardt_et_al_2023;ehrhardt_et_al_2025,lacin_et_al_2019,cheong_et_al_2024;ehrhardt_et_al_2023;ehrhardt_et_al_2025,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+sternal_anterior_rotator_ventrolateral_ribbon,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_posterior_rotator,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_posterior_rotator_miller_32,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternotrochanter_extensor,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergopleural_promotor_pleural_promotor,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergopleural_promotor_pleural_promotor_miller_28_30,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_posterior_soma,motor,4,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+EFFabg25,motor,3,,,,none,joined_by:term; no_citation_keys
+MN10,motor,3,,,,none,joined_by:term; no_citation_keys
+MN3L,motor,3,mckellar_et_al_2020,mckellar_et_al_2020,,lm_motor,joined_by:term; retained:mckellar_et_al_2020; peripheral_target_type=muscle
+MNx03,motor,3,schlegel_et_al_2024,,schlegel_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=motor_neuron
+accessory_trochanter_flexor_MetaLN,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+femur_reductor_dorsomedial_ribbon,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+hi2 MN,motor,3,cheong_et_al_2024;lacin_et_al_2019;ehrhardt_et_al_2023,lacin_et_al_2019,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+sternal_anterior_rotator_MesoLN_ventral_2,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternotrochanter_extensor_dorsomedial_ribbon,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternotrochanter_extensor_ventrolateral_ribbon,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_MesoLN_ventral_3,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_MesoLN_ventral_5,motor,3,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CB0723,motor,2,,,,none,joined_by:term; no_citation_keys
+CB0750,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CB0804,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CB0810,motor,2,,,,none,joined_by:term; no_citation_keys
+CB0873,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CB0886,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CB0901,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CMU,motor,2,cury_et_al_2023,cury_et_al_2023,,lm_motor,joined_by:term; retained:cury_et_al_2023; parent_terms=motor_neuron
+CvN10,motor,2,,,,none,joined_by:term; no_citation_keys
+CvN11,motor,2,,,,none,joined_by:term; no_citation_keys
+CvN3,motor,2,gorko_et_al_2024,gorko_et_al_2024,,lm_motor,joined_by:term; retained:gorko_et_al_2024; peripheral_target_type=muscle
+CvN4,motor,2,gorko_et_al_2024,gorko_et_al_2024,,lm_motor,joined_by:term; retained:gorko_et_al_2024; peripheral_target_type=muscle
+CvN5,motor,2,gorko_et_al_2024,gorko_et_al_2024,,lm_motor,joined_by:term; retained:gorko_et_al_2024; peripheral_target_type=muscle
+CvN6,motor,2,gorko_et_al_2024,gorko_et_al_2024,,lm_motor,joined_by:term; retained:gorko_et_al_2024; peripheral_target_type=muscle
+CvN7,motor,2,gorko_et_al_2024,gorko_et_al_2024,,lm_motor,joined_by:term; retained:gorko_et_al_2024; peripheral_target_type=muscle
+CvN9,motor,2,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CvNA1,motor,2,takemura_et_al_2024;cheong_et_al_2024,,takemura_et_al_2024;cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+CvNA2,motor,2,takemura_et_al_2024;cheong_et_al_2024,,takemura_et_al_2024;cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+DLM5,motor,2,cheong_et_al_2024;takemura_et_al_2024;azevedo_et_al_2024;ehrhardt_et_al_2023,azevedo_et_al_2024,cheong_et_al_2024;takemura_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+DProN1,motor,2,gorko_et_al_2024;lacin_et_al_2019,gorko_et_al_2024;lacin_et_al_2019,,lm_motor,joined_by:term; retained:gorko_et_al_2024|lacin_et_al_2019; parent_terms=motor_neuron
+DProN2,motor,2,gorko_et_al_2024;lacin_et_al_2019,gorko_et_al_2024;lacin_et_al_2019,,lm_motor,joined_by:term; retained:gorko_et_al_2024|lacin_et_al_2019; parent_terms=motor_neuron
+DProN3a,motor,2,bates_et_al_2026;lacin_et_al_2019,lacin_et_al_2019,bates_et_al_2026,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+DProN3b,motor,2,bates_et_al_2026;lacin_et_al_2019,lacin_et_al_2019,bates_et_al_2026,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+DProN4,motor,2,gorko_et_al_2024;lacin_et_al_2019,gorko_et_al_2024;lacin_et_al_2019,,lm_motor,joined_by:term; retained:gorko_et_al_2024|lacin_et_al_2019; peripheral_target_type=muscle
+DProN5,motor,2,gorko_et_al_2024;lacin_et_al_2019,gorko_et_al_2024;lacin_et_al_2019,,lm_motor,joined_by:term; retained:gorko_et_al_2024|lacin_et_al_2019; peripheral_target_type=muscle
+DProN7,motor,2,lacin_et_al_2019,lacin_et_al_2019,,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+DProN8,motor,2,lacin_et_al_2019,lacin_et_al_2019,,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+DProN9,motor,2,lacin_et_al_2019,lacin_et_al_2019,,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+EFFabg01,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg03,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg04,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg06,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg07,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg08,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg15,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg22,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg24,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg26,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg27,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg29,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg30,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg31,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg32,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg34,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg98f,motor,2,,,,none,joined_by:term; no_citation_keys
+EFFabg99f,motor,2,,,,none,joined_by:term; no_citation_keys
+MN11D,motor,2,mckellar_et_al_2020,mckellar_et_al_2020,,lm_motor,joined_by:term; retained:mckellar_et_al_2020; peripheral_target_type=muscle
+MN11V,motor,2,schlegel_et_al_2024,,schlegel_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+MN13,motor,2,mckellar_et_al_2020,mckellar_et_al_2020,,lm_motor,joined_by:term; retained:mckellar_et_al_2020; peripheral_target_type=muscle
+MN2Da,motor,2,,,,none,joined_by:term; no_citation_keys
+MN2Db,motor,2,,,,none,joined_by:term; no_citation_keys
+MN2V,motor,2,mckellar_et_al_2020,mckellar_et_al_2020,,lm_motor,joined_by:term; retained:mckellar_et_al_2020; peripheral_target_type=muscle
+MN3M,motor,2,,,,none,joined_by:term; no_citation_keys
+MN4b,motor,2,,,,none,joined_by:term; no_citation_keys
+MN5,motor,2,schlegel_et_al_2024;mckellar_et_al_2020,mckellar_et_al_2020,schlegel_et_al_2024,lm_motor,joined_by:term; retained:mckellar_et_al_2020; peripheral_target_type=muscle
+MN6,motor,2,mckellar_et_al_2020;schwarz_et_al_2017,mckellar_et_al_2020;schwarz_et_al_2017,,lm_motor,joined_by:term; retained:mckellar_et_al_2020|schwarz_et_al_2017; peripheral_target_type=muscle
+MN8,motor,2,schwarz_et_al_2017,schwarz_et_al_2017,,lm_motor,joined_by:term; retained:schwarz_et_al_2017; peripheral_target_type=muscle
+MN9,motor,2,mckellar_et_al_2020;schwarz_et_al_2017,mckellar_et_al_2020;schwarz_et_al_2017,,lm_motor,joined_by:term; retained:mckellar_et_al_2020|schwarz_et_al_2017; peripheral_target_type=muscle
+MNabgxxF,motor,2,,,,none,joined_by:term; no_citation_keys
+MNad26,motor,2,,,,none,joined_by:term; no_citation_keys
+MNad29,motor,2,,,,none,joined_by:term; no_citation_keys
+MNad53,motor,2,,,,none,joined_by:term; no_citation_keys
+MNhl59,motor,2,,,,none,joined_by:term; no_citation_keys
+MNhl87,motor,2,,,,none,joined_by:term; no_citation_keys
+MNhl88,motor,2,,,,none,joined_by:term; no_citation_keys
+MNhm03,motor,2,lacin_et_al_2019,lacin_et_al_2019,,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+MNhm42,motor,2,cheong_et_al_2024;lacin_et_al_2019;ehrhardt_et_al_2023,lacin_et_al_2019,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+MNhm43,motor,2,cheong_et_al_2024;lacin_et_al_2019;ehrhardt_et_al_2023,lacin_et_al_2019,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+MNx02,motor,2,schlegel_et_al_2024,,schlegel_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=motor_neuron
+MNx04,motor,2,schlegel_et_al_2024,,schlegel_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+MNx05,motor,2,schlegel_et_al_2024,,schlegel_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=motor_neuron
+MNxm01,motor,2,,,,none,joined_by:term; no_citation_keys
+MNxm02,motor,2,,,,none,joined_by:term; no_citation_keys
+MNxm03,motor,2,,,,none,joined_by:term; no_citation_keys
+PS1,motor,2,cheong_et_al_2024;ehrhardt_et_al_2023;buchsbaum_et_al_2024;clemens_et_al_2018,,cheong_et_al_2024;ehrhardt_et_al_2023;buchsbaum_et_al_2024;clemens_et_al_2018,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:buchsbaum_et_al_2024|clemens_et_al_2018
+PS2,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+PSn,motor,2,,,,none,joined_by:term; no_citation_keys
+VCvN3,motor,2,,,,none,joined_by:term; no_citation_keys
+accessory_trochanter_flexor_posterior_soma_ProLN,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+b1,motor,2,cheong_et_al_2024;croke_et_al_2026;ehrhardt_et_al_2023,,cheong_et_al_2024;croke_et_al_2026;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:croke_et_al_2026
+b2,motor,2,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023;buchsbaum_et_al_2024,,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023;buchsbaum_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:dhawan_et_al_2025|buchsbaum_et_al_2024
+b3,motor,2,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023,,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:dhawan_et_al_2025
+hDVM MN,motor,2,cheong_et_al_2024;lacin_et_al_2019,lacin_et_al_2019,cheong_et_al_2024,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+hiii2 MN,motor,2,cheong_et_al_2024;lacin_et_al_2019,lacin_et_al_2019,cheong_et_al_2024,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+i1,motor,2,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023,,cheong_et_al_2024;dhawan_et_al_2025;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:dhawan_et_al_2025
+i2,motor,2,cheong_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+iii1,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+iii3,motor,2,cheong_et_al_2024;dhawan_et_al_2025,,cheong_et_al_2024;dhawan_et_al_2025,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle; UNTRIAGED_KEYS:dhawan_et_al_2025
+iii4,motor,2,cheong_et_al_2024;azevedo_et_al_2024;ehrhardt_et_al_2023,azevedo_et_al_2024,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+iv1,motor,2,cheong_et_al_2024;azevedo_et_al_2024,azevedo_et_al_2024,cheong_et_al_2024,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+iv2,motor,2,cheong_et_al_2024;azevedo_et_al_2024,azevedo_et_al_2024,cheong_et_al_2024,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+iv3,motor,2,cheong_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+iv4,motor,2,cheong_et_al_2024;azevedo_et_al_2024,azevedo_et_al_2024,cheong_et_al_2024,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+long_tendon_muscle_B_tibia,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+pleural_remotor_and_abductor,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+pleural_remotor_and_abductor_dorsomedial_ribbon,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+pleural_remotor_and_abductor_miller_29,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_adductor_MetaAN,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_anterior_rotator,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_anterior_rotator_miller_31,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tarsus_depressor_A,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergotrochanter_extensor_PDMN,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tp1,motor,2,cheong_et_al_2024;azevedo_et_al_2024;ehrhardt_et_al_2023,azevedo_et_al_2024,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+tp2,motor,2,cheong_et_al_2024;ehrhardt_et_al_2023,,cheong_et_al_2024;ehrhardt_et_al_2023,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tpn,motor,2,cheong_et_al_2024;azevedo_et_al_2024;ehrhardt_et_al_2023,azevedo_et_al_2024,cheong_et_al_2024;ehrhardt_et_al_2023,lm_motor,joined_by:term; retained:azevedo_et_al_2024; peripheral_target_type=muscle
+trochanter_flexor_posterior_soma_ProAN,motor,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+DProN6,motor,1,lacin_et_al_2019;cheong_et_al_2024,lacin_et_al_2019,cheong_et_al_2024,lm_motor,joined_by:term; retained:lacin_et_al_2019; peripheral_target_type=muscle
+EFFabg02,motor,1,,,,none,joined_by:term; no_citation_keys
+EFFabg09,motor,1,,,,none,joined_by:term; no_citation_keys
+EFFabg94f,motor,1,,,,none,joined_by:term; no_citation_keys
+MNad40,motor,1,,,,none,joined_by:term; no_citation_keys
+accessory_tibia_flexor_A_slow,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+pleural_remotor_and_abductor_MesoLN_dorsal_5,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_adductor,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_adductor_MesoLN_dorsal_5,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_adductor_ProAN,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+sternal_anterior_rotator_MesoLN_ventral_1,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tarsus_depressor_retro_tarsus_depressor,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergotrochanter_extensor_TT,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+tergotrochanter_extensor_TT_PDMN,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_extensor_MetaLN,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_MesoALN_posterior_soma,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+trochanter_flexor_MesoAN_posterior_soma,motor,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; peripheral_target_type=muscle
+PSI,other,2,cheong_et_al_2024;azevedo_et_al_2024;ehrhardt_et_al_2023;jones_et_al_2025;marin_et_al_2024,azevedo_et_al_2024,cheong_et_al_2024;ehrhardt_et_al_2023;jones_et_al_2025;marin_et_al_2024,none,joined_by:term; retained:azevedo_et_al_2024; no_direction_field; UNTRIAGED_KEYS:jones_et_al_2025
+m_NSC_DILP,visceral_circulatory,16,cao_et_al_2001;takemura_et_al_2024;croset_et_al_2018;mattaliano_et_al_2007;mckim_et_al_2024,cao_et_al_2001;croset_et_al_2018;mattaliano_et_al_2007,takemura_et_al_2024;mckim_et_al_2024,lm_vc,joined_by:term; retained:cao_et_al_2001|croset_et_al_2018|mattaliano_et_al_2007; parent_terms=neurosecretory
+EN00B026,visceral_circulatory,13,ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+ab-PDF,visceral_circulatory,10,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; no_direction_field
+l_NSC,visceral_circulatory,9,,,,none,joined_by:term; no_citation_keys
+l_NSC_ITP,visceral_circulatory,9,reinhard_et_al_2023;mckim_et_al_2024,reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+m-NSC,visceral_circulatory,9,mckim_et_al_2024;miroschnikow_et_al_2018;schlegel_et_al_2016;schoofs_et_al_2024,,mckim_et_al_2024;miroschnikow_et_al_2018;schlegel_et_al_2016;schoofs_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory; UNTRIAGED_KEYS:schoofs_et_al_2024
+EFFabg36,visceral_circulatory,8,,,,none,joined_by:term; no_citation_keys
+EFFabg48,visceral_circulatory,8,,,,none,joined_by:term; no_citation_keys
+EFFabg38,visceral_circulatory,7,,,,none,joined_by:term; no_citation_keys
+EFFabg40,visceral_circulatory,7,,,,none,joined_by:term; no_citation_keys
+EFFabg44,visceral_circulatory,7,,,,none,joined_by:term; no_citation_keys
+EFFabg41,visceral_circulatory,6,,,,none,joined_by:term; no_citation_keys
+EFFabg46,visceral_circulatory,6,,,,none,joined_by:term; no_citation_keys
+l_NSC_CRZ,visceral_circulatory,6,reinhard_et_al_2023;mckim_et_al_2024,reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+l_NSC_DH31,visceral_circulatory,6,croset_et_al_2018;reinhard_et_al_2023;mckim_et_al_2024,croset_et_al_2018;reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:croset_et_al_2018|reinhard_et_al_2023; parent_terms=neurosecretory
+m_NSC_DH44,visceral_circulatory,6,schlegel_et_al_2024;reinhard_et_al_2023;mckim_et_al_2024,reinhard_et_al_2023,schlegel_et_al_2024;mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+m_NSC_DMS,visceral_circulatory,6,reinhard_et_al_2023;mckim_et_al_2024,reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+EFFabg49,visceral_circulatory,5,,,,none,joined_by:term; no_citation_keys
+EN27X010,visceral_circulatory,5,,,,none,joined_by:term; no_citation_keys
+CB2748,visceral_circulatory,4,luan_et_al_2006,luan_et_al_2006,,lm_vc,joined_by:term; retained:luan_et_al_2006; parent_terms=neurosecretory
+EFFabg37,visceral_circulatory,4,,,,none,joined_by:term; no_citation_keys
+EFFabg39,visceral_circulatory,4,,,,none,joined_by:term; no_citation_keys
+EFFabg45,visceral_circulatory,4,,,,none,joined_by:term; no_citation_keys
+EFFabg47,visceral_circulatory,4,,,,none,joined_by:term; no_citation_keys
+EN21X001,visceral_circulatory,4,,,,none,joined_by:term; no_citation_keys
+ENXXX012,visceral_circulatory,4,zandawala_et_al_2021,zandawala_et_al_2021,,lm_vc,joined_by:term; retained:zandawala_et_al_2021; parent_terms=neurosecretory
+SEZ_NSC_Hugin,visceral_circulatory,4,reinhard_et_al_2023;mckim_et_al_2024,reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+DNg28,visceral_circulatory,3,yao_et_al_2022;alekseyenko_et_al_2010;stürner_et_al_2025;bates_et_al_2025,,yao_et_al_2022;alekseyenko_et_al_2010;stürner_et_al_2025;bates_et_al_2025,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory; UNTRIAGED_KEYS:yao_et_al_2022|alekseyenko_et_al_2010
+EFFabg43,visceral_circulatory,3,,,,none,joined_by:term; no_citation_keys
+EA06B010,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+EAXXX079,visceral_circulatory,2,bates_et_al_2025,,bates_et_al_2025,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory
+EFFabg42,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+EFFabg50,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+EN00B008_T3,visceral_circulatory,2,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory
+EN00B011,visceral_circulatory,2,cheong_et_al_2024;ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,cheong_et_al_2024;ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+EN00B015,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+ENXXX286,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+MNad09,visceral_circulatory,2,,,,none,joined_by:term; no_citation_keys
+SEZ_NSC_CAPA,visceral_circulatory,2,mckim_et_al_2024;reinhard_et_al_2023,reinhard_et_al_2023,mckim_et_al_2024,lm_vc,joined_by:term; retained:reinhard_et_al_2023; parent_terms=neurosecretory
+EA00B006,visceral_circulatory,1,ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+EA00B022,visceral_circulatory,1,ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+EFFabg35,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B001,visceral_circulatory,1,cheong_et_al_2024;ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,cheong_et_al_2024;ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+EN00B003,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B007,visceral_circulatory,1,takemura_et_al_2024,,takemura_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory
+EN00B008_T1,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B008_T2,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B010,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B013,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B015_T1,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B016,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B019,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B024,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+EN00B025,visceral_circulatory,1,ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory
+ENXXX,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+ENXXX128,visceral_circulatory,1,,,,none,joined_by:term; no_citation_keys
+MNad07,visceral_circulatory,1,cheong_et_al_2024,,cheong_et_al_2024,none,joined_by:term; all_citations_discounted; parent_terms=neurosecretory
+mesVUM-MJ,visceral_circulatory,1,ehrhardt_et_al_2025;ehrhardt_et_al_2023;monastirioti_et_al_1995,monastirioti_et_al_1995,ehrhardt_et_al_2025;ehrhardt_et_al_2023,lm_vc,joined_by:term; retained:monastirioti_et_al_1995; parent_terms=neurosecretory

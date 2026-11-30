@@ -1,0 +1,5 @@
+profile_group,n_types,n_neurons,n_neurons_left,n_neurons_right,t1_left_cluster_size,t1_right_cluster_size,mean_depth_z_nm,z_equiv_diam,z_mask_frac,z_log10_count
+0,108,801,377,367,351,334,151229.0,-0.264,-0.325,-1.042
+1,64,502,269,256,267,223,162406.0,0.94,0.679,0.62
+2,119,930,466,489,498,560,173345.0,-0.342,-0.225,0.499
+3,3,24,13,20,9,15,136168.0,2.256,5.348,0.8

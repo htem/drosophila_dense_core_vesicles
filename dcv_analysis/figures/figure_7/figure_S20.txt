@@ -1,0 +1,39 @@
+Figure S20. Stability, the time constant, and other measures of the modeled neuromodulation. Related to Figure 7.
+
+Conventions as in Figure 7: unsigned operator, other sensory channels silenced, pinned at
+0.852, gain x1.34 and time constant x3, except (a), which probes gain x1.8, and (h), which
+varies the largest eigenvalue (0.75-0.99) and the gain step (1.16-1.55). The time constant
+leaves the steady state unchanged and is read as the latency to half of each neuron's steady
+state. (a) Stability gate. (b) Synapses of lLN2P_b by partner class. (c) MIP example: change in
+the share of drive from four glomeruli. (d) Latency change by odor category under the time
+constant, z-scored within modulator. (e) Rank departure under gain against time constant. (f)
+Kenyon cells against lateral horn, per modulator. (g) Effects on and off the strongest paths.
+(h) Effects at the other settings, relative to the main setting. (i) BANC: for each of 35
+groups of DCV-rich cell types, the Spearman correlation, across 24 senses, between a sense's
+share of the group's sensory input and the change in that sense's share of drive (mean of 46
+target groups) when the group raises its partners' gain, each relative to the mean of all
+groups; gray band and dashed line, the 5th-95th percentile and median of the same correlation
+between different groups (1,190 pairs). In (a), (g), (h) and (i), efferent neurons are excluded
+as modulators: their axons leave the dataset, so their own presynapses are incomplete.
+
+(a)
+
+(b)
+
+(c)
+
+(d)
+
+(e)
+
+(f)
+
+(g)
+
+(h)
+
+(i) Each group moves drive toward the senses that drive it. BANC, gain x1.34 at each group's
+partners. Points: Spearman rho over 24 senses, a group's sensory input vs its own shifts
+(median 0.39; 31 of 35 positive). Band: vs another group's shifts (median 0.03).
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

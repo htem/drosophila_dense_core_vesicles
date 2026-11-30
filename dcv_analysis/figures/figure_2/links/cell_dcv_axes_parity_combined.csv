@@ -1,0 +1,36 @@
+setting,banc,fafb,same,reason
+population,"primary neurite + linker, NP classes, below CCV cut, DCV-rich neurons, >= 20 DCVs",same,True,
+store,/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/banc,/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/fafb,False,each dataset's own step-2p store; FAFB is the rebuild with its efferents split (§717)
+metric-class fit,banccellcore3,fafbcellcore3,False,"separate fits (ASB, §713); only the NP call uses them, under one rule"
+DCVs drawn,2143679,4537500,False,measured
+neurons,7264,7815,False,measured
+cell types,1951,1843,False,measured
+"DCVs per type, median",562.0,874.0,False,measured
+midline neurons' rows removed,0,101172,False,"side center, no homolog; none in BANC (§725b)"
+two-sided cell types,1420,1814,False,measured
+BANC-FAFB shared types,1105,1105,True,BANC on pooled fafb_cell_type
+two-sided in both and shared,791,791,True,
+features,"13, axes.py AXES","13, axes.py AXES",True,
+code path,axes_2p.py,axes_2p.py,True,
+measured on,"f1_raw.npy of the store, raw units","f1_raw.npy of the store, raw units",True,
+EM resolution,4 nm native,8 nm replicated on the 4 nm grid,False,the FlyWire-frame FAFB volume exists on O2 only at 8 nm
+mask,"v6 16 nm instance, LABEL_PHASE 1","v6 16 nm instance, LABEL_PHASE 1",True,
+CCV cut core/ring,1.19,1.0,False,calibrated per dataset (CCV_RULE)
+artifact rules,tex_hf lt 0.008; solidity lt 0.78; halo_frac gt 0.5; tex_hf gt 0.04; edge_sharp lt 0.03,tex_hf lt 0.00139; solidity lt 0.8; edge_sharp lt 0.0348,False,"inherited from step 3 ARTEFACT_RULE.md, per-dataset QC sheets; FAFB's 8 nm reading does not show the other three artifact kinds"
+artifact share of usable,0.0189,0.0106,False,measured
+neuron value,mean of DCVs,mean of DCVs,True,
+type value,median of neurons,median of neurons,True,
+type key,"ctype, connectivity types pooled","ctype, connectivity types pooled",True,
+"left-right rho on the matched types, diameter",0.802,0.856,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, darkness",0.793,0.892,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, centre_edge",0.753,0.934,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, rim",0.585,0.796,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, contrast",0.754,0.914,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, core_frac",0.742,0.901,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, halo_frac",0.582,0.89,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, edge_sharp",0.693,0.763,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, axis_ratio",0.457,0.471,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, solidity",0.701,0.794,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, tex_sd",0.613,0.708,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, tex_hf",0.436,0.626,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"
+"left-right rho on the matched types, core_off",0.618,0.848,False,"report only, not drawn; 4 vs 8 nm and separate fits remain, so not biology"

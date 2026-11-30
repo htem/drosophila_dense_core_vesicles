@@ -1,0 +1,12 @@
+{
+  "w_in": 3.7039,
+  "h_in": 2.75,
+  "left": 0.9415,
+  "right": 2.697,
+  "top": 0.1937,
+  "bottom": 2.0897,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_vc_sensory_influence_summary_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

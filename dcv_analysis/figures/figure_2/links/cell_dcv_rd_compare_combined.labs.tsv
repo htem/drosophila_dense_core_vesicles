@@ -1,0 +1,2 @@
+title	What learning adds: held-out cell-type retrieval by representation
+subtitle	Held-out neurons (cell types never trained on), each described by n of its DCVs (occupancy over 256 regions of each representation's own DCV space, Hellinger); share whose nearest held-out neuron is of its own cell type. Lines, representations scored identically; dotted, shuffled labels.

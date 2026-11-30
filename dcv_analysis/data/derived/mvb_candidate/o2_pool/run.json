@@ -1,0 +1,97 @@
+{
+ "started": "2026-11-12 21:09:41",
+ "n_pool": 250,
+ "min_vol_um3": 0.003,
+ "field_nm": 800,
+ "seed": 20261113,
+ "em_res": [
+  4.0,
+  4.0,
+  45.0
+ ],
+ "seg_res": [
+  16.0,
+  16.0,
+  45.0
+ ],
+ "mito_res": [
+  16.0,
+  16.0,
+  45.0
+ ],
+ "mito_mip": 0,
+ "seed_body_sections": [
+  3833,
+  3834,
+  3835,
+  3836,
+  3837,
+  3838,
+  3839,
+  3840,
+  3841,
+  3842
+ ],
+ "seed_body_px16_per_section": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  144,
+  177,
+  193,
+  253,
+  258,
+  264,
+  228,
+  230,
+  182,
+  122,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seed_mito_ids_touching_body": [
+  25938780
+ ],
+ "n_mito_rows": 39388244,
+ "pos_n_detections_hosts": 33982,
+ "n_mito_eligible": 29165964,
+ "bank_rows_no_type_call": 31794,
+ "n_mito_in_bank": 16231333,
+ "eligible_by_class": {
+  "dcv_poor": 13995277,
+  "dcv_rich": 2089893,
+  "neurosecretory": 146163
+ },
+ "hosts_by_class": {
+  "dcv_poor": 83387,
+  "dcv_rich": 7337,
+  "neurosecretory": 214
+ },
+ "pool_by_class": {
+  "dcv_poor": 250,
+  "dcv_rich": 250,
+  "neurosecretory": 250
+ },
+ "crop_errors": {},
+ "n_crop_errors": 0,
+ "pool_n_detections_hosts": 2687787,
+ "pool_in_pi_region_by_class": {
+  "dcv_poor": 0,
+  "dcv_rich": 0,
+  "neurosecretory": 1
+ },
+ "n_pool_ok": 750,
+ "finished": "2026-11-12 21:14:17"
+}

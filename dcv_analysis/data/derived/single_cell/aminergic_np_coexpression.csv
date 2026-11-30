@@ -1,0 +1,19 @@
+tissue,atlas,amine_class,n_cells,med_nUMI,frac_rule,frac_broad,frac_peptide,n_cells_ds,target_umi,frac_rule_ds,n_peptide_genes,note
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",dopamine,1379,2280,0.386512,0.411893,0.902828,1285,1071,0.0684825,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",dopamine (PAM),2986,2140.5,0.225385,0.268922,0.811119,2568,1071,0.0319315,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",serotonin,929,2327,0.368138,0.390743,0.895587,853,1071,0.052755,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",octopamine,1011,2278,0.32542,0.341246,0.905045,928,1071,0.0301724,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",tyramine,916,2386,0.353712,0.362445,0.925764,828,1071,0.0483092,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",histamine,94,2867.5,0.478723,0.5,0.978723,89,1071,0.0561798,52,atlas's own subcluster label
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",dopamine (all),4365,2194,0.276289,0.314089,0.840092,3853,1071,0.0441215,52,Mono_DAN + Mono_PAM
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",ALL aminergic,7315,2247,0.30704,0.336022,0.868626,6551,1071,0.0439628,52,every Mono_* class above
+central brain,"Allen et al. 2026 (adult central brain, KCs excluded)",non-aminergic,280379,2470,0.267902,0.280299,0.901968,252503,1071,0.0326412,52,reference: all other neurons in this atlas
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",dopamine,130,28426,0.807692,0.815385,0.969231,123,10598,0.422764,52,atlas's own `amines` column
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",serotonin,17,57159,0.647059,0.647059,1,12,10598,0.333333,52,atlas's own `amines` column
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",octopamine,362,37203.5,0.635359,0.643646,0.961326,246,10598,0.353659,52,atlas's own `amines` column
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",tyramine,53,16459,0.490566,0.509434,0.924528,34,10598,0.294118,52,atlas's own `amines` column
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",histamine,31,46392,0.903226,0.903226,0.935484,28,10598,0.821429,52,atlas's own `amines` column
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",ALL aminergic,593,33691,0.674536,0.682968,0.959528,443,10598,0.397291,52,every amine class above
+nerve cord,"Cachero et al. 2026 (pupal nerve cord, mature)",non-aminergic,218071,21355,0.549206,0.565325,0.950489,196356,10598,0.257415,52,reference: all other mature cells
+optic lobe,Kurmangaliyev et al. 2020 (pupal optic lobe),histamine (photoreceptors),3975,9829,0.133836,0.169057,0.708931,3474,2759,0.0146805,52,"class R, NOT an amine annotation: this atlas has none, and R is the canonical histaminergic population"
+optic lobe,Kurmangaliyev et al. 2020 (pupal optic lobe),non-aminergic,162709,5094,0.140969,0.180543,0.714601,147774,2759,0.0366641,52,"reference: class N neurons, the set the manuscript rule is quoted on"

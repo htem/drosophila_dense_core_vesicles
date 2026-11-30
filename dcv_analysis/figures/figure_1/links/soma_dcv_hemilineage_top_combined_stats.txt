@@ -1,0 +1,87 @@
+Date: 2026-11-29
+Producer: R/figures/panels_hemilineage_readable.R
+soma_dcv_hemilineage_top_combined: neurons per row (n) and median density (md; soma facets DCV volume / soma volume, nerve facet DCVs per um cable).
+FAFB central brain	SMPp&v1_ventral	n = 44	md = 0.023
+FAFB central brain	LB5	n = 142	md = 0.013
+FAFB central brain	SLPpm1	n = 173	md = 0.012
+FAFB central brain	SLPpl3	n = 110	md = 0.012
+FAFB central brain	SLPal3_and_SLPal4_dorsal	n = 174	md = 0.011
+FAFB central brain	TRdl_a	n = 33	md = 0.01
+FAFB central brain	LHa3	n = 177	md = 0.01
+FAFB central brain	SMPad1	n = 151	md = 0.01
+FAFB central brain	LHd2	n = 140	md = 0.0098
+FAFB central brain	SLPpm3	n = 106	md = 0.0093
+FAFB central brain	LHp2	n = 295	md = 0.0092
+FAFB central brain	SLPav3	n = 92	md = 0.009
+FAFB central brain	SLPpl1	n = 150	md = 0.009
+FAFB central brain	VLPd1	n = 125	md = 0.0085
+FAFB central brain	SLPad1_anterior	n = 129	md = 0.0084
+FAFB central brain	VPNp2	n = 169	md = 0.0012
+FAFB central brain	VPNd1	n = 594	md = 0.0012
+FAFB central brain	DM5_ventral	n = 102	md = 0.0012
+FAFB central brain	VPNp1_lateral	n = 138	md = 0.001
+FAFB central brain	VLPp2	n = 111	md = 0.001
+FAFB central brain	VPNd2	n = 771	md = 0.00073
+BANC central brain	SMPp&v1_ventral	n = 36	md = 0.022
+BANC central brain	LB5	n = 151	md = 0.015
+BANC central brain	SLPpl3	n = 102	md = 0.015
+BANC central brain	SMPad1	n = 170	md = 0.014
+BANC central brain	SLPpm2	n = 44	md = 0.012
+BANC central brain	SLPpl1	n = 215	md = 0.0099
+BANC central brain	SMPpd2	n = 28	md = 0.0099
+BANC central brain	LHd2	n = 129	md = 0.0098
+BANC central brain	SLPal1	n = 160	md = 0.0093
+BANC central brain	TRdl_a	n = 29	md = 0.0092
+BANC central brain	SLPal3_and_SLPal4_dorsal	n = 163	md = 0.009
+BANC central brain	SLPp&v1_posterior	n = 139	md = 0.0088
+BANC central brain	SLPpm1	n = 123	md = 0.0086
+BANC central brain	LHp2	n = 267	md = 0.0085
+BANC central brain	SLPad1_anterior	n = 95	md = 0.0084
+BANC central brain	VPNd1	n = 500	md = 0.0014
+BANC central brain	MD_SA1	n = 68	md = 0.0014
+BANC central brain	VPNd2	n = 766	md = 0.0013
+BANC central brain	VPNp1_medial	n = 81	md = 0.0012
+BANC central brain	VPNp2	n = 195	md = 0.0012
+BANC central brain	MX12	n = 92	md = 0.0012
+BANC VNC	00B	n = 55	md = 0.0095
+BANC VNC	27X	n = 51	md = 0.0094
+BANC VNC	24B.25B	n = 71	md = 0.005
+BANC VNC	20B.21B.22B	n = 26	md = 0.0049
+BANC VNC	19A	n = 644	md = 0.0048
+BANC VNC	17X	n = 21	md = 0.0046
+BANC VNC	15B	n = 161	md = 0.0046
+BANC VNC	12B	n = 512	md = 0.0045
+BANC VNC	09B	n = 217	md = 0.0044
+BANC VNC	13B	n = 436	md = 0.0041
+BANC VNC	05B	n = 379	md = 0.0037
+BANC VNC	03B	n = 479	md = 0.0036
+BANC VNC	14B	n = 37	md = 0.0036
+BANC VNC	14A	n = 513	md = 0.0035
+BANC VNC	08A	n = 352	md = 0.0035
+BANC VNC	12A	n = 225	md = 0.0019
+BANC VNC	20A.22A	n = 772	md = 0.0018
+BANC VNC	08B	n = 434	md = 0.0018
+BANC VNC	10B	n = 427	md = 0.0017
+BANC VNC	07B	n = 631	md = 0.0017
+BANC VNC	11A	n = 189	md = 0.0015
+BANC nerves	corpus_cardiacum_nerve	n = 72	md = 3.5
+BANC nerves	pharyngeal_nerve_or_accessory_pharyngeal_nerve	n = 27	md = 3.4
+BANC nerves	stomodeal_nerve	n = 59	md = 3.1
+BANC nerves	pharyngeal_nerve	n = 34	md = 2.4
+BANC nerves	cervical_nerve	n = 24	md = 1.6
+BANC nerves	maxillary-labial_nerve	n = 780	md = 1.4
+BANC nerves	prosternal_nerve	n = 31	md = 1.2
+BANC nerves	abdominal_nerve_trunk	n = 977	md = 1.2
+BANC nerves	first_abdominal_nerve	n = 29	md = 1.1
+BANC nerves	eye_nerve	n = 1220	md = 1
+BANC nerves	fourth_abdominal_nerve	n = 303	md = 1
+BANC nerves	second_abdominal_nerve	n = 132	md = 0.98
+BANC nerves	occipital_nerve	n = 39	md = 0.95
+BANC nerves	antennal_nerve	n = 4120	md = 0.89
+BANC nerves	dorsal_prothoracic_nerve	n = 69	md = 0.84
+BANC nerves	dorsal_metathoracic_nerve	n = 435	md = 0.49
+BANC nerves	mesothoracic_leg_nerve	n = 1722	md = 0.48
+BANC nerves	prothoracic_leg_nerve	n = 1736	md = 0.47
+BANC nerves	accessory_pharyngeal_nerve	n = 81	md = 0.39
+BANC nerves	prothoracic_chordotonal_nerve	n = 44	md = 0.35
+BANC nerves	posterior_dorsal_mesothoracic_nerve	n = 333	md = 0.34

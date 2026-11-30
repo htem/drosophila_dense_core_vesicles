@@ -1,0 +1,346 @@
+f3r_kinds  Date: 2026-11-09 11:31:31
+Q2 rows: 16636; status ok: FAFB 8296, BANC 7261; in the scored (core) set: FAFB 6922, BANC 5175
+CHECK random-split geometric mean ER vs f3r_pools ER_near, banc arbour: Spearman 0.9997 (n 5175)
+CHECK random-split geometric mean ER vs f3r_pools ER_near, banc dendrite: Spearman 0.9993 (n 5022)
+CHECK random-split geometric mean ER vs f3r_pools ER_near, banc axon: Spearman 0.9973 (n 4945)
+CHECK random-split geometric mean ER vs f3r_pools ER_near, fafb arbour: Spearman 0.9998 (n 6921)
+CHECK random-split geometric mean ER vs f3r_pools ER_near, fafb axon: Spearman 0.9984 (n 6848)
+CHECK random-split geometric mean ER vs f3r_pools ER_near, fafb dendrite: Spearman 0.9972 (n 5615)
+
+== Q1. PER NEURON: log2(ER upper half / ER lower half), core neurons, f3r_pools scoring filters
+   (random = a random half split of the same DCVs: the noise floor)
+  FAFB axon
+    size       near: median -0.311 [-0.570, -0.053] |med| 0.371  >0 21% | az: -0.644 |med| 0.694 | d_az -0.182 SD (10% > 0, P   0) d_peri -0.055 SD
+    size_res   near: median -0.225 [-0.492, +0.031] |med| 0.325  >0 28% | az: -0.529 |med| 0.603 | d_az -0.165 SD (12% > 0, P   0) d_peri -0.043 SD
+    size_radj  near: median -0.303 [-0.558, -0.054] |med| 0.363  >0 21% | az: -0.599 |med| 0.645 | d_az -0.177 SD (11% > 0, P   0) d_peri -0.056 SD
+    dark       near: median -0.015 [-0.282, +0.245] |med| 0.263  >0 48% | az: +0.112 |med| 0.395 | d_az +0.025 SD (57% > 0, P 5.3e-46) d_peri -0.015 SD
+    dark_res   near: median -0.062 [-0.331, +0.184] |med| 0.261  >0 43% | az: +0.032 |med| 0.388 | d_az +0.013 SD (54% > 0, P 5.5e-18) d_peri -0.021 SD
+    con        near: median +0.042 [-0.215, +0.297] |med| 0.257  >0 55% | az: -0.234 |med| 0.442 | d_az -0.094 SD (27% > 0, P   0) d_peri +0.020 SD
+    con_res    near: median -0.021 [-0.263, +0.233] |med| 0.247  >0 48% | az: -0.305 |med| 0.466 | d_az -0.106 SD (24% > 0, P   0) d_peri +0.009 SD
+    ring       near: median -0.087 [-0.375, +0.198] |med| 0.293  >0 42% | az: +0.311 |med| 0.503 | d_az +0.126 SD (77% > 0, P   0) d_peri -0.042 SD
+    ring_res   near: median -0.065 [-0.357, +0.198] |med| 0.290  >0 42% | az: +0.315 |med| 0.505 | d_az +0.128 SD (77% > 0, P   0) d_peri -0.038 SD
+    ecc        near: median +0.042 [-0.167, +0.250] |med| 0.215  >0 56% | az: +0.120 |med| 0.345 | d_az -0.008 SD (47% > 0, P 4.3e-07) d_peri -0.007 SD
+    ecc_res    near: median +0.129 [-0.096, +0.365] |med| 0.255  >0 66% | az: +0.226 |med| 0.378 | d_az -0.001 SD (49% > 0, P 0.49) d_peri -0.003 SD
+    random     near: median +0.002 [-0.168, +0.176] |med| 0.172  >0 50% | az: +0.001 |med| 0.268 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+  FAFB dendrite
+    size       near: median -0.382 [-0.759, -0.060] |med| 0.471  >0 22% | az: -0.669 |med| 0.768 | d_az -0.193 SD (18% > 0, P   0) d_peri -0.070 SD
+    size_res   near: median -0.293 [-0.673, +0.045] |med| 0.423  >0 28% | az: -0.538 |med| 0.669 | d_az -0.171 SD (20% > 0, P   0) d_peri -0.057 SD
+    size_radj  near: median -0.375 [-0.738, -0.041] |med| 0.463  >0 22% | az: -0.619 |med| 0.730 | d_az -0.186 SD (18% > 0, P   0) d_peri -0.070 SD
+    dark       near: median +0.052 [-0.314, +0.419] |med| 0.372  >0 54% | az: +0.203 |med| 0.526 | d_az +0.043 SD (59% > 0, P 2.2e-52) d_peri -0.008 SD
+    dark_res   near: median +0.022 [-0.322, +0.387] |med| 0.360  >0 52% | az: +0.162 |med| 0.504 | d_az +0.033 SD (57% > 0, P 2.2e-34) d_peri -0.011 SD
+    con        near: median +0.079 [-0.261, +0.445] |med| 0.352  >0 56% | az: -0.144 |med| 0.515 | d_az -0.072 SD (37% > 0, P 4.3e-94) d_peri +0.026 SD
+    con_res    near: median +0.027 [-0.321, +0.375] |med| 0.347  >0 52% | az: -0.231 |med| 0.535 | d_az -0.085 SD (34% > 0, P 2.3e-133) d_peri +0.017 SD
+    ring       near: median -0.046 [-0.456, +0.324] |med| 0.386  >0 47% | az: +0.372 |med| 0.635 | d_az +0.126 SD (72% > 0, P 1.5e-242) d_peri -0.041 SD
+    ring_res   near: median -0.005 [-0.391, +0.366] |med| 0.378  >0 50% | az: +0.398 |med| 0.652 | d_az +0.131 SD (72% > 0, P 1.2e-257) d_peri -0.039 SD
+    ecc        near: median +0.058 [-0.214, +0.339] |med| 0.276  >0 56% | az: +0.112 |med| 0.426 | d_az -0.014 SD (46% > 0, P 5.2e-08) d_peri -0.006 SD
+    ecc_res    near: median +0.125 [-0.166, +0.438] |med| 0.319  >0 63% | az: +0.183 |med| 0.453 | d_az -0.007 SD (48% > 0, P 0.0024) d_peri -0.002 SD
+    random     near: median +0.011 [-0.230, +0.240] |med| 0.236  >0 52% | az: +0.007 |med| 0.372 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+  FAFB arbour
+    size       near: median -0.529 [-0.783, -0.294] |med| 0.532  >0 7% | az: -0.840 |med| 0.844 | d_az -0.173 SD (7% > 0, P   0) d_peri -0.047 SD
+    size_res   near: median -0.320 [-0.553, -0.086] |med| 0.356  >0 18% | az: -0.588 |med| 0.609 | d_az -0.155 SD (9% > 0, P   0) d_peri -0.035 SD
+    size_radj  near: median -0.511 [-0.764, -0.276] |med| 0.516  >0 7% | az: -0.782 |med| 0.786 | d_az -0.168 SD (8% > 0, P   0) d_peri -0.047 SD
+    dark       near: median +0.059 [-0.182, +0.303] |med| 0.247  >0 57% | az: +0.208 |med| 0.362 | d_az +0.034 SD (63% > 0, P 5.1e-133) d_peri -0.009 SD
+    dark_res   near: median +0.001 [-0.231, +0.228] |med| 0.230  >0 50% | az: +0.115 |med| 0.324 | d_az +0.024 SD (58% > 0, P 6.2e-70) d_peri -0.014 SD
+    con        near: median +0.159 [-0.076, +0.399] |med| 0.258  >0 67% | az: -0.106 |med| 0.345 | d_az -0.088 SD (25% > 0, P   0) d_peri +0.021 SD
+    con_res    near: median +0.040 [-0.190, +0.267] |med| 0.230  >0 55% | az: -0.242 |med| 0.374 | d_az -0.100 SD (22% > 0, P   0) d_peri +0.013 SD
+    ring       near: median -0.118 [-0.401, +0.157] |med| 0.290  >0 38% | az: +0.299 |med| 0.440 | d_az +0.131 SD (82% > 0, P   0) d_peri -0.035 SD
+    ring_res   near: median -0.064 [-0.326, +0.200] |med| 0.266  >0 44% | az: +0.343 |med| 0.450 | d_az +0.132 SD (82% > 0, P   0) d_peri -0.033 SD
+    ecc        near: median +0.059 [-0.132, +0.237] |med| 0.193  >0 59% | az: +0.129 |med| 0.288 | d_az -0.011 SD (45% > 0, P 1.6e-17) d_peri -0.006 SD
+    ecc_res    near: median +0.222 [+0.041, +0.425] |med| 0.264  >0 79% | az: +0.323 |med| 0.378 | d_az -0.004 SD (48% > 0, P 0.0015) d_peri -0.002 SD
+    random     near: median +0.003 [-0.119, +0.123] |med| 0.121  >0 51% | az: -0.001 |med| 0.193 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+  BANC axon
+    size       near: median -0.344 [-0.606, -0.079] |med| 0.400  >0 19% | az: -0.497 |med| 0.536 | d_az -0.143 SD (14% > 0, P   0) d_peri -0.065 SD
+    size_res   near: median -0.303 [-0.568, -0.038] |med| 0.375  >0 22% | az: -0.445 |med| 0.496 | d_az -0.133 SD (16% > 0, P   0) d_peri -0.058 SD
+    size_radj  near: median -0.333 [-0.590, -0.079] |med| 0.395  >0 19% | az: -0.479 |med| 0.523 | d_az -0.143 SD (14% > 0, P   0) d_peri -0.064 SD
+    dark       near: median -0.350 [-0.654, -0.053] |med| 0.428  >0 21% | az: -0.380 |med| 0.467 | d_az -0.111 SD (23% > 0, P   0) d_peri -0.092 SD
+    dark_res   near: median -0.338 [-0.646, -0.029] |med| 0.423  >0 23% | az: -0.371 |med| 0.461 | d_az -0.107 SD (23% > 0, P   0) d_peri -0.089 SD
+    con        near: median -0.105 [-0.456, +0.244] |med| 0.362  >0 41% | az: +0.028 |med| 0.382 | d_az +0.021 SD (56% > 0, P 1.4e-16) d_peri -0.057 SD
+    con_res    near: median -0.109 [-0.460, +0.234] |med| 0.356  >0 41% | az: +0.023 |med| 0.381 | d_az +0.017 SD (55% > 0, P 4.6e-13) d_peri -0.060 SD
+    ring       near: median -0.177 [-0.500, +0.122] |med| 0.329  >0 34% | az: -0.348 |med| 0.440 | d_az -0.111 SD (22% > 0, P   0) d_peri -0.012 SD
+    ring_res   near: median -0.157 [-0.489, +0.142] |med| 0.326  >0 36% | az: -0.331 |med| 0.433 | d_az -0.107 SD (23% > 0, P   0) d_peri -0.010 SD
+    ecc        near: median -0.046 [-0.267, +0.175] |med| 0.225  >0 44% | az: -0.047 |med| 0.250 | d_az -0.018 SD (43% > 0, P 3.5e-33) d_peri -0.012 SD
+    ecc_res    near: median +0.017 [-0.216, +0.251] |med| 0.234  >0 52% | az: +0.022 |med| 0.257 | d_az -0.015 SD (43% > 0, P 1.5e-26) d_peri -0.010 SD
+    random     near: median +0.004 [-0.206, +0.198] |med| 0.203  >0 50% | az: +0.003 |med| 0.226 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+  BANC dendrite
+    size       near: median -0.308 [-0.628, -0.010] |med| 0.396  >0 24% | az: -0.458 |med| 0.535 | d_az -0.111 SD (22% > 0, P   0) d_peri -0.045 SD
+    size_res   near: median -0.252 [-0.583, +0.053] |med| 0.373  >0 29% | az: -0.388 |med| 0.495 | d_az -0.102 SD (24% > 0, P   0) d_peri -0.038 SD
+    size_radj  near: median -0.307 [-0.618, -0.007] |med| 0.394  >0 25% | az: -0.442 |med| 0.522 | d_az -0.111 SD (22% > 0, P   0) d_peri -0.045 SD
+    dark       near: median -0.436 [-0.812, -0.044] |med| 0.541  >0 23% | az: -0.516 |med| 0.636 | d_az -0.110 SD (25% > 0, P 4.1e-287) d_peri -0.079 SD
+    dark_res   near: median -0.384 [-0.768, -0.005] |med| 0.514  >0 25% | az: -0.467 |med| 0.605 | d_az -0.104 SD (26% > 0, P 3.8e-266) d_peri -0.073 SD
+    con        near: median -0.130 [-0.544, +0.295] |med| 0.420  >0 41% | az: -0.003 |med| 0.491 | d_az +0.024 SD (57% > 0, P 2.3e-21) d_peri -0.040 SD
+    con_res    near: median -0.124 [-0.513, +0.288] |med| 0.410  >0 42% | az: -0.001 |med| 0.477 | d_az +0.027 SD (57% > 0, P 1.1e-23) d_peri -0.038 SD
+    ring       near: median -0.224 [-0.596, +0.161] |med| 0.413  >0 35% | az: -0.420 |med| 0.566 | d_az -0.123 SD (22% > 0, P   0) d_peri -0.021 SD
+    ring_res   near: median -0.197 [-0.584, +0.164] |med| 0.397  >0 35% | az: -0.394 |med| 0.540 | d_az -0.120 SD (22% > 0, P   0) d_peri -0.019 SD
+    ecc        near: median -0.093 [-0.347, +0.159] |med| 0.267  >0 40% | az: -0.107 |med| 0.319 | d_az -0.020 SD (43% > 0, P 1.5e-21) d_peri -0.015 SD
+    ecc_res    near: median -0.006 [-0.279, +0.251] |med| 0.269  >0 49% | az: -0.003 |med| 0.313 | d_az -0.016 SD (44% > 0, P 8e-15) d_peri -0.012 SD
+    random     near: median +0.002 [-0.219, +0.219] |med| 0.219  >0 50% | az: +0.002 |med| 0.271 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+  BANC arbour
+    size       near: median -0.378 [-0.584, -0.179] |med| 0.391  >0 12% | az: -0.526 |med| 0.536 | d_az -0.105 SD (10% > 0, P   0) d_peri -0.033 SD
+    size_res   near: median -0.293 [-0.500, -0.073] |med| 0.329  >0 18% | az: -0.424 |med| 0.446 | d_az -0.098 SD (11% > 0, P   0) d_peri -0.027 SD
+    size_radj  near: median -0.362 [-0.563, -0.173] |med| 0.379  >0 12% | az: -0.500 |med| 0.511 | d_az -0.105 SD (10% > 0, P   0) d_peri -0.033 SD
+    dark       near: median -0.436 [-0.696, -0.165] |med| 0.458  >0 14% | az: -0.463 |med| 0.489 | d_az -0.081 SD (19% > 0, P   0) d_peri -0.062 SD
+    dark_res   near: median -0.348 [-0.597, -0.096] |med| 0.399  >0 18% | az: -0.376 |med| 0.434 | d_az -0.077 SD (20% > 0, P   0) d_peri -0.058 SD
+    con        near: median -0.218 [-0.526, +0.090] |med| 0.353  >0 31% | az: -0.082 |med| 0.339 | d_az +0.027 SD (63% > 0, P 4.4e-84) d_peri -0.045 SD
+    con_res    near: median -0.163 [-0.450, +0.135] |med| 0.322  >0 36% | az: -0.026 |med| 0.325 | d_az +0.028 SD (63% > 0, P 3.3e-86) d_peri -0.044 SD
+    ring       near: median -0.118 [-0.380, +0.133] |med| 0.270  >0 37% | az: -0.297 |med| 0.365 | d_az -0.099 SD (13% > 0, P   0) d_peri -0.004 SD
+    ring_res   near: median -0.113 [-0.372, +0.128] |med| 0.259  >0 38% | az: -0.292 |med| 0.368 | d_az -0.097 SD (13% > 0, P   0) d_peri -0.002 SD
+    ecc        near: median -0.096 [-0.262, +0.049] |med| 0.174  >0 32% | az: -0.100 |med| 0.190 | d_az -0.015 SD (38% > 0, P 1.3e-66) d_peri -0.009 SD
+    ecc_res    near: median +0.058 [-0.108, +0.231] |med| 0.178  >0 59% | az: +0.067 |med| 0.198 | d_az -0.012 SD (40% > 0, P 4.8e-47) d_peri -0.006 SD
+    random     near: median -0.002 [-0.130, +0.122] |med| 0.125  >0 50% | az: -0.002 |med| 0.148 | d_az NA SD (NA% > 0, P -) d_peri NA SD
+
+== Q1. ACTIVE-ZONE OCCUPANCY BY HALF (share of T-bar sites with >= 1 band-1 NP-DCV of the half) vs POISSON 1-exp(-mean)
+  FAFB axon   size      n  6895: upper half obs 0.267 vs Poisson 0.280 (rho 0.991); lower half obs 0.418 vs 0.441 (rho 0.989); median obs(upper)-obs(lower) -0.145
+  FAFB axon   dark      n  6895: upper half obs 0.357 vs Poisson 0.381 (rho 0.988); lower half obs 0.334 vs 0.354 (rho 0.989); median obs(upper)-obs(lower) +0.020
+  FAFB axon   size_radj n  6895: upper half obs 0.304 vs Poisson 0.321 (rho 0.991); lower half obs 0.390 vs 0.411 (rho 0.988); median obs(upper)-obs(lower) -0.081
+  FAFB arbour size      n  6921: upper half obs 0.267 vs Poisson 0.284 (rho 0.992); lower half obs 0.402 vs 0.429 (rho 0.991); median obs(upper)-obs(lower) -0.128
+  FAFB arbour dark      n  6921: upper half obs 0.351 vs Poisson 0.379 (rho 0.990); lower half obs 0.323 vs 0.346 (rho 0.991); median obs(upper)-obs(lower) +0.024
+  FAFB arbour size_radj n  6921: upper half obs 0.303 vs Poisson 0.324 (rho 0.992); lower half obs 0.375 vs 0.399 (rho 0.991); median obs(upper)-obs(lower) -0.066
+  BANC axon   size      n  5003: upper half obs 0.330 vs Poisson 0.363 (rho 0.992); lower half obs 0.447 vs 0.481 (rho 0.991); median obs(upper)-obs(lower) -0.113
+  BANC axon   dark      n  5003: upper half obs 0.381 vs Poisson 0.415 (rho 0.992); lower half obs 0.397 vs 0.436 (rho 0.989); median obs(upper)-obs(lower) -0.012
+  BANC axon   size_radj n  5003: upper half obs 0.356 vs Poisson 0.393 (rho 0.991); lower half obs 0.426 vs 0.457 (rho 0.991); median obs(upper)-obs(lower) -0.066
+  BANC arbour size      n  5175: upper half obs 0.318 vs Poisson 0.356 (rho 0.991); lower half obs 0.427 vs 0.466 (rho 0.991); median obs(upper)-obs(lower) -0.104
+  BANC arbour dark      n  5175: upper half obs 0.360 vs Poisson 0.399 (rho 0.992); lower half obs 0.385 vs 0.429 (rho 0.990); median obs(upper)-obs(lower) -0.020
+  BANC arbour size_radj n  5175: upper half obs 0.344 vs Poisson 0.385 (rho 0.991); lower half obs 0.407 vs 0.442 (rho 0.992); median obs(upper)-obs(lower) -0.059
+
+== Q1. ABSOLUTE SIZE DIFFERENCE, band 1 (active zone) and band 2 vs band 3, axon, within strata (raw size)
+  BANC (4981 axons with >= 5 band-1 DCVs): mean diameter median 78.2 nm (SD of log diameter 0.129); band 1 - band 3: -1.8% = -1.4 nm [IQR -2.3, -0.6]; band 2 - band 3: -0.8% = -0.7 nm
+  FAFB (6830 axons with >= 5 band-1 DCVs): mean diameter median 71.9 nm (SD of log diameter 0.170); band 1 - band 3: -3.0% = -2.2 nm [IQR -3.3, -1.1]; band 2 - band 3: -0.9% = -0.7 nm
+
+== Q1. TYPE LEVEL (core types >= 3 neurons; axon; L-R needs >= 2 neurons per side; FAFB-BANC on fafb_cell_type)
+  FAFB axon   size      types  868: type log2(ER hi/lo) L-R rho +0.255 (P 1.6e-10, 609 types); FAFB-BANC rho +0.116 (P 0.025, 372); type ER(hi) vs ER(lo) rho 0.898
+  BANC axon   size      types  608: type log2(ER hi/lo) L-R rho +0.182 (P 0.00065, 349 types); FAFB-BANC rho +0.116 (P 0.025, 372); type ER(hi) vs ER(lo) rho 0.841
+  FAFB axon   size_res  types  868: type log2(ER hi/lo) L-R rho +0.251 (P 3.4e-10, 609 types); FAFB-BANC rho +0.078 (P 0.13, 372); type ER(hi) vs ER(lo) rho 0.890
+  BANC axon   size_res  types  608: type log2(ER hi/lo) L-R rho +0.247 (P 3e-06, 349 types); FAFB-BANC rho +0.078 (P 0.13, 372); type ER(hi) vs ER(lo) rho 0.822
+  FAFB axon   size_radj types  868: type log2(ER hi/lo) L-R rho +0.229 (P 1.1e-08, 609 types); FAFB-BANC rho +0.142 (P 0.006, 372); type ER(hi) vs ER(lo) rho 0.897
+  BANC axon   size_radj types  608: type log2(ER hi/lo) L-R rho +0.197 (P 0.00022, 349 types); FAFB-BANC rho +0.142 (P 0.006, 372); type ER(hi) vs ER(lo) rho 0.839
+  FAFB axon   dark      types  868: type log2(ER hi/lo) L-R rho +0.167 (P 3.5e-05, 609 types); FAFB-BANC rho -0.030 (P 0.57, 372); type ER(hi) vs ER(lo) rho 0.885
+  BANC axon   dark      types  608: type log2(ER hi/lo) L-R rho +0.404 (P 3.8e-15, 349 types); FAFB-BANC rho -0.030 (P 0.57, 372); type ER(hi) vs ER(lo) rho 0.792
+  FAFB axon   dark_res  types  868: type log2(ER hi/lo) L-R rho +0.143 (P 0.00038, 609 types); FAFB-BANC rho -0.031 (P 0.55, 372); type ER(hi) vs ER(lo) rho 0.890
+  BANC axon   dark_res  types  608: type log2(ER hi/lo) L-R rho +0.405 (P 3.3e-15, 349 types); FAFB-BANC rho -0.031 (P 0.55, 372); type ER(hi) vs ER(lo) rho 0.797
+  FAFB axon   con       types  868: type log2(ER hi/lo) L-R rho +0.239 (P 2.3e-09, 609 types); FAFB-BANC rho +0.002 (P 0.97, 372); type ER(hi) vs ER(lo) rho 0.895
+  BANC axon   con       types  608: type log2(ER hi/lo) L-R rho +0.503 (P 8.4e-24, 349 types); FAFB-BANC rho +0.002 (P 0.97, 372); type ER(hi) vs ER(lo) rho 0.766
+  FAFB axon   con_res   types  868: type log2(ER hi/lo) L-R rho +0.175 (P 1.4e-05, 609 types); FAFB-BANC rho +0.006 (P 0.91, 372); type ER(hi) vs ER(lo) rho 0.904
+  BANC axon   con_res   types  608: type log2(ER hi/lo) L-R rho +0.467 (P 2.5e-20, 349 types); FAFB-BANC rho +0.006 (P 0.91, 372); type ER(hi) vs ER(lo) rho 0.761
+  FAFB axon   ring      types  868: type log2(ER hi/lo) L-R rho +0.227 (P 1.6e-08, 609 types); FAFB-BANC rho +0.102 (P 0.049, 372); type ER(hi) vs ER(lo) rho 0.870
+  BANC axon   ring      types  608: type log2(ER hi/lo) L-R rho +0.417 (P 3.9e-16, 349 types); FAFB-BANC rho +0.102 (P 0.049, 372); type ER(hi) vs ER(lo) rho 0.816
+  FAFB axon   ecc       types  868: type log2(ER hi/lo) L-R rho +0.115 (P 0.0045, 609 types); FAFB-BANC rho -0.061 (P 0.24, 372); type ER(hi) vs ER(lo) rho 0.915
+  BANC axon   ecc       types  608: type log2(ER hi/lo) L-R rho +0.022 (P 0.68, 349 types); FAFB-BANC rho -0.061 (P 0.24, 372); type ER(hi) vs ER(lo) rho 0.846
+  FAFB axon   random    types  868: type log2(ER hi/lo) L-R rho +0.015 (P 0.72, 609 types); FAFB-BANC rho +0.009 (P 0.87, 372); type ER(hi) vs ER(lo) rho 0.938
+  BANC axon   random    types  608: type log2(ER hi/lo) L-R rho +0.051 (P 0.35, 349 types); FAFB-BANC rho +0.009 (P 0.87, 372); type ER(hi) vs ER(lo) rho 0.879
+  FAFB arbour size      types  869: type log2(ER hi/lo) L-R rho +0.544 (P 2.3e-48, 610 types); FAFB-BANC rho +0.141 (P 0.0059, 379); type ER(hi) vs ER(lo) rho 0.916
+  BANC arbour size      types  617: type log2(ER hi/lo) L-R rho +0.404 (P 1.6e-15, 359 types); FAFB-BANC rho +0.141 (P 0.0059, 379); type ER(hi) vs ER(lo) rho 0.870
+  FAFB arbour size_res  types  869: type log2(ER hi/lo) L-R rho +0.480 (P 2.1e-36, 610 types); FAFB-BANC rho +0.273 (P 6.9e-08, 379); type ER(hi) vs ER(lo) rho 0.923
+  BANC arbour size_res  types  617: type log2(ER hi/lo) L-R rho +0.448 (P 3.8e-19, 359 types); FAFB-BANC rho +0.273 (P 6.9e-08, 379); type ER(hi) vs ER(lo) rho 0.864
+  FAFB arbour size_radj types  869: type log2(ER hi/lo) L-R rho +0.530 (P 1.5e-45, 610 types); FAFB-BANC rho +0.161 (P 0.0017, 379); type ER(hi) vs ER(lo) rho 0.925
+  BANC arbour size_radj types  617: type log2(ER hi/lo) L-R rho +0.386 (P 3.3e-14, 359 types); FAFB-BANC rho +0.161 (P 0.0017, 379); type ER(hi) vs ER(lo) rho 0.880
+  FAFB arbour dark      types  869: type log2(ER hi/lo) L-R rho +0.386 (P 4.2e-23, 610 types); FAFB-BANC rho +0.129 (P 0.012, 379); type ER(hi) vs ER(lo) rho 0.911
+  BANC arbour dark      types  617: type log2(ER hi/lo) L-R rho +0.610 (P 5.3e-38, 359 types); FAFB-BANC rho +0.129 (P 0.012, 379); type ER(hi) vs ER(lo) rho 0.820
+  FAFB arbour dark_res  types  869: type log2(ER hi/lo) L-R rho +0.389 (P 1.6e-23, 610 types); FAFB-BANC rho +0.089 (P 0.083, 379); type ER(hi) vs ER(lo) rho 0.923
+  BANC arbour dark_res  types  617: type log2(ER hi/lo) L-R rho +0.623 (P 6.2e-40, 359 types); FAFB-BANC rho +0.089 (P 0.083, 379); type ER(hi) vs ER(lo) rho 0.826
+  FAFB arbour con       types  869: type log2(ER hi/lo) L-R rho +0.414 (P 1e-26, 610 types); FAFB-BANC rho +0.167 (P 0.0011, 379); type ER(hi) vs ER(lo) rho 0.919
+  BANC arbour con       types  617: type log2(ER hi/lo) L-R rho +0.659 (P 4.8e-46, 359 types); FAFB-BANC rho +0.167 (P 0.0011, 379); type ER(hi) vs ER(lo) rho 0.754
+  FAFB arbour con_res   types  869: type log2(ER hi/lo) L-R rho +0.404 (P 2.5e-25, 610 types); FAFB-BANC rho +0.250 (P 8.2e-07, 379); type ER(hi) vs ER(lo) rho 0.925
+  BANC arbour con_res   types  617: type log2(ER hi/lo) L-R rho +0.609 (P 8.3e-38, 359 types); FAFB-BANC rho +0.250 (P 8.2e-07, 379); type ER(hi) vs ER(lo) rho 0.781
+  FAFB arbour ring      types  869: type log2(ER hi/lo) L-R rho +0.469 (P 1.1e-34, 610 types); FAFB-BANC rho +0.285 (P 1.7e-08, 379); type ER(hi) vs ER(lo) rho 0.893
+  BANC arbour ring      types  617: type log2(ER hi/lo) L-R rho +0.556 (P 1.8e-30, 359 types); FAFB-BANC rho +0.285 (P 1.7e-08, 379); type ER(hi) vs ER(lo) rho 0.824
+  FAFB arbour ecc       types  869: type log2(ER hi/lo) L-R rho +0.259 (P 8.8e-11, 610 types); FAFB-BANC rho -0.032 (P 0.54, 379); type ER(hi) vs ER(lo) rho 0.944
+  BANC arbour ecc       types  617: type log2(ER hi/lo) L-R rho +0.192 (P 0.00026, 359 types); FAFB-BANC rho -0.032 (P 0.54, 379); type ER(hi) vs ER(lo) rho 0.929
+  FAFB arbour random    types  869: type log2(ER hi/lo) L-R rho -0.036 (P 0.37, 610 types); FAFB-BANC rho -0.104 (P 0.042, 379); type ER(hi) vs ER(lo) rho 0.971
+  BANC arbour random    types  617: type log2(ER hi/lo) L-R rho +0.008 (P 0.88, 359 types); FAFB-BANC rho -0.104 (P 0.042, 379); type ER(hi) vs ER(lo) rho 0.943
+
+== Q1. NAMED TYPES, FAFB axon: type median ER_near from the upper / lower half, and its percentile among core types
+  size   EPG 2.33 (32) / 3.17 (43); s-LNv 1.09 (1) / 1.17 (0); CB1508 2.86 (52) / 3.53 (53); EL 1.62 (6) / 1.79 (5); l-LNv 1.64 (7) / 1.70 (4); DN1a 1.65 (7) / 2.21 (14); DN1pA 1.61 (6) / 1.98 (9)
+  dark   EPG 3.17 (52) / 2.31 (23); s-LNv 1.15 (1) / 1.03 (0); CB1508 3.19 (53) / 3.04 (47); EL 1.72 (5) / 1.65 (5); l-LNv 1.69 (4) / 1.59 (4); DN1a 2.00 (12) / 1.90 (10); DN1pA 1.71 (5) / 1.86 (10)
+  random EPG 2.80 (40) / 2.77 (38); s-LNv 1.15 (1) / 1.11 (0); CB1508 3.28 (56) / 2.86 (41); EL 1.65 (4) / 1.78 (6); l-LNv 1.66 (5) / 1.71 (5); DN1a 2.00 (12) / 1.92 (10); DN1pA 1.71 (6) / 2.04 (14)
+
+== Q1 CRITERION (planned): (i) median |log2 ER hi/lo| (axon, near) >= 0.32 or median |band contrast| >= 0.2 SD in both
+   datasets, raw AND residualised; or (ii) type log2 ratio L-R rho >= 0.3 (P < 0.001) and FAFB-BANC rho > 0 (P < 0.05).
+  size  (i) FALSE  (ii) FALSE
+  dark  (i) FALSE  (ii) FALSE
+  con   (i) FALSE  (ii) FALSE
+  ring  (i) FALSE  (ii) FALSE
+  ecc   (i) FALSE  (ii) FALSE
+  ER ranking: type ER(hi) vs ER(lo) rho, size: FAFB 0.898, BANC 0.841; random split FAFB 0.938, BANC 0.879 -> within 0.05 of random: TRUE
+  ER ranking: type ER(hi) vs ER(lo) rho, dark: FAFB 0.885, BANC 0.792; random split FAFB 0.938, BANC 0.879 -> within 0.05 of random: FALSE
+  ER ranking: type ER(hi) vs ER(lo) rho, con: FAFB 0.895, BANC 0.766; random split FAFB 0.938, BANC 0.879 -> within 0.05 of random: FALSE
+  ER ranking: type ER(hi) vs ER(lo) rho, ring: FAFB 0.870, BANC 0.816; random split FAFB 0.938, BANC 0.879 -> within 0.05 of random: FALSE
+
+== Q2c. CONTINUOUS: Moran's I on the 8-nearest-own-DCV graph, excess over 100 stratified shuffles (compartment x
+   geodesic decile x calibre decile); core neurons with Moran computed
+  FAFB size      n  6880: I 0.058 vs null 0.026; excess median +0.029 [+0.018, +0.040]; z > 2 in 67%, z > 3.09 in 50%
+  FAFB dark      n  6880: I 0.082 vs null 0.026; excess median +0.053 [+0.037, +0.070]; z > 2 in 85%, z > 3.09 in 76%
+  FAFB con       n  6880: I 0.074 vs null 0.022; excess median +0.049 [+0.033, +0.065]; z > 2 in 82%, z > 3.09 in 71%
+  FAFB ring      n  6880: I 0.135 vs null 0.041; excess median +0.090 [+0.065, +0.112]; z > 2 in 91%, z > 3.09 in 86%
+  FAFB ecc       n  6880: I 0.011 vs null 0.003; excess median +0.007 [+0.000, +0.014]; z > 2 in 22%, z > 3.09 in 8%
+  FAFB size_res  n  6880: I 0.062 vs null 0.021; excess median +0.038 [+0.024, +0.054]; z > 2 in 76%, z > 3.09 in 62%
+  FAFB dark_res  n  6880: I 0.079 vs null 0.020; excess median +0.057 [+0.040, +0.074]; z > 2 in 87%, z > 3.09 in 78%
+  FAFB con_res   n  6880: I 0.072 vs null 0.018; excess median +0.052 [+0.036, +0.069]; z > 2 in 84%, z > 3.09 in 73%
+  FAFB ring_res  n  6880: I 0.120 vs null 0.031; excess median +0.085 [+0.062, +0.107]; z > 2 in 91%, z > 3.09 in 85%
+  FAFB ecc_res   n  6880: I 0.007 vs null 0.001; excess median +0.005 [-0.001, +0.012]; z > 2 in 15%, z > 3.09 in 4%
+  BANC size      n  5148: I 0.035 vs null 0.013; excess median +0.020 [+0.009, +0.031]; z > 2 in 51%, z > 3.09 in 34%
+  BANC dark      n  5148: I 0.065 vs null 0.024; excess median +0.037 [+0.023, +0.052]; z > 2 in 72%, z > 3.09 in 57%
+  BANC con       n  5148: I 0.105 vs null 0.043; excess median +0.057 [+0.037, +0.078]; z > 2 in 82%, z > 3.09 in 73%
+  BANC ring      n  5148: I 0.089 vs null 0.033; excess median +0.051 [+0.034, +0.068]; z > 2 in 82%, z > 3.09 in 71%
+  BANC ecc       n  5148: I 0.004 vs null 0.001; excess median +0.003 [-0.004, +0.009]; z > 2 in 6%, z > 3.09 in 1%
+  BANC size_res  n  5148: I 0.048 vs null 0.018; excess median +0.028 [+0.015, +0.040]; z > 2 in 62%, z > 3.09 in 46%
+  BANC dark_res  n  5148: I 0.068 vs null 0.023; excess median +0.042 [+0.025, +0.059]; z > 2 in 75%, z > 3.09 in 61%
+  BANC con_res   n  5148: I 0.104 vs null 0.038; excess median +0.060 [+0.039, +0.082]; z > 2 in 84%, z > 3.09 in 73%
+  BANC ring_res  n  5148: I 0.082 vs null 0.027; excess median +0.051 [+0.033, +0.067]; z > 2 in 82%, z > 3.09 in 71%
+  BANC ecc_res   n  5148: I 0.004 vs null 0.001; excess median +0.003 [-0.003, +0.009]; z > 2 in 7%, z > 3.09 in 1%
+  FAFB r_env (own value vs other neurons' 2 um mean at the same spot): size median 0.067, darkness 0.103
+  BANC r_env (own value vs other neurons' 2 um mean at the same spot): size median 0.016, darkness 0.053
+  type Moran excess FAFB size_res : L-R rho +0.605 (P 3.7e-62, 610 types); FAFB-BANC rho +0.489 (P 3.4e-24, 379)
+  type Moran excess BANC size_res : L-R rho +0.504 (P 3e-24, 354 types); FAFB-BANC rho +0.489 (P 3.4e-24, 379)
+  type Moran excess FAFB dark_res : L-R rho +0.611 (P 1e-63, 610 types); FAFB-BANC rho +0.530 (P 7.6e-29, 379)
+  type Moran excess BANC dark_res : L-R rho +0.700 (P 2.5e-53, 354 types); FAFB-BANC rho +0.530 (P 7.6e-29, 379)
+  type Moran excess FAFB con_res  : L-R rho +0.662 (P 2.8e-78, 610 types); FAFB-BANC rho +0.572 (P 2.9e-34, 379)
+  type Moran excess BANC con_res  : L-R rho +0.777 (P 8.9e-73, 354 types); FAFB-BANC rho +0.572 (P 2.9e-34, 379)
+  type Moran excess FAFB size     : L-R rho +0.510 (P 1.1e-41, 610 types); FAFB-BANC rho +0.394 (P 1.6e-15, 379)
+  type Moran excess BANC size     : L-R rho +0.433 (P 1.4e-17, 354 types); FAFB-BANC rho +0.394 (P 1.6e-15, 379)
+  type Moran excess FAFB dark     : L-R rho +0.604 (P 5.3e-62, 610 types); FAFB-BANC rho +0.442 (P 1.4e-19, 379)
+  type Moran excess BANC dark     : L-R rho +0.645 (P 6e-43, 354 types); FAFB-BANC rho +0.442 (P 1.4e-19, 379)
+
+== Q2a. TWO-KIND NEURONS (rule: >= 300 arbour DCVs; 2-D VVV mixture on z size, z darkness; dBIC >= 10, minor weight
+   >= 0.15, Ashman D >= 2). Primary = residualised features.
+  FAFB: assessed (res) 7784; two-kind res 1360 (17.47%); raw 520; both 352. Failing on: dBIC 891, weight 1556, D 5130 (res)
+     Ashman D (res): median 1.45, 95th pct 3.88, 99th 4.20, max 10.29
+  BANC: assessed (res) 6854; two-kind res 152 (2.22%); raw 187; both 111. Failing on: dBIC 517, weight 121, D 6659 (res)
+     Ashman D (res): median 1.29, 95th pct 1.87, 99th 2.31, max 3.76
+
+== Q2b. CO-LOCATION IN TWO-KIND NEURONS (8-NN same-kind share vs 500 stratified shuffles; MH log OR of kind A at <= 1 um)
+  res: 1487 neurons (FAFB 1336, BANC 151). same-kind share obs median 0.746 vs null 0.736; excess median +0.009 [+0.004, +0.015], z median 2.57;
+     q < 0.05 (BH) in 906 of 1487 (61%); band log OR excess median -0.181, q < 0.05 in 268; d_env/d_own median: size 0.01, darkness 0.05
+     kind-A share axon vs dendrite (neurons with >= 20 labelled DCVs in both): median difference -0.046 (n 1324)
+     types: FAFB mAL4 (14); BANC m_NSC_DILP [m_NSC_DILP] (12); FAFB FB2F (10); FAFB LHPV2a1 (9); FAFB m_NSC_DILP (8); FAFB AVLP190,AVLP191 (8); FAFB VES051,VES052 (8); FAFB LHPV5b1 (8); FAFB SMP018 (8); FAFB SLP405 (7); FAFB CB1387 (7); FAFB SMP105 (7); FAFB hDeltaD (7); FAFB CB1114 (7); FAFB CB1098 (7); FAFB CB1345 (7); FAFB LHAV5a2_a2 (7); FAFB CB1617 (7); FAFB FS4A (7); FAFB FB2G (6); FAFB LHPV5c1 (6); FAFB CB2797 (6); FAFB PS096 (6); FAFB SMP106 (6); FAFB CB0986 (6); FAFB CB1231 (6); FAFB SLP240 (6); FAFB CB2517 (6); BANC FB6A [FB6A] (5); FAFB CB1810 (5); FAFB SMP279 (5); FAFB CB2208 (5); FAFB CB1178 (5); FAFB WED080,WED083,WED084,WED087 (5); FAFB CB1198 (5); FAFB CB1154 (5); FAFB CB1437 (5); FAFB CB1737 (5); BANC EN27X010 [NA] (4); BANC m_NSC_DMS [m_NSC_DMS] (4)
+  raw: 704 neurons (FAFB 519, BANC 185). same-kind share obs median 0.734 vs null 0.726; excess median +0.007 [+0.002, +0.015], z median 1.96;
+     q < 0.05 (BH) in 327 of 704 (46%); band log OR excess median -0.082, q < 0.05 in 72; d_env/d_own median: size 0.02, darkness 0.03
+     kind-A share axon vs dendrite (neurons with >= 20 labelled DCVs in both): median difference -0.014 (n 579)
+     types: BANC m_NSC_DILP [m_NSC_DILP] (15); FAFB m_NSC_DILP (13); FAFB SMP105 (7); FAFB CB1114 (7); FAFB LHAV5a2_a2 (7); FAFB CB2208 (6); FAFB LHAV5a2_a3 (6); BANC femur_reductor [NA] (5); BANC m_NSC_DMS [m_NSC_DMS] (5); FAFB m_NSC_DMS (5); FAFB LHPV6d1 (5); FAFB Tm32 (5); FAFB CB0972 (5); FAFB SMP106 (5); FAFB Pm09 (5); FAFB FS4A (5); FAFB CB1178 (5); FAFB CB2517 (5); BANC EN27X010 [NA] (4); BANC SEZ_NSC_Hugin [SEZ_NSC_Hugin] (4); BANC l_NSC_DH31 [l_NSC_DH31] (4); BANC CB1791 [CB1791] (4); FAFB SLP405 (4); FAFB LHAV4d1 (4); FAFB M_lvPNm37 (4); FAFB CB1154 (4); FAFB CB3075 (4); FAFB LHAV6a3 (4); FAFB CB2292 (4); FAFB CB1617 (4); FAFB CB1437 (4); FAFB CB1737 (4); FAFB CB1226 (4); BANC CB2748 [CB2748] (3); BANC SMP538,SMP599 [SMP538,SMP599] (3); BANC FB6A [FB6A] (3); BANC IN19A099 [NA] (3); BANC ab-PDF [NA] (3); FAFB 5-HT-IR  Tan (3); FAFB CB2911 (3)
+
+== Q2b, descriptive (not planned): length scale of the like-with-like excess, two-kind neurons (res labels)
+  BANC kind-A share, two-kind neurons (151): axon - dendrite median +0.003 [-0.030, +0.105] (n 88), |diff| > 0.2 in 20; near (<= 1 um) - far median +0.005 [-0.069, +0.061] (n 147), |diff| > 0.2 in 11
+  FAFB kind-A share, two-kind neurons (1336): axon - dendrite median -0.050 [-0.101, -0.003] (n 1236), |diff| > 0.2 in 43; near (<= 1 um) - far median -0.053 [-0.085, -0.020] (n 1329), |diff| > 0.2 in 21
+  FAFB k-th neighbour   1 (median 0.14 um): same-kind excess median +0.014 [+0.005, +0.024], 1336 neurons
+  FAFB k-th neighbour   8 (median 0.41 um): same-kind excess median +0.010 [+0.003, +0.019], 1336 neurons
+  FAFB k-th neighbour  32 (median 1.04 um): same-kind excess median +0.007 [-0.002, +0.016], 1336 neurons
+  FAFB k-th neighbour 128 (median 6.97 um): same-kind excess median +0.004 [-0.008, +0.015], 1336 neurons
+  BANC k-th neighbour   1 (median 0.20 um): same-kind excess median +0.048 [+0.024, +0.085], 151 neurons
+  BANC k-th neighbour   8 (median 0.72 um): same-kind excess median +0.032 [+0.012, +0.061], 151 neurons
+  BANC k-th neighbour  32 (median 3.06 um): same-kind excess median +0.016 [+0.003, +0.041], 151 neurons
+  BANC k-th neighbour 128 (median 10.63 um): same-kind excess median +0.012 [-0.006, +0.027], 151 neurons
+
+== Q2, IPCs (m_NSC_DILP): two-kind calls and placement of the two groups
+  BANC: 15 IPCs assessed, two-kind (res) 12, (raw) 15; Ashman D (res) median 2.92; component means (z size, z darkness) A +0.76/-0.00, B -0.67/-0.00
+     two-kind IPCs: kind-A share 0.40; same-kind neighbour share 0.662 vs null 0.615; A share axon NA, dendrite 0.40 (medians)
+  FAFB: 18 IPCs assessed, two-kind (res) 8, (raw) 13; Ashman D (res) median 1.85; component means (z size, z darkness) A +0.36/+0.18, B -1.17/-0.60
+     two-kind IPCs: kind-A share 0.78; same-kind neighbour share 0.704 vs null 0.664; A share axon NA, dendrite 0.78 (medians)
+     BANC two-kind IPCs (12): A share near (<= 1 um) 0.58 vs far 0.38; axon NA vs dendrite 0.40 (medians)
+     FAFB two-kind IPCs (8): A share near (<= 1 um) 0.79 vs far 0.78; axon NA vs dendrite 0.78 (medians)
+     FAFB IPC kinds, median over neurons: A 152 nm (darkness -81.1), B 83 nm (darkness -110.1)
+     BANC IPC kinds, median over neurons: A 145 nm (darkness -111.3), B 77 nm (darkness -109.7)
+
+== Q2 CRITERION (planned): two kinds go to different places if T-coloc q < 0.05 in >= 10% of two-kind neurons
+   (residualised labels) with d_env < 0.25 x d_own, and the type-level call reproduces L-R where >= 2 two-kind neurons per side.
+  share with T-coloc q < 0.05: 0.61 (>= 0.10: TRUE); median max(d_env/d_own) over size, darkness: 0.049 (< 0.25: TRUE)
+  BANC two-kind share by type, left vs right (types >= 3 assessed per side, 144): Spearman +0.551 (P 7.9e-13); types with >= 2 two-kind neurons on BOTH sides: CB1791 (L 2/5, R 2/11); m_NSC_DILP (L 3/4, R 9/11); FB6A (L 2/3, R 3/5)
+  FAFB two-kind share by type, left vs right (types >= 3 assessed per side, 256): Spearman +0.576 (P 4.5e-24); types with >= 2 two-kind neurons on BOTH sides: PS097 (L 2/3, R 2/4); m_NSC_DILP (L 3/8, R 5/10); SLP405 (L 3/16, R 4/10); CB1387 (L 4/4, R 3/3); SMP105 (L 3/11, R 4/9); AVLP190,AVLP191 (L 5/8, R 3/6); hDeltaD (L 3/4, R 4/4); FB2G (L 3/3, R 3/3); FLA101f (L 2/14, R 2/12); SLP285 (L 2/4, R 2/4); CB1178 (L 3/10, R 2/6); SMP279 (L 2/4, R 3/5); CB1114 (L 4/5, R 3/4); LHPV5c1 (L 2/9, R 4/12); CB2517 (L 4/9, R 3/11); MTe10 (L 2/3, R 2/4); SLP223 (L 2/4, R 2/5); CB2360 (L 2/3, R 2/3); Tm32 (L 2/7, R 2/9); SMP018 (L 6/11, R 2/10); CB2208 (L 3/4, R 2/3); SMP106 (L 3/8, R 3/7); CB1098 (L 4/4, R 3/3); VES051,VES052 (L 4/4, R 4/4); CB1345 (L 3/3, R 4/4); FB2F (L 5/5, R 5/5); PS096 (L 3/5, R 3/4); LHPV2a1 (L 4/5, R 5/5); mAL4 (L 6/13, R 8/14); LHAV5a2_a2 (L 3/5, R 4/5); LHPV5b1 (L 4/9, R 4/10); CB0986 (L 2/6, R 4/5); CB1610 (L 2/3, R 2/3); CB1154 (L 3/8, R 2/6); SLP240 (L 4/6, R 2/6); CB1617 (L 3/6, R 4/7); CB1437 (L 2/3, R 3/3); CB1737 (L 3/3, R 2/3)
+  FAFB vs BANC two-kind share by type (395 shared types >= 3 assessed): Spearman -0.056 (P 0.27); two-kind in both: CB0978 (1/3, 3/10); CB1011 (2/8, 1/8); CB1181 (3/10, 1/6); CB1335 (1/6, 1/5); CB1341 (3/9, 1/16); CB1369 (1/7, 2/11); CB1953 (1/4, 1/7); FB7A (1/5, 1/8); FLA101f (4/26, 1/34); LHAV4b2 (2/10, 2/8); Li11 (2/49, 3/37); SMP106 (6/15, 2/13); SMP592 (1/8, 1/3); l_NSC_DH31 (1/6, 2/4); m_NSC_DILP (8/18, 12/15)
+
+== Q2, amendment A2 (post hoc, declared): similarity to the nearest OWN vs nearest OTHER-neuron DCV at matched distance
+   (Pearson r of within-neuron z, per neuron and distance bin; median over neurons; paired own - other per neuron)
+  BANC two-kind  con       0-0.5   um: r own 0.210 (228) vs other 0.045 (227); paired own-other +0.164, own > other in 97% (P 6.5e-36)
+  BANC two-kind  con       0.5-1   um: r own 0.122 (228) vs other 0.035 (228); paired own-other +0.084, own > other in 76% (P 3.5e-17)
+  BANC two-kind  con       1-2     um: r own 0.099 (216) vs other 0.027 (199); paired own-other +0.063, own > other in 65% (P 9.1e-05)
+  BANC two-kind  con       2-4     um: r own 0.069 (56) vs other 0.045 (88); paired own-other +0.021, own > other in 58% (P 0.45)
+  BANC two-kind  dark      0-0.5   um: r own 0.158 (228) vs other 0.041 (227); paired own-other +0.121, own > other in 93% (P 3.4e-33)
+  BANC two-kind  dark      0.5-1   um: r own 0.074 (228) vs other 0.034 (228); paired own-other +0.037, own > other in 61% (P 0.0009)
+  BANC two-kind  dark      1-2     um: r own 0.077 (216) vs other 0.028 (199); paired own-other +0.050, own > other in 64% (P 0.0025)
+  BANC two-kind  dark      2-4     um: r own 0.081 (56) vs other 0.042 (88); paired own-other +0.002, own > other in 50% (P 0.9)
+  BANC two-kind  dark_radj 0-0.5   um: r own 0.167 (228) vs other 0.045 (227); paired own-other +0.139, own > other in 93% (P 1.2e-33)
+  BANC two-kind  dark_radj 0.5-1   um: r own 0.096 (228) vs other 0.035 (228); paired own-other +0.060, own > other in 65% (P 6.1e-07)
+  BANC two-kind  dark_radj 1-2     um: r own 0.069 (216) vs other 0.030 (199); paired own-other +0.058, own > other in 62% (P 0.0014)
+  BANC two-kind  dark_radj 2-4     um: r own 0.039 (56) vs other 0.050 (88); paired own-other -0.020, own > other in 48% (P 0.63)
+  BANC two-kind  ring      0-0.5   um: r own 0.197 (228) vs other 0.039 (227); paired own-other +0.169, own > other in 96% (P 3.1e-37)
+  BANC two-kind  ring      0.5-1   um: r own 0.109 (228) vs other 0.040 (228); paired own-other +0.061, own > other in 69% (P 4.8e-11)
+  BANC two-kind  ring      1-2     um: r own 0.081 (216) vs other 0.025 (199); paired own-other +0.045, own > other in 61% (P 0.0011)
+  BANC two-kind  ring      2-4     um: r own 0.036 (56) vs other 0.042 (88); paired own-other +0.059, own > other in 56% (P 0.27)
+  BANC two-kind  size      0-0.5   um: r own 0.091 (228) vs other 0.016 (227); paired own-other +0.082, own > other in 88% (P 1.7e-30)
+  BANC two-kind  size      0.5-1   um: r own 0.037 (228) vs other 0.007 (228); paired own-other +0.029, own > other in 62% (P 0.00014)
+  BANC two-kind  size      1-2     um: r own 0.035 (216) vs other 0.004 (199); paired own-other +0.017, own > other in 53% (P 0.43)
+  BANC two-kind  size      2-4     um: r own -0.040 (56) vs other -0.001 (88); paired own-other -0.107, own > other in 40% (P 0.16)
+  BANC two-kind  size_radj 0-0.5   um: r own 0.083 (228) vs other 0.016 (227); paired own-other +0.073, own > other in 88% (P 2.2e-29)
+  BANC two-kind  size_radj 0.5-1   um: r own 0.032 (228) vs other 0.005 (228); paired own-other +0.027, own > other in 61% (P 0.00042)
+  BANC two-kind  size_radj 1-2     um: r own 0.031 (216) vs other 0.007 (199); paired own-other +0.017, own > other in 54% (P 0.48)
+  BANC two-kind  size_radj 2-4     um: r own -0.057 (56) vs other -0.007 (88); paired own-other -0.101, own > other in 40% (P 0.21)
+  BANC random    con       0-0.5   um: r own 0.182 (499) vs other 0.030 (495); paired own-other +0.158, own > other in 95% (P 2.7e-70)
+  BANC random    con       0.5-1   um: r own 0.103 (496) vs other 0.025 (499); paired own-other +0.086, own > other in 73% (P 1.2e-27)
+  BANC random    con       1-2     um: r own 0.084 (458) vs other 0.026 (449); paired own-other +0.044, own > other in 61% (P 1.5e-05)
+  BANC random    con       2-4     um: r own 0.091 (123) vs other 0.021 (204); paired own-other +0.061, own > other in 59% (P 0.46)
+  BANC random    dark      0-0.5   um: r own 0.115 (499) vs other 0.026 (495); paired own-other +0.092, own > other in 88% (P 1.7e-58)
+  BANC random    dark      0.5-1   um: r own 0.060 (496) vs other 0.022 (499); paired own-other +0.032, own > other in 61% (P 3.8e-07)
+  BANC random    dark      1-2     um: r own 0.052 (458) vs other 0.017 (449); paired own-other +0.029, own > other in 56% (P 0.025)
+  BANC random    dark      2-4     um: r own 0.013 (123) vs other 0.028 (204); paired own-other -0.007, own > other in 49% (P 0.92)
+  BANC random    dark_radj 0-0.5   um: r own 0.132 (499) vs other 0.024 (495); paired own-other +0.109, own > other in 90% (P 2.9e-61)
+  BANC random    dark_radj 0.5-1   um: r own 0.075 (496) vs other 0.021 (499); paired own-other +0.045, own > other in 64% (P 4.9e-13)
+  BANC random    dark_radj 1-2     um: r own 0.060 (458) vs other 0.023 (449); paired own-other +0.026, own > other in 56% (P 0.011)
+  BANC random    dark_radj 2-4     um: r own 0.017 (123) vs other 0.029 (204); paired own-other -0.007, own > other in 49% (P 0.92)
+  BANC random    ring      0-0.5   um: r own 0.171 (499) vs other 0.035 (495); paired own-other +0.139, own > other in 95% (P 6.7e-75)
+  BANC random    ring      0.5-1   um: r own 0.080 (496) vs other 0.026 (499); paired own-other +0.049, own > other in 65% (P 2e-12)
+  BANC random    ring      1-2     um: r own 0.078 (458) vs other 0.025 (449); paired own-other +0.051, own > other in 60% (P 3.6e-06)
+  BANC random    ring      2-4     um: r own 0.040 (123) vs other 0.014 (204); paired own-other +0.003, own > other in 50% (P 0.91)
+  BANC random    size      0-0.5   um: r own 0.048 (499) vs other 0.011 (495); paired own-other +0.039, own > other in 77% (P 1e-30)
+  BANC random    size      0.5-1   um: r own 0.024 (496) vs other 0.008 (499); paired own-other +0.016, own > other in 55% (P 0.0017)
+  BANC random    size      1-2     um: r own 0.001 (458) vs other 0.008 (449); paired own-other -0.013, own > other in 47% (P 0.42)
+  BANC random    size      2-4     um: r own 0.001 (123) vs other 0.016 (204); paired own-other -0.006, own > other in 48% (P 0.67)
+  BANC random    size_radj 0-0.5   um: r own 0.047 (499) vs other 0.009 (495); paired own-other +0.038, own > other in 77% (P 3.1e-30)
+  BANC random    size_radj 0.5-1   um: r own 0.024 (496) vs other 0.007 (499); paired own-other +0.013, own > other in 54% (P 0.0031)
+  BANC random    size_radj 1-2     um: r own -0.003 (458) vs other 0.010 (449); paired own-other -0.014, own > other in 48% (P 0.32)
+  BANC random    size_radj 2-4     um: r own 0.011 (123) vs other 0.012 (204); paired own-other -0.003, own > other in 49% (P 0.66)
+  FAFB two-kind  con       0-0.5   um: r own 0.107 (1528) vs other 0.042 (1527); paired own-other +0.067, own > other in 87% (P 5.9e-176)
+  FAFB two-kind  con       0.5-1   um: r own 0.066 (1519) vs other 0.039 (1528); paired own-other +0.028, own > other in 57% (P 9e-09)
+  FAFB two-kind  con       1-2     um: r own 0.053 (1118) vs other 0.027 (983); paired own-other +0.026, own > other in 54% (P 0.004)
+  FAFB two-kind  con       2-4     um: r own 0.022 (119) vs other 0.022 (242); paired own-other -0.077, own > other in 42% (P 0.18)
+  FAFB two-kind  dark      0-0.5   um: r own 0.117 (1528) vs other 0.049 (1527); paired own-other +0.069, own > other in 88% (P 1.2e-184)
+  FAFB two-kind  dark      0.5-1   um: r own 0.072 (1519) vs other 0.041 (1528); paired own-other +0.027, own > other in 57% (P 3.1e-08)
+  FAFB two-kind  dark      1-2     um: r own 0.061 (1118) vs other 0.029 (983); paired own-other +0.031, own > other in 55% (P 0.0061)
+  FAFB two-kind  dark      2-4     um: r own 0.065 (119) vs other 0.024 (242); paired own-other +0.052, own > other in 56% (P 0.85)
+  FAFB two-kind  dark_radj 0-0.5   um: r own 0.093 (1528) vs other 0.041 (1527); paired own-other +0.051, own > other in 83% (P 8.3e-141)
+  FAFB two-kind  dark_radj 0.5-1   um: r own 0.060 (1519) vs other 0.035 (1528); paired own-other +0.020, own > other in 55% (P 4e-06)
+  FAFB two-kind  dark_radj 1-2     um: r own 0.054 (1118) vs other 0.026 (983); paired own-other +0.024, own > other in 54% (P 0.01)
+  FAFB two-kind  dark_radj 2-4     um: r own 0.011 (119) vs other 0.026 (242); paired own-other -0.036, own > other in 44% (P 0.34)
+  FAFB two-kind  ring      0-0.5   um: r own 0.222 (1528) vs other 0.061 (1527); paired own-other +0.167, own > other in 97% (P 7.6e-243)
+  FAFB two-kind  ring      0.5-1   um: r own 0.102 (1519) vs other 0.051 (1528); paired own-other +0.045, own > other in 61% (P 2.4e-22)
+  FAFB two-kind  ring      1-2     um: r own 0.084 (1118) vs other 0.042 (983); paired own-other +0.040, own > other in 57% (P 2.7e-05)
+  FAFB two-kind  ring      2-4     um: r own 0.022 (119) vs other 0.021 (242); paired own-other -0.056, own > other in 48% (P 0.74)
+  FAFB two-kind  size      0-0.5   um: r own 0.070 (1528) vs other 0.035 (1527); paired own-other +0.032, own > other in 74% (P 4.5e-82)
+  FAFB two-kind  size      0.5-1   um: r own 0.079 (1519) vs other 0.034 (1528); paired own-other +0.046, own > other in 61% (P 1.3e-24)
+  FAFB two-kind  size      1-2     um: r own 0.051 (1118) vs other 0.028 (983); paired own-other +0.026, own > other in 54% (P 0.01)
+  FAFB two-kind  size      2-4     um: r own 0.036 (119) vs other 0.002 (242); paired own-other +0.002, own > other in 50% (P 0.99)
+  FAFB two-kind  size_radj 0-0.5   um: r own 0.072 (1528) vs other 0.035 (1527); paired own-other +0.034, own > other in 75% (P 5.4e-86)
+  FAFB two-kind  size_radj 0.5-1   um: r own 0.080 (1519) vs other 0.033 (1528); paired own-other +0.050, own > other in 61% (P 3.3e-23)
+  FAFB two-kind  size_radj 1-2     um: r own 0.050 (1118) vs other 0.024 (983); paired own-other +0.022, own > other in 54% (P 0.018)
+  FAFB two-kind  size_radj 2-4     um: r own -0.004 (119) vs other 0.002 (242); paired own-other -0.007, own > other in 49% (P 0.73)
+  FAFB random    con       0-0.5   um: r own 0.120 (500) vs other 0.045 (493); paired own-other +0.075, own > other in 87% (P 3.3e-52)
+  FAFB random    con       0.5-1   um: r own 0.073 (492) vs other 0.038 (498); paired own-other +0.040, own > other in 60% (P 2.2e-08)
+  FAFB random    con       1-2     um: r own 0.028 (382) vs other 0.015 (374); paired own-other +0.012, own > other in 52% (P 0.35)
+  FAFB random    con       2-4     um: r own 0.087 (48) vs other 0.011 (116); paired own-other +0.012, own > other in 59% (P 0.29)
+  FAFB random    dark      0-0.5   um: r own 0.127 (500) vs other 0.053 (493); paired own-other +0.078, own > other in 88% (P 9.8e-56)
+  FAFB random    dark      0.5-1   um: r own 0.083 (492) vs other 0.046 (498); paired own-other +0.035, own > other in 59% (P 2.9e-05)
+  FAFB random    dark      1-2     um: r own 0.059 (382) vs other 0.032 (374); paired own-other +0.029, own > other in 55% (P 0.021)
+  FAFB random    dark      2-4     um: r own 0.020 (48) vs other 0.038 (116); paired own-other -0.001, own > other in 50% (P   1)
+  FAFB random    dark_radj 0-0.5   um: r own 0.103 (500) vs other 0.045 (493); paired own-other +0.058, own > other in 83% (P 1.1e-44)
+  FAFB random    dark_radj 0.5-1   um: r own 0.075 (492) vs other 0.038 (498); paired own-other +0.036, own > other in 59% (P 1.1e-05)
+  FAFB random    dark_radj 1-2     um: r own 0.025 (382) vs other 0.019 (374); paired own-other +0.004, own > other in 51% (P 0.25)
+  FAFB random    dark_radj 2-4     um: r own 0.078 (48) vs other 0.034 (116); paired own-other +0.056, own > other in 64% (P 0.27)
+  FAFB random    ring      0-0.5   um: r own 0.233 (500) vs other 0.064 (493); paired own-other +0.168, own > other in 95% (P 6e-75)
+  FAFB random    ring      0.5-1   um: r own 0.092 (492) vs other 0.050 (498); paired own-other +0.047, own > other in 64% (P 6.1e-10)
+  FAFB random    ring      1-2     um: r own 0.075 (382) vs other 0.025 (374); paired own-other +0.048, own > other in 58% (P 0.0021)
+  FAFB random    ring      2-4     um: r own -0.008 (48) vs other 0.034 (116); paired own-other -0.037, own > other in 48% (P 0.67)
+  FAFB random    size      0-0.5   um: r own 0.070 (500) vs other 0.029 (493); paired own-other +0.040, own > other in 77% (P 5.5e-34)
+  FAFB random    size      0.5-1   um: r own 0.056 (492) vs other 0.035 (498); paired own-other +0.027, own > other in 58% (P 0.00044)
+  FAFB random    size      1-2     um: r own 0.056 (382) vs other 0.022 (374); paired own-other +0.042, own > other in 58% (P 0.0067)
+  FAFB random    size      2-4     um: r own 0.130 (48) vs other 0.034 (116); paired own-other +0.114, own > other in 57% (P 0.15)
+  FAFB random    size_radj 0-0.5   um: r own 0.073 (500) vs other 0.031 (493); paired own-other +0.044, own > other in 78% (P 3e-37)
+  FAFB random    size_radj 0.5-1   um: r own 0.058 (492) vs other 0.036 (498); paired own-other +0.026, own > other in 57% (P 0.0017)
+  FAFB random    size_radj 1-2     um: r own 0.060 (382) vs other 0.024 (374); paired own-other +0.031, own > other in 58% (P 0.0035)
+  FAFB random    size_radj 2-4     um: r own 0.136 (48) vs other 0.044 (116); paired own-other +0.110, own > other in 57% (P 0.19)

@@ -1,0 +1,2 @@
+eff_channels_lh_median,eff_channels_kc_median,eff_channels_mwu_p,top3_share_lh_median_pct,top3_share_kc_median_pct,n_lh,n_kc,realloc_kc_gt_lh_n,rank_lh_gt_kc_n,n_modulators,rho_rank_realloc_lh,rho_rank_realloc_kc
+25.422787018671283,15.490956357016152,2.6267789377856346e-164,25.492386975821464,36.8066105299133,1213,5174,20,28,28,0.975369458128079,0.9781061850027366

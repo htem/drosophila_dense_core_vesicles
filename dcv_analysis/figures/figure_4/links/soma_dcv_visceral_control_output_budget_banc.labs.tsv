@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Where the visceral-control ANs and DNs send their output"
+"subtitle"	"Share of each cell type's direct synaptic output landing on efferent neurons, split by the efferent's region; 26 AN/DN cell types of the BANC `super_cluster` \"visceral control\" (91 neurons, 67 ascending and 24 descending). Bars sum to 1. Cell types with fewer than 3 synapses in this direction are not drawn."
+"caption"	

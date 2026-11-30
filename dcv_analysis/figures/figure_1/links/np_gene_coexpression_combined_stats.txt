@@ -1,0 +1,27 @@
+Gene x gene co-expression, three families, 4 atlases
+----------------------------------------------------------
+Date: 2026-11-28 00:30:13
+71 genes: 10 machinery, 30 neuropeptide, 18 discovery, 12 S4e hits
+S4e hits (data/derived/single_cell/expression_added_genes.csv, source 'S4e ...'), measured per atlas: Cachero et al. (nerve cord) 12 of 12; Allen et al. (central brain) 12 of 12; Kurmangaliyev et al. (optic lobe) 12 of 12; Özel et al. (adult optic lobe) 9 of 12.
+  Allen S4e pairs: S4e counts recovered from allen_percell_expr_brain_added.csv.gz and thinned to the
+  same target depth as the dsexpr_ columns (R/analysis/np_gene_coexpression_wide.R .s4e_allen); partners from the current
+  cache, whose own pairs differ from the committed np_gene_crosscorrelation.csv thinning (see its run log).
+Gene order on both axes (the panel names blocks, not genes): Cadps, IA-2, svr, CrebA, amon, 7B2, Pal2, Phm, Pal1, dimm, Nplp1, Eh, SP, Ilp3, CNMa, Crz, Tk, Dh44, CCHa1, Dh31, Dsk, SIFa, amn, NPF, Trissin, Ilp5, Capa, ITP, Orcokinin, Lk, Pdf, FMRFa, Ms, AstC, Ilp2, Mip, natalisin, Proc, AstA, sNPF, SPR, TkR86C, Inx7, Ca-alpha1T, MsR1, ple, PK2-R1, PK2-R2, CapaR, Ddc, Lgr1, Tbh, Dh44-R2, Trh, Tdc2, CrzR, Vmat, ogre, bru3, CtsB1, Sfxn1-3, Nmda1, ref(2)P, Rab3, hpo, HIP-R, Sfmbt, l(2)05287, His4r, Atg6, DCV density
+Off-diagonal agreement (Spearman over gene pairs), every pair of atlases:
+  Cachero et al. (nerve cord)        vs Allen et al. (central brain)       rho = +0.300 over 4830 gene pairs
+  Cachero et al. (nerve cord)        vs Kurmangaliyev et al. (optic lobe)  rho = +0.151 over 4830 gene pairs
+  Cachero et al. (nerve cord)        vs Özel et al. (adult optic lobe)    rho = +0.147 over 3906 gene pairs
+  Allen et al. (central brain)       vs Kurmangaliyev et al. (optic lobe)  rho = +0.229 over 4830 gene pairs
+  Allen et al. (central brain)       vs Özel et al. (adult optic lobe)    rho = +0.164 over 3906 gene pairs
+  Kurmangaliyev et al. (optic lobe)  vs Özel et al. (adult optic lobe)    rho = +0.421 over 3906 gene pairs
+THESE ARE WEAK. An agreement of ~0.2-0.3 on the pairwise structure supports
+'a weakly reproducible positive block', NOT 'one co-expressed programme' --
+the manuscript wording is stronger than this statistic (external review M6).
+A further caveat NOT yet corrected: mean_cp10k values are shares of a fixed
+total, so gene-gene correlations over pseudobulk carry a positive compositional
+bias, which is why the whole matrix renders red. A centerd log-ratio transform
+before correlating is the standard remedy and has not been applied.
+Correlated over populations in every arm (Allen subclusters; Cachero
+hemilineages; Kurmangaliyev cell types; Ozel adult populations -- see
+data/single_cell/ozel_adult_type_gene_pseudobulk.csv `unit` for whether those
+are named cell types or numeric clusters).

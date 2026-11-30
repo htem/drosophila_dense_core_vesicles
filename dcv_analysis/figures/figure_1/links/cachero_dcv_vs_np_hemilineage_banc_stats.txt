@@ -1,0 +1,59 @@
+BANC soma DCV DENSITY vs THE SWITCH RULE (Nplp1 detected at 2,817 UMI) -- the same rule figure 2(b) draws as a regional rate (ASB, 2026-09-21: 'Whatever rule is used for 2a, should be the X axis of b'; and 2026-09-28: 'shouldn''t B now be correlated against Nplp1?'), per hemilineage: nerve cord (Cachero)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 01:50:02
+
+THE RULE AND THE FORM, REWRITTEN 2026-09-25. x is the SWITCH TERM: the percentage
+of a hemilineage's cells with Nplp1 detected after thinning to 2,817 UMI. It is the
+IDENTICAL quantity panel (b) draws as a regional rate -- same gene, same depth, same
+definition -- and it is READ from the calibration producer's own per-population
+output (data/derived/single_cell/three_region_rule_predicted_rates.csv) rather than
+recomputed here, so the two panels cannot disagree about what the rule calls.
+
+WHAT IT REPLACED, AND WHY THE SWAP WAS NOT A PREFERENCE. Until 2026-09-25 x was the
+processing trio's continuous form, the geometric mean of mean cp10k summed over
+pupal stages. The trio measures CAPACITY and capacity is regionally flat -- 7B2 is
+detected in 88.7% of adult central-brain cells and 79.2% of optic cells at this
+depth -- so it cannot set the level of the DCV-rich rate, and asking it to gave a
+larger level error against the connectome than the switch term (rule_candidates_by_region).
+
+BUT THIS PANEL'S rho DOES NOT JUSTIFY THE SWAP, AND AN EARLIER VERSION OF THIS BLOCK
+WRONGLY SAID IT DID. It claimed the switch term 'simply scores higher: rho 0.740
+against the trio's 0.58'. The table below, computed on this panel's own y over the
+same 32 hemilineages, says otherwise: the trio's geometric mean scores +0.740, which
+TIES the drawn switch rule, and +0.583 is the AMON-ALONE row, not the trio. Two forms
+beat the drawn rule here -- Pal2 alone at +0.761, and the trio's per-cell '>= 2 of 3
+detected' call at +0.853. The superseded block disclosed that under the heading 'THE
+CALL FORM SCORES HIGHER AND IS REPORTED, NOT SUPPRESSED', and dropping it while
+rewriting was a regression. Caught by audit.
+
+SO WHY DRAW THE SWITCH TERM HERE? Two reasons, neither of them this rho. First,
+COMMENSURABILITY: panel (b) draws a regional rate from Nplp1 detection, and a
+calibration panel on a different quantity cannot license it -- x here is now the
+identical statistic, read from the same producer. Second, the TRANSFER, which is
+where the rules genuinely differ: on LEVEL, the trio's mean error against the
+connectome DCV-rich rate is larger than the switch term's (soma_dcv_rich_by_region_combined
+sidecar; Nplp1 is compared with the trio on level only, never by region). Over these 32
+cord hemilineages the two are indistinguishable, and this panel is NOT evidence
+between them.
+
+TWO THINGS THE SWAP COST, and neither is hidden. The x ERROR BARS ARE GONE: the
+by-stage metrics table carries ten machinery genes and no Nplp1, so the across-stage
+spread of the DRAWN quantity cannot be computed, and leaving the trio's spread there
+would have re-committed the M8 defect with a new gene. The CEREBRAL AND OPTIC
+comparison arms go for the same reason -- their per-population tables have no Nplp1.
+Adding mean_Nplp1 to cachero_hemilineage_metrics_by_stage.csv restores both.
+
+THE RETIRED TRIO FORMS ARE REPORTED, NOT SUPPRESSED (all against this panel's y):
+  trio score, geo mean (drawn until 2026-09-25) +0.777 | amon alone (until 2026-09-21) +0.619 | Pal2 alone +0.787 | 7B2 alone +0.656 | svr alone (retired member) +0.215 | Cadps alone (retired member) -0.398 | >= 2 of 3 detected, per-cell call +0.872 | all 3 detected, per-cell call +0.789
+Every value above is against this panel's drawn y, over the same 32 hemilineages.
+svr and Cadps are the two members of the RETIRED amon/svr/Cadps composite; their
+rows are here because 'Cadps runs the other way' is the reason the new trio
+excludes it, and that has to be a measurement in this file rather than a comment.
+
+n = 32 hemilineages (BANC n >= 10 neurons, Cachero n >= 20 mature cells) in 23 lineage clusters.
+Nplp1 is the most prevalent curated neuropeptide in 33/34 hemilineages, so the 'most-prevalent neuropeptide' metric IS Nplp1 prevalence (rank correlation with it = 1.000).
+Spearman rho = 0.777, bootstrap 95% CI [0.571, 0.882], P = 1.13e-06.
+Leverage: drop 27X 0.756; drop top 3 by DCV (27X, 19A, 15B) 0.820.
+Sequencing depth: partial rho controlling per-hemilineage median nUMI = 0.788; rho(depth, machinery) = -0.290; rho(depth, DCV) = -0.089.
+Non-independence: permutation shuffling DCV between lineages with A/B siblings kept together gives P = < 2e-04. Sibling pairs are no more similar in DCV rank than random hemilineage pairs, so the 32 units behave as independent draws.
+Summed expression over all 34 neuropeptides: rho = 0.515 (P = 0.003; drop 27X 0.466).

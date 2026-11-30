@@ -1,0 +1,2 @@
+min_syn,paths_type_level,paths_neuron_level,intrinsic_types_in_motif,paths_with_dcv_call,paths_through_dcv_rich,pct_through_dcv_rich,background_pct_dcv_rich,enrichment,dcv_rich_threshold,density_metric
+5,93299,329758,2078,91542,7047,7.7,15.2,0.51,0.007137118946422,soma_np_dcv_density

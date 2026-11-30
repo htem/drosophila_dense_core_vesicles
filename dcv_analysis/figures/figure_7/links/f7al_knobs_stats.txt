@@ -1,0 +1,8 @@
+(f) Knob correlation: per modulator, within-neuron rank departure under tau x3 (y) against gain x1.34 (x),
+unsigned silenced basis, one facet per readout. Fill = class, size = modulated set.
+
+  lateral horn Spearman(tau, gain) over 20 modulators = 0.698
+  Kenyon cells Spearman(tau, gain) over 20 modulators = 0.555
+----------------------------------------------------------------------------------------------------------
+Date: 2026-11-12 18:36:40
+

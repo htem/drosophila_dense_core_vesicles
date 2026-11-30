@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Sensory influence agrees between brain and nerve cord more for visceral / circulatory cells than for motor neurons"
+"subtitle"	"The influence matrices of the supplement, averaged to one value per sensory stream (body part + detailed function) and ganglion: the mean over each cell type, then over the cell types (visceral / circulatory: 12 brain and 45 nerve-cord types; motor: 42 and 163). Values are min-max within each cell type. Point: Spearman rho between the brain and nerve-cord values over sensory streams (visceral / circulatory 0.89, n = 92; motor 0.67, n = 101). Bar: 95% bootstrap interval, 2000 draws of the streams with replacement."
+"caption"	

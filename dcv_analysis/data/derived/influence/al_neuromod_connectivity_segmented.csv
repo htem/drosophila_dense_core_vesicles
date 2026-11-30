@@ -1,0 +1,37 @@
+direction,cell_class,seg,pct,is_top
+input to lLN2P,AL centrifugal,AL-MBDL1,15.02101084205883,True
+input to lLN2P,AL centrifugal,ALIN6,0.04875444013651243,True
+input to lLN2P,AL centrifugal,ALIN5,0.013929840039003553,True
+input to lLN2P,AL centrifugal,other types,0.018573120052004736,False
+input to lLN2P,AL local,lLN2X03,8.615606064123698,True
+input to lLN2P,AL local,lLN2T_b,3.675156130290437,True
+input to lLN2P,AL local,lLN2F_a,2.2218094862210664,True
+input to lLN2P,AL local,other types,14.322197200102158,False
+input to lLN2P,AL projection,DP1m_adPN,3.085459568639287,True
+input to lLN2P,AL projection,DM4_adPN,1.8178441250899635,True
+input to lLN2P,AL projection,V_ilPN,1.4463817240498689,True
+input to lLN2P,AL projection,other types,36.526362222273804,False
+input to lLN2P,hygrosensory,HRN_VP4,0.16715808046804262,True
+input to lLN2P,hygrosensory,HRN_VP1l,0.16483644046154206,True
+input to lLN2P,olfactory receptor,ORN_DC4,2.0453648457270215,True
+input to lLN2P,olfactory receptor,ORN_VM7d,0.7498897220996913,True
+input to lLN2P,olfactory receptor,ORN_VC3,0.45736308128061665,True
+input to lLN2P,olfactory receptor,other types,8.680611984305713,False
+output from lLN2P,AL centrifugal,ALIN2,0.2049051131706702,True
+output from lLN2P,AL centrifugal,ALIN1,0.11033352247651472,True
+output from lLN2P,AL centrifugal,AL-MBDL1,0.018914318138831095,True
+output from lLN2P,AL centrifugal,other types,0.012609545425887396,False
+output from lLN2P,AL local,lLN2T_c,2.1625370405396884,True
+output from lLN2P,AL local,CB1676,1.361830905995839,True
+output from lLN2P,AL local,lLN2X03,0.942563520585083,True
+output from lLN2P,AL local,other types,10.052960090788725,False
+output from lLN2P,AL projection,M_vPNml50,7.0140596431498645,True
+output from lLN2P,AL projection,M_l2PNl21,1.8063173822583698,True
+output from lLN2P,AL projection,DP1m_adPN,1.3303070424311205,True
+output from lLN2P,AL projection,other types,27.277599142550915,False
+output from lLN2P,hygrosensory,HRN_VP4,0.7250488619885253,True
+output from lLN2P,hygrosensory,HRN_VP1l,0.21751465859655758,True
+output from lLN2P,olfactory receptor,ORN_DM1,3.2122816972448143,True
+output from lLN2P,olfactory receptor,ORN_DP1m,2.5786520395939725,True
+output from lLN2P,olfactory receptor,ORN_D,2.323308744719753,True
+output from lLN2P,olfactory receptor,other types,37.01532059769246,False

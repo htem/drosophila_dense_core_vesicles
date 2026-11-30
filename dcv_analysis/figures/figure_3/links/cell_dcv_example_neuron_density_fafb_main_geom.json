@@ -1,0 +1,12 @@
+{
+  "w_in": 1.9751,
+  "h_in": 3.4,
+  "left": 0.0348,
+  "right": 1.9403,
+  "top": 0,
+  "bottom": 3.4,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_example_neuron_density_fafb_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

@@ -1,0 +1,3 @@
+dataset,scope,n,p1_nm,p5_nm,p25_nm,p50_nm,p75_nm,p95_nm,p99_nm,mean_nm,low_tail_censored,floor_nm,seg_res_nm
+banc,soma+cell,51456929,40.4,40.4,57.1,72.2,84.7,109.8,128.9,72.9,True,40.4,16.0
+fafb,soma,21139909,32.2,37.7,46.8,53.7,62.6,82.5,105.2,56.2,False,,4.0

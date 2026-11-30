@@ -1,0 +1,15 @@
+fafb (all-neuron positions): 5844 neurons in 1588 types (>= 2 neurons, >= 10 NP-DCVs on the primary neurite, rich cohort)
+banc (PREVIEW >= 30 cohort positions): 2257 neurons in 700 types (>= 2 neurons, >= 10 NP-DCVs on the primary neurite, rich cohort)
+fafb: soma-pile order (profile PC1) L-R Spearman 0.43 (1518 types)
+banc: soma-pile order (profile PC1) L-R Spearman 0.43 (581 types)
+fafb: caller-free clumping log2(VMR / caliber-weighted shuffle within 10-um blocks), 1-um bins: neuron median 0.49; 0.66 of neurons p < 0.05; type L-R Spearman 0.23 (936 types)
+banc: caller-free clumping log2(VMR / caliber-weighted shuffle within 10-um blocks), 1-um bins: neuron median 0.44; 0.65 of neurons p < 0.05; type L-R Spearman 0.21 (581 types)
+caller-free clumping FAFB vs BANC (types in both): Spearman 0.11 (461 types)
+FAFB: caller-free clumping vs soma-pile order, Spearman 0.08 (types)
+soma-pile order FAFB vs BANC (types in both, fafb_cell_type): Spearman 0.29 (471 types)
+FAFB: clumping order (continuum x) available for 407 of 1588 survey types; Spearman clumping vs soma-pile -0.74
+continuum x reproducibility (row2 stats, types >= 3): L-R 0.54 (FAFB) / 0.63 (BANC), FAFB-BANC 0.43 (R/analysis/f3r_trunk_pn_row2.R)
+fafb: groups among survey types: AL local neuron 9; clock neuron 2; neurosecretory 8
+fafb: per-bin NP-DCVs/um (type means), relative bins: median 0.38, 99th pct 15.5, max 754.2; first bin vs last bin median 1.96 / 0.32
+banc: groups among survey types: AL local neuron 4; clock neuron 3; neurosecretory 10
+banc: per-bin NP-DCVs/um (type means), relative bins: median 0.60, 99th pct 13.8, max 529.3; first bin vs last bin median 3.24 / 0.69

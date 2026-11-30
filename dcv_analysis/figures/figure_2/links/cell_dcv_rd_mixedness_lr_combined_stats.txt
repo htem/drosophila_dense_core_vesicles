@@ -1,0 +1,4 @@
+Date: 2026-11-26
+producer: o2/fig2_redirect/panels_rd_supp.py
+fafb: 445 held-out types, Spearman 0.852
+banc: 337 held-out types, Spearman 0.714

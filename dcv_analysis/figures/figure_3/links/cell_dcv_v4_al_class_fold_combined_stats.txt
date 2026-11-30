@@ -1,0 +1,158 @@
+Figure S11, Q1: class-level DCV load at PN synapses, dendrite and axon
+----------------------------------------------------------------------
+Date: 2026-11-29 17:32:07
+
+x axis (one line): "NP-DCV load fold" = the within-PN fold below (class sites / the PN's other identified sites in the compartment). Row labels: RNs = receptor neurons (ORN + HRN/TRN), ORNs, hygro-/thermo-RNs, uPNs / mPNs = uni- / multiglomerular PNs, LNs = local neurons, centrifugal/other; axon: KCs = Kenyon cells, LH neurons = LH* types, PNs, APL, other; log scale, range 0.5-2.4 (shared with Q2). Carries the row's dataset key.
+Site = a T-bar site of an AL PN (>= 30 AL rows) with >= 1 identified partner, at its medoid presynaptic point; load = sum exp(-d / 250 nm) over the PN's 256 nearest own NP-DCVs.
+Fold (within PN, paired) = sum over PNs of the load at the PN's sites onto the class / sum over PNs of (n class sites x the PN's mean load at its other identified sites in the same compartment).
+A polyadic site belongs to every class it contacts. PNs need >= 1 class site and >= 5 other sites. 95% CI over 2,000 PN resamples (seed 42).
+Classes, dendrite: ORN; HRN/TRN (incl. AC neurons); receptor neurons = both; uni-/multiglomerular PNs; LN; centrifugal + all other identified types. Axon: KC*, LH* types, PNs, APL, other (incl. CB-named).
+FAFB dendrite receptor neurons, both: 1.26 [1.04-1.49] (269 PNs, 2078 sites).
+FAFB dendrite receptor neurons, left: 1.23 [0.96-1.54] (135 PNs, 1000 sites).
+FAFB dendrite receptor neurons, right: 1.28 [0.93-1.64] (134 PNs, 1078 sites).
+FAFB dendrite ORN, both: 1.29 [1.07-1.54] (234 PNs, 1888 sites).
+FAFB dendrite ORN, left: 1.29 [1.00-1.60] (119 PNs, 893 sites).
+FAFB dendrite ORN, right: 1.30 [0.94-1.67] (115 PNs, 995 sites).
+FAFB dendrite HRN/TRN, both: 0.83 [0.44-1.19] (50 PNs, 190 sites).
+FAFB dendrite HRN/TRN, left: 0.83 [0.33-1.34] (27 PNs, 107 sites).
+FAFB dendrite HRN/TRN, right: 0.83 [0.39-1.25] (23 PNs, 83 sites).
+FAFB dendrite uniglomerular PN, both: 1.11 [1.04-1.20] (359 PNs, 6756 sites).
+FAFB dendrite uniglomerular PN, left: 1.10 [1.00-1.21] (176 PNs, 3477 sites).
+FAFB dendrite uniglomerular PN, right: 1.13 [1.02-1.24] (183 PNs, 3279 sites).
+FAFB dendrite multiglomerular PN, both: 1.04 [1.01-1.07] (387 PNs, 21953 sites).
+FAFB dendrite multiglomerular PN, left: 1.02 [0.98-1.07] (190 PNs, 11364 sites).
+FAFB dendrite multiglomerular PN, right: 1.05 [1.01-1.10] (197 PNs, 10589 sites).
+FAFB dendrite LN, both: 0.93 [0.88-0.97] (376 PNs, 76189 sites).
+FAFB dendrite LN, left: 0.90 [0.84-0.96] (182 PNs, 40211 sites).
+FAFB dendrite LN, right: 0.96 [0.90-1.03] (194 PNs, 35978 sites).
+FAFB dendrite CN/other, both: 1.30 [1.08-1.55] (325 PNs, 14078 sites).
+FAFB dendrite CN/other, left: 1.54 [1.14-1.91] (159 PNs, 6987 sites).
+FAFB dendrite CN/other, right: 1.10 [0.88-1.34] (166 PNs, 7091 sites).
+FAFB axon KC, both: 2.17 [2.06-2.30] (250 PNs, 123853 sites).
+FAFB axon KC, left: 2.13 [1.99-2.30] (121 PNs, 64060 sites).
+FAFB axon KC, right: 2.22 [2.06-2.39] (129 PNs, 59793 sites).
+FAFB axon LH neuron, both: 0.72 [0.68-0.76] (386 PNs, 121424 sites).
+FAFB axon LH neuron, left: 0.74 [0.68-0.79] (190 PNs, 56317 sites).
+FAFB axon LH neuron, right: 0.70 [0.65-0.76] (196 PNs, 65107 sites).
+FAFB axon PN, both: 0.83 [0.79-0.87] (385 PNs, 12336 sites).
+FAFB axon PN, left: 0.83 [0.77-0.89] (187 PNs, 5938 sites).
+FAFB axon PN, right: 0.83 [0.78-0.88] (198 PNs, 6398 sites).
+FAFB axon APL, both: 1.28 [1.19-1.36] (113 PNs, 1582 sites).
+FAFB axon APL, left: 0.98 [0.28-1.26] (3 PNs, 5 sites).
+FAFB axon APL, right: 1.28 [1.19-1.36] (110 PNs, 1577 sites).
+FAFB axon other, both: 0.73 [0.69-0.77] (383 PNs, 163988 sites).
+FAFB axon other, left: 0.74 [0.68-0.80] (187 PNs, 76442 sites).
+FAFB axon other, right: 0.71 [0.65-0.77] (196 PNs, 87546 sites).
+BANC dendrite receptor neurons, both: 1.22 [1.08-1.36] (369 PNs, 3136 sites).
+BANC dendrite receptor neurons, left: 1.33 [1.10-1.53] (191 PNs, 1544 sites).
+BANC dendrite receptor neurons, right: 1.13 [0.99-1.28] (178 PNs, 1592 sites).
+BANC dendrite ORN, both: 1.16 [1.02-1.29] (325 PNs, 2896 sites).
+BANC dendrite ORN, left: 1.24 [1.03-1.48] (165 PNs, 1408 sites).
+BANC dendrite ORN, right: 1.09 [0.95-1.24] (160 PNs, 1488 sites).
+BANC dendrite HRN/TRN, both: 1.75 [1.31-2.18] (72 PNs, 240 sites).
+BANC dendrite HRN/TRN, left: 1.90 [1.42-2.34] (38 PNs, 136 sites).
+BANC dendrite HRN/TRN, right: 1.56 [0.88-2.37] (34 PNs, 104 sites).
+BANC dendrite uniglomerular PN, both: 1.14 [1.02-1.32] (469 PNs, 11850 sites).
+BANC dendrite uniglomerular PN, left: 1.03 [0.96-1.12] (238 PNs, 5648 sites).
+BANC dendrite uniglomerular PN, right: 1.23 [1.01-1.52] (231 PNs, 6202 sites).
+BANC dendrite multiglomerular PN, both: 0.94 [0.92-0.97] (493 PNs, 42415 sites).
+BANC dendrite multiglomerular PN, left: 0.95 [0.91-0.99] (248 PNs, 21021 sites).
+BANC dendrite multiglomerular PN, right: 0.94 [0.90-0.97] (245 PNs, 21394 sites).
+BANC dendrite LN, both: 0.89 [0.85-0.94] (482 PNs, 175305 sites).
+BANC dendrite LN, left: 0.95 [0.90-1.00] (244 PNs, 88200 sites).
+BANC dendrite LN, right: 0.84 [0.77-0.92] (238 PNs, 87105 sites).
+BANC dendrite CN/other, both: 1.38 [1.18-1.57] (454 PNs, 19764 sites).
+BANC dendrite CN/other, left: 1.25 [1.05-1.44] (230 PNs, 8138 sites).
+BANC dendrite CN/other, right: 1.45 [1.16-1.74] (224 PNs, 11626 sites).
+BANC axon KC, both: 1.36 [1.30-1.43] (271 PNs, 136063 sites).
+BANC axon KC, left: 1.32 [1.27-1.38] (136 PNs, 67244 sites).
+BANC axon KC, right: 1.42 [1.29-1.56] (135 PNs, 68819 sites).
+BANC axon LH neuron, both: 0.88 [0.86-0.90] (488 PNs, 79717 sites).
+BANC axon LH neuron, left: 0.87 [0.85-0.90] (249 PNs, 38667 sites).
+BANC axon LH neuron, right: 0.89 [0.85-0.92] (239 PNs, 41050 sites).
+BANC axon PN, both: 0.89 [0.87-0.91] (492 PNs, 21014 sites).
+BANC axon PN, left: 0.89 [0.86-0.91] (251 PNs, 10967 sites).
+BANC axon PN, right: 0.89 [0.86-0.92] (241 PNs, 10047 sites).
+BANC axon APL, both: 1.08 [1.03-1.13] (109 PNs, 1948 sites).
+BANC axon APL, left: 0.91 [0.86-1.13] (4 PNs, 22 sites).
+BANC axon APL, right: 1.08 [1.03-1.14] (105 PNs, 1926 sites).
+BANC axon other, both: 0.91 [0.89-0.93] (491 PNs, 132288 sites).
+BANC axon other, left: 0.92 [0.89-0.94] (250 PNs, 63710 sites).
+BANC axon other, right: 0.90 [0.86-0.93] (241 PNs, 68578 sites).
+v3 ratio of pooled means (not within-PN) for receptor neurons at the dendrite, for continuity: see column fold_rom of data/derived/al_tbar_load/class_load/al_tbar_load_byclass_class_fold.csv.
+Source: data/derived/al_tbar_load/class_load/al_tbar_load_byclass_class_fold.csv (R/analysis/al_tbar_load_class_tables.R).
+
+|dataset |stratum |comp     |class              |  fold|  lo95|  hi95| n_pn| n_sites|
+|:-------|:-------|:--------|:------------------|-----:|-----:|-----:|----:|-------:|
+|fafb    |both    |dendrite |receptor neurons   | 1.260| 1.040| 1.490|  269|    2078|
+|fafb    |left    |dendrite |receptor neurons   | 1.230| 0.960| 1.540|  135|    1000|
+|fafb    |right   |dendrite |receptor neurons   | 1.280| 0.935| 1.640|  134|    1078|
+|fafb    |both    |dendrite |ORN                | 1.290| 1.070| 1.540|  234|    1888|
+|fafb    |left    |dendrite |ORN                | 1.290| 0.996| 1.600|  119|     893|
+|fafb    |right   |dendrite |ORN                | 1.300| 0.941| 1.670|  115|     995|
+|fafb    |both    |dendrite |HRN/TRN            | 0.834| 0.444| 1.190|   50|     190|
+|fafb    |left    |dendrite |HRN/TRN            | 0.835| 0.334| 1.340|   27|     107|
+|fafb    |right   |dendrite |HRN/TRN            | 0.832| 0.386| 1.250|   23|      83|
+|fafb    |both    |dendrite |uniglomerular PN   | 1.110| 1.040| 1.200|  359|    6756|
+|fafb    |left    |dendrite |uniglomerular PN   | 1.100| 0.998| 1.210|  176|    3477|
+|fafb    |right   |dendrite |uniglomerular PN   | 1.130| 1.020| 1.240|  183|    3279|
+|fafb    |both    |dendrite |multiglomerular PN | 1.040| 1.010| 1.070|  387|   21953|
+|fafb    |left    |dendrite |multiglomerular PN | 1.020| 0.978| 1.070|  190|   11364|
+|fafb    |right   |dendrite |multiglomerular PN | 1.050| 1.010| 1.100|  197|   10589|
+|fafb    |both    |dendrite |LN                 | 0.926| 0.879| 0.971|  376|   76189|
+|fafb    |left    |dendrite |LN                 | 0.899| 0.838| 0.957|  182|   40211|
+|fafb    |right   |dendrite |LN                 | 0.958| 0.895| 1.030|  194|   35978|
+|fafb    |both    |dendrite |CN/other           | 1.300| 1.080| 1.550|  325|   14078|
+|fafb    |left    |dendrite |CN/other           | 1.540| 1.140| 1.910|  159|    6987|
+|fafb    |right   |dendrite |CN/other           | 1.100| 0.883| 1.340|  166|    7091|
+|fafb    |both    |axon     |KC                 | 2.170| 2.060| 2.300|  250|  123853|
+|fafb    |left    |axon     |KC                 | 2.130| 1.990| 2.300|  121|   64060|
+|fafb    |right   |axon     |KC                 | 2.220| 2.060| 2.390|  129|   59793|
+|fafb    |both    |axon     |LH neuron          | 0.719| 0.681| 0.759|  386|  121424|
+|fafb    |left    |axon     |LH neuron          | 0.737| 0.678| 0.792|  190|   56317|
+|fafb    |right   |axon     |LH neuron          | 0.704| 0.652| 0.755|  196|   65107|
+|fafb    |both    |axon     |PN                 | 0.832| 0.792| 0.868|  385|   12336|
+|fafb    |left    |axon     |PN                 | 0.830| 0.769| 0.886|  187|    5938|
+|fafb    |right   |axon     |PN                 | 0.833| 0.783| 0.880|  198|    6398|
+|fafb    |both    |axon     |APL                | 1.280| 1.190| 1.360|  113|    1582|
+|fafb    |left    |axon     |APL                | 0.976| 0.283| 1.260|    3|       5|
+|fafb    |right   |axon     |APL                | 1.280| 1.190| 1.360|  110|    1577|
+|fafb    |both    |axon     |other              | 0.728| 0.687| 0.770|  383|  163988|
+|fafb    |left    |axon     |other              | 0.744| 0.683| 0.802|  187|   76442|
+|fafb    |right   |axon     |other              | 0.713| 0.653| 0.770|  196|   87546|
+|banc    |both    |dendrite |receptor neurons   | 1.220| 1.080| 1.360|  369|    3136|
+|banc    |left    |dendrite |receptor neurons   | 1.330| 1.100| 1.530|  191|    1544|
+|banc    |right   |dendrite |receptor neurons   | 1.130| 0.988| 1.280|  178|    1592|
+|banc    |both    |dendrite |ORN                | 1.160| 1.020| 1.290|  325|    2896|
+|banc    |left    |dendrite |ORN                | 1.240| 1.030| 1.480|  165|    1408|
+|banc    |right   |dendrite |ORN                | 1.090| 0.953| 1.240|  160|    1488|
+|banc    |both    |dendrite |HRN/TRN            | 1.750| 1.310| 2.180|   72|     240|
+|banc    |left    |dendrite |HRN/TRN            | 1.900| 1.420| 2.340|   38|     136|
+|banc    |right   |dendrite |HRN/TRN            | 1.560| 0.875| 2.370|   34|     104|
+|banc    |both    |dendrite |uniglomerular PN   | 1.140| 1.020| 1.320|  469|   11850|
+|banc    |left    |dendrite |uniglomerular PN   | 1.030| 0.957| 1.120|  238|    5648|
+|banc    |right   |dendrite |uniglomerular PN   | 1.230| 1.010| 1.520|  231|    6202|
+|banc    |both    |dendrite |multiglomerular PN | 0.944| 0.915| 0.970|  493|   42415|
+|banc    |left    |dendrite |multiglomerular PN | 0.950| 0.908| 0.986|  248|   21021|
+|banc    |right   |dendrite |multiglomerular PN | 0.938| 0.901| 0.974|  245|   21394|
+|banc    |both    |dendrite |LN                 | 0.894| 0.848| 0.942|  482|  175305|
+|banc    |left    |dendrite |LN                 | 0.954| 0.902| 1.000|  244|   88200|
+|banc    |right   |dendrite |LN                 | 0.844| 0.773| 0.916|  238|   87105|
+|banc    |both    |dendrite |CN/other           | 1.380| 1.180| 1.570|  454|   19764|
+|banc    |left    |dendrite |CN/other           | 1.250| 1.050| 1.440|  230|    8138|
+|banc    |right   |dendrite |CN/other           | 1.450| 1.160| 1.740|  224|   11626|
+|banc    |both    |axon     |KC                 | 1.360| 1.300| 1.430|  271|  136063|
+|banc    |left    |axon     |KC                 | 1.320| 1.270| 1.380|  136|   67244|
+|banc    |right   |axon     |KC                 | 1.420| 1.290| 1.560|  135|   68819|
+|banc    |both    |axon     |LH neuron          | 0.881| 0.860| 0.902|  488|   79717|
+|banc    |left    |axon     |LH neuron          | 0.874| 0.849| 0.898|  249|   38667|
+|banc    |right   |axon     |LH neuron          | 0.889| 0.854| 0.922|  239|   41050|
+|banc    |both    |axon     |PN                 | 0.889| 0.870| 0.907|  492|   21014|
+|banc    |left    |axon     |PN                 | 0.885| 0.862| 0.911|  251|   10967|
+|banc    |right   |axon     |PN                 | 0.895| 0.863| 0.924|  241|   10047|
+|banc    |both    |axon     |APL                | 1.080| 1.030| 1.130|  109|    1948|
+|banc    |left    |axon     |APL                | 0.911| 0.859| 1.130|    4|      22|
+|banc    |right   |axon     |APL                | 1.080| 1.030| 1.140|  105|    1926|
+|banc    |both    |axon     |other              | 0.906| 0.886| 0.926|  491|  132288|
+|banc    |left    |axon     |other              | 0.915| 0.889| 0.942|  250|   63710|
+|banc    |right   |axon     |other              | 0.897| 0.863| 0.927|  241|   68578|

@@ -1,0 +1,37 @@
+S12 (was figure 3j): AL circuit class-level connections, NP-DCV load fold by distance band; group 'active zone' drawn as 'within 0.2 um of the T-bar' (2026-11-11)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 17:32:11
+
+Cohort: every AL-circuit neuron (cell_class / cell_sub_class): olfactory RNs, thermo-/hygrosensory RNs, uniglomerular PNs, multiglomerular PNs, AL local neurons, AL centrifugal neurons -- DCV-rich or not. Partner classes: the same set.
+Sites: T-bar sites (medoid) of these neurons whose majority synapse neuropil label is AL and that contact >= 1 partner of an AL-circuit class (any partner id, typed or not). NP-DCVs only (cut033 core3 flags).
+Fold per (pre class, compartment, partner class) and band (<= 0.2, 0.2-1, > 1 um from the T-bar): paired ratio of sums over presynaptic neurons, load at sites onto the class / n x mean at the neuron's other AL-circuit sites in that compartment; polyadic sites count in every class they contact; 95% CI over 2,000 neuron resamples.
+Thresholds: >= 5 sites onto the class and >= 5 other sites per neuron x compartment; NO neuron floor per pair (ASB 2026-11-11; was >= 10 per pair and dataset). Pairs with < 3 neurons are descriptive (fold only, no CI, never called). Rows resting on < 10 neurons in either connectome are marked with a dagger.
+Dagger rows (n neurons FAFB, BANC): mPN dendrite -> ORN (11, 9).
+FAFB: 959,083 sites of 3049 AL-circuit neurons; 511,645 (53.3%) in the AL; 504,805 AL sites with >= 1 AL-circuit partner (used). Top neuropils: AL 511,645, LH 216,769, MB_CA 130,234, PLP  19,326, SLP  18,067, SCL  12,008.
+BANC: 2,703,716 sites of 4170 AL-circuit neurons; 1,565,139 (57.9%) in the AL; 1,040,078 AL sites with >= 1 AL-circuit partner (used). Top neuropils: AL 1,565,139, LH   644,805, MB_CA   262,444, PLP    52,387, outside    29,972, SLP    24,869.
+Thresholds: >= 5 sites onto the partner class and >= 5 other AL sites per neuron x compartment; no neuron floor per pair (was >= 10); pairs with < 3 neurons descriptive (no CI).
+Pairs: FAFB 52 (36 with >= 10 neurons, the old floor; 5 descriptive), BANC 51 (37; 5).
+Pairs passing in both connectomes: 49; shown (fold excludes 1 in the same direction in both connectomes in >= 1 band): 15; groups: active zone 1, perisynaptic 7, extrasynaptic 1, deficit only 6.
+Not shown (no band with a same-direction CI in both connectomes): CN axon -> CN; CN axon -> LN; CN axon -> mPN; CN axon -> ORN; CN axon -> thermo/hygro RN; CN axon -> uPN; CN dendrite -> LN; CN dendrite -> mPN; CN dendrite -> uPN; LN axon -> LN; LN axon -> thermo/hygro RN; LN dendrite -> thermo/hygro RN; mPN axon -> LN; mPN axon -> mPN; mPN axon -> uPN; mPN dendrite -> CN; mPN dendrite -> LN; mPN dendrite -> mPN; mPN dendrite -> thermo/hygro RN; mPN dendrite -> uPN; ORN axon -> CN; ORN axon -> mPN; ORN axon -> uPN; thermo/hygro RN axon -> CN; thermo/hygro RN axon -> LN; thermo/hygro RN axon -> mPN; thermo/hygro RN axon -> thermo/hygro RN; thermo/hygro RN axon -> uPN; uPN axon -> LN; uPN axon -> mPN; uPN axon -> uPN; uPN dendrite -> CN; uPN dendrite -> mPN; uPN dendrite -> thermo/hygro RN.
+uPN dendrite -> ORN: FAFB ≤0.2 um 1.74 [1.31-2.24] (98 PNs); BANC ≤0.2 um 1.47 [1.22-1.73] (142 PNs); FAFB 0.2–1 um 1.42 [1.10-1.74] (98 PNs); BANC 0.2–1 um 1.16 [0.97-1.37] (142 PNs); FAFB >1 um 0.78 [0.66-0.91] (98 PNs); BANC >1 um 0.87 [0.81-0.93] (142 PNs).
+Abbreviations: ORN olfactory receptor neuron; RN receptor neuron; uPN / mPN uni- / multiglomerular projection neuron; LN AL local neuron; CN AL centrifugal neuron; a. / d. the presynaptic axon / dendrite. Key: NP-DCV load fold = load at synapses onto the class / at the neuron's other AL synapses.
+Layout (coordinator 2026-11-09): saved 3.12 in high like 3i, plot-area bottom at 2.619 in from the top (between 3i's 2.477 and the glom heatmap's 2.660, so the row adds no alignment pad beyond 3i's); key under the group labels.
+Full table (all pairs, bands, datasets): figures/figure_3/links/cell_dcv_v4_al_circuit_bands_combined_table.csv
+
+|group         |row            |    m1|    m2|    m3|
+|:-------------|:--------------|-----:|-----:|-----:|
+|active zone   |uPN d. to ORN  | 1.602| 1.279| 0.823|
+|perisynaptic  |mPN d. to ORN† | 1.591| 1.906| 1.702|
+|perisynaptic  |uPN d. to uPN  | 1.277| 1.324| 1.031|
+|perisynaptic  |LN d. to ORN   | 1.044| 1.121| 1.135|
+|perisynaptic  |LN a. to ORN   | 1.024| 1.117| 1.084|
+|perisynaptic  |ORN a. to LN   | 0.999| 1.077| 1.012|
+|perisynaptic  |LN d. to uPN   | 0.994| 1.047| 0.967|
+|perisynaptic  |LN a. to uPN   | 0.997| 1.041| 0.980|
+|extrasynaptic |uPN d. to LN   | 0.834| 0.946| 1.059|
+|deficit only  |LN d. to LN    | 0.962| 1.005| 0.994|
+|deficit only  |LN a. to mPN   | 0.962| 0.949| 0.989|
+|deficit only  |LN d. to mPN   | 0.947| 0.937| 1.005|
+|deficit only  |LN a. to CN    | 0.980| 0.930| 0.917|
+|deficit only  |ORN a. to ORN  | 1.016| 0.874| 1.003|
+|deficit only  |LN d. to CN    | 0.920| 0.848| 0.876|

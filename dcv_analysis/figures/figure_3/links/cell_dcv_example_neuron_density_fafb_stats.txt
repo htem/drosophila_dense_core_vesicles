@@ -1,0 +1,8 @@
+NP-DCVs only (is_np, cut033) -- one neuron as NP-DCV density along its cable (FAFB)
+-----------------------------------------------------------------------------------
+Date: 2026-11-29 17:23:28
+
+Neuron 720575940608029707 (SMP168): 21,517 NP-DCVs, 6031 SWC nodes; density = NP-DCVs within 2 um of a node along the tree / cable in that window.
+Colour bins (log, 2nd-98th percentile of positive node densities; upper edges, NP-DCVs per um): 0.47, 1.2, 2.9, 7.4, 18, 46.
+Node density: median 2.13, 2nd percentile 0.187, 98th 46.3 NP-DCVs per um.
+NP-DCVs: data/derived/presynapse/example_np_dcv.csv.gz (o2/scripts/fig3_example_np_tables.py, flags detection_np_flag_fig3final_fafbcellcore3.parquet), via build_example_cache_swc() -> data/cache/within_neuron_results_v2.rds.

@@ -1,0 +1,141 @@
+f3r_conn_partner_load.R  2026-11-29 14:51:19
+
+==================== FAFB ====================
+cohort neurons 7503; measured 6609 (status: lt20 presynapse rows 893; no axon/dendrite sites 1; ok 6609); T-bar sites (axon/dendrite) 1,935,886; rows onto identified partners 99.8%
+site load_250 (identified-partner sites), median over neurons of the neuron mean 4.51; sites with > 256 NP-DCVs within 1 um 0.64%; median distance of the 256th NP-DCV 10375 nm
+load_250 composition (whole-neuron means): band 1 (<= 0.2 um) 10.7%, band 2 (0.2-1 um) 86.5%, > 1 um 2.4% (medians over neurons of each share)
+connections (>= 5 sites): axon 88,366, dendrite 34,457, whole 118,194; neuron x compartments with >= 3 partner types tested: axon 5754, dendrite 2759, whole 6170
+(1) fafb l250 axon: 5754 tested; permutation BH q < 0.05 in 28.4%; median true CV of partner means 0.099; median p10-p90 fold observed 1.53 vs permuted 1.39
+(1) fafb l250 dendrite: 2759 tested; permutation BH q < 0.05 in 28.3%; median true CV of partner means 0.126; median p10-p90 fold observed 1.65 vs permuted 1.45
+(1) fafb l250 whole: 6170 tested; permutation BH q < 0.05 in 48.5%; median true CV of partner means 0.135; median p10-p90 fold observed 1.70 vs permuted 1.45
+(1) fafb l250 neurons tested both ways (6014): within-compartment q < 0.05 33.9%; whole-neuron only (compartment-driven candidates) 17.2%; both 31.8%; whole-neuron q < 0.05 overall 49.0%
+(1) fafb l500 axon: 5754 tested; permutation BH q < 0.05 in 38.3%; median true CV of partner means 0.105; median p10-p90 fold observed 1.51 vs permuted 1.36
+(1) fafb l500 dendrite: 2759 tested; permutation BH q < 0.05 in 34.5%; median true CV of partner means 0.133; median p10-p90 fold observed 1.63 vs permuted 1.41
+(1) fafb l500 whole: 6170 tested; permutation BH q < 0.05 in 57.6%; median true CV of partner means 0.147; median p10-p90 fold observed 1.70 vs permuted 1.43
+(1) fafb l500 neurons tested both ways (6014): within-compartment q < 0.05 43.2%; whole-neuron only (compartment-driven candidates) 17.1%; both 41.1%; whole-neuron q < 0.05 overall 58.1%
+(1) fafb l1000 axon: 5754 tested; permutation BH q < 0.05 in 44.8%; median true CV of partner means 0.105; median p10-p90 fold observed 1.48 vs permuted 1.33
+(1) fafb l1000 dendrite: 2759 tested; permutation BH q < 0.05 in 39.1%; median true CV of partner means 0.139; median p10-p90 fold observed 1.61 vs permuted 1.39
+(1) fafb l1000 whole: 6170 tested; permutation BH q < 0.05 in 63.6%; median true CV of partner means 0.151; median p10-p90 fold observed 1.68 vs permuted 1.40
+(1) fafb l1000 neurons tested both ways (6014): within-compartment q < 0.05 49.6%; whole-neuron only (compartment-driven candidates) 17.2%; both 47.1%; whole-neuron q < 0.05 overall 64.2%
+(1) fafb n1um axon: 5754 tested; permutation BH q < 0.05 in 36.1%; median true CV of partner means 0.112; median p10-p90 fold observed 1.57 vs permuted 1.40
+(1) fafb n1um dendrite: 2759 tested; permutation BH q < 0.05 in 33.4%; median true CV of partner means 0.145; median p10-p90 fold observed 1.69 vs permuted 1.46
+(1) fafb n1um whole: 6170 tested; permutation BH q < 0.05 in 56.7%; median true CV of partner means 0.157; median p10-p90 fold observed 1.78 vs permuted 1.48
+(1) fafb n1um neurons tested both ways (6014): within-compartment q < 0.05 41.2%; whole-neuron only (compartment-driven candidates) 18.0%; both 39.2%; whole-neuron q < 0.05 overall 57.2%
+(1) fafb n200 axon: 5754 tested; permutation BH q < 0.05 in 0.0%; median true CV of partner means 0.079; median p10-p90 fold observed 2.42 vs permuted 2.29
+(1) fafb n200 dendrite: 2759 tested; permutation BH q < 0.05 in 2.0%; median true CV of partner means 0.106; median p10-p90 fold observed 2.55 vs permuted 2.46
+(1) fafb n200 whole: 6170 tested; permutation BH q < 0.05 in 5.0%; median true CV of partner means 0.119; median p10-p90 fold observed 2.64 vs permuted 2.41
+(1) fafb n200 neurons tested both ways (6014): within-compartment q < 0.05 0.9%; whole-neuron only (compartment-driven candidates) 4.4%; both 0.7%; whole-neuron q < 0.05 overall 5.1%
+(2) fafb l250 within: 1347 testable types; KW q < 0.05 27 (2.0%); median de-noised fold 1.20 (all) / 1.52 (KW q < 0.05); median ICC 0.132. L-R: 1141 types, median rho 0.140, mean excess over null 0.126 (Wilcoxon P 1.8e-35), EB ceiling mean 0.139, upper ceiling mean 0.454; L-R q < 0.05 33; KW and L-R q < 0.05 13 (1.0%)
+(2) fafb l250 whole: 1375 testable types; KW q < 0.05 103 (7.5%); median de-noised fold 1.32 (all) / 1.85 (KW q < 0.05); median ICC 0.245. L-R: 1177 types, median rho 0.258, mean excess over null 0.227 (Wilcoxon P 1.1e-78), EB ceiling mean 0.251, upper ceiling mean 0.507; L-R q < 0.05 174; KW and L-R q < 0.05 63 (4.6%)
+(2) fafb l500 within: 1347 testable types; KW q < 0.05 33 (2.4%); median de-noised fold 1.21 (all) / 1.43 (KW q < 0.05); median ICC 0.147. L-R: 1141 types, median rho 0.164, mean excess over null 0.141 (Wilcoxon P 6.4e-43), EB ceiling mean 0.159, upper ceiling mean 0.481; L-R q < 0.05 38; KW and L-R q < 0.05 12 (0.9%)
+(2) fafb l500 whole: 1375 testable types; KW q < 0.05 133 (9.7%); median de-noised fold 1.35 (all) / 1.87 (KW q < 0.05); median ICC 0.287. L-R: 1177 types, median rho 0.311, mean excess over null 0.268 (Wilcoxon P 1.6e-95), EB ceiling mean 0.294, upper ceiling mean 0.538; L-R q < 0.05 232; KW and L-R q < 0.05 86 (6.3%)
+(2) fafb l1000 within: 1347 testable types; KW q < 0.05 32 (2.4%); median de-noised fold 1.21 (all) / 1.50 (KW q < 0.05); median ICC 0.163. L-R: 1141 types, median rho 0.179, mean excess over null 0.158 (Wilcoxon P 5.7e-51), EB ceiling mean 0.178, upper ceiling mean 0.499; L-R q < 0.05 54; KW and L-R q < 0.05 14 (1.0%)
+(2) fafb l1000 whole: 1375 testable types; KW q < 0.05 168 (12.2%); median de-noised fold 1.36 (all) / 1.99 (KW q < 0.05); median ICC 0.313. L-R: 1177 types, median rho 0.321, mean excess over null 0.296 (Wilcoxon P 2.9e-110), EB ceiling mean 0.323, upper ceiling mean 0.555; L-R q < 0.05 283; KW and L-R q < 0.05 121 (8.8%)
+(2) fafb n1um within: 1347 testable types; KW q < 0.05 29 (2.2%); median de-noised fold 1.22 (all) / 1.49 (KW q < 0.05); median ICC 0.143. L-R: 1141 types, median rho 0.164, mean excess over null 0.140 (Wilcoxon P 7.6e-44), EB ceiling mean 0.151, upper ceiling mean 0.474; L-R q < 0.05 33; KW and L-R q < 0.05 10 (0.7%)
+(2) fafb n1um whole: 1375 testable types; KW q < 0.05 124 (9.0%); median de-noised fold 1.37 (all) / 2.05 (KW q < 0.05); median ICC 0.275. L-R: 1177 types, median rho 0.305, mean excess over null 0.273 (Wilcoxon P 3.1e-101), EB ceiling mean 0.290, upper ceiling mean 0.534; L-R q < 0.05 231; KW and L-R q < 0.05 85 (6.2%)
+(2) fafb n200 within: 1347 testable types; KW q < 0.05 7 (0.5%); median de-noised fold 1.29 (all) / 4.35 (KW q < 0.05); median ICC 0.058. L-R: 1141 types, median rho 0.055, mean excess over null 0.030 (Wilcoxon P 1.3e-05), EB ceiling mean 0.092, upper ceiling mean 0.432; L-R q < 0.05 4; KW and L-R q < 0.05 2 (0.1%)
+(2) fafb n200 whole: 1375 testable types; KW q < 0.05 21 (1.5%); median de-noised fold 1.38 (all) / 4.69 (KW q < 0.05); median ICC 0.075. L-R: 1177 types, median rho 0.090, mean excess over null 0.067 (Wilcoxon P 4.6e-16), EB ceiling mean 0.112, upper ceiling mean 0.453; L-R q < 0.05 9; KW and L-R q < 0.05 6 (0.4%)
+(2) fafb l250 within by super class: super_class=central_brain_intrinsic types=1299 kw=21 lr_testable=1100 both=12 fold_true=1.2
+(2) fafb l250 within by super class: super_class=optic_lobe_intrinsic types=15 kw=5 lr_testable=13 both=1 fold_true=1.22
+(2) fafb l250 within by super class: super_class=visual_projection types=12 kw=1 lr_testable=11 both=0 fold_true=1.27
+(2) fafb l250 within by super class: super_class=descending types=11 kw=0 lr_testable=10 both=0 fold_true=1.37
+(2) fafb l250 within by super class: super_class=visual_centrifugal types=8 kw=0 lr_testable=7 both=0 fold_true=1.16
+(2) fafb l250 within by super class: super_class=motor types=2 kw=0 lr_testable=0 both=0 fold_true=295
+(2) fafb l250 within, reproducible within type and L-R (13): LHPV6q1 (n 2, fold 4.14, rho 0.81, top axon:CB4045, bottom axon:LHAV4a2); EL (n 11, fold 2.81, rho 0.81, top dendrite:ER3d, bottom dendrite:EL); EPG (n 44, fold 2.37, rho 0.58, top dendrite:PFNd, bottom dendrite:ER5); CL152 (n 4, fold 1.92, rho 0.59, top dendrite:CL256, bottom axon:SMP284b); SMP084 (n 4, fold 1.85, rho 0.53, top dendrite:CB0135, bottom dendrite:CB1697); lLN2P (n 21, fold 1.67, rho 0.46, top axon:CB1141,CB1285, bottom dendrite:TRN_VP2); CB4055 (n 3, fold 1.59, rho 0.87, top dendrite:CB0208, bottom dendrite:CB4055); SLP056 (n 2, fold 1.55, rho 0.48, top axon:AVLP475b, bottom dendrite:PLP169); Pm09 (n 48, fold 1.53, rho 0.57, top axon:TmY16, bottom axon:Pm09); CB2573 (n 5, fold 1.50, rho 0.66, top axon:SMP746, bottom axon:CB0895); IB115 (n 4, fold 1.44, rho 0.48, top dendrite:CL359, bottom axon:AVLP194); lLN2X03 (n 5, fold 1.31, rho 0.35, top axon:VM5d_adPN, bottom dendrite:v2LN3A1); FB6C (n 9, fold 1.27, rho 0.49, top dendrite:FB6H, bottom axon:FB6U)
+(2) fafb type matrix X -> Y: 129,478 rows (55,998 type x compartment x partner pairs with >= 2 neurons)
+(4) fafb l250 neuron-level contrasts with |delta| >= log2(1.5): 777,087 over 5593 neurons; axon-dendrite split 15.9%, within-compartment 84.1%; median share of across-partner variance of d carried by the compartment term 0.047
+(4) fafb l500 neuron-level contrasts with |delta| >= log2(1.5): 802,348 over 5569 neurons; axon-dendrite split 19.6%, within-compartment 80.4%; median share of across-partner variance of d carried by the compartment term 0.062
+(4) fafb l1000 neuron-level contrasts with |delta| >= log2(1.5): 801,029 over 5483 neurons; axon-dendrite split 22.2%, within-compartment 77.8%; median share of across-partner variance of d carried by the compartment term 0.072
+(4) fafb n1um neuron-level contrasts with |delta| >= log2(1.5): 894,618 over 5718 neurons; axon-dendrite split 18.6%, within-compartment 81.4%; median share of across-partner variance of d carried by the compartment term 0.057
+(4) fafb n200 neuron-level contrasts with |delta| >= log2(1.5): 1,348,302 over 6126 neurons; axon-dendrite split 4.0%, within-compartment 96.0%; median share of across-partner variance of d carried by the compartment term 0.003
+
+==================== BANC ====================
+cohort neurons 6948; measured 6409 (status: lt20 presynapse rows 184; no axon/dendrite sites 355; ok 6409); T-bar sites (axon/dendrite) 5,474,143; rows onto identified partners 20.1%
+site load_250 (identified-partner sites), median over neurons of the neuron mean 3.68; sites with > 256 NP-DCVs within 1 um 0.73%; median distance of the 256th NP-DCV 11253 nm
+load_250 composition (whole-neuron means): band 1 (<= 0.2 um) 14.4%, band 2 (0.2-1 um) 82.7%, > 1 um 2.7% (medians over neurons of each share)
+connections (>= 5 sites): axon 70,089, dendrite 28,149, whole 95,825; neuron x compartments with >= 3 partner types tested: axon 4289, dendrite 2210, whole 4714
+(1) banc l250 axon: 4289 tested; permutation BH q < 0.05 in 29.2%; median true CV of partner means 0.102; median p10-p90 fold observed 1.58 vs permuted 1.42
+(1) banc l250 dendrite: 2210 tested; permutation BH q < 0.05 in 25.0%; median true CV of partner means 0.121; median p10-p90 fold observed 1.63 vs permuted 1.44
+(1) banc l250 whole: 4714 tested; permutation BH q < 0.05 in 43.5%; median true CV of partner means 0.126; median p10-p90 fold observed 1.69 vs permuted 1.46
+(1) banc l250 neurons tested both ways (4502): within-compartment q < 0.05 35.2%; whole-neuron only (compartment-driven candidates) 12.5%; both 32.4%; whole-neuron q < 0.05 overall 44.9%
+(1) banc l500 axon: 4289 tested; permutation BH q < 0.05 in 43.2%; median true CV of partner means 0.109; median p10-p90 fold observed 1.53 vs permuted 1.36
+(1) banc l500 dendrite: 2210 tested; permutation BH q < 0.05 in 38.2%; median true CV of partner means 0.131; median p10-p90 fold observed 1.60 vs permuted 1.38
+(1) banc l500 whole: 4714 tested; permutation BH q < 0.05 in 55.2%; median true CV of partner means 0.137; median p10-p90 fold observed 1.65 vs permuted 1.40
+(1) banc l500 neurons tested both ways (4502): within-compartment q < 0.05 49.7%; whole-neuron only (compartment-driven candidates) 10.7%; both 46.0%; whole-neuron q < 0.05 overall 56.8%
+(1) banc l1000 axon: 4289 tested; permutation BH q < 0.05 in 50.8%; median true CV of partner means 0.111; median p10-p90 fold observed 1.50 vs permuted 1.32
+(1) banc l1000 dendrite: 2210 tested; permutation BH q < 0.05 in 45.2%; median true CV of partner means 0.134; median p10-p90 fold observed 1.56 vs permuted 1.34
+(1) banc l1000 whole: 4714 tested; permutation BH q < 0.05 in 63.4%; median true CV of partner means 0.139; median p10-p90 fold observed 1.62 vs permuted 1.36
+(1) banc l1000 neurons tested both ways (4502): within-compartment q < 0.05 56.8%; whole-neuron only (compartment-driven candidates) 11.2%; both 53.8%; whole-neuron q < 0.05 overall 65.0%
+(1) banc n1um axon: 4289 tested; permutation BH q < 0.05 in 39.1%; median true CV of partner means 0.115; median p10-p90 fold observed 1.59 vs permuted 1.40
+(1) banc n1um dendrite: 2210 tested; permutation BH q < 0.05 in 35.2%; median true CV of partner means 0.138; median p10-p90 fold observed 1.66 vs permuted 1.42
+(1) banc n1um whole: 4714 tested; permutation BH q < 0.05 in 53.7%; median true CV of partner means 0.143; median p10-p90 fold observed 1.72 vs permuted 1.45
+(1) banc n1um neurons tested both ways (4502): within-compartment q < 0.05 46.2%; whole-neuron only (compartment-driven candidates) 12.0%; both 43.1%; whole-neuron q < 0.05 overall 55.1%
+(1) banc n200 axon: 4289 tested; permutation BH q < 0.05 in 0.0%; median true CV of partner means 0.079; median p10-p90 fold observed 2.42 vs permuted 2.31
+(1) banc n200 dendrite: 2210 tested; permutation BH q < 0.05 in 0.0%; median true CV of partner means 0.081; median p10-p90 fold observed 2.56 vs permuted 2.38
+(1) banc n200 whole: 4714 tested; permutation BH q < 0.05 in 4.5%; median true CV of partner means 0.105; median p10-p90 fold observed 2.58 vs permuted 2.41
+(1) banc n200 neurons tested both ways (4502): within-compartment q < 0.05 0.0%; whole-neuron only (compartment-driven candidates) 4.7%; both 0.0%; whole-neuron q < 0.05 overall 4.7%
+(2) banc l250 within: 958 testable types; KW q < 0.05 18 (1.9%); median de-noised fold 1.18 (all) / 1.65 (KW q < 0.05); median ICC 0.105. L-R: 751 types, median rho 0.119, mean excess over null 0.118 (Wilcoxon P 1.1e-23), EB ceiling mean 0.120, upper ceiling mean 0.440; L-R q < 0.05 19; KW and L-R q < 0.05 9 (0.9%)
+(2) banc l250 whole: 997 testable types; KW q < 0.05 30 (3.0%); median de-noised fold 1.24 (all) / 1.75 (KW q < 0.05); median ICC 0.150. L-R: 771 types, median rho 0.169, mean excess over null 0.161 (Wilcoxon P 1.3e-36), EB ceiling mean 0.175, upper ceiling mean 0.466; L-R q < 0.05 53; KW and L-R q < 0.05 18 (1.8%)
+(2) banc l500 within: 958 testable types; KW q < 0.05 25 (2.6%); median de-noised fold 1.19 (all) / 1.60 (KW q < 0.05); median ICC 0.127. L-R: 751 types, median rho 0.153, mean excess over null 0.144 (Wilcoxon P 4.9e-33), EB ceiling mean 0.149, upper ceiling mean 0.477; L-R q < 0.05 33; KW and L-R q < 0.05 14 (1.5%)
+(2) banc l500 whole: 997 testable types; KW q < 0.05 44 (4.4%); median de-noised fold 1.26 (all) / 1.78 (KW q < 0.05); median ICC 0.187. L-R: 771 types, median rho 0.231, mean excess over null 0.207 (Wilcoxon P 8.7e-50), EB ceiling mean 0.220, upper ceiling mean 0.503; L-R q < 0.05 85; KW and L-R q < 0.05 29 (2.9%)
+(2) banc l1000 within: 958 testable types; KW q < 0.05 25 (2.6%); median de-noised fold 1.20 (all) / 1.60 (KW q < 0.05); median ICC 0.146. L-R: 751 types, median rho 0.172, mean excess over null 0.161 (Wilcoxon P 3.5e-38), EB ceiling mean 0.175, upper ceiling mean 0.504; L-R q < 0.05 45; KW and L-R q < 0.05 16 (1.7%)
+(2) banc l1000 whole: 997 testable types; KW q < 0.05 63 (6.3%); median de-noised fold 1.27 (all) / 1.69 (KW q < 0.05); median ICC 0.220. L-R: 771 types, median rho 0.260, mean excess over null 0.233 (Wilcoxon P 2.9e-58), EB ceiling mean 0.254, upper ceiling mean 0.531; L-R q < 0.05 96; KW and L-R q < 0.05 41 (4.1%)
+(2) banc n1um within: 958 testable types; KW q < 0.05 18 (1.9%); median de-noised fold 1.21 (all) / 1.75 (KW q < 0.05); median ICC 0.127. L-R: 751 types, median rho 0.155, mean excess over null 0.150 (Wilcoxon P 4.1e-35), EB ceiling mean 0.143, upper ceiling mean 0.470; L-R q < 0.05 32; KW and L-R q < 0.05 12 (1.3%)
+(2) banc n1um whole: 997 testable types; KW q < 0.05 42 (4.2%); median de-noised fold 1.28 (all) / 1.82 (KW q < 0.05); median ICC 0.191. L-R: 771 types, median rho 0.222, mean excess over null 0.208 (Wilcoxon P 2.9e-52), EB ceiling mean 0.214, upper ceiling mean 0.499; L-R q < 0.05 69; KW and L-R q < 0.05 28 (2.8%)
+(2) banc n200 within: 958 testable types; KW q < 0.05 1 (0.1%); median de-noised fold 1.29 (all) / 2.55 (KW q < 0.05); median ICC 0.052. L-R: 751 types, median rho 0.037, mean excess over null 0.039 (Wilcoxon P 0.0001), EB ceiling mean 0.093, upper ceiling mean 0.449; L-R q < 0.05 0; KW and L-R q < 0.05 0 (0.0%)
+(2) banc n200 whole: 997 testable types; KW q < 0.05 3 (0.3%); median de-noised fold 1.40 (all) / 2.43 (KW q < 0.05); median ICC 0.083. L-R: 771 types, median rho 0.081, mean excess over null 0.071 (Wilcoxon P 8.3e-12), EB ceiling mean 0.114, upper ceiling mean 0.455; L-R q < 0.05 0; KW and L-R q < 0.05 0 (0.0%)
+(2) banc l250 within by super class: super_class=central_brain_intrinsic types=601 kw=11 lr_testable=445 both=3 fold_true=1.18
+(2) banc l250 within by super class: super_class=ventral_nerve_cord_intrinsic types=247 kw=0 lr_testable=207 both=0 fold_true=1.14
+(2) banc l250 within by super class: super_class=ascending types=44 kw=4 lr_testable=40 both=3 fold_true=1.4
+(2) banc l250 within by super class: super_class=descending types=37 kw=3 lr_testable=35 both=3 fold_true=1.27
+(2) banc l250 within by super class: super_class=visual_projection types=12 kw=0 lr_testable=11 both=0 fold_true=1.21
+(2) banc l250 within by super class: super_class=optic_lobe_intrinsic types=9 kw=0 lr_testable=8 both=0 fold_true=1.16
+(2) banc l250 within by super class: super_class=visual_centrifugal types=5 kw=0 lr_testable=3 both=0 fold_true=1.44
+(2) banc l250 within by super class: super_class=visceral_circulatory types=3 kw=0 lr_testable=2 both=0 fold_true=1
+(2) banc l250 within, reproducible within type and L-R (9): EPG (n 45, fold 1.96, rho 0.71, top dendrite:P6-8P9, bottom dendrite:ER3d); AN05B096 (n 4, fold 1.96, rho 0.69, top axon:CB0684, bottom dendrite:INXXX044); DNg98 (n 2, fold 1.85, rho 0.54, top axon:CB0341, bottom axon:IN05B010); DNge142 (n 2, fold 1.68, rho 0.48, top axon:BM_Taste, bottom axon:AN_GNG_SAD_8); DNg93 (n 2, fold 1.67, rho 0.54, top axon:tarsus_depressor_dipalpha_ventralU, bottom axon:DProN4); AN05B097 (n 8, fold 1.63, rho 0.50, top axon:AN_multi_88, bottom axon:IN10B011); LHPV6q1 (n 2, fold 1.37, rho 0.53, top axon:CB1760, bottom axon:auto:PLP247); AN05B100 (n 6, fold 1.34, rho 0.41, top axon:CB0526, bottom axon:AN_GNG_140); CB0722 (n 4, fold 1.30, rho 0.53, top dendrite:CB2231, bottom axon:CB0772)
+(2) banc type matrix X -> Y: 115,613 rows (43,746 type x compartment x partner pairs with >= 2 neurons)
+(4) banc l250 neuron-level contrasts with |delta| >= log2(1.5): 630,139 over 4264 neurons; axon-dendrite split 11.0%, within-compartment 89.0%; median share of across-partner variance of d carried by the compartment term 0.031
+(4) banc l500 neuron-level contrasts with |delta| >= log2(1.5): 596,884 over 4182 neurons; axon-dendrite split 13.6%, within-compartment 86.4%; median share of across-partner variance of d carried by the compartment term 0.041
+(4) banc l1000 neuron-level contrasts with |delta| >= log2(1.5): 576,182 over 4115 neurons; axon-dendrite split 15.4%, within-compartment 84.6%; median share of across-partner variance of d carried by the compartment term 0.051
+(4) banc n1um neuron-level contrasts with |delta| >= log2(1.5): 656,738 over 4308 neurons; axon-dendrite split 12.6%, within-compartment 87.4%; median share of across-partner variance of d carried by the compartment term 0.038
+(4) banc n200 neuron-level contrasts with |delta| >= log2(1.5): 1,180,381 over 4772 neurons; axon-dendrite split 3.1%, within-compartment 96.9%; median share of across-partner variance of d carried by the compartment term 0.004
+(4) fafb type-level contrasts (medians over >= 2 copies) with |delta| >= log2(1.5): 101,996 in 1057 types; axon-dendrite split 24.0%. In the 63 types with a reproducible whole-neuron profile: 43,428 contrasts, split 20.5%, within-compartment 79.5%
+(4) banc type-level contrasts (medians over >= 2 copies) with |delta| >= log2(1.5): 78,678 in 757 types; axon-dendrite split 15.6%. In the 18 types with a reproducible whole-neuron profile: 26,237 contrasts, split 12.9%, within-compartment 87.1%
+
+==================== FAFB vs BANC ====================
+(3) l250 within: 572 types with >= 5 shared levels; median FAFB-BANC profile rho 0.110; > 0 in 62.6%; BH q < 0.05 10. De-noised fold rank agreement 0.159 (P 0.0012, 411 types)
+(3) l250 whole: 615 types with >= 5 shared levels; median FAFB-BANC profile rho 0.169; > 0 in 70.2%; BH q < 0.05 58. De-noised fold rank agreement 0.240 (P 4.1e-07, 434 types)
+(3) l500 within: 572 types with >= 5 shared levels; median FAFB-BANC profile rho 0.139; > 0 in 67.1%; BH q < 0.05 14. De-noised fold rank agreement 0.200 (P 4.3e-05, 411 types)
+(3) l500 whole: 615 types with >= 5 shared levels; median FAFB-BANC profile rho 0.211; > 0 in 71.1%; BH q < 0.05 96. De-noised fold rank agreement 0.245 (P 2.3e-07, 434 types)
+(3) l1000 within: 572 types with >= 5 shared levels; median FAFB-BANC profile rho 0.143; > 0 in 68.2%; BH q < 0.05 22. De-noised fold rank agreement 0.213 (P 1.3e-05, 411 types)
+(3) l1000 whole: 615 types with >= 5 shared levels; median FAFB-BANC profile rho 0.227; > 0 in 75.4%; BH q < 0.05 105. De-noised fold rank agreement 0.275 (P 5.6e-09, 434 types)
+(3) n1um within: 572 types with >= 5 shared levels; median FAFB-BANC profile rho 0.119; > 0 in 65.7%; BH q < 0.05 19. De-noised fold rank agreement 0.162 (P 0.00097, 411 types)
+(3) n1um whole: 615 types with >= 5 shared levels; median FAFB-BANC profile rho 0.217; > 0 in 71.1%; BH q < 0.05 75. De-noised fold rank agreement 0.214 (P 6.7e-06, 434 types)
+(3) n200 within: 572 types with >= 5 shared levels; median FAFB-BANC profile rho 0.037; > 0 in 54.4%; BH q < 0.05 2. De-noised fold rank agreement 0.008 (P 0.87, 411 types)
+(3) n200 whole: 615 types with >= 5 shared levels; median FAFB-BANC profile rho 0.063; > 0 in 58.9%; BH q < 0.05 5. De-noised fold rank agreement 0.102 (P 0.033, 434 types)
+(funnel) dataset=fafb measure=l250 arm=within testable=1347 kw=27 lr_testable=1141 kw_lr=13 fb_testable=512 kw_lr_fb=4 lr_fb=4 fold_true_median=1.2 fold_true_median_reproducible=1.59 lr_excess=0.126
+(funnel) dataset=fafb measure=l250 arm=whole testable=1375 kw=103 lr_testable=1177 kw_lr=63 fb_testable=543 kw_lr_fb=12 lr_fb=25 fold_true_median=1.32 fold_true_median_reproducible=1.98 lr_excess=0.227
+(funnel) dataset=fafb measure=l500 arm=within testable=1347 kw=33 lr_testable=1141 kw_lr=12 fb_testable=512 kw_lr_fb=4 lr_fb=7 fold_true_median=1.21 fold_true_median_reproducible=1.89 lr_excess=0.141
+(funnel) dataset=fafb measure=l500 arm=whole testable=1375 kw=133 lr_testable=1177 kw_lr=86 fb_testable=543 kw_lr_fb=18 lr_fb=49 fold_true_median=1.35 fold_true_median_reproducible=2.13 lr_excess=0.268
+(funnel) dataset=fafb measure=l1000 arm=within testable=1347 kw=32 lr_testable=1141 kw_lr=14 fb_testable=512 kw_lr_fb=3 lr_fb=6 fold_true_median=1.21 fold_true_median_reproducible=1.75 lr_excess=0.158
+(funnel) dataset=fafb measure=l1000 arm=whole testable=1375 kw=168 lr_testable=1177 kw_lr=121 fb_testable=543 kw_lr_fb=31 lr_fb=61 fold_true_median=1.36 fold_true_median_reproducible=2.12 lr_excess=0.296
+(funnel) dataset=fafb measure=n1um arm=within testable=1347 kw=29 lr_testable=1141 kw_lr=10 fb_testable=512 kw_lr_fb=4 lr_fb=7 fold_true_median=1.22 fold_true_median_reproducible=2.19 lr_excess=0.14
+(funnel) dataset=fafb measure=n1um arm=whole testable=1375 kw=124 lr_testable=1177 kw_lr=85 fb_testable=543 kw_lr_fb=15 lr_fb=36 fold_true_median=1.37 fold_true_median_reproducible=2.18 lr_excess=0.273
+(funnel) dataset=fafb measure=n200 arm=within testable=1347 kw=7 lr_testable=1141 kw_lr=2 fb_testable=512 kw_lr_fb=2 lr_fb=2 fold_true_median=1.29 fold_true_median_reproducible=3.55 lr_excess=0.0301
+(funnel) dataset=fafb measure=n200 arm=whole testable=1375 kw=21 lr_testable=1177 kw_lr=6 fb_testable=543 kw_lr_fb=2 lr_fb=3 fold_true_median=1.38 fold_true_median_reproducible=4.35 lr_excess=0.0668
+(funnel) dataset=banc measure=l250 arm=within testable=958 kw=18 lr_testable=751 kw_lr=9 fb_testable=424 kw_lr_fb=2 lr_fb=4 fold_true_median=1.18 fold_true_median_reproducible=1.67 lr_excess=0.118
+(funnel) dataset=banc measure=l250 arm=whole testable=997 kw=30 lr_testable=771 kw_lr=18 fb_testable=467 kw_lr_fb=4 lr_fb=8 fold_true_median=1.24 fold_true_median_reproducible=1.84 lr_excess=0.161
+(funnel) dataset=banc measure=l500 arm=within testable=958 kw=25 lr_testable=751 kw_lr=14 fb_testable=424 kw_lr_fb=3 lr_fb=6 fold_true_median=1.19 fold_true_median_reproducible=1.71 lr_excess=0.144
+(funnel) dataset=banc measure=l500 arm=whole testable=997 kw=44 lr_testable=771 kw_lr=29 fb_testable=467 kw_lr_fb=6 lr_fb=24 fold_true_median=1.26 fold_true_median_reproducible=1.9 lr_excess=0.207
+(funnel) dataset=banc measure=l1000 arm=within testable=958 kw=25 lr_testable=751 kw_lr=16 fb_testable=424 kw_lr_fb=3 lr_fb=8 fold_true_median=1.2 fold_true_median_reproducible=1.64 lr_excess=0.161
+(funnel) dataset=banc measure=l1000 arm=whole testable=997 kw=63 lr_testable=771 kw_lr=41 fb_testable=467 kw_lr_fb=9 lr_fb=25 fold_true_median=1.27 fold_true_median_reproducible=1.77 lr_excess=0.233
+(funnel) dataset=banc measure=n1um arm=within testable=958 kw=18 lr_testable=751 kw_lr=12 fb_testable=424 kw_lr_fb=3 lr_fb=4 fold_true_median=1.21 fold_true_median_reproducible=1.73 lr_excess=0.15
+(funnel) dataset=banc measure=n1um arm=whole testable=997 kw=42 lr_testable=771 kw_lr=28 fb_testable=467 kw_lr_fb=7 lr_fb=16 fold_true_median=1.28 fold_true_median_reproducible=1.97 lr_excess=0.208
+(funnel) dataset=banc measure=n200 arm=within testable=958 kw=1 lr_testable=751 kw_lr=0 fb_testable=424 kw_lr_fb=0 lr_fb=0 fold_true_median=1.29 fold_true_median_reproducible=NA lr_excess=0.0392
+(funnel) dataset=banc measure=n200 arm=whole testable=997 kw=3 lr_testable=771 kw_lr=0 fb_testable=467 kw_lr_fb=0 lr_fb=0 fold_true_median=1.4 fold_true_median_reproducible=NA lr_excess=0.0708
+
+(exemplar) rule: FAFB within-compartment load_250 KW q < 0.05, L-R q < 0.05, FAFB-BANC profile q < 0.05, >= 3 levels, both sides in both datasets; rank by de-noised fold. Eligible 4: LHPV6q1 (fold 4.14, L-R 0.81, FAFB-BANC 0.52 over 208, BANC L-R 0.53); EPG (fold 2.37, L-R 0.58, FAFB-BANC 0.47 over 64, BANC L-R 0.71); SMP084 (fold 1.85, L-R 0.53, FAFB-BANC 0.47 over 66, BANC L-R 0.04); SLP056 (fold 1.55, L-R 0.48, FAFB-BANC 0.48 over 167, BANC L-R 0.48)
+(5) fafb band split, reproducible within-compartment types (13), level contrasts >= 1.5-fold (24472): share of the load difference from <= 0.2 um median 0.075 [IQR 0.047-0.135], 0.2-1 um 0.892 [0.829-0.929], > 1 um 0.026; share of the base load from <= 0.2 um (median over levels) 0.096
+(5) banc band split, reproducible within-compartment types (9), level contrasts >= 1.5-fold (18073): share of the load difference from <= 0.2 um median 0.103 [IQR 0.056-0.161], 0.2-1 um 0.854 [0.795-0.906], > 1 um 0.043; share of the base load from <= 0.2 um (median over levels) 0.124
+
+written to data/derived/f3r_conn

@@ -1,0 +1,16 @@
+dataset,group,cell_type
+banc,known peptidergic,EN27X010
+banc,known peptidergic,AN27X013
+banc,known peptidergic,EFFabg47
+banc,known peptidergic,EFFabg49
+banc,known peptidergic,EFFabg38
+banc,known peptidergic,EAXXX079
+banc,"above threshold, no known peptide",IN13B029
+banc,"above threshold, no known peptide",IN13B017
+banc,"above threshold, no known peptide",IN12B032
+banc,"above threshold, no known peptide",AN09B006
+banc,"above threshold, no known peptide",IN12B035
+banc,"above threshold, no known peptide",IN09B006
+banc,bottom 5th percentile,AN07B060
+banc,bottom 5th percentile,AN08B071
+banc,bottom 5th percentile,IN07B080

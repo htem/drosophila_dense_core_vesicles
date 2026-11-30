@@ -1,0 +1,3 @@
+label	text
+title	Similarity of held-out cell types that share a neuropeptide.
+subtitle	Fully held-out labeled cell types: cosine similarity of the mean representation, mean and 95% CI. Text, shared minus not among same-super-class pairs, p against permuting neuropeptide sets among types with the same number of neuropeptides (4,000 draws).

@@ -1,0 +1,1617 @@
+DCV-rich connectivity clusters: morphology with influence shares by body part
+-----------------------------------------------------------------------------
+Date: 2026-11-29 16:46:30
+cluster_names_csv_md5: 746ca0065ad90eccaf3c3d2494712398  cluster_membership_md5: 4ecaf563133ba9f2c087490f53880763
+
+Tiles: 35 clusters (29 brain, 6 nerve cord); one scale, 0.234 authored in per 100 um (0.147 drawn).
+Render: 30000 faces per neuron, 3.4 px/um downsampled 3x, coverage^0.36.
+Morphology: INTRINSIC members only (flow == 'intrinsic'), one neuron per side per paired cell type; FAFB front view for brain clusters, BANC upright for nerve-cord clusters (.cag_cluster_tissue). On cord tiles a member wholly on the brain side of the neck is dropped (C18 1, C19 4, C22 14 at this build; the same types the retired gallery dropped). Neurons drawn of wanted, and non-intrinsic members left out:
+  C1 (FAFB): drew 26 of 26; 6 non-intrinsic left out
+  C2 (FAFB): drew 134 of 134; 16 non-intrinsic left out
+  C3 (FAFB): drew 36 of 36; 9 non-intrinsic left out
+  C6 (FAFB): drew 127 of 138; 8 non-intrinsic left out
+  C7 (FAFB): drew 146 of 146; 0 non-intrinsic left out
+  C12 (FAFB): drew 126 of 126; 18 non-intrinsic left out
+  C13 (FAFB): drew 88 of 88; 36 non-intrinsic left out
+  C14 (FAFB): drew 56 of 56; 0 non-intrinsic left out
+  C15 (FAFB): drew 176 of 176; 0 non-intrinsic left out
+  C16 (FAFB): drew 126 of 126; 0 non-intrinsic left out
+  C17 (FAFB): drew 150 of 150; 0 non-intrinsic left out
+  C18 (FAFB): drew 90 of 90; 0 non-intrinsic left out
+  C19 (FAFB): drew 146 of 146; 0 non-intrinsic left out
+  C20 (FAFB): drew 144 of 144; 0 non-intrinsic left out
+  C21 (FAFB): drew 180 of 180; 0 non-intrinsic left out
+  C22 (FAFB): drew 180 of 180; 0 non-intrinsic left out
+  C23 (FAFB): drew 110 of 110; 0 non-intrinsic left out
+  C24 (FAFB): drew 250 of 250; 0 non-intrinsic left out
+  C25 (FAFB): drew 96 of 96; 0 non-intrinsic left out
+  C26 (FAFB): drew 64 of 64; 0 non-intrinsic left out
+  C27 (FAFB): drew 10 of 10; 0 non-intrinsic left out
+  C28 (FAFB): drew 4 of 4; 0 non-intrinsic left out
+  C29 (FAFB): drew 230 of 230; 0 non-intrinsic left out
+  C30 (FAFB): drew 90 of 90; 0 non-intrinsic left out
+  C31 (FAFB): drew 156 of 156; 0 non-intrinsic left out
+  C32 (FAFB): drew 50 of 50; 0 non-intrinsic left out
+  C33 (FAFB): drew 12 of 12; 0 non-intrinsic left out
+  C34 (FAFB): drew 110 of 110; 0 non-intrinsic left out
+  C35 (FAFB): drew 50 of 50; 0 non-intrinsic left out
+  C9 (BANC): drew 68 of 88; 8 non-intrinsic left out
+  C4 (BANC): drew 127 of 128; 72 non-intrinsic left out
+  C5 (BANC): drew 52 of 52; 74 non-intrinsic left out
+  C8 (BANC): drew 156 of 164; 68 non-intrinsic left out
+  C10 (BANC): drew 116 of 116; 11 non-intrinsic left out
+  C11 (BANC): drew 88 of 88; 32 non-intrinsic left out
+Efferent markers: 8 clusters include motor neurons (C2 C3 C6 C4 C5 C8 C10 C11); 7 include VC neurons (C1 C2 C6 C12 C13 C9 C5); 12 carry either. Per cluster, class and dataset (cluster, class, dataset, neurons):
+  C1 visceral_circulatory BANC 6
+  C1 visceral_circulatory FAFB 6
+  C10 motor BANC 15
+  C11 motor BANC 37
+  C12 visceral_circulatory BANC 15
+  C12 visceral_circulatory FAFB 18
+  C13 visceral_circulatory BANC 32
+  C13 visceral_circulatory FAFB 36
+  C2 motor FAFB 8
+  C2 visceral_circulatory BANC 8
+  C2 visceral_circulatory FAFB 8
+  C3 motor BANC 12
+  C3 motor FAFB 9
+  C4 motor BANC 80
+  C5 motor BANC 6
+  C5 visceral_circulatory BANC 76
+  C6 motor BANC 4
+  C6 visceral_circulatory BANC 12
+  C6 visceral_circulatory FAFB 8
+  C8 motor BANC 70
+  C8 motor FAFB 26
+  C9 visceral_circulatory BANC 8
+Sensory source: data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv column total_influence (SILENCED: every other sensory channel zeroed; raw influence summed over the channel's seed combos and the cluster's neurons). Effector source: data/banc/banc_cluster_to_effector_influence.rds (cluster seed = its NON-EFFERENT members; no sensory channel stimulated; raw influence summed over the effector group's neurons).
+Names: data/derived/clusters/cluster_names.csv via cluster_label() (stamped below). Layout: 7 columns; cord tiles share the last brain row; nerve-cord tiles turned 180 degrees at composition (ASB 2026-11-09).
+Known neuropeptides per cluster (umap_cluster_peptides(): protein-level known type, KCs out, placed once at its copy nearest the pooled type's centroid in the joint embedding; cluster, type, neuropeptide):
+  C12 APDN3 AstC
+  C12 APDN3 Dh44
+  C9 AstA1 AstA
+  C2 SEZ_NSC_CAPA Capa
+  C2 SEZ_NSC_CAPA Ms
+  C13 l_NSC_CRZ Crz
+  C13 l_NSC_CRZ sNPF
+  C12 CB0878 Hug
+  C12 CB0878 sNPF
+  C16 CB1215 AstA
+  C16 CB1215 AstC
+  C16 CB1215 Dh31
+  C16 CB1215 Dh44
+  C16 CB2123 NPF
+  C15 CB2993 NPF
+  C15 CB3017 NPF
+  C12 DN1pA AstC
+  C12 DN1pA CNMa
+  C12 DN1pA Dh31
+  C13 l_NSC_DH31 Dh31
+  C32 DNc02 SIFa
+  C18 DNp29 NPF
+  C17 DNp30 Dsk
+  C7 DSKMP3 Dsk
+  C34 LHPV6q1 FMRFa
+  C14 LNd ITP
+  C14 LNd NPF
+  C15 NPFL1-I NPF
+  C12 m_NSC_DILP Ilp2
+  C12 m_NSC_DILP Ilp3
+  C12 m_NSC_DILP Ilp5
+  C1 m_NSC_DH44 Dh44
+  C2 m_NSC_DMS Ms
+  C16 PV7c11 AstA
+  C16 PV7c11 AstC
+  C16 PV7c11 Dh31
+  C16 PV7c11 Dh44
+  C26 SLP304b Lk
+  C19 SLP438 Eh
+  C16 SMP001 AstA
+  C16 SMP588 Eh
+  C23 cM03 Eh
+  C35 hDeltaK AstA
+  C35 hDeltaK AstC
+  C35 hDeltaK NPF
+  C32 lLN2P Mip
+  C14 s-LNv Pdf
+  C14 s-LNv sNPF
+  C15 pC1c Dh44
+  C8 CB0108 AstA
+  C7 CB0602 AstA
+  C9 DNg68 Lk
+  C12 DNp27 AstC
+  C12 DNp27 Orcokinin
+  C12 DNp27 Trissin
+  C13 SMP540 AstA
+  C32 DNc01 SIFa
+  C26 DNg30 Mip
+  C26 DNg30 natalisin
+  C19 DNp32 CCAP
+  C19 DNp32 Ms
+  C9 DNp62 Dsk
+  C33 SLP463 AstC
+  C33 SLP463 Proc
+  C12 cM08b Mip
+  C14 l-LNv NPF
+  C14 l-LNv Pdf
+  C23 SLP444 Crz
+  C23 SLP444 Gpb5
+  C23 SLP444 sNPF
+  C19 cLM01 Eh
+  C20 CRZ01,CRZ02 Crz
+  C20 CRZ01,CRZ02 sNPF
+  C26 AVLP594 natalisin
+  C20 CB0060 AstA
+  C6 CB2748 CCAP
+  C6 CB2748 Hug
+  C25 DN1pB CNMa
+  C25 DN1pB Dh31
+  C10 DNg22 FMRFa
+  C2 DNg80 Burs
+  C2 DNg80 CCAP
+  C6 SEZ_NSC_Hugin Hug
+  C12 LTe71 AstC
+  C12 LTe71 Dh44
+  C12 SMP202 AstA
+  C14 aMe13 FMRFa
+  C14 Pm09 AstA
+  C9 EN27X010 FMRFa
+  C9 ENXXX012 Capa
+  C5 EFFabg44 Dh44
+  C5 EFFabg44 Lk
+  C5 EFFabg48 Dh44
+  C5 EFFabg48 Lk
+  C13 EFFabg37 Dh44
+  C13 EFFabg37 Lk
+  C5 EFFabg49 Dh44
+  C5 EFFabg49 Lk
+  C5 EFFabg47 Dh44
+  C5 EFFabg47 Lk
+  C5 EFFabg38 Dh44
+  C5 EFFabg38 Lk
+  C5 EFFabg36 Dh44
+  C5 EFFabg36 Lk
+Shares by key, per cluster and block (cluster, block, key, total, share):
+  C1 sensory abdomen 48.414 0.395
+  C1 sensory antenna 12.288 0.100
+  C1 sensory aorta_hemolymph 11.114 0.091
+  C1 sensory digestive_tract 23.912 0.195
+  C1 sensory eye 1.143 0.009
+  C1 sensory front_leg 1.669 0.014
+  C1 sensory haltere 0.279 0.002
+  C1 sensory hind_leg 1.131 0.009
+  C1 sensory labellum 5.169 0.042
+  C1 sensory maxillary_palp 0.126 0.001
+  C1 sensory middle_leg 1.245 0.010
+  C1 sensory neck 0.019 0.000
+  C1 sensory other 0.165 0.001
+  C1 sensory pharynx 13.692 0.112
+  C1 sensory proboscis 0.016 0.000
+  C1 sensory reproductive_tract 1.333 0.011
+  C1 sensory thorax 0.159 0.001
+  C1 sensory wing 0.557 0.005
+  C10 sensory abdomen 45.473 0.149
+  C10 sensory antenna 32.536 0.107
+  C10 sensory aorta_hemolymph 4.698 0.015
+  C10 sensory digestive_tract 1.227 0.004
+  C10 sensory eye 19.308 0.063
+  C10 sensory front_leg 14.147 0.046
+  C10 sensory haltere 50.226 0.165
+  C10 sensory hind_leg 18.067 0.059
+  C10 sensory labellum 3.704 0.012
+  C10 sensory maxillary_palp 0.334 0.001
+  C10 sensory middle_leg 16.295 0.053
+  C10 sensory neck 0.285 0.001
+  C10 sensory other 4.053 0.013
+  C10 sensory pharynx 1.674 0.005
+  C10 sensory proboscis 0.098 0.000
+  C10 sensory reproductive_tract 6.562 0.022
+  C10 sensory thorax 20.571 0.067
+  C10 sensory wing 65.773 0.216
+  C11 sensory abdomen 12.759 0.047
+  C11 sensory antenna 18.187 0.067
+  C11 sensory aorta_hemolymph 1.207 0.004
+  C11 sensory digestive_tract 0.707 0.003
+  C11 sensory eye 10.342 0.038
+  C11 sensory front_leg 59.433 0.219
+  C11 sensory haltere 4.075 0.015
+  C11 sensory hind_leg 57.974 0.214
+  C11 sensory labellum 8.550 0.032
+  C11 sensory maxillary_palp 0.440 0.002
+  C11 sensory middle_leg 74.260 0.274
+  C11 sensory neck 0.340 0.001
+  C11 sensory other 4.232 0.016
+  C11 sensory pharynx 2.633 0.010
+  C11 sensory proboscis 0.129 0.000
+  C11 sensory reproductive_tract 5.000 0.018
+  C11 sensory thorax 2.240 0.008
+  C11 sensory wing 8.383 0.031
+  C12 sensory abdomen 62.686 0.177
+  C12 sensory antenna 78.205 0.220
+  C12 sensory aorta_hemolymph 39.933 0.113
+  C12 sensory digestive_tract 10.858 0.031
+  C12 sensory eye 36.362 0.102
+  C12 sensory front_leg 11.905 0.034
+  C12 sensory haltere 2.142 0.006
+  C12 sensory hind_leg 9.612 0.027
+  C12 sensory labellum 7.662 0.022
+  C12 sensory maxillary_palp 2.115 0.006
+  C12 sensory middle_leg 11.535 0.033
+  C12 sensory neck 0.302 0.001
+  C12 sensory other 1.898 0.005
+  C12 sensory pharynx 10.540 0.030
+  C12 sensory proboscis 0.063 0.000
+  C12 sensory reproductive_tract 62.024 0.175
+  C12 sensory thorax 1.540 0.004
+  C12 sensory wing 5.426 0.015
+  C13 sensory abdomen 135.328 0.198
+  C13 sensory antenna 314.528 0.461
+  C13 sensory aorta_hemolymph 96.916 0.142
+  C13 sensory digestive_tract 30.006 0.044
+  C13 sensory eye 16.007 0.023
+  C13 sensory front_leg 10.447 0.015
+  C13 sensory haltere 2.248 0.003
+  C13 sensory hind_leg 7.897 0.012
+  C13 sensory labellum 11.771 0.017
+  C13 sensory maxillary_palp 1.817 0.003
+  C13 sensory middle_leg 9.408 0.014
+  C13 sensory neck 0.203 0.000
+  C13 sensory other 1.420 0.002
+  C13 sensory pharynx 23.695 0.035
+  C13 sensory proboscis 0.069 0.000
+  C13 sensory reproductive_tract 14.510 0.021
+  C13 sensory thorax 1.461 0.002
+  C13 sensory wing 4.747 0.007
+  C14 sensory abdomen 2.751 0.023
+  C14 sensory antenna 20.590 0.173
+  C14 sensory aorta_hemolymph 0.813 0.007
+  C14 sensory digestive_tract 0.308 0.003
+  C14 sensory eye 69.161 0.582
+  C14 sensory front_leg 5.512 0.046
+  C14 sensory haltere 1.268 0.011
+  C14 sensory hind_leg 4.676 0.039
+  C14 sensory labellum 1.388 0.012
+  C14 sensory maxillary_palp 0.404 0.003
+  C14 sensory middle_leg 5.727 0.048
+  C14 sensory neck 0.157 0.001
+  C14 sensory other 1.309 0.011
+  C14 sensory pharynx 0.682 0.006
+  C14 sensory proboscis 0.019 0.000
+  C14 sensory reproductive_tract 1.063 0.009
+  C14 sensory thorax 0.487 0.004
+  C14 sensory wing 2.565 0.022
+  C15 sensory abdomen 24.584 0.119
+  C15 sensory antenna 69.437 0.335
+  C15 sensory aorta_hemolymph 20.791 0.100
+  C15 sensory digestive_tract 5.147 0.025
+  C15 sensory eye 19.182 0.093
+  C15 sensory front_leg 11.236 0.054
+  C15 sensory haltere 1.729 0.008
+  C15 sensory hind_leg 8.778 0.042
+  C15 sensory labellum 5.625 0.027
+  C15 sensory maxillary_palp 1.800 0.009
+  C15 sensory middle_leg 10.822 0.052
+  C15 sensory neck 0.279 0.001
+  C15 sensory other 1.870 0.009
+  C15 sensory pharynx 6.333 0.031
+  C15 sensory proboscis 0.082 0.000
+  C15 sensory reproductive_tract 13.611 0.066
+  C15 sensory thorax 1.129 0.005
+  C15 sensory wing 4.784 0.023
+  C16 sensory abdomen 10.996 0.084
+  C16 sensory antenna 40.612 0.310
+  C16 sensory aorta_hemolymph 5.535 0.042
+  C16 sensory digestive_tract 2.127 0.016
+  C16 sensory eye 19.399 0.148
+  C16 sensory front_leg 10.802 0.082
+  C16 sensory haltere 1.205 0.009
+  C16 sensory hind_leg 7.600 0.058
+  C16 sensory labellum 4.356 0.033
+  C16 sensory maxillary_palp 1.314 0.010
+  C16 sensory middle_leg 9.700 0.074
+  C16 sensory neck 0.239 0.002
+  C16 sensory other 1.601 0.012
+  C16 sensory pharynx 3.648 0.028
+  C16 sensory proboscis 0.046 0.000
+  C16 sensory reproductive_tract 7.701 0.059
+  C16 sensory thorax 0.745 0.006
+  C16 sensory wing 3.564 0.027
+  C17 sensory abdomen 5.000 0.039
+  C17 sensory antenna 28.360 0.222
+  C17 sensory aorta_hemolymph 1.068 0.008
+  C17 sensory digestive_tract 0.423 0.003
+  C17 sensory eye 27.963 0.219
+  C17 sensory front_leg 14.134 0.111
+  C17 sensory haltere 1.364 0.011
+  C17 sensory hind_leg 14.360 0.112
+  C17 sensory labellum 2.628 0.021
+  C17 sensory maxillary_palp 0.656 0.005
+  C17 sensory middle_leg 16.588 0.130
+  C17 sensory neck 1.156 0.009
+  C17 sensory other 3.306 0.026
+  C17 sensory pharynx 1.353 0.011
+  C17 sensory proboscis 0.028 0.000
+  C17 sensory reproductive_tract 1.968 0.015
+  C17 sensory thorax 1.049 0.008
+  C17 sensory wing 6.385 0.050
+  C18 sensory abdomen 4.471 0.040
+  C18 sensory antenna 28.462 0.258
+  C18 sensory aorta_hemolymph 0.815 0.007
+  C18 sensory digestive_tract 0.329 0.003
+  C18 sensory eye 15.300 0.139
+  C18 sensory front_leg 12.942 0.117
+  C18 sensory haltere 0.957 0.009
+  C18 sensory hind_leg 13.545 0.123
+  C18 sensory labellum 2.491 0.023
+  C18 sensory maxillary_palp 0.604 0.005
+  C18 sensory middle_leg 15.106 0.137
+  C18 sensory neck 1.110 0.010
+  C18 sensory other 2.718 0.025
+  C18 sensory pharynx 2.160 0.020
+  C18 sensory proboscis 0.022 0.000
+  C18 sensory reproductive_tract 1.750 0.016
+  C18 sensory thorax 0.811 0.007
+  C18 sensory wing 6.865 0.062
+  C19 sensory abdomen 3.566 0.025
+  C19 sensory antenna 51.494 0.364
+  C19 sensory aorta_hemolymph 0.796 0.006
+  C19 sensory digestive_tract 0.379 0.003
+  C19 sensory eye 24.297 0.172
+  C19 sensory front_leg 17.072 0.121
+  C19 sensory haltere 1.014 0.007
+  C19 sensory hind_leg 11.282 0.080
+  C19 sensory labellum 4.060 0.029
+  C19 sensory maxillary_palp 1.964 0.014
+  C19 sensory middle_leg 16.032 0.113
+  C19 sensory neck 0.390 0.003
+  C19 sensory other 1.771 0.013
+  C19 sensory pharynx 1.734 0.012
+  C19 sensory proboscis 0.034 0.000
+  C19 sensory reproductive_tract 1.709 0.012
+  C19 sensory thorax 0.588 0.004
+  C19 sensory wing 3.422 0.024
+  C2 sensory abdomen 42.061 0.139
+  C2 sensory antenna 70.039 0.232
+  C2 sensory aorta_hemolymph 8.978 0.030
+  C2 sensory digestive_tract 15.886 0.053
+  C2 sensory eye 10.261 0.034
+  C2 sensory front_leg 29.866 0.099
+  C2 sensory haltere 2.405 0.008
+  C2 sensory hind_leg 14.196 0.047
+  C2 sensory labellum 46.423 0.154
+  C2 sensory maxillary_palp 0.587 0.002
+  C2 sensory middle_leg 22.011 0.073
+  C2 sensory neck 0.137 0.000
+  C2 sensory other 1.432 0.005
+  C2 sensory pharynx 29.238 0.097
+  C2 sensory proboscis 0.600 0.002
+  C2 sensory reproductive_tract 2.782 0.009
+  C2 sensory thorax 0.673 0.002
+  C2 sensory wing 4.781 0.016
+  C20 sensory abdomen 8.116 0.054
+  C20 sensory antenna 60.762 0.405
+  C20 sensory aorta_hemolymph 2.624 0.017
+  C20 sensory digestive_tract 1.114 0.007
+  C20 sensory eye 26.427 0.176
+  C20 sensory front_leg 11.134 0.074
+  C20 sensory haltere 2.166 0.014
+  C20 sensory hind_leg 8.998 0.060
+  C20 sensory labellum 2.636 0.018
+  C20 sensory maxillary_palp 0.918 0.006
+  C20 sensory middle_leg 11.418 0.076
+  C20 sensory neck 0.312 0.002
+  C20 sensory other 1.970 0.013
+  C20 sensory pharynx 1.574 0.010
+  C20 sensory proboscis 0.032 0.000
+  C20 sensory reproductive_tract 2.395 0.016
+  C20 sensory thorax 1.586 0.011
+  C20 sensory wing 5.942 0.040
+  C21 sensory abdomen 4.586 0.033
+  C21 sensory antenna 87.170 0.625
+  C21 sensory aorta_hemolymph 2.732 0.020
+  C21 sensory digestive_tract 0.798 0.006
+  C21 sensory eye 16.235 0.116
+  C21 sensory front_leg 5.044 0.036
+  C21 sensory haltere 0.882 0.006
+  C21 sensory hind_leg 3.836 0.027
+  C21 sensory labellum 2.065 0.015
+  C21 sensory maxillary_palp 3.613 0.026
+  C21 sensory middle_leg 4.822 0.035
+  C21 sensory neck 0.120 0.001
+  C21 sensory other 1.017 0.007
+  C21 sensory pharynx 1.632 0.012
+  C21 sensory proboscis 0.018 0.000
+  C21 sensory reproductive_tract 2.351 0.017
+  C21 sensory thorax 0.442 0.003
+  C21 sensory wing 2.157 0.015
+  C22 sensory abdomen 10.659 0.051
+  C22 sensory antenna 100.118 0.474
+  C22 sensory aorta_hemolymph 4.793 0.023
+  C22 sensory digestive_tract 1.709 0.008
+  C22 sensory eye 22.936 0.109
+  C22 sensory front_leg 13.195 0.063
+  C22 sensory haltere 1.766 0.008
+  C22 sensory hind_leg 9.967 0.047
+  C22 sensory labellum 4.968 0.024
+  C22 sensory maxillary_palp 4.296 0.020
+  C22 sensory middle_leg 12.651 0.060
+  C22 sensory neck 0.286 0.001
+  C22 sensory other 2.272 0.011
+  C22 sensory pharynx 4.220 0.020
+  C22 sensory proboscis 0.062 0.000
+  C22 sensory reproductive_tract 11.347 0.054
+  C22 sensory thorax 0.936 0.004
+  C22 sensory wing 4.830 0.023
+  C23 sensory abdomen 4.297 0.040
+  C23 sensory antenna 36.935 0.346
+  C23 sensory aorta_hemolymph 2.061 0.019
+  C23 sensory digestive_tract 0.689 0.006
+  C23 sensory eye 28.526 0.267
+  C23 sensory front_leg 7.475 0.070
+  C23 sensory haltere 1.382 0.013
+  C23 sensory hind_leg 5.679 0.053
+  C23 sensory labellum 2.034 0.019
+  C23 sensory maxillary_palp 1.374 0.013
+  C23 sensory middle_leg 7.353 0.069
+  C23 sensory neck 0.170 0.002
+  C23 sensory other 1.529 0.014
+  C23 sensory pharynx 1.587 0.015
+  C23 sensory proboscis 0.024 0.000
+  C23 sensory reproductive_tract 1.869 0.018
+  C23 sensory thorax 0.593 0.006
+  C23 sensory wing 3.127 0.029
+  C24 sensory abdomen 13.544 0.046
+  C24 sensory antenna 118.076 0.400
+  C24 sensory aorta_hemolymph 6.585 0.022
+  C24 sensory digestive_tract 2.214 0.008
+  C24 sensory eye 21.666 0.073
+  C24 sensory front_leg 25.326 0.086
+  C24 sensory haltere 1.424 0.005
+  C24 sensory hind_leg 16.099 0.055
+  C24 sensory labellum 16.147 0.055
+  C24 sensory maxillary_palp 7.791 0.026
+  C24 sensory middle_leg 23.438 0.079
+  C24 sensory neck 0.591 0.002
+  C24 sensory other 2.602 0.009
+  C24 sensory pharynx 19.918 0.068
+  C24 sensory proboscis 0.094 0.000
+  C24 sensory reproductive_tract 12.897 0.044
+  C24 sensory thorax 0.970 0.003
+  C24 sensory wing 5.497 0.019
+  C25 sensory abdomen 11.990 0.060
+  C25 sensory antenna 76.333 0.380
+  C25 sensory aorta_hemolymph 6.856 0.034
+  C25 sensory digestive_tract 2.323 0.012
+  C25 sensory eye 15.706 0.078
+  C25 sensory front_leg 19.170 0.095
+  C25 sensory haltere 1.008 0.005
+  C25 sensory hind_leg 10.299 0.051
+  C25 sensory labellum 10.623 0.053
+  C25 sensory maxillary_palp 4.132 0.021
+  C25 sensory middle_leg 15.504 0.077
+  C25 sensory neck 0.315 0.002
+  C25 sensory other 1.584 0.008
+  C25 sensory pharynx 11.710 0.058
+  C25 sensory proboscis 0.076 0.000
+  C25 sensory reproductive_tract 9.005 0.045
+  C25 sensory thorax 0.662 0.003
+  C25 sensory wing 3.526 0.018
+  C26 sensory abdomen 3.647 0.042
+  C26 sensory antenna 43.790 0.502
+  C26 sensory aorta_hemolymph 0.735 0.008
+  C26 sensory digestive_tract 0.343 0.004
+  C26 sensory eye 13.899 0.159
+  C26 sensory front_leg 5.858 0.067
+  C26 sensory haltere 0.514 0.006
+  C26 sensory hind_leg 4.198 0.048
+  C26 sensory labellum 2.383 0.027
+  C26 sensory maxillary_palp 0.909 0.010
+  C26 sensory middle_leg 5.135 0.059
+  C26 sensory neck 0.211 0.002
+  C26 sensory other 0.857 0.010
+  C26 sensory pharynx 1.314 0.015
+  C26 sensory proboscis 0.017 0.000
+  C26 sensory reproductive_tract 0.999 0.011
+  C26 sensory thorax 0.378 0.004
+  C26 sensory wing 1.991 0.023
+  C27 sensory abdomen 6.277 0.026
+  C27 sensory antenna 62.000 0.254
+  C27 sensory aorta_hemolymph 1.937 0.008
+  C27 sensory digestive_tract 0.726 0.003
+  C27 sensory eye 110.754 0.453
+  C27 sensory front_leg 13.410 0.055
+  C27 sensory haltere 3.573 0.015
+  C27 sensory hind_leg 11.421 0.047
+  C27 sensory labellum 3.341 0.014
+  C27 sensory maxillary_palp 1.931 0.008
+  C27 sensory middle_leg 13.762 0.056
+  C27 sensory neck 0.262 0.001
+  C27 sensory other 3.148 0.013
+  C27 sensory pharynx 1.856 0.008
+  C27 sensory proboscis 0.043 0.000
+  C27 sensory reproductive_tract 3.069 0.013
+  C27 sensory thorax 1.052 0.004
+  C27 sensory wing 5.780 0.024
+  C28 sensory abdomen 1.114 0.040
+  C28 sensory antenna 7.188 0.255
+  C28 sensory aorta_hemolymph 0.415 0.015
+  C28 sensory digestive_tract 0.147 0.005
+  C28 sensory eye 9.050 0.321
+  C28 sensory front_leg 2.173 0.077
+  C28 sensory haltere 0.514 0.018
+  C28 sensory hind_leg 1.923 0.068
+  C28 sensory labellum 0.576 0.020
+  C28 sensory maxillary_palp 0.243 0.009
+  C28 sensory middle_leg 2.227 0.079
+  C28 sensory neck 0.041 0.001
+  C28 sensory other 0.489 0.017
+  C28 sensory pharynx 0.367 0.013
+  C28 sensory proboscis 0.007 0.000
+  C28 sensory reproductive_tract 0.669 0.024
+  C28 sensory thorax 0.164 0.006
+  C28 sensory wing 0.874 0.031
+  C29 sensory abdomen 2.120 0.012
+  C29 sensory antenna 137.561 0.771
+  C29 sensory aorta_hemolymph 0.791 0.004
+  C29 sensory digestive_tract 0.390 0.002
+  C29 sensory eye 3.262 0.018
+  C29 sensory front_leg 4.981 0.028
+  C29 sensory haltere 0.282 0.002
+  C29 sensory hind_leg 3.136 0.018
+  C29 sensory labellum 3.278 0.018
+  C29 sensory maxillary_palp 9.716 0.054
+  C29 sensory middle_leg 5.121 0.029
+  C29 sensory neck 0.067 0.000
+  C29 sensory other 0.446 0.002
+  C29 sensory pharynx 4.942 0.028
+  C29 sensory proboscis 0.012 0.000
+  C29 sensory reproductive_tract 1.083 0.006
+  C29 sensory thorax 0.198 0.001
+  C29 sensory wing 1.072 0.006
+  C3 sensory abdomen 6.341 0.137
+  C3 sensory antenna 3.335 0.072
+  C3 sensory aorta_hemolymph 1.060 0.023
+  C3 sensory digestive_tract 5.243 0.113
+  C3 sensory eye 0.538 0.012
+  C3 sensory front_leg 1.403 0.030
+  C3 sensory haltere 0.078 0.002
+  C3 sensory hind_leg 0.748 0.016
+  C3 sensory labellum 11.568 0.250
+  C3 sensory maxillary_palp 0.045 0.001
+  C3 sensory middle_leg 0.951 0.021
+  C3 sensory neck 0.013 0.000
+  C3 sensory other 0.150 0.003
+  C3 sensory pharynx 14.148 0.306
+  C3 sensory proboscis 0.057 0.001
+  C3 sensory reproductive_tract 0.308 0.007
+  C3 sensory thorax 0.066 0.001
+  C3 sensory wing 0.256 0.006
+  C30 sensory abdomen 0.291 0.007
+  C30 sensory antenna 37.386 0.868
+  C30 sensory aorta_hemolymph 0.170 0.004
+  C30 sensory digestive_tract 0.064 0.001
+  C30 sensory eye 0.698 0.016
+  C30 sensory front_leg 0.518 0.012
+  C30 sensory haltere 0.046 0.001
+  C30 sensory hind_leg 0.305 0.007
+  C30 sensory labellum 0.382 0.009
+  C30 sensory maxillary_palp 1.972 0.046
+  C30 sensory middle_leg 0.437 0.010
+  C30 sensory neck 0.008 0.000
+  C30 sensory other 0.082 0.002
+  C30 sensory pharynx 0.421 0.010
+  C30 sensory proboscis 0.002 0.000
+  C30 sensory reproductive_tract 0.112 0.003
+  C30 sensory thorax 0.024 0.001
+  C30 sensory wing 0.133 0.003
+  C31 sensory abdomen 1.428 0.009
+  C31 sensory antenna 139.632 0.833
+  C31 sensory aorta_hemolymph 0.777 0.005
+  C31 sensory digestive_tract 0.294 0.002
+  C31 sensory eye 4.459 0.027
+  C31 sensory front_leg 3.189 0.019
+  C31 sensory haltere 0.278 0.002
+  C31 sensory hind_leg 1.758 0.010
+  C31 sensory labellum 1.667 0.010
+  C31 sensory maxillary_palp 7.193 0.043
+  C31 sensory middle_leg 2.586 0.015
+  C31 sensory neck 0.049 0.000
+  C31 sensory other 0.552 0.003
+  C31 sensory pharynx 2.096 0.013
+  C31 sensory proboscis 0.009 0.000
+  C31 sensory reproductive_tract 0.618 0.004
+  C31 sensory thorax 0.168 0.001
+  C31 sensory wing 0.788 0.005
+  C32 sensory abdomen 1.135 0.018
+  C32 sensory antenna 54.953 0.849
+  C32 sensory aorta_hemolymph 0.913 0.014
+  C32 sensory digestive_tract 0.158 0.002
+  C32 sensory eye 1.059 0.016
+  C32 sensory front_leg 0.815 0.013
+  C32 sensory haltere 0.103 0.002
+  C32 sensory hind_leg 0.511 0.008
+  C32 sensory labellum 0.350 0.005
+  C32 sensory maxillary_palp 2.791 0.043
+  C32 sensory middle_leg 0.691 0.011
+  C32 sensory neck 0.013 0.000
+  C32 sensory other 0.334 0.005
+  C32 sensory pharynx 0.219 0.003
+  C32 sensory proboscis 0.003 0.000
+  C32 sensory reproductive_tract 0.335 0.005
+  C32 sensory thorax 0.065 0.001
+  C32 sensory wing 0.312 0.005
+  C34 sensory abdomen 4.271 0.021
+  C34 sensory antenna 120.998 0.593
+  C34 sensory aorta_hemolymph 0.615 0.003
+  C34 sensory digestive_tract 0.280 0.001
+  C34 sensory eye 21.785 0.107
+  C34 sensory front_leg 10.941 0.054
+  C34 sensory haltere 3.361 0.016
+  C34 sensory hind_leg 9.374 0.046
+  C34 sensory labellum 2.468 0.012
+  C34 sensory maxillary_palp 1.397 0.007
+  C34 sensory middle_leg 11.177 0.055
+  C34 sensory neck 0.410 0.002
+  C34 sensory other 5.236 0.026
+  C34 sensory pharynx 0.969 0.005
+  C34 sensory proboscis 0.029 0.000
+  C34 sensory reproductive_tract 1.466 0.007
+  C34 sensory thorax 1.268 0.006
+  C34 sensory wing 8.130 0.040
+  C35 sensory abdomen 11.596 0.071
+  C35 sensory antenna 55.780 0.341
+  C35 sensory aorta_hemolymph 8.952 0.055
+  C35 sensory digestive_tract 2.388 0.015
+  C35 sensory eye 33.087 0.202
+  C35 sensory front_leg 9.591 0.059
+  C35 sensory haltere 1.816 0.011
+  C35 sensory hind_leg 7.544 0.046
+  C35 sensory labellum 3.814 0.023
+  C35 sensory maxillary_palp 2.601 0.016
+  C35 sensory middle_leg 9.412 0.058
+  C35 sensory neck 0.196 0.001
+  C35 sensory other 1.800 0.011
+  C35 sensory pharynx 4.061 0.025
+  C35 sensory proboscis 0.038 0.000
+  C35 sensory reproductive_tract 6.499 0.040
+  C35 sensory thorax 0.757 0.005
+  C35 sensory wing 3.741 0.023
+  C4 sensory abdomen 396.292 0.520
+  C4 sensory antenna 45.156 0.059
+  C4 sensory aorta_hemolymph 2.559 0.003
+  C4 sensory digestive_tract 1.493 0.002
+  C4 sensory eye 15.161 0.020
+  C4 sensory front_leg 46.020 0.060
+  C4 sensory haltere 4.409 0.006
+  C4 sensory hind_leg 56.290 0.074
+  C4 sensory labellum 8.810 0.012
+  C4 sensory maxillary_palp 0.503 0.001
+  C4 sensory middle_leg 55.465 0.073
+  C4 sensory neck 0.417 0.001
+  C4 sensory other 4.252 0.006
+  C4 sensory pharynx 3.118 0.004
+  C4 sensory proboscis 0.113 0.000
+  C4 sensory reproductive_tract 106.669 0.140
+  C4 sensory thorax 3.260 0.004
+  C4 sensory wing 11.761 0.015
+  C5 sensory abdomen 153.617 0.357
+  C5 sensory antenna 101.340 0.235
+  C5 sensory aorta_hemolymph 6.678 0.016
+  C5 sensory digestive_tract 6.587 0.015
+  C5 sensory eye 6.882 0.016
+  C5 sensory front_leg 8.973 0.021
+  C5 sensory haltere 1.106 0.003
+  C5 sensory hind_leg 10.504 0.024
+  C5 sensory labellum 7.238 0.017
+  C5 sensory maxillary_palp 0.322 0.001
+  C5 sensory middle_leg 9.687 0.023
+  C5 sensory neck 0.146 0.000
+  C5 sensory other 1.342 0.003
+  C5 sensory pharynx 3.485 0.008
+  C5 sensory proboscis 0.039 0.000
+  C5 sensory reproductive_tract 107.930 0.251
+  C5 sensory thorax 0.932 0.002
+  C5 sensory wing 3.604 0.008
+  C6 sensory abdomen 15.410 0.045
+  C6 sensory antenna 61.047 0.179
+  C6 sensory aorta_hemolymph 2.931 0.009
+  C6 sensory digestive_tract 1.198 0.004
+  C6 sensory eye 143.600 0.421
+  C6 sensory front_leg 25.918 0.076
+  C6 sensory haltere 8.946 0.026
+  C6 sensory hind_leg 21.062 0.062
+  C6 sensory labellum 5.936 0.017
+  C6 sensory maxillary_palp 1.093 0.003
+  C6 sensory middle_leg 26.442 0.077
+  C6 sensory neck 0.564 0.002
+  C6 sensory other 5.875 0.017
+  C6 sensory pharynx 2.719 0.008
+  C6 sensory proboscis 0.081 0.000
+  C6 sensory reproductive_tract 5.336 0.016
+  C6 sensory thorax 2.037 0.006
+  C6 sensory wing 11.242 0.033
+  C7 sensory abdomen 9.670 0.060
+  C7 sensory antenna 44.476 0.274
+  C7 sensory aorta_hemolymph 3.369 0.021
+  C7 sensory digestive_tract 1.166 0.007
+  C7 sensory eye 29.588 0.182
+  C7 sensory front_leg 16.457 0.101
+  C7 sensory haltere 2.376 0.015
+  C7 sensory hind_leg 13.033 0.080
+  C7 sensory labellum 4.367 0.027
+  C7 sensory maxillary_palp 0.854 0.005
+  C7 sensory middle_leg 16.474 0.102
+  C7 sensory neck 0.385 0.002
+  C7 sensory other 2.980 0.018
+  C7 sensory pharynx 2.570 0.016
+  C7 sensory proboscis 0.056 0.000
+  C7 sensory reproductive_tract 6.277 0.039
+  C7 sensory thorax 1.346 0.008
+  C7 sensory wing 6.749 0.042
+  C8 sensory abdomen 19.620 0.039
+  C8 sensory antenna 41.132 0.082
+  C8 sensory aorta_hemolymph 2.319 0.005
+  C8 sensory digestive_tract 1.622 0.003
+  C8 sensory eye 34.422 0.069
+  C8 sensory front_leg 100.355 0.201
+  C8 sensory haltere 11.291 0.023
+  C8 sensory hind_leg 94.170 0.189
+  C8 sensory labellum 21.557 0.043
+  C8 sensory maxillary_palp 0.695 0.001
+  C8 sensory middle_leg 106.338 0.213
+  C8 sensory neck 1.835 0.004
+  C8 sensory other 10.491 0.021
+  C8 sensory pharynx 6.621 0.013
+  C8 sensory proboscis 0.379 0.001
+  C8 sensory reproductive_tract 6.576 0.013
+  C8 sensory thorax 6.460 0.013
+  C8 sensory wing 33.063 0.066
+  C9 sensory abdomen 16.800 0.055
+  C9 sensory antenna 114.210 0.375
+  C9 sensory aorta_hemolymph 2.660 0.009
+  C9 sensory digestive_tract 1.139 0.004
+  C9 sensory eye 7.707 0.025
+  C9 sensory front_leg 49.050 0.161
+  C9 sensory haltere 1.467 0.005
+  C9 sensory hind_leg 37.574 0.123
+  C9 sensory labellum 7.891 0.026
+  C9 sensory maxillary_palp 0.754 0.002
+  C9 sensory middle_leg 42.514 0.139
+  C9 sensory neck 0.410 0.001
+  C9 sensory other 2.070 0.007
+  C9 sensory pharynx 4.813 0.016
+  C9 sensory proboscis 0.129 0.000
+  C9 sensory reproductive_tract 6.953 0.023
+  C9 sensory thorax 1.456 0.005
+  C9 sensory wing 7.229 0.024
+  C1 effector abdomen 4.112 0.074
+  C1 effector antenna 0.214 0.004
+  C1 effector digestive_tract 1.587 0.029
+  C1 effector eye 0.066 0.001
+  C1 effector front_leg 3.301 0.059
+  C1 effector haltere 0.522 0.009
+  C1 effector hind_leg 2.532 0.046
+  C1 effector middle_leg 2.499 0.045
+  C1 effector neck 1.003 0.018
+  C1 effector neurosecretory 30.560 0.550
+  C1 effector other 2.906 0.052
+  C1 effector pharynx 2.789 0.050
+  C1 effector proboscis 1.991 0.036
+  C1 effector reproductive_tract 0.040 0.001
+  C1 effector wing 1.486 0.027
+  C10 effector abdomen 20.115 0.140
+  C10 effector antenna 0.953 0.007
+  C10 effector digestive_tract 0.516 0.004
+  C10 effector eye 0.301 0.002
+  C10 effector front_leg 13.728 0.096
+  C10 effector haltere 9.999 0.070
+  C10 effector hind_leg 19.512 0.136
+  C10 effector middle_leg 12.665 0.088
+  C10 effector neck 4.879 0.034
+  C10 effector neurosecretory 28.028 0.196
+  C10 effector other 4.883 0.034
+  C10 effector pharynx 1.550 0.011
+  C10 effector proboscis 2.744 0.019
+  C10 effector reproductive_tract 0.162 0.001
+  C10 effector wing 23.163 0.162
+  C11 effector abdomen 19.345 0.119
+  C11 effector antenna 1.239 0.008
+  C11 effector digestive_tract 0.400 0.002
+  C11 effector eye 0.382 0.002
+  C11 effector front_leg 35.212 0.216
+  C11 effector haltere 2.638 0.016
+  C11 effector hind_leg 30.333 0.186
+  C11 effector middle_leg 38.017 0.233
+  C11 effector neck 6.485 0.040
+  C11 effector neurosecretory 12.321 0.076
+  C11 effector other 4.073 0.025
+  C11 effector pharynx 1.570 0.010
+  C11 effector proboscis 3.701 0.023
+  C11 effector reproductive_tract 0.161 0.001
+  C11 effector wing 6.963 0.043
+  C12 effector abdomen 9.720 0.100
+  C12 effector antenna 0.526 0.005
+  C12 effector digestive_tract 1.663 0.017
+  C12 effector eye 0.210 0.002
+  C12 effector front_leg 7.176 0.074
+  C12 effector haltere 1.245 0.013
+  C12 effector hind_leg 6.096 0.063
+  C12 effector middle_leg 5.916 0.061
+  C12 effector neck 2.531 0.026
+  C12 effector neurosecretory 45.747 0.472
+  C12 effector other 6.459 0.067
+  C12 effector pharynx 3.112 0.032
+  C12 effector proboscis 2.875 0.030
+  C12 effector reproductive_tract 0.127 0.001
+  C12 effector wing 3.524 0.036
+  C13 effector abdomen 26.581 0.095
+  C13 effector antenna 1.311 0.005
+  C13 effector digestive_tract 4.798 0.017
+  C13 effector eye 0.419 0.001
+  C13 effector front_leg 19.902 0.071
+  C13 effector haltere 3.626 0.013
+  C13 effector hind_leg 16.349 0.058
+  C13 effector middle_leg 15.987 0.057
+  C13 effector neck 6.022 0.022
+  C13 effector neurosecretory 133.773 0.479
+  C13 effector other 17.961 0.064
+  C13 effector pharynx 10.492 0.038
+  C13 effector proboscis 9.358 0.033
+  C13 effector reproductive_tract 0.269 0.001
+  C13 effector wing 12.685 0.045
+  C14 effector abdomen 4.343 0.132
+  C14 effector antenna 0.395 0.012
+  C14 effector digestive_tract 0.258 0.008
+  C14 effector eye 0.193 0.006
+  C14 effector front_leg 4.239 0.128
+  C14 effector haltere 0.796 0.024
+  C14 effector hind_leg 3.850 0.117
+  C14 effector middle_leg 3.753 0.114
+  C14 effector neck 1.943 0.059
+  C14 effector neurosecretory 7.459 0.226
+  C14 effector other 1.813 0.055
+  C14 effector pharynx 0.667 0.020
+  C14 effector proboscis 1.001 0.030
+  C14 effector reproductive_tract 0.045 0.001
+  C14 effector wing 2.260 0.068
+  C15 effector abdomen 5.597 0.128
+  C15 effector antenna 0.359 0.008
+  C15 effector digestive_tract 0.486 0.011
+  C15 effector eye 0.145 0.003
+  C15 effector front_leg 4.867 0.111
+  C15 effector haltere 0.714 0.016
+  C15 effector hind_leg 4.239 0.097
+  C15 effector middle_leg 4.094 0.094
+  C15 effector neck 1.622 0.037
+  C15 effector neurosecretory 13.666 0.313
+  C15 effector other 2.951 0.068
+  C15 effector pharynx 1.199 0.027
+  C15 effector proboscis 1.477 0.034
+  C15 effector reproductive_tract 0.070 0.002
+  C15 effector wing 2.216 0.051
+  C16 effector abdomen 5.894 0.177
+  C16 effector antenna 0.312 0.009
+  C16 effector digestive_tract 0.241 0.007
+  C16 effector eye 0.153 0.005
+  C16 effector front_leg 3.956 0.119
+  C16 effector haltere 0.619 0.019
+  C16 effector hind_leg 3.615 0.108
+  C16 effector middle_leg 3.444 0.103
+  C16 effector neck 1.418 0.042
+  C16 effector neurosecretory 7.955 0.238
+  C16 effector other 2.103 0.063
+  C16 effector pharynx 0.662 0.020
+  C16 effector proboscis 0.999 0.030
+  C16 effector reproductive_tract 0.089 0.003
+  C16 effector wing 1.919 0.057
+  C17 effector abdomen 13.185 0.150
+  C17 effector antenna 1.006 0.011
+  C17 effector digestive_tract 0.443 0.005
+  C17 effector eye 0.358 0.004
+  C17 effector front_leg 13.490 0.153
+  C17 effector haltere 1.920 0.022
+  C17 effector hind_leg 12.375 0.140
+  C17 effector middle_leg 12.155 0.138
+  C17 effector neck 4.459 0.051
+  C17 effector neurosecretory 13.030 0.148
+  C17 effector other 5.446 0.062
+  C17 effector pharynx 1.527 0.017
+  C17 effector proboscis 2.872 0.033
+  C17 effector reproductive_tract 0.136 0.002
+  C17 effector wing 5.737 0.065
+  C18 effector abdomen 4.139 0.163
+  C18 effector antenna 0.261 0.010
+  C18 effector digestive_tract 0.134 0.005
+  C18 effector eye 0.099 0.004
+  C18 effector front_leg 3.521 0.139
+  C18 effector haltere 0.511 0.020
+  C18 effector hind_leg 3.245 0.128
+  C18 effector middle_leg 3.141 0.124
+  C18 effector neck 1.178 0.046
+  C18 effector neurosecretory 4.187 0.165
+  C18 effector other 2.107 0.083
+  C18 effector pharynx 0.430 0.017
+  C18 effector proboscis 0.762 0.030
+  C18 effector reproductive_tract 0.048 0.002
+  C18 effector wing 1.569 0.062
+  C19 effector abdomen 5.619 0.146
+  C19 effector antenna 0.418 0.011
+  C19 effector digestive_tract 0.199 0.005
+  C19 effector eye 0.177 0.005
+  C19 effector front_leg 6.009 0.156
+  C19 effector haltere 0.847 0.022
+  C19 effector hind_leg 5.595 0.146
+  C19 effector middle_leg 5.500 0.143
+  C19 effector neck 1.988 0.052
+  C19 effector neurosecretory 5.849 0.152
+  C19 effector other 1.889 0.049
+  C19 effector pharynx 0.651 0.017
+  C19 effector proboscis 1.200 0.031
+  C19 effector reproductive_tract 0.065 0.002
+  C19 effector wing 2.422 0.063
+  C2 effector abdomen 47.535 0.110
+  C2 effector antenna 3.254 0.008
+  C2 effector digestive_tract 13.438 0.031
+  C2 effector eye 0.963 0.002
+  C2 effector front_leg 52.334 0.121
+  C2 effector haltere 5.905 0.014
+  C2 effector hind_leg 40.621 0.094
+  C2 effector middle_leg 40.689 0.094
+  C2 effector neck 14.820 0.034
+  C2 effector neurosecretory 111.935 0.259
+  C2 effector other 29.335 0.068
+  C2 effector pharynx 25.651 0.059
+  C2 effector proboscis 27.880 0.065
+  C2 effector reproductive_tract 0.519 0.001
+  C2 effector wing 16.609 0.038
+  C20 effector abdomen 4.933 0.131
+  C20 effector antenna 0.364 0.010
+  C20 effector digestive_tract 0.295 0.008
+  C20 effector eye 0.129 0.003
+  C20 effector front_leg 4.464 0.119
+  C20 effector haltere 0.953 0.025
+  C20 effector hind_leg 4.168 0.111
+  C20 effector middle_leg 3.989 0.106
+  C20 effector neck 1.619 0.043
+  C20 effector neurosecretory 9.653 0.257
+  C20 effector other 2.365 0.063
+  C20 effector pharynx 0.801 0.021
+  C20 effector proboscis 1.255 0.033
+  C20 effector reproductive_tract 0.050 0.001
+  C20 effector wing 2.496 0.066
+  C21 effector abdomen 0.913 0.118
+  C21 effector antenna 0.073 0.009
+  C21 effector digestive_tract 0.059 0.008
+  C21 effector eye 0.043 0.006
+  C21 effector front_leg 0.849 0.110
+  C21 effector haltere 0.149 0.019
+  C21 effector hind_leg 0.757 0.098
+  C21 effector middle_leg 0.737 0.096
+  C21 effector neck 0.338 0.044
+  C21 effector neurosecretory 1.999 0.259
+  C21 effector other 0.945 0.123
+  C21 effector pharynx 0.153 0.020
+  C21 effector proboscis 0.220 0.029
+  C21 effector reproductive_tract 0.010 0.001
+  C21 effector wing 0.466 0.060
+  C22 effector abdomen 4.529 0.131
+  C22 effector antenna 0.332 0.010
+  C22 effector digestive_tract 0.272 0.008
+  C22 effector eye 0.154 0.004
+  C22 effector front_leg 4.188 0.121
+  C22 effector haltere 0.655 0.019
+  C22 effector hind_leg 3.732 0.108
+  C22 effector middle_leg 3.616 0.105
+  C22 effector neck 1.524 0.044
+  C22 effector neurosecretory 8.365 0.242
+  C22 effector other 3.275 0.095
+  C22 effector pharynx 0.738 0.021
+  C22 effector proboscis 1.089 0.032
+  C22 effector reproductive_tract 0.054 0.002
+  C22 effector wing 2.003 0.058
+  C23 effector abdomen 1.609 0.113
+  C23 effector antenna 0.119 0.008
+  C23 effector digestive_tract 0.172 0.012
+  C23 effector eye 0.065 0.005
+  C23 effector front_leg 1.493 0.105
+  C23 effector haltere 0.261 0.018
+  C23 effector hind_leg 1.308 0.092
+  C23 effector middle_leg 1.279 0.090
+  C23 effector neck 0.572 0.040
+  C23 effector neurosecretory 4.833 0.340
+  C23 effector other 0.853 0.060
+  C23 effector pharynx 0.409 0.029
+  C23 effector proboscis 0.464 0.033
+  C23 effector reproductive_tract 0.017 0.001
+  C23 effector wing 0.779 0.055
+  C24 effector abdomen 1.654 0.129
+  C24 effector antenna 0.091 0.007
+  C24 effector digestive_tract 0.166 0.013
+  C24 effector eye 0.038 0.003
+  C24 effector front_leg 1.225 0.096
+  C24 effector haltere 0.195 0.015
+  C24 effector hind_leg 1.068 0.084
+  C24 effector middle_leg 1.032 0.081
+  C24 effector neck 0.416 0.033
+  C24 effector neurosecretory 4.499 0.352
+  C24 effector other 0.985 0.077
+  C24 effector pharynx 0.378 0.030
+  C24 effector proboscis 0.409 0.032
+  C24 effector reproductive_tract 0.023 0.002
+  C24 effector wing 0.592 0.046
+  C25 effector abdomen 6.339 0.199
+  C25 effector antenna 0.223 0.007
+  C25 effector digestive_tract 0.317 0.010
+  C25 effector eye 0.094 0.003
+  C25 effector front_leg 3.013 0.094
+  C25 effector haltere 0.472 0.015
+  C25 effector hind_leg 2.756 0.086
+  C25 effector middle_leg 2.594 0.081
+  C25 effector neck 1.028 0.032
+  C25 effector neurosecretory 9.520 0.298
+  C25 effector other 2.287 0.072
+  C25 effector pharynx 0.788 0.025
+  C25 effector proboscis 0.946 0.030
+  C25 effector reproductive_tract 0.123 0.004
+  C25 effector wing 1.415 0.044
+  C26 effector abdomen 4.319 0.183
+  C26 effector antenna 0.187 0.008
+  C26 effector digestive_tract 0.200 0.009
+  C26 effector eye 0.068 0.003
+  C26 effector front_leg 2.550 0.108
+  C26 effector haltere 0.390 0.017
+  C26 effector hind_leg 2.321 0.099
+  C26 effector middle_leg 2.215 0.094
+  C26 effector neck 0.823 0.035
+  C26 effector neurosecretory 5.938 0.252
+  C26 effector other 2.094 0.089
+  C26 effector pharynx 0.525 0.022
+  C26 effector proboscis 0.722 0.031
+  C26 effector reproductive_tract 0.064 0.003
+  C26 effector wing 1.135 0.048
+  C27 effector abdomen 0.907 0.136
+  C27 effector antenna 0.102 0.015
+  C27 effector digestive_tract 0.035 0.005
+  C27 effector eye 0.051 0.008
+  C27 effector front_leg 0.940 0.141
+  C27 effector haltere 0.181 0.027
+  C27 effector hind_leg 0.852 0.128
+  C27 effector middle_leg 0.834 0.125
+  C27 effector neck 0.463 0.070
+  C27 effector neurosecretory 1.108 0.166
+  C27 effector other 0.344 0.052
+  C27 effector pharynx 0.111 0.017
+  C27 effector proboscis 0.202 0.030
+  C27 effector reproductive_tract 0.010 0.001
+  C27 effector wing 0.517 0.078
+  C29 effector abdomen 0.847 0.129
+  C29 effector antenna 0.061 0.009
+  C29 effector digestive_tract 0.072 0.011
+  C29 effector eye 0.025 0.004
+  C29 effector front_leg 0.775 0.118
+  C29 effector haltere 0.121 0.018
+  C29 effector hind_leg 0.679 0.104
+  C29 effector middle_leg 0.663 0.101
+  C29 effector neck 0.275 0.042
+  C29 effector neurosecretory 1.829 0.279
+  C29 effector other 0.437 0.067
+  C29 effector pharynx 0.171 0.026
+  C29 effector proboscis 0.221 0.034
+  C29 effector reproductive_tract 0.010 0.002
+  C29 effector wing 0.358 0.055
+  C3 effector abdomen 3.124 0.073
+  C3 effector antenna 0.293 0.007
+  C3 effector digestive_tract 2.401 0.056
+  C3 effector eye 0.080 0.002
+  C3 effector front_leg 4.372 0.102
+  C3 effector haltere 0.429 0.010
+  C3 effector hind_leg 2.882 0.067
+  C3 effector middle_leg 2.909 0.068
+  C3 effector neck 1.471 0.034
+  C3 effector neurosecretory 7.837 0.183
+  C3 effector other 1.574 0.037
+  C3 effector pharynx 9.216 0.215
+  C3 effector proboscis 4.951 0.116
+  C3 effector reproductive_tract 0.033 0.001
+  C3 effector wing 1.197 0.028
+  C30 effector abdomen 0.208 0.126
+  C30 effector antenna 0.014 0.009
+  C30 effector digestive_tract 0.023 0.014
+  C30 effector eye 0.006 0.003
+  C30 effector front_leg 0.189 0.115
+  C30 effector haltere 0.028 0.017
+  C30 effector hind_leg 0.164 0.100
+  C30 effector middle_leg 0.160 0.097
+  C30 effector neck 0.064 0.039
+  C30 effector neurosecretory 0.479 0.291
+  C30 effector other 0.110 0.067
+  C30 effector pharynx 0.052 0.032
+  C30 effector proboscis 0.059 0.036
+  C30 effector reproductive_tract 0.002 0.002
+  C30 effector wing 0.085 0.052
+  C31 effector abdomen 0.495 0.125
+  C31 effector antenna 0.035 0.009
+  C31 effector digestive_tract 0.036 0.009
+  C31 effector eye 0.014 0.004
+  C31 effector front_leg 0.478 0.121
+  C31 effector haltere 0.074 0.019
+  C31 effector hind_leg 0.433 0.109
+  C31 effector middle_leg 0.423 0.107
+  C31 effector neck 0.162 0.041
+  C31 effector neurosecretory 1.147 0.289
+  C31 effector other 0.227 0.057
+  C31 effector pharynx 0.094 0.024
+  C31 effector proboscis 0.125 0.031
+  C31 effector reproductive_tract 0.006 0.001
+  C31 effector wing 0.217 0.055
+  C32 effector abdomen 10.690 0.137
+  C32 effector antenna 0.889 0.011
+  C32 effector digestive_tract 0.672 0.009
+  C32 effector eye 0.336 0.004
+  C32 effector front_leg 10.772 0.138
+  C32 effector haltere 1.585 0.020
+  C32 effector hind_leg 9.328 0.120
+  C32 effector middle_leg 9.157 0.118
+  C32 effector neck 3.810 0.049
+  C32 effector neurosecretory 16.292 0.209
+  C32 effector other 4.860 0.062
+  C32 effector pharynx 1.902 0.024
+  C32 effector proboscis 2.796 0.036
+  C32 effector reproductive_tract 0.121 0.002
+  C32 effector wing 4.661 0.060
+  C34 effector abdomen 17.977 0.137
+  C34 effector antenna 2.534 0.019
+  C34 effector digestive_tract 0.618 0.005
+  C34 effector eye 0.742 0.006
+  C34 effector front_leg 19.397 0.148
+  C34 effector haltere 3.851 0.029
+  C34 effector hind_leg 17.688 0.135
+  C34 effector middle_leg 17.373 0.132
+  C34 effector neck 9.044 0.069
+  C34 effector neurosecretory 19.117 0.145
+  C34 effector other 5.815 0.044
+  C34 effector pharynx 2.033 0.015
+  C34 effector proboscis 3.873 0.029
+  C34 effector reproductive_tract 0.178 0.001
+  C34 effector wing 11.202 0.085
+  C35 effector abdomen 1.802 0.110
+  C35 effector antenna 0.148 0.009
+  C35 effector digestive_tract 0.165 0.010
+  C35 effector eye 0.069 0.004
+  C35 effector front_leg 1.646 0.100
+  C35 effector haltere 0.287 0.017
+  C35 effector hind_leg 1.444 0.088
+  C35 effector middle_leg 1.414 0.086
+  C35 effector neck 0.680 0.041
+  C35 effector neurosecretory 6.058 0.369
+  C35 effector other 0.943 0.057
+  C35 effector pharynx 0.396 0.024
+  C35 effector proboscis 0.481 0.029
+  C35 effector reproductive_tract 0.020 0.001
+  C35 effector wing 0.860 0.052
+  C4 effector abdomen 70.774 0.392
+  C4 effector antenna 0.834 0.005
+  C4 effector digestive_tract 0.517 0.003
+  C4 effector eye 0.270 0.001
+  C4 effector front_leg 17.476 0.097
+  C4 effector haltere 1.913 0.011
+  C4 effector hind_leg 17.145 0.095
+  C4 effector middle_leg 15.617 0.087
+  C4 effector neck 3.819 0.021
+  C4 effector neurosecretory 30.697 0.170
+  C4 effector other 10.613 0.059
+  C4 effector pharynx 1.636 0.009
+  C4 effector proboscis 2.810 0.016
+  C4 effector reproductive_tract 0.728 0.004
+  C4 effector wing 5.474 0.030
+  C5 effector abdomen 43.415 0.252
+  C5 effector antenna 0.429 0.002
+  C5 effector digestive_tract 0.424 0.002
+  C5 effector eye 0.132 0.001
+  C5 effector front_leg 6.417 0.037
+  C5 effector haltere 1.464 0.008
+  C5 effector hind_leg 6.686 0.039
+  C5 effector middle_leg 5.761 0.033
+  C5 effector neck 1.807 0.010
+  C5 effector neurosecretory 65.281 0.378
+  C5 effector other 34.538 0.200
+  C5 effector pharynx 1.277 0.007
+  C5 effector proboscis 1.677 0.010
+  C5 effector reproductive_tract 0.681 0.004
+  C5 effector wing 2.565 0.015
+  C6 effector abdomen 16.105 0.139
+  C6 effector antenna 1.654 0.014
+  C6 effector digestive_tract 0.511 0.004
+  C6 effector eye 0.826 0.007
+  C6 effector front_leg 17.671 0.153
+  C6 effector haltere 3.123 0.027
+  C6 effector hind_leg 16.259 0.140
+  C6 effector middle_leg 15.838 0.137
+  C6 effector neck 8.015 0.069
+  C6 effector neurosecretory 16.418 0.142
+  C6 effector other 5.215 0.045
+  C6 effector pharynx 1.769 0.015
+  C6 effector proboscis 3.562 0.031
+  C6 effector reproductive_tract 0.163 0.001
+  C6 effector wing 8.739 0.075
+  C7 effector abdomen 12.016 0.150
+  C7 effector antenna 1.113 0.014
+  C7 effector digestive_tract 0.385 0.005
+  C7 effector eye 0.406 0.005
+  C7 effector front_leg 12.595 0.158
+  C7 effector haltere 1.874 0.023
+  C7 effector hind_leg 11.553 0.145
+  C7 effector middle_leg 10.905 0.136
+  C7 effector neck 4.806 0.060
+  C7 effector neurosecretory 11.589 0.145
+  C7 effector other 3.476 0.043
+  C7 effector pharynx 1.321 0.017
+  C7 effector proboscis 2.740 0.034
+  C7 effector reproductive_tract 0.122 0.002
+  C7 effector wing 5.030 0.063
+  C8 effector abdomen 74.699 0.134
+  C8 effector antenna 5.348 0.010
+  C8 effector digestive_tract 2.172 0.004
+  C8 effector eye 1.633 0.003
+  C8 effector front_leg 102.503 0.183
+  C8 effector haltere 12.997 0.023
+  C8 effector hind_leg 94.371 0.169
+  C8 effector middle_leg 91.692 0.164
+  C8 effector neck 26.605 0.048
+  C8 effector neurosecretory 60.736 0.109
+  C8 effector other 18.963 0.034
+  C8 effector pharynx 8.857 0.016
+  C8 effector proboscis 20.267 0.036
+  C8 effector reproductive_tract 0.742 0.001
+  C8 effector wing 37.493 0.067
+  C9 effector abdomen 77.346 0.180
+  C9 effector antenna 4.179 0.010
+  C9 effector digestive_tract 2.615 0.006
+  C9 effector eye 1.090 0.003
+  C9 effector front_leg 64.296 0.150
+  C9 effector haltere 7.067 0.016
+  C9 effector hind_leg 58.988 0.138
+  C9 effector middle_leg 54.891 0.128
+  C9 effector neck 15.537 0.036
+  C9 effector neurosecretory 68.595 0.160
+  C9 effector other 26.631 0.062
+  C9 effector pharynx 9.179 0.021
+  C9 effector proboscis 15.994 0.037
+  C9 effector reproductive_tract 0.899 0.002
+  C9 effector wing 21.612 0.050
+Top channels by raw total, per cluster and block (cluster, block, group, total):
+  C1 sensory bitter, Gr66a [abdominal_wall] 24.978
+  C1 sensory oxygenation [abdomen] 22.114
+  C1 sensory gustatory [anterior_digestive_tract] 13.417
+  C1 sensory unknown_mechanosensory [anterior_digestive_tract] 10.496
+  C1 sensory tactile [antenna] 9.371
+  C1 effector retrocerebral cx NS 10.549
+  C1 effector digestive tract NS 8.647
+  C1 effector abdomen NS 8.516
+  C1 effector abdomen MN 4.112
+  C1 effector front leg MN 3.301
+  C2 sensory tactile [antenna] 54.797
+  C2 sensory oxygenation [abdomen] 29.962
+  C2 sensory tactile [labellum] 23.354
+  C2 sensory visual_chromatic [retina] 9.694
+  C2 sensory bitter, Gr66a [abdominal_wall] 9.350
+  C2 effector front leg MN 52.334
+  C2 effector abdomen NS 50.488
+  C2 effector abdomen MN 47.535
+  C2 effector middle leg MN 40.689
+  C2 effector hind leg MN 40.621
+  C3 sensory tactile [labral_sense_organ_or_fishtrap_bristles, pharynx] 10.616
+  C3 sensory tactile [labellum] 9.562
+  C3 sensory oxygenation [abdomen] 4.649
+  C3 sensory gustatory [anterior_digestive_tract] 4.488
+  C3 sensory tactile [antenna] 2.252
+  C3 effector pharynx MN 9.216
+  C3 effector proboscis MN 4.951
+  C3 effector front leg MN 4.372
+  C3 effector abdomen MN 3.124
+  C3 effector middle leg MN 2.909
+  C6 sensory visual_chromatic [retina] 140.864
+  C6 sensory tactile [antenna] 14.989
+  C6 sensory position [antenna] 14.393
+  C6 sensory tactile [middle_leg] 10.085
+  C6 sensory tactile [front_leg] 8.263
+  C6 effector front leg MN 17.671
+  C6 effector hind leg MN 16.259
+  C6 effector abdomen MN 16.105
+  C6 effector middle leg MN 15.838
+  C6 effector abdomen NS 7.605
+  C7 sensory visual_chromatic [retina] 28.588
+  C7 sensory tactile [antenna] 15.728
+  C7 sensory tactile [middle_leg] 6.301
+  C7 sensory position [antenna] 6.092
+  C7 sensory reproductive_tract_mechanosensation [reproductive_tract] 6.026
+  C7 effector front leg MN 12.595
+  C7 effector abdomen MN 12.016
+  C7 effector hind leg MN 11.553
+  C7 effector middle leg MN 10.905
+  C7 effector abdomen NS 5.641
+  C12 sensory reproductive_tract_mechanosensation [reproductive_tract] 59.171
+  C12 sensory visual_chromatic [retina] 35.747
+  C12 sensory tactile [antenna] 30.171
+  C12 sensory oxygenation [abdomen] 29.330
+  C12 sensory bitter, Gr66a [abdominal_wall] 24.677
+  C12 effector retrocerebral cx NS 17.908
+  C12 effector abdomen NS 14.320
+  C12 effector abdomen MN 9.720
+  C12 effector front leg MN 7.176
+  C12 effector corpus allatum NS 6.828
+  C13 sensory tactile [antenna] 275.476
+  C13 sensory interoceptive [hemolymph_sensory] 82.664
+  C13 sensory bitter, Gr66a [abdominal_wall] 69.511
+  C13 sensory oxygenation [abdomen] 59.599
+  C13 sensory unknown_mechanosensory [anterior_digestive_tract] 20.101
+  C13 effector retrocerebral cx NS 61.845
+  C13 effector abdomen NS 42.228
+  C13 effector abdomen MN 26.581
+  C13 effector front leg MN 19.902
+  C13 effector hind leg MN 16.349
+  C14 sensory visual_chromatic [retina] 68.608
+  C14 sensory position [antenna] 3.897
+  C14 sensory cooling, Ir21a [antenna] 2.651
+  C14 sensory tactile [antenna] 2.227
+  C14 sensory tactile [middle_leg] 2.110
+  C14 effector abdomen MN 4.343
+  C14 effector front leg MN 4.239
+  C14 effector hind leg MN 3.850
+  C14 effector middle leg MN 3.753
+  C14 effector abdomen NS 3.230
+  C15 sensory tactile [antenna] 27.132
+  C15 sensory visual_chromatic [retina] 18.675
+  C15 sensory interoceptive [hemolymph_sensory] 17.227
+  C15 sensory oxygenation [abdomen] 13.026
+  C15 sensory reproductive_tract_mechanosensation [reproductive_tract] 12.899
+  C15 effector abdomen NS 6.090
+  C15 effector abdomen MN 5.597
+  C15 effector front leg MN 4.867
+  C15 effector hind leg MN 4.239
+  C15 effector middle leg MN 4.094
+  C16 sensory visual_chromatic [retina] 18.902
+  C16 sensory tactile [antenna] 10.571
+  C16 sensory reproductive_tract_mechanosensation [reproductive_tract] 7.271
+  C16 sensory oxygenation [abdomen] 4.947
+  C16 sensory interoceptive [hemolymph_sensory] 4.011
+  C16 effector abdomen MN 5.894
+  C16 effector front leg MN 3.956
+  C16 effector abdomen NS 3.926
+  C16 effector hind leg MN 3.615
+  C16 effector middle leg MN 3.444
+  C17 sensory visual_chromatic [retina] 27.432
+  C17 sensory vibro_tactile [hind_leg] 5.948
+  C17 sensory tactile [middle_leg] 4.950
+  C17 sensory vibro_tactile [middle_leg] 4.517
+  C17 sensory tactile [antenna] 4.343
+  C17 effector front leg MN 13.490
+  C17 effector abdomen MN 13.185
+  C17 effector hind leg MN 12.375
+  C17 effector middle leg MN 12.155
+  C17 effector abdomen NS 6.432
+  C18 sensory visual_chromatic [retina] 14.984
+  C18 sensory vibro_tactile [hind_leg] 5.921
+  C18 sensory auditory_low_frequency [antenna] 4.991
+  C18 sensory vibro_tactile [middle_leg] 4.581
+  C18 sensory auditory_high_frequency [antenna] 4.312
+  C18 effector abdomen MN 4.139
+  C18 effector front leg MN 3.521
+  C18 effector hind leg MN 3.245
+  C18 effector middle leg MN 3.141
+  C18 effector abdomen NS 1.995
+  C19 sensory visual_chromatic [retina] 23.832
+  C19 sensory tactile [antenna] 17.906
+  C19 sensory tactile [middle_leg] 6.177
+  C19 sensory tactile [front_leg] 4.958
+  C19 sensory alcoholic_fermentation_volatile [antenna] 3.928
+  C19 effector front leg MN 6.009
+  C19 effector abdomen MN 5.619
+  C19 effector hind leg MN 5.595
+  C19 effector middle leg MN 5.500
+  C19 effector abdomen NS 2.806
+  C20 sensory visual_chromatic [retina] 25.766
+  C20 sensory tactile [antenna] 25.542
+  C20 sensory cooling, Ir40a [antenna] 6.190
+  C20 sensory position [antenna] 4.191
+  C20 sensory tactile [middle_leg] 4.137
+  C20 effector abdomen MN 4.933
+  C20 effector abdomen NS 4.603
+  C20 effector front leg MN 4.464
+  C20 effector hind leg MN 4.168
+  C20 effector middle leg MN 3.989
+  C21 sensory visual_chromatic [retina] 15.809
+  C21 sensory pheromone_volatile [antenna] 9.744
+  C21 sensory decaying_fruit_volatile [antenna] 8.158
+  C21 sensory alcoholic_fermentation_volatile [antenna] 7.771
+  C21 sensory cooling, Ir40a [antenna] 7.208
+  C21 effector abdomen MN 0.913
+  C21 effector abdomen NS 0.860
+  C21 effector front leg MN 0.849
+  C21 effector hind leg MN 0.757
+  C21 effector middle leg MN 0.737
+  C22 sensory tactile [antenna] 23.408
+  C22 sensory visual_chromatic [retina] 22.074
+  C22 sensory alcoholic_fermentation_volatile [antenna] 11.416
+  C22 sensory reproductive_tract_mechanosensation [reproductive_tract] 11.049
+  C22 sensory yeasty_volatile [antenna] 7.497
+  C22 effector abdomen MN 4.529
+  C22 effector front leg MN 4.188
+  C22 effector abdomen NS 3.870
+  C22 effector hind leg MN 3.732
+  C22 effector middle leg MN 3.616
+  C23 sensory visual_chromatic [retina] 27.818
+  C23 sensory position [antenna] 4.652
+  C23 sensory tactile [antenna] 4.507
+  C23 sensory alcoholic_fermentation_volatile [antenna] 3.209
+  C23 sensory pheromone_volatile [antenna] 3.010
+  C23 effector retrocerebral cx NS 1.995
+  C23 effector abdomen NS 1.710
+  C23 effector abdomen MN 1.609
+  C23 effector front leg MN 1.493
+  C23 effector hind leg MN 1.308
+  C24 sensory visual_chromatic [retina] 21.090
+  C24 sensory alcoholic_fermentation_volatile [antenna] 18.411
+  C24 sensory yeasty_volatile [antenna] 14.156
+  C24 sensory reproductive_tract_mechanosensation [reproductive_tract] 12.411
+  C24 sensory pheromone_volatile [antenna] 12.391
+  C24 effector abdomen NS 1.970
+  C24 effector abdomen MN 1.654
+  C24 effector retrocerebral cx NS 1.399
+  C24 effector front leg MN 1.225
+  C24 effector hind leg MN 1.068
+  C25 sensory visual_chromatic [retina] 15.287
+  C25 sensory tactile [antenna] 9.872
+  C25 sensory alcoholic_fermentation_volatile [antenna] 9.470
+  C25 sensory reproductive_tract_mechanosensation [reproductive_tract] 8.716
+  C25 sensory yeasty_volatile [antenna] 7.552
+  C25 effector abdomen MN 6.339
+  C25 effector abdomen NS 4.004
+  C25 effector retrocerebral cx NS 3.232
+  C25 effector front leg MN 3.013
+  C25 effector hind leg MN 2.756
+  C26 sensory visual_chromatic [retina] 13.706
+  C26 sensory cooling, Ir40a [antenna] 9.257
+  C26 sensory dry, Ir40a [antenna] 6.077
+  C26 sensory evaporation, Ir68a [antenna] 5.489
+  C26 sensory decaying_fruit_volatile [antenna] 2.768
+  C26 effector abdomen MN 4.319
+  C26 effector abdomen NS 2.847
+  C26 effector front leg MN 2.550
+  C26 effector hind leg MN 2.321
+  C26 effector middle leg MN 2.215
+  C27 sensory visual_chromatic [retina] 108.868
+  C27 sensory position [antenna] 10.898
+  C27 sensory alcoholic_fermentation_volatile [antenna] 5.571
+  C27 sensory tactile [antenna] 5.548
+  C27 sensory tactile [middle_leg] 4.999
+  C27 effector front leg MN 0.940
+  C27 effector abdomen MN 0.907
+  C27 effector hind leg MN 0.852
+  C27 effector middle leg MN 0.834
+  C27 effector abdomen NS 0.505
+  C28 sensory visual_chromatic [retina] 8.757
+  C28 sensory position [antenna] 1.264
+  C28 sensory tactile [antenna] 1.021
+  C28 sensory tactile [middle_leg] 0.806
+  C28 sensory alcoholic_fermentation_volatile [antenna] 0.710
+  C29 sensory yeasty_volatile [antenna] 38.914
+  C29 sensory alcoholic_fermentation_volatile [antenna] 31.866
+  C29 sensory pheromone_volatile [antenna] 12.419
+  C29 sensory decaying_fruit_volatile [antenna] 11.593
+  C29 sensory aversive_volatile [antenna] 8.109
+  C29 effector abdomen MN 0.847
+  C29 effector front leg MN 0.775
+  C29 effector abdomen NS 0.744
+  C29 effector hind leg MN 0.679
+  C29 effector middle leg MN 0.663
+  C30 sensory alcoholic_fermentation_volatile [antenna] 11.051
+  C30 sensory decaying_fruit_volatile [antenna] 5.898
+  C30 sensory yeasty_volatile [antenna] 5.647
+  C30 sensory pheromone_volatile [antenna] 4.083
+  C30 sensory olfactory [antenna] 1.963
+  C30 effector abdomen MN 0.208
+  C30 effector abdomen NS 0.194
+  C30 effector front leg MN 0.189
+  C30 effector hind leg MN 0.164
+  C30 effector middle leg MN 0.160
+  C31 sensory pheromone_volatile [antenna] 34.374
+  C31 sensory aversive_volatile [antenna] 18.591
+  C31 sensory decaying_fruit_volatile [antenna] 13.981
+  C31 sensory alcoholic_fermentation_volatile [antenna] 13.891
+  C31 sensory yeasty_volatile [antenna] 13.372
+  C31 effector abdomen MN 0.495
+  C31 effector front leg MN 0.478
+  C31 effector hind leg MN 0.433
+  C31 effector middle leg MN 0.423
+  C31 effector abdomen NS 0.395
+  C32 sensory alcoholic_fermentation_volatile [antenna] 9.211
+  C32 sensory pheromone_volatile [antenna] 8.064
+  C32 sensory decaying_fruit_volatile [antenna] 7.631
+  C32 sensory yeasty_volatile [antenna] 4.539
+  C32 sensory dry, Ir40a [antenna] 4.104
+  C32 effector front leg MN 10.772
+  C32 effector abdomen MN 10.690
+  C32 effector hind leg MN 9.328
+  C32 effector middle leg MN 9.157
+  C32 effector abdomen NS 7.263
+  C34 sensory position [antenna] 51.278
+  C34 sensory visual_chromatic [retina] 20.166
+  C34 sensory auditory_high_frequency [antenna] 12.190
+  C34 sensory cooling, Ir21a [antenna] 10.018
+  C34 sensory auditory_low_frequency [antenna] 9.292
+  C34 effector front leg MN 19.397
+  C34 effector abdomen MN 17.977
+  C34 effector hind leg MN 17.688
+  C34 effector middle leg MN 17.373
+  C34 effector abdomen NS 8.586
+  C35 sensory visual_chromatic [retina] 32.203
+  C35 sensory tactile [antenna] 8.705
+  C35 sensory alcoholic_fermentation_volatile [antenna] 7.249
+  C35 sensory interoceptive [hemolymph_sensory] 6.476
+  C35 sensory reproductive_tract_mechanosensation [reproductive_tract] 6.215
+  C35 effector retrocerebral cx NS 2.407
+  C35 effector abdomen NS 2.122
+  C35 effector abdomen MN 1.802
+  C35 effector front leg MN 1.646
+  C35 effector hind leg MN 1.444
+  C9 sensory tactile [antenna] 97.885
+  C9 sensory tactile [middle_leg] 16.548
+  C9 sensory tactile [front_leg] 15.111
+  C9 sensory tactile [hind_leg] 11.131
+  C9 sensory sugar, low_salt, Gr64f, Ir56b [hind_leg] 8.689
+  C9 effector abdomen MN 77.346
+  C9 effector front leg MN 64.296
+  C9 effector hind leg MN 58.988
+  C9 effector middle leg MN 54.891
+  C9 effector abdomen NS 38.182
+  C4 sensory bitter, Gr66a [abdominal_wall] 264.271
+  C4 sensory reproductive_tract_mechanosensation [reproductive_tract] 105.944
+  C4 sensory tactile [abdomen] 70.158
+  C4 sensory putative_nociception [abdomen] 32.828
+  C4 sensory tactile [antenna] 26.899
+  C4 effector abdomen MN 70.774
+  C4 effector abdomen NS 21.887
+  C4 effector front leg MN 17.476
+  C4 effector hind leg MN 17.145
+  C4 effector middle leg MN 15.617
+  C5 sensory reproductive_tract_mechanosensation [reproductive_tract] 105.539
+  C5 sensory oxygenation [abdomen] 104.822
+  C5 sensory tactile [antenna] 90.283
+  C5 sensory bitter, Gr66a [abdominal_wall] 24.658
+  C5 sensory tactile [abdomen] 17.769
+  C5 effector abdomen NS 58.264
+  C5 effector abdomen MN 43.415
+  C5 effector abd Dsx OA 25.719
+  C5 effector ab-PDF 7.074
+  C5 effector hind leg MN 6.686
+  C8 sensory tactile [middle_leg] 41.613
+  C8 sensory tactile [front_leg] 32.383
+  C8 sensory visual_chromatic [retina] 27.669
+  C8 sensory tactile [hind_leg] 27.216
+  C8 sensory joint_angle [middle_leg] 26.257
+  C8 effector front leg MN 102.503
+  C8 effector hind leg MN 94.371
+  C8 effector middle leg MN 91.692
+  C8 effector abdomen MN 74.699
+  C8 effector abdomen NS 28.149
+  C10 sensory mechanical_strain [wing_base] 32.840
+  C10 sensory tactile [haltere] 30.664
+  C10 sensory bitter, Gr66a [abdominal_wall] 28.753
+  C10 sensory mechanical_strain [thorax] 18.131
+  C10 sensory visual_chromatic [retina] 16.527
+  C10 effector abdomen MN 20.115
+  C10 effector hind leg MN 19.512
+  C10 effector front leg MN 13.728
+  C10 effector middle leg MN 12.665
+  C10 effector wing power MN 11.643
+  C11 sensory tactile [middle_leg] 31.261
+  C11 sensory joint_angle [middle_leg] 28.666
+  C11 sensory tactile [front_leg] 25.710
+  C11 sensory joint_angle [hind_leg] 21.046
+  C11 sensory tactile [hind_leg] 19.222
+  C11 effector middle leg MN 38.017
+  C11 effector front leg MN 35.212
+  C11 effector hind leg MN 30.333
+  C11 effector abdomen MN 19.345
+  C11 effector abdomen NS 6.041

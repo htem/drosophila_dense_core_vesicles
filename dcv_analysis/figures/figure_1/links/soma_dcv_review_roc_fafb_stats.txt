@@ -1,0 +1,6 @@
+ROC of soma NP-DCV density against the human review. Date: 2026-11-28
+Per NEURON: n = 990 (191 yes, 799 no), AUC = 0.9277.
+Per CELL TYPE (>= 2 reviewed neurons; positive if at least half Yes, ties included): n = 121 (14 pos, 107 neg), AUC = 0.9546.
+0 reviewed neurons carry no cell_type under the id their density resolved through (cell_type joined on that id, not the reviewer's, since 2026-10-23) and are in the per-neuron curve only.
+These are the ONLY labeled negatives in the project: everywhere else, a cell type with no
+published peptide evidence is unlabeled rather than negative.

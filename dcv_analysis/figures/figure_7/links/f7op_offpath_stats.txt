@@ -1,0 +1,30 @@
+Where the large neuromodulation effects sit relative to the shortest sensory -> readout path
+--------------------------------------------------------------------------------------------
+Date: 2026-11-29 02:38:49
+
+Producer python/influence/neuromod_offpath.py; tables data/derived/influence/neuromod_offpath_{al,screen,banc,summary,examples}.csv.
+Graph = the model's operator (unsigned, >= 3 synapses, rho 0.852), other sensory channels deleted per channel.
+A partner is on a path when an edge INTO it is a path edge (the gain scales its inputs): a partner that is a readout neuron counts, a channel neuron in P does not.
+Top 10% = |effect| >= the experiment's 90th percentile (ties included). Gain x1.3416 throughout.
+Efferent rule: efferent neurons are never modulators; wholly efferent FAFB screen types are dropped and BANC clusters keep only non-efferent members (counts in the f7sd and f7ce sidecars). The AL arm has no efferent modulator.
+
+OFF-PATH fraction, fewest-hop set / strongest single path / strongest within 1%:
+  AL             gain   large (top 10%)            n=  325  5% / 48% / 47%   (median off-path share of the CHANGE, per-neuron: hop 5%, strong 26%)
+  AL             gain   other (below top 10%)      n= 2115  24% / 81% / 80%   (median off-path share of the CHANGE, per-neuron: hop 17%, strong 71%)
+  AL             gain   all                        n= 2440  22% / 77% / 76%   (median off-path share of the CHANGE, per-neuron: hop 15%, strong 67%)
+  AL             gain   large (paper: >= 3 ranks)  n=  734  9% / 59% / 58%   (median off-path share of the CHANGE, per-neuron: hop 9%, strong 37%)
+  AL             time constant large (top 10%)            n=  249  2% / 47% / 44%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  AL             time constant other (below top 10%)      n= 2191  24% / 78% / 77%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  AL             time constant all                        n= 2440  21% / 74% / 74%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  AL             time constant large (paper: >= 3 ranks)  n= 1780  17% / 70% / 69%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  FAFB screen    gain   large (top 10%)            n= 2374  51% / 98% / 98%   (median off-path share of the CHANGE, per-neuron: hop 48%, strong 74%)
+  FAFB screen    gain   other (below top 10%)      n=21364  88% / 100% / 100%   (median off-path share of the CHANGE, per-neuron: hop 57%, strong 77%)
+  FAFB screen    gain   all                        n=23738  84% / 100% / 100%   (median off-path share of the CHANGE, per-neuron: hop 57%, strong 77%)
+  BANC clusters  gain   large (top 10%)            n= 3864  37% / 77% / 76%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  BANC clusters  gain   other (below top 10%)      n=34776  64% / 90% / 89%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+  BANC clusters  gain   all                        n=38640  61% / 88% / 87%   (median off-path share of the CHANGE, per-neuron: hop -, strong -)
+
+Worked examples (AL, gain x1.34, OFF-PATH under both definitions):
+  lLN10 on ORN_VM2 -> lateral horn: rank 39 -> 47 (-8). Strongest path ORN_VM2 > CB2589 > LHPV4d3 (weight 0.0123); 2 hop(s) on the shortest path set of 251 neurons; shortest route through a partner 3 hops; strongest route through a partner ORN_VM2 > CB1266 > (M_lPNm12,M_lPNm13)b > LHPV6q1, 343x weaker.
+  v2LN32 on TRN_VP3a -> lateral horn: rank 41 -> 34 (+7). Strongest path TRN_VP3a > VP3+_l2PN > LHPV2f2 (weight 0.0249); 2 hop(s) on the shortest path set of 293 neurons; shortest route through a partner 3 hops; strongest route through a partner TRN_VP3a > l2LN21 > VP2+_adPN > LHAV3p1, 14x weaker.
+  ORN_DM1_src on ORN_DL3 -> lateral horn: rank 27 -> 34 (-7). Strongest path ORN_DL3 > DL3_lPN > LHPV5b4 (weight 0.00563); 2 hop(s) on the shortest path set of 266 neurons; shortest route through a partner 3 hops; strongest route through a partner ORN_DL3 > CB2845 > M_l2PNm14 > SMPp&v1A_P03, 21x weaker.

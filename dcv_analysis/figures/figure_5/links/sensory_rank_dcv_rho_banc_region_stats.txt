@@ -1,0 +1,49 @@
+Spearman rho, adjusted influence vs DCV density over cell types, per sensory channel (BANC, silenced)
+-----------------------------------------------------------------------------------------------------
+Date: 2026-11-28 10:33:33
+
+Channels: 34 silenced cell_function x body-region channels (9 internal organ, 25 external surface), >= 1 seed in the influence graph
+FLAGGED (< 4 seeds; open point in the rho panel, dagger in the profile strips): aorta (CB0991) (2 seeds of 5 labeled); nociception, neck & thorax (2 seeds of 2 labeled); AC neurons (hemolymph) (3 seeds of 3 labeled); gustatory tactile, legs (2 seeds of 2 labeled); proprioception, head (2 seeds of 2 labeled)
+Neurons: 88,121 non-afferent BANC neurons with a soma DCV score; 20 equal-count rank bins per channel
+DCV-rich: cell type median soma NP-DCV density > 0.007137 (BANC NP-DCV threshold); overall 7.4% of these neurons
+Not a channel: gustatory, hemolymph (0 of 1 labeled neurons in the influence graph (< 1 seed); SLP444)
+Not a channel: proprioception, abdomen (solved (2 of 2 labeled neurons in the graph) but reaches no target: no outgoing edge of >= 5 synapses; SNpp54)
+rho: over cell types, type median adjusted influence vs type median soma DCV density (NP classes)
+Internal vs external, rho (types): median 0.182 vs 0.035, difference 0.147; site-label permutation p = 0.0967 (10000 perms), Wilcoxon p = 0.00069
+Internal vs external, rho on specificity (types): median 0.227 vs -0.129, difference 0.355; permutation p = 0.0024, Wilcoxon p = 0.00011
+Caveat: channels share targets and some share modality, so the 34 rho values are not independent observations
+gustatory, pharynx [internal]: seeds 46 (of 47 labeled); types 10955; rho (types) 0.24; rho specificity 0.31; rho (neurons) 0.35
+aorta (CB0991) [internal]: seeds 2 (of 5 labeled); types 10955; rho (types) 0.22; rho specificity 0.28; rho (neurons) 0.34
+hygrosensory, head [external]: seeds 90 (of 90 labeled); types 10955; rho (types) 0.22; rho specificity 0.15; rho (neurons) 0.30
+mechano., gut [internal]: seeds 23 (of 24 labeled); types 10955; rho (types) 0.21; rho specificity 0.31; rho (neurons) 0.34
+gustatory, head [external]: seeds 261 (of 293 labeled); types 10955; rho (types) 0.21; rho specificity 0.24; rho (neurons) 0.34
+oxygenation, abdomen [external]: seeds 19 (of 19 labeled); types 10955; rho (types) 0.20; rho specificity 0.28; rho (neurons) 0.34
+gustatory, gut [internal]: seeds 39 (of 40 labeled); types 10955; rho (types) 0.19; rho specificity 0.24; rho (neurons) 0.31
+AC neurons (hemolymph) [internal]: seeds 3 (of 3 labeled); types 10955; rho (types) 0.18; rho specificity 0.17; rho (neurons) 0.32
+ISN (hemolymph) [internal]: seeds 4 (of 4 labeled); types 10955; rho (types) 0.18; rho specificity 0.23; rho (neurons) 0.33
+nociception, neck & thorax [external]: seeds 2 (of 2 labeled); types 10955; rho (types) 0.18; rho specificity 0.20; rho (neurons) 0.34
+olfactory, head [external]: seeds 2955 (of 3010 labeled); types 10955; rho (types) 0.18; rho specificity 0.12; rho (neurons) 0.27
+SPSN (uterus) [internal]: seeds 6 (of 6 labeled); types 10955; rho (types) 0.17; rho specificity 0.22; rho (neurons) 0.33
+thermosensory, head [external]: seeds 28 (of 28 labeled); types 10955; rho (types) 0.15; rho specificity 0.067; rho (neurons) 0.27
+gustatory, abdomen [external]: seeds 55 (of 57 labeled); types 10955; rho (types) 0.15; rho specificity 0.073; rho (neurons) 0.32
+mechano., repro. tract [internal]: seeds 28 (of 28 labeled); types 10955; rho (types) 0.15; rho specificity 0.11; rho (neurons) 0.33
+tactile, head [external]: seeds 462 (of 523 labeled); types 10955; rho (types) 0.12; rho specificity −0.0051; rho (neurons) 0.32
+tactile, pharynx [internal]: seeds 47 (of 52 labeled); types 10955; rho (types) 0.11; rho specificity −0.0080; rho (neurons) 0.27
+nociception, abdomen [external]: seeds 122 (of 124 labeled); types 10955; rho (types) 0.088; rho specificity −0.060; rho (neurons) 0.32
+nociception, legs [external]: seeds 36 (of 36 labeled); types 10955; rho (types) 0.068; rho specificity −0.087; rho (neurons) 0.31
+gustatory, legs [external]: seeds 775 (of 777 labeled); types 10955; rho (types) 0.063; rho specificity −0.073; rho (neurons) 0.33
+gustatory tactile, legs [external]: seeds 2 (of 2 labeled); types 10955; rho (types) 0.059; rho specificity −0.068; rho (neurons) 0.32
+nociception, wing & haltere [external]: seeds 8 (of 8 labeled); types 10955; rho (types) 0.035; rho specificity −0.13; rho (neurons) 0.30
+tactile, abdomen [external]: seeds 735 (of 806 labeled); types 10955; rho (types) 0.020; rho specificity −0.14; rho (neurons) 0.30
+gustatory, wing & haltere [external]: seeds 302 (of 304 labeled); types 10955; rho (types) −0.096; rho specificity −0.23; rho (neurons) 0.25
+visual, eye [external]: seeds 1834 (of 1839 labeled); types 10955; rho (types) −0.12; rho specificity −0.19; rho (neurons) −0.20
+tactile, legs [external]: seeds 3146 (of 3184 labeled); types 10955; rho (types) −0.13; rho specificity −0.23; rho (neurons) 0.26
+tactile, wing & haltere [external]: seeds 320 (of 325 labeled); types 10955; rho (types) −0.16; rho specificity −0.29; rho (neurons) 0.22
+proprioception, legs [external]: seeds 1146 (of 1156 labeled); types 10955; rho (types) −0.18; rho specificity −0.27; rho (neurons) 0.23
+tactile, neck & thorax [external]: seeds 292 (of 298 labeled); types 10955; rho (types) −0.19; rho specificity −0.31; rho (neurons) 0.19
+auditory, head [external]: seeds 985 (of 1187 labeled); types 10955; rho (types) −0.22; rho specificity −0.26; rho (neurons) 0.13
+proprioception, neck & thorax [external]: seeds 137 (of 147 labeled); types 10955; rho (types) −0.22; rho specificity −0.32; rho (neurons) 0.17
+tactile, eye [external]: seeds 575 (of 1223 labeled); types 10955; rho (types) −0.24; rho specificity −0.33; rho (neurons) 0.098
+proprioception, wing & haltere [external]: seeds 615 (of 621 labeled); types 10955; rho (types) −0.25; rho specificity −0.35; rho (neurons) 0.15
+proprioception, head [external]: seeds 2 (of 2 labeled); types 10955; rho (types) −0.27; rho specificity −0.39; rho (neurons) 0.098
+producer: R/process/sensory_modality_rank_influence.R (DCV_MODALITY_GROUPING=function_region); R/figures/panels_sensory_rank_dcv.R

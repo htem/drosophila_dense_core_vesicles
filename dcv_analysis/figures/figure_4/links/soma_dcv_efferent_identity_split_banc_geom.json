@@ -1,0 +1,12 @@
+{
+  "w_in": 3.43,
+  "h_in": 9.8344,
+  "left": 0.7392,
+  "right": 3.3747,
+  "top": 5.8266,
+  "bottom": 8.9409,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_efferent_identity_split_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

@@ -1,0 +1,3 @@
+label	text
+title	Per-neuropeptide max F1, primary-neurite and linker model, FAFB.
+subtitle	FAFB supervised network, trained on FAFB alone. Scored neurons: all neurons of protein-level labelled cell types with at least 20 neuropeptide-called primary-neurite and linker DCVs. Per-output maximum F1 over 306 out-of-fold neurons (a ceiling), mean of 3 fold assignments (small dots, each alone); printed, the F1; precision and recall in the stats sidecar. Bar, 95% of a cell-type permutation null. Filled, BH q < 0.05 and no leak in label shuffles (5 of 27 outputs, 5 on held-out cell types). In parentheses, carrier neurons. No RNA-level test for FAFB.

@@ -1,0 +1,12 @@
+{
+  "w_in": 2.5622,
+  "h_in": 2.671,
+  "left": 0.6193,
+  "right": 2.5069,
+  "top": 0.0553,
+  "bottom": 1.6333,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "np_rich_stage_trajectory_singlecell_stages_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

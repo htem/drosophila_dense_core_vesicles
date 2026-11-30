@@ -1,0 +1,5 @@
+"scenario","fafb_cut","n_screened","n_ranked_ok","screened_rich","top50_rich","top300_rich","top50_no_median","rich_in_graph","would_join","best_rank_dropped"
+"paper",0.00643929051248982,1941,1793,1054,29,162,6,1747,694,2
+"cut_low",0.00587031021874427,1941,1793,1122,29,171,6,1946,825,2
+"cut_high",0.00868671022297588,1941,1793,785,20,114,6,1128,344,1
+"banc_own_youden",0.00643929051248982,1941,1793,1054,29,162,6,1747,694,2

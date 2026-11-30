@@ -1,0 +1,9 @@
+feature,banc,fafb,same_direction,log2_diff,keep
+bouton,2.449,2.948,True,0.2675,True
+bouton_vs_swell,16.17,3.565,True,2.182,False
+branch,1.131,0.9912,False,0.1903,False
+caliber,1.067,1.849,True,0.7924,True
+mito,1.474,1.971,True,0.4195,True
+nucleus,1.634,1.604,True,0.02669,True
+postsyn,1.142,0.9862,False,0.2118,False
+presyn,1.447,2.045,True,0.4995,True

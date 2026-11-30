@@ -1,0 +1,37 @@
+Figure S12. DCV fusion and probable multivesicular bodies. Related to Figure 3.
+
+(a-d) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a
+SIFa soma process, and s-LNv_b fusion sites by distance from the presynapse. (e) Candidate
+multivesicular bodies.
+
+(a) Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv_b neurons. Locator,
+the neuron and the five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, the neuron's
+FlyWire v783 outline; arrows, the pore. Sites 4 and 5: a vesicle at the membrane, the opening
+not resolved.
+
+(b) The terminal arbor around sites 1-3 of (a) (the two s-LNv_b neurons of Figure 3l): DCVs
+(magenta), omega (fusion) profiles (black dots) and docked DCVs (open circles) from CATMAID
+annotations; sites ringed and numbered as in (a); scale bar 5 µm.
+
+(c) An omega profile in a SIFa (DNc01) soma process, 5.4 µm past the soma surface (FAFB):
+locator and two consecutive sections.
+
+(d) s-LNv_b fusion sites, docked DCVs and detected DCVs by distance from the presynapse,
+against caliber-matched cable (FAFB; 7 neurons, 59 fusion sites, 89 docked DCVs, 14,543
+detected DCVs). Observed / expected against positions on the same neuron in the same
+compartment x caliber-decile stratum; pooled, 95% bootstrap CI over neurons; small points,
+neurons. s-LNv_b neurons are not efferent, so the paper's efferent exclusion for presynapse
+analyses removes none here.
+
+(e) Candidate multivesicular bodies (MVBs) that the BANC mitochondria model labels as
+mitochondria. Top, a dense body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC
+720575941470714891; voxel 122894, 18141, 3840 at 4 x 4 x 45 nm), in six consecutive 45 nm
+sections. It has dense, untextured content and no cristae, small clear vesicles lie beside it,
+and the mitochondria model labels its interior in the first four of these sections; the label
+ends before the body does. Arrows from the upper right mark the body; arrows from the lower
+left, a mitochondrion with cristae, for comparison. Bottom, six further candidates in two
+insulin-producing cells (m_NSC_DILP), one section each; the model labels five of them. Electron
+microscopy at 8 nm per pixel; amber, host cell outline; scale bar, 200 nm. We suspect these
+bodies are MVBs or lysosomes; their identity is not confirmed.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

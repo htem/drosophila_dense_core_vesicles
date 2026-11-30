@@ -1,0 +1,16 @@
+FAFB: 6,072 DCV-rich neurons with >= 10 primary-neurite NP-DCVs; 3,524 also with the clumping index (>= 30 cable-table cohort); 1,402 types drawn (every type; 386 singletons; 1,016 with >= 2 neurons, the old floor)
+  type medians: pile median 2.48 (IQR 1.61 to 3.29; 97% > 0); clump median 0.49 (IQR 0.28 to 0.68; 95% > 0); caliber-shuffle pile median over types 0.14
+  Spearman pile vs clump: types -0.04 (p = 0.14), neurons -0.01; pile vs density (types) -0.05; clump vs density (types) 0.16
+  L-R pile: 936 types with both sides, Spearman of side medians 0.43 (p = 7.2e-43)
+  L-R clump: 936 types with both sides, Spearman of side medians 0.23 (p = 2.5e-12)
+  L-R density: 936 types with both sides, Spearman of side medians 0.83 (p = 2.7e-234)
+BANC: 6,013 DCV-rich neurons with >= 10 primary-neurite NP-DCVs; 2,677 also with the clumping index (>= 30 cable-table cohort); 1,120 types drawn (every type; 420 singletons; 700 with >= 2 neurons, the old floor)
+  type medians: pile median 1.86 (IQR 1.06 to 2.63; 91% > 0); clump median 0.44 (IQR 0.25 to 0.67; 94% > 0); caliber-shuffle pile median over types 0.04
+  Spearman pile vs clump: types -0.10 (p = 0.0011), neurons -0.10; pile vs density (types) 0.05; clump vs density (types) 0.27
+  L-R pile: 581 types with both sides, Spearman of side medians 0.33 (p = 3.2e-16)
+  L-R clump: 581 types with both sides, Spearman of side medians 0.21 (p = 2.2e-07)
+  L-R density: 581 types with both sides, Spearman of side medians 0.75 (p = 1.7e-107)
+exemplar type not DCV-rich (drawn as exemplar only): lLN2X12, 13 neurons, pile -0.36, clump 0.44, density 5.05 /um
+FAFB-BANC pile: 741 shared types (any n), Spearman of type medians 0.22 (p = 9.3e-10); weighted by min(n) 0.25; sensitivity, >= 2 neurons in both (the old floor): 435 types, 0.20
+FAFB-BANC clump: 741 shared types (any n), Spearman of type medians 0.11 (p = 0.0026); weighted by min(n) 0.11; sensitivity, >= 2 neurons in both (the old floor): 435 types, 0.14
+FAFB-BANC density: 741 shared types (any n), Spearman of type medians 0.77 (p = 4.5e-146); weighted by min(n) 0.79; sensitivity, >= 2 neurons in both (the old floor): 435 types, 0.79

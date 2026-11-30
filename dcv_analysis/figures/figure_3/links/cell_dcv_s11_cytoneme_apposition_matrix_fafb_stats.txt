@@ -1,0 +1,8 @@
+Which somata NP-DCV-filled soma processes run against (FAFB)
+------------------------------------------------------------
+Date: 2026-11-12 15:27:44
+
+Rows: the 8 source types with the most apposition (of 32 with a mesh-confirmed process); columns: each row's top 2 apposed-soma types (union, 16). Full matrix (266 cells): data/derived/cytoneme_contacts/apposition_matrix_fafb.csv and apposition_matrix_fafb_full.pdf.
+Fill: soma apposition (process boundary within 100 nm of the other neuron's soma, 0.1 um geodesic segments) summed over the type's cytoneme-bearing neurons / their number, log scale.
+Dot: the two types share synapses in FAFB 783 (either direction; filled if some neuron pair has >= 5). Black frame: apposition above a null that replaces each apposed soma by a random soma whose centre lies within 10 um of the source soma surface (2,000 permutations, BH q < 0.1 over all cells). Triangle: source neurons of both hemispheres contribute to the cell.
+Cells above the null: 7 of 266; with synapses: 135; both hemispheres: 20.

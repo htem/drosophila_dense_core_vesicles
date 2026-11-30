@@ -1,0 +1,23 @@
+NP-DCVs only (is_np, cut033) -- which axis predicts where a neuron puts its NP-DCVs (FAFB v2)
+Re-save of cell_dcv_placement_axes_fafb at its figure S12 v3 slot (R/figures/panels_arbor_placement_resave.R); statistics unchanged.
+---------------------------------------------------------------------------------------------
+
+Date: 2026-11-29 17:27:52
+Producer: R/figures/panels_within_neuron_placement.R
+
+local cable caliber        axon  53.2-fold   dendrite  62.1-fold
+branch order (Strahler)    axon   2.8-fold   dendrite   2.4-fold
+branch order, normalized   axon   2.6-fold   dendrite   2.1-fold
+distance from the soma     axon   2.3-fold   dendrite   2.4-fold
+
+Swing is max/min of the rate across the five bins, relative to the neuron's own average.
+Bins (O12): radius and distance are equal-cable quintiles of the pooled cohort; Strahler orders 1-5+;
+normalised order in fixed 0.2 steps. Tick values: median per bin (data/derived/presynapse/placement_axes_numeric.csv).
+Radius is the SWC node radius; absolute calibration unverified.
+Raw and per-neuron-normalized branch order agree because within one neuron they are a
+monotone transform of each other -- the normalization cannot separate them.
+Caliber is the L2-chunk radius proxy, so it is monotone-only and not absolutely scaled.
+Drawn for the pool AT the neuron's own presynapses; the leftover pool behaves the same.
+Source: data/derived/presynapse/axis_rel_rate.csv (pool = n_syn), from o2/scripts/placement_axes_numeric.py fit --regenerate.
+Efferent rule (their axons leave the volume): 33 of the 6,975 cohort neurons are flow == efferent and are excluded (O2 2026-11-20: fit --regenerate --reuse-work --efferent-ids, run_final_20261107 o12 segments with the 33 neurons' 358,166 segments dropped; 6,942 neurons with segments). Largest change against the full cohort: dendrite leftover pool, distance bin 1, 2.11 -> 1.94; the drawn n_syn rows move by <= 0.02.
+NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin under the final call (flags detection_np_flag_fig3final_fafbcellcore3.parquet, log2 cut 0.33); O2 run fig3_np_rebuild/run_final_20261107; reproduced with an explicit is_np filter.

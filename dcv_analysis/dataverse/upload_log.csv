@@ -1,0 +1,13 @@
+when,row_id,deposit_path,md5,size_bytes,dataset_pid,data_file_id,route,status
+2026-11-25T00:00:16.318085+00:00,A6b,dcv_detections/thresholds/peptidergic_threshold.json,0b3fb0340babe81e09328288d23e69d6,844,doi:10.7910/DVN/AJTJKJ,14482823,add,OK
+2026-11-25T00:00:26.305658+00:00,A5a,dcv_detections/banc/banc_888_axonal_dcv_density.csv,952da6012ac87e70153799094725bb52,46219448,doi:10.7910/DVN/AJTJKJ,14482824,add,OK
+2026-11-25T00:00:27.432577+00:00,A5b,dcv_detections/fafb/fafb_783_axonal_dcv_density.csv,ea4f4f360e6da716da6df56199273fb5,3793972,doi:10.7910/DVN/AJTJKJ,14482825,add,OK
+2026-11-25T00:00:28.074867+00:00,A6a,dcv_detections/thresholds/peptidergic_threshold.rds,b2b29778f2073dd6028ada0994214df2,1630,doi:10.7910/DVN/AJTJKJ,14482826,add,OK
+2026-11-25T00:00:28.716242+00:00,A6c,dcv_detections/thresholds/cell_dcv_threshold.rds,4fd5e7a5e6f7d091b61c6e7649a1a168,97621,doi:10.7910/DVN/AJTJKJ,14482827,add,OK
+2026-11-25T00:00:29.676997+00:00,A6d,dcv_detections/thresholds/cell_dcv_threshold_banc.rds,713acd5c9f4b46f8ed62529e2e71e0d7,188647,doi:10.7910/DVN/AJTJKJ,14482828,add,OK
+2026-11-25T00:01:35.268919+00:00,A17b,dcv_data/ground_truth/dcv_ground_truth_banc_soma.zip,1e535011b163882bb52d26fb1d454276,1358220277,doi:10.7910/DVN/AJTJKJ,,direct-s3,OK
+2026-11-25T00:01:39.422461+00:00,A17c,dcv_data/ground_truth/dcv_ground_truth_fafb_cell.zip,d42b9d254ab9f21f36757985174c7cd3,76286621,doi:10.7910/DVN/AJTJKJ,,direct-s3,OK
+2026-11-25T00:01:46.170053+00:00,A17e,dcv_data/ground_truth/dcv_ground_truth_banc_cell.zip,113d8840102513eca7ea66b9d41fcf32,57694700,doi:10.7910/DVN/AJTJKJ,,direct-s3,OK
+2026-11-25T00:02:03.537456+00:00,A17f,dcv_data/ground_truth/dcv_ground_truth_fafb_soma_relabeled.zip,cf870660e6633bd740e89578731d60a0,383009783,doi:10.7910/DVN/AJTJKJ,,direct-s3,OK
+2026-11-25T00:02:08.028139+00:00,D1,drosophila_neuropeptides/drosophila_neuropeptides.zip,9742568f586af74562970df9595f05d9,8196009,doi:10.7910/DVN/AJTJKJ,,direct-s3,OK
+2026-11-25T00:02:08.839422+00:00,D2,drosophila_neuropeptides/gt_np_data.csv,634af9d8162fad8ab5a6d7858a5eb36b,45787,doi:10.7910/DVN/AJTJKJ,14482834,add,OK

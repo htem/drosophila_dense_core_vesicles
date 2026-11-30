@@ -1,0 +1,17 @@
+dataset,what,value
+banc,presyn_postsyn_q10,136.619910701186
+banc,presyn_postsyn_q25,157.73712308775
+banc,presyn_postsyn_q50,186.034942954274
+banc,presyn_postsyn_q75,212.602916254693
+banc,presyn_postsyn_q90,235.102105477599
+banc,presyn_row_q10,114.978258814438
+banc,presyn_row_q25,132.819426289982
+banc,presyn_row_q50,150.016665740844
+banc,presyn_row_q75,166.424156900373
+banc,presyn_row_q90,186.721718072644
+banc,row_postsyn_q10,45.2548339959391
+banc,row_postsyn_q25,57.4891294072192
+banc,row_postsyn_q50,90
+banc,row_postsyn_q75,111.897274318904
+banc,row_postsyn_q90,137.637204272682
+banc,rows,129173

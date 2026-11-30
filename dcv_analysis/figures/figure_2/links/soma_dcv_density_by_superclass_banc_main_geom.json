@@ -1,0 +1,12 @@
+{
+  "w_in": 5.58,
+  "h_in": 2.2,
+  "left": 0.6174,
+  "right": 5.5247,
+  "top": 0.0553,
+  "bottom": 1.51,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_density_by_superclass_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

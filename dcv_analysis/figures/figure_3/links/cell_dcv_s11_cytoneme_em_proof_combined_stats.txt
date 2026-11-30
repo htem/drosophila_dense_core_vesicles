@@ -1,0 +1,32 @@
+Soma processes of the main cytoneme hits in EM
+----------------------------------------------
+Date: 2026-11-13 23:56:37
+
+Producer: R/figures/panels_cytoneme_em_proof.R; tiles python/em_panels/cytoneme_em_proof.py (points -> O2 fetch -> tiles).
+EM: FAFB = public FlyWire-aligned FAFB v14, 8 nm (bossdb fafbv14 mip 1; a missing chunk falls back to mip 0 2x2 mean, then mip 2);
+BANC = EM-4nm (native 4 nm) on O2. Segmentation: FlyWire v783 flat (16 x 16 x 40 nm) / BANC v888 flat (16 x 16 x 45 nm); host = the
+neuron's root plus enclosed holes <= 0.5 um^2 (organelles); grey = boundaries between other labels.
+Tile centres (python points stage): the process = 3e's (FAFB: mesh-confirmed survey process with most NP-DCVs; BANC: the 0.8-um
+single-linkage cluster of >= 10 in_thin NP-DCVs reaching farthest past the soma surface). Junction = on the shortest mesh-surface path
+from the process to the soma, the first vertex inside the calibrated soma surface + 0.5 um; its section = the nearest (within 12) whose in-plane mesh slice joins soma and
+process, else its own section. Tile 2 = the next section. Tile 3 = half-way along the path; tile 4 = the process NP-DCV nearest
+the centroid of the process's NP-DCVs.
+Per row (row, dataset, root, junction section, EM source per tile; then the merge check and the by-eye score):
+  s-LNv_b (BANC 720575941505232578): tiles at sections 2496/2497/2508/2513; neck out of plane (no section within +-12 shows it); junction section used; EM native, native, native, native
+    merge check: NOT RUN -- HTTPError: 400 Client Error: BAD REQUEST for url: https://data.proofreading.zetta.ai/segmentation/table/wclee_fly_cns_001/info
+    by eye (one scorer): junction not resolved; tiles 1-3 are neuropil with thin host profiles (BANC v888 outline); the soma-process neck is not in any tile, so continuity is not shown; tile 4 thin host profile with 2 NP-DCVs
+  DNc02 (FAFB 720575940625733351): tiles at sections 3060/3061/3086/3115; neck out of plane (no section within +-12 shows it); junction section used; EM mip1 (8 nm), mip1 (8 nm), mip1 (8 nm), mip1 (8 nm)
+    merge check: FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: 1 early root(s); process tiles share the junction's dominant early root: True; per tile {"1": [["720575940629802271", 1.0]], "2": [["720575940629802271", 1.0]], "3": [["720575940629802271", 1.0]], "4": [["720575940629802271", 1.0]]}
+    by eye (one scorer): junction continuous; junction tiles: the soma edge, host cytoplasm continuous with no internal membrane; tiles 3-4 a single process profile filled with NP-DCVs
+  DNc01 (FAFB 720575940632991815): tiles at sections 3215/3216/3222/3225; neck out of plane (no section within +-12 shows it); junction section used; EM mip1 (8 nm), mip1 (8 nm), mip1 (8 nm), mip1 (8 nm)
+    merge check: FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: 1 early root(s); process tiles share the junction's dominant early root: True; per tile {"1": [["720575940631481952", 1.0]], "2": [["720575940631481952", 1.0]], "3": [["720575940631481952", 1.0]], "4": [["720575940631481952", 1.0]]}
+    by eye (one scorer): junction continuous; junction tiles: soma edge and the base of the process in one host profile, no internal membrane; tile 4 a process profile packed with NP-DCVs
+  KCg-m (FAFB 720575940606967730): tiles at sections 5229/5230/5251/5261; neck out of plane (no section within +-12 shows it); junction section used; EM mip1 (8 nm), mip1 (8 nm), mip1 (8 nm), mip1 (8 nm)
+    merge check: FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: 1 early root(s); process tiles share the junction's dominant early root: True; per tile {"1": [["720575940626019705", 1.0]], "2": [["720575940626019705", 1.0]], "3": [["720575940626019705", 1.0]], "4": [["720575940626019705", 1.0]]}
+    by eye (one scorer): junction neck out of plane; junction tiles show small host profiles at the soma edge; no membrane inside the host; the neck itself runs out of the section plane
+  OCC02b (FAFB 720575940632231193): tiles at sections 4195/4196/4190/4187; neck in plane; EM mip1 (8 nm), mip1 (8 nm), mip1 (8 nm), mip1 (8 nm)
+    merge check: FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: 2 early root(s); process tiles share the junction's dominant early root: True; per tile {"1": [["720575940628095884", 0.8849], ["720575940614165349", 0.1151]], "2": [["720575940628095884", 0.8888], ["720575940614165349", 0.1112]], "3": [["720575940628095884", 1.0]], "4": [["720575940628095884", 1.0]]}
+    by eye (one scorer): junction continuous; neck in plane: cytoplasm runs from the soma into the process without a membrane in both sections; the minority early-root piece (11%) is a separate profile beside it
+  Dm20 (FAFB 720575940618322833): tiles at sections 3211/3212/3230/3252; neck out of plane (no section within +-12 shows it); junction section used; EM mip1 (8 nm), mip1 (8 nm), mip1 (8 nm), mip1 (8 nm)
+    merge check: FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: 1 early root(s); process tiles share the junction's dominant early root: True; per tile {"1": [["720575940616390139", 1.0]], "2": [["720575940616390139", 1.0]], "3": [["720575940616390139", 1.0]], "4": [["720575940616390139", 1.0]]}
+    by eye (one scorer): junction neck out of plane; junction tiles: a host profile beside a neighbouring (dark) soma; Dm20's own soma is out of these sections; tiles 3-4 single process profiles with NP-DCVs

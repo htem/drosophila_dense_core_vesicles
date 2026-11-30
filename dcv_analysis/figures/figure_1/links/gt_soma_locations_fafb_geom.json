@@ -1,0 +1,12 @@
+{
+  "w_in": 3.4756,
+  "h_in": 2.6121,
+  "left": 0.6437,
+  "right": 2.8318,
+  "top": 1.4106,
+  "bottom": 2.5568,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "gt_soma_locations_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

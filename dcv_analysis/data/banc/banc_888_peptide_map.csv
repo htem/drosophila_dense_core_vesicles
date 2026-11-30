@@ -1,0 +1,171 @@
+cell_type,region,known_peptides,known_peptides_evidence,neuropeptide_verified,neuropeptide_verified_source,neuropeptide_verified_evidence,neuropeptide_verified_confidence,neuropeptide_verified_evidence_type,protein_peptides
+AN27X004,ventral_nerve_cord,dh44,gene_expression,dh44,"Bennett et al., 2026",HCR-FISH,3,gene,NA
+AN27X013,ventral_nerve_cord,itp,gene_expression,itp,Zandawala Lab,transgenics,3,gene,NA
+APDN3,central_brain,"astc, dh44",protein_expression,"astc, dh44","Reinhard et al., 2023",immuno,4,protein,"astc, dh44"
+AVLP594,central_brain,natalisin,protein_expression,natalisin,"Jiang et al., 2013",immuno,4,protein,natalisin
+AstA1,central_brain,asta,protein_expression,asta,"Hergarden et al., 2012",immuno,4,protein,asta
+C2,optic_lobes,astc,NA,astc,"Davis et al., 2020",TAPIN-seq,2,NA,NA
+CB0060,central_brain,asta,protein_expression,asta,Landayan et al. 2021,immuno,4,protein,asta
+CB0108,central_brain,asta,protein_expression,asta,"Alia et al., 2025",immuno,4,protein,asta
+CB0153,central_brain,ccap,gene_expression,ccap,"Dolan et al., 2017",transgenics,3,gene,NA
+CB0602,central_brain,asta,protein_expression,asta,"Hergarden et al., 2012",immuno,4,protein,asta
+CB0878,central_brain,"hug, snpf",protein_expression,"hug, snpf","Carlsson et al., 2013",immuno,4,protein,"hug, snpf"
+CB1215,central_brain,"asta, astc, dh31, dh44",protein_expression,"asta, astc, dh31, dh44","Reinhard et al., 2021",immuno,4,protein,"asta, astc, dh31"
+CB2123,central_brain,npf,protein_expression,npf,"Endres et al., 2026","immuno, intersection",4,protein,npf
+CB2748,central_brain,"ccap, hug",protein_expression,"ccap, hug","Luan et al., 2006",immuno,4,protein,"ccap, hug"
+CB2993,central_brain,npf,protein_expression,npf,"Endres et al., 2026","immuno, intersection",4,protein,npf
+CB3017,central_brain,npf,protein_expression,npf,"Endres et al., 2026","immuno, intersection",4,protein,npf
+"CRZ01,CRZ02",central_brain,"crz, snpf",protein_expression,"crz, snpf","Kubrak et al., 2016",immuno,4,protein,"crz, snpf"
+DN1a,central_brain,"ccha1, dh44",gene_expression,"ccha1, dh44","Reinhard et al., 2023",scRNA-seq,1,gene,NA
+DN1pA,central_brain,"astc, cnma, dh31",protein_expression,"astc, cnma, dh31","Diaz et al., 2019",immuno,4,protein,"astc, cnma, dh31"
+DN1pB,central_brain,"cnma, dh31",protein_expression,"cnma, dh31","Goda et al., 2016",immuno,4,protein,"cnma, dh31"
+DNc01,central_brain,sifa,protein_expression,sifa,Martelli et al. 2017,immuno,4,protein,sifa
+DNc02,central_brain,sifa,protein_expression,sifa,Martelli et al. 2017,immuno,4,protein,sifa
+DNg22,central_brain,fmrfa,protein_expression,fmrfa,"Song et al., 2023",immuno,4,protein,fmrfa
+DNg26,central_brain,"astc, hug",gene_expression,"astc, hug",Pankratz lab,transgenics,3,gene,NA
+DNg30,central_brain,"mip, natalisin",protein_expression,"mip, natalisin","Jiang et al., 2013",immuno,4,protein,"mip, natalisin"
+DNg68,central_brain,lk,protein_expression,lk,"Savas et al., 2026",immuno,4,protein,lk
+DNg80,central_brain,"burs, ccap",protein_expression,"burs, ccap",unknown,immuno,4,protein,"burs, ccap"
+DNp27,central_brain,"astc, orcokinin, trissin",protein_expression,"astc, orcokinin, trissin","Chen et al., 2015",immuno,4,protein,"astc, orcokinin"
+DNp29,central_brain,npf,protein_expression,npf,Krashes et al. 2009,immuno,4,protein,npf
+DNp30,central_brain,dsk,protein_expression,dsk,"Soderberg et al., 2012",immuno,4,protein,dsk
+DNp32,central_brain,"ccap, ms",protein_expression,"ccap, ms","Carlsson et al., 2010",immuno,4,protein,ms
+DNp62,central_brain,dsk,protein_expression,dsk,"Soderberg et al., 2012",immuno,4,protein,dsk
+DNpe048,central_brain,ccap,gene_expression,ccap,"González Segarra et al., 2023",transgenics,3,gene,NA
+DPM,central_brain,amn,protein_expression,amn,Waddell et al. 2000,immuno,4,protein,amn
+DSKMP3,central_brain,dsk,protein_expression,dsk,"Soderberg et al., 2012",immuno,4,protein,dsk
+Delta7,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+EAXXX079,ventral_nerve_cord,lk,protein_expression,lk,"Chen et al., 2024",immuno,4,protein,lk
+EL,central_brain,sifa,gene_expression,sifa,"Wolff et a., 2024",EASI-FISH,2,gene,NA
+EN27X010,ventral_nerve_cord,fmrfa,protein_expression,fmrfa,"Lundquist et al., 1990",immuno,4,protein,fmrfa
+ENXXX012,ventral_nerve_cord,capa,protein_expression,capa,"Zandawala et al., 2021",immuno,4,protein,capa
+ER4m,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+ER5,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB1C,central_brain,dh44,gene_expression,dh44,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB1D,central_brain,mip,gene_expression,mip,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB2B,central_brain,"dh44, proc",gene_expression,"dh44, proc","Wolff et a., 2024",EASI-FISH,2,gene,NA
+FB2B_b,central_brain,"dh44, proc",gene_expression,"dh44, proc","Wolff et a., 2024",EASI-FISH,2,gene,NA
+FB2E,central_brain,"mip, tk",gene_expression,"mip, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB2I_a,central_brain,"mip, tk",gene_expression,"mip, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+"FB3B,FB3C,FB3E",central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB3D,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4A,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4B,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4E,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4G,central_brain,"dh31, proc",gene_expression,"dh31, proc","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4K,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4L,central_brain,"astc, dh44, sifa",gene_expression,"astc, dh44, sifa","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4O,central_brain,"dh31, tk",gene_expression,"dh31, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4R,central_brain,"dh31, tk",gene_expression,"dh31, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB4Z,central_brain,"dh44, ms",gene_expression,"dh44, ms","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB5N,midbrain,"dh44, fmrfa, proc",gene_expression,"dh44, fmrfa, proc",Janelia,EASI-FSH,3,gene,NA
+"FB5R,FB5U",central_brain,"dh44, ms",gene_expression,"dh44, ms","Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB6A,central_brain,astc,gene_expression,astc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB6A_c,central_brain,astc,gene_expression,astc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB6B,central_brain,snpf,gene_expression,snpf,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB6D,central_brain,astc,gene_expression,astc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB6M,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB7B,central_brain,dh31,gene_expression,dh31,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB7H,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB7J,central_brain,dh44,gene_expression,dh44,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB8B,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FB8C,central_brain,proc,gene_expression,proc,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+FR1,central_brain,snpf,gene_expression,snpf,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+ISN,central_brain,"cnma, ilp3",gene_expression,"cnma, ilp3",Zandawala Lab,transgenics,3,gene,NA
+KCab,central_brain,snpf,protein_expression,snpf,Johard et al.,immuno,4,protein,snpf
+KCg-d,central_brain,snpf,protein_expression,snpf,"Johard et al., 2008",immuno,4,protein,snpf
+KCg-m,central_brain,snpf,protein_expression,snpf,"Johard et al., 2008",immuno,4,protein,snpf
+KCg-s1,central_brain,snpf,protein_expression,snpf,"Johard et al., 2008",immuno,4,protein,snpf
+KCg-s2,central_brain,snpf,protein_expression,snpf,"Johard et al., 2008",immuno,4,protein,snpf
+KCg-s3,central_brain,snpf,protein_expression,snpf,"Johard et al., 2008",immuno,4,protein,snpf
+L4,optic_lobes,astc,NA,astc,"Davis et al., 2020",TAPIN-seq,2,NA,NA
+L5,optic_lobes,astc,NA,astc,"Davis et al., 2020",TAPIN-seq,2,NA,NA
+LHPV6q1,central_brain,fmrfa,protein_expression,fmrfa,"Song et al., 2023",immuno,4,protein,fmrfa
+LMTe01,optic_lobes,dh44,protein_expression,dh44,"Reinhard et al., 2024",immuno,3,protein,dh44
+LNd_a,central_brain,"itp, npf",protein_expression,"itp, npf","Hermann-Luibl et al., 2014",immuno,4,protein,"itp, npf"
+LTe71,optic_lobes,"astc, dh44",protein_expression,"astc, dh44","Reinhard et al., 2023",immuno,4,protein,"astc, dh44"
+MLt5,optic_lobes,astc,gene_expression,astc,"Kurmangaliyev, pers. comm. 2026-09-02",scRNA-seq,1,gene,NA
+MNad03,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad07,ventral_nerve_cord,lk,protein_expression,lk,Zandawala Lab,immuno,4,protein,lk
+MNad13,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad18,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad21,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad25,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad27,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad37,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,3,protein,"dh44, lk"
+MNad38,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad52,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MNad59,ventral_nerve_cord,"dh44, lk",protein_expression,"dh44, lk",Maggio et al. 2023,immuno,4,protein,"dh44, lk"
+MTe51,optic_lobes,ccha2,gene_expression,ccha2,"Kurmangaliyev, pers. comm. 2026-09-02",scRNA-seq,1,gene,NA
+MeLo3b,optic_lobes,astc,gene_expression,astc,"Treese et al., 2026",scRNA-seq,3,gene,NA
+MeVP1,optic_lobes,ccha2,gene_expression,ccha2,"Treese et al., 2026",scRNA-seq,3,gene,NA
+MsAHN,ventral_nerve_cord,dh44,gene_expression,dh44,"Bennett et al., 2026",scRNA-seq,1,gene,NA
+MtAHN,ventral_nerve_cord,dh44,gene_expression,dh44,"Benett et al.,",scRNA-seq,1,gene,NA
+NPFL1-I,central_brain,npf,protein_expression,npf,Krashes et al. 2009,immuno,4,protein,npf
+ORN_DA1,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_DA2,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_DA4l,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_DL3,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_DL4,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_DM2,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VA1v,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VA4,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VA6,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VA7l,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VC1,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VC2,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VM7d,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+ORN_VM7v,central_brain,snpf,protein_expression,snpf,"Carlsson et al., 2010",immuno,4,protein,snpf
+PEN_a(PEN1),central_brain,"dh44, fmrfa",gene_expression,"dh44, fmrfa","Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFGs,central_brain,"dh31, mip",gene_expression,"dh31, mip","Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFL2,central_brain,sifa,gene_expression,sifa,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFNd,central_brain,dh44,gene_expression,dh44,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFNm,central_brain,mip,gene_expression,mip,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFNp,central_brain,mip,gene_expression,mip,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+PFNv,central_brain,dh44,gene_expression,dh44,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+PPL105,central_brain,snpf,gene_expression,snpf,Aso et al. 2019,scRNA-seq,1,gene,NA
+PV7c11,central_brain,"asta, astc, dh31, dh44",protein_expression,"asta, astc, dh31, dh44","Reinhard et al., 2021",immuno,4,protein,"asta, astc, dh31"
+Pm05,optic_lobes,asta,gene_expression,asta,"Deng et al., 2019",transgenics,3,gene,NA
+Pm09,optic_lobes,asta,protein_expression,asta,"Davis et al., 2020",immuno,4,protein,asta
+SEZ_NSC_CAPA,central_brain,"capa, ms",protein_expression,"capa, ms",McKim et al. 2024,immuno,4,protein,"capa, ms"
+SEZ_NSC_Hugin,central_brain,hug,protein_expression,hug,"Reinhard et al., 2023",immuno,4,protein,hug
+SLP304b,central_brain,lk,protein_expression,lk,"Yurgel et al., 2019",immuno,4,protein,lk
+SLP374,central_brain,capa,gene_expression,capa,"Deng et al., 2019",transgenics,3,gene,NA
+SLP438,central_brain,eh,protein_expression,eh,"Scott et al., 2020",immuno,4,protein,eh
+SLP444,central_brain,"crz, gpb5, snpf",protein_expression,"crz, gpb5, snpf",Zandawala lab,immuno,4,protein,"crz, gpb5, snpf"
+SLP463,central_brain,"astc, proc",protein_expression,"astc, proc","Reinhard et al., 2023","immuno, intersection",4,protein,"astc, proc"
+SMP001,central_brain,asta,protein_expression,asta,"Vitzthum et al., 1996",immuno,4,protein,asta
+SMP202,central_brain,asta,protein_expression,asta,"Hergarden et al., 2012",immuno,4,protein,asta
+SMP540,central_brain,asta,protein_expression,asta,"Hergarden et al., 2012",immuno,4,protein,asta
+SMP587,central_brain,eh,protein_expression,eh,"Scott et al., 2020",immuno,4,protein,eh
+SMP588,central_brain,eh,protein_expression,eh,"Scott et al., 2020",immuno,4,protein,eh
+SNpp54,ventral_nerve_cord,capa,gene_expression,capa,Zandawala Lab,transgenics,3,gene,NA
+Sm15,optic_lobes,ccha1,gene_expression,ccha1,Zandawala Lab,transgenics,3,gene,NA
+Tm9,optic_lobes,astc,NA,astc,"Davis et al., 2020",TAPIN-seq,2,NA,NA
+aMe13,central_brain,fmrfa,protein_expression,fmrfa,"Song et al., 2023",immuno,4,protein,fmrfa
+cLM01,central_brain,eh,protein_expression,eh,"Scott et al., 2020",immuno,4,protein,eh
+cM03,central_brain,eh,protein_expression,eh,"Scott et al., 2020",immuno,4,protein,eh
+cM08b,central_brain,mip,protein_expression,mip,"Krzeptowski et al., 2021",immuno,4,protein,mip
+cM09,optic_lobes,ccha1,gene_expression,ccha1,"Treese et al., 2026",scRNA-seq,3,gene,NA
+hDeltaD,central_brain,"dh44, tk",gene_expression,"dh44, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+hDeltaE,central_brain,"dh44, sifa, tk",gene_expression,"dh44, sifa, tk","Wolff et al., 2024",EASI-FISH,2,gene,NA
+hDeltaH,central_brain,tk,gene_expression,tk,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+hDeltaI,central_brain,asta,gene_expression,asta,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+hDeltaK,central_brain,"asta, astc, npf",protein_expression,"asta, astc, npf","Endres et al., 2026","immuno, intersection",4,protein,npf
+l-LNv,optic_lobes,"npf, pdf",protein_expression,"npf, pdf","Reinhard et al., 2023",immuno,4,protein,"npf, pdf"
+lLN2P_b,central_brain,mip,protein_expression,mip,"Sizemore et al., 2023",immuno,4,protein,mip
+l_NSC_CRZ,central_brain,"crz, snpf",protein_expression,"crz, snpf","Reinhard et al., 2023",immuno,4,protein,"crz, snpf"
+l_NSC_DH31,central_brain,dh31,protein_expression,dh31,"Reinhard et al., 2023",immuno,4,protein,dh31
+l_NSC_ITP,central_brain,"itp, lk, snpf, tk",protein_expression,"itp, lk, snpf, tk","Reinhard et al., 2023",immuno,4,protein,"itp, lk, snpf, tk"
+m_NSC_DH44,central_brain,dh44,protein_expression,dh44,"Reinhard et al., 2023",immuno,4,protein,dh44
+m_NSC_DILP,central_brain,"ilp2, ilp3, ilp5",protein_expression,"ilp2, ilp3, ilp5","Cao et al., 2001",immuno,4,protein,"ilp2, ilp3, ilp5"
+m_NSC_DMS,central_brain,ms,protein_expression,ms,"Reinhard et al., 2023",immuno,4,protein,ms
+pC1b,central_brain,dh44,protein_expression,dh44,"Kim et al., 2024",immuno,4,protein,dh44
+pC1c,central_brain,dh44,protein_expression,dh44,"Kim et al., 2024",immuno,4,protein,dh44
+s-LNv_a,optic_lobes,itp,gene_expression,itp,"Reinhard et al., 2023",scRNA-seq,1,gene,NA
+s-LNv_b,optic_lobes,"pdf, snpf",protein_expression,"pdf, snpf","Johard et al., 2019",immuno,4,protein,"pdf, snpf"
+vDeltaB,central_brain,snpf,gene_expression,snpf,"Wolff et al., 2024",EASI-FISH,2,gene,NA
+vDeltaC,midbrain,"dh31, snpf",gene_expression,"dh31, snpf",Janelia,EASI-FSH,3,gene,NA
+vDeltaD,midbrain,"dh31, snpf",gene_expression,"dh31, snpf",Janelia,EASI-FSH,3,gene,NA
+vDeltaE,central_brain,"dh31, snpf",gene_expression,"dh31, snpf","Wolff et al., 2024",EASI-FISH,2,gene,NA
+vDeltaM,central_brain,"dh44, mip",gene_expression,"dh44, mip","Wolff et al., 2024",EASI-FISH,2,gene,NA

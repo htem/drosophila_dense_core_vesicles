@@ -1,0 +1,13 @@
+{
+ "page": "figures/figure_1/figure_S8",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_2_supplement_2()'",
+ "builder_body_md5": "fcb6f6dd2e1eefec593029d975d25744",
+ "written": "2026-11-28T11:27:17",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/np_gene_dcv_correlation_combined_main.pdf": "247191276a37359fb2b7a30107692c19"
+ },
+ "slot_check": {
+  "np_gene_dcv_correlation_combined": "declared 6.850 in, placed 6.850 in"
+ }
+}

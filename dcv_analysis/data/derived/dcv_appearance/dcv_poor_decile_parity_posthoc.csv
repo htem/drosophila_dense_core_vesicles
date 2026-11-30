@@ -1,0 +1,19 @@
+dataset,subset,cut,n_scored,n_poor,poor_share,median_score,poor_neurons_share_in_subset,note
+banc,all scored,0.0014251,152893,15290,0.1,0.0032335,1,
+banc,pop=vnc_extra,0.0014251,22166,3265,0.1473,0.0036384,0.21354,
+banc,pop=other,0.0014251,77780,9917,0.1275,0.0028741,0.64859,
+banc,pop=matched,0.0014251,52947,2108,0.039813,0.0037071,0.13787,
+banc,"matched, optic",0.0014251,24036,1925,0.080088,0.0028502,0.1259,
+banc,"matched, non-optic",0.0014251,28911,183,0.0063298,0.0046611,0.011969,
+banc,"matched, type-mean of poor share",0.0014251,6868,,0.0034683,0.0051248,,
+banc,"matched, percentile of the type's median within this fly's whole corpus",0.0014251,6868,,0.00058241,,,
+banc,super_class values,,0,,,,,"{'central_brain_intrinsic': 28723, 'optic_lobe_intrinsic': 17184, 'visual_projection': 6408, 'visual_centrifugal': 444, 'motor': 104, 'visceral_circulatory': 74, 'sensory': 8, 'sensory_descending': 2}"
+fafb,all scored,0.00098571,111060,11106,0.1,0.0018619,1,
+fafb,pop=other,0.00098571,4463,970,0.21734,0.002171,0.08734,
+fafb,pop=matched,0.00098571,106597,10136,0.095087,0.0018542,0.91266,
+fafb,"matched, optic",0.00098571,77051,9525,0.12362,0.0016828,0.85764,
+fafb,"matched, non-optic",0.00098571,29546,611,0.02068,0.0027079,0.055015,
+fafb,"matched, type-mean of poor share",0.00098571,6917,,0.018161,0.0031003,,
+fafb,"matched, percentile of the type's median within this fly's whole corpus",0.00098571,6917,,0.004048,,,
+fafb,super_class values,,0,,,,,"{'optic_lobe_intrinsic': 69158, 'central_brain_intrinsic': 29339, 'visual_projection': 7382, 'visual_centrifugal': 511, 'motor': 104, 'visceral_circulatory': 85, 'sensory': 18}"
+both,same types: neurons per type median BANC/FAFB,,6843,,0.66667,,,total 52882 vs 101556; poor-share rho 0.347; median density rho 0.814

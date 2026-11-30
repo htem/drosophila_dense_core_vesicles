@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Co-control by direct input"
+"subtitle"	"58 endocrine cell types by 567 partner types, 3.6% of cells filled, median 18 partner types each. 68 of 4,107 edges were dropped first, those whose SOURCE is neuroendocrine. THE MATRIX IS SPARSE: 57% of type pairs share no partner, so their cosine is exactly 0 and the embedding has nothing to place them by. What the layout does carry is the ganglion: same-ganglion pairs mean cosine 0.093 against 0.022 across. Read the split, not the fine structure; the influence panel is the densely populated arm."
+"caption"	

@@ -1,0 +1,18 @@
+key,value,note
+n_scg,35.0,SCGs
+n_targets,46.0,target groups
+n_senses,24.0,sensory body parts
+n_senses_in_alignment,24.0,senses with an input-influence row (missing: none)
+pairs_under_1pp_pct,60.49689440993789,percent of SCG-target pairs with < 1 pp of drive moved
+pairs_over_10pp_pct,1.3664596273291925,percent with > 10 pp moved
+max_over_median_target,13.92946428144979,median over SCGs of (largest target / median target) drive moved
+alignment_matched_median,0.3921739130434782,"median alignment rho, an SCG's inputs with its own shifts"
+alignment_mismatched_median,0.028260869565217388,median rho between one SCG's inputs and another's shifts
+alignment_n_positive,31.0,SCGs with positive alignment
+alignment_perm_p,9.999000099990002e-05,"permutation P, mean matched rho against shuffled pairings"
+n_scg_largest_at_cx,16.0,SCGs whose largest effect is on central complex input or output neurons
+target_effective_senses_rho,0.5701510946654332,"Spearman, a target's effective number of senses vs mean drive moved"
+screen_types_solved,1650.0,DCV-rich cell types solved in the per-cell-type screen (Figure 7d)
+screen_types_under_0p1_pct,77.75757575757576,percent of those that move < 0.1% of central-brain sensory drive
+n_scg_antenna_loses_most,14.0,SCGs for which the antenna loses most
+n_scg_retina_loses_most,13.0,SCGs for which the retina loses most

@@ -1,0 +1,34 @@
+DCV-rich BANC motor neurons drawn as meshes, tiled by body-part effector
+-----------------------------------------------------------------------
+Date: 2026-11-28 11:16:58
+threshold (median banc_soma_np_dcv_density): 0.0071371
+cell types: 67   neurons: 229   meshes read: 229   meshes drawn: 229
+tiles: 9 (3 brain, 6 cord) at ncol 6
+brain frame: ITO_midbrain_GNG+ITO_midbrain_PRW+ITO_midbrain_SAD+ITO_midbrain_AMMC_L+ITO_midbrain_AMMC_R (745,014 nm x 166,577 nm)
+cord frame: banc_vnc_neuropil.surf (745,014 nm x 416,587 nm)
+scale: MATCHED -- both blocks share one window 745,014 nm wide, and the tiles are one grid of 6 equal columns, so every tile is at one scale. Read the delivered nm/in off the drawn 100 um bar, not from here.
+geometry: slot 6.850 in drawn, asset 10.78 in wide; h_main 1.87 in (computed from the windows, not chosen)
+
+colour = BANC cell_class (settings/paper_colours.csv, type cell_class):
+  abdomen_motor_neuron       83 neurons
+  leg_motor_neuron           77 neurons
+  proboscis_motor_neuron     18 neurons
+  pharynx_motor_neuron       12 neurons
+  haltere_motor_neuron       9 neurons
+  antenna_motor_neuron       8 neurons
+  neck_motor_neuron          8 neurons
+  wing_motor_neuron          8 neurons
+  hind_leg_motor_neuron      2 neurons
+  unknown_motor_neuron       2 neurons
+  uterus_motor_neuron        2 neurons
+
+neurons per tile:
+  brain:proboscis        18
+  brain:pharynx          12
+  brain:other            12
+  cord:front_leg         31
+  cord:middle_leg        24
+  cord:hind_leg          22
+  cord:haltere           11
+  cord:abdomen           79
+  cord:other             20

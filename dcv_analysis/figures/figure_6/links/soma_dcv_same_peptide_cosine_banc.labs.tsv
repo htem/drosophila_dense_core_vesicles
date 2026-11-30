@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Most same-neuropeptide cell types wire differently -- but similar pairs are enriched (input 3.6x, output 1.6x)"
+"subtitle"	"Cosine similarity of cell-type-level connectivity between every pair of the 66 BANC cell types carrying a protein-level neuropeptide call, over the 15 neuropeptides made by at least 3 types. A pair is `same neuropeptide` if the two types share ANY neuropeptide. Left: input profiles over partner cell types; right: output profiles. In the output profiles, efferent neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete. input profile: 23.6% of same-neuropeptide pairs exceed the dotted 0.10 line against 6.6% of different-neuropeptide pairs (Fisher P = 3.2e-17); output profile: 13.4% of same-neuropeptide pairs exceed the dotted 0.10 line against 8.2% of different-neuropeptide pairs (Fisher P = 0.044)"
+"caption"	

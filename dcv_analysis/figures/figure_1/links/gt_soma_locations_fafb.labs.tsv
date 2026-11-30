@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Ground-truth somata span the FAFB brain"
+"subtitle"	"Red: the 46 cell bodies whose DCVs were manually annotated to train and evaluate the somatic detector. Gray: the brain neuropil mesh. Frontal view."
+"caption"	

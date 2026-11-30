@@ -1,0 +1,54 @@
+{
+  "mode": "population",
+  "population_rule": ">= 20 axon-labelled AND >= 20 dendrite-labelled output synapses in data/fafb/fafb_783_synapses.parquet",
+  "dcv_floor": {
+    "min_dcv_per_neuron": 5,
+    "statement": "Neurons with < 5 own DCV detections are EXCLUDED. This floor is load-bearing: a neuron with almost no vesicles anywhere would otherwise manufacture a false 'DCV-free dendrite'."
+  },
+  "n_neurons_in_set": 78529,
+  "n_neurons_processed": 78506,
+  "n_neurons_skipped_few_dcv": 23,
+  "n_neurons_with_zero_dcv": 2,
+  "n_synapses": 39908382,
+  "lambdas_nm": [
+    250
+  ],
+  "lambdas_note": "load_250 only; scale-robustness across lambdas was established on the DCV-rich set (fafb_783_dcv_presyn_load_summary.json)",
+  "truncation_radius_nm": 3000.0,
+  "truncation_note": "truncated mass < exp(-12) ~ 6e-6 per vesicle at lambda = 250: negligible",
+  "by_compartment": {
+    "axon": {
+      "n_neuron_rows": 78506,
+      "n_synapses": 24837151,
+      "pooled_frac_within_200nm": 0.25416,
+      "median_across_neurons_of_frac_within_200nm": 0.15278,
+      "median_across_neurons_of_median_d_nn_nm": 405.8,
+      "median_across_neurons_of_median_load_250": 0.3994
+    },
+    "dendrite": {
+      "n_neuron_rows": 78506,
+      "n_synapses": 15071231,
+      "pooled_frac_within_200nm": 0.19617,
+      "median_across_neurons_of_frac_within_200nm": 0.11364,
+      "median_across_neurons_of_median_d_nn_nm": 472.9,
+      "median_across_neurons_of_median_load_250": 0.26528
+    }
+  },
+  "null_neuropil_accounting": {
+    "n_synapses_dropped": 243702,
+    "frac_synapses_dropped": 0.00611,
+    "n_neurons_absent_from_neuropil_table": 66
+  },
+  "sanity_vs_rich_set_run": {
+    "n_shared_rows": 4816,
+    "frac_within_200nm_max_abs_diff": 1.1102230246251565e-16,
+    "median_d_nn_max_abs_diff_nm": 4.547473508864641e-13,
+    "median_d_nn_max_rel_diff": 3.106893579099279e-16,
+    "median_d_nn_float32_bit_identical_rows": 4658,
+    "median_d_nn_tolerance_rel": 1.1920928955078125e-07,
+    "tolerance_note": "median_d_nn is limited by the float32 storage of d_nn shared by both pipelines; the per-synapse d_nn multisets were verified bit-identical against the rich-set cache"
+  },
+  "runtime_seconds_this_invocation": 2570.7,
+  "geometry_seconds_all_buckets": 2452.4,
+  "resumed_from_checkpoints": false
+}

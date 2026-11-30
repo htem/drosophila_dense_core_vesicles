@@ -1,0 +1,157 @@
+code,call,note
+T001,mito,large dark striated elongated profile
+T002,unsure,"pale homogeneous oval, no cristae visible"
+T003,mito,"tubular, cristae"
+T004,mvb_lys,"round, several lucent internal vesicles in dark matrix"
+T005,unsure,"small homogeneous grey profile, no cristae"
+T006,mito,cristae
+T007,mito,"double contour, internal membranes"
+T008,unsure,small dark-rimmed round profile ~100 nm
+T009,unsure,"large pale granular oval, thin single membrane, no cristae; could be a neurite profile"
+T010,mito,small double-ring cross-section
+T011,mito,cristae
+T012,mito,double membrane ring cross-section
+T013,mito,small oval double contour (z-1 section missing)
+T014,mito,tubular
+T015,mito,"oval, internal texture"
+T016,mito,elongated dark
+T017,mito,small double ring
+T018,unsure,OTHER: very large fibrous-textured region; dense cristae or a filament-filled process
+T019,mito,small oval double contour
+T020,mito,"round, double membrane, internal texture"
+T021,mito,"large, cristae"
+T022,mito,"elongated, cristae"
+T023,mito,"elongated, cristae"
+T024,mito,"elongated dark, cristae"
+T025,mito,lamellar cristae
+T026,unsure,homogeneous grey oval among many similar grey profiles; no cristae
+T027,mito,internal membranes
+T028,mito,"large, cristae"
+T029,unsure,"small homogeneous grey round profile, no cristae"
+T030,mito,cristae
+T031,mito,cristae
+T032,mito,cristae
+T033,mito,cristae
+T034,mito,cristae
+T035,mito,"small, internal membranes"
+T036,mvb_lys,"round pale single-membrane body, no cristae, beside a cluster of membrane-bound vesicles (endosomal region)"
+T037,mito,"large dark elongated, textured"
+T038,mito,cristae
+T039,mito,thin tubular
+T040,mvb_lys,"round dense homogeneous body ~180 nm, no cristae in 3 sections"
+T041,mito,cristae
+T042,mito,cristae
+T043,mito,cristae
+T044,mito,"elongated, internal membranes"
+T045,mito,long tubular in a thin neurite
+T046,mito,"round, double membrane, internal membrane"
+T047,mito,cristae
+T048,mito,cristae
+T049,mvb_lys,"round body with many small lucent internal vesicles, no cristae"
+T050,mito,long tubular
+T051,mito,cristae
+T052,mito,"small, internal membranes"
+T053,mito,internal membranes
+T054,mito,"pale oval, double membrane, internal membrane"
+T055,mito,"small narrow oval, dark rim (low confidence)"
+T056,mito,cristae
+T057,mito,"dark, internal pattern"
+T058,mito,cristae
+T059,mito,cristae
+T060,unsure,"homogeneous grey oval, no cristae"
+T061,mito,"oval, internal membranes"
+T062,mito,"large, cristae"
+T063,mito,cristae
+T064,mito,"oval, internal membranes"
+T065,mvb_lys,"round dense granular body ~200 nm, few lucent dots, no cristae; lamellar mitochondrion beside it"
+T066,mvb_lys,"very dense round body ~180 nm with small lucent spots, no cristae"
+T067,mito,tubular
+T068,mito,cristae
+T069,mvb_lys,"large ~500 nm dense finely granular body without cristae, ringed by dense-core-like vesicles; could be a dense-matrix mitochondrion"
+T070,mito,"dark, internal membranes"
+T071,mito,"elongated, internal membranes"
+T072,mito,long thin tubular
+T073,mito,"small elongated, dark rim"
+T074,unsure,"homogeneous grey oval, no cristae"
+T075,mito,"elongated, internal texture"
+T076,mito,cristae
+T077,mvb_lys,"dense homogeneous bean-shaped body ~350 nm, no cristae in 3 sections; could be a dense mitochondrion"
+T078,mito,internal membranes
+T079,unsure,"round ~200 nm, small irregular lucent internal spots: cristae or intraluminal vesicles"
+T080,unsure,"round homogeneous grey ~150 nm, no cristae"
+T081,unsure,"fuzzy dense round body ~180 nm without a crisp membrane, homogeneous"
+T082,mito,"large, cristae"
+T083,mito,small elongated dark (low confidence)
+T084,mito,lamellar cristae
+T085,mito,"large, cristae-like mottled texture"
+T086,unsure,"oval grey body with heterogeneous mottled content, beside vesicles"
+T087,mito,"small, internal membranes"
+T088,unsure,"large ~550 nm, mottled content of round ~50 nm light profiles: tubular cristae or intraluminal vesicles"
+T089,mito,small ring
+T090,mito,"elongated, internal membranes"
+T091,mito,long profile with dotted lucent internal profiles (cristae; low confidence)
+T092,mito,small dark ring
+T093,mito,double ring
+T094,mito,"elongated, internal membrane"
+T095,mito,elongated
+T096,mvb_lys,"dense homogeneous round body ~220 nm, no cristae, in soma-like cytoplasm"
+T097,mito,internal membranes
+T098,unsure,homogeneous grey round body ~180 nm among many similar grey round profiles
+T099,unsure,"homogeneous grey oval, no cristae"
+T100,unsure,homogeneous grey round body ~150 nm
+T101,mito,"large, cristae"
+T102,mito,cristae
+T103,mito,internal membranes
+T104,mito,cristae
+T105,mvb_lys,"very dense black round body ~250 nm with a lucent inclusion, no cristae"
+T106,mito,"oval, internal membranes"
+T107,unsure,pale speckled oval ~350 nm with thin membrane
+T108,unsure,homogeneous grey oval beside a similar round profile
+T109,mito,cristae
+T110,mito,lamellar cristae
+T111,mito,"large, cristae"
+T112,mito,"long, cristae"
+T113,mito,"pale oval, thick rim, sparse internal membranes (low confidence)"
+T114,mito,"elongated, internal membranes"
+T115,mito,internal membranes
+T116,mito,cristae
+T117,mito,"elongated, cristae"
+T118,mito,ring with internal membrane
+T119,mito,"small, internal membrane"
+T120,mvb_lys,"round dark body ~200 nm with small lucent internal vesicles, no cristae"
+T121,mvb_lys,"round ~400 nm body containing several round internal vesicles, ringed by grey granules"
+T122,mito,"small, internal membrane"
+T123,mito,"small, internal membrane"
+T124,mito,small grey ring (low confidence)
+T125,mito,cristae
+T126,mito,"round, dense array of small lucent profiles (tubular cristae; low confidence)"
+T127,mito,small ring with internal membrane
+T128,mito,"elongated, cristae"
+T129,mito,cristae
+T130,mito,"long, cristae"
+T131,mito,cristae
+T132,mito,cristae
+T133,mito,"small, internal membrane"
+T134,mito,cristae
+T135,mito,elongated
+T136,mito,internal membranes
+T137,mito,"large oval, mottled cristae texture"
+T138,mito,elongated (z+1 section missing)
+T139,mito,small round with internal membranes (low confidence)
+T140,mvb_lys,"dense homogeneous round body ~150 nm, no cristae in 3 sections, soma-like cytoplasm"
+T141,mito,elongated textured profiles
+T142,mito,elongated in a neurite
+T143,mito,"small elongated, internal membranes"
+T144,mito,"large, mottled cristae"
+T145,mito,small ring
+T146,mito,cristae
+T147,mito,cristae
+T148,mvb_lys,"dense granular body ~250 nm with small lucent dots, no cristae"
+T149,mito,elongated
+T150,mito,"large oval, lucent cristae profiles"
+T151,mito,tubular
+T152,unsure,"round grey profile ~180 nm with a double-looking rim, homogeneous interior"
+T153,mito,"large, cristae"
+T154,mito,"large, lucent cristae"
+T155,mito,small
+T156,mito,elongated

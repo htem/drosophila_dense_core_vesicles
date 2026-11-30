@@ -1,0 +1,12 @@
+{
+  "w_in": 2.4111,
+  "h_in": 5.1836,
+  "left": 0.1522,
+  "right": 2.2589,
+  "top": 3.5643,
+  "bottom": 4.8386,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_vesicle_map_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Vesicles pile at a neuron's own release sites"
+"subtitle"	"Share of a compartment's own DCVs (solid) and of its own cable (dashed) against distance along the arbor from that neuron's nearest OWN presynapse, pooled over the FAFB v2 cohort. At a presynapse-bearing node the axon holds 53% of its DCVs on 11% of its cable and the dendrite 31% on 2.6% -- proportionally the sharper pile-up is dendritic. Past two micrometres the compartments diverge: 0.1% of axonal DCVs lie beyond 50 um against 12.3% of dendritic ones. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete (this cohort, central-brain intrinsic and descending types, contains none)."
+"caption"	

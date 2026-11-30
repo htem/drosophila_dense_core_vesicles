@@ -1,0 +1,16 @@
+rule_gene,rule_kind,fit_region,threshold,apply_region,normalisation,transferable,chosen,selection_region,n_populations,n_cells,predicted_frac_pooled,predicted_frac_cellweighted,observed_frac_pooled,observed_frac_neuronweighted,observed_region_rate,rho_pred_vs_observed,mean_abs_error
+amon+Pal2+7B2 (geo. mean),raw cp10k,nerve cord,1.083336,nerve cord,cp10k,True,True,nerve cord,32,206046,0.14019,0.12969,0.12969,0.11658,0.13127,0.7375,0.05512
+amon+Pal2+7B2 (geo. mean),raw cp10k,nerve cord,1.083336,central brain,cp10k,True,True,nerve cord,20,26676,0.29949,0.29603,0.26177,0.19668,0.18623,0.2737,0.21596
+amon+Pal2+7B2 (geo. mean),raw cp10k,nerve cord,1.083336,optic lobe,cp10k,True,True,nerve cord,40,83664,0.23441,0.17566,0.03709,0.01532,0.02502,0.1161,0.22207
+amon,raw cp10k,nerve cord,1.32725,nerve cord,cp10k,True,False,nerve cord,32,206046,0.13615,0.12969,0.12969,0.11658,0.13127,0.6078,0.06341
+amon,raw cp10k,nerve cord,1.32725,central brain,cp10k,True,False,nerve cord,20,26676,0.24867,0.24854,0.26177,0.19668,0.18623,0.1023,0.20535
+amon,raw cp10k,nerve cord,1.32725,optic lobe,cp10k,True,False,nerve cord,40,83664,0.41965,0.43571,0.03709,0.01532,0.02502,-0.0632,0.40273
+amon+Pal2+7B2 (geo. mean) detected [>= 2 of 3],depth-matched detection (>= 2 of 3),none,0.0,nerve cord,thinned to 2817 UMI,True,False,nerve cord,32,206046,0.13251,0.1219,0.12969,0.11658,0.13127,0.7599,0.06155
+amon detected,depth-matched detection (single gene),none,0.0,nerve cord,thinned to 2817 UMI,True,False,nerve cord,32,206046,0.16126,0.15615,0.12969,0.11658,0.13127,0.54,0.08508
+Nplp1 detected,depth-matched detection (switch term),none,0.0,nerve cord,thinned to 2817 UMI,True,True,all three regions (level),32,206046,0.20714,0.19185,0.12969,0.11658,0.13127,0.6661,0.09529
+amon+Pal2+7B2 (geo. mean) detected [>= 2 of 3],depth-matched detection (>= 2 of 3),none,0.0,central brain,thinned to 2817 UMI,True,False,nerve cord,20,26489,0.24755,0.24754,0.26177,0.19668,0.18623,0.4496,0.19998
+amon detected,depth-matched detection (single gene),none,0.0,central brain,thinned to 2817 UMI,True,False,nerve cord,20,26489,0.20996,0.20809,0.26177,0.19668,0.18623,0.1714,0.20005
+Nplp1 detected,depth-matched detection (switch term),none,0.0,central brain,thinned to 2817 UMI,True,True,all three regions (level),20,26489,0.21073,0.21752,0.26177,0.19668,0.18623,0.3895,0.1969
+amon+Pal2+7B2 (geo. mean) detected [>= 2 of 3],depth-matched detection (>= 2 of 3),none,0.0,optic lobe,thinned to 2817 UMI,True,False,nerve cord,40,75304,0.34301,0.33305,0.03709,0.01532,0.02502,0.2996,0.32683
+amon detected,depth-matched detection (single gene),none,0.0,optic lobe,thinned to 2817 UMI,True,False,nerve cord,40,75304,0.31712,0.32889,0.03709,0.01532,0.02502,-0.0304,0.30562
+Nplp1 detected,depth-matched detection (switch term),none,0.0,optic lobe,thinned to 2817 UMI,True,True,all three regions (level),40,75304,0.08888,0.05227,0.03709,0.01532,0.02502,0.2061,0.09212

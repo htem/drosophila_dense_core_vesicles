@@ -1,0 +1,12 @@
+{
+  "w_in": 4.3889,
+  "h_in": 2.6,
+  "left": 0.0138,
+  "right": 4.3751,
+  "top": 1.3036,
+  "bottom": 2.5862,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "pipeline_schematic",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

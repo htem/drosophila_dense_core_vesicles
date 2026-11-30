@@ -1,0 +1,66 @@
+Figure 7c: 21 antennal-lobe modulators and 7 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 16:36:48
+
+Drive reallocated R = 1/2 sum_k |p'_k - p_k| x 100%, per readout neuron over 61 channels, mean over readout neurons.
+KC > LH in 20 of 28 modulators; paired Wilcoxon V = 339, p = 0.0013.
+Spearman rho(partners, LH R) = 0.83, p = 1.4e-06.
+  lLN2X03      partners   705  LH 13.48%  KC 17.70%
+  lLN2T_e      partners  1882  LH 13.37%  KC 16.93%
+  lLN2T_c      partners   659  LH 13.30%  KC 16.71%
+  lLN2P_b      partners  2144  LH 13.09%  KC 16.66%
+  v2LN30       partners   665  LH 12.64%  KC 16.07%
+  CSD          partners   285  LH  8.35%  KC 10.44%
+  OA-VUMa2     partners   386  LH  7.62%  KC  9.07%
+  lLN10        partners   265  LH  7.44%  KC  9.61%
+  LH_C29       partners  1994  LH  7.11%  KC  6.75%
+  LH_C31       partners   853  LH  6.49%  KC  5.45%
+  ORN_DM1_src  partners   142  LH  6.45%  KC  7.79%
+  LH_C30       partners   709  LH  6.37%  KC  5.27%
+  v2LN36       partners   204  LH  5.44%  KC  6.03%
+  LH_C22       partners  1995  LH  4.52%  KC  5.24%
+  LHPD4a1      partners   121  LH  3.59%  KC  4.22%
+  ORN_DM5_src  partners    58  LH  3.35%  KC  4.09%
+  CB1432       partners   116  LH  3.33%  KC  3.79%
+  CB1619       partners   122  LH  3.31%  KC  4.04%
+  TRN_VP3b_src partners    80  LH  2.37%  KC  2.70%
+  VP2+Z_lvPN   partners   133  LH  2.34%  KC  2.45%
+  CB2731       partners    72  LH  2.33%  KC  2.74%
+  CB1402       partners    51  LH  2.09%  KC  2.61%
+  CB2141       partners   106  LH  1.95%  KC  1.68%
+  DNc01        partners    39  LH  1.68%  KC  2.00%
+  LH_C32       partners   119  LH  1.63%  KC  1.60%
+  LH_C14       partners    74  LH  1.44%  KC  1.08%
+  v2LN32       partners    59  LH  1.13%  KC  0.86%
+  LH_C21       partners    32  LH  0.31%  KC  0.08%
+
+|   |modulator    | n_partners| lateral horn| Kenyon cells|
+|:--|:------------|----------:|------------:|------------:|
+|33 |lLN2X03      |        705|      13.4768|      17.6988|
+|31 |lLN2T_e      |       1882|      13.3692|      16.9264|
+|29 |lLN2T_c      |        659|      13.3041|      16.7093|
+|27 |lLN2P_b      |       2144|      13.0935|      16.6642|
+|35 |v2LN30       |        665|      12.6411|      16.0742|
+|11 |CSD          |        285|       8.3539|      10.4409|
+|17 |OA-VUMa2     |        386|       7.6218|       9.0734|
+|25 |lLN10        |        265|       7.4400|       9.6126|
+|47 |LH_C29       |       1994|       7.1051|       6.7452|
+|51 |LH_C31       |        853|       6.4935|       5.4457|
+|19 |ORN_DM1_src  |        142|       6.4540|       7.7860|
+|49 |LH_C30       |        709|       6.3705|       5.2715|
+|39 |v2LN36       |        204|       5.4445|       6.0329|
+|45 |LH_C22       |       1995|       4.5229|       5.2354|
+|15 |LHPD4a1      |        121|       3.5857|       4.2182|
+|21 |ORN_DM5_src  |         58|       3.3480|       4.0866|
+|3  |CB1432       |        116|       3.3325|       3.7932|
+|5  |CB1619       |        122|       3.3096|       4.0392|
+|55 |TRN_VP3b_src |         80|       2.3707|       2.7041|
+|23 |VP2+Z_lvPN   |        133|       2.3427|       2.4509|
+|9  |CB2731       |         72|       2.3308|       2.7376|
+|1  |CB1402       |         51|       2.0881|       2.6119|
+|7  |CB2141       |        106|       1.9538|       1.6794|
+|13 |DNc01        |         39|       1.6759|       2.0047|
+|53 |LH_C32       |        119|       1.6290|       1.5953|
+|41 |LH_C14       |         74|       1.4437|       1.0780|
+|37 |v2LN32       |         59|       1.1261|       0.8577|
+|43 |LH_C21       |         32|       0.3095|       0.0774|

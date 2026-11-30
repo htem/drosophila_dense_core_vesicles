@@ -1,0 +1,23 @@
+{
+ "page": "figures/figure_2/figure_S9",
+ "assembler": "assemble.py figure_S9",
+ "assembler_src": "python/page_assembly/assemble_pages.py",
+ "assembler_src_note": "page written by o2/fig2_step3/assemble.py (md5 below), moved to python/page_assembly/assemble_pages.py in the 2026-11-30 layout reorganisation; re-run it on O2 (dcvssl) to refresh",
+ "assembler_md5": "0eab2ffeccdf276642b54cb88690c5cf",
+ "written": "2026-11-29T16:46:27",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_2/links/cell_dcv_axes_reproducibility_combined_main.png": "0c74b2d134ac714bca997683f639920b",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_breadth_banc_main.png": "225684805b96db62d731fd6f21b76b48",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_coexpression_banc_main.png": "c42470e7e2033d062119aa4573a31d8e",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_fafb_main.png": "09f4cae50497d2b3ead095bfee662089",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_rna_banc_main.png": "a19ba2235808bd58b83225a23bc9a2c5",
+  "figures/figure_2/links/cell_dcv_rd_compare_combined_main.png": "2e26a791c200c5b68d0a2ddb280c2359",
+  "figures/figure_2/links/cell_dcv_rd_distance_combined_main.png": "a9487af92ae02e055557f9235b0973cd",
+  "figures/figure_2/links/cell_dcv_rd_mixedness_lr_combined_main.png": "ed778bccc074a7ac7ce83157efa495a2",
+  "figures/figure_2/links/cell_dcv_rd_npshare_type_map_peptides_banc_main.png": "91cb3273f9fe37f13e43f99a71d28d74",
+  "figures/figure_2/links/cell_dcv_rd_type_map_density_banc_main.png": "d676ec2badb4a836f4c6e41f9ff3c0de",
+  "figures/figure_2/links/cell_dcv_rd_type_map_fafb_main.png": "9cb24ad06dc73d4a595c22a12ac7c758",
+  "figures/figure_2/links/cell_dcv_rd_type_map_region_banc_main.png": "ad5d15cc5d051e494e29240b3e2ed9dc"
+ }
+}

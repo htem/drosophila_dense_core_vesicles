@@ -1,0 +1,7 @@
+population,dataset,n,median_diam_nm,disc_px_4nm,disc_px_8nm
+all classed whole-cell detections,banc,225159566,72.22,256.0,64.0
+whole-cell NP-DCVs,banc,158122480,78.7,304.0,76.0
+"primary-neurite and linker NP-DCVs of DCV-rich neurons, vision rows (EM diameter)",banc,2099311,92.28,418.0,104.5
+all classed whole-cell detections,fafb,211294231,67.55,224.0,56.0
+whole-cell NP-DCVs,fafb,150785873,74.44,272.0,68.0
+"primary-neurite and linker NP-DCVs of DCV-rich neurons, vision rows (EM diameter)",fafb,4309989,93.81,432.0,108.0

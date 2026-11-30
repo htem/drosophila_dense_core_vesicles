@@ -1,0 +1,84 @@
+{
+ "layers": [
+  {
+   "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14",
+   "type": "image",
+   "blend": "default",
+   "shaderControls": {},
+   "name": "Maryland (USA)-image"
+  },
+  {
+   "source": "graphene://https://prodv1.flywire-daf.com/segmentation/1.0/flywire_public",
+   "type": "segmentation_with_graph",
+   "selectedAlpha": 0.13,
+   "segments": [
+    "720575940606868828",
+    "720575940609174392",
+    "720575940610478531",
+    "720575940613413791",
+    "720575940619067259",
+    "720575940628527095",
+    "720575940631973089",
+    "720575940642237344"
+   ],
+   "skeletonRendering": {
+    "mode2d": "lines_and_points",
+    "mode3d": "lines"
+   },
+   "timestamp": "1696075801",
+   "graphOperationMarker": [
+    {
+     "annotations": [],
+     "tags": []
+    },
+    {
+     "annotations": [],
+     "tags": []
+    }
+   ],
+   "pathFinder": {
+    "color": "#ffff00",
+    "pathObject": {
+     "annotationPath": {
+      "annotations": [],
+      "tags": []
+     },
+     "hasPath": false
+    }
+   },
+   "name": "Public Release 783-segmentation_with_graph"
+  }
+ ],
+ "navigation": {
+  "pose": {
+   "position": {
+    "voxelSize": [
+     4,
+     4,
+     40
+    ],
+    "voxelCoordinates": [
+     99063.734375,
+     34040.7265625,
+     4984.07568359375
+    ]
+   }
+  },
+  "zoomFactor": 2.980577289291099
+ },
+ "showDefaultAnnotations": false,
+ "perspectiveOrientation": [
+  0.1630285680294037,
+  -0.09942688792943954,
+  -0.375597208738327,
+  0.9068973064422607
+ ],
+ "perspectiveZoom": 321.7462503258581,
+ "showSlices": false,
+ "jsonStateServer": "https://globalv1.flywire-daf.com/nglstate/post",
+ "selectedLayer": {
+  "layer": "Public Release 783-segmentation_with_graph",
+  "visible": true
+ },
+ "layout": "xy"
+}

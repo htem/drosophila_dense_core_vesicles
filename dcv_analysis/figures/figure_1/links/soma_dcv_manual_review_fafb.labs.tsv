@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"A human reviewer confirms the score, sparsely and independently, in both connectomes"
+"subtitle"	"One image per neuron, 999 FAFB and 914 BANC neurons sampled across the whole range of the somatic DCV score and judged by eye: does this soma contain dense core vesicles? Bars are the SHARE of calls in 5-percentile bins, so each bin runs to 100% and the two samples compare despite their different sizes. Neither sample trained its detector."
+"caption"	

@@ -1,0 +1,46 @@
+Figure S20: MIP (lLN2P_b partners' gain raised or lowered 1.34-fold), share of drive of four glomeruli
+------------------------------------------------------------------------------------------------------
+Date: 2026-11-12 18:37:13
+
+Share of a readout neuron's drive from each channel (of 61), mean over readout neurons; change in percentage points.
+Sizemore et al. 2023: MIP raises input to DM1 and DM4 and lowers it to DM2 and DM5 (the 'sated' state).
+  ORN_DM1 raised   lateral horn  +0.443 points
+  ORN_DM2 raised   lateral horn  +0.018 points
+  ORN_DM4 raised   lateral horn  +0.083 points
+  ORN_DM5 raised   lateral horn  -0.032 points
+  ORN_DM1 raised   Kenyon cells  +0.122 points
+  ORN_DM2 raised   Kenyon cells  -0.255 points
+  ORN_DM4 raised   Kenyon cells  -0.011 points
+  ORN_DM5 raised   Kenyon cells  -0.232 points
+  ORN_DM1 lowered  lateral horn  -0.247 points
+  ORN_DM2 lowered  lateral horn  -0.055 points
+  ORN_DM4 lowered  lateral horn  -0.100 points
+  ORN_DM5 lowered  lateral horn  +0.004 points
+  ORN_DM1 lowered  Kenyon cells  -0.076 points
+  ORN_DM2 lowered  Kenyon cells  +0.113 points
+  ORN_DM4 lowered  Kenyon cells  -0.009 points
+  ORN_DM5 lowered  Kenyon cells  +0.110 points
+Drive reallocated over all 61 channels:
+  raised   lateral horn  13.09% (n = 1213 readout neurons)
+  raised   Kenyon cells  16.66% (n = 5174 readout neurons)
+  lowered  lateral horn  7.84% (n = 1213 readout neurons)
+  lowered  Kenyon cells  9.29% (n = 5174 readout neurons)
+
+|    |direction |   gain|readout      |channel |category               | share_before_pct| share_after_pct| share_change_pts| drive_reallocated_pct| n_readout|
+|:---|:---------|------:|:------------|:-------|:----------------------|----------------:|---------------:|----------------:|---------------------:|---------:|
+|17  |raised    | 1.3416|lateral horn |ORN_DM1 |yeasty                 |           3.7021|          4.1451|           0.4430|               13.0935|      1213|
+|18  |raised    | 1.3416|lateral horn |ORN_DM2 |alcoholic fermentation |           1.6828|          1.7006|           0.0178|               13.0935|      1213|
+|20  |raised    | 1.3416|lateral horn |ORN_DM4 |yeasty                 |           2.7006|          2.7835|           0.0829|               13.0935|      1213|
+|21  |raised    | 1.3416|lateral horn |ORN_DM5 |yeasty                 |           0.6444|          0.6126|          -0.0318|               13.0935|      1213|
+|78  |raised    | 1.3416|Kenyon cells |ORN_DM1 |yeasty                 |           4.5568|          4.6787|           0.1220|               16.6642|      5174|
+|79  |raised    | 1.3416|Kenyon cells |ORN_DM2 |alcoholic fermentation |           2.3083|          2.0534|          -0.2549|               16.6642|      5174|
+|81  |raised    | 1.3416|Kenyon cells |ORN_DM4 |yeasty                 |           2.8897|          2.8792|          -0.0105|               16.6642|      5174|
+|82  |raised    | 1.3416|Kenyon cells |ORN_DM5 |yeasty                 |           1.1128|          0.8812|          -0.2316|               16.6642|      5174|
+|139 |lowered   | 0.7454|lateral horn |ORN_DM1 |yeasty                 |           3.7021|          3.4553|          -0.2468|                7.8353|      1213|
+|140 |lowered   | 0.7454|lateral horn |ORN_DM2 |alcoholic fermentation |           1.6828|          1.6280|          -0.0548|                7.8353|      1213|
+|142 |lowered   | 0.7454|lateral horn |ORN_DM4 |yeasty                 |           2.7006|          2.6005|          -0.1001|                7.8353|      1213|
+|143 |lowered   | 0.7454|lateral horn |ORN_DM5 |yeasty                 |           0.6444|          0.6483|           0.0038|                7.8353|      1213|
+|200 |lowered   | 0.7454|Kenyon cells |ORN_DM1 |yeasty                 |           4.5568|          4.4807|          -0.0760|                9.2863|      5174|
+|201 |lowered   | 0.7454|Kenyon cells |ORN_DM2 |alcoholic fermentation |           2.3083|          2.4216|           0.1134|                9.2863|      5174|
+|203 |lowered   | 0.7454|Kenyon cells |ORN_DM4 |yeasty                 |           2.8897|          2.8806|          -0.0092|                9.2863|      5174|
+|204 |lowered   | 0.7454|Kenyon cells |ORN_DM5 |yeasty                 |           1.1128|          1.2227|           0.1099|                9.2863|      5174|

@@ -1,0 +1,20 @@
+Date: 2026-11-07
+soma: 720575941472733451
+vesicle group_id: 20434733149
+section: z=4092 (maximum area)
+reference vesicles: 225167564 -- EVERY detection in the family's features table (exact)
+metric	this_dcv	dataset_mean	sem	ratio	normalised
+core_shell_ratio	1.55608	1.24903	1.4611e-05	1.2458	False
+cal_core	0.663837	0.819683	1.41601e-05	0.8099	True
+cal_spread	0.453893	0.477218	1.19122e-05	0.9511	True
+equiv_diam	21.9962	9.24178	0.00012742	2.3801	False
+core_mean	95.2114	120.66	0.00181686	0.7891	False
+radial_slope	0.237229	0.159762	8.80194e-06	1.4849	True
+cal_p50	0.580183	0.710485	1.07188e-05	0.8166	True
+cal_contrast	1.7236	1.49439	4.5063e-05	1.1534	True
+contrast_cnr	1.05284	0.916395	3.79351e-05	1.1489	False
+shell_mean	61.1866	97.9096	0.00145547	0.6249	False
+eccentricity	0.772053	0.436345	1.65473e-05	1.7694	False
+core_frac	0.647368	0.304532	6.23606e-06	2.1258	False
+axis_ratio	0.635558	0.859204	6.56991e-06	0.7397	False
+circularity	0.686784	0.864895	3.83533e-06	0.7941	False

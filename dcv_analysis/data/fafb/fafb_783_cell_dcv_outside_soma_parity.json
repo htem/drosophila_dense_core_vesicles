@@ -1,0 +1,28 @@
+{
+ "dataset": "fafb",
+ "detections_file": "fafb_783_cell_dcv_reannot_v2.parquet",
+ "rows": 260848787,
+ "is_rep_rows": 211439033,
+ "in_labelled_cube": 149020750,
+ "in_neuropil": 144154076,
+ "frac_in_neuropil": 0.681776084361869,
+ "neurons": 144646,
+ "label_source": "fafb_783_synapses.parquet",
+ "synapse_xyz": [
+  "x",
+  "y",
+  "z"
+ ],
+ "cube_nm": 2000.0,
+ "min_votes": 3,
+ "min_share": 0.5,
+ "occupied_cubes": 1923215,
+ "labelled_cubes": 1784610,
+ "neuropil_cubes": 1673250,
+ "holdout_n": 5562363,
+ "holdout_labelled": 0.9862748979165868,
+ "holdout_accuracy": 0.979899996700704,
+ "holdout_source_outside": 0.045754115651927066,
+ "soma_assigned_checked": 21606757,
+ "soma_assigned_in_neuropil": 0.03359250071632684
+}

@@ -1,0 +1,58 @@
+Spearman rho, backward adjusted influence onto each efferent class vs DCV density over cell types (BANC, silenced)
+------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-28 10:33:59
+
+Classes: 44 BANC efferent classes (cell_sub_class; cell_class where sub_class is NA; unknown_* dropped), >= 1 neuron in the influence graph; 18 neurosecretory, 4 visceral motor, 21 skeletal motor, 1 other
+BACKWARD influence: (I - aW^T)^-1 on the class's indicator, W[post, pre], every other efferent neuron silenced; alpha 0.99 (max real eigenvalue 1), 1097 iterations, residual 9.9e-11; adjusted = log(raw / n_seed) + 24
+Targets: 87,121 intrinsic BANC neurons (not afferent, not efferent, not sensory) with a soma DCV score
+DCV-rich: cell type median soma NP-DCV density > 0.007137 (BANC NP-DCV threshold); overall 7.0% of these neurons
+NOT IN THE MAIN PANEL (< 4 seeds; solved, in this table and in the review panel efferent_rank_dcv_rho_banc_all, open points): digestive tract NSC (SEZ) (n = 2, rho 0.096); salivary motor (n = 2, rho 0.084); haltere motor (n = 2, rho 0.083); abdominal strand (n = 2, rho 0.078); wing motor (n = 2, rho 0.053); neck NSC (n = 1, rho 0.049); uterus motor (n = 2, rho 0.047); hind leg NSC (n = 2, rho 0.044); middle leg NSC (n = 1, rho 0.036); front leg NSC (n = 2, rho 0.027); SEZ NSC (n = 3, rho 0.0047); wing periph. intrinsic (n = 2, rho −0.029); neck roll pitch motor (n = 2, rho −0.039); VNC NSC (n = 1, rho −0.058)
+rho: over cell types, type median adjusted influence onto the class vs type median soma DCV density (NP classes)
+Neurosecretory vs motor classes, rho (types): median 0.054 (n = 18) vs -0.022 (n = 25); family-label permutation p = 0.0066 (10000 perms), Wilcoxon p = 0.00238
+Same on specificity: median 0.189 vs -0.254; permutation p = 0.0167, Wilcoxon p = 0.00238
+Caveat: classes share upstream networks, so the 44 rho values are not independent observations
+corpus allatum NSC [neurosecretory]: seeds 6 (of 6 labeled); types 10694; rho (types) 0.13; rho specificity 0.35; rho (neurons) 0.39; top 5% 22.7% rich
+retrocerebral complex NSC (PI) [neurosecretory]: seeds 22 (of 25 labeled); types 10694; rho (types) 0.12; rho specificity 0.36; rho (neurons) 0.39; top 5% 21.9% rich
+retrocerebral complex NSC (PL) [neurosecretory]: seeds 14 (of 24 labeled); types 10694; rho (types) 0.11; rho specificity 0.37; rho (neurons) 0.39; top 5% 21.3% rich
+digestive tract NSC (PI) [neurosecretory]: seeds 12 (of 12 labeled); types 10694; rho (types) 0.11; rho specificity 0.37; rho (neurons) 0.39; top 5% 21.3% rich
+crop motor [visceral motor]: seeds 5 (of 7 labeled); types 10694; rho (types) 0.096; rho specificity 0.35; rho (neurons) 0.38; top 5% 20.1% rich
+digestive tract NSC (SEZ) [neurosecretory]: seeds 2 (of 3 labeled); types 10694; rho (types) 0.096; rho specificity 0.36; rho (neurons) 0.38; top 5% 20.1% rich
+abdomen NSC [neurosecretory]: seeds 90 (of 90 labeled); types 10694; rho (types) 0.093; rho specificity 0.38; rho (neurons) 0.38; top 5% 19.6% rich
+salivary motor [visceral motor]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.084; rho specificity 0.33; rho (neurons) 0.38; top 5% 19.3% rich
+haltere motor [skeletal motor]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.083; rho specificity 0.36; rho (neurons) 0.38; top 5% 19.3% rich
+ab-PDF [neurosecretory]: seeds 10 (of 10 labeled); types 10694; rho (types) 0.082; rho specificity 0.33; rho (neurons) 0.38; top 5% 17.1% rich
+abdominal strand [other]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.078; rho specificity 0.20; rho (neurons) 0.37; top 5% 18.4% rich
+abdominal Dsx OA [neurosecretory]: seeds 17 (of 17 labeled); types 10694; rho (types) 0.074; rho specificity 0.35; rho (neurons) 0.38; top 5% 17.6% rich
+pharynx motor [visceral motor]: seeds 22 (of 22 labeled); types 10694; rho (types) 0.067; rho specificity 0.29; rho (neurons) 0.37; top 5% 17.7% rich
+spiracle motor [skeletal motor]: seeds 18 (of 18 labeled); types 10694; rho (types) 0.065; rho specificity 0.25; rho (neurons) 0.37; top 5% 17.0% rich
+retrocerebral complex NSC (SEZ) [neurosecretory]: seeds 6 (of 6 labeled); types 10694; rho (types) 0.060; rho specificity 0.23; rho (neurons) 0.37; top 5% 17.5% rich
+wing motor [skeletal motor]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.053; rho specificity 0.18; rho (neurons) 0.37; top 5% 17.2% rich
+neck NSC [neurosecretory]: seeds 1 (of 1 labeled); types 10694; rho (types) 0.049; rho specificity 0.15; rho (neurons) 0.36; top 5% 16.1% rich
+uterus motor [visceral motor]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.047; rho specificity 0.11; rho (neurons) 0.37; top 5% 14.8% rich
+hind leg NSC [neurosecretory]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.044; rho specificity 0.089; rho (neurons) 0.36; top 5% 15.6% rich
+abdomen motor [skeletal motor]: seeds 171 (of 171 labeled); types 10694; rho (types) 0.038; rho specificity −0.048; rho (neurons) 0.36; top 5% 15.1% rich
+neurohemal complex NSC [neurosecretory]: seeds 6 (of 6 labeled); types 10694; rho (types) 0.037; rho specificity 0.018; rho (neurons) 0.36; top 5% 16.0% rich
+middle leg NSC [neurosecretory]: seeds 1 (of 1 labeled); types 10694; rho (types) 0.036; rho specificity 0.0015; rho (neurons) 0.36; top 5% 15.3% rich
+proboscis motor [skeletal motor]: seeds 35 (of 35 labeled); types 10694; rho (types) 0.028; rho specificity 0.017; rho (neurons) 0.36; top 5% 14.2% rich
+front leg NSC [neurosecretory]: seeds 2 (of 2 labeled); types 10694; rho (types) 0.027; rho specificity −0.087; rho (neurons) 0.35; top 5% 14.5% rich
+wing NSC [neurosecretory]: seeds 12 (of 12 labeled); types 10694; rho (types) 0.017; rho specificity −0.20; rho (neurons) 0.35; top 5% 15.7% rich
+SEZ NSC [neurosecretory]: seeds 3 (of 4 labeled); types 10694; rho (types) 0.0047; rho specificity −0.26; rho (neurons) 0.34; top 5% 13.6% rich
+hind leg motor [skeletal motor]: seeds 130 (of 130 labeled); types 10694; rho (types) −0.012; rho specificity −0.21; rho (neurons) 0.35; top 5% 11.5% rich
+front leg motor [skeletal motor]: seeds 138 (of 139 labeled); types 10694; rho (types) −0.012; rho specificity −0.22; rho (neurons) 0.35; top 5% 11.7% rich
+prothorax NSC [neurosecretory]: seeds 4 (of 4 labeled); types 10694; rho (types) −0.013; rho specificity −0.29; rho (neurons) 0.34; top 5% 11.7% rich
+middle leg motor [skeletal motor]: seeds 126 (of 126 labeled); types 10694; rho (types) −0.015; rho specificity −0.23; rho (neurons) 0.34; top 5% 11.5% rich
+antenna motor [skeletal motor]: seeds 10 (of 10 labeled); types 10694; rho (types) −0.022; rho specificity −0.33; rho (neurons) 0.33; top 5% 11.6% rich
+wing power motor [skeletal motor]: seeds 24 (of 24 labeled); types 10694; rho (types) −0.022; rho specificity −0.34; rho (neurons) 0.34; top 5% 13.7% rich
+eye motor [skeletal motor]: seeds 4 (of 4 labeled); types 10694; rho (types) −0.026; rho specificity −0.25; rho (neurons) 0.31; top 5% 11.2% rich
+haltere power motor [skeletal motor]: seeds 6 (of 6 labeled); types 10694; rho (types) −0.027; rho specificity −0.33; rho (neurons) 0.33; top 5% 12.0% rich
+wing periph. intrinsic [skeletal motor]: seeds 2 (of 2 labeled); types 10694; rho (types) −0.029; rho specificity −0.26; rho (neurons) 0.34; top 5% 11.0% rich
+wing tension motor [skeletal motor]: seeds 12 (of 12 labeled); types 10694; rho (types) −0.035; rho specificity −0.34; rho (neurons) 0.33; top 5% 12.7% rich
+neck pitch motor [skeletal motor]: seeds 8 (of 8 labeled); types 10694; rho (types) −0.036; rho specificity −0.33; rho (neurons) 0.30; top 5% 10.9% rich
+neck yaw motor [skeletal motor]: seeds 14 (of 14 labeled); types 10694; rho (types) −0.039; rho specificity −0.36; rho (neurons) 0.32; top 5% 11.0% rich
+neck motor [skeletal motor]: seeds 13 (of 13 labeled); types 10694; rho (types) −0.039; rho specificity −0.36; rho (neurons) 0.32; top 5% 10.7% rich
+neck roll pitch motor [skeletal motor]: seeds 2 (of 2 labeled); types 10694; rho (types) −0.039; rho specificity −0.35; rho (neurons) 0.32; top 5% 11.0% rich
+haltere steering motor [skeletal motor]: seeds 15 (of 15 labeled); types 10694; rho (types) −0.051; rho specificity −0.35; rho (neurons) 0.32; top 5% 11.3% rich
+neck roll motor [skeletal motor]: seeds 12 (of 12 labeled); types 10694; rho (types) −0.053; rho specificity −0.38; rho (neurons) 0.31; top 5% 10.5% rich
+VNC NSC [neurosecretory]: seeds 1 (of 2 labeled); types 10694; rho (types) −0.058; rho specificity −0.34; rho (neurons) 0.29; top 5% 11.0% rich
+wing steering motor [skeletal motor]: seeds 24 (of 24 labeled); types 10694; rho (types) −0.074; rho specificity −0.37; rho (neurons) 0.31; top 5% 11.0% rich
+producer: R/process/efferent_class_backward_influence.R; R/figures/panels_efferent_rank_dcv.R

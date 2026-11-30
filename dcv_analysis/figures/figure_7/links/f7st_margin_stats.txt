@@ -1,0 +1,32 @@
+Panel (k): for each effector body part on BANC, the SHARE of its summed sensory drive coming from
+each sensory body part, after minus before a DCV-rich cluster's partners have their gain raised
+x1.3416 (unsigned, silenced per sensory body part, pin 0.8517; all 35 clusters stable). Share, not
+flow, so a uniform rise cancels and only re-weighting remains. Gray = every (sensory, cluster)
+pair; colored = the largest promotion (right label: sensor . cluster) and the largest demotion
+(left label: cluster . sensor). Pairs with share < 2% both before and after are excluded.
+Efferent rule: 368 efferent member neurons in 12 of 35 clusters are not sources (their own postsynaptic partners are incomplete); 0 clusters lose every source.
+
+  abdomen (motor)         up: reproductive_tract       C5    +8.3 pp   down: reproductive_tract       C8    -2.7 pp
+  abdomen (visceral)      up: reproductive_tract       C5    +6.6 pp   down: reproductive_tract       C2    -3.6 pp
+  antenna, scape (motor)  up: labellum                 C2    +5.5 pp   down: antenna                  C8    -9.0 pp
+  corpus_allatum (visceral)  up: antenna                  C32  +11.2 pp   down: anterior_digestive_tract C32   -5.3 pp
+  crop (motor)            up: pharynx                  C3    +5.2 pp   down: anterior_digestive_tract C2   -10.0 pp
+  digestive_tract (visceral)  up: pharynx                  C2    +5.3 pp   down: anterior_digestive_tract C2    -9.8 pp
+  front_leg (motor)       up: middle_leg               C8    +3.7 pp   down: front_leg                C8    -7.7 pp
+  haltere (motor)         up: hind_leg                 C11   +1.9 pp   down: haltere                  C8    -5.4 pp
+  hind_leg (motor)        up: middle_leg               C8    +3.9 pp   down: hind_leg                 C8    -8.5 pp
+  middle_leg (motor)      up: front_leg                C8    +3.2 pp   down: middle_leg               C8    -7.1 pp
+  neck (motor)            up: labellum                 C2    +6.5 pp   down: haltere                  C8    -8.1 pp
+  neurohemal_complex (visceral)  up: middle_leg               C9    +3.4 pp   down: haltere                  C9    -2.4 pp
+  pharynx (motor)         up: labellum                 C2    +7.6 pp   down: anterior_digestive_tract C3    -9.2 pp
+  proboscis (motor)       up: pharynx                  C3    +5.9 pp   down: labellum                 C3    -4.3 pp
+  reproductive_tract (visceral)  up: abdomen                  C4    +9.0 pp   down: abdominal_wall           C4    -7.0 pp
+  retrocerebral_complex (visceral)  up: anterior_digestive_tract C13   +6.2 pp   down: antenna                  C13  -12.4 pp
+  spiracle (motor)        up: antenna                  C32   +6.4 pp   down: middle_leg               C2    -6.0 pp
+  ureter (visceral)       up: abdomen                  C4    +5.1 pp   down: reproductive_tract       C2    -3.8 pp
+  uterus (motor)          up: abdomen                  C4    +7.1 pp   down: reproductive_tract       C4    -7.6 pp
+  wing (motor)            up: antenna                  C34   +3.3 pp   down: haltere                  C8    -3.3 pp
+  wing (visceral)         up: antenna                  C34   +3.6 pp   down: thorax                   C8    -3.5 pp
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Date: 2026-11-29 12:28:22
+

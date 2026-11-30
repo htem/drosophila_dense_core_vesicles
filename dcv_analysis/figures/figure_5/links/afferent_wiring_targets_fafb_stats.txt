@@ -1,0 +1,37 @@
+Afferent DCV vs targets' DCV (FAFB)
+-----------------------------------
+Date: 2026-11-29 01:37:56
+
+Pooled Spearman rho = +0.63, permutation P ≤ 0.0001
+Afferent cell types plotted: 176 (>= 30 synapses with measured intrinsic partners); DCV-rich: 30 (cut 19.51 DCV per um^3 of axon)
+Intrinsic synapses with a partner soma DCV value: median coverage 1.000
+Statistic: Spearman rho at type level; null = afferent DCV permuted across types (10,000). Stratified: within-stratum
+percentile ranks, centerd, permuted within stratum (strata with < 4 types dropped).
+measure: partner_dcv_wmean = synapse-weighted mean partner soma density; _pct_ = partner percentile;
+partner_rich_share = share of synapses onto DCV-rich partner types; _localonly = ascending/descending partners removed.
+Source: data/derived/connectivity/afferent_connectivity_stats.csv
+
+|dataset |side    |measure                     |control                    |     rho| p_perm|   n| n_strata|
+|:-------|:-------|:---------------------------|:--------------------------|-------:|------:|---:|--------:|
+|fafb    |targets |partner_dcv_wmean           |pooled                     |  0.6330| 0.0001| 176|        1|
+|fafb    |targets |partner_dcv_wmean           |cell_function              |  0.3130| 0.0003| 158|        8|
+|fafb    |targets |partner_dcv_wmean           |body_region                |  0.5300| 0.0001| 172|        5|
+|fafb    |targets |partner_dcv_wmean           |function_x_region          |  0.2880| 0.0004| 152|       11|
+|fafb    |targets |partner_dcv_pct_wmean       |pooled                     |  0.5760| 0.0001| 176|        1|
+|fafb    |targets |partner_dcv_pct_wmean       |cell_function              |  0.1770| 0.0325| 158|        8|
+|fafb    |targets |partner_dcv_pct_wmean       |body_region                |  0.4660| 0.0001| 172|        5|
+|fafb    |targets |partner_dcv_pct_wmean       |function_x_region          |  0.1460| 0.0881| 152|       11|
+|fafb    |targets |partner_rich_share          |pooled                     |  0.6290| 0.0001| 176|        1|
+|fafb    |targets |partner_rich_share          |cell_function              |  0.3480| 0.0001| 158|        8|
+|fafb    |targets |partner_rich_share          |body_region                |  0.5410| 0.0001| 172|        5|
+|fafb    |targets |partner_rich_share          |function_x_region          |  0.3520| 0.0002| 152|       11|
+|fafb    |targets |partner_dcv_wmean_localonly |pooled                     |  0.5600| 0.0001| 175|        1|
+|fafb    |targets |partner_dcv_wmean_localonly |cell_function              |  0.3120| 0.0003| 157|        8|
+|fafb    |targets |partner_dcv_wmean_localonly |body_region                |  0.4290| 0.0001| 171|        5|
+|fafb    |targets |partner_dcv_wmean_localonly |function_x_region          |  0.2920| 0.0009| 151|       11|
+|fafb    |targets |partner_dcv_wmean           |within:auditory            | -0.5380|     NA|  13|        1|
+|fafb    |targets |partner_dcv_wmean           |within:fafb:gustatory      |  0.8810|     NA|   8|        1|
+|fafb    |targets |partner_dcv_wmean           |within:fafb:mechanosensory |  0.7010|     NA|  14|        1|
+|fafb    |targets |partner_dcv_wmean           |within:gustatory           |  0.5180|     NA|  37|        1|
+|fafb    |targets |partner_dcv_wmean           |within:olfactory           |  0.0359|     NA|  52|        1|
+|fafb    |targets |partner_dcv_wmean           |within:tactile             |  0.6250|     NA|  26|        1|

@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"The two connectomes agree on where a peptidergic type sits"
+"subtitle"	"FAFB and BANC types intermix throughout the shared space rather than occupying separate territories. Reproducibility is measured in the ORIGINAL feature space, before embedding: for the 806 types present in both connectomes, a BANC type's true FAFB copy is the nearest of all 1,647 FAFB types by cosine distance in 69.1% of cases (top ten in 90.2%; median rank 1), and the reverse direction agrees (75.7% of 1,491 BANC types). Within the embedding itself (panel d), the median distance between a type's two copies is 0.10 against 7.17 for randomly paired types (permutation P = 0.00498, the floor of 200 shuffles)."
+"caption"	

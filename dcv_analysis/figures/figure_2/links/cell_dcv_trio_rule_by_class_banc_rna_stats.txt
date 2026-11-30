@@ -1,0 +1,88 @@
+Motor and neuroendocrine neurons: what the EM measures and what processing CAPACITY predicts
+--------------------------------------------------------------------------------------------
+Date: 2026-11-28 10:37:52
+
+THE RULE: amon + Pal2 + 7B2, a cell positive when at least two of the three are detected
+after thinning. Adopted 2026-09-21 in place of amon alone.
+
+  central brain  motor           EM  42.3% (n =    104, 2.4x base)   RNA    NA% (n =      NA, NAx base)
+  central brain  VC*             EM  97.1% (n =     70, 5.4x base)   RNA    NA% (n =      NA, NAx base)
+  nerve cord     motor           EM  28.5% (n =    695, 2.2x base)   RNA    NA% (n =      NA, NAx base)
+  nerve cord     VC*             EM  70.9% (n =    117, 5.5x base)   RNA    NA% (n =      NA, NAx base)
+
+READ THE RATIOS, NOT THE LEVELS, ACROSS ARMS. The EM rate is a census; the RNA rate is a
+detection rate and moves with sequencing depth. Neuroendocrine cells come out high in
+both arms. MOTOR NEURONS DO NOT: the EM puts them 2.6x (brain) and 2.9x (cord) above
+their region's rate, the rule 1.0x and 1.1x. A cargo-processing rule does not reproduce
+the motor DCV load, and that is a limit of the rule rather than a doubt about the EM.
+
+DENOMINATORS AND ANNOTATIONS.
+  EM motor: BANC `super_class == motor` -- 104 brain, 695 cord neurons with a scored soma.
+  EM neuroendocrine: BANC `cell_sub_class` carrying neurosecretory_cell -- 70 and 117.
+  RNA motor: rhea & futsch & twit all detected (Nguyen et al. 2024 markers) -- a MARKER
+    call, not an annotation. 2,279 of 288,018 Allen brain cells (0.8%) and 17,529 of
+    218,664 Cachero cord cells (8.0%).
+  RNA neuroendocrine: dimm+ cells -- a PROXY. 343 Allen brain cells, 968 Cachero cord
+    cells. Neither atlas can name neuroendocrine cells: the cord's neurosecretory
+    hemilineage 00B (39 of its 55 BANC neurons are annotated neurosecretory) is ABSENT
+    from the Cachero atlas -- 00A, which is present, holds zero neurosecretory cells in
+    BANC and is 16% DCV-rich, so it is not a substitute.
+
+THE ANATOMICALLY-MATCHED CORD CHECK, which the dashed proxy does not understate:
+  hemilineage 27X (18% neurosecretory and 67% DCV-rich in BANC): 77.8% trio-positive
+  against 34.7% for all cord cells at the same depth.
+
+DEPTH. Each atlas is thinned to ITS OWN target and the two differ: the Allen brain
+target is 1,071 UMI, which IS the 10th percentile of its non-zero nUMI; the Cachero cord
+target is 6,546 UMI, read off the depth_ok boundary rather than asserted -- it is NOT
+that table's 10th percentile, which is 10,598. Figure 2(a) instead uses a
+CROSS-ATLAS common depth of 2,817 UMI, so its bars and these dots are not on one scale.
+At 2,817 UMI the cord numbers are
+  all cells 12.0%, motor 14.7%, hemilineage 27X 59.1%
+-- the cord all-cell figure agrees with panel (a)'s 12.2% bar, which is the check that
+the two depths differ only as intended. The motor ratio RISES at the lower depth (1.2x
+against 1.1x) and the 27X ratio rises to 4.9x, so the panel's own depth is the
+CONSERVATIVE choice for both claims.
+
+dimm AGAINST THE RULE, at cell level and depth-matched. dimm+ cells are 1.7x (brain) and
+1.65x (cord) likelier to be rule-positive than dimm- cells -- so dimm does mark
+peptidergic cells. But dimm is detected in only 0.13% of brain and 0.47% of cord cells,
+and just 0.8% of rule-positive cord cells are dimm+. Across the 32 paired cord
+hemilineages dimm's correlation with BANC somatic DCV density is +0.025 -- nothing. (The
+hemilineage-level CrebA figure is NOT quoted: the gene screen was recomputed on the
+correct density metric and CrebA was not among the genes recomputed. The cell-level CrebA
+numbers in the table below are measured here and stand.) Both facts hold at once: dimm
+marks a small, genuinely peptidergic set -- the
+neuroendocrine cells -- and does not track vesicle load across the cell-type pool,
+because most DCV-rich neurons are not dimm+. The fate marker and the cargo-processing
+machinery are not the same axis.
+
+Source: data/derived/single_cell/trio_rule_motor_neuroendocrine.csv
+        (R/analysis/trio_rule_motor_neuroendocrine.R)
+
+|atlas               |region                |group                       | n_cells| n_cells_depth_matched| frac_dcv_rich| frac_trio_ds| frac_amon_ds| frac_dimm_ds| frac_CrebA_ds|
+|:-------------------|:---------------------|:---------------------------|-------:|---------------------:|-------------:|------------:|------------:|------------:|-------------:|
+|Allen et al. 2026   |central brain         |all neurons                 |  288018|                259284|            NA|       0.3645|       0.2974|       0.0013|        0.0148|
+|Allen et al. 2026   |central brain         |motor neurons               |    2279|                  2250|            NA|       0.3800|       0.3253|       0.0124|        0.0542|
+|Allen et al. 2026   |central brain         |non-motor neurons           |  285739|                257034|            NA|       0.3643|       0.2971|       0.0012|        0.0144|
+|Allen et al. 2026   |central brain         |dimm+ cells                 |     343|                   343|            NA|       0.6356|       0.5743|       1.0000|        0.2741|
+|Allen et al. 2026   |central brain         |dimm- cells                 |  287675|                258941|            NA|       0.3641|       0.2970|       0.0000|        0.0145|
+|Allen et al. 2026   |central brain         |CrebA+ cells                |    3836|                  3836|            NA|       0.5297|       0.4398|       0.0245|        1.0000|
+|Cachero et al. 2026 |nerve cord            |all neurons                 |  218664|                204977|            NA|       0.3472|       0.3077|       0.0047|        0.0244|
+|Cachero et al. 2026 |nerve cord            |motor neurons               |   17529|                 16900|            NA|       0.3927|       0.3605|       0.0096|        0.0378|
+|Cachero et al. 2026 |nerve cord            |non-motor neurons           |  201135|                188077|            NA|       0.3431|       0.3029|       0.0043|        0.0232|
+|Cachero et al. 2026 |nerve cord            |dimm+ cells                 |     968|                   968|            NA|       0.5723|       0.4773|       1.0000|        0.2851|
+|Cachero et al. 2026 |nerve cord            |dimm- cells                 |  217696|                204009|            NA|       0.3461|       0.3069|       0.0000|        0.0232|
+|Cachero et al. 2026 |nerve cord            |CrebA+ cells                |    5005|                  5005|            NA|       0.4583|       0.3970|       0.0551|        1.0000|
+|Cachero et al. 2026 |nerve cord            |hemilineage 27X             |    1075|                  1022|            NA|       0.7779|       0.5528|       0.2358|        0.3738|
+|Cachero et al. 2026 |nerve cord @ 2817 UMI |all neurons                 |  218664|                218664|            NA|       0.1198|       0.1554|       0.0024|        0.0125|
+|Cachero et al. 2026 |nerve cord @ 2817 UMI |motor neurons               |   17529|                 17529|            NA|       0.1475|       0.1792|       0.0051|        0.0200|
+|Cachero et al. 2026 |nerve cord @ 2817 UMI |non-motor neurons           |  201135|                201135|            NA|       0.1174|       0.1533|       0.0022|        0.0118|
+|Cachero et al. 2026 |nerve cord @ 2817 UMI |hemilineage 27X             |    1075|                  1075|            NA|       0.5907|       0.3879|       0.1321|        0.2540|
+|Cachero et al. 2026 |nerve cord            |dimm x trio (depth-matched) |  204977|                204977|            NA|       0.3461|       0.0078|       0.0047|        0.0244|
+|BANC (EM)           |central brain         |all neurons                 |   31627|                    NA|        0.1790|           NA|           NA|           NA|            NA|
+|BANC (EM)           |central brain         |motor neurons               |     104|                    NA|        0.4231|           NA|           NA|           NA|            NA|
+|BANC (EM)           |central brain         |neurosecretory cells        |      70|                    NA|        0.9714|           NA|           NA|           NA|            NA|
+|BANC (EM)           |nerve cord            |all neurons                 |   15283|                    NA|        0.1291|           NA|           NA|           NA|            NA|
+|BANC (EM)           |nerve cord            |motor neurons               |     695|                    NA|        0.2849|           NA|           NA|           NA|            NA|
+|BANC (EM)           |nerve cord            |neurosecretory cells        |     117|                    NA|        0.7094|           NA|           NA|           NA|            NA|

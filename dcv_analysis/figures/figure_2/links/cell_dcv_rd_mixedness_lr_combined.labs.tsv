@@ -1,0 +1,2 @@
+title	How mixed a neuron's DCVs are is a property of its cell type
+subtitle	Effective number of the 16 coarse regions of the DCV space that a neuron's DCVs occupy (exp entropy, 40 DCVs per neuron, 20 draws); median per held-out cell type, left copy against right copy; dashed, identity.

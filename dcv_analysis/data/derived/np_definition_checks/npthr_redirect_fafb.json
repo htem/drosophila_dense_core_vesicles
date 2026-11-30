@@ -1,0 +1,71 @@
+{
+ "dataset": "fafb",
+ "run": "set_k64_type_q64b",
+ "n_types_npthr_list": 1699,
+ "orig": {
+  "neurons": 1643,
+  "types": 448,
+  "top1": 0.5861229458307973,
+  "null_top1": 0.0024223980523432743
+ },
+ "heldout_types_in_list": 414,
+ "heldout_types_not_in_list": [
+  "ATL040",
+  "AVLP030",
+  "AVLP433",
+  "AVLP496a",
+  "CB0071",
+  "CB1227",
+  "CB1435",
+  "CB1499",
+  "CB1553",
+  "CB1617",
+  "CB2149",
+  "CB2360",
+  "CB2560",
+  "CB2813",
+  "CB3140",
+  "CB3304",
+  "CB3378",
+  "CB3555",
+  "CL095",
+  "CvN9",
+  "DNge099",
+  "DNge129",
+  "FB1A",
+  "LHAD1f4c",
+  "OA-VUMa3",
+  "OA-VUMa6",
+  "PLP007",
+  "PLP026,PLP027",
+  "PS267",
+  "SA1",
+  "SLP304a",
+  "SMP115",
+  "SMP152",
+  "aMe3"
+ ],
+ "A_queries_restricted": {
+  "neurons": 1530,
+  "types": 414,
+  "top1": 0.5856209150326798,
+  "null_top1": 0.002411764705882353
+ },
+ "B_gallery_and_queries_restricted": {
+  "neurons": 1530,
+  "types": 414,
+  "top1": 0.596078431372549,
+  "null_top1": 0.0023529411764705876
+ },
+ "C_queries_not_rich": {
+  "neurons": 113,
+  "types": 34,
+  "top1": 0.5929203539823009
+ },
+ "summary_json_top1_all": 0.5861229458307973,
+ "summary_json_null_top1": 0.0024223980523432743,
+ "summary_json_neurons_types": [
+  1643,
+  448
+ ]
+}

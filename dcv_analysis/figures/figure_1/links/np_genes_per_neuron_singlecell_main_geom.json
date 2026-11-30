@@ -1,0 +1,12 @@
+{
+  "w_in": 2.1056,
+  "h_in": 2.297,
+  "left": 0.5461,
+  "right": 2.0502,
+  "top": 0.0553,
+  "bottom": 1.607,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "np_genes_per_neuron_singlecell_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

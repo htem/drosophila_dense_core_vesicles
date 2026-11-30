@@ -1,0 +1,6 @@
+Figure S11: compact VM5v_adPN zoom (under the schematic)
+--------------------------------------------------------
+Date: 2026-11-30 12:18:45
+
+The 5 um zoom window of cell_dcv_v3_exemplar_pn_fafb (same root 720575940624661552, same marks and colours), without the whole-neuron view (ASB 2026-11-10: fit under the AL schematic).
+All numbers for the legend are in cell_dcv_v3_exemplar_pn_fafb_stats.txt.

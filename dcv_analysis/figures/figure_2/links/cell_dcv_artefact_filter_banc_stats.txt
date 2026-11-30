@@ -1,0 +1,3 @@
+Date: 2026-11-07
+producer: o2/fig2_step3/panels.py (banc)
+{"rows_usable": 2187381, "removed": 41311, "share_flagged": 0.018886055972873496, "flags": {"saturated": 840, "merged": 17701, "merged_halo": 2958, "warp": 17473, "blur": 3465}, "source": "/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/banc/rows.json"}

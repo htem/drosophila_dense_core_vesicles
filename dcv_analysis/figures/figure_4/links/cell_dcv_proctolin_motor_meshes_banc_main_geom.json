@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 3.0797,
+  "left": 0.5846,
+  "right": 10.1976,
+  "top": 0.166,
+  "bottom": 2.9136,
+  "n_panels": 3,
+  "x_axis": false,
+  "asset": "cell_dcv_proctolin_motor_meshes_banc_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

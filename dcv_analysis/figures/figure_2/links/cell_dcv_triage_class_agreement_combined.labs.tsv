@@ -1,0 +1,2 @@
+title	Triage calls within each metric class
+subtitle	Held-out DCVs of labeled cell types (BANC 151,842, FAFB 100,843), each called by a triage network that never saw its cell type (5-fold cross-validation by cell type), grouped by metric class (the clusters of the 19 measurements in Figure 2a and Figure S8a; numbers as there). Bars, the share of each metric class's DCVs given each call; metric classes grouped by their own NP / non-NP verdict (Figure 2b, Figure S8b). Share called NP: BANC 60% in NP classes, 57% in non-NP classes; FAFB 54% and 70%.

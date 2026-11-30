@@ -1,0 +1,12 @@
+{
+  "w_in": 2.41,
+  "h_in": 9.5,
+  "left": 0.664,
+  "right": 2.314,
+  "top": 7.529,
+  "bottom": 9.179,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "soma_dcv_vs_presyn_dcv_fafb",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

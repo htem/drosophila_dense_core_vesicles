@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 4.15,
+  "left": 1.5088,
+  "right": 10.6715,
+  "top": 0.3093,
+  "bottom": 3.2276,
+  "n_panels": 4,
+  "x_axis": true,
+  "asset": "soma_dcv_hemilineage_top_combined_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

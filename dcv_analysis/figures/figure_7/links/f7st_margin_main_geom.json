@@ -1,0 +1,12 @@
+{
+  "w_in": 3.9322,
+  "h_in": 5.248,
+  "left": 1.4166,
+  "right": 3.8769,
+  "top": 0.1993,
+  "bottom": 4.558,
+  "n_panels": 2,
+  "x_axis": true,
+  "asset": "f7st_margin_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

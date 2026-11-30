@@ -1,0 +1,15 @@
+Date: 2026-11-26
+producer: o2/fig2_step3/panels.py (combined)
+darkness	LR_banc 0.812	LR_fafb 0.860	BxF 0.703 (p95 0.048)	eta2_banc 0.772
+diameter	LR_banc 0.782	LR_fafb 0.804	BxF 0.718 (p95 0.049)	eta2_banc 0.735
+core_frac	LR_banc 0.758	LR_fafb 0.856	BxF 0.491 (p95 0.049)	eta2_banc 0.690
+contrast	LR_banc 0.754	LR_fafb 0.901	BxF 0.545 (p95 0.051)	eta2_banc 0.706
+centre_edge	LR_banc 0.749	LR_fafb 0.920	BxF 0.651 (p95 0.050)	eta2_banc 0.681
+edge_sharp	LR_banc 0.693	LR_fafb 0.717	BxF 0.466 (p95 0.049)	eta2_banc 0.674
+core_off	LR_banc 0.676	LR_fafb 0.776	BxF 0.535 (p95 0.048)	eta2_banc 0.645
+solidity	LR_banc 0.639	LR_fafb 0.740	BxF 0.640 (p95 0.050)	eta2_banc 0.563
+rim	LR_banc 0.637	LR_fafb 0.729	BxF 0.592 (p95 0.046)	eta2_banc 0.681
+tex_sd	LR_banc 0.601	LR_fafb 0.677	BxF 0.298 (p95 0.052)	eta2_banc 0.589
+halo_frac	LR_banc 0.562	LR_fafb 0.869	BxF 0.429 (p95 0.051)	eta2_banc 0.496
+axis_ratio	LR_banc 0.476	LR_fafb 0.387	BxF 0.097 (p95 0.049)	eta2_banc 0.536
+tex_hf	LR_banc 0.446	LR_fafb 0.549	BxF 0.349 (p95 0.052)	eta2_banc 0.492

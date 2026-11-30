@@ -1,0 +1,21 @@
+calls: data/dcv_new/class_inclusion_banccellsp.csv (call_final); non-NP display [np.int64(12), np.int64(13), np.int64(16), np.int64(17), np.int64(18), np.int64(19)]; revisit [np.int64(8), np.int64(12), np.int64(13), np.int64(16), np.int64(17), np.int64(18)]
+np_score (display: score): 0: -0.240, 1: 0.081, 2: -0.114, 3: 0.133, 4: 0.160, 5: 0.306, 6: 0.589, 7: 0.152, 8: -0.007, 9: -0.037, 10: 0.274, 11: -0.304, 12: -0.515, 13: -0.242, 14: 0.174, 15: 0.406, 16: -0.205, 17: -0.338, 18: -0.367, 19: -0.200
+Date: 2026-11-23
+crops: 992574
+neurons: 871
+classes: 20
+err_flag_share: 0.0000
+montage cells drawn: 303 of 416
+layout: data/dcv_new/figure_2_d_layout_banccellsp.parquet (FIXED)
+type dots: 1951 cell types; table data/dcv_new/type_mode_positions_banc_sp.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
+type dots off the map: 0
+type dots at the mode: bin 0.5% of the diagonal, Gaussian sigma 1%
+named l_NSC_ITP: x=7.171 y=4.325 n_neurons=9 n_det=205060
+named CB1026: x=11.606 y=6.377 n_neurons=6 n_det=165671
+named DNp62: x=1.307 y=2.053 n_neurons=2 n_det=529255
+named MLt5: x=4.812 y=-0.322 n_neurons=28 n_det=63847
+named DNp27: x=13.568 y=6.281 n_neurons=2 n_det=905926
+named Li11: x=9.440 y=5.154 n_neurons=41 n_det=50888
+named SLP403: x=10.384 y=5.763 n_neurons=4 n_det=27775
+named motor neurons: x=2.239 y=2.467 n_neurons=78 n_det=438365
+leader lines through a class number: 1; line crossings: 0

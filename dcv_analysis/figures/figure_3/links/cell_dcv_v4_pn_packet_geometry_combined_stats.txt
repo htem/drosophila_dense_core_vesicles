@@ -1,0 +1,21 @@
+Packet geometry along the primary neurite (FAFB and BANC)
+---------------------------------------------------------
+Date: 2026-11-10 03:02:32
+
+Producer: R/figures/panels_primary_neurite.R; numbers R/analysis/primary_neurite_stats.R (pn_packet_geometry_per_neuron.csv).
+fafb_rho_extent_median = -0.2 (within-neuron Spearman vs distance, 2988 neurons with >= 4 packets)
+fafb_rho_extent_share_pos = 0.372 (sign test p 1.04e-32)
+fafb_rho_ndcv_median = -0.205 (within-neuron Spearman vs distance, 2974 neurons with >= 4 packets)
+fafb_rho_ndcv_share_pos = 0.363 (sign test p 1.02e-42)
+fafb_rho_spacing_median = 0.5 (within-neuron Spearman vs distance, 2988 neurons with >= 4 packets)
+fafb_rho_spacing_share_pos = 0.654 (sign test p 3.38e-74)
+fafb_share_packets_first10um = 0.409 (of 31106 packets)
+fafb_share_pn_first10um = 0.106 (median share of primary-neurite length in the first 10 um)
+banc_rho_extent_median = -0.167 (within-neuron Spearman vs distance, 2441 neurons with >= 4 packets)
+banc_rho_extent_share_pos = 0.401 (sign test p 2.1e-15)
+banc_rho_ndcv_median = -0.2 (within-neuron Spearman vs distance, 2434 neurons with >= 4 packets)
+banc_rho_ndcv_share_pos = 0.388 (sign test p 8.6e-22)
+banc_rho_spacing_median = 0.4 (within-neuron Spearman vs distance, 2441 neurons with >= 4 packets)
+banc_rho_spacing_share_pos = 0.603 (sign test p 1.09e-29)
+banc_share_packets_first10um = 0.352 (of 31368 packets)
+banc_share_pn_first10um = 0.102 (median share of primary-neurite length in the first 10 um)

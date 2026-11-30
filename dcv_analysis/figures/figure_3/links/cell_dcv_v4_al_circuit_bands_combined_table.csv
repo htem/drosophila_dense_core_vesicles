@@ -1,0 +1,310 @@
+dataset,pre,comp,partner,band,fold,lo,hi,n_neurons,n_sites
+fafb,uPN,dendrite,LN,≤0.2,0.834,0.762,0.914,216,60222
+fafb,uPN,dendrite,mPN,≤0.2,1.089,1.006,1.169,214,13117
+fafb,uPN,dendrite,uPN,≤0.2,1.145,0.945,1.415,163,3449
+fafb,uPN,dendrite,ORN,≤0.2,1.744,1.309,2.245,98,1421
+fafb,uPN,dendrite,thermo/hygro RN,≤0.2,1.638,1.041,2.146,4,47
+fafb,ORN,axon,LN,≤0.2,0.992,0.963,1.021,1816,47386
+fafb,ORN,axon,uPN,≤0.2,1.052,1.017,1.086,1646,76743
+fafb,ORN,axon,mPN,≤0.2,1.025,0.952,1.098,535,6826
+fafb,ORN,axon,ORN,≤0.2,0.99,0.949,1.032,1151,12901
+fafb,LN,axon,uPN,≤0.2,1.023,1.002,1.046,278,51886
+fafb,LN,axon,LN,≤0.2,0.99,0.967,1.013,327,64344
+fafb,LN,dendrite,LN,≤0.2,0.971,0.947,0.994,252,62553
+fafb,LN,axon,mPN,≤0.2,0.976,0.944,1.009,320,27356
+fafb,LN,dendrite,mPN,≤0.2,1.001,0.964,1.04,247,15974
+fafb,LN,axon,ORN,≤0.2,1.106,1.046,1.158,149,14194
+fafb,LN,axon,thermo/hygro RN,≤0.2,0.977,0.929,1.032,99,5764
+fafb,LN,dendrite,uPN,≤0.2,1.027,0.996,1.055,196,51936
+fafb,LN,dendrite,ORN,≤0.2,1.102,1.057,1.148,124,15304
+fafb,LN,dendrite,CN,≤0.2,1.046,0.926,1.192,46,482
+fafb,LN,axon,CN,≤0.2,1.043,0.919,1.173,65,573
+fafb,LN,dendrite,thermo/hygro RN,≤0.2,0.954,0.877,1.032,78,3445
+fafb,mPN,dendrite,mPN,≤0.2,1.046,0.943,1.173,152,7977
+fafb,mPN,dendrite,uPN,≤0.2,1.12,0.981,1.284,102,2757
+fafb,mPN,dendrite,LN,≤0.2,0.933,0.839,1.03,163,14684
+fafb,thermo/hygro RN,axon,LN,≤0.2,0.976,0.896,1.062,92,10016
+fafb,thermo/hygro RN,axon,mPN,≤0.2,0.935,0.868,1.01,91,11024
+fafb,thermo/hygro RN,axon,thermo/hygro RN,≤0.2,1.146,0.845,1.531,67,931
+fafb,thermo/hygro RN,axon,uPN,≤0.2,1.018,0.95,1.086,78,4642
+fafb,mPN,dendrite,thermo/hygro RN,≤0.2,0.557,0,0.676,4,52
+fafb,mPN,dendrite,CN,≤0.2,1.68,1.127,2.534,13,137
+fafb,uPN,dendrite,CN,≤0.2,0.957,0.573,1.284,19,153
+fafb,mPN,axon,mPN,≤0.2,1.258,0.982,1.631,24,1002
+fafb,CN,axon,uPN,≤0.2,1.005,0.841,1.231,16,2376
+fafb,CN,axon,mPN,≤0.2,1.029,0.927,1.1,16,3228
+fafb,CN,axon,LN,≤0.2,1.041,0.899,1.221,16,7526
+fafb,mPN,axon,uPN,≤0.2,1.134,0.887,1.421,16,278
+fafb,mPN,axon,LN,≤0.2,0.933,0.755,1.238,22,1938
+fafb,CN,axon,ORN,≤0.2,0.895,0.778,1.385,6,1135
+fafb,CN,axon,thermo/hygro RN,≤0.2,0.778,0.304,1.242,4,35
+fafb,mPN,axon,thermo/hygro RN,≤0.2,0,,,1,5
+fafb,uPN,axon,mPN,≤0.2,1.053,0.495,1.524,8,469
+fafb,mPN,dendrite,ORN,≤0.2,1.198,0.783,2.158,11,142
+fafb,thermo/hygro RN,axon,CN,≤0.2,0.814,,,2,14
+fafb,ORN,axon,CN,≤0.2,2.685,1.681,3.523,3,15
+fafb,CN,axon,CN,≤0.2,0.879,0.74,1.054,6,345
+fafb,uPN,axon,LN,≤0.2,0.64,0.504,2.176,7,1325
+fafb,uPN,axon,uPN,≤0.2,1.523,0.943,2.84,5,175
+fafb,CN,dendrite,uPN,≤0.2,0.977,0.655,2.025,3,115
+fafb,CN,dendrite,mPN,≤0.2,1.552,,,2,105
+fafb,CN,dendrite,LN,≤0.2,0.844,0.637,1.021,3,707
+fafb,mPN,axon,CN,≤0.2,0,,,1,5
+fafb,CN,dendrite,thermo/hygro RN,≤0.2,3.433,,,1,5
+banc,ORN,axon,uPN,≤0.2,0.949,0.937,0.961,2913,200009
+banc,ORN,axon,LN,≤0.2,1.006,0.992,1.019,2929,189075
+banc,mPN,dendrite,LN,≤0.2,0.882,0.802,0.974,209,25028
+banc,mPN,dendrite,uPN,≤0.2,0.992,0.92,1.07,153,4217
+banc,mPN,dendrite,mPN,≤0.2,1,0.935,1.066,189,13264
+banc,ORN,axon,ORN,≤0.2,1.042,1.022,1.063,2477,40658
+banc,ORN,axon,mPN,≤0.2,0.925,0.904,0.945,1720,38676
+banc,uPN,dendrite,LN,≤0.2,0.834,0.781,0.894,220,121935
+banc,uPN,dendrite,mPN,≤0.2,0.967,0.922,1.011,220,22384
+banc,uPN,dendrite,uPN,≤0.2,1.423,1.139,1.83,184,5279
+banc,uPN,dendrite,ORN,≤0.2,1.47,1.225,1.732,142,2133
+banc,LN,axon,LN,≤0.2,0.962,0.942,0.983,412,110655
+banc,LN,axon,mPN,≤0.2,0.948,0.924,0.972,407,36882
+banc,LN,axon,uPN,≤0.2,0.972,0.953,0.991,350,61498
+banc,LN,dendrite,LN,≤0.2,0.953,0.937,0.968,340,119416
+banc,ORN,axon,CN,≤0.2,0.933,0.833,1.036,108,761
+banc,LN,dendrite,ORN,≤0.2,0.989,0.957,1.024,175,44350
+banc,LN,axon,ORN,≤0.2,0.948,0.906,0.994,188,37197
+banc,LN,dendrite,uPN,≤0.2,0.961,0.94,0.984,280,70069
+banc,LN,dendrite,mPN,≤0.2,0.897,0.866,0.929,331,24701
+banc,LN,axon,thermo/hygro RN,≤0.2,0.951,0.906,0.993,121,7743
+banc,LN,dendrite,CN,≤0.2,0.809,0.711,0.914,66,861
+banc,mPN,axon,LN,≤0.2,0.851,0.725,1.046,24,2037
+banc,mPN,axon,mPN,≤0.2,1.084,0.925,1.315,23,918
+banc,mPN,axon,uPN,≤0.2,1.099,0.723,1.431,12,143
+banc,thermo/hygro RN,axon,LN,≤0.2,0.947,0.914,0.983,118,25710
+banc,thermo/hygro RN,axon,mPN,≤0.2,0.945,0.904,0.987,118,22979
+banc,thermo/hygro RN,axon,uPN,≤0.2,0.951,0.9,1.004,111,7208
+banc,thermo/hygro RN,axon,thermo/hygro RN,≤0.2,1.114,1.017,1.211,114,2256
+banc,uPN,dendrite,CN,≤0.2,0.86,0.48,1.394,32,242
+banc,LN,axon,CN,≤0.2,0.922,0.813,1.031,63,768
+banc,mPN,dendrite,CN,≤0.2,0.868,0.693,1.187,10,357
+banc,LN,dendrite,thermo/hygro RN,≤0.2,0.905,0.854,0.972,96,5644
+banc,thermo/hygro RN,axon,CN,≤0.2,0.885,0.384,1.363,8,49
+banc,CN,axon,LN,≤0.2,0.82,0.69,0.935,20,12150
+banc,CN,axon,mPN,≤0.2,1.033,0.906,1.141,20,5194
+banc,CN,axon,uPN,≤0.2,0.981,0.845,1.149,20,3369
+banc,CN,axon,ORN,≤0.2,1.03,0.919,2.047,11,1877
+banc,CN,axon,thermo/hygro RN,≤0.2,1.717,0.299,5.815,3,33
+banc,mPN,dendrite,ORN,≤0.2,2.115,1.361,3.146,9,85
+banc,uPN,axon,LN,≤0.2,1.093,0.451,2.487,4,360
+banc,uPN,axon,mPN,≤0.2,0.859,,,2,63
+banc,uPN,axon,uPN,≤0.2,0.846,,,2,94
+banc,CN,dendrite,LN,≤0.2,0.946,0.623,1.062,5,1343
+banc,CN,dendrite,mPN,≤0.2,0.988,0.924,1.352,5,331
+banc,CN,dendrite,uPN,≤0.2,0.958,0.889,1.113,5,580
+banc,CN,dendrite,ORN,≤0.2,1.245,,,1,5
+banc,mPN,dendrite,thermo/hygro RN,≤0.2,1.699,0.899,2.13,8,64
+banc,CN,axon,CN,≤0.2,0.963,0.787,1.476,8,373
+banc,ORN,axon,thermo/hygro RN,≤0.2,1.565,,,1,11
+banc,uPN,dendrite,thermo/hygro RN,≤0.2,2.636,,,2,21
+fafb,uPN,dendrite,LN,0.2–1,0.934,0.875,0.994,216,60222
+fafb,uPN,dendrite,mPN,0.2–1,1.085,1.049,1.126,214,13117
+fafb,uPN,dendrite,uPN,0.2–1,1.202,1.07,1.355,163,3449
+fafb,uPN,dendrite,ORN,0.2–1,1.416,1.098,1.743,98,1421
+fafb,uPN,dendrite,thermo/hygro RN,0.2–1,1.034,0.112,1.802,4,47
+fafb,ORN,axon,LN,0.2–1,1.085,1.068,1.103,1816,47386
+fafb,ORN,axon,uPN,0.2–1,0.994,0.977,1.011,1646,76743
+fafb,ORN,axon,mPN,0.2–1,0.975,0.941,1.009,535,6826
+fafb,ORN,axon,ORN,0.2–1,0.884,0.858,0.913,1151,12901
+fafb,LN,axon,uPN,0.2–1,1.039,1.02,1.055,278,51886
+fafb,LN,axon,LN,0.2–1,0.999,0.987,1.01,327,64344
+fafb,LN,dendrite,LN,0.2–1,1.014,0.994,1.032,252,62553
+fafb,LN,axon,mPN,0.2–1,0.959,0.94,0.98,320,27356
+fafb,LN,dendrite,mPN,0.2–1,0.959,0.93,0.987,247,15974
+fafb,LN,axon,ORN,0.2–1,1.14,1.095,1.177,149,14194
+fafb,LN,axon,thermo/hygro RN,0.2–1,0.994,0.966,1.023,99,5764
+fafb,LN,dendrite,uPN,0.2–1,1.058,1.032,1.086,196,51936
+fafb,LN,dendrite,ORN,0.2–1,1.125,1.03,1.189,124,15304
+fafb,LN,dendrite,CN,0.2–1,0.835,0.756,0.91,46,482
+fafb,LN,axon,CN,0.2–1,0.933,0.877,0.982,65,573
+fafb,LN,dendrite,thermo/hygro RN,0.2–1,0.954,0.904,1.004,78,3445
+fafb,mPN,dendrite,mPN,0.2–1,1.001,0.95,1.054,152,7977
+fafb,mPN,dendrite,uPN,0.2–1,1.131,1.057,1.208,102,2757
+fafb,mPN,dendrite,LN,0.2–1,0.977,0.918,1.031,163,14684
+fafb,thermo/hygro RN,axon,LN,0.2–1,0.971,0.935,1.007,92,10016
+fafb,thermo/hygro RN,axon,mPN,0.2–1,0.988,0.932,1.041,91,11024
+fafb,thermo/hygro RN,axon,thermo/hygro RN,0.2–1,1.087,0.826,1.522,67,931
+fafb,thermo/hygro RN,axon,uPN,0.2–1,1.035,0.985,1.081,78,4642
+fafb,mPN,dendrite,thermo/hygro RN,0.2–1,1.188,0.211,1.337,4,52
+fafb,mPN,dendrite,CN,0.2–1,1.157,0.963,1.304,13,137
+fafb,uPN,dendrite,CN,0.2–1,1.041,0.855,1.258,19,153
+fafb,mPN,axon,mPN,0.2–1,1.013,0.93,1.093,24,1002
+fafb,CN,axon,uPN,0.2–1,0.952,0.874,1.038,16,2376
+fafb,CN,axon,mPN,0.2–1,0.988,0.936,1.026,16,3228
+fafb,CN,axon,LN,0.2–1,1.076,1.042,1.099,16,7526
+fafb,mPN,axon,uPN,0.2–1,1.081,0.977,1.213,16,278
+fafb,mPN,axon,LN,0.2–1,1.092,0.967,1.257,22,1938
+fafb,CN,axon,ORN,0.2–1,0.963,0.846,1.241,6,1135
+fafb,CN,axon,thermo/hygro RN,0.2–1,0.724,0.519,1.123,4,35
+fafb,mPN,axon,thermo/hygro RN,0.2–1,0.159,,,1,5
+fafb,uPN,axon,mPN,0.2–1,1.043,0.866,1.199,8,469
+fafb,mPN,dendrite,ORN,0.2–1,2.152,1.378,3.542,11,142
+fafb,thermo/hygro RN,axon,CN,0.2–1,0.953,,,2,14
+fafb,ORN,axon,CN,0.2–1,1.637,1.226,2.631,3,15
+fafb,CN,axon,CN,0.2–1,1,0.855,1.147,6,345
+fafb,uPN,axon,LN,0.2–1,0.926,0.827,1.166,7,1325
+fafb,uPN,axon,uPN,0.2–1,1.084,0.762,1.395,5,175
+fafb,CN,dendrite,uPN,0.2–1,1.048,0.867,1.856,3,115
+fafb,CN,dendrite,mPN,0.2–1,1.042,,,2,105
+fafb,CN,dendrite,LN,0.2–1,0.671,0.586,0.927,3,707
+fafb,mPN,axon,CN,0.2–1,0.694,,,1,5
+fafb,CN,dendrite,thermo/hygro RN,0.2–1,1.083,,,1,5
+banc,ORN,axon,uPN,0.2–1,0.975,0.969,0.982,2913,200009
+banc,ORN,axon,LN,0.2–1,1.07,1.06,1.079,2929,189075
+banc,mPN,dendrite,LN,0.2–1,0.977,0.931,1.017,209,25028
+banc,mPN,dendrite,uPN,0.2–1,1.052,0.994,1.119,153,4217
+banc,mPN,dendrite,mPN,0.2–1,0.971,0.939,1.003,189,13264
+banc,ORN,axon,ORN,0.2–1,0.864,0.854,0.875,2477,40658
+banc,ORN,axon,mPN,0.2–1,0.961,0.949,0.973,1720,38676
+banc,uPN,dendrite,LN,0.2–1,0.959,0.899,1.013,220,121935
+banc,uPN,dendrite,mPN,0.2–1,0.985,0.965,1.006,220,22384
+banc,uPN,dendrite,uPN,0.2–1,1.459,1.1,1.943,184,5279
+banc,uPN,dendrite,ORN,0.2–1,1.155,0.971,1.37,142,2133
+banc,LN,axon,LN,0.2–1,0.987,0.965,1.011,412,110655
+banc,LN,axon,mPN,0.2–1,0.94,0.923,0.958,407,36882
+banc,LN,axon,uPN,0.2–1,1.044,1.026,1.064,350,61498
+banc,LN,dendrite,LN,0.2–1,0.996,0.979,1.014,340,119416
+banc,ORN,axon,CN,0.2–1,0.98,0.926,1.038,108,761
+banc,LN,dendrite,ORN,0.2–1,1.117,1.085,1.148,175,44350
+banc,LN,axon,ORN,0.2–1,1.094,1.032,1.153,188,37197
+banc,LN,dendrite,uPN,0.2–1,1.036,1.02,1.052,280,70069
+banc,LN,dendrite,mPN,0.2–1,0.915,0.897,0.936,331,24701
+banc,LN,axon,thermo/hygro RN,0.2–1,0.966,0.931,1,121,7743
+banc,LN,dendrite,CN,0.2–1,0.86,0.811,0.92,66,861
+banc,mPN,axon,LN,0.2–1,0.992,0.936,1.05,24,2037
+banc,mPN,axon,mPN,0.2–1,0.957,0.891,1.023,23,918
+banc,mPN,axon,uPN,0.2–1,1.032,0.903,1.192,12,143
+banc,thermo/hygro RN,axon,LN,0.2–1,0.981,0.96,1.003,118,25710
+banc,thermo/hygro RN,axon,mPN,0.2–1,1.024,1.001,1.046,118,22979
+banc,thermo/hygro RN,axon,uPN,0.2–1,0.954,0.925,0.982,111,7208
+banc,thermo/hygro RN,axon,thermo/hygro RN,0.2–1,0.888,0.851,0.924,114,2256
+banc,uPN,dendrite,CN,0.2–1,0.808,0.544,1.13,32,242
+banc,LN,axon,CN,0.2–1,0.927,0.868,0.998,63,768
+banc,mPN,dendrite,CN,0.2–1,0.978,0.837,1.197,10,357
+banc,LN,dendrite,thermo/hygro RN,0.2–1,0.967,0.921,1.02,96,5644
+banc,thermo/hygro RN,axon,CN,0.2–1,0.97,0.783,1.118,8,49
+banc,CN,axon,LN,0.2–1,0.986,0.95,1.023,20,12150
+banc,CN,axon,mPN,0.2–1,1.014,0.97,1.046,20,5194
+banc,CN,axon,uPN,0.2–1,1.026,0.969,1.084,20,3369
+banc,CN,axon,ORN,0.2–1,0.969,0.925,1.395,11,1877
+banc,CN,axon,thermo/hygro RN,0.2–1,1.218,0.828,2.216,3,33
+banc,mPN,dendrite,ORN,0.2–1,1.688,1.224,2.678,9,85
+banc,uPN,axon,LN,0.2–1,0.92,0.868,0.976,4,360
+banc,uPN,axon,mPN,0.2–1,0.873,,,2,63
+banc,uPN,axon,uPN,0.2–1,1.242,,,2,94
+banc,CN,dendrite,LN,0.2–1,0.983,0.938,1.126,5,1343
+banc,CN,dendrite,mPN,0.2–1,0.922,0.859,0.956,5,331
+banc,CN,dendrite,uPN,0.2–1,1.05,1.014,1.116,5,580
+banc,CN,dendrite,ORN,0.2–1,1.402,,,1,5
+banc,mPN,dendrite,thermo/hygro RN,0.2–1,2,1.268,3.127,8,64
+banc,CN,axon,CN,0.2–1,0.956,0.865,1.321,8,373
+banc,ORN,axon,thermo/hygro RN,0.2–1,0.58,,,1,11
+banc,uPN,dendrite,thermo/hygro RN,0.2–1,2.139,,,2,21
+fafb,uPN,dendrite,LN,>1,1.044,1.013,1.079,216,60222
+fafb,uPN,dendrite,mPN,>1,1.075,1.046,1.104,214,13117
+fafb,uPN,dendrite,uPN,>1,0.994,0.908,1.095,163,3449
+fafb,uPN,dendrite,ORN,>1,0.781,0.658,0.914,98,1421
+fafb,uPN,dendrite,thermo/hygro RN,>1,0.801,0.334,1.229,4,47
+fafb,ORN,axon,LN,>1,1.029,1.01,1.049,1816,47386
+fafb,ORN,axon,uPN,>1,0.97,0.952,0.989,1646,76743
+fafb,ORN,axon,mPN,>1,1.009,0.97,1.047,535,6826
+fafb,ORN,axon,ORN,>1,1.004,0.976,1.034,1151,12901
+fafb,LN,axon,uPN,>1,0.976,0.942,1,278,51886
+fafb,LN,axon,LN,>1,1.022,1.005,1.041,327,64344
+fafb,LN,dendrite,LN,>1,1.001,0.976,1.025,252,62553
+fafb,LN,axon,mPN,>1,0.984,0.957,1.012,320,27356
+fafb,LN,dendrite,mPN,>1,1.033,0.993,1.068,247,15974
+fafb,LN,axon,ORN,>1,1.087,1.004,1.174,149,14194
+fafb,LN,axon,thermo/hygro RN,>1,1.009,0.952,1.063,99,5764
+fafb,LN,dendrite,uPN,>1,0.98,0.935,1.031,196,51936
+fafb,LN,dendrite,ORN,>1,1.132,1.027,1.222,124,15304
+fafb,LN,dendrite,CN,>1,0.861,0.73,0.97,46,482
+fafb,LN,axon,CN,>1,0.908,0.794,0.998,65,573
+fafb,LN,dendrite,thermo/hygro RN,>1,1.044,0.952,1.15,78,3445
+fafb,mPN,dendrite,mPN,>1,1.027,0.988,1.074,152,7977
+fafb,mPN,dendrite,uPN,>1,1.106,1,1.176,102,2757
+fafb,mPN,dendrite,LN,>1,1.051,0.996,1.11,163,14684
+fafb,thermo/hygro RN,axon,LN,>1,1.018,0.964,1.069,92,10016
+fafb,thermo/hygro RN,axon,mPN,>1,0.921,0.859,0.964,91,11024
+fafb,thermo/hygro RN,axon,thermo/hygro RN,>1,1.12,0.88,1.567,67,931
+fafb,thermo/hygro RN,axon,uPN,>1,1.044,0.978,1.124,78,4642
+fafb,mPN,dendrite,thermo/hygro RN,>1,2.201,0.722,2.761,4,52
+fafb,mPN,dendrite,CN,>1,0.96,0.817,1.13,13,137
+fafb,uPN,dendrite,CN,>1,0.879,0.715,1.04,19,153
+fafb,mPN,axon,mPN,>1,1.003,0.924,1.117,24,1002
+fafb,CN,axon,uPN,>1,0.89,0.754,1.002,16,2376
+fafb,CN,axon,mPN,>1,1.022,0.95,1.075,16,3228
+fafb,CN,axon,LN,>1,1.034,0.95,1.091,16,7526
+fafb,mPN,axon,uPN,>1,0.975,0.863,1.127,16,278
+fafb,mPN,axon,LN,>1,1.054,0.938,1.181,22,1938
+fafb,CN,axon,ORN,>1,0.903,0.764,1.065,6,1135
+fafb,CN,axon,thermo/hygro RN,>1,0.535,0.366,0.907,4,35
+fafb,mPN,axon,thermo/hygro RN,>1,1.037,,,1,5
+fafb,uPN,axon,mPN,>1,1.052,0.893,1.172,8,469
+fafb,mPN,dendrite,ORN,>1,1.916,1.204,2.925,11,142
+fafb,thermo/hygro RN,axon,CN,>1,0.791,,,2,14
+fafb,ORN,axon,CN,>1,1.412,0.001,2.371,3,15
+fafb,CN,axon,CN,>1,1.231,0.971,1.368,6,345
+fafb,uPN,axon,LN,>1,1.018,0.808,1.303,7,1325
+fafb,uPN,axon,uPN,>1,0.945,0.768,1.079,5,175
+fafb,CN,dendrite,uPN,>1,1.187,0.932,1.376,3,115
+fafb,CN,dendrite,mPN,>1,0.969,,,2,105
+fafb,CN,dendrite,LN,>1,0.807,0.648,1.824,3,707
+fafb,mPN,axon,CN,>1,0.337,,,1,5
+fafb,CN,dendrite,thermo/hygro RN,>1,1.041,,,1,5
+banc,ORN,axon,uPN,>1,0.993,0.984,1.002,2913,200009
+banc,ORN,axon,LN,>1,0.996,0.985,1.007,2929,189075
+banc,mPN,dendrite,LN,>1,1.072,1.005,1.128,209,25028
+banc,mPN,dendrite,uPN,>1,1.024,0.954,1.102,153,4217
+banc,mPN,dendrite,mPN,>1,1.008,0.976,1.043,189,13264
+banc,ORN,axon,ORN,>1,1.002,0.988,1.017,2477,40658
+banc,ORN,axon,mPN,>1,1.015,0.999,1.03,1720,38676
+banc,uPN,dendrite,LN,>1,1.073,1.049,1.097,220,121935
+banc,uPN,dendrite,mPN,>1,0.98,0.963,0.997,220,22384
+banc,uPN,dendrite,uPN,>1,1.07,0.926,1.257,184,5279
+banc,uPN,dendrite,ORN,>1,0.868,0.809,0.929,142,2133
+banc,LN,axon,LN,>1,0.979,0.955,1.004,412,110655
+banc,LN,axon,mPN,>1,0.995,0.97,1.022,407,36882
+banc,LN,axon,uPN,>1,0.984,0.952,1.02,350,61498
+banc,LN,dendrite,LN,>1,0.987,0.964,1.01,340,119416
+banc,ORN,axon,CN,>1,1.052,0.97,1.131,108,761
+banc,LN,dendrite,ORN,>1,1.139,1.103,1.169,175,44350
+banc,LN,axon,ORN,>1,1.081,1.002,1.167,188,37197
+banc,LN,dendrite,uPN,>1,0.954,0.933,0.972,280,70069
+banc,LN,dendrite,mPN,>1,0.979,0.951,1.006,331,24701
+banc,LN,axon,thermo/hygro RN,>1,1.076,1.002,1.149,121,7743
+banc,LN,dendrite,CN,>1,0.892,0.827,0.964,66,861
+banc,mPN,axon,LN,>1,0.982,0.894,1.057,24,2037
+banc,mPN,axon,mPN,>1,1.06,0.997,1.138,23,918
+banc,mPN,axon,uPN,>1,1.004,0.816,1.238,12,143
+banc,thermo/hygro RN,axon,LN,>1,1.004,0.981,1.027,118,25710
+banc,thermo/hygro RN,axon,mPN,>1,1.02,0.996,1.042,118,22979
+banc,thermo/hygro RN,axon,uPN,>1,0.965,0.924,1.002,111,7208
+banc,thermo/hygro RN,axon,thermo/hygro RN,>1,0.986,0.943,1.029,114,2256
+banc,uPN,dendrite,CN,>1,0.758,0.591,0.959,32,242
+banc,LN,axon,CN,>1,0.926,0.825,1.04,63,768
+banc,mPN,dendrite,CN,>1,1.023,0.872,1.248,10,357
+banc,LN,dendrite,thermo/hygro RN,>1,1.043,0.967,1.16,96,5644
+banc,thermo/hygro RN,axon,CN,>1,0.976,0.801,1.092,8,49
+banc,CN,axon,LN,>1,1.033,0.93,1.12,20,12150
+banc,CN,axon,mPN,>1,1.047,0.996,1.098,20,5194
+banc,CN,axon,uPN,>1,1.017,0.958,1.075,20,3369
+banc,CN,axon,ORN,>1,1.098,1.07,1.252,11,1877
+banc,CN,axon,thermo/hygro RN,>1,1.012,0.454,1.873,3,33
+banc,mPN,dendrite,ORN,>1,1.511,1.016,2.314,9,85
+banc,uPN,axon,LN,>1,0.99,0.876,1.417,4,360
+banc,uPN,axon,mPN,>1,0.945,,,2,63
+banc,uPN,axon,uPN,>1,1.108,,,2,94
+banc,CN,dendrite,LN,>1,1.047,1.018,1.219,5,1343
+banc,CN,dendrite,mPN,>1,1.135,1.059,1.256,5,331
+banc,CN,dendrite,uPN,>1,0.976,0.849,1.029,5,580
+banc,CN,dendrite,ORN,>1,0.487,,,1,5
+banc,mPN,dendrite,thermo/hygro RN,>1,0.834,0.482,1.116,8,64
+banc,CN,axon,CN,>1,0.95,0.875,1.201,8,373
+banc,ORN,axon,thermo/hygro RN,>1,1.299,,,1,11
+banc,uPN,dendrite,thermo/hygro RN,>1,1.064,,,2,21

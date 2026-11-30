@@ -1,0 +1,109 @@
+"claim","arm","pin","gain","value","unit","status","value_main","ratio_to_main","same_sign"
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.75,1.1583,-1,"median rank change, of 61","ok",-2,0.5,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.75,1.3416,-2,"median rank change, of 61","ok",-2,1,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.75,1.554,-4,"median rank change, of 61","ok",-2,2,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.851677,1.1583,-1,"median rank change, of 61","ok",-2,0.5,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.851677,1.3416,-2,"median rank change, of 61","ok",-2,1,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.851677,1.554,-4,"median rank change, of 61","ok",-2,2,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.95,1.1583,0,"median rank change, of 61","ok",-2,0,FALSE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.95,1.3416,0,"median rank change, of 61","ok",-2,0,FALSE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.95,1.554,-1,"median rank change, of 61","ok",-2,0.5,TRUE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.99,1.1583,0,"median rank change, of 61","ok",-2,0,FALSE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.99,1.3416,0,"median rank change, of 61","ok",-2,0,FALSE
+"MIP lowered, LH: decaying-fruit channels farther","al_mip",0.99,1.554,-2,"median rank change, of 61","ok",-2,1,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.75,1.1583,-1,"median rank change, of 61","ok",-3,0.333333333333333,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.75,1.3416,-2.5,"median rank change, of 61","ok",-3,0.833333333333333,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.75,1.554,-4.5,"median rank change, of 61","ok",-3,1.5,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.851677,1.1583,-2,"median rank change, of 61","ok",-3,0.666666666666667,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.851677,1.3416,-3,"median rank change, of 61","ok",-3,1,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.851677,1.554,-4,"median rank change, of 61","ok",-3,1.33333333333333,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.95,1.1583,-1.5,"median rank change, of 61","ok",-3,0.5,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.95,1.3416,-3,"median rank change, of 61","ok",-3,1,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.95,1.554,-3.5,"median rank change, of 61","ok",-3,1.16666666666667,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.99,1.1583,-0.5,"median rank change, of 61","ok",-3,0.166666666666667,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.99,1.3416,-3,"median rank change, of 61","ok",-3,1,TRUE
+"MIP lowered, LH: fruity channels farther","al_mip",0.99,1.554,-5,"median rank change, of 61","ok",-3,1.66666666666667,TRUE
+"C32 corpus allatum: antenna share up","banc",0.75,1.1583,2.56041202104088,"share change, pp","ok",11.246816381576,0.227656603804365,TRUE
+"C32 corpus allatum: antenna share up","banc",0.75,1.3416,6.6045954318772,"share change, pp","ok",11.246816381576,0.587241331928968,TRUE
+"C32 corpus allatum: antenna share up","banc",0.75,1.554,14.1581851150537,"share change, pp","ok",11.246816381576,1.25886158666617,TRUE
+"C32 corpus allatum: antenna share up","banc",0.851677,1.1583,3.92726980415022,"share change, pp","ok",11.246816381576,0.349189465792622,TRUE
+"C32 corpus allatum: antenna share up","banc",0.851677,1.3416,11.246816381576,"share change, pp","ok",11.246816381576,1,TRUE
+"C32 corpus allatum: antenna share up","banc",0.851677,1.554,30.6648214804332,"share change, pp","ok",11.246816381576,2.72653348645995,TRUE
+"C32 corpus allatum: antenna share up","banc",0.95,1.1583,6.40867863867689,"share change, pp","ok",11.246816381576,0.569821576279605,TRUE
+"C32 corpus allatum: antenna share up","banc",0.95,1.3416,22.2435716721167,"share change, pp","ok",11.246816381576,1.97776605551729,TRUE
+"C32 corpus allatum: antenna share up","banc",0.95,1.554,NA,"share change, pp","not solved (unstable)",11.246816381576,NA,NA
+"C32 corpus allatum: antenna share up","banc",0.99,1.1583,8.05229749200344,"share change, pp","ok",11.246816381576,0.715962386048586,TRUE
+"C32 corpus allatum: antenna share up","banc",0.99,1.3416,32.2285596300166,"share change, pp","ok",11.246816381576,2.86557177930032,TRUE
+"C32 corpus allatum: antenna share up","banc",0.99,1.554,NA,"share change, pp","not solved (unstable)",11.246816381576,NA,NA
+"C32 CX input: antenna share up","banc",0.75,1.1583,6.10007351727181,"share change, pp","ok",18.5061863635812,0.329623478194098,TRUE
+"C32 CX input: antenna share up","banc",0.75,1.3416,13.6471170072116,"share change, pp","ok",18.5061863635812,0.73743540344261,TRUE
+"C32 CX input: antenna share up","banc",0.75,1.554,23.3072217167721,"share change, pp","ok",18.5061863635812,1.25942867205957,TRUE
+"C32 CX input: antenna share up","banc",0.851677,1.1583,7.71075196949149,"share change, pp","ok",18.5061863635812,0.416658074116539,TRUE
+"C32 CX input: antenna share up","banc",0.851677,1.3416,18.5061863635812,"share change, pp","ok",18.5061863635812,1,TRUE
+"C32 CX input: antenna share up","banc",0.851677,1.554,35.1430621468683,"share change, pp","ok",18.5061863635812,1.89898996240669,TRUE
+"C32 CX input: antenna share up","banc",0.95,1.1583,10.1659138515094,"share change, pp","ok",18.5061863635812,0.549325163585038,TRUE
+"C32 CX input: antenna share up","banc",0.95,1.3416,28.1884250914953,"share change, pp","ok",18.5061863635812,1.52318930209025,TRUE
+"C32 CX input: antenna share up","banc",0.95,1.554,NA,"share change, pp","not solved (unstable)",18.5061863635812,NA,NA
+"C32 CX input: antenna share up","banc",0.99,1.1583,11.387068823362,"share change, pp","ok",18.5061863635812,0.615311474749379,TRUE
+"C32 CX input: antenna share up","banc",0.99,1.3416,36.3552372661552,"share change, pp","ok",18.5061863635812,1.96449103839674,TRUE
+"C32 CX input: antenna share up","banc",0.99,1.554,NA,"share change, pp","not solved (unstable)",18.5061863635812,NA,NA
+"C32 CX output: antenna share up","banc",0.75,1.1583,5.32949796817714,"share change, pp","ok",18.4023409197981,0.289609783418555,TRUE
+"C32 CX output: antenna share up","banc",0.75,1.3416,12.9951563331187,"share change, pp","ok",18.4023409197981,0.706168654833361,TRUE
+"C32 CX output: antenna share up","banc",0.75,1.554,24.9056211730494,"share change, pp","ok",18.4023409197981,1.35339418401138,TRUE
+"C32 CX output: antenna share up","banc",0.851677,1.1583,7.13635154257019,"share change, pp","ok",18.4023409197981,0.387795855629029,TRUE
+"C32 CX output: antenna share up","banc",0.851677,1.3416,18.4023409197981,"share change, pp","ok",18.4023409197981,1,TRUE
+"C32 CX output: antenna share up","banc",0.851677,1.554,39.0990165025721,"share change, pp","ok",18.4023409197981,2.12467623945101,TRUE
+"C32 CX output: antenna share up","banc",0.95,1.1583,9.55581169437831,"share change, pp","ok",18.4023409197981,0.519271528335709,TRUE
+"C32 CX output: antenna share up","banc",0.95,1.3416,28.0514730182174,"share change, pp","ok",18.4023409197981,1.52434264425774,TRUE
+"C32 CX output: antenna share up","banc",0.95,1.554,NA,"share change, pp","not solved (unstable)",18.4023409197981,NA,NA
+"C32 CX output: antenna share up","banc",0.99,1.1583,10.7297618348841,"share change, pp","ok",18.4023409197981,0.583065050345881,TRUE
+"C32 CX output: antenna share up","banc",0.99,1.3416,35.8883780563354,"share change, pp","ok",18.4023409197981,1.95020721617677,TRUE
+"C32 CX output: antenna share up","banc",0.99,1.554,NA,"share change, pp","not solved (unstable)",18.4023409197981,NA,NA
+"C4 reproductive tract: abdomen up","banc",0.75,1.1583,2.93496237874657,"share change, pp","ok",9.001129094196,0.32606602438788,TRUE
+"C4 reproductive tract: abdomen up","banc",0.75,1.3416,6.89749495191647,"share change, pp","ok",9.001129094196,0.766292192872118,TRUE
+"C4 reproductive tract: abdomen up","banc",0.75,1.554,12.3201012306806,"share change, pp","ok",9.001129094196,1.36872842304025,TRUE
+"C4 reproductive tract: abdomen up","banc",0.851677,1.1583,3.77725272657439,"share change, pp","ok",9.001129094196,0.419642101234832,TRUE
+"C4 reproductive tract: abdomen up","banc",0.851677,1.3416,9.001129094196,"share change, pp","ok",9.001129094196,1,TRUE
+"C4 reproductive tract: abdomen up","banc",0.851677,1.554,16.3398829146298,"share change, pp","ok",9.001129094196,1.81531480591317,TRUE
+"C4 reproductive tract: abdomen up","banc",0.95,1.1583,4.79470236647271,"share change, pp","ok",9.001129094196,0.532677880329966,TRUE
+"C4 reproductive tract: abdomen up","banc",0.95,1.3416,11.6392409514093,"share change, pp","ok",9.001129094196,1.29308677051575,TRUE
+"C4 reproductive tract: abdomen up","banc",0.95,1.554,21.7218707978061,"share change, pp","ok",9.001129094196,2.41323844714243,TRUE
+"C4 reproductive tract: abdomen up","banc",0.99,1.1583,5.28774601388912,"share change, pp","ok",9.001129094196,0.587453635933152,TRUE
+"C4 reproductive tract: abdomen up","banc",0.99,1.3416,12.9743288763899,"share change, pp","ok",9.001129094196,1.44141126525514,TRUE
+"C4 reproductive tract: abdomen up","banc",0.99,1.554,24.7253572484214,"share change, pp","ok",9.001129094196,2.74691730222651,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.75,1.1583,-2.8559809715536,"share change, pp","ok",-6.9504178431454,0.410907809574384,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.75,1.3416,-6.31776427113831,"share change, pp","ok",-6.9504178431454,0.90897618153547,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.75,1.554,-10.4959637833986,"share change, pp","ok",-6.9504178431454,1.51011982592526,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.851677,1.1583,-3.13572842280217,"share change, pp","ok",-6.9504178431454,0.451156821585146,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.851677,1.3416,-6.9504178431454,"share change, pp","ok",-6.9504178431454,1,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.851677,1.554,-11.5338021784441,"share change, pp","ok",-6.9504178431454,1.65944011406723,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.95,1.1583,-3.35669487961831,"share change, pp","ok",-6.9504178431454,0.482948645012577,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.95,1.3416,-7.4494393257098,"share change, pp","ok",-6.9504178431454,1.07179733561724,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.95,1.554,-12.3209957155269,"share change, pp","ok",-6.9504178431454,1.77269856195452,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.99,1.1583,-3.42494189965091,"share change, pp","ok",-6.9504178431454,0.492767769786479,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.99,1.3416,-7.60480764035786,"share change, pp","ok",-6.9504178431454,1.09415114486359,TRUE
+"C4 reproductive tract: abdominal wall down","banc",0.99,1.554,-12.5620114112871,"share change, pp","ok",-6.9504178431454,1.80737499453734,TRUE
+"C5 reproductive tract: abdomen up","banc",0.75,1.1583,2.09974806431449,"share change, pp","ok",5.87840237425113,0.357197063187085,TRUE
+"C5 reproductive tract: abdomen up","banc",0.75,1.3416,4.65676063183824,"share change, pp","ok",5.87840237425113,0.792181333526267,TRUE
+"C5 reproductive tract: abdomen up","banc",0.75,1.554,7.77986981807228,"share change, pp","ok",5.87840237425113,1.32346670451653,TRUE
+"C5 reproductive tract: abdomen up","banc",0.851677,1.1583,2.63444234015077,"share change, pp","ok",5.87840237425113,0.448156177891171,TRUE
+"C5 reproductive tract: abdomen up","banc",0.851677,1.3416,5.87840237425113,"share change, pp","ok",5.87840237425113,1,TRUE
+"C5 reproductive tract: abdomen up","banc",0.851677,1.554,9.83102449228883,"share change, pp","ok",5.87840237425113,1.67239733968385,TRUE
+"C5 reproductive tract: abdomen up","banc",0.95,1.1583,3.26538533959351,"share change, pp","ok",5.87840237425113,0.555488571843383,TRUE
+"C5 reproductive tract: abdomen up","banc",0.95,1.3416,7.32531483615275,"share change, pp","ok",5.87840237425113,1.24614042554138,TRUE
+"C5 reproductive tract: abdomen up","banc",0.95,1.554,12.2011977331666,"share change, pp","ok",5.87840237425113,2.07559757845275,TRUE
+"C5 reproductive tract: abdomen up","banc",0.99,1.1583,3.56551532673942,"share change, pp","ok",5.87840237425113,0.606544958942801,TRUE
+"C5 reproductive tract: abdomen up","banc",0.99,1.3416,8.02044111183405,"share change, pp","ok",5.87840237425113,1.36439130927233,TRUE
+"C5 reproductive tract: abdomen up","banc",0.99,1.554,13.3244930984118,"share change, pp","ok",5.87840237425113,2.26668612492,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.75,1.1583,-2.77173851407658,"share change, pp","ok",-6.03258126701331,0.459461446335202,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.75,1.3416,-5.83744535406897,"share change, pp","ok",-6.03258126701331,0.967652998889321,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.75,1.554,-9.26493146879296,"share change, pp","ok",-6.03258126701331,1.53581544262892,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.851677,1.1583,-2.84189546394762,"share change, pp","ok",-6.03258126701331,0.471091119731342,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.851677,1.3416,-6.03258126701331,"share change, pp","ok",-6.03258126701331,1,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.851677,1.554,-9.66310452462547,"share change, pp","ok",-6.03258126701331,1.60181920423753,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.95,1.1583,-2.87730200633931,"share change, pp","ok",-6.03258126701331,0.476960339029771,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.95,1.3416,-6.16036461179998,"share change, pp","ok",-6.03258126701331,1.02118220031041,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.95,1.554,-9.95818029352116,"share change, pp","ok",-6.03258126701331,1.65073288742472,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.99,1.1583,-2.87632685841146,"share change, pp","ok",-6.03258126701331,0.476798692151811,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.99,1.3416,-6.18186224272139,"share change, pp","ok",-6.03258126701331,1.02474578776491,TRUE
+"C5 reproductive tract: abdominal wall down","banc",0.99,1.554,-10.0314605871361,"share change, pp","ok",-6.03258126701331,1.66288030664237,TRUE

@@ -1,0 +1,2 @@
+title	A DCV resembles its own neuron's neighbors more than other neurons' at the same distance
+subtitle	Median cosine similarity of a DCV's features with its nearest DCV of the same neuron minus that with its nearest DCV of another neuron, by the neighbor's distance; 100,000 DCVs per dataset; mean of 3 training seeds, bar the range; dotted, no difference.

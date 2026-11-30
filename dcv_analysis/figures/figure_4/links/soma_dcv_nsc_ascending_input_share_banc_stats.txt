@@ -1,0 +1,30 @@
+Ascending + descending share of neuroendocrine input (BANC)
+-----------------------------------------------------------
+Date: 2026-11-09 22:06:21
+
+Producer: R/figures/panels_efferent_neuroendocrine.R (panel_en_nsc_andn_share).
+Total input synapses per drawn cell type (the denominator; not printed on the panel):
+  l_NSC_DH31 (central brain):   534 input synapses, ascending + descending share 2%
+  m_NSC_DH44 (central brain): 6,672 input synapses, ascending + descending share 6%
+  m_NSC_DILP (central brain): 7,556 input synapses, ascending + descending share 15%
+  m-NSC (central brain):   217 input synapses, ascending + descending share 17%
+  SEZ_NSC_CAPA (central brain):   943 input synapses, ascending + descending share 23%
+  m_NSC_DMS (central brain): 1,488 input synapses, ascending + descending share 25%
+  DNg28 (central brain):   751 input synapses, ascending + descending share 43%
+  l_NSC (central brain):   160 input synapses, ascending + descending share 58%
+  l_NSC_CRZ (central brain): 1,877 input synapses, ascending + descending share 62%
+  l_NSC_ITP (central brain):    67 input synapses, ascending + descending share 69%
+  SEZ_NSC_Hugin (central brain):   223 input synapses, ascending + descending share 91%
+  CB2748 (central brain):    91 input synapses, ascending + descending share 100%
+  EN00B008_T3 (nerve cord):   635 input synapses, ascending + descending share 57%
+  EFFabg38 (nerve cord):   527 input synapses, ascending + descending share 58%
+  EN21X001 (nerve cord): 1,939 input synapses, ascending + descending share 65%
+  EA00B022 (nerve cord):   632 input synapses, ascending + descending share 67%
+  EN00B008_T1 (nerve cord):   648 input synapses, ascending + descending share 69%
+  ENXXX012 (nerve cord):   129 input synapses, ascending + descending share 71%
+  EN00B015_T1 (nerve cord):   493 input synapses, ascending + descending share 71%
+  EFFabg36 (nerve cord):   942 input synapses, ascending + descending share 74%
+  EN00B024 (nerve cord):    28 input synapses, ascending + descending share 79%
+  EN00B007 (nerve cord):   140 input synapses, ascending + descending share 86%
+  EFFabg37 (nerve cord): 3,129 input synapses, ascending + descending share 97%
+  EN00B025 (nerve cord):     5 input synapses, ascending + descending share 100%

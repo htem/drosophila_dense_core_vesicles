@@ -1,0 +1,5 @@
+dataset,variant,null,n_neurons,n_perm,obs_median_share,null_median_share_mean,null_median_share_lo,null_median_share_hi,p_median,obs_pooled_share,null_pooled_share_mean,null_pooled_share_lo,null_pooled_share_hi,p_pooled,neurons_above_own_null95,obs_excess_share_median,obs_neurons_with_packet,null_neurons_with_packet
+banc,somaex_cap1,uni,1150,50,0.4639,0.0005028,0,0.001179,0.01961,0.5921,0.006834,0.006663,0.007003,0.01961,0.9878,0.4567,0.9878,0.5012
+banc,somaex_cap1,vol,1150,50,0.4639,0.02378,0.02238,0.02511,0.01961,0.5921,0.06421,0.06331,0.06507,0.01961,0.9704,0.4246,0.9878,0.8047
+fafb,somaex_cap1,uni,1188,50,0.5731,0,0,0,0.01961,0.7203,0.002826,0.002682,0.002946,0.01961,0.9781,0.5714,0.9806,0.4481
+fafb,somaex_cap1,vol,1188,50,0.5731,0.2673,0.2626,0.272,0.01961,0.7203,0.4179,0.4172,0.4183,0.01961,0.8561,0.2691,0.9806,0.9508

@@ -1,0 +1,21 @@
+Figure S17. Supplement to Figure 5: specificity profiles and the input / FAFB scatters. Related to Figure 5.
+
+Specificity (influence from or onto one channel minus the mean of the others) separates
+internal from external sensory channels and neurosecretory from skeletal-motor outputs more
+sharply than raw influence.
+
+(a) DCV-rich share along each sensory channel's specificity rank: every internal-organ channel,
+and each external modality's largest body region. Dotted line, the share among all neurons; †,
+channels with fewer than 4 seeds.
+
+(b) DCV-rich share along each efferent class's backward specificity rank: neurosecretory and
+visceral-motor classes, and skeletal-motor classes with ≥ 20 neurons. Dotted line, the share
+among all neurons.
+
+(c) Afferent DCV density against that of its intrinsic presynaptic inputs (BANC).
+
+(d) Afferent DCV density against that of its intrinsic targets (FAFB; as main panel c).
+
+(e) Afferent DCV density against that of its intrinsic presynaptic inputs (FAFB; as c).
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

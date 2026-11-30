@@ -1,0 +1,35 @@
+"modality","n_seed","n_ax","seed_dcv","seed_rich_frac","label","site","rho_type","rho_type_spec","internal"
+"aorta | aorta | internal",2,2,27.2807174170875,0,"aorta (CB0991)","internal",0.224245180694818,0.316906864230675,TRUE
+"auditory | head | external",989,972,3.67521783880783,0,"auditory, head","external",-0.299878902470298,-0.288034270321003,FALSE
+"gustatory | abdomen | external",55,55,52.5505437888324,0.672727272727273,"gustatory, abdomen","external",0.106435069723794,0.16486299792048,FALSE
+"gustatory | gut | internal",39,39,10.9755703021729,0,"gustatory, gut","internal",0.163305696035084,0.27624924600372,TRUE
+"gustatory | head | external",261,261,19.8941797686522,0.0957854406130268,"gustatory, head","external",0.148047012147252,0.262805868977851,FALSE
+"gustatory | legs | external",775,775,4.63361215987576,0,"gustatory, legs","external",0.0133881693647299,0.00394622903984958,FALSE
+"gustatory | pharynx | internal",46,46,19.4820686738409,0.282608695652174,"gustatory, pharynx","internal",0.226886841115568,0.340139039209693,TRUE
+"gustatory | wing & haltere | external",302,302,4.92948393424935,0,"gustatory, wing & haltere","external",-0.141553617695481,-0.232049314832444,FALSE
+"gustatory_tactile | legs | external",2,2,8.22446725049929,0,"gustatory tactile, legs","external",0.00910914429159545,-0.000170197114892391,FALSE
+"hygrosensory | head | external",90,90,15.2503694064621,0,"hygrosensory, head","external",0.151796845570832,0.116271354006874,FALSE
+"interoceptive | haemolymph | internal",4,4,60.8303429271237,1,"ISN (hemolymph)","internal",0.159475722067616,0.237384408617429,TRUE
+"nociception | abdomen | external",122,122,10.8971391798314,0.344262295081967,"nociception, abdomen","external",0.0392675733917941,0.0226026392557361,FALSE
+"nociception | legs | external",36,36,112.404432675438,1,"nociception, legs","external",0.0434338101241445,0.0563190447580117,FALSE
+"nociception | neck & thorax | external",2,2,71.1379491019618,1,"nociception, neck & thorax","external",0.140992591265202,0.247468344723236,FALSE
+"nociception | wing & haltere | external",8,8,120.868610352187,0.875,"nociception, wing & haltere","external",0.0112360647774242,-0.0253887641517662,FALSE
+"olfactory | head | external",2963,2950,12.9483122914139,0,"olfactory, head","external",0.0962623391147796,0.0595156599211966,FALSE
+"oxygenation | abdomen | external",19,19,30.1637643031907,0.368421052631579,"oxygenation, abdomen","external",0.207790021177839,0.340131474523918,FALSE
+"proprioception | head | external",2,2,1.80655793201912,0,"proprioception, head","external",-0.300104437340767,-0.396511183519837,FALSE
+"proprioception | legs | external",1146,1142,2.91505917772908,0,"proprioception, legs","external",-0.200724431362936,-0.287018040226125,FALSE
+"proprioception | neck & thorax | external",137,137,4.06517553767099,0.0072992700729927,"proprioception, neck & thorax","external",-0.222443373064613,-0.312348225092553,FALSE
+"proprioception | wing & haltere | external",615,614,2.32802287511593,0,"proprioception, wing & haltere","external",-0.263103185836962,-0.355383046592437,FALSE
+"tactile | abdomen | external",735,735,8.26010578122123,0.00272108843537415,"tactile, abdomen","external",-0.0442372913154519,-0.131468540575105,FALSE
+"tactile | eye | external",575,569,15.626263045877,0,"tactile, eye","external",-0.277999514366706,-0.351256339718068,FALSE
+"tactile | head | external",462,461,5.98817674213333,0.0865800865800866,"tactile, head","external",-0.075116768330952,-0.186502901040623,FALSE
+"tactile | legs | external",3147,3146,4.88364479207105,0,"tactile, legs","external",-0.13448193079531,-0.227849992985582,FALSE
+"tactile | neck & thorax | external",292,292,2.77020394638857,0,"tactile, neck & thorax","external",-0.207390602042815,-0.325253409629633,FALSE
+"tactile | pharynx | internal",47,46,2.12335260394419,0,"tactile, pharynx","internal",0.0373429255233293,0.066174331105924,TRUE
+"tactile | wing & haltere | external",320,320,6.67549946125632,0,"tactile, wing & haltere","external",-0.17652084263378,-0.295201944232916,FALSE
+"thermosensory | haemolymph | internal",3,3,20.7079819811479,0,"AC neurons (hemolymph)","internal",0.172051131722552,0.163940663094761,TRUE
+"thermosensory | head | external",28,28,10.3328198011503,0,"thermosensory, head","external",0.0831955704344131,0.0382233589833034,FALSE
+"unknown_mechanosensory | gut | internal",23,22,74.3515208068847,1,"mechano., gut","internal",0.19785578557689,0.328891764990312,TRUE
+"visceral_chemosensation | uterus | internal",6,6,37.0765417906035,1,"SPSN (uterus)","internal",0.13762641766044,0.199357651196214,TRUE
+"visceral_mechanosensation | reproductive tract | internal",28,28,28.9755587510388,0.5,"mechano., repro. tract","internal",0.0816688005413921,0.110171406876447,TRUE
+"visual_chromatic | eye | external",1834,1827,4.32358605726907,0,"visual, eye","external",-0.192481478103957,-0.163891101505529,FALSE

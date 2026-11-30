@@ -1,0 +1,27 @@
+section,subset,pooled,n_neurons,median,note,q25,q75,stat,p,p_display,obs_pooled,cable_pooled,n_detections,near_enrichment
+0 reproduction,all,0.4307059492678186,7008,0.4173297838740243,REPRODUCTION over 7008 neurons (ref 7008): pooled frac_extra 0.4307 vs 0.4308; per-neuron median 0.4173 vs 0.4177; 25 neurons deviate > 5% in n and are excluded; max |frac diff| within tolerance 0.0223,,,,,,,,,
+1 off-synapse share (> 1 um),all,0.4307039274433373,6983,0.4172972972972973,per-neuron stats over neurons with >= 10 detections in the subset,0.33135390140385246,0.5311417623611094,,,,,,,
+1 off-synapse share (> 1 um),np,0.46455170673108814,6983,0.455033452621752,per-neuron stats over neurons with >= 10 detections in the subset,0.3630269052483822,0.579009373518369,,,,,,,
+1 off-synapse share (> 1 um),nonnp,0.2625083315879347,6983,0.2521246458923513,per-neuron stats over neurons with >= 10 detections in the subset,0.19319188634207868,0.3354533487332866,,,,,,,
+1b paired NP minus non-NP off-synapse share (0.5um),np-nonnp,,6983,0.1345688415236579,Wilcoxon signed-rank; NP higher in 0.978 of neurons,0.0885294522065653,0.19486082580937122,46646.0,0.0,< 1e-300 (underflow),,,,
+1b paired NP minus non-NP off-synapse share (1um),np-nonnp,,6983,0.17842121582901352,Wilcoxon signed-rank; NP higher in 0.978 of neurons,0.11607151263050633,0.2600160221879162,56884.0,0.0,< 1e-300 (underflow),,,,
+1b paired NP minus non-NP off-synapse share (1um_dilated250),np-nonnp,,6983,0.1812689945380741,Wilcoxon signed-rank; NP higher in 0.977 of neurons,0.11670745074041236,0.2649472872815502,63489.0,0.0,< 1e-300 (underflow),,,,
+1b paired NP minus non-NP off-synapse share (2um),np-nonnp,,6983,0.17924206633892226,Wilcoxon signed-rank; NP higher in 0.977 of neurons,0.11360307690308484,0.26492470722435685,74688.0,0.0,< 1e-300 (underflow),,,,
+4 enrichment within 0.5 um of own presynapses vs cable,np,4.929581232800318,6983,5.187989360146568,"pooled = observed / cable-expected, expectation per neuron weighted by its detections; median/IQR = per-neuron ratio",3.7320622105649477,6.617242389491285,,,,0.3298050100748377,0.06690325090504437,,
+4 enrichment within 0.5 um of own presynapses vs cable,nonnp,6.74642833431372,6983,7.3175152411132025,"pooled = observed / cable-expected, expectation per neuron weighted by its detections; median/IQR = per-neuron ratio",5.663877006548672,9.233428339928757,,,,0.4810201513527354,0.07129997200239542,,
+4 enrichment within 0.5 um of own presynapses vs cable,all,5.250422964204246,6983,5.609116977864466,"pooled = observed / cable-expected, expectation per neuron weighted by its detections; median/IQR = per-neuron ratio",4.1410892970576185,7.109800521505398,,,,0.3551376730404701,0.06763982167945108,,
+4b paired log2(NP / non-NP) enrichment within 0.5 um,np-nonnp,,6983,-0.4807482535113662,Wilcoxon signed-rank; NP higher in 0.019 of neurons,-0.7442540623419566,-0.30453262248984214,346384.0,0.0,< 1e-300 (underflow),,,,
+per class,display_0,0.30373467694299755,6971,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,1973986.0,6.5072464655225035
+per class,display_1,0.2790175066767703,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,2566735.0,6.601377045676235
+per class,display_2,0.46100246046250365,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3033576.0,4.653411719773427
+per class,display_3,0.6037947179911117,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,6847887.0,3.5530656277585875
+per class,display_4,0.4808802704528593,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3619115.0,4.485162417399934
+per class,display_5,0.5553853749998213,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,5597976.0,4.297082231177616
+per class,display_6,0.6099305451295706,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,7579886.0,3.627962003072046
+per class,display_7,0.3631857399135607,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3287161.0,5.823474306733996
+per class,display_8,0.35483649255342425,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3404585.0,5.700775211786964
+per class,display_9,0.34766194109336523,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,2991242.0,5.910190338000405
+per class,display_10_nonNP,0.276220117976891,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,2804278.0,6.693690410759949
+per class,display_11_nonNP,0.2161487809937457,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,2723735.0,7.151011146064529
+per class,display_12,0.2366936763985802,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3345214.0,7.124552160284146
+per class,display_13_nonNP,0.28851849570186994,6983,,"pooled = off-synapse share at 1 um; near_enrichment = within 0.5 um, obs/cable",,,,,,,,3376352.0,6.454113875998009

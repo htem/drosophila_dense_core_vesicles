@@ -1,0 +1,94 @@
+Figure 6. The wiring of DCV-rich cell types, and three circuits that use it.
+
+How DCV-rich cell types are wired. (a) Whether a neuron's DCV load predicts its partners'
+across the whole CNS, against the expectation from the neuropils its synapses occupy (a
+degree-preserving null gives nearly the same expectation in every cell); color, observed /
+expected synapses. (b) Cosine similarity of input and output profiles between pairs of BANC
+cell types with a protein-level neuropeptide call, for pairs that share a neuropeptide and
+pairs that do not, on a square-root axis; the dotted line is the 0.1 floor, and the bracket
+gives Fisher's exact test of the share of pairs above it. In the output profiles, efferent
+neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+(c) The DCV-rich cell types of FAFB and BANC in one connectivity space, with its clusters.
+Efferent cell types are placed by their input and output connectivity; their outputs are
+incomplete because their axons leave the dataset. (d) Each cluster's intrinsic neurons in black
+at one scale (FAFB brain, BANC nerve cord; scale bar 100 μm), with the cluster's number and
+name above and, in gray below, the neuropeptides of its protein-level known types; a circle
+(top right) marks a cluster that includes motor cell types in either connectome, a triangle one
+that includes visceral/circulatory (VC) cell types; under each tile, two bars of its total
+influence by body part (BANC): upper, sensory input with other sensory channels silenced;
+lower, output onto effectors; numbers, each bar's total (a.u.). In the lower bars, efferent
+neurons are excluded as seeds but kept as targets: their axons leave the dataset, so their own
+presynapses are incomplete. C28 has too few cell types for an effector bar, and C33 too few
+BANC neurons for either bar. (e-g) Three circuits from sensor to effector through DCV-rich
+types; the unlettered key gives transmitter colors, the edge-width scale, node shape, node fill
+(soma DCV percentile, bright = high; the bar's middle tick is the DCV-rich cut) and the black
+rings, and Figure S19 holds six more circuits. The ground-truth and super-class views of (c)
+are in Figure S18.
+
+(a) Neurons wire to their own kind of vesicle load, beyond what shared territory explains. BANC
+intrinsic neurons only (central brain, optic lobe and nerve cord intrinsic classes), binned
+into the paper's somatic DCV percentile brackets, over 19,173,795 synapses whose source AND
+target are both scored intrinsic neurons. Each cell is observed synapses divided by what the
+source's OWN NEUROPIL FOOTPRINT predicts: for each neuropil, how many of its synapses land on
+each bracket, summed over the neuropils that source actually innervates. A raw count here would
+show a strong diagonal whatever the truth, because neurons wire locally and DCV-rich neurons
+are not spread evenly -- the failure that has overturned three results in this paper. The
+preference SURVIVES that expectation, and it is monotone rather than a single bright diagonal
+cell: the top 1% of neurons contact each other 2.17x more than their territory predicts and the
+bottom 1% 2.10x, while the two extremes avoid each other (0.55x and 0.57x). The middle brackets
+sit at 1.00-1.04, i.e. no preference at all. A gradient this ordered is much harder to produce
+by residual co-location than one hot cell would be. Each cell carries a two-sided POISSON test
+of its observed count against the neuropil expectation, BH-adjusted over the 64 cells. Every
+cell's ratio and q is in the stats sidecar (top corner q < 1e-300, bottom corner q = 1e-32, and
+the two avoidance corners 1e-19 and 0.003). The unit is the synapse and synapses of one neuron
+pair are not independent, so the q rules out synapse-level sampling noise only -- the claim
+rests on the ordered effect sizes.
+
+(b) Most same-neuropeptide cell types wire differently -- but similar pairs are enriched (input
+3.6x, output 1.6x). Cosine similarity of cell-type-level connectivity between every pair of the
+66 BANC cell types carrying a protein-level neuropeptide call, over the 15 neuropeptides made
+by at least 3 types. A pair is `same neuropeptide` if the two types share ANY neuropeptide.
+Left: input profiles over partner cell types; right: output profiles. In the output profiles,
+efferent neurons are excluded: their axons leave the dataset, so their own presynapses are
+incomplete. input profile: 23.6% of same-neuropeptide pairs exceed the dotted 0.10 line against
+6.6% of different-neuropeptide pairs (Fisher P = 3.2e-17); output profile: 13.4% of
+same-neuropeptide pairs exceed the dotted 0.10 line against 8.2% of different-neuropeptide
+pairs (Fisher P = 0.044).
+
+(c) DCV-rich cell types cluster by connectivity (35 clusters). FAFB and BANC in one shared
+space. 3,138 DCV-rich cell types embedded on input and output connectivity over 24,804
+partner-type features, PCA-reduced to 100 components (28% of variance) then cosine UMAP, k =
+15. Reproducibility is measured in the ORIGINAL feature space, before embedding: for the 806
+types present in both connectomes, a BANC type's true FAFB copy is the nearest of all 1,647
+FAFB types by cosine distance in 69.1% of cases (top ten in 90.2%; median rank 1), and the
+reverse direction agrees (75.7% of 1,491 BANC types). Clusters are ward.D2 + dynamic tree cut
+on the embedding, relabeled in centroid order. Bootstrap stability: median adjusted Rand index
+0.32 -- LOW, so the cluster BOUNDARIES are largely an artefact of the embedding and should not
+be treated as a fixed parcellation.
+
+(d) Every DCV-rich connectivity cluster: its morphology, known neuropeptides and influence.
+Black: intrinsic neurons of each cluster, one per side per paired cell type, FAFB front view
+for brain clusters and BANC nerve cord (long axis upright), over the region's silhouette; one
+scale throughout. Above each tile, the cluster's tag and name; under it, in gray, each
+neuropeptide carried by a protein-level known type in the cluster. Upper bar: share of total
+influence on the cluster from each sensory body part (other sensory channels silenced). Lower
+bar: share of the cluster's total influence on effectors, seeded from the cluster's
+non-efferent members (efferent neurons are excluded: their axons leave the dataset, so their
+own presynapses are incomplete). Numbers: each bar's total (a.u.). Circle 'motor' / triangle
+'VC': the cluster includes motor / visceral/circulatory (VC) cell types in either dataset; the
+markers tag member types and do not mark where efferent seeds were dropped. BANC.
+
+(e) IN09A092 and IN09A057, one synapse from leg proprioceptors and one from the tibia flexors.
+
+(f) CB0823 and CB0809, taking pharyngeal mechanosensory input from aPhM4/5 and enteric input
+from ENS1/2 onto the pharyngeal pump motor neuron MN12D.
+
+(g) MTe10, taking R8 input via Dm2 and interommatidial bristle input via CB0619, and reaching
+neck motor neurons CvN4, 6 and 7 via CB0213 and the descending neurons DNb06 and DNge070.
+
+Key to the circuit diagrams. Edge color and dash: the presynaptic type's transmitter. Edge
+width: the share of the target's input, log scale. Node shape: afferent, intrinsic or efferent.
+Node fill: the type's soma NP-DCV percentile, stepping at the NP-DCV threshold. Black rings:
+the focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

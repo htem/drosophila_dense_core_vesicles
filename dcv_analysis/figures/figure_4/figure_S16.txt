@@ -1,0 +1,58 @@
+Figure S16. Which neuroendocrine cells are co-controlled, what every sense drives on each of them, and brain-cord agreement in sensory drive. Related to Figure 4.
+
+(a, b) Which neuroendocrine cell types share their upstream drive. UMAP of the types' cosine
+similarity on their partner-type input shares (a) and on their sensory-influence profiles
+ranked within type, i.e. Spearman rho (b), colored by ganglion and labeled by type; bold names
+are DCV-rich cell types. Every edge whose SOURCE is neuroendocrine is dropped before (a) is
+computed, so two types embed together because the same non-endocrine input reaches both and not
+because they synapse onto each other. Most type pairs share no direct partner, so the layout of
+(a) carries the ganglion the cell sits in and not finer structure. (c) Each visceral /
+circulatory cell type placed by the cosine similarity of its adjusted sensory-influence profile
+across the retained sensory source groups (ranked within type); colored by the type's median
+soma DCV density as a BANC percentile and by the four most influential sensory channels
+(adjusted influence). (d) How far apart each sensory sub-class ranks between a class's brain
+and nerve-cord members (one value per sensory sub-class), visceral / circulatory cells against
+motor neurons; paired Wilcoxon signed-rank test. (e, f) Where the visceral-control cluster's
+output goes and its input comes from, by class; bold names are DCV-rich cell types.
+
+(a) Co-control by direct input. 58 endocrine cell types by 567 partner types, 3.6% of cells
+filled, median 18 partner types each. 68 of 4,107 edges were dropped first, those whose SOURCE
+is neuroendocrine. THE MATRIX IS SPARSE: 57% of type pairs share no partner, so their cosine is
+exactly 0 and the embedding has nothing to place them by. What the layout does carry is the
+ganglion: same-ganglion pairs mean cosine 0.093 against 0.022 across. Read the split, not the
+fine structure; the influence panel is the densely populated arm.
+
+(b) Co-control by sensory influence. 38 endocrine cell types by 107 sensory sub-classes, 100%
+of cells filled. Silenced full-graph influence (every other sensory channel silenced while one
+is seeded), adjusted and seed-normalized. The raw cosine of these profiles SATURATES (quartiles
+0.997 / 0.998 / 0.999), so each type's sub-classes are ranked within the type and centered
+before the cosine UMAP -- i.e. Spearman rho, quartiles 0.829 / 0.911 / 0.953; same-ganglion
+pairs mean 0.891 against 0.876 across.
+
+(c) Visceral / circulatory cell types embed by which senses drive them, not by their DCV
+density. UMAP of the cosine similarity of VC cell types' sensory-influence profiles (57 types x
+92 sensory source groups, adjusted influence, min-max within each type, then ranked within
+type). One embedding, five colorings: median soma DCV density of the type as a BANC percentile,
+and the four most influential channels by cell_function_detailed (adjusted influence of the
+type's strongest source group in the channel). UMAP seed 42, 10 neighbors, min_dist 0.25.
+
+(d) Brain and cord agree about sensory drive for endocrine cells, not for motor neurons. One
+point per sensory sub-class (108): how far apart that sub-class ranks between a class's BRAIN
+members and its CORD members. Small = the two ganglia are driven alike. Median gap 4 for
+visceral / circulatory against 9 for motor; paired by sub-class, so the same sensory
+populations are compared on both sides. Wilcoxon signed-rank P = 2.8e-10.
+
+(e) Where the visceral-control ANs and DNs send their output. Share of each cell type's direct
+synaptic output landing on efferent neurons, split by the efferent's region; 26 AN/DN cell
+types of the BANC `super_cluster` \visceral control\ (91 neurons, 67 ascending and 24
+descending). Bars sum to 1. Cell types with fewer than 3 synapses in this direction are not
+drawn.
+
+(f) What drives the same cells: sensory input, brain against nerve cord. Share of each cell
+type's direct synaptic INPUT arriving from SENSORY neurons, split by the ganglion the sensory
+neuron arborises in, in the same cell-type order as the output panel. Classified against
+`banc.meta.all`: the soma-DCV tables carry 39 sensory neurons against 16,563, so this panel is
+meaningless built on them. Partners that are neither sensory nor classifiable are drawn, so
+each bar is still a whole budget.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

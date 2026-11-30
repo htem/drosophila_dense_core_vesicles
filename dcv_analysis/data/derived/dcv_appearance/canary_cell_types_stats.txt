@@ -1,0 +1,84 @@
+Date: 2026-09-10
+k: 10
+min_per_side: 1
+separation: farthest-point sampling on data/dcv_new/celltype_embedding.csv (hx, hy), peptide tie-break slack 0.9
+min pairwise distance among the 10 canaries on production (j): 0.82 (layout span 8.4 x 4.7; nearest-neighbour distance among ALL 18 candidates: median 0.55); on fused (j): 0.11
+octopamine canary: EL (18 octopamine-verified neurons, central_brain_intrinsic), the most isolated of 5 eligible octopamine GT types on (j) (nearest other type 0.134; runners-up OA-VPM4 0.089, OA-VUMa5 0.085, OA-VUMa4 0.081)
+reference canaries (4 of 615 eligible; (h) median x -1.28): IN13B029 (n 6, 100% right, x mode 5.2 ± 0.01, ventral_nerve_cord_intrinsic); SMP095 (n 4, 100% right, x mode 5.1 ± 0.02, central_brain_intrinsic); IN09A003 (n 5, 100% right, x mode 4.9 ± 0.02, ventral_nerve_cord_intrinsic); DN1a (n 4, 100% right, x mode 4.8 ± 0.04, central_brain_intrinsic)
+min_lr_r: 0.5
+intrinsic super classes: ['central_brain_intrinsic', 'optic_lobe_intrinsic', 'ventral_nerve_cord_intrinsic']
+GT source: figures/figure_2/links/soma_dcv_known_peptides_banc_neurons.csv (273 neurons, 67 types)
+L/R vocabulary: 15 discovered-class shares (data/dcv_new/discovered_class_neuron_counts.parquet)
+layouts checked: (h)/(i) production, (h)/(i) fused, (j) production, (j) fused
+both datasets: all canaries carry a fafb_cell_type
+candidates: 18; chosen: 15
+
+every GT type and its verdict:
+    cell_type  n             super_class   peptide  n_left  n_right  in_fafb  intrinsic  both_sides  in_layouts  lr_profile_r  reproducible  candidate                   verdict
+        DN1pA  9 central_brain_intrinsic      astc       5        4     True       True        True        True      0.995728          True       True                 candidate
+       CB0878  8 central_brain_intrinsic       hug       4        4     True       True        True        True      0.988122          True       True                 candidate
+         Pm09  8    optic_lobe_intrinsic      asta       1        7     True       True        True        True      0.934678          True       True                 candidate
+        APDN3  7 central_brain_intrinsic      astc       4        3     True       True        True        True      0.820516          True       True                 candidate
+       CB1215  5 central_brain_intrinsic      asta       3        2     True       True        True        True      0.945128          True       True                 candidate
+       SMP540  5 central_brain_intrinsic      asta       2        3     True       True        True        True      0.712003          True       True                 candidate
+        l-LNv  5    optic_lobe_intrinsic       npf       2        3     True       True        True        True      0.987931          True       True                 candidate
+  CRZ01,CRZ02  4 central_brain_intrinsic       crz       2        2     True       True        True        True      0.996533          True       True                 candidate
+        DN1pB  4 central_brain_intrinsic      cnma       2        2     True       True        True        True      0.994685          True       True                 candidate
+       DSKMP3  4 central_brain_intrinsic       dsk       2        2     True       True        True        True      0.628434          True       True                 candidate
+       SLP438  4 central_brain_intrinsic        eh       2        2     True       True        True        True      0.874537          True       True                 candidate
+       SMP588  4 central_brain_intrinsic        eh       2        2     True       True        True        True      0.582634          True       True                 candidate
+      AVLP594  2 central_brain_intrinsic natalisin       1        1     True       True        True        True      0.995198          True       True                 candidate
+       CB0108  2 central_brain_intrinsic      asta       1        1     True       True        True        True      0.947670          True       True                 candidate
+       CB0602  2 central_brain_intrinsic      asta       1        1     True       True        True        True      0.921499          True       True                 candidate
+      LHPV6q1  2 central_brain_intrinsic     fmrfa       1        1     True       True        True        True      0.916584          True       True                 candidate
+      NPFL1-I  2 central_brain_intrinsic       npf       1        1     True       True        True        True      0.942049          True       True                 candidate
+         pC1c  2 central_brain_intrinsic      dh44       1        1     True       True        True        True      0.992129          True       True                 candidate
+   m_NSC_DILP 15    visceral_circulatory      arc1       4       11     True      False        True        True      0.998639          True      False             not intrinsic
+         Pm05 11    optic_lobe_intrinsic      snpf      11        0     True       True       False        True           NaN         False      False              < 1 per side
+          LNd  8 central_brain_intrinsic      dh44       4        4     True       True        True       False      0.975296          True      False absent from a live layout
+        lLN2P  8 central_brain_intrinsic       mip       3        5     True       True        True       False      0.972946          True      False absent from a live layout
+    l_NSC_ITP  8    visceral_circulatory      arc1       4        4     True      False        True        True      0.986920          True      False             not intrinsic
+        s-LNv  8       visual_projection       pdf       4        4     True      False        True       False      0.946048          True      False             not intrinsic
+     EFFabg36  7    visceral_circulatory      dh44       3        4    False      False        True        True      0.956184          True      False             not intrinsic
+     EFFabg44  7    visceral_circulatory      dh44       4        3    False      False        True        True      0.998670          True      False             not intrinsic
+        cM08b  7      visual_centrifugal       mip       4        3     True      False        True        True      0.933279          True      False             not intrinsic
+     EFFabg48  6    visceral_circulatory      dh44       3        3    False      False        True        True      0.992709          True      False             not intrinsic
+         cM03  6      visual_centrifugal        eh       3        3     True      False        True        True      0.658905          True      False             not intrinsic
+   m_NSC_DH44  6    visceral_circulatory      dh44       5        1     True      False        True        True      0.999518          True      False             not intrinsic
+    m_NSC_DMS  6    visceral_circulatory        ms       4        2     True      False        True        True      0.983196          True      False             not intrinsic
+     EN27X010  5    visceral_circulatory     fmrfa       3        2    False      False        True        True      0.997541          True      False             not intrinsic
+   l_NSC_DH31  5    visceral_circulatory      dh31       2        3     True      False        True        True      0.994395          True      False             not intrinsic
+       CB2748  4    visceral_circulatory      ccap       2        2     True      False        True        True      0.999553          True      False             not intrinsic
+     EFFabg37  4    visceral_circulatory      dh44       2        2    False      False        True        True      0.956403          True      False             not intrinsic
+     EFFabg38  4    visceral_circulatory      dh44       2        2    False      False        True        True      0.955829          True      False             not intrinsic
+     EFFabg47  4    visceral_circulatory      dh44       2        2    False      False        True        True      0.912583          True      False             not intrinsic
+     EFFabg49  4    visceral_circulatory      dh44       2        2    False      False        True        True      0.984871          True      False             not intrinsic
+       LMTe01  4       visual_projection      astc       2        2     True      False        True       False      0.744460          True      False             not intrinsic
+SEZ_NSC_Hugin  4    visceral_circulatory       hug       2        2     True      False        True        True      0.997651          True      False             not intrinsic
+    l_NSC_CRZ  4    visceral_circulatory       crz       2        2     True      False        True        True      0.999135          True      False             not intrinsic
+     ENXXX012  3    visceral_circulatory      capa       1        2    False      False        True        True      0.994408          True      False             not intrinsic
+     AN27X004  2               ascending      dh44       1        1     True      False        True       False      0.979788          True      False             not intrinsic
+       CB0060  2 central_brain_intrinsic      asta       1        1     True       True        True        True      0.469955         False      False               L/R r < 0.5
+        DNc01  2              descending      sifa       1        1     True      False        True        True      0.996553          True      False             not intrinsic
+        DNc02  2              descending      sifa       2        0     True      False       False        True           NaN         False      False             not intrinsic
+        DNg22  2              descending     fmrfa       1        1     True      False        True        True      0.580833          True      False             not intrinsic
+        DNg30  2              descending       mip       1        1     True      False        True        True      0.804710          True      False             not intrinsic
+        DNg80  2              descending      burs       1        1     True      False        True        True      0.997053          True      False             not intrinsic
+        DNp27  2              descending      astc       1        1     True      False        True        True      0.975793          True      False             not intrinsic
+        DNp29  2              descending       npf       1        1     True      False        True        True      0.978664          True      False             not intrinsic
+        DNp30  2              descending       dsk       1        1     True      False        True        True      0.993123          True      False             not intrinsic
+        DNp32  2              descending        ms       1        1     True      False        True        True      0.976026          True      False             not intrinsic
+        DNp62  2              descending       dsk       1        1     True      False        True        True      0.939876          True      False             not intrinsic
+          DPM  2 central_brain_intrinsic       amn       1        1     True       True        True       False      0.984614          True      False absent from a live layout
+     EAXXX079  2    visceral_circulatory        lk       1        1     True      False        True        True      0.994174          True      False             not intrinsic
+       PV7c11  2 central_brain_intrinsic      asta       1        1     True       True        True        True     -0.176289         False      False               L/R r < 0.5
+ SEZ_NSC_CAPA  2    visceral_circulatory      capa       1        1     True      False        True        True      0.951583          True      False             not intrinsic
+       SLP463  2 central_brain_intrinsic      astc       1        1     True       True        True        True      0.360100         False      False               L/R r < 0.5
+       SMP202  2 central_brain_intrinsic      asta       1        1     True       True        True        True      0.172941         False      False               L/R r < 0.5
+        aMe13  2       visual_projection     fmrfa       1        1     True      False        True        True      0.978303          True      False             not intrinsic
+        cLM01  2      visual_centrifugal        eh       1        1     True      False        True        True      0.634728          True      False             not intrinsic
+         pC1b  2 central_brain_intrinsic      dh44       1        1     True       True        True       False      0.965819          True      False absent from a live layout
+       CRE021  1 central_brain_intrinsic        tk       1        0     True       True       False       False           NaN         False      False              < 1 per side
+        LTe71  1       visual_projection      astc       0        1     True      False       False        True           NaN         False      False             not intrinsic
+      SLP304b  1 central_brain_intrinsic        lk       1        0     True       True       False        True           NaN         False      False              < 1 per side
+       SMP001  1 central_brain_intrinsic      asta       0        1     True       True       False        True           NaN         False      False              < 1 per side

@@ -1,0 +1,12 @@
+{
+  "w_in": 10.7822,
+  "h_in": 5.0346,
+  "left": 0.4563,
+  "right": 10.326,
+  "top": 1.3276,
+  "bottom": 5.0208,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_s11_mvb_candidate_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

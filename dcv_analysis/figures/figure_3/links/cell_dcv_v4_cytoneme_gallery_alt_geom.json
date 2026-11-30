@@ -1,0 +1,12 @@
+{
+  "w_in": 2.1708,
+  "h_in": 4.5,
+  "left": 0.1384,
+  "right": 2.0324,
+  "top": 0.5039,
+  "bottom": 3.7427,
+  "n_panels": 6,
+  "x_axis": false,
+  "asset": "cell_dcv_v4_cytoneme_gallery_alt",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

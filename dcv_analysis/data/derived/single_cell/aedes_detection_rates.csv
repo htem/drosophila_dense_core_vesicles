@@ -1,0 +1,9 @@
+gene,aedes_pct,fly_optic,fly_brain,fly_cord,ratio_vs_fly_brain,n_cells,cell_set
+Nplp1,53.045,14.42,29.69,19.08,1.787,23412,"sugar-fed neurons, >=2817 UMI"
+amon,49.739,50.07,54.64,15.66,0.91,23412,"sugar-fed neurons, >=2817 UMI"
+Pal2,67.23,50.04,46.58,9.91,1.443,23412,"sugar-fed neurons, >=2817 UMI"
+Pal1,0.295,6.32,12.27,7.56,0.024,23412,"sugar-fed neurons, >=2817 UMI"
+7B2,78.793,83.73,97.07,44.33,0.812,23412,"sugar-fed neurons, >=2817 UMI"
+svr,42.675,26.29,52.77,26.08,0.809,23412,"sugar-fed neurons, >=2817 UMI"
+Phm,47.194,17.62,25.79,8.74,1.83,23412,"sugar-fed neurons, >=2817 UMI"
+trio_ge2,72.16,,24.8,,2.91,23412,"sugar-fed neurons, >=2817 UMI"

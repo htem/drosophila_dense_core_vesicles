@@ -1,0 +1,173 @@
+DCV density vs neuronal metrics (FAFB soma DCV, FAFB cell DCV, BANC soma DCV, BANC cell DCV)
+--------------------------------------------------------------------------------------------
+Date: 2026-11-19 19:45:27
+
+Spearman rho with 95% CI (Fisher z) per metric per DCV measure.
+'Meaningful' = |rho| >= 0.10. NO significance test is applied.
+WHY NO p-VALUE (ASB, 2026-08-28). Measured on these numbers: p < 0.05 excluded 0 of 39
+cells. At these n the critical |rho| is 0.006-0.007 and the smallest |rho| that cleared
+p < 0.05 was 0.0088; 14 of 39 cells were 'significant' and below the 0.10 effect floor.
+The p column below is kept for the record, not used. The 95% CI is the informative
+column: it shows how tightly each rho is pinned, which is what large n actually buys.
+The remaining non-independence -- neurons within a cell type are not independent draws --
+is not addressed by any p-value either; it is addressed by requiring a metric to reproduce
+in BOTH connectomes, which is what the reproducible-metrics panel does.
+
+PARITY (BANC and FAFB through one code path). Rows drawn: FAFB soma DCV, FAFB cell DCV, BANC soma DCV, BANC cell DCV; computed: FAFB soma DCV, FAFB cell DCV, BANC soma DCV, BANC cell DCV
+Cell rows: whole-cell detections inside a neuropil per um of cable, restricted to soma-scored neurons.
+One producer (o2/scripts/cell_dcv_outside_soma_per_neuron.py); its parity table, per dataset:
+  detections_file              FAFB fafb_783_cell_dcv_reannot_v2.parquet         BANC banc_888_cell_dcv_v2.parquet
+  rows                         FAFB 260848787                                    BANC 253749465
+  is_rep_rows                  FAFB 211439033                                    BANC 225168143
+  neurons                      FAFB 144646                                       BANC 189739
+  label_source                 FAFB fafb_783_synapses.parquet                    BANC banc_888_synapses_v3_enriched.parquet
+  cube_nm                      FAFB 2000                                         BANC 2000
+  min_votes                    FAFB 3                                            BANC 3
+  min_share                    FAFB 0.5                                          BANC 0.5
+  frac_in_neuropil             FAFB 0.6818                                       BANC 0.7022
+  holdout_labelled             FAFB 0.9863                                       BANC 0.9973
+  holdout_accuracy             FAFB 0.9799                                       BANC 0.9902
+  soma_assigned_in_neuropil    FAFB 0.03359                                      BANC 0.03708
+Mitochondria: host-mapped per-neuron counts (Noah Pettit). BANC host_root_id, confidence high + medium; FAFB
+root_id, all (Dice 0.80, within FAFB only). A neuron with no mitochondrion in the table carries no value.
+Size covariate in the excess and the block below: neuron volume, FAFB volume_nm3; BANC the 2026-08-28 refresh
+(volume_nm3_fixed), because BANC's older column is corrupt. The panel's own BANC 'neuron volume'
+and 'caliber' columns still read the older column until ASB accepts the refresh.
+
+SIZE CONTROL, per neuron (Spearman rho of the DCV readout with each mitochondrial measure; size_only = with size alone;
+partial = both sides rank-residualised on log cable + log neuron volume):
+       dataset      n count volume per_cable per_neuron_volume
+ FAFB soma DCV 101270 0.415  0.347     0.039             0.043
+ FAFB cell DCV 101260 0.475  0.362     0.205            -0.024
+ BANC soma DCV  88690 0.427  0.413     0.129             0.106
+ BANC cell DCV  88674 0.430  0.314     0.268             0.219
+ mito_vol_fraction excess partial size_only_cable size_only_volume
+            -0.009  0.057   0.155           0.423            0.399
+            -0.176  0.087   0.241           0.386            0.486
+             0.142  0.078   0.167           0.413            0.430
+            -0.051  0.183   0.264           0.363            0.405
+
+Neuron counts per series are the n column below.
+
+|dataset       |unit   |metric                                |    rho|      n|     lo|     hi|      p|
+|:-------------|:------|:-------------------------------------|------:|------:|------:|------:|------:|
+|BANC cell DCV |neuron |axon length                           |  0.410|  86081|  0.405|  0.416| 0.0000|
+|BANC cell DCV |neuron |soma volume (µm³)                     |  0.368|  90466|  0.363|  0.374| 0.0000|
+|BANC cell DCV |neuron |cable length                          |  0.351|  90466|  0.346|  0.357| 0.0000|
+|BANC cell DCV |neuron |neuron volume                         |  0.315|  90466|  0.309|  0.321| 0.0000|
+|BANC cell DCV |neuron |dendrite length                       |  0.280|  86081|  0.274|  0.287| 0.0000|
+|BANC cell DCV |neuron |mitochondria / µm cable               |  0.241|  90463|  0.235|  0.248| 0.0000|
+|BANC cell DCV |type   |neuron volume                         |  0.236|   9599|  0.217|  0.255| 0.0000|
+|BANC cell DCV |type   |mitochondria excess (size-controlled) |  0.220|   9340|  0.201|  0.239| 0.0000|
+|BANC cell DCV |type   |axon length                           |  0.219|   9118|  0.199|  0.238| 0.0000|
+|BANC cell DCV |type   |volume / cable (thickness)            |  0.202|   9599|  0.183|  0.221| 0.0000|
+|BANC cell DCV |neuron |mitochondria excess (size-controlled) |  0.183|  88674|  0.176|  0.189| 0.0000|
+|BANC cell DCV |type   |soma volume (µm³)                     |  0.171|   9599|  0.151|  0.190| 0.0000|
+|BANC cell DCV |type   |mitochondria / µm cable               |  0.158|   9599|  0.138|  0.177| 0.0000|
+|BANC cell DCV |neuron |branch points / µm cable              |  0.149|  89300|  0.142|  0.155| 0.0000|
+|BANC cell DCV |neuron |output synapses / µm cable            |  0.142|  88714|  0.135|  0.148| 0.0000|
+|BANC cell DCV |type   |branch points / µm cable              |  0.125|   9503|  0.105|  0.145| 0.0000|
+|BANC cell DCV |neuron |axon-dendrite distance                |  0.111|  84430|  0.104|  0.117| 0.0000|
+|BANC cell DCV |type   |endpoints / µm cable                  |  0.110|   9503|  0.090|  0.130| 0.0000|
+|BANC cell DCV |neuron |axon-dendrite polarity                | -0.092|  84491| -0.099| -0.086| 0.0000|
+|BANC cell DCV |type   |axon-dendrite polarity                | -0.090|   8889| -0.110| -0.069| 0.0000|
+|BANC cell DCV |type   |cable length                          |  0.086|   9599|  0.066|  0.106| 0.0000|
+|BANC cell DCV |type   |output synapses / µm cable            |  0.075|   9341|  0.055|  0.095| 0.0000|
+|BANC cell DCV |neuron |endpoints / µm cable                  |  0.074|  89300|  0.067|  0.080| 0.0000|
+|BANC cell DCV |type   |primary dendrite width                |  0.061|   9122|  0.041|  0.082| 0.0000|
+|BANC cell DCV |type   |dendrite length                       |  0.051|   9118|  0.031|  0.072| 0.0000|
+|BANC cell DCV |neuron |volume / cable (thickness)            |  0.046|  90466|  0.039|  0.052| 0.0000|
+|BANC cell DCV |type   |input synapses / µm cable             | -0.024|   9573| -0.044| -0.004| 0.0169|
+|BANC cell DCV |neuron |primary dendrite width                |  0.018|  86089|  0.011|  0.024| 0.0000|
+|BANC cell DCV |type   |axon-dendrite distance                | -0.008|   8884| -0.029|  0.013| 0.4613|
+|BANC cell DCV |neuron |input synapses / µm cable             | -0.007|  90068| -0.014| -0.001| 0.0297|
+|BANC soma DCV |neuron |soma volume (µm³)                     |  0.464|  90864|  0.459|  0.469| 0.0000|
+|BANC soma DCV |neuron |cable length                          |  0.407|  90847|  0.402|  0.412| 0.0000|
+|BANC soma DCV |neuron |dendrite length                       |  0.373|  86091|  0.367|  0.378| 0.0000|
+|BANC soma DCV |neuron |axon length                           |  0.363|  86091|  0.357|  0.369| 0.0000|
+|BANC soma DCV |neuron |neuron volume                         |  0.315|  90864|  0.309|  0.321| 0.0000|
+|BANC soma DCV |type   |mitochondria excess (size-controlled) |  0.178|   9341|  0.158|  0.198| 0.0000|
+|BANC soma DCV |type   |mitochondria / µm cable               |  0.171|   9611|  0.151|  0.190| 0.0000|
+|BANC soma DCV |type   |soma volume (µm³)                     |  0.168|   9619|  0.149|  0.188| 0.0000|
+|BANC soma DCV |neuron |branch points / µm cable              |  0.155|  89308|  0.149|  0.161| 0.0000|
+|BANC soma DCV |neuron |mitochondria / µm cable               |  0.139|  90844|  0.133|  0.146| 0.0000|
+|BANC soma DCV |neuron |axon-dendrite polarity                | -0.132|  84499| -0.139| -0.126| 0.0000|
+|BANC soma DCV |neuron |input synapses / µm cable             | -0.119|  90129| -0.126| -0.113| 0.0000|
+|BANC soma DCV |type   |input synapses / µm cable             | -0.117|   9574| -0.137| -0.097| 0.0000|
+|BANC soma DCV |type   |volume / cable (thickness)            |  0.114|   9611|  0.094|  0.134| 0.0000|
+|BANC soma DCV |type   |axon-dendrite polarity                | -0.099|   8890| -0.120| -0.078| 0.0000|
+|BANC soma DCV |type   |neuron volume                         |  0.091|   9619|  0.072|  0.111| 0.0000|
+|BANC soma DCV |type   |endpoints / µm cable                  |  0.091|   9503|  0.071|  0.111| 0.0000|
+|BANC soma DCV |type   |axon-dendrite distance                | -0.089|   8885| -0.110| -0.069| 0.0000|
+|BANC soma DCV |type   |branch points / µm cable              |  0.088|   9503|  0.068|  0.108| 0.0000|
+|BANC soma DCV |neuron |endpoints / µm cable                  |  0.082|  89308|  0.076|  0.089| 0.0000|
+|BANC soma DCV |neuron |mitochondria excess (size-controlled) |  0.078|  88690|  0.072|  0.085| 0.0000|
+|BANC soma DCV |type   |output synapses / µm cable            | -0.069|   9342| -0.090| -0.049| 0.0000|
+|BANC soma DCV |type   |primary dendrite width                | -0.056|   9123| -0.077| -0.036| 0.0000|
+|BANC soma DCV |neuron |primary dendrite width                | -0.041|  86099| -0.048| -0.035| 0.0000|
+|BANC soma DCV |neuron |axon-dendrite distance                |  0.038|  84438|  0.032|  0.045| 0.0000|
+|BANC soma DCV |type   |axon length                           |  0.025|   9119|  0.005|  0.046| 0.0167|
+|BANC soma DCV |neuron |output synapses / µm cable            | -0.025|  88751| -0.031| -0.018| 0.0000|
+|BANC soma DCV |type   |dendrite length                       |  0.015|   9119| -0.005|  0.036| 0.1409|
+|BANC soma DCV |neuron |volume / cable (thickness)            | -0.013|  90847| -0.019| -0.006| 0.0001|
+|BANC soma DCV |type   |cable length                          |  0.006|   9611| -0.014|  0.026| 0.5798|
+|FAFB cell DCV |neuron |neuron volume                         |  0.474| 106630|  0.469|  0.479| 0.0000|
+|FAFB cell DCV |neuron |axon length                           |  0.452| 100595|  0.447|  0.456| 0.0000|
+|FAFB cell DCV |neuron |soma volume (µm³)                     |  0.420| 106630|  0.415|  0.424| 0.0000|
+|FAFB cell DCV |neuron |cable length                          |  0.394| 106630|  0.389|  0.399| 0.0000|
+|FAFB cell DCV |neuron |dendrite length                       |  0.301| 101001|  0.295|  0.307| 0.0000|
+|FAFB cell DCV |type   |input synapses / µm cable             | -0.276|   7606| -0.297| -0.256| 0.0000|
+|FAFB cell DCV |neuron |endpoints / µm cable                  | -0.257| 106630| -0.262| -0.251| 0.0000|
+|FAFB cell DCV |type   |axon length                           |  0.246|   7606|  0.225|  0.267| 0.0000|
+|FAFB cell DCV |neuron |branch points / µm cable              | -0.233| 106630| -0.239| -0.227| 0.0000|
+|FAFB cell DCV |neuron |input synapses / µm cable             | -0.231| 101421| -0.236| -0.225| 0.0000|
+|FAFB cell DCV |type   |branch points / µm cable              | -0.229|   7607| -0.250| -0.208| 0.0000|
+|FAFB cell DCV |type   |endpoints / µm cable                  | -0.229|   7607| -0.251| -0.208| 0.0000|
+|FAFB cell DCV |neuron |primary dendrite width                |  0.186|  99739|  0.180|  0.192| 0.0000|
+|FAFB cell DCV |neuron |axon-dendrite distance                |  0.176|  97372|  0.170|  0.182| 0.0000|
+|FAFB cell DCV |neuron |mitochondria / µm cable               |  0.154| 106630|  0.148|  0.160| 0.0000|
+|FAFB cell DCV |neuron |volume / cable (thickness)            |  0.149| 106630|  0.143|  0.155| 0.0000|
+|FAFB cell DCV |type   |output synapses / µm cable            |  0.143|   7555|  0.121|  0.165| 0.0000|
+|FAFB cell DCV |neuron |output synapses / µm cable            |  0.126| 101260|  0.120|  0.132| 0.0000|
+|FAFB cell DCV |type   |primary dendrite width                |  0.122|   7366|  0.100|  0.145| 0.0000|
+|FAFB cell DCV |type   |dendrite length                       | -0.113|   7606| -0.135| -0.090| 0.0000|
+|FAFB cell DCV |neuron |mitochondria excess (size-controlled) |  0.087| 101260|  0.081|  0.093| 0.0000|
+|FAFB cell DCV |type   |soma volume (µm³)                     |  0.071|   7607|  0.049|  0.094| 0.0000|
+|FAFB cell DCV |neuron |axon-dendrite polarity                |  0.059|  98621|  0.053|  0.065| 0.0000|
+|FAFB cell DCV |type   |axon-dendrite polarity                | -0.047|   7174| -0.070| -0.024| 0.0001|
+|FAFB cell DCV |type   |axon-dendrite distance                | -0.046|   7173| -0.069| -0.023| 0.0001|
+|FAFB cell DCV |type   |volume / cable (thickness)            |  0.045|   7607|  0.023|  0.068| 0.0001|
+|FAFB cell DCV |type   |mitochondria / µm cable               |  0.042|   7607|  0.019|  0.064| 0.0003|
+|FAFB cell DCV |type   |mitochondria excess (size-controlled) |  0.038|   7555|  0.016|  0.061| 0.0009|
+|FAFB cell DCV |type   |cable length                          | -0.020|   7607| -0.042|  0.003| 0.0855|
+|FAFB cell DCV |type   |neuron volume                         |  0.005|   7607| -0.018|  0.027| 0.6657|
+|FAFB soma DCV |neuron |cable length                          |  0.439| 107261|  0.434|  0.444| 0.0000|
+|FAFB soma DCV |neuron |neuron volume                         |  0.407| 109523|  0.402|  0.412| 0.0000|
+|FAFB soma DCV |neuron |axon length                           |  0.387| 100606|  0.381|  0.392| 0.0000|
+|FAFB soma DCV |neuron |dendrite length                       |  0.367| 101011|  0.361|  0.372| 0.0000|
+|FAFB soma DCV |neuron |soma volume (µm³)                     |  0.267| 109523|  0.261|  0.272| 0.0000|
+|FAFB soma DCV |type   |input synapses / µm cable             | -0.251|   7607| -0.272| -0.230| 0.0000|
+|FAFB soma DCV |neuron |endpoints / µm cable                  | -0.201| 107261| -0.207| -0.195| 0.0000|
+|FAFB soma DCV |type   |branch points / µm cable              | -0.186|   7607| -0.208| -0.164| 0.0000|
+|FAFB soma DCV |type   |endpoints / µm cable                  | -0.182|   7607| -0.204| -0.161| 0.0000|
+|FAFB soma DCV |neuron |branch points / µm cable              | -0.174| 107261| -0.180| -0.168| 0.0000|
+|FAFB soma DCV |neuron |input synapses / µm cable             | -0.174| 101431| -0.180| -0.168| 0.0000|
+|FAFB soma DCV |neuron |axon-dendrite distance                |  0.163|  97380|  0.157|  0.169| 0.0000|
+|FAFB soma DCV |type   |mitochondria excess (size-controlled) |  0.141|   7556|  0.119|  0.163| 0.0000|
+|FAFB soma DCV |type   |dendrite length                       | -0.141|   7607| -0.163| -0.119| 0.0000|
+|FAFB soma DCV |type   |mitochondria / µm cable               |  0.131|   7607|  0.109|  0.154| 0.0000|
+|FAFB soma DCV |type   |axon-dendrite distance                | -0.124|   7174| -0.147| -0.101| 0.0000|
+|FAFB soma DCV |type   |cable length                          | -0.102|   7607| -0.124| -0.080| 0.0000|
+|FAFB soma DCV |type   |axon-dendrite polarity                | -0.092|   7175| -0.115| -0.069| 0.0000|
+|FAFB soma DCV |type   |neuron volume                         | -0.081|   7626| -0.103| -0.058| 0.0000|
+|FAFB soma DCV |type   |primary dendrite width                | -0.078|   7379| -0.101| -0.055| 0.0000|
+|FAFB soma DCV |neuron |axon-dendrite polarity                |  0.073|  98628|  0.066|  0.079| 0.0000|
+|FAFB soma DCV |neuron |output synapses / µm cable            |  0.067| 101270|  0.061|  0.073| 0.0000|
+|FAFB soma DCV |neuron |mitochondria excess (size-controlled) |  0.057| 101270|  0.051|  0.063| 0.0000|
+|FAFB soma DCV |neuron |primary dendrite width                |  0.043| 100980|  0.037|  0.049| 0.0000|
+|FAFB soma DCV |type   |output synapses / µm cable            | -0.038|   7556| -0.061| -0.016| 0.0008|
+|FAFB soma DCV |type   |axon length                           |  0.034|   7607|  0.011|  0.056| 0.0034|
+|FAFB soma DCV |type   |volume / cable (thickness)            |  0.025|   7607|  0.003|  0.048| 0.0283|
+|FAFB soma DCV |neuron |volume / cable (thickness)            | -0.014| 107261| -0.020| -0.008| 0.0000|
+|FAFB soma DCV |neuron |mitochondria / µm cable               |  0.009| 107236|  0.003|  0.015| 0.0029|
+|FAFB soma DCV |type   |soma volume (µm³)                     |  0.004|   7626| -0.019|  0.026| 0.7526|

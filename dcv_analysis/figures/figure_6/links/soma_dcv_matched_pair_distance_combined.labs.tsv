@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Matched types land together in the shared space"
+"subtitle"	"Distance in the joint embedding between the FAFB and BANC copies of the same cell type (806 types present in both), against the same statistic for randomly paired types. Median 0.10 versus 7.17, permutation P = 0.00498. The agreement is far stronger than chance, so the joint space is reproducible."
+"caption"	

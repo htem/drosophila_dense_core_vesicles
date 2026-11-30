@@ -1,0 +1,12 @@
+{
+  "w_in": 3.6533,
+  "h_in": 3.286,
+  "left": 0.3423,
+  "right": 3.311,
+  "top": 1.5633,
+  "bottom": 3.2583,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "cell_dcv_EN27X010_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

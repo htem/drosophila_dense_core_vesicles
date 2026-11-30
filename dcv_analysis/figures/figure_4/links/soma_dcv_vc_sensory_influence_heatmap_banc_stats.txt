@@ -1,0 +1,124 @@
+What every sense drives, on every visceral / circulatory cell type
+------------------------------------------------------------------
+Date: 2026-11-01 13:40:18
+
+VC cell types (rows): 57 | sensory FUNCTION groups (columns): 92
+Neurons behind the rows: 210 (median 2 per type, min 1)
+By ganglion: brain 12, nerve cord 45
+
+Variance decomposition of the drawn matrix: SENSE (column) 72.4%, VC TYPE (row) 7.0%, INTERACTION 20.6%. Only the interaction says a given sense drives a given VC type more than expected, so read the panel for which senses dominate, not for fine sense-to-type targeting.
+Estimator: influencer CALCULATOR (full-graph). NOT the K = 3 truncated series, and NOT
+log1p -- that line was left over and contradicted the one below it.
+Normalisation: influence_norm_log_minmax, the connectome_influence_maps recipe.
+  (1) seeds are one (sensory cell_type x body_part) COMBO at a time;
+  (2) influence_per_neuron = unsigned influence / n source neurons (the seed normalisation);
+  (3) function_label = cell_function_detailed, falling back to cell_function;
+  (4) source_group = 'function_label [body_part]';
+  (5) MEDIAN per (source_group, VC cell type), then log + 24, inf/nan -> 0;
+  (6) MIN-MAX WITHIN EACH ROW (each VC cell type), then sources whose max falls below the
+      matrix 75th percentile are dropped.
+Step 6 is per TARGET. The reference min-maxes per column because ITS targets are columns;
+ours are rows, so the same normalization is per row. Rescaling per SENSE instead is the
+error ASB caught on 2026-09-29 and is not what this does.
+Source: data/derived/influence/sensory_function_influence_to_efferent_silenced.parquet
+
+WHY THIS REPLACED THE OLD HEATMAP: panels_sensory_endocrine_influence.R capped the rows at
+SEI_ROWS = 12 of 131 sensory functions, and figure 6(e)'s machinery reads a cache whose
+targets are DCV-rich only, which returned just 8 VC cell types.
+
+THE COLUMN NAMES ARE NOT DRAWN, so they are listed here instead -- in the order the panel
+draws them, left to right, grouped by body part. At 107 columns a rotated name is 2.25 pt
+when drawn, which is under half the 5 pt print floor, and it cost the 56 row names the
+height they needed to stop overprinting.
+  1. cooling, Ir40a [antenna]
+  2. tactile [labellum]
+  3. gustatory [labellum]
+  4. internal_thermosensory [hemolymph]
+  5. contact_pheromone, ppk23, ppk25 [front_leg]
+  6. gustatory [middle_leg]
+  7. amino_acids, Ir94e [labellum]
+  8. sugar, low_salt, Gr64f, Ir56b [labellum]
+  9. bitter, Gr33a [labellum]
+ 10. sugar, Gr64f [labellum]
+ 11. bitter, Gr33a [hind_leg]
+ 12. putative_nociception [abdomen]
+ 13. humid, Ir68a [antenna]
+ 14. dry, Ir40a [antenna]
+ 15. evaporation, Ir68a [antenna]
+ 16. bitter, Gr33a [front_leg]
+ 17. bitter, Gr33a [middle_leg]
+ 18. sugar, low_salt, Gr64f, Ir56b [front_leg]
+ 19. sugar, low_salt, Gr64f, Ir56b [middle_leg]
+ 20. aversive [labellum]
+ 21. sugar, Gr5a, Ir60d [labellum]
+ 22. gustatory [dorsal_cibarial_sense_organ, pharynx]
+ 23. water, ppk28 [labellum]
+ 24. ingested_material, Ir60d [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 25. tactile [labral_sense_organ_or_fishtrap_bristles, pharynx]
+ 26. gustatory [anterior_digestive_tract]
+ 27. gustatory [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 28. joint_angle [coxa,front_leg]
+ 29. mechanical_strain [antenna]
+ 30. joint_angle [prosternal_organ]
+ 31. joint_angle [hind_leg]
+ 32. joint_angle [middle_leg]
+ 33. tactile [orbital]
+ 34. joint_angle [front_leg,trochanter]
+ 35. joint_angle [front_leg]
+ 36. mechanical_strain [wing_tegula]
+ 37. mechanical_strain [wing_base]
+ 38. vibro_position [wing_tegula]
+ 39. joint_angle [wing_tegula]
+ 40. proprioception [haltere]
+ 41. mechanical_strain [thorax]
+ 42. tactile [haltere]
+ 43. mechanical_strain [front_leg]
+ 44. tactile [postocellar]
+ 45. auditory_low_frequency [antenna]
+ 46. tactile [thorax]
+ 47. vibro_position [wing_base]
+ 48. direction [hind_leg]
+ 49. ppk23, ppk25 [front_leg]
+ 50. vibro_tactile [hind_leg]
+ 51. vibro_tactile [middle_leg]
+ 52. position [front_leg]
+ 53. tactile [frontal]
+ 54. position [hind_leg]
+ 55. proprioception [middle_leg]
+ 56. direction [middle_leg]
+ 57. position [middle_leg]
+ 58. vibro_position [middle_leg]
+ 59. tactile [vibrissa]
+ 60. vibro_position [antenna]
+ 61. direction [front_leg]
+ 62. vibro_tactile [neck]
+ 63. mechanical_strain [haltere]
+ 64. tactile [abdomen]
+ 65. mechanical_strain [wing]
+ 66. tactile [wing_margin]
+ 67. direction [antenna]
+ 68. tactile [frontoorbital]
+ 69. reproductive_tract_mechanosensation [reproductive_tract]
+ 70. oxygenation [abdomen]
+ 71. contractile [aorta]
+ 72. interoceptive [hemolymph_sensory]
+ 73. unknown_mechanosensory [anterior_digestive_tract]
+ 74. fatty_acids, Gr64e [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 75. water, ppk28 [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 76. ingested_material, Ir10a [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 77. ingested_material, Ir10a, Ir100a [dorsal_cibarial_sense_organ, pharynx]
+ 78. tactile [eye]
+ 79. cooling, Ir21a [antenna]
+ 80. ingested_material, Ir67c [labral_or_ventral_cibarial_sense_organ, pharynx]
+ 81. bitter, Gr66a [abdominal_wall]
+ 82. reproductive_tract_chemosensation [uterus]
+ 83. tactile [antenna]
+ 84. unknown_sensory [abdomen]
+ 85. heating, Gr28a [antenna]
+ 86. sugar, low_salt, Gr64f, Ir56b [hind_leg]
+ 87. tactile [ocellar]
+ 88. putative_nociception [thorax]
+ 89. putative_nociception [wing]
+ 90. putative_nociception [hind_leg]
+ 91. putative_nociception [front_leg]
+ 92. putative_nociception [middle_leg]

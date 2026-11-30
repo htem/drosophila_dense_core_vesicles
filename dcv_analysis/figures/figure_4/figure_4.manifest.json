@@ -1,0 +1,29 @@
+{
+ "page": "figures/figure_4/figure_4",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4()'",
+ "builder_body_md5": "aa131e4da18b49ccc73e99f40bafc3d2",
+ "written": "2026-11-30T14:20:30",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_2/links/np_proc_motor_enrichment_combined_main.pdf": "fec2fbf9cf7ef13be29acbecb631965a",
+  "figures/figure_2/links/manual/proctolin_reporter_cns_meet.png": "f84ce874ce3f9d34e4970a3e5ede182d",
+  "figures/figure_2/links/manual/ok6_antiproc_merge_meet.png": "97a0c16947dcaeae0f0d62997f92f6ed",
+  "figures/figure_4/links/soma_dcv_vc_sensory_influence_summary_banc_main.pdf": "55666cd98b172fda7f36d1b20607aaff",
+  "figures/figure_4/links/soma_dcv_vc_andn_sharing_banc_main.pdf": "7c390a7a027b759eec255b52163902b0",
+  "figures/figure_4/links/soma_dcv_vc_andn_render_banc_main.pdf": "160c89a5456a60ec1bde619b2a22eede",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw_main.pdf": "ec239475dccd14bc7267abf6ee4e5aec",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw_main.pdf": "01d5cbb9771a09b4d436a01223b767e7",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN3_DNp58_banc_draw_main.pdf": "265c7771fb1f10e5c1cb0708232eb8c7",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_key_efferent_banc_main.pdf": "0038191a996f64fc34c58268e390ae31"
+ },
+ "slot_check": {
+  "np_proc_motor_enrichment_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_vc_andn_render_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vc_andn_sharing_banc": "declared 4.567 in, placed 4.567 in",
+  "soma_dcv_vc_sensory_influence_summary_banc": "declared 0.999 in, placed 0.999 in",
+  "soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_EN3_DNp58_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_key_efferent_banc": "declared 6.850 in, placed 6.850 in"
+ }
+}

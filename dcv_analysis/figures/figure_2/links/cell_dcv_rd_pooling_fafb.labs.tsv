@@ -1,0 +1,2 @@
+title	Cell-type identity builds as more of a neuron's DCVs are included
+subtitle	FAFB held-out neurons (1,643, 448 cell types never trained on; each with at least 64 DCVs). Each neuron described by n of its DCVs drawn at random (where they fall among 256 regions of the DCV space, Hellinger); share whose nearest other held-out neuron is of its own cell type. Network trained without labels (band, range over 10 draws), the 13 mask features and the untrained network, scored the same way; chance, cell-type labels shuffled (100 draws).

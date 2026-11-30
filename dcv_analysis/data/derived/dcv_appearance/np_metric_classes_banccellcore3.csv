@@ -1,0 +1,21 @@
+class_id,display_id,call,call_rule,rule_cut_log2,call_rule_15,call_rule_28,call_rule_38,call_final,call_proposed,proposed_ruling,revisit,ruling,np_score,votes,is_np_class,prior_non_np,asb_np_override,ccv_share,n_detections
+0,17,non-NP,non-NP,0.33,non-NP,non-NP,NP,non-NP,non-NP,"PROPOSAL, not ASB's: 68% of its step-1 detections are dark3 14 (ASB 2026-11-02 non-NP), 32% dark3 19; evidence call non-NP",False,,-0.2612,0 for / 3 against,False,True,False,0.1366,37879356
+1,8,NP,NP,0.33,NP,NP,NP,NP,NP,,False,,0.3285,3 for / 0 against,True,False,False,0.2624,27371261
+2,6,NP,NP,0.33,NP,NP,NP,NP,NP,,False,,0.3949,3 for / 0 against,True,False,False,0.2117,27741359
+3,5,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.0087,0 for / 0 against,True,False,False,0.00265,21012709
+4,19,non-NP,NP,0.33,non-NP,NP,NP,NP,non-NP,,False,,-0.1449,0 for / 3 against,True,True,False,0.1554,18899912
+5,16,non-NP,non-NP,0.33,non-NP,non-NP,non-NP,non-NP,non-NP,,False,,-0.3023,0 for / 3 against,False,True,False,0.2305,14609423
+6,12,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.0829,1 for / 0 against,True,False,False,0.1433,14584673
+7,15,non-NP,non-NP,0.33,non-NP,non-NP,non-NP,non-NP,non-NP,,False,,-0.246,0 for / 3 against,False,True,False,0.1815,14150220
+8,9,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,-0.03887,0 for / 1 against,True,False,False,0.1729,12861932
+9,1,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.1247,1 for / 0 against,True,False,False,0.1881,8730177
+10,14,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,-0.1152,0 for / 1 against,True,True,False,0.4568,8046528
+11,7,NP,NP,0.33,NP,NP,NP,NP,NP,,False,,0.3313,3 for / 0 against,True,False,False,0.2031,5849048
+12,10,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,-0.07445,0 for / 1 against,True,False,False,0.09886,4770066
+13,18,non-NP,NP,0.33,non-NP,non-NP,NP,NP,non-NP,,False,,-0.2074,0 for / 3 against,True,True,False,0.1503,3907300
+14,3,NP,NP,0.33,NP,NP,NP,NP,NP,,False,,0.3623,3 for / 0 against,True,False,False,0.2275,2058456
+15,11,non-NP,NP,0.33,non-NP,NP,NP,NP,non-NP,,False,,-0.2461,0 for / 3 against,True,False,False,0.1527,868084
+16,0,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.3101,2 for / 1 against,True,False,False,0.2152,717330
+17,4,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.2718,2 for / 0 against,True,False,False,0.2189,505587
+18,13,unresolved,non-NP,0.33,non-NP,non-NP,non-NP,non-NP,non-NP,"PROPOSAL, not ASB's: 100% of its step-1 detections are dark3 17 (ASB 2026-11-02 non-NP); evidence call unresolved",False,,-0.04992,2 for / 2 against,False,True,False,0.437,398087
+19,2,unresolved,NP,0.33,NP,NP,NP,NP,unresolved,,False,,0.6804,2 for / 1 against,True,False,False,0.2722,198058

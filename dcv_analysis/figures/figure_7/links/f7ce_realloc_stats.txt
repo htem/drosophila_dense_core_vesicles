@@ -1,0 +1,28 @@
+Drive reallocated, per DCV-rich cluster x readout
+-------------------------------------------------
+Date: 2026-11-29 02:38:18
+
+1/2 sum over sensory body parts of |share change| of the readout's summed sensory drive, %, BANC, unsigned, other sensory body parts silenced, pin 0.852,
+gain x1.3416 on the inputs of each cluster's direct postsynaptic partners (row gain). Table: data/derived/influence/neuromod_cluster_sensory_effector_flow_unsigned_sil.csv.
+Efferent rule: 368 efferent member neurons in 12 of 35 clusters are not sources (their own postsynaptic partners are incomplete); 0 clusters lose every source.
+cells: 1190 | median 0.78% | max 21.32%
+largest 10:
+  C6    CX output                 21.32%
+  C32   CX input                  18.91%
+  C32   CX output                 18.84%
+  C32   circadian neurons         15.68%
+  C8    CX output                 15.06%
+  C6    CX input                  14.44%
+  C34   CX output                 14.19%
+  C13   retrocerebral complex (visceral)  13.77%
+  C34   CX input                  13.76%
+  C8    neck (motor)              13.68%
+weakest clusters (their largest cell):
+  C33    0.83%
+  C30    2.31%
+  C31    3.01%
+  C18    3.06%
+  C19    3.11%
+  C23    3.21%
+  C24    3.53%
+  C28    3.60%

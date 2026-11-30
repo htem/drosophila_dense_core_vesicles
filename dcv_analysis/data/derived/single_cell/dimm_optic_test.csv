@@ -1,0 +1,10 @@
+atlas,stage,n_neurons,frac_dimm,frac_amon,frac_trio,frac_CrebA
+Kurmangaliyev optic (pupal),24h,22645,0.013778,0.18198,0.01236,0.02102
+Kurmangaliyev optic (pupal),36h,13525,0.010943,0.15948,0.00702,0.03061
+Kurmangaliyev optic (pupal),48h,53937,0.007231,0.19988,0.01926,0.03597
+Kurmangaliyev optic (pupal),60h,9446,0.00434,0.35317,0.07495,0.03112
+Kurmangaliyev optic (pupal),72h,23836,0.001175,0.57422,0.17411,0.00936
+Kurmangaliyev optic (pupal),84h,7555,0.000132,0.4908,0.2139,0.02356
+Kurmangaliyev optic (pupal),96h,15684,0.000893,0.50057,0.21429,0.01862
+Cachero nerve cord (adult),adult,218664,0.002428,0.15541,0.0094,0.01247
+Allen central brain (adult),adult,288018,0.001323,0.29737,0.06142,0.01479

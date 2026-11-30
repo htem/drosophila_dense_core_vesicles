@@ -1,0 +1,58 @@
+DCV-rich sensory cell types (BANC): full ranked list behind cell_dcv_sensory_peptidergic_types_banc
+---------------------------------------------------------------------------------------------------
+Date: 2026-11-28 10:25:22
+
+Sensory neurons measured: 16145; cell types with >= 2 neurons: 337
+Threshold: 29.113 DCV per µm³ (Youden's J, AUC 0.875)
+Types above threshold: 34; the panel names the top 24 by median (+ always-label set).
+Known sNPF ORN types marked (triangles; from banc_888_peptide_map.csv): 13, of which 0 clear the threshold:
+  ORN_DL3  22.6
+  ORN_VC2  19.5
+  ORN_VM7d  18.6
+  ORN_VA4  16.8
+  ORN_VC1  16.5
+  ORN_VA1v  15.9
+  ORN_DA2  13.7
+  ORN_VM7v  13.4
+  ORN_DM2  13.1
+  ORN_DL4  12
+  ORN_DA1  11.4
+  ORN_VA6  9.49
+  ORN_DA4l  8.88
+
+| rank|cell_type                  | median_dcv_per_um| n_neurons|cell_function          |modality       |
+|----:|:--------------------------|-----------------:|---------:|:----------------------|:--------------|
+|    1|SAxx02                     |            170.90|        11|mechanosensory         |nociception    |
+|    2|SNabg11                    |            153.80|        12|mechanosensory         |nociception    |
+|    3|SNxx25                     |            122.20|         7|mechanosensory         |nociception    |
+|    4|CB4246                     |            121.80|         3|antenna                |tactile        |
+|    5|SNcb01                     |            117.40|         7|antenna                |tactile        |
+|    6|SNxx29                     |            102.20|        25|mechanosensory         |nociception    |
+|    7|SNabg23                    |             93.87|        31|mechanosensory         |nociception    |
+|    8|SNabg12                    |             88.30|         5|mechanosensory         |gustatory      |
+|    9|CB4148                     |             87.01|         6|labellum               |tactile        |
+|   10|SNpp23                     |             82.37|        15|thorax                 |proprioception |
+|   11|SNabg02                    |             81.86|         9|abdomen                |visceral       |
+|   12|ENS5                       |             79.38|        15|mechanosensory         |visceral       |
+|   13|SNabg19                    |             74.32|         6|mechanosensory         |gustatory      |
+|   14|SNabg28                    |             71.58|        18|mechanosensory         |gustatory      |
+|   15|SNxx27                     |             71.14|         2|mechanosensory         |nociception    |
+|   16|SNabg32                    |             69.79|         8|abdomen                |other          |
+|   17|LB1c                       |             66.03|         7|gustatory              |gustatory      |
+|   18|LN-DN2                     |             65.66|         5|labellum               |tactile        |
+|   19|ENS4                       |             62.78|         7|mechanosensory         |visceral       |
+|   20|PhG12                      |             62.31|         2|gustatory              |gustatory      |
+|   21|ISN                        |             60.83|         4|enteric / nutrient     |visceral       |
+|   22|ventral_cervical_nerve_cut |             56.48|         2|ventral cervical nerve |other          |
+|   23|LB1b                       |             52.52|         5|gustatory              |gustatory      |
+|   24|SPSN                       |             37.08|         6|uterus                 |visceral       |
+|   25|PhG8                       |             36.81|         4|gustatory              |gustatory      |
+|   26|SNabg01                    |             36.73|        12|reproductive tract     |visceral       |
+|   27|dorsal_tpGRN               |             36.39|         9|gustatory              |gustatory      |
+|   28|BM_Hau                     |             35.77|        13|mechanosensory         |tactile        |
+|   29|SNabg21                    |             33.01|        11|mechanosensory         |gustatory      |
+|   30|SNabg98f                   |             32.54|         3|reproductive tract     |visceral       |
+|   31|SNcb02                     |             31.94|         6|labellum               |tactile        |
+|   32|SNxx32                     |             31.59|         2|middle leg             |other          |
+|   33|PhG13                      |             30.46|         2|gustatory              |gustatory      |
+|   34|PhG7                       |             29.81|         5|gustatory              |gustatory      |

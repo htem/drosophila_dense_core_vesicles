@@ -1,0 +1,59 @@
+key,dataset,value,note
+n_types,BANC,10852,scored non-sensory cell types
+n_rich_types,BANC,1800,DCV-rich cell types among them
+n_veram_types,BANC,137,cell types with a verified monoamine (majority of scored neurons)
+n_rich_veram_types,BANC,43,DCV-rich cell types with a verified monoamine
+pct_rich_veram,BANC,2.388888888888889,percent of DCV-rich cell types with a verified monoamine
+pct_veram_rich,BANC,31.386861313868614,percent of verified aminergic cell types that are DCV-rich
+n_veram_rich_known_np,BANC,7,DCV-rich verified aminergic types with any neuropeptide evidence in the ground truth
+n_types_octopamine,BANC,31,verified octopamine cell types (alone or with another transmitter)
+n_rich_types_octopamine,BANC,22,of which DCV-rich
+n_types_serotonin,BANC,37,verified serotonin cell types (alone or with another transmitter)
+n_rich_types_serotonin,BANC,10,of which DCV-rich
+n_types_dopamine,BANC,59,verified dopamine cell types (alone or with another transmitter)
+n_rich_types_dopamine,BANC,9,of which DCV-rich
+n_types_tyramine,BANC,14,verified tyramine cell types (alone or with another transmitter)
+n_rich_types_tyramine,BANC,4,of which DCV-rich
+pct_types_rich_all,BANC,16.586804275709547,"percent of cell types DCV-rich, all types"
+pct_types_rich_no_veram,BANC,16.397573495100325,"percent of cell types DCV-rich, verified aminergic types left out"
+np_share_median_veram_rich,BANC,0.8561575258649461,"median share of soma detections of NP kinds, 43 cell types with >= 20 soma detections"
+np_share_median_protein_np,BANC,0.8734317353881569,"median share of soma detections of NP kinds, 66 cell types with >= 20 soma detections"
+np_share_median_other_rich,BANC,0.8471627469760941,"median share of soma detections of NP kinds, 1700 cell types with >= 20 soma detections"
+np_share_median_poor,BANC,0.7364864864864865,"median share of soma detections of NP kinds, 9043 cell types with >= 20 soma detections"
+np_share_veram_vs_protein_p,BANC,0.20483742267360797,"Wilcoxon, verified aminergic DCV-rich vs protein-evidence neuropeptide types"
+np_only_spearman,BANC,0.9985212037862038,"Spearman, cell-type median soma density: all detections vs NP kinds only"
+np_only_rich_overlap_pct,BANC,91.44444444444444,percent of DCV-rich types among the 1800 types densest in NP-kind soma detections
+n_verified_nonamine_neurons,BANC,45213,"neurons whose verified transmitter names no amine, Kenyon cells left out"
+pred_amine_pct_rich,BANC,6.6547831253713605,"percent predicted aminergic, DCV-rich types (1683 neurons)"
+pred_amine_pct_other,BANC,3.372386859637032,"percent predicted aminergic, other types (43530 neurons)"
+pred_amine_mh_or,BANC,1.2277164406510712,"Mantel-Haenszel odds ratio (DCV-rich vs other) of an aminergic prediction, stratified by super class (8 strata)"
+pred_amine_mh_p,BANC,0.07948884151610938,its P value
+n_types,FAFB,7900,scored non-sensory cell types
+n_rich_types,FAFB,1726,DCV-rich cell types among them
+n_veram_types,FAFB,89,cell types with a verified monoamine (majority of scored neurons)
+n_rich_veram_types,FAFB,15,DCV-rich cell types with a verified monoamine
+pct_rich_veram,FAFB,0.869061413673233,percent of DCV-rich cell types with a verified monoamine
+pct_veram_rich,FAFB,16.853932584269664,percent of verified aminergic cell types that are DCV-rich
+n_veram_rich_known_np,FAFB,2,DCV-rich verified aminergic types with any neuropeptide evidence in the ground truth
+n_types_octopamine,FAFB,16,verified octopamine cell types (alone or with another transmitter)
+n_rich_types_octopamine,FAFB,10,of which DCV-rich
+n_types_serotonin,FAFB,33,verified serotonin cell types (alone or with another transmitter)
+n_rich_types_serotonin,FAFB,3,of which DCV-rich
+n_types_dopamine,FAFB,35,verified dopamine cell types (alone or with another transmitter)
+n_rich_types_dopamine,FAFB,2,of which DCV-rich
+n_types_tyramine,FAFB,9,verified tyramine cell types (alone or with another transmitter)
+n_rich_types_tyramine,FAFB,1,of which DCV-rich
+pct_types_rich_all,FAFB,21.848101265822784,"percent of cell types DCV-rich, all types"
+pct_types_rich_no_veram,FAFB,21.905005761106132,"percent of cell types DCV-rich, verified aminergic types left out"
+np_share_median_veram_rich,FAFB,0.8923464134538382,"median share of soma detections of NP kinds, 15 cell types with >= 20 soma detections"
+np_share_median_protein_np,FAFB,0.7888639622699682,"median share of soma detections of NP kinds, 64 cell types with >= 20 soma detections"
+np_share_median_other_rich,FAFB,0.7960198019801981,"median share of soma detections of NP kinds, 1660 cell types with >= 20 soma detections"
+np_share_median_poor,FAFB,0.6040777080421338,"median share of soma detections of NP kinds, 6160 cell types with >= 20 soma detections"
+np_share_veram_vs_protein_p,FAFB,0.042229640635430575,"Wilcoxon, verified aminergic DCV-rich vs protein-evidence neuropeptide types"
+np_only_spearman,FAFB,0.9928580744151655,"Spearman, cell-type median soma density: all detections vs NP kinds only"
+np_only_rich_overlap_pct,FAFB,96.06025492468135,percent of DCV-rich types among the 1726 types densest in NP-kind soma detections
+n_verified_nonamine_neurons,FAFB,61286,"neurons whose verified transmitter names no amine, Kenyon cells left out"
+pred_amine_pct_rich,FAFB,8.177008177008178,"percent predicted aminergic, DCV-rich types (2079 neurons)"
+pred_amine_pct_other,FAFB,0.5252757275322175,"percent predicted aminergic, other types (59207 neurons)"
+pred_amine_mh_or,FAFB,1.7271646669709466,"Mantel-Haenszel odds ratio (DCV-rich vs other) of an aminergic prediction, stratified by super class (6 strata)"
+pred_amine_mh_p,FAFB,4.1503550382434346e-7,its P value

@@ -1,0 +1,3 @@
+Date: 2026-11-28
+producer: o2/fig2_redirect/npshare_rd.py
+{"somata_scored": 122662, "somata_no_type": 0.2587843015766904, "density_types_dataset": 10861, "density_types_on_map": 9552, "threshold": 0.007137118946422, "threshold_pct": 83.4177331737409, "map_types_above_threshold": 1543}

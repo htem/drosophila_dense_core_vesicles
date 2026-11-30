@@ -1,0 +1,42 @@
+Axon vs dendrite DCV LOAD per cell type (FAFB, cell-DCV, exp(-d/250 nm))
+------------------------------------------------------------------------
+Date: 2026-11-07 08:05:31
+
+Source: data/derived/presynapse/fafb_783_dcv_load_types_all.csv (python/presynapse/dcv_load_channel_calibration.py)
+Types plotted: 288 (>= 8 neurons, each with >= 100 own DCV detections across axon and dendrite).
+Bands: DCV- <= 0.244, hinterland, DCV+ >= 0.765 -- the pooled tertiles of the compartment load distribution.
+log10(load) is UNIMODAL over both compartments (Hartigan dip p = 1, n = 154,373), so the bands are a convention and are labeled as one.
+The load is a local volumetric DCV density: log10(axon load) ~ log10(DCV per um3) gives beta +1.41 and R2 0.783 over 23,172 neurons; dropping that term leaves R2 0.334, while dropping somatic density or presynapse count costs 0.004 and 0.012.
+Types with a DCV+ axon and a DCV- dendrite: 26
+Types with a DCV+ dendrite and a DCV- axon: 0
+Axon-channel types (DCV+ axon, DCV- dendrite): 26 of 288.
+The binary 200 nm rule this panel used to draw found 7; the graded load finds 26.
+
+|cell_type |family | n_neurons| med_load_axon| med_load_dend| fold_axon_over_dend| soma_dcv_density|kept_by_retired_soma_cut |
+|:---------|:------|---------:|-------------:|-------------:|-------------------:|----------------:|:------------------------|
+|hDeltaH   |hDelta |         8|        1.0920|        0.0000|           2.087e+05|           0.0018|FALSE                    |
+|hDeltaI   |hDelta |         9|        1.5320|        0.0000|           1.458e+05|           0.0018|FALSE                    |
+|hDeltaL   |hDelta |        10|        3.5250|        0.0001|           6.916e+04|           0.0095|TRUE                     |
+|LTe58     |other  |        10|        1.6540|        0.0000|           4.086e+04|           0.0017|FALSE                    |
+|hDeltaD   |hDelta |         8|        3.7720|        0.0002|           1.545e+04|           0.0103|TRUE                     |
+|hDeltaA   |hDelta |        12|        0.8721|        0.0001|           6.998e+03|           0.0024|FALSE                    |
+|LPLC2     |other  |       192|        0.8930|        0.0017|           5.175e+02|           0.0018|FALSE                    |
+|hDeltaB   |hDelta |        18|        4.1950|        0.0158|           2.646e+02|           0.0036|TRUE                     |
+|LC13      |other  |       128|        0.9216|        0.0221|           4.166e+01|           0.0019|FALSE                    |
+|LC34      |other  |        13|        1.4240|        0.0412|           3.458e+01|           0.0019|FALSE                    |
+|CB1457    |other  |         8|        2.0360|        0.0863|           2.358e+01|           0.0019|FALSE                    |
+|LHAV2b2a  |other  |         9|        1.1440|        0.0650|           1.759e+01|           0.0017|FALSE                    |
+|Tm21      |other  |       452|        0.9892|        0.0690|           1.435e+01|           0.0016|FALSE                    |
+|SMP408_d  |other  |         9|        2.5570|        0.1895|           1.350e+01|           0.0019|FALSE                    |
+|LC33      |other  |        17|        1.7540|        0.1394|           1.258e+01|           0.0030|FALSE                    |
+|CB2353    |other  |         8|        1.8520|        0.1518|           1.220e+01|           0.0015|FALSE                    |
+|SIP003_a  |other  |         8|        1.5280|        0.1312|           1.164e+01|           0.0017|FALSE                    |
+|LC21      |other  |       126|        0.7907|        0.0811|           9.751e+00|           0.0016|FALSE                    |
+|LC28b     |other  |        40|        1.2840|        0.1397|           9.195e+00|           0.0013|FALSE                    |
+|aMe5      |other  |        44|        0.9338|        0.1145|           8.155e+00|           0.0028|FALSE                    |
+|LHPV5a1   |other  |         9|        0.9398|        0.1817|           5.173e+00|           0.0017|FALSE                    |
+|CB1827    |other  |        10|        0.9696|        0.1913|           5.068e+00|           0.0023|FALSE                    |
+|CB1225    |other  |        15|        0.9894|        0.2308|           4.288e+00|           0.0014|FALSE                    |
+|PLP160    |other  |        10|        0.9954|        0.2405|           4.139e+00|           0.0035|TRUE                     |
+|MeTu4a    |other  |       101|        0.7867|        0.2070|           3.801e+00|           0.0017|FALSE                    |
+|T2a       |other  |      1587|        0.7774|        0.2093|           3.715e+00|           0.0021|FALSE                    |

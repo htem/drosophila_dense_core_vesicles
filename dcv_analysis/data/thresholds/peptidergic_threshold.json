@@ -1,0 +1,22 @@
+{
+  "fafb": 0.00643929051249,
+  "banc": 0.007137118946422,
+  "density_metric": "soma_np_dcv_density",
+  "all_dcv_fafb": 0.006716306652303,
+  "all_dcv_banc": 0.009476469417622,
+  "fafb_youden_check": 0.006238626138422,
+  "calibration_reference": "BANC",
+  "banc_youden_audit": 0.008165490278801,
+  "banc_specmatched_audit": 0.005811992163908,
+  "banc_concordance_kappa": 0.649542863551,
+  "banc_calibration": "CNS-wide",
+  "source": "R/process/compute_threshold.R",
+  "soma_dcv_score": "dcv/banc_888_soma_dcv_density_scores_v2.parquet (dcv_density_score)",
+  "soma_md5_banc": "0b12485fd24242380aa5a042b675e596",
+  "soma_md5_fafb": "a53a4fb14e7a20c0aee509024e616feb",
+  "soma_file_banc": "/Users/GD/LMBD/Papers/dcv/data/banc/banc_888_soma_dcv_density_scores_v2.parquet",
+  "soma_file_fafb": "/Users/GD/LMBD/Papers/dcv/data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet",
+  "np_carveout": false,
+  "np_share_md5_banc": "961fd03ed87e94396006f369c5fff3e8",
+  "np_share_md5_fafb": "f39cffa529211aece4d899e313209143"
+}

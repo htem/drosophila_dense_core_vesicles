@@ -1,0 +1,15 @@
+class_id,display_id,call,call_rule,rule_cut_log2,call_rule_15,call_rule_28,call_rule_38,call_final,revisit,ruling,np_score,votes,is_np_class,prior_non_np,asb_np_override,ccv_share,n_detections
+0,6,NP,NP,0.33,NP,NP,NP,NP,False,,0.3593,3 for / 0 against,True,False,False,0.07092,24795184
+1,12,non-NP,NP,0.33,non-NP,NP,NP,non-NP,False,"ASB 2026-11-09: ""Current cluster 12 in FAFB S8a looks non-NP to me""",-0.5043,0 for / 3 against,False,True,False,0,17714979
+2,3,unresolved,NP,0.33,NP,NP,NP,NP,False,,0.3426,2 for / 0 against,True,False,False,0.104,22271025
+3,11,non-NP,non-NP,0.33,non-NP,non-NP,non-NP,non-NP,False,,-0.6048,0 for / 3 against,False,True,False,0.05956,18255691
+4,13,non-NP,non-NP,0.33,non-NP,non-NP,non-NP,NP,False,"ASB 2026-11-09: ""13 is NP""",-0.3203,0 for / 3 against,True,True,False,0.02848,17257356
+5,10,non-NP,non-NP,0.33,non-NP,non-NP,NP,non-NP,False,,-0.3805,0 for / 4 against,False,True,False,0.02938,14656184
+6,8,unresolved,NP,0.33,NP,NP,NP,NP,False,,-0.05395,0 for / 1 against,True,False,False,0.02671,14131677
+7,5,unresolved,NP,0.33,NP,NP,NP,NP,False,,0.5184,2 for / 0 against,True,False,False,0,17046963
+8,9,unresolved,NP,0.33,NP,NP,NP,NP,False,,-0.07458,0 for / 1 against,True,False,False,0.01357,12451595
+9,1,unresolved,NP,0.33,NP,NP,NP,NP,False,,-0.3085,0 for / 2 against,True,False,False,0,11438291
+10,7,unresolved,NP,0.33,NP,NP,NP,NP,False,,0.08935,2 for / 2 against,True,False,False,0,11898829
+11,4,NP,NP,0.33,NP,NP,NP,NP,False,,0.3282,3 for / 0 against,True,False,False,0,11429556
+12,0,unresolved,NP,0.33,NP,NP,NP,NP,False,,-0.1407,2 for / 2 against,True,False,False,0,8202022
+13,2,NP,NP,0.33,NP,NP,NP,NP,False,,0.3409,3 for / 0 against,True,False,False,0.02584,9839669

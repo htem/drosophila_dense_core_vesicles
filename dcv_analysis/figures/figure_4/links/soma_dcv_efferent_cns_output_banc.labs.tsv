@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"A minority of efferent neurons synapse back into the CNS"
+"subtitle"	"One point per BANC efferent neuron with at least one CNS output synapse on a connection of >= 5 synapses and soma NP-DCVs: 211 of 1,031 efferents (0 more make CNS output but have no soma NP-DCV). The other 820 make no CNS output and cannot be drawn on a log axis, which is why they are counted here rather than placed at a pseudo-zero. Thresholds: 211 reach >= 1 synapse, 117 >= 10, 25 >= 50 and 16 >= 100. The named types are the legible top of the list; PSI is the peripherally synapsing interneuron, the cell this measurement should rediscover and does. y: soma NP-DCV density, NP-DCV volume over soma volume. Dashed, the NP-DCV threshold. Bold names, DCV-rich cell types."
+"caption"	

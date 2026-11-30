@@ -1,0 +1,25 @@
+Primary-neurite exemplar strips (FAFB)
+--------------------------------------
+Date: 2026-11-29 17:23:39
+
+Rows are labelled by cell type only. The four original exemplars were picked at the ends and the middle of the old continuum
+(built partly on the withdrawn packet caller); their role words are no longer used. Coverage: of 6,953 FAFB DCV-rich neurons with a measured
+primary neurite >= 30 um and a soma root, 99.8% carry >= 1 NP-DCV on it, 87.3% >= 10 and 50.4% >= 30 (trunk_neurons_all_pn_fafb, pn5 positions).
+Producer: R/figures/panels_primary_neurite.R; neurons R/analysis/primary_neurite_continuum_exemplars.R (each type's exemplar_id).
+SMP592 720575940628104553 (8 neurons in the type): primary neurite 189.9 um, 150 NP-DCVs, 0.79 /um
+SLP114,SLP115 720575940630587410 (9 neurons in the type): primary neurite 79.5 um, 49 NP-DCVs, 0.62 /um
+m_NSC_DILP 720575940632436307 (9 neurons in the type): primary neurite 62.5 um, 792 NP-DCVs, 12.66 /um
+lLN2X12 720575940624832743 (13 neurons in the type): primary neurite 61.0 um, 337 NP-DCVs, 5.52 /um
+DNg26 720575940610610841 (4 neurons in the type): primary neurite 65.4 um, 4434 NP-DCVs, 67.77 /um
+No packet marks (old caller withdrawn 2026-11-10).
+Thumbnails: soma and primary neurite only. Soma = FlyWire v783 mesh (gs://flywire_v141_m783; o2/scripts/f3r_pn_exemplar_meshes.py) cropped to the sphere around the soma center reaching the primary neurite start; drawn for 5 of 4.
+Primary neurite = the f3r_trunk cable centerline (X_pn 0.03, not SWC label 7), grey, fixed drawn width; every NP-DCV as a magenta point (0.35 pt, alpha 0.5) at its s on the thin grey cable; no packet marks.
+Each thumbnail is rotated to the first two principal axes of its primary neurite (soma left) and scaled independently; each has its own 20 um scale bar.
+Strips drawn to 84 um from the soma edge (aesthetic pass 2026-11-11); longer primary neurites are cut there with a break mark and their length printed: SMP592 190 um.
+All somata from the v783 mesh.
+DNg26 (5th row, ASB 2026-11-10): its type exemplar neuron. Caveat (pile inside a large soma?), skeleton:
+the soma-proximal pile (NP-DCVs at s < 10 um) lies 9.8-11.9 um from the soma center (10th percentile to median, the 3 neurons with a
+soma record), outside the SWC soma radius (2.2-5.6 um; 0% of pile NP-DCVs within it): the pile is on the primary neurite, not inside the soma.
+Mesh check (v783 mesh, O2 job 938d28da): mesh vertices of the soma body lie 2-8 um from the soma center (vertex count per 1-um shell
+drops from ~830 at 6-7 um to ~120 at 9-10 um, neurite level); the pile's NP-DCVs lie >= 10.2 um (1st percentile; median 11.5 um) from
+the center, i.e. on the proximal primary neurite 2-4 um beyond the soma surface. Caveat cleared.

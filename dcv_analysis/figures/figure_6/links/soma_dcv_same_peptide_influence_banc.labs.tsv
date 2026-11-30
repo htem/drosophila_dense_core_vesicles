@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"The same test on INDIRECT drive: sensory influence, not direct partners"
+"subtitle"	"Rank similarity (Spearman rho, i.e. cosine of within-type centered ranks) of silenced full-graph sensory influence profiles (108 sensory sub-classes; adjusted influence, seed-normalized) between every pair of 61 neuropeptidergic cell types, same groups as the direct-connectivity panel. Ranked because the raw cosine SATURATES on the full graph (quartiles 0.996 / 0.998 / 0.999; 100% of same and 100% of different pairs above 0.10, no contrast left). 41.1% of same-neuropeptide pairs exceed the dotted 0.929 line against 22.3% of different-neuropeptide pairs (Fisher P = 7.4e-10); the line is the pooled upper quartile. So same-neuropeptide types DO share sensory drive, more weakly: 1.8-fold, against 3.6-fold for direct inputs and 1.6-fold for direct outputs."
+"caption"	

@@ -1,0 +1,6 @@
+arm,region,stage,n_cells,n_pep_units,level,median,q25,q75,median_matched17,matched_sd,depth_umi
+fly cord (Cachero),nerve cord,adult,302765,52,gene,1.0,0.0,1.0,0.0,0.0,2817
+fly optic (Kurmangaliyev),optic lobe,pupal 24-96h APF,172940,52,gene,1.0,0.0,1.0,0.0,0.0,2817
+mosquito cord (t011),thoracic ganglia,adult,11562,17,gene,2.0,2.0,3.0,2.0,0.0,2817
+spider brain (Jin),whole brain,adult,14486,71,gene,5.0,3.0,7.0,1.1,0.47,2817
+spider brain (Jin),whole brain,adult,14486,43,family,5.0,3.0,7.0,1.83,0.5,2817

@@ -1,0 +1,35 @@
+NP-rich fraction across development, Nplp1 at 2,817 UMI (the S6d / S6i rule)
+----------------------------------------------------------------------------
+Date: 2026-11-28 00:30:05
+
+Rule: >= 1 Nplp1 read after binomial thinning to 2,817 UMI; cells below 2,817 UMI excluded,
+never counted as negatives. n_cells_kept = cells at depth; n_cells = the scored set.
+Embryo rows are the S6d embryo arm (elav+ on thinned counts; stage 16 = the S6d bar).
+Nerve-cord rows are the S6i per-cell calls. Optic lobe: W1118 and DGRP samples pooled per stage,
+staged by the authors' time column of GSE156455_metadata_main.tsv.gz (the W1118 'Adult' sample is 96 h).
+
+whole embryo (elav+): embryo stage 12 0.2% (n = 4424) -> embryo stage 16 1.8% (n = 1606); prop.test chi2 = 41.0, p = 1.51e-10.
+ventral nerve cord: 6 h APF 13.6% (n = 46595) -> 48 h APF 25.2% (n = 68035); prop.test chi2 = 2306.5, p = <2e-16.
+optic lobe: 24 h APF 4.3% (n = 28683) -> 96 h APF 13.2% (n = 17198); prop.test chi2 = 1202.7, p = <2e-16.
+
+LIMITATION: region changes with stage across datasets (whole embryo, nerve cord, optic lobe,
+brain); only the within-region series isolate stage. The embryo keeps few cells at 2,817 UMI
+(see n_cells_kept against n_cells_total).
+
+|point           |region               |dataset                   | n_cells_total| n_cells_kept| n_cells| frac_np_rich|
+|:---------------|:--------------------|:-------------------------|-------------:|------------:|-------:|------------:|
+|embryo stage 12 |whole embryo (elav+) |Seroka et al. 2022        |         20038|        10830|    4424|       0.0025|
+|embryo stage 14 |whole embryo (elav+) |Seroka et al. 2022        |         28045|        10142|    3979|       0.0038|
+|embryo stage 16 |whole embryo (elav+) |Seroka et al. 2022        |         24044|         5017|    1606|       0.0181|
+|6 h APF         |ventral nerve cord   |Cachero et al. 2026       |         46595|        46595|   46595|       0.1358|
+|24 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         32382|        28683|   28683|       0.0432|
+|24 h APF        |ventral nerve cord   |Cachero et al. 2026       |         75002|        75002|   75002|       0.1595|
+|36 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         19993|        18378|   18378|       0.0362|
+|36 h APF        |ventral nerve cord   |Cachero et al. 2026       |         29032|        29032|   29032|       0.2129|
+|48 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         67447|        62714|   62714|       0.0427|
+|48 h APF        |ventral nerve cord   |Cachero et al. 2026       |         68035|        68035|   68035|       0.2524|
+|60 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         11935|        10826|   10826|       0.0580|
+|72 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         30071|        27121|   27121|       0.1011|
+|84 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |          9240|         8020|    8020|       0.1045|
+|96 h APF        |optic lobe           |Kurmangaliyev et al. 2020 |         22659|        17198|   17198|       0.1322|
+|adult           |central brain        |Allen et al. 2026         |         28925|        28642|   28642|       0.2157|

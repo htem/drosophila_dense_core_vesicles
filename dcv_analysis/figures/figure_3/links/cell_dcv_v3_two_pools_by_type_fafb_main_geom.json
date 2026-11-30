@@ -1,0 +1,12 @@
+{
+  "w_in": 6.8679,
+  "h_in": 3.36,
+  "left": 0.88,
+  "right": 6.8126,
+  "top": 0.0553,
+  "bottom": 2.838,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_v3_two_pools_by_type_fafb_main",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

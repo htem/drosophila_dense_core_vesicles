@@ -1,0 +1,32 @@
+Primary-neurite against near-synapse NP-DCV density, by cell type
+-----------------------------------------------------------------
+Date: 2026-11-29 17:25:03
+
+Producer: R/figures/panels_primary_neurite_vs_presyn.R -> data/derived/neurite_trunk/pn_presyn_density_types.csv
+Slot 2.202 in (9/28 of PAGE_W), printed 2.10 in. BANC drawn (ASB 2026-11-19); FAFB numbers below only.
+x = sum n_np_trunk / sum trunk_len_um over the type's neurons (trunk_neurons_all_{ds}.csv.gz, status ok, trunk_len_um > 5 um), types with >= 5 primary-neurite NP-DCVs; cell types from f3r_pools_cohort.csv (the trunk table holds connectivity types, s-LNv_a / s-LNv_b: the draft's name join dropped s-LNv). y = f3r_pools_by_type.csv x_metric pre_um, column x (Figure 3k's near-synapse density, type median). Dots: core types (n = neurons behind x); line: robust fit; rings: call-out list.
+Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 402 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 120 neurons, 32 types (CB0750, CB0804, CB2748, CvN1,CvN2, CvN11, CvN4, CvN7, l_NSC_CRZ, l_NSC_DH31, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, m_NSC_unknown, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx03, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+EXTRA OUTLIERS named in grey (ASB 2026-11-20; with 3k the panels that name outliers outside the call-out list): the 5 largest standardised residuals above and below the BANC fit among core types with >= 3 neurons. Above = pooled at presynapses relative to primary-neurite transit; below = transit-rich, presynapse-poor.
+  CB1230     above n   3  x 0.325  y 19.9  residual +0.66 (std +1.45)  FAFB same direction: yes (FAFB std +0.61)
+  CB1095     above n   5  x 0.315  y 19.5  residual +0.65 (std +1.45)  FAFB same direction: yes (FAFB std +0.92)
+  hDeltaK    above n  31  x 2.35  y 44.8  residual +0.64 (std +1.43)  FAFB same direction: yes (FAFB std +0.77)
+  CB2573     above n   4  x 0.546  y 21.4  residual +0.59 (std +1.31)  FAFB same direction: yes (FAFB std +0.85)
+  CB3529     above n   3  x 0.532  y 19.9  residual +0.57 (std +1.25)  FAFB same direction: yes (FAFB std +0.08)
+  CB2700     below n   4  x 0.712  y 0.69  residual -0.95 (std -2.10)  FAFB same direction: no FAFB row
+  CB2238     below n   5  x 0.369  y 0.768  residual -0.78 (std -1.73)  FAFB same direction: no FAFB row
+  Sm30       below n   7  x 0.315  y 0.875  residual -0.70 (std -1.54)  FAFB same direction: no FAFB row
+  CB0629     below n   3  x 1.01  y 1.57  residual -0.65 (std -1.45)  FAFB same direction: no FAFB row
+  aMe1       below n   6  x 0.826  y 1.49  residual -0.64 (std -1.42)  FAFB same direction: no FAFB row
+BANC: core types 1249 (rho(x, y) +0.43 (P = 2.9e-57, n = 1249)); median log10(y / x) 0.99; neurosecretory types drawn: 0 (efferent rule).
+  robust fit (lmrob KS2014, log10 y ~ log10 x, weights = neurons, core types): log10 y = 0.849 + 0.423 log10 x; robust scale 0.451.
+  largest standardised residuals (core): above, CB1026 +1.90, CB1344 +1.58, aMe6a +1.53, CB1230 +1.45, CB1095 +1.45, hDeltaK +1.43; below, Lat -2.83, CB0869 -2.19, CB0862 -2.14, CB2700 -2.10, CB1006 -2.06, CB0892 -2.05.
+  call-out types (x, y per um; log10 y/x; percentile of log10 y/x among core types): CB1026 5, 1e+02; 1.30; 83% | DN1a 7.6, 15; 0.30; 4% | DN1pA 6.7, 8.9; 0.12; 2% | DNc01 8.4, 17; 0.31; 4% | DNc02 2.3, 12; 0.73; 24% | EL 1.1, 4.7; 0.63; 18% | EPG 0.45, 2; 0.65; 19% | Lat 1.2, 0.4; -0.46; 0% | l-LNv 9.4, 57; 0.79; 31% | s-LNv 3.6, 11; 0.47; 9%.
+  Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
+FAFB: core types 1624 (rho(x, y) +0.40 (P = 1.2e-63, n = 1624)); median log10(y / x) 1.24; neurosecretory types drawn: 0 (efferent rule).
+  robust fit (lmrob KS2014, log10 y ~ log10 x, weights = neurons, core types): log10 y = 1.101 + 0.367 log10 x; robust scale 0.545.
+  largest standardised residuals (core): above, SLP304b +1.29, CB0775 +1.20, CB1537 +1.18, SMP193b +1.15, CB2302 +1.11, AVLP219b +1.10; below, FB3A -3.44, CB0335 -2.91, CB2220 -2.79, LHPV12a1 -2.41, CB0580 -2.21, Pm09 -2.20.
+  call-out types (x, y per um; log10 y/x; percentile of log10 y/x among core types): CB1026 6, 49; 0.91; 23% | DN1a 23, 42; 0.26; 3% | DN1pA 8.9, 20; 0.35; 4% | DNc01 11, 25; 0.38; 4% | DNc02 13, 23; 0.27; 3% | EL 2, 5.3; 0.42; 5% | EPG 0.72, 1.5; 0.32; 4% | Lat 2.3, 17; 0.88; 21% | Lat 2.3, 11; 0.70; 12% | l-LNv 21, 84; 0.61; 9% | s-LNv 6.3, 15; 0.39; 4%.
+  Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
+FAFB-BANC (same cell-type name, any group drawn in both): 918 types; rho of log x +0.64 (P = 4.9e-109, n = 918), of log y +0.59 (P = 6.3e-86, n = 918), of log(y / x) +0.51 (P = 5.7e-61, n = 918), of fit residual +0.49 (P = 1.2e-56, n = 918).
+Reading (legend): a static NP-DCV count is traffic x residence time (Little's law), so y / x is a relative pooling index, not a release rate.
+Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).

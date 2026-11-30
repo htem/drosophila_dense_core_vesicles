@@ -1,0 +1,12 @@
+{
+  "w_in": 7.6508,
+  "h_in": 3,
+  "left": 0,
+  "right": 7.6508,
+  "top": 0,
+  "bottom": 3,
+  "n_panels": 1,
+  "x_axis": false,
+  "asset": "f7_schematic",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

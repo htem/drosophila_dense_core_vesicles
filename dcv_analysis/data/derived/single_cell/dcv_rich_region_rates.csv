@@ -1,0 +1,6 @@
+region,dataset,n_neurons,frac_rich,threshold,n_annotated,frac_rich_celltype_median,definition
+central_brain,BANC,32154,0.1787335945761025,0.007137118946421937,31638,0.15863834629243315,per-neuron soma DCV density > dataset threshold
+optic_lobe,BANC,74968,0.027064881015900117,0.007137118946421937,43966,0.006596006004639949,per-neuron soma DCV density > dataset threshold
+ventral_nerve_cord,BANC,15540,0.12908622908622908,0.007137118946421937,15317,0.11196709538421362,per-neuron soma DCV density > dataset threshold
+central_brain,FAFB,31283,0.2007799763449797,0.0064392905124898234,38697,0.17559500736491201,per-neuron soma DCV density > dataset threshold
+optic_lobe,FAFB,76977,0.013133793210959118,0.0064392905124898234,96054,0.00906781602015533,per-neuron soma DCV density > dataset threshold

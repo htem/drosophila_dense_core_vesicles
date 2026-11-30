@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"DCV-rich cell types cluster by connectivity (35 clusters)"
+"subtitle"	"FAFB and BANC in one shared space. 3,138 DCV-rich cell types embedded on input and output connectivity over 24,804 partner-type features, PCA-reduced to 100 components (28% of variance) then cosine UMAP, k = 15. Reproducibility is measured in the ORIGINAL feature space, before embedding: for the 806 types present in both connectomes, a BANC type's true FAFB copy is the nearest of all 1,647 FAFB types by cosine distance in 69.1% of cases (top ten in 90.2%; median rank 1), and the reverse direction agrees (75.7% of 1,491 BANC types). Clusters are ward.D2 + dynamic tree cut on the embedding, relabeled in centroid order. Bootstrap stability: median adjusted Rand index 0.32 -- LOW, so the cluster BOUNDARIES are largely an artefact of the embedding and should not be treated as a fixed parcellation."
+"caption"	

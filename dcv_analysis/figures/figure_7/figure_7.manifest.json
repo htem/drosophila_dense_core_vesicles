@@ -1,0 +1,23 @@
+{
+ "page": "figures/figure_7/figure_7",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_7()'",
+ "builder_body_md5": "a3f85090df9ec6840d2d7a9d00b62157",
+ "written": "2026-11-29T14:43:10",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_7/links/f7_schematic_main.pdf": "653882edee855a593d2d0a44f0346f7d",
+  "figures/figure_3/links/cell_dcv_al_schematic_main.pdf": "016bdcfbdf609795ebab583b3cf648c3",
+  "figures/figure_7/links/f7al_realloc_main.pdf": "a856463fa92424d2232b04e2c5d52084",
+  "figures/figure_7/links/f7sd_distribution_main.pdf": "b5e54642cf810c349299b38cbbdccfc0",
+  "figures/figure_7/links/f7ce_realloc_main.pdf": "67dc36ffd439f7e63f5e24fd4dee59eb",
+  "figures/figure_7/links/f7st_margin_main.pdf": "463a1acdc1aa3aacbf201ef64567aa0f"
+ },
+ "slot_check": {
+  "cell_dcv_al_schematic": "declared 1.957 in, placed 1.957 in",
+  "f7_schematic": "declared 4.893 in, placed 4.893 in",
+  "f7al_realloc": "declared 6.850 in, placed 6.850 in",
+  "f7ce_realloc": "declared 2.569 in, placed 2.569 in",
+  "f7sd_distribution": "declared 1.712 in, placed 1.712 in",
+  "f7st_margin": "declared 2.569 in, placed 2.569 in"
+ }
+}

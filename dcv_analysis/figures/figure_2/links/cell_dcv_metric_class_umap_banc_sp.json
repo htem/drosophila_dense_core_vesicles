@@ -1,0 +1,15 @@
+{
+ "n_vesicles": 992574,
+ "n_neurons": 871,
+ "k": 20,
+ "nx": 26,
+ "ny": 16,
+ "cells": 416,
+ "cells_drawn": 303,
+ "min_per_cell": 6,
+ "occupied_frac": 0.7284,
+ "err_flag_share": 0.0,
+ "unassigned_share": 0.0,
+ "zoom_px": 56,
+ "layout": "data/dcv_new/figure_2_d_layout_banccellsp.parquet"
+}

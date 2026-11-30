@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"The lumen of BANC somatic DCVs is darker than the cytoplasm around them"
+"subtitle"	"P(a lumen pixel, >= 12 nm inside the boundary so the membrane is excluded, is darker than a pixel 8-32 nm outside it); dashed, a disc of the detection's diameter; gray, the same mask moved onto vesicle-free cytoplasm"
+"caption"	

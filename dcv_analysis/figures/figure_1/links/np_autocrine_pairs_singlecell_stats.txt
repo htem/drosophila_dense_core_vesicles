@@ -1,0 +1,14 @@
+Autocrine capability: neuropeptide and cognate receptor co-detection (Allen central brain)
+------------------------------------------------------------------------------------------
+Date: 2026-11-14 08:45:09
+
+Pairs drawn: 48. Significant (one-sided hypergeometric, BH q < 0.05 over the drawn pairs): 30, of which above chance: 30.
+Autocrine-capable share of all central-brain neurons: 19.2% of 288,018.
+Top pairs by obs/exp: Gpa2 -> Lgr1 1.85; CCAP -> CCAP-R 1.88; Pburs -> rk 2.00; Ilp7 -> Lgr4 2.22; Ilp8 -> Lgr3 3.12
+ENRICHMENT IS MOSTLY MODEST -- 29 of 30 significant pairs sit below obs/exp 2 (above 2: Ilp7 -> Lgr4, Ilp8 -> Lgr3),
+on co-detection rates of 5-25% for most pairs. The panel draws the non-significant pairs too, because the Doc's sentence asks
+whether co-occurrence beats chance and hiding the ones that do not would answer a different
+question.
+Pair confidence IS drawn (shape): 42 deorphanized, 6 on weaker evidence.
+Source: data/derived/single_cell/allen_autocrine_pairs.csv (python/single_cell/autocrine_peptide_receptor.py).
+NOT re-derived here -- this file only draws the committed table.

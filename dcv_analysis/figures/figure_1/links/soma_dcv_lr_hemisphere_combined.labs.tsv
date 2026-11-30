@@ -1,0 +1,4 @@
+"field"	"text"
+"title"	"Soma NP-DCV density agrees between hemispheres, in both connectomes"
+"subtitle"	"One point per cell type: median soma NP-DCV density (NP-DCV volume / soma volume) of its left members against its right. Gray dashed diagonal, y = x; solid lines, the per-connectome fits. Axes zoomed to the central 99.8% of cell types, which only clips the view -- the fits use every type. Dashed vertical and horizontal lines, each connectome's NP-DCV threshold in its color (no percentile lines here: two datasets' would crowd the box). FAFB n = 7,528 cell types; BANC n = 8,589 cell types."
+"caption"	

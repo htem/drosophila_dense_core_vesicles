@@ -1,0 +1,26 @@
+{
+ "n_neurons": 10532,
+ "n_edges": 279008,
+ "n_sensory_neurons": 2378,
+ "n_sensory_channels": 62,
+ "n_readout_neurons": 6394,
+ "n_kenyon_cells_in_readout": 5177,
+ "extra_types": [
+  "CSD",
+  "OA-VUMa2",
+  "CB2141",
+  "DNc01"
+ ],
+ "n_neurons_of_extra_types": {
+  "CSD": 2,
+  "OA-VUMa2": 2,
+  "CB2141": 3,
+  "DNc01": 2
+ },
+ "rule": "cell_class matching 'olfactory|kenyon|lateral_horn|antennal_lobe|hygrosensory|thermosensory' plus the extra types; edges with >= 3 synapses inside the set; neurons with no such edge dropped",
+ "inputs": [
+  "data/fafb/fafb_783_meta_np.csv",
+  "data/fafb/fafb_783_simple_edgelist.feather",
+  "data/derived/influence/al_neuromod_centrifugal_pool.csv"
+ ]
+}

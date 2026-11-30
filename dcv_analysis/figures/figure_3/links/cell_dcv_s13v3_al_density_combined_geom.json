@@ -1,0 +1,12 @@
+{
+  "w_in": 4.9108,
+  "h_in": 7.18,
+  "left": 1.0283,
+  "right": 4.7724,
+  "top": 0.8346,
+  "bottom": 6.4809,
+  "n_panels": 1,
+  "x_axis": true,
+  "asset": "cell_dcv_s13v3_al_density_combined",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

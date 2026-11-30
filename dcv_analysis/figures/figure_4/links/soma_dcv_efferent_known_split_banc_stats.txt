@@ -1,0 +1,51 @@
+Somatic DCV density: light-microscopy-known motor against known visceral efferents (BANC)
+-----------------------------------------------------------------------------------------
+Date: 2026-11-28 10:30:20
+
+Producer: R/figures/panels_efferent_identity_split.R
+Evidence: data/derived/influence/efferent_lm_evidence.csv (python/influence/efferent_lm_evidence.py), column evidence_class
+Roster:   data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py), PSn_u pooled onto PSn
+DCV:      banc.dcv.all$banc_soma_dcv_density from the BANC loader.
+          CHECKED, not assumed: identical to dcv_density_score in the roster CSV
+          (n = 1,018 shared neurons, max |diff| 2.8e-17, r = 1). The loader is used
+          because it applies the project's no-in-volume-soma exclusions.
+CUT:      0.013136, FITTED HERE by Youden's J on the known types below -- NOT read from data/thresholds/peptidergic_threshold.rds.
+          fit: AUC 0.884, sensitivity 0.88 on known visceral, specificity 0.85 on known motor.
+          It is fitted on these 57 known types and applied unchanged to the unknowns in
+          (c), so (c)'s count is out-of-sample. 57 types is a small fit: the SEPARATION
+          (AUC) is the result and the cut is only how it is applied.
+For comparison, the paper's DCV-rich threshold, READ from data/thresholds/peptidergic_threshold.rds
+$banc_threshold = 0.007137 -- see the caveat block below for why it is not used here.
+
+UNIT: the CELL TYPE, at the median of its scored neurons (DCV-rich is never
+a per-neuron call). Neuron-level statistics are given below as a cross-check.
+
+--- type level (what is drawn) ---
+known motor:                40 cell types,  86 neurons, median 0.00787
+known visceral/circulatory: 17 cell types,  78 neurons, median 0.02669
+fold difference of medians: 3.39x
+Mann-Whitney U (visceral vs motor) = 601, p = 8.64e-07
+AUC = 0.884  [AUC = (sum of visceral ranks - n_vc(n_vc+1)/2) / (n_vc * n_motor)]
+
+--- neuron level (cross-check) ---
+known motor: 86 neurons, median 0.00792
+known visceral/circulatory: 78 neurons, median 0.07740
+Mann-Whitney U = 5,890, p = 6.91e-17, AUC = 0.878
+The two units agree, so the separation is not carried by a handful of types.
+
+--- WHY THE PAPER'S DCV-RICH THRESHOLD IS NOT THE LINE (ASB, 2026-09-28) ---
+Measured, not asserted. Against the PAPER'S threshold:
+  12 of 40 known motor types (30%) are above it, and 15 of 17 known visceral types
+  are above it -- it lands at 0.00714; the known-motor MEDIAN soma NP-DCV density is 0.00533.
+Against the FITTED cut:
+  6 of 40 known motor types (15%) and 15 of 17 known visceral types are above it.
+The paper's threshold is a brain-wide peptidergic-vs-not calibration; it was never fitted
+to the motor/endocrine boundary and does not coincide with it, so a re-labelling count
+taken from it would have been half noise. THE CAVEAT PANEL (c) STILL INHERITS: even at
+the fitted cut some known motor types are above the line, so 'above the cut' is a flag
+for review, not a re-labeling on its own.
+
+--- what this panel is NOT ---
+The DIRECTION of each light-microscopy call is read from the same knowledge-vault
+pages a curator also used to fill BANC's cell_class, so (b) is not an independent
+validation of BANC's annotation. The DCV measurement is independent of both.

@@ -1,0 +1,23 @@
+Date: 2026-11-23
+producer: o2/fig2_step1/panels.py --dataset fafb --suffix _fafbcellsp
+family: fafbcellsp
+calls (final): {'NP': 9, 'non-NP': 9}
+ class_id  display_id   call             votes  np_score  dense_share  presyn_log2e  mito_log2e
+        7           5     NP 4 for / 0 against    0.6157       0.9999       -0.5749     -0.0734
+        5           1     NP 3 for / 0 against    0.5329       1.0000       -0.2255     -0.0571
+        9           7     NP 3 for / 0 against    0.4424       0.9868       -0.4818     -0.0341
+       15           0     NP 1 for / 1 against    0.2868       1.0000       -0.0438     -0.0618
+        0           3     NP 2 for / 1 against    0.0726       1.0000        0.0911      0.0185
+        8           4     NP 1 for / 1 against    0.0020       0.9998        0.0598      0.0216
+       13           9     NP 1 for / 1 against   -0.0861       0.9940        0.0491      0.0382
+        3           2     NP 2 for / 2 against   -0.2253       1.0000        0.2130      0.0322
+       12           6     NP 1 for / 2 against   -0.3679       1.0000        0.1992      0.0576
+       14           8 non-NP 2 for / 1 against    0.2954       0.5661       -1.1972     -0.0891
+       17          17 non-NP 2 for / 2 against    0.0387       0.6207       -0.7152     -0.0967
+        6          13 non-NP 2 for / 2 against    0.0025       0.9993       -0.4435     -0.1140
+        1          15 non-NP 1 for / 2 against   -0.1195       1.0000        0.0205     -0.0059
+       16          11 non-NP 0 for / 2 against   -0.2548       0.6963        0.0255      0.0236
+       11          12 non-NP 0 for / 3 against   -0.3024       0.9775        0.1718      0.0504
+        2          16 non-NP 0 for / 3 against   -0.5300       1.0000        0.2731      0.0580
+        4          14 non-NP 0 for / 3 against   -0.6680       0.9999        0.3021      0.0583
+       10          10 non-NP 0 for / 4 against   -0.6978       0.9572        0.3378      0.0813

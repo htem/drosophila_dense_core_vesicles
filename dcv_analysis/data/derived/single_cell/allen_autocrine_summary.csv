@@ -1,0 +1,12 @@
+quantity,value,n,description
+autocrine_capable_frac_all_neurons,0.192498,288018,"fraction of all central-brain neurons carrying >= 1 (peptide, cognate receptor) pair, raw detection"
+autocrine_capable_frac_all_neurons_ds,0.0495017,259284,"same, depth-matched (thinned to 1,071 UMI), over depth-matched cells"
+autocrine_capable_frac_of_peptide_cells,0.246356,225052,"among neurons expressing >= 1 peptide that HAS a deorphanised receptor: fraction also carrying a cognate receptor, raw"
+autocrine_capable_frac_of_peptide_cells_ds,0.0815154,157455,"same, depth-matched"
+autocrine_capable_frac_of_broad_peptidergic,0.305796,81113,"among neurons passing the broad peptidergic panel (amon & svr & Cadps): fraction with >= 1 pair, raw"
+autocrine_capable_frac_of_broad_peptidergic_ds,0.0640284,10714,"same, depth-matched"
+peptide_cells_frac_all_neurons,0.781382,288018,fraction of all neurons expressing >= 1 scorable peptide (denominator context)
+n_pairs_scorable,51,288018,peptide-receptor pairs scored
+n_pairs_unscorable,13,288018,"pairs not scorable (orphan peptide, contested receptor, or gene absent from cache)"
+median_pairs_per_autocrine_cell,1,55443,median number of distinct pairs per autocrine-capable cell
+max_pairs_per_cell,25,288018,most pairs in one cell

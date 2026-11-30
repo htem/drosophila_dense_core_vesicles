@@ -1,0 +1,90 @@
+# Dataset-level metadata for the DCV Harvard Dataverse deposit.
+# describe.py turns this (plus dataset_description.md) into dataset_metadata.json, the body
+# of the native-API "create dataset" call (wilson-lab-skills:harvard-dataverse cookbook).
+# Hand-edited. Every PLACEHOLDER must be replaced before upload.py --create-dataset will run.
+
+title: "Preprint version: Dense core vesicles map neuropeptide signaling across the fly brain-and-cord"
+authors:
+  # "Surname, Given" form, as Dataverse expects. Order, affiliations and ORCIDs = the manuscript's author
+  # list (18 authors; live Doc header and its "Author ORCIDs" section, 2026-11-30).
+  - name: "Azatian, Yervand"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0000-0001-7424-8533"
+  - name: "Delgado, Kevin M."
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0009-0006-7504-0826"
+  - name: "Gerhard, Stephan"
+    affiliation: "Aware LLC, Zurich, Switzerland"
+    orcid: "0000-0003-4454-6171"
+  - name: "McKim, Theresa H."
+    affiliation: "Department of Biology, University of Nevada Reno, Reno, NV, USA; Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA"
+    orcid: "0000-0002-8501-6487"
+  - name: "Salman, Farzaan"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0009-0001-2937-807X"
+  - name: "Chang, Zeyu"
+    affiliation: "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+  - name: "Anastassatos, Diego"
+    affiliation: "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+  - name: "Chen, Selina"
+    affiliation: "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+  - name: "Shin, Joel"
+    affiliation: "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+  - name: "Gauthey, Wayan"
+    affiliation: "Princeton Neuroscience Institute, Princeton University, Princeton, NJ, USA"
+  - name: "Yacharn, Erika"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0009-0002-8673-770X"
+  - name: "Joroff, Jenna"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+  - name: "Xue, Enxi"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0009-0001-4192-4192"
+  - name: "Maggio, Rosalinda"
+    affiliation: "Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany"
+  - name: "Jefferis, Gregory S.X.E."
+    affiliation: "Neurobiology Division, MRC Laboratory of Molecular Biology, Cambridge, UK; Department of Zoology, University of Cambridge, Cambridge, UK"
+    orcid: "0000-0002-0587-9355"
+  - name: "Zandawala, Meet"
+    affiliation: "Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA; Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA; Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany; Department of Biology, KU Leuven, Leuven, Belgium"
+    orcid: "0000-0001-6498-2208"
+  - name: "Bates, Alexander Shakeel"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+    orcid: "0000-0002-1195-0445"
+  - name: "Lee, Wei-Chung Allen"
+    affiliation: "Department of Neurobiology, Harvard Medical School, Boston, MA, USA; F.M. Kirby Neurobiology Center, Boston Children's Hospital, Harvard Medical School, Boston, MA, USA"
+    orcid: "0000-0002-4618-295X"
+contact:
+  name: "Bates, Alexander Shakeel"
+  email: "Alexander_Bates@hms.harvard.edu"
+subject:
+  - "Computer and Information Science"
+  - "Medicine, Health and Life Sciences"
+keywords:
+  - "Drosophila melanogaster"
+  - "connectome"
+  - "dense core vesicle"
+  - "neuropeptide"
+  - "electron microscopy"
+  - "FAFB"
+  - "BANC"
+related_material:
+  # Software and data the deposit relates to (citation block "relatedMaterial"). Add the code archive's Zenodo DOI
+  # (htem/drosophila_dense_core_vesicles) when it is released.
+  - "dcvdetect v1.0.0, the DCV detector as a Python package. Zenodo, doi:10.5281/zenodo.24693671 (all versions: doi:10.5281/zenodo.24693670). https://github.com/htem/dcvdetect"
+  - "drosophila_neuropeptides v1.2.0, the literature annotation of neuropeptide expression by cell type. Zenodo, doi:10.5281/zenodo.24693672 (all versions: doi:10.5281/zenodo.20818143). https://github.com/flyconnectome/drosophila_neuropeptides"
+  - "Analysis code: https://github.com/htem/drosophila_dense_core_vesicles"
+  - "BANC connectome v888. Harvard Dataverse, doi:10.7910/DVN/7WTH1N"
+  - "BANC DCV detections as a Neuroglancer layer, whole volume at 8 x 8 x 45 nm: precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1"
+related_publication:
+  # Metadata only: update when the bioRxiv DOI exists, by editMetadata, without a new major version.
+  citation: "Azatian Y, Delgado KM, et al. (2026). Dense core vesicles map neuropeptide signaling across the fly brain-and-cord."
+  doi: ""
+  url: ""
+license:
+  # The BANC deposit (doi:10.7910/DVN/7WTH1N) is CC BY 4.0; match it unless told otherwise.
+  name: "CC BY 4.0"
+  uri: "http://creativecommons.org/licenses/by/4.0"
+# The dataset that this one builds on, cited in the description (Tier C, row C1).
+related_datasets:
+  - "BANC connectome v888, Harvard Dataverse doi:10.7910/DVN/7WTH1N"

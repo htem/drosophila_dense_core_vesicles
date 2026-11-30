@@ -1,0 +1,10 @@
+region,stage,depth_umi,processing_form,n_cells_input,n_cells_at_depth,n_canonical_np_genes,pct_trio_only,pct_any_np_only,pct_conjunction,frac_of_np_only,frac_of_trio_only
+central brain,adult,1071,all 3,288018,167343,47,6.313,66.867,4.535,0.0678,0.7183
+central brain,adult,1071,>= 2 of 3,288018,167343,47,38.023,66.867,26.314,0.3935,0.692
+central brain,adult,1071,any of 3,288018,167343,47,88.558,66.867,59.599,0.8913,0.673
+optic lobe,pupal,1071,all 3,162709,162709,47,1.063,30.575,0.382,0.0125,0.3595
+optic lobe,pupal,1071,>= 2 of 3,162709,162709,47,10.918,30.575,3.71,0.1213,0.3398
+optic lobe,pupal,1071,any of 3,162709,162709,47,47.729,30.575,15.341,0.5018,0.3214
+nerve cord,pupal,1071,all 3,302765,302765,47,0.181,22.368,0.105,0.0047,0.5821
+nerve cord,pupal,1071,>= 2 of 3,302765,302765,47,3.094,22.368,1.035,0.0463,0.3344
+nerve cord,pupal,1071,any of 3,302765,302765,47,29.546,22.368,7.449,0.333,0.2521
