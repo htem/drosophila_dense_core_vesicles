@@ -1,6 +1,6 @@
 # Thread images
 
-Images for the social-media thread about the preprint, one per post that carries an image, with its alt text. Each is under 1 MB.
+Images for the social-media thread about the preprint, one per post that carries an image, with its alt text. Each still image is under 1 MB; the animation for post 5 is 3.6 MB as video and 10.4 MB as a GIF.
 
 | Post | File | Alt text |
 |---|---|---|
@@ -16,3 +16,4 @@ Images for the social-media thread about the preprint, one per post that carries
 | 12 | `12_fig7_gain_schematic.png` | The model: a readout neuron takes 47% of its drive from one sensory channel and 53% from another. When a DCV-rich neuron raises its partner's gain, the split becomes 55% and 45%. |
 | 13 | `13_si2_gallery_top_types.png` | The fifteen cell types with the highest neuropeptide vesicle density in the fly brain and nerve cord, from the gallery of all DCV-rich cell types. Each tile shows the neuron's shape, where it lies, and nine of its vesicles in electron microscopy. |
 | 3 | `03_fig1_em_detections_fafb.png` | Electron micrographs of three cell bodies with detected dense core vesicles outlined in gold: a descending neuron packed with them, a clock neuron with many, and a Kenyon cell with almost none. |
+| 5 | `05_known_neuropeptide_cell_types.mp4` (also `.gif`; first frame `05_known_neuropeptide_cell_types_first_frame.png`) | An animation stepping through fly cell types known to make a neuropeptide, each shown with its neuropeptide name, the shape of the neuron, and nine of its dense core vesicles in electron microscopy. |
