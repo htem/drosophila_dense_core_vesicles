@@ -4,6 +4,7 @@ title: "drosophila_dense_core_vesicles: analysis code for \"Dense core vesicles 
 type: software
 license: MIT
 repository-code: "https://github.com/htem/drosophila_dense_core_vesicles"
+doi: 10.5281/zenodo.24696517
 authors:
   - family-names: "Azatian"
     given-names: "Yervand"

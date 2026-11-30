@@ -9,6 +9,7 @@
 **First authors:** Yervand Azatian, Kevin M. Delgado
 **Corresponding authors:** Meet Zandawala, [Alexander Shakeel Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en), [Wei-Chung Allen Lee](https://scholar.google.com/citations?user=y2s07ssAAAAJ&hl=en)
 
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696517.svg)](https://doi.org/10.5281/zenodo.24696517)
 [![Harvard Dataverse](https://img.shields.io/badge/Dataverse-10.7910%2FDVN%2FAJTJKJ-orange?style=flat)](https://doi.org/10.7910/DVN/AJTJKJ)
 [![dcvdetect](https://img.shields.io/badge/code-dcvdetect-1f6feb?style=flat)](https://github.com/htem/dcvdetect)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green?style=flat)](LICENSE)
@@ -56,7 +57,7 @@ This repository is one of five resources from the paper.
 
 | Resource | What it holds | Where |
 |---|---|---|
-| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles) |
+| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo [doi:10.5281/zenodo.24696517](https://doi.org/10.5281/zenodo.24696517) |
 | `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
 | DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes, the paper's tables and Supplemental Information 2 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
 | BANC DCV detections as a Neuroglancer layer | Whole volume, 8 × 8 × 45 nm | `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1` |
