@@ -90,7 +90,7 @@ This repository is one of four resources from the paper.
 
 ## Figure 3. Where neurons keep neuropeptide vesicles: soma, primary neurite, at synapses and away from synapses
 
-- Some neurons carry neuropeptidergic dense core vesicles (NP-DCVs) out of the soma in cytonemes, thin soma processes other than the primary neurite that carry at least 5 NP-DCVs. In FAFB, 16% of neurons of DCV-rich cell types have a cytoneme, against 4% of a DCV-poor reference sample. All SIFamide (SIFa) neurons and 40% of small ventrolateral clock neurons (s-LNvs) have one.
+- Some neurons carry neuropeptidergic dense core vesicles (NP-DCVs) out of the soma in cytonemes, thin soma processes other than the primary neurite that carry at least 5 DCVs. In FAFB, 16% of neurons of DCV-rich cell types have a cytoneme, against 4% of a DCV-poor reference sample. All SIFamide (SIFa) neurons and 40% of small ventrolateral clock neurons (s-LNvs) have one.
 - 99.8% of FAFB DCV-rich neurons carry NP-DCVs on the primary neurite. NP-DCVs cluster in packets: in BANC, 60% of NP-DCVs outside the soma lie in packets of at least 5 NP-DCVs within 1 µm of cable, against 0.68% when each neuron's NP-DCVs are shuffled uniformly along its cable.
 - In BANC, the axon holds 1.7 times its share of cell volume in NP-DCVs, and the soma 1.0 times.
 - NP-DCVs pile up at the neuron's own presynaptic sites. In FAFB, the axon holds 53% of its NP-DCVs at presynapse-bearing skeleton nodes, on 11% of its cable.
