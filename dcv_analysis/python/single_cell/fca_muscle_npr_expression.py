@@ -5,7 +5,7 @@ Per muscle annotation (`afca_annotation` containing "muscle", body and head atla
 `mean_expr` = mean of X (already log-normalised in these files, so not transformed here) and `frac_pos` =
 share of cells with X > 0. Verified to reproduce the committed file exactly (2026-09-04).
 The gene list (GENES) has no source in the tree and was recovered from the committed output; it is NOT
-settings/peptide_receptor_pairs.csv intersected with the atlas (that differs in five genes).
+data/reference/peptide_receptor_pairs.csv intersected with the atlas (that differs in five genes).
 Read by panels_fca_muscle_npr.R and numbers.R.
 
   python3 python/single_cell/fca_muscle_npr_expression.py                 # compare against the committed file
@@ -26,7 +26,7 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 OUT = os.path.join(REPO, "data", "single_cell", "fca_muscle_npr_expression.csv")
 
 # Recovered from the committed output; not derivable from anything in the tree (see the docstring).

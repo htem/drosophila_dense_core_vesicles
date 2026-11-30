@@ -7,7 +7,7 @@
 # The maps change only when this is re-run.
 #   Rscript R/process/build_np_labels.R   (from the repo root)
 # Truth location: a local clone ($DROSOPHILA_NEUROPEPTIDES or the np_ground_truth key), else the
-# commit the paper used, fetched through settings/data_sources.csv (np_truth_file(), R/startup/gcs_functions.R).
+# commit the paper used, fetched through data/sources/data_sources.csv (np_truth_file(), R/startup/gcs_functions.R).
 
 suppressMessages({ library(dplyr); library(tidyr); library(readr) })
 source("R/startup/gcs_functions.R")
@@ -136,8 +136,8 @@ neg <- gt %>%
                    evidence = paste(sort(unique(neuropeptide_verified_evidence)), collapse = "; "),
                    sources = paste(sort(unique(neuropeptide_verified_source)), collapse = "; "),
                    .groups = "drop")
-readr::write_csv(neg, "data/np_negative_types.csv")
-message(sprintf("Wrote data/np_negative_types.csv: %d known-negative cell types (%s)",
+readr::write_csv(neg, "data/reference/np_negative_types.csv")
+message(sprintf("Wrote data/reference/np_negative_types.csv: %d known-negative cell types (%s)",
                 nrow(neg), paste(neg$cell_type, collapse = ", ")))
 message("NOTE: point fafb_load_meta.R / banc_load_meta.R at these paths (see upgrade.md); ",
         "the legacy data/banc/cell_type_peptide_map.csv is superseded by this build.")

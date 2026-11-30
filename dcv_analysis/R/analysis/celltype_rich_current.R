@@ -2,17 +2,17 @@
 # Per-cell-type DCV-rich call under the current threshold, for FAFB or BANC (ASB 2026-10-20/21).
 # Rule = the paper's (R/text/numbers.R ct_rich_frac; R/analysis/threshold_propagation_sets.R): a type is DCV-rich
 # when its MEDIAN soma DCV density over scored neurons (density > 0) exceeds that dataset's threshold in
-# data/peptidergic_threshold.rds ($threshold for FAFB, $banc_threshold for BANC), on soma NP-DCV density (thr$density_col_*).
+# data/thresholds/peptidergic_threshold.rds ($threshold for FAFB, $banc_threshold for BANC), on soma NP-DCV density (thr$density_col_*).
 # Types are CELL types in both datasets: a connectivity suffix `_[a-z]` is pooled (a cell type is the unit).
-# python/influence/fig7_screen_banc_sil.py pools the graph's labels with the same regex; FAFB's screen reads the pooled labels written here.
+# python/influence/neuromod_screen_banc_sil.py pools the graph's labels with the same regex; FAFB's screen reads the pooled labels written here.
 #   Rscript R/analysis/celltype_rich_current.R fafb  ->  data/derived/dcv_appearance/fafb_celltype_rich_current.csv (+ labels,
 #                                                       + fafb_celltype_rich.csv from thr$celltypes_fafb)
 #   Rscript R/analysis/celltype_rich_current.R banc  ->  data/derived/dcv_appearance/banc_celltype_rich_current.csv
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 ds <- commandArgs(TRUE)[1]
 if (!ds %in% c("fafb", "banc")) stop("celltype_rich_current.R: pass fafb or banc")
-thr <- readRDS("data/peptidergic_threshold.rds")
-# The cut is on soma NP-DCV density; dcv_rich_cut() stops on a threshold RDS fitted on all-DCV density.
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
+# The cut is on soma NP-DCV density; dcv_rich_cut() stops on an RDS fitted on all-DCV density.
 .rc <- dcv_rich_cut(ds, thr)
 th <- .rc$cut
 stopifnot(is.numeric(th), length(th) == 1, th > 0)
@@ -34,7 +34,7 @@ rich_current <- function(d, dens, out_csv) {
 
 if (ds == "fafb") {
   # POOLED like BANC (a cell type is the unit, and both datasets use the same population): list and labels
-  # both carry the cell type, so the FAFB screen perturbs cell types exactly as fig7_screen_banc_sil.py does. fafb_dcv_rich_celltypes
+  # both carry the cell type, so the FAFB screen perturbs cell types exactly as neuromod_screen_banc_sil.py does. fafb_dcv_rich_celltypes
   # (numbers.R) stays unpooled, as banc_dcv_rich_celltypes does; influence_model_screen_rich_types_fafb names this list.
   fafb.meta <- fafb.meta %>% dplyr::mutate(cell_type = sub("_[a-z]$", "", as.character(cell_type)))
   rich_current(fafb.meta, "soma_dcv_density", "data/derived/dcv_appearance/fafb_celltype_rich_current.csv")

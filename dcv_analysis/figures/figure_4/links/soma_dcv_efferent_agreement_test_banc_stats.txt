@@ -3,7 +3,7 @@ Brain-vs-cord rank-gap agreement test, neuroendocrine against motor (BANC)
 
 Date: 2026-11-09 22:06:29
 Producer: R/figures/panels_efferent_agreement_test.R
-Source: data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
+Source: data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
 Panel: soma_dcv_efferent_agreement_test_banc
 
 === THE SURVIVING STATISTIC ===

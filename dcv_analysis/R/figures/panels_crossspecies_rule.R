@@ -8,7 +8,7 @@
 #   suppose the picture is quite confusing."*
 #
 # It is confusing, and this panel exists to show WHY in one read rather than to answer the
-# question. The answer, argued in data/derived/FIG2E_OTHER_INSECTS.md section 5, is that the paper
+# question. The answer is that the paper
 # should NOT carry a cross-species count: the rule was calibrated as a RELATIVE instrument
 # (a threshold fitted so transcriptome rates would RANK fly nerve-cord hemilineages the way the
 # fly connectome ranks them), and there is no connectome in ant, bee, mosquito or spider against
@@ -41,7 +41,7 @@
 # plotted as zero -- "no ortholog mapped" and "mapped, detected in no cell" are different claims.
 #
 # EVERY NUMBER IS READ, NONE IS TYPED, AND THE FLY TABLE IS THE ONE PANEL (a) USES. The fly's
-# three regional columns come from `data/derived/fig2a_rule_candidates.csv`, which carries all seven
+# three regional columns come from `data/derived/single_cell/rule_candidate_rates.csv`, which carries all seven
 # genes against all three regions at the common 2,817 UMI depth and names its source file per row
 # (allen_percell_expr_brain, cachero_percell_scores, cord_percell_scored_genes,
 # kurmangaliyev_percell_np). A first version of this builder took the fly columns from the bee
@@ -52,11 +52,11 @@
 # table makes them checkable, and reading them here also guarantees this panel and panel (a)
 # cannot disagree about what the fly does.
 #
-# Inputs : data/derived/fig2a_rule_candidates.csv      (fly optic / central brain / nerve cord)
-#          data/derived/fig2_bee_vs_fly_per_gene.csv   (Apis mellifera; R/process/fig2_bee_vs_fly_per_gene.R)
-#          data/derived/fig2_ant_rates.csv             (Monomorium pharaonis; R/process/fig2_ant_rates.R)
-#          data/derived/fig2_aedes_rates.csv           (Aedes aegypti; python/dcv_appearance/fig2_aedes_rates.py)
-#          data/derived/fig2_spider_rates.csv          (Hylyphantes graminicola)
+# Inputs : data/derived/single_cell/rule_candidate_rates.csv      (fly optic / central brain / nerve cord)
+#          data/derived/single_cell/bee_vs_fly_per_gene.csv   (Apis mellifera; R/process/bee_vs_fly_per_gene.R)
+#          data/derived/single_cell/ant_detection_rates.csv             (Monomorium pharaonis; R/process/ant_detection_rates.R)
+#          data/derived/single_cell/aedes_detection_rates.csv           (Aedes aegypti; python/dcv_appearance/aedes_detection_rates.py)
+#          data/derived/single_cell/spider_detection_rates.csv          (Hylyphantes graminicola)
 #
 # Usage:
 #   source("R/startup/load_light.R"); source("R/figures/panels_crossspecies_rule.R")
@@ -81,7 +81,7 @@
 #
 # TWO CONSEQUENCES, AND THE FIRST IS A CORRECTION TO THIS PANEL'S OWN EARLIER READING. The
 # honeybee's missing Pal1 is drawn here as "no ortholog mapped", and an earlier assessment
-# (data/derived/FIG2E_OTHER_INSECTS.md section 5) put that class of absence down to symbol-matching
+# put that class of absence down to symbol-matching
 # failure. For Pal1 in the bee it is not: an independent phylogenomic survey finds Apis encodes
 # ONE PAL, as does Tribolium. The hollow symbol there is a TRUE NEGATIVE. Copy number in this
 # family varies within the insects, so "the percentage of cells expressing Pal2" is not a
@@ -113,15 +113,14 @@ CS_COLS <- c(ant = NA, honeybee = NA, mosquito = NA, spider = NA)
 .cs_cols <- function() vapply(names(CS_COLS), paper_col, character(1))
 
 .cs_read <- function() {
-  need <- c("data/derived/fig2a_rule_candidates.csv", "data/derived/fig2_bee_vs_fly_per_gene.csv",
-            "data/derived/fig2_ant_rates.csv", "data/derived/fig2_aedes_rates.csv",
-            "data/derived/fig2_spider_rates.csv")
+  need <- c("data/derived/single_cell/rule_candidate_rates.csv", "data/derived/single_cell/bee_vs_fly_per_gene.csv",
+            "data/derived/single_cell/ant_detection_rates.csv", "data/derived/single_cell/aedes_detection_rates.csv",
+            "data/derived/single_cell/spider_detection_rates.csv")
   miss <- need[!file.exists(need)]
   if (length(miss))
     stop("cross-species panel: missing input(s): ", paste(miss, collapse = ", "),
-         ". data/PROVENANCE.tsv names each one's producer (fig2_spider_rates.csv: R/process/fig2_spider_rates.R,",
-         " partial: its thinning step needs the authors' non-public Seurat object); background in",
-         " data/derived/FIG2E_OTHER_INSECTS.md.", call. = FALSE)
+         ". data/PROVENANCE.tsv names each one's producer (spider_detection_rates.csv: R/process/spider_detection_rates.R,",
+         " partial: its thinning step needs the authors' non-public Seurat object).", call. = FALSE)
 
   flyraw <- read.csv(need[1], stringsAsFactors = FALSE)
   bee <- read.csv(need[2], stringsAsFactors = FALSE)
@@ -166,7 +165,7 @@ CS_COLS <- c(ant = NA, honeybee = NA, mosquito = NA, spider = NA)
 }
 
 # h_main 2.4 keeps S4 under the 9 in cap; seven gene rows keep a 15 pt pitch at 2.4.
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_crossspecies_rule_panel <- function(slot_in = PAGE_W / 2, h_main = 2.08) {   # h_main 2.08 with the key below the plot, matching row-mate s3f_pooled_pmf; slot_in defaults to the half-width slot
   d <- .cs_read()
   fly <- d$fly; long <- d$long
@@ -277,7 +276,7 @@ build_crossspecies_rule_panel <- function(slot_in = PAGE_W / 2, h_main = 2.08) {
       "WHAT THIS PANEL DOES NOT SUPPORT. A cross-species COUNT of peptidergic neurons. The rule is",
       "a relative instrument calibrated against a fly connectome at a fly-specific depth, and no",
       "connectome exists in any of these species, so a transferred absolute number is uncheckable",
-      "in principle. See data/derived/FIG2E_OTHER_INSECTS.md section 5.",
+      "in principle.",
       "",
       "Per-gene values (%), and the spread among the three INSECTS on both scales:",
       ""),

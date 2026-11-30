@@ -150,7 +150,7 @@ UMAP_SEED    <- 42
     return(NULL)
   }
   if (!exists("banc.dcv") || !exists("fafb.meta")) stop("needs banc.dcv and fafb.meta")
-  th <- readRDS("data/peptidergic_threshold.rds")
+  th <- readRDS("data/thresholds/peptidergic_threshold.rds")
 
   # --- per dataset: id -> type (FAFB nomenclature), and the DCV-rich type set -------------
   banc_key <- if ("fafb_cell_type" %in% names(banc.dcv)) "fafb_cell_type" else "cell_type"
@@ -162,7 +162,7 @@ UMAP_SEED    <- 42
   # annotation columns below report; only the call (`dens_call`) moved.
   if (is.null(th$density_col_banc) || is.null(th$density_col_fafb))
     stop("panels_dcv_connectivity_umap: the threshold object names no density_col_banc / density_col_fafb -- refusing to ",
-         "guess which density the cut applies to (an override must carry them, as data/peptidergic_threshold.rds does)")
+         "guess which density the cut applies to (an override must carry them, as data/thresholds/peptidergic_threshold.rds does)")
   call_col <- c(banc = th$density_col_banc, fafb = th$density_col_fafb)
   if (!call_col[["banc"]] %in% names(banc.dcv) || !call_col[["fafb"]] %in% names(fafb.meta))
     stop("panels_dcv_connectivity_umap: the threshold is fitted on `", call_col[["banc"]], "` / `", call_col[["fafb"]],

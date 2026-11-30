@@ -48,10 +48,10 @@ mode1 <- function(x) { x <- x[!is.na(x) & nzchar(x)]; if (!length(x)) NA_charact
 # ($all_dcv_threshold_*). The triage network's 'ser' class (O2 script fig2_final/triage/triage_labels.py) is built from it and the
 # networks are not retrained, so it must not move with the NP switch; `rich` is the paper's NP-DCV call.
 THR_ALL_DCV <- local({
-  t <- readRDS("data/peptidergic_threshold.rds")
+  t <- readRDS("data/thresholds/peptidergic_threshold.rds")
   if (!is.numeric(t$all_dcv_threshold_banc) || !is.numeric(t$all_dcv_threshold_fafb) ||
       !is.finite(t$all_dcv_threshold_banc) || !is.finite(t$all_dcv_threshold_fafb))
-    stop("monoamine_soma_dcv.R: data/peptidergic_threshold.rds has no all_dcv_threshold_banc/_fafb; rerun R/process/compute_threshold.R")
+    stop("monoamine_soma_dcv.R: data/thresholds/peptidergic_threshold.rds has no all_dcv_threshold_banc/_fafb; rerun R/process/compute_threshold.R")
   t$density_col_banc <- "banc_soma_dcv_density"; t$banc_threshold <- t$all_dcv_threshold_banc
   t$density_col_fafb <- "soma_dcv_density";      t$threshold      <- t$all_dcv_threshold_fafb
   t

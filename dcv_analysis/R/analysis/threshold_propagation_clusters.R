@@ -1,6 +1,6 @@
 #### Threshold propagation (b): do the connectivity clusters of DCV-rich types survive a threshold shift? ####
 # Review check (2026-10-19). Re-draws the DCV-rich set feeding Figure 4b at the 95% bootstrap interval ends
-# of the threshold (data/derived/a3_bootstrap_summary.csv; the cut is refitted per resample) and at BANC's own
+# of the threshold (data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv; the cut is refitted per resample) and at BANC's own
 # Youden cut, then re-runs the paper's embedding + clustering (.dcv_umap_embed() on
 # .dcv_umap_features_joint(), with only its threshold line swapped -- asserted). A type's feature row does
 # not depend on which other types are in the set, so features are built ONCE at the loosest cuts and rows
@@ -11,12 +11,12 @@
 # same threshold at other seeds, and the cached feature-bootstrap ARI (u$stability).
 #
 #   Rscript R/analysis/threshold_propagation_clusters.R      (~30-60 min)
-# -> data/derived/threshold_propagation_clusters.csv, data/derived/threshold_propagation_clusters_bestmatch.csv
+# -> data/derived/influence/threshold_propagation_clusters.csv, data/derived/influence/threshold_propagation_clusters_bestmatch.csv
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 source("R/figures/panels_dcv_connectivity_umap.R")
 
-th0 <- readRDS("data/peptidergic_threshold.rds")
-bs <- utils::read.csv("data/derived/a3_bootstrap_summary.csv", stringsAsFactors = FALSE)
+th0 <- readRDS("data/thresholds/peptidergic_threshold.rds")
+bs <- utils::read.csv("data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv", stringsAsFactors = FALSE)
 g <- function(q, col) { x <- bs[[col]][bs$quantity == q]; stopifnot(length(x) == 1); x }
 scen <- data.frame(
   scenario = c("paper", "cut_low", "cut_high", "banc_own_youden"),
@@ -27,7 +27,7 @@ SEEDS <- c(42L, 43L, 44L)   # 42 is the paper's UMAP_SEED
 
 # ---- features once, at the loosest cuts (asserted single-line swap of the threshold source) ----------
 src <- deparse(.dcv_umap_features_joint, width.cutoff = 500L)
-i <- grep('th <- readRDS("data/peptidergic_threshold.rds")', src, fixed = TRUE)
+i <- grep('th <- readRDS("data/thresholds/peptidergic_threshold.rds")', src, fixed = TRUE)
 stopifnot(length(i) == 1)
 src[i] <- "th <- .THR_OVERRIDE"
 feat_fun <- eval(parse(text = src))
@@ -111,6 +111,6 @@ for (k in which(scen$scenario %in% c("cut_high", "banc_own_youden"))) {
 }
 out <- do.call(rbind, res)
 out$feature_bootstrap_ari_median <- stats::median(u0$stability)   # the panel's own noise floor, same set
-utils::write.csv(out, "data/derived/threshold_propagation_clusters.csv", row.names = FALSE)
-utils::write.csv(do.call(rbind, bm), "data/derived/threshold_propagation_clusters_bestmatch.csv", row.names = FALSE)
+utils::write.csv(out, "data/derived/influence/threshold_propagation_clusters.csv", row.names = FALSE)
+utils::write.csv(do.call(rbind, bm), "data/derived/influence/threshold_propagation_clusters_bestmatch.csv", row.names = FALSE)
 print(out, digits = 3)

@@ -2,7 +2,7 @@
 """Does DCV appearance differ between axon, dendrite, trunk and perisomatic arbour within a neuron?
 
 FAFB cell-model DCVs (the only detector covering the whole arbour) in the 6,944 neurons of
-data/fafb/cell_dcv_extrasynaptic_per_neuron.csv. Each detection takes its nearest SWC node's class
+data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv. Each detection takes its nearest SWC node's class
 (python/presynapse/offsynapse_pool_by_compartment.py's rule): perisomatic (within PERI_UM geodesic of the SWC
 root, any label), else axon (label 2), dendrite (3) or trunk (4 linker, 7 primary neurite).
 Perisomatic is split off because DCVs are packaged at the soma and it dominates the pool.
@@ -21,7 +21,7 @@ Writes data/fafb/fafb_783_appearance_by_compartment_{per_neuron,summary}.csv.
 Run on O2 (~2 min; needs 64 GB, 25 GB is killed):
     ~/.conda/envs/dcvssl/bin/python python/presynapse/appearance_by_compartment.py
 DCV_ISOLATED_NM=250  isolated detections only (segmentation check) -> *_isolated250nm_*.
-DCV_NP_ONLY=1        NP classes only -> *_nponly_*; non-NP verdicts are call_final in fig2_step1_np_classes_fafbcellcore3.csv, never re-derived here.
+DCV_NP_ONLY=1        NP classes only -> *_nponly_*; non-NP verdicts are call_final in np_metric_classes_fafbcellcore3.csv, never re-derived here.
 """
 import os
 import sys
@@ -49,7 +49,7 @@ NP_ONLY = os.environ.get("DCV_NP_ONLY", "0") == "1"
 if NP_ONLY:
     OUT = OUT.replace("_per_neuron.csv", "_nponly_per_neuron.csv")
 KINDS = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_discovered_classes_fafbcellcore3.parquet")
-VERDICTS = os.path.join(REPO, "data", "derived", "dcv_appearance", "fig2_step1_np_classes_fafbcellcore3.csv")
+VERDICTS = os.path.join(REPO, "data", "derived", "dcv_appearance", "np_metric_classes_fafbcellcore3.csv")
 OUT_SUM = OUT.replace("_per_neuron.csv", "_summary.csv")
 METRICS = ["equiv_diam", "cal_p50", "cal_contrast", "contrast_cnr", "cal_spread", "shell_mean",
            "core_frac", "eccentricity", "axis_ratio", "circularity"]

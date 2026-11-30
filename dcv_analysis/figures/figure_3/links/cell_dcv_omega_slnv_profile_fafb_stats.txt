@@ -17,4 +17,4 @@ r = 2000 nm, docked - presynapse: mean 61.42 vs 88.99, permutation p = 0
 r = 2000 nm, omega - docked: mean 94.17 vs 61.42, permutation p = 0.0046
 Intervals: 95%, resampling neurons (2,000); p: target labels permuted within neuron (5,000)
 Caveat: at 250 nm, hand-annotated points sit on the membrane while FlyWire presynapse points sit at the T-bar
-producer: python/fig3_omega_slnv_sites.py (counts, tests); R/figures/panels_fig3_omega_slnv.R (panel)
+producer: python/presynapse/omega_slnv_sites.py (counts, tests); R/figures/panels_omega_slnv.R (panel)

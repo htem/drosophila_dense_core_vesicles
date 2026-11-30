@@ -867,7 +867,7 @@ build_example_neuron_density_panel <- function() {
       sprintf("Colour bins (log, 2nd-98th percentile of positive node densities; upper edges, NP-DCVs per um): %s.",
               paste(k$lab, collapse = ", ")),
       sprintf("Node density: median %.3g, 2nd percentile %.3g, 98th %.3g NP-DCVs per um.", k$med, k$lim[1], k$lim[2]),
-      paste("NP-DCVs: data/fafb/fig3_example_np_dcv.csv.gz (O2 script fig3_example_np_tables.py, flags",
+      paste("NP-DCVs: data/derived/presynapse/example_np_dcv.csv.gz (O2 script fig3_example_np_tables.py, flags",
             "detection_np_flag_fig3final_fafbcellcore3.parquet), via build_example_cache_swc() ->", paste0(EX_CACHE, "."))))
   invisible(pd)
 }
@@ -1111,9 +1111,9 @@ EX_EXTRA <- "data/cache/example_neurons_extra.rds"
 # S12g AS NP-DCV DENSITY ALONG THE CABLE. One point per detection saturates on the dense arbours (l-LNv carries ~150k),
 # so the three neurons are drawn exactly as 3b draws SMP168 -- the mesh split by DCVs per um of cable (.cable_density) --
 # counting NP-DCVs only. No point layer: points on a density-coloured mesh hide the colour they sit on.
-# NP-DCVs: data/fafb/fig3_example_np_dcv.csv.gz, O2 script fig3_example_np_tables.py, from the final is_np. Skeletons: the split SWCs in data/fafb/swc_cache.
+# NP-DCVs: data/derived/presynapse/example_np_dcv.csv.gz, O2 script fig3_example_np_tables.py, from the final is_np. Skeletons: the split SWCs in data/fafb/swc_cache.
 # ONE colour scale for the three, so a colour means the same density in each; the windows are still not to one scale.
-EX_NP_TABLE  <- "data/fafb/fig3_example_np_dcv.csv.gz"
+EX_NP_TABLE  <- "data/derived/presynapse/example_np_dcv.csv.gz"
 EX_SWC_DIR   <- "data/fafb/swc_cache"
 
 #' NP-DCV x/y/z (nm, FlyWire frame) of the given root ids. Stops if the table lacks one of them: no panel is drawn with every detection.

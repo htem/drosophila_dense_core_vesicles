@@ -22,7 +22,7 @@
 #   soma_dcv_influence_merged_banc   ONE matrix: clusters down the rows, sensory sources and
 #                                    effector groups as two column blocks.
 #
-# THE DATA. The sensory block is data/banc/sensory_function_influence_to_dcv_rich_clusters_silenced.csv
+# THE DATA. The sensory block is data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv
 # (R/process/sensory_function_influence.R with DCV_INFLUENCE_TARGETS=dcv_rich_clusters): one SILENCED
 # seed set per sensory (cell type x body part) combo, aggregated to (function [body part], cluster).
 # The effector block is `banc_cluster_to_effector_influence.rds`, every cluster ->
@@ -80,7 +80,7 @@ IFH_STRIP_IN   <- 0.11    # annotation strip thickness, both axes
 IFH_RAW        <- "adjusted_influence"
 # THE SENSORY BLOCK IS THE SILENCED PRODUCER'S AGGREGATE (every other sensory channel
 # silenced when one is seeded).
-IFH_SENSORY    <- "data/banc/sensory_function_influence_to_dcv_rich_clusters_silenced.csv"
+IFH_SENSORY    <- "data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv"
 # The cluster -> effector cache and its tiny-cluster guard live here, with their only consumer.
 CEI_CACHE     <- "data/banc/banc_cluster_to_effector_influence.rds"   # R/process/cluster_effector_influence.R
 CEI_MIN_TYPES <- 8   # a cluster needs this many cell types to give a usable row (see the matrix fn)

@@ -20,10 +20,10 @@ suppressMessages({ library(dplyr); library(arrow) })
 
 CALC <- Sys.getenv("DCV_INFLUENCE_CALC", "data/banc/banc_influence_calculator.rds")
 ANN  <- "data/banc/banc_888_annotations_cache.feather"
-TGT  <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+TGT  <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 # `_silenced` is always in the name: these tables are solved under the silencing rule and must
 # never be compared with unsilenced ones. DCV_INFLUENCE_SUFFIX lets another calculator write beside.
-OUT  <- paste0("data/banc/sensory_function_influence_to_efferent_silenced",
+OUT  <- paste0("data/derived/influence/sensory_function_influence_to_efferent_silenced",
                Sys.getenv("DCV_INFLUENCE_SUFFIX", ""), ".parquet")
 # Target set:
 #   efferent           (default) the efferents in TGT; writes per-neuron rows (parquet).
@@ -35,7 +35,7 @@ TARGETS <- Sys.getenv("DCV_INFLUENCE_TARGETS", "efferent")
 if (!TARGETS %in% c("efferent", "dcv_rich_clusters"))
   stop("DCV_INFLUENCE_TARGETS must be 'efferent' or 'dcv_rich_clusters', not '", TARGETS, "'")
 if (identical(TARGETS, "dcv_rich_clusters"))
-  OUT <- paste0("data/banc/sensory_function_influence_to_dcv_rich_clusters_silenced",
+  OUT <- paste0("data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced",
                 Sys.getenv("DCV_INFLUENCE_SUFFIX", ""), ".csv")
 MIN_SEED_N <- 2L
 CHUNK      <- 120L   # seed sets per solve; bounds the n x K dense intermediates to ~150 MB each

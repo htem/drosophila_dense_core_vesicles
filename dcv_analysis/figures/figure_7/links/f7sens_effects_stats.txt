@@ -2,7 +2,7 @@ Sensitivity of Figure 7 to the largest eigenvalue and the gain step
 -------------------------------------------------------------------
 Date: 2026-11-29 11:45:16
 
-Producers python/fig7_sensitivity_{screen,banc,al_mip}.py (production code imported; only pin and gain changed). Tables data/derived/fig6_sensitivity_*.csv.
+Producers python/influence/neuromod_sensitivity_{screen,banc,al_mip}.py (production code imported; only pin and gain changed). Tables data/derived/influence/neuromod_sensitivity_*.csv.
 Grid: largest eigenvalue {0.75, 0.852, 0.95, 0.99} x gain {1.1583, 1.3416, 1.554}; main = 0.852 x1.3416 (ringed / outlined).
 Every setting gated before solving: largest eigenvalue < 1 on every channel network; gated-out settings are missing, not imputed.
 Efferent rule: screen arm, 31 wholly efferent FAFB types excluded at every setting.

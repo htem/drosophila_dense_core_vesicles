@@ -56,15 +56,15 @@ OZP_VINTAGE <- "data/derived/optic_lobe/ozel_adult_type_expression.csv"
 
 #' The genes S7(b) can draw: in the family table AND in the cord arm (as optic_type_pseudobulk.py), plus the S4e hits.
 # PLUS THE S4e VOLCANO HITS (ASB 2026-11-10, "add the S4e hits to figure S7"): the rows of
-# data/single_cell/s6_added_genes.csv whose `source` starts "S4e". They are not in the family table, so they are
+# data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e". They are not in the family table, so they are
 # added after the intersection; the cord arm carries them in cachero_hemilineage_gene_expression_s4e.csv.
 .ozp_genes <- function() {
   fam  <- utils::read.csv("data/derived/dcv_appearance/np_gene_families.csv", stringsAsFactors = FALSE)$gene
   cord <- utils::read.csv("data/single_cell/cachero_hemilineage_gene_expression.csv",
                           stringsAsFactors = FALSE)$gene
-  s4e  <- utils::read.csv("data/single_cell/s6_added_genes.csv", stringsAsFactors = FALSE)
+  s4e  <- utils::read.csv("data/derived/single_cell/expression_added_genes.csv", stringsAsFactors = FALSE)
   s4e  <- s4e$gene[startsWith(as.character(s4e$source), "S4e")]
-  if (!length(s4e)) stop("ozel pseudobulk: no S4e rows in data/single_cell/s6_added_genes.csv")
+  if (!length(s4e)) stop("ozel pseudobulk: no S4e rows in data/derived/single_cell/expression_added_genes.csv")
   sort(union(intersect(fam, cord), s4e))
 }
 

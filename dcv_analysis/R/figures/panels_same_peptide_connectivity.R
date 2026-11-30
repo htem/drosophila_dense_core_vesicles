@@ -49,7 +49,7 @@ SPC_MIN_SYN   <- 5     # a cell type needs this many synapses in a direction to 
 # scale too (every pair clears it), so the tail is the POOLED UPPER QUARTILE of all pairs; the
 # test is the share of same- vs different-neuropeptide pairs in the tail, Fisher.
 # The saturated raw-cosine numbers are stated in the subtitle beside it so both are reported.
-SPC_INFL <- "data/banc/efferent_sensory_influence_cell_sub_class_targets_peptidergic_calculator_silenced.csv"
+SPC_INFL <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_targets_peptidergic_calculator_silenced.csv"
 SPC_INFL_TAIL_Q <- 0.75   # tail = pooled upper quartile of the rank-similarity distribution
 
 #' Cell type -> peptide, one row per (type, peptide).

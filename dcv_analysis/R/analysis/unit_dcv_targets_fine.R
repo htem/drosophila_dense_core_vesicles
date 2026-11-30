@@ -9,12 +9,12 @@
 # so abdominal units are coarser than thoracic ones.
 #
 #   Rscript R/analysis/unit_dcv_targets_fine.R
-# Writes: data/single_cell/unit_dcv_targets_fine.csv
+# Writes: data/derived/single_cell/unit_dcv_targets_fine.csv
 suppressMessages({ library(dplyr) })
 source("R/startup/load_light.R")
 source("R/startup/load_meta.R")
 
-OUT <- "data/single_cell/unit_dcv_targets_fine.csv"
+OUT <- "data/derived/single_cell/unit_dcv_targets_fine.csv"
 MIN_N <- 10
 .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density
 

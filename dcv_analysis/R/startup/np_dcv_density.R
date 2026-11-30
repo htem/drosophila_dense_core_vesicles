@@ -2,11 +2,11 @@
 # soma NP-DCV density = the loader's soma DCV density x the neuron's NP share, the fraction of its sampled whole-cell DCVs
 # that the per-DCV triage network calls neuropeptidergic (soma-compartment share when >= 10 sampled soma DCVs, else the
 # whole-neuron share; triage training-type neurons scored out-of-fold). Shares come from
-# data/derived/np_dcv_soma_density_<ds>.csv.gz (O2 script fig2_final/triage/np_soma_density.py; PROVENANCE.tsv).
+# data/derived/dcv_calls/np_dcv_soma_density_<ds>.csv.gz (O2 script fig2_final/triage/np_soma_density.py; PROVENANCE.tsv).
 # The product is taken HERE, on the loader's own density, so the loader's exclusions (rule 17) carry over: a neuron whose soma
 # density is NA has NA NP-DCV density. Joined on root id as text (rule 18). Misses warn with their rate (rule 37).
 attach_np_dcv_density <- function(df, dataset, id_col, dens_col, out_col, share_col) {
-  path <- sprintf("data/derived/np_dcv_soma_density_%s.csv.gz", dataset)
+  path <- sprintf("data/derived/dcv_calls/np_dcv_soma_density_%s.csv.gz", dataset)
   if (!file.exists(path)) {
     warning(sprintf("np_dcv_density: %s is ABSENT -- FALLING BACK to %s = NA for every %s neuron. Every DCV-rich call ",
                     path, out_col, toupper(dataset)),

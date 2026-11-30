@@ -22,11 +22,11 @@
 # The dimm x trio row gives enrichment and coverage at cell level, not a test.
 #
 #   Rscript R/analysis/trio_rule_motor_neuroendocrine.R
-# Writes: data/single_cell/trio_rule_motor_neuroendocrine.csv
+# Writes: data/derived/single_cell/trio_rule_motor_neuroendocrine.csv
 suppressMessages({ library(dplyr); library(readr) })
 source("R/startup/load_light.R")
 
-OUT <- "data/single_cell/trio_rule_motor_neuroendocrine.csv"
+OUT <- "data/derived/single_cell/trio_rule_motor_neuroendocrine.csv"
 TRIO <- c("amon", "Pal2", "7B2")
 MIN_AT_LEAST <- 2            # ">= 2 of 3" -- see the calibration script for why not 3
 ALLEN_PERCELL  <- dcv_ext("allen_et_al_2026", "allen_percell_brain.csv.gz")
@@ -117,7 +117,7 @@ if (file.exists(CACHERO_SCORES) && file.exists(CACHERO_MOTOR)) {
     isTRUE(all.equal(mn$nUMI, sc$nUMI))
   if (!ok)
     stop("motor-neuron table no longer aligns row-for-row with the per-cell score panel -- ",
-         "re-run python/motor_neuron_peptides.py and cachero_percell_scores.py together")
+         "re-run python/single_cell/motor_neuron_peptides.py and cachero_percell_scores.py together")
   need <- c(TRIO, "dimm", "CrebA", paste0(c(TRIO, "dimm", "CrebA"), "_ds"))
   miss <- setdiff(need, names(sc))
   if (length(miss))
@@ -155,7 +155,7 @@ if (file.exists(CACHERO_SCORES) && file.exists(CACHERO_MOTOR)) {
   # own target and at figure 2(a)'s much lower cross-atlas common depth. So the cord arm is also
   # re-thinned to the panel's depth, READ from cord_rule_transfer.csv so it cannot drift. Never
   # quote a percentage at one depth beside a panel bar computed at the other.
-  .tf <- "data/single_cell/cord_rule_transfer.csv"
+  .tf <- "data/derived/single_cell/cord_rule_transfer.csv"
   cd <- NA_real_
   if (file.exists(.tf)) {
     nz <- readr::read_csv(.tf, show_col_types = FALSE, progress = FALSE)$normalisation

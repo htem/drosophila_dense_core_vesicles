@@ -14,7 +14,7 @@ import pyarrow.feather as feather
 import pyarrow.parquet as pq
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(REPO, "data", "derived", "np_dcv_any_share.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "np_dcv_any_share.csv")
 DATASETS = [("banc", "data/banc/banc_888_meta.feather", "banc_888_id"),
             ("fafb", "data/fafb/fafb_783_meta.feather", "fafb_783_id")]
 

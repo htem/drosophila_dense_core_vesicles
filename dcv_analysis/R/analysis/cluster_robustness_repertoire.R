@@ -25,10 +25,10 @@
 # mean-position blocks or the learned projection. Proxy numbers are PROVISIONAL.
 # Members, either way, as the producer (figure5_celltype_embedding.py --members rich): typed and sided neurons with
 # >= 10 kept detections whose own soma NP-DCV density (the R loader's banc_soma_np_dcv_density, on the soma
-# vintage the threshold was fitted on) exceeds the BANC NP-DCV cut (`banc`) in data/peptidergic_threshold.json,
+# vintage the threshold was fitted on) exceeds the BANC NP-DCV cut (`banc`) in data/thresholds/peptidergic_threshold.json,
 # restricted to the drawn types; type vector = unweighted member mean.
 #
-# Out: data/derived/clust_robust_repertoire{_proxy}.csv   one row per alternative partition
+# Out: data/derived/connectivity/clust_robust_repertoire{_proxy}.csv   one row per alternative partition
 #      data/derived/clust_robust_repertoire{_proxy}_stats.txt
 # Run:  Rscript R/analysis/cluster_robustness_repertoire.R [--bank path.parquet]
 
@@ -37,7 +37,7 @@ stopifnot(requireNamespace("RANN", quietly = TRUE), requireNamespace("uwot", qui
 args <- commandArgs(trailingOnly = TRUE)
 BANK <- if (length(i <- which(args == "--bank"))) args[i + 1] else NA_character_
 PROXY <- is.na(BANK)
-OUT <- paste0("data/derived/clust_robust_repertoire", if (PROXY) "_proxy" else "")
+OUT <- paste0("data/derived/connectivity/clust_robust_repertoire", if (PROXY) "_proxy" else "")
 K_NN <- 15L; SEED <- 42L
 
 # ---- partition comparison (same definitions as cluster_robustness_connectivity.R) ---------------------
@@ -60,13 +60,13 @@ PUB_LINE <- sprintf("published: %d types, %d communities; motor %d of %d in one,
 message(PUB_LINE)
 
 # ---- members and vectors --------------------------------------------------------------------------------
-thj <- jsonlite::fromJSON("data/peptidergic_threshold.json")
+thj <- jsonlite::fromJSON("data/thresholds/peptidergic_threshold.json")
 THR <- as.numeric(thj$banc)
 # NP-DCV rule: the json `banc` cut is fitted on soma NP-DCV density, so members are cut on the loader's
 # banc_soma_np_dcv_density (soma DCV density x NP share, R/startup/np_dcv_density.R), as the producer's
 # paper_soma_density_by_id(). Guard both the metric and the soma vintage: either mismatch puts members on the wrong scale.
 if (!identical(thj$density_metric, "soma_np_dcv_density"))
-  stop("cluster_robustness_repertoire: data/peptidergic_threshold.json density_metric is '", if (is.null(thj$density_metric)) "<absent>" else thj$density_metric,
+  stop("cluster_robustness_repertoire: data/thresholds/peptidergic_threshold.json density_metric is '", if (is.null(thj$density_metric)) "<absent>" else thj$density_metric,
        "', not 'soma_np_dcv_density' -- the cut predates the NP-DCV switch; rerun R/process/compute_threshold.R.")
 if (!exists("banc.dcv.all")) suppressMessages(source("R/startup/load_light.R"))
 if (!grepl(banc.dcv.name, thj$soma_dcv_score, fixed = TRUE))
@@ -83,7 +83,7 @@ den <- banc.dcv.all %>% transmute(nucleus_id = as.character(banc_id), den = banc
   group_by(nucleus_id) %>% summarise(den = max(den), .groups = "drop")
 
 if (PROXY) {
-  disp <- read.csv("figures/figure_2/class_display_order.csv")
+  disp <- read.csv("data/derived/dcv_appearance/class_display_order.csv")
   keep_disp <- sort(disp$display_id[disp$non_np == "False"])
   stopifnot(identical(keep_disp, 0:9))
   comp <- read.csv("data/derived/dcv_appearance/banc_kind15_composition.csv.gz", colClasses = c(nucleus_id = "character"))

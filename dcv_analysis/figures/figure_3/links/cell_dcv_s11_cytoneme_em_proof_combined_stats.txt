@@ -2,7 +2,7 @@ Soma processes of the main cytoneme hits in EM
 ----------------------------------------------
 Date: 2026-11-13 23:56:37
 
-Producer: R/figures/panels_s11_cytoneme_em_proof.R; tiles python/s11_cytoneme_em_proof.py (points -> O2 fetch -> tiles).
+Producer: R/figures/panels_cytoneme_em_proof.R; tiles python/em_panels/cytoneme_em_proof.py (points -> O2 fetch -> tiles).
 EM: FAFB = public FlyWire-aligned FAFB v14, 8 nm (bossdb fafbv14 mip 1; a missing chunk falls back to mip 0 2x2 mean, then mip 2);
 BANC = EM-4nm (native 4 nm) on O2. Segmentation: FlyWire v783 flat (16 x 16 x 40 nm) / BANC v888 flat (16 x 16 x 45 nm); host = the
 neuron's root plus enclosed holes <= 0.5 um^2 (organelles); grey = boundaries between other labels.

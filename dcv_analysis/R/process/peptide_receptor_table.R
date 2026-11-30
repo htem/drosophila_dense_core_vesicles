@@ -4,7 +4,7 @@
 #
 # Supplemental Data 5: cited neuropeptide -> receptor pairs (the receptor counterpart of the
 # neuropeptide sheet, Supplemental Data 3; also scored by python/single_cell/autocrine_peptide_receptor.py, S6b).
-# Edit the source, settings/peptide_receptor_pairs.csv, not this script: it only selects, renames
+# Edit the source, data/reference/peptide_receptor_pairs.csv, not this script: it only selects, renames
 # and orders, and strips project-internal sentences from `note` to make the public `comment`.
 # Output: data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv
 #

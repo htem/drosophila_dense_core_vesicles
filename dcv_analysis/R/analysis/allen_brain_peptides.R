@@ -23,7 +23,7 @@ suppressMessages({
   library(dplyr)
   library(readr)
 })
-# Gene sets come from settings/peptide_gene_panels.csv, never retyped here.
+# Gene sets come from data/reference/peptide_gene_panels.csv, never retyped here.
 source("R/startup/get_gene_panels.R")
 source("R/startup/gcs_functions.R")   # dcv_ext()
 
@@ -35,10 +35,10 @@ percell_path <- file.path(out_dir, "allen_percell_brain.csv.gz")
 expr_path <- file.path(out_dir, "allen_percell_expr_brain.csv.gz")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
-# Neuropeptide panel: settings/np_gene_panel.csv (ASB, 2026-08-31), same as the Cachero script.
+# Neuropeptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), same as the Cachero script.
 # Request the panel `gene` names only; `alt` spellings are aliases (ALIASES below), not extra
 # genes, or one gene gets two columns. (Arc1, a capsid protein, is not in the panel.)
-.np_panel52 <- utils::read.csv("settings/np_gene_panel.csv", stringsAsFactors = FALSE)
+.np_panel52 <- utils::read.csv("data/reference/np_gene_panel.csv", stringsAsFactors = FALSE)
 peptide_genes <- unique(.np_panel52$gene)
 
 # Peptide processing, DCV release, and the two fate regulators the manuscript names.
@@ -72,7 +72,7 @@ if (!file.exists(percell_path) || !file.exists(expr_path)) {
 
   # Symbols go through resolve_gene_symbols() (exact incl. aliases, then a unique
   # case-insensitive match); missing and ambiguous genes are reported, not silently dropped.
-  # Receptors (for the autoreceptor question), read from settings/peptide_receptor_pairs.csv.
+  # Receptors (for the autoreceptor question), read from data/reference/peptide_receptor_pairs.csv.
   receptor_genes <- unique(stats::na.omit(peptide_receptor_pairs()$receptor))
   receptor_genes <- receptor_genes[nzchar(receptor_genes) & receptor_genes != "NA"]
 
@@ -87,12 +87,12 @@ if (!file.exists(percell_path) || !file.exists(expr_path)) {
   signalling_genes <- c(gap_junction_genes, fast_nt_genes, channel_genes)
   message("  137(a) panels requested: ", length(gap_junction_genes), " gap junction, ",
           length(fast_nt_genes), " fast-NT, ", length(channel_genes), " channel")
-  message("  receptors requested from settings/peptide_receptor_pairs.csv: ",
+  message("  receptors requested from data/reference/peptide_receptor_pairs.csv: ",
           length(receptor_genes))
   wanted <- unique(c(peptide_genes, machinery_genes, monoamine_genes, receptor_genes,
                      signalling_genes, unname(transmitter_genes), motor_neuron_markers))
   # Explicit alias table, tried exactly before resolve_gene_symbols()' unique case-insensitive
-  # fallback (as python/manuscript_rule_prevalence.py does). Keyed on the PANEL spelling, else an
+  # fallback (as python/single_cell/np_rich_rule_prevalence.py does). Keyed on the PANEL spelling, else an
   # entry is unreachable.
   .alt_of <- .np_panel52[nzchar(.np_panel52$alt), ]
   ALIASES <- stats::setNames(Map(c, .alt_of$gene, .alt_of$alt), .alt_of$gene)

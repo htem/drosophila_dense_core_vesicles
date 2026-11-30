@@ -1,7 +1,8 @@
 {
  "page": "figures/figure_1/figure_S2",
  "assembler": "assemble.py figure_2 figure_S2",
- "assembler_src": "o2/fig2_step3/assemble.py",
+ "assembler_src": "python/page_assembly/assemble_pages.py",
+ "assembler_src_note": "page written by o2/fig2_step3/assemble.py (md5 below), moved to python/page_assembly/assemble_pages.py in the 2026-11-30 layout reorganisation; re-run it on O2 (dcvssl) to refresh",
  "assembler_md5": "0eab2ffeccdf276642b54cb88690c5cf",
  "written": "2026-11-29T16:55:43",
  "evidence": "assembled",

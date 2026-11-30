@@ -8,9 +8,9 @@
 #   data/derived/dcv_membrane/dmc_{banc,fafb}_neurons.csv.gz   per neuron, the frozen membrane-apposition call on the
 #        weighted NP-DCV sample (python/presynapse/dcv_membrane_contact_stats.py): r_all = apposed share, r_all_n = sampled NP-DCVs.
 #        Apposed count k = r_all * r_all_n (a weighted count, so not always an integer).
-#   data/derived/f3r_trunk/trunk_neurons_all_{banc,fafb}.csv.gz  per neuron n_np (whole-cell NP-DCVs) and total_cable_um,
+#   data/derived/neurite_trunk/trunk_neurons_all_{banc,fafb}.csv.gz  per neuron n_np (whole-cell NP-DCVs) and total_cable_um,
 #        joined on root == id.
-#   data/derived/f3r_pools_cohort.csv      BANC fafb_cell_type per neuron (the FAFB-BANC join key)
+#   data/derived/presynapse/presyn_pools_cohort.csv      BANC fafb_cell_type per neuron (the FAFB-BANC join key)
 # RULES
 #   per type: N = sum r_all_n, k = sum k, rate = k / N; kept when N >= 20 sampled NP-DCVs.
 #   x = log10(sum n_np / sum total_cable_um) (NP-DCVs per um of cable).
@@ -40,7 +40,7 @@ MD_SEED <- 20261119; MD_NSIM <- 1000
 
 .md_neurons <- function(ds) {
   d <- utils::read.csv(file.path(MD_DIR, sprintf("dmc_%s_neurons.csv.gz", ds)), colClasses = c(root = "character"))
-  t <- utils::read.csv(sprintf("data/derived/f3r_trunk/trunk_neurons_all_%s.csv.gz", ds), colClasses = c(id = "character"))
+  t <- utils::read.csv(sprintf("data/derived/neurite_trunk/trunk_neurons_all_%s.csv.gz", ds), colClasses = c(id = "character"))
   m <- d |> select(root, cell_type, side, super_class, r_all, r_all_n) |>
     inner_join(t |> select(id, n_np, total_cable_um), by = c(root = "id"))
   if (nrow(m) < nrow(d)) warning(sprintf("membrane_density_types: %s %d of %d membrane neurons have no trunk row (dropped)",
@@ -109,7 +109,7 @@ build_membrane_density_types <- function(write = TRUE) {
       lr_100 = .md_lr(m, g, 100), lr_20 = .md_lr(m, g, 20))
   }
   # FAFB-BANC: BANC pooled on fafb_cell_type (the FAFB-BANC join key)
-  co <- utils::read.csv("data/derived/f3r_pools_cohort.csv", colClasses = c(id = "character"))
+  co <- utils::read.csv("data/derived/presynapse/presyn_pools_cohort.csv", colClasses = c(id = "character"))
   co <- co[co$dataset == "banc" & !is.na(co$fafb_cell_type) & co$fafb_cell_type != "", c("id", "fafb_cell_type")]
   mb <- M$banc |> inner_join(co, by = c(root = "id"))
   gb <- .md_pool(mb, "fafb_cell_type") |> filter(N >= MD_MIN_N)

@@ -19,6 +19,6 @@ classes: 4
 err_flag_share: 0.0000
 montage cells drawn: 303 of 416
 layout: data/dcv_new/figure_2_d_layout_banccellsp.parquet (FIXED)
-type dots: 1703 cell types; table /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/npthr/fig2_type_mode_positions_banc_sp_npthr.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
+type dots: 1703 cell types; table /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/npthr/type_mode_positions_banc_sp_npthr.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
 type dots off the map: 0
 type dots at the mode: bin 0.5% of the diagonal, Gaussian sigma 1%

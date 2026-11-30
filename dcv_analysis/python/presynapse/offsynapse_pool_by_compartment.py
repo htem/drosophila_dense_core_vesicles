@@ -4,7 +4,7 @@
 Whether DCVs within 5 um of the soma are dropped changes the answer, so here
 the perisomatic zone is its own column, so every convention reads off one table.
 Definitions follow R/figures/panels_dcv_extrasynaptic_clusters.R and its output
-data/fafb/cell_dcv_extrasynaptic_per_neuron.csv (the manuscript's pool):
+data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv (the manuscript's pool):
   * cohort      = the neurons of that file, read from it (not re-derived).
   * off-synapse = DCV > 1 um (Euclidean) from the neuron's nearest own presynapse.
   * compartment = label of the nearest SWC node: 2 axon, 3 dendrite, 4 linker, 7 primary neurite.
@@ -19,7 +19,7 @@ INPUTS (O2):
   presynapses    data/fafb/fafb_783_synapses.parquet
 All three share the FlyWire nm frame (checked on 3 neurons: DCV->node median ~300 nm).
 
-Writes data/fafb/fafb_783_offsyn_pool_by_compartment.csv (one row per neuron) and
+Writes data/derived/presynapse/fafb_783_offsyn_pool_by_compartment.csv (one row per neuron) and
 ..._summary.csv (every convention x unit), and prints the summary.
 
 Run: ~/.conda/envs/dcvssl/bin/python python/presynapse/offsynapse_pool_by_compartment.py
@@ -40,15 +40,15 @@ import pyarrow.dataset as ds
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
-from fetch_data import o2_root, connectome_path   # O2 copy, else the public copy
+from fetch.fetch_data import o2_root, connectome_path   # O2 copy, else the public copy
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA1 = o2_root()
 DET = os.path.join(DATA1, "appearance_fafbcell_full", "appearance_space_fafbcell_full_detections.parquet")
 SWC = connectome_path("fafb/fafb_fafb_space_swc")
 SYN = os.path.join(REPO, "data", "fafb", "fafb_783_synapses.parquet")
-REF = os.path.join(REPO, "data", "fafb", "cell_dcv_extrasynaptic_per_neuron.csv")
-OUT = os.path.join(REPO, "data", "fafb", "fafb_783_offsyn_pool_by_compartment.csv")
+REF = os.path.join(REPO, "data", "derived", "presynapse", "cell_dcv_extrasynaptic_per_neuron.csv")
+OUT = os.path.join(REPO, "data", "derived", "presynapse", "fafb_783_offsyn_pool_by_compartment.csv")
 EXTRA_NM = 1000.0
 PERI_UM = (5, 10)
 COMP = {2: "axon", 3: "dendrite", 4: "linker", 7: "pn"}

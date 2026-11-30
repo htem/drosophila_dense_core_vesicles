@@ -269,15 +269,15 @@ veg_scale_bar <- function(win, um = 100) {
 }
 
 # THE DCVs ON BOTH GALLERIES (a, e) ARE WHOLE-CELL NP-DCVs ON THE FINAL CLASS CALL, as S2 and S21. Made by
-# R/process/build_s15_gallery_np_dcv.R from O2 script gallery_np_final_extract.py, roster data/banc/s15_gallery_roster.csv.
-VEG_DCV_FINAL <- "data/banc/s15_gallery_np_dcv_final.csv.gz"
+# R/process/build_np_gallery_np_dcv.R from O2 script gallery_np_final_extract.py, roster data/derived/vignettes/np_gallery_roster.csv.
+VEG_DCV_FINAL <- "data/derived/vignettes/np_gallery_np_dcv_final.csv.gz"
 .veg_dcv_cache <- new.env(parent = emptyenv())
 
 #' x, y, z (BANC nm) of the whole-cell NP-DCVs of the given v888 root ids, in the shape .cag_tile_prep(dcv_fetch =) takes.
 #' Names any member with no rows, so a partly empty tile cannot pass unnoticed.
 .veg_dcv_fetch <- function(ids) {
   if (is.null(.veg_dcv_cache$d)) {
-    if (!file.exists(VEG_DCV_FINAL)) stop("vnc endocrine gallery: ", VEG_DCV_FINAL, " ABSENT. Build it with R/process/build_s15_gallery_np_dcv.R")
+    if (!file.exists(VEG_DCV_FINAL)) stop("vnc endocrine gallery: ", VEG_DCV_FINAL, " ABSENT. Build it with R/process/build_np_gallery_np_dcv.R")
     .veg_dcv_cache$d <- utils::read.csv(gzfile(VEG_DCV_FINAL), colClasses = c(root_id = "character", x = "numeric", y = "numeric", z = "numeric"))
   }
   # ids stay text: as doubles an 18-digit id loses digits and the join silently empties
@@ -285,8 +285,8 @@ VEG_DCV_FINAL <- "data/banc/s15_gallery_np_dcv_final.csv.gz"
   absent <- setdiff(ids, .veg_dcv_cache$d$root_id)
   if (length(absent))
     warning("vnc endocrine gallery: ", length(absent), " member(s) have no rows in ", VEG_DCV_FINAL, " (",
-            paste(absent, collapse = ", "), "), so those neurons draw NO DCVs. Add them to data/banc/s15_gallery_roster.csv ",
-            "and re-run the extract and R/process/build_s15_gallery_np_dcv.R.", call. = FALSE)
+            paste(absent, collapse = ", "), "), so those neurons draw NO DCVs. Add them to data/derived/vignettes/np_gallery_roster.csv ",
+            "and re-run the extract and R/process/build_np_gallery_np_dcv.R.", call. = FALSE)
   d <- .veg_dcv_cache$d[.veg_dcv_cache$d$root_id %in% ids, c("x", "y", "z"), drop = FALSE]
   if (nrow(d)) d else NULL
 }

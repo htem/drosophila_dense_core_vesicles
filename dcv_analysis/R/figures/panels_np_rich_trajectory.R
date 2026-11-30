@@ -7,7 +7,7 @@
 # (Cachero et al. 2026, 6/24/36/48 h APF), the optic lobe (Kurmangaliyev et al. 2020, W1118
 # and DGRP pooled, 24-96 h APF in 12 h steps) and the adult central brain (Allen et al. 2026). One point per stage.
 # Region is confounded with stage across datasets; only the within-region series isolate stage.
-# Input: data/single_cell/np_rich_trajectory.csv (R/analysis/np_rich_developmental_trajectory.R).
+# Input: data/derived/single_cell/np_rich_trajectory.csv (R/analysis/np_rich_developmental_trajectory.R).
 # Output: figures/<fig>/links/np_rich_stage_trajectory_singlecell_stages.* and its stats sidecar.
 #   source("R/figures/panels_np_rich_trajectory.R"); build_np_rich_trajectory()
 # =============================================================================
@@ -19,7 +19,7 @@ if (!exists("theme_paper")) {
 #' Build the single-panel trajectory `<name>_stages` and its stats sidecar.
 #' @param fig output figure directory; must be where assemble_manuscript.R reads it (figure_1).
 build_np_rich_trajectory <- function(fig = "figure_1", name = "np_rich_stage_trajectory_singlecell") {
-  traj_path <- "data/single_cell/np_rich_trajectory.csv"
+  traj_path <- "data/derived/single_cell/np_rich_trajectory.csv"
   if (!file.exists(traj_path)) {
     message("run Rscript R/analysis/np_rich_developmental_trajectory.R first"); return(invisible()) }
   traj <- read_csv(traj_path, show_col_types = FALSE)

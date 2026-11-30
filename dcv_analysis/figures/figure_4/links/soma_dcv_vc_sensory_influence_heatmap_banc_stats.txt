@@ -20,7 +20,7 @@ Normalisation: influence_norm_log_minmax, the connectome_influence_maps recipe.
 Step 6 is per TARGET. The reference min-maxes per column because ITS targets are columns;
 ours are rows, so the same normalization is per row. Rescaling per SENSE instead is the
 error ASB caught on 2026-09-29 and is not what this does.
-Source: data/banc/sensory_function_influence_to_efferent_silenced.parquet
+Source: data/derived/influence/sensory_function_influence_to_efferent_silenced.parquet
 
 WHY THIS REPLACED THE OLD HEATMAP: panels_sensory_endocrine_influence.R capped the rows at
 SEI_ROWS = 12 of 131 sensory functions, and figure 6(e)'s machinery reads a cache whose

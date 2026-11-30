@@ -32,7 +32,7 @@
 #   Rscript R/figures/panels_dcv_typology_supplement.R
 suppressMessages({ library(dplyr); library(ggplot2); library(mclust) })
 source("R/startup/load_light.R")
-if (!exists(".hx_fold")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_fold")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 
 S3_PAGE_W    <- PAGE_W   # defined LOCALLY: a builder that does not source assemble_manuscript.R has
                        # no PAGE_W, and inheriting one silently would let a panel take a different

@@ -2,9 +2,9 @@
 #### Ground truth for the somatic DCV detector (Figure 1 supplement)  ####
 ########################################################################
 # Rebuilds the ground-truth panels from the v2 soma ground truth (ASB 2026-11-01: S1(a, b) at 46):
-# data/ground_truth/ground_truth_fafb_v2.csv and data/banc/ground_truth_banc_v2.csv, 46 cutouts each -- the union of
-# KMD's five cross-validation test folds, i.e. the set the Methods count (O2 note REQUEST_s1_gt46_ids_2026-11-01.md).
-# The v1 tables (data/ground_truth/ground_truth.csv, 410; data/banc/ground_truth_banc.csv, 44 assigned / 42 annotated) were the
+# data/ground_truth/ground_truth_fafb_cv_folds.csv and data/ground_truth/ground_truth_banc_cv_folds.csv, 46 cutouts each -- the union of
+# KMD's five cross-validation test folds, i.e. the set the Methods count (O2 script REQUEST_s1_gt46_ids_2026-11-01.md).
+# The v1 tables (data/ground_truth/ground_truth.csv, 410; data/ground_truth/ground_truth_banc.csv, 44 assigned / 42 annotated) were the
 # pre-retraining pool. Read the count from the table, not from here; `.has_ann` below still warns if a row lacks
 # an annotation.
 #
@@ -18,8 +18,8 @@
 
 suppressMessages({ library(dplyr); library(ggplot2); library(readr) })
 
-GT_FAFB <- "data/ground_truth/ground_truth_fafb_v2.csv"
-GT_BANC <- "data/banc/ground_truth_banc_v2.csv"
+GT_FAFB <- "data/ground_truth/ground_truth_fafb_cv_folds.csv"
+GT_BANC <- "data/ground_truth/ground_truth_banc_cv_folds.csv"
 
 # ---- shared: ground truth joined to its dataset's annotations ------------------------
 gt_tables <- function() {
@@ -525,7 +525,7 @@ panel_gt_soma_locations_banc <- function(gt = gt_tables()) {
     ggplot2::theme(strip.text = ggplot2::element_blank())
 }
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_ground_truth_panels <- function() {
   gt <- gt_tables()
   message("Building ground-truth panels ...")

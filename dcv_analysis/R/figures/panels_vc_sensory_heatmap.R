@@ -37,9 +37,9 @@ suppressMessages({ library(dplyr); library(ggplot2); library(patchwork) })
 
 VCH_FIG  <- "figure_4"
 VCH_NAME <- "soma_dcv_vc_sensory_influence_heatmap_banc"
-VCH_SRC  <- "data/banc/sensory_function_influence_to_efferent_silenced.parquet"
+VCH_SRC  <- "data/derived/influence/sensory_function_influence_to_efferent_silenced.parquet"
 # the efferent row metadata (klass / cell_type / region); the producer copies its row set
-VCH_META <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+VCH_META <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 VCH_W    <- 10.78          # full width LESS the 8 pt letter gutter: (PAGE_W - 8/72) / 0.625. At 10.96 the page draws it at 0.615
 
 # ROW LABEL SIZE, set from the pitch the matrix actually gets rather than typed. With the column

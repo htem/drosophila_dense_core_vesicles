@@ -33,12 +33,12 @@ connectome populations (e.g. optic `yDm8,pDm8`) is one unit against their neuron
 The optic overcall is a property of the rule, not of the optic arm's depth (audited 2026-09-21,
 data/derived/FIG2A_DEPTH_AND_RULE_AUDIT.md).
 
-Inputs : data/single_cell/population_dcv_rich_fraction.csv        (R/analysis/population_dcv_rich_fraction.R)
+Inputs : data/derived/single_cell/population_dcv_rich_fraction.csv        (R/analysis/population_dcv_rich_fraction.R)
          data/single_cell/percell_machinery_brain_optic.csv.gz    (R/analysis/percell_machinery_brain_optic.R)
          <singlecell_root>/cachero_2026_et_al/VNC.neurons.loom     (cord, read for 2 gene rows)
-Output : data/single_cell/three_region_rule_calibration.csv     (per-region fits, figure 3d)
-         data/single_cell/three_region_rule_predicted_rates.csv (per-population predictions)
-         data/single_cell/cord_rule_transfer.csv                (cord-fitted rule applied out, 3e)
+Output : data/derived/single_cell/three_region_rule_calibration.csv     (per-region fits, figure 3d)
+         data/derived/single_cell/three_region_rule_predicted_rates.csv (per-population predictions)
+         data/derived/single_cell/cord_rule_transfer.csv                (cord-fitted rule applied out, 3e)
 Run    : /opt/miniconda3/bin/python3 python/single_cell/three_region_rule_calibration.py
 """
 from __future__ import annotations
@@ -55,22 +55,22 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
 from hemilineage_dcv_gene_scan import spearman  # noqa: E402
 
-TARGETS = os.path.join(REPO, "data", "single_cell", "population_dcv_rich_fraction.csv")
+TARGETS = os.path.join(REPO, "data", "derived", "single_cell", "population_dcv_rich_fraction.csv")
 PERCELL = os.path.join(REPO, "data", "single_cell", "percell_machinery_brain_optic.csv.gz")
 LOOM = os.path.join(singlecell_root(), "cachero_2026_et_al", "VNC.neurons.loom")
-OUT = os.path.join(REPO, "data", "single_cell", "three_region_rule_calibration.csv")
-OUT_POP = os.path.join(REPO, "data", "single_cell", "three_region_rule_predicted_rates.csv")
-OUT_TRANSFER = os.path.join(REPO, "data", "single_cell", "cord_rule_transfer.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "three_region_rule_calibration.csv")
+OUT_POP = os.path.join(REPO, "data", "derived", "single_cell", "three_region_rule_predicted_rates.csv")
+OUT_TRANSFER = os.path.join(REPO, "data", "derived", "single_cell", "cord_rule_transfer.csv")
 # The processing trio, combined as a geometric mean (zero if any member is zero: a cell missing a
 # step cannot finish cargo). RULE_GENE (amon) is kept for the amon audit columns and rows.
 RULE_GENES = ("amon", "Pal2", "7B2")
 RULE_NAME = "amon+Pal2+7B2 (geo. mean)"
 RULE_GENE = "amon"
 # Depth-matched form of "the trio is detected". Of all 3 / >= 2 of 3 / any of 3 (the rejected
-# two go to data/derived/fig2a_trio_rule_forms.csv), ">= 2 of 3" wins: at the common depth each member
+# two go to data/derived/single_cell/trio_rule_forms.csv), ">= 2 of 3" wins: at the common depth each member
 # is detected in only 15-30% of cells, so "all 3" compounds dropout (calls ~1% of cord cells vs
 # ~19% observed), and "any of 3" is just "any processing gene". It beats amon alone in every region.
 TRIO_DETECT_FORM = ">= 2 of 3"
@@ -85,8 +85,8 @@ SWITCH_GENE = "Nplp1"
 CHOSEN_SWITCH_NAME = f"{SWITCH_GENE} detected"
 # One DCV-rich rate per region, written by R/analysis/population_dcv_rich_fraction.R. Read it,
 # never type it.
-REGION_RATES = os.path.join(REPO, "data", "single_cell", "dcv_rich_region_rates.csv")
-OUT_FORMS = os.path.join(REPO, "data/derived", "fig2a_trio_rule_forms.csv")
+REGION_RATES = os.path.join(REPO, "data", "derived", "single_cell", "dcv_rich_region_rates.csv")
+OUT_FORMS = os.path.join(REPO, "data/derived", "single_cell/trio_rule_forms.csv")
 
 
 def load_region_rates(dataset="BANC"):
@@ -115,7 +115,7 @@ def geo_mean(vectors):
         g = np.exp(np.log(np.where(v > 0, v, np.nan)).mean(axis=0))
     return np.nan_to_num(g, nan=0.0)   # any member zero -> score zero, not NaN
 
-SCAN_SRC = os.path.join(REPO, "data", "single_cell", "hemilineage_dcv_gene_scan.csv")
+SCAN_SRC = os.path.join(REPO, "data", "derived", "single_cell", "hemilineage_dcv_gene_scan.csv")
 MIN_CELLS = 20
 
 

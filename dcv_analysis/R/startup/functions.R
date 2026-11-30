@@ -44,7 +44,7 @@ clean_peptides <- function(x) {
 # fold enrichment over the whole-atlas rate as the primary encoding. The background comes from the
 # SAME atlas (body or head) as the foreground: the join is on (atlas, gene).
 # fca_np_background.csv is written by python/single_cell/fca_np_background.py.
-FCA_BG <- "data/single_cell/fca_np_background.csv"
+FCA_BG <- "data/derived/single_cell/fca_np_background.csv"
 
 #' Attach whole-atlas background prevalence and fold enrichment.
 #'

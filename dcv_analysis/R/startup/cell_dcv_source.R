@@ -47,7 +47,7 @@ cell_dcv_neuropil <- function() {
 cell_dcv_sensory_threshold <- function(dataset = c("fafb", "banc")) {
   dataset <- match.arg(dataset)
   # Each dataset has its own cut; never apply one dataset's cut to the other's densities.
-  p <- if (dataset == "banc") "data/cell_dcv_threshold_banc.rds" else "data/cell_dcv_threshold.rds"
+  p <- if (dataset == "banc") "data/thresholds/cell_dcv_threshold_banc.rds" else "data/thresholds/cell_dcv_threshold.rds"
   if (!file.exists(p)) stop(p, " absent -- build it with ",
                             if (dataset == "banc") "O2 script banc_cell_compartments.py" else
                               "R/process/axonal_dcv_density.R",
@@ -79,7 +79,7 @@ assert_cell_dcv_model <- function(obj, what = "this artefact") {
 
 # --------------------------------------------------------------------------------------------------------------------
 # Whole-cell DCV EXPORTS (one row per 2D section). Only the sub-pixel exports are read (ASB, release prep 2026-11-24:
-# the deposit ships one version); mirrors python/cell_dcv_source.py. Same rows, order and row groups as the plain
+# the deposit ships one version); mirrors python/common/cell_dcv_source.py. Same rows, order and row groups as the plain
 # exports they replace; 16 nm binary-mask shape values are crop_<name>, sub-pixel values take the plain names (area,
 # perimeter, equivalent_diameter_area, axis lengths, eccentricity, core_area, max_diameter_px). Count DCVs with
 # is_rep_subpixel, never is_rep. The deposit splits each export into <stem>_partNN.parquet.

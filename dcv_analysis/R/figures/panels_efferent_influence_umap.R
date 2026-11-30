@@ -4,12 +4,12 @@
 # COMPUTE HELPER ONLY, kept for R/text/numbers.R (efferent_efferent_umap_neurons), which sys.sources this
 # file and counts the rows .eiu_read() keeps. The UMAP panel it drew,
 # `soma_dcv_efferent_sensory_influence_umap_banc`, is on no page.
-# Input: data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv (full-graph
+# Input: data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv (full-graph
 #   calculator, adjusted influence, other sensory channels silenced;
 #   R/process/efferent_sensory_influence_calculator.R). Root ids are read as character.
 suppressMessages({ library(dplyr) })
 
-EIU_CSV <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+EIU_CSV <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 
 #' Read the calculator table; return the influence matrix and the per-neuron annotation.
 .eiu_read <- function(path = EIU_CSV) {

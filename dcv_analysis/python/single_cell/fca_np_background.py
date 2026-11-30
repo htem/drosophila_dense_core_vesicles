@@ -9,7 +9,7 @@ among detecting cells.
 
     python3 python/single_cell/fca_np_background.py                 # the atlases in ATLASES, if present
     python3 python/single_cell/fca_np_background.py <h5ad> <label>
-Out: data/single_cell/fca_np_background.csv (merged across runs)
+Out: data/derived/single_cell/fca_np_background.csv (merged across runs)
 """
 
 from __future__ import annotations
@@ -22,10 +22,10 @@ import h5py
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(REPO, "data", "single_cell", "fca_np_background.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "fca_np_background.csv")
 
 # (label, path); label matches the `atlas` the panels join on. Only the head atlas is listed, which is
 # why the derived tables carry only body/head; the full FCA atlas has seventeen tissues.

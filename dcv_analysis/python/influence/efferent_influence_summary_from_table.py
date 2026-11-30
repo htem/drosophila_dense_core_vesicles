@@ -17,15 +17,15 @@ Default is compare-and-print; --write <path> persists.
 Usage:
   python3 python/influence/efferent_influence_summary_from_table.py --validate
   python3 python/influence/efferent_influence_summary_from_table.py \
-      --table data/banc/efferent_sensory_influence_cell_sub_class_calculator.csv --log1p \
-      --compare data/banc/efferent_sensory_influence_cell_sub_class_summary.json
-  ... add --write data/banc/efferent_sensory_influence_cell_sub_class_calculator_summary.json
+      --table data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator.csv --log1p \
+      --compare data/derived/influence/efferent_sensory_influence_cell_sub_class_summary.json
+  ... add --write data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_summary.json
 """
 import argparse, json, os, sys
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "banc")
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "derived", "influence")
 SEED = 42
 HOP  = os.path.join(DATA, "efferent_sensory_influence_cell_sub_class.csv")
 HOPJ = os.path.join(DATA, "efferent_sensory_influence_cell_sub_class_summary.json")

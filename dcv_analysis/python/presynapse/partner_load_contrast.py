@@ -16,7 +16,7 @@ share -- above the FAFB NP cut, somata in the volume). Cell and partner names ar
 from connectivity types (`_` + lower-case letter).
 
 EFFERENT RULE (CLAUDE.md rule 17b, ASB 2026-11-19): both stages score a neuron's OWN presynapses, so
-flow == "efferent" presynaptic neurons are dropped before either stage (python/presyn_flow_rule.py);
+flow == "efferent" presynaptic neurons are dropped before either stage (python/common/presyn_flow_rule.py);
 the count and types excluded are printed and written to the summary JSON (`efferent_excluded`).
   * value: log2(connection mean load / the neuron's own median connection load), so members of a
     type can be pooled; a neuron needs >= MIN_PARTNERS connections.
@@ -32,7 +32,7 @@ Outputs
   data/fafb/fafb_783_partner_load_connections.csv  one row per connection
   data/fafb/fafb_783_partner_load_bytype.csv       one row per partner type
   data/fafb/fafb_783_partner_load_summary.json     the numbers the text quotes
-  data/fafb/fafb_783_partner_targeting_by_celltype.csv  one row per DCV-rich presynaptic type
+  data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv  one row per DCV-rich presynaptic type
 
 Run from the repo root:
   /opt/miniconda3/bin/python3 python/presynapse/partner_load_contrast.py
@@ -48,17 +48,17 @@ import pyarrow.ipc as ipc
 from scipy import stats
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
+from common.presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
 
 PER_SYNAPSE = "data/fafb/fafb_783_presyn_dcv_load.parquet"
 META = "data/fafb/fafb_783_meta.feather"
-THRESHOLD = "data/peptidergic_threshold.json"
+THRESHOLD = "data/thresholds/peptidergic_threshold.json"
 SOMA_SCORE = "data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet"
-NP_SHARE = "data/derived/np_dcv_soma_density_fafb.csv.gz"   # per-root NP share (O2 script fig2_final/triage/np_soma_density.py)
+NP_SHARE = "data/derived/dcv_calls/np_dcv_soma_density_fafb.csv.gz"   # per-root NP share (O2 script fig2_final/triage/np_soma_density.py)
 OUT_CONN = "data/fafb/fafb_783_partner_load_connections.csv"
 OUT_TYPE = "data/fafb/fafb_783_partner_load_bytype.csv"
 OUT_JSON = "data/fafb/fafb_783_partner_load_summary.json"
-OUT_CELLTYPE = "data/fafb/fafb_783_partner_targeting_by_celltype.csv"
+OUT_CELLTYPE = "data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv"
 
 MIN_SYN = 10      # ASB's floor: connections with >= 10 synapses to the cell type
 MIN_PARTNERS = 3  # a neuron needs >= 3 partner types before "spread" means anything

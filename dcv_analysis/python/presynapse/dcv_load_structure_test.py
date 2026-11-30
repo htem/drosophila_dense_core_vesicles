@@ -14,11 +14,11 @@ Arms: compartment; partner_type pooled and within axon / within dendrite only (s
 cannot borrow the axon/dendrite contrast; ASB 2026-09-17); partner_neuron. Blocks are computed once
 per neuron on all its synapses so every arm faces the same null.
 Cohort: neurons with >= 100 own DCV detections, groups with >= 5 synapses, axon/dendrite synapses;
-efferent neurons dropped (rule 17b, python/presyn_flow_rule.py; n neurons/types printed to stdout).
+efferent neurons dropped (rule 17b, python/common/presyn_flow_rule.py; n neurons/types printed to stdout).
 
 Inputs : data/fafb/fafb_783_presyn_dcv_load.parquet   (python/presynapse/compute_presynapse_dcv_load.py)
          data/fafb/fafb_783_meta.feather              (partner cell types)
-Output : data/fafb/fafb_783_load_structure_ratios.csv (one row per neuron per arm)
+Output : data/derived/presynapse/fafb_783_load_structure_ratios.csv (one row per neuron per arm)
 Run    : python3 python/presynapse/dcv_load_structure_test.py
 """
 import os
@@ -28,12 +28,12 @@ import pandas as pd
 from sklearn.cluster import KMeans
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
+from common.presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SYN = os.path.join(REPO, "data", "fafb", "fafb_783_presyn_dcv_load.parquet")
 META = os.path.join(REPO, "data", "fafb", "fafb_783_meta.feather")
-OUT = os.path.join(REPO, "data", "fafb", "fafb_783_load_structure_ratios.csv")
+OUT = os.path.join(REPO, "data", "derived", "presynapse", "fafb_783_load_structure_ratios.csv")
 
 MIN_DCV, MIN_PER_GROUP, MIN_GROUPS = 100, 5, 2
 SYN_PER_BLOCK, MIN_BLOCKS, MAX_BLOCKS = 40, 2, 30

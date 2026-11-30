@@ -114,6 +114,12 @@ def main() -> None:
         # are checked; R manifests record a builder-function body hash instead (hashing the
         # whole of assemble_manuscript.R would flag every R page on any edit), which needs R.
         asrc, amd5 = man.get("assembler_src"), man.get("assembler_md5")
+        if asrc and not os.path.exists(os.path.join(REPO, asrc)):
+            # rule 37: a check that silently stops applying is worse than one that fails
+            src_findings.append(
+                f"{rel} names assembler_src {asrc}, which does NOT EXIST (renamed or deleted?), so "
+                f"its layout cannot be checked. Re-run the page's current assembler, or point "
+                f"assembler_src at the file's new path.")
         src_moved = bool(asrc and amd5 and os.path.exists(os.path.join(REPO, asrc))
                          and md5(os.path.join(REPO, asrc)) != amd5)
         if src_moved:

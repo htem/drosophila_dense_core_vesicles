@@ -3,7 +3,7 @@
 ########################################################################
 #
 # Two panels. NO `panel()` calls: these save assets only, and `figure_4()` places them.
-# The inputs are the committed, provenanced `data/banc/efferent_cns_output.csv` plus the
+# The inputs are the committed, provenanced `data/derived/influence/efferent_cns_output.csv` plus the
 # BANC annotation. Nothing here rebuilds any of its five producers.
 #
 # (3.7) THE EFFERENTS THAT TALK BACK. Most efferent neurons leave the CNS and make no
@@ -39,7 +39,7 @@ if (length(.consts) != 2L)
        "be read, so both panels would be saved at the wrong width.")
 eval(parse(text = .consts))
 
-ECO_SRC <- "data/banc/efferent_cns_output.csv"
+ECO_SRC <- "data/derived/influence/efferent_cns_output.csv"
 ECO_FIG <- "figure_4"
 ECO_MIN_SYN <- 5     # the connection floor the source table was built at
 # The legible top of the list; PSI is the biological check.
@@ -270,9 +270,9 @@ build_efferent_cns_output_panels <- function() {
     strrep("-", 54), "",
     paste("Date:", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
     "Producer: R/figures/panels_efferent_cns_output.R",
-    "Source: data/banc/efferent_cns_output.csv (python/influence/efferent_cns_output.py)",
+    "Source: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py)",
     sprintf("y: soma NP-DCV density = soma DCV density from %s (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)", ECO_SD_SRC),
-    sprintf("NP-DCV threshold drawn (BANC, data/peptidergic_threshold.rds): %.4g", dcv_rich_cut("banc")$cut),
+    sprintf("NP-DCV threshold drawn (BANC, data/thresholds/peptidergic_threshold.rds): %.4g", dcv_rich_cut("banc")$cut),
     sprintf("Drawn (CNS output >= 1 and soma NP-DCV density > 0): %d; CNS output but no soma NP-DCV or no score: %d",
             sum(d$cns_output_syn > 0 & (d$soma_np_dcv_density > 0) %in% TRUE),
             sum(d$cns_output_syn > 0 & !((d$soma_np_dcv_density > 0) %in% TRUE))), "",

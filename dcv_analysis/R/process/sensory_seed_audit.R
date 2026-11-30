@@ -7,11 +7,11 @@
 #   below_count_5     it has edges, but none of >= 5 synapses, so the calculator's threshold drops it.
 # An id mismatch would show as a v888 id missing from the v888 tables too; it is checked (metrics, axonal DCV table).
 # AORTA DCV. Axonal whole-cell detections per um^3 of axon (data/banc/banc_888_axonal_dcv_density.csv, the measure of
-# the afferent cut, data/cell_dcv_threshold_banc.rds) and the soma density score (banc_888_soma_dcv_density_scores_v2,
-# the measure of the BANC reference cut, data/peptidergic_threshold.rds$banc_threshold).
+# the afferent cut, data/thresholds/cell_dcv_threshold_banc.rds) and the soma density score (banc_888_soma_dcv_density_scores_v2,
+# the measure of the BANC reference cut, data/thresholds/peptidergic_threshold.rds$banc_threshold).
 #   Rscript R/process/sensory_seed_audit.R
-#   -> data/derived/sensory_seed_coverage_audit.csv (one row per labelled sensory neuron NOT in the graph, with the reason)
-#      data/derived/aorta_seed_audit.csv            (the five CB0991 neurons: graph status, edges, DCV measures, percentiles)
+#   -> data/derived/influence/sensory_seed_coverage_audit.csv (one row per labelled sensory neuron NOT in the graph, with the reason)
+#      data/derived/influence/aorta_seed_audit.csv            (the five CB0991 neurons: graph status, edges, DCV measures, percentiles)
 suppressMessages({ library(dplyr); library(arrow) })
 
 main <- function() {
@@ -26,7 +26,7 @@ main <- function() {
                                                                                  "input_connections", "output_connections")) %>%
     dplyr::transmute(root_id = as.character(.data$banc_888_id), v888_cable_um = .data$l2_cable_length_um,
                      v888_in = .data$input_connections, v888_out = .data$output_connections)
-  reg <- utils::read.csv("settings/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
+  reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
   lab <- ann %>% dplyr::filter(grepl("sensory", .data$super_class), !is.na(.data$cell_function), .data$cell_function != "",
                                .data$cell_function != "unknown_sensory") %>%
     dplyr::inner_join(reg, by = "body_part_sensory") %>% dplyr::distinct(.data$root_id, .keep_all = TRUE) %>%
@@ -41,19 +41,19 @@ main <- function() {
   miss <- lab %>% dplyr::filter(!.data$in_graph)
   utils::write.csv(miss %>% dplyr::select("root_id", "root_id_live", "cell_type", "channel", "reason", "n_edges", "max_edge",
                                           "v888_cable_um", "v888_in", "v888_out", "proofread", "status"),
-                   "data/derived/sensory_seed_coverage_audit.csv", row.names = FALSE)
+                   "data/derived/influence/sensory_seed_coverage_audit.csv", row.names = FALSE)
   message("missing labelled sensory neurons by reason: ", paste(names(table(miss$reason)), table(miss$reason), sep = " ", collapse = "; "))
 
   # ---- aorta ----
   ax <- utils::read.csv("data/banc/banc_888_axonal_dcv_density.csv", colClasses = c(id = "character")) %>%
     dplyr::filter(.data$super_class == "sensory")
-  thr_ax <- readRDS("data/cell_dcv_threshold_banc.rds"); st <- thr_ax$sensory_types
+  thr_ax <- readRDS("data/thresholds/cell_dcv_threshold_banc.rds"); st <- thr_ax$sensory_types
   # 64-bit ids cast to text INSIDE arrow (read as double they collide)
   so <- arrow::read_parquet("data/banc/banc_888_soma_dcv_density_scores_v2.parquet", as_data_frame = FALSE) %>%
     dplyr::mutate(root_id = cast(.data$banc_888_id, arrow::utf8())) %>% dplyr::collect()
   so_all <- so %>% dplyr::filter(!is.na(.data$dcv_density_score))
   # The BANC cut is on soma NP-DCV density; this audit row is all-DCV, so it is compared with the kept all-DCV cut.
-  thr_soma <- readRDS("data/peptidergic_threshold.rds")$all_dcv_threshold_banc
+  thr_soma <- readRDS("data/thresholds/peptidergic_threshold.rds")$all_dcv_threshold_banc
   if (is.null(thr_soma)) stop("sensory_seed_audit: no all_dcv_threshold_banc in the threshold RDS.")
   ao <- lab %>% dplyr::filter(.data$cell_type == "CB0991") %>%
     dplyr::select("root_id", "cell_type", "side", "nerve", "in_graph", "reason", "n_edges", "max_edge", "v888_cable_um", "v888_in", "v888_out") %>%
@@ -68,7 +68,7 @@ main <- function() {
                     mean(so_all$dcv_density_score <= v), 0))
   ty <- st[st$cell_type == "CB0991", ]
   ao$type_median_axonal <- ty$f; ao$type_rank_of_sensory_types <- sum(st$f >= ty$f); ao$n_sensory_types <- nrow(st)
-  utils::write.csv(ao, "data/derived/aorta_seed_audit.csv", row.names = FALSE)
+  utils::write.csv(ao, "data/derived/influence/aorta_seed_audit.csv", row.names = FALSE)
   message(sprintf("CB0991: type median %.2f per um3 axon (cut %.2f), rank %d of %d sensory types", ty$f, thr_ax$threshold,
                   ao$type_rank_of_sensory_types[1], nrow(st)))
 }

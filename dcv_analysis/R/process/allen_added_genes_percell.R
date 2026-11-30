@@ -1,5 +1,5 @@
 # Allen et al. 2026 central brain (GSE296540): per-cell log1p CP10K for the genes figure S6 adds beyond the
-# peptide panel (data/single_cell/s6_added_genes.csv: the S4e volcano labels plus Rab2, Sytbeta, unc-13;
+# peptide panel (data/derived/single_cell/expression_added_genes.csv: the S4e volcano labels plus Rab2, Sytbeta, unc-13;
 # ASB 2026-11-09). The existing per-cell caches (allen_brain_peptides.R, allen_typeII_percell.R) hold the
 # panel genes only, so this writes companion caches keyed on `cell_id`, with the same normalisation:
 # log1p(counts / nCount_RNA * 1e4). One gene already in each cache (`CHECK_GENE`) is recomputed and compared
@@ -16,9 +16,9 @@ source("R/startup/get_gene_panels.R")  # resolve_gene_symbols(): the project gen
 
 # Plus the Arc capsid genes (ASB 2026-11-14, "S6 also has some gaps"): the type-II cache carries Arc1/Arc2 but the
 # central-brain background cache did not, so S6's CX and PI rows could not draw them.
-# Plus the control sets of settings/control_gene_sets.csv (ASB 2026-11-24: glycogen GlyS, GlyP, Glycogenin; mevalonate
+# Plus the control sets of data/reference/control_gene_sets.csv (ASB 2026-11-24: glycogen GlyS, GlyP, Glycogenin; mevalonate
 # Hmgs), written under our spelling; their older symbols are tried as aliases.
-genes <- unique(c(read_csv("data/single_cell/s6_added_genes.csv", show_col_types = FALSE)$gene, "Arc1", "Arc2",
+genes <- unique(c(read_csv("data/derived/single_cell/expression_added_genes.csv", show_col_types = FALSE)$gene, "Arc1", "Arc2",
                   control_gene_sets()$gene))
 CHECK_GENE <- "Ilp2"
 out_dir <- dcv_ext("allen_et_al_2026")

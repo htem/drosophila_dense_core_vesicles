@@ -10,9 +10,9 @@ mapping is read from the drosophila_cell_functions vault's synonym table, matche
 letters and primes; unresolved types are REPORTED. The broad classes Aso sorted (KC-γ, KC-α/β, APL, DPM,
 MBON-α′3) are expanded by hand in BROAD, small enough to check by eye.
 Inputs : dcv_ext("aso_et_al_2019", "GSE139889_Aso_et_al_2019_Supplementary_File_1_r6.34.xlsx")
-         (get_gse139889.sh beside it); <vault>/dev/data/cell_type_synonyms.tsv; settings/np_gene_panel.csv
+         (get_gse139889.sh beside it); <vault>/dev/data/cell_type_synonyms.tsv; data/reference/np_gene_panel.csv
 Outputs: data/single_cell/mb_aso2019_np_expression.csv    one row per Aso cell type
-         data/single_cell/mb_aso2019_type_map.csv         the resolved name mapping, auditable
+         data/derived/single_cell/mb_aso2019_type_map.csv         the resolved name mapping, auditable
          data/single_cell/mb_aso2019_np_per_gene.csv      per-gene means per type
 Run    : python3 python/single_cell/mb_aso_np_expression.py      (from the repo root)
 """
@@ -31,13 +31,13 @@ import openpyxl
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 OUT_DIR = os.path.join(REPO, "data", "single_cell")
 
-# The curated peptide panel: settings/np_gene_panel.csv (ASB, 2026-08-31), gene plus alt spellings.
+# The curated peptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), gene plus alt spellings.
 # Arc1 is deliberately absent: it is not a neuropeptide.
 import csv as _csv
-with open("settings/np_gene_panel.csv") as _f:
+with open("data/reference/np_gene_panel.csv") as _f:
     _np52 = list(_csv.DictReader(_f))
 # The panel's own spellings only; its `alt` column holds ALIASES (passed to resolve_gene_symbols), not
 # extra genes -- listing both made one gene two keys, each written to the output under one spelling.
@@ -271,7 +271,7 @@ def main() -> None:
         expr_rows.append(dict(aso_type=t, n_samples=n, panel_expr_mean=round(mean_expr, 4),
                               n_connectome_types=len(targets)))
 
-    with open(os.path.join(OUT_DIR, "mb_aso2019_type_map.csv"), "w", newline="") as fh:
+    with open(os.path.join(REPO, "data", "derived", "single_cell", "mb_aso2019_type_map.csv"), "w", newline="") as fh:   # tracked mapping; the expression tables stay in the gitignored OUT_DIR
         w = csv.DictWriter(fh, fieldnames=["aso_type", "n_samples", "connectome_cell_type", "resolved_by"])
         w.writeheader(); w.writerows(map_rows)
     with open(os.path.join(OUT_DIR, "mb_aso2019_np_expression.csv"), "w", newline="") as fh:

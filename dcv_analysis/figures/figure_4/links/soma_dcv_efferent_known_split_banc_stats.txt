@@ -3,18 +3,18 @@ Somatic DCV density: light-microscopy-known motor against known visceral efferen
 Date: 2026-11-28 10:30:20
 
 Producer: R/figures/panels_efferent_identity_split.R
-Evidence: data/banc/efferent_lm_evidence.csv (python/influence/efferent_lm_evidence.py), column evidence_class
-Roster:   data/banc/efferent_cns_output.csv (python/influence/efferent_cns_output.py), PSn_u pooled onto PSn
+Evidence: data/derived/influence/efferent_lm_evidence.csv (python/influence/efferent_lm_evidence.py), column evidence_class
+Roster:   data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py), PSn_u pooled onto PSn
 DCV:      banc.dcv.all$banc_soma_dcv_density from the BANC loader.
           CHECKED, not assumed: identical to dcv_density_score in the roster CSV
           (n = 1,018 shared neurons, max |diff| 2.8e-17, r = 1). The loader is used
           because it applies the project's no-in-volume-soma exclusions.
-CUT:      0.013136, FITTED HERE by Youden's J on the known types below -- NOT read from data/peptidergic_threshold.rds.
+CUT:      0.013136, FITTED HERE by Youden's J on the known types below -- NOT read from data/thresholds/peptidergic_threshold.rds.
           fit: AUC 0.884, sensitivity 0.88 on known visceral, specificity 0.85 on known motor.
           It is fitted on these 57 known types and applied unchanged to the unknowns in
           (c), so (c)'s count is out-of-sample. 57 types is a small fit: the SEPARATION
           (AUC) is the result and the cut is only how it is applied.
-For comparison, the paper's DCV-rich threshold, READ from data/peptidergic_threshold.rds
+For comparison, the paper's DCV-rich threshold, READ from data/thresholds/peptidergic_threshold.rds
 $banc_threshold = 0.007137 -- see the caveat block below for why it is not used here.
 
 UNIT: the CELL TYPE, at the median of its scored neurons (DCV-rich is never

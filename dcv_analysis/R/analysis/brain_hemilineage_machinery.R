@@ -8,14 +8,14 @@
 # The 906 MB object is read ONCE; everything needed goes to a small tracked CSV.
 #
 #   Rscript R/analysis/brain_hemilineage_machinery.R
-# Writes: data/single_cell/gse298900_hemilineage_machinery.csv
+# Writes: data/derived/single_cell/gse298900_hemilineage_machinery.csv
 
 suppressMessages({ library(Seurat); library(Matrix); library(dplyr); library(readr) })
 
 source("R/startup/load_light.R")   # dcv_path(); this script is run standalone
 RDS <- file.path(dcv_path("singlecell_root"), "GSE298900_elkahlah_2026_et_al",
                   "GSE298900_Final_integrated.rds")
-OUT <- "data/single_cell/gse298900_hemilineage_machinery.csv"
+OUT <- "data/derived/single_cell/gse298900_hemilineage_machinery.csv"
 # The three the panel's composite uses, plus the rest of the known machinery so a later question
 # does not need this 906 MB load again.
 GENES <- c("amon", "svr", "Cadps", "Phm", "Pal1", "Pal2", "7B2", "IA-2", "dimm", "CrebA")

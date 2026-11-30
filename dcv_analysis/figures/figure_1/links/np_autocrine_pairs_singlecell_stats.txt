@@ -10,5 +10,5 @@ on co-detection rates of 5-25% for most pairs. The panel draws the non-significa
 whether co-occurrence beats chance and hiding the ones that do not would answer a different
 question.
 Pair confidence IS drawn (shape): 42 deorphanized, 6 on weaker evidence.
-Source: data/single_cell/allen_autocrine_pairs.csv (python/autocrine_peptide_receptor.py).
+Source: data/derived/single_cell/allen_autocrine_pairs.csv (python/single_cell/autocrine_peptide_receptor.py).
 NOT re-derived here -- this file only draws the committed table.

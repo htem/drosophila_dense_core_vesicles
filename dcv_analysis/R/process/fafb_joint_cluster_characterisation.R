@@ -5,12 +5,12 @@
 # Cross-dataset check behind the C7/C20 claim (figure 5). For each joint-embedding cluster, the FAFB
 # members' known-peptide fraction (any known_peptides annotation, as in the BANC panel) and the
 # fraction of their outgoing edges (>= 5 synapses) that stay in the cluster, from FAFB's own edgelist.
-# Input: data/banc/banc_dcv_connectivity_umap_joint.rds. Output: data/fafb/fafb_joint_cluster_characterisation.csv
+# Input: data/banc/banc_dcv_connectivity_umap_joint.rds. Output: data/derived/clusters/fafb_joint_cluster_characterisation.csv
 #
 #   Rscript R/process/fafb_joint_cluster_characterisation.R
 suppressMessages({ library(dplyr) })
 
-OUT <- "data/fafb/fafb_joint_cluster_characterisation.csv"
+OUT <- "data/derived/clusters/fafb_joint_cluster_characterisation.csv"
 
 main <- function() {
   source("R/startup/load_light.R", local = FALSE)

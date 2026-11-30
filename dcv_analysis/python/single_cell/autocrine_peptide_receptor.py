@@ -2,7 +2,7 @@
 """How many central-brain neurons carry the receptor for a peptide they themselves express?
 
 Allen et al. 2026 per-cell cache (GSE296540, KCs excluded; written by R/analysis/allen_brain_peptides.R),
-under the curated pairs in settings/peptide_receptor_pairs.csv (published as Supplemental Data 3).
+under the curated pairs in data/reference/peptide_receptor_pairs.csv (published as Supplemental Data 3).
 Per scorable (peptide, receptor) pair: n_pep, n_rec, n_both, fraction of peptide cells with the
 receptor, expected n_both under independence, obs/exp and a hypergeometric P, both raw (>= 1 read)
 and depth-matched (`ds_`, binomial thinning to the 10th-percentile library, 1,071 UMI), since
@@ -12,7 +12,7 @@ among cells with a peptide that has a receptor, and in the amon & svr & Cadps co
 Peptides with no receptor and `contested` pairs are reported as unscorable, not dropped.
 
   .venv-umap/bin/python python/single_cell/autocrine_peptide_receptor.py
-Writes data/single_cell/allen_autocrine_{pairs,summary}.csv
+Writes data/derived/single_cell/allen_autocrine_{pairs,summary}.csv
 """
 from __future__ import annotations
 import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
@@ -28,7 +28,7 @@ from scipy.stats import hypergeom
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import cfg_path  # noqa: E402
+from single_cell.build_single_cell_np_tables import cfg_path  # noqa: E402
 
 BROAD = ("amon", "svr", "Cadps")
 
@@ -44,7 +44,7 @@ def allen_percell() -> str:
 
 
 def main() -> None:
-    pairs = list(csv.DictReader(open(os.path.join(REPO, "settings", "peptide_receptor_pairs.csv"))))
+    pairs = list(csv.DictReader(open(os.path.join(REPO, "data", "reference", "peptide_receptor_pairs.csv"))))
     src = allen_percell()
     print("reading", src, flush=True)
     pc = pd.read_csv(src, low_memory=False)
@@ -103,7 +103,7 @@ def main() -> None:
             "p_hypergeom_enriched_ds": float(hypergeom.sf(n_both2 - 1, N_ds, n_pep2, n_rec2)) if n_pep2 and n_rec2 else np.nan,
         })
     pairs_df = pd.DataFrame(rows).sort_values("frac_pep_cells_with_receptor", ascending=False)
-    out1 = os.path.join(REPO, "data", "single_cell", "allen_autocrine_pairs.csv")
+    out1 = os.path.join(REPO, "data", "derived", "single_cell", "allen_autocrine_pairs.csv")
     pairs_df.to_csv(out1, index=False, float_format="%.6g")
 
     broad = np.ones(N, bool); broad_ds = dm.copy()
@@ -131,7 +131,7 @@ def main() -> None:
         ("max_pairs_per_cell", int(n_pairs_cell.max()), N, "most pairs in one cell"),
     ]
     summ_df = pd.DataFrame(summ, columns=["quantity", "value", "n", "description"])
-    out2 = os.path.join(REPO, "data", "single_cell", "allen_autocrine_summary.csv")
+    out2 = os.path.join(REPO, "data", "derived", "single_cell", "allen_autocrine_summary.csv")
     summ_df.to_csv(out2, index=False, float_format="%.6g")
     print("wrote", out1, "and", out2, flush=True)
     print(summ_df.to_string(index=False))

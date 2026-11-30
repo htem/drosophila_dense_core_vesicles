@@ -18,7 +18,7 @@ import pyarrow.compute as pc
 import pyarrow.feather as feather
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import fetch_data
+from fetch import fetch_data
 
 ID_COLUMN = "banc_888_id"
 # Columns taken from GCS wherever the two copies differ, with the number of neurons expected to change.

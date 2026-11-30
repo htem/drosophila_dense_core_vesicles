@@ -7,9 +7,9 @@
 # Not the same as the connectivity-UMAP clusters in data/derived/clusters/cluster_names.csv.
 #
 #   Rscript R/analysis/banc_super_cluster.R          # refresh the cache
-# Output: data/banc/banc_super_cluster.csv (root_id [v888], super_cluster, cluster, cell_type,
+# Output: data/derived/clusters/banc_super_cluster.csv (root_id [v888], super_cluster, cluster, cell_type,
 #         super_class, root_id_live). Needs BANCTABLE_TOKEN; stops rather than write a partial file.
-OUT <- "data/banc/banc_super_cluster.csv"
+OUT <- "data/derived/clusters/banc_super_cluster.csv"
 
 main <- function() {
   if (!nzchar(Sys.getenv("BANCTABLE_TOKEN")))

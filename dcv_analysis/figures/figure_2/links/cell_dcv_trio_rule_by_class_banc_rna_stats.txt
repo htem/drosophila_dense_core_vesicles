@@ -57,7 +57,7 @@ neuroendocrine cells -- and does not track vesicle load across the cell-type poo
 because most DCV-rich neurons are not dimm+. The fate marker and the cargo-processing
 machinery are not the same axis.
 
-Source: data/single_cell/trio_rule_motor_neuroendocrine.csv
+Source: data/derived/single_cell/trio_rule_motor_neuroendocrine.csv
         (R/analysis/trio_rule_motor_neuroendocrine.R)
 
 |atlas               |region                |group                       | n_cells| n_cells_depth_matched| frac_dcv_rich| frac_trio_ds| frac_amon_ds| frac_dimm_ds| frac_CrebA_ds|

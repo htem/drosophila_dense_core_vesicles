@@ -2,13 +2,13 @@ Primary-neurite trace metrics per cell type: soma pile x clumping (FAFB DCV-rich
 ---------------------------------------------------------------------------------------
 Date: 2026-11-12 20:22:08
 
-Producer: R/figures/panels_fig3_v4_trunk.R panel_pn_pile_clump; metrics python/f3r_trunk_pn_pile_clump.py (caller-free, positions only).
+Producer: R/figures/panels_primary_neurite.R panel_pn_pile_clump; metrics python/presynapse/primary_neurite_pile_clump.py (caller-free, positions only).
 Point = a FAFB DCV-rich cell type, every type with >= 1 neuron having both metrics (median over its neurons); neurons: primary neurite >= 30 um,
 Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).
 soma root, >= 10 NP-DCVs on it (O2 job 938d28da positions); clumping needs the >= 30 NP-DCV cable-table cohort.
 x soma pile = log2((NP-DCVs in the first fifth + 0.5) / (in the last fifth + 0.5)) of the primary neurite (equal-length fifths, so the density
 ratio; 0 = even, > 0 = piled at the soma). y clumping = log2(variance-to-mean ratio of 1-um-bin counts / its mean over 100 caliber-weighted
-shuffles within 10-um blocks), python/f3r_trunk_pn_clumpfree.py; 0 = as clumped as caliber chance. Dashed lines = the shuffle nulls (0).
+shuffles within 10-um blocks), python/presynapse/primary_neurite_clumpfree.py; 0 = as clumped as caliber chance. Dashed lines = the shuffle nulls (0).
 Magenta rings: the f exemplars' types (lLN2X12 is not a DCV-rich type: its point is its own 13 measured neurons, not among the grey types).
 Open diamonds: neurosecretory types (f3r_pools_by_type.csv group neurosecretory, as in i). Alternative y (NP-DCVs per um): figures/exploratory/
 links/cell_dcv_v4_pn_pile_density_fafb (more reproducible, but it measures load, not how the trace is shaped).

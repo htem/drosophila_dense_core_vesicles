@@ -8,9 +8,9 @@ Edges >= MIN_SYN synapses (at >= 1 nearly every interneuron is one hop from a se
 SENSOR = sensory super_class or afferent flow; EFFECTOR = motor or visceral_circulatory (incl.
 ascending_visceral_circulatory); INTRINSIC = everything else.
 DCV-rich = type median soma NP-DCV density (soma DCV score x the neuron's NP share) >= the BANC NP cut
-(data/peptidergic_threshold.json `banc`, fitted on soma_np_dcv_density; >= 2 scored neurons), with the
+(data/thresholds/peptidergic_threshold.json `banc`, fitted on soma_np_dcv_density; >= 2 scored neurons), with the
 background rate over intrinsic types reported beside it as an enrichment.
-Writes data/banc/sensor_intrinsic_effector_{paths,summary}.csv.
+Writes data/derived/influence/sensor_intrinsic_effector_{paths,summary}.csv.
 
     python3 python/influence/sensor_intrinsic_effector_paths.py
 """
@@ -22,9 +22,9 @@ import pyarrow.feather as fe
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
 EL = "data/banc/banc_888_edgelist_simple_v3.feather"
-OUT = "data/banc/sensor_intrinsic_effector_paths.csv"
-THR_JSON = "data/peptidergic_threshold.json"
-NP_SHARE = "data/derived/np_dcv_soma_density_banc.csv.gz"   # per-nucleus NP share (O2 script fig2_final/triage/np_soma_density.py)
+OUT = "data/derived/influence/sensor_intrinsic_effector_paths.csv"
+THR_JSON = "data/thresholds/peptidergic_threshold.json"
+NP_SHARE = "data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz"   # per-nucleus NP share (O2 script fig2_final/triage/np_soma_density.py)
 
 SENSORY = ("sensory", "sensory_ascending")
 EFFECTOR = ("motor", "visceral_circulatory", "ascending_visceral_circulatory")
@@ -134,7 +134,7 @@ def main():
         "dcv_rich_threshold": THR,
         "density_metric": "soma_np_dcv_density",
     }])
-    out2 = "data/banc/sensor_intrinsic_effector_summary.csv"
+    out2 = "data/derived/influence/sensor_intrinsic_effector_summary.csv"
     summ.to_csv(out2, index=False)
     print(f"wrote {out2}")
 

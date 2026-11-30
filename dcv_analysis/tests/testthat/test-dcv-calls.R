@@ -29,7 +29,7 @@ test_that("unscored neurons and unnamed types are excluded before the call", {
 })
 
 test_that("the committed threshold file carries the fields the paper uses", {
-  th <- readRDS(file.path(REPO, "data/peptidergic_threshold.rds"))
+  th <- readRDS(file.path(REPO, "data/thresholds/peptidergic_threshold.rds"))
   for (k in c("threshold", "banc_threshold")) {
     expect_true(is.numeric(th[[k]]) && length(th[[k]]) == 1, info = k)
     expect_gt(th[[k]], 0)
@@ -47,7 +47,7 @@ test_that("dcv_rich_cut() pairs the cut with the NP-DCV column and refuses an RD
   e <- new.env()
   for (x in ex) if (is.call(x) && identical(x[[1]], as.name("<-")) && identical(as.character(x[[2]]), "dcv_rich_cut")) eval(x, e)
   expect_true(exists("dcv_rich_cut", envir = e, inherits = FALSE))
-  th <- readRDS(file.path(REPO, "data/peptidergic_threshold.rds"))
+  th <- readRDS(file.path(REPO, "data/thresholds/peptidergic_threshold.rds"))
   rb <- e$dcv_rich_cut("banc", th); rf <- e$dcv_rich_cut("fafb", th)
   expect_equal(rb$cut, th$banc_threshold); expect_equal(rb$col, th$density_col_banc)
   expect_equal(rf$cut, th$threshold);      expect_equal(rf$col, th$density_col_fafb)

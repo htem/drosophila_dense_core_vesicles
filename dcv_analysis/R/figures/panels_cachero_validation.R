@@ -41,7 +41,7 @@
 #   source("R/startup/load_light.R"); source("R/figures/panels_cachero_validation.R"); build_cachero_validation()
 # =============================================================================
 source("R/startup/load_light.R")
-if (!exists(".hx_log_labels")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 # patchwork must be ATTACHED, not just available: panel (b) composes with `pB1 | pB2`, and
 # `|` is an S3/S7 operator method that only dispatches once the package is on the search
 # path. `patchwork::plot_annotation()` works either way, which is what hid this -- the file
@@ -63,7 +63,7 @@ suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(rea
 # stages -- cannot be computed for this axis and are omitted rather than drawn at zero width.
 # The cerebral arm goes the same way for the same reason. Adding mean_Nplp1 to
 # cachero_hemilineage_metrics_by_stage.csv would restore both.
-SWITCH_RATES <- "data/single_cell/three_region_rule_predicted_rates.csv"
+SWITCH_RATES <- "data/derived/single_cell/three_region_rule_predicted_rates.csv"
 SWITCH_SCORE <- "Nplp1"
 SWITCH_REGION <- "nerve cord"
 # COLOURS COME FROM settings/paper_colours.csv, NOT FROM LITERALS (ASB, 2026-09-28: "Make sure
@@ -357,7 +357,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   # The CI endpoints are pushed through the SAME within-series ECDF rather than dropped: a rank
   # transform is monotone, so the interval maps exactly and the error bars ASB asked for in both
   # dimensions survive the change of axis.
-  BRAIN_MACH <- "data/single_cell/gse298900_hemilineage_machinery.csv"
+  BRAIN_MACH <- "data/derived/single_cell/gse298900_hemilineage_machinery.csv"
   mb <- NULL
   if (!file.exists(BRAIN_MACH)) {
     warning("panels_cachero_validation: ", BRAIN_MACH, " ABSENT -- the CEREBRAL arm is omitted, ",
@@ -642,7 +642,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   # DCV-RICH THRESHOLD AND PERCENTILE GUIDES (style review 2026-11-09, criteria 7 and 14): the y axis is soma DCV
   # density, so it carries BANC's threshold and the dotted percentiles of BANC's scored neurons that fall in view,
   # labelled at the right end above each line, as on S4(a, b, d).
-  .thrA <- readRDS("data/peptidergic_threshold.rds")$banc_threshold
+  .thrA <- readRDS("data/thresholds/peptidergic_threshold.rds")$banc_threshold
   .yrA  <- range(c(mg$banc_med_dcv, mg$banc_dcv_lo, mg$banc_dcv_hi), na.rm = TRUE)
   .pctA <- .pct_h_ref(bc$banc_soma_dcv_density[is.finite(bc$banc_soma_dcv_density) & bc$banc_soma_dcv_density > 0],
                       c(50, 75, 95, 99))$all
@@ -920,7 +920,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
               "of a hemilineage's cells with Nplp1 detected after thinning to 2,817 UMI. It is the",
               "IDENTICAL quantity panel (b) draws as a regional rate -- same gene, same depth, same",
               "definition -- and it is READ from the calibration producer's own per-population",
-              "output (data/single_cell/three_region_rule_predicted_rates.csv) rather than",
+              "output (data/derived/single_cell/three_region_rule_predicted_rates.csv) rather than",
               "recomputed here, so the two panels cannot disagree about what the rule calls.",
               "",
               "WHAT IT REPLACED, AND WHY THE SWAP WAS NOT A PREFERENCE. Until 2026-09-25 x was the",

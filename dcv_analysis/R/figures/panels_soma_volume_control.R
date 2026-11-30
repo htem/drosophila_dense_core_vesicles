@@ -23,7 +23,7 @@ suppressMessages({ library(ggplot2); library(dplyr); library(patchwork) })
     geom_smooth(method = "lm", colour = house_col("ink"), linewidth = 0.5, se = FALSE) +
     # label_log on both axes (design review 2026-10-07): FAFB drew "1e-01" while BANC drew
     # "0.100" on the same row. The red dashed line is that connectome's DCV-rich threshold
-    # (criterion 14), from data/peptidergic_threshold.rds.
+    # (criterion 14), from data/thresholds/peptidergic_threshold.rds.
     # HOUSE AXES (2026-10-16): plain decimals on the DCV axis, short-scale counts (1K, 1M) on the
     # volume axis, whose eight decades would print as nine-digit numbers in plain form.
     # PLAIN NUMBERS, "1,000" not "1K" (aesthetic review 2026-11-04): both volumes are in um^3 now (four decades, not
@@ -86,10 +86,10 @@ suppressMessages({ library(ggplot2); library(dplyr); library(patchwork) })
     theme_house(legend = "none")
 }
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 .vol_stats <- list()   # filled by .one(): rho and n per connectome, for the stats sidecar
 build_soma_volume_control <- function() {
-  .thr <- readRDS("data/peptidergic_threshold.rds")
+  .thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
   # BOTH IN um^3 (2026-11-01 review, S4b: FAFB was the meta's native soma_volume, 1K-10M, beside BANC's um^3,
   # under one "native units" label). FAFB now reads the DCV export's soma_vol_um3 (fafb_load_meta.R).
   .fv <- if ("soma_volume_um3" %in% names(fafb.meta)) "soma_volume_um3" else {

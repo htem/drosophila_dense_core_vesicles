@@ -50,5 +50,5 @@ where a population MEAN is rank-correlated against DCV count, yet is detected in
 ALL THREE ARMS ARE NOW cp10k, and every scored gene is measured per cell in all three
 (ASB, 2026-09-09). The brain comes from GSE298900's counts layer for that reason.
 Ambiguous mappings are POOLED ON BOTH SIDES (ASB, 2026-09-08).
-Source: data/single_cell/three_region_rule_calibration.csv
-  (python/three_region_rule_calibration.py)
+Source: data/derived/single_cell/three_region_rule_calibration.csv
+  (python/single_cell/three_region_rule_calibration.py)

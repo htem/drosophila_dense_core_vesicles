@@ -3,7 +3,7 @@ Proctolin enrichment in motor neurons, two atlases
 Date: 2026-11-24 23:40:32
 Motor call: rhea & futsch & twit all detected (Nguyen et al. 2024), the same
 definition behind mn_brain_n and mn_vnc_any_peptide_frac.
-Genes restricted to settings/np_gene_panel.csv; every scored gene is ranked (no
+Genes restricted to data/reference/np_gene_panel.csv; every scored gene is ranked (no
 detection floor) on DEPTH-MATCHED enrichment; fractions are depth-matched too.
 ci_lo/ci_hi: 95% log-scale interval on the ratio of detection fractions.
 Detection rule: detected = at least 1 read in a cell (after depth matching to 1,071 UMI (brain) and 6,383 UMI (nerve cord)).

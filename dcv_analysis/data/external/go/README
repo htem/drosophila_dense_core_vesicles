@@ -1,4 +1,0 @@
-GO annotations for python/single_cell/go_rank_enrichment_gene_scan.py (fetched 2026-10-20; regenerable, gitignored):
-  curl -sSfL -o data/external/go/fb.gaf.gz    http://current.geneontology.org/annotations/fb.gaf.gz
-  curl -sSfL -o data/external/go/go-basic.obo http://purl.obolibrary.org/obo/go/go-basic.obo
-Both files change with each GO release, so re-fetching can move individual q values.

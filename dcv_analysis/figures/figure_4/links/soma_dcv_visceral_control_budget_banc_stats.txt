@@ -3,7 +3,7 @@ Visceral-control ANs and DNs: how much of their traffic touches efferent neurons
 
 Date: 2026-11-09 22:06:19
 Producer: R/figures/panels_visceral_control_budget.R
-Sources: data/banc/banc_super_cluster.csv; data/banc/banc_888_edgelist_simple_v3.feather
+Sources: data/derived/clusters/banc_super_cluster.csv; data/banc/banc_888_edgelist_simple_v3.feather
 Panels: soma_dcv_visceral_control_output_budget_banc, ...input_budget_banc
 
 Members: 91 neurons in 26 cell types (67 ascending, 24 descending)

@@ -6,7 +6,7 @@ cell_stream_fafb.py on origin/kmd): every vesicle once, at its widest section (`
 of isotropic bins, then the MAXIMUM over the slabs along the viewing axis. The export is 19-20 GB per dataset,
 so the laptop cannot re-bin it; the 2D result is 70-80 KB.
 
-Writes data/derived/cell_dcv_map_bins.csv (one row per occupied bin) and cell_dcv_map_totals.csv.
+Writes data/derived/maps/cell_dcv_map_bins.csv (one row per occupied bin) and cell_dcv_map_totals.csv.
 NB cnt.sum() is the sum of per-column MAXIMA, not a detection count (KMD's sidecars printed it as "vesicles",
 15,752,499 for FAFB); the real count is the per-root table's n_vesicles, 211,439,033 for FAFB.
 
@@ -36,5 +36,5 @@ for ds in ("fafb", "banc"):
     totals.append({"dataset": ds, "bin_um": round(float(xe[1] - xe[0]), 4), "n_bins_occupied": len(ix),
                    "n_detections": int(per_root.n_vesicles.sum()), "source_commit": COMMIT})
     print(totals[-1])
-pd.concat(bins).to_csv("data/derived/cell_dcv_map_bins.csv", index=False)
-pd.DataFrame(totals).to_csv("data/derived/cell_dcv_map_totals.csv", index=False)
+pd.concat(bins).to_csv("data/derived/maps/cell_dcv_map_bins.csv", index=False)
+pd.DataFrame(totals).to_csv("data/derived/maps/cell_dcv_map_totals.csv", index=False)

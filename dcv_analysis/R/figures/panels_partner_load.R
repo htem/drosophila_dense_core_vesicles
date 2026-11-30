@@ -154,7 +154,7 @@ build_partner_load_panel <- function() {
             format(s$n_neurons, big.mark = ","), format(s$n_partner_types, big.mark = ",")),
     sprintf("Median mean-load per synapse: axon %.3f, dendrite %.3f",
             s$mean_load_250_by_compartment$axon, s$mean_load_250_by_compartment$dendrite),
-    sprintf("Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s). %s",
+    sprintf("Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s). %s",
             s$efferent_excluded$n_neurons, s$efferent_excluded$n_types,
             paste(s$efferent_excluded$types, collapse = ", "),
             "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."),

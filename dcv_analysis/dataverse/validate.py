@@ -27,7 +27,7 @@ Checks
      match the inventory (recomputed); no stray files in the stage; for gs:// sources whose
      metadata carries an md5, the staged md5 equals it.
   6. every DEPOSIT row has a documentation/<name>.md whose frontmatter md5 matches the stage.
-  7. settings/data_sources.csv and this manifest agree: every deposit_path in the resolver's table
+  7. data/sources/data_sources.csv and this manifest agree: every deposit_path in the resolver's table
      names a DEPOSIT or HOLD row, and every public_url is anonymous https.
   8. every script a row names as its producer exists at this tree. A WARN: a deposit can cite a
      producer in another repo, but a path in this repo that is gone is a dangling provenance claim.
@@ -86,7 +86,7 @@ def check_manifest(rows):
 def check_resolver(rows):
     """Check 7: the resolver's table and the manifest name the same deposit paths."""
     planned = {dvlib.deposit_path(r): r for r in rows if r["action"] in ("DEPOSIT", "HOLD") and r["deposit_name"]}
-    table = dvlib.REPO / "settings" / "data_sources.csv"
+    table = dvlib.REPO / "data" / "sources" / "data_sources.csv"
     with open(table, newline="") as fh:
         sources = list(csv.DictReader(fh))
     checked = 0
@@ -102,7 +102,7 @@ def check_resolver(rows):
                 if r["action"] == "DEPOSIT" and r["package"] != "zip" and path not in in_table
                 and r["source_type"] != "repo"]
     if unrouted:
-        warn(f"{len(unrouted)} DEPOSIT rows have no row in settings/data_sources.csv, so their readers use a "
+        warn(f"{len(unrouted)} DEPOSIT rows have no row in data/sources/data_sources.csv, so their readers use a "
              f"cluster path or a key rather than the resolver: {unrouted}")
     return f"{checked} of {len(sources)} table rows carry a deposit_path"
 

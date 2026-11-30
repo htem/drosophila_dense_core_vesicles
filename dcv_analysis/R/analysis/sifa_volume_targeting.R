@@ -168,12 +168,12 @@ mark_dcv_release_sites <- function(radius = 200) {
 }
 
 # --- Canary check: do cell types with KNOWN SIFaR receptor expression get apposed? --------------
-# data/derived/sifa/sifaR_known_types.csv lists central-brain cell types with measured SIFamide-receptor
+# data/reference/sifar_known_types.csv lists central-brain cell types with measured SIFamide-receptor
 # (SIFaR) expression from purified (split-GAL4) transcriptomes. If the spatial apposition analysis is
 # finding real targets, high-SIFaR types should be more apposed to SIFa DCVs than SIFaR-absent ones.
 # This is a positive/negative control set (a validation, not a filter).
 check_sifaR_canaries <- function(X = 500) {
-  sr <- readr::read_csv("data/derived/sifa/sifaR_known_types.csv", show_col_types = FALSE)
+  sr <- readr::read_csv("data/reference/sifar_known_types.csv", show_col_types = FALSE)
   f <- sprintf("data/derived/sifa/sifa_targets_x%d.csv", X)
   if (!file.exists(f)) { message("no candidate table at X=", X); return(invisible()) }
   cand <- readr::read_csv(f, col_types = readr::cols(root_783 = "c", .default = readr::col_guess()))

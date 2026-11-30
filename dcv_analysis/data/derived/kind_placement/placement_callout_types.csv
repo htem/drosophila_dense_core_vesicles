@@ -1,0 +1,211 @@
+# settings/placement_callout_types.csv -- the ONE Figure 3 call-out list (R/analysis/placement_callout_types.R; ASB 2026-11-19, 'independent families').
+# Families: placement = 3i + 3m (one family), transit = 3g, membrane = 3k, cytoneme = 3d; each analysis' outliers by its own panel rule.
+# scope 'all' (every Figure 3 main type panel, S11 / S12 where they name types): the anchors (s-LNv [s-LNv_a + s-LNv_b, one label],
+# l-LNv, DN1a, DN1pA, EL, EPG, SIFa = DNc01 + DNc02 one label) + non-neurosecretory types that are outliers in >= 2 FAMILIES.
+# scope '3d,3e': the mesh / EM-verified cytoneme tiles OCC02b, Dm20, KCg-m, DNc01, IbSpsP (dagger: S11 EM-proof check failed).
+# Neurosecretory types: one group label, never named. include = TRUE rows are the names; panels read include + scope.
+# EXCEPTIONS (ASB 2026-11-20: 'Outliers in k need to be identified'; 'Same with some of the more extreme outliers in g'): 3k and 3g ALSO
+# name their own extreme types in neutral dark grey beside the list (list types keep the call-out style). 3k: every BANC type above the
+# trend at BH q < 0.05, every other type with >= 3 neurons above 22% apposed, and the 2 lowest by z (>= 3 neurons); dagger = split
+# soma (SEZ_NSC_CAPA named without it, dagger beside its point). 3g: the 5 largest standardised residuals on each side, core types
+# with >= 3 neurons. Producers: R/figures/panels_membrane_density.R (.mdp_extra), R/figures/panels_primary_neurite_vs_presyn.R (.pnp_extra).
+"cell_type","label","reason","analyses_flagged","families_flagged","datasets","include","scope","anchor","tile","n_families","n_flagged","n_reproduced","extremity","nsc","em_fail"
+"DN1pA","DN1pA","anchor (independent evidence)","3d census (+FAFB, reproduced); 3i extrasynaptic pool (+FAFB, reproduced)","cytoneme+placement","banc+fafb",TRUE,"all",TRUE,FALSE,2,2,2,0.961,FALSE,FALSE
+"l-LNv","l-LNv","anchor (independent evidence)","3d census (+FAFB, reproduced); 3i extrasynaptic pool (+FAFB, reproduced)","cytoneme+placement","banc+fafb",TRUE,"all",TRUE,FALSE,2,2,2,0.958,FALSE,FALSE
+"EL","EL","anchor (independent evidence)","3i extrasynaptic pool (+FAFB, reproduced); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",TRUE,"all",TRUE,FALSE,1,2,2,0.998,FALSE,FALSE
+"s-LNv","s-LNv","anchor (independent evidence)","3i extrasynaptic pool (+FAFB, reproduced); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",TRUE,"all",TRUE,FALSE,1,2,2,0.978,FALSE,FALSE
+"DN1a","DN1a","anchor (independent evidence)","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",TRUE,"all",TRUE,FALSE,1,1,1,0.979,FALSE,FALSE
+"EPG","EPG","anchor (independent evidence)","3i extrasynaptic pool (+FAFB)","placement","fafb",TRUE,"all",TRUE,FALSE,1,1,0,0.888,FALSE,FALSE
+"DNc01","SIFa","anchor (SIFa, one label)","","","",TRUE,"all",TRUE,TRUE,0,0,0,0,FALSE,FALSE
+"DNc02","SIFa","anchor (SIFa, one label)","","","",TRUE,"all",TRUE,FALSE,0,0,0,0,FALSE,FALSE
+"Lat","Lat","outlier in 2 families (placement+transit)","3g PN vs presynapse (-BANC, reproduced); 3i extrasynaptic pool (+FAFB, reproduced)","placement+transit","banc+fafb",TRUE,"all",FALSE,FALSE,2,2,2,0.998,FALSE,FALSE
+"CB1026","CB1026","outlier in 2 families (placement+transit)","3g PN vs presynapse (+BANC, reproduced); 3i extrasynaptic pool (+FAFB, reproduced)","placement+transit","banc+fafb",TRUE,"all",FALSE,FALSE,2,2,2,0.998,FALSE,FALSE
+"OCC02b","OCC02b","cytoneme tile (mesh / EM verified), named on 3d and 3e only","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",TRUE,"3d,3e",FALSE,TRUE,1,1,1,0.912,FALSE,FALSE
+"Dm20","Dm20","cytoneme tile (mesh / EM verified), named on 3d and 3e only","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",TRUE,"3d,3e",FALSE,TRUE,1,1,1,0.887,FALSE,FALSE
+"IbSpsP","IbSpsP†","cytoneme tile (mesh / EM verified), named on 3d and 3e only; S11 EM-proof check failed: named with the dagger","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",TRUE,"3d,3e",FALSE,TRUE,1,1,1,0.842,FALSE,TRUE
+"KCg-m","KCg-m","cytoneme tile (mesh / EM verified), named on 3d and 3e only","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",TRUE,"3d,3e",FALSE,TRUE,1,1,1,0.311,FALSE,FALSE
+"CB0878","CB0878","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced); 3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,2,0.996,FALSE,FALSE
+"FB6A","FB6A","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,2,0.977,FALSE,FALSE
+"SMP338,SMP534","SMP338,SMP534","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,2,0.966,FALSE,FALSE
+"SLP403","SLP403","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.999,FALSE,FALSE
+"Sm15","Sm15","outlier in 1 family (placement): not named","3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.999,FALSE,FALSE
+"CB2748","CB2748","neurosecretory: group label only","3k membrane apposition (+BANC, reproduced)","membrane","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.997,TRUE,FALSE
+"l_NSC_ITP","l_NSC_ITP","neurosecretory: group label only","3k membrane apposition (+BANC, reproduced)","membrane","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.996,TRUE,FALSE
+"PPL106","PPL106","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.996,FALSE,FALSE
+"Pm09","Pm09","outlier in 1 family (placement): not named","3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.996,FALSE,FALSE
+"CB1230","CB1230","outlier in 1 family (transit): not named","3g PN vs presynapse (+BANC, reproduced)","transit","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.995,FALSE,FALSE
+"SEZ_NSC_CAPA","SEZ_NSC_CAPA","neurosecretory: group label only","3k membrane apposition (+BANC, reproduced)","membrane","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.994,TRUE,FALSE
+"AVLP219b","AVLP219b","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.994,FALSE,FALSE
+"OA-VUMa3","OA-VUMa3","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.991,FALSE,FALSE
+"CB2616","CB2616","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,1,0.991,FALSE,FALSE
+"CB1095","CB1095","outlier in 1 family (transit): not named","3g PN vs presynapse (+BANC, reproduced)","transit","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.991,FALSE,FALSE
+"FB4L","FB4L","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.989,FALSE,FALSE
+"hDeltaK","hDeltaK","outlier in 1 family (transit): not named","3g PN vs presynapse (+BANC, reproduced)","transit","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.988,FALSE,FALSE
+"SMP181","SMP181","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.986,FALSE,FALSE
+"AVLP219c","AVLP219c","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.986,FALSE,FALSE
+"Li11","Li11","outlier in 1 family (placement): not named","3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.986,FALSE,FALSE
+"FB5W","FB5W","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC, reproduced)","membrane","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.986,FALSE,FALSE
+"CB2573","CB2573","outlier in 1 family (transit): not named","3g PN vs presynapse (+BANC, reproduced)","transit","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.984,FALSE,FALSE
+"SMP588","SMP588","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.983,FALSE,FALSE
+"PPL107","PPL107","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.982,FALSE,FALSE
+"AVLP107","AVLP107","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,1,0.981,FALSE,FALSE
+"CB3529","CB3529","outlier in 1 family (transit): not named","3g PN vs presynapse (+BANC, reproduced)","transit","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.981,FALSE,FALSE
+"FC1D","FC1D","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,2,1,0.979,FALSE,FALSE
+"CB1930","CB1930","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.979,FALSE,FALSE
+"LHPV1c1","LHPV1c1","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.976,FALSE,FALSE
+"OA-VUMa1","OA-VUMa1","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.974,FALSE,FALSE
+"cLM01","cLM01","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.972,FALSE,FALSE
+"CB2422","CB2422","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.971,FALSE,FALSE
+"MB-C1","MB-C1","outlier in 1 family (placement): not named","3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.97,FALSE,FALSE
+"SLP444","SLP444","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.968,FALSE,FALSE
+"CB1223","CB1223","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.966,FALSE,FALSE
+"SMP535","SMP535","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.966,FALSE,FALSE
+"FB6C","FB6C","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.964,FALSE,FALSE
+"SMP592","SMP592","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.964,FALSE,FALSE
+"cM08a","cM08a","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.963,FALSE,FALSE
+"DSKMP3","DSKMP3","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.962,FALSE,FALSE
+"cM08b","cM08b","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.959,FALSE,FALSE
+"CB1945","CB1945","outlier in 1 family (placement): not named","3m band O/E (-FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.959,FALSE,FALSE
+"v2LN36","v2LN36","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.957,FALSE,FALSE
+"LHAV4d1","LHAV4d1","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.956,FALSE,FALSE
+"FB6I","FB6I","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.954,FALSE,FALSE
+"CB1037","CB1037","outlier in 1 family (placement): not named","3m band O/E (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.954,FALSE,FALSE
+"cM03","cM03","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.946,FALSE,FALSE
+"SLP056","SLP056","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.943,FALSE,FALSE
+"CB0877","CB0877","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.94,FALSE,FALSE
+"CB0159","CB0159","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.938,FALSE,FALSE
+"CB1984","CB1984","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.936,FALSE,FALSE
+"CB0684","CB0684","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.935,FALSE,FALSE
+"CB0579","CB0579","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.933,FALSE,FALSE
+"SMP590","SMP590","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.931,FALSE,FALSE
+"CB2648","CB2648","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.929,FALSE,FALSE
+"CB0113","CB0113","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.926,FALSE,FALSE
+"CB0288","CB0288","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.924,FALSE,FALSE
+"cM09","cM09","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.921,FALSE,FALSE
+"CB0232","CB0232","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.919,FALSE,FALSE
+"AVLP594","AVLP594","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.915,FALSE,FALSE
+"CB0532","CB0532","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.914,FALSE,FALSE
+"CB0153","CB0153","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.913,FALSE,FALSE
+"CL107","CL107","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.905,FALSE,FALSE
+"aMe13","aMe13","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.897,FALSE,FALSE
+"CB2928","CB2928","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.895,FALSE,FALSE
+"AVLP215","AVLP215","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.892,FALSE,FALSE
+"SMP335","SMP335","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.89,FALSE,FALSE
+"SLP066","SLP066","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.884,FALSE,FALSE
+"SLP300b","SLP300b","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.883,FALSE,FALSE
+"SLP131","SLP131","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.881,FALSE,FALSE
+"CB2105","CB2105","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.878,FALSE,FALSE
+"CB3812","CB3812","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.877,FALSE,FALSE
+"CB1948","CB1948","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.872,FALSE,FALSE
+"SLP004","SLP004","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.871,FALSE,FALSE
+"CB0722","CB0722","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.869,FALSE,FALSE
+"CB1444","CB1444","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.867,FALSE,FALSE
+"LHPV6a10","LHPV6a10","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.866,FALSE,FALSE
+"s-LNv_b","s-LNv","outlier in 1 family (cytoneme): not named","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.842,FALSE,FALSE
+"CB1049","CB1049","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.834,FALSE,FALSE
+"SLP076","SLP076","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.833,FALSE,FALSE
+"CB3163","CB3163","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.831,FALSE,FALSE
+"SMP334","SMP334","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.83,FALSE,FALSE
+"CB3751","CB3751","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.829,FALSE,FALSE
+"LHPV6l2","LHPV6l2","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.826,FALSE,FALSE
+"SLP060","SLP060","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.825,FALSE,FALSE
+"SLP065","SLP065","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.823,FALSE,FALSE
+"SLP075","SLP075","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.821,FALSE,FALSE
+"CB1057","CB1057","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.819,FALSE,FALSE
+"CB1775","CB1775","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.818,FALSE,FALSE
+"IB094","IB094","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.817,FALSE,FALSE
+"SLPpm3_P01","SLPpm3_P01","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.815,FALSE,FALSE
+"SLPpm3_S01","SLPpm3_S01","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.814,FALSE,FALSE
+"VES012","VES012","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.807,FALSE,FALSE
+"CRZ01,CRZ02","CRZ01,CRZ02","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB, reproduced)","placement","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.805,FALSE,FALSE
+"Lawf1","Lawf1","outlier in 1 family (cytoneme): not named","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.567,FALSE,FALSE
+"MLt5","MLt5","outlier in 1 family (cytoneme): not named","3d census (+FAFB, reproduced)","cytoneme","banc+fafb",FALSE,"",FALSE,FALSE,1,1,1,0.503,FALSE,FALSE
+"FB3A","FB3A","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,1,FALSE,FALSE
+"m_NSC_DILP","m_NSC_DILP","neurosecretory: group label only","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.999,TRUE,FALSE
+"m_NSC_DMS","m_NSC_DMS","neurosecretory: group label only","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.998,TRUE,FALSE
+"AN09A005","AN09A005","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.995,FALSE,FALSE
+"CB2700","CB2700","outlier in 1 family (transit): not named","3g PN vs presynapse (-BANC)","transit","banc",FALSE,"",FALSE,FALSE,1,1,0,0.995,FALSE,FALSE
+"lLN2X06","lLN2X06","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,2,0,0.994,FALSE,FALSE
+"EFFabg38","EFFabg38","neurosecretory: group label only","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.993,TRUE,FALSE
+"ENXXX012","ENXXX012","neurosecretory: group label only","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.992,TRUE,FALSE
+"CB1372","CB1372","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.991,FALSE,FALSE
+"CB2238","CB2238","outlier in 1 family (transit): not named","3g PN vs presynapse (-BANC)","transit","banc",FALSE,"",FALSE,FALSE,1,1,0,0.991,FALSE,FALSE
+"EN27X010","EN27X010","neurosecretory: group label only","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.991,TRUE,FALSE
+"AN27X013","AN27X013","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.99,FALSE,FALSE
+"SNpp54","SNpp54","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.989,FALSE,FALSE
+"CB0943","CB0943","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.989,FALSE,FALSE
+"lLN2P","lLN2P","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,2,0,0.989,FALSE,FALSE
+"ANXXX019","ANXXX019","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.988,FALSE,FALSE
+"Sm30","Sm30","outlier in 1 family (transit): not named","3g PN vs presynapse (-BANC)","transit","banc",FALSE,"",FALSE,FALSE,1,1,0,0.988,FALSE,FALSE
+"AN_multi_124","AN_multi_124","outlier in 1 family (membrane): not named","3k membrane apposition (+BANC)","membrane","banc",FALSE,"",FALSE,FALSE,1,1,0,0.987,FALSE,FALSE
+"CB0629","CB0629","outlier in 1 family (transit): not named","3g PN vs presynapse (-BANC)","transit","banc",FALSE,"",FALSE,FALSE,1,1,0,0.984,FALSE,FALSE
+"mAL4","mAL4","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.984,FALSE,FALSE
+"CB1902","CB1902","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.981,FALSE,FALSE
+"aMe1","aMe1","outlier in 1 family (transit): not named","3g PN vs presynapse (-BANC)","transit","banc",FALSE,"",FALSE,FALSE,1,1,0,0.981,FALSE,FALSE
+"Sm27","Sm27","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.976,FALSE,FALSE
+"OA-AL2i4","OA-AL2i4","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.975,FALSE,FALSE
+"CB1160","CB1160","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.974,FALSE,FALSE
+"CB2138","CB2138","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.974,FALSE,FALSE
+"FB6D","FB6D","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.973,FALSE,FALSE
+"CB1345","CB1345","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.969,FALSE,FALSE
+"CB0932","CB0932","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.964,FALSE,FALSE
+"CB3470","CB3470","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.961,FALSE,FALSE
+"SIP014,SIP016","SIP014,SIP016","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.961,FALSE,FALSE
+"mAL_f1","mAL_f1","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.959,FALSE,FALSE
+"CB2816","CB2816","outlier in 1 family (placement): not named","3m band O/E (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.956,FALSE,FALSE
+"lLN2X03","lLN2X03","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB); 3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,2,0,0.956,FALSE,FALSE
+"PLP199","PLP199","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.954,FALSE,FALSE
+"Sm31","Sm31","outlier in 1 family (placement): not named","3m band O/E (-FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.95,FALSE,FALSE
+"LHCENT1","LHCENT1","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.95,FALSE,FALSE
+"CB0066","CB0066","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.942,FALSE,FALSE
+"CB1089","CB1089","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.937,FALSE,FALSE
+"FB5L","FB5L","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.932,FALSE,FALSE
+"SMP458","SMP458","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.927,FALSE,FALSE
+"CB1537","CB1537","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.925,FALSE,FALSE
+"CB0699","CB0699","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.92,FALSE,FALSE
+"SLP024a","SLP024a","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.911,FALSE,FALSE
+"CB1083","CB1083","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.904,FALSE,FALSE
+"SLP463","SLP463","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.903,FALSE,FALSE
+"CB1722","CB1722","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.901,FALSE,FALSE
+"CB3245","CB3245","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.9,FALSE,FALSE
+"SLP221","SLP221","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.899,FALSE,FALSE
+"v2LN30","v2LN30","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.898,FALSE,FALSE
+"CB3393","CB3393","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.893,FALSE,FALSE
+"Sm34","Sm34","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.887,FALSE,FALSE
+"CB2220","CB2220","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.885,FALSE,FALSE
+"SLP206","SLP206","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.882,FALSE,FALSE
+"CB0602","CB0602","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.879,FALSE,FALSE
+"ATL017,ATL018","ATL017,ATL018","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.876,FALSE,FALSE
+"CB3156","CB3156","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.873,FALSE,FALSE
+"CB2898","CB2898","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.868,FALSE,FALSE
+"l2LN22","l2LN22","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.862,FALSE,FALSE
+"CB0446","CB0446","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.86,FALSE,FALSE
+"SLP365","SLP365","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.858,FALSE,FALSE
+"CB0993","CB0993","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.857,FALSE,FALSE
+"CB3319","CB3319","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.856,FALSE,FALSE
+"CB1117","CB1117","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.855,FALSE,FALSE
+"SLP458","SLP458","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.853,FALSE,FALSE
+"CB1009","CB1009","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.851,FALSE,FALSE
+"SMP276","SMP276","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.85,FALSE,FALSE
+"SLP224","SLP224","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.849,FALSE,FALSE
+"LHPV5e2","LHPV5e2","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.847,FALSE,FALSE
+"LHAV4l1","LHAV4l1","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.846,FALSE,FALSE
+"v2LN32","v2LN32","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.845,FALSE,FALSE
+"SLP385","SLP385","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.844,FALSE,FALSE
+"CB1838","CB1838","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.842,FALSE,FALSE
+"CB2992","CB2992","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.841,FALSE,FALSE
+"SMP589","SMP589","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.84,FALSE,FALSE
+"aSP-f3","aSP-f3","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.839,FALSE,FALSE
+"FB6E","FB6E","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.837,FALSE,FALSE
+"SMP389b","SMP389b","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.836,FALSE,FALSE
+"SLP327","SLP327","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.835,FALSE,FALSE
+"CB2303","CB2303","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.828,FALSE,FALSE
+"CB1501","CB1501","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.824,FALSE,FALSE
+"SLP153","SLP153","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.82,FALSE,FALSE
+"CB4130","CB4130","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.81,FALSE,FALSE
+"CB0110","CB0110","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.808,FALSE,FALSE
+"SMP311","SMP311","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.804,FALSE,FALSE
+"CB2637","CB2637","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.802,FALSE,FALSE
+"CB3698","CB3698","outlier in 1 family (placement): not named","3i extrasynaptic pool (+FAFB)","placement","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.8,FALSE,FALSE
+"Lai","Lai","outlier in 1 family (cytoneme): not named","3d census (+FAFB)","cytoneme","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.729,FALSE,FALSE
+"TmY15","TmY15","outlier in 1 family (cytoneme): not named","3d census (+FAFB)","cytoneme","fafb",FALSE,"",FALSE,FALSE,1,1,0,0.562,FALSE,FALSE

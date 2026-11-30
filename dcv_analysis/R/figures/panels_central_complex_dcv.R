@@ -293,9 +293,9 @@ panel_cx_fb_layer <- function(cx, thr) {
 # ---------------------------------------------------------------------------
 # Driver
 # ---------------------------------------------------------------------------
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_central_complex_panels <- function() {
-  thr <- readRDS("data/peptidergic_threshold.rds")$threshold
+  thr <- readRDS("data/thresholds/peptidergic_threshold.rds")$threshold
   cx <- cx_neuron_table()
 
   message("CX neuron set: ", nrow(cx), " neurons with soma DCV across ",

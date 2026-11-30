@@ -7,7 +7,7 @@
 # (data/derived/al/al_dcv_neuron_density.csv, al_dcv_questions.R). This script writes the 1st-99th percentiles of the SAME
 # measure over EVERY neuron of the dataset with a cable length (zero detections kept), so the dotted lines on the
 # panel say where an antennal lobe neuron sits among all neurons.
-#   Both datasets: NP-DCVs per neuron / cable, data/derived/np_dcv_count_cable_per_neuron.csv.gz (final call).
+#   Both datasets: NP-DCVs per neuron / cable, data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (final call).
 #   The script STOPS if the panel table no longer matches it.
 #   Rscript R/analysis/al_dcv_density_percentiles.R
 # Writes data/derived/al/al_dcv_density_percentiles.csv (dataset x percentile: density, n reference neurons).
@@ -19,7 +19,7 @@ PCT_CUTS <- c(1, 5, 25, 50, 75, 95, 99)
 panel_tab <- readr::read_csv("data/derived/al/al_dcv_neuron_density.csv", show_col_types = FALSE, col_types = readr::cols(id = "c"))
 
 # every neuron with a cable length; FAFB through fafb.meta, the population al_class_dcv_percentile.R ranks against
-np_tab <- read_csv_robust("data/derived/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
+np_tab <- read_csv_robust("data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
 fa <- np_tab %>% dplyr::filter(dataset == "FAFB", id %in% as.character(fafb.meta$root_783)) %>% dplyr::transmute(id, cable_um, n_dcv = n_np)
 ba <- np_tab %>% dplyr::filter(dataset == "BANC") %>% dplyr::transmute(id, cable_um, n_dcv = n_np)
 W <- list(FAFB = fa, BANC = ba)

@@ -41,14 +41,14 @@ arrow::write_parquet(f, "data/fafb/afferent_wiring_neurons_fafb.parquet")
 for (ds in c("banc", "fafb")) {
   t <- cell_dcv_sensory_threshold(ds)
   st <- t$sensory_types %>% dplyr::mutate(threshold = t$threshold, metric = t$metric)
-  readr::write_csv(st, sprintf("data/%s/afferent_wiring_sensory_types_%s.csv", ds, ds))
-  writeLines(t$sensory_ids, sprintf("data/%s/afferent_wiring_sensory_ids_%s.txt", ds, ds))
+  readr::write_csv(st, sprintf("data/derived/connectivity/afferent_wiring_sensory_types_%s.csv", ds))
+  writeLines(t$sensory_ids, sprintf("data/derived/connectivity/afferent_wiring_sensory_ids_%s.txt", ds))
   if (!is.null(t$dropped_sensory_ids))
-    writeLines(t$dropped_sensory_ids, sprintf("data/%s/afferent_wiring_dropped_ids_%s.txt", ds, ds))
+    writeLines(t$dropped_sensory_ids, sprintf("data/derived/connectivity/afferent_wiring_dropped_ids_%s.txt", ds))
 }
 # ---- the partner (soma) DCV-rich cut, per convention: BANC = banc_threshold, FAFB = threshold ------
-tp <- readRDS("data/peptidergic_threshold.rds")
+tp <- readRDS("data/thresholds/peptidergic_threshold.rds")
 readr::write_csv(data.frame(dataset = c("banc", "fafb"), soma_threshold = c(tp$banc_threshold, tp$threshold),
                             density_col = c(dcv_rich_density_col("banc", tp), dcv_rich_density_col("fafb", tp))),
-                 "data/afferent_wiring_soma_thresholds.csv")
+                 "data/thresholds/afferent_wiring_soma_thresholds.csv")
 cat("done\n")

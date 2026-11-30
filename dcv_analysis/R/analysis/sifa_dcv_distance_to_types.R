@@ -11,7 +11,7 @@
 # Background: neurons of the same super-classes, not SIFaR-typed, subsampled to BG_N, so a type's
 # median reads as a percentile of the brain's. A reference for the eye, not a co-location control.
 #
-# SIFaR sources: data/derived/sifa/sifaR_known_types.csv (central brain, split-GAL4 bulk/single-cell
+# SIFaR sources: data/reference/sifar_known_types.csv (central brain, split-GAL4 bulk/single-cell
 # RNA-seq; Wolff 2024, Aso 2019, Turner-Evans 2020); optic lobe from
 # data/derived/optic_lobe/kurmangaliyev_sifar_by_type.csv (96 h APF pseudobulk, written by
 # R/analysis/kurmangaliyev_sifar_by_type.R) -- that arm is skipped with a warning if the file is absent.
@@ -28,7 +28,7 @@ MAX_PTS <- 3000L   # arbour points per neuron (uniform subsample)
 KC_MAX  <- 150L    # KCs are 5,177 neurons; this many is plenty for a type median
 
 meta <- read_feather("data/fafb/fafb_783_meta.feather") |> mutate(id = as.character(fafb_783_id))
-known <- read_csv("data/derived/sifa/sifaR_known_types.csv", show_col_types = FALSE)
+known <- read_csv("data/reference/sifar_known_types.csv", show_col_types = FALSE)
 ct <- ifelse(is.na(meta$cell_type), "", meta$cell_type)
 # map each neuron to its SIFaR-typed family (exact type, or a family prefix such as PAM/KC)
 fam <- case_when(ct %in% known$cell_type ~ ct,

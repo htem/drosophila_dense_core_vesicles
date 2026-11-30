@@ -6,7 +6,7 @@ THE RULE AND THE FORM, REWRITTEN 2026-09-25. x is the SWITCH TERM: the percentag
 of a hemilineage's cells with Nplp1 detected after thinning to 2,817 UMI. It is the
 IDENTICAL quantity panel (b) draws as a regional rate -- same gene, same depth, same
 definition -- and it is READ from the calibration producer's own per-population
-output (data/single_cell/three_region_rule_predicted_rates.csv) rather than
+output (data/derived/single_cell/three_region_rule_predicted_rates.csv) rather than
 recomputed here, so the two panels cannot disagree about what the rule calls.
 
 WHAT IT REPLACED, AND WHY THE SWAP WAS NOT A PREFERENCE. Until 2026-09-25 x was the

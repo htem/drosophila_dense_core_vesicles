@@ -9,7 +9,7 @@ Unit = afferent CELL TYPE. For each type:
   (b) inputs    = the same for its INTRINSIC presynaptic partners (axo-axonic input onto the afferent)
   intrinsic     = flow == "intrinsic" (so not afferent, not efferent; ascending/descending are intrinsic)
 Edges: count >= 3 (MIN_W). Spearman at type level; null = permute afferent DCV across types (pooled) or
-within strata (cell_function; body region from settings/sensory_body_region.csv).
+within strata (cell_function; body region from data/reference/sensory_body_region.csv).
 
   python3 python/connectivity/afferent_connectivity.py
 Inputs from: Rscript R/process/afferent_wiring_export.R
@@ -26,8 +26,8 @@ RNG = np.random.default_rng(20261024)
 EDGES = {"banc": "data/banc/banc_888_edgelist_simple_v3.feather",
          "fafb": "data/fafb/fafb_783_simple_edgelist.feather"}
 
-region_map = pd.read_csv("settings/sensory_body_region.csv").set_index("body_part_sensory")["region"].to_dict()
-soma_thr = pd.read_csv("data/afferent_wiring_soma_thresholds.csv").set_index("dataset")["soma_threshold"].to_dict()
+region_map = pd.read_csv("data/reference/sensory_body_region.csv").set_index("body_part_sensory")["region"].to_dict()
+soma_thr = pd.read_csv("data/thresholds/afferent_wiring_soma_thresholds.csv").set_index("dataset")["soma_threshold"].to_dict()
 
 
 def mode(x):
@@ -39,10 +39,10 @@ def mode(x):
 def load(ds):
     nt = pd.read_parquet(f"data/{ds}/afferent_wiring_neurons_{ds}.parquet")
     nt["id"] = nt["id"].astype(str)
-    st = pd.read_csv(f"data/{ds}/afferent_wiring_sensory_types_{ds}.csv")
-    sid = set(open(f"data/{ds}/afferent_wiring_sensory_ids_{ds}.txt").read().split())
+    st = pd.read_csv(f"data/derived/connectivity/afferent_wiring_sensory_types_{ds}.csv")
+    sid = set(open(f"data/derived/connectivity/afferent_wiring_sensory_ids_{ds}.txt").read().split())
     try:
-        sid -= set(open(f"data/{ds}/afferent_wiring_dropped_ids_{ds}.txt").read().split())
+        sid -= set(open(f"data/derived/connectivity/afferent_wiring_dropped_ids_{ds}.txt").read().split())
     except FileNotFoundError:
         pass
     el = pd.read_feather(EDGES[ds], columns=["pre", "post", "count"])
@@ -303,11 +303,11 @@ def main():
         k = WT.dataset == ds
         WT.loc[k, "q_strat"] = bh(WT.loc[k, "p_strat"].values)
     ST = pd.DataFrame(ST)
-    TG.to_csv("data/derived/afferent_connectivity_targets.csv", index=False)
-    IN.to_csv("data/derived/afferent_connectivity_inputs.csv", index=False)
-    WR.to_csv("data/derived/afferent_connectivity_wiring.csv", index=False)
-    ST.to_csv("data/derived/afferent_connectivity_stats.csv", index=False)
-    WT.to_csv("data/derived/afferent_connectivity_wiring_tests.csv", index=False)
+    TG.to_csv("data/derived/connectivity/afferent_connectivity_targets.csv", index=False)
+    IN.to_csv("data/derived/connectivity/afferent_connectivity_inputs.csv", index=False)
+    WR.to_csv("data/derived/connectivity/afferent_connectivity_wiring.csv", index=False)
+    ST.to_csv("data/derived/connectivity/afferent_connectivity_stats.csv", index=False)
+    WT.to_csv("data/derived/connectivity/afferent_connectivity_wiring_tests.csv", index=False)
     print(ST[ST.measure.eq("partner_dcv_wmean") & ~ST.control.str.startswith("within")].round(4).to_string())
     print(WT.round(4).to_string())
 

@@ -84,10 +84,10 @@ NGD_NULL <- "data/derived/dcv_appearance/np_gene_dcv_correlation_null.csv"
 }
 
 # Axonal DCV metric: whichever one the cell-DCV threshold was calibrated on.
-.NPG_MET <- tryCatch(readRDS("data/cell_dcv_threshold.rds")$metric, error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+.NPG_MET <- tryCatch(readRDS("data/thresholds/cell_dcv_threshold.rds")$metric, error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 if (is.null(.NPG_MET)) {
   .NPG_MET <- "dcv_per_um_axon"
-  warning("data/cell_dcv_threshold.rds is unreadable -- falling back FROM the threshold's own ",
+  warning("data/thresholds/cell_dcv_threshold.rds is unreadable -- falling back FROM the threshold's own ",
           "declared metric TO dcv_per_um_axon. If the threshold was rebuilt on a per-volume ",
           "denominator, this comparison is on the wrong scale.")
 }
@@ -177,7 +177,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
   # `mb_aso2019_type_map.csv` (written by the panel builder) gives that expansion, and the EM
   # measure pools the members.
   mb_expr <- "data/single_cell/mb_aso2019_np_per_gene.csv"
-  mb_map  <- "data/single_cell/mb_aso2019_type_map.csv"
+  mb_map  <- "data/derived/single_cell/mb_aso2019_type_map.csv"
   if (!all(file.exists(mb_expr, mb_map))) {
     warning("np_gene_dcv_correlation: MB arm SKIPPED -- missing ",
             paste(c(mb_expr, mb_map)[!file.exists(c(mb_expr, mb_map))], collapse = ", "))
@@ -219,8 +219,8 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
 
   # DCV-rich restriction (ASB, 2026-08-19): repeat each arm on DCV-rich types only (type median
   # above the threshold read from the RDS). ORN uses the axonal threshold, the rest the soma one.
-  th_soma <- tryCatch(readRDS("data/peptidergic_threshold.rds"), error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
-  th_axon <- tryCatch(readRDS("data/cell_dcv_threshold.rds"),   error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+  th_soma <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds"), error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+  th_axon <- tryCatch(readRDS("data/thresholds/cell_dcv_threshold.rds"),   error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   if (is.null(th_soma) || is.null(th_axon))
     warning("np_gene_dcv_correlation: a threshold RDS is ABSENT, so the DCV-rich arms are ",
             "SKIPPED (not silently computed on all types).", call. = FALSE)

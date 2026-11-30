@@ -5,8 +5,8 @@
 #   (b) by cell class, with % of neurons above the DCV-rich threshold
 #   (c) motor neurons by innervated organ/appendage
 #   (d) by projection pattern (laterality x one vs several neuromeres)
-# Inputs: banc.dcv, data/peptidergic_threshold.rds.
-# Outputs: data/banc/vnc_dcv_by_cell_class.csv (read by numbers.R),
+# Inputs: banc.dcv, data/thresholds/peptidergic_threshold.rds.
+# Outputs: data/derived/vnc/vnc_dcv_by_cell_class.csv (read by numbers.R),
 #          data/banc/vnc_dcv_by_projection_pattern.csv. The four-panel composite drawn from
 #          them (vnc_functional_organisation_banc) was on no page and was retired 2026-10-24.
 #
@@ -68,7 +68,7 @@ build_vnc_functional_organisation <- function(min_n = 40) {
     summarise(n = dplyr::n(), med = median(banc_soma_dcv_density),
               pct = 100 * mean(banc_soma_np_dcv_density > thr, na.rm = TRUE), .groups = "drop")
 
-  readr::write_csv(cc, "data/banc/vnc_dcv_by_cell_class.csv")
+  readr::write_csv(cc, "data/derived/vnc/vnc_dcv_by_cell_class.csv")
   readr::write_csv(pr_lab, "data/banc/vnc_dcv_by_projection_pattern.csv")
   message("wrote data/banc/vnc_dcv_by_{cell_class,projection_pattern}.csv")
   print(sc_lab); print(as.data.frame(pr_lab))

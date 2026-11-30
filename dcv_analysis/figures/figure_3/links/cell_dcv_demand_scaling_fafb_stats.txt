@@ -36,5 +36,5 @@ WITHIN-CELL-TYPE REPRODUCIBILITY (cell types with >= 8 scored neurons in that co
   type -- but the honest statement is that this is a BETWEEN-type effect and is undetectable
   within a type.
 
-Source: data/fafb/fafb_783_transit_excess_by_compartment.csv (n_ext_ax/de, n_pre_ax/de,
-  cable_um_ax/de), produced by python/transit_excess_by_compartment.py.
+Source: data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv (n_ext_ax/de, n_pre_ax/de,
+  cable_um_ax/de), produced by python/presynapse/transit_excess_by_compartment.py.

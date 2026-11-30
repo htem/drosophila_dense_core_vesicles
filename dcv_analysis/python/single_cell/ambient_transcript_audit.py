@@ -13,7 +13,7 @@ property of the droplet suspension, not of developmental time, so pooling is cor
 
 Raw counts: Allen brain from log1p(CP10K) as expm1(x) * nUMI / 1e4; Cachero cord from the loom.
     python3 python/single_cell/ambient_transcript_audit.py
-Writes: data/single_cell/ambient_transcript_audit.csv
+Writes: data/derived/single_cell/ambient_transcript_audit.csv
 """
 from __future__ import annotations
 import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
@@ -28,10 +28,10 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
-from manuscript_rule_prevalence import ALIASES, PEPTIDE_GENES, PEPTIDE_MATCH_SPELLINGS  # noqa: E402
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.np_rich_rule_prevalence import ALIASES, PEPTIDE_GENES, PEPTIDE_MATCH_SPELLINGS  # noqa: E402
 
-OUT = os.path.join(REPO, "data", "single_cell", "ambient_transcript_audit.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "ambient_transcript_audit.csv")
 # Read thresholds reported per gene. 1 = the rule used everywhere today.
 LEVELS = (1, 2, 3, 5, 10)
 

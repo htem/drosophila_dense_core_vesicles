@@ -23,13 +23,17 @@ import os, shutil, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
+import os as _os, sys as _sys  # noqa: E402
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
+from common.plot_style import use_house_style  # noqa: E402
+use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 from matplotlib.patches import Rectangle
 from cloudvolume import CloudVolume
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from em_card import draw_card, strip_fig_w, TEXT_FONTSIZE, PAGE_W
+from em_panels.em_card import draw_card, strip_fig_w, TEXT_FONTSIZE, PAGE_W
 
 SRC = {"fafb": "precomputed://gs://neuroglancer-fafb-data/fafb_v14/fafb_v14_clahe",
        "banc": "precomputed://gs://seunglab_lee_fly_cns_001_alignment/aligned/v0"}

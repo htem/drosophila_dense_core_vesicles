@@ -10,7 +10,7 @@
 # DCVs are assigned to axon or dendrite by nearest node of the SPLIT SWC skeleton (Label 2 = axon),
 # not pro-rated by cable. For an afferent the axon is nearly the whole in-volume neuron.
 # Inputs: data/fafb/fafb_783_axonal_dcv_coverage.csv (neuron set), split SWCs (GCS, cached in
-#   data/fafb/swc_cache), cell-DCV detections, fafb.meta volume_nm3, data/peptidergic_threshold.rds.
+#   data/fafb/swc_cache), cell-DCV detections, fafb.meta volume_nm3, data/thresholds/peptidergic_threshold.rds.
 #   Rscript R/process/axonal_dcv_density.R
 # Output: data/fafb/fafb_783_axonal_dcv_density.csv
 

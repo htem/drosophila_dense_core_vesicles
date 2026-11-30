@@ -24,10 +24,10 @@ ANN  <- "data/banc/banc_888_annotations_cache.feather"
 # and each returns a score for every neuron, so both tables are filled from the same vectors.
 # The second (peptidergic targets) feeds panels_same_peptide_connectivity.R.
 TARGETS <- list(
-  list(src = "data/banc/efferent_sensory_influence_cell_sub_class.csv",
-       out = paste0("data/banc/efferent_sensory_influence_cell_sub_class_calculator", SUFFIX, ".csv")),
-  list(src = "data/banc/efferent_sensory_influence_cell_sub_class_targets_peptidergic.csv",
-       out = paste0("data/banc/efferent_sensory_influence_cell_sub_class_targets_peptidergic_calculator", SUFFIX, ".csv"))
+  list(src = "data/derived/influence/efferent_sensory_influence_cell_sub_class.csv",
+       out = paste0("data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator", SUFFIX, ".csv")),
+  list(src = "data/derived/influence/efferent_sensory_influence_cell_sub_class_targets_peptidergic.csv",
+       out = paste0("data/derived/influence/efferent_sensory_influence_cell_sub_class_targets_peptidergic_calculator", SUFFIX, ".csv"))
 )
 SRC  <- TARGETS[[1]]$src      # the efferent table, used for the coverage guard
 AXIS <- "cell_sub_class"

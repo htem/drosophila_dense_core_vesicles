@@ -40,7 +40,7 @@ NGC_SRC <- "data/derived/dcv_appearance/np_gene_coexpression_wide.csv"
   parse(text = ifelse(grepl("DCV", x), sprintf('plain("%s")', esc), sprintf('italic("%s")', esc)))
 }
 
-if (!exists(".hx_not_measured")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_not_measured")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_np_gene_coexpression <- function(slot_in = PAGE_W) {
   if (!file.exists(NGC_SRC))
     stop("S6(g): ", NGC_SRC, " absent -- run Rscript R/analysis/np_gene_coexpression_wide.R")
@@ -301,7 +301,7 @@ build_np_gene_coexpression <- function(slot_in = PAGE_W) {
                sprintf("%d genes: %s", length(ord),
                        paste(sprintf("%d %s", table(factor(fl, levels = c("machinery","neuropeptide","discovery","S4e"))),
                                      c("machinery","neuropeptide","discovery","S4e hits")), collapse = ", ")),
-               sprintf("S4e hits (data/single_cell/s6_added_genes.csv, source 'S4e ...'), measured per atlas: %s.",
+               sprintf("S4e hits (data/derived/single_cell/expression_added_genes.csv, source 'S4e ...'), measured per atlas: %s.",
                        paste(vapply(levels(cc$atlas), function(a) {
                          g <- unique(as.character(cc$gene1[cc$atlas == a & cc$family1 == "S4e" & is.finite(cc$rho)]))
                          sprintf("%s %d of %d", a, length(g), sum(fl == "S4e", na.rm = TRUE)) }, character(1)),

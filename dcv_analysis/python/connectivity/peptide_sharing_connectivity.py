@@ -27,8 +27,8 @@ INPUTS
   data/fafb/fafb_783_meta.feather                       FAFB cell types
   data/banc/banc_888_edgelist_simple_v3.feather         BANC connectivity
   data/fafb/fafb_783_simple_edgelist.feather            FAFB connectivity
-  data/banc/banc_spectral_umap_celltype_soma_dcv.csv    BANC spectral communities (31)
-  data/fafb/fafb_spectral_umap_celltype_soma_dcv.csv    FAFB spectral communities (41)
+  data/derived/clusters/banc_spectral_umap_celltype_soma_dcv.csv    BANC spectral communities (31)
+  data/derived/clusters/fafb_spectral_umap_celltype_soma_dcv.csv    FAFB spectral communities (41)
 
 OUTPUTS
   data/derived/dcv_appearance/peptide_pair_connectivity.csv            one row per same-peptide type pair
@@ -457,9 +457,9 @@ def main() -> int:
     # spatial control -- it removes the sNPF ORN classes that would dominate FAFB's pairs).
     banc_el = os.path.join(REPO, "data", "banc", "banc_888_edgelist_simple_v3.feather")
     fafb_el = os.path.join(REPO, "data", "fafb", "fafb_783_simple_edgelist.feather")
-    banc_cl = read_partition(os.path.join(REPO, "data", "banc",
+    banc_cl = read_partition(os.path.join(REPO, "data", "derived", "clusters",
                                           "banc_spectral_umap_celltype_soma_dcv.csv"))
-    fafb_cl = read_partition(os.path.join(REPO, "data", "fafb",
+    fafb_cl = read_partition(os.path.join(REPO, "data", "derived", "clusters",
                                           "fafb_spectral_umap_celltype_soma_dcv.csv"))
     banc_cl_full = spectral_partition_all_types(banc_el, banc_id2ct,
                                                 k_clusters=len(set(banc_cl.values())))

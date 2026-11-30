@@ -8,7 +8,7 @@ influence between endocrine neurons and region-matched controls, using the per-n
 table written by endocrine_sensory_modality.py (pooled seeding, seed_side == "both").
 
 --strict drops control neurons whose cell-type median soma NP-DCV density (`ct_median_np_dcv` in the
-sets file) is at or above the BANC NP cut (data/peptidergic_threshold.json `banc`, fitted on
+sets file) is at or above the BANC NP cut (data/thresholds/peptidergic_threshold.json `banc`, fitted on
 soma_np_dcv_density), i.e. the DCV-rich types that are controls only because their output is high.
 Like is compared with like: the sets file carries the NP median, and the cut is the NP cut. The
 endocrine side is not rebuilt, so a result surviving --strict is a lower bound on the contrast.
@@ -42,7 +42,7 @@ def main():
     inf["root_id"] = inf["root_id"].astype(str)
     # --strict: remove control neurons at or above the paper's cut (see docstring). NP median vs NP cut.
     if STRICT:
-        tj = json.load(open(os.path.join(ROOT, "data", "peptidergic_threshold.json")))
+        tj = json.load(open(os.path.join(ROOT, "data", "thresholds", "peptidergic_threshold.json")))
         if tj.get("density_metric") != "soma_np_dcv_density" or "ct_median_np_dcv" not in sets.columns:
             raise SystemExit("--strict compares the sets file's ct_median_np_dcv with the NP cut: the threshold json must say "
                              "density_metric soma_np_dcv_density and the sets file must carry ct_median_np_dcv (rerun "

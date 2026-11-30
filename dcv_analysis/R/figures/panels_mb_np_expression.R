@@ -7,12 +7,12 @@
 # split-GAL4 types) against FAFB soma DCV density. Each sample is already one MB type, mapped to
 # connectome names via the vault synonym table. Kenyon cells are kept on purpose: they express sNPF
 # yet hold few somatic DCVs (the KC exclusion applies to threshold calibration, not here).
-# Inputs : data/single_cell/mb_aso2019_{np_expression,type_map}.csv (python/single_cell/mb_aso_np_expression.py);
+# Inputs : data/derived/single_cell/mb_aso2019_{np_expression,type_map}.csv (python/single_cell/mb_aso_np_expression.py);
 #          fafb.meta via R/startup/load_meta.R
 ########################################################################
 
 MB_EXPR <- "data/single_cell/mb_aso2019_np_expression.csv"
-MB_MAP  <- "data/single_cell/mb_aso2019_type_map.csv"
+MB_MAP  <- "data/derived/single_cell/mb_aso2019_type_map.csv"
 
 #' MB class of a connectome cell type, for colour: Kenyon cell, MBON, dopaminergic, or other.
 .mb_class <- function(x) {

@@ -8,7 +8,7 @@ Source: data/fafb/fafb_783_partner_load_connections.csv, _bytype.csv, _summary.j
 
 Connections (>= 10 synapses to the partner cell type): 48,398 over 3,426 neurons and 6,043 partner types
 Median mean-load per synapse: axon 6.929, dendrite 3.930
-Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ). Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ). Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
 
 NO SPATIAL NULL. Nothing is permuted and no position enters the statistic. This panel
 replaces cell_dcv_load_structure_fafb, which scored each grouping against a null that

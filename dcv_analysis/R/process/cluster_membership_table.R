@@ -29,9 +29,9 @@ main <- function() {
     dplyr::group_by(dataset, cell_type) %>%
     dplyr::summarise(known_peptides = paste(sort(unique(kp)), collapse = "; "), .groups = "drop")
 
-  # Median soma NP-DCV density per (dataset, cell type): the density the DCV-rich call uses (data/peptidergic_threshold.rds
+  # Median soma NP-DCV density per (dataset, cell type): the density the DCV-rich call uses (data/thresholds/peptidergic_threshold.rds
   # density_col_*), beside the umap's all-DCV median. Same statistic as the census (R/process/discovery_table.R).
-  th <- readRDS("data/peptidergic_threshold.rds")
+  th <- readRDS("data/thresholds/peptidergic_threshold.rds")
   npd <- dplyr::bind_rows(
     fafb.meta %>% dplyr::transmute(dataset = "FAFB", cell_type, d = .data[[th$density_col_fafb]]),
     # BANC types carry their FAFB name where they have one, as in the embedding (panels_dcv_connectivity_umap.R, rule 19)

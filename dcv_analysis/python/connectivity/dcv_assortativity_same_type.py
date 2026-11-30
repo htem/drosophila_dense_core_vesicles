@@ -9,14 +9,14 @@ The 8 x 8 DCV-percentile wiring matrix (BANC intrinsic neurons, brackets from
 data/derived/dcv_appearance/banc_intrinsic_dcv_brackets.csv) is rebuilt from the local neuron-to-neuron edge list, and observed /
 expected is computed twice: over all ordered pairs, and with pairs of the same annotated cell type removed from both
 the observed and the expected counts. Expectation here is the ANALYTIC DEGREE NULL (the `global` row of
-data/derived/A4_assortativity_matrix_nulls.csv): E[i, j] = out-synapses of bracket i x in-synapses of bracket j / N,
+data/derived/connectivity/assortativity_matrix_nulls.csv): E[i, j] = out-synapses of bracket i x in-synapses of bracket j / N,
 minus, for the second arm, the same product summed within each cell type. The edge list has no neuropil, so this is
 not the published neuropil-preserving null (python/connectivity/dcv_assortativity_nulls.py, which needs the O2 connection table);
 it measures how much of the diagonal same-type pairs carry, which does not depend on the null's stratification.
 The script checks that its all-pairs diagonal agrees with the stored `global` null to within 10%.
 
     python python/connectivity/dcv_assortativity_same_type.py
-Writes: data/derived/A4_assortativity_same_type.csv (one row per bracket pair)
+Writes: data/derived/connectivity/assortativity_same_type.csv (one row per bracket pair)
 """
 import os, sys
 import numpy as np, pandas as pd, pyarrow.ipc as ipc
@@ -26,8 +26,8 @@ ORDER = ["<1st", "1-5", "5-25", "25-50", "50-75", "75-95", "95-99", ">99"]
 EDGES = os.path.join(REPO, "data", "banc", "banc_888_edgelist_simple_v3.feather")
 BRACKETS = os.path.join(REPO, "data", "derived", "dcv_appearance", "banc_intrinsic_dcv_brackets.csv")
 ANN = os.path.join(REPO, "data", "banc", "banc_888_annotations_cache.feather")
-NULLS = os.path.join(REPO, "data", "derived", "A4_assortativity_matrix_nulls.csv")
-OUT = os.path.join(REPO, "data", "derived", "A4_assortativity_same_type.csv")
+NULLS = os.path.join(REPO, "data", "derived", "connectivity", "assortativity_matrix_nulls.csv")
+OUT = os.path.join(REPO, "data", "derived", "connectivity", "assortativity_same_type.csv")
 
 
 def main():

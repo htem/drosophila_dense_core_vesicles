@@ -4,7 +4,7 @@
 #   banc.dcv.all  -- every DCV-scored neuron incl. unannotated ones (maps, percentiles);
 #   banc.meta / banc.meta.all -- annotations with a nucleus / all annotations (incl. afferents).
 # Inputs: KMD's v2 soma DCV export (GCS dcv/), the banc_888 meta feather (GCS), and the peptide
-# maps data/banc/banc_888_peptide_map.csv and data/manc/manc_cell_type_peptide_map.csv.
+# maps data/banc/banc_888_peptide_map.csv and data/derived/known_peptides/manc_cell_type_peptide_map.csv.
 
 ###############
 ## BANC DCV ###
@@ -96,7 +96,7 @@ if (!file.exists(banc.cache.path) &&
 }
 
 # BANC meta: the Harvard Dataverse copy plus the spiracle labels only the GCS copy has
-# (ASB 2026-11-02). python/process/merge_banc_meta.py builds it; settings/data_sources.csv lists the sources.
+# (ASB 2026-11-02). python/process/merge_banc_meta.py builds it; data/sources/data_sources.csv lists the sources.
 banc.meta.file <- paste0(banc.version, "_meta.feather")
 
 # Annotation columns to keep (root_id is handled separately; nucleus_id is the DCV join key).
@@ -257,7 +257,7 @@ if (!banc.annotations.loaded && requireNamespace("bancr", quietly = TRUE)) {
       # LIVE annotations: never written to the versioned cache (a later run would read them as the snapshot).
       warning("BANC annotations fell back from the versioned ", banc.version, " meta to LIVE ",
               "bancr::banc_codex_annotations() (n = ", nrow(banc.meta), "): unversioned, so figures will not ",
-              "reproduce; NOT cached. Fix the versioned meta (settings/data_sources.csv) instead.", call. = FALSE)
+              "reproduce; NOT cached. Fix the versioned meta (data/sources/data_sources.csv) instead.", call. = FALSE)
       banc.annotations.loaded <- TRUE
       banc.annotations.live <- TRUE
     } else {
@@ -299,8 +299,8 @@ if (banc.annotations.loaded && !"nucleus_id" %in% colnames(banc.meta)) {
               "to the versioned cache ", banc.cache.path, ".", call. = FALSE)
     }
   }, error = function(e) {
-    warning("Could not recover nucleus_id: ", e$message, "; BANC join will fail.")
-    banc.annotations.loaded <- FALSE
+    warning("Could not recover nucleus_id: ", e$message, "; BANC annotations are not used.")
+    banc.annotations.loaded <<- FALSE   # <<-: a plain <- here would only set the handler's own copy
   })
 }
 if (banc.annotations.loaded) {
@@ -613,7 +613,7 @@ if (banc.has.annotations && file.exists(banc.peptide.map.path)) {
   }
 
   # Third route: MANC peptide map via manc_cell_type, for VNC neurons still unlabelled.
-  manc.peptide.map.path <- "data/manc/manc_cell_type_peptide_map.csv"
+  manc.peptide.map.path <- "data/derived/known_peptides/manc_cell_type_peptide_map.csv"
   if ("manc_cell_type" %in% colnames(banc.dcv) && file.exists(manc.peptide.map.path)) {
     manc.pep <- readr::read_csv(manc.peptide.map.path, col_types = readr::cols(.default = "c"))
     manc.pep <- manc.pep %>%

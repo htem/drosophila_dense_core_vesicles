@@ -14,7 +14,7 @@ partial correlation on median nUMI, and a gene whose signal disappears under it 
 Inputs
   <singlecell_root>/cachero_2026_et_al/VNC.neurons.loom
   <singlecell_root>/cachero_2026_et_al/cachero_banc_hemilineage_metrics_join.csv  (dcv_med, dcv_q90,
-      dcv_frac_rich, n_mature, med_nUMI), data/derived/dcv_appearance/banc_hemilineage_soma_dcv.csv, settings/np_gene_panel.csv
+      dcv_frac_rich, n_mature, med_nUMI), data/derived/dcv_appearance/banc_hemilineage_soma_dcv.csv, data/reference/np_gene_panel.csv
 Outputs (data/single_cell/)
   cachero_hemilineage_pseudobulk.csv.gz    gene x hemilineage mean cp10k + detection fraction (cached)
   hemilineage_dcv_gene_scan.csv            every gene: rho vs each connectome measure, BH q, partial rho on
@@ -45,16 +45,17 @@ MIN_DET_FRAC = 0.05
 # Draws for the family-wise max-statistic null. 2,000 is the repo convention elsewhere.
 N_PERM_FWER = 2000
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import panel_aliases, resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import panel_aliases, resolve_gene_symbols, singlecell_root  # noqa: E402
 
 SRC = os.path.join(singlecell_root(), "cachero_2026_et_al")
 LOOM = os.path.join(SRC, "VNC.neurons.loom")
 JOIN = os.path.join(SRC, "cachero_banc_hemilineage_metrics_join.csv")
-OUTD = os.path.join(REPO, "data", "single_cell")
-PSEUDO = os.path.join(OUTD, "cachero_hemilineage_pseudobulk.csv.gz")
+OUTD = os.path.join(REPO, "data", "derived", "single_cell")   # our statistics (tracked)
+SC_CACHE = os.path.join(REPO, "data", "single_cell")         # pseudobulk expression caches (gitignored, regenerated here)
+PSEUDO = os.path.join(SC_CACHE, "cachero_hemilineage_pseudobulk.csv.gz")
 # The same tables on the FINER unit, hemilineage x neuromere (more units, so a powered scan). Separate
 # files so both resolutions stay available.
-PSEUDO_FINE = os.path.join(OUTD, "cachero_unit_pseudobulk_fine.csv.gz")
+PSEUDO_FINE = os.path.join(SC_CACHE, "cachero_unit_pseudobulk_fine.csv.gz")
 SCAN_FINE = os.path.join(OUTD, "unit_dcv_gene_scan_fine.csv")
 TARGETS_FINE = os.path.join(OUTD, "unit_dcv_targets_fine.csv")
 SCAN = os.path.join(OUTD, "hemilineage_dcv_gene_scan.csv")
@@ -241,6 +242,7 @@ def main() -> int:
         if not os.path.exists(p):
             sys.exit(f"{p} absent -- see the docstring for what it is")
     os.makedirs(OUTD, exist_ok=True)
+    os.makedirs(SC_CACHE, exist_ok=True)
 
     rows = read_join()
     # BANC median soma DCV COUNT (banc_hemilineage_soma_dcv.csv) and the join table's `dcv_med`, which is a
@@ -276,7 +278,7 @@ def main() -> int:
     # ---- deliverable 2 + 3: scan every gene against both connectome measures ----
     # the NP panel as ATLAS symbols, under the project gene-symbol rule (exact incl. the panel's
     # `alt` spellings, then a unique case-insensitive match; the rest are named, not dropped quietly)
-    with open(os.path.join(REPO, "settings", "np_gene_panel.csv")) as fh:
+    with open(os.path.join(REPO, "data", "reference", "np_gene_panel.csv")) as fh:
         panel_genes = [r["gene"] for r in csv.DictReader(fh)]
     panel = set(resolve_gene_symbols(panel_genes, list(mean), aliases=panel_aliases(),
                                      context="Cachero loom pseudobulk, NP panel").values())

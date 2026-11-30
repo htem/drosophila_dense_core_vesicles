@@ -218,7 +218,7 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 #' Dominant CNS network per connectivity cluster, from the CSV the composition panel
 #' persists (BANC-Project cerise_limon colours via the `net_*` keys). Absent -> NA + warn.
 .cluster_dominant_network <- function(clusters) {
-  f <- "data/banc/cluster_dominant_network.csv"
+  f <- "data/derived/clusters/cluster_dominant_network.csv"
   if (!file.exists(f)) {
     warning("cluster network strip: ", f, " ABSENT (run the composition panel first) -- ",
             "strip drawn gray.")
@@ -272,7 +272,7 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 
 # The sensory-function x cluster heatmap is drawn by panels_influence_function_heatmap.R
 # (figure 6d, Figure S15) from the silenced table
-# data/banc/sensory_function_influence_to_dcv_rich_clusters_silenced.csv.
+# data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv.
 
 cluster_effector_matrix <- function() {
   if (!file.exists(CEI_CACHE)) {

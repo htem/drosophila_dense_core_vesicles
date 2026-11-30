@@ -8,8 +8,8 @@
 # R/process/compute_threshold.R. The fitted cut is then applied to sensory cell types.
 # Inputs:  data/fafb/fafb_783_axonal_dcv_density.csv (R/process/axonal_dcv_density.R) or, for
 #          BANC, data/banc/banc_888_axonal_dcv_density.csv (O2 script banc_cell_compartments.py);
-#          data/peptidergic_threshold.rds; fafb.meta / banc.dcv / banc.meta.all.
-# Outputs: data/cell_dcv_threshold.rds (FAFB), data/cell_dcv_threshold_banc.rds (BANC).
+#          data/thresholds/peptidergic_threshold.rds; fafb.meta / banc.dcv / banc.meta.all.
+# Outputs: data/thresholds/cell_dcv_threshold.rds (FAFB), data/thresholds/cell_dcv_threshold_banc.rds (BANC).
 # Each dataset gets its own cut (ASB, 2026-10-23), as for the soma threshold.
 #   Rscript R/process/cell_dcv_threshold.R          # fits both (build_paper.sh stage 1b)
 # NB sourcing this file at top level also runs both fits (see the guard at the end).
@@ -25,12 +25,12 @@ CDT_METRIC_LONG <- c(
   dcv_per_um3_axon = "axonal cell-DCV detections per cubic micrometre of axonal volume (L2 volume, split by SWC frustum)",
   dcv_per_um_axon  = "axonal cell-DCV detections per micrometre of axonal cable (split SWC)")
 # FAFB cell DCV is the v2 model only (R/startup/cell_dcv_source.R); see axonal_dcv_density.R.
-CDT_OUT     <- "data/cell_dcv_threshold.rds"
+CDT_OUT     <- "data/thresholds/cell_dcv_threshold.rds"
 CDT_DENSITY <- "data/fafb/fafb_783_axonal_dcv_density.csv"
 
 # BANC has one model (the v2 whole-cell export); nothing to pin.
 CDT_DENSITY_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
-CDT_OUT_BANC     <- "data/cell_dcv_threshold_banc.rds"
+CDT_OUT_BANC     <- "data/thresholds/cell_dcv_threshold_banc.rds"
 
 #' BANC calibration groups for axonal-density table `den`, by the FAFB rule: DCV-rich types =
 #' median BANC soma density above BANC's cut, clearly poor = below half of it, n >= 2;

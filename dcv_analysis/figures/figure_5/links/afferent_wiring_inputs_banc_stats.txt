@@ -9,7 +9,7 @@ Statistic: Spearman rho at type level; null = afferent DCV permuted across types
 percentile ranks, centerd, permuted within stratum (strata with < 4 types dropped).
 measure: partner_dcv_wmean = synapse-weighted mean partner soma density; _pct_ = partner percentile;
 partner_rich_share = share of synapses onto DCV-rich partner types; _localonly = ascending/descending partners removed.
-Source: data/derived/afferent_connectivity_stats.csv
+Source: data/derived/connectivity/afferent_connectivity_stats.csv
 
 |dataset |side   |measure                     |control               |     rho| p_perm|   n| n_strata|
 |:-------|:------|:---------------------------|:---------------------|-------:|------:|---:|--------:|

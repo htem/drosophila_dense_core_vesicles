@@ -4,7 +4,7 @@
 # Isolated run (writes the rows it would append, touches nothing else):
 #   LC_ALL=en_US.UTF-8 Rscript -e 'source("R/text/numbers_monoamines.R")'   -> data/derived/monoamine_soma_dcv/numbers_monoamines_rows.csv
 # Inputs: data/derived/monoamine_soma_dcv/monoamine_summary.csv (R/analysis/monoamine_soma_dcv.R) and
-#         data/derived/A4_assortativity_same_type.csv (python/connectivity/dcv_assortativity_same_type.py). Each block skips with a warning when absent.
+#         data/derived/connectivity/assortativity_same_type.csv (python/connectivity/dcv_assortativity_same_type.py). Each block skips with a warning when absent.
 .mono_isolated <- !exists("df") || !exists("add_row")
 if (.mono_isolated) {
   df <- data.frame(name = character(), value = character(), type = character(), description = character())
@@ -49,7 +49,7 @@ local({
       put(k("overcall_p"), pv(g("pred_amine_mh_p")), paste(ds, "its P value.", src))
     }
   }
-  f2 <- "data/derived/A4_assortativity_same_type.csv"
+  f2 <- "data/derived/connectivity/assortativity_same_type.csv"
   if (!file.exists(f2)) warning("numbers_monoamines: ", f2, " ABSENT -- same-type wiring rows SKIPPED", call. = FALSE) else {
     A <- utils::read.csv(f2, stringsAsFactors = FALSE, check.names = FALSE)
     r <- A[A$pre_bracket == ">99" & A$post_bracket == ">99", ]; stopifnot(nrow(r) == 1)
@@ -57,10 +57,10 @@ local({
     put("wiring_top1_oe_degree_diff_type", sprintf("%.1f", r$oe_diff_type), "Ratio of observed to expected synapses among BANC intrinsic neurons with somatic DCV density above the 99th percentile, with pairs of the same cell type removed from both observed and expected, the expectation from each neuron's synapse degree. Methods, DCV-percentile wiring.")
     put("wiring_top1_same_type_share", pc0(100 * r$same_type_share_observed), "Percentage of synapses among BANC intrinsic neurons with somatic DCV density above the 99th percentile that connect two neurons of the same cell type. Methods, DCV-percentile wiring.")
   }
-  f3 <- "data/single_cell/proctolin_vglut_codetection.csv"
+  f3 <- "data/derived/single_cell/proctolin_vglut_codetection.csv"
   if (!file.exists(f3)) warning("numbers_monoamines: ", f3, " ABSENT -- proctolin/VGlut rows SKIPPED", call. = FALSE) else {
     P <- utils::read.csv(f3, stringsAsFactors = FALSE)
-    src3 <- "Methods, Motor-neuron transcriptomes. data/single_cell/proctolin_vglut_codetection.csv (python/single_cell/proctolin_vglut_codetection.py); Allen et al. 2026 adult central brain, >= 1 read."
+    src3 <- "Methods, Motor-neuron transcriptomes. data/derived/single_cell/proctolin_vglut_codetection.csv (python/single_cell/proctolin_vglut_codetection.py); Allen et al. 2026 adult central brain, >= 1 read."
     m <- P[P$measure == "detected (>= 1 read)" & P$population == "motor", ]; o <- P[P$measure == "detected (>= 1 read)" & P$population == "non-motor", ]
     stopifnot(nrow(m) == 1, nrow(o) == 1)
     put("mn_brain_vglut_given_proc_frac", pc0(100 * m$frac_vglut_given_proc), paste("Share of Proc-positive brain motor-neuron transcriptomes that also detect VGlut.", src3))

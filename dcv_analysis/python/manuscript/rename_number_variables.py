@@ -2,21 +2,21 @@
 """Rename figure-coded number variables (f3g_*, s12e_*, fig6_*) to descriptive names (ASB 2026-11-20: "best not to encode figure
 names in variables as those shift around ... move to something more descriptive in all cases").
 
-The map is data/derived/number_variable_renames.csv (old_name, new_name, rule). It is built from the names in
-manuscript/print/numbers.csv: the leading figure token (fig|f|s + digits + optional letters) is replaced by a topic word chosen
+The map is data/derived/manuscript/number_variable_renames.csv (old_name, new_name, rule). It is built from the names in
+manuscript/preprint/numbers.csv: the leading figure token (fig|f|s + digits + optional letters) is replaced by a topic word chosen
 per token (TOPIC; empty = drop the token), and OVERRIDES fix single names whose result would clash with another name or read as
 generic. numbers.R applies the map when it writes numbers.csv (so variables still built under the old names in code come out under
 the new ones); new rows should be written with descriptive names directly.
 
   python3 python/manuscript/rename_number_variables.py map              build/refresh the map (fails on any clash)
-  python3 python/manuscript/rename_number_variables.py csv              rename manuscript/print/numbers.csv in place (names and descriptions)
+  python3 python/manuscript/rename_number_variables.py csv              rename manuscript/preprint/numbers.csv in place (names and descriptions)
   python3 python/manuscript/rename_number_variables.py text FILE ...    rename old names to new in text files (drafts, records); whole words only
 """
 import csv, re, sys, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-NUMBERS = os.path.join(REPO, "manuscript/print/numbers.csv")
-MAP = os.path.join(REPO, "data/derived/number_variable_renames.csv")
+NUMBERS = os.path.join(REPO, "manuscript/preprint/numbers.csv")
+MAP = os.path.join(REPO, "data/derived/manuscript/number_variable_renames.csv")
 FIG = re.compile(r"^((?:fig|f|s|S)\d+[a-z]*)_(.+)$")
 
 # per figure token: the topic word that replaces it ("" drops it), read from each token's rows (2026-11-20)
@@ -38,7 +38,7 @@ OVERRIDES = {}   # old_name -> new_name, filled below as clashes and generic nam
 
 
 def load_overrides():
-    p = os.path.join(REPO, "data/derived/number_variable_rename_overrides.csv")
+    p = os.path.join(REPO, "data/derived/manuscript/number_variable_rename_overrides.csv")
     if os.path.exists(p):
         for r in csv.DictReader(open(p)):
             OVERRIDES[r["old_name"]] = r["new_name"]

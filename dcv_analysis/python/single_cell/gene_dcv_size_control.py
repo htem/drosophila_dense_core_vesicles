@@ -15,7 +15,7 @@ Matched null: each focal gene vs the K = 200 genes nearest in (percentile of mea
 detection fraction); p = (1 + hits) / (K + 1), one-sided. A set null draws 10,000 sets, each member replaced
 from its own matched pool. Also re-runs the whole S3e scan under each control (BH q < 0.05 and a
 max-statistic family-wise bar).
-Inputs: data/derived/dcv_appearance/banc_hemilineage_soma_size.csv and data/single_cell/unit_soma_size_fine.csv
+Inputs: data/derived/dcv_appearance/banc_hemilineage_soma_size.csv and data/derived/single_cell/unit_soma_size_fine.csv
   (R/analysis/hemilineage_soma_size_covariates.R); the two pseudobulk caches; three_region_rule_predicted_rates.csv;
   <singlecell_root>/cachero_2026_et_al/{cachero_banc_hemilineage_metrics_join.csv,VNC.neurons.loom}
 Outputs (data/single_cell/): gene_dcv_size_control{.csv,_sets.csv,_scan.csv,_stats.txt}
@@ -33,11 +33,11 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 from hemilineage_dcv_gene_scan import (read_join, load_pseudobulk, rankdata, bh,  # noqa: E402
                                        PSEUDO, PSEUDO_FINE, LOOM, MIN_DET_FRAC, N_PERM_FWER)
 
-OUTD = os.path.join(REPO, "data", "single_cell")
+OUTD = os.path.join(REPO, "data", "derived", "single_cell")   # our statistics; atlas-derived caches stay in data/single_cell/
 SIZE_H = os.path.join(REPO, "data", "derived", "dcv_appearance", "banc_hemilineage_soma_size.csv")
 SIZE_F = os.path.join(OUTD, "unit_soma_size_fine.csv")
 RATES = os.path.join(OUTD, "three_region_rule_predicted_rates.csv")

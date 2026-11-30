@@ -23,7 +23,7 @@
 # =============================================================================
 
 source("R/startup/load_light.R")
-if (!exists(".hx_log_labels")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 suppressMessages(library(ggplot2))
 
 FIG <- "figure_1"
@@ -439,7 +439,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   pts.df <- dd %>% dplyr::filter(grp == "predicted") %>% dplyr::group_by(metric) %>%
     dplyr::group_modify(~ dcv_percentiles(.x$y)) %>% dplyr::ungroup() %>%
     dplyr::filter(dcv_bracket %in% c("50th", "95th", "99th"))
-  .th <- tryCatch(readRDS("data/peptidergic_threshold.rds")$banc_threshold,
+  .th <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds")$banc_threshold,
                   error = function(e) { warning("panels_dcv_vs_neurotransmitter.R: ", conditionMessage(e), " -- using NA_real_", call. = FALSE); NA_real_ })
   if (!is.finite(.th))
     warning("dcv_vs_neurotransmitter: no BANC threshold in the RDS -- the DCV-rich line is ",

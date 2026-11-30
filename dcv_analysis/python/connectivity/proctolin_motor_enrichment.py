@@ -23,7 +23,7 @@ Every panel neuropeptide (and, separately, amine/packaging genes) is scored and 
 depth-matched enrichment, so Proc is read against the field.
 
   python3 python/connectivity/proctolin_motor_enrichment.py [--min-reads 1] [--out CSV]
-Writes: data/single_cell/proctolin_motor_enrichment.csv  (one row per gene per region)
+Writes: data/derived/single_cell/proctolin_motor_enrichment.csv  (one row per gene per region)
 """
 import argparse
 import csv
@@ -35,7 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join("data", "single_cell", "proctolin_motor_enrichment.csv")
+OUT = os.path.join("data", "derived", "single_cell", "proctolin_motor_enrichment.csv")
 MOTOR = ["rhea", "futsch", "twit"]
 DS_DEPTH_Q = 0.10        # target depth = this quantile of nUMI, as in both atlas builders
 AMINES = {"Vmat", "VGlut", "VAChT", "Gad1", "Ddc", "Tbh", "Tdc1", "Tdc2", "Trh", "ple", "Hn"}
@@ -56,8 +56,8 @@ def _ext(key, fname):
 
 
 def _panel_genes():
-    """Neuropeptide precursors from settings/np_gene_panel.csv (both spellings), and alt -> gene."""
-    panel = list(csv.DictReader(open(os.path.join(REPO, "settings", "np_gene_panel.csv"))))
+    """Neuropeptide precursors from data/reference/np_gene_panel.csv (both spellings), and alt -> gene."""
+    panel = list(csv.DictReader(open(os.path.join(REPO, "data", "reference", "np_gene_panel.csv"))))
     peptides, alt = set(), {}
     for r in panel:
         for k in ("gene", "alt"):
@@ -129,7 +129,7 @@ def cord_rows(min_reads, alt):
     with the same generator and seed as motor_neuron_peptides.py. Genes are those of the cord
     summary the panel has drawn (motor_neuron_gene_summary_cachero.csv, all_stages), minus Arc1."""
     import h5py
-    import motor_neuron_peptides as mnp
+    from single_cell import motor_neuron_peptides as mnp
     summ = pd.read_csv(_ext("cachero", "motor_neuron_gene_summary_cachero.csv"))
     summ = summ[(summ["subset"] == "all_stages") & summ["kind"].isin(["peptide", "monoamine", "packaging"])
                 & (summ["gene"].str.lower() != "arc1")]

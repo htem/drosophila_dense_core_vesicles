@@ -363,7 +363,7 @@ LMEM_MESH_LWD <- 0.12
 }
 
 # ---- EM inset per row (ASB 2026-11-09: "Add exemplar EM cut outs to figure_S3, in the style of S2") ------------------
-# One circular EM cut-out per row through one soma of the row's first type (python/build_exemplar_em_insets.py LMEM_TYPES,
+# One circular EM cut-out per row through one soma of the row's first type (python/em_panels/build_exemplar_em_insets.py LMEM_TYPES,
 # sets lmem_fafb / lmem_banc; coordinates from O2 script export_em_coords_v6.py insets_lmem_<ds>, NP-only). The PNGs are
 # S2's (panels_chosen_cell_types.R render_chosen_ct): same field, NP-DCV masks in dcv_em amber, grey rim, white 500 nm bar,
 # and here the same "500 nm" label on a white plaque. SIZE ON THE PAGE IS S2's: S2 tries 28% down to 20% of its tile's
@@ -379,8 +379,8 @@ LMEM_INSET_CLEAR_MAX <- 10L    # ink pixels (of the 240 px wide tile) under the 
 .lmem_em_inset <- function(ds, types) {
   co <- if (file.exists(LMEM_INSET_COORDS[[ds]]))
     utils::read.csv(LMEM_INSET_COORDS[[ds]], colClasses = "character") else NULL
-  redo <- paste0("re-run on O2: DCV_EM_NP_ONLY=1 O2 script export_em_coords_v6.py insets_lmem_", ds,
-                 ", then python3 python/build_exemplar_em_insets.py lmem_", ds, ".")
+  redo <- paste0("re-run on O2: DCV_EM_NP_ONLY=1 python3 O2 script export_em_coords_v6.py insets_lmem_", ds,
+                 ", then python3 python/em_panels/build_exemplar_em_insets.py lmem_", ds, ".")
   for (ct in types) {
     f <- file.path(LMEM_INSET_DIR[[ds]], paste0("em_inset_", gsub("[^0-9A-Za-z_.-]", "_", ct), ".png"))
     if (!file.exists(f)) next
@@ -465,7 +465,7 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
   lm_w <- (W - gap) / 2; Wm <- W - lm_w - gap  # mesh and LM halves, as on Meet's pages
   s  <- Wm / max(vapply(rows, function(r) r$w_in, 0))   # ONE scale for every row: anatomy comparable down the column
   lh_t <- HOUSE_PT$title * 1.2 / 72; lh <- HOUSE_PT$text * 1.2 / 72
-  # DCV-rich types (median soma NP-DCV density above data/peptidergic_threshold.rds, dcv_rich_types()) are named in bold, the house marking
+  # DCV-rich types (median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()) are named in bold, the house marking
   rich <- dcv_rich_types(ds)
   # printed width of a string at HOUSE_PT$text (coordinates here ARE printed inches), to set "(n = N)" beside its name
   str_in <- function(x) { grDevices::pdf(NULL); on.exit(grDevices::dev.off())
@@ -793,13 +793,13 @@ build_lmem_galleries <- function(datasets = c("fafb", "banc"), manc = TRUE) {
       sprintf("LM-EM matches, %s: neuropeptide cell types (M. Zandawala)", toupper(ds)), c(
         sprintf("Rows: %d peptides; mesh scale %.2f of Meet's render (one scale per column; mesh scale bar %g um under the last row)",
                 nrow(a$rows), a$scale, LMEM_MESH_BAR_UM),
-        sprintf("Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/peptidergic_threshold.rds, dcv_rich_types()): %s",
+        sprintf("Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()): %s",
                 if (length(a$rich)) paste(a$rich, collapse = ", ") else "none"),
         sprintf("Row %s: %s; LM image(s): %s (field width %s um); scale bars 50 um", a$rows$peptide, a$rows$types, a$rows$lm_image, a$rows$lm_width_um),
         # neurons per type, which the tile titles no longer print (ASB 2026-11-09 panel rule)
         sprintf("Row %s neurons per type: %s", a$rows$peptide, a$rows$type_n),
         sprintf("Row %s EM inset: %s", a$rows$peptide, a$rows$em_inset),
-        sprintf(paste("EM insets: python/build_exemplar_em_insets.py lmem_%s (S2's builder and style: 3 um field, one section, NP-DCV masks",
+        sprintf(paste("EM insets: python/em_panels/build_exemplar_em_insets.py lmem_%s (S2's builder and style: 3 um field, one section, NP-DCV masks",
                       "of the v6 instance volume in dcv_em amber, white 500 nm bar) from %s (O2 script export_em_coords_v6.py insets_lmem_%s,",
                       "DCV_EM_NP_ONLY=1); S2's size and overlap rule (0.64 to 0.46 in, clear of the neuron's ink)"), ds, LMEM_INSET_COORDS[[ds]], ds),
         if (isTRUE(LMEM_REDRAW[[ds]])) c(

@@ -5,7 +5,7 @@
 #   banc_vnc  no literature peptide, DCV-rich in BANC, nerve-cord type (FAFB is brain-only)
 #   single    no literature peptide, DCV-rich in one dataset where both could have spoken
 # DCV-rich = cell-type median soma NP-DCV density above that dataset's threshold, both read from
-# data/peptidergic_threshold.rds (density_col_fafb / density_col_banc name the loader column the cut was fitted on).
+# data/thresholds/peptidergic_threshold.rds (density_col_fafb / density_col_banc name the loader column the cut was fitted on).
 # fafb_med / banc_med and the percentiles are on that same density. fafb_med_all_dcv / banc_med_all_dcv are the medians of
 # all soma DCVs (soma_dcv_density / banc_soma_dcv_density) over the same neurons, descriptive only.
 # Output: data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv (numbers.R reads it).
@@ -17,10 +17,10 @@ OUT <- "data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv"
 main <- function() {
   source("R/startup/load_light.R", local = FALSE)
   GT_NP <- np_truth_file("gt_np_data.csv")   # local clone, else fetched (R/startup/gcs_functions.R)
-  th <- readRDS("data/peptidergic_threshold.rds")
+  th <- readRDS("data/thresholds/peptidergic_threshold.rds")
   fcol <- th$density_col_fafb; bcol <- th$density_col_banc
   if (is.null(fcol) || is.null(bcol))
-    stop("discovery_table.R: data/peptidergic_threshold.rds names no density_col_fafb/_banc; refit with R/process/compute_threshold.R")
+    stop("discovery_table.R: data/thresholds/peptidergic_threshold.rds names no density_col_fafb/_banc; refit with R/process/compute_threshold.R")
   if (!fcol %in% names(fafb.meta) || !bcol %in% names(banc.dcv))
     stop(sprintf("discovery_table.R: loader column %s (FAFB) or %s (BANC) is missing", fcol, bcol))
 

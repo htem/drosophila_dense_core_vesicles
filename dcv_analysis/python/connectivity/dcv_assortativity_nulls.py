@@ -32,7 +32,7 @@ post-synaptic partner each connection lands on, within a constraint set. Nulls:
 The edge_* and syn_cube* nulls repair autapses created by the shuffle (the data has none); unfixable ones are dropped
 and counted. Neuron indices are packed into 17-bit fields of int64 sort keys.
 
-Output: data/derived/A4_assortativity_matrix_nulls.csv (8x8 per null), data/derived/A4_assortativity_null_
+Output: data/derived/connectivity/assortativity_matrix_nulls.csv (8x8 per null), data/derived/assortativity_null_
 diagnostics.csv, and <work>/null_draws.npz (every draw's 8x8 matrix). With n_draws < 100 (a smoke test)
 the two tables go to <work> instead, with a warning.
 
@@ -40,7 +40,7 @@ the two tables go to <work> instead, with a warning.
 """
 import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
-from fork_safe import fork_pool   # stops on macOS unless BLAS is single-threaded (Accelerate + fork deadlocks)
+from common.fork_safe import fork_pool   # stops on macOS unless BLAS is single-threaded (Accelerate + fork deadlocks)
 import os, sys, json, time
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -311,18 +311,18 @@ def main(work, n_draws=1000, n_proc=8):
             res.loc[g.index, "q_z_bh"] = bh(g["p_z"].to_numpy())
     # a smoke test (< 100 draws) writes into <work>, never into the tracked data/derived/ tables, so a partial
     # result cannot be committed by a missed restore (it happened once, 2026-10-24, through NFS lag)
-    out_dir = os.path.join(REPO, "data/derived") if n_draws >= 100 else work
+    out_dir = os.path.join(REPO, "data/derived/connectivity") if n_draws >= 100 else work
     if out_dir == work:
         print(f"WARNING: {n_draws} draws < 100 -- treated as a SMOKE TEST; tables go to {work}, "
               "NOT data/derived/", flush=True)
-    res.to_csv(os.path.join(out_dir, "A4_assortativity_matrix_nulls.csv"), index=False)
+    res.to_csv(os.path.join(out_dir, "assortativity_matrix_nulls.csv"), index=False)
     for d in diag:
         if d["null"] in resid_left:
             d["autapses_dropped_per_draw_mean"] = float(np.mean(resid_left[d["null"]]))
             d["autapses_dropped_frac_of_synapses"] = float(np.mean(resid_left[d["null"]]) / N) if d["unit"].startswith("synapse") else np.nan
     diag.append(dict(null="region", unit="analytic", self_pair_expected_diag=";".join(f"{ORDER[i]}:{selfE[i]:.1f}" for i in range(NB)),
                      self_pair_share_of_diag_expectation=";".join(f"{ORDER[i]}:{selfE[i]/E_region[i,i]:.4f}" for i in range(NB))))
-    pd.DataFrame(diag).to_csv(os.path.join(out_dir, "A4_assortativity_null_diagnostics.csv"), index=False)
+    pd.DataFrame(diag).to_csv(os.path.join(out_dir, "assortativity_null_diagnostics.csv"), index=False)
     json.dump(dict(n_synapses=int(N), n_draws=n_draws, n_neuropil_connections=int(len(ew)),
                    n_cube10_connections=int(len(cw)), n_neuropils=int((S > 0).sum())),
               open(os.path.join(work, "null_run.json"), "w"), indent=1)

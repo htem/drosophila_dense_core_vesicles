@@ -39,7 +39,7 @@ EAT_FIG <- "figure_4"
 #   calculator 107 sub-classes | endocrine  3.0, motor  5.0 | P = 0.00295
 # Direction agrees, so the CLAIM survives; the 3-hop estimator exaggerates the gap about twofold.
 # Do not "restore" the hop table to recover the smaller p-value.
-EAT_SRC <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+EAT_SRC <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 
 .eat_data <- function() {
   d <- readr::read_csv(EAT_SRC, show_col_types = FALSE, progress = FALSE)

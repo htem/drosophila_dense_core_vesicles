@@ -2,7 +2,7 @@ Figure 3 v3 (f): extrasynaptic vs presynaptic NP-DCV load by cell type, FAFB
 ----------------------------------------------------------------------------
 Date: 2026-11-29 17:33:23
 
-Source: data/derived/f3r_pools_by_type.csv (fafb, pre_um, core), data/derived/f3r_pools_cross_dataset.csv; check against data/derived/f3r_pools_stats.txt
+Source: data/derived/presynapse/presyn_pools_by_type.csv (fafb, pre_um, core), data/derived/presynapse/presyn_pools_cross_dataset.csv; check against data/derived/presynapse/presyn_pools_stats.txt
 slot 10/28 of PAGE_W = 4.404 in; saved 6.868 x 3.360 in (h_main)
 core types plotted: 1624; Spearman rho (log x, log y) = +0.767, P = 2.4e-314
 robust MM fit (lmrob KS2014, weights = neurons per type): intercept -1.109, slope 0.758
@@ -16,5 +16,5 @@ not fitted, residual percentile placed against the line: DNc01 99.8; DNc02 99.9
 residual left vs right (types >= 1 neuron per side): Spearman rho = +0.822, P = < 1e-300, 1440 types (S11 b); old floor >= 2 per side: see f3r_pools_stats.txt
 residual FAFB vs BANC (types DCV-rich, present in both, any n): Spearman rho = +0.618, P = 4.8e-98, 922 types (S11 c); old floor >= 3 in both: see f3r_pools_stats.txt
 newly drawn peptidergic types (below the old n >= 3 floor): residual percentile (n): AVLP594 96 (2); CB0060 52 (2); CB0108 87 (2); CB0153 96 (2); CB0602 94 (2); CB2123 8 (2); CB2993 4 (1); CRZ01,CRZ02 90 (2); DN1-l 90 (2); FB6D 99 (2); LHPV6q1 60 (2); LTe71 61 (2); NPFL1-I 100 (1); PV7c11 84 (2); SLP304b 98 (1); SLP374 100 (1); SMP001 62 (2); SMP202 34 (2); aMe13 95 (2); cLM01 99 (2); cM08b 98 (2)
-Call-out set (settings/fig3_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
-Labels: the Figure 3 call-out list present (settings/fig3_callout_types.csv; SIFa one label for DNc01/DNc02); robust fit (the line). No neurosecretory group label: efferent rule.
+Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
+Labels: the Figure 3 call-out list present (data/derived/kind_placement/placement_callout_types.csv; SIFa one label for DNc01/DNc02); robust fit (the line). No neurosecretory group label: efferent rule.

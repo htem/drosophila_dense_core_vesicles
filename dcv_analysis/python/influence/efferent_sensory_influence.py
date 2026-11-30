@@ -10,15 +10,16 @@ Method: signal-hop-restricted influence, V = x + gJx + g^2J^2x + g^3J^3x, g = 0.
 edges count >= 5; profiles are log1p.
 Env: SENSORY_AXIS, MIN_SEED_N, TARGET_TYPES (see below); each changes the output suffix.
 Run:  python3 python/influence/efferent_sensory_influence.py      (from the repo root)
-Writes: data/banc/efferent_sensory_influence{suffix}.csv   (one row per efferent neuron)
-        data/banc/efferent_sensory_influence{suffix}_summary.json
+Writes: data/derived/influence/efferent_sensory_influence{suffix}.csv   (one row per efferent neuron)
+        data/derived/influence/efferent_sensory_influence{suffix}_summary.json
 """
 import json, os
 import numpy as np, pandas as pd, scipy.sparse as sp
 import pyarrow.feather as feather
 from scipy.stats import spearmanr
 
-DATA = "data/banc"
+DATA = "data/banc"                    # inputs (annotations, edgelist)
+OUTD = "data/derived/influence"       # outputs
 COUNT_THRESH, G_GAIN, N_HOPS, MIN_SEED_N, SEED = 5, 0.5, 3, 5, 42
 # MIN_SEED_N may be lowered (env) for the interoceptive arm only: few annotated aorta / hemolymph sensory
 # neurons survive into the graph. Lowering admits them, it does not make them reliable: state the seed n.
@@ -119,8 +120,8 @@ Ml = np.log1p(M)
 
 out = pd.concat([eff[["root_id","klass","region","super_class","cell_class","cell_type"]].reset_index(drop=True),
                  pd.DataFrame(Ml, columns=[f"inf_{n}" for n in names])], axis=1)
-out.to_csv(os.path.join(DATA, f"efferent_sensory_influence{SUFFIX}.csv"), index=False)
-log(f"wrote {DATA}/efferent_sensory_influence.csv")
+out.to_csv(os.path.join(OUTD, f"efferent_sensory_influence{SUFFIX}.csv"), index=False)
+log(f"wrote {OUTD}/efferent_sensory_influence{SUFFIX}.csv")
 
 # --- the headline: within-class brain-vs-cord profile similarity ------------
 def prof(mask): return Ml[mask.values].mean(0)
@@ -184,5 +185,5 @@ res.update(dict(observed_difference=float(obs), region_shuffle_p=p,
                 seed_n={c: len(groups[c]) for c in names},
                 seed_n_annotated={c: int((sens[AXIS] == c).sum()) for c in names},
                 seed_n_dropped=dropped))
-json.dump(res, open(os.path.join(DATA, f"efferent_sensory_influence{SUFFIX}_summary.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(OUTD, f"efferent_sensory_influence{SUFFIX}_summary.json"), "w"), indent=1)
 log("wrote summary json")

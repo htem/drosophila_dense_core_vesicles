@@ -2,7 +2,7 @@ Embedding of normalised primary-neurite NP-DCV traces (FAFB; BANC projected)
 ----------------------------------------------------------------------------
 Date: 2026-11-11 02:24:36
 
-Producer: R/figures/panels_fig3_v4_trunk.R; embedding python/f3r_trunk_pn_trace_embedding.py (umap-learn; ASB 2026-11-11).
+Producer: R/figures/panels_primary_neurite.R; embedding python/presynapse/primary_neurite_trace_embedding.py (umap-learn; ASB 2026-11-11).
 Trace per neuron: NP-DCV counts in 20 bins of relative position along the primary neurite (soma edge 0 -> arbor 1), Gaussian-smoothed
 (SD 0.75 bin), divided by the neuron's mean (shape only: no count, no length). UMAP: Hellinger on the shape (renormalised to sum 1),
 n_neighbors 30, min_dist 0.3, random_state 20261111; axes carry no units. Colour: soma-pile score log2((first fifth + 0.05) /

@@ -17,7 +17,7 @@ appearance read-out, so composition now enters the label as well as the features
 AUC beside it is the baseline, and the json says so.
 
 Inputs: data/derived/dcv_appearance/appearance_class_neuron_shares.parquet, BANC soma density parquet,
-data/derived/np_dcv_soma_density_banc.csv.gz (per-nucleus NP share), BANC annotations (type-level only). Writes data/derived/dcv_appearance/composition_vs_abundance_auc_k15.json
+data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz (per-nucleus NP share), BANC annotations (type-level only). Writes data/derived/dcv_appearance/composition_vs_abundance_auc_k15.json
 (or ..._celltype.json) only with --write; default is compare-and-print.
 """
 from __future__ import annotations
@@ -39,13 +39,13 @@ SHARES = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_cla
 DENS = os.path.join(REPO, "data", "banc", "banc_888_soma_dcv_density_scores_v2.parquet")   # v2: the vintage the cut is fitted on
 OUT = os.path.join(REPO, "data", "derived", "dcv_appearance", "composition_vs_abundance_auc_k15.json")
 ANNO = os.path.join(REPO, "data", "banc", "banc_888_annotations_cache.feather")
-NP_SHARE = os.path.join(REPO, "data", "derived", "np_dcv_soma_density_banc.csv.gz")
+NP_SHARE = os.path.join(REPO, "data", "derived", "dcv_calls", "np_dcv_soma_density_banc.csv.gz")
 # Neurons without an in-volume soma are excluded here (the loaders do this, but this script
 # reads the parquet directly).
 # The NP cut, compared with soma NP-DCV density; read, never typed (a literal here went stale at 0.00599).
-_TJ = json.load(open(os.path.join(REPO, "data", "peptidergic_threshold.json")))
+_TJ = json.load(open(os.path.join(REPO, "data", "thresholds", "peptidergic_threshold.json")))
 if _TJ.get("density_metric") != "soma_np_dcv_density":
-    sys.exit(f"FATAL: data/peptidergic_threshold.json density_metric={_TJ.get('density_metric')!r}; the label compares "
+    sys.exit(f"FATAL: data/thresholds/peptidergic_threshold.json density_metric={_TJ.get('density_metric')!r}; the label compares "
              "soma NP-DCV density, so the cut must be fitted on it.")
 BANC_THRESHOLD = float(_TJ["banc"])
 K = 15
@@ -143,7 +143,7 @@ def main() -> int:
                           "the original per-neuron claim, not the paper's cell-type call. ")
                          + "The NP share is an appearance read-out (triage network), so composition enters the label too."),
         "inputs": [os.path.relpath(SHARES, REPO), os.path.relpath(DENS, REPO), os.path.relpath(NP_SHARE, REPO),
-                   "data/peptidergic_threshold.json"],
+                   "data/thresholds/peptidergic_threshold.json"],
     }
     out = OUT.replace(".json", "_celltype.json") if A.type_level else OUT
     if A.write:

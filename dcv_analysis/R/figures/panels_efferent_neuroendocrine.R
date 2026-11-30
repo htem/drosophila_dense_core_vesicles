@@ -31,8 +31,8 @@ suppressMessages({ library(dplyr); library(ggplot2); library(tidyr) })
 # The sub-class influence table (calculator, full graph) and the summary
 # json of its n-matched null. ONE choice: EN_SUM is computed from EN_SRC, so repoint them together.
 # numbers.R reads EN_SUM for efferent_nmatched_null_banc.
-EN_SRC  <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator.csv"
-EN_SUM  <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_summary.json"
+EN_SRC  <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator.csv"
+EN_SUM  <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_summary.json"
 EN_FIG  <- "figure_4"
 
 #' The share of each efferent group's cell types that is DCV-rich, computed ONCE. Its panel
@@ -77,11 +77,11 @@ EN_FIG  <- "figure_4"
 # axis of neuroendocrine control" claim: a handful of ANs and DNs supply a real fraction of the
 # input to neurosecretory cells in BOTH ganglia.
 #
-# READS A COMMITTED TABLE, computes nothing here. `data/banc/nsc_andn_connectivity.csv` carries
+# READS A COMMITTED TABLE, computes nothing here. `data/derived/connectivity/nsc_andn_connectivity.csv` carries
 # the raw synapse count and BOTH denominators, so this panel and its transpose (3.5) are one
 # `fill =` apart. Six of eight of the collaborator's own printed bar totals reproduce from it to
 # the synapse.
-NSC_ANDN_SRC <- "data/banc/nsc_andn_connectivity.csv"
+NSC_ANDN_SRC <- "data/derived/connectivity/nsc_andn_connectivity.csv"
 
 # `top_n` is per GANGLION and exists because the cord has far more neuroendocrine types than
 # the brain: drawn unfiltered it is 28 bars against 12, and the cord's y labels collide into

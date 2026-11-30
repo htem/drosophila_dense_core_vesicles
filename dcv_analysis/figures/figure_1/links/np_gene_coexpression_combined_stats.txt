@@ -2,7 +2,7 @@ Gene x gene co-expression, three families, 4 atlases
 ----------------------------------------------------------
 Date: 2026-11-28 00:30:13
 71 genes: 10 machinery, 30 neuropeptide, 18 discovery, 12 S4e hits
-S4e hits (data/single_cell/s6_added_genes.csv, source 'S4e ...'), measured per atlas: Cachero et al. (nerve cord) 12 of 12; Allen et al. (central brain) 12 of 12; Kurmangaliyev et al. (optic lobe) 12 of 12; Özel et al. (adult optic lobe) 9 of 12.
+S4e hits (data/derived/single_cell/expression_added_genes.csv, source 'S4e ...'), measured per atlas: Cachero et al. (nerve cord) 12 of 12; Allen et al. (central brain) 12 of 12; Kurmangaliyev et al. (optic lobe) 12 of 12; Özel et al. (adult optic lobe) 9 of 12.
   Allen S4e pairs: S4e counts recovered from allen_percell_expr_brain_added.csv.gz and thinned to the
   same target depth as the dsexpr_ columns (R/analysis/np_gene_coexpression_wide.R .s4e_allen); partners from the current
   cache, whose own pairs differ from the committed np_gene_crosscorrelation.csv thinning (see its run log).

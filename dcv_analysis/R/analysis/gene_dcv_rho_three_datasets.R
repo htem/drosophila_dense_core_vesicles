@@ -19,11 +19,11 @@
 # "count" (kept as a sensitivity run only).
 #
 #   Rscript R/analysis/gene_dcv_rho_three_datasets.R          (DCV_RHO_OUT overrides the output)
-# Writes: data/single_cell/gene_dcv_rho_by_dataset.csv
+# Writes: data/derived/single_cell/gene_dcv_rho_by_dataset.csv
 suppressMessages({ library(dplyr); library(tidyr); library(readr) })
 source("R/startup/load_light.R")
 
-OUT  <- Sys.getenv("DCV_RHO_OUT", "data/single_cell/gene_dcv_rho_by_dataset.csv")
+OUT  <- Sys.getenv("DCV_RHO_OUT", "data/derived/single_cell/gene_dcv_rho_by_dataset.csv")
 MEASURE <- match.arg(Sys.getenv("DCV_RHO_MEASURE", "density"), c("density", "count"))
 message("DCV measure: ", MEASURE)
 NPERM <- 2000L
@@ -71,9 +71,9 @@ MACHINERY <- c("amon", "svr", "Cadps", "Phm", "Pal1", "Pal2", "7B2", "IA-2", "IA
   if (exists(".cach_fam") && dataset == "nerve cord") {
     fm <- .cach_fam$family[match(per$gene, .cach_fam$gene)]
     per$family <- ifelse(!is.na(fm), fm, per$family)
-    # The cord table's `family` labels predate the current panel, so settings/np_gene_panel.csv
+    # The cord table's `family` labels predate the current panel, so data/reference/np_gene_panel.csv
     # decides neuropeptide membership; the cord table still decides which genes are discovery.
-    .panel_np <- utils::read.csv("settings/np_gene_panel.csv", stringsAsFactors = FALSE)$gene
+    .panel_np <- utils::read.csv("data/reference/np_gene_panel.csv", stringsAsFactors = FALSE)$gene
     .is_disc <- !is.na(fm) & fm == "discovered"
     per$family <- ifelse(per$gene %in% .panel_np & !.is_disc & !(per$gene %in% MACHINERY),
                          "neuropeptide", per$family)
@@ -106,9 +106,9 @@ res <- list()
 # ---- CORD: Cachero hemilineages x BANC cord-hemilineage DCV -----------------------------------
 # The cord arm alone carries discovery genes (receptors, channels, monoamine, gap junctions);
 # the other atlases' tables lack them, which the supplement must state.
-# Panel membership from settings/np_gene_panel.csv (the table's own `family` is stale), matching
+# Panel membership from data/reference/np_gene_panel.csv (the table's own `family` is stale), matching
 # both the panel spelling and the atlas `alt` spelling (e.g. Burs / burs).
-.np_panel_tbl <- utils::read.csv("settings/np_gene_panel.csv", stringsAsFactors = FALSE)
+.np_panel_tbl <- utils::read.csv("data/reference/np_gene_panel.csv", stringsAsFactors = FALSE)
 .panel_np_genes <- unique(c(.np_panel_tbl$gene, .np_panel_tbl$alt[nzchar(.np_panel_tbl$alt)]))
 # Map any spelling back to its panel gene, so genes are counted once.
 .panel_canon <- stats::setNames(c(.np_panel_tbl$gene, .np_panel_tbl$gene[nzchar(.np_panel_tbl$alt)]),

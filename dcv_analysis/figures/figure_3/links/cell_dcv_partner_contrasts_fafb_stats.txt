@@ -26,9 +26,9 @@ of partners tested. It is still a SELECTED quantity; the test is the per-type st
 Largest fold: CB2914 at 7.08-fold (CB1240 vs CB1570) over 25 partner types.
 Median fold across the 47 qualifying types: 1.89-fold.
 Largest population: Sm15 at 111 DCV-rich neurons, 1.49-fold.
-DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/peptidergic_threshold.json).
-Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
-Source: data/fafb/fafb_783_partner_targeting_by_celltype.csv (python/presynapse/partner_load_contrast.py, type stage).
+DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/thresholds/peptidergic_threshold.json).
+Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Source: data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv (python/presynapse/partner_load_contrast.py, type stage).
 
 ------------------------------------------------------------
 FULL RANKING (47 rows)

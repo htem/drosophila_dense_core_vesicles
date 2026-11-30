@@ -7,6 +7,6 @@ Fitted cut (Youden J on light-microscopy-known types): 0.0131358 soma DCV densit
 MN*-named types with no LM evidence: 81; above the cut: 15; of those BANC calls motor: 5.
 Types drawn (median density, neurons): MNxm03 (0.0212, 2); EFFabg31 (0.01903, 2); EFFabg30 (0.01609, 2); sternal_adductor_MesoLN_dorsal_5 (0.01497, 1); EFFabg16 (0.01457, 4).
 Neurons drawn: 11, every scored member, both sides.
-Neurons gray (house mark_dark colour), whole-cell NP-DCVs amber (dcv_em; fig3final flags, data/banc/s15_gallery_np_dcv_final.csv.gz), at most 800 drawn per tile (uniform subsample).
+Neurons gray (house mark_dark colour), whole-cell NP-DCVs amber (dcv_em; fig3final flags, data/derived/vignettes/np_gallery_np_dcv_final.csv.gz), at most 800 drawn per tile (uniform subsample).
 Window BANC nerve cord (vnc view), 16 endocrine tile(s): x [-1040790, -439820], y [-877694, -266515] (rotated nm, the frame every tile of this block shares); label band 137113 data units = 0.410 in for up to 2 label line(s); tile ink 1.83 in tall at 1.80 in wide; the drawn neurons take the frame to 1.13x x / 1.94x y of the neuropil surface's own extent.
 Tiles with no DCV drawn: none.

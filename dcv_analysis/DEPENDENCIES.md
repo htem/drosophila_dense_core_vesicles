@@ -8,7 +8,7 @@ were built with. Versions are read from the author's installed environments (R 4
 ```sh
 gcloud auth application-default login   # read access to gs://brain-and-nerve-cord_exports/
 ```
-Without GCS credentials, `python/fetch_data.py` falls back to the Dataverse deposits (see `data/README.md`).
+Without GCS credentials, `python/fetch/fetch_data.py` falls back to the Dataverse deposits (see `data/README.md`).
 
 ## R (4.2.1)
 
@@ -74,7 +74,7 @@ Only the R backend of influencer (`influence_calculator_r()`) is called, with `c
 
 ## Python (3.12)
 
-`build_paper.sh` and `python/fetch_data.py` call `python3` on the PATH (set `DCV_PYTHON` to use another
+`build_paper.sh` and `python/fetch/fetch_data.py` call `python3` on the PATH (set `DCV_PYTHON` to use another
 interpreter). There is no requirements file; build an environment with:
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
@@ -105,14 +105,13 @@ pip install caveclient==8.0.1 cloud-volume==12.9.2 dynamicTreeCut==0.1.1 gcsfs==
 | scikit-learn | sklearn | 1.8.0 | |
 | scipy | scipy | 1.18.0 | |
 | statsmodels | statsmodels | 0.14.6 | |
-| tensorstore | tensorstore | not pinned | EM reads in `python/em_panels/s11_cytoneme_em_proof.py` |
+| tensorstore | tensorstore | not pinned | EM reads in `python/em_panels/cytoneme_em_proof.py` |
 | trimesh | trimesh | 4.11.1 | meshes |
 | umap-learn | umap | 0.5.11 | trace embedding |
 | zarr | zarr | 3.3.0 | DCV masks |
 
 tensorstore is imported only inside the EM-reading functions and was not in the author's laptop environment, so no
-version is pinned. `python/dcv_packets.py`, and `python/f3r_trunk.py` which imports it, run on the O2 cluster: they
-import `call_varicosities` and two other O2 helper modules that are not distributed (named by `DCV_O2_HELPERS`).
+version is pinned. `python/presynapse/dcv_packets.py` also imports `call_varicosities`, an O2 helper module that is not in this release.
 
 **R to Python (reticulate).** `fafbseg` mesh reads and the R GCS helpers call Python through reticulate, which needs
 `cloud-volume`, `gcsfs` and `numpy` in its environment (the author's: `r-reticulate`, Python 3.10.12, cloud-volume
@@ -122,7 +121,7 @@ environment for both.
 ## Sibling repositories (data and producers this repo reads)
 Each is pinned to the commit that produced, or was current for, the files used here. `data/PROVENANCE.tsv` rows carry
 the same pins, with one exception: the v2 DCV exports (`*_v2` / `*_reannot_v2` parquets) have no producer commit in
-`data/PROVENANCE.tsv` or `settings/data_sources.csv` (md5 only); 3c4fd0a is inferred from dates and is unconfirmed. Several of these repositories are PRIVATE until publication.
+`data/PROVENANCE.tsv` or `data/sources/data_sources.csv` (md5 only); 3c4fd0a is inferred from dates and is unconfirmed. Several of these repositories are PRIVATE until publication.
 
 | Repository | Visibility (2026-11-19) | What this repo needs | Pin |
 |---|---|---|---|
@@ -145,6 +144,6 @@ Full rebuild of every asset: `./build_paper.sh`. Mesh and anatomy panels need th
 
 ## Machine-specific paths
 Per-machine locations (single-cell atlases, sibling repositories, the hemibrainr data and the SQLite skeleton
-databases) are keys in `data/private/paths.csv`, copied from `data/private/paths.example.csv`; a `DCV_<KEY>`
+databases) are keys in `data/private/paths.csv`, copied from `settings/paths.example.csv`; a `DCV_<KEY>`
 environment variable overrides a key. `FAFB_SQLITE`, `FRANKEN_SQLITE` and `FRANKEN_INFLUENCE_SQLITE` override single
 databases, and `BANCTABLE_TOKEN` gives `bancr` its SeaTable access. See `data/README.md`.

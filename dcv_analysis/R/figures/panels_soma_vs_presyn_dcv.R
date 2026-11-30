@@ -36,7 +36,7 @@
 #' Outputs: figures/figure_1/links/soma_dcv_vs_presyn_dcv_fafb.{png,pdf} + _main + sidecars
 
 FIG_SPD   <- "figure_1"
-if (!exists(".hx_scatter_box")) source("R/figures/house_track_fig1_helpers.R")   # house helpers
+if (!exists(".hx_scatter_box")) source("R/figures/house_soma_dcv_helpers.R")   # house helpers
 SPD_MIN_PRE <- 20    # a load per release site is meaningless on a handful of them
 SPD_MIN_N   <- 3     # a per-cell-type call needs members to reproduce across
 
@@ -90,7 +90,7 @@ soma_vs_presyn_stats <- function() {
   fit <- lm(log10(presyn) ~ log10(soma), data = ct)
   ct$resid <- resid(fit)
 
-  thr <- tryCatch(readRDS("data/peptidergic_threshold.rds")$threshold, error = function(e) { warning("panels_soma_vs_presyn_dcv.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+  thr <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds")$threshold, error = function(e) { warning("panels_soma_vs_presyn_dcv.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   if (is.null(thr))
     warning("soma_vs_presyn_stats(): peptidergic_threshold.rds absent -- the DCV-rich line is ",
             "NOT drawn.", call. = FALSE, immediate. = TRUE)

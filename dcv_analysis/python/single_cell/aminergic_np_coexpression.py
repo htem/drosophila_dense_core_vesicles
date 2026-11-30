@@ -15,7 +15,7 @@ depth, so raw fractions are not comparable across atlases. Fractions are pooled 
 summed per stage (a summed fraction stops being a detection rate).
 
 Inputs : allen_percell_brain.csv.gz, VNC.neurons.loom, kurmangaliyev_percell_np.csv.gz
-Output : data/single_cell/aminergic_np_coexpression.csv, aminergic_np_per_gene.csv
+Output : data/derived/single_cell/aminergic_np_coexpression.csv, aminergic_np_per_gene.csv
 Run    : python3 python/single_cell/aminergic_np_coexpression.py
 """
 from __future__ import annotations
@@ -32,17 +32,17 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import cfg_path, resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import cfg_path, resolve_gene_symbols, singlecell_root  # noqa: E402
 
-# Panel and aliases come from manuscript_rule_prevalence.py, never rebuilt here: unioning the
+# Panel and aliases come from np_rich_rule_prevalence.py, never rebuilt here: unioning the
 # `alt` spelling column makes 55 name-strings and double-counts genes such as Burs/burs.
-from manuscript_rule_prevalence import ALIASES, PEPTIDE_GENES  # noqa: E402
+from single_cell.np_rich_rule_prevalence import ALIASES, PEPTIDE_GENES  # noqa: E402
 assert len(PEPTIDE_GENES) == 52, (
     f"PEPTIDE_GENES is {len(PEPTIDE_GENES)}, expected the 52-gene panel -- if the panel file "
     "genuinely changed size, update this assert; if it is 55, the alt column has leaked back in.")
 MACHINERY = ["amon", "svr", "Cadps"]
 Q = 0.10                       # each atlas thins to its OWN 10th-percentile nUMI
-RNG = np.random.default_rng(1)  # same seed as manuscript_rule_prevalence.py
+RNG = np.random.default_rng(1)  # same seed as np_rich_rule_prevalence.py
 
 
 def thin(counts, n_umi, target):
@@ -62,7 +62,7 @@ ALLEN_MONO = {"Mono_DAN": "dopamine", "Mono_PAM": "dopamine (PAM)", "Mono_Ser": 
               "Mono_Oct": "octopamine", "Mono_Tyr": "tyramine", "Mono_His": "histamine"}
 ALLEN_DROP = ["Mono_garbage", "Mono_unknown"]
 
-OUT = os.path.join(REPO, "data", "single_cell", "aminergic_np_coexpression.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "aminergic_np_coexpression.csv")
 # Per-precursor companion table: says WHICH peptide an amine class is enriched for, which the
 # class-level table cannot.
 PER_GENE_OUT = os.path.join(REPO, "data", "single_cell", "aminergic_np_per_gene.csv")
@@ -210,7 +210,7 @@ def main() -> None:
     gsym = dec(f["row_attrs"]["Gene"]); ca = f["col_attrs"]
     matur = dec(ca["maturation"]); hemi = dec(ca["hemilineage"]); amines = dec(ca["amines"])
     n_umi_all = np.asarray(ca["nUMI"][:], float)
-    # THE SAME CELL SUBSET as manuscript_rule_prevalence.py: mature, hemilineage-annotated.
+    # THE SAME CELL SUBSET as np_rich_rule_prevalence.py: mature, hemilineage-annotated.
     mask = np.array([bool(re.search("mature", m, re.I)) and not re.search("immature", m, re.I)
                      for m in matur])
     mask &= ~np.isin(hemi, ["NA", "nan", "", "Unclassified"])

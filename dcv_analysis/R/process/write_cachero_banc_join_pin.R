@@ -10,7 +10,7 @@ source("R/startup/load_light.R")
 suppressMessages({ library(dplyr); library(readr) })
 for (e in parse("R/figures/panels_cachero_metric_comparison.R"))
   if (identical(as.character(e[[1]]), "<-")) eval(e, globalenv())
-OUT <- "data/derived/cachero_banc_hemilineage_metrics_join_pin.csv"
+OUT <- "data/derived/single_cell/cachero_banc_hemilineage_metrics_join_pin.csv"
 m <- cachero_banc_join(20)
 stopifnot(nrow(m) == 32L)
 readr::write_csv(m, OUT)

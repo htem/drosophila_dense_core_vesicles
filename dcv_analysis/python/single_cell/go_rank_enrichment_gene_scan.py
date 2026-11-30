@@ -12,11 +12,11 @@ hemilineages and co-expressed genes move together, so it gave q values down to 1
 p is 0.07.
 Annotations: FlyBase GAF (date-generated 2026-05-21), propagated up is_a and part_of of go-basic.obo
 (data-version releases/2026-07-26), NOT-qualified rows dropped.
-In:  data/single_cell/hemilineage_dcv_gene_scan.csv (hemilineage_dcv_gene_scan.py; its rho is re-derived here and
+In:  data/derived/single_cell/hemilineage_dcv_gene_scan.csv (hemilineage_dcv_gene_scan.py; its rho is re-derived here and
      must agree), data/single_cell/cachero_hemilineage_pseudobulk.csv.gz, data/derived/dcv_appearance/banc_hemilineage_soma_dcv.csv,
-     data/derived/cachero_banc_hemilineage_metrics_join_pin.csv (the scan's inputs);
-     data/external/go/fb.gaf.gz, go-basic.obo (fetch recipe in data/external/go/README)
-Out: data/single_cell/hemilineage_gene_scan_go_rank.csv, ..._go_rank_stats.txt
+     data/derived/single_cell/cachero_banc_hemilineage_metrics_join_pin.csv (the scan's inputs);
+     data/reference/go/fb.gaf.gz, go-basic.obo (fetch recipe in data/reference/go/README)
+Out: data/derived/single_cell/hemilineage_gene_scan_go_rank.csv, ..._go_rank_stats.txt
 """
 import gzip, os, sys, datetime
 import numpy as np, pandas as pd
@@ -24,20 +24,20 @@ from scipy import sparse
 from scipy.stats import rankdata
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCAN = os.path.join(REPO, "data/single_cell/hemilineage_dcv_gene_scan.csv")
-GAF = os.path.join(REPO, "data/external/go/fb.gaf.gz")
-OBO = os.path.join(REPO, "data/external/go/go-basic.obo")
-OUT = os.path.join(REPO, "data/single_cell/hemilineage_gene_scan_go_rank.csv")
-STATS = os.path.join(REPO, "data/single_cell/hemilineage_gene_scan_go_rank_stats.txt")
+SCAN = os.path.join(REPO, "data/derived/single_cell/hemilineage_dcv_gene_scan.csv")
+GAF = os.path.join(REPO, "data/reference/go/fb.gaf.gz")
+OBO = os.path.join(REPO, "data/reference/go/go-basic.obo")
+OUT = os.path.join(REPO, "data/derived/single_cell/hemilineage_gene_scan_go_rank.csv")
+STATS = os.path.join(REPO, "data/derived/single_cell/hemilineage_gene_scan_go_rank_stats.txt")
 PSEUDO = os.path.join(REPO, "data/single_cell/cachero_hemilineage_pseudobulk.csv.gz")
 HEMI_DCV = os.path.join(REPO, "data/derived/dcv_appearance/banc_hemilineage_soma_dcv.csv")
-JOIN = os.path.join(REPO, "data/derived/cachero_banc_hemilineage_metrics_join_pin.csv")
+JOIN = os.path.join(REPO, "data/derived/single_cell/cachero_banc_hemilineage_metrics_join_pin.csv")
 METRIC, MIN_N, MAX_N = "rho_dcv_density", 10, 500
 N_PERM, SEED = 10000, 20261119
 
 for p in (SCAN, GAF, OBO, PSEUDO, HEMI_DCV, JOIN):
     if not os.path.exists(p):
-        sys.exit(f"go_rank_enrichment: {p} ABSENT -- see data/external/go/README")
+        sys.exit(f"go_rank_enrichment: {p} ABSENT -- see data/reference/go/README")
 
 # ontology: names, namespaces, parents (is_a + part_of); a term is stored at the blank line ending its
 # stanza, obsolete terms skipped

@@ -16,7 +16,7 @@ The design follows the BANC deposit (doi:10.7910/DVN/7WTH1N), whose tooling is i
 | `dvlib.py` | Shared helpers: manifest reading, source resolution, md5, git state. |
 | `stage.py` | Resolve and measure every row; with no `--dry-run`, copy into a staging dir outside the repo. |
 | `describe.py` | Per-file docs (`documentation/<file>.md`), folder READMEs, `dataset_metadata.json`. Manifest `notes` are internal and do not reach these. |
-| `validate.py` | Checks the manifest, the sources, id types, the release tag, the staged bytes, agreement with `settings/data_sources.csv`, and that named producers exist. |
+| `validate.py` | Checks the manifest, the sources, id types, the release tag, the staged bytes, agreement with `data/sources/data_sources.csv`, and that named producers exist. |
 | `upload.py` | Dataverse native API upload. Dry run unless `--execute`. Never publishes. |
 | `dataset_metadata.yaml` | Title, authors, contact, keywords, licence, related publication (PLACEHOLDERs to fill). |
 | `dataset_description.md` | The dataset-level description text (light HTML, no em dashes). |
@@ -26,7 +26,7 @@ Generated, and fine to commit once they exist: `documentation/*.md`, `dataset_me
 
 ## How readers reach the data
 
-`settings/data_sources.csv` lists each input a reader can fetch, and `python/fetch_data.py` is the only
+`data/sources/data_sources.csv` lists each input a reader can fetch, and `python/fetch/fetch_data.py` is the only
 code that turns a row into a file. R calls it through `dcv_source_file()` (`R/startup/gcs_functions.R`), and
 the FAFB and BANC loaders use that for the meta, the simple edgelist and the soma DCV exports.
 
@@ -41,7 +41,7 @@ the FAFB and BANC loaders use that for the meta, the simple edgelist and the som
 Every download is checked against the table's md5; a mismatch warns and the next route is tried. A file split into
 parts in the deposit (`<stem>_partNN.parquet`, `<name>.partNN.zip`) is fetched whole: the parquet parts land in one
 folder, which `pyarrow.dataset` or `arrow::open_dataset` reads as one table, and zarr parts are unzipped into one
-store. `python3 python/fetch_data.py --for <script>` lists the rows one script reads, and `--get` fetches only those.
+store. `python3 python/fetch/fetch_data.py --for <script>` lists the rows one script reads, and `--get` fetches only those.
 Each row's `deposit_path` is `<deposit_dir>/<deposit_name>` from `manifest.csv`; validate.py fails if the two
 disagree. Other people's single-cell data is never deposited: rows point at GEO, and a file that is not public
 keeps its row with a note, so the analysis that needs it stops with that note.
@@ -130,7 +130,7 @@ Design choices in these tools:
 
 ## Which files serve which tier of the top-level README
 
-Tier 0 needs nothing from here. Tier 1 needs the Tier A and Tier B rows that `settings/data_sources.csv` routes to the
+Tier 0 needs nothing from here. Tier 1 needs the Tier A and Tier B rows that `data/sources/data_sources.csv` routes to the
 deposit. Tier 2 needs the per-detection exports (A16, HOLD) and tier 3 the mask-EM crops (B29, HOLD), and until those
 two rows are decided neither tier has a data route for a reader. `data.md`'s Tiers A, B and C sort files by why they
 are deposited, and are a different scale from the README's tiers 0 to 3.

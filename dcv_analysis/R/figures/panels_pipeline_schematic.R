@@ -24,7 +24,7 @@
 source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr) })
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 PIPELINE_H_DRAWN <- 0.95   # in, on the page (0.84 -> 0.95 with the 60/144 slot, ASB 2026-11-09: "slightly taller"); figure_1() lowers it onto (d, e)
 build_pipeline_schematic <- function() {
   # KMD'S SCHEMATIC (ASB 2026-11-04: "replace our 1b with his 1b"; his panels_fig1_schematic.py, origin/kmd 4ba534000, was

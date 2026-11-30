@@ -8,7 +8,7 @@
 # Seed DCV load:
 #   afferents  axonal whole-cell DCVs per um^3 of axon (data/banc/banc_888_axonal_dcv_density.csv; somata lie outside
 #              the CNS), median over the channel's seeds; and the share of seeds in DCV-rich afferent types
-#              (data/banc/afferent_wiring_sensory_types_banc.csv, the 6a/6c type call).
+#              (data/derived/connectivity/afferent_wiring_sensory_types_banc.csv, the 6a/6c type call).
 #   efferents  somatic DCV density (banc.dcv, banc_soma_dcv_density, as Figure 5), median over seeds; and the share of
 #              seeds in DCV-rich cell types (type median > the BANC cut).
 # Readout: Spearman over channels / classes of rho_type (and rho_type_spec) against seed load, plus whether the
@@ -22,15 +22,15 @@ seed_dcv_vs_channel_rho <- function() {
   .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density; type_rich reads soma_np
 
   # ---- sensory channels (as the producer, function_region) ----
-  reg <- utils::read.csv("settings/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
+  reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
   lab <- ann %>% dplyr::filter(grepl("sensory", .data$super_class), .data$root_id %in% calc_ids,
                                !is.na(.data$cell_function), .data$cell_function != "") %>%
     dplyr::inner_join(reg, by = "body_part_sensory") %>% dplyr::filter(.data$cell_function != "unknown_sensory") %>%
     dplyr::mutate(modality = paste0(.data$cell_function, " | ", .data$body_region, " | ", ifelse(.data$internal, "internal", "external")))
   ax <- utils::read.csv("data/banc/banc_888_axonal_dcv_density.csv", colClasses = c(id = "character"), stringsAsFactors = FALSE) %>%
     dplyr::select(root_id = "id", ax = "dcv_per_um3_axon")
-  aty <- utils::read.csv("data/banc/afferent_wiring_sensory_types_banc.csv", stringsAsFactors = FALSE) %>% dplyr::select("cell_type", type_rich = "dcv_rich")
-  ss <- utils::read.csv("data/derived/sensory_rank_dcv_region_summary.csv", stringsAsFactors = FALSE) %>% dplyr::filter(!is.na(.data$rho_type))
+  aty <- utils::read.csv("data/derived/connectivity/afferent_wiring_sensory_types_banc.csv", stringsAsFactors = FALSE) %>% dplyr::select("cell_type", type_rich = "dcv_rich")
+  ss <- utils::read.csv("data/derived/influence/sensory_rank_dcv_region_summary.csv", stringsAsFactors = FALSE) %>% dplyr::filter(!is.na(.data$rho_type))
   sd <- lab %>% dplyr::left_join(ax, by = "root_id") %>% dplyr::left_join(aty, by = "cell_type") %>%
     dplyr::group_by(.data$modality) %>%
     dplyr::summarise(n_seed = dplyr::n(), n_ax = sum(!is.na(.data$ax)), seed_dcv = stats::median(.data$ax, na.rm = TRUE),
@@ -46,7 +46,7 @@ seed_dcv_vs_channel_rho <- function() {
                                 soma_np = .data[[.rc$col]])
   tmed <- so %>% dplyr::filter(!is.na(.data$cell_type), !is.na(.data$soma_np)) %>% dplyr::group_by(.data$cell_type) %>%
     dplyr::summarise(type_rich = stats::median(.data$soma_np) > thr, .groups = "drop")
-  es <- utils::read.csv("data/derived/efferent_rank_dcv_summary.csv", stringsAsFactors = FALSE) %>% dplyr::filter(!is.na(.data$rho_type))
+  es <- utils::read.csv("data/derived/influence/efferent_rank_dcv_summary.csv", stringsAsFactors = FALSE) %>% dplyr::filter(!is.na(.data$rho_type))
   ed <- ef %>% dplyr::left_join(so, by = "root_id") %>% dplyr::left_join(tmed, by = "cell_type") %>%
     dplyr::group_by(.data$efferent_class) %>%
     dplyr::summarise(n_seed = dplyr::n(), n_soma = sum(!is.na(.data$soma)), seed_dcv = stats::median(.data$soma, na.rm = TRUE),
@@ -82,8 +82,8 @@ seed_dcv_vs_channel_rho <- function() {
     data.frame(set = "6d internal vs external, adjusting seed DCV", y = "rho_type_spec", t(contrast(sd, "internal", "rho_type_spec"))),
     data.frame(set = "6f NSC vs skeletal motor, adjusting seed DCV", y = "rho_type",      t(contrast(ed2, "nsc", "rho_type"))),
     data.frame(set = "6f NSC vs skeletal motor, adjusting seed DCV", y = "rho_type_spec", t(contrast(ed2, "nsc", "rho_type_spec"))))
-  utils::write.csv(sd %>% dplyr::select(-"n_seed_summary"), "data/derived/seed_dcv_vs_channel_rho_sensory.csv", row.names = FALSE)
-  utils::write.csv(ed %>% dplyr::select(-"n_seed_summary"), "data/derived/seed_dcv_vs_channel_rho_efferent.csv", row.names = FALSE)
-  utils::write.csv(dplyr::bind_rows(st, ct), "data/derived/seed_dcv_vs_channel_rho_stats.csv", row.names = FALSE)
+  utils::write.csv(sd %>% dplyr::select(-"n_seed_summary"), "data/derived/influence/seed_dcv_vs_channel_rho_sensory.csv", row.names = FALSE)
+  utils::write.csv(ed %>% dplyr::select(-"n_seed_summary"), "data/derived/influence/seed_dcv_vs_channel_rho_efferent.csv", row.names = FALSE)
+  utils::write.csv(dplyr::bind_rows(st, ct), "data/derived/influence/seed_dcv_vs_channel_rho_stats.csv", row.names = FALSE)
   invisible(list(sd = sd, ed = ed, st = st, ct = ct))
 }

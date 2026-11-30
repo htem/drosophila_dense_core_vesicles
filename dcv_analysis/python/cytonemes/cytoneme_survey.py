@@ -64,8 +64,8 @@ from scipy.spatial import cKDTree
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import cell_dcv_source as cds  # noqa: E402  rep_column(): is_rep_subpixel, is_rep only with a warning
-from fetch_data import o2_root, o2_path, connectome_path   # O2 copy, else the public copy
+from common import cell_dcv_source as cds  # noqa: E402  rep_column(): is_rep_subpixel, is_rep only with a warning
+from fetch.fetch_data import o2_root, o2_path, connectome_path   # O2 copy, else the public copy
 
 D1 = o2_root()
 RF = o2_path("fig3_np_rebuild", "run_final_20261107")

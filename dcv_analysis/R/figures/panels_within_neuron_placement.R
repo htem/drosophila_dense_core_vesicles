@@ -51,14 +51,14 @@
 # stretches the data when the label block is long.
 #
 # DATA (committed derived tables, produced by the analysis lanes):
-#   data/derived/fig4_arbour_enrichment_decay.csv
-#   data/fafb/fafb_783_transit_excess_by_compartment.csv  (through-traffic excess
+#   data/derived/presynapse/arbour_enrichment_decay.csv
+#   data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv  (through-traffic excess
 #       and per-arm cable/presynapse counts)
-#   data/derived/fig3_packet_shares_{by_type,per_neuron}.csv (R/process/build_fig3_packet_shares.R; packets, 2026-11-08)
-#   data/derived/fig3_cluster_shares_by_type.csv (python/presynapse/fig3_cluster_shares.py; type truncation flags only)
+#   data/derived/presynapse/packet_shares_{by_type,per_neuron}.csv (R/process/build_packet_shares.R; packets, 2026-11-08)
+#   data/derived/presynapse/offsyn_cluster_shares_by_type.csv (python/presynapse/offsyn_cluster_shares.py; type truncation flags only)
 #   data/derived/named_contrasts.csv
-#   data/derived/fig4_axis_rel_rate.csv
-#   data/fafb/fafb_783_partner_targeting_by_celltype.csv  (python/presynapse/partner_load_contrast.py, type stage;
+#   data/derived/presynapse/axis_rel_rate.csv
+#   data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv  (python/presynapse/partner_load_contrast.py, type stage;
 #       REPLACES data/derived/fig4_type_targeting.csv + fig4_partner_contrasts_by_type.csv, which had no
 #       producer and carried the spatial null ASB retired, D3 2026-10-15)
 # =============================================================================
@@ -78,7 +78,7 @@ stopifnot(exists("paper_col"), exists("paper.cols"), length(paper.cols) > 0)
 source("R/startup/theme.R")
 # DCV-RICH NAMES BOLD (figure 3 review 2026-11-04): (f) and (g) mark a DCV-rich cell-type name bold black, by the rule
 # 3(d) uses. That test, .cxm_dcv_rich() (median FAFB soma DCV density over the type's neurons above
-# data/peptidergic_threshold.rds), is read out of panels_cluster_exemplar_mesh.R rather than copied: one definition.
+# data/thresholds/peptidergic_threshold.rds), is read out of panels_cluster_exemplar_mesh.R rather than copied: one definition.
 # It needs fafb.meta, so run this file after source("R/startup/load_light.R"); without it the test warns and the
 # names draw plain.
 for (.e in parse("R/figures/panels_cluster_exemplar_mesh.R"))
@@ -135,7 +135,7 @@ NOGRID <- theme(panel.grid = element_blank())
 BANDS <- c("0","0-1","1-2","2-5","5-10","10-20","20-50",">50")
 
 # ---- cell_dcv_enrichment_decay_fafb -------------------------------------------------------
-dec <- read.csv(file.path(RV, "fig4_arbour_enrichment_decay.csv"), stringsAsFactors = FALSE) |>
+dec <- read.csv(file.path(RV, "presynapse/arbour_enrichment_decay.csv"), stringsAsFactors = FALSE) |>
   filter(comp %in% c("axon","dendrite")) |>
   mutate(band = factor(band, levels = BANDS),
          comp = factor(comp, levels = c("axon","dendrite")),
@@ -228,7 +228,7 @@ save_panel(p_decay, "cell_dcv_enrichment_decay_fafb", sw(8 * 12 / 28), 5.0, fig 
 # OVERRIDES the compartment label, because the soma blob is not skeletonised and its cable carries a
 # neurite label. The arm is named for what it measures, and the subtitle says so -- calling it
 # "soma" would claim a compartment the skeleton does not contain.
-TP_SRC  <- file.path("data", "fafb", "fafb_783_transit_excess_by_compartment.csv")
+TP_SRC  <- file.path("data", "derived", "presynapse", "fafb_783_transit_excess_by_compartment.csv")
 # Anatomical order, soma outwards, so the rise and fall reads straight down the panel.
 ARMS    <- c("perisomatic", "primary neurite", "linker", "axon", "dendrite")
 ARM_COL <- c("df_ext_peri", "df_ext_pn", "df_ext_li", "df_ext_ax", "df_ext_de")
@@ -471,14 +471,14 @@ save_panel(p_demand, "cell_dcv_demand_scaling_fafb", sw(4), 4.9, fig = FIG, h_ma
 # ---- packets: the figure 3(f, g) tables ---------------------------------------------------
 # PACKETS: a stretch of cable (geodesic ball, 0.5-4 um path
 # radius) holding >= 5 off-synapse NP-DCVs and significantly more than uniform placement on the neuron's eligible cable
-# predicts (python/dcv_packets.py). Per neuron (R/process/build_fig3_packet_shares.R):
+# predicts (python/presynapse/dcv_packets.py). Per neuron (R/process/build_packet_shares.R):
 #   share       share of its off-synapse NP-DCVs in packets (the headline)
 #   share_null  the same rule on random uniform placements of the same DCVs: chance, about 0
 #   share_cal   in packets when the expectation keeps the neuron's own calibre dependence: packets calibre does not explain
 # Ranked and drawn as shares, not as an excess: chance is about 0 for every type, so an excess would only restate the share.
-pkN <- read.csv(file.path(RV, "fig3_packet_shares_per_neuron.csv"), colClasses = c(root_783 = "character"),
+pkN <- read.csv(file.path(RV, "presynapse/packet_shares_per_neuron.csv"), colClasses = c(root_783 = "character"),
                 stringsAsFactors = FALSE)
-pkT <- read.csv(file.path(RV, "fig3_packet_shares_by_type.csv"), stringsAsFactors = FALSE)
+pkT <- read.csv(file.path(RV, "presynapse/packet_shares_by_type.csv"), stringsAsFactors = FALSE)
 
 # ---- cell_dcv_cluster_share_by_type_fafb --------------------------------------------------
 # RANKED BY PAIR CORRELATION g0, NOT BY PACKET SHARE. The packet share is a significance-test output: it rises with a
@@ -538,7 +538,7 @@ save_panel(p_rank, "cell_dcv_cluster_share_by_type_fafb", axis_one_line = TRUE, 
 # types of each type's median; super classes with >= 5 types). Truncation flag: TRUE if any member has it.
 .ex_pat <- c(l_NSC_CRZ = "^l_NSC_CRZ$", `l-LNv` = "^l-LNv$", `s-LNv` = "^s-LNv_[a-z]$", SMP588 = "^SMP588$",
              lLN2P = "^lLN2P_[a-z]$", EPG = "^EPG$", FS4A = "^FS4A$")
-.trunc_all <- read.csv(file.path(RV, "fig3_cluster_shares_by_type.csv"), stringsAsFactors = FALSE)
+.trunc_all <- read.csv(file.path(RV, "presynapse/offsyn_cluster_shares_by_type.csv"), stringsAsFactors = FALSE)
 ON <- do.call(rbind, lapply(names(.ex_pat), function(k) {
   g <- pkN[grepl(.ex_pat[[k]], pkN$cell_type), ]
   if (!nrow(g)) stop("cargo exemplars: no neurons in the packet table for ", k)
@@ -606,7 +606,7 @@ save_panel(p_exem, "cell_dcv_cargo_location_exemplars_fafb", axis_one_line = TRU
 # effect is and which types carry it.
 #
 # NO SPATIAL NULL: partner identity is not tested against positionally permuted labels. This panel
-# and S11(e) read data/fafb/fafb_783_partner_targeting_by_celltype.csv, written by the type stage of
+# and S11(e) read data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv, written by the type stage of
 # python/presynapse/partner_load_contrast.py on (g)'s own unit: one presynaptic neuron, one partner CELL type
 # (connectivity types pooled), one compartment, >= 10 synapses, mean load per synapse.
 #
@@ -623,7 +623,7 @@ save_panel(p_exem, "cell_dcv_cargo_location_exemplars_fafb", axis_one_line = TRU
 # THE MARKER: filled = the partner effect ALSO clears BH q < 0.05 within a single compartment
 # (axon or dendrite alone, centred within neuron x compartment), so it is not the axon/dendrite
 # split relabelled.
-TT_FILE <- "data/fafb/fafb_783_partner_targeting_by_celltype.csv"
+TT_FILE <- "data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv"
 if (!file.exists(TT_FILE)) stop(TT_FILE, " is absent -- run python/presynapse/partner_load_contrast.py first.")
 # DCV-RICH here is the producer's call: type median soma NP-DCV density above the FAFB NP cut.
 # EFFERENT RULE (rule 17b): the producer drops flow == efferent presynaptic neurons before the type stage and records the
@@ -632,7 +632,7 @@ if (!file.exists(TT_FILE)) stop(TT_FILE, " is absent -- run python/presynapse/pa
 .pl_eff <- if (file.exists(.pl_json)) jsonlite::fromJSON(.pl_json)$efferent_excluded else NULL
 if (is.null(.pl_eff)) stop(.pl_json, " is absent or has no `efferent_excluded`: rerun python/presynapse/partner_load_contrast.py ",
                            "(it writes ", TT_FILE, " in the same run) before stating the efferent rule in the sidecars.")
-PL_EFF_LINE <- sprintf(paste("Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s)",
+PL_EFF_LINE <- sprintf(paste("Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s)",
                              "before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their",
                              "axons leave the dataset, so their own presynapses are incomplete."),
                        .pl_eff$n_neurons, .pl_eff$n_types, paste(.pl_eff$types, collapse = ", "))
@@ -716,16 +716,16 @@ save_panel(p_part, "cell_dcv_partner_contrasts_fafb", axis_one_line = TRUE, sw(6
 # =============================================================================
 
 # ---- cell_dcv_placement_axes_fafb ---------------------------------------------------------
-RRt <- read.csv(file.path(RV, "fig4_axis_rel_rate.csv"), stringsAsFactors = FALSE)
+RRt <- read.csv(file.path(RV, "presynapse/axis_rel_rate.csv"), stringsAsFactors = FALSE)
 # NUMERIC AXES (ASB 2026-10-16: "in figure 3d, we do need numeric X axes"; chose numeric ticks on the same
-# bins). O2's O12 (data/derived/O12_placement_axes_numeric.csv) recovered the producer and gave each bin's median
+# bins). O2's O12 (data/derived/presynapse/placement_axes_numeric.csv) recovered the producer and gave each bin's median
 # value per compartment. It also found the bins are NOT per-neuron fifths, as this panel used to say:
 # radius and distance are equal-cable quintiles of the POOLED cohort, Strahler is raw orders 1-5+, and
 # normalised order is fixed 0.2 steps of (S-1)/(S_max-1). Radius is the SWC node radius; its absolute
 # calibration is unverified (O12 caveat 3), so the facet says so.
 nm_ax <- c(log_r = "cable radius (nm, uncalibrated)", strahler = "branch order (Strahler)",
            norm_str = "branch order, normalized", geo_um = "distance from the soma (\u00b5m)")
-O12N <- read.csv(file.path(RV, "O12_placement_axes_numeric.csv"), stringsAsFactors = FALSE)
+O12N <- read.csv(file.path(RV, "presynapse/placement_axes_numeric.csv"), stringsAsFactors = FALSE)
 ends_lab <- c(log_r = "thinnest|thickest", strahler = "lowest|highest",
               norm_str = "lowest|highest", geo_um = "nearest|furthest")
 rr <- RRt |> filter(pool == "n_syn", predictor %in% names(nm_ax)) |>
@@ -852,12 +852,12 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     sprintf("Beyond 1 um GEODESIC (bands 1-2 to >50, i.e. 1 - bands 0 and 0-1): axon %.1f%% of its NP-DCVs, dendrite %.1f%%.",
             100 * (1 - sum(dec$obs_pooled[dec$comp == "axon" & dec$band %in% c("0", "0-1")])),
             100 * (1 - sum(dec$obs_pooled[dec$comp == "dendrite" & dec$band %in% c("0", "0-1")]))),
-    local({ ex <- read.csv(file.path("data", "fafb", "cell_dcv_extrasynaptic_pooled.csv"))
+    local({ ex <- read.csv(file.path("data", "derived", "presynapse", "cell_dcv_extrasynaptic_pooled.csv"))
       w <- ex[ex$compartment == "whole cell", ]
       sprintf(paste("The Results' \"%.0f%% of DCVs were more than 1 um from any of the neuron's presynaptic sites\" is NOT this panel's",
                     "geodesic band: it is cell_dcv_extrasynaptic_frac, the EUCLIDEAN distance from each NP-DCV to the nearest own",
                     "presynaptic point, > 1 um, pooled over the whole cell: %s of %s NP-DCVs = %.1f%% in %s neurons",
-                    "(data/fafb/cell_dcv_extrasynaptic_pooled.csv; same cohort as this panel before its gates)."),
+                    "(data/derived/presynapse/cell_dcv_extrasynaptic_pooled.csv; same cohort as this panel before its gates)."),
               100 * w$n_extra / w$n_dcv, format(w$n_extra, big.mark = ","), format(w$n_dcv, big.mark = ","),
               100 * w$n_extra / w$n_dcv, format(w$n_neurons, big.mark = ",")) }),
     paste("Brackets above the plot: the figure 3 positional bands, within 0.2 um of the T-bar, perisynaptic 0.2-1 um, extrasynaptic",
@@ -866,10 +866,10 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
           "it holds everything within roughly one node spacing (and the skeleton's radius) of a release site. The '0-1' bin",
           "(geodesic, node to node) therefore stands for the perisynaptic band and '1-2' to '>50' for the extrasynaptic band",
           "only approximately; the bands themselves are Euclidean distances to the presynaptic point elsewhere in figure 3."),
-    paste("Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 0 neurons. The cohort rule",
-          "(python/fig3_enrichment_decay.py cohort_lane1: super_class central_brain_intrinsic or descending) admits no flow",
+    paste("Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB 0 neurons. The cohort rule",
+          "(python/presynapse/arbour_enrichment_decay.py cohort_lane1: super_class central_brain_intrinsic or descending) admits no flow",
           "efferent neuron (checked by python/checks/check_presyn_efferent.py); the producer now also filters flow explicitly."),
-    "Source: data/derived/fig4_arbour_enrichment_decay.csv (columns obs_pooled, cab_pooled)."))
+    "Source: data/derived/presynapse/arbour_enrichment_decay.csv (columns obs_pooled, cab_pooled)."))
 
 .stats("cell_dcv_transit_excess_fafb",
   paste(NP_LINE, "-- is the away-from-presynapse NP-DCV pool on soma-to-presynapse transit cable? (FAFB v2)"),
@@ -890,7 +890,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     "(8 equal-cable strata). `perisomatic` = within 5 um geodesic of the SWC root, which OVERRIDES",
     "the compartment label because the soma blob is not skeletonised.",
     "Missing values are DROPPED per arm, not counted as negatives -- the arms have different cohorts.",
-    "Source: data/fafb/fafb_783_transit_excess_by_compartment.csv",
+    "Source: data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv",
     "  (df_ext_peri, df_ext_pn, df_ext_li, df_ext_ax, df_ext_de), produced by",
     "  python/presynapse/transit_excess_by_compartment.py. It REPLACES data/derived/fig4_transit_per_neuron.csv,",
     "  which was committed with no producer and carries only a pooled trunk arm; the rebuild",
@@ -935,13 +935,13 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     "  type -- but the honest statement is that this is a BETWEEN-type effect and is undetectable",
     "  within a type.",
     "",
-    "Source: data/fafb/fafb_783_transit_excess_by_compartment.csv (n_ext_ax/de, n_pre_ax/de,",
+    "Source: data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv (n_ext_ax/de, n_pre_ax/de,",
     "  cable_um_ax/de), produced by python/presynapse/transit_excess_by_compartment.py."))
 
 .stats("cell_dcv_cluster_share_by_type_fafb",
   "Pair correlation of off-synapse NP-DCVs along the cable, ranked by cell type (FAFB)",
   c(sprintf("%d cell types: 3 or more DCV-rich neurons AND no truncation risk AND a g0.", nrow(ph)),
-    "g0: off-synapse NP-DCV pairs at path distance 0-0.5 um along the cable over the exact expectation for uniform placement per um of eligible cable (> 1 um from own presynapses), per compartment (python/dcv_packets.py part (b)); per neuron the DCV-weighted geometric mean over compartments with >= 10 off-synapse NP-DCVs and g0 > 0; per type the median over neurons (R/process/build_fig3_packet_shares.R).",
+    "g0: off-synapse NP-DCV pairs at path distance 0-0.5 um along the cable over the exact expectation for uniform placement per um of eligible cable (> 1 um from own presynapses), per compartment (python/presynapse/dcv_packets.py part (b)); per neuron the DCV-weighted geometric mean over compartments with >= 10 off-synapse NP-DCVs and g0 > 0; per type the median over neurons (R/process/build_packet_shares.R).",
     "WHY NOT THE PACKET SHARE: it is a significance-test output and rises with DCV count.",
     sprintf("Spearman with off-synapse DCV count, per neuron: g0 %.2f, packet share %.2f (n = %d).", rho_n, rho_n_share, sum(!is.na(pkN$g0))),
     sprintf("Median type g0 %.2f (IQR %.2f-%.2f); types with g0 > 1: %d of %d. Top: %s %.1f. Bottom: %s %.1f.",
@@ -953,7 +953,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
             sum(ph$pep), top10, median(ph$g0[ph$pep]), median(ph$g0[!ph$pep]), mwu),
     sprintf("Packet shares of the same types, for reference: median type %.1f%% (uniform), %.1f%% (calibre expectation).", median(ph$pp), median(ph$pc)),
     "Caveat: the expectation is uniform per um, so bunching that follows swellings of the cable is part of g0.",
-    "Source: data/derived/fig3_packet_shares_by_type.csv + _per_neuron.csv (R/process/build_fig3_packet_shares.R, from data/derived/dcv_packets_per_compartment.csv.gz)."))
+    "Source: data/derived/presynapse/packet_shares_by_type.csv + _per_neuron.csv (R/process/build_packet_shares.R, from data/derived/presynapse/dcv_packets_per_compartment.csv.gz)."))
 
 .stats("cell_dcv_cargo_location_exemplars_fafb",
   "Share of off-synapse NP-DCVs in packets, by super class and for seven named cell types (FAFB)",
@@ -963,7 +963,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
       r[["lab"]], trimws(r[["n"]]), as.numeric(r[["obs"]]), as.numeric(r[["cal"]]), as.numeric(r[["null"]]),
       if (is.na(r[["pos"]])) "" else sprintf("  neurons above chance %s of %s", trimws(r[["pos"]]), trimws(r[["n"]])))),
     "l_NSC_CRZ is asterisked: its axon leaves the volume, so its share is a lower bound.",
-    "Source: data/derived/fig3_packet_shares_per_neuron.csv (R/process/build_fig3_packet_shares.R)."))
+    "Source: data/derived/presynapse/packet_shares_per_neuron.csv (R/process/build_packet_shares.R)."))
 
 .stats("cell_dcv_partner_contrasts_fafb",
   "Partner contrasts by presynaptic cell type (FAFB v2)",
@@ -993,7 +993,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     sprintf("Largest population: %s at %d DCV-rich neurons, %.2f-fold.",
             pcf$cell_type[which.max(pcf$n_neurons)], max(pcf$n_neurons),
             pcf$fold_p10_p90[which.max(pcf$n_neurons)]),
-    "DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/peptidergic_threshold.json).",
+    "DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/thresholds/peptidergic_threshold.json).",
     PL_EFF_LINE,
     paste("Source:", TT_FILE, "(python/presynapse/partner_load_contrast.py, type stage).")),
   table = pcf)
@@ -1007,13 +1007,13 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     "",
     "Swing is max/min of the rate across the five bins, relative to the neuron's own average.",
     "Bins (O12): radius and distance are equal-cable quintiles of the pooled cohort; Strahler orders 1-5+;",
-    "normalised order in fixed 0.2 steps. Tick values: median per bin (data/derived/O12_placement_axes_numeric.csv).",
+    "normalised order in fixed 0.2 steps. Tick values: median per bin (data/derived/presynapse/placement_axes_numeric.csv).",
     "Radius is the SWC node radius; absolute calibration unverified.",
     "Raw and per-neuron-normalized branch order agree because within one neuron they are a",
     "monotone transform of each other -- the normalization cannot separate them.",
     "Caliber is the L2-chunk radius proxy, so it is monotone-only and not absolutely scaled.",
     "Drawn for the pool AT the neuron's own presynapses; the leftover pool behaves the same.",
-    "Source: data/derived/fig4_axis_rel_rate.csv (pool = n_syn), from O2 script placement_axes_numeric.py fit --regenerate.",
+    "Source: data/derived/presynapse/axis_rel_rate.csv (pool = n_syn), from O2 script placement_axes_numeric.py fit --regenerate.",
     paste("Efferent rule (their axons leave the volume): 33 of the 6,975 cohort neurons are flow == efferent and are excluded",
           "(O2 2026-11-20: fit --regenerate --reuse-work --efferent-ids, run_final_20261107 o12 segments with the 33 neurons' 358,166",
           "segments dropped; 6,942 neurons with segments). Largest change against the full cohort: dendrite leftover pool,",

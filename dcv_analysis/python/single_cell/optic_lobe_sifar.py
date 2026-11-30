@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data/derived/optic_lobe/kurmangaliyev_sifar.csv")

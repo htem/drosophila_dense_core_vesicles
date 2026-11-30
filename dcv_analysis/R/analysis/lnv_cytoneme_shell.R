@@ -21,12 +21,12 @@
 #   banc_888_perisomatic_dcv_points_np.csv.gz      --focus = the 16 LNv + the 51 controls, --np-flags as above,
 #                                                  --tag np. ASB 2026-11-09: NP-DCVs only.
 # Controls: neurons with soma R 2.7-5.5 um (the LNv range), one per cell type (right side if present), 25 random
-# DCV-rich and 25 random DCV-poor types (median soma dcv_density_score against data/peptidergic_threshold.rds
-# banc_threshold), numpy default_rng(42); the drawn list is written to data/derived/lnv_cytoneme_processes.csv.
+# DCV-rich and 25 random DCV-poor types (median soma dcv_density_score against data/thresholds/peptidergic_threshold.rds
+# banc_threshold), numpy default_rng(42); the drawn list is written to data/derived/presynapse/lnv_cytoneme_processes.csv.
 # Meshes: bancr::banc_read_neuron_meshes(banc_888_id), cached as .rds in --mesh-dir.
 #
-# Writes: data/derived/lnv_cytoneme_processes.csv (one row per neuron)
-#         data/derived/lnv_cytoneme_points_exemplar.csv.gz (the exemplar's DCVs within R + 10 um, with in_thin)
+# Writes: data/derived/presynapse/lnv_cytoneme_processes.csv (one row per neuron)
+#         data/derived/presynapse/lnv_cytoneme_points_exemplar.csv.gz (the exemplar's DCVs within R + 10 um, with in_thin)
 #
 # Run: Rscript R/analysis/lnv_cytoneme_shell.R <points-dir> <mesh-dir> <controls.csv> [points tags, default np]
 #      controls.csv: columns id (banc_888_id, text), ct, group (dcv_rich / dcv_poor / clock)
@@ -88,14 +88,14 @@ main <- function(points_dir, mesh_dir, controls_csv, tags = "np") {
                                   side = meta$side[match(id, meta$banc_888_id)]), r$row)
     if (id == EXEMPLAR) {
       e <- r$pts[r$pts$d_minus_r_um < 10, c("dx_nm", "dy_nm", "dz_nm", "d_minus_r_um", "in_thin")]
-      write.csv(e, gzfile("data/derived/lnv_cytoneme_points_exemplar.csv.gz"), row.names = FALSE)
+      write.csv(e, gzfile("data/derived/presynapse/lnv_cytoneme_points_exemplar.csv.gz"), row.names = FALSE)
     }
   }
   res <- bind_rows(out)
   res$thin_share <- res$dcv_thin / pmax(res$dcv_shell, 1)
   res$thin_per_100um2 <- 100 * res$n_thin / (4 * pi * res$soma_r_um^2)
   if (nrow(res) < nrow(ids)) warning(sprintf("lnv_cytoneme_shell: %d of %d neurons measured", nrow(res), nrow(ids)))
-  write.csv(res, "data/derived/lnv_cytoneme_processes.csv", row.names = FALSE)
+  write.csv(res, "data/derived/presynapse/lnv_cytoneme_processes.csv", row.names = FALSE)
   print(res %>% group_by(group) %>% summarise(n = n(), share = median(thin_share), per_area = median(thin_per_100um2)))
 }
 

@@ -8,7 +8,7 @@
 # INPUT  data/banc/sensory_modality_influence_all_targets_silenced.parquet
 #        (R/process/sensory_modality_rank_influence.R: one silenced channel per afferent cell_function)
 #        banc.dcv (R/startup/load_light.R): per-neuron soma DCV density, NP classes (banc_soma_dcv_density)
-#        data/peptidergic_threshold.rds: the BANC DCV-rich cut (plateau start, 2026-10-23)
+#        data/thresholds/peptidergic_threshold.rds: the BANC DCV-rich cut (plateau start, 2026-10-23)
 # AXIS   For modality m, every non-afferent neuron with a DCV score is ranked by adjusted influence from m,
 #        most influenced first, and binned into RANK_BINS equal-count bins. Neurons m cannot reach at all
 #        (influence 0) are reported, not binned.
@@ -22,7 +22,7 @@
 #                 so the axis is "nearer to m than to the rest" (review table + supplement panel).
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); build_sensory_rank_dcv()
-# Writes data/derived/sensory_rank_dcv_{profile,summary}.csv and panels sensory_rank_dcv_{profile,rho,spec}_banc.
+# Writes data/derived/influence/sensory_rank_dcv_{profile,summary}.csv and panels sensory_rank_dcv_{profile,rho,spec}_banc.
 #
 # INPUT SWITCH (2026-10-24; ASB: "where are the internal sensors, like ISN and the aorta sensory neurons? May be useful
 # to separate by body_part"). build_sensory_rank_dcv("region") reads the cell_function x body-region run
@@ -118,11 +118,11 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
 }
 
 # Seed coverage for the region grouping, rebuilt exactly as sensory_modality_rank_influence.R groups (labelled sensory
-# neurons x settings/sensory_body_region.csv, "unknown_sensory" dropped), counted with and without the graph filter.
+# neurons x data/reference/sensory_body_region.csv, "unknown_sensory" dropped), counted with and without the graph filter.
 .srd_seed_coverage <- function() {
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id))
   ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
-  reg <- utils::read.csv("settings/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
+  reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
   ann %>% dplyr::filter(grepl("sensory", .data$super_class), !is.na(.data$cell_function), .data$cell_function != "",
                         .data$cell_function != "unknown_sensory") %>%
     dplyr::inner_join(reg, by = "body_part_sensory") %>% dplyr::distinct(.data$root_id, .keep_all = TRUE) %>%
@@ -191,8 +191,8 @@ sensory_rank_dcv_tables <- function(input = "modality") {
     dplyr::bind_rows(sm, dropped %>% dplyr::mutate(n_seed = .data$n_in_graph, label = .srd_label(.data$modality), solved = FALSE,
                                                    cell_function = sub(" \\|.*", "", .data$modality),
                                                    site = sub(".*\\| ", "", .data$modality)))
-  utils::write.csv(prof, sprintf("data/derived/sensory_rank_dcv%s_profile.csv", sfx), row.names = FALSE)
-  utils::write.csv(out_sm, sprintf("data/derived/sensory_rank_dcv%s_summary.csv", sfx), row.names = FALSE)
+  utils::write.csv(prof, sprintf("data/derived/influence/sensory_rank_dcv%s_profile.csv", sfx), row.names = FALSE)
+  utils::write.csv(out_sm, sprintf("data/derived/influence/sensory_rank_dcv%s_summary.csv", sfx), row.names = FALSE)
   invisible(list(prof = prof, sm = sm, n_neurons = D$n_neurons, thr = D$thr, input = input, perm = perm, dropped = dropped))
 }
 
@@ -208,7 +208,7 @@ sensory_rank_dcv_tables <- function(input = "modality") {
   named <- c(`interoceptive | hemolymph` = "ISN (hemolymph)", `aorta | aorta` = "aorta (CB0991)",
              `visceral_chemosensation | uterus` = "SPSN (uterus)", `thermosensory | hemolymph` = "AC neurons (hemolymph)")
   vapply(strsplit(m, " | ", fixed = TRUE), function(p) {
-    # the region VALUE in settings/sensory_body_region.csv is UK "haemolymph"; the display is US (Cell). Normalise
+    # the region VALUE in data/reference/sensory_body_region.csv is UK "haemolymph"; the display is US (Cell). Normalise
     # before the lookup, or the US keys above miss and ISN drops out (2026-11-01: .srd_numbers_proposed died on it).
     p[2] <- sub("haemolymph", "hemolymph", p[2], fixed = TRUE)
     key <- paste(p[1], p[2], sep = " | ")
@@ -416,7 +416,7 @@ build_sensory_rank_dcv <- function(input = "modality") {
     sprintf("DCV-rich share along each sensory channel's %s rank (BANC, silenced, adjusted influence)", if (ax == "profile") "influence" else "specificity"), c(common,
       sprintf("Shown (%d of %d): every internal-organ channel (%d) and each external modality's largest body region (%d)",
               n_sup, nrow(t$sm), length(sel$internal), length(sel$external)),
-      sprintf("Omitted from this panel (in data/derived/sensory_rank_dcv_region_summary.csv and the _all panel): %s", paste(.srd_label(sel$omitted), collapse = "; ")),
+      sprintf("Omitted from this panel (in data/derived/influence/sensory_rank_dcv_region_summary.csv and the _all panel): %s", paste(.srd_label(sel$omitted), collapse = "; ")),
       sprintf("Gray line: neurons ranked by mean adjusted influence over all %d channels; specificity = influence from the channel minus the mean over the other %d",
               nrow(t$sm), nrow(t$sm) - 1L),
       sprintf("%s: seeds %d; top 5%% %.1f%% rich, top 25%% %.1f%%, bottom 25%% %.1f%%", t$sm$label, t$sm$n_seed, t$sm$rich_pct_top5,
@@ -459,6 +459,6 @@ build_sensory_rank_dcv <- function(input = "modality") {
       "Type-level rho for the ISN channel (4 seeds).", "Type-level rho for the SPSN channel (uterus, 6 seeds).",
       "Channel with the highest type-level rho.", "Its rho.", "Channel with the lowest type-level rho.", "Its rho.",
       "CB0991 aorta sensory neurons in the BANC influence graph (the aorta channel's seeds; flagged, < 4).", "CB0991 aorta sensory neurons labeled in BANC."))
-  utils::write.csv(rows, "data/derived/sensory_rank_dcv_region_numbers_proposed.csv", row.names = FALSE)
+  utils::write.csv(rows, "data/derived/influence/sensory_rank_dcv_region_numbers_proposed.csv", row.names = FALSE)
   invisible(rows)
 }

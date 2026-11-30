@@ -32,12 +32,12 @@
 #   build_rule_candidates_panel()
 # =============================================================================
 source("R/startup/load_light.R")
-if (!exists(".hx_logticks")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_logticks")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 suppressMessages({ library(ggplot2); library(dplyr); library(readr) })
 
-RC_TRANSFER <- "data/single_cell/cord_rule_transfer.csv"
-RC_DIMM     <- "data/derived/fig2_dimm_optic_test.csv"
-RC_EM       <- "data/single_cell/dcv_rich_region_rates.csv"
+RC_TRANSFER <- "data/derived/single_cell/cord_rule_transfer.csv"
+RC_DIMM     <- "data/derived/single_cell/dimm_optic_test.csv"
+RC_EM       <- "data/derived/single_cell/dcv_rich_region_rates.csv"
 
 # The rule labels, in the order the argument needs them: the switch factor itself, then the two
 # machinery rules that over-call, then the switch READOUT that lands. Not alphabetical, and not
@@ -79,15 +79,15 @@ RC_REGIONS <- c("optic lobe", "central brain", "nerve cord")
 # 2026-09-28 this function rebuilt the panel from cord_rule_transfer.csv plus the dimm test table,
 # which could only ever yield the four rules those two files happen to contain -- so ASB's ask for
 # CrebA, separated Pal2/7B2 and an any-neuropeptide entry was unreachable by editing the levels.
-# python/dcv_appearance/fig2a_rule_candidates.py computes all seven at the paper's common depth with the depth,
+# python/dcv_appearance/rule_candidate_rates.py computes all seven at the paper's common depth with the depth,
 # cell count and source recorded per row, and that file is now the input. rho is still taken from
 # the transfer table, for the three rules that have one.
-RC_RULES <- file.path("data/derived", "fig2a_rule_candidates.csv")
+RC_RULES <- file.path("data/derived", "single_cell/rule_candidate_rates.csv")
 
 rc_data <- function() {
   if (file.exists(RC_RULES)) return(rc_data_from_producer())
   warning("panels_rule_candidates: ", RC_RULES, " absent -- falling back to the FOUR-rule ",
-          "reconstruction from cord_rule_transfer.csv. Run python/dcv_appearance/fig2a_rule_candidates.py to ",
+          "reconstruction from cord_rule_transfer.csv. Run python/dcv_appearance/rule_candidate_rates.py to ",
           "restore CrebA, separated Pal2/7B2 and the any-neuropeptide row.", call. = FALSE)
   rc_data_legacy()
 }
@@ -128,7 +128,7 @@ rc_data_legacy <- function() {
     dplyr::filter(grepl("thinned", .data$normalisation))
   # The transfer table names rules by their drawn form. Map to the short labels, and keep ONLY
   # the ">= 2 of 3" form of the trio -- "all 3" and "any of 3" are its rejected forms and live
-  # in data/derived/fig2a_trio_rule_forms.csv, not on the page.
+  # in data/derived/single_cell/trio_rule_forms.csv, not on the page.
   tf <- tf %>% dplyr::mutate(rule = dplyr::case_when(
       .data$rule_gene == "Nplp1 detected"        ~ "Nplp1",
       .data$rule_gene == "amon detected"         ~ "amon",
@@ -327,7 +327,7 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
              fig = "figure_1", h_main = 2.6, axis_one_line = TRUE)   # h_main 2.6: the twelve row labels clear each other, with compact_legend()
 
 # The graded screen, one line per gene of interest, read from the table so the text cannot drift from it.
-.graded_correlate_lines <- function(f = "data/derived/fig2_celltype_gene_correlates.csv") {
+.graded_correlate_lines <- function(f = "data/derived/single_cell/celltype_gene_correlates.csv") {
   screen <- read.csv(f, stringsAsFactors = FALSE)
   gene_line <- function(gene) {
     r <- screen[screen$gene == gene, ]
@@ -349,7 +349,7 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
   if (!file.exists(f)) return("  (producer table absent -- provenance unavailable)")
   p <- readr::read_csv(f, show_col_types = FALSE, progress = FALSE)
   if (!all(c("region", "rule", "source", "note") %in% names(p)))
-    return("  (producer table lacks source/note columns -- re-run python/dcv_appearance/fig2a_rule_candidates.py)")
+    return("  (producer table lacks source/note columns -- re-run python/dcv_appearance/rule_candidate_rates.py)")
   dep <- if ("depth_umi" %in% names(p)) p$depth_umi else rep(NA, nrow(p))
   vapply(seq_len(nrow(p)), function(i) {
     nt <- as.character(p$note[i])
@@ -392,7 +392,7 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
               sprintf("%.2f%%", d$observed[match(RC_REGIONS[3], as.character(d$region))])),
       "",
       # THE PRODUCER'S PER-ROW PROVENANCE, CARRIED HERE RATHER THAN LEFT IN THE CSV. Each row of
-      # fig2a_rule_candidates.csv records its source, its depth and a note -- which atlas it came
+      # rule_candidate_rates.csv records its source, its depth and a note -- which atlas it came
       # from, which developmental stage, what was done about depth. An audit found this sidecar
       # reporting seven rates with none of that, so a reader could not tell that the cord
       # any-neuropeptide row is 48h pupal while the other cord rows are stage-pooled, or that the
@@ -433,9 +433,9 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
       .graded_correlate_lines(),
       "This is a weak lean on a thin set, not a result, and it is reported that way.",
       "",
-      "INPUTS. The three depth-matched rules are read from data/single_cell/cord_rule_transfer.csv",
+      "INPUTS. The three depth-matched rules are read from data/derived/single_cell/cord_rule_transfer.csv",
       "so this panel and panel (a) cannot disagree about what a rule calls. dimm is read from",
-      "data/derived/fig2_dimm_optic_test.csv. The observed rates are the same per-region rates panel",
-      "(a) draws, from data/single_cell/dcv_rich_region_rates.csv."))
+      "data/derived/single_cell/dimm_optic_test.csv. The observed rates are the same per-region rates panel",
+      "(a) draws, from data/derived/single_cell/dcv_rich_region_rates.csv."))
   invisible(p)
 }

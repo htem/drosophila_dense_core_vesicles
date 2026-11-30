@@ -6,7 +6,7 @@ the edgelist is a CNS output; no location filter is needed. Connections need >= 
 elsewhere in the figure-5 rebuild. Soma DCV density is attached from the BANC soma parquet.
 
 Inputs: data/banc/banc_888_annotations_cache.feather, banc_888_edgelist_simple_v3.feather,
-banc_888_soma_dcv_density_scores_v2.parquet. Output: data/banc/efferent_cns_output.csv.
+banc_888_soma_dcv_density_scores_v2.parquet. Output: data/derived/influence/efferent_cns_output.csv.
 
     python3 python/influence/efferent_cns_output.py
 """
@@ -18,7 +18,7 @@ MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
 EL = "data/banc/banc_888_edgelist_simple_v3.feather"
 PARQ = "data/banc/banc_888_soma_dcv_density_scores_v2.parquet"   # uint64 ids, read as text
-OUT = "data/banc/efferent_cns_output.csv"
+OUT = "data/derived/influence/efferent_cns_output.csv"
 # BANC's ascending_visceral_circulatory folds into visceral_circulatory (project convention).
 EFFERENT = {"motor", "visceral_circulatory", "ascending_visceral_circulatory"}
 

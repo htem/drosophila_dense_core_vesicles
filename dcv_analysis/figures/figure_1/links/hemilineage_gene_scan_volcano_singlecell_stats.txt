@@ -15,5 +15,5 @@ Every rho has a partial counterpart controlling per-hemilineage median nUMI; dep
 spans 3.3-fold and the partials barely move, so this is not a library-size artefact.
 CAUTION: n = 32 is small for a 7,290-gene scan, and the split-half column shows some
 hits can be unstable; read the split-half column beside any hit before quoting it.
-Source: data/single_cell/hemilineage_dcv_gene_scan.csv
-  (python/hemilineage_dcv_gene_scan.py)
+Source: data/derived/single_cell/hemilineage_dcv_gene_scan.csv
+  (python/single_cell/hemilineage_dcv_gene_scan.py)

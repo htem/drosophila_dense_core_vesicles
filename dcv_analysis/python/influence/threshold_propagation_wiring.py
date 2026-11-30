@@ -4,7 +4,7 @@
 Review 2026-10-19. Figure 6a bins BANC intrinsic neurons by soma-DCV percentile, so the panel itself has no
 threshold. The claim a threshold could move is the DCV-rich -> DCV-rich enrichment. This collapses the same
 synapses into DCV-rich / not and recomputes observed over expected at each threshold scenario
-(data/derived/threshold_propagation_scenarios.csv), with Figure 6a's region-controlled expectation, unchanged:
+(data/derived/influence/threshold_propagation_scenarios.csv), with Figure 6a's region-controlled expectation, unchanged:
 
     p_k[j] = share of synapses in neuropil k whose POST is in group j
     c[i,k] = synapses from a group-i PRE that land in neuropil k
@@ -24,7 +24,7 @@ python/connectivity/dcv_assortativity_extract_synapses.py -- 17.7M synapses, aga
 matrix was streamed from (unreachable from this machine; see data/derived/A4_track_assortativity.json).
 
     python python/influence/threshold_propagation_wiring.py <DIR with banc_intrinsic_synapses.parquet + bracket_index.csv>
--> data/derived/threshold_propagation_wiring.csv, data/derived/threshold_propagation_wiring_sweep.csv
+-> data/derived/influence/threshold_propagation_wiring.csv, data/derived/threshold_propagation_wiring_sweep.csv
 """
 import os, sys
 import numpy as np, pandas as pd, pyarrow.parquet as pq
@@ -35,11 +35,11 @@ syn = pq.read_table(os.path.join(work, "banc_intrinsic_synapses.parquet"), colum
 pre = syn["pre"].to_numpy(); post = syn["post"].to_numpy(); npl = syn["neuropil"].to_numpy().astype(np.int64)
 K = int(npl.max()) + 1
 idx = pd.read_csv(os.path.join(work, "bracket_index.csv"), dtype={"root_id": str})
-lab = pd.read_csv(os.path.join(REPO, "data/derived", "threshold_propagation_wiring_labels.csv"), dtype={"root_id": str})
+lab = pd.read_csv(os.path.join(REPO, "data/derived", "influence/threshold_propagation_wiring_labels.csv"), dtype={"root_id": str})
 lab = idx[["idx", "root_id"]].merge(lab, on="root_id", how="left").sort_values("idx")
 assert (lab["idx"].to_numpy() == np.arange(len(lab))).all() and lab["density"].notna().mean() > 0.99
 dens = lab["density"].to_numpy(); tmed = lab["type_median"].to_numpy(); region = lab["region"].fillna("").to_numpy()
-sc = pd.read_csv(os.path.join(REPO, "data/derived", "threshold_propagation_scenarios.csv"))
+sc = pd.read_csv(os.path.join(REPO, "data/derived", "influence/threshold_propagation_scenarios.csv"))
 print(f"{len(pre):,} synapses, {len(lab):,} neurons, {K} neuropil codes", flush=True)
 
 groups = {"whole CNS": np.ones(len(pre), bool)}
@@ -83,7 +83,7 @@ for p in [75, 95, 99]:
     q = np.quantile(dens, p / 100)
     record("neuron_bracket_edge", f">={p}th pctile", q, dens > q, allv)
 out = pd.DataFrame(rows)
-out.to_csv(os.path.join(REPO, "data/derived", "threshold_propagation_wiring.csv"), index=False)
+out.to_csv(os.path.join(REPO, "data/derived", "influence/threshold_propagation_wiring.csv"), index=False)
 print(out[out.group == "whole CNS"][["labelling", "scenario", "cut", "frac_neurons_rich", "O_rr", "oe_rr", "oe_pp"]].to_string())
 
 rows = []

@@ -29,7 +29,7 @@ import h5py, numpy as np, pandas as pd, re, sys
 import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 
 # Resolve the external Cachero atlas root exactly as R's dcv_ext("cachero_et_al_2026") does
 # (DCV_CACHERO env var, then data/private/paths.csv, then data/single_cell/cachero_et_al_2026), so input and

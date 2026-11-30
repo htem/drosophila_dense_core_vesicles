@@ -120,7 +120,7 @@ panel_motor_dcv_stripplot <- function() {
   th <- tryCatch(dcv_rich_cut("banc")$cut,
                  error = function(e) { warning("panels_motor_dcv_stripplot.R: ", conditionMessage(e), " -- using NA_real_", call. = FALSE); NA_real_ })
   if (!is.finite(th))
-    warning("motor strip: no BANC threshold in data/peptidergic_threshold.rds -- the cut ",
+    warning("motor strip: no BANC threshold in data/thresholds/peptidergic_threshold.rds -- the cut ",
             "line is OMITTED rather than drawn at a guessed value.", call. = FALSE)
 
   # The boundary sits between the last row of the first class and the first of the second.
@@ -213,7 +213,7 @@ panel_motor_dcv_stripplot <- function() {
                       nrow(d), n_np0, nrow(summ), n_distinct(d$cell_type)),
               sprintf("Grouped by cell_sub_class, retreating to cell_class for %d neurons.",
                       sum(is.na(d$cell_sub_class) | d$cell_sub_class == "")),
-              if (is.finite(th)) sprintf("NP-DCV threshold (BANC, soma NP-DCV density, data/peptidergic_threshold.rds): %.4g; %d of %d neurons (%.1f%%) above it.",
+              if (is.finite(th)) sprintf("NP-DCV threshold (BANC, soma NP-DCV density, data/thresholds/peptidergic_threshold.rds): %.4g; %d of %d neurons (%.1f%%) above it.",
                                          th, sum(d$dens >= th), nrow(d),
                                          100 * mean(d$dens >= th)) else
                 "DCV-rich threshold UNAVAILABLE -- the cut line was omitted."),

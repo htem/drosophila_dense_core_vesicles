@@ -11,7 +11,7 @@ description: 'FAFB per-neuron and metric-class DCV counts, and counts near own p
   Serves Figure S8b and Methods, "Per-DCV measurements and metric classes". Producer: O2 cluster script fig2_step1/proximity.py.'
 categories:
 - Data
-directoryLabel: dcv_data/derived/figure_2
+directoryLabel: dcv_data/derived/dcv_appearance
 restrict: false
 tabIngest: false
 ---

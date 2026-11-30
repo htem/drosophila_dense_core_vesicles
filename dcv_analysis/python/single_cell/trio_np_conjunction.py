@@ -8,11 +8,11 @@ The conjunction is much lower than the NP-only rate, so both (and trio-only) get
 column and must never be swapped.
 Depth: 1,071 UMI for every arm (the Croset lane's target), NOT figure 2(a)'s 2,817 UMI, so these
 are not on the same depth as panel 2(a)'s bars.
-Canonical panel: read from data/derived/croset_prevalence_full_panel.csv (`canonical precursor`), so it
+Canonical panel: read from data/derived/single_cell/croset_prevalence_full_panel.csv (`canonical precursor`), so it
 matches the NP-only rate's genes (spab, Nplp1, jeb excluded; ASB 2026-09-21).
 Stage is confounded with region: brain is adult (Allen 2026), optic and cord are pupal.
 
-Writes data/single_cell/trio_np_conjunction_rates.csv.
+Writes data/derived/single_cell/trio_np_conjunction_rates.csv.
 """
 import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
@@ -24,9 +24,9 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from dcv_paths import dcv_path  # noqa: E402
-PANEL_CLASS = os.path.join(REPO, "data/derived", "croset_prevalence_full_panel.csv")
-OUT = os.path.join(REPO, "data", "single_cell", "trio_np_conjunction_rates.csv")
+from common.dcv_paths import dcv_path  # noqa: E402
+PANEL_CLASS = os.path.join(REPO, "data/derived", "single_cell/croset_prevalence_full_panel.csv")
+OUT = os.path.join(REPO, "data", "derived", "single_cell", "trio_np_conjunction_rates.csv")
 TARGET = 1071.0
 SEED = 0
 TRIO = ["amon", "Pal2", "7B2"]

@@ -9,7 +9,7 @@
 # the density signal; if not, they are not driving it.
 #
 # No new computation: the genes are read from the nerve-cord hemilineage scan
-# (data/single_cell/hemilineage_dcv_gene_scan.csv, python/single_cell/hemilineage_dcv_gene_scan.py;
+# (data/derived/single_cell/hemilineage_dcv_gene_scan.csv, python/single_cell/hemilineage_dcv_gene_scan.py;
 # 32 hemilineages, Cachero et al. 2026 against BANC), the same table as the volcano.
 # Gene sets:
 #   processing -- the secretory-pathway genes the Results name (Pal2, amon, 7B2, CtsB1,
@@ -27,7 +27,7 @@
 #                 in the scan (it keeps genes detected in at least 5% of cells in at least half the
 #                 hemilineages; python/single_cell/hemilineage_dcv_gene_scan.py MIN_DET_FRAC), so they
 #                 cannot be shown;
-#   glycogen   -- GlyS, GlyP, Glycogenin (Gyg in the scan) from settings/control_gene_sets.csv
+#   glycogen   -- GlyS, GlyP, Glycogenin (Gyg in the scan) from data/reference/control_gene_sets.csv
 #                 (ASB 2026-11-24): the Doc argues DCV detections are not glycogen granules (Saez et
 #                 al. 2014; Sinadinos et al. 2014), so glycogen metabolism is a control beside the
 #                 exosome genes;
@@ -39,7 +39,7 @@
 #   build_exosome_gene_panels()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-EXO_SCAN <- "data/single_cell/hemilineage_dcv_gene_scan.csv"
+EXO_SCAN <- "data/derived/single_cell/hemilineage_dcv_gene_scan.csv"
 EXO_FIG  <- "figure_1"
 EXO_SETS <- list(
   `neuropeptide processing` = c("Pal2", "amon", "7B2", "CtsB1", "Phm", "Rab3", "Vha68-1", "Nplp1"),
@@ -48,7 +48,7 @@ EXO_SETS <- list(
                                 "shrb", "Vps2", "Vps24", "Chmp1", "Vps4", "ALiX", "nSMase",
                                 "Rab27", "Rab35", "Rab11", "Ykt6", "wls", "Tsp96F"),
   lysosome                  = c("Lamp1", "cathD", "Npc1a", "Rab7"))
-# The control sets (glycogen, mevalonate) come from settings/control_gene_sets.csv, one home for R and python.
+# The control sets (glycogen, mevalonate) come from data/reference/control_gene_sets.csv, one home for R and python.
 .exo_cs <- control_gene_sets()
 EXO_SETS <- c(EXO_SETS, split(.exo_cs$gene, factor(.exo_cs$set, levels = unique(.exo_cs$set))))
 
@@ -106,7 +106,7 @@ panel_exosome_genes <- function(d = exosome_gene_table()) {
           axis.text.x = element_text(face = "italic", angle = 90, hjust = 1, vjust = 0.5))
 }
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")
 build_exosome_gene_panels <- function() {
   d <- exosome_gene_table()
   p <- panel_exosome_genes(d)

@@ -2,7 +2,7 @@ Soma processes segmented from the mesh, with every NP-DCV (Figure 3d)
 ---------------------------------------------------------------------
 Date: 2026-11-29 17:31:03
 
-Producer: R/figures/panels_s11_cytoneme_survey.R build_cytoneme_gallery_alt (Figure 3d, 6/28); processes python/cytonemes/cytoneme_mesh_processes.py.
+Producer: R/figures/panels_cytoneme_survey.R build_cytoneme_gallery_alt (Figure 3d, 6/28); processes python/cytonemes/cytoneme_mesh_processes.py.
 Rule (one for every tile, ASB 2026-11-12 'colour the processes themselves'): mesh = the neuron's mesh within R_surf + 6 um of the soma centre
 (survey centre and calibrated surface R_surf, as the NP-DCV screen), light grey, faces back to front. Soma processes from the MESH, not from
 NP-DCVs: the soma-connected mesh is voxelised (0.08 um) and opened with a 0.5-um-radius ball (what remains is soma-scale tissue); a

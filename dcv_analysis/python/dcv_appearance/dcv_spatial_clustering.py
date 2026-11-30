@@ -20,7 +20,7 @@ is dominated by arbour scale). The soma model is useless here: its detections si
   python3 python/dcv_appearance/dcv_spatial_clustering.py [--n 150]
 
 Inputs: cell-DCV table via cell_dcv_source.py, data/fafb/fafb_783_synapses.parquet,
-data/fafb/fafb_783_dcv_synapse_segregation.csv (neuron list).
+data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv (neuron list).
 OUTPUT  data/fafb/fafb_783_dcv_synapse_clustering.csv   per-neuron distances + cluster stats
 """
 from __future__ import annotations
@@ -35,10 +35,10 @@ import numpy as np
 import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# Resolved via python/cell_dcv_source.py (v2 only).
+# Resolved via python/common/cell_dcv_source.py (v2 only).
 # Crowding columns are detection COUNTS, so they scale with detector sensitivity and are not
 # comparable between v1 and v2; distance ratios are.
-import cell_dcv_source as _cds
+from common import cell_dcv_source as _cds
 DCV = _cds.path()
 SYN = os.path.join(REPO, "data", "fafb", "fafb_783_synapses.parquet")
 OUT = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_synapse_clustering.csv")
@@ -82,7 +82,7 @@ def main(n_neurons: int) -> int:
     import pyarrow.parquet as pq
 
     # Pick the neurons first, so neither big file is ever fully materialised.
-    seg = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_synapse_segregation.csv")
+    seg = os.path.join(REPO, "data", "derived", "presynapse", "fafb_783_dcv_synapse_segregation.csv")
     if not os.path.exists(seg):
         sys.exit(f"missing {seg} -- it supplies the DCV-rich neuron list")
     cand = pd.read_csv(seg, dtype={"id": str})

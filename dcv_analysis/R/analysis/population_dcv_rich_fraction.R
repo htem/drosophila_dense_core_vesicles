@@ -12,15 +12,15 @@
 #
 # Second part: one DCV-rich rate per region and dataset (see below).
 #   Rscript R/analysis/population_dcv_rich_fraction.R
-# Writes: data/single_cell/population_dcv_rich_fraction.csv, data/single_cell/dcv_rich_region_rates.csv
+# Writes: data/derived/single_cell/population_dcv_rich_fraction.csv, data/derived/single_cell/dcv_rich_region_rates.csv
 suppressMessages({ library(dplyr) })
 source("R/startup/load_light.R")
 source("R/startup/load_meta.R")
 
-OUT <- "data/single_cell/population_dcv_rich_fraction.csv"
+OUT <- "data/derived/single_cell/population_dcv_rich_fraction.csv"
 MIN_N <- 5
 
-thr <- readRDS("data/peptidergic_threshold.rds")
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
 message("thresholds: FAFB ", signif(thr$threshold, 4), "  BANC ", signif(thr$banc_threshold, 4))
 # The cuts are on soma NP-DCV density: `frac_rich` compares THAT column, med_dcv_* stay all-DCV.
 BNP <- dcv_rich_density_col("banc", thr); FNP <- dcv_rich_density_col("fafb", thr)
@@ -159,7 +159,7 @@ for (r in unique(out$region)) {
 # rule because the calibration target above is per neuron, and in the optic lobe a population IS a
 # cell type, so a type-level call would collapse to 0/1. The census rate is written beside it
 # (`frac_rich_celltype_median`) for audit. FAFB has no nerve cord: that row is absent, not zero.
-OUT_REG <- "data/single_cell/dcv_rich_region_rates.csv"
+OUT_REG <- "data/derived/single_cell/dcv_rich_region_rates.csv"
 source("R/process/peptidergic_classes.R")
 
 # Per-neuron DCV-rich rate per region for one dataset.

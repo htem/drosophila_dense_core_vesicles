@@ -26,7 +26,7 @@ CALC <- "data/banc/banc_influence_calculator.rds"
 ANN  <- "data/banc/banc_888_annotations_cache.feather"
 # GROUPING (ASB 2026-10-24: "where are the internal sensors, like ISN and the aorta sensory neurons? May be useful to
 # separate by body_part"). "function" = one channel per cell_function (>= 10 neurons).
-# "function_region" = cell_function x body region (settings/sensory_body_region.csv: external regions head, eye, legs,
+# "function_region" = cell_function x body region (data/reference/sensory_body_region.csv: external regions head, eye, legs,
 # wing & haltere, neck & thorax, abdomen; INTERNAL organs pharynx, gut, reproductive tract, uterus, aorta, haemolymph),
 # >= 1 neuron in the graph; "unknown_sensory" dropped (modality unknown),
 # "unknown_mechanosensory" kept (gut).
@@ -37,7 +37,7 @@ OUT  <- if (GROUPING == "function") "data/banc/sensory_modality_influence_all_ta
 # 2026-10-24 (ASB: "We need to add in the aorta, and other small groups"): function_region solves EVERY labelled
 # channel with >= 1 seed in the graph (one seed defines a channel); channels with < 4 seeds are flagged downstream
 # (panels_sensory_rank_dcv.R: open point + "n = k" label, sidecar), not dropped. 4 -> 1 added six channels.
-# Why some labelled seeds are not in the graph (CB0991: 3 of 5) -- data/derived/aorta_seed_audit.csv: not an id mismatch
+# Why some labelled seeds are not in the graph (CB0991: 3 of 5) -- data/derived/influence/aorta_seed_audit.csv: not an id mismatch
 # (the v888 id is consistent across the edgelist-free v888 tables), but v888 fragments with no edge in
 # banc_888_edgelist_simple_v3, or neurons whose every edge is < 5 synapses (the calculator's count threshold).
 MIN_SEED_N <- if (GROUPING == "function") 10L else 1L
@@ -54,7 +54,7 @@ main <- function() {
     lab <- lab %>% dplyr::filter(!grepl("^unknown", .data$cell_function))
   } else {
     # renamed: the annotation table already carries a `region` column (brain / nerve cord)
-    reg <- utils::read.csv("settings/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
+    reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
     lab <- lab %>% dplyr::inner_join(reg, by = "body_part_sensory") %>% dplyr::filter(.data$cell_function != "unknown_sensory") %>%
       dplyr::mutate(cell_function = paste0(.data$cell_function, " | ", .data$body_region, " | ", ifelse(.data$internal, "internal", "external")))
   }

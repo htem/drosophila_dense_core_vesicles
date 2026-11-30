@@ -42,7 +42,7 @@
 #   build_trio_rule_class_panels()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-TRIO_CLASS_SRC <- "data/single_cell/trio_rule_motor_neuroendocrine.csv"
+TRIO_CLASS_SRC <- "data/derived/single_cell/trio_rule_motor_neuroendocrine.csv"
 
 #' Long-form panel input: one row per (region, class, modality).
 .trio_class_data <- function() {
@@ -262,7 +262,7 @@ build_trio_rule_class_panels <- function() {
       "because most DCV-rich neurons are not dimm+. The fate marker and the cargo-processing",
       "machinery are not the same axis.",
       "",
-      "Source: data/single_cell/trio_rule_motor_neuroendocrine.csv",
+      "Source: data/derived/single_cell/trio_rule_motor_neuroendocrine.csv",
       "        (R/analysis/trio_rule_motor_neuroendocrine.R)"),
     table = as.data.frame(s$src[, c("atlas", "region", "group", "n_cells",
                                     "n_cells_depth_matched", "frac_dcv_rich", "frac_trio_ds",

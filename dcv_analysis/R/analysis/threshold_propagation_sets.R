@@ -1,6 +1,6 @@
 #### Threshold propagation (c, d): efferent calls (Figure 5a) and the Figure 7h screen set ####
 # Review check (2026-10-19). Same four threshold scenarios as threshold_propagation_clusters.R: the paper's cuts, the
-# 2.5% and 97.5% ends of the bootstrap interval of the REFITTED cut (data/derived/a3_bootstrap_summary.csv), and
+# 2.5% and 97.5% ends of the bootstrap interval of the REFITTED cut (data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv), and
 # BANC's own Youden cut (FAFB unchanged). DCV-rich = type MEDIAN soma NP-DCV density (scored neurons, density > 0)
 # above the cut, the paper's rule (R/text/numbers.R ct_rich_frac).
 #
@@ -13,15 +13,15 @@
 #     screened types drop out, and how many unscreened types would join.
 #
 #   Rscript R/analysis/threshold_propagation_sets.R
-# -> data/derived/threshold_propagation_scenarios.csv, data/derived/threshold_propagation_efferent.csv,
-#    data/derived/threshold_propagation_screen.csv
+# -> data/derived/influence/threshold_propagation_scenarios.csv, data/derived/influence/threshold_propagation_efferent.csv,
+#    data/derived/influence/threshold_propagation_screen.csv
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 if (!exists("banc.dcv.all")) banc.dcv.all <- banc.dcv
 source("R/figures/panels_efferent_identity_split.R")
-source("R/figures/panels_f7_screendist.R")
+source("R/figures/panels_neuromod_screen_distribution.R")
 
-th0 <- readRDS("data/peptidergic_threshold.rds")
-bs <- utils::read.csv("data/derived/a3_bootstrap_summary.csv", stringsAsFactors = FALSE)
+th0 <- readRDS("data/thresholds/peptidergic_threshold.rds")
+bs <- utils::read.csv("data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv", stringsAsFactors = FALSE)
 g <- function(q, col) { x <- bs[[col]][bs$quantity == q]; stopifnot(length(x) == 1); x }
 scen <- data.frame(
   scenario = c("paper", "cut_low", "cut_high", "banc_own_youden"),
@@ -43,7 +43,7 @@ scen$banc_rich_frac <- scen$banc_rich_types / scen$banc_types
 # annotation drifts slightly between runs
 stopifnot(abs(scen$fafb_rich_frac[1] - g("fafb_types", "point")) < 1e-3,
           abs(scen$banc_rich_frac[1] - g("banc_types", "point")) < 1e-3)
-utils::write.csv(scen, "data/derived/threshold_propagation_scenarios.csv", row.names = FALSE)
+utils::write.csv(scen, "data/derived/influence/threshold_propagation_scenarios.csv", row.names = FALSE)
 
 # ---- (c) efferent identity ------------------------------------------------------------------------
 n <- .eis_neurons(); ct <- .eis_types(n)
@@ -63,7 +63,7 @@ eff <- do.call(rbind, lapply(seq_len(nrow(scen)), function(k) {
                      n_reclassified = sum(!same_call), .groups = "drop") %>%
     dplyr::mutate(scenario = scen$scenario[k], banc_cut = scen$banc_cut[k], efferent_cut = fit$cut, .before = 1)
 }))
-utils::write.csv(eff, "data/derived/threshold_propagation_efferent.csv", row.names = FALSE)
+utils::write.csv(eff, "data/derived/influence/threshold_propagation_efferent.csv", row.names = FALSE)
 print(eff, n = 50)
 
 # ---- (d) Figure 7h screen set ------------------------------------------------------------------------
@@ -71,7 +71,7 @@ d <- f7sd_read(); d <- d[d$status == "ok", ]
 d$realloc <- d$sum_abs_pp / 2; d <- d[order(-d$realloc), ]; d$rank <- seq_len(nrow(d))
 screened_all <- utils::read.csv(f7sd_table(), stringsAsFactors = FALSE)
 screened <- unique(screened_all$cell_type)
-# types present in the screen's graph: FAFB edgelist at >= 3 synapses (fig7_screen_unsigned.build())
+# types present in the screen's graph: FAFB edgelist at >= 3 synapses (neuromod_screen_unsigned.build())
 el <- arrow::read_feather("data/fafb/fafb_783_simple_edgelist.feather", col_select = c("pre", "post", "count"))
 el <- el[el$count >= 3, ]
 nodes <- unique(c(as.character(el$pre), as.character(el$post)))
@@ -91,7 +91,7 @@ scr <- do.call(rbind, lapply(seq_len(nrow(scen)), function(k) {
              best_rank_dropped = suppressWarnings(min(d$rank[!(d$md > t) | is.na(d$md)])),
              stringsAsFactors = FALSE)
 }))
-utils::write.csv(scr, "data/derived/threshold_propagation_screen.csv", row.names = FALSE)
+utils::write.csv(scr, "data/derived/influence/threshold_propagation_screen.csv", row.names = FALSE)
 # the same count over a grid of FAFB cuts, for the supplementary panel
 grid <- 10^seq(log10(0.002), log10(0.02), length.out = 60)
 utils::write.csv(data.frame(fafb_cut = grid,

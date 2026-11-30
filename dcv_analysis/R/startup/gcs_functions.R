@@ -74,19 +74,19 @@ dcv_ext <- function(dataset, ...) {
   file.path(root, ...)
 }
 
-#' Local path of a file listed in settings/data_sources.csv, fetched and md5-checked if absent.
+#' Local path of a file listed in data/sources/data_sources.csv, fetched and md5-checked if absent.
 #'   arrow::read_feather(dcv_source_file("banc_888_meta.feather"))
-#' python/fetch_data.py holds the source of each file and the order routes are tried (a local copy,
+#' python/fetch/fetch_data.py holds the source of each file and the order routes are tried (a local copy,
 #' GCS when the credentials work, this paper's Dataverse deposit, the BANC deposit, a public bucket),
 #' so a move to a new host edits one table row. Its warnings are re-raised here. A file deposited in
 #' parts comes back as a folder: read it with arrow::open_dataset(), or as a zarr store.
 dcv_source_file <- function(file) {
   py  <- Sys.getenv("DCV_PYTHON", unname(Sys.which("python3")))
-  out <- suppressWarnings(system2(py, c("python/fetch_data.py", "--path", shQuote(file)), stdout = TRUE))
+  out <- suppressWarnings(system2(py, c("python/fetch/fetch_data.py", "--path", shQuote(file)), stdout = TRUE))
   for (w in sub("^WARN ", "", grep("^WARN ", out, value = TRUE))) warning(w, call. = FALSE, immediate. = TRUE)
   path <- tail(grep("^WARN ", out, value = TRUE, invert = TRUE), 1)
   if (!is.null(attr(out, "status")) || length(path) == 0L || !file.exists(path))
-    stop("dcv_source_file: could not fetch '", file, "' (see settings/data_sources.csv).", call. = FALSE)
+    stop("dcv_source_file: could not fetch '", file, "' (see data/sources/data_sources.csv).", call. = FALSE)
   path
 }
 
@@ -94,8 +94,8 @@ dcv_source_file <- function(file) {
 #'   readr::read_csv(np_truth_file("gt_np_data.csv"))
 #' A local clone wins, so edits made there reach the paper: $DROSOPHILA_NEUROPEPTIDES, then the
 #' np_ground_truth key (DCV_NP_GROUND_TRUTH or data/private/paths.csv). With no clone, a file with a
-#' settings/data_sources.csv row is fetched at the commit the paper used (dcv_source_file()); any
-#' other file needs the clone and stops. python/fetch_data.py np_truth_file() is the python twin.
+#' data/sources/data_sources.csv row is fetched at the commit the paper used (dcv_source_file()); any
+#' other file needs the clone and stops. python/fetch/fetch_data.py np_truth_file() is the python twin.
 np_truth_file <- function(file) {
   key_root <- Sys.getenv("DCV_NP_GROUND_TRUTH", unset = "")
   if (!nzchar(key_root) && !is.null(.dcv_user_paths) && "np_ground_truth" %in% names(.dcv_user_paths))
@@ -112,16 +112,16 @@ np_truth_file <- function(file) {
     warning("np_truth_file: ", setting, " points at '", clones[[setting]], "', which has no ", file,
             "; trying the next source.", call. = FALSE, immediate. = TRUE)
   }
-  listed <- file %in% utils::read.csv("settings/data_sources.csv", stringsAsFactors = FALSE)$file
+  listed <- file %in% utils::read.csv("data/sources/data_sources.csv", stringsAsFactors = FALSE)$file
   if (!listed)
     stop("np_truth_file: ", file, " is read from a local drosophila_neuropeptides clone only (no row in ",
-         "settings/data_sources.csv). Clone github.com/flyconnectome/drosophila_neuropeptides and set ",
+         "data/sources/data_sources.csv). Clone github.com/flyconnectome/drosophila_neuropeptides and set ",
          "DROSOPHILA_NEUROPEPTIDES or the np_ground_truth key in data/private/paths.csv.", call. = FALSE)
   warning("np_truth_file: no local drosophila_neuropeptides clone (set DROSOPHILA_NEUROPEPTIDES or the ",
           "np_ground_truth key to use one); FETCHING ", file, " at the commit recorded in ",
-          "settings/data_sources.csv.", call. = FALSE, immediate. = TRUE)
+          "data/sources/data_sources.csv.", call. = FALSE, immediate. = TRUE)
   path <- dcv_source_file(file)
-  message("np_truth_file: ", file, " FETCHED via python/fetch_data.py: ", path)
+  message("np_truth_file: ", file, " FETCHED via python/fetch/fetch_data.py: ", path)
   path
 }
 
@@ -129,24 +129,24 @@ np_truth_file <- function(file) {
 #'   dcv_fetch_for("R/analysis/cns_network_dcv_richness.R", get = TRUE)
 dcv_fetch_for <- function(script, get = FALSE) {
   py <- Sys.getenv("DCV_PYTHON", unname(Sys.which("python3")))
-  if (system2(py, c("python/fetch_data.py", "--for", shQuote(script), if (get) "--get")) != 0L)
+  if (system2(py, c("python/fetch/fetch_data.py", "--for", shQuote(script), if (get) "--get")) != 0L)
     stop("dcv_fetch_for: not every input of '", script, "' could be fetched (see the messages above).", call. = FALSE)
   invisible(TRUE)
 }
 
-#' Path to a single-cell atlas file that settings/single_cell_sources.csv lists. A file that is absent
+#' Path to a single-cell atlas file that data/sources/single_cell_sources.csv lists. A file that is absent
 #' stops with the table's note when the file is not public, else with the command that fetches it.
 #'   readRDS(dcv_single_cell_file("allen_et_al_2026", "GSE296540_typeII.rds"))
 dcv_single_cell_file <- function(dataset, file) {
   path <- dcv_ext(dataset, file)
   if (file.exists(path)) return(path)
-  atlases <- utils::read.csv("settings/single_cell_sources.csv", stringsAsFactors = FALSE)
+  atlases <- utils::read.csv("data/sources/single_cell_sources.csv", stringsAsFactors = FALSE)
   row <- atlases[atlases$file == file, ]
   if (nrow(row) == 0L)
-    stop(path, " is absent and is not in settings/single_cell_sources.csv.", call. = FALSE)
+    stop(path, " is absent and is not in data/sources/single_cell_sources.csv.", call. = FALSE)
   if (row$unpack[1] == "not_public")
     stop(file, " (", row$dataset[1], ") is absent: ", row$note[1], call. = FALSE)
-  stop(path, " is absent. Fetch it: python3 python/fetch_single_cell_atlases.py --accession ",
+  stop(path, " is absent. Fetch it: python3 python/fetch/fetch_single_cell_atlases.py --accession ",
        row$accession[1], " --execute", call. = FALSE)
 }
 

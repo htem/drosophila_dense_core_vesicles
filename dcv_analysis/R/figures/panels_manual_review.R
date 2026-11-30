@@ -229,7 +229,7 @@ writeLines(c(
 # draws at PANEL_SCALE; a save that does not follow the slot draws at the wrong type scale. The
 # bars are horizontal (`orientation = "y"`), and the faceted panel is legible at this width --
 # narrower, the y-axis labels become an unreadable smear, which only opening the panel shows.
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 FIG1_REVIEW_W <- .hx_w(6 / 24 * PAGE_W)
 p <- wrap_plot_labels(p, width_in = FIG1_REVIEW_W)
 # HEIGHT: this panel has TWENTY bars (5-percentile bins, labelled every other); below h_main
@@ -332,7 +332,7 @@ review_roc_data <- function(min_n = 2) {
 
 #' The panel: both curves, with the DCV-rich cut marked as the operating point.
 panel_manual_review_roc <- function(rd = review_roc_data()) {
-  thr <- readRDS("data/peptidergic_threshold.rds")$threshold
+  thr <- readRDS("data/thresholds/peptidergic_threshold.rds")$threshold
   a_n <- .auc_rank(rd$neuron$np_dens, rd$neuron$called == "Yes")
   a_t <- .auc_rank(rd$type$med, rd$type$pos)
   cur <- rbind(.roc_curve(rd$neuron$np_dens, rd$neuron$called == "Yes",

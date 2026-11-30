@@ -16,4 +16,4 @@ The label-free DCV-level network of Figure 2(d-f) (BANC unless stated) and the s
 (k) cell_dcv_peptide_cnn_s26_rna_banc -- Cell types with RNA-level evidence, scored on the output for that neuropeptide.. One row per (cell type, neuropeptide) pair. Percentile of the type's score among cell types without evidence for that neuropeptide; line, the output's max-F1 threshold; dashed, the 50th percentile.  [stats: cell_dcv_peptide_cnn_s26_rna_banc_stats.txt]
 (l) cell_dcv_peptide_cnn_s26_breadth_banc -- Significant outputs against DCVs per neuron, and carriers against look-alike non-carriers.. Left, outputs significant when each neuron is capped at n random DCVs, median and range over 20 draws. Right, each carrier type of a passing output paired with its nearest non-carrier type in the unsupervised CNN embedding.  [stats: cell_dcv_peptide_cnn_s26_breadth_banc_stats.txt]
 
--- draft legend, written by O2 script fig2_step3/assemble.py in assemble_manuscript.R's .legend() format --
+-- draft legend, written by python/page_assembly/assemble_pages.py in assemble_manuscript.R's .legend() format --

@@ -16,7 +16,7 @@
 
 suppressMessages({ library(dplyr); library(ggplot2); library(arrow); library(scales)
                    library(patchwork); library(cowplot) })
-if (!exists(".hx_scatter_box")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_scatter_box")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 
 SYN_PATH <- "data/fafb/fafb_783_synapses.parquet"
 if (!exists("cell_dcv_path")) source("R/startup/cell_dcv_source.R")
@@ -406,7 +406,7 @@ NP_CACHE <- "data/fafb/fafb_783_neuropil_direct_vs_inferred.csv"
 #' projection to mean.
 # The maps read EVERY vesicle of the pinned soma export (no NP carve-out):
 # O2 script build_soma_map_tables_v2.py, one row per vesicle, x/y/z BANC-space nm. Counts in
-# data/derived/dcv_appearance/soma_dcv_map_v2.json.
+# data/derived/dcv_appearance/soma_dcv_map.json.
 BANC_VES_PARQ <- "data/derived/dcv_appearance/banc_soma_dcv_map_v2.parquet"
 
 #' Bin 51M detections into a 2D projection under an ARBITRARY rotation.
@@ -555,7 +555,7 @@ DCV_MAP_FRAME_PAD <- 0.01
 # strip, so a narrow slot gives it a sliver of ink in a square of white. NB w_side is shared with the `vnc_side` view, which is BUILT and
 # placed on no page, so that asset widens too -- harmless, and it keeps the two sagittal
 # views on one geometry if vnc_side is ever placed.
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 # The `cns` view below (the BANC twin of figure 1(d), on no page). save_panel() keeps an 11 pt margin round the plot, which the assembler trims off, so
 # the view is saved that much wider than its cell (CNS_MAP_W) for its ink to fill the cell. KEY_IN is what h_main needs beyond
 # w x aspect for the key (55 pt) once the wider w has paid the margins.
@@ -952,9 +952,9 @@ build_fafb_vesicle_maps <- function(bins = 320, w = .hx_w(4 / 24 * PAGE_W), w_si
 #' Figure 1's three maps, one function: (c) BANC whole cell, (d) FAFB soma, (e) FAFB whole cell (ASB 2026-11-04).
 #'
 #' Ported from KMD's panels_fig1_cell.py (origin/kmd 4ba534000), whose whole-cell maps take the MAXIMUM over slabs (one
-#' bin thick), where a sum over the column would be a THICKNESS map. Whole-cell bins from data/derived/cell_dcv_map_bins.csv
+#' bin thick), where a sum over the column would be a THICKNESS map. Whole-cell bins from data/derived/maps/cell_dcv_map_bins.csv
 #' (python/process/import_kmd_cell_map_bins.py). The FAFB soma map keeps its own quantity, every vesicle in 2 um columns through
-#' the brain, from data/derived/fafb_soma_map_front_bins.csv (python/process/import_fafb_soma_map_bins.py). All three: percentile
+#' the brain, from data/derived/maps/fafb_soma_map_front_bins.csv (python/process/import_fafb_soma_map_bins.py). All three: percentile
 #' among that map's own occupied bins through dcv_pct_fill (not his ramp), no neuropil underlay, the dataset and model
 #' named in the dataset's color. `window` gives two maps one frame, so at one saved width they share a scale. The name
 #' sits at the frame's left and the bar at its top right, so the page's trim keeps the frame's left and top on both.
@@ -962,11 +962,11 @@ build_fafb_vesicle_maps <- function(bins = 320, w = .hx_w(4 / 24 * PAGE_W), w_si
 .detection_map_bins <- function(dataset, model) {
   if (model == "soma") {
     if (dataset != "fafb") stop("build_detection_map: soma bins are FAFB only; BANC's are build_banc_vesicle_maps()")
-    d <- read_csv_robust("data/derived/fafb_soma_map_front_bins.csv")
+    d <- read_csv_robust("data/derived/maps/fafb_soma_map_front_bins.csv")
     return(list(d = d, bin_um = 2, n_detections = sum(d$n), n_bins = nrow(d)))
   }
-  bins <- read_csv_robust("data/derived/cell_dcv_map_bins.csv")
-  totals <- read_csv_robust("data/derived/cell_dcv_map_totals.csv")
+  bins <- read_csv_robust("data/derived/maps/cell_dcv_map_bins.csv")
+  totals <- read_csv_robust("data/derived/maps/cell_dcv_map_totals.csv")
   d <- bins[bins$dataset == dataset, ]
   tot <- totals[totals$dataset == dataset, ]
   if (!nrow(d) || nrow(tot) != 1) stop("build_detection_map: no bins for ", dataset)
@@ -1047,7 +1047,7 @@ build_figure1_maps <- function() {
   build_detection_map("fafb", "cell", slot_in = FIG1_FAFB_MAP_SLOT, window = win)
   # (c): as large as the band's height allows, with its own key.
   build_detection_map("banc", "cell", slot_in = FIG1_BANC_MAP_SLOT, head_um = 90, foot_um = 0, key = TRUE)   # key below the frame now, so no foot band
-  totals <- read_csv_robust("data/derived/cell_dcv_map_totals.csv")
+  totals <- read_csv_robust("data/derived/maps/cell_dcv_map_totals.csv")
   parity <- rbind(
     data.frame(item = "detections counted", fafb = totals$n_detections[totals$dataset == "fafb"],
                banc = totals$n_detections[totals$dataset == "banc"], difference = "dataset size"),

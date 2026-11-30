@@ -9,7 +9,7 @@ machinery, so it is a count of detections and not an expression level.
 THE GENE POOLS DIFFER SEVERAL-FOLD AND THAT CAPS THE COUNT BEFORE ANY BIOLOGY: 57-58 genes
 for the five fly arms, 17 (ant), 18 (bee), 22-23 (mosquito) and 76 (spider). A cell cannot
 detect a gene its annotation does not name. The repertoire-matched comparison, which
-subsamples every arm to a common pool, is in data/derived/s3e_peptide_diversity.csv and shows that
+subsamples every arm to a common pool, is in data/derived/single_cell/peptide_diversity.csv and shows that
 most of the apparent species difference is pool size -- the spider's median of 5 falls to
 1.83 at a 17-gene pool against the fly nerve cord's 0.00.
 

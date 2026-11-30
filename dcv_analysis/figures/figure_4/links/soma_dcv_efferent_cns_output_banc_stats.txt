@@ -3,9 +3,9 @@ Efferent neurons that synapse back into the CNS (BANC)
 
 Date: 2026-11-29 01:41:32
 Producer: R/figures/panels_efferent_cns_output.R
-Source: data/banc/efferent_cns_output.csv (python/influence/efferent_cns_output.py)
+Source: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py)
 y: soma NP-DCV density = soma DCV density from manuscript/supplemental_data/supplemental_data_file_1.csv (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)
-NP-DCV threshold drawn (BANC, data/peptidergic_threshold.rds): 0.007137
+NP-DCV threshold drawn (BANC, data/thresholds/peptidergic_threshold.rds): 0.007137
 Drawn (CNS output >= 1 and soma NP-DCV density > 0): 211; CNS output but no soma NP-DCV or no score: 0
 
 Efferent neurons total: 1,031

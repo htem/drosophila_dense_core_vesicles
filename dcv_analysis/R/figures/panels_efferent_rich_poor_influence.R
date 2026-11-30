@@ -6,7 +6,7 @@
 # `soma_dcv_efferent_rich_poor_influence_banc`, is on no page.
 # Mean sensory influence, by modality, onto the 20 most and 20 least soma-DCV-dense efferent
 # neurons in each of four cells: (motor | neuroendocrine) x (central brain | nerve cord).
-# Input: data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
+# Input: data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
 # (adjusted influence per sensory sub-class), the BANC annotation cache, banc.dcv.
 #
 # Caveat: a 20-vs-20 per-NEURON rank is not the paper's DCV-rich call (a cell-type median vs the
@@ -26,7 +26,7 @@
 suppressMessages({ library(dplyr) })
 
 
-ERPI_SRC <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+ERPI_SRC <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 ERPI_ANN <- "data/banc/banc_888_annotations_cache.feather"
 ERPI_N    <- 20      # the manuscript's group size, on both ends
 ERPI_ALPHA <- 0.05   # after Benjamini-Hochberg over every modality x cell test

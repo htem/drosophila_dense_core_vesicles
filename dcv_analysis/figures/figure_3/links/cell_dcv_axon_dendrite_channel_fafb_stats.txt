@@ -2,7 +2,7 @@ Axon vs dendrite DCV LOAD per cell type (FAFB, cell-DCV, exp(-d/250 nm))
 ------------------------------------------------------------------------
 Date: 2026-11-07 08:05:31
 
-Source: data/fafb/fafb_783_dcv_load_types_all.csv (python/dcv_load_channel_calibration.py)
+Source: data/derived/presynapse/fafb_783_dcv_load_types_all.csv (python/presynapse/dcv_load_channel_calibration.py)
 Types plotted: 288 (>= 8 neurons, each with >= 100 own DCV detections across axon and dendrite).
 Bands: DCV- <= 0.244, hinterland, DCV+ >= 0.765 -- the pooled tertiles of the compartment load distribution.
 log10(load) is UNIMODAL over both compartments (Hartigan dip p = 1, n = 154,373), so the bands are a convention and are labeled as one.

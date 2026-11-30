@@ -10,7 +10,7 @@ Reads <src>/packet_calibration_rows_<ds>.parquet (one row per neuron x variant x
                                     calibrated ratio (observed O/E / null O/E) with a 95% interval from 200 resamples of cell
                                     types, and the two-sided permutation P of observed O/E against the shuffle O/Es
   packet_calibration.json           parameters, permutations, seeds, coverage, efferent exclusions
-Efferent neurons are dropped from every row (python/presyn_flow_rule.py), as in python/presynapse/f3r_trunk_wholecell_stats.py.
+Efferent neurons are dropped from every row (python/common/presyn_flow_rule.py), as in python/presynapse/neurite_trunk_wholecell_stats.py.
 
   python3 python/presynapse/packet_calibration_summary.py <src dir> [out dir]
 """
@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
+from common.presyn_flow_rule import drop_efferent, rule_line  # noqa: E402
 
 SRC = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else "data/derived/packet_calibration"
@@ -32,7 +32,7 @@ rng = np.random.default_rng(20261124)
 
 
 def types(ds, ids):
-    tn = pd.read_csv(f"data/derived/f3r_trunk/trunk_neurons_all_pn_{ds}.csv.gz", dtype={"id": str}, usecols=["id", "cell_type"],
+    tn = pd.read_csv(f"data/derived/neurite_trunk/trunk_neurons_all_pn_{ds}.csv.gz", dtype={"id": str}, usecols=["id", "cell_type"],
                      low_memory=False)
     if ds == "banc":
         A = pd.read_feather("data/banc/banc_888_annotations_cache.feather", columns=["root_id", "fafb_cell_type"])
@@ -138,7 +138,7 @@ def main():
     Fe = pd.DataFrame(feat_rows); Fe.to_csv(os.path.join(OUT, "packet_calibration_features.csv"), index=False, float_format="%.4g")
     meta.update(dict(
         producer="python/presynapse/packet_calibration.py (O2) + python/presynapse/packet_calibration_summary.py (laptop)",
-        caller=("python/f3r_trunk_wholecell.call_packets at its defaults: soma-zone NP-DCVs removed first (a5 rule: nearest node "
+        caller=("python/neurite_trunk_wholecell.call_packets at its defaults: soma-zone NP-DCVs removed first (a5 rule: nearest node "
                 "<= 5 um geodesic or <= 10 um Euclidean from the root); Poisson scan (window 0.5 um, baseline W 10 um floored 0.5 x "
                 "mean, alpha 1e-4); each significant stretch split into packets of <= 1 um cable, >= 5 NP-DCVs (variant somaex_cap1)"),
         o2_run=("packet_calibration_20261124/run.sh, sbatch arrays 60668901 (BANC) and 60668902 (FAFB), short -A wilson, 80 tasks x "

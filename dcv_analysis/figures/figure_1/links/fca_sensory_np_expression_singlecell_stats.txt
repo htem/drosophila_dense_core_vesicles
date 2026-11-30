@@ -4,7 +4,7 @@ Date: 2026-11-09 22:18:35
 
 GSE218661 body + head; afca_annotation sensory patterns.
 Spab excluded from the peptide rows (Spatzle-family, not a neuropeptide).
-Aminergic block from python/fca_sensory_aminergic.py (same cells, verified n).
+Aminergic block from python/single_cell/fca_sensory_aminergic.py (same cells, verified n).
 Marker verification (frac positive), all populations x markers + aminergic:
 
 |annotation                       |tissue |gene  | frac_pos| n_cells|

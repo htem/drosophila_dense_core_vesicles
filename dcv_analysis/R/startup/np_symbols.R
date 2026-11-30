@@ -15,8 +15,17 @@ NP_ALIAS <- c(dilp1 = "Ilp1", dilp2 = "Ilp2", dilp3 = "Ilp3", dilp5 = "Ilp5", di
   cache <- NULL
   function() {
     if (is.null(cache)) {
-      if (!file.exists(NP_META_XLSX)) stop("np_symbol(): ", NP_META_XLSX, " ABSENT", call. = FALSE)
-      s <- readxl::read_excel(NP_META_XLSX)$Symbol
+      xl <- NP_META_XLSX
+      if (!file.exists(xl)) {
+        # Third-party (FlyBase), not shipped: resolve it through data/sources/data_sources.csv (local copy, else a fetch).
+        if (!exists("dcv_source_file", mode = "function"))
+          stop("np_symbol(): ", xl, " ABSENT and dcv_source_file() is not loaded (source R/startup/gcs_functions.R)",
+               call. = FALSE)
+        warning("np_symbol(): ", xl, " ABSENT -- falling back to dcv_source_file(\"Neuropeptide_meta.xlsx\")",
+                call. = FALSE, immediate. = TRUE)
+        xl <- dcv_source_file("Neuropeptide_meta.xlsx")
+      }
+      s <- readxl::read_excel(xl)$Symbol
       s <- s[!is.na(s)]
       cache <<- c(stats::setNames(s, tolower(s)), NP_ALIAS)
     }

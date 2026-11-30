@@ -8,11 +8,11 @@
 # PERCENTILE: WHOLE-CELL, not soma, because that is what S14(a) (cell_dcv_al_density_by_class_combined; S15 before the 2026-11-02 renumber) plots and the
 #   only measure every class has -- receptor neurons have no soma in either volume (flow afferent, NA-out). The
 #   measure is S14(a)'s: whole-cell NP-DCVs per micrometre of cable, one rule in both datasets, from
-#   data/derived/np_dcv_count_cable_per_neuron.csv.gz (O2 script np_count_cable_per_neuron.py, final call), and the reference is
+#   data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (O2 script np_count_cable_per_neuron.py, final call), and the reference is
 #   EVERY neuron of the dataset with a cable length (zero detections kept). Percentile = 100 x the share of all
 #   neurons with density <= the neuron's (ecdf). Per class: the median of its neurons' percentiles.
 # DCV-RICH: the paper's call -- dcv_rich_celltypes() (panels_dcv_rich_counts.R) on SOMA NP-DCV density (loader column
-#   thr$density_col_<ds>) over the whole dataset, cut at data/peptidergic_threshold.rds (BANC: banc_threshold, the reference cut; FAFB: threshold,
+#   thr$density_col_<ds>) over the whole dataset, cut at data/thresholds/peptidergic_threshold.rds (BANC: banc_threshold, the reference cut; FAFB: threshold,
 #   the kappa-matched cut); a type is DCV-rich iff its median soma density exceeds the cut. Applied to CELL types:
 #   connectivity types (`_` + one lower-case letter) are pooled, as on S14 (a cell type is
 #   the unit); the unpooled count is written beside it. A type's class is the modal class of its antennal lobe
@@ -38,10 +38,10 @@ G5 <- c("RN", "uPN", "mPN", "LN", "CN")
 }
 .pool <- function(x) sub("_[a-z]$", "", x)
 .modal <- function(x) names(sort(table(x), decreasing = TRUE))[1]
-thr <- readRDS("data/peptidergic_threshold.rds")
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
 
 # ---- whole-cell density of every neuron, per dataset ---------------------------------------------------------
-np_tab <- read_csv_robust("data/derived/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
+np_tab <- read_csv_robust("data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
 fa_all <- fafb.meta %>% dplyr::transmute(id = as.character(root_783), cell_type, cell_class, cell_sub_class) %>%
   dplyr::inner_join(np_tab %>% dplyr::filter(dataset == "FAFB") %>% dplyr::transmute(id, n_dcv = n_np, cable_um), by = "id")
 ba_all <- np_tab %>% dplyr::filter(dataset == "BANC") %>% dplyr::transmute(id, n_dcv = n_np, cable_um) %>%

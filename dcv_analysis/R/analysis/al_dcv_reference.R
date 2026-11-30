@@ -9,7 +9,7 @@
 # data/ground_truth/dcv_detection_manual_review/DCV_assessment_SC_{fafb,banc}.csv; Methods' *_nodcv_review_* rows).
 # Their arbours may still hold some DCVs, so the reference is an upper bound on the detector floor.
 # Same measure as al_dcv_questions.R: NP whole-cell detections per micrometre of cable, one rule in both datasets, from
-# data/derived/np_dcv_count_cable_per_neuron.csv.gz (final call).
+# data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (final call).
 # Also: the share of ALL neurons (and of Kenyon cells, optic lobe intrinsic neurons) with >= 1 detection.
 #   Rscript R/analysis/al_dcv_reference.R
 # Writes data/derived/al/al_dcv_free_reference.csv (one row per reviewed DCV-free neuron) and
@@ -19,7 +19,7 @@ source("R/startup/load_light.R")
 OUT_DIR <- "data/derived/al"
 rd <- function(f) utils::read.csv(f, colClasses = "character", check.names = FALSE)   # ids as text; read_csv_robust's fallback ignores cols(.default = "c"), which cost 747 of 761 FAFB ids to precision
 
-np_tab <- read_csv_robust("data/derived/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
+np_tab <- read_csv_robust("data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz", col_types = readr::cols(id = "c"))
 fm <- fafb.meta %>% dplyr::transmute(id = as.character(root_783), cell_class, super_class) %>%
   dplyr::inner_join(np_tab %>% dplyr::filter(dataset == "FAFB") %>% dplyr::transmute(id, n_dcv = n_np, cable_um), by = "id") %>%
   dplyr::mutate(density = n_dcv / cable_um)

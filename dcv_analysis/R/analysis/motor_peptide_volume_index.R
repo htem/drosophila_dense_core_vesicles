@@ -4,7 +4,7 @@
 # A. Motor-neuron peptide literature (Tony Azevedo). In the stick insect only the common
 #    inhibitor and the DUM neurons of a leg carry a neuropeptide (MIP; Liessem et al. 2021, J Neurosci 41:2911); the
 #    excitatory motor neurons carry none. Here, BANC, cell-type calls (median soma DCV density > the BANC cut, the
-#    paper's rule, read from data/peptidergic_threshold.rds):
+#    paper's rule, read from data/thresholds/peptidergic_threshold.rds):
 #      A1 DCV-rich share of MOTOR cell types by body part (cell_class *_motor_neuron)
 #      A2 the octopaminergic efferents (neurotransmitter_verified contains octopamine, flow efferent): DCV-rich calls and
 #         any MIP in neuropeptide_verified. (The transcript side is read from data/single_cell/aminergic_np_per_gene.csv
@@ -16,16 +16,16 @@
 #    lie outside the CNS); the neurosecretory efferent types are written as separate rows, positive_control = TRUE.
 #    DESCRIPTIVE ONLY: no null, no neuropil matching (spatial nulls do not apply to network-level questions).
 #
-# Inputs : banc.dcv / banc.dcv.all (R/startup/load_meta.R -> the pinned soma export), data/peptidergic_threshold.rds,
+# Inputs : banc.dcv / banc.dcv.all (R/startup/load_meta.R -> the pinned soma export), data/thresholds/peptidergic_threshold.rds,
 #          data/banc/banc_888_axonal_dcv_density.csv (10-27 pin whole cell by compartment),
 #          data/banc/banc_888_placement_per_neuron.csv (n_pre_sites, O2 script banc_cell_compartments.py --placement),
 #          data/banc/banc_888_annotations_cache.feather (flow, cell_class, neurotransmitter/neuropeptide_verified)
-# Outputs: data/banc/motor_dcv_rich_by_body_part.csv, data/banc/octopaminergic_efferent_dcv.csv,
+# Outputs: data/derived/vnc/motor_dcv_rich_by_body_part.csv, data/derived/vnc/octopaminergic_efferent_dcv.csv,
 #          data/banc/banc_dcv_per_presyn_types.csv
 #   Rscript R/analysis/motor_peptide_volume_index.R
 suppressMessages({ source("R/startup/load_light.R"); source("R/startup/load_meta.R"); library(dplyr) })
 
-thr <- readRDS("data/peptidergic_threshold.rds")
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
 # the cut is on soma NP-DCV density: dcv_rich and fold_over_cut use med_np_density; med_density stays all-DCV
 .rc <- dcv_rich_cut("banc", thr); cut_b <- .rc$cut; NPCOL <- .rc$col
 if (!NPCOL %in% names(banc.dcv)) stop("motor_peptide_volume_index: banc.dcv has no `", NPCOL, "`.")
@@ -68,7 +68,7 @@ a1 <- dplyr::bind_rows(
                   s <- if (b == "ALL motor") mot else if (b == "ALL leg") mot[mot$leg, ] else if (b == "ALL non-leg") mot[!mot$leg, ] else mot[mot$body_part == b, ]
                   paste(sort(s$cell_type[s$dcv_rich]), collapse = ";") }, ""),
                 rule = "cell type DCV-rich iff median soma NP-DCV density of its neurons > BANC cut (super_class motor; body part = cell_class minus _motor_neuron)")
-readr::write_csv(a1 %>% dplyr::arrange(dplyr::desc(.data$n_types)), "data/banc/motor_dcv_rich_by_body_part.csv")
+readr::write_csv(a1 %>% dplyr::arrange(dplyr::desc(.data$n_types)), "data/derived/vnc/motor_dcv_rich_by_body_part.csv")
 print(as.data.frame(a1[, c("body_part", "n_types", "n_dcv_rich", "frac_dcv_rich")]))
 
 # ---- A2: octopaminergic efferents ----
@@ -85,7 +85,7 @@ a2 <- oa_ids %>% dplyr::group_by(.data$cell_type) %>%
 dsx <- ann %>% dplyr::filter(grepl("Dsx_OA|dsx_OA", .data$cell_type)) %>% dplyr::count(.data$cell_type, .data$flow)
 if (nrow(dsx)) { message("abd_Dsx_OA-like types (all flows):"); print(as.data.frame(dsx)) } else
   warning("motor_peptide_volume_index.R: no cell_type matching Dsx_OA in the BANC annotation -- abd_Dsx_OA is NOT in A2.", call. = FALSE)
-readr::write_csv(a2, "data/banc/octopaminergic_efferent_dcv.csv")
+readr::write_csv(a2, "data/derived/vnc/octopaminergic_efferent_dcv.csv")
 print(as.data.frame(a2[, c("cell_type", "n_neurons_annotated", "n_scored", "fold_over_cut", "dcv_rich", "neuropeptide_verified", "mip_verified")]))
 
 # ---- B: arbor DCVs per presynaptic site ----

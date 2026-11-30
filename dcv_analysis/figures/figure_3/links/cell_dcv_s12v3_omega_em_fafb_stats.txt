@@ -1,5 +1,5 @@
 Date: 2026-11-28
-Producer: R/figures/panels_fig3_v3_omega_asb.R (build_omega_gallery)
+Producer: R/figures/panels_omega_flywire_profile.R (build_omega_gallery)
 Omega profiles identified by ASB in FlyWire (one Neuroglancer state per site; crosshair = the profile). Order = ASB's. Drawn: site(s) 1, 2, 3, 4, 5 of 5.
 Neurons: 3 s-LNv_b, all left: 720575940642237344 (CATMAID 1882), 720575940631973089 (CATMAID 1861), 720575940613413791 (CATMAID 2006). Locator draws all of them faintly (frontal view as the S11 exemplar).
 EM (all sites): precomputed://gs://neuroglancer-fafb-data/fafb_v14/fafb_v14_orig, 4 nm, the crosshair section, 600 nm field, contrast 0.5-99.5th percentile; each FlyWire crosshair mapped to FAFB14 by services.itanna.io flywire_v1 mip 4. FlyWire-frame images (the states' bossdb fafbv14 layer, microns-seunglab image_rechunked) read blank on O2.

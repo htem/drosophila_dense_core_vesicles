@@ -3,7 +3,7 @@
 
 Supports the Figure 2 Results sentence "Transcriptomics suggests that most neuropeptidergic neurons probably express several
 neuropeptides". Adult central brain, Allen et al. 2026, per-cell cache allen_percell_expr_brain.csv.gz (Kenyon cells excluded
-by the cache). Genes: the project's neuropeptide precursor panel (settings/np_gene_panel.csv). A gene counts as expressed in a
+by the cache). Genes: the project's neuropeptide precursor panel (data/reference/np_gene_panel.csv). A gene counts as expressed in a
 cell at >= 2 reads, the paper's ambient-controlled bar (as np_any_ge2_adult_brain_frac; counts recovered from the log-normalised
 value as expm1(x) * nUMI / 1e4). A neuron is neuropeptidergic here if >= 1 panel gene is expressed.
 
@@ -35,7 +35,7 @@ root = os.environ.get("DCV_ALLEN") or roots.get("allen_root") or roots.get("alle
 f = os.path.join(root, "allen_percell_expr_brain.csv.gz")
 if not os.path.exists(f) or os.path.getsize(f) == 0: sys.exit(f"{f} missing or an online-only placeholder")
 panel = set()
-for r in csv.DictReader(open(os.path.join("settings", "np_gene_panel.csv"))):
+for r in csv.DictReader(open(os.path.join("data", "reference", "np_gene_panel.csv"))):
     for k in ("gene", "alt"):
         if (r.get(k) or "").strip(): panel.add(r[k].strip())
 hdr = pd.read_csv(f, nrows=0).columns.tolist()

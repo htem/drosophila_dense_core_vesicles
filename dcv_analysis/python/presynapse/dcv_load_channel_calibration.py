@@ -17,7 +17,7 @@ Inputs : data/fafb/fafb_783_presyn_load_by_compartment_all.csv  (python/presynap
          gs://brain-and-nerve-cord_exports/dcv/fafb_783_soma_dcv_density_scores_reannot_v2.parquet
 Outputs: data/fafb/fafb_783_dcv_load_bands.csv           per neuron: loads, bands, channel call
          data/fafb/fafb_783_axon_channel_types_load.csv  the type-level screen (passing types)
-         data/fafb/fafb_783_dcv_load_types_all.csv       every type, for the figure panel
+         data/derived/presynapse/fafb_783_dcv_load_types_all.csv       every type, for the figure panel
 Run    : python3 python/presynapse/dcv_load_channel_calibration.py
 """
 import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
@@ -25,7 +25,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)
 import os
 import numpy as np
 import pandas as pd
-from fetch_data import o2_root   # O2 copy, else the public copy
+from fetch.fetch_data import o2_root   # O2 copy, else the public copy
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CMP = os.path.join(REPO, "data", "fafb", "fafb_783_presyn_load_by_compartment_all.csv")
@@ -33,7 +33,7 @@ META = os.path.join(REPO, "data", "fafb", "fafb_783_meta.feather")
 VOL = os.path.join(REPO, "data", "fafb", "fafb_neuron_volumes.csv")
 OUT_N = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_load_bands.csv")
 OUT_T = os.path.join(REPO, "data", "fafb", "fafb_783_axon_channel_types_load.csv")
-OUT_T_ALL = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_load_types_all.csv")
+OUT_T_ALL = os.path.join(REPO, "data", "derived", "presynapse", "fafb_783_dcv_load_types_all.csv")
 
 MIN_DCV = 100          # ASB: >= 100 detections per neuron, axon + dendrite
 MIN_MEMBERS = 8

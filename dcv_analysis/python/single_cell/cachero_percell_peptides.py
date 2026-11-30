@@ -17,7 +17,7 @@ import h5py
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 os.chdir(REPO)
 P = dict((r["key"], r["path"]) for r in csv.DictReader(open("data/private/paths.csv")))
 LOOM = os.path.join(P["cachero_root"], "VNC.neurons.loom")
@@ -25,7 +25,7 @@ OUT = "data/single_cell/cachero_percell_peptides.csv.gz"
 
 # Peptide panel = the paper's own (family == "neuropeptide" in np_celltype_expr_fold.csv), not a
 # retyped list, so the cord row measures the same thing as the optic and brain rows. The three
-# arms' panels differ; fig2a_rule_candidates.py takes their intersection downstream.
+# arms' panels differ; rule_candidate_rates.py takes their intersection downstream.
 rows = list(csv.DictReader(open("data/single_cell/np_celltype_expr_fold.csv")))
 PEPS = sorted({r["gene"] for r in rows if r.get("family") == "neuropeptide"})
 if len(PEPS) < 40:

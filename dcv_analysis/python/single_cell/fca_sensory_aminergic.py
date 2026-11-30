@@ -13,7 +13,7 @@ the SAME atlas objects (GSE218661 "stringent" body and head), for the SAME popul
       mean_expr is the mean over ALL cells of the population (verified against the
       existing sNPF/ORN row: 1.368285 = sum/`n_cells`, not the mean among positives);
       frac_pos is the fraction of the population's cells with a nonzero count.
-  - data/single_cell/fca_np_background.csv
+  - data/derived/single_cell/fca_np_background.csv
       per python/single_cell/fca_np_background.py's semantics: frac_pos_background over the whole
       atlas, mean_expr_background among DETECTING cells. Without these rows
       fca_add_enrichment() has no denominator and the tiles draw grey.
@@ -46,11 +46,11 @@ import h5py
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SENS = os.path.join(REPO, "data", "single_cell", "fca_sensory_np_expression.csv")
-BG = os.path.join(REPO, "data", "single_cell", "fca_np_background.csv")
+BG = os.path.join(REPO, "data", "derived", "single_cell", "fca_np_background.csv")
 
 AMIN = ["Vmat", "Trh", "Tbh", "Tdc2", "ple", "SerT", "DAT"]
 CHUNK = 20000

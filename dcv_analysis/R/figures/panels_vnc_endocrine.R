@@ -1,5 +1,5 @@
 # VNC endocrine cells (BANC): neurons with HIGH soma DCV density and LOW synaptic output, i.e.
-# candidates for hormonal rather than synaptic release. Writes data/banc/vnc_endocrine_candidates.csv
+# candidates for hormonal rather than synaptic release. Writes data/derived/vnc/vnc_endocrine_candidates.csv
 # (read by numbers.R) and returns the per-peptide count of DCV-rich VNC types. The three-panel
 # asset it used to draw (vnc_endocrine_landscape_banc) was on no page and was retired on 2026-10-24.
 #   source("R/startup/load_light.R"); source("R/figures/panels_vnc_endocrine.R"); build_vnc_endocrine()
@@ -60,8 +60,8 @@ build_vnc_endocrine <- function() {
     group_by(pep) %>% summarise(n_types = dplyr::n_distinct(cell_type), n_neurons = dplyr::n(), .groups = "drop") %>%
     arrange(desc(n_types)) %>% slice_head(n = 18) %>% mutate(pep = fct_reorder(pep, n_types))
   readr::write_csv(endo %>% dplyr::select(cell_type, super_class, cell_class, banc_soma_dcv_density, total_out, known_peptides, side),
-                   file.path("data/banc", "vnc_endocrine_candidates.csv"))
-  message("wrote data/banc/vnc_endocrine_candidates.csv")
+                   file.path("data/derived/vnc", "vnc_endocrine_candidates.csv"))
+  message("wrote data/derived/vnc/vnc_endocrine_candidates.csv")
   invisible(list(vnc = vnc, endo = endo, peptides = pepB))
 }
 

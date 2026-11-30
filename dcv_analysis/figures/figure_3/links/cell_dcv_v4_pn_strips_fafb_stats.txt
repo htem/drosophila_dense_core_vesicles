@@ -5,7 +5,7 @@ Date: 2026-11-29 17:23:39
 Rows are labelled by cell type only. The four original exemplars were picked at the ends and the middle of the old continuum
 (built partly on the withdrawn packet caller); their role words are no longer used. Coverage: of 6,953 FAFB DCV-rich neurons with a measured
 primary neurite >= 30 um and a soma root, 99.8% carry >= 1 NP-DCV on it, 87.3% >= 10 and 50.4% >= 30 (trunk_neurons_all_pn_fafb, pn5 positions).
-Producer: R/figures/panels_fig3_v4_trunk.R; neurons R/analysis/f3r_trunk_pn_continuum_exemplars.R (each type's exemplar_id).
+Producer: R/figures/panels_primary_neurite.R; neurons R/analysis/primary_neurite_continuum_exemplars.R (each type's exemplar_id).
 SMP592 720575940628104553 (8 neurons in the type): primary neurite 189.9 um, 150 NP-DCVs, 0.79 /um
 SLP114,SLP115 720575940630587410 (9 neurons in the type): primary neurite 79.5 um, 49 NP-DCVs, 0.62 /um
 m_NSC_DILP 720575940632436307 (9 neurons in the type): primary neurite 62.5 um, 792 NP-DCVs, 12.66 /um

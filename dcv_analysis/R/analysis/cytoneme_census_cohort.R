@@ -3,12 +3,12 @@
 # "auto:" names pooled):
 #   rich       every neuron of a DCV-rich type: the paper's rule (R/analysis/celltype_rich_current.R) applied to the survey's
 #              soma DCV density -- a type is DCV-rich when its median soma DCV density (neurons with density > 0) exceeds
-#              the dataset threshold in data/peptidergic_threshold.rds
+#              the dataset threshold in data/thresholds/peptidergic_threshold.rds
 #   reference  a non-DCV-rich reference sample of the same size: neurons drawn at random (seed 20261113) from the other types
 #   named      every neuron of the types named in 3d / 3e / the S11 rank panel that are not DCV-rich (mesh-checked types,
 #              clock neurons, the 3e tiles); at most NAMED_CAP (150) per type, drawn at random (large optic-lobe types)
 # Run: Rscript R/analysis/cytoneme_census_cohort.R  ->  data/derived/cytoneme_census/cohort_{fafb,banc}.csv
-thr <- readRDS("data/peptidergic_threshold.rds")
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
 source("R/startup/np_dcv_density.R")
 mc <- read.csv("data/derived/cytoneme_survey/cytoneme_mesh_check_fafb.csv")
 NAMED <- unique(c("DNc01", "DNc02", "s-LNv_a", "s-LNv_b", "l-LNv", "DN1pA", "KCg-m", "OCC02b", "Dm20", "IbSpsP", "TmY15", "T1", "CB2919",

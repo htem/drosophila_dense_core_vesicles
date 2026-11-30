@@ -188,7 +188,7 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure 4 | 11 | `banc_888_annotations_cache.feather`, `cell_dcv_threshold.rds`, `peptidergic_threshold.rds` | 11 |  |
 | Figure 5 | 5 | `banc_888_annotations_cache.feather`, `banc_888_axonal_dcv_density.csv`, `banc_888_peptide_map.csv`, `banc_influence_calculator.rds`, `cell_dcv_threshold.rds`, `cell_dcv_threshold_banc.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `fafb_783_axonal_dcv_density.csv`, `fafb_783_peptide_map.csv`, `peptidergic_threshold.rds`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 22 |  |
 | Figure 6 | 7 | `banc_cluster_to_effector_influence.rds`, `banc_dcv_connectivity_umap.rds`, `banc_dcv_connectivity_umap_joint.rds`, `cell_dcv_threshold.rds`, `fafb_783_simple_edgelist.feather`, `peptidergic_threshold.rds` | 5 | Also reads the BANC edgelist from the BANC deposit. |
-| Figure 7 | 10 | `fig7_model_inputs.zip` | 0 | Reads only the model files. |
+| Figure 7 | 10 | `neuromodulation_model_inputs.zip` | 0 | Reads only the model files. |
 | Figure S1 | 11 | `banc_888_annotations_cache.feather`, `banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet`, `dcv_ground_truth_*.zip`, `fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet`, `fafb_783_synapses.parquet`, `peptidergic_threshold.rds` | 18 |  |
 | Figure S2 | 18 | `fafb_783_synapses.parquet`, `peptidergic_threshold.rds` | 1 |  |
 | Figure S3 | 2 | `peptidergic_threshold.rds` | 16 |  |
@@ -208,7 +208,7 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure S17 | 5 | `banc_888_annotations_cache.feather`, `banc_influence_calculator.rds`, `cell_dcv_threshold.rds`, `cell_dcv_threshold_banc.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `peptidergic_threshold.rds`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 9 |  |
 | Figure S18 | 5 | `banc_dcv_connectivity_umap.rds`, `banc_dcv_connectivity_umap_joint.rds`, `fafb_783_simple_edgelist.feather`, `peptidergic_threshold.rds` | 3 | Also reads the BANC edgelist from the BANC deposit. |
 | Figure S19 | 8 | `banc_cluster_to_effector_influence.rds`, `cell_dcv_threshold.rds`, `cluster_names.csv`, `peptidergic_threshold.rds` | 5 |  |
-| Figure S20 | 7 | `fig7_model_inputs.zip` | 0 | Reads only the model files. |
+| Figure S20 | 7 | `neuromodulation_model_inputs.zip` | 0 | Reads only the model files. |
 
 ## Other resources
 | Resource | Where |
@@ -217,7 +217,7 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | FAFB connectome | [FlyWire Codex](https://codex.flywire.ai) |
 | The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM and fine-tunes them | [GitHub](https://github.com/htem/dcvdetect); Zenodo DOI on release |
 | Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818144](https://doi.org/10.5281/zenodo.20818144) |
-| Single-cell atlases | Not deposited here. GEO and Zenodo accessions are in the code repository's `settings/single_cell_sources.csv`, and `python/fetch_single_cell_atlases.py` downloads them. A few authors' files are not public; the code names them and says to contact those authors |
+| Single-cell atlases | Not deposited here. GEO and Zenodo accessions are in the code repository's `data/sources/single_cell_sources.csv`, and `python/fetch/fetch_single_cell_atlases.py` downloads them. A few authors' files are not public; the code names them and says to contact those authors |
 | Mitochondrion tables | Not deposited here. Per-neuron summaries used in figures are in `dcv_data/derived/figure_inputs/figure_inputs.zip` |
 
 ## Folders

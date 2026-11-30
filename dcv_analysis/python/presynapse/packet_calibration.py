@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""packet_calibration.py -- calibrate the whole-cell NP-DCV packet caller (python/presynapse/f3r_trunk_wholecell.py, Figure 3h) against
+"""packet_calibration.py -- calibrate the whole-cell NP-DCV packet caller (python/presynapse/neurite_trunk_wholecell.py, Figure 3h) against
 NP-DCVs shuffled along each neuron's own cable (ASB 2026-11-24: "The packet analysis isn't calibrated").
 
-CALLER   f3r_trunk_wholecell.call_packets() as the producer runs it (its defaults SOMA_EXCLUDE and CAP_UM): the Poisson scan on
+CALLER   neurite_trunk_wholecell.call_packets() as the producer runs it (its defaults SOMA_EXCLUDE and CAP_UM): the Poisson scan on
          the kept piece tree (window +-0.5 um geodesic, baseline = median window density within 10 um floored at 0.5 x the neuron
          mean, P < 1e-4, >= 5 NP-DCVs), each component split into packets of <= 1 um of cable (greedy growth from the
          highest-count piece, >= 5 NP-DCVs), its packet radius R, its feature flags
          (own presynapse within 1 um, mitochondrion within 0.5 um, nat branch point after 5 um twig pruning, bouton k 1.5,
          nucleus within 10 um) and its local chance (K = 20 pieces within 10 um geodesic of the peak, same R; same-caliber =
          the null pieces in the packet window's radius tercile). The helpers balls() and nat_branchpoints() are imported.
-INPUT    the observed NP-DCVs per neuron as the producer uses them: soma-zone NP-DCVs removed (f3r_trunk_wholecell.soma_zone(),
+INPUT    the observed NP-DCVs per neuron as the producer uses them: soma-zone NP-DCVs removed (neurite_trunk_wholecell.soma_zone(),
          a5 rule: nearest SWC node <= 5 um geodesic from the root or <= 10 um Euclidean from it), the rest snapped to the nearest
          kept piece. The `variant` column records the caller ("somaex_cap1" for the defaults).
 NULLS    the snapped NP-DCVs are redistributed among the kept pieces of the SAME SWC compartment label (counts per
@@ -41,7 +41,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-import f3r_trunk_wholecell as WC          # noqa: E402  balls, nat_branchpoints and every caller constant
+import neurite_trunk_wholecell as WC          # noqa: E402  balls, nat_branchpoints and every caller constant
 
 M_MIN = WC.M_MIN
 K_NULL, SHIFT_UM = WC.K_NULL, WC.SHIFT_UM
@@ -85,7 +85,7 @@ def setup(T, S, MI, nuc):
         nd = np.linalg.norm(P - nuc[:3], axis=1) / 1000.0 - nuc[3]
     else:
         nd = np.full(npc, np.nan)
-    f_bt = np.zeros(npc, bool)                                   # boutons, k 1.5, as f3r_trunk_wholecell.one()
+    f_bt = np.zeros(npc, bool)                                   # boutons, k 1.5, as neurite_trunk_wholecell.one()
     ax = kept[lab[kept] == AXON_LAB]
     if len(ax) >= 20:
         axm = np.zeros(npc, bool); axm[ax] = True
@@ -109,7 +109,7 @@ def setup(T, S, MI, nuc):
 
 
 def call(G, cnt):
-    """The producer's packet call (f3r_trunk_wholecell.call_packets at CAP_UM). Returns a list of (peak, n_dcv, R)."""
+    """The producer's packet call (neurite_trunk_wholecell.call_packets at CAP_UM). Returns a list of (peak, n_dcv, R)."""
     return [(p["peak"], p["n_dcv"], p["R"]) for p in WC.call_packets(G, cnt, WC.CAP_UM)]
 
 
@@ -173,9 +173,9 @@ def shuffle_counts(G, cnt, weight, rng):
 
 
 def run(ds_, prep, cohort_csv, soma_csv, nuc_csv, out, task, ntask, B, max_neurons=0):
-    import f3r_trunk as F
+    from presynapse import neurite_trunk as F
     if ds_ == "banc":
-        import f3r_trunk_banc as FB
+        from presynapse import neurite_trunk_banc as FB
         F.DP.pieces = FB._pieces_banc
     cand = pd.read_csv(os.path.join(prep, "candidates.csv"))
     coh = pd.read_csv(cohort_csv, dtype={"id": str}, low_memory=False)

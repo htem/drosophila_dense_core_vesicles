@@ -17,7 +17,7 @@ import pyarrow.feather as pf
 
 # the .csv.gz that sifa_enrichment.py writes (not the plain .csv)
 ENR = "data/derived/sifa/sifa_enrichment_by_neuron.csv.gz"
-SIFAR = "data/derived/sifa/sifaR_known_types.csv"
+SIFAR = "data/reference/sifar_known_types.csv"
 
 
 def main():

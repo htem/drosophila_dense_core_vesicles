@@ -33,7 +33,7 @@ import pyarrow.parquet as pq
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-import cell_dcv_source as cds  # noqa: E402
+from common import cell_dcv_source as cds  # noqa: E402
 REP = cds.REP_SUBPIXEL
 OUT = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_detections.parquet")
 

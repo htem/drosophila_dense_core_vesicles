@@ -6,7 +6,7 @@
 # PACKETS. A packet is a stretch of cable, a geodesic ball of
 # 0.5-4 um path radius, holding >= 5 off-synapse NP-DCVs (> 1 um from every own presynapse) and significantly more than
 # uniform placement on the neuron's eligible cable predicts (Kulldorff Poisson scan, Monte Carlo over every window and
-# scale; python/dcv_packets.py). Colors: NP-DCVs at the neuron's own presynapses near-black, away and in a packet olive (paper_col dcv),
+# scale; python/presynapse/dcv_packets.py). Colors: NP-DCVs at the neuron's own presynapses near-black, away and in a packet olive (paper_col dcv),
 # away and scattered amber (dcv_em); own presynapses red dots, drawn over every DCV except those in packets, which stay
 # on top. DCVs within 5 um (geodesic) or 10 um (Euclidean) of the soma are left out, as from every share on the page.
 #
@@ -18,10 +18,10 @@
 # packets, which are drawn largest and last. The colour key is drawn once, as a strip under 3(d). Each asset is one
 # neuron: the whole arbour (left) and a zoom on its densest packet window (right, boxed on the left view).
 #
-# INPUTS. data/derived/dcv_packets_exemplar_dcv.csv.gz (every arbour NP-DCV of the exemplars with x, y, z, `off` and
-# `packet`) and data/derived/dcv_packets_exemplar_pre.csv.gz (own presynapses), from python/dcv_packets.py --stage export
-# (O2 script dcv_packets.sh); the per-neuron shares from data/derived/fig3_packet_shares_per_neuron.csv
-# (R/process/build_fig3_packet_shares.R), or for a neuron outside the cohort, data/derived/dcv_packets_exemplar_rows.csv.
+# INPUTS. data/derived/presynapse/dcv_packets_exemplar_dcv.csv.gz (every arbour NP-DCV of the exemplars with x, y, z, `off` and
+# `packet`) and data/derived/presynapse/dcv_packets_exemplar_pre.csv.gz (own presynapses), from python/presynapse/dcv_packets.py --stage export
+# (O2 script dcv_packets.sh); the per-neuron shares from data/derived/presynapse/packet_shares_per_neuron.csv
+# (R/process/build_packet_shares.R), or for a neuron outside the cohort, data/derived/presynapse/dcv_packets_exemplar_rows.csv.
 # The neuron mesh from data/cache/ (gitignored), else data/fafb/cluster_meshes/<root>.rds, else
 # fafbseg::read_cloudvolume_meshes(). All in FlyWire space, so no transform.
 #
@@ -59,13 +59,13 @@ CXM_ZOOM   <- 0.22   # side of the zoom window, as a fraction of the longer arbo
   readRDS(f)
 }
 
-CXM_DCV <- "data/derived/dcv_packets_exemplar_dcv.csv.gz"
-CXM_PRE <- "data/derived/dcv_packets_exemplar_pre.csv.gz"
+CXM_DCV <- "data/derived/presynapse/dcv_packets_exemplar_dcv.csv.gz"
+CXM_PRE <- "data/derived/presynapse/dcv_packets_exemplar_pre.csv.gz"
 CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered")
 
 .cxm_read <- function(f, id) {
   if (!file.exists(f)) stop("panels_cluster_exemplar_mesh: ", f, " ABSENT. Produce it with O2 script dcv_packets.sh ",
-                            "(python/dcv_packets.py --ids ... then --stage export)")
+                            "(python/presynapse/dcv_packets.py --ids ... then --stage export)")
   x <- utils::read.csv(gzfile(f), colClasses = c(root_783 = "character"))
   x <- x[x$root_783 == id, ]
   if (!nrow(x)) stop("panels_cluster_exemplar_mesh: ", id, " has no rows in ", f, "; add it to the --ids of O2 script dcv_packets.sh")
@@ -84,22 +84,22 @@ CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered"
   cbind(p, .cxm_rot(p$x, p$y, p$z, rot))
 }
 
-#' the neuron's packet shares: its row of data/derived/fig3_packet_shares_per_neuron.csv (the figure 3(g) cohort), or, for a
-#' neuron outside the cohort (the S11 insulin-producing cell), its compartments in data/derived/dcv_packets_exemplar_rows.csv.
+#' the neuron's packet shares: its row of data/derived/presynapse/packet_shares_per_neuron.csv (the figure 3(g) cohort), or, for a
+#' neuron outside the cohort (the S11 insulin-producing cell), its compartments in data/derived/presynapse/dcv_packets_exemplar_rows.csv.
 #' `n_drawn` the off-synapse pool of the drawn table: it must equal the row's n_off, or the dots and the numbers differ and
 #' the function warns
 .cxm_shares <- function(id, n_drawn = NA) {
-  r <- utils::read.csv("data/derived/fig3_packet_shares_per_neuron.csv", colClasses = c(root_783 = "character"))
+  r <- utils::read.csv("data/derived/presynapse/packet_shares_per_neuron.csv", colClasses = c(root_783 = "character"))
   r <- r[r$root_783 == id, ]
-  src <- "figure 3(g) cohort, data/derived/fig3_packet_shares_per_neuron.csv"
+  src <- "figure 3(g) cohort, data/derived/presynapse/packet_shares_per_neuron.csv"
   if (!nrow(r)) {
-    e <- utils::read.csv("data/derived/dcv_packets_exemplar_rows.csv", colClasses = c(root_783 = "character"))
+    e <- utils::read.csv("data/derived/presynapse/dcv_packets_exemplar_rows.csv", colClasses = c(root_783 = "character"))
     e <- e[e$root_783 == id & e$pool == "off" & e$status == "ok", ]
     z <- function(x) ifelse(is.na(x), 0, x)
     r <- data.frame(n_off = sum(e$n), share = sum(z(e$uni_share) * e$n) / sum(e$n),
                     share_null = sum(z(e$uni_null_share) * e$n) / sum(e$n), share_cal = sum(z(e$cal_share) * e$n) / sum(e$n),
                     n_packets = sum(z(e$uni_n_packets)))
-    src <- "not in the cohort; data/derived/dcv_packets_exemplar_rows.csv"
+    src <- "not in the cohort; data/derived/presynapse/dcv_packets_exemplar_rows.csv"
   }
   if (!is.na(n_drawn) && n_drawn != r$n_off)
     warning("panels_cluster_exemplar_mesh: ", id, " draws ", n_drawn, " off-synapse DCVs but the share table has ", r$n_off,
@@ -134,7 +134,7 @@ CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered"
                 colour = house_col("ink")))
 }
 
-#' TRUE when the cell type is DCV-rich: median FAFB soma NP-DCV density over its neurons above data/peptidergic_threshold.rds
+#' TRUE when the cell type is DCV-rich: median FAFB soma NP-DCV density over its neurons above data/thresholds/peptidergic_threshold.rds
 #' (the house marking of a DCV-rich type name is bold black). Needs fafb.meta from load_light.R; warns and returns FALSE
 #' without it.
 .cxm_dcv_rich <- function(type) {
@@ -281,10 +281,10 @@ build_ipc_cluster_panels <- function() {
   save_panel(k, "cell_dcv_cluster_exemplar_ipc_fafb", IPC_K_W, IPC_H, fig = "figure_3", h_main = IPC_H)
   # THE SOMA EDGE. Under the voxel call most IPCs carried a pile of clustered DCVs just past the 10 um soma exclusion
   # (spill-over from the soma), and this cell had none. On packets it does: the distance of each DCV from the soma centre
-  # is read from the voxel run's per-DCV table of the same NP-DCVs (data/fafb/a5_cluster_example_<root>_dcv.csv.gz,
+  # is read from the voxel run's per-DCV table of the same NP-DCVs (data/derived/presynapse/offsyn_cluster_example_<root>_dcv.csv.gz,
   # soma_um; matched by position), and the sidecar gives the share with and without the first 25 um.
   d <- .cxm_dcv(IPC_EXEMPLAR)
-  a5 <- utils::read.csv(gzfile(file.path("data/fafb", paste0("a5_cluster_example_", IPC_EXEMPLAR, "_dcv.csv.gz"))))
+  a5 <- utils::read.csv(gzfile(file.path("data/derived/presynapse", paste0("offsyn_cluster_example_", IPC_EXEMPLAR, "_dcv.csv.gz"))))
   key <- function(x) paste(round(x$x), round(x$y), round(x$z))
   d$soma_um <- a5$soma_um[match(key(d), key(a5))]
   if (anyNA(d$soma_um)) warning("build_ipc_cluster_panels: ", sum(is.na(d$soma_um)), " DCVs not matched to the voxel table", call. = FALSE)

@@ -25,7 +25,7 @@ This table lists the neuropeptide genes we studied, their mature peptides and th
 
 ## Provenance
 
-Producer `R/process/build_supplemental_data.R`. Input: `data/external/Neuropeptide_meta.xlsx` (gene and peptide columns, curated from FlyBase, CC BY 4.0), `settings/np_gene_panel.csv`, and `data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv` (curated pairs).
+Producer `R/process/build_supplemental_data.R`. Input: `data/external/Neuropeptide_meta.xlsx` (gene and peptide columns, curated from FlyBase, CC BY 4.0), `data/reference/np_gene_panel.csv`, and `data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv` (curated pairs).
 
 ## Schema
 

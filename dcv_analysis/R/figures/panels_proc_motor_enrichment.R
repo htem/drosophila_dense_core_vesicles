@@ -16,12 +16,12 @@
 # least 5% of motor neurons (ASB 2026-11-24), and the sidecar lists every scored gene. Each point
 # carries a 95% interval on its ratio.
 #
-# Input : data/single_cell/proctolin_motor_enrichment.csv (python/connectivity/proctolin_motor_enrichment.py)
+# Input : data/derived/single_cell/proctolin_motor_enrichment.csv (python/connectivity/proctolin_motor_enrichment.py)
 #   source("R/startup/load_light.R"); source("R/figures/panels_proc_motor_enrichment.R")
 #   build_proc_motor_enrichment()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-PROC_SRC <- "data/single_cell/proctolin_motor_enrichment.csv"
+PROC_SRC <- "data/derived/single_cell/proctolin_motor_enrichment.csv"
 
 # 24/96 of the page, h_main 2.85: figure 4's first row is four across -- this panel, the two
 # microscopy images and the brain-cord agreement plot. Brain ticks every 3x, the class key on
@@ -291,7 +291,7 @@ build_proc_motor_enrichment <- function(slot_in = 24 / 96 * PAGE_W, h_main = 2.8
                paste("Date:", format(Sys.time())),
                "Motor call: rhea & futsch & twit all detected (Nguyen et al. 2024), the same",
                "definition behind mn_brain_n and mn_vnc_any_peptide_frac.",
-               "Genes restricted to settings/np_gene_panel.csv; every scored gene is ranked (no",
+               "Genes restricted to data/reference/np_gene_panel.csv; every scored gene is ranked (no",
                "detection floor) on DEPTH-MATCHED enrichment; fractions are depth-matched too.",
                "ci_lo/ci_hi: 95% log-scale interval on the ratio of detection fractions.",
                paste0("Detection rule: ", det_rule, "."),

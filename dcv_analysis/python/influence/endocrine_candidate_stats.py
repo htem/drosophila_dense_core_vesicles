@@ -10,7 +10,7 @@ SLP444 excepted as in banc_load_meta.R) have their soma score set to NA before g
 are outside the volume; the type value dcv_median is the median of the type's POSITIVE soma densities, the exact
 statistic R/process/compute_threshold.R fits banc_threshold on (`med`), so it can be compared with that cut;
 dcv_mean is the GEOMETRIC mean (log space) of the same positive densities. n_neurons counts those neurons.
-Out: data/banc/endocrine_candidate_stats.csv.   Run from the repo root: python3 python/influence/endocrine_candidate_stats.py
+Out: data/derived/influence/endocrine_candidate_stats.csv.   Run from the repo root: python3 python/influence/endocrine_candidate_stats.py
 """
 import os
 import numpy as np
@@ -24,9 +24,9 @@ EL = "data/banc/banc_888_edgelist_simple_v3.feather"
 # THE PAPER'S SOMA SCORE: the v2 file, which on O2 links to the 10-27 pin and is what compute_threshold.R fits on,
 # so densities and cuts come from the same export.
 PARQ = "data/banc/banc_888_soma_dcv_density_scores_v2.parquet"
-OUT = "data/banc/endocrine_candidate_stats.csv"
+OUT = "data/derived/influence/endocrine_candidate_stats.csv"
 # NP share per neuron: the DCV-rich cut is on soma NP-DCV density = soma density x NP share
-NP_SHARE = "data/derived/np_dcv_soma_density_banc.csv.gz"
+NP_SHARE = "data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz"
 
 
 def main():

@@ -18,6 +18,9 @@
 #          ./build_paper.sh rebase 1 2 3 4 5 6   # after a DCV SOURCE change (see `rebase` below)
 set -uo pipefail
 cd "$(dirname "$0")"
+# The house matplotlib style lives in python/matplotlibrc. matplotlib only searches the working directory, so point
+# every python step at it explicitly (python entry points that draw also call common.plot_style.use_house_style()).
+export MATPLOTLIBRC="$PWD/python/matplotlibrc"
 # Locale: every step must run under a UTF-8 locale. Under C/POSIX, Linux R (e.g. an O2 batch shell) writes
 # non-ASCII text as escapes ("fill, <U+00B5>m", "<U+2265> 5") into legends, .labs.tsv and *_stats.txt sidecars,
 # so the committed text would depend on the caller's shell. Checked 2026-11-19: O2 R 4.4.2,
@@ -170,12 +173,12 @@ want () { # stage filter: no arguments to the script means run every stage
 if [ "$NSTAGES" -gt 0 ] && want rebase; then
   echo "== rebase: deleting the caches invalidated by a DCV-source change" | tee -a "$LOG"
   for f in \
-    data/peptidergic_threshold.rds \
-    data/cell_dcv_threshold.rds \
+    data/thresholds/peptidergic_threshold.rds \
+    data/thresholds/cell_dcv_threshold.rds \
     data/banc/banc_dcv_connectivity_umap_joint.rds \
     data/banc/banc_cluster_to_effector_influence.rds \
     data/banc/banc_cluster_to_cluster_influence.rds \
-    data/fafb/fafb_joint_cluster_characterisation.csv \
+    data/derived/clusters/fafb_joint_cluster_characterisation.csv \
     data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv \
     data/derived/supplemental_data/supplemental_data_2_cluster_membership.csv \
     data/derived/dcv_appearance/banc_intrinsic_dcv_brackets.csv \
@@ -220,6 +223,48 @@ if want 1; then
   # 0b -- does the build actually RUN each declared producer? Reports only files the build cannot
   # make and git does not carry.
   run "0b build-order check"         python3 python/checks/check_build_order.py --warn-only
+  # 0b -- cache freshness against GCS. Reports; skips without GCS credentials.
+  run "0b cache freshness"           python3 python/checks/check_cache_freshness.py
+  # 0c -- panel clipping: ink touching the canvas edge (a cut label can read as another value).
+  # Reports the last build's assets.
+  run "0c panel clipping"            python3 python/checks/check_panel_clipping.py --on-page
+  # 0c2 -- type size against the 5 pt floor, scaled by PANEL_SCALE (text geoms only). Reports.
+  run "0c2 type size"                python3 python/checks/check_type_size.py
+  # 0c3 -- stated counts of the curated gene panel (data/reference/np_gene_panel.csv) must agree
+  # wherever prose states them. Reports.
+  run "0c3 gene panel counts"        python3 python/checks/check_gene_panel_counts.py
+  # 0d -- asset freshness: assets older than the builder source that draws them. Reports.
+  run "0d asset freshness"           python3 python/checks/check_stale_assets.py --quiet
+  # 0d2 -- type size again, warn-only.
+  run "0d2 type size"                python3 python/checks/check_type_size.py || true
+  # 0d3 -- panels no page draws, measured from the filesystem. Warns.
+  run "0d3 orphan panels"            python3 python/checks/check_orphan_panels.py || true
+  # 0d4 -- pages not rebuilt since a panel they draw changed (parses the panel->page map).
+  # 0d5 -- legend producer signatures. Both advisory.
+  run "0d4 reassembly gaps"          python3 python/checks/check_reassembly.py || true
+  run "0d5 legend producer"          python3 python/checks/check_legend_producer.py || true
+  # 0e -- the Doc's legends against the built figures. Needs a Drive export (gitignored): uses
+  # DCV_DOC_EXPORT, else the newest manuscript/preprint/doc_export_*.json; says loudly when skipped.
+  DOC_EXPORT="${DCV_DOC_EXPORT:-}"
+  if [ -z "$DOC_EXPORT" ]; then
+    DOC_EXPORT="$(ls -1 manuscript/preprint/doc_export_*.json 2>/dev/null | sort | tail -1)"
+    [ -n "$DOC_EXPORT" ] && echo "   (no DCV_DOC_EXPORT set; using newest on disk: $DOC_EXPORT)" | tee -a "$LOG"
+  fi
+  if [ -n "$DOC_EXPORT" ] && [ -f "$DOC_EXPORT" ]; then
+    run "0e doc vs figures"          python3 python/checks/check_doc_vs_figures.py "$DOC_EXPORT"
+    # 0e2 -- main-figure panels called out in order in the Doc (ASB, 2026-08-25). Warns.
+    run "0e2 call-out order"         python3 python/checks/check_callout_order.py "$DOC_EXPORT" || true
+    # 0e3 -- plain-text numbers in the Doc (not var/ links, so never refreshed). Warns. Must sit
+    # here, where $DOC_EXPORT is defined.
+    run "0e3 unlinked numbers"       python3 python/checks/check_unlinked_numbers.py "$DOC_EXPORT" || true
+    # 0e4 -- can the pending drafts in doc_insert_drafts.md still find their anchors in the Doc?
+    # Warns.
+    run "0e4 draft anchors"          python3 python/checks/check_draft_anchors.py "$DOC_EXPORT" || true
+  else
+    echo "== 0e doc vs figures" | tee -a "$LOG"
+    echo "   SKIPPED -- no Doc export. This check did NOT run and did NOT pass." | tee -a "$LOG"
+    echo "   Set DCV_DOC_EXPORT to a Drive read_file_content JSON to enable it." | tee -a "$LOG"
+  fi
   # 1@0 -- keep NP vesicle kinds only in the per-vesicle tables (ASB, 2026-10-20): rewrites
   # banc_dcv_vesicle_features.parquet and fafb_783_cell_dcv_v2_detections.parquet, keeping
   # originals as *_all; idempotent. Must run before anything reads detections.
@@ -266,15 +311,16 @@ if want 2; then
 fi
 
 if want 3; then
-  # The detection tables behind every EM panel (data/derived/dcv_appearance/*em*coords*.csv) are written
-  # on the O2 cluster from the v6 exports and 16 nm instance zarrs (script not distributed); they are committed.
-  run "3a EM exemplars (FAFB fig 1f)"  python3 python/build_soma_em_panel.py
+  # 3a0 -- the detection tables for every EM panel are written on O2 (v6 exports and 16 nm instance zarrs) by an
+  # O2 cluster script that is not in this release; the committed EM detection tables stand.
+  echo "NOTE 3a0: EM detection tables are built on O2 (not in this release); using the committed tables." | tee -a "$LOG"
+  run "3a EM exemplars (FAFB fig 1f)"  python3 python/em_panels/build_soma_em_panel.py
   # 3a2 -- figure 1(g), presynaptic EM exemplars
-  run "3a2 EM exemplars presyn (fig 1g)"  python3 python/build_presyn_em_panel.py
+  run "3a2 EM exemplars presyn (fig 1g)"  python3 python/em_panels/build_presyn_em_panel.py
   # 3a3 retired 2026-11-04; its panel, S1(f) cell_dcv_em_exemplars_extrasyn_fafb, was dropped 2026-11-08 (ASB).
   # 3b retired (soma_dcv_em_exemplars_banc is on no page). build_banc_em_panel.py stays on disk,
   # uncalled: other files cite it as the reference for the EM crop geometry.
-  run "3c EM insets (supp 2)"          python3 python/build_exemplar_em_insets.py
+  run "3c EM insets (supp 2)"          python3 python/em_panels/build_exemplar_em_insets.py
   run "3e EM overview (supp 1 f)"      python3 python/em_panels/build_overview_em_panel.py
 fi
 
@@ -291,7 +337,7 @@ if want 4; then
   run "4g gene-DCV rho, three regions" Rscript R/analysis/gene_dcv_rho_three_datasets.R
   run "4g2 gene coexpression"     Rscript R/analysis/np_gene_coexpression_wide.R
   run "4h S6g gene coexpression"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_np_gene_coexpression.R"); build_np_gene_coexpression()'
-  # 4j -- writes data/fafb/fafb_783_load_structure_ratios.csv, which numbers.R reads (its R panel
+  # 4j -- writes data/derived/presynapse/fafb_783_load_structure_ratios.csv, which numbers.R reads (its R panel
   # retired 2026-10-25).
   run "4j load structure test"  python3 python/presynapse/dcv_load_structure_test.py
   # 4j2 -- figure 4(h), the per-type axon-vs-dendrite DCV+ fraction.
@@ -312,7 +358,7 @@ if want 4; then
   run "4z hemilineage + traj"    Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_hemilineage_readable.R"); main(); source("R/figures/panels_np_rich_trajectory.R"); build_np_rich_trajectory()'
   # 4z2, 4z3 -- S4's cross-species rule and pooled-PMF panels.
   run "4z2 cross-species rule"   Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_crossspecies_rule.R"); build_crossspecies_rule_panel(slot_in = PAGE_W / 2)'
-  run "4z3 pooled PMF (S5)"      Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_s3f_pooled_pmf.R"); build_s3f_pooled_pmf_panel()'
+  run "4z3 pooled PMF (S5)"      Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_pooled_pmf.R"); build_pooled_pmf_panel()'
   run "4A sifa vignette"         Rscript R/figures/panels_sifa.R
   # 4B -- panels_vignette_circuits.R is a top-level script (figure 6's circuit panels and key).
   run "4B vignette circuits"     Rscript R/figures/panels_vignette_circuits.R
@@ -357,28 +403,28 @@ if want 4; then
   run "4z32b cluster influence gallery"    Rscript -e 'suppressMessages({library(patchwork);library(tidyr);library(ggrastr)}); source("R/startup/load_light.R"); source("R/figures/panels_cluster_influence_gallery.R"); build_cluster_influence_gallery()'
   # 4z33 -- the per-gene expression x DCV matrix.
   run "4z33 np gene dcv correlation"  Rscript -e 'suppressMessages({library(patchwork);library(tidyr)}); source("R/startup/load_light.R"); source("R/figures/panels_np_gene_dcv_correlation.R"); build_np_gene_dcv_correlation_panel()'
-  # 4z34a -- the python analysis writes data/single_cell/aminergic_np_coexpression.csv, which
+  # 4z34a -- the python analysis writes data/derived/single_cell/aminergic_np_coexpression.csv, which
   # numbers.R reads (its R panels were retired 2026-10-24).
   run "4z34a aminergic co-expression"  python3 python/single_cell/aminergic_np_coexpression.py
   # 4z37 -- figure 7 and S20: every panel, from the tracked data/derived/fig6_*.csv tables. The influence
   # solves that write those tables are NOT stages (they read gitignored handoff/ caches and run for
-  # hours); their order is R/figures/FIGURE7_PRODUCERS.md. Before this stage, stage 5 reassembled the
+  # hours); their order is R/figures/NEUROMODULATION_PRODUCERS.md. Before this stage, stage 5 reassembled the
   # pages from whatever panels were on disk and nothing rebuilt the panels.
-  run "4z37 figure 7 + S26 panels"  Rscript R/figures/build_figure7.R
+  run "4z37 figure 7 + S26 panels"  Rscript R/figures/build_neuromodulation_panels.R
   run "4z38 hemilineage gene scan + cell rule (S5)"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_hemilineage_gene_scan.R"); build_hemilineage_gene_scan_panels(); build_cell_rule_panels()'
   run "4z39 soma vs presynaptic DCVs (Figure 1j)"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_soma_vs_presyn_dcv.R"); build_soma_vs_presyn_dcv_panel()'
   [ -n "$S4_QUEUE_DIR" ] && s4_flush   # every queued builder finishes before the 4R re-saves
   # 4R -- slot re-saves for Figure 3 and S10-S12: each driver re-runs a panel's own producer and saves it at
   # its page slot, so these run after every other stage-4 producer and before stage 5 assembles the pages.
-  # ORDER MATTERS: f3r_np_resave re-saves cell_dcv_enrichment_decay_fafb at its captured 8/28 width and the
-  # 3b density view without the 3a/b in-plane rotation; f3_slot_resave k and ab then overwrite both at the
-  # page's slot. f3_slot_resave takes one section per process (its producers define overlapping globals).
-  # s11_pages_resave gets explicit sections: its "score" default re-saves an asset no page draws.
-  run "4R1 f3r_np re-save"           Rscript R/figures/f3r_np_resave.R
+  # ORDER MATTERS: np_placement_resave re-saves cell_dcv_enrichment_decay_fafb at its captured 8/28 width and the
+  # 3b density view without the 3a/b in-plane rotation; placement_slot_resave k and ab then overwrite both at the
+  # page's slot. placement_slot_resave takes one section per process (its producers define overlapping globals).
+  # cytoneme_membrane_slot_resave gets explicit sections: its "score" default re-saves an asset no page draws.
+  run "4R1 f3r_np re-save"           Rscript R/figures/np_placement_resave.R
   for s in ab c de fgj i k l; do
-    run "4R2 figure 3 slot re-save ($s)"  Rscript R/figures/f3_slot_resave.R "$s"
+    run "4R2 figure 3 slot re-save ($s)"  Rscript R/figures/placement_slot_resave.R "$s"
   done
-  run "4R3 S10/S11 slot re-saves"    Rscript R/figures/s11_pages_resave.R contacts fusion
+  run "4R3 S10/S11 slot re-saves"    Rscript R/figures/cytoneme_membrane_slot_resave.R contacts fusion
 fi
 
 if want 5; then
@@ -412,9 +458,19 @@ if want 5; then
   run "5-lmem LM-EM galleries"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries(); source("R/figures/assemble_lmem_pages.R"); figure_1_supplement_lmem(); figure_4_supplement_mnad()'
 fi
 
-# Figure 2, S2 and S9 are not assembled here: they are assembled on the O2 cluster from committed panels,
-# themselves built there from the whole-cell DCV tables, and the error-kind definition
-# (data/derived/dcv_appearance/error_kinds.json) is written there too (scripts not distributed). All are committed.
+if want 5; then
+  # Figure 2 and its supplements are assembled by o2's assembler from COMMITTED assets (it recomputes nothing).
+  # 5a0 -- the error-kind definition (data/derived/dcv_appearance/error_kinds.json), read by everything that
+  # greys a kind. Cheap.
+  run "5a0 error-kind definition"        python3 python/dcv_appearance/error_kinds.py
+  # 5d -- figure 2 and S8-S10: python/page_assembly/assemble_pages.py places COMMITTED panels (built on O2 by
+  # O2 cluster scripts from $DCV_SSL_DATA1 tables) and recomputes nothing. It replaces figure5_assemble_v2.py,
+  # figure5_supplement_assemble.py, figure5_supplement_peptides_assemble.py and the R builders of S9 / S10,
+  # which drew the retired kinds / vision-arm design (deleted 2026-11-02; their stages 5a1-5c3, 4z35, 4z36 with them).
+  # FIG2_LAYOUT=v2 draws the current pages (PAGES_V2: Figure 2, S2 beside Figure 1, S9); the script's default v1 is the retired
+  # metric-class layout.
+  run "5d figure 2, S2, S9 (o2 assembler)"  env FIG2_LAYOUT=v2 python3 python/page_assembly/assemble_pages.py
+fi
 
 if want 6; then
   run "6 numbers.csv"  Rscript R/text/numbers.R

@@ -1,5 +1,5 @@
 # Shared constants for the full startup: synapse/NT thresholds, NT name vectors, class orders,
-# chosen hemilineages (settings/chosen_ito_lee_hemilineage.csv) and the DCV percentile brackets.
+# chosen hemilineages (data/reference/ito_lee_hemilineage_choices.csv) and the DCV percentile brackets.
 strong.weight = 10
 strong.norm = 0.01
 flywire.synapse.threshold = 10
@@ -45,7 +45,7 @@ class.order = c("ORN", "THRN", "ALLN", "uPN", "mPN", "WEDPN", "LHON",
                 "LHLN", "TOON", "MBON", "DAN", "LHCENT", "DN")
 
 # Hemilineages chosen for analysis (exported from SeaTable); primary hemilineages dropped
-hl.ft <- readr::read_csv(file = "settings/chosen_ito_lee_hemilineage.csv")
+hl.ft <- readr::read_csv(file = "data/reference/ito_lee_hemilineage_choices.csv")
 chosen.hemilineages <- sort(hl.ft$ito_lee_hemilineage)
 chosen.hemilineages <- chosen.hemilineages[!grepl('prim|Prim', chosen.hemilineages)]
 

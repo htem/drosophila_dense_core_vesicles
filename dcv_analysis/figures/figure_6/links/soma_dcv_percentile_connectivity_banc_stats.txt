@@ -4,7 +4,7 @@ Date: 2026-11-09 22:50:10
 
 Synapses between scored intrinsic neurons: 19,173,795.
 Expectation per cell: E[i,j] = sum_k C[k,i] * (P[k,j] / sum_j P[k,j]), i.e. the source
-bracket's own neuropil footprint (python/dcv_percentile_connectivity.py).
+bracket's own neuropil footprint (python/connectivity/dcv_percentile_connectivity.py).
 Test per cell: two-sided Poisson tail of observed vs expected, BH-adjusted over all
 64 cells (computed in log space; q below 1e-300 underflows the double and is
 reported as its log10 bound in the table's lq_log10 column).

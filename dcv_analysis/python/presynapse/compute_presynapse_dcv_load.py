@@ -2,7 +2,7 @@
 """Per-presynapse DCV load for FAFB neurons of DCV-rich cell types.
 
 For every output synapse of every neuron in the figure-6 segregation set
-(data/fafb/fafb_783_dcv_synapse_segregation.csv), compute a continuous
+(data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv), compute a continuous
 "DCV load":
 
     load_lambda(synapse i) = sum over the neuron's OWN vesicles j of
@@ -18,9 +18,9 @@ The neighbour search is truncated at 10,000 nm: negligible for lambda <= 1000 nm
 sum to a real share) and should not carry a claim on its own.
 
 Inputs (FAFB v783, FlyWire frame, nm; synapses and vesicles share the frame):
-  data/fafb/fafb_783_dcv_synapse_segregation.csv  -- the neuron ids (DCV-rich types)
+  data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv  -- the neuron ids (DCV-rich types)
   data/fafb/fafb_783_synapses.parquet             -- output synapses
-  cell-DCV detections via python/cell_dcv_source.py (v2 parquet by default, v1 feather)
+  cell-DCV detections via python/common/cell_dcv_source.py (v2 parquet by default, v1 feather)
   data/fafb/fafb_783_meta.feather                 -- partner cell types
 
 Outputs:
@@ -48,7 +48,7 @@ table is streamed ONCE into 64 on-disk buckets (neuron index % 64), then process
 bucket with resumable checkpoints; no per-synapse table is kept. Outputs:
   data/fafb/fafb_783_presyn_load_by_compartment_all.csv
   data/fafb/fafb_783_presyn_load_by_neuropil_all.csv
-  data/fafb/fafb_783_dcv_presyn_load_summary_all.json
+  data/derived/presynapse/fafb_783_dcv_presyn_load_summary_all.json
 
 IO: the synapse parquet supports predicate pushdown, so filtered reads are cheap; the v1 vesicle
 feather does not, so every filtered read is a full scan -- hence one streaming pass, keeping only
@@ -74,12 +74,12 @@ from scipy.stats import spearmanr
 
 # ---------------------------------------------------------------- parameters
 
-SEGREGATION_CSV = "data/fafb/fafb_783_dcv_synapse_segregation.csv"
+SEGREGATION_CSV = "data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv"
 SYNAPSE_PARQUET = "data/fafb/fafb_783_synapses.parquet"
-# Cell-DCV table resolved by python/cell_dcv_source.py (v2 parquet only). The name DCV_FEATHER is
+# Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 parquet only). The name DCV_FEATHER is
 # historical.
 import time as _time
-import cell_dcv_source as _cds
+from common import cell_dcv_source as _cds
 DCV_FEATHER = _cds.path()
 DCV_IS_V2 = _cds.version() == "v2"
 META_FEATHER = "data/fafb/fafb_783_meta.feather"
@@ -104,7 +104,7 @@ RNG_SEED = 20260821
 # ---- population mode ("--population") parameters ---------------------------
 POP_OUT_BY_COMPARTMENT = "data/fafb/fafb_783_presyn_load_by_compartment_all.csv"
 POP_OUT_BY_NEUROPIL = "data/fafb/fafb_783_presyn_load_by_neuropil_all.csv"
-POP_OUT_SUMMARY_JSON = "data/fafb/fafb_783_dcv_presyn_load_summary_all.json"
+POP_OUT_SUMMARY_JSON = "data/derived/presynapse/fafb_783_dcv_presyn_load_summary_all.json"
 POP_MIN_SYN_PER_COMPARTMENT = 20   # >= 20 axon AND >= 20 dendrite outputs
 POP_N_BUCKETS = 64
 POP_LAMBDAS_NM = [250]             # d_nn + load_250 only; see module docstring

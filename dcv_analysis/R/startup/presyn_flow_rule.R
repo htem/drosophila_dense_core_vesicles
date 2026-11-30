@@ -11,7 +11,7 @@
 # data/fafb/fafb_783_meta.feather (fafb_783_id). The loaders' relabels (FAFB ISN -> afferent, BANC SLP444 -> intrinsic)
 # never touch "efferent". In both datasets efferent = super_class motor, visceral_circulatory (and BANC
 # ascending_visceral_circulatory, 2 sensory).
-# Python twin: python/presyn_flow_rule.py (same constant, same files).
+# Python twin: python/common/presyn_flow_rule.py (same constant, same files).
 #
 #   source("R/startup/presyn_flow_rule.R")
 #   d <- presyn_drop_efferent(d, what = "3g")        # data frame with dataset + id (or pass dataset = "fafb")

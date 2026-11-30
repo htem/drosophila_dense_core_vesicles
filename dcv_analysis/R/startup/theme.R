@@ -653,7 +653,7 @@ FIG4_PAIR_PANEL_IN <- 2.05
 # thresholds differ several-fold, so a FAFB panel must use the FAFB cut and a BANC panel the
 # BANC one; and DCV-rich means the MEDIAN soma DCV density of the type's neurons exceeds the
 # threshold, never a per-neuron test. Reading both from
-# data/peptidergic_threshold.rds is what stops this convention drifting from the threshold
+# data/thresholds/peptidergic_threshold.rds is what stops this convention drifting from the threshold
 # every other DCV-rich claim in the paper uses.
 #
 # The red comes from the CSV (`paper.cols[["highlight"]]`), never a literal.
@@ -668,10 +668,10 @@ FIG4_PAIR_PANEL_IN <- 2.05
 # The DCV-poor set (all-DCV bottom 5%) does NOT use this.
 dcv_rich_cut <- function(dataset = c("fafb", "banc"), thr = NULL) {
   dataset <- match.arg(dataset)
-  if (is.null(thr)) thr <- readRDS("data/peptidergic_threshold.rds")
+  if (is.null(thr)) thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
   col <- thr[[paste0("density_col_", dataset)]]
   if (is.null(col) || length(col) != 1L || is.na(col) || !nzchar(col))
-    stop("dcv_rich_cut(): data/peptidergic_threshold.rds has no `density_col_", dataset, "` field, so it predates the ",
+    stop("dcv_rich_cut(): data/thresholds/peptidergic_threshold.rds has no `density_col_", dataset, "` field, so it predates the ",
          "NP-DCV switch. Rerun R/process/compute_threshold.R; never apply the cut to all-DCV density.",
          call. = FALSE)
   cut <- if (dataset == "banc") thr$banc_threshold else thr$threshold
@@ -706,8 +706,8 @@ dcv_rich_call_types <- function(d, dataset = c("fafb", "banc"), thr = NULL, type
 
 dcv_rich_types <- function(dataset = c("fafb", "banc")) {
   dataset <- match.arg(dataset)
-  if (!file.exists("data/peptidergic_threshold.rds")) {
-    warning("dcv_rich_types(): data/peptidergic_threshold.rds absent -- NO type can be marked ",
+  if (!file.exists("data/thresholds/peptidergic_threshold.rds")) {
+    warning("dcv_rich_types(): data/thresholds/peptidergic_threshold.rds absent -- NO type can be marked ",
             "DCV-rich, so the bold-red convention is OFF in this panel. Run ",
             "R/process/compute_threshold.R.", call. = FALSE, immediate. = TRUE)
     return(character(0))

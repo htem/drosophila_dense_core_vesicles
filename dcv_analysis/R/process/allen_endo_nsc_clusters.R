@@ -2,7 +2,7 @@
 # neuroendocrine object (GSE296540_endo.rds), the strategy of McKim et al. 2025 (eLife 102684): a class is a
 # cluster, not a per-cell marker cut. The atlas carries no cell-type names, so each class is INFERRED from markers.
 #
-# Rule (one rule for every class; markers in settings/allen_nsc_markers.csv). For each class, every cell gets a
+# Rule (one rule for every class; markers in data/reference/allen_nsc_markers.csv). For each class, every cell gets a
 # marker score: the mean, over the class's marker genes, of the gene's log-normalised expression (log1p of
 # counts per 10,000) z-scored across all cells of the object. Each cluster is scored by the AUC of that score,
 # its cells against every other cell. The class is the top-scoring cluster. A cluster score, not per-cell
@@ -32,10 +32,10 @@ suppressMessages({ source("R/startup/gcs_functions.R"); library(Seurat) })   # g
 
 EXPECTED_CLUSTERS <- c(m_NSC_DILP = "c03-Ilp2,Ilp3,Ilp5", m_NSC_DMS = "c08-Ms",
                        l_NSC_ITP = "c06-ITP,sNPF", m_NSC_DH44 = "c19-Dh44,Ms")
-markers <- read.csv("settings/allen_nsc_markers.csv", stringsAsFactors = FALSE)
+markers <- read.csv("data/reference/allen_nsc_markers.csv", stringsAsFactors = FALSE)
 marker_sets <- split(markers$gene, markers$cell_type)
 if (!setequal(names(marker_sets), names(EXPECTED_CLUSTERS)))
-  stop("allen_endo_nsc_clusters: classes in settings/allen_nsc_markers.csv differ from EXPECTED_CLUSTERS")
+  stop("allen_endo_nsc_clusters: classes in data/reference/allen_nsc_markers.csv differ from EXPECTED_CLUSTERS")
 
 src <- dcv_ext("allen_et_al_2026", "GSE296540_endo.rds")
 if (!file.exists(src)) stop("allen_endo_nsc_clusters: missing ", src)
@@ -76,7 +76,7 @@ for (ct in names(EXPECTED_CLUSTERS)) {
                   chosen, tab$marker_score_auc[1], tab$n_cells[1], tab$endo_cluster[2], tab$marker_score_auc[2]))
   if (chosen != EXPECTED_CLUSTERS[[ct]])
     stop("allen_endo_nsc_clusters: ", ct, " top cluster is ", chosen, ", expected ", EXPECTED_CLUSTERS[[ct]],
-         ". Check the object version and settings/allen_nsc_markers.csv before changing EXPECTED_CLUSTERS.")
+         ". Check the object version and data/reference/allen_nsc_markers.csv before changing EXPECTED_CLUSTERS.")
   scores[[ct]] <- tidyr::pivot_longer(tab, -c(cell_type, endo_cluster, n_cells, marker_score_auc),
                                       names_to = c(".value", "gene"), names_pattern = "(det_pct|auc)_(.*)")
   cells_out[[ct]] <- data.frame(cell_id = rownames(md)[cluster == chosen], endo_cluster = chosen, cell_type = ct)

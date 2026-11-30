@@ -31,13 +31,14 @@
 #   Rscript R/process/efferent_class_backward_influence.R
 #   -> data/banc/efferent_subclass_backward_influence_silenced.parquet
 #      (root_id, efferent_class, family, n_seed, influence_raw, influence_per_seed, adjusted_influence)
-#      data/banc/efferent_subclass_backward_seeds.csv (class, family, n_labelled, n_in_graph, cell_class, super_class)
+#      data/derived/influence/efferent_subclass_backward_seeds.csv (class, family, n_labelled, n_in_graph, cell_class, super_class)
 suppressMessages({ library(dplyr); library(arrow); library(Matrix) })
 
 CALC  <- "data/banc/banc_influence_calculator.rds"
 ANN   <- "data/banc/banc_888_annotations_cache.feather"
-OUT   <- "data/banc/efferent_subclass_backward_influence_silenced.parquet"
-SEEDS <- "data/banc/efferent_subclass_backward_seeds.csv"
+OUT   <- "data/banc/efferent_subclass_backward_influence_silenced.parquet"   # gitignored (deposited); its _run.csv is tracked
+RUN   <- "data/derived/influence/efferent_subclass_backward_influence_silenced_run.csv"
+SEEDS <- "data/derived/influence/efferent_subclass_backward_seeds.csv"
 CONST <- 24
 
 # Short cell_class tags, used only to split a cell_sub_class shared by several cell_classes.
@@ -173,7 +174,7 @@ main <- function() {
   res$adjusted_influence <- ifelse(res$influence_per_seed > 0, log(res$influence_per_seed) + CONST, 0)
   if (any(!is.finite(res$influence_raw))) stop("non-finite influence -- refusing to write ", OUT)
   attr_df <- data.frame(max_eigenvalue = lam, alpha = alpha, iters = sol$iters, residual = sol$residual)
-  utils::write.csv(attr_df, sub("\\.parquet$", "_run.csv", OUT), row.names = FALSE)
+  utils::write.csv(attr_df, RUN, row.names = FALSE)
   arrow::write_parquet(res, OUT)
   message(sprintf("wrote %s: %s rows (%d targets x %d classes)", OUT, format(nrow(res), big.mark = ","),
                   dplyr::n_distinct(res$root_id), nrow(cls)))

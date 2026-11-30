@@ -64,7 +64,7 @@ Efferent markers: 8 clusters include motor neurons (C2 C3 C6 C4 C5 C8 C10 C11); 
   C8 motor BANC 70
   C8 motor FAFB 26
   C9 visceral_circulatory BANC 8
-Sensory source: data/banc/sensory_function_influence_to_dcv_rich_clusters_silenced.csv column total_influence (SILENCED: every other sensory channel zeroed; raw influence summed over the channel's seed combos and the cluster's neurons). Effector source: data/banc/banc_cluster_to_effector_influence.rds (cluster seed = its NON-EFFERENT members; no sensory channel stimulated; raw influence summed over the effector group's neurons).
+Sensory source: data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv column total_influence (SILENCED: every other sensory channel zeroed; raw influence summed over the channel's seed combos and the cluster's neurons). Effector source: data/banc/banc_cluster_to_effector_influence.rds (cluster seed = its NON-EFFERENT members; no sensory channel stimulated; raw influence summed over the effector group's neurons).
 Names: data/derived/clusters/cluster_names.csv via cluster_label() (stamped below). Layout: 7 columns; cord tiles share the last brain row; nerve-cord tiles turned 180 degrees at composition (ASB 2026-11-09).
 Known neuropeptides per cluster (umap_cluster_peptides(): protein-level known type, KCs out, placed once at its copy nearest the pooled type's centroid in the joint embedding; cluster, type, neuropeptide):
   C12 APDN3 AstC

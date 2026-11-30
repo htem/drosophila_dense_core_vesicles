@@ -22,7 +22,7 @@ Computed per cell, as the Allen script does it:
 Cohort: class "N" (neurons) is the headline; glia (G), photoreceptors (R) and unannotated (C) get
 their own rows. The atlas is pupal (24-96 h APF), so stage rows are given; numbers.R quotes "all".
 Genes: exact-symbol matching only (case-folding turns Caps into caps); peptide list is
-settings/np_gene_panel.csv, read at run time. Arc1/Arc2 are carried but are not peptides.
+data/reference/np_gene_panel.csv, read at run time. Arc1/Arc2 are carried but are not peptides.
 
 Inputs (GEO, public): GSE156455_{features,barcodes,metadata}_main.tsv.gz, GSE156455_matrix_main.mtx.gz
 under <singlecell_root>/GSE156455_kurmangaliyev_2020_et_al/ (env DCV_SINGLECELL_ROOT or
@@ -49,12 +49,12 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import gene_panel, resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import gene_panel, resolve_gene_symbols, singlecell_root  # noqa: E402
 
-# Peptide panel: settings/np_gene_panel.csv (ASB, 2026-08-31), the `gene` column only. Do NOT
+# Peptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), the `gene` column only. Do NOT
 # union in the `alt` column: `symbol_of` below handles aliases, and a union creates duplicate,
 # all-zero columns for the aliased genes.
-with open("settings/np_gene_panel.csv") as _f:
+with open("data/reference/np_gene_panel.csv") as _f:
     _np52 = list(csv.DictReader(_f))
 PEPTIDE_GENES = sorted({r["gene"] for r in _np52})
 MACHINERY = gene_panel("all")                 # dimm, CrebA, amon, Fur1, Fur2, 7B2, svr, Phm, Pal1, Pal2, Cadps, IA-2

@@ -52,7 +52,7 @@ zipfile.ZipFile("figure_inputs.zip").extractall(".")
 
 ## Notes
 
-- No single-cell tables: fetch the atlases with `python/fetch_single_cell_atlases.py`.
-- No third-party tables. Two figure inputs must be fetched or re-made: the FlyWire Codex visual-column assignment (codex.flywire.ai, Downloads), saved as `data/fafb/column_assignment.csv.gz`, and Table 1 of Marin et al. 2026, transcribed into `data/external/literature/marin2026_table1_serial_homology.csv` with the columns `python/connectivity/serial_homology_dcv.py` reads.
+- No single-cell tables: fetch the atlases with `python/fetch/fetch_single_cell_atlases.py`.
+- No third-party tables. Two figure inputs must be fetched or re-made: the FlyWire Codex visual-column assignment (codex.flywire.ai, Downloads), saved as `data/fafb/column_assignment.csv.gz`, and Table 1 of Marin et al. 2026, transcribed into `data/reference/literature/marin2026_table1_serial_homology.csv` with the columns `python/connectivity/serial_homology_dcv.py` reads.
 - Full mitochondrion tables are not deposited. Per-neuron summaries used in figures are in this zip.
 - Read ids as text in every table.

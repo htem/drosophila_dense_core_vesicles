@@ -2,7 +2,7 @@ Primary-neurite transit load (FAFB and BANC)
 --------------------------------------------
 Date: 2026-11-29 17:32:35
 
-Producer: R/figures/panels_fig3_v4_trunk.R; numbers R/analysis/f3r_trunk_pn_row2.R (data/derived/f3r_trunk/row2_stats.csv).
+Producer: R/figures/panels_primary_neurite.R; numbers R/analysis/primary_neurite_stats.R (data/derived/neurite_trunk/pn_packet_stats.csv).
 turnover = primary-neurite NP-DCV density / arbor NP-DCV density (cable outside the primary neurite); a static count is
 flux x residence time, so turnover is a RELATIVE transit load across types, not a rate.
 Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).

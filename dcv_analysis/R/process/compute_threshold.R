@@ -19,7 +19,7 @@
 # The all-DCV fit of the same rule is kept in the RDS as `all_dcv` with stay/leave/join tables, for the Methods comparison.
 #
 # Run from repo root: Rscript R/process/compute_threshold.R
-# Output: data/peptidergic_threshold.rds (consumed by the figure builds).
+# Output: data/thresholds/peptidergic_threshold.rds (consumed by the figure builds).
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr); library(pROC) })
 
 # High-confidence peptidergic = protein/immuno-level evidence, KCs excluded.
@@ -490,7 +490,7 @@ fit_threshold_rule <- function(fcol, bcol, label) {
 }
 # ==== FIT: NP-DCV (exported) and all-DCV (comparison) =================================================================
 if (all(is.na(fafb.meta$soma_np_dcv_density)) || all(is.na(banc.dcv$banc_soma_np_dcv_density)))
-  stop("compute_threshold: soma NP-DCV density is all NA in a loader (data/derived/np_dcv_soma_density_<ds>.csv.gz absent?). ",
+  stop("compute_threshold: soma NP-DCV density is all NA in a loader (data/derived/dcv_calls/np_dcv_soma_density_<ds>.csv.gz absent?). ",
        "Refusing to write a threshold fitted on nothing.")
 np_fit  <- fit_threshold_rule("soma_np_dcv_density", "banc_soma_np_dcv_density", "[NP-DCV]")
 all_fit <- fit_threshold_rule("soma_dcv_density", "banc_soma_dcv_density", "[all-DCV, comparison]")
@@ -537,7 +537,7 @@ rm(.ds, .cc, .tab, .jac, .cut_all, .ch, .near)
 readr::write_csv(dplyr::bind_rows(dplyr::mutate(peptidergic.threshold$call_changes_banc, dataset = "banc"),
                                   dplyr::mutate(peptidergic.threshold$call_changes_fafb, dataset = "fafb")) %>%
                    dplyr::relocate(dataset) %>% dplyr::arrange(dataset, change, cell_type),
-                 "data/derived/dcv_rich_call_changes_np_vs_all.csv")
+                 "data/derived/dcv_calls/dcv_rich_call_changes_np_vs_all.csv")
 cat(sprintf(paste0("\nEXPORTED (NP-DCV): BANC %.4e (%.1f%% of types, AUC %.3f, recall %.2f) | FAFB %.4e (%.1f%%, AUC %.3f, recall %.2f)\n",
                    "all-DCV comparison: BANC %.4e (%.1f%%) | FAFB %.4e (%.1f%%)\n"),
             np_fit$banc_threshold, np_fit$banc_rich_pct_at_cut, np_fit$banc_auc, np_fit$banc_plateau_sens,
@@ -551,10 +551,10 @@ peptidergic.threshold$soma_md5 <- c(banc = .md5_of(banc.dcv.cache), fafb = .md5_
 peptidergic.threshold$soma_file <- c(banc = normalizePath(banc.dcv.cache, mustWork = FALSE),
                                      fafb = normalizePath(.fafb_dcv_cache, mustWork = FALSE))
 peptidergic.threshold$np_carveout <- np_carveout_on()
-peptidergic.threshold$np_share_md5 <- c(banc = .md5_of("data/derived/np_dcv_soma_density_banc.csv.gz"),
-                                         fafb = .md5_of("data/derived/np_dcv_soma_density_fafb.csv.gz"))
-saveRDS(peptidergic.threshold, "data/peptidergic_threshold.rds")
-cat("\nThreshold saved to data/peptidergic_threshold.rds\n")
+peptidergic.threshold$np_share_md5 <- c(banc = .md5_of("data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz"),
+                                         fafb = .md5_of("data/derived/dcv_calls/np_dcv_soma_density_fafb.csv.gz"))
+saveRDS(peptidergic.threshold, "data/thresholds/peptidergic_threshold.rds")
+cat("\nThreshold saved to data/thresholds/peptidergic_threshold.rds\n")
 
 # AND AS JSON, for the python side of the build: the .rds is unreadable from python, and a
 # threshold typed as a literal drifts from the scale of the scores it is applied to.
@@ -580,8 +580,8 @@ jsonlite::write_json(
        np_carveout = peptidergic.threshold$np_carveout,
        np_share_md5_banc = peptidergic.threshold$np_share_md5[["banc"]],
        np_share_md5_fafb = peptidergic.threshold$np_share_md5[["fafb"]]),
-  "data/peptidergic_threshold.json", auto_unbox = TRUE, digits = 12, pretty = TRUE)
-cat("Threshold also saved to data/peptidergic_threshold.json (python side)\n")
+  "data/thresholds/peptidergic_threshold.json", auto_unbox = TRUE, digits = 12, pretty = TRUE)
+cat("Threshold also saved to data/thresholds/peptidergic_threshold.json (python side)\n")
 cat(sprintf("  NP-DCV: FAFB %.4e | BANC %.4e; all-DCV comparison: FAFB %.4e | BANC %.4e\n",
             peptidergic.threshold$threshold, peptidergic.threshold$banc_threshold,
             peptidergic.threshold$all_dcv_threshold_fafb, peptidergic.threshold$all_dcv_threshold_banc))

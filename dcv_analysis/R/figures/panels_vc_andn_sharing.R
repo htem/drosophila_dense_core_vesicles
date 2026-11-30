@@ -2,7 +2,7 @@
 # descending inputs (ASB, 2026-10-16: "promote a version of S19 d ... make clear that VCs are often linked to
 # the same ANs/DNs"; all VC types).
 #
-# Reads data/banc/nsc_andn_connectivity.csv (python/connectivity/nsc_andn_connectivity.py; AN/DN -> VC connections of >= 5
+# Reads data/derived/connectivity/nsc_andn_connectivity.csv (python/connectivity/nsc_andn_connectivity.py; AN/DN -> VC connections of >= 5
 # synapses, share of the TARGET's total input), the same table as S17(d)'s panel_en_nsc_andn_share().
 #
 # The panel is a matrix: rows are AN/DN CELL types that supply >= MIN_SHARE of the input of >= MIN_VC VC
@@ -15,7 +15,7 @@
 #
 #   source("R/startup/startup.R"); source("R/figures/panels_vc_andn_sharing.R"); build_vc_andn_sharing()
 
-VC_ANDN_SRC   <- "data/banc/nsc_andn_connectivity.csv"
+VC_ANDN_SRC   <- "data/derived/connectivity/nsc_andn_connectivity.csv"
 VC_MIN_SHARE  <- 0.02                                    # a row must supply >= 2% of the input ...
 VC_MIN_VC     <- 3                                       # ... of >= 3 VC types (20 rows; they carry a median
                                                          # 90% of a VC type's AN/DN input; >= 2 gave 29 rows,
@@ -59,7 +59,7 @@ vc_andn_sharing_data <- function(min_share = VC_MIN_SHARE, min_vc = VC_MIN_VC) {
 
   # DCV-rich AN/DN types (bold rows): the paper's type-level call on BANC soma DCV, connectivity types pooled
   rich <- character()
-  if (exists("banc.dcv") && file.exists("data/peptidergic_threshold.rds")) {
+  if (exists("banc.dcv") && file.exists("data/thresholds/peptidergic_threshold.rds")) {
     .rc <- dcv_rich_cut("banc"); thr <- .rc$cut; .dc <- .rc$col   # soma NP-DCV density
     rich <- banc.dcv |>
       dplyr::filter(!is.na(cell_type), !is.na(.data[[.dc]]), .data[[.dc]] > 0) |>
@@ -103,7 +103,7 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
   # BOLD = DCV-RICH, not "drawn in h-j" (aesthetic review 2026-11-04: DNp58, bold as a vignette type, is a
   # low-percentile node in (j), so the old bold told the reader the opposite of the paper's convention). The
   # call is the paper's: a cell type is DCV-rich when the median soma DCV density of its neurons (connectivity
-  # types pooled, as the rows are) exceeds the BANC threshold read from data/peptidergic_threshold.rds.
+  # types pooled, as the rows are) exceeds the BANC threshold read from data/thresholds/peptidergic_threshold.rds.
   face    <- ifelse(rev(x$rows$pre) %in% x$rich, "bold", "plain")
   # ROW LABELS ARE INK; the AN/DN cue is the square beside each name and the strip above, both in
   # the super-class hues from the palette (ASB, 2026-10-16: restore category colours -- the
@@ -220,12 +220,12 @@ build_vc_andn_sharing <- function(w = VC_SLOT_IN / 0.625, h = 5.7) {   # 5.7: fi
   n_g <- table(x$vc_tot$target_ganglion)
   write_stat_sidecar(file.path("figures", "figure_4", "links", "soma_dcv_vc_andn_sharing_banc"),
     "Visceral / circulatory cell types share their AN/DN inputs (BANC)", c(
-    "Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_sharing); input data/banc/nsc_andn_connectivity.csv.",
+    "Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_sharing); input data/derived/connectivity/nsc_andn_connectivity.csv.",
     sprintf("VC columns: brain %d, nerve cord %d (total %d).", as.integer(n_g[["brain"]]), as.integer(n_g[["cord"]]), x$n_vc),
     sprintf("AN/DN rows: %d cell types supplying >= %.0f%% of the input of >= %d VC types; median %.0f%% of a VC type's AN/DN input carried.",
             nrow(x$rows), 100 * x$min_share, x$min_vc, 100 * x$carried_median),
     paste0("VC types supplied per row: ", paste(sprintf("%s %d", x$rows$pre, x$rows$n_vc), collapse = ", "), "."),
-    "Bold names: DCV-rich cell types (median soma NP-DCV density above the BANC threshold, data/peptidergic_threshold.rds)."))
+    "Bold names: DCV-rich cell types (median soma NP-DCV density above the BANC threshold, data/thresholds/peptidergic_threshold.rds)."))
   invisible(x)
 }
 

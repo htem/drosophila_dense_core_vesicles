@@ -5,7 +5,7 @@
 # left-right and FAFB-BANC correlations, known-peptidergic dot plots and the
 # DCV-rich threshold calibration (ROC, separation violins). Every panel is written
 # once and parameterised over dataset (FAFB / BANC).
-# Inputs: fafb.meta, banc.dcv (load_meta.R), data/peptidergic_threshold.rds.
+# Inputs: fafb.meta, banc.dcv (load_meta.R), data/thresholds/peptidergic_threshold.rds.
 # Outputs: panel assets via save_panel() under figures/figure_N/links/.
 # Usage:
 #   source("R/startup/startup.R"); source("R/startup/load_meta.R")
@@ -14,7 +14,7 @@
 suppressMessages({
   library(ggplot2); library(dplyr); library(scales)
 })
-if (!exists(".hx_scatter_box")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_scatter_box")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 
 
 #' Standard dataset handle: one place that knows the FAFB/BANC column differences.
@@ -214,7 +214,7 @@ panel_density_by_superclass <- function(ds) {
     dd <- stats::density(log10(v), adjust = 1.1); 10 ^ max(dd$x[dd$y > 0.1 * max(dd$y)]) }, 0))
   # The paper-wide DCV-rich threshold, drawn as a reference line.
   thr_v <- tryCatch({
-    th <- readRDS("data/peptidergic_threshold.rds")
+    th <- readRDS("data/thresholds/peptidergic_threshold.rds")
     if (identical(ds$name, "banc")) th$banc_threshold else th$threshold
   }, error = function(e) { warning("no threshold RDS -- the red cut line is OMITTED from ",
                                    "density_by_superclass, so the panel loses its reference."); NA_real_ })
@@ -321,7 +321,7 @@ panel_density_by_superclass <- function(ds) {
 # per-cell-type DCV-rich share (the paper's unit). Returns a ggplot with attr "fold_stats".
 panel_fold_over_cut_distribution <- function(ds) {
   soma_cut <- {
-    th <- readRDS("data/peptidergic_threshold.rds")
+    th <- readRDS("data/thresholds/peptidergic_threshold.rds")
     if (identical(ds$name, "banc")) th$banc_threshold else th$threshold
   }
   cell_t <- cell_dcv_sensory_threshold(ds$name)
@@ -379,9 +379,9 @@ panel_fold_over_cut_distribution <- function(ds) {
                       n_types = cell_t$n_sensory_types, n_types_rich = cell_t$n_sensory_rich))))
   st$pct_types_rich <- round(100 * st$n_types_rich / st$n_types, 1)
   attr(st, "notes") <- c(
-    sprintf("Soma cut: %.5g DCV voxels per soma voxel (data/peptidergic_threshold.rds).", soma_cut),
+    sprintf("Soma cut: %.5g DCV voxels per soma voxel (data/thresholds/peptidergic_threshold.rds).", soma_cut),
     sprintf("Cell cut: %.4g %s (%s, AUC %.3f, fitted %s).", cell_t$threshold, cell_t$metric,
-            if (identical(ds$name, "banc")) "data/cell_dcv_threshold_banc.rds" else "data/cell_dcv_threshold.rds",
+            if (identical(ds$name, "banc")) "data/thresholds/cell_dcv_threshold_banc.rds" else "data/thresholds/cell_dcv_threshold.rds",
             cell_t$auc, cell_t$fitted_at),
     sprintf("Afferents with no axonal DCV (density 0, off the log axis): %d.", n_aff_zero),
     "Afferent type counts are the threshold fit's own (n >= 2 neurons per type, median above the cut).")
@@ -486,7 +486,7 @@ kp_cross_dataset_rho <- function() {
 # simclust_* colours the map uses. Cell types not on the map (fewer than two mapped neurons) are grey. The cluster
 # version writes none of figure 1's exports (the _types/_neurons CSVs below belong to the super-class panel).
 panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class", "cluster"),
-                                    cluster_file = file.path("data", "derived", paste0("fig2_type_clusters_", ds$name, ".csv"))) {
+                                    cluster_file = file.path("data", "derived", "dcv_calls", paste0("triage_type_clusters_", ds$name, ".csv"))) {
   colour_by <- match.arg(colour_by)
   d <- ds$data
   d$dens <- d[[ds$density]]; d$dens_all <- d[[ds$density_all]]
@@ -510,11 +510,11 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
     super_class = ifelse(is.na(super_class) | super_class == "", "unannotated", super_class))
   kp <- .sc_fix(kp)
   # KNOWN NEGATIVES (ASB 2026-10-24): cell types the ground truth marks as expressing no
-  # neuropeptide (data/np_negative_types.csv, written by R/process/build_np_labels.R; C3 and Dm2
+  # neuropeptide (data/reference/np_negative_types.csv, written by R/process/build_np_labels.R; C3 and Dm2
   # from type-level scRNA-seq only; the central-complex EASI-FISH negatives were dropped, ASB
   # 2026-10-30). Drawn right of the positives, after a rule, as a negative control.
   # They never enter the ordering, the hit rate or the exported positive set.
-  neg_types <- readr::read_csv("data/np_negative_types.csv", show_col_types = FALSE)$cell_type
+  neg_types <- readr::read_csv("data/reference/np_negative_types.csv", show_col_types = FALSE)$cell_type
   ng <- d %>%
     filter(!is.na(dens), dens > 0, !is.na(cell_type)) %>%
     mutate(cell_type = cell_type_from_connectivity(cell_type)) %>%
@@ -588,7 +588,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
                   nrow(.kp_types), sum(.kp_types$n_neurons)))
   }
 
-  thr <- readRDS("data/peptidergic_threshold.rds")
+  thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
   thr_v <- if (ds$name == "banc") thr$banc_threshold else thr$threshold
   hit <- mean(stats$md > thr_v)
 
@@ -734,11 +734,11 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
       # sensitivity is quoted beside it.
         sprintf("%.0f%% are above the NP-DCV threshold (gold-brown dashed). NB that is IN-SAMPLE -- the cut was fitted on these types -- and the cross-validated sensitivity is %s. ",
                 100 * hit,
-                { cvs <- tryCatch(readRDS("data/peptidergic_threshold.rds")[[paste0(ds$name, "_cv_sens")]], error = function(e) { warning("panels_soma_dcv_validation.R: ", conditionMessage(e), " -- using NA_real_", call. = FALSE); NA_real_ })
-                  if (is.na(cvs)) "not available (rebuild data/peptidergic_threshold.rds)" else sprintf("%.2f", cvs) }),
+                { cvs <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds")[[paste0(ds$name, "_cv_sens")]], error = function(e) { warning("panels_soma_dcv_validation.R: ", conditionMessage(e), " -- using NA_real_", call. = FALSE); NA_real_ })
+                  if (is.na(cvs)) "not available (rebuild data/thresholds/peptidergic_threshold.rds)" else sprintf("%.2f", cvs) }),
         sprintf(paste0("%d of %d rest on one neuron (", if (colour_by == "cluster") "diamond" else "hollow", "). Density is NP-DCV volume per soma volume. Cell types named in BOLD are DCV-rich (type median soma NP-DCV density, over ALL the type's scored neurons, above the dataset threshold); %d of %d here.\n"),
                 sum(stats$single), nrow(stats), .rich_style$n_rich, .rich_style$n),
-        if (length(neg_ord)) sprintf("Right of the rule: the %d known-negative cell types (no neuropeptide by type-level scRNA-seq; data/np_negative_types.csv), %d of them above the threshold. ",
+        if (length(neg_ord)) sprintf("Right of the rule: the %d known-negative cell types (no neuropeptide by type-level scRNA-seq; data/reference/np_negative_types.csv), %d of them above the threshold. ",
                                      length(neg_ord), sum(stats_neg$md > thr_v)) else "",
         if (!is.null(xr)) sprintf("Ranking agrees between connectomes: Spearman %.2f over %d cell types shared with %s.",
                                   xr$rho, xr$n, if (ds$name == "banc") "FAFB" else "BANC") else ""
@@ -979,7 +979,7 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
   LAND_VNC   <- c(EN27X010 = "FMRFa", MNad03 = "Dh44/Lk", MNad13 = "Dh44/Lk",
                   IN13B029 = "IN13B029", IN10B057 = "IN10B057")
   LAB <- c("FAFB brain", "BANC brain", "BANC cord")
-  thr_all <- readRDS("data/peptidergic_threshold.rds")
+  thr_all <- readRDS("data/thresholds/peptidergic_threshold.rds")
 
   # ROC per connectome over the rows the threshold was FITTED on: BANC is calibrated on
   # brain types only (`banc_calibration` in the RDS), so its curve is brain-only. Warns if
@@ -996,7 +996,7 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
     ct <- .ct_medians(dd, ds$density, "cell_type")
     r <- pROC::roc(ct$is_pep, ct$med, direction = "<", quiet = TRUE)
     if (is.finite(stored_auc) && abs(as.numeric(pROC::auc(r)) - stored_auc) > 0.005)
-      warning(sprintf("threshold ROC (%s): drawn AUC %.3f differs from data/peptidergic_threshold.rds (%.3f) -- the curve and the stored calibration are not the same fit. Rebuild the RDS or fix the row filter.",
+      warning(sprintf("threshold ROC (%s): drawn AUC %.3f differs from data/thresholds/peptidergic_threshold.rds (%.3f) -- the curve and the stored calibration are not the same fit. Rebuild the RDS or fix the row filter.",
                       ds$label, as.numeric(pROC::auc(r)), stored_auc), call. = FALSE)
     yc <- pROC::coords(r, thr, input = "threshold", ret = c("specificity", "sensitivity"))
     list(label = ds$label, colour = ds$colour, thr = thr, auc = as.numeric(pROC::auc(r)),
@@ -1371,7 +1371,7 @@ build_figure_2_panels <- function() {
     # is only right at one width; too little collapsed the plot to a zero viewport.
     .sep <- panel_threshold_separation(cal)
     # 10/24 of the page (ASB, 2026-09-21), so call-outs clear the percentile labels.
-    .sep_w <- 2.70 / 0.625   # Figure 2 (b): the python assembler draws it 2.70 in wide (O2 script fig2_step3/assemble.py, row b-c), saved at slot / 0.625
+    .sep_w <- 2.70 / 0.625   # Figure 2 (b): the python assembler draws it 2.70 in wide (python/page_assembly/assemble_pages.py, row b-c), saved at slot / 0.625
     save_panel(.sep, "soma_dcv_threshold_separation",
                  # axis_one_line: keep "cell-type median" on one line (ASB).
                .sep_w, FIG1_MN_HM + label_block_height(plot_label_text(.sep), .sep_w),
@@ -1425,7 +1425,7 @@ panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
                          panel_in = LR_BOX_W)
   # Each connectome's DCV-rich threshold on both axes, dashed in that connectome's colour (review 2026-11-04: the
   # soma-density scatters carried no reference). Two thresholds, so the dataset colour, not the single gold-brown.
-  thr_all <- readRDS("data/peptidergic_threshold.rds")   # cuts on soma NP-DCV density, the metric get_lr() draws
+  thr_all <- readRDS("data/thresholds/peptidergic_threshold.rds")   # cuts on soma NP-DCV density, the metric get_lr() draws
   thr_df <- data.frame(dataset = factor(lvl, levels = lvl),
                        thr = vapply(lvl, function(l) if (l == "BANC") thr_all$banc_threshold else thr_all$threshold, 0))
 

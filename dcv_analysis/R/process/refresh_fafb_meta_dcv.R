@@ -15,8 +15,8 @@
 # Added: soma_np_share, soma_np_share_source, soma_np_dcv_density (ASB 2026-11-29), copied from Supplemental Data 2 and
 #                     placed after soma_dcv_density: the neuron's triage NP share, whether it was taken over soma or whole-neuron
 #                     DCVs, and soma_dcv_density x share, the density the DCV-rich call is made on
-#        dcv_rich     the paper's cell-type call: type median soma NP-DCV density above data/peptidergic_threshold.rds;
-#                     afferent neurons (no soma score) use the axonal whole-cell call of data/cell_dcv_threshold.rds
+#        dcv_rich     the paper's cell-type call: type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds;
+#                     afferent neurons (no soma score) use the axonal whole-cell call of data/thresholds/cell_dcv_threshold.rds
 # Dropped (no current equivalent): cell_dcv_density_um, cell_dcv_density_um3, dcv_avg_size, soma_dcv_density_scaled
 #   and the per-type mean blocks soma_dcv_density_ct_mean ... dcv_ct_bracket (the paper's type statistic is dcv_rich).
 # Dropped (not data): the two *_embargoed columns (empty) and the SeaTable bookkeeping columns (_id, _locked,
@@ -26,7 +26,7 @@
 #
 # Reads : data/fafb/fafb_783_meta_np_annotation_20260322.csv (the 22 Mar 2026 annotation snapshot, local only)
 #         manuscript/supplemental_data/supplemental_data_file_2.csv
-# Writes: data/fafb/fafb_783_meta_np.csv (the deposited file; settings/data_sources.csv holds its size and md5)
+# Writes: data/fafb/fafb_783_meta_np.csv (the deposited file; data/sources/data_sources.csv holds its size and md5)
 #   Rscript R/process/refresh_fafb_meta_dcv.R
 SRC <- "data/fafb/fafb_783_meta_np_annotation_20260322.csv"
 SD2 <- "manuscript/supplemental_data/supplemental_data_file_2.csv"

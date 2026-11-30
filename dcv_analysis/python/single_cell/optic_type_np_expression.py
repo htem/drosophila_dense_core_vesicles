@@ -23,7 +23,7 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import singlecell_root  # noqa: E402
 
 OUT = os.path.join(REPO, "data", "single_cell", "optic_type_np_expression_by_gene.csv")
 CACHE = os.path.join("GSE156455_kurmangaliyev_2020_et_al", "kurmangaliyev_percell_np.csv.gz")

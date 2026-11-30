@@ -18,7 +18,7 @@ source("R/startup/load_light.R")   # dcv_path()/dcv_ext(); this script is run st
 OUT <- "data/single_cell/percell_machinery_brain_optic.csv.gz"
 RDS <- file.path(dcv_path("singlecell_root"), "GSE298900_elkahlah_2026_et_al",
                   "GSE298900_Final_integrated.rds")
-SCAN <- "data/single_cell/hemilineage_dcv_gene_scan.csv"
+SCAN <- "data/derived/single_cell/hemilineage_dcv_gene_scan.csv"
 MIN_CELLS <- 20
 
 # ---- which genes to score: panel (b)'s own verdict, not a literal --------------------------

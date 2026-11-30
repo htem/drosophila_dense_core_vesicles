@@ -1,4 +1,4 @@
-calls: data/dcv_new/fig2_step1_class_inclusion_fafbcellcore3.csv (call_final); non-NP display [np.int64(10), np.int64(11), np.int64(12)]; revisit []
+calls: data/dcv_new/class_inclusion_fafbcellcore3.csv (call_final); non-NP display [np.int64(10), np.int64(11), np.int64(12)]; revisit []
 np_score (display: score): 0: -0.141, 1: -0.309, 2: 0.341, 3: 0.343, 4: 0.328, 5: 0.518, 6: 0.359, 7: 0.089, 8: -0.054, 9: -0.075, 10: -0.380, 11: -0.605, 12: -0.504, 13: -0.320
 Date: 2026-11-09
 crops: 948629
@@ -7,7 +7,7 @@ classes: 14
 err_flag_share: 0.0000
 montage cells drawn: 253 of 416
 layout: data/dcv_new/figure_2_d_layout_fafbcellcore3.parquet (FIXED)
-type dots: 1843 cell types; table data/dcv_new/fig2_type_mode_positions_fafb.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
+type dots: 1843 cell types; table data/dcv_new/type_mode_positions_fafb.csv (o2/fig2_step3/select_2a_canaries.py); dot area 3.53 pt2 saved, alpha 0.85
 type dots off the map: 0
 type dots at the mode: bin 0.5% of the diagonal, Gaussian sigma 1%
 named l_NSC_ITP: x=8.038 y=20.712 n_neurons=8 n_det=348887

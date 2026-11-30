@@ -20,7 +20,7 @@
 #   build_dense_core_banc(); build_dense_core_by_percentile()
 suppressMessages({ library(dplyr); library(ggplot2); library(tidyr) })
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_dense_core_banc <- function(src = "data/derived/dcv_appearance/dense_core_check_banc_merged700vv.parquet") {
   d <- arrow::read_parquet(src)
   if (!"lumen_auc" %in% names(d))

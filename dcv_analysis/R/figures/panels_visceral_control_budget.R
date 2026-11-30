@@ -19,7 +19,7 @@
 #   source("R/figures/panels_visceral_control_budget.R"); build_visceral_control_budget()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-VCB_SC    <- "data/banc/banc_super_cluster.csv"
+VCB_SC    <- "data/derived/clusters/banc_super_cluster.csv"
 VCB_EDGES <- "data/banc/banc_888_edgelist_simple_v3.feather"
 VCB_FIG   <- "figure_4"
 # Efferent = a neuron that leaves the CNS. In banc_888 that is motor plus the visceral/
@@ -133,7 +133,7 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
   # darker than the near-white "not efferent / not sensory", so the two still tell apart.
   cl <- .vcb_cols(scheme); cl[["unclassified"]] <- paper_col("line_grey")
   # DCV-RICH NAMES IN BOLD (S18 aesthetic review 2026-11-04): a face vector over the drawn levels, from the type-level
-  # call (median BANC soma density above data/peptidergic_threshold.rds); black stays black.
+  # call (median BANC soma density above data/thresholds/peptidergic_threshold.rds); black stays black.
   lv_drawn <- levels(droplevels(b$cell_type))
   rich_face <- ifelse(cell_type_from_connectivity(lv_drawn) %in% dcv_rich_types("banc"), "bold", "plain")
   house_bar(b, cell_type, share, fill = kind, horizontal = FALSE, width = 0.78) +

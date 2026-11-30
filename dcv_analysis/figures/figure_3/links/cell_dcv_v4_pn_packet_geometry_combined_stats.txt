@@ -2,7 +2,7 @@ Packet geometry along the primary neurite (FAFB and BANC)
 ---------------------------------------------------------
 Date: 2026-11-10 03:02:32
 
-Producer: R/figures/panels_fig3_v4_trunk.R; numbers R/analysis/f3r_trunk_pn_row2.R (row2_packet_geometry_per_neuron.csv).
+Producer: R/figures/panels_primary_neurite.R; numbers R/analysis/primary_neurite_stats.R (pn_packet_geometry_per_neuron.csv).
 fafb_rho_extent_median = -0.2 (within-neuron Spearman vs distance, 2988 neurons with >= 4 packets)
 fafb_rho_extent_share_pos = 0.372 (sign test p 1.04e-32)
 fafb_rho_ndcv_median = -0.205 (within-neuron Spearman vs distance, 2974 neurons with >= 4 packets)

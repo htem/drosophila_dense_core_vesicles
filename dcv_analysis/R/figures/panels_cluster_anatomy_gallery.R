@@ -941,7 +941,7 @@ CAG_WIN_PAD <- 0.02   # isotropic pad, as a fraction of the window's longer side
   out <- list()
 
   # ---- afferent (FAFB: the only volume with a sensory measure) --------------
-  tp <- "data/cell_dcv_threshold.rds"
+  tp <- "data/thresholds/cell_dcv_threshold.rds"
   dp <- "data/fafb/fafb_783_axonal_dcv_density.csv"
   if (file.exists(tp) && file.exists(dp) && exists("fafb.meta")) {
     th <- readRDS(tp)

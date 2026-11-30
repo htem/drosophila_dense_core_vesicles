@@ -13,7 +13,7 @@ partly independent: WHICH WAY it points (motor vs endocrine), read from the vaul
 printed confusion table is a consistency check, where a DISAGREEMENT is the informative outcome.
 `evidence_class == lm_motor` means "a motor neuron whose identity is attested by light microscopy or a FANC
 flagship paper", not "light microscopy proved it is motor rather than endocrine".
-Output: data/banc/efferent_lm_evidence.csv
+Output: data/derived/influence/efferent_lm_evidence.csv
   cell_type, banc_class, n_neurons, citation_keys, retained_keys, discounted_keys, evidence_class, basis
 """
 
@@ -27,10 +27,10 @@ import collections
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dcv_paths import dcv_path  # noqa: E402
+from common.dcv_paths import dcv_path  # noqa: E402
 VAULT = os.path.join(dcv_path("cell_functions_root"), "vault", "cell_type")
 FEATHER = os.path.join(REPO, "data", "banc", "banc_888_annotations_cache.feather")
-OUT_CSV = os.path.join(REPO, "data", "banc", "efferent_lm_evidence.csv")
+OUT_CSV = os.path.join(REPO, "data", "derived", "influence", "efferent_lm_evidence.csv")
 
 # BANC super_class values that make a neuron an efferent (ascending_visceral_circulatory is folded
 # into visceral_circulatory project-wide).

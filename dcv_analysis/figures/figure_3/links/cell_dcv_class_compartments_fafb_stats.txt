@@ -5,9 +5,9 @@ Date: 2026-11-07 13:14:38
 neurons: 125,161; NP-DCVs: 157,262,037 in 11 NP classes (non-NP classes and the pooled rows of the producer table not drawn); min detections per neuron: 100
 expectation: each NP class against the class-blind share of NP-DCVs in the same neurons
 left vs right log2 O/E, Pearson over every drawn NP class x feature: 0.9979
-definitions and registration: see data/dcv_new/figure5cell_class_compartments.json (the all-vesicle scoring of the same parts)
+definitions and registration: see data/dcv_new/cell_class_compartments.json (the all-vesicle scoring of the same parts)
 cells reproduced within neurons (dot, >= 60% same sign): 48 of 77; L/R same sign: 75 of 77
-producer: o2/scripts/figure5cell_class_compartments.py --score-by-group; classes as display ids, calls from data/dcv_new/fig2_step1_np_classes_fafbcellcore3.csv
+producer: o2/scripts/figure5cell_class_compartments.py --score-by-group; classes as display ids, calls from data/dcv_new/np_metric_classes_fafbcellcore3.csv
 
 |class |internal |feature                  | observed|   expected| log2_oe| log2_oe_left| log2_oe_right| share_neurons_above_base| n_neurons_ge20|
 |:-----|:--------|:------------------------|--------:|----------:|-------:|------------:|-------------:|------------------------:|--------------:|

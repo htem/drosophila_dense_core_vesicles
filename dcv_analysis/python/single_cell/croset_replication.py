@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dcv_paths import REPO, dcv_path  # noqa: E402
+from common.dcv_paths import REPO, dcv_path  # noqa: E402
 RV = os.path.join(REPO, "data/derived")
 SEED = 20260921
 TARGET = 1071.0                 # common thinning depth, UMI (Allen 10th percentile)

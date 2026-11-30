@@ -16,11 +16,11 @@
 #   build_autocrine_pairs_panel()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-AC_SRC  <- "data/single_cell/allen_autocrine_pairs.csv"
-AC_SUM  <- "data/single_cell/allen_autocrine_summary.csv"
+AC_SRC  <- "data/derived/single_cell/allen_autocrine_pairs.csv"
+AC_SUM  <- "data/derived/single_cell/allen_autocrine_summary.csv"
 AC_FIG  <- "figure_1"                    # S7 draws from figure_2/links
 AC_NAME <- "np_autocrine_pairs_singlecell"
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 AC_W    <- .hx_w(PAGE_W)                 # full width less the 8 pt tag gutter, / 0.625 (lead correction 2026-10-21)
 # The pairs run along x, where the full page width gives each of the 49 a 0.22 in saved pitch --
 # room for 9 pt rotated names -- and the panel stays short so S7(a) can take the height its 59
@@ -50,7 +50,7 @@ build_autocrine_pairs_panel <- function() {
            # CONFIDENCE IS DRAWN, not left to the legend. Without it a deorphanized pair and a
            # best-guess one plot alike, which overstates how much of this rests on established
            # pharmacology. `confidence` rides along in the producer's output from
-           # settings/peptide_receptor_pairs.csv (40 high, 9 medium among the scorable).
+           # data/reference/peptide_receptor_pairs.csv (40 high, 9 medium among the scorable).
            conf = factor(ifelse(confidence == "high", "deorphanized", "weaker evidence"),
                          levels = c("deorphanized", "weaker evidence"))) %>%
     filter(is.finite(obs_over_exp), obs_over_exp > 0) %>%
@@ -83,7 +83,7 @@ build_autocrine_pairs_panel <- function() {
     labs(title = "Neuropeptide and cognate receptor co-detection, against chance",
          subtitle = sprintf(paste(
            "One point per curated peptide/receptor pair (%d scorable of %d in",
-           "settings/peptide_receptor_pairs.csv) in the Allen central-brain atlas. y is observed",
+           "data/reference/peptide_receptor_pairs.csv) in the Allen central-brain atlas. y is observed",
            "co-detection over the independence expectation, so 1 is chance. %d of %d pairs clear",
            "BH q < 0.05 (one-sided hypergeometric) and all %d of those sit above 1. Point size is the share of",
            "peptide-expressing cells that also carry the receptor, which is 5-25%% for most pairs:",
@@ -137,7 +137,7 @@ build_autocrine_pairs_panel <- function() {
     "question.",
     sprintf("Pair confidence IS drawn (shape): %d deorphanized, %d on weaker evidence.",
             sum(d$conf == "deorphanized"), sum(d$conf == "weaker evidence")),
-    "Source: data/single_cell/allen_autocrine_pairs.csv (python/single_cell/autocrine_peptide_receptor.py).",
+    "Source: data/derived/single_cell/allen_autocrine_pairs.csv (python/single_cell/autocrine_peptide_receptor.py).",
     "NOT re-derived here -- this file only draws the committed table."))
   cat("wrote", AC_NAME, "-- OPEN THE PNG\n")
   invisible(d)

@@ -168,7 +168,7 @@ message("Joined FAFB soma DCV: ",
 
 # ---- 5. Join supplement columns from old CSV ----
 
-# Resolved through settings/data_sources.csv (deposit_only: the local copy, else the Dataverse deposit).
+# Resolved through data/sources/data_sources.csv (deposit_only: the local copy, else the Dataverse deposit).
 supplement.path <- tryCatch(dcv_source_file("fafb_783_meta_np.csv"), error = function(e) {
   warning("fafb_load_meta: dcv_source_file('fafb_783_meta_np.csv') failed (", conditionMessage(e),
           "); falling back to the local path data/fafb/fafb_783_meta_np.csv", call. = FALSE)
@@ -223,7 +223,7 @@ if (file.exists(supplement.path)) {
 } else {
   warning("fafb_load_meta: SUPPLEMENT CSV NOT FOUND at ", supplement.path, ".\n",
           "  fafb_783_meta_np.csv (173 MB, gitignored) comes from this paper's Dataverse deposit (manifest row B2):\n",
-          "  python3 python/fetch_data.py fafb_783_meta_np.csv\n",
+          "  python3 python/fetch/fetch_data.py fafb_783_meta_np.csv\n",
           "  Without it fafb.meta has NO soma position (soma_x/y/z), NO morphology (cable_length, soma_volume, ...),\n",
           "  NO synapse counts and NO neurotransmitter probabilities; the loader continues, but any panel needing\n",
           "  those columns will skip or error.", call. = FALSE)

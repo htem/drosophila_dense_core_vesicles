@@ -19,7 +19,7 @@ MANUAL_REVIEW_DIR <- "data/ground_truth/dcv_detection_manual_review"
 #' readr::read_csv with a WARNED base-R fallback.
 #'
 #' readr 2.1.6 / vroom 1.6.7 on O2 dies with "cannot create std::vector larger than max_size()"
-#' on CRLF-terminated CSVs (both manual-review exports, data/banc/ground_truth_banc.csv) and on
+#' on CRLF-terminated CSVs (both manual-review exports, data/ground_truth/ground_truth_banc.csv) and on
 #' data/derived/sifa/sifa_dcv_release_sites.csv.gz -- measured 2026-09-04 with VROOM_THREADS 96 and 1;
 #' plain LF files read fine. Every numbers.R run on the cluster died on the first of them. The
 #' read is EAGER (lazy = FALSE) so a failure surfaces here, inside the tryCatch, and not later

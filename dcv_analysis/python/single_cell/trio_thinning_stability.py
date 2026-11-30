@@ -12,9 +12,9 @@ which this script imports, so the two cannot define a population differently.
 
 Inputs : data/single_cell/percell_machinery_brain_optic.csv.gz
          data/single_cell/cord_percell_scored_genes.csv.gz
-         data/single_cell/population_dcv_rich_fraction.csv
+         data/derived/single_cell/population_dcv_rich_fraction.csv
          <singlecell_root>/cachero_2026_et_al/VNC.neurons.loom (cord nUMI, if the cord cache has none)
-Output : data/derived/fig2a_trio_thinning_stability.csv, only with --write
+Output : data/derived/single_cell/trio_thinning_stability.csv, only with --write
 Run    : python3 python/single_cell/trio_thinning_stability.py [--write] [--percell P] [--cord-cache P] [--targets P]
          Without --write it prints the difference from the committed table and writes nothing. The
          three path options point at other versions of the inputs.
@@ -28,7 +28,7 @@ import numpy as np
 import three_region_rule_calibration as calibration
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUTPUT = os.path.join(REPO, "data", "derived", "fig2a_trio_thinning_stability.csv")
+OUTPUT = os.path.join(REPO, "data", "derived", "single_cell", "trio_thinning_stability.csv")
 N_SEEDS = 30
 DEPTH_UMI = 2817      # the paper's common depth
 REGIONS = ("nerve cord", "central brain", "optic lobe")

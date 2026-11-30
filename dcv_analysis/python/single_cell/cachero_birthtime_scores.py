@@ -7,7 +7,7 @@ Mature cells only; peptides as log1p cp10k.
 
   <venv>/python python/single_cell/cachero_birthtime_scores.py
 Writes: <cachero_root>/cachero_percell_birthtime.csv.gz
-        data/single_cell/cachero_birthtime_nplp1_thinning.csv (primary vs secondary, per stage, per seed)
+        data/derived/single_cell/cachero_birthtime_nplp1_thinning.csv (primary vs secondary, per stage, per seed)
 
 Nplp1 detection is compared at a COMMON DEPTH. Primary cells are sequenced deeper than secondary cells
 within the same hemilineage and stage, so a detection rate at native depth partly reads depth. The
@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python"))
-from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 
 # Resolve the external Cachero atlas root exactly as R's dcv_ext("cachero_et_al_2026") does
 # (DCV_CACHERO env var, then data/private/paths.csv, then data/single_cell/cachero_et_al_2026), so input and
@@ -135,7 +135,7 @@ for seed in SWEEP_SEEDS:
         sweep.append({"scope": scope, "depth": str(THIN_DEPTH), "seed": seed, **paired_row(d.loc[idx], "_thin")})
 d = d.drop(columns="_thin")
 sweep = pd.DataFrame(sweep)
-out_sweep = os.path.join(REPO, "data", "single_cell", "cachero_birthtime_nplp1_thinning.csv")
+out_sweep = os.path.join(REPO, "data", "derived", "single_cell", "cachero_birthtime_nplp1_thinning.csv")
 sweep.to_csv(out_sweep, index=False, float_format="%.6g", lineterminator="\n")
 t = sweep[sweep.depth == str(THIN_DEPTH)]
 print(sweep[sweep.depth == "native"].round(4).to_string())

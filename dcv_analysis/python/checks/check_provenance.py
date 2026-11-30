@@ -134,7 +134,7 @@ def main() -> int:
                 debts.append((path, confidence, producer))
 
     # A row whose path ends in "/" declares every file under that directory (the per-run output dirs such as
-    # data/derived/f3r_slnv_packets/ carry one row for the run; release audit 2026-11-14).
+    # data/derived/slnv_packets/ carry one row for the run; release audit 2026-11-14).
     dir_rows = tuple(p for p in rows if p.endswith("/"))
     def declared_path(f):
         return f in rows or (bool(dir_rows) and f.startswith(dir_rows))
@@ -213,7 +213,7 @@ def main() -> int:
         print("    It still wants a row, but 'input' is then the wrong word and `consumers` is "
               "correctly empty; do")
         print("    not hunt for a reader that does not exist. Worked example: "
-              "data/single_cell/trio_np_conjunction_rates.csv")
+              "data/derived/single_cell/trio_np_conjunction_rates.csv")
         print("    These were INVISIBLE to this check until 2026-08-31 -- it only grepped "
               "R/figures and R/text,")
         print("    so the figures built by python scripts were wholly exempt")

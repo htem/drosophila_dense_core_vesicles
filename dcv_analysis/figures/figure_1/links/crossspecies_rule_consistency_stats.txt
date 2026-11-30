@@ -21,7 +21,7 @@ spread is several times larger. Near-ubiquity therefore does not explain 7B2's t
 WHAT THIS PANEL DOES NOT SUPPORT. A cross-species COUNT of peptidergic neurons. The rule is
 a relative instrument calibrated against a fly connectome at a fly-specific depth, and no
 connectome exists in any of these species, so a transferred absolute number is uncheckable
-in principle. See data/derived/FIG2E_OTHER_INSECTS.md section 5.
+in principle. See llm/records/other_insects_singlecell_notes_2026-11.md section 5.
 
 Per-gene values (%), and the spread among the three INSECTS on both scales:
 

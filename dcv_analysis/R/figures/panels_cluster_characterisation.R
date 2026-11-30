@@ -106,13 +106,13 @@ cluster_characteristics <- function() {
   # absent rather than failing the whole panel over a facet's input
   # CACHED-TABLE FALLBACK (house migration, 2026-10-21): the CNS-network join needs the BANC meta
   # from the meta. Where it is unreachable the strip is drawn from the composition table this function
-  # wrote on its last successful run (data/banc/cluster_network_composition.csv), said loudly, and
+  # wrote on its last successful run (data/derived/clusters/cluster_network_composition.csv), said loudly, and
   # NOTHING under data/ is rewritten on that path.
   raw <- tryCatch({
     arrow::read_feather(dcv_source_file(banc.meta.file))
   }, error = function(e) { warning("panels_cluster_characterisation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   if (is.null(raw)) {
-    cf <- "data/banc/cluster_network_composition.csv"
+    cf <- "data/derived/clusters/cluster_network_composition.csv"
     warning("panels_cluster_characterisation: GCS BANC meta UNREACHABLE -- the CNS-network strip is drawn from ",
             "the CACHED ", cf, " (", format(file.mtime(cf)), "), not recomputed; data/ is not rewritten.", call. = FALSE)
     netc <- readr::read_csv(cf, show_col_types = FALSE) %>% dplyr::mutate(cluster = as.character(cluster))
@@ -136,7 +136,7 @@ cluster_characteristics <- function() {
     netc %>% dplyr::group_by(cluster) %>%
       dplyr::slice_max(frac, n = 1, with_ties = FALSE) %>% dplyr::ungroup() %>%
       dplyr::select(cluster, territory, frac, n_cluster) %>%
-      readr::write_csv("data/banc/cluster_dominant_network.csv")
+      readr::write_csv("data/derived/clusters/cluster_dominant_network.csv")
     # THE FULL COMPOSITION VECTOR, not just its argmax: the gallery shows the most diverse
     # set of clusters by CNS network composition (6 dissimilar clusters). The dominant-network CSV above answers "what is this
     # cluster mostly", which cannot rank DISSIMILARITY: two clusters can share a dominant
@@ -149,7 +149,7 @@ cluster_characteristics <- function() {
     # comment above. `panels_cluster_meshes.R` READS this file, so it carries a PROVENANCE row.
     netc %>% dplyr::select(cluster, territory, n, frac, n_cluster) %>%
       dplyr::arrange(cluster, dplyr::desc(frac)) %>%
-      readr::write_csv("data/banc/cluster_network_composition.csv")
+      readr::write_csv("data/derived/clusters/cluster_network_composition.csv")
   }
 
   list(s = s %>% dplyr::arrange(dplyr::desc(btw)), nt = nt, flw = flw, netc = netc,

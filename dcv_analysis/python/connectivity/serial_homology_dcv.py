@@ -3,7 +3,7 @@
 
 ASB 2026-10-19, prompted by Marin et al. 2026 (bioRxiv 10.64898/2026.10.13.758796), whose Table 1
 matches 35 brain hemilineages (itoleeHl) to nerve-cord hemilineages (trumanHl) with an evidence
-score out of 21 (transcribed at data/external/literature/marin2026_table1_serial_homology.csv). This is a
+score out of 21 (transcribed at data/reference/literature/marin2026_table1_serial_homology.csv). This is a
 direct question about serial homology. It is NOT the dropped Figure S7 "same hemilineage => similar
 DCV composition" test and should not be framed as such.
 
@@ -30,7 +30,7 @@ DCV READOUTS (BANC soma; production 15 appearance kinds)
 GENES (Cachero et al. 2026 nerve-cord atlas)
   A. Hemilineage x neuromere units (T1, T2, T3, A) of data/single_cell/cachero_unit_pseudobulk_fine.
      csv.gz (mature cells, all stages; the 106 units of the gene-size track), >= 50 mature cells.
-     Profile = log1p(mean cp10k) of the 52-gene precursor panel (settings/np_gene_panel.csv), each
+     Profile = log1p(mean cp10k) of the 52-gene precursor panel (data/reference/np_gene_panel.csv), each
      gene z-scored across units; unit similarity = Pearson r between profiles. Control: 1,000
      random 52-gene sets matched on expression level (20 bins of mean log1p cp10k).
   B. The loom's 6 hAPF samples carry gnathal cells (soma_neuromere LB / MX / MD / GNG) that Cachero
@@ -71,9 +71,9 @@ from scipy import stats
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(REPO)
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import panel_aliases, resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import panel_aliases, resolve_gene_symbols, singlecell_root  # noqa: E402
 
-OUT = "review"
+OUT = "data/derived/single_cell"
 RICH_PCT, MIN_NP, DENS_FLOOR = 0.76, 100, 0.5
 MIN_UNIT, MIN_UNIT_COMP, MIN_CELLS = 10, 5, 50
 CAP_TYPE, N_RAND, N_PERM, N_GENESETS = 20, 40000, 10000, 1000
@@ -304,7 +304,7 @@ def np_panel(genes) -> list[str]:
     """The 52 panel genes as spelled in `genes` (panel name, else its alt spelling)."""
     # The project gene-symbol rule: exact (panel name, then its `alt`), then a unique
     # case-insensitive match; anything else is named by the resolver and fails the assert below.
-    p = pd.read_csv("settings/np_gene_panel.csv")
+    p = pd.read_csv("data/reference/np_gene_panel.csv")
     res = resolve_gene_symbols(list(p.gene), list(genes), aliases=panel_aliases(),
                                context="Cachero pseudobulk, NP panel")
     out = list(res.values())
@@ -350,7 +350,7 @@ def main():
     pa_j = level_a_pairs(vt[vt.comp_ok], "js")
 
     # ---- level B
-    t1 = pd.read_csv("data/external/literature/marin2026_table1_serial_homology.csv")
+    t1 = pd.read_csv("data/reference/literature/marin2026_table1_serial_homology.csv")
     t1 = t1[t1.itoleeHl != "primary"].copy()
     t1["vnc_hl"] = t1.trumanHl.str.replace(r"_put\d+$", "", regex=True)
     brain = nr[nr.region.isin(["central_brain", "optic_lobe"]) & nr.hemilineage.notna()].copy()

@@ -6,4 +6,4 @@ beat both nulls: 47
 beat one: 12
 beat neither: 6
 NB the side axis is computed in the ENRICHED vocabulary, superseding the old crop-store side-robustness panel on this page; the two old panels' separate claims are this panel's two axes.
-drawn by: R/figures/panels_figure5_s10.R build_figure5_s10_dual_robustness() from data/dcv_new/metric_dual_robustness.csv (this script no longer draws)
+drawn by: R/figures/panels_appearance_verification.R build_figure5_s10_dual_robustness() from data/dcv_new/metric_dual_robustness.csv (this script no longer draws)

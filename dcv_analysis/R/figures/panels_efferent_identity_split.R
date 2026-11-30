@@ -32,7 +32,7 @@
 # type. The neuron-level statistics are computed too and go in the sidecar -- they agree (AUC
 # 0.870 against 0.866) -- but the drawn claim is the type-level one.
 #
-# WHICH DCV COLUMN, CHECKED RATHER THAN ASSUMED. `data/banc/efferent_cns_output.csv` carries a
+# WHICH DCV COLUMN, CHECKED RATHER THAN ASSUMED. `data/derived/influence/efferent_cns_output.csv` carries a
 # `dcv_density_score` column and the BANC loader carries `banc_soma_dcv_density`. They are the
 # SAME quantity: measured over the 1,018 efferent neurons present in both, max absolute
 # difference 2.8e-17 and Pearson r = 1. This file takes the value from the LOADER, because that
@@ -51,8 +51,8 @@
 suppressMessages({ library(dplyr); library(ggplot2) })
 
 EIS_FIG  <- "figure_4"
-EIS_LM   <- "data/banc/efferent_lm_evidence.csv"       # python/influence/efferent_lm_evidence.py
-EIS_EFF  <- "data/banc/efferent_cns_output.csv"        # python/influence/efferent_cns_output.py
+EIS_LM   <- "data/derived/influence/efferent_lm_evidence.csv"       # python/influence/efferent_lm_evidence.py
+EIS_EFF  <- "data/derived/influence/efferent_cns_output.csv"        # python/influence/efferent_cns_output.py
 EIS_ANN  <- "data/banc/banc_888_annotations_cache.feather"
 EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .eis_types()
 
@@ -115,7 +115,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
 #' from memory would be the "a citation is not a verification" failure; quoting it from the RDS
 #' is one line.
 .eis_paper_threshold <- function() {
-  f <- "data/peptidergic_threshold.rds"
+  f <- "data/thresholds/peptidergic_threshold.rds"
   if (!file.exists(f)) {
     warning("panels_efferent_identity_split: ", f, " ABSENT -- FELL BACK FROM the calibrated ",
             "BANC DCV-rich threshold TO not reporting it. The panels are unaffected (they draw ",
@@ -483,7 +483,7 @@ build_efferent_identity_split_panels <- function() {
   n <- .eis_neurons()
   ct <- .eis_types(n)
   # THE CUT IS FITTED ON THE KNOWNS, then applied unchanged to the unknowns in (c). Fitting it
-  # here rather than reading data/peptidergic_threshold.rds is ASB's ruling of 2026-09-28 and the
+  # here rather than reading data/thresholds/peptidergic_threshold.rds is ASB's ruling of 2026-09-28 and the
   # reason is in .eis_fit_cut()'s header: the DCV-rich threshold is a peptidergic-vs-not
   # calibration that lands on the known-motor MEDIAN, so it is not a motor/endocrine boundary.
   fit <- .eis_fit_cut(ct[ct$evidence_class %in% c("lm_motor", "lm_vc"), ] |>
@@ -541,7 +541,7 @@ build_efferent_identity_split_panels <- function() {
       "          because it applies the project's no-in-volume-soma exclusions.",
       paste0("CUT:      ", if (is.na(thr)) "NOT FITTED" else sprintf("%.6f", thr),
              ", FITTED HERE by Youden's J on the known types below -- NOT read from",
-             " data/peptidergic_threshold.rds."),
+             " data/thresholds/peptidergic_threshold.rds."),
       if (is.null(fit)) "          (fit statistics unavailable)" else
         sprintf("          fit: AUC %.3f, sensitivity %.2f on known visceral, specificity %.2f on known motor.",
                 fit$auc, fit$sens, fit$spec),
@@ -551,7 +551,7 @@ build_efferent_identity_split_panels <- function() {
       sprintf("          (c), so (c)'s count is out-of-sample. %d types is a small fit: the SEPARATION",
               sum(ct$evidence_class %in% c("lm_motor", "lm_vc"))),
       "          (AUC) is the result and the cut is only how it is applied.",
-      "For comparison, the paper's DCV-rich threshold, READ from data/peptidergic_threshold.rds",
+      "For comparison, the paper's DCV-rich threshold, READ from data/thresholds/peptidergic_threshold.rds",
       sprintf("$banc_threshold = %s -- see the caveat block below for why it is not used here.",
               if (is.na(paper_thr)) "ABSENT" else sprintf("%.6f", paper_thr)),
       "",

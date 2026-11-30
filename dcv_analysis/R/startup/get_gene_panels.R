@@ -7,7 +7,7 @@
 #   gene_panel("processing") -> character vector;  gene_panels() -> the whole table
 # Sourced by startup.R and load_light.R.
 
-GENE_PANEL_CSV <- "settings/peptide_gene_panels.csv"
+GENE_PANEL_CSV <- "data/reference/peptide_gene_panels.csv"
 
 # The gene-panel table (no hardcoded fallback if the CSV is missing)
 gene_panels <- function(path = GENE_PANEL_CSV) {
@@ -50,7 +50,7 @@ gene_panel <- function(panel = c("processing", "fate", "vesicle", "all",
   g$gene
 }
 
-#' Peptide -> receptor pairs from settings/peptide_receptor_pairs.csv (all census peptides).
+#' Peptide -> receptor pairs from data/reference/peptide_receptor_pairs.csv (all census peptides).
 #' Pairings come from the deorphanisation literature, gene symbols checked against our census and
 #' FCA tables, but not yet expert-reviewed: read `confidence` and `basis`, and treat "low" as a
 #' question. Peptides with no confident receptor (e.g. ITP, Orcokinin, the Nplps) have receptor NA.
@@ -60,7 +60,7 @@ gene_panel <- function(panel = c("processing", "fate", "vesicle", "all",
 #'   are usually the interesting rows)
 peptide_receptor_pairs <- function(min_confidence = c("low", "medium", "high"),
                                    drop_orphans = FALSE,
-                                   path = "settings/peptide_receptor_pairs.csv") {
+                                   path = "data/reference/peptide_receptor_pairs.csv") {
   min_confidence <- match.arg(min_confidence)
   if (!file.exists(path)) {
     stop("peptide_receptor_pairs: ", path, " is MISSING. There is deliberately no hardcoded ",
@@ -110,7 +110,7 @@ np_display <- function(x) {
 
 #' Match wanted gene symbols to an atlas's gene names (ASB ruling, 2026-11-04).
 #' THE one rule for every single-cell atlas script; the python twin is resolve_gene_symbols() in
-#' python/build_single_cell_np_tables.py.
+#' python/single_cell/build_single_cell_np_tables.py.
 #'   1. exact match of the wanted symbol, then of each alias (in order);
 #'   2. only if none matches exactly: a case-insensitive match, accepted only when it identifies
 #'      ONE atlas gene, and warned about loudly;
@@ -173,11 +173,11 @@ resolve_gene_symbols <- function(wanted, available, aliases = NULL, context = ""
   out
 }
 
-#' Non-peptide control gene sets from settings/control_gene_sets.csv (ASB 2026-11-24): `glycogen` (GlyS, GlyP,
+#' Non-peptide control gene sets from data/reference/control_gene_sets.csv (ASB 2026-11-24): `glycogen` (GlyS, GlyP,
 #' Glycogenin) and `mevalonate` (Hmgs), each its own labelled set, never merged into machinery. The python twin is
-#' control_gene_sets() in python/build_single_cell_np_tables.py.
+#' control_gene_sets() in python/single_cell/build_single_cell_np_tables.py.
 #' @return data.frame gene, set, alt (";"-separated alternate spellings, e.g. Glycogenin -> Gyg), description
-control_gene_sets <- function(path = "settings/control_gene_sets.csv") {
+control_gene_sets <- function(path = "data/reference/control_gene_sets.csv") {
   utils::read.csv(path, stringsAsFactors = FALSE, na.strings = character(0))
 }
 

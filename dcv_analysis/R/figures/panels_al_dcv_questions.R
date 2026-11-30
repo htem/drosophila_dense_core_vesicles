@@ -24,7 +24,7 @@
 #   odour scenes from fafb.meta.
 # Outputs: figures/figure_3/links/cell_dcv_al_* .
 #   source("R/startup/load_light.R"); source("R/figures/panels_al_dcv_questions.R"); build_al_dcv_question_panels()
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")
 AL_DIR <- "data/derived/al"
 AL_FIG <- "figure_3"
 RN <- c("ORN", "HRN", "TRN")

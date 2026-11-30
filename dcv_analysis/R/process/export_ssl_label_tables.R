@@ -14,7 +14,7 @@
 # 1. Soma position = median of the neuron's own detections (python/process/build_ssl_soma_positions.py),
 #    never `pos_*_nm`, which sits a median 38 um from the soma against 15 um match tolerances.
 # 2. `is_rich` is a cell-type call on the median density, threshold from
-#    data/peptidergic_threshold.rds (never recomputed here).
+#    data/thresholds/peptidergic_threshold.rds (never recomputed here).
 # 3. Stratification columns for the shuffled-label null are committed, so every rerun uses the
 #    same null. `z_bin` is a fixed 5 um bin, finer than the 9.9 um within-type SD of soma z;
 #    equal-count z deciles are 20-70 um wide, so a depth-only model would beat a decile null.
@@ -44,14 +44,14 @@ loud <- function(from, to, why) {
 
 stopifnot(dir.exists(OUT_DIR))
 
-thr <- readRDS("data/peptidergic_threshold.rds")
+thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
 # OPTION A (ASB 2026-11-28): the encoder's label population stays on the ALL-DCV cut it was trained with.
 # The exported $threshold / $banc_threshold are now NP-DCV cuts; this script labels all-DCV soma density, so it reads
 # the kept all-DCV fit. Stops if the RDS has no $all_dcv_threshold_* fields.
 if (is.null(thr$all_dcv_threshold_fafb) || is.null(thr$all_dcv_threshold_banc))
   stop("export_ssl_label_tables: the threshold RDS has no all_dcv_threshold_* fields.")
 thr$threshold <- thr$all_dcv_threshold_fafb; thr$banc_threshold <- thr$all_dcv_threshold_banc
-message(sprintf("ALL-DCV thresholds (Option A) from data/peptidergic_threshold.rds: FAFB %.3e  BANC %.3e",
+message(sprintf("ALL-DCV thresholds (Option A) from data/thresholds/peptidergic_threshold.rds: FAFB %.3e  BANC %.3e",
                 thr$threshold, thr$banc_threshold))
 
 # ============================================================================================

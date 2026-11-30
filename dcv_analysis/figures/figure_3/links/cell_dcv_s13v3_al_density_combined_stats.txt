@@ -1,10 +1,10 @@
-Re-save of cell_dcv_v3_al_density_combined at its figure S12 v3 slot (R/figures/panels_fig3_v3_s13.R); statistics unchanged.
+Re-save of cell_dcv_v3_al_density_combined at its figure S12 v3 slot (R/figures/panels_arbor_placement_resave.R); statistics unchanged.
 Figure 3(i): NP-DCV density by antennal-lobe class
 --------------------------------------------------
 Date: 2026-11-08 22:18:36
 
-Whole-cell NP-DCVs (final call, run_cut033_20261105) per um of cable, data/derived/np_dcv_count_cable_per_neuron.csv.gz;
-classes from data/al/al_dcv_neuron_density.csv (receptor = ORN+HRN+TRN). Table: data/derived/f3r_alrow/f3r_alrow_density_summary.csv.
+Whole-cell NP-DCVs (final call, run_cut033_20261105) per um of cable, data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz;
+classes from data/al/al_dcv_neuron_density.csv (receptor = ORN+HRN+TRN). Table: data/derived/al_tbar_load/al_tbar_load_density_summary.csv.
 LN mean +/- SD: FAFB 1.87 +/- 1.72, BANC 1.21 +/- 1.08 per um (highest mean and SD of the five classes in both datasets).
 SD of log10 density, LN vs receptor: FAFB 0.39 vs 0.32; BANC 0.34 vs 0.25.
 Somhegyi 2018 DM6 means (crosses; DM6 DCVs / DM6 path length, hand annotation): LN 1.60 +/- 0.83, ORN 0.32 (L) / 0.38 (R), PN 0.21.

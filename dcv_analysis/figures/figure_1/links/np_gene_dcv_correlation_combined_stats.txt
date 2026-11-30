@@ -4,7 +4,7 @@ Date: 2026-11-28 11:58:59
 
 Fill = log2((type mean cp10k + 1) / (whole-atlas mean cp10k + 1)), python/single_cell/np_expression_vs_atlas.py.
 Rows = cell types with an EM measure, labels in ink; the dashed gold-brown rule marks DCV-rich (type median >= threshold:
-  soma NP-DCV density 0.00644 [data/peptidergic_threshold.rds], axonal per-um 19.5 [data/cell_dcv_threshold.rds]).
+  soma NP-DCV density 0.00644 [data/thresholds/peptidergic_threshold.rds], axonal per-um 19.5 [data/thresholds/cell_dcv_threshold.rds]).
 Columns = curated neuropeptides | known machinery | 15 held-out machinery-tracking genes | Arc capsids.
 Coverage rule: a gene is drawn only if measured in >= 3 of the 6 row blocks; dropped: none.
 Absent from atlas (gray striped): 47 of 8690 cells.

@@ -1,7 +1,7 @@
 # The NP-rich fraction across development: embryo / pupa / adult
 #
 # Two things, kept apart:
-#  1. data/single_cell/np_rich_trajectory.csv, figure S5h: the S5d / S5i rule (>= 1 Nplp1 read after thinning
+#  1. data/derived/single_cell/np_rich_trajectory.csv, figure S5h: the S5d / S5i rule (>= 1 Nplp1 read after thinning
 #     to 2,817 UMI) per stage, embryo (Seroka et al. 2022) -> pupal nerve cord (Cachero et al. 2026)
 #     and optic lobe (Kurmangaliyev et al. 2020) -> adult brain (Allen et al. 2026). The values are
 #     computed by python/single_cell/np_rich_nplp1_trajectory.py; this script only assembles them.
@@ -16,10 +16,10 @@
 #         dcv_ext("cachero_et_al_2026")/cachero_fate_genes_by_stage.csv (dimm/CrebA x stage)
 #         dcv_ext("cachero_et_al_2026")/cachero_np_rich_coverage.csv    (when computed)
 #         dcv_ext("cachero_et_al_2026")/cachero_motor_np_rule.csv       (when computed)
-#         data/single_cell/np_rich_trajectory.csv                                   (S5h, Nplp1 rule)
-# Needs:  data/single_cell/nplp1_trajectory_arms.csv (python3 python/single_cell/np_rich_nplp1_trajectory.py)
+#         data/derived/single_cell/np_rich_trajectory.csv                                   (S5h, Nplp1 rule)
+# Needs:  data/derived/single_cell/nplp1_trajectory_arms.csv (python3 python/single_cell/np_rich_nplp1_trajectory.py)
 # The four cachero files go to the EXTERNAL atlas root (`cach_dir`); only
-# data/single_cell/np_rich_trajectory.csv is written inside the repo.
+# data/derived/single_cell/np_rich_trajectory.csv is written inside the repo.
 
 suppressMessages({ library(dplyr); library(readr) })
 
@@ -30,7 +30,7 @@ cach_dir <- dcv_ext("cachero_et_al_2026")
 percell_path <- file.path(cach_dir, "cachero_percell_scores.csv.gz")
 stopifnot(file.exists(percell_path))
 
-# The manuscript's rule, in three clauses, read from settings/peptide_gene_panels.csv (not
+# The manuscript's rule, in three clauses, read from data/reference/peptide_gene_panels.csv (not
 # retyped). "manuscript_rule", not "processing": this must reproduce the set the Doc names.
 # Symbols as the atlas spells them (`Phm` is real; `phm` is an all-zero row).
 source("R/startup/get_gene_panels.R")
@@ -173,7 +173,7 @@ if (file.exists(mn_path)) {
     isTRUE(all.equal(aligned$nUMI, percell$nUMI))
   if (!ok)
     stop("motor-neuron table no longer aligns row-for-row with the per-cell panel -- ",
-         "re-run python/motor_neuron_peptides.py and cachero_percell_scores.py together")
+         "re-run python/single_cell/motor_neuron_peptides.py and cachero_percell_scores.py together")
   is_motor <- as.logical(aligned$is_motor_neuron)
   motor_rule <- bind_rows(lapply(rules, function(r) {
     data.frame(rule = r$name, region = "ventral nerve cord", dataset = "Cachero et al. 2026",
@@ -197,7 +197,7 @@ if (file.exists(mn_path)) {
 # optic lobe = W1118 and DGRP cells pooled per stage, 24-96 h APF (Kurmangaliyev et al. 2020, stage
 # from the authors' GSE156455 metadata); adult = central-brain cells
 # (Allen et al. 2026). Computed by python/single_cell/np_rich_nplp1_trajectory.py; copied here unchanged.
-arms_path <- file.path("data", "single_cell", "nplp1_trajectory_arms.csv")
+arms_path <- file.path("data", "derived", "single_cell", "nplp1_trajectory_arms.csv")
 if (!file.exists(arms_path))
   stop(arms_path, " not found -- run python3 python/single_cell/np_rich_nplp1_trajectory.py first")
 arms <- read_csv(arms_path, show_col_types = FALSE)
@@ -216,7 +216,7 @@ write_csv(np_rich, file.path(cach_dir, "cachero_np_rich_by_stage.csv"))
 write_csv(fate, file.path(cach_dir, "cachero_fate_genes_by_stage.csv"))
 if (!is.null(coverage)) write_csv(coverage, file.path(cach_dir, "cachero_np_rich_coverage.csv"))
 if (!is.null(motor_rule)) write_csv(motor_rule, file.path(cach_dir, "cachero_motor_np_rule.csv"))
-write_csv(trajectory, "data/single_cell/np_rich_trajectory.csv")
+write_csv(trajectory, "data/derived/single_cell/np_rich_trajectory.csv")
 
 cat("\n=== NP-rich fraction in the pupal nerve cord, by stage (Cachero et al. 2026) ===\n")
 print(as.data.frame(np_rich %>% dplyr::select(rule, stage, n_cells, n_cells_ds, med_nUMI,

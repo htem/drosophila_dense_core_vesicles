@@ -16,7 +16,7 @@ source("R/startup/load_light.R")
 
 AMINES <- c("dopamine", "serotonin", "octopamine", "tyramine", "histamine")
 OUT <- "data/derived/dcv_appearance/aminergic_soma_dcv_crossdataset.csv"
-th <- readRDS("data/peptidergic_threshold.rds")
+th <- readRDS("data/thresholds/peptidergic_threshold.rds")
 
 # Amines named in a comma-separated `neurotransmitter_verified` string, joined with "+".
 .ver <- function(x) vapply(strsplit(tolower(ifelse(is.na(x), "", x)), ","),

@@ -10,7 +10,7 @@
 #
 # Inputs : data/single_cell/np_celltype_expr_fold.csv    (python/single_cell/np_expression_vs_atlas.py)
 #          data/derived/dcv_appearance/np_gene_dcv_celltype_matrix.csv  (R/process/np_gene_dcv_correlation.R)
-# Output : data/derived/fig2_celltype_gene_correlates.csv, only with --write
+# Output : data/derived/single_cell/celltype_gene_correlates.csv, only with --write
 # Run    : Rscript R/process/celltype_gene_correlates.R [--write] [--fold PATH] [--matrix PATH]
 #          Run from the repository root. Without --write it prints the difference from the committed
 #          table and writes nothing. --fold and --matrix point at other versions of the inputs.
@@ -23,7 +23,7 @@ option_value <- function(flag, default) {
 write_output <- "--write" %in% command_args
 fold_path <- option_value("--fold", "data/single_cell/np_celltype_expr_fold.csv")
 matrix_path <- option_value("--matrix", "data/derived/dcv_appearance/np_gene_dcv_celltype_matrix.csv")
-output_path <- "data/derived/fig2_celltype_gene_correlates.csv"
+output_path <- "data/derived/single_cell/celltype_gene_correlates.csv"
 
 MIN_TYPES_PER_ARM <- 4   # atanh(rho) has variance 1 / (n - 3), so an arm needs at least four types
 MIN_DISTINCT_VALUES <- 3 # a gene seen in one type gives two distinct values, one outlier and the rest tied

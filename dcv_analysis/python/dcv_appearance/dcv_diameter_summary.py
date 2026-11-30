@@ -5,7 +5,7 @@ Uses every detection: BANC `equiv_diam` from banc_dcv_vesicle_features.parquet, 
 from fafb_783_soma_dcv_detection.feather (somatic only).
 
 Units: both columns are in segmentation pixels whose size differs by dataset and table. Pixel to nm
-conversion is done ONLY by python/dcv_units.py; never multiply by an EM resolution here (that gives
+conversion is done ONLY by python/common/dcv_units.py; never multiply by an EM resolution here (that gives
 a plausible wrong number, not an error).
 
 Two caveats for quoting the result:
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from dcv_units import diam_nm_col  # noqa: E402
+from common.dcv_units import diam_nm_col  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "data/derived/dcv_appearance/dcv_diameter_summary.csv"

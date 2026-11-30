@@ -6,10 +6,10 @@
 local({
   put <- function(n, v, desc) df <<- add_row(df, n, v, "auto", desc)
   pct <- function(v) sprintf("%.0f%%", 100 * v)
-  calls <- function(fam) { x <- .rd_csv(sprintf("data/derived/dcv_appearance/fig2_step1_np_classes_%s.csv", fam)); x$class_id[x$call_final == "non-NP"] }
+  calls <- function(fam) { x <- .rd_csv(sprintf("data/derived/dcv_appearance/np_metric_classes_%s.csv", fam)); x$class_id[x$call_final == "non-NP"] }
 
   # FAFB: S12d's table, on the 30-class fit.
-  f <- "data/derived/dcv_appearance/figure5cell_class_compartments.csv"
+  f <- "data/derived/dcv_appearance/cell_class_compartments.csv"
   if (!file.exists(f)) warning("numbers_nonnp_share: ", f, " ABSENT -- FAFB rows SKIPPED") else {
     d <- .rd_csv(f)
     non_np <- calls("fafbcellcore3")
@@ -17,7 +17,7 @@ local({
   }
 
   # BANC: the core3 fit, 20 classes.
-  f <- "data/derived/dcv_appearance/fig2_step1_class_inclusion_banccellcore3.csv"
+  f <- "data/derived/dcv_appearance/class_inclusion_banccellcore3.csv"
   if (!file.exists(f)) warning("numbers_nonnp_share: ", f, " ABSENT -- BANC rows SKIPPED") else {
     d <- .rd_csv(f)
     non_np <- calls("banccellcore3")

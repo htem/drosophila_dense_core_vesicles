@@ -12,7 +12,7 @@ description: 'FAFB layout of the metric-class space: 948,629 detections from 685
   classes". Producer: O2 cluster script oneshots/v2_kinds_chain.sh, step O2 cluster script figure5_d_layout.py.'
 categories:
 - Data
-directoryLabel: dcv_data/derived/figure_2
+directoryLabel: dcv_data/derived/dcv_appearance
 restrict: false
 tabIngest: false
 ---

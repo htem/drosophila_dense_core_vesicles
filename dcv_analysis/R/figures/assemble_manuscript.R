@@ -1725,7 +1725,7 @@ DDDDDDDDDDDD
 }
 
 
-# Figure 2 and ALL its supplements (S8-S10) are assembled on the O2 cluster by O2 script fig2_step3/assemble.py (not distributed); the pages are committed.
+# Figure 2 and ALL its supplements (S8-S10) are assembled by python/page_assembly/assemble_pages.py (build_paper.sh stage 5d).
 # soma_dcv_np_metrics_classifier_banc is built (stage 5b) but placed on no page.
 # The per-vesicle chip gallery page and the pipeline that built it are retired.
 
@@ -1762,8 +1762,8 @@ figure_3 <- function() {
   # including the axon enrichment; extrasynaptic storage and release). The antennal-lobe synapse result is on S12 (h-l).
   # Letters = call order.
   # RE-LETTERED 2026-11-29 (soma-to-synapse; old -> new: c->g, d->c, e->d, f->e, g->i, h->h, i->j, j->f, k->k, l->l). Re-saved
-  # for the new slots (save = slot / 0.625): c 6 -> 11 (panels_s11_cytoneme_survey.R build_census_panels), e strips 11 -> 9 and
-  # f packets 7 -> 6 (panels_fig3_v4_trunk.R), j band O/E 21 -> 19 (f3r_bands_panels.R); g, h, i, k, l keep their widths.
+  # for the new slots (save = slot / 0.625): c 6 -> 11 (panels_cytoneme_survey.R build_census_panels), e strips 11 -> 9 and
+  # f packets 7 -> 6 (panels_primary_neurite.R), j band O/E 21 -> 19 (tbar_bands_panels.R); g, h, i, k, l keep their widths.
   #   row 1 soma: a example neuron · b its DCV density · c share of each type's neurons with a DCV-carrying soma process, types
   #               ranked, against the expectation from soma DCVs (the mesh census, build_census_panels)
   #               · d cytoneme gallery (S11b style; s-LNv_b BANC, DNc02, KCg-m, OCC02b, Dm20, DNc01: cell_dcv_v4_cytoneme_gallery_alt,
@@ -1772,7 +1772,7 @@ figure_3 <- function() {
   #               (cell_dcv_v4_pn_packet_features_combined, BANC only) 6/28 · g BANC cell volume and DCVs by compartment
   #               (cell_dcv_v4_compartment_volume_banc) 5/28 · h enrichment decay (cell_dcv_enrichment_decay_fafb) 8/28
   #   row 3 presynapses: i primary-neurite against near-synapse DCV density by type, BANC with its robust fit, FAFB in the
-  #               sidecar (cell_dcv_v4_pn_presyn_density_banc, R/figures/panels_fig3_pn_presyn.R) 9/28 · j three-band O/E by
+  #               sidecar (cell_dcv_v4_pn_presyn_density_banc, R/figures/panels_primary_neurite_vs_presyn.R) 9/28 · j three-band O/E by
   #               type (cell_dcv_v4_band_oe_by_type_fafb) 19/28
   #   row 4 extrasynaptic: k two pools by type (cell_dcv_v3_two_pools_by_type_fafb) 18/28 · l s-LNv omega (fusion) profiles
   #               (cell_dcv_v4_omega_em_fafb, build_omega_fig3: whole-neuron locator with every DCV and the sites numbered,
@@ -1782,7 +1782,7 @@ figure_3 <- function() {
   # just presenting exemplars we have found ... We don't yet have a detector good enough to talk about. So omit this"); the
   # membrane panels' producers stay for the ground-truth work. Built but off the page: cell_dcv_v4_compartment_shares_combined,
   # cell_dcv_v4_pn_pile_clump_fafb, cell_dcv_v4_membrane_near_away_combined.
-  # Every type panel names the one call-out list (settings/fig3_callout_types.csv via R/figures/helpers_fig3_callouts.R);
+  # Every type panel names the one call-out list (data/derived/kind_placement/placement_callout_types.csv via R/figures/helpers_placement_callouts.R);
   # f, h, i, j, k leave out efferent neurons, whose axons leave the volume (R/startup/presyn_flow_rule.R).
   # No type-size floors on any type panel (ASB: "i don't think we should use a threshold for inclusion"); one size/alpha
   # key for n (R/figures/helpers_n_key.R).
@@ -1890,7 +1890,7 @@ figure_6 <- function() {
   # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S19g, placed by
   # figure_6_supplement_cut().
   # (a) is the neuropil-composition panel (ASB, 2026-10-25), NOT the _degree asset: the v2
-  # degree null (data/derived/A4_assortativity_matrix_degree_gcs.csv) agrees cell for cell and is cited in the legend.
+  # degree null (data/derived/connectivity/assortativity_matrix_degree_gcs.csv) agrees cell for cell and is cited in the legend.
   r1 <- c("soma_dcv_percentile_connectivity_banc", "soma_dcv_same_peptide_cosine_banc",
           "soma_dcv_connectivity_umap_combined")
   R1 <- lapply(r1, function(n) panel(n, dir = "figure_6", slot_in = 4 / 12 * PAGE_W))
@@ -2063,7 +2063,7 @@ EEEEEEFFFFFF
 # took S15 on 2026-10-25 (provisional S26 until then) and the old S15-S25 moved up one.
 # =========================================================================================
 #' figure_3_supplement_placement() -- supplement-11: where DCVs sit along the arbour, at antennal-lobe synapses and by
-#' partner cell type. Panel re-saves: R/figures/panels_fig3_v3_s13.R.
+#' partner cell type. Panel re-saves: R/figures/panels_arbor_placement_resave.R.
 # Assets kept on disk but not on this page:
 #   cell_dcv_class_mito_presyn_combined -- figure 2b and S8b carry the per-class presynapse/mitochondrion placement.
 #   cell_dcv_s13v3_kinds_er_halves_combined, ..._kinds_pair_similarity_combined, ..._kinds_twokind_shares_combined
@@ -2089,7 +2089,7 @@ figure_3_supplement_placement <- function() {
   #   d 1.30 in drawn, to keep the page inside PAGE_H_MAX.
   # No cell-type inclusion floors: d every type, size = neurons; i every class pair, < 3 neurons descriptive, daggered
   #   rows < 10 neurons; m = LHPV6q1, the literal rule's pick.
-  # (b) reads O16 (data/derived/O16_size_by_soma_distance.csv.gz) on the final class calls (display ids 10, 11, 12 are the classes enriched in DCV-poor neurons,
+  # (b) reads O16 (data/derived/presynapse/size_by_soma_distance.csv.gz) on the final class calls (display ids 10, 11, 12 are the classes enriched in DCV-poor neurons,
   #   as in c; 7,064 neurons).
   # i band labels vertical; i, m strips plain. m keeps its one-line heading "Partner cell types of LHPV6q1, axon": it is the
   #   only place the panel names whose partners these are and the compartment; a y title would cost the long partner names
@@ -2165,7 +2165,7 @@ figure_3_supplement_al <- function() {
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- Reduce(`+`, unname(P)) + plot_layout(design = design, heights = hs) + .annot()
   # PARKED: out of ALL_FIGURES; a, b and e are on the S11 page (h, i, j there, re-saved by
-  # R/figures/panels_fig3_v3_s13.R); c, d, f, g, h are tangential or carried by figure 3l/3m. Its file is named, not
+  # R/figures/panels_arbor_placement_resave.R); c, d, f, g, h are tangential or carried by figure 3l/3m. Its file is named, not
   # numbered, so building it by hand cannot overwrite a live page.
   .save(.tags(fig), "3_supplement_al", PAGE_W, sum(hs), file = "supplement-al-parked",
         title = "Dense core vesicles at antennal-lobe projection-neuron synapses, against Somhegyi (2018)",
@@ -2241,8 +2241,8 @@ figure_3_supplement <- function() {
   #   c EM of each verified process (locator + 4 tiles; IbSpsP dropped: possible false merge at the junction; s-LNv_b's BANC
   #   merge history not checkable) · d CB2919 soma processes and the somata they run against (with CB2280) · e EM at those
   #   contacts and at SIFa -> IPC.
-  # 24-col grid. Slot re-saves: R/figures/s11_pages_resave.R (b 12/24, d 9/24, e 9/24 as a 2-column grid); c at its producer's
-  #   save (R/figures/panels_s11_cytoneme_em_proof.R, 15/24 cell).
+  # 24-col grid. Slot re-saves: R/figures/cytoneme_membrane_slot_resave.R (b 12/24, d 9/24, e 9/24 as a 2-column grid); c at its producer's
+  #   save (R/figures/panels_cytoneme_em_proof.R, 15/24 cell).
   .seq_reset()
   st <- c("cell_dcv_s11_cytoneme_survey_rank_combined", "cell_dcv_s11_cytoneme_apposition_matrix_fafb",
           "cell_dcv_s11_cytoneme_em_proof_combined", "cell_dcv_s11_cb2919_soma_contact_fafb", "cell_dcv_s11_cytoneme_contact_em_fafb")
@@ -2301,7 +2301,7 @@ figure_3_supplement_membrane <- function() {
   # d s-LNv_b fusion sites by distance band, FAFB (cell_dcv_s12v2_slnv_fusion_bands_fafb) · e candidate multivesicular
   # bodies, BANC (cell_dcv_s11_mvb_candidate_banc).
   # 28-col grid: row 1 a 28 (one row of locator + five EM fields); rows 2-3 b (14) spans both, c over d on the right (14 each);
-  # row 4 e 28. Slot re-saves: f3_slot_resave.R "i" (a, b), s11_pages_resave.R "fusion" (d), panels_mvb_candidate.R (e).
+  # row 4 e 28. Slot re-saves: placement_slot_resave.R "i" (a, b), cytoneme_membrane_slot_resave.R "fusion" (d), panels_mvb_candidate.R (e).
   .seq_reset()
   st <- c("cell_dcv_s12v3_omega_em_fafb", "cell_dcv_s11_omega_zoom_fafb", "cell_dcv_sifa_cytoneme_omega_fafb",
           "cell_dcv_s12v2_slnv_fusion_bands_fafb", "cell_dcv_s11_mvb_candidate_banc")
@@ -2349,7 +2349,7 @@ figure_3_supplement_membrane <- function() {
 }
 #' figure_7_supplement(n) -- supporting analyses for figure 7's network distances, written as
 #' supplement-n. Rows: AL modulators (a-c), the screen (d-f), the sensitivity sweep (g-i). Panels
-#' are built by R/figures/build_figure7.R.
+#' are built by R/figures/build_neuromodulation_panels.R.
 figure_7_supplement <- function(n = NULL) {
   if (is.null(n))
     stop("figure_7_supplement(n): pass the supplement number this page takes")
@@ -2359,7 +2359,7 @@ figure_7_supplement <- function(n = NULL) {
   #   a f7sd_rejections · b f7al_connect · c f7al_mip_realloc · d f7al_flavour (time constant) · e f7al_knobs
   #   f f7al_departures · g f7op_offpath · h f7sens_effects · i f7scg_alignment
   # (i) ADDED 2026-11-22 (ASB approved the Figure 7 rewrite: a group moves drive toward the senses that drive it;
-  # R/figures/panels_f7_scg_alignment.R). It first sat in the cell under (b), between (b) and (d), where readers missed
+  # R/figures/panels_scg_alignment.R). It first sat in the cell under (b), between (b) and (d), where readers missed
   # it; 2026-11-29 (Wei comment B5Fw6wC4, ASB approved) it moved to the end of the page beside (h), which went from full
   # width to 8/12, so the letters run a-i in reading order and the page height does not change. (b) is saved as tall as
   # its row-mates to fill the cell (i) left.
@@ -2903,9 +2903,9 @@ figure_7 <- function() {
   .seq_reset()
   # Figure 7, re-cut 2026-11-12 (Ramin Khajeh's comments; ASB): ONE measure in the main figure, the reallocation of a
   # readout's sensory drive among channels when a DCV-rich modulator raises its partners' gain; the time constant and
-  # the other measures moved to S20 (figure_7_supplement). Panels: R/figures/panels_f7_realloc.R (a, c, d),
-  # panels_al_dcv_questions.R (b, the olfactory schematic of S12, at its S12 slot width), panels_f7_screendist.R,
-  # panels_f7_cluster_effector.R (d-f, the BANC screen; unchanged). The MIP example moved to S20c and (c) became
+  # the other measures moved to S20 (figure_7_supplement). Panels: R/figures/panels_neuromod_realloc.R (a, c, d),
+  # panels_al_dcv_questions.R (b, the olfactory schematic of S12, at its S12 slot width), panels_neuromod_screen_distribution.R,
+  # panels_neuromod_cluster_effector.R (d-f, the BANC screen; unchanged). The MIP example moved to S20c and (c) became
   # glomerulus level (ASB 2026-11-12). Letters:
   #   a f7_schematic · b cell_dcv_al_schematic · c f7al_realloc · d f7sd_distribution · e f7ce_realloc · f f7st_margin
   # A 168-column grid: row 1 is 20/28 + 8/28 (the schematic keeps its S12 width), rows 2-3 are twelfths.
@@ -3135,6 +3135,6 @@ check_build_coverage <- function() {
   invisible(gap)
 }
 # Figure 6 (afferents, 2026-10-24) and its supplement S25 live in their own builder file
-source(file.path("R", "figures", "assemble_figure5.R"))
+source(file.path("R", "figures", "assemble_afferent_page.R"))
 if (!interactive() && sys.nframe() == 0)
   build_figures(if (length(.cli_args)) .cli_args else ALL_FIGURES)

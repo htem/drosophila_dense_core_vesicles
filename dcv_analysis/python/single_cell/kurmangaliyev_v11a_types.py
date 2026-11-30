@@ -26,7 +26,7 @@ from collections import defaultdict
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-from build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
+from single_cell.build_single_cell_np_tables import resolve_gene_symbols, singlecell_root  # noqa: E402
 
 SRC = os.path.join(singlecell_root(), "kurmangaliyev_2020_et_al_V1.1a")
 EXPR = os.path.join(SRC, "expr_V1.1a.tsv.gz")
@@ -50,7 +50,7 @@ ALIASES = {"burs": ["burs", "Burs"], "Ccap": ["Ccap", "CCAP"], "hug": ["hug", "H
 def panel() -> list[str]:
     """Gene symbols to keep: the NP panel (with alternates) plus machinery, aminergic, extra, housekeeping."""
     out = []
-    with open(os.path.join(REPO, "settings", "np_gene_panel.csv")) as fh:
+    with open(os.path.join(REPO, "data", "reference", "np_gene_panel.csv")) as fh:
         for r in csv.DictReader(fh):
             out.append(r["gene"])
             if r["alt"]:

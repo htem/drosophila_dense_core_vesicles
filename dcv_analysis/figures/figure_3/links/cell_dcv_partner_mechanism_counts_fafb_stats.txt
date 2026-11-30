@@ -17,5 +17,5 @@ Within one compartment: Kruskal-Wallis across partner types (each reached by >= 
 loads centerd within neuron x compartment, BH q < 0.05 in the axon or the dendrite arm.
 Split: Mann-Whitney of axonal vs dendritic connections (centerd within neuron), BH over available types.
 Rebuilt 2026-10-15 without the spatial null (ASB decision D3); the old permissive/strict pair is retired.
-Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
-Source: data/fafb/fafb_783_partner_targeting_by_celltype.csv (mech_class).
+Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Source: data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv (mech_class).

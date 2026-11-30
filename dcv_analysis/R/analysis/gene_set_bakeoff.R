@@ -12,7 +12,7 @@
 #   CX cell types  -- FAFB soma DCV density per type (median), the paper's one metric.
 #
 #   Rscript R/analysis/gene_set_bakeoff.R
-# Output: data/single_cell/gene_set_bakeoff.csv
+# Output: data/derived/single_cell/gene_set_bakeoff.csv
 
 suppressMessages({ library(dplyr); library(tidyr) })
 source("R/startup/load_light.R")
@@ -94,10 +94,10 @@ orn_expr <- readr::read_csv("data/single_cell/orn_np_expression_by_type.csv",
   dplyr::transmute(cell_type = glomerulus, gene, value = mean_log_expr)
 
 # Filter on the metric the cell-DCV threshold declares (the median below still uses dcv_per_um_axon).
-.GSB_MET <- tryCatch(readRDS("data/cell_dcv_threshold.rds")$metric, error = function(e) { warning("gene_set_bakeoff.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+.GSB_MET <- tryCatch(readRDS("data/thresholds/cell_dcv_threshold.rds")$metric, error = function(e) { warning("gene_set_bakeoff.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 if (is.null(.GSB_MET)) {
   .GSB_MET <- "dcv_per_um_axon"
-  warning("data/cell_dcv_threshold.rds is unreadable -- falling back FROM the threshold's own ",
+  warning("data/thresholds/cell_dcv_threshold.rds is unreadable -- falling back FROM the threshold's own ",
           "declared metric TO dcv_per_um_axon. If the threshold was rebuilt on a per-volume ",
           "denominator, this comparison is on the wrong scale.")
 }
@@ -140,8 +140,8 @@ out <- dplyr::bind_rows(
   .bakeoff(orn_expr, orn_em_density, "ORN glomeruli (per um)", "DCV per um cable"),
   .bakeoff(cx_expr,  cx_em,          "CX cell types", "somatic DCV count"))
 dir.create("data/single_cell", showWarnings = FALSE, recursive = TRUE)
-readr::write_csv(out, "data/single_cell/gene_set_bakeoff.csv")
-message("wrote data/single_cell/gene_set_bakeoff.csv (", nrow(out), " rows)")
+readr::write_csv(out, "data/derived/single_cell/gene_set_bakeoff.csv")
+message("wrote data/derived/single_cell/gene_set_bakeoff.csv (", nrow(out), " rows)")
 
 # what replicates: candidates present in BOTH populations, ranked by the WEAKER |rho|
 rep <- out %>% dplyr::select(population, candidate, rho) %>%

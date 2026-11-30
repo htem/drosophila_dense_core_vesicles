@@ -7,7 +7,7 @@
 #   afferent_wiring_inputs_{banc,fafb}   the same for its intrinsic PRESYNAPTIC partners (axo-axonic input)
 #   (afferent_wiring_ascending_banc, the share of output onto ascending neurons, was CUT 2026-11-02 (ASB): on the
 #    10-27 pin it held only within function x body region (P = 0.0043), not within function (P = 0.18). Its test
-#    rows stay in data/derived/afferent_connectivity_wiring_tests.csv; recover the panel code from git if needed.)
+#    rows stay in data/derived/connectivity/afferent_connectivity_wiring_tests.csv; recover the panel code from git if needed.)
 # Unit = afferent cell type. Afferent DCV = type-median axonal DCV per um^3 of axon (the threshold RDS's
 # sensory_types; cut = that dataset's afferent threshold). Edges count >= 3. Statistics (Spearman, label
 # permutations pooled and within cell_function / body region) are computed in python/connectivity/afferent_connectivity.py
@@ -32,11 +32,11 @@ AW_H   <- 2.60                  # h_main (saved inches); 3.30 -> 2.60 so (c) and
 # 4.60 -> 4.87 so its plot top meets (a)'s (first rebuild left a 0.17 in band above (c)).
 AW_H_MAIN <- c(afferent_wiring_targets_banc = 4.87, afferent_wiring_inputs_banc = 3.30,
                afferent_wiring_targets_fafb = 3.30, afferent_wiring_inputs_fafb = 3.30)
-AW_SRC <- c(targets = "data/derived/afferent_connectivity_targets.csv",
-            inputs  = "data/derived/afferent_connectivity_inputs.csv",
-            wiring  = "data/derived/afferent_connectivity_wiring.csv",
-            stats   = "data/derived/afferent_connectivity_stats.csv",
-            tests   = "data/derived/afferent_connectivity_wiring_tests.csv")
+AW_SRC <- c(targets = "data/derived/connectivity/afferent_connectivity_targets.csv",
+            inputs  = "data/derived/connectivity/afferent_connectivity_inputs.csv",
+            wiring  = "data/derived/connectivity/afferent_connectivity_wiring.csv",
+            stats   = "data/derived/connectivity/afferent_connectivity_stats.csv",
+            tests   = "data/derived/connectivity/afferent_connectivity_wiring_tests.csv")
 
 # cell_function -> display group; palette keys from settings/paper_colours.csv (no hex here)
 # proprioception takes the palette's "proprioception" key (black), not "proprioceptive" (brown), which sat too
@@ -78,7 +78,7 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
   d <- .aw_read(side) %>% dplyr::filter(.data$dataset == ds, .data$used, is.finite(.data$partner_dcv_wmean),
                                         .data$afferent_dcv > 0)
   S <- .aw_read("stats")
-  thr <- readRDS(if (ds == "banc") "data/cell_dcv_threshold_banc.rds" else "data/cell_dcv_threshold.rds")$threshold
+  thr <- readRDS(if (ds == "banc") "data/thresholds/cell_dcv_threshold_banc.rds" else "data/thresholds/cell_dcv_threshold.rds")$threshold
   d$group <- factor(.aw_group(d$cell_function), levels = names(AW_GROUPS))
   sp <- .aw_stat(S, ds, side, "pooled"); sf <- .aw_stat(S, ds, side, "cell_function")
   # NO STATISTICS ON THE PANEL (ASB's panel rule; review 2026-11-09 on figure 5c): the pooled rho and its P go to the
@@ -148,7 +148,7 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
       "percentile ranks, centerd, permuted within stratum (strata with < 4 types dropped).",
       "measure: partner_dcv_wmean = synapse-weighted mean partner soma density; _pct_ = partner percentile;",
       "partner_rich_share = share of synapses onto DCV-rich partner types; _localonly = ascending/descending partners removed.",
-      "Source: data/derived/afferent_connectivity_stats.csv"),
+      "Source: data/derived/connectivity/afferent_connectivity_stats.csv"),
     table = as.data.frame(rbind(rows, within) %>% dplyr::mutate(dplyr::across(c(rho, p_perm), ~ signif(.x, 3)))))
   invisible(p)
 }

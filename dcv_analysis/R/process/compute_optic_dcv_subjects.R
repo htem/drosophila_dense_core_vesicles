@@ -5,7 +5,7 @@
 # Writes the two subject tables read by R/figures/panels_optic_dcv_supplement.R (removed in aeac5733bf):
 #   data/derived/optic_lobe/optic_dcv_rich_subjects.csv        panel (a): DCV-rich in both connectomes
 #   data/derived/optic_lobe/optic_known_peptide_dcv_status.csv panel (b): known peptide, DCV-poor in both
-# Inputs: fafb.meta, banc.dcv (from load_meta.R) and data/peptidergic_threshold.rds.
+# Inputs: fafb.meta, banc.dcv (from load_meta.R) and data/thresholds/peptidergic_threshold.rds.
 # The `email_peptide` column (Ozel/Kurmangaliyev correspondence) is hand-authored in its own file,
 # not here.
 # Defaults to COMPARE, not write: BANC annotation is refreshed upstream, so first compare the
@@ -33,7 +33,7 @@ ODS_B_OUT <- "data/derived/optic_lobe/optic_known_peptide_dcv_status.csv"
 
 # Read the FAFB and BANC DCV-rich thresholds; stop if either is missing or not finite.
 .ods_thresholds <- function() {
-  p <- "data/peptidergic_threshold.rds"
+  p <- "data/thresholds/peptidergic_threshold.rds"
   if (!file.exists(p))
     stop("optic subjects: ", p, " is absent. The DCV-rich call is defined by that file and ",
          "a threshold is never recomputed in a figure or its inputs.")
@@ -146,7 +146,7 @@ compute_optic_dcv_subjects <- function(write = FALSE, min_n = 10L) {
     if (length(setdiff(on, nn))) message("    only committed: ", paste(setdiff(on, nn), collapse = ", "))
     if (length(setdiff(nn, on))) message("    only new:       ", paste(setdiff(nn, on), collapse = ", "))
   }
-  .cmp(a, ODS_A_OUT); .cmp(a, "data/derived/optic_panel_a_subjects.csv")
+  .cmp(a, ODS_A_OUT); .cmp(a, "data/derived/maps/optic_lobe_map_subjects.csv")
   .cmp(b, ODS_B_OUT); .cmp(b, "data/derived/optic_known_peptide_dcv_status.csv")
 
   if (write) {

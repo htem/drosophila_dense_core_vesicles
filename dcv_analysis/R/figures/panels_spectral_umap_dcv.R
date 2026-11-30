@@ -5,7 +5,7 @@
 ### UMAP coordinates, written as DATA for downstream analyses (PROVENANCE rows; the spectral
 ### communities feed python/connectivity/peptide_sharing_connectivity.py and so numbers.R):
 ###   per-neuron     data/{banc,fafb}/{banc,fafb}_spectral_umap_soma_dcv.csv
-###   per cell type  data/{banc,fafb}/{banc,fafb}_spectral_umap_celltype_soma_dcv.csv
+###   per cell type  data/derived/clusters/{banc,fafb}_spectral_umap_celltype_soma_dcv.csv
 ###   joint BANC+FAFB (cocoa/coconatfly: each cell type described by its IN+OUT connectivity to
 ###   the cell types SHARED across both datasets, PCA(30)): data/combined_spectral_umap_soma_dcv.csv
 ### The 30 soma_dcv_spectral_umap_* panels this script used to draw were on no page and were
@@ -16,7 +16,7 @@
 ### PCA(30) before the combined UMAP.
 ### CLUSTERING is done in FEATURE space, not on the 2D UMAP:
 ###   - cell-type & combined: dynamicTreeCut (Ward.D2 + cutreeHybrid), as in the
-###     graph-cosine-clustering skill / panels_dcv_influence_umap.py.
+###     graph-cosine-clustering skill / influence_fingerprint_clusters.py.
 ###   - per-neuron (75k / 43k nodes): a full NxN distance matrix for cutreeHybrid
 ###     is infeasible (~45 GB / 15 GB), so kmeans on the spectral eigenvectors is
 ###     retained (the standard final step of spectral clustering).
@@ -270,7 +270,7 @@ banc_ct_meta <- banc.dcv %>%
 banc_id2ct <- setNames(banc.dcv$cell_type, as.character(banc.dcv$banc_root_id))
 run_celltype_umap("BANC", banc_id2ct, banc_ct_meta, banc_el,
                   "data/banc/banc_spectral_embedding_celltype.rds",
-                  "data/banc/banc_spectral_umap_celltype_soma_dcv.csv",
+                  "data/derived/clusters/banc_spectral_umap_celltype_soma_dcv.csv",
                   "BANC connectome — cell-type spectral UMAP",
                   "soma_dcv_spectral_umap_celltype_banc", region = TRUE)
 
@@ -283,7 +283,7 @@ fafb_ct_meta <- fafb.meta %>%
 fafb_id2ct <- setNames(fafb.meta$cell_type, as.character(fafb.meta$root_783))
 run_celltype_umap("FAFB", fafb_id2ct, fafb_ct_meta, fafb.edgelist,
                   "data/fafb/fafb_spectral_embedding_celltype.rds",
-                  "data/fafb/fafb_spectral_umap_celltype_soma_dcv.csv",
+                  "data/derived/clusters/fafb_spectral_umap_celltype_soma_dcv.csv",
                   "FAFB connectome — cell-type spectral UMAP",
                   "soma_dcv_spectral_umap_celltype_fafb", region = FALSE)
 

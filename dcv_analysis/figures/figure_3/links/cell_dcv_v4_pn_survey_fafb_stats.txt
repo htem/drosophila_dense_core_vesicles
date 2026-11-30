@@ -2,9 +2,9 @@ Survey raster, repaired: held-out order, caliber-weighted chance, soma-edge chec
 --------------------------------------------------------------------------------------------------
 Date: 2026-11-10 20:17:49
 
-Producer: R/figures/panels_fig3_v4_trunk.R; matrices python/f3r_trunk_pn_survey2.py (Figure 3 scientific review 2026-11-11).
+Producer: R/figures/panels_primary_neurite.R; matrices python/presynapse/primary_neurite_survey2.py (Figure 3 scientific review 2026-11-11).
 Rows: DCV-rich FAFB cell types with >= 1 included neuron on each side. Order = mean soma-pile score (profile PC1,
-R/analysis/f3r_trunk_pn_profiles.R) of the type's LEFT neurons; the raster shows its RIGHT neurons only, so the order is not
+R/analysis/primary_neurite_profiles.R) of the type's LEFT neurons; the raster shows its RIGHT neurons only, so the order is not
 the displayed statistic. Columns: 20 bins of s / L (soma edge 0 -> primary-neurite end 1); color: NP-DCVs per um (type mean of
 right neurons), log scale clipped to 0.1-30. Right facet: the same right neurons, NP-DCVs shuffled within the neurite with
 probability pi r^2 x length (SWC radius), B = 20, mean. Included: primary neurite >= 30 um, soma root, >= 10 NP-DCVs on it and a

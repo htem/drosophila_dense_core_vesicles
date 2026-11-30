@@ -8,14 +8,14 @@ python/connectivity/proctolin_motor_enrichment.py is a per-gene summary without 
 non-motor neurons, a Fisher test within motor neurons, and the depth-matched (ds_) versions where the cache has them.
 
     python3 python/single_cell/proctolin_vglut_codetection.py
-Writes: data/single_cell/proctolin_vglut_codetection.csv
+Writes: data/derived/single_cell/proctolin_vglut_codetection.csv
 """
 import os, sys
 import pandas as pd
 from scipy.stats import fisher_exact
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join("data", "single_cell", "proctolin_vglut_codetection.csv")
+OUT = os.path.join("data", "derived", "single_cell", "proctolin_vglut_codetection.csv")
 MOTOR = ["det_rhea", "det_futsch", "det_twit"]
 
 

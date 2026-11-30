@@ -28,7 +28,7 @@
 suppressMessages({ library(dplyr); library(ggplot2) })
 
 if (!exists("peptidergic_class")) source("R/process/peptidergic_classes.R")
-if (!exists(".hx_log_labels")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 
 # COLOURS COME FROM settings/paper_colours.csv, NOT FROM LITERALS (ASB, 2026-09-28: "Make sure
 # all colours in this figure are chosen from paper_colours.csv in settings/, to keep the palette
@@ -111,7 +111,7 @@ panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAG
   # measure. It is reached only if the RDS lacks `metric`; if that ever happens the axis label
   # follows MET and stays truthful, but the threshold would not match the quantity -- so treat a
   # fallback here as a broken RDS, not a default.
-  tp <- if (dataset == "banc") "data/cell_dcv_threshold_banc.rds" else "data/cell_dcv_threshold.rds"
+  tp <- if (dataset == "banc") "data/thresholds/cell_dcv_threshold_banc.rds" else "data/thresholds/cell_dcv_threshold.rds"
   # THE DENSITIES MUST COME FROM THE SAME MODEL AS THE THRESHOLD. Pairing a v2 table with a v1
   # cut once reported 55 sensory neurons against the published 8,736. Both sides are production.
   dp <- if (dataset == "banc") "data/banc/banc_888_axonal_dcv_density.csv" else
@@ -488,7 +488,7 @@ panel_dcv_rich_by_region <- function() {
   # measurement. The census rate travels in the same file as `frac_rich_celltype_median` and is
   # quoted in the sidecar, so figure 1's number stays reachable and the ~1.2-point offset is
   # visible rather than inferred.
-  .rr_f <- "data/single_cell/dcv_rich_region_rates.csv"
+  .rr_f <- "data/derived/single_cell/dcv_rich_region_rates.csv"
   if (!file.exists(.rr_f))
     stop("panel_dcv_rich_by_region: ", .rr_f, " is absent. Run\n",
          "  Rscript R/analysis/population_dcv_rich_fraction.R\n",
@@ -567,7 +567,7 @@ panel_dcv_rich_by_region <- function() {
   # fraction of CELLS the rule calls, not the unweighted mean over populations. The two
   # weightings differ most where populations are smallest (the optic lobe's 525 cell types,
   # median 26 neurons), which is exactly where a mixed comparison used to mislead.
-  .tf <- "data/single_cell/cord_rule_transfer.csv"
+  .tf <- "data/derived/single_cell/cord_rule_transfer.csv"
   tr <- readr::read_csv(.tf, show_col_types = FALSE, progress = FALSE)
   tr <- tr[as.logical(tr$transferable) & as.logical(tr$chosen) &
            grepl("thinned", tr$normalisation), ]
@@ -606,7 +606,7 @@ panel_dcv_rich_by_region <- function() {
   #
   # LARVA is drawn. EMBRYO IS NOT, AND MUST NOT BE FAKED: there is no embryo single-cell dataset
   # in neuroanat/insect_single_cell_rna_seq (every catalog row is adult, pupal or larval), so
-  # there is nothing to put in that facet. python/single_cell/fig2e_developmental_arms.py says the same in
+  # there is nothing to put in that facet. python/single_cell/developmental_arms.py says the same in
   # its docstring and writes no embryo row. If an embryo atlas is fetched, that producer gains a
   # row and this block picks it up with no change here.
   #
@@ -620,7 +620,7 @@ panel_dcv_rich_by_region <- function() {
   # contradicted both the sidecar it points at and the commit message that shipped it. Deriving it
   # here from the same file the sidecar quotes means the two cannot disagree again.
   .devfold <- NA_real_
-  .sweep <- "data/single_cell/developmental_depth_sweep.csv"
+  .sweep <- "data/derived/single_cell/developmental_depth_sweep.csv"
   if (file.exists(.sweep)) {
     sw <- readr::read_csv(.sweep, show_col_types = FALSE, progress = FALSE)
     sw <- sw[grepl("16", sw$stage), , drop = FALSE]
@@ -633,7 +633,7 @@ panel_dcv_rich_by_region <- function() {
     }
   }
 
-  .dev <- "data/single_cell/developmental_rule_arms.csv"
+  .dev <- "data/derived/single_cell/developmental_rule_arms.csv"
   if (file.exists(.dev)) {
     dv <- readr::read_csv(.dev, show_col_types = FALSE, progress = FALSE)
     dv <- dv[as.logical(dv$drawn), , drop = FALSE]
@@ -650,7 +650,7 @@ panel_dcv_rich_by_region <- function() {
       .col <- if (grepl("Nplp1", .rule, fixed = TRUE)) "Nplp1_pct" else "trio_ge2_pct"
       if (!.col %in% names(dv))
         stop("panel_dcv_rich_by_region: the chosen rule is '", .rule, "' but ", .dev,
-             " has no '", .col, "' column. Re-run python/single_cell/fig2e_developmental_arms.py, which must ",
+             " has no '", .col, "' column. Re-run python/single_cell/developmental_arms.py, which must ",
              "score whatever rule the regional bars use -- do NOT fall back to the other column.")
       # `frac`, NOT `pct`. At this point in the function d carries frac/n/n_types and pct does
       # not exist yet -- it is derived as `d$pct <- 100 * d$frac` about forty lines below. A first
@@ -834,17 +834,17 @@ isTRUE_or_false <- function(x) !is.na(x) & x
 # S4(h): one example neuron of each of the two most DCV-rich BRAIN and NERVE-CORD afferent types of (g),
 # with the locations of all detected NP-DCVs as dots on the mesh, scaled by detection size, and an
 # independent scale bar for each.
-#   types   -- ranked on the BANC axonal cut's own type medians (data/cell_dcv_threshold_banc.rds);
+#   types   -- ranked on the BANC axonal cut's own type medians (data/thresholds/cell_dcv_threshold_banc.rds);
 #              region = where most of the type's neurons are annotated. Brain CB4246
 #              (84.8 per um3) and SNcb01 (71.4); nerve cord SNabg11 (120.4, the top type) and SAxx02 (106.3).
 #   neuron  -- pinned to the record in SENS_EX_DCV (right side, most input + output connections when first picked).
 #   DCVs    -- NP whole-cell detections under the final class call (fig3final flags), on a grey mesh;
 #              SENS_EX_DCV is written on O2 by O2 script fig5_bouton_insets.py, whose rule is printed in its docstring.
 #   EM inset -- one bouton of each neuron, by the same script: SENS_EX_EM (PNGs) and SENS_EX_BOUTON (site, masks, presynapses).
-SENS_EX_DCV <- "data/banc/sensory_example_np_dcv_banc.csv.gz"
+SENS_EX_DCV <- "data/derived/presynapse/sensory_example_np_dcv_banc.csv.gz"
 SENS_EX_EM <- "data/banc/sensory_bouton_em"
-SENS_EX_BOUTON <- "data/banc/sensory_example_bouton_em_coords.csv"
-SENS_EX_PRESYN <- "data/banc/sensory_example_presynapses_banc.csv.gz"   # every presynaptic site, drawn in red on the mesh
+SENS_EX_BOUTON <- "data/derived/presynapse/sensory_example_bouton_em_coords.csv"
+SENS_EX_PRESYN <- "data/derived/presynapse/sensory_example_presynapses_banc.csv.gz"   # every presynaptic site, drawn in red on the mesh
 # Figure 5(b) view geometry, in SAVED inches (x 0.625 on the page). ASB 2026-11-09: "can the neuron meshes be larger and the
 # EM cut outs be larger". ONE COLUMN of four views, each the neuron (its name band above it) on the left and its EM disc on
 # the right, so a mesh spans most of the 5/12 slot instead of half of it; each mesh is cropped to its OWN aspect ratio
@@ -1106,7 +1106,7 @@ build_sensory_examples_panel <- function() {
   save_panel(pe, "cell_dcv_sensory_examples_banc", w, h, fig = "figure_1", h_main = h)
   write_stat_sidecar(file.path("figures", "figure_1", "links", "cell_dcv_sensory_examples_banc"),
                      "Figure 5(b): example neurons of the most DCV-rich brain and nerve-cord afferent types, with an EM inset at one bouton",
-                     c("Types ranked on the BANC axonal cut's type medians (data/cell_dcv_threshold_banc.rds), all detections per um3 of axon.",
+                     c("Types ranked on the BANC axonal cut's type medians (data/thresholds/cell_dcv_threshold_banc.rds), all detections per um3 of axon.",
                        "Neuron: right side, most input + output connections. Dots: every NP whole-cell detection (fig3final flags), one glyph size per view (not to scale).",
                        "Inset: the axonal NP-DCV with a presynapse within 1 um and the most axonal NP-DCVs within 1 um (3D); the section near it holding a presynapse with the most NP-DCV profiles; 2 um field (O2 script fig5_bouton_insets.py).",
                        "Inset masks: filled, NP-DCV profiles on the drawn section; dashed outlines, the neuron's NP-DCVs on the sections immediately above and below that the drawn section does not cut (ASB 2026-11-09)."),
@@ -1132,7 +1132,7 @@ build_figure5_sensory_row <- function(with_subclass = FALSE) {
 
 # Trio and amon rho over the 30 thinning draws, read from the table so the text cannot drift from it. The last
 # line of the return says whether the two rules' ranges overlap, computed rather than asserted.
-.thinning_range_lines <- function(f = "data/derived/fig2a_trio_thinning_stability.csv") {
+.thinning_range_lines <- function(f = "data/derived/single_cell/trio_thinning_stability.csv") {
   draws <- read.csv(f, stringsAsFactors = FALSE)
   one_rule <- function(region, rule) draws[draws$region == region & draws$rule == rule, ]
   regions <- c("nerve cord", "central brain", "optic lobe")
@@ -1187,7 +1187,7 @@ build_peptidergic_class_panels <- function() {
       c("THE RULE is the SWITCH TERM (amon alone and the processing trio are the alternatives)",
         "-- Nplp1 detected after thinning every atlas",
         "to a common 2,817 UMI. The trio is still computed and its best form travels in",
-        "data/single_cell/cord_rule_transfer.csv as an unchosen audit row, because the comparison",
+        "data/derived/single_cell/cord_rule_transfer.csv as an unchosen audit row, because the comparison",
         "between the two IS the argument.",
         "",
         "WHY. The trio measures CAPACITY, and capacity is regionally flat -- 7B2 is detected in",
@@ -1258,7 +1258,7 @@ build_peptidergic_class_panels <- function() {
         "stability is UNMEASURED rather than established. Its LEVEL is stable to +/-0.05 pts over",
         "20 draws; the rank agreement is the untested quantity.",
         "The trio/amon comparison that follows: the rho drawn is the seed-1 draw; over 30 draws",
-        "(data/derived/fig2a_trio_thinning_stability.csv) the medians and ranges are",
+        "(data/derived/single_cell/trio_thinning_stability.csv) the medians and ranges are",
         .thinning_range_lines(),
         "The drawn cord rho is at the top of its range and the drawn brain rho is near its median.",
         "amon's optic-lobe rho crosses zero across draws; the trio's does not cross zero anywhere.",
@@ -1268,7 +1268,7 @@ build_peptidergic_class_panels <- function() {
         "over 525 named BANC types) and 9.2% (unweighted over the 40 types the transcriptome",
         "covers). The bar drawn and the rho printed under it were computed against different",
         "observed sets. Both soma bars are now the PER-NEURON rate on each connectome's own",
-        "threshold, from data/single_cell/dcv_rich_region_rates.csv, which is the same quantity",
+        "threshold, from data/derived/single_cell/dcv_rich_region_rates.csv, which is the same quantity",
         "the rho's target uses. BANC is the reference connectome because it is the only one",
         "carrying all three regions, so brain, cord and optic share one threshold.",
         sprintf("  BANC thresholds: one value, %.6g. FAFB: %.6g.",
@@ -1293,10 +1293,10 @@ build_peptidergic_class_panels <- function() {
         "  peripheral, so the cell model calls a type rich, never an individual neuron.",
         "  Transcriptome bar: cell-weighted over the cells deep enough to thin.",
         "",
-        "Sources: data/single_cell/dcv_rich_region_rates.csv (R/analysis/population_dcv_rich_fraction.R)",
-        "         data/single_cell/cord_rule_transfer.csv (python/single_cell/three_region_rule_calibration.py)",
-        "         data/derived/fig2a_trio_rule_forms.csv -- the two rejected detection forms",
-        "         data/derived/fig2a_trio_thinning_stability.csv -- rho across 30 thinning draws"),
+        "Sources: data/derived/single_cell/dcv_rich_region_rates.csv (R/analysis/population_dcv_rich_fraction.R)",
+        "         data/derived/single_cell/cord_rule_transfer.csv (python/single_cell/three_region_rule_calibration.py)",
+        "         data/derived/single_cell/trio_rule_forms.csv -- the two rejected detection forms",
+        "         data/derived/single_cell/trio_thinning_stability.csv -- rho across 30 thinning draws"),
       table = as.data.frame(s0$tr[, c("apply_region", "rule_gene", "n_populations", "n_cells",
                                       "predicted_frac_cellweighted", "predicted_frac_pooled",
                                       "observed_frac_pooled", "observed_frac_neuronweighted",

@@ -8,7 +8,7 @@ Edges below MIN_SYN (the collaborator's threshold) are dropped; prints a spot-ch
 totals against the collaborator's chart.
 
 Input  data/banc/banc_888_annotations_cache.feather, data/banc/banc_888_edgelist_simple_v3.feather
-Output data/banc/nsc_andn_connectivity.csv
+Output data/derived/connectivity/nsc_andn_connectivity.csv
 Run    python3 python/connectivity/nsc_andn_connectivity.py
 """
 import os
@@ -18,7 +18,7 @@ import pyarrow.feather as fe
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
 EL = "data/banc/banc_888_edgelist_simple_v3.feather"
-OUT = "data/banc/nsc_andn_connectivity.csv"
+OUT = "data/derived/connectivity/nsc_andn_connectivity.csv"
 SOURCE = {"ascending", "descending"}
 
 

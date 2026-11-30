@@ -7,7 +7,7 @@ Thinning: binomial per cell to 2,817 UMI, cells below it excluded. The panel dra
 Seed spread: every test repeated over seeds 1-100; median, minimum and maximum P are below. Quote the median; a single seed is one draw.
 Seed 1, all stages: R P = 0.06522; producer (scipy) P = 0.06522.
 Primary is the deeper-sequenced class: p_native is the same test without thinning. Cells at or above the depth: primary 49,844, early secondary 9,817, secondary 159,001.
-Source: data/single_cell/cachero_birthtime_nplp1_thinning.csv, written by python/cachero_birthtime_scores.py.
+Source: data/derived/single_cell/cachero_birthtime_nplp1_thinning.csv, written by python/single_cell/cachero_birthtime_scores.py.
 
 |scope      | n_hemilineages| primary_pct| secondary_pct| p_seed1| p_median|  p_min| p_max| n_seeds_below_0.05| n_seeds| p_native|
 |:----------|--------------:|-----------:|-------------:|-------:|--------:|------:|-----:|------------------:|-------:|--------:|

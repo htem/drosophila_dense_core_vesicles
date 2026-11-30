@@ -500,7 +500,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
     g <- g + anatomy_points(mesh_pts, anat_size,
                             colour = if (is.null(neuron_colour)) house_col("mark") else neuron_colour)
     if (!is.null(dcv_pts)) g <- g + dcv_points(dcv_pts, anat_size, colour = paper_col("dcv_em"))
-    # Circular EM inset at one soma, made by python/build_exemplar_em_insets.py. Warn
+    # Circular EM inset at one soma, made by python/em_panels/build_exemplar_em_insets.py. Warn
     # (not message) when it is missing: the supplement legend says every tile has one.
     inset_png <- file.path("figures", SAVE_FIG, "links", ds$out_dir,
                            paste0("em_inset_", gsub("[^0-9A-Za-z_.-]", "_", ct), ".png"))
@@ -513,7 +513,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
       ct %in% utils::read.csv(em_coords, stringsAsFactors = FALSE)$cell_type
     redo <- paste0("re-run on O2: DCV_EM_NP_ONLY=1 O2 script export_em_coords_v6.py insets_",
                    ds$name, " (the flag keeps the NP-only draw; the exporter draws every kind by ",
-                   "default since 2026-10-28), then python3 python/build_exemplar_em_insets.py ", ds$name, ".")
+                   "default since 2026-10-28), then python3 python/em_panels/build_exemplar_em_insets.py ", ds$name, ".")
     if (file.exists(inset_png) && !in_export) {
       warning("EM inset for ", ct, " is STALE: ", inset_png, " exists but ", ct, " is not in ",
               em_coords, ", so it came from an older export. Panel built WITHOUT it; ", redo,

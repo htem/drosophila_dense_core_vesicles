@@ -10,13 +10,13 @@
 # for a 19,310-gene scan and is why the panel draws the significance threshold rather than
 # implying every ranked gene is real.
 #
-# Input : data/single_cell/hemilineage_dcv_gene_scan.csv (python/single_cell/hemilineage_dcv_gene_scan.py).
+# Input : data/derived/single_cell/hemilineage_dcv_gene_scan.csv (python/single_cell/hemilineage_dcv_gene_scan.py).
 # The rule-agreement panel (question 1) was on no page and was retired on 2026-10-24.
 #   source("R/startup/load_light.R"); source("R/figures/panels_hemilineage_gene_scan.R")
 #   build_hemilineage_gene_scan_panels()
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-HGS_SCAN  <- "data/single_cell/hemilineage_dcv_gene_scan.csv"
+HGS_SCAN  <- "data/derived/single_cell/hemilineage_dcv_gene_scan.csv"
 HGS_FIG   <- "figure_1"
 
 
@@ -198,7 +198,7 @@ panel_hgs_volcano <- function() {
     theme_house(legend = "bottom")
 }
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_hemilineage_gene_scan_panels <- function() {
   p2 <- panel_hgs_volcano()
   if (!is.null(p2)) {
@@ -225,13 +225,13 @@ build_hemilineage_gene_scan_panels <- function() {
         "spans 3.3-fold and the partials barely move, so this is not a library-size artefact.",
         "CAUTION: n = 32 is small for a 7,290-gene scan, and the split-half column shows some",
         "hits can be unstable; read the split-half column beside any hit before quoting it.",
-        "Source: data/single_cell/hemilineage_dcv_gene_scan.csv",
+        "Source: data/derived/single_cell/hemilineage_dcv_gene_scan.csv",
         "  (python/single_cell/hemilineage_dcv_gene_scan.py)"))
   }
   invisible(p2)
 }
 
-HGS_CAL  <- "data/single_cell/three_region_rule_calibration.csv"
+HGS_CAL  <- "data/derived/single_cell/three_region_rule_calibration.csv"
 
 #' Does a calibrated expression rule reproduce the connectome's DCV-rich rates?
 panel_cell_rule_calibration <- function() {
@@ -604,7 +604,7 @@ build_cell_rule_panels <- function() {
         "ALL THREE ARMS ARE NOW cp10k, and every scored gene is measured per cell in all three",
         "(ASB, 2026-09-09). The brain comes from GSE298900's counts layer for that reason.",
         "Ambiguous mappings are POOLED ON BOTH SIDES (ASB, 2026-09-08).",
-        "Source: data/single_cell/three_region_rule_calibration.csv",
+        "Source: data/derived/single_cell/three_region_rule_calibration.csv",
         "  (python/single_cell/three_region_rule_calibration.py)"))
   }
   invisible(p1)

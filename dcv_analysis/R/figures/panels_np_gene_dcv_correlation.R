@@ -68,7 +68,7 @@ NGD_CLIP <- 4
 #' Soma arms are called on the type's soma NP-DCV density (`dcv_np_density`).
 .ngd_dcv_rich <- function(arm, dcv_density, dcv_np_density) {
   th_soma <- dcv_rich_cut("fafb")$cut
-  th_axon <- readRDS("data/cell_dcv_threshold.rds")$threshold
+  th_axon <- readRDS("data/thresholds/cell_dcv_threshold.rds")$threshold
   ifelse(arm == "ORN", dcv_density >= th_axon, dcv_np_density >= th_soma)
 }
 
@@ -105,7 +105,7 @@ NGD_CLIP <- 4
 #' which pairs a transcriptome cluster with OUR EM measurement of the named cell type. Two of
 #' the four carried the only central-complex SIFa signal at producer level, which is what
 #' surfaced it (ASB, 2026-08-28).
-NGD_EXCLUDED <- "data/single_cell/np_celltype_excluded.csv"
+NGD_EXCLUDED <- "data/derived/single_cell/np_celltype_excluded.csv"
 .ngd_excluded_note <- function() {
   if (!file.exists(NGD_EXCLUDED)) return("")
   e <- readr::read_csv(NGD_EXCLUDED, show_col_types = FALSE)
@@ -146,7 +146,7 @@ NGD_EXCLUDED <- "data/single_cell/np_celltype_excluded.csv"
 #' it already covers all 20 Aso types; one Aso line can name several connectome types
 #' (KC-a/b -> KCab, KCab-p), which is exactly what the EM measure pools, so the label lists them.
 #' Long fan-outs are truncated with a count rather than silently cut -- KC-g names five.
-NGD_MB_MAP <- "data/single_cell/mb_aso2019_type_map.csv"
+NGD_MB_MAP <- "data/derived/single_cell/mb_aso2019_type_map.csv"
 .ngd_mb_label <- function(aso) {
   if (!file.exists(NGD_MB_MAP)) {
     warning("panels_np_gene_dcv_correlation: ", NGD_MB_MAP, " ABSENT -- MB rows keep their Aso ",
@@ -161,7 +161,7 @@ NGD_MB_MAP <- "data/single_cell/mb_aso2019_type_map.csv"
   }, character(1), USE.NAMES = FALSE)
 }
 
-NGD_AMBIENT <- "data/single_cell/ambient_transcript_audit.csv"
+NGD_AMBIENT <- "data/derived/single_cell/ambient_transcript_audit.csv"
 .ngd_ambient <- function(genes) {
   if (!file.exists(NGD_AMBIENT)) {
     warning("panels_np_gene_dcv_correlation: ", NGD_AMBIENT, " ABSENT -- the ambient strip is ",
@@ -248,7 +248,7 @@ ngd_load <- function() {
   tm
 }
 
-if (!exists(".hx_not_measured")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w, .hx_not_measured)
+if (!exists(".hx_not_measured")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w, .hx_not_measured)
 build_np_gene_dcv_correlation_panel <- function() {
   tm <- ngd_load(); dropped <- attr(tm, "dropped")
   # COLUMN COVERAGE RULE (ASB 2026-11-10): drop a gene measured in fewer than half of the drawn row blocks, BEFORE
@@ -619,9 +619,9 @@ build_np_gene_dcv_correlation_panel <- function() {
     "Per-gene expression (fold over whole atlas) vs cell-type DCV density, five atlases",
     c("Fill = log2((type mean cp10k + 1) / (whole-atlas mean cp10k + 1)), python/single_cell/np_expression_vs_atlas.py.",
       "Rows = cell types with an EM measure, labels in ink; the dashed gold-brown rule marks DCV-rich (type median >= threshold:",
-      sprintf("  soma NP-DCV density %.3g [data/peptidergic_threshold.rds], axonal per-um %.3g [data/cell_dcv_threshold.rds]).",
-              readRDS("data/peptidergic_threshold.rds")$threshold,
-              readRDS("data/cell_dcv_threshold.rds")$threshold),
+      sprintf("  soma NP-DCV density %.3g [data/thresholds/peptidergic_threshold.rds], axonal per-um %.3g [data/thresholds/cell_dcv_threshold.rds]).",
+              readRDS("data/thresholds/peptidergic_threshold.rds")$threshold,
+              readRDS("data/thresholds/cell_dcv_threshold.rds")$threshold),
       "Columns = curated neuropeptides | known machinery | 15 held-out machinery-tracking genes | Arc capsids.",
       sprintf("Coverage rule: a gene is drawn only if measured in >= %d of the %d row blocks; dropped: %s.",
               .min_arms, length(.row_arms), if (length(cov_dropped)) paste(cov_dropped, collapse = ", ") else "none"),

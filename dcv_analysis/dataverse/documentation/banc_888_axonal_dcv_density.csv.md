@@ -75,7 +75,7 @@ x = pd.read_csv("banc_888_axonal_dcv_density.csv", dtype={"id": str})
 
 ## Notes
 
-- 189,740 neurons. `n_dcv_total` equals `dcv_count` in `data/derived/supplemental_data_np_banc.csv.gz` for every neuron, so this counts all metric classes, with no class filter.
+- 189,740 neurons. `n_dcv_total` equals `dcv_count` in `data/derived/supplemental_data/supplemental_data_np_banc.csv.gz` for every neuron, so this counts all metric classes, with no class filter.
 - `volume_nm3` matches `banc_888_metrics.feather`, not the annotation meta.
 - Rows with `has_swc` FALSE have no compartments or densities.
 - Read ids as text (README, "Identifiers").

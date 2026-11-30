@@ -32,14 +32,14 @@ import numpy as np
 
 # DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it (f3r_np, 2026-11-09).
 REPO   = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-COHORT = os.path.join(REPO, "data/fafb/cell_dcv_extrasynaptic_per_neuron.csv")
+COHORT = os.path.join(REPO, "data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv")
 SWCDIR = os.path.join(REPO, "data/fafb/swc_cache")
 SYN    = os.path.join(REPO, "data/fafb/fafb_783_synapses.parquet")
 DCV    = os.path.join(REPO, "data/fafb/fafb_783_cell_dcv_v2_detections.parquet")
 CACHE  = os.path.join(REPO, "data/cache/transit")
 META   = os.path.join(REPO, "data/fafb/fafb_783_meta.feather")
 COMMIT = os.path.join(REPO, "data/derived/fig4_transit_per_neuron.csv")
-OUT    = os.path.join(REPO, "data/fafb/fafb_783_transit_excess_by_compartment.csv")
+OUT    = os.path.join(REPO, "data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv")
 
 UM          = 1000.0   # SWC and both detection tables are in NANOMETRES
 SOMA_UM     = 5.0      # perisomatic: within this geodesic distance of the SWC root
@@ -115,7 +115,7 @@ def stage_dcv(ids, flags=None):
     keep_g = None
     if flags:
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        from fig3_enrichment_decay import np_group_ids      # one implementation of the is_np filter
+        from presynapse.arbour_enrichment_decay import np_group_ids      # one implementation of the is_np filter
         keep_g = np_group_ids(flags)
     print(f"  detections: {DCV}" + (f", restricted to is_np of {flags}" if flags else ", NO NP filter"), flush=True)
     rc, xyz, n, n_seen = [], [], 0, 0

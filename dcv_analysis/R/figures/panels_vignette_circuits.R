@@ -146,8 +146,8 @@ edge_width_scale <- function(k) {
 # --- soma NP-DCV percentile per cell type, the census recipe -------------------------------
 # ON SOMA NP-DCV DENSITY since 2026-11-28: the DCV-rich cut the fill steps at is fitted on that
 # column (dcv_rich_density_col()), so the fill and the step are one metric.
-.np_col_fafb <- dcv_rich_density_col("fafb", readRDS("data/peptidergic_threshold.rds"))
-.np_col_banc <- dcv_rich_density_col("banc", readRDS("data/peptidergic_threshold.rds"))
+.np_col_fafb <- dcv_rich_density_col("fafb", readRDS("data/thresholds/peptidergic_threshold.rds"))
+.np_col_banc <- dcv_rich_density_col("banc", readRDS("data/thresholds/peptidergic_threshold.rds"))
 pct_fafb <- fafb.meta %>% mutate(.np = .data[[.np_col_fafb]]) %>%
   filter(!is.na(cell_type), cell_type != "", !is.na(.np), .np > 0) %>%
   group_by(cell_type) %>% summarise(med = median(.np), .groups = "drop") %>%
@@ -161,7 +161,7 @@ pct_banc <- banc.dcv %>%
 pct_tbl <- bind_rows(pct_fafb, pct_banc) %>% dplyr::select(dataset, cell_type, dcv_pct)
 # where the DCV-rich cut falls in the type-percentile scale, per connectome (the fill scale
 # steps sharply there: ASB 2026-08-22, "a bit non linear with a sharp transition around our threshold")
-th <- readRDS("data/peptidergic_threshold.rds")
+th <- readRDS("data/thresholds/peptidergic_threshold.rds")
 thr_pct <- c(fafb = 100 * mean(pct_fafb$med <= th$threshold),
              banc = 100 * mean(pct_banc$med <= th$banc_threshold))
 message(sprintf("DCV-rich cut at the %.1f (FAFB) / %.1f (BANC) percentile of cell-type medians", thr_pct[["fafb"]], thr_pct[["banc"]]))
@@ -195,7 +195,7 @@ dcv_fill_scale <- function(thr, ...) {
 }
 
 # Afferents have no soma in the volume; the paper scores SENSORY types on the FAFB cell model
-# (axonal detections per CUBIC micrometre of axon, threshold data/cell_dcv_threshold.rds,
+# (axonal detections per CUBIC micrometre of axon, threshold data/thresholds/cell_dcv_threshold.rds,
 # Figure 2h). Those calls mark the afferent triangles on every panel, BANC included, because
 # the type names are shared and the measurement exists in one connectome only.
 #
@@ -213,11 +213,11 @@ dcv_fill_scale <- function(thr, ...) {
 # dcv_rich may carry NA for a type with too few neurons; NA must read as "not rich", never
 # propagate into the ring test.
 isTRUE_vec <- function(x) !is.na(x) & x
-.cthr_path <- "data/cell_dcv_threshold.rds"   # read a v1 companion until the sensory arm left its v1 pin on 2026-10-21, when the reannot_v2 cell export brought the afferents
+.cthr_path <- "data/thresholds/cell_dcv_threshold.rds"   # read a v1 companion until the sensory arm left its v1 pin on 2026-10-21, when the reannot_v2 cell export brought the afferents
 .cthr <- if (file.exists(.cthr_path)) readRDS(.cthr_path) else NULL
 sens_thr <- if (is.null(.cthr)) NA_real_ else .cthr$threshold
 if (is.null(.cthr) || !"sensory_types" %in% names(.cthr)) {
-  warning("data/cell_dcv_threshold.rds is absent or carries no `sensory_types` table -- NO ",
+  warning("data/thresholds/cell_dcv_threshold.rds is absent or carries no `sensory_types` table -- NO ",
           "afferent can be marked axon-DCV-rich, and the black ring the panel subtitle ",
           "documents will be drawn nowhere. Do NOT re-derive the call from ",
           "`cell_dcv_density_um`: that column is per um of CABLE and the RDS threshold is per ",

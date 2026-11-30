@@ -265,10 +265,10 @@ build_hemilineage_combined <- function() {
   # the FAFB soma cut on FAFB brain, the BANC soma cut on both BANC facets, and the
   # nerve facet none (no cut is fitted on per-cable whole-cell density). One cut drawn across
   # all four would be wrong on three of them.
-  .thr <- tryCatch(readRDS("data/peptidergic_threshold.rds"), error = function(e) { warning("panels_hemilineage_readable.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+  .thr <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds"), error = function(e) { warning("panels_hemilineage_readable.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   cuts <- NULL
   if (is.null(.thr)) {
-    warning("hemilineage panel: data/peptidergic_threshold.rds is absent -- the DCV-rich lines ",
+    warning("hemilineage panel: data/thresholds/peptidergic_threshold.rds is absent -- the DCV-rich lines ",
             "are OMITTED rather than drawn at a guess.", call. = FALSE)
   } else {
     cuts <- data.frame(
@@ -469,7 +469,7 @@ if (!exists("save_panel"))
 # w and h explicitly, which is why this is behaviour-preserving; checked with R's own
 # parser, not by grep.
 # ---------------------------------------------------------------------------
-if (!exists(".hx_log_labels")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers
+if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
 main <- function() {
   # The combined FAFB+BANC panel is what supplement-6 assembles (ASB, 2026-08-10);
   # taller than the retired per-dataset pair so the ~3x21 rows can breathe.

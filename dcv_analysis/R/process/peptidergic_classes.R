@@ -5,7 +5,7 @@
 # and apply it consistently, so every panel calls `peptidergic_class()` rather than combining
 # `flow` and `super_class` its own way.
 #   1. SENSORY   -- afferents. Somata are peripheral, so soma DCV is NA; scored on FAFB axonal
-#                   cell DCV against data/cell_dcv_threshold.rds (R/process/cell_dcv_threshold.R).
+#                   cell DCV against data/thresholds/cell_dcv_threshold.rds (R/process/cell_dcv_threshold.R).
 #   2. INTRINSIC -- flow == "intrinsic".
 #   3. EFFERENT  -- motor and visceral/circulatory neurons that leave the CNS.
 # Each rule takes the union of `flow` and `super_class` (neither is complete in both datasets);
@@ -47,18 +47,18 @@ neuron_flow_class <- function(data) {
 #' @param dataset  "fafb" or "banc". Chooses the soma-DCV column and threshold.
 #' @param cell_threshold  cell-DCV density above which a SENSORY cell type counts as DCV-rich.
 #'                 NULL (default) takes cell_dcv_sensory_threshold()$threshold if available.
-#' @param thr      the threshold object; defaults to data/peptidergic_threshold.rds.
+#' @param thr      the threshold object; defaults to data/thresholds/peptidergic_threshold.rds.
 #' @return factor with levels PEP_CLASS_LEVELS; NA for neurons that are not DCV-rich, or whose
 #'         class cannot be decided.
 peptidergic_class <- function(data, dataset = c("fafb", "banc"),
                               cell_threshold = NULL, thr = NULL) {
   dataset <- match.arg(dataset)
-  # Sensory-arm threshold: data/cell_dcv_threshold.rds via cell_dcv_sensory_threshold()
+  # Sensory-arm threshold: data/thresholds/cell_dcv_threshold.rds via cell_dcv_sensory_threshold()
   # (R/startup/cell_dcv_source.R). Its metric is read from the RDS, never typed here.
   if (is.null(cell_threshold) && exists("cell_dcv_sensory_threshold"))
     cell_threshold <- cell_dcv_sensory_threshold()$threshold
   if (is.null(thr)) {
-    p <- "data/peptidergic_threshold.rds"
+    p <- "data/thresholds/peptidergic_threshold.rds"
     if (!file.exists(p)) stop("peptidergic_class: ", p, " absent -- run R/process/compute_threshold.R")
     thr <- readRDS(p)
   }
@@ -98,7 +98,7 @@ peptidergic_class <- function(data, dataset = c("fafb", "banc"),
       # BANC: brain sensory types inherit the FAFB call via `fafb_cell_type` (agrees 100% with
       # per-neuron `fafb_match`). Nerve-cord sensory types have no FAFB counterpart and stay NA.
       .rich_fafb <- NULL
-      .st_path <- "data/cell_dcv_threshold.rds"
+      .st_path <- "data/thresholds/cell_dcv_threshold.rds"
       if (file.exists(.st_path)) {
         .st <- readRDS(.st_path)$sensory_types
         if (!is.null(.st) && all(c("fafb_name", "dcv_rich") %in% names(.st)))
@@ -250,7 +250,7 @@ pep_class_region_null <- function(data, dataset = c("fafb", "banc"), region_col 
 #' This is INHERITANCE, not independent confirmation in BANC: it shows the type exists in both
 #' connectomes and carries the FAFB call across. Reads `banc.meta.all` (DCV frames lack afferents).
 #' Returns counts, types present and matched root ids, or NULL if an input is missing.
-banc_sensory_peptidergic <- function(meta = NULL, thr_path = "data/cell_dcv_threshold.rds") {
+banc_sensory_peptidergic <- function(meta = NULL, thr_path = "data/thresholds/cell_dcv_threshold.rds") {
   if (is.null(meta)) {
     if (!exists("banc.meta.all"))
       stop("banc_sensory_peptidergic needs `banc.meta.all` (the UNFILTERED annotations). ",

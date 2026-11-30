@@ -79,8 +79,8 @@ BANC axon APL, right: 1.08 [1.03-1.14] (105 PNs, 1926 sites).
 BANC axon other, both: 0.91 [0.89-0.93] (491 PNs, 132288 sites).
 BANC axon other, left: 0.92 [0.89-0.94] (250 PNs, 63710 sites).
 BANC axon other, right: 0.90 [0.86-0.93] (241 PNs, 68578 sites).
-v3 ratio of pooled means (not within-PN) for receptor neurons at the dendrite, for continuity: see column fold_rom of data/derived/f3r_alrow/v4/f3r_alrow_v4_class_fold.csv.
-Source: data/derived/f3r_alrow/v4/f3r_alrow_v4_class_fold.csv (R/analysis/f3r_alrow_v4_tables.R).
+v3 ratio of pooled means (not within-PN) for receptor neurons at the dendrite, for continuity: see column fold_rom of data/derived/al_tbar_load/class_load/al_tbar_load_byclass_class_fold.csv.
+Source: data/derived/al_tbar_load/class_load/al_tbar_load_byclass_class_fold.csv (R/analysis/al_tbar_load_class_tables.R).
 
 |dataset |stratum |comp     |class              |  fold|  lo95|  hi95| n_pn| n_sites|
 |:-------|:-------|:--------|:------------------|-----:|-----:|-----:|----:|-------:|

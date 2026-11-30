@@ -1,6 +1,6 @@
 Date: 2026-11-11
-Producer: R/figures/f3r_comp_panels.R
-Arm drawn: main. Input data/derived/f3r_comp/f3r_comp_pooled.csv (R/analysis/f3r_compartment_shares.R).
+Producer: R/figures/compartment_panels.R
+Arm drawn: main. Input data/derived/compartment/compartment_pooled.csv (R/analysis/compartment_shares.R).
 Legend: Share of all mapped NP-DCVs by compartment, FAFB and BANC. Every neuron with at least one NP-DCV on the final call; roots annotated glia, trachea or not a neuron are left out. Each NP-DCV takes the compartment of the nearest 0.5 um piece of its neuron's split skeleton; soma = within 5 um geodesic (via the nearest skeleton node) or 10 um Euclidean of the skeleton root. Unsplit: neurons whose skeleton carries neither an axon nor a dendrite label, and unlabelled nodes. No skeleton: neurons with NP-DCVs but no skeleton. Drawn as one segment, undetermined = unsplit + no skeleton (ASB 2026-11-10).
 POOLED SHARES (drawn)
 FAFB: soma 22.8%; primary neurite 1.7%; linker 4.4%; dendrite 23.3%; axon 47.4%; unsplit 0.1%; no skeleton 0.2% (n = 158,177,149 NP-DCVs on 139,258 roots, 138,825 with a skeleton)

@@ -9,7 +9,7 @@
 # 2 (O2 script si_gallery_crops.py). Printed: super class, soma DCV density percentile and median soma DCV
 # count (afferents: axonal density percentile and median axonal DCV count), known peptides.
 # Which types: the census's soma call (supplemental_data_1, banc_rich) for every type with an
-# in-volume soma, and the axonal cut fitted for afferents (data/cell_dcv_threshold_banc.rds, drawn in
+# in-volume soma, and the axonal cut fitted for afferents (data/thresholds/cell_dcv_threshold_banc.rds, drawn in
 # S4(g)) for afferent types, whose somata lie outside the volume (ASB 2026-10-24). So a tile says
 # exactly what the paper's call says, on the basis the paper uses for that type.
 #
@@ -23,9 +23,9 @@ SI_DIR     <- Sys.getenv("DCV_SI_DIR", "figures/si_dcv_rich_gallery")
 SI_CENSUS  <- Sys.getenv("DCV_SI_CENSUS", "data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")
 SI_AXON    <- "data/banc/banc_888_axonal_dcv_density.csv"
 SI_NP      <- Sys.getenv("DCV_SI_NP", "data/si_gallery/si_gallery_np_final_banc.parquet")    # O2 script gallery_np_final_extract.py, final NP call
-SI_CELL_COUNTS <- "data/derived/supplemental_data_np_banc.csv.gz"   # whole-cell detections per neuron, v888 ids; O2 script supplemental_data_np_counts.py
+SI_CELL_COUNTS <- "data/derived/supplemental_data/supplemental_data_np_banc.csv.gz"   # whole-cell detections per neuron, v888 ids; O2 script supplemental_data_np_counts.py
 SI_NEURONS <- Sys.getenv("DCV_SI_NEURONS", "data/si_gallery/gallery_neurons.tsv")              # si_gallery_neurons(), in page order
-SI_AXON_CUT <- "data/cell_dcv_threshold_banc.rds"   # the axonal cut S2 draws; afferents are called on it
+SI_AXON_CUT <- "data/thresholds/cell_dcv_threshold_banc.rds"   # the axonal cut S2 draws; afferents are called on it
 
 si_dataset <- function() {
   # out_dir is relative to figures/figure_6/links, so this lands in the gitignored SI_DIR

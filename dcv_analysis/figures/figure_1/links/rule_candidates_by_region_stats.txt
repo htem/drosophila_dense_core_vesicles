@@ -103,7 +103,7 @@ vesicle measure and a transcriptome (R/process/celltype_gene_correlates.R):
   Strongest of 80 genes: svr, Z = +2.65. Lowest q = 0.51, so none clears a 10% false-discovery rate.
 This is a weak lean on a thin set, not a result, and it is reported that way.
 
-INPUTS. The three depth-matched rules are read from data/single_cell/cord_rule_transfer.csv
+INPUTS. The three depth-matched rules are read from data/derived/single_cell/cord_rule_transfer.csv
 so this panel and panel (a) cannot disagree about what a rule calls. dimm is read from
-data/derived/fig2_dimm_optic_test.csv. The observed rates are the same per-region rates panel
-(a) draws, from data/single_cell/dcv_rich_region_rates.csv.
+data/derived/single_cell/dimm_optic_test.csv. The observed rates are the same per-region rates panel
+(a) draws, from data/derived/single_cell/dcv_rich_region_rates.csv.

@@ -19,12 +19,12 @@
 # on the unit's size; the second removes size neuron by neuron, before aggregation.
 #
 #   Rscript R/analysis/hemilineage_soma_size_covariates.R
-# Writes: data/derived/dcv_appearance/banc_hemilineage_soma_size.csv, data/single_cell/unit_soma_size_fine.csv
+# Writes: data/derived/dcv_appearance/banc_hemilineage_soma_size.csv, data/derived/single_cell/unit_soma_size_fine.csv
 source("R/startup/load_light.R")
 suppressMessages(library(dplyr))
 
 OUT_H <- "data/derived/dcv_appearance/banc_hemilineage_soma_size.csv"
-OUT_F <- "data/single_cell/unit_soma_size_fine.csv"
+OUT_F <- "data/derived/single_cell/unit_soma_size_fine.csv"
 MIN_N <- 10
 
 # Keep neurons with finite positive volume and density; add dens_size_adj = residual of
@@ -84,7 +84,7 @@ fu <- f0 %>% group_by(unit) %>%
                summarise(med_soma_volume = median(banc_soma_volume),
                          med_density_size_adj = median(dens_size_adj), .groups = "drop"),
              by = "unit")
-chk_f <- readr::read_csv("data/single_cell/unit_dcv_targets_fine.csv", show_col_types = FALSE)
+chk_f <- readr::read_csv("data/derived/single_cell/unit_dcv_targets_fine.csv", show_col_types = FALSE)
 mf <- inner_join(fu, chk_f, by = "unit", suffix = c("", ".ref"))
 if (nrow(mf) != nrow(chk_f) || any(mf$n != mf$n.ref))
   warning(sprintf("fine units: %d of %d reproduced with matching n -- banc.dcv here vs banc.dcv.all upstream",

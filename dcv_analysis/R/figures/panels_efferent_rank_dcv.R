@@ -8,7 +8,7 @@
 # INPUT  data/banc/efferent_subclass_backward_influence_silenced.parquet (R/process/efferent_class_backward_influence.R:
 #        influence of every neuron ONTO each efferent class; every other efferent neuron silenced)
 #        banc.dcv (R/startup/load_light.R): per-neuron soma DCV density, NP classes (banc_soma_dcv_density)
-#        data/peptidergic_threshold.rds: the BANC DCV-rich cut
+#        data/thresholds/peptidergic_threshold.rds: the BANC DCV-rich cut
 # TARGETS intrinsic neurons only: not sensory (super_class), flow neither afferent nor efferent, with a soma DCV score.
 # READOUT as (d): per class, Spearman over cell types of type-median adjusted influence vs type-median soma density;
 #        the specificity variant ranks on influence onto E minus the mean onto the other classes; profiles of the
@@ -101,7 +101,7 @@ efferent_rank_dcv_tables <- function() {
     dplyr::arrange(dplyr::desc(.data$rho_type))
   sm$overall_rich_pct <- 100 * mean(x$rich[!duplicated(x$root_id)] %in% TRUE)
   sm$label <- .erd_label(sm$efferent_class)
-  seeds <- utils::read.csv("data/banc/efferent_subclass_backward_seeds.csv", stringsAsFactors = FALSE)
+  seeds <- utils::read.csv("data/derived/influence/efferent_subclass_backward_seeds.csv", stringsAsFactors = FALSE)
   sm <- sm %>% dplyr::left_join(seeds %>% dplyr::select("efferent_class", "n_labelled", "cell_class", "super_class"), by = "efferent_class")
   # family contrast: permute FAMILY labels over classes (neurosecretory vs motor of either kind)
   fam_perm <- function(col, n_perm = 10000L) {
@@ -113,13 +113,13 @@ efferent_rank_dcv_tables <- function() {
          wilcox_p = suppressWarnings(stats::wilcox.test(v2[s2], v2[!s2])$p.value))
   }
   perm <- list(type = fam_perm("rho_type"), type_spec = fam_perm("rho_type_spec"))
-  utils::write.csv(prof, "data/derived/efferent_rank_dcv_profile.csv", row.names = FALSE)
-  utils::write.csv(sm, "data/derived/efferent_rank_dcv_summary.csv", row.names = FALSE)
+  utils::write.csv(prof, "data/derived/influence/efferent_rank_dcv_profile.csv", row.names = FALSE)
+  utils::write.csv(sm, "data/derived/influence/efferent_rank_dcv_summary.csv", row.names = FALSE)
   invisible(list(prof = prof, sm = sm, n_neurons = D$n_neurons, thr = D$thr, perm = perm))
 }
 
 # MAIN (f) shows the classes with >= SRD_FLAG_SEED seeds (30 of 44): the 14 smaller ones (1-3 neurons; flagged as in (d))
-# do not fit a 4/12 slot at a legible row pitch, and are in the sidecar and data/derived/efferent_rank_dcv_summary.csv.
+# do not fit a 4/12 slot at a legible row pitch, and are in the sidecar and data/derived/influence/efferent_rank_dcv_summary.csv.
 # min_seed = 1 draws every class (review).
 panel_efferent_rank_rho <- function(t, lim = NULL, min_seed = SRD_FLAG_SEED) {
   # < SRD_FLAG_SEED seeds (review panel only): open point; counts in the sidecar, not the row name (no n on panels)
@@ -152,7 +152,7 @@ panel_efferent_rank_rho <- function(t, lim = NULL, min_seed = SRD_FLAG_SEED) {
 
 # Supplement: every neurosecretory and visceral-motor class with >= 4 seeds, and the skeletal-motor classes with >= 20 (the
 # leg, abdominal, proboscis and wing power / steering motor neurons; 10 -> 20 so the supplement page stays <= 9 in), by family
-# block; the others are in data/derived/efferent_rank_dcv_summary.csv and the review-only _all panel.
+# block; the others are in data/derived/influence/efferent_rank_dcv_summary.csv and the review-only _all panel.
 erd_supplement_classes <- function(sm, min_skeletal = 20L) {
   ord <- sm$efferent_class   # summary order (rho descending)
   list(nsc = ord[sm$family == "neurosecretory" & sm$n_seed >= SRD_FLAG_SEED],
@@ -228,7 +228,7 @@ build_efferent_rank_dcv <- function(t = NULL, lim = NULL, slot_in = SRD_RHO_SLOT
     sprintf("DCV-rich share along each efferent class's backward %s rank (BANC, silenced)", if (ax == "profile") "influence" else "specificity"), c(common,
       sprintf("Shown (%d of %d): neurosecretory and visceral-motor classes with >= %d seeds, skeletal-motor classes with >= 20", length(sel$nsc) + length(sel$motor),
               nrow(s), SRD_FLAG_SEED),
-      sprintf("Omitted (in data/derived/efferent_rank_dcv_summary.csv and the _all panel): %s", paste(.erd_label(sel$omitted), collapse = "; ")),
+      sprintf("Omitted (in data/derived/influence/efferent_rank_dcv_summary.csv and the _all panel): %s", paste(.erd_label(sel$omitted), collapse = "; ")),
       sprintf("Gray line: neurons ranked by mean adjusted influence onto all %d classes; specificity = influence onto the class minus the mean onto the other %d",
               nrow(s), nrow(s) - 1L),
       sprintf("%s: seeds %d; top 5%% %.1f%% rich, top 25%% %.1f%%, bottom 25%% %.1f%%", s$label, s$n_seed, s$rich_pct_top5, s$rich_pct_top25, s$rich_pct_bottom25),

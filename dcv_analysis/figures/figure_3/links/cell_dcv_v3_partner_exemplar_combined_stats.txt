@@ -3,7 +3,7 @@ Figure S11: partner-loading exemplar LHPV6q1
 Date: 2026-11-29 17:32:22
 
 Rule: FAFB within-compartment load_250 profile with KW q < 0.05 across copies, left-right q < 0.05, FAFB-BANC profile q < 0.05,
->= 3 partner levels, left and right copies in both datasets; ranked by de-noised p10-p90 fold. Source: data/derived/f3r_conn/f3r_conn_exemplar.csv.
+>= 3 partner levels, left and right copies in both datasets; ranked by de-noised p10-p90 fold. Source: data/derived/connection_load/connection_load_exemplar.csv.
 LHPV6q1: FAFB 2 neurons (L 1, R 1), de-noised fold 4.14, KW q 2.2e-07, L-R rho 0.81 (q 6.2e-20); BANC 2 neurons, L-R rho 0.53; FAFB-BANC profile rho 0.52 over 208 levels (q 4.1e-13).
 No neuron floor (ASB 2026-11-11): the panel shows the literal rule's pick, LHPV6q1 (FAFB L 1 / R 1, BANC L 1 / R 1 neurons). With the old >= 3 neurons per side in both datasets the pick was EPG.
 Levels drawn: 8, chosen blind to load (most T-bar sites summed over both datasets, reached by >= 2 neurons in each), ordered by FAFB median.

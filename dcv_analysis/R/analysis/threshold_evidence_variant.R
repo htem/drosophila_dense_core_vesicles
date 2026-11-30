@@ -3,11 +3,11 @@
 # allowed into the calibration? (ASB, 2026-08-21, prompted by the transcriptome prevalences.)
 #
 # This is a VARIANT run of compute_threshold.R's machinery. It writes NOTHING the paper reads:
-# data/peptidergic_threshold.rds is untouched. It reports, for FAFB and BANC:
+# data/thresholds/peptidergic_threshold.rds is untouched. It reports, for FAFB and BANC:
 #   (1) the current calibration (protein-level positives, KCs excluded) -- the reference;
 #   (2) the same with positives = ANY literature peptide evidence (protein OR RNA), KCs excluded;
 #   (3) what the CURRENT threshold does to the RNA-only types: how many sit above it.
-# Output: data/single_cell/threshold_evidence_variant.csv (small) and a console table.
+# Output: data/derived/single_cell/threshold_evidence_variant.csv (small) and a console table.
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr); library(pROC) })
 
 # per cell type (KCs excluded): median soma DCV density, size, and whether it is a positive
@@ -61,5 +61,5 @@ for (ds in c("FAFB", "BANC")) {
 res <- do.call(rbind, out)
 print(res, row.names = FALSE)
 dir.create("data/single_cell", showWarnings = FALSE)
-readr::write_csv(res, "data/single_cell/threshold_evidence_variant.csv")
-cat("wrote data/single_cell/threshold_evidence_variant.csv\n")
+readr::write_csv(res, "data/derived/single_cell/threshold_evidence_variant.csv")
+cat("wrote data/derived/single_cell/threshold_evidence_variant.csv\n")

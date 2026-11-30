@@ -320,7 +320,7 @@ panel_machinery_prevalence <- function(e_all) {
     guides(fill = guide_house_keys(nrow = 1))
 }
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_np_machinery_panels <- function() {
   e <- .machinery_cells()
   if (is.null(e)) { message("machinery panels SKIPPED -- expression cache absent."); return(invisible(NULL)) }

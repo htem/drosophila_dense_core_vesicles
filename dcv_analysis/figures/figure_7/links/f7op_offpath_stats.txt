@@ -2,7 +2,7 @@ Where the large neuromodulation effects sit relative to the shortest sensory -> 
 --------------------------------------------------------------------------------------------
 Date: 2026-11-29 02:38:49
 
-Producer python/influence/fig7_offpath.py; tables data/derived/fig6_offpath_{al,screen,banc,summary,examples}.csv.
+Producer python/influence/neuromod_offpath.py; tables data/derived/influence/neuromod_offpath_{al,screen,banc,summary,examples}.csv.
 Graph = the model's operator (unsigned, >= 3 synapses, rho 0.852), other sensory channels deleted per channel.
 A partner is on a path when an edge INTO it is a path edge (the gain scales its inputs): a partner that is a readout neuron counts, a channel neuron in P does not.
 Top 10% = |effect| >= the experiment's 90th percentile (ties included). Gain x1.3416 throughout.

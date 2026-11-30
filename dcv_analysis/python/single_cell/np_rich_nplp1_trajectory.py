@@ -4,13 +4,13 @@
 Rule (ASB 2026-11-12: S5d, S5h and S5i use one rule at one depth): a cell is NP-rich when it has
 >= 1 read of the switch gene (three_region_rule_calibration.SWITCH_GENE, Nplp1) after binomial
 thinning to the common depth. The depth is read from the chosen switch row of
-data/single_cell/cord_rule_transfer.csv (the S5d bars), not typed. Cells below the depth are
+data/derived/single_cell/cord_rule_transfer.csv (the S5d bars), not typed. Cells below the depth are
 excluded, never counted as negatives; every row reports how many were kept.
 
 Arms, each from the table its own figure already reads:
   embryo      stages 12/14/16, Seroka et al. 2022 (GSE202987), elav+ cells at the common depth:
-              the `drawn`-style rows of data/single_cell/developmental_rule_arms.csv
-              (python/single_cell/fig2e_developmental_arms.py, the S5d embryo bar). Copied, not recomputed.
+              the `drawn`-style rows of data/derived/single_cell/developmental_rule_arms.csv
+              (python/single_cell/developmental_arms.py, the S5d embryo bar). Copied, not recomputed.
   nerve cord  6/24/36/48 h APF, Cachero et al. 2026, mature hemilineage-annotated cells:
               `nplp1_detected_<depth>` of cachero_percell_birthtime.csv.gz
               (python/single_cell/cachero_birthtime_scores.py, the S5i quantity). Copied, not recomputed.
@@ -23,7 +23,7 @@ Arms, each from the table its own figure already reads:
   optic and brain bars). They are thinned here with three_region_rule_calibration.thin() and its
   seed, so the recipe matches S5d exactly.
 
-Out: data/single_cell/nplp1_trajectory_arms.csv (read by R/analysis/np_rich_developmental_trajectory.R)
+Out: data/derived/single_cell/nplp1_trajectory_arms.csv (read by R/analysis/np_rich_developmental_trajectory.R)
 Run from the repo root: python3 python/single_cell/np_rich_nplp1_trajectory.py
 """
 import csv
@@ -36,12 +36,12 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dcv_paths import dcv_path, repo_file  # noqa: E402
+from common.dcv_paths import dcv_path, repo_file  # noqa: E402
 from three_region_rule_calibration import (OUT_TRANSFER, PERCELL, SWITCH_GENE,  # noqa: E402
                                            CHOSEN_SWITCH_NAME, thin)
 
-DST = repo_file("data", "single_cell", "nplp1_trajectory_arms.csv")
-DEV_ARMS = repo_file("data", "single_cell", "developmental_rule_arms.csv")
+DST = repo_file("data", "derived", "single_cell", "nplp1_trajectory_arms.csv")
+DEV_ARMS = repo_file("data", "derived", "single_cell", "developmental_rule_arms.csv")
 CORD = os.path.join(dcv_path("cachero_root"), "cachero_percell_birthtime.csv.gz")
 OPTIC_META = repo_file("data", "single_cell", "GSE156455_metadata_main.tsv.gz")
 SEED = 1   # the seed three_region_rule_calibration.py thins the S5d arms with
@@ -68,14 +68,14 @@ def add(region, stage, order, dataset, cell_set, n_total, n_kept, n_cells, frac,
 dev = pd.read_csv(DEV_ARMS)
 if not (dev.depth_umi == DEPTH).all():
     sys.exit(f"{DEV_ARMS} was thinned to {sorted(dev.depth_umi.unique())} UMI, not {DEPTH}: "
-             "re-run python/single_cell/fig2e_developmental_arms.py")
+             "re-run python/single_cell/developmental_arms.py")
 col = f"{SWITCH_GENE}_pct"
 for stage in (12, 14, 16):
     lab = f"embryo (stage {stage})"
     neu = dev[(dev.stage == lab) & (dev.cell_set == "elav+ neurons")]
     allc = dev[(dev.stage == lab) & (dev.cell_set == "all cells")]
     if len(neu) != 1 or len(allc) != 1:
-        sys.exit(f"{DEV_ARMS}: no unique {lab} rows -- re-run python/single_cell/fig2e_developmental_arms.py")
+        sys.exit(f"{DEV_ARMS}: no unique {lab} rows -- re-run python/single_cell/developmental_arms.py")
     neu, allc = neu.iloc[0], allc.iloc[0]
     add("whole embryo (elav+)", f"stage {stage}", (stage - 16) / 2, "Seroka et al. 2022",
         "elav+ cells (elav >= 1 read after thinning)", neu.n_cells_total, allc.n_cells,

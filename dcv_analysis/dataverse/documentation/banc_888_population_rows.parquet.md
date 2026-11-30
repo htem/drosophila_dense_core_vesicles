@@ -13,7 +13,7 @@ description: 'BANC DCVs behind the contrastive CNN and the 4 nm mask features: o
   rows_2p.py.'
 categories:
 - Data
-directoryLabel: dcv_data/derived/figure_2
+directoryLabel: dcv_data/derived/dcv_appearance
 restrict: false
 tabIngest: false
 ---

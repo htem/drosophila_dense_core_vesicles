@@ -11,7 +11,7 @@
 # optic arms; Allen's subclusters have none).
 #
 # THE S4e VOLCANO HITS ARE A FIFTH GROUP, "S4e" (ASB 2026-11-10: "add the S4e hits to figure S7 ... as part of
-# 'discovery'"): the rows of data/single_cell/s6_added_genes.csv whose `source` starts "S4e" (the genes S4e names,
+# 'discovery'"): the rows of data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e" (the genes S4e names,
 # panels_hemilineage_gene_scan.R). Measured per arm from: cord, cachero_hemilineage_gene_expression_s4e.csv (same
 # recipe, python/single_cell/cachero_hemilineage_gene_dcv.py --s4e); Allen, the per-cell companion cache
 # allen_percell_expr_brain_added.csv.gz, depth-matched here exactly as R/analysis/allen_brain_peptides.R does
@@ -32,9 +32,9 @@ fam <- readr::read_csv("data/derived/dcv_appearance/np_gene_families.csv", show_
 ex <- readr::read_csv("data/single_cell/cachero_hemilineage_gene_expression.csv",
                       show_col_types = FALSE)
 # ---- the S4e hits (see header) ----
-.s4e_src <- readr::read_csv("data/single_cell/s6_added_genes.csv", show_col_types = FALSE)
+.s4e_src <- readr::read_csv("data/derived/single_cell/expression_added_genes.csv", show_col_types = FALSE)
 S4E <- .s4e_src$gene[startsWith(as.character(.s4e_src$source), "S4e")]
-if (!length(S4E)) stop("np_gene_coexpression_wide: no S4e rows in data/single_cell/s6_added_genes.csv")
+if (!length(S4E)) stop("np_gene_coexpression_wide: no S4e rows in data/derived/single_cell/expression_added_genes.csv")
 S4E <- setdiff(S4E, ex$gene)   # a gene already in a family keeps it (none on 2026-11-10)
 .s4e_cord_f <- "data/single_cell/cachero_hemilineage_gene_expression_s4e.csv"
 if (!file.exists(.s4e_cord_f))
@@ -105,7 +105,7 @@ cord <- as.data.frame(as.table(cc)) %>%
 # kept: two optic atlases at two stages are a reproducibility check. The optic unit is a cell type,
 # which has a connectome soma DCV value, so these arms carry the DCV column. One function serves
 # both: read a long (population, gene, pseudobulk) table, join DCV on `population`, correlate.
-.optic_dcv <- readr::read_csv("data/single_cell/population_dcv_rich_fraction.csv",
+.optic_dcv <- readr::read_csv("data/derived/single_cell/population_dcv_rich_fraction.csv",
                               show_col_types = FALSE, progress = FALSE) %>%
   dplyr::filter(.data$region == "optic lobe") %>%
   # Same quantity as the cord column (density or count), not just the same name.

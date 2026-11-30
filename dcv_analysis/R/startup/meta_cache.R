@@ -35,8 +35,8 @@
 # into soma NP-DCV density (np_dcv_density.R once read them through a gzfile() connection, which the read.csv trace cannot
 # record, so a rebuilt share file left the cache serving stale densities), and the NP-DCV threshold files every DCV-rich
 # call pairs with that density. A changed md5 misses; one appearing or vanishing misses.
-.mc_extra_inputs <- c("data/derived/np_dcv_soma_density_fafb.csv.gz", "data/derived/np_dcv_soma_density_banc.csv.gz",
-                      "data/peptidergic_threshold.rds", "data/peptidergic_threshold.json")
+.mc_extra_inputs <- c("data/derived/dcv_calls/np_dcv_soma_density_fafb.csv.gz", "data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz",
+                      "data/thresholds/peptidergic_threshold.rds", "data/thresholds/peptidergic_threshold.json")
 
 #' Files whose text decides what the loaders build (see the header, item 1).
 .mc_code_files <- function() {
@@ -71,10 +71,10 @@
       character(1))
     if (any(defs[!is.na(defs)] %in% used)) files <- c(files, h)
   }
-  # dcv_source_file() resolves a file name through python/fetch_data.py, settings/data_sources.csv and
+  # dcv_source_file() resolves a file name through python/fetch/fetch_data.py, data/sources/data_sources.csv and
   # the per-user path table, so the path a loader reads can change without any R file changing
   if ("dcv_source_file" %in% used)
-    files <- c(files, "python/fetch_data.py", "settings/data_sources.csv", file.path("data", "private", "paths.csv"))
+    files <- c(files, "python/fetch/fetch_data.py", "data/sources/data_sources.csv", file.path("data", "private", "paths.csv"))
   sort(unique(files[file.exists(files)]))
 }
 

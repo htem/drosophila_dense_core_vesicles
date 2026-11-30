@@ -15,8 +15,8 @@
 # vocabulary) and the PCA with its own call (irlba, 100 PCs, centred, seed 42); the row set is asserted
 # identical to the published one.
 #
-# Out: data/derived/clust_robust_connectivity.csv          one row per alternative partition
-#      data/derived/clust_robust_connectivity_percluster.csv per published cluster x alternative: best Jaccard
+# Out: data/derived/connectivity/clust_robust_connectivity.csv          one row per alternative partition
+#      data/derived/connectivity/clust_robust_connectivity_percluster.csv per published cluster x alternative: best Jaccard
 #      data/derived/clust_robust_connectivity_pca100.rds     checkpoint: the 100-PC matrix (rows = published rows)
 #      data/derived/clust_robust_connectivity_stats.txt      sidecar
 # Run:  Rscript R/analysis/cluster_robustness_connectivity.R      (~10-15 min; reads both edgelists)
@@ -29,7 +29,7 @@ suppressMessages({
 stopifnot(requireNamespace("dynamicTreeCut", quietly = TRUE), requireNamespace("RANN", quietly = TRUE))
 
 PUB   <- "data/banc/banc_dcv_connectivity_umap_joint.rds"
-OUT   <- "data/derived/clust_robust_connectivity"
+OUT   <- "data/derived/connectivity/clust_robust_connectivity"
 CKPT  <- paste0(OUT, "_pca100.rds")
 K_NN  <- 15L
 

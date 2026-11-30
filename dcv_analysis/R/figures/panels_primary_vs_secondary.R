@@ -23,7 +23,7 @@
 source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(readr); library(patchwork) })
 
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 build_primary_vs_secondary <- function() {
   outdir <- "figures/figure_1/links"  # supp-4 (scRNA support) lives beside figure 3; dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   pc_path <- dcv_ext("cachero_et_al_2026", "cachero_percell_birthtime.csv.gz")
@@ -115,7 +115,7 @@ build_primary_vs_secondary <- function() {
   .g <- function(col, k) st[[col]][st$birthtime == k]
   # The per-stage and per-seed tests come from the producer's table. The P for the drawn seed is
   # computed again here, so a disagreement between the scipy and R tests cannot pass unseen.
-  sweep_path <- "data/single_cell/cachero_birthtime_nplp1_thinning.csv"
+  sweep_path <- "data/derived/single_cell/cachero_birthtime_nplp1_thinning.csv"
   if (!file.exists(sweep_path))
     stop("panels_primary_vs_secondary: ", sweep_path, " absent -- rerun python/single_cell/cachero_birthtime_scores.py.")
   sweep <- readr::read_csv(sweep_path, show_col_types = FALSE, col_types = readr::cols(depth = "c", scope = "c"))
@@ -216,7 +216,7 @@ build_primary_vs_secondary <- function() {
       sprintf("Seed 1, all stages: R P = %.4g; producer (scipy) P = %.4g.", if (is.null(wp)) NA_real_ else wp$p.value, drawn_all$p),
       sprintf("Primary is the deeper-sequenced class: p_native is the same test without thinning. Cells at or above the depth: primary %s, early secondary %s, secondary %s.",
               format(.g("n_depth", "primary"), big.mark = ","), format(.g("n_depth", "earlysecondary"), big.mark = ","), format(.g("n_depth", "secondary"), big.mark = ",")),
-      "Source: data/single_cell/cachero_birthtime_nplp1_thinning.csv, written by python/single_cell/cachero_birthtime_scores.py."),
+      "Source: data/derived/single_cell/cachero_birthtime_nplp1_thinning.csv, written by python/single_cell/cachero_birthtime_scores.py."),
     table = as.data.frame(stage_tab))
   print(st); print(sd_); if (!is.null(wp)) print(wp)
   invisible(list(summary = st, dimm = sd_, paired = pr))

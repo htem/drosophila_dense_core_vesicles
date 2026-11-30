@@ -22,13 +22,22 @@ cell_dcv_IN13B029_banc	figure_S3	R/figures/panels_chosen_cell_types.R	per-type r
 cell_dcv_SEZ_NSC_Hugin_fafb	figure_S3	R/figures/panels_chosen_cell_types.R	per-type render
 cell_dcv_SLP363_fafb	figure_S3	R/figures/panels_chosen_cell_types.R	per-type render
 cell_dcv_TuBu01a_fafb	figure_S3	R/figures/panels_chosen_cell_types.R	per-type render
-cell_dcv_al_glom_rn_enrich_combined	figure_S11	R/figures/f3r_glom_lr_panels.R	[release audit 2026-11-14] draw_ge() :251
-cell_dcv_al_rn_az_robustness_combined	figure_S11	R/figures/f3r_glom_lr_panels.R	[release audit 2026-11-14] draw() :185
+cell_dcv_al_glom_rn_enrich_combined	figure_S11	R/figures/al_glom_lr_panels.R	[release audit 2026-11-14] draw_ge() :251
+cell_dcv_al_rn_az_robustness_combined	figure_S11	R/figures/al_glom_lr_panels.R	[release audit 2026-11-14] draw() :185
 cell_dcv_al_schematic	figure_7;figure_S11	R/figures/panels_al_dcv_questions.R	
-cell_dcv_al_tbar_dcv_distance_combined	figure_S11	R/figures/f3r_glom_lr_panels.R	[release audit 2026-11-14] save_panel :315
+cell_dcv_al_tbar_dcv_distance_combined	figure_S11	R/figures/al_glom_lr_panels.R	[release audit 2026-11-14] save_panel :315
 cell_dcv_artefact_filter_banc	figure_S10	O2 cluster script fig2_step3/panels.py	final population store on O2
+cell_dcv_axes_crossds_scatter_combined	figure_S10	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_definition_banc	figure_S10;figure_S10	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_gallery_banc	figure_2;figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_gallery_fafb	figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_gallery_full_banc	figure_S10	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_lr_scatter_banc	figure_S10;figure_S10	O2 cluster script fig2_step3/panels.py	
 cell_dcv_axes_reproducibility_combined	figure_S9	O2 cluster script fig2_step3/panels.py	
 cell_dcv_axes_types_banc	figure_2;figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_umap_banc	figure_2;figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_umap_detail_banc	figure_S10;figure_S10	O2 cluster script fig2_step3/panels.py	
+cell_dcv_axes_umap_fafb	figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step3/panels.py	
 cell_dcv_cM08a_fafb	figure_S3	R/figures/panels_chosen_cell_types.R	[release audit 2026-11-14] per-type render (chosen_ct_dataset() saves into links/chosen_cts_fafb/ at :718; the type set is data-driven, no literal stem)
 cell_dcv_celltype_profile_banc	figure_2	O2 cluster script fig2_step3/panels.py	--panel celltypes
 cell_dcv_celltype_profile_banc_sp	figure_2	O2 cluster script fig2_step3/panels.py	--panel celltypes; run by O2 cluster script fig2_subpixel/run_chain.sh
@@ -40,13 +49,13 @@ cell_dcv_class_inclusion_fafb_sp	figure_S8	O2 cluster script fig2_step1/panels.p
 cell_dcv_class_size_density_banc_sp	figure_2	O2 cluster script fig2_step3/class_size_density.py	run by O2 cluster script fig2_subpixel/run_chain.sh
 cell_dcv_class_size_density_fafb	figure_S8	O2 cluster script fig2_step3/class_size_density.py	unlettered part of (a)
 cell_dcv_class_size_density_fafb_sp	figure_S8	O2 cluster script fig2_step3/class_size_density.py	run by O2 cluster script fig2_subpixel/run_chain.sh
-cell_dcv_cnn_celltype_umap_banc	figure_2	O2 cluster script fig2_step2l/panels_fig2_cnn.py	final population, step 2p
-cell_dcv_cnn_dcv_umap_banc	figure_2	O2 cluster script fig2_step2l/panels_fig2_cnn.py	final population, step 2p
-cell_dcv_cnn_dcv_umap_fafb	figure_S8	O2 cluster script fig2_step2l/panels_fig2_cnn.py	--dataset fafb
+cell_dcv_cnn_celltype_umap_banc	figure_2	O2 cluster script fig2_step2l/panels_fig2_cnn.py	final population, step 2p; O2 cluster script, not in the release
+cell_dcv_cnn_dcv_umap_banc	figure_2	O2 cluster script fig2_step2l/panels_fig2_cnn.py	final population, step 2p; O2 cluster script, not in the release
+cell_dcv_cnn_dcv_umap_fafb	figure_S8	O2 cluster script fig2_step2l/panels_fig2_cnn.py	--dataset fafb; O2 cluster script, not in the release
 cell_dcv_core_ring_ccv_cut_combined	figure_S9	O2 cluster script fig2_step2b/ccv_panel.py	hist from O2 cluster script fig2_step2p/ccv_hist_2p.py
 cell_dcv_efferent_motor_candidates_banc	figure_S13	R/figures/panels_efferent_motor_candidates.R	
-cell_dcv_em_exemplars_presyn_fafb	figure_1	python/build_presyn_em_panel.py	
-cell_dcv_enrichment_decay_fafb	figure_3	R/figures/panels_within_neuron_placement.R	Figure 3h since the 2026-11-28 re-letter (was 3k): 8/28, re-saved by R/figures/f3_slot_resave.R section k; efferent neurons excluded by the cohort rule (rule 17b); Figure 3h (unchanged by the 2026-11-29 soma-to-synapse re-letter), 8/28
+cell_dcv_em_exemplars_presyn_fafb	figure_1	python/em_panels/build_presyn_em_panel.py	
+cell_dcv_enrichment_decay_fafb	figure_3	R/figures/panels_within_neuron_placement.R	Figure 3h since the 2026-11-28 re-letter (was 3k): 8/28, re-saved by R/figures/placement_slot_resave.R section k; efferent neurons excluded by the cohort rule (rule 17b); Figure 3h (unchanged by the 2026-11-29 soma-to-synapse re-letter), 8/28
 cell_dcv_example_neuron_density_fafb	figure_3	R/figures/panels_example_neuron_mesh.R	Figure 3b (unchanged by the 2026-11-29 soma-to-synapse re-letter)
 cell_dcv_example_neuron_fafb	figure_3	R/figures/panels_example_neuron_mesh.R	Figure 3a (unchanged by the 2026-11-29 soma-to-synapse re-letter)
 cell_dcv_metric_class_umap_banc	figure_2;figure_S10;figure_S10;figure_S8;figure_S9	O2 cluster script fig2_step1/panels.py	
@@ -64,70 +73,75 @@ cell_dcv_proctolin_motor_meshes_banc	figure_S14	R/figures/panels_proctolin_motor
 cell_dcv_rd_compare_combined	figure_S9	O2 cluster script fig2_redirect/compare_rd.py	[release audit 2026-11-14] python; out :58; header :8
 cell_dcv_rd_dcv_map_compartments_banc		O2 cluster script fig2_redirect/panels_rd.py --dataset banc	[release audit 2026-11-14] python; save :92 f"cell_dcv_rd_dcv_map_compartments_{DS}"; off the page since the S8/S9 re-cut (ASB 2026-11-26)
 cell_dcv_rd_distance_combined	figure_S9	O2 cluster script fig2_redirect/panels_rd_supp.py	[release audit 2026-11-14] python; save :49
-cell_dcv_rd_exemplars_banc	figure_2	O2 cluster script fig2_redirect/panels_rd.py --dataset banc	[release audit 2026-11-14] python (matplotlib); save :124 f"cell_dcv_rd_exemplars_{DS}"; page assembled by O2 cluster script fig2_step3/assemble.py
+cell_dcv_rd_exemplars_banc	figure_2	O2 cluster script fig2_redirect/panels_rd.py --dataset banc	[release audit 2026-11-14] python (matplotlib); save :124 f"cell_dcv_rd_exemplars_{DS}"; page assembled by python/page_assembly/assemble_pages.py
 cell_dcv_rd_exemplars_fafb		O2 cluster script fig2_redirect/panels_rd.py --dataset fafb	[release audit 2026-11-14] python; save :124; off the page since the S8/S9 re-cut (ASB 2026-11-26)
 cell_dcv_rd_mixedness_lr_combined	figure_S9	O2 cluster script fig2_redirect/panels_rd_supp.py	[release audit 2026-11-14] python; save :63
+cell_dcv_rd_neuron_map_banc	figure_2	O2 cluster script fig2_redirect/panels_rd.py --dataset banc	[release audit 2026-11-14] python; save :201 f"cell_dcv_rd_neuron_map_{DS}"
+cell_dcv_rd_neuron_map_fafb		O2 cluster script fig2_redirect/panels_rd.py --dataset fafb	[release audit 2026-11-14] python; save :201; off the page (re-org 2026-11-28)
 cell_dcv_rd_pooling_banc	figure_2	O2 cluster script fig2_redirect/pool_rd.py --dataset banc	[release audit 2026-11-14] python; :100 f"cell_dcv_rd_pooling_{DS}" (DCV_RD_FIGURE=1 writes to links/); sidecar producer line agrees
 cell_dcv_rd_pooling_fafb		O2 cluster script fig2_redirect/pool_rd.py --dataset fafb	[release audit 2026-11-14] python; :100; off the page since the S8/S9 re-cut (ASB 2026-11-26)
+cell_dcv_rd_retrieval_banc	figure_2	O2 cluster script fig2_redirect/panels_rd.py --dataset banc	[release audit 2026-11-14] python; save :160 f"cell_dcv_rd_retrieval_{DS}"
+cell_dcv_rd_retrieval_fafb		O2 cluster script fig2_redirect/panels_rd.py --dataset fafb	[release audit 2026-11-14] python; save :160; off the page (re-org 2026-11-28)
 cell_dcv_rd_type_map_banc	figure_2	O2 cluster script fig2_redirect/panels_rd.py	
 cell_dcv_rd_type_map_fafb	figure_S9	O2 cluster script fig2_redirect/panels_rd.py	half width (DCV_RD_TYPE_MAP_IN) by fig2_final3/state/reorg_20261128.sh typemap_fafb; re-org (2026-11-28)
-cell_dcv_s11_cb2919_soma_contact_fafb	figure_S11	R/figures/panels_s11_cytoneme_contacts.R	[release audit 2026-11-14] stem_v :205; re-saved at its S11 slot by R/figures/s11_pages_resave.R (:20, contacts)
-cell_dcv_s11_cytoneme_apposition_matrix_fafb	figure_S11	R/figures/panels_s11_cytoneme_contacts.R	[release audit 2026-11-14] stem_m :218; re-saved at its S11 slot by R/figures/s11_pages_resave.R (:21, contacts)
-cell_dcv_s11_cytoneme_contact_em_fafb	figure_S11	R/figures/panels_s11_cytoneme_contacts.R	[release audit 2026-11-14] stem_e :197; re-saved at its S11 slot by R/figures/s11_pages_resave.R (:17, contacts, 2-column grid)
-cell_dcv_s11_cytoneme_em_proof_combined	figure_S11 (cytonemes page, pending assembly)	R/figures/panels_s11_cytoneme_em_proof.R	EM along the soma process of each Figure 3e hit; tiles python/em_panels/s11_cytoneme_em_proof.py
-cell_dcv_s11_cytoneme_survey_rank_combined	figure_S11	R/figures/panels_s11_cytoneme_survey.R	[release audit 2026-11-14] census build save_panel :822 (S11a since 2026-11-14)
+cell_dcv_s11_cb2919_soma_contact_fafb	figure_S11	R/figures/panels_cytoneme_contacts.R	[release audit 2026-11-14] stem_v :205; re-saved at its S11 slot by R/figures/cytoneme_membrane_slot_resave.R (:20, contacts)
+cell_dcv_s11_cytoneme_apposition_matrix_fafb	figure_S11	R/figures/panels_cytoneme_contacts.R	[release audit 2026-11-14] stem_m :218; re-saved at its S11 slot by R/figures/cytoneme_membrane_slot_resave.R (:21, contacts)
+cell_dcv_s11_cytoneme_contact_em_fafb	figure_S11	R/figures/panels_cytoneme_contacts.R	[release audit 2026-11-14] stem_e :197; re-saved at its S11 slot by R/figures/cytoneme_membrane_slot_resave.R (:17, contacts, 2-column grid)
+cell_dcv_s11_cytoneme_em_proof_combined	figure_S11 (cytonemes page, pending assembly)	R/figures/panels_cytoneme_em_proof.R	EM along the soma process of each Figure 3e hit; tiles python/em_panels/cytoneme_em_proof.py
+cell_dcv_s11_cytoneme_survey_rank_combined	figure_S11	R/figures/panels_cytoneme_survey.R	[release audit 2026-11-14] census build save_panel :822 (S11a since 2026-11-14)
 cell_dcv_s11_mvb_candidate_banc	figure_S12	R/figures/panels_mvb_candidate.R	[release audit 2026-11-14] panel_mvb_candidate() :23; EM tiles from python/presynapse/mvb_seed_tiles.py and O2 cluster script mvb_mito_pool.py; S12e, full width since 2026-11-28 (producer default slot_w = PAGE_W)
-cell_dcv_s11_omega_zoom_fafb	figure_S12	R/figures/panels_fig3_v3_omega_asb.R	S11(f) (2026-11-19): s-LNv omega-site zoom moved from 3j; build_omega_zoom(), called with the S11 slot by R/figures/f3_slot_resave.R section i; S12b since 2026-11-28 (re-letter to text order), 14/28 x 2.58 in, f3_slot_resave.R section i
-cell_dcv_s12v2_slnv_fusion_bands_fafb	figure_S12	R/figures/panels_fig3_v2_supp.R	[release audit 2026-11-14] nm_f :279, save_panel :280; S12d since 2026-11-28 (moved from a, Results re-arrangement), 14/28 x 1.37 in, s11_pages_resave.R fusion
-cell_dcv_s12v3_omega_em_fafb	figure_S12	R/figures/panels_fig3_v3_omega_asb.R	[release audit 2026-11-14] build_omega_gallery() default stem :167 (panels_fig3_v3_omega_em.R and panels_fig3_v3_omega_fw.R are earlier attempts that do not build it); square 600 nm fields again since 2026-11-19 (e | f row), built by the f3_slot_resave.R section i call; S12a since 2026-11-28 (re-letter to text order), one full-width row, f3_slot_resave.R section i
-cell_dcv_s13v3_al_density_combined	figure_S11	R/figures/panels_fig3_v3_s13.R	[release audit 2026-11-14] .s13v3_save(..., new = "cell_dcv_s13v3_al_density_combined") :138
-cell_dcv_s13v3_class_compartments_fafb	figure_S11	R/figures/panels_fig3_v3_s13.R	[release audit 2026-11-14] stub :130; data from O2 cluster script figure5cell_class_compartments.py
-cell_dcv_s13v3_placement_axes_fafb	figure_S11	R/figures/panels_fig3_v3_s13.R	[release audit 2026-11-14] .s13v3_save(pl[["cell_dcv_placement_axes_fafb"]], ...) :99 renames cell_dcv_ -> cell_dcv_s13v3_ (:81); panel from R/figures/panels_within_neuron_placement.R; re-saved by R/figures/f3r_np_resave.R; S11d since 2026-11-28 (a/d swap, Results re-arrangement), full width
-cell_dcv_s13v3_size_distance_fafb	figure_S11	R/figures/panels_fig3_v3_s13.R	[release audit 2026-11-14] save_panel :111; re-saved by R/figures/f3r_np_resave.R
+cell_dcv_s11_omega_zoom_fafb	figure_S12	R/figures/panels_omega_flywire_profile.R	S11(f) (2026-11-19): s-LNv omega-site zoom moved from 3j; build_omega_zoom(), called with the S11 slot by R/figures/placement_slot_resave.R section i; S12b since 2026-11-28 (re-letter to text order), 14/28 x 2.58 in, placement_slot_resave.R section i
+cell_dcv_s12v2_slnv_fusion_bands_fafb	figure_S12	R/figures/panels_presyn_loading.R	[release audit 2026-11-14] nm_f :279, save_panel :280; S12d since 2026-11-28 (moved from a, Results re-arrangement), 14/28 x 1.37 in, cytoneme_membrane_slot_resave.R fusion
+cell_dcv_s12v3_omega_em_fafb	figure_S12	R/figures/panels_omega_flywire_profile.R	[release audit 2026-11-14] build_omega_gallery() default stem :167 (panels_omega_slnv_em.R and panels_omega_slnv_flywire.R are earlier attempts that do not build it); square 600 nm fields again since 2026-11-19 (e | f row), built by the placement_slot_resave.R section i call; S12a since 2026-11-28 (re-letter to text order), one full-width row, placement_slot_resave.R section i
+cell_dcv_s13v3_al_density_combined	figure_S11	R/figures/panels_arbor_placement_resave.R	[release audit 2026-11-14] .s13v3_save(..., new = "cell_dcv_s13v3_al_density_combined") :138
+cell_dcv_s13v3_class_compartments_fafb	figure_S11	R/figures/panels_arbor_placement_resave.R	[release audit 2026-11-14] stub :130; data from O2 cluster script figure5cell_class_compartments.py
+cell_dcv_s13v3_placement_axes_fafb	figure_S11	R/figures/panels_arbor_placement_resave.R	[release audit 2026-11-14] .s13v3_save(pl[["cell_dcv_placement_axes_fafb"]], ...) :99 renames cell_dcv_ -> cell_dcv_s13v3_ (:81); panel from R/figures/panels_within_neuron_placement.R; re-saved by R/figures/np_placement_resave.R; S11d since 2026-11-28 (a/d swap, Results re-arrangement), full width
+cell_dcv_s13v3_size_distance_fafb	figure_S11	R/figures/panels_arbor_placement_resave.R	[release audit 2026-11-14] save_panel :111; re-saved by R/figures/np_placement_resave.R
 cell_dcv_sensory_examples_banc	figure_5	R/figures/panels_peptidergic_classes.R	
 cell_dcv_sensory_peptidergic_types_banc	figure_5	R/figures/panels_peptidergic_classes.R	
-cell_dcv_setmodel_retrieval_combined	figure_S10	O2 cluster script fig2_step2l/panels_2l.py	from eval.json on O2
-cell_dcv_sifa_cytoneme_omega_fafb	figure_S12	R/figures/panels_s11_sifa_cytoneme_omega.R	[release audit 2026-11-14] stem :105; S12c since 2026-11-28 (re-letter to text order), producer's 12/24 save
+cell_dcv_setcnn_celltype_umap_banc	figure_S10	O2 cluster script fig2_step2l/panels_2l.py	from the neuron embedding on O2; O2 cluster script, not in the release
+cell_dcv_setmodel_retrieval_combined	figure_S10	O2 cluster script fig2_step2l/panels_2l.py	from eval.json on O2; O2 cluster script, not in the release
+cell_dcv_sifa_cytoneme_omega_fafb	figure_S12	R/figures/panels_sifa_cytoneme_omega.R	[release audit 2026-11-14] stem :105; S12c since 2026-11-28 (re-letter to text order), producer's 12/24 save
 cell_dcv_trio_rule_by_class_banc_rna	figure_S13	R/figures/panels_trio_rule_classes.R	
-cell_dcv_v3_partner_exemplar_combined	figure_S11	R/figures/f3r_conn_panels.R	[release audit 2026-11-14] save_panel :115
-cell_dcv_v3_two_pools_by_type_fafb	figure_3	R/figures/panels_fig3_v3_two_pools.R	[release audit 2026-11-14] nm :89; draws at the slot contract (f3_slot_resave.R does not re-save it; see its header). Figure 3k since the 2026-11-28 re-letter (was 3i), 18/28; Figure 3k (unchanged by the 2026-11-29 soma-to-synapse re-letter), 18/28
-cell_dcv_v4_al_circuit_bands_combined	figure_S11	R/figures/f3r_conn_al_circuit_panels.R	[release audit 2026-11-14] save_panel :97
-cell_dcv_v4_al_class_fold_combined	figure_S11	R/figures/f3r_alrow_v4_panels.R	[release audit 2026-11-14] save_panel :52
-cell_dcv_v4_band_oe_by_type_fafb	figure_3	R/figures/f3r_bands_panels.R	[release audit 2026-11-14] panel_band_oe_by_type() :71; re-saved at its Figure 3 slot by R/figures/f3_slot_resave.R (section l). Figure 3i since the 2026-11-28 re-letter (was 3l), 21/28; efferent neurons excluded (R/analysis/f3r_bands_oe.R, rule 17b); Figure 3j since the 2026-11-29 soma-to-synapse re-letter (was 3i), 19/28
-cell_dcv_v4_compartment_volume_banc	figure_3	R/figures/f3r_comp_panels.R	Figure 3c (2026-11-19): BANC cell volume -> NP-DCV shares by compartment (alluvial bars; neurite volume = cable x pi r_med^2 estimate) from data/derived/f3r_comp/f3r_comp_volume.csv (R/analysis/f3r_comp_volume.R); panel_comp_volume(), f3_slot_resave.R section c; Figure 3g since the 2026-11-29 soma-to-synapse re-letter (was 3c), 5/28
-cell_dcv_v4_cytoneme_gallery_alt	figure_3	R/figures/panels_s11_cytoneme_survey.R	[release audit 2026-11-14] save_panel :539; processes from python/cytonemes/cytoneme_mesh_processes.py; re-saved at its Figure 3 slot by R/figures/f3_slot_resave.R (section de, since 2026-11-19); Figure 3d since the 2026-11-29 soma-to-synapse re-letter (was 3e), 6/28
-cell_dcv_v4_cytoneme_score_combined	figure_3	R/figures/panels_s11_cytoneme_survey.R	[release audit 2026-11-14] census build save_panel :815 (replaces the score panel at :483 under the same stem); re-saved at its Figure 3 slot by R/figures/f3_slot_resave.R (section de); Figure 3c since the 2026-11-29 soma-to-synapse re-letter (was 3d), 11/28
-cell_dcv_v4_exemplar_pn_zoom_fafb	figure_S11	R/figures/f3r_alrow_v3_panels.R	[release audit 2026-11-14] save_panel :390
-cell_dcv_v4_omega_em_fafb	figure_3	R/figures/panels_fig3_v3_omega_asb.R	build_omega_fig3 (locator + 3 EM tiles, 10/28, its zoom on S12 as cell_dcv_s11_omega_zoom_fafb); built by the f3_slot_resave.R section i call (build_paper.sh stage 4R2; the earlier build_omega_gallery(sites = 1:3) call there, a 9/28 four-tile gallery, was retired 2026-11-19, item 6). Figure 3l since the 2026-11-28 re-letter (was 3j); Figure 3l (unchanged by the 2026-11-29 soma-to-synapse re-letter), 10/28
-cell_dcv_v4_pn_packet_features_combined	figure_3	R/figures/panels_fig3_v4_trunk.R	[release audit 2026-11-14] panel_wc_features() (the stale panel_pn_features() writer of the same stem was removed 2026-11-24); re-saved at its Figure 3 slot by R/figures/f3_slot_resave.R (section fgj). Figure 3j since the 2026-11-28 re-letter (was 3h), 7/28; Figure 3f since the 2026-11-29 soma-to-synapse re-letter (was 3j), 6/28
-cell_dcv_v4_pn_presyn_density_banc	figure_3	R/figures/panels_fig3_pn_presyn.R	Figure 3g (2026-11-19): NP-DCVs per um of primary neurite against per um near own presynapses, by type, BANC, lmrob fit; efferent neurons excluded (rule 17b); build_pn_presyn_panel(), f3_slot_resave.R section fgj; labels from settings/fig3_callout_types.csv. 9/28 since the 2026-11-28 re-letter; Figure 3i since the 2026-11-29 soma-to-synapse re-letter (was 3g), 9/28
-cell_dcv_v4_pn_strips_fafb	figure_3	R/figures/panels_fig3_v4_trunk.R	[release audit 2026-11-14] panel_pn_strips() :42; re-saved at its Figure 3 slot by R/figures/f3_slot_resave.R (section fgj); Figure 3e since the 2026-11-29 soma-to-synapse re-letter (was 3f), 9/28
-cell_dcv_v4_pn_transit_combined	figure_S11	R/figures/panels_fig3_v4_trunk.R	[release audit 2026-11-14] panel_pn_transit() :188; S11a since 2026-11-28 (a/d swap, Results re-arrangement), 7/28
+cell_dcv_v3_partner_exemplar_combined	figure_S11	R/figures/connection_load_panels.R	[release audit 2026-11-14] save_panel :115
+cell_dcv_v3_two_pools_by_type_fafb	figure_3	R/figures/panels_two_pools_by_type.R	[release audit 2026-11-14] nm :89; draws at the slot contract (placement_slot_resave.R does not re-save it; see its header). Figure 3k since the 2026-11-28 re-letter (was 3i), 18/28; Figure 3k (unchanged by the 2026-11-29 soma-to-synapse re-letter), 18/28
+cell_dcv_v4_al_circuit_bands_combined	figure_S11	R/figures/connection_load_al_circuit_panels.R	[release audit 2026-11-14] save_panel :97
+cell_dcv_v4_al_class_fold_combined	figure_S11	R/figures/al_tbar_load_class_panels.R	[release audit 2026-11-14] save_panel :52
+cell_dcv_v4_band_oe_by_type_fafb	figure_3	R/figures/tbar_bands_panels.R	[release audit 2026-11-14] panel_band_oe_by_type() :71; re-saved at its Figure 3 slot by R/figures/placement_slot_resave.R (section l). Figure 3i since the 2026-11-28 re-letter (was 3l), 21/28; efferent neurons excluded (R/analysis/tbar_bands_oe.R, rule 17b); Figure 3j since the 2026-11-29 soma-to-synapse re-letter (was 3i), 19/28
+cell_dcv_v4_compartment_volume_banc	figure_3	R/figures/compartment_panels.R	Figure 3c (2026-11-19): BANC cell volume -> NP-DCV shares by compartment (alluvial bars; neurite volume = cable x pi r_med^2 estimate) from data/derived/compartment/compartment_volume.csv (R/analysis/compartment_volume.R); panel_comp_volume(), placement_slot_resave.R section c; Figure 3g since the 2026-11-29 soma-to-synapse re-letter (was 3c), 5/28
+cell_dcv_v4_cytoneme_gallery_alt	figure_3	R/figures/panels_cytoneme_survey.R	[release audit 2026-11-14] save_panel :539; processes from python/cytonemes/cytoneme_mesh_processes.py; re-saved at its Figure 3 slot by R/figures/placement_slot_resave.R (section de, since 2026-11-19); Figure 3d since the 2026-11-29 soma-to-synapse re-letter (was 3e), 6/28
+cell_dcv_v4_cytoneme_score_combined	figure_3	R/figures/panels_cytoneme_survey.R	[release audit 2026-11-14] census build save_panel :815 (replaces the score panel at :483 under the same stem); re-saved at its Figure 3 slot by R/figures/placement_slot_resave.R (section de); Figure 3c since the 2026-11-29 soma-to-synapse re-letter (was 3d), 11/28
+cell_dcv_v4_exemplar_pn_zoom_fafb	figure_S11	R/figures/al_tbar_load_continuous_panels.R	[release audit 2026-11-14] save_panel :390
+cell_dcv_v4_omega_em_fafb	figure_3	R/figures/panels_omega_flywire_profile.R	build_omega_fig3 (locator + 3 EM tiles, 10/28, its zoom on S12 as cell_dcv_s11_omega_zoom_fafb); built by the placement_slot_resave.R section i call (build_paper.sh stage 4R2; the earlier build_omega_gallery(sites = 1:3) call there, a 9/28 four-tile gallery, was retired 2026-11-19, item 6). Figure 3l since the 2026-11-28 re-letter (was 3j); Figure 3l (unchanged by the 2026-11-29 soma-to-synapse re-letter), 10/28
+cell_dcv_v4_pn_packet_features_combined	figure_3	R/figures/panels_primary_neurite.R	[release audit 2026-11-14] panel_wc_features() (the stale panel_pn_features() writer of the same stem was removed 2026-11-24); re-saved at its Figure 3 slot by R/figures/placement_slot_resave.R (section fgj). Figure 3j since the 2026-11-28 re-letter (was 3h), 7/28; Figure 3f since the 2026-11-29 soma-to-synapse re-letter (was 3j), 6/28
+cell_dcv_v4_pn_presyn_density_banc	figure_3	R/figures/panels_primary_neurite_vs_presyn.R	Figure 3g (2026-11-19): NP-DCVs per um of primary neurite against per um near own presynapses, by type, BANC, lmrob fit; efferent neurons excluded (rule 17b); build_pn_presyn_panel(), placement_slot_resave.R section fgj; labels from data/derived/kind_placement/placement_callout_types.csv. 9/28 since the 2026-11-28 re-letter; Figure 3i since the 2026-11-29 soma-to-synapse re-letter (was 3g), 9/28
+cell_dcv_v4_pn_strips_fafb	figure_3	R/figures/panels_primary_neurite.R	[release audit 2026-11-14] panel_pn_strips() :42; re-saved at its Figure 3 slot by R/figures/placement_slot_resave.R (section fgj); Figure 3e since the 2026-11-29 soma-to-synapse re-letter (was 3f), 9/28
+cell_dcv_v4_pn_transit_combined	figure_S11	R/figures/panels_primary_neurite.R	[release audit 2026-11-14] panel_pn_transit() :188; S11a since 2026-11-28 (a/d swap, Results re-arrangement), 7/28
 cell_dcv_vesicle_map_banc	figure_1	R/figures/panels_dcv_spatial_density.R	build_figure1_maps(), ported from KMD, origin/kmd 4ba534000
 cell_dcv_vesicle_map_fafb	figure_1	R/figures/panels_dcv_spatial_density.R	build_figure1_maps(), ported from KMD, origin/kmd 4ba534000
 cell_dcv_vnc_endocrine_gallery_banc	figure_S13	R/figures/panels_vnc_endocrine_gallery.R	
 cell_rule_calibration_combined	figure_S6	R/figures/panels_rule_candidates.R	
 class_medoid_gallery_banccellsp_step1	figure_S9	O2 cluster script figure5_class_medoid_gallery.py	
 crossspecies_rule_consistency	figure_S5	R/figures/panels_crossspecies_rule.R	
-dcv_metric_anatomy_banccelldark3	figure_S2	O2 cluster script figure5_metric_anatomy.py --suffix _banccelldark3	[release audit 2026-11-14] CORRECTED (was R/text/numbers.R, which reads the sidecar and draws nothing): A.out default :71 f"dcv_metric_anatomy{A.suffix}"; python (live EM section).; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
+dcv_metric_anatomy_banccelldark3	figure_S2	O2 cluster script figure5_metric_anatomy.py --suffix _banccelldark3	[release audit 2026-11-14] CORRECTED (was R/text/numbers.R, which reads the sidecar and draws nothing): A.out default :71 f"dcv_metric_anatomy{A.suffix}"; python (live EM section).; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 dcv_metric_vector_banccellsp	figure_S9	O2 cluster script figure5_metric_vector.py	
-dcv_plane_choice_banccelldark3	figure_S2	O2 cluster script figure5_plane_choice.py --suffix _banccelldark3	[release audit 2026-11-14] CORRECTED (was R/text/numbers.R, which reads the sidecar and draws nothing): A.out default :63 f"dcv_plane_choice{A.suffix}"; python (live EM section).; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
+dcv_plane_choice_banccelldark3	figure_S2	O2 cluster script figure5_plane_choice.py --suffix _banccelldark3	[release audit 2026-11-14] CORRECTED (was R/text/numbers.R, which reads the sidecar and draws nothing): A.out default :63 f"dcv_plane_choice{A.suffix}"; python (live EM section).; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 efferent_rank_dcv_rho_banc	figure_5	R/figures/panels_efferent_rank_dcv.R	
 efferent_rank_dcv_spec_banc	figure_S17	R/figures/panels_efferent_rank_dcv.R	
 exosome_gene_dcv_correlation_singlecell	figure_S7	R/figures/panels_exosome_genes.R	[release audit 2026-11-14] save_panel :91
-f7_schematic	figure_7	R/figures/build_figure7.R	[release audit 2026-11-14] save_panel(build_f7_schematic(), ...) :65; plot code in R/figures/panels_f7_realloc.R
-f7al_connect	figure_7	R/figures/build_figure7.R	
-f7al_departures	figure_S20	R/figures/build_figure7.R	
-f7al_flavour	figure_7	R/figures/panels_f7al_flavour.R	
-f7al_knobs	figure_7	R/figures/build_figure7.R	
-f7al_mip_realloc	figure_S20	R/figures/build_figure7.R	[release audit 2026-11-14] save_panel(build_f7al_mip_realloc(), ...) :66; plot code in R/figures/panels_f7_realloc.R
-f7al_realloc	figure_7	R/figures/build_figure7.R	[release audit 2026-11-14] save_panel(build_f7al_realloc_pair(), ...) :67; plot code in R/figures/panels_f7_realloc.R
-f7ce_realloc	figure_7	R/figures/build_figure7.R	
-f7op_offpath	figure_S20	R/figures/panels_f7_offpath.R	
-f7sd_distribution	figure_7	R/figures/build_figure7.R	
-f7sd_rejections	figure_S20	R/figures/build_figure7.R	
-f7sens_effects	figure_S20	R/figures/build_figure7.R	
-f7st_margin	figure_7	R/figures/build_figure7.R	
+f7_schematic	figure_7	R/figures/build_neuromodulation_panels.R	[release audit 2026-11-14] save_panel(build_f7_schematic(), ...) :65; plot code in R/figures/panels_neuromod_realloc.R
+f7al_connect	figure_7	R/figures/build_neuromodulation_panels.R	
+f7al_departures	figure_S20	R/figures/build_neuromodulation_panels.R	
+f7al_flavour	figure_7	R/figures/panels_al_modulator_flavour.R	
+f7al_knobs	figure_7	R/figures/build_neuromodulation_panels.R	
+f7al_mip_realloc	figure_S20	R/figures/build_neuromodulation_panels.R	[release audit 2026-11-14] save_panel(build_f7al_mip_realloc(), ...) :66; plot code in R/figures/panels_neuromod_realloc.R
+f7al_realloc	figure_7	R/figures/build_neuromodulation_panels.R	[release audit 2026-11-14] save_panel(build_f7al_realloc_pair(), ...) :67; plot code in R/figures/panels_neuromod_realloc.R
+f7ce_realloc	figure_7	R/figures/build_neuromodulation_panels.R	
+f7op_offpath	figure_S20	R/figures/panels_neuromod_offpath.R	
+f7sd_distribution	figure_7	R/figures/build_neuromodulation_panels.R	
+f7sd_rejections	figure_S20	R/figures/build_neuromodulation_panels.R	
+f7sens_effects	figure_S20	R/figures/build_neuromodulation_panels.R	
+f7st_margin	figure_7	R/figures/build_neuromodulation_panels.R	
 fca_muscle_npr_expression_singlecell	figure_S15	R/figures/panels_fca_muscle_npr.R	
 fca_sensory_np_expression_singlecell	figure_S15	R/figures/panels_fca_sensory_np.R	
 gt_class_breakdown	figure_S1	R/figures/panels_ground_truth.R	
@@ -149,7 +163,7 @@ ok6_antiproc_merge_meet	figure_4	figures/figure_2/links/manual/	(wet-lab microsc
 pipeline_schematic	figure_1	R/figures/panels_pipeline_schematic.R	
 proctolin_reporter_cns_meet	figure_4	figures/figure_2/links/manual/	(wet-lab microscopy) [release audit 2026-11-14] MANUAL: wet-lab image from Meet Zandawala (figures/figure_2/links/manual/README.md; cut from the source document motor_neuron_update_04122026.svg, supplied 2026-08-12; checked against the legend 2026-09-03); no script produces it.
 rule_candidates_by_region	figure_S6	R/figures/panels_rule_candidates.R	
-s3f_pooled_pmf	figure_S5	R/figures/panels_s3f_pooled_pmf.R	
+s3f_pooled_pmf	figure_S5	R/figures/panels_pooled_pmf.R	
 sensory_rank_dcv_rho_banc_region	figure_5	R/figures/panels_sensory_rank_dcv.R	
 sensory_rank_dcv_spec_banc_region	figure_S17	R/figures/panels_sensory_rank_dcv.R	
 soma_dcv_by_fb_layer_fafb	figure_S5	R/figures/panels_central_complex_dcv.R	
@@ -165,7 +179,7 @@ soma_dcv_density_by_superclass_banc	figure_2	R/figures/panels_soma_dcv_validatio
 soma_dcv_efferent_agreement_test_banc	figure_S16	R/figures/panels_efferent_agreement_test.R	
 soma_dcv_efferent_identity_split_banc	figure_S13	R/figures/panels_efferent_identity_split.R	
 soma_dcv_efferent_motor_vs_visceral_banc	figure_S13	R/figures/panels_efferent_cns_output.R	
-soma_dcv_em_exemplars_fafb	figure_1	python/build_soma_em_panel.py	
+soma_dcv_em_exemplars_fafb	figure_1	python/em_panels/build_soma_em_panel.py	
 soma_dcv_em_overview_combined	figure_S1	python/em_panels/build_overview_em_panel.py	sites from O2 cluster script s1_term_clusters.py
 soma_dcv_fafb_vs_banc_overlay	figure_1	R/figures/panels_soma_dcv_validation.R	
 soma_dcv_hemilineage_top_combined	figure_S5	R/figures/panels_hemilineage_readable.R	
@@ -215,22 +229,22 @@ soma_dcv_visceral_control_output_budget_banc	figure_S16	R/figures/panels_viscera
 soma_dcv_vs_neurotransmitter_concordant_banc	figure_S6	R/figures/panels_dcv_vs_neurotransmitter.R	
 soma_dcv_vs_presyn_dcv_fafb	figure_1	R/figures/panels_soma_vs_presyn_dcv.R	
 soma_dcv_vs_soma_volume_combined	figure_S5	R/figures/panels_soma_volume_control.R	
-f7scg_alignment	figure_S20	R/figures/panels_f7_scg_alignment.R	S20(i) (2026-11-22): alignment of each SCG's sensory input with the senses that gain drive; build_f7scg_alignment(), self-saving; tables from python/influence/fig7_scg_shift_summary.py
+f7scg_alignment	figure_S20	R/figures/panels_scg_alignment.R	S20(i) (2026-11-22): alignment of each SCG's sensory input with the senses that gain drive; build_f7scg_alignment(), self-saving; tables from python/influence/scg_shift_summary.py
 cell_dcv_peptide_cnn_s26_f1_fafb	figure_S9	O2 cluster script fig2_step2m/assemble_s26.py --dataset fafb	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26)
 cell_dcv_rd_npshare_type_map_peptides_banc	figure_S9	O2 cluster script fig2_redirect/npshare_rd.py	re-saved by fig2_final3/state/reorg_20261128.sh npshare (npshare_rd.py --panels-only, NPSHARE_PEP_ROW_W/NPSHARE_PEP_NCOL/NPSHARE_OVL_W; re-org (2026-11-28))
 cell_dcv_rd_type_map_region_banc	figure_S9	O2 cluster script fig2_redirect/npshare_rd.py	re-saved by fig2_final3/state/reorg_20261128.sh npshare (npshare_rd.py --panels-only, NPSHARE_PEP_ROW_W/NPSHARE_PEP_NCOL/NPSHARE_OVL_W; re-org (2026-11-28))
 cell_dcv_rd_type_map_density_banc	figure_S9	O2 cluster script fig2_redirect/npshare_rd.py	re-saved by fig2_final3/state/reorg_20261128.sh npshare (npshare_rd.py --panels-only, NPSHARE_PEP_ROW_W/NPSHARE_PEP_NCOL/NPSHARE_OVL_W; re-org (2026-11-28))
 cell_dcv_triage_calibration_banc		O2 cluster script fig2_final/triage/panels_triage.py --dataset banc --panels calibration	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); off the page since the S8/S9 re-cut (ASB 2026-11-26)
-cell_dcv_triage_decile_test_banc	figure_S2	O2 cluster script fig2_step1/panels.py (decile test, stage phase2 supp)	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
+cell_dcv_triage_decile_test_banc	figure_S2	O2 cluster script fig2_step1/panels.py (decile test, stage phase2 supp)	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 cell_dcv_triage_map_banc	figure_1	O2 cluster script figure5_d_map.py --label-table triage_models/banc/map_calls_merged.parquet --region-overlay	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26)
-cell_dcv_triage_map_fafb	figure_S2	O2 cluster script figure5_d_map.py --label-table triage_models/fafb/map_calls_merged.parquet --region-overlay	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
+cell_dcv_triage_map_fafb	figure_S2	O2 cluster script figure5_d_map.py --label-table triage_models/fafb/map_calls_merged.parquet --region-overlay	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 cell_dcv_triage_separation_banc		O2 cluster script fig2_final/triage/panels_triage.py --dataset banc --panels separation --slot-in 1.2 --height-in 1.25	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); off the page since the S8/S9 re-cut (ASB 2026-11-26)
 cell_dcv_triage_separation_fafb		O2 cluster script fig2_final/triage/panels_triage.py --dataset fafb --panels separation --slot-in 1.2 --height-in 1.25	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); off the page since the S8/S9 re-cut (ASB 2026-11-26)
 cell_dcv_triage_size_banc	figure_1	O2 cluster script fig2_step3/class_size_density.py --dataset banc	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26)
-cell_dcv_triage_size_fafb		O2 cluster script fig2_step3/class_size_density.py --dataset fafb	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py; off the page ( review fix, 2026-11-29): not drawn on figure_S2, its median diameters by call are quoted in the S2 lead (O2 cluster script fig2_step3/assemble.py); asset kept as the source of those numbers
+cell_dcv_triage_size_fafb		O2 cluster script fig2_step3/class_size_density.py --dataset fafb	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py; off the page ( review fix, 2026-11-29): not drawn on figure_S2, its median diameters by call are quoted in the S2 lead (python/page_assembly/assemble_pages.py); asset kept as the source of those numbers
 cell_dcv_triage_test_banc	figure_1	O2 cluster script fig2_step1/panels.py --region-classes (inclusion/proximity/family tests)	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26)
-cell_dcv_triage_test_fafb	figure_S2	O2 cluster script fig2_step1/panels.py --region-classes (inclusion/proximity/family tests)	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
-cell_dcv_triage_separation_combined	figure_S2	O2 cluster script fig2_final/triage/panels_triage.py --panels separation_combined --slot-in 1.6 --height-in 2.3	ASB 2026-11-26: replaces the BANC and FAFB separation panels; run by fig2_final3/state/recut_20261126.sh; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
-cell_dcv_triage_class_agreement_combined	figure_S2	O2 cluster script fig2_final/triage/class_agreement.py --panel --slot-in 1.6 --height-in 2.9	ASB 2026-11-25/26: triage calls within each metric class (the FAFB disagreement); reads <triage-root>/<ds>/class_agreement.json from the per-dataset mode; run by fig2_final3/state/recut_20261126.sh; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by O2 cluster script fig2_step3/assemble.py
+cell_dcv_triage_test_fafb	figure_S2	O2 cluster script fig2_step1/panels.py --region-classes (inclusion/proximity/family tests)	run by O2 cluster script fig2_final/triage/run_final.sh (final run 2026-11-26); re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
+cell_dcv_triage_separation_combined	figure_S2	O2 cluster script fig2_final/triage/panels_triage.py --panels separation_combined --slot-in 1.6 --height-in 2.3	ASB 2026-11-26: replaces the BANC and FAFB separation panels; run by fig2_final3/state/recut_20261126.sh; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
+cell_dcv_triage_class_agreement_combined	figure_S2	O2 cluster script fig2_final/triage/class_agreement.py --panel --slot-in 1.6 --height-in 2.9	ASB 2026-11-25/26: triage calls within each metric class (the FAFB disagreement); reads <triage-root>/<ds>/class_agreement.json from the per-dataset mode; run by fig2_final3/state/recut_20261126.sh; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 cell_dcv_triage_test_full_banc	figure_S2	O2 cluster script fig2_step1/panels.py --region-classes (inclusion/proximity/family tests)	the full BANC test (all 20 metric classes), a copy of cell_dcv_triage_test_banc as run_final.sh drew it 2026-11-26; Figure 1 draws the compact one (re-org (2026-11-28))
-soma_dcv_known_peptides_cluster_banc	figure_2	R/figures/panels_soma_dcv_validation.R	panel_known_peptidergic(dcv_dataset('banc'), colour_by = 'cluster'); saved 10.45 x 6.6, h_main 4.0; reads data/derived/fig2_type_clusters_banc.csv; replaces old 1l (re-org (2026-11-28))
+soma_dcv_known_peptides_cluster_banc	figure_2	R/figures/panels_soma_dcv_validation.R	panel_known_peptidergic(dcv_dataset('banc'), colour_by = 'cluster'); saved 10.45 x 6.6, h_main 4.0; reads data/derived/dcv_calls/triage_type_clusters_banc.csv; replaces old 1l (re-org (2026-11-28))

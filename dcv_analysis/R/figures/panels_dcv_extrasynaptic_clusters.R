@@ -8,8 +8,8 @@
 #   - clustering index of a DCV subset vs a random same-size subset of the neuron's (or
 #     compartment's) own DCVs; per compartment from split SWCs.
 # Panel: cell_dcv_extrasynaptic_ecdf_fafb, ECDF of DCV->presynapse distance, and its stats sidecar.
-# Also writes data/fafb/cell_dcv_extrasynaptic_per_neuron.csv, which carries the per-neuron
-# clustering indices numbers.R reads, and data/fafb/cell_dcv_extrasynaptic_pooled.csv, the pooled
+# Also writes data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv, which carries the per-neuron
+# clustering indices numbers.R reads, and data/derived/presynapse/cell_dcv_extrasynaptic_pooled.csv, the pooled
 # per-compartment DCV counts behind the axon/dendrite extrasynaptic fractions numbers.R computes.
 # build_extrasynaptic_pool() rewrites only that pooled table (no clustering null, so far quicker).
 # Runs ~78 min on the full cohort: run detached.
@@ -90,7 +90,7 @@ MIN_SUBSET <- 10
 # The pooled table numbers.R reads: DCVs and extrasynaptic DCVs per compartment ("whole cell" pools
 # every DCV, "unassigned" those of neurons without a split SWC). Per-DCV counts, not neuron means.
 .write_extrasyn_pool <- function(d2p, comp, EXTRA_NM, n_neurons,
-                                 path = "data/fafb/cell_dcv_extrasynaptic_pooled.csv") {
+                                 path = "data/derived/presynapse/cell_dcv_extrasynaptic_pooled.csv") {
   comp[is.na(comp)] <- "unassigned"
   ex <- d2p > EXTRA_NM
   by <- c("axon", "dendrite", "linker", "primary neurite", "unassigned")
@@ -103,7 +103,7 @@ MIN_SUBSET <- 10
   invisible(out)
 }
 
-#' Rewrite data/fafb/cell_dcv_extrasynaptic_pooled.csv alone: the same cohort, distances and
+#' Rewrite data/derived/presynapse/cell_dcv_extrasynaptic_pooled.csv alone: the same cohort, distances and
 #' compartments as build_extrasynaptic_clusters(), without its clustering null or panel.
 build_extrasynaptic_pool <- function(n_neurons = NULL, EXTRA_NM = 1000, min_dcv = 30, seed = 1) {
   inp <- .extrasyn_inputs(n_neurons, min_dcv, seed)
@@ -174,7 +174,7 @@ build_extrasynaptic_clusters <- function(n_neurons = NULL, EXTRA_NM = 1000, min_
   message(sprintf("  compartment labels for %d of %d pooled DCVs (%d neurons with split SWC)",
                   n_comp, nrow(pool), sum(vapply(compL, function(z) any(!is.na(z)), TRUE))))
   frac_extra_overall <- mean(pool$d2p > EXTRA_NM)
-  readr::write_csv(per, "data/fafb/cell_dcv_extrasynaptic_per_neuron.csv")
+  readr::write_csv(per, "data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv")
   .write_extrasyn_pool(pool$d2p, pool$comp, EXTRA_NM, n_used)
 
   dcvcol <- unname(paper.cols[["dcv"]])

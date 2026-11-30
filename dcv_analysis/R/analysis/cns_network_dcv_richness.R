@@ -19,7 +19,7 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 .meta_local <- Sys.getenv("DCV_BANC_META", "")
 if (nzchar(.meta_local)) {
   warning("cns_network_dcv_richness.R: reading the BANC meta from the LOCAL copy ", .meta_local,
-          " (DCV_BANC_META), not from settings/data_sources.csv", call. = FALSE)
+          " (DCV_BANC_META), not from data/sources/data_sources.csv", call. = FALSE)
   raw <- arrow::read_feather(.meta_local)
 } else {
   raw <- arrow::read_feather(dcv_source_file(banc.meta.file))

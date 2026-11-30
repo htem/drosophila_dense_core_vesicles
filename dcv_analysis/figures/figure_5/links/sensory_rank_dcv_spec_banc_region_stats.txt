@@ -9,7 +9,7 @@ DCV-rich: cell type median soma NP-DCV density > 0.007137 (BANC NP-DCV threshold
 Not a channel: gustatory, hemolymph (0 of 1 labeled neurons in the influence graph (< 1 seed); SLP444)
 Not a channel: proprioception, abdomen (solved (2 of 2 labeled neurons in the graph) but reaches no target: no outgoing edge of >= 5 synapses; SNpp54)
 Shown (20 of 34): every internal-organ channel (9) and each external modality's largest body region (11)
-Omitted from this panel (in data/derived/sensory_rank_dcv_region_summary.csv and the _all panel): nociception, neck & thorax; gustatory, abdomen; gustatory, head; tactile, head; nociception, wing & haltere; tactile, abdomen; nociception, legs; tactile, wing & haltere; gustatory, wing & haltere; proprioception, wing & haltere; proprioception, neck & thorax; tactile, neck & thorax; tactile, eye; proprioception, head
+Omitted from this panel (in data/derived/influence/sensory_rank_dcv_region_summary.csv and the _all panel): nociception, neck & thorax; gustatory, abdomen; gustatory, head; tactile, head; nociception, wing & haltere; tactile, abdomen; nociception, legs; tactile, wing & haltere; gustatory, wing & haltere; proprioception, wing & haltere; proprioception, neck & thorax; tactile, neck & thorax; tactile, eye; proprioception, head
 Gray line: neurons ranked by mean adjusted influence over all 34 channels; specificity = influence from the channel minus the mean over the other 33
 oxygenation, abdomen: seeds 19; top 5% 36.3% rich, top 25% 16.6%, bottom 25% 2.7%
 gustatory, pharynx: seeds 46; top 5% 36.2% rich, top 25% 17.9%, bottom 25% 2.4%

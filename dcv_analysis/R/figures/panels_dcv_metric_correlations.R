@@ -436,7 +436,7 @@ dcv_metric_correlations <- function() {
 # of full-width rows with no room for a 3.5 in tall three-column heatmap, so the metrics now run
 # as COLUMNS and the three detector-connectome pairs as ROWS: the same cells in a 1.2 in band.
 # Metric names are wrapped and horizontal (a 45-degree version spent 2.5 in on labels).
-if (!exists(".hx_w")) source("R/figures/house_track_fig1_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
 .wrap_metric <- function(x)
       # a line strwrap cannot shorten ("axon-dendrite", 13) is split at its hyphen: whole, it ran into
       # "mitochondria" in the next column ("mitochondriaaxon-dendrite")

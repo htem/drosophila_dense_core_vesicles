@@ -4,12 +4,12 @@
 # COMPUTE HELPER ONLY, kept for R/text/numbers.R (fig5_count_output_* rows), which sys.sources this
 # file and calls .ecvo_data(). It draws no panel.
 # Per BANC efferent CELL TYPE: median soma DCV COUNT and median output synapses made inside the volume.
-# Input: data/banc/efferent_cns_output.csv (python/influence/efferent_cns_output.py), banc.dcv.all.
+# Input: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py), banc.dcv.all.
 # dplyr verbs are namespace-qualified: startup.R attaches MASS and plyr after dplyr, which mask
 # select() and count().
 suppressMessages({ library(dplyr) })
 
-ECVO_SRC  <- "data/banc/efferent_cns_output.csv"
+ECVO_SRC  <- "data/derived/influence/efferent_cns_output.csv"
 ECVO_MIN_N <- 1L
 
 #' Per-cell-type medians of DCV count and in-volume output (root ids joined as character).

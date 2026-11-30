@@ -16,7 +16,7 @@ Writes: data/single_cell/cachero_hemilineage_gene_expression.csv
 
   python3 python/single_cell/cachero_hemilineage_gene_dcv.py --s4e      (figure S7 b, ASB 2026-11-10)
 Writes: data/single_cell/cachero_hemilineage_gene_expression_s4e.csv -- the same quantities for the
-S4e volcano hits only (rows of data/single_cell/s6_added_genes.csv whose `source` starts "S4e"), family
+S4e volcano hits only (rows of data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e"), family
 "s4e_hit". One gene of the main table (CHECK_GENE) is recomputed with them and compared, so a change
 in the recipe stops the run instead of writing values on a different footing. The main table is not
 touched.
@@ -39,7 +39,7 @@ from np_expression_vs_atlas import gene_table  # noqa: E402  the one curated gen
 
 OUT = os.path.join(REPO, "data", "single_cell", "cachero_hemilineage_gene_expression.csv")
 OUT_S4E = os.path.join(REPO, "data", "single_cell", "cachero_hemilineage_gene_expression_s4e.csv")
-S4E_SRC = os.path.join(REPO, "data", "single_cell", "s6_added_genes.csv")
+S4E_SRC = os.path.join(REPO, "data", "derived", "single_cell", "expression_added_genes.csv")
 CHECK_GENE = "Pal2"   # a main-table gene recomputed in --s4e mode, to prove the recipe is unchanged
 MIN_CELLS = 20   # matches R/analysis/brain_hemilineage_machinery.R, so the two arms agree
 
@@ -66,7 +66,7 @@ def attr(f, name):
 
 def s4e_rows(symbols_available: set[str]):
     """(gene, "s4e_hit", atlas_symbol) for the S4e volcano hits, plus CHECK_GENE (family "check")."""
-    from build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402
+    from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402
     a = pd.read_csv(S4E_SRC)
     want = a.gene[a.source.astype(str).str.startswith("S4e")].tolist()
     if not want:

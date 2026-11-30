@@ -6,7 +6,7 @@
 #      neuropeptidergic), soma_np_share_source ("soma" when >= 10 soma DCVs were sampled, else "whole" neuron) and
 #      soma_np_dcv_density = soma_dcv_density x soma_np_share, the density the DCV-rich threshold is fitted on (R/startup/np_dcv_density.R).
 #   3, cell-type census; 4, connectivity-cluster membership: copies of data/derived/supplemental_data/, whose file names other scripts read.
-#   5, neuropeptide genes, mature peptides and receptors: data/external/Neuropeptide_meta.xlsx, settings/np_gene_panel.csv and the pairs table.
+#   5, neuropeptide genes, mature peptides and receptors: data/external/Neuropeptide_meta.xlsx, data/reference/np_gene_panel.csv and the pairs table.
 # dcv_density = DCV volume / cell volume, soma_dcv_density = DCV volume / soma volume (soma model), as in the Results.
 # BANC cell volume is the 08-28 banc_888_metrics.feather, as the meta's volume_nm3 holds
 # the pre-fix values (9,815 negative).
@@ -26,7 +26,7 @@ rich_type <- function(ct, fafb_ct, rich) {
 
 #' Join the NP table on, derive the densities, order the columns, and report what fell outside the neuron table.
 finish <- function(x, ds) {
-  np <- readr::read_csv(sprintf("data/derived/supplemental_data_np_%s.csv.gz", ds), show_col_types = FALSE, col_types = readr::cols(root_id = "c"))
+  np <- readr::read_csv(sprintf("data/derived/supplemental_data/supplemental_data_np_%s.csv.gz", ds), show_col_types = FALSE, col_types = readr::cols(root_id = "c"))
   message(ds, ": ", sum(!np$root_id %in% x$root_id), " of ", nrow(np), " neurons with detections are not in the neuron table and are left out (",
           sum(np$dcv_count[!np$root_id %in% x$root_id]), " detections)")
   m <- match(x$root_id, np$root_id)
@@ -68,7 +68,7 @@ call_rich <- function(x, soma_rich, rds) {
   fafb_ct <- if ("fafb_cell_type" %in% names(x)) x$fafb_cell_type else NA
   ifelse(x$flow %in% "afferent", rich_type(x$cell_type, fafb_ct, axonal_rich(rds)), rich_type(x$cell_type, fafb_ct, soma_rich))
 }
-banc$dcv_rich <- call_rich(banc, census$cell_type[census$banc_rich %in% TRUE], "data/cell_dcv_threshold_banc.rds")
+banc$dcv_rich <- call_rich(banc, census$cell_type[census$banc_rich %in% TRUE], "data/thresholds/cell_dcv_threshold_banc.rds")
 banc <- check(finish(banc, "banc"), "banc")
 readr::write_csv(banc, file.path(OUT, "supplemental_data_file_1.csv"))
 
@@ -77,7 +77,7 @@ fafb <- fafb.meta %>% dplyr::transmute(root_id = as.character(root_783), nucleus
                                        neurotransmitter_predicted = top_nt, known_peptides, cable_length_um = cable_length,
                                        soma_dcv_count, soma_dcv_density, soma_np_share, soma_np_share_source, soma_np_dcv_density,
                                        soma_volume = soma_volume_um3, cell_volume = volume_nm3 / 1e9)
-fafb$dcv_rich <- call_rich(fafb, census$cell_type[census$fafb_rich %in% TRUE], "data/cell_dcv_threshold.rds")
+fafb$dcv_rich <- call_rich(fafb, census$cell_type[census$fafb_rich %in% TRUE], "data/thresholds/cell_dcv_threshold.rds")
 fafb <- check(finish(fafb, "fafb"), "fafb")
 readr::write_csv(fafb, file.path(OUT, "supplemental_data_file_2.csv"))
 
@@ -102,7 +102,7 @@ if (length(setdiff(names(META_COLS), names(meta)))) stop("build_supplemental_dat
                                                           paste(setdiff(names(META_COLS), names(meta)), collapse = ", "))
 meta <- stats::setNames(meta[names(META_COLS)], unname(META_COLS))
 spell <- function(g) g   # one spelling everywhere since Meet's corrections ("natalisin", lower case, in the table too)
-panel <- spell(readr::read_csv("settings/np_gene_panel.csv", show_col_types = FALSE)$gene)
+panel <- spell(readr::read_csv("data/reference/np_gene_panel.csv", show_col_types = FALSE)$gene)
 pairs <- readr::read_csv("data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv", show_col_types = FALSE)
 pairs$neuropeptide <- spell(pairs$neuropeptide)
 genes <- sort(union(panel, meta$gene), method = "radix")

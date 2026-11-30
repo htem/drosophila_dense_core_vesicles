@@ -42,7 +42,7 @@
 # comparisons use density, since cp10k is a concentration).
 .cx_np_rho <- function() {
   cx_ex <- "data/single_cell/allen_cx_typeII_np_expression.csv"
-  cx_fr <- "data/single_cell/np_celltype_peptide_fraction.csv"
+  cx_fr <- "data/derived/single_cell/np_celltype_peptide_fraction.csv"
   if (.np_missing(c(cx_ex, cx_fr), "cx_np_expr_dcv_rho")) return(NA_real_)
   if (!exists("fafb.meta")) { warning("numbers.R: fafb.meta absent -- cx_np_expr_dcv_rho SKIPPED.", call. = FALSE); return(NA_real_) }
   cx_mach <- c("amon", "svr", "Phm", "Pal1", "Pal2", "Cadps", "7B2", "dimm", "CrebA", "IA-2")   # = CX_MACH
@@ -143,7 +143,7 @@
 }
 
 # ---- community_*_types_*: motor / neuroendocrine cell types per figure 2(k) community -------------
-# Drawn until 2026-10-25 by R/figures/panels_figure5_s12.R .s12_count_panel() (retired), from the bank
+# Drawn until 2026-10-25 by R/figures/panels_appearance_cluster_identity.R .s12_count_panel() (retired), from the bank
 # data/derived/dcv_appearance/cluster_identity_types.csv (O2 script figure5_cluster_identity.py). Returns
 # c(focal = most types in one community, total) or c(NA, NA). Cross-checked against the stats
 # bank's total, as the panel does; a disagreement means two producer runs and SKIPS the rows.
@@ -169,7 +169,7 @@
 }
 
 # ---- s8e_*: the pilot encoder's bilateral test, tight block --------------------------------------
-# Drawn until 2026-10-25 by R/figures/panels_figure5_s10.R build_figure5_s10_encoder_lr(arm =
+# Drawn until 2026-10-25 by R/figures/panels_appearance_verification.R build_figure5_s10_encoder_lr(arm =
 # "wide_ctx", block = "tight") (retired; git history), from O2 script pilot_lr_test.py's per-type rank table. Returns
 # list(types, k, n) = types in the test, held-out types ranked top-1, held-out types; or NULL.
 .pilot_lr_counts <- function(arm = "wide_ctx", block = "tight") {

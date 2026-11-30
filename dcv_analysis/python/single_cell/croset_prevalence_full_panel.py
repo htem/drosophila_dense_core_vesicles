@@ -1,6 +1,6 @@
 """Prevalence of every curated neuropeptide precursor (plus CG14075 and jeb) at a common sequencing depth, in three atlases.
 
-Writes:  data/derived/croset_prevalence_full_panel.csv (160 rows at the committed vintage: adult_central_brain 52 genes,
+Writes:  data/derived/single_cell/croset_prevalence_full_panel.csv (160 rows at the committed vintage: adult_central_brain 52 genes,
          pupal_nerve_cord 54, pupal_optic_lobe 54); columns region, gene, n_cells, pct_common_depth, classification,
          flag_reason. Also writes the two raw-count panel parquets that python/single_cell/croset_replication.py (load_optic,
          load_cord) and python/single_cell/trio_np_conjunction.py read: <panels_dir>/optic/optic_panel_full.parquet and
@@ -13,7 +13,7 @@ Inputs (all public atlases, located through data/private/paths.csv keys):
   pupal optic lobe     <singlecell_root>/GSE156455_kurmangaliyev_2020_et_al/GSE156455_{features,barcodes,matrix}_main
                        (GEO GSE156455) + kurmangaliyev_percell_np.csv.gz (barcode, class, type, nUMI; written by
                        python/single_cell/optic_lobe_np_rich.py); neurons only (class == "N")
-  gene panel           settings/np_gene_panel.csv `gene`, then CG14075 and jeb
+  gene panel           data/reference/np_gene_panel.csv `gene`, then CG14075 and jeb
 Method:  optic lobe and cord are binomially thinned to 1,071 UMI with croset_replication.thin() (seed 20260921; cells
          shallower than 1,071 UMI are excluded); a gene's prevalence is the percent of retained cells with >= 1 count.
          FLAG marks the genes that are not canonical neuropeptide precursors (reasons in FLAG_WHY).
@@ -32,11 +32,11 @@ import os, sys, gzip, argparse, subprocess, tempfile
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dcv_paths import REPO, dcv_path  # noqa: E402
+from common.dcv_paths import REPO, dcv_path  # noqa: E402
 import croset_replication as CR      # noqa: E402  (thin(): seed 20260921, target 1,071 UMI)
 
-OUT = os.path.join(REPO, "data/derived/croset_prevalence_full_panel.csv")
-PANEL = list(pd.read_csv(os.path.join(REPO, "settings/np_gene_panel.csv")).gene)
+OUT = os.path.join(REPO, "data/derived/single_cell/croset_prevalence_full_panel.csv")
+PANEL = list(pd.read_csv(os.path.join(REPO, "data/reference/np_gene_panel.csv")).gene)
 GENES = PANEL + ["CG14075", "jeb"]
 FLAG = {"spab", "Nplp1", "Nplp2", "Nplp3", "Nplp4", "CG14075", "jeb"}
 FLAG_WHY = {"spab": "secreted signalling protein? (ASB)", "Nplp1": "secreted signalling protein? (ASB)",

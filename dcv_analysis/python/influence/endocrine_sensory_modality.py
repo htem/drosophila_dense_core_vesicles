@@ -7,7 +7,7 @@ and less chemosensory input than brain endocrine cells.
 WHAT IT COMPUTES
   1. The endocrine set, ONE rule applied CNS-wide so brain and nerve cord are comparable:
      a neuron is endocrine iff (a) its CELL TYPE is DCV-rich (median soma NP-DCV density over
-     the type's members > the BANC NP cut, data/peptidergic_threshold.json `banc`) and (b) its own
+     the type's members > the BANC NP cut, data/thresholds/peptidergic_threshold.json `banc`) and (b) its own
      total synaptic output <= the 33rd percentile of non-zero output over ALL eligible
      CNS neurons. This is `build_vnc_endocrine()`'s rule with the output cut taken CNS-wide
      rather than within the VNC, so neither group is hand-picked or region-calibrated.
@@ -16,7 +16,7 @@ WHAT IT COMPUTES
      cell_class / body_part_sensory). Categories are reported, not assumed.
   3. Per-modality sensory drive onto every eligible neuron by HOP-RESTRICTED INFLUENCE
      (signal-hop-restricted-influence skill; V = x + gJx + g^2 J^2 x + g^3 J^3 x, input-
-     normalised J, count>=5, g=0.5, K=3 -- the same constants as panels_dcv_influence_umap.py)
+     normalised J, count>=5, g=0.5, K=3 -- the same constants as influence_fingerprint_clusters.py)
      and, separately, DIRECT (monosynaptic) input synapses from each modality, because the
      manuscript's word is "direct".
   4. The SAME quantities for a region-matched NON-ENDOCRINE control set, to separate where a
@@ -32,7 +32,7 @@ OUTPUT (long format, one row per neuron x modality x seed-side):
   data/banc/endocrine_sensory_modality_report.json (run summary)
 
 Run:  <venv>/bin/python python/influence/endocrine_sensory_modality.py
-      (the cut is read from data/peptidergic_threshold.json; no env var, no fallback)
+      (the cut is read from data/thresholds/peptidergic_threshold.json; no env var, no fallback)
 """
 import os
 import json
@@ -49,15 +49,15 @@ EDGELIST = os.path.join(DATA, "banc_888_edgelist_simple_v3.feather")
 ANNOT = os.path.join(DATA, "banc_888_annotations_cache.feather")
 DCV = os.path.join(DATA, "banc_888_soma_dcv_density_scores_v2.parquet")   # v2 soma export (gs://brain-and-nerve-cord_exports/dcv/)
 
-NP_SHARE = os.path.join(ROOT, "data", "derived", "np_dcv_soma_density_banc.csv.gz")   # per-nucleus NP share
+NP_SHARE = os.path.join(ROOT, "data", "derived", "dcv_calls", "np_dcv_soma_density_banc.csv.gz")   # per-nucleus NP share
 # DCV-rich cut: the NP cut, compared with type medians of soma NP-DCV density; read from the one source.
-_tj = json.load(open(os.path.join(ROOT, "data", "peptidergic_threshold.json")))
+_tj = json.load(open(os.path.join(ROOT, "data", "thresholds", "peptidergic_threshold.json")))
 if _tj.get("density_metric") != "soma_np_dcv_density":
-    raise SystemExit(f"data/peptidergic_threshold.json density_metric={_tj.get('density_metric')!r}; this script "
+    raise SystemExit(f"data/thresholds/peptidergic_threshold.json density_metric={_tj.get('density_metric')!r}; this script "
                      "compares soma NP-DCV density, so the cut must be fitted on it.")
 BANC_THRESHOLD = float(_tj["banc"])
 COUNT_THRESH = 5          # influence edge filter (pipeline value)
-G_GAIN = 0.5              # per-hop gain, as in panels_dcv_influence_umap.py
+G_GAIN = 0.5              # per-hop gain, as in influence_fingerprint_clusters.py
 N_HOPS = 3                # direct + di- + tri-synaptic
 ADJ_CONST = 24.0          # influence pipeline log-offset
 MIN_SEED_N = 20           # min sensory neurons in the graph for a modality to be seeded

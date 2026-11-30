@@ -17,9 +17,7 @@
 
 </div>
 
-The analysis code in `dcv_analysis/` is the preprint release of the paper's analysis.
-
-Neuropeptides are the largest class of neuromodulators, but how neuropeptide use is organized across a nervous system is largely unknown. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, describes where in each neuron the DCVs sit, and relates DCV-rich neurons to the synaptic wiring diagram. The summary below follows the paper's seven main figures. For methods, supplements and authors, see the paper.
+Neuropeptides are the largest class of neuromodulators, but which neurons use them has never been mapped across a whole nervous system. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, maps where DCVs lie within each neuron, and relates DCV-rich neurons to the synaptic wiring diagram. The analysis code in `dcv_analysis/` is the version released with the preprint.
 
 ## What is in this repository
 
@@ -34,11 +32,15 @@ drosophila_dense_core_vesicles/
 │   │   ├── analysis/        # Analyses behind single panels or numbers
 │   │   ├── figures/         # panels_*.R: one function per panel; assemble_manuscript.R builds the pages
 │   │   └── text/            # numbers.R: every number quoted in the paper, written to numbers.csv
-│   ├── python/              # Python analyses (DCV appearance, presynapses, influence, single cell), fetch_data.py and checks/
-│   ├── data/                # Small inputs and cached outputs, including those of O2 cluster scripts ("O2 script <name>"); PROVENANCE.tsv names the producer of each
-│   ├── settings/            # Colors, gene panels, data_sources.csv (where every external file lives)
+│   ├── python/              # Python analyses by topic (presynapse, connectivity, influence, cytonemes, dcv_appearance,
+│   │                        #   single_cell, em_panels), fetch/ for inputs, page_assembly/, common/ and checks/
+│   ├── data/                # reference/, thresholds/, ground_truth/, derived/<topic>/, banc/, fafb/, and sources/ (where
+│   │                        #   every external file lives); PROVENANCE.tsv names the producer of each file
+│   ├── settings/            # Colors, display labels, analysis parameters and the *.example.csv templates
 │   ├── figures/             # figure_N/: the assembled pages, and links/ with every panel and its legend text
-│   ├── manuscript/          # Supplemental Data and Information, print/numbers.csv and the PDF builder
+│   ├── manuscript/          # preprint/ (numbers.csv, the Doc number-link script, the PDF builder), Supplemental Data and Information
+│   ├── README.md            # How to set up and run the analysis code
+│   ├── DEPENDENCIES.md      # R and Python packages and their versions
 │   ├── dataverse/           # Manifest, per-file documentation and upload scripts for the deposit
 │   ├── tests/               # Unit tests: Rscript tests/run_tests.R
 │   └── build_paper.sh       # Rebuilds the paper: caches, panels, pages, then numbers
@@ -62,8 +64,8 @@ This repository is one of four resources from the paper.
 ## Figure 1. Detecting dense core vesicles in two connectomes, and which of them are neuropeptidergic
 
 - One 2.5D U-Net per connectome, trained on human-labeled soma and whole-cell ground truth in electron microscopy (EM), detects dense core vesicles (DCVs) in cell bodies and across whole neurons: 437 million whole-cell DCVs, 211,439,033 in FAFB and 225,168,143 in BANC. On held-out soma ground truth, the FAFB detector reaches 83% precision and 88% recall, and the BANC detector 72% precision and 84% recall.
-- Soma NP-DCV density is the soma DCV density times the share of the neuron's DCVs that the triage network below calls neuropeptidergic (NP-DCVs). Cell-type medians agree between the left and right hemispheres (R² 0.84 over 7,528 FAFB cell types, 0.66 over 8,589 BANC cell types), and cell-type soma DCV density ranks alike in the two connectomes (Spearman ρ 0.78 over 7,382 shared cell types).
-- The soma predicts the cargo at presynapses. Across 3,752 FAFB cell types, median soma DCV density correlates with whole-cell DCVs per presynapse (Spearman ρ 0.67). Across 54 BANC neuropils, measured DCVs per presynapse rank with the soma NP-DCV density of the presynapses' parent neurons (ρ 0.74).
+- Cell-type medians of soma NP-DCV density (the soma DCV density times the share of the neuron's DCVs that the triage network below calls neuropeptidergic, NP-DCVs) agree between the left and right hemispheres (R² 0.84 over 7,528 FAFB cell types, 0.66 over 8,589 BANC cell types), and cell-type soma DCV density ranks alike in the two connectomes (Spearman ρ 0.78 over 7,382 shared cell types).
+- Soma DCV density predicts the DCV load at presynapses. Across 3,752 FAFB cell types, median soma DCV density correlates with whole-cell DCVs per presynapse (Spearman ρ 0.67). Across 54 BANC neuropils, measured DCVs per presynapse rank with the soma NP-DCV density of the presynapses' parent neurons (ρ 0.74).
 - A triage network calls each whole-cell DCV. It is trained on cell types of known status: neuropeptidergic (NP, protein-level neuropeptide evidence), non-NP (DCV-poor cell types), serotonergic (5-HT) and octopaminergic (OA). A DCV is called NP when its p(NP) reaches the cut that keeps 80% of held-out DCVs of known NP cell types. On held-out BANC cell types, the network separates NP DCVs better than a model on 19 size, intensity and shape measurements (ROC AUC 0.73 against 0.60).
 - Of 4,841,195 BANC DCVs, each called by a network that never saw its cell type, 64% are called NP, 21% non-NP, 8.9% 5-HT and 5.6% OA. The calls pass tests the network was not trained on: non-NP calls are enriched in DCV-poor neurons, and 5-HT and OA calls in serotonergic and octopaminergic neurons that are not DCV-rich.
 
@@ -74,7 +76,7 @@ This repository is one of four resources from the paper.
 
 ## Figure 2. DCV-rich cell types, and how dense core vesicle appearance follows cell type
 
-- The DCV-rich threshold is fitted on soma NP-DCV density: the soma dense core vesicle (DCV) density times the share of the neuron's DCVs that the triage network calls neuropeptidergic (NP-DCVs). A cell type is DCV-rich when the median of its neurons lies above the threshold. With the 72 BANC cell types with protein-level neuropeptide evidence as positives, the threshold separates them from other cell types with ROC AUC 0.96 and a cross-validated sensitivity of 0.91. 68 of the 72 lie above it, and neither of the 2 cell types known to express no neuropeptide does.
+- The DCV-rich threshold is fitted on soma NP-DCV density: the soma dense core vesicle (DCV) density times the share of the neuron's DCVs that the triage network calls neuropeptidergic (NP-DCVs). A cell type is DCV-rich when its neurons' median lies above it. With the 72 BANC cell types with protein-level neuropeptide evidence as positives, the threshold separates them from other cell types with ROC AUC 0.96 and a cross-validated sensitivity of 0.91. 68 of the 72 lie above it, and neither of the 2 cell types known to express no neuropeptide does.
 - 17% of BANC cell types (1,833 of 11,019) and 22% of FAFB cell types (1,748 of 8,003) are DCV-rich. 2,493 DCV-rich cell types, 96% of those DCV-rich in either connectome, have no neuropeptide annotation in the literature.
 - Visceral/circulatory and motor neurons have the highest soma NP-DCV density, and optic lobe and visual projection neurons the lowest.
 - A network trained on EM crops of NP-DCVs without labels recognizes cell type from pooled vesicles. With all of a neuron's NP-DCVs pooled, the nearest held-out neuron is of its own cell type for 38% of 1,492 held-out BANC neurons, against 18% with 13 hand-measured mask features and 0.26% by chance.
@@ -131,8 +133,8 @@ This repository is one of four resources from the paper.
 ## Figure 6. The wiring of DCV-rich cell types, and three circuits that use it
 
 - Neurons wire to neurons of similar dense core vesicle (DCV) load. Over 19,173,795 synapses between BANC intrinsic neurons, the top 1% by soma DCV density contact one another 2.2 times as often as their neuropil footprint predicts, and the bottom 1% 2.1 times. The two extremes avoid each other (0.55 and 0.57 times).
-- BANC cell types that share a neuropeptide wire more alike. 24% of same-neuropeptide pairs have input profiles with cosine similarity above 0.1, against 6.6% of other pairs (Fisher P = 3.2 × 10⁻¹⁷), and for output profiles 13% against 8.2% (P = 0.044). Even so, 50% of same-neuropeptide pairs share no synaptic partner cell type.
-- Embedded by input and output connectivity, the 3,138 DCV-rich cell types of FAFB and BANC form 35 shared connectivity groups (SCGs). A BANC cell type's FAFB copy is its nearest FAFB cell type in 69% of cases. The group boundaries are less stable (bootstrap adjusted Rand index 0.32).
+- BANC cell types that share a neuropeptide wire more alike. 24% of same-neuropeptide pairs have input profiles with cosine similarity above 0.1, against 6.6% of other pairs (Fisher P = 3.2 × 10⁻¹⁷), and for output profiles 13% against 8.2% (P = 0.044), although 50% of same-neuropeptide pairs share no synaptic partner cell type.
+- Embedded by input and output connectivity, the 3,138 DCV-rich cell types of FAFB and BANC form 35 shared connectivity groups (SCGs). A BANC cell type's FAFB copy is its nearest FAFB cell type in 69% of cases, although the group boundaries vary between bootstrap samples (adjusted Rand index 0.32).
 - The SCGs include clock, neurosecretory, pharyngeal motor, fan-shaped body, leg premotor and antennal lobe groups, each shown with its known neuropeptides and its sensory and effector influence.
 - DCV-rich interneurons lie on short paths from sensors to effectors: IN09A092 and IN09A057 from leg proprioceptors to tibia flexor motor neurons, CB0823 and CB0809 from pharyngeal mechanosensory and enteric afferents to the pharyngeal pump motor neuron MN12D, and MTe10 from R8 photoreceptor and interommatidial bristle input to neck motor neurons.
 

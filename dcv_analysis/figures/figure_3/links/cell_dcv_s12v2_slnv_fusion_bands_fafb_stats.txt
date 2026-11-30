@@ -2,7 +2,7 @@ S11v2 f: s-LNv_b fusion sites, docked DCVs and NP-DCVs by band vs calibre-matche
 ---------------------------------------------------------------------------------------
 Date: 2026-11-29 17:31:41
 
-Source: data/derived/f3r_slnv_fusion_bands_pooled.csv, _per_neuron.csv (az_cut_um 0.2; null_geom matched_<arm>)
+Source: data/derived/presynapse/slnv_fusion_bands_pooled.csv, _per_neuron.csv (az_cut_um 0.2; null_geom matched_<arm>)
 fusion, <= 0.2 um: n points 59, O 0, E 0.50, O/E 0.00 [0.00, 0.00], P(enrich) 1.000, P(deplete) 0.604, neurons O/E > 1: 0 of 7 (E < 2: not testable, drawn open)
 fusion, 0.2-1 um: n points 59, O 33, E 21.42, O/E 1.54 [1.41, 1.63], P(enrich) 0.001, P(deplete) 1.000, neurons O/E > 1: 7 of 7
 fusion, > 1 um: n points 59, O 26, E 37.07, O/E 0.70 [0.64, 0.78], P(enrich) 1.000, P(deplete) 0.001, neurons O/E > 1: 0 of 7

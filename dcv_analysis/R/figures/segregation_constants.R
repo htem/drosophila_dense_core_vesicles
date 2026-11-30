@@ -25,7 +25,7 @@ SEG_MIN_N_CT <- 8    # cell type needs >= this many analysable neurons to be ran
 SEG_SHUFFLES <- 200
 
 # --- paths ---------------------------------------------------------------------------
-SEG_CACHE    <- "data/fafb/fafb_783_dcv_synapse_segregation.csv"
+SEG_CACHE    <- "data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv"
 SYN_PATH     <- "data/fafb/fafb_783_synapses.parquet"
 # DCV_PATH resolves to whichever cell-DCV model is in force (R/startup/cell_dcv_source.R).
 if (!exists("cell_dcv_path")) source("R/startup/cell_dcv_source.R")

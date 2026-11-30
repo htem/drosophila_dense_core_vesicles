@@ -16,9 +16,9 @@ what differs between regions.
 (a)
 
 (b) Neuropeptide and cognate receptor co-detection, against chance. One point per curated
-peptide/receptor pair (48 scorable of 64 in settings/peptide_receptor_pairs.csv) in the Allen
-central-brain atlas. y is observed co-detection over the independence expectation, so 1 is
-chance. 30 of 48 pairs clear BH q < 0.05 (one-sided hypergeometric) and all 30 of those sit
+peptide/receptor pair (48 scorable of 64 in data/reference/peptide_receptor_pairs.csv) in the
+Allen central-brain atlas. y is observed co-detection over the independence expectation, so 1
+is chance. 30 of 48 pairs clear BH q < 0.05 (one-sided hypergeometric) and all 30 of those sit
 above 1. Point size is the share of peptide-expressing cells that also carry the receptor,
 which is 5-25% for most pairs: the enrichment is consistent but modest. Shape separates
 deorphanized pairs from those resting on weaker evidence, so the two are not read as equally

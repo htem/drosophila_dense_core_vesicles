@@ -53,7 +53,7 @@ NEC_EDGES <- "data/banc/banc_888_edgelist_simple_v3.feather"
 # centred before the cosine UMAP, the transform panels_efferent_agreement_test.R uses. Cosine of
 # centred ranks is the Spearman correlation of two types' profiles, so the embedding places types
 # by which senses drive them MOST, relative to each other, rather than by the shared global term.
-NEC_INF   <- "data/banc/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
+NEC_INF   <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv"
 NEC_NE    <- c("visceral_circulatory", "ascending_visceral_circulatory")
 NEC_MIN_SYN  <- 5
 NEC_MIN_CELLS <- 2      # a type needs >= 2 scored neurons to have a mean profile worth embedding
@@ -162,7 +162,7 @@ NEC_H_B <- NEC_H
   d <- d %>% left_join(reg, by = "cell_type") %>%
     mutate(gang = ifelse(.data$region %in% "ventral_nerve_cord", "nerve cord", "brain"))
   # DCV-RICH NAMES IN BOLD (house convention; S18 aesthetic review 2026-11-04), from the type-level call
-  # (median BANC soma density above data/peptidergic_threshold.rds). A FIXED per-label parameter, not an aesthetic:
+  # (median BANC soma density above data/thresholds/peptidergic_threshold.rds). A FIXED per-label parameter, not an aesthetic:
   # mapping `fontface` blanked every other text element of a saved panel (panels_vc_sensory_heatmap.R).
   rich_face <- ifelse(cell_type_from_connectivity(d$cell_type) %in% dcv_rich_types("banc"), "bold", "plain")
   # PER-TYPE NUDGES, fractions of the data range ((b) only; repel padding alone left two markers under text there).

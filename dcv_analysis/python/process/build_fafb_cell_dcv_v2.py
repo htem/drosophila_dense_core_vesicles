@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FAFB whole-cell DCV v2: per-neuron aggregate streamed from GCS.
 
-The export is the SUB-PIXEL whole-cell export (GCS path in python/cell_dcv_source.py; the plain
+The export is the SUB-PIXEL whole-cell export (GCS path in python/common/cell_dcv_source.py; the plain
 reannot_v2 export is no longer read). It has one row per 2D SECTION of a detection; the 3D detection
 is recovered by grouping on `group_id`, so raw row counts are section counts, not
 detection counts. Each detection is measured at its is_rep_subpixel section (largest
@@ -26,7 +26,7 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "python"))
-import cell_dcv_source as cds  # noqa: E402
+from common import cell_dcv_source as cds  # noqa: E402
 
 # Export: KMD's reannot_v2 whole-cell run, sub-pixel re-measure. Also imported by build_fafb_cell_dcv_v2_detections.py.
 GCS = cds.whole_cell_gcs("fafb")

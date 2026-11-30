@@ -10,12 +10,12 @@
 # (DCV-rich + low output selects lateral-horn and central-complex interneurons instead).
 #
 #   Rscript R/analysis/intrinsic_vs_neuroendocrine.R
-# Writes: data/banc/intrinsic_vs_neuroendocrine.csv
+# Writes: data/derived/vnc/intrinsic_vs_neuroendocrine.csv
 
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 
 set.seed(1)
-OUT <- "data/banc/intrinsic_vs_neuroendocrine.csv"
+OUT <- "data/derived/vnc/intrinsic_vs_neuroendocrine.csv"
 NPCOL <- dcv_rich_density_col("banc")   # the DCV-rich call is on soma NP-DCV density
 
 # Degrees come straight from the edgelist, with no super-class filter: filtering out
