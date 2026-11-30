@@ -5,7 +5,7 @@ efferent cell types in BANC.
 The manuscript's endocrine-vs-motor DCV claim is only worth testing on cells whose identity does not come
 from the connectome being measured. So the split uses the per-page `citation_keys` frontmatter of the
 cell-type knowledge vault (drosophila_cell_functions), keeping light microscopy / IHC / driver-line papers
-and the FANC flagship papers, and discounting every EM-connectome citation (ASB's rule). The vault's
+and the FANC flagship papers, and discounting every EM-connectome citation. The vault's
 annotations.tsv functional layer is NOT usable: every row cites this paper's own BANC curation.
 What is independent: WHETHER a type has non-connectome evidence (from published citations). What is only
 partly independent: WHICH WAY it points (motor vs endocrine), read from the vault page's own
@@ -40,7 +40,7 @@ EFFERENT_SUPERCLASSES = {"motor", "visceral_circulatory", "ascending_visceral_ci
 # ---------------------------------------------------------------------------
 # citation triage
 # ---------------------------------------------------------------------------
-# DISCOUNTED: EM connectome studies, incl. dataset and companion annotation papers (ASB's rule): a type
+# DISCOUNTED: EM connectome studies, incl. dataset and companion annotation papers: a type
 # "known" only from a connectome paper is not independent evidence for a claim tested on a connectome.
 DISCOUNT_KEYS = {
     "bates_et_al_2026",        # BANC flagship (this paper's own dataset)
@@ -64,7 +64,7 @@ DISCOUNT_KEYS = {
     "ehrhardt_et_al_2025",
 }
 
-# RETAINED: FANC flagship papers (ASB's carve-out): they establish motor-neuron identity by matching EM
+# RETAINED: FANC flagship papers (an exception): they establish motor-neuron identity by matching EM
 # morphology to named muscles and light-level driver lines.
 RETAIN_FANC = {
     "azevedo_et_al_2024",
@@ -90,7 +90,7 @@ RETAIN_LM = {
     "broughton_et_al_2005",
     "mattaliano_et_al_2007",
     # Cury & Axel 2023 (Nat Neurosci): CMU identified by driver lines, VGlut immunostaining of its
-    # uterine terminals, optogenetics and calcium imaging -- light level, no EM (ASB, 2026-10-12).
+    # uterine terminals, optogenetics and calcium imaging -- light level, no EM.
     "cury_et_al_2023",
 }
 RETAIN_KEYS = RETAIN_FANC | RETAIN_LM
@@ -483,7 +483,7 @@ def report(rows, eff, vault):
 
     # Counterfactual, printed and NOT folded into evidence_class: the azevedo status tag covers far more
     # types than the vault's citations, so lm_motor is bounded by vault citation completeness. Admitting
-    # the tag as evidence is an editorial decision for ASB.
+    # the tag as evidence is an editorial decision.
     n_extra = sum(1 for r in rows
                   if r["evidence_class"] == "none" and r["banc_class"] == "motor"
                   and r["cell_type"] in tagged_types)

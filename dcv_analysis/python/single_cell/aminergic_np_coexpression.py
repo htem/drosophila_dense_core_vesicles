@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""What fraction of each aminergic class co-expresses neuropeptides, by the manuscript rule? (ASB, 2026-09-02)
+"""What fraction of each aminergic class co-expresses neuropeptides, by the manuscript rule?
 
 Amine classes are each atlas's OWN annotation, not a marker rule of ours:
-  central brain  Allen et al. 2026 `subcluster_clusters`: Mono_DAN, Mono_PAM (kept separate, ASB
-                 asked about PAM), Mono_Ser, Mono_Oct, Mono_Tyr, Mono_His; Mono_garbage and
+  central brain  Allen et al. 2026 `subcluster_clusters`: Mono_DAN, Mono_PAM (kept separate for the
+                 mushroom-body question), Mono_Ser, Mono_Oct, Mono_Tyr, Mono_His; Mono_garbage and
                  Mono_unknown reported and excluded.
   nerve cord     Cachero et al. 2026 `amines` column.
   optic lobe     Kurmangaliyev 2020 has no amine call; photoreceptor class `R` is reported as
@@ -55,8 +55,8 @@ def thin(counts, n_umi, target):
     ds[~deep, :] = False
     return ds, deep
 
-# Allen's own monoamine labels -> the amine class ASB named. PAM is kept apart from the rest of
-# the dopaminergic neurons on purpose (his MB question); it is folded into "dopamine" only in the
+# Allen's own monoamine labels -> the amine class. PAM is kept apart from the rest of
+# the dopaminergic neurons on purpose (the mushroom-body question); it is folded into "dopamine" only in the
 # `dopamine (all)` row, which is written as well so the class total is available.
 ALLEN_MONO = {"Mono_DAN": "dopamine", "Mono_PAM": "dopamine (PAM)", "Mono_Ser": "serotonin",
               "Mono_Oct": "octopamine", "Mono_Tyr": "tyramine", "Mono_His": "histamine"}

@@ -3,8 +3,8 @@ filename: efferent_subclass_backward_influence_silenced.parquet
 size_bytes: 201806343
 size_human: 201.8 MB
 md5: 3a12f25206f7a47bcb589bcec4082f4e
-nrows: null
-ncols: null
+nrows: 6641140
+ncols: 7
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'Backward influence of every BANC neuron onto each efferent subclass, under the efferent-silencing

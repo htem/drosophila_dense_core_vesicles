@@ -4,7 +4,6 @@ Each neuron's most detection-rich presynaptic site, figure 1(g). Same constructi
 (FlyWire->FAFB14 per detection, one data-chosen section, v6 instance masks), same exemplars and column order.
 Input: data/derived/dcv_appearance/fafb_presyn_em_coords.csv (O2 script export_em_coords_v6.py presyn) and the soma coords
 (for the ordering densities). Output: figures/figure_1/links/cell_dcv_em_exemplars_presyn_fafb*.
-The extrasynaptic mode (figure S1(f)) was removed with that panel (ASB 2026-11-08).
 
     python3 python/em_panels/build_presyn_em_panel.py
 """
@@ -16,7 +15,7 @@ matplotlib.use("Agg")
 import os as _os, sys as _sys  # noqa: E402
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
 from common.plot_style import use_house_style  # noqa: E402
-use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
+use_house_style()   # python/matplotlibrc, the house font
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 from cloudvolume import CloudVolume
@@ -39,7 +38,7 @@ COORDS = "data/derived/dcv_appearance/fafb_presyn_em_coords.csv"
 OUT = "figures/figure_1/links/cell_dcv_em_exemplars_presyn_fafb"
 FIG_W = strip_fig_w(12 / 24 * PAGE_W)   # figure 1(g), 12/24 of the page
 HALF_UM = 1.25          # bouton-scale cutout half-width
-# 2.5 um across: the same magnification and 1 um scale bar as the soma strip (ASB, 2026-08-14).
+# 2.5 um across: the same magnification and 1 um scale bar as the soma strip.
 SLAB_NM = 40
 
 DCV_COLOUR = mask_colour()   # dcv_masks: one overlay colour for every EM panel
@@ -69,7 +68,6 @@ def _residual_shift(img, sl, x0, y0, res, span_nm=320, step_nm=8):
     return best
 
 
-# OPEN (review 2026-11-04, figure 1g): laptop (Helvetica) rebuild, lower-case "axonal bouton" tag with a lighter halo -- NOT done: the v6 instance zarr is O2-only (no local crop cache) and O2 ssh needs interactive Duo.
 def main():
     """Draw the 1 x 3 strip and write PNG/PDF, _main copies and .labs.tsv."""
     if not os.path.exists(COORDS):
@@ -122,7 +120,7 @@ def main():
         sl = v[v.zfw == zc]
         cx, cy = float(v.site_x.iloc[0]), float(v.site_y.iloc[0])
         if len(sl):
-            # THE EXPORTER'S WINDOW, not the drawn masks' median (dcv_masks.em_view_centre, 2026-10-23)
+            # THE EXPORTER'S WINDOW, not the drawn masks' median (dcv_masks.em_view_centre)
             cx, cy = em_view_centre(sl)
 
         halfpx_x = int(HALF_UM * 1000 / res[0]); halfpx_y = int(HALF_UM * 1000 / res[1])
@@ -181,7 +179,7 @@ def main():
             pu = np.column_stack([(p[:, 0] + (r.x - r.xfw) + dx - cx) / 1000,
                                   (p[:, 1] + (r.y - r.yfw) + dy - cy) / 1000])
             n_drawn += draw_mask(ax, pu, DCV_COLOUR)   # translucent fill: draw_mask's default
-        # the sections either side, dashed, as on the soma strip (ASB 2026-11-09); the soma strip carries the key
+        # the sections either side, dashed, as on the soma strip; the soma strip carries the key
         n_adj = draw_adjacent_masks(ax, "fafb", tile, HALF_UM * 1000, (cx, cy), (dx, dy), DCV_COLOUR)
         print(f"  {ct}: {n_adj} masks from the sections either side drawn dashed", flush=True)
         print(f"  {ct}: {n_drawn}/{len(sl)} detections drawn as their own v6 instance masks "
@@ -201,7 +199,7 @@ def main():
             sp.set_visible(False)
 
     # 1 um scale bar, top-right of the last image, exactly as in build_soma_em_panel.py.
-    # REJECTED (aesthetic review 2026-11-04, S1 f): bar to bottom-right / gap to its label -- top-right is the EM family's (figure 1 f, g); a bar-label gap must land on all three strips at once, and this needs O2's v6 instance zarr (dcv_masks.VOL_ROOT), so it cannot be rebuilt on the laptop.
+    # Bar top-right, as on the other EM strips (figure 1 f, g).
     _ink = [pe.withStroke(linewidth=2.4, foreground="black", alpha=0.7)]
     a_bar = axes[len(cts) - 1]
     _bar_w = 1.0 / (2 * HALF_UM)
@@ -213,7 +211,7 @@ def main():
     # Name the site inside the first image (axes coordinates: the image extent inverts y), so
     # the soma and bouton strips of the same neurons read as different places.
     a0 = axes[0]
-    # lower case, 6 pt (style review 2026-11-09)
+    # lower case, 6 pt
     a0.text(0.02, 0.98, "axonal bouton",
             transform=a0.transAxes, color="w", ha="left", va="top",
             fontsize=TEXT_FONTSIZE, path_effects=_ink, zorder=6, linespacing=1.1)

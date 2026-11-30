@@ -1,24 +1,23 @@
 ########################################################################
 #### DCV percentile x DCV percentile wiring, vs geography ####
 ########################################################################
-# ASB: "figure_6 should include a heatmap result that shows how intrinsic neurons bias their
-# connectivity, when stratified by DCV percentile, by DCV percentile target."
+# Heatmap of how intrinsic neurons bias their connectivity, stratified by source DCV percentile and target DCV
+# percentile.
 #
-# WHAT IS DRAWN IS THE RATIO, NEVER THE RAW COUNT. A raw percentile x percentile matrix of a
+# What is drawn is the ratio, never the raw count. A raw percentile x percentile matrix of a
 # connectome shows diagonal enrichment whether or not any wiring preference exists, because
-# neurons wire locally and DCV-rich neurons cluster in particular neuropils. Three results in
-# this project have already been overturned by exactly that. So the panel draws
-# observed / expected, where the expectation is built from each source bracket's OWN neuropil
+# neurons wire locally and DCV-rich neurons cluster in particular neuropils. So the panel draws
+# observed / expected, where the expectation is built from each source bracket's own neuropil
 # footprint (python/connectivity/dcv_percentile_connectivity.py). A panel of 1s means the apparent bias was
-# entirely geography -- and that is a publishable answer, not a failed panel.
+# entirely geography, which is a valid answer.
 #
-# THE VERDICT CARRIES A TEST (a Poisson or permutation q per cell). The python
+# The verdict carries a test. The python
 # accumulator streams observed counts O[i,j] and a neuropil-composition expectation E[i,j] in
-# one pass; those two quantities support a POISSON TAIL directly, so that is what is computed:
+# one pass; those two quantities support a Poisson tail directly, so that is what is computed:
 # per cell, a two-sided Poisson test of O against E, BH-adjusted over the 64 cells. A
 # permutation of the neuron-to-percentile assignment would need the synapse stream re-run per
-# draw (the per-cell-pair counts are not cached), so it is not faked from the aggregates.
-# THE CAVEAT IS STATED WHERE THE q IS: the unit is the synapse, and synapses of one neuron
+# draw (the per-cell-pair counts are not cached), so it is not approximated from the aggregates.
+# Caveat: the unit is the synapse, and synapses of one neuron
 # pair are not independent, so the q overstates certainty. The claim rests on the ordered
 # effect sizes; the q rules out sampling noise at the synapse level, no more.
 #
@@ -29,12 +28,11 @@ suppressMessages({ library(dplyr); library(ggplot2) })
 
 DPC_CSV <- "data/derived/dcv_appearance/banc_dcv_percentile_connectivity.csv"
 DPC_ORDER <- c("<1st", "1-5", "5-25", "25-50", "50-75", "75-95", "95-99", ">99")
-# REGION FACETS (ASB, 2026-10-16: "In a, can we have a 4-part facet by region: optic lobe, central
-# brain, ventral nerve cord, whole-CNS"). A region facet is the same analysis restricted to
-# synapses whose source AND target are that region's intrinsic neurons (their super class), with
+# Region facets (optic lobe, central brain, ventral nerve cord, whole CNS). A region facet is the same analysis
+# restricted to synapses whose source and target are that region's intrinsic neurons (their super class), with
 # its own neuropil-composition expectation; the brackets stay the paper-wide ones, so a colour
-# means the same thing in every facet. The whole-CNS facet is the original panel, read from
-# DPC_CSV, so the numbers the text quotes do not move. Built by
+# means the same thing in every facet. The whole-CNS facet is read from DPC_CSV, so the numbers the text
+# quotes stay fixed. Built by
 # `python3 python/connectivity/dcv_percentile_connectivity.py --by-region` (~1 h, streams the GCS parquet).
 DPC_REGION_CSV <- "data/derived/dcv_appearance/banc_dcv_percentile_connectivity_by_region.csv"
 DPC_FACETS <- c("optic lobe", "central brain", "ventral nerve cord", "whole CNS")
@@ -49,7 +47,7 @@ DPC_FACETS <- c("optic lobe", "central brain", "ventral nerve cord", "whole CNS"
                       post_bracket = factor(post_bracket, levels = rev(DPC_ORDER)))
 }
 
-#' Two-sided Poisson p per cell on the LOG scale (counts are in the millions, so plain
+#' Two-sided Poisson p per cell on the log scale (counts are in the millions, so plain
 #' ppois() underflows to 0 and BH on zeros is meaningless), then BH, still in logs.
 .dpc_poisson_log_q <- function(observed, expected) {
   lp_hi <- stats::ppois(observed - 1, expected, lower.tail = FALSE, log.p = TRUE)
@@ -80,7 +78,7 @@ build_dcv_percentile_connectivity_panel <- function() {
   dr <- NULL
   if (file.exists(DPC_REGION_CSV)) {
     rr <- readr::read_csv(DPC_REGION_CSV, show_col_types = FALSE)
-    # VINTAGE CHECK: the by-region run re-streams the synapse table, so its whole-CNS block must
+    # Vintage check: the by-region run re-streams the synapse table, so its whole-CNS block must
     # reproduce DPC_CSV, or the facets come from a different snapshot than the panel beside them.
     w <- rr[rr$region == "whole CNS", ]
     if (nrow(w) && sum(w$observed) != sum(d$observed))
@@ -95,8 +93,8 @@ build_dcv_percentile_connectivity_panel <- function() {
             "drawn WHOLE-CNS ONLY, without ASB's region facets. Run python3 ",
             "python/connectivity/dcv_percentile_connectivity.py --by-region.", call. = FALSE)
   }
-  # WHOLE CNS ONLY ON THE PANEL (ASB 2026-11-09: "for a let's just show the CNS heatmap"; figure_rearrange_2026-11-09.md).
-  # The three region matrices are still read and written to the stats sidecar below, so the region numbers survive.
+  # Whole CNS only on the panel. The three region matrices are still read and written to the stats sidecar
+  # below, so the region numbers are kept.
   da <- d %>% dplyr::mutate(region = factor("whole CNS", levels = DPC_FACETS))
 
   lim <- max(abs(da$l2), na.rm = TRUE)
@@ -105,24 +103,22 @@ build_dcv_percentile_connectivity_panel <- function() {
                                  is.finite(oe))   # a cell with no expected synapses has no ratio: it printed "NA" over its grey tile
   cell <- function(pre, post, col = "oe") d[[col]][d$pre_bracket == pre & d$post_bracket == post]
 
-  # HOUSE STYLE (2026-10-21): the tiles come from house_heatmap() and the ONE diverging ramp
-  # (scale_fill_paper_div, white at a ratio of 1). The old ramp ran from the GABA blue to the FAFB
-  # colour -- a dataset colour used as a data colour on a BANC panel; the house ramp carries no
-  # other meaning. Type is the ladder: 7 pt strips and axis titles, 6 pt ticks and key, 5 pt cell values.
+  # House style: the tiles come from house_heatmap() and the one diverging ramp
+  # (scale_fill_paper_div, white at a ratio of 1), which carries no other meaning.
+  # Type is the ladder: 7 pt strips and axis titles, 6 pt ticks and key, 5 pt cell values.
   p <- house_heatmap(da, pre_bracket, post_bracket, l2, scale = "none", cells = FALSE, dense = FALSE) +
-    # NO VALUES IN THE CELLS (style spec: values in every cell or in none). Every cell's ratio and q is in the stats
-    # sidecar, and numbers.R quotes the corners from it.
-    # THE TEST, PRINTED WHERE THE CLAIM IS: every cell's BH-adjusted Poisson q is in the stats sidecar.
+    # No values in the cells (values in every cell or in none). Every cell's ratio and BH-adjusted Poisson q is
+    # in the stats sidecar, and numbers.R quotes the corners from it.
     scale_fill_paper_div(midpoint = 0, limits = c(-lim, lim), na.value = "grey85",
                          breaks = log2(c(0.5, 1, 2)), labels = paste0(c("0.5", "1", "2"), "\u00d7"),   # fmt_fold() pads to 0.5000x (library request)
-                         # TITLE BESIDE THE BAR, so the key is ONE line (ASB 2026-10-21: legends one line,
+                         # Title beside the bar, so the key is one line (legends one line,
                          # two at most); the phrase is shortened to fit and the sidecar spells it out.
-                         # TWO LINES, NOT THREE (review 2026-11-09, criterion 1); the legend says the ratio is of synapses.
+                         # Two lines, not three; the legend says the ratio is of synapses.
                          name = "observed /\nexpected",
                          guide = ggplot2::guide_colourbar(direction = "vertical", barheight = grid::unit(1.0 / 0.625, "in"),
                                                           barwidth = grid::unit(.pu(5), "pt"), ticks.colour = "white",
-                                                          frame.colour = NA)) +   # meaning + ratio (ASB 2026-11-01)
-                         # width 0.6 -> 1.4 in (O2 2026-11-01): at 0.6 the 0.5x / 1x / 2x tick labels ran together ("0.5x1x 2x")
+                                                          frame.colour = NA)) +   # meaning + ratio
+                         # width 1.4 in: at 0.6 the 0.5x / 1x / 2x tick labels run together ("0.5x1x 2x")
     scale_x_discrete(expand = c(0, 0), labels = function(x) gsub("-", "\u2013", x)) +
     scale_y_discrete(expand = c(0, 0), labels = function(x) gsub("-", "\u2013", x)) +
     labs(title = "Neurons wire to their own kind of vesicle load, beyond what shared territory explains",
@@ -150,10 +146,9 @@ build_dcv_percentile_connectivity_panel <- function() {
            min(d$oe[d$pre_bracket %in% c("25-50","50-75") & d$post_bracket %in% c("25-50","50-75")]),
            max(d$oe[d$pre_bracket %in% c("25-50","50-75") & d$post_bracket %in% c("25-50","50-75")]),
            nrow(d)),
-         x = "source soma DCV percentile", y = "target soma DCV percentile") +   # say which percentile (ASB 2026-11-01)
-    # KEY AT THE RIGHT, VERTICAL (2026-11-09): below the matrix it put the x axis 33 pt above its row-mate's in figure
-    # 6's first row, and aligning them cost the page 0.46 in. KEPT VERTICAL at the 2026-11-09 style pass, which asked for
-    # the house horizontal bar below: figure 6 is 9.0 in, and the row would pay that 0.46 in again.
+         x = "source soma DCV percentile", y = "target soma DCV percentile") +   # say which percentile
+    # Key at the right, vertical: below the matrix it would put the x axis 33 pt above its row-mate's in figure
+    # 6's first row, and aligning them would cost the page 0.46 in.
     theme(legend.position = "right", legend.direction = "vertical", legend.title.position = "top",
           legend.justification = "center")
   house_check_pitch(length(DPC_ORDER), 4 / 12 * PAGE_W * 0.7, pt = HOUSE_PT$text, what = "bracket")

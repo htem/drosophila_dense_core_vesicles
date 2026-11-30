@@ -1,17 +1,13 @@
-# RECOVERED 2026-11-14 for release provenance.
 # Produces: data/derived/single_cell/bee_vs_fly_per_gene.csv. Run from the repo root: Rscript R/process/bee_vs_fly_per_gene.R
-# Source: the Claude Science artifact store, artifact 00e59089-3b76-41a1-a30a-c9a188ade40b version b05d168c-df82-434e-a4e3-5287d9403265, which is
-# BYTE-IDENTICAL (md5) to the committed data/derived/single_cell/bee_vs_fly_per_gene.csv. The code below is that artifact's extracted lineage
-# (producing session frame 3679e900-6c4d-41b5-8444-cdb909807b78, kernel env "dcv"), copied verbatim: it is the code that ran, not a rewrite.
-# Not re-runnable from a public checkout: its bee gene-id map, handoff/insect_rule_gene_ids.json, is a gitignored session
-# intermediate (an NCBI Gene search) that was not kept.
-# The atlas path is read with dcv_path("singlecell_root") and the output goes to data/derived/; the computation is the
-# artifact's.
+# The code is the computation that produced the committed CSV (md5-identical output), copied verbatim; only the atlas
+# path (dcv_path("singlecell_root")) and the output directory (data/derived/) are adapted.
+# Not re-runnable from a public checkout: its bee gene-id map, handoff/insect_rule_gene_ids.json (an NCBI Gene
+# search), is not distributed.
 # Inputs: (public) Li et al. 2022 honeybee brain Seurat object Amel.rds, figshare 16616353 file 34314752
 # (md5 524c8ff456ce48fb89bfb6686ea8024c), listed in data/sources/single_cell_sources.csv and fetched by
 # `python3 python/fetch/fetch_single_cell_atlases.py --execute` into <singlecell_root>/Ant_bee_single_cell_RNA/;
-# (not public) handoff/insect_rule_gene_ids.json, see above.
-# The fly columns (optic, central brain, cord detection rates) are typed constants, as in the session.
+# (not distributed) handoff/insect_rule_gene_ids.json, see above.
+# The fly columns (optic, central brain, cord detection rates) are typed constants, as in the original computation.
 #
 library(Seurat)
 library(Matrix)
@@ -22,7 +18,7 @@ SCDIR <- dcv_path("singlecell_root")
 
 o <- readRDS(file.path(SCDIR, "Ant_bee_single_cell_RNA", "Amel.rds"))
 
-# Not a public file: a gitignored session intermediate (see header).
+# Not a public file (see header).
 GI <- jsonlite::fromJSON("handoff/insect_rule_gene_ids.json", simplifyVector = FALSE)
 
 map_species <- function(rn, sp) {

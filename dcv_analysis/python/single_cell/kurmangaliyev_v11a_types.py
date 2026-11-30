@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Type-level optic-lobe expression from Kurmangaliyev's OFFICIAL V1.1a atlas.
 
-Replaces GSE156455 for all optic-lobe analysis (ASB, 2026-09-02, at Kurmangaliyev's request). V1.1a
+Used in place of GSE156455 for optic-lobe type-level analysis. V1.1a
 (https://zenodo.org/records/17932486) carries `Schlegel_type` (FlyWire nomenclature), so the optic arm joins
 FAFB on a declared key rather than on name coincidence, and has seven time points in two replicates.
-Two aggregations per (type, gene): `expr_sum_time` (his recipe: average reps, sum time points) and
+Two aggregations per (type, gene): `expr_sum_time` (the atlas authors' recipe: average reps, sum time points) and
 `expr_mean_time` (mean over time points). They differ when a type is missing a stage, so say which is used;
 stage comparisons should read `expr` per time point from the source instead.
 Only this project's gene panel is kept while reading (the full table is ~2 GB); `--all-genes` overrides.
@@ -37,7 +37,7 @@ MACHINERY = ["amon", "svr", "Cadps", "Phm", "Pal1", "Pal2", "7B2", "IA-2", "dimm
              "Fur1", "Fur2"]
 AMINERGIC = ["Vmat", "Trh", "Tbh", "Tdc2", "ple", "Hdc", "Ddc", "SerT", "DAT"]
 EXTRA = ["Arc1", "Arc2", "Ptp4E"]
-# Housekeeping genes for the optic supplement's bar plots (ASB, 2026-10-05). RpL32 (rp49) is the intended
+# Housekeeping genes for the optic supplement's bar plots. RpL32 (rp49) is the intended
 # denominator; the rest are fallbacks in case the atlas spells it differently.
 HOUSEKEEPING = ["RpL32", "rp49", "Act5C", "Gapdh1", "alphaTub84B", "eEF1alpha48D", "RpS17"]
 # symbol variants: the atlas writes one spelling, our panel another; tried before calling a gene absent

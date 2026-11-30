@@ -6,7 +6,7 @@ Convention (settings/influence_convention.csv):
   * unsigned: operator |W|, so flow is a plain sum; pinned to rho(|W|) = 0.851677.
   * silenced: for sensory body part k, every sensory neuron outside k is removed (rows and columns); the
     baseline is re-solved on W_k and the gate is per W_k.
-  * gain x1.3416 on the partners' INPUTS (D_g @ W_k; ASB decision D1); a cluster whose W_k' has
+  * gain x1.3416 on the partners' INPUTS (D_g @ W_k); a cluster whose W_k' has
     rho >= 1 - RHO_MARGIN for a channel is status=unstable there and not solved. tau is not run here.
 Efferent rule: efferent member neurons (flow == "efferent" in the annotation
 build() reads) are not sources: their axons leave the volume, so their own postsynaptic partners are incomplete.
@@ -65,7 +65,7 @@ def main():
     sc = sens.bp.value_counts(); sens_bps = sorted(sc[sc >= SENS_MIN].index)
     all_sens_rows = np.array([idx[f] for f in sens.fid], dtype=int)
     chan_rows = {b: np.array([idx[f] for f in sens.loc[sens.bp == b, "fid"]], dtype=int) for b in sens_bps}
-    # Effector pools split by kind (ASB 2026-10-13): a body part's motor and visceral_circulatory efferents
+    # Effector pools split by kind: a body part's motor and visceral_circulatory efferents
     # are pooled separately, e.g. "abdomen (motor)" / "abdomen (visceral)". EFF_MIN applies to each pool.
     eff = mg[mg.body_part_effector.notna() & (mg.body_part_effector.astype(str) != "unknown")].copy()
     _sc = eff.super_class.astype(str)
@@ -76,7 +76,7 @@ def main():
     eff_kind = eff.drop_duplicates("bp").set_index("bp").kind.to_dict()
     eff_rows = {b: np.array([idx[f] for f in eff.loc[eff.bp == b, "fid"]], dtype=int) for b in eff_bps}
     print(f"[chan] {len(sens_bps)} sensory body parts, {len(eff_bps)} effector body parts", flush=True)
-    # Readout pools beyond effector body parts (ASB 2026-10-12), defined by cell_class or super_class, plus
+    # Readout pools beyond effector body parts, defined by cell_class or super_class, plus
     # VNC intrinsic neurons by neuromere. Each pool is tagged with the metadata column that defines it, used
     # to group the rows of the panel.
     cls_ = mg.cell_class.astype(str); scl_ = mg.super_class.astype(str); cty_ = mg.cell_type.astype(str)
@@ -148,7 +148,7 @@ def main():
         if len(part) == 0:
             rows.append(dict(base, status="no partners")); continue
         # gate once on the UNSILENCED gained operator; stable there => stable on every W_k' (principal submatrix)
-        Wp = F.scale_rows(Wa, part, GAIN).tocsr()     # row gain: the partners' inputs (ASB D1)
+        Wp = F.scale_rows(Wa, part, GAIN).tocsr()     # row gain: the partners' inputs
         rs = np.asarray(Wp.sum(1)).ravel().max()
         rho_u = rs if rs < 1 - RHO_MARGIN else rho_arnoldi(Wp)
         base["rho_abs_unsil"] = rho_u; base["unsil_gate_by"] = "perron" if rs < 1 - RHO_MARGIN else "arnoldi"

@@ -2,7 +2,7 @@
 geometry, and the density-order arrow. Imported by build_soma_em_panel.py and build_presyn_em_panel.py
 so the grids look identical.
 
-Names go in an opaque white card ON the image, bottom-aligned (ASB, 2026-08-20), rather than as titles
+Names go in an opaque white card ON the image, bottom-aligned, rather than as titles
 above it: this saves page height, and outlined text is illegible over mottled EM.
 """
 
@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import matplotlib
 
-# HOUSE FONT (style review 2026-11-09): Helvetica, as every R panel, not matplotlib's DejaVu Sans. O2 has no Helvetica
-# file; matplotlib then falls through to Nimbus Sans (URW's metric-compatible Helvetica, /usr/share/fonts/urw-base35).
+# House font: Helvetica, as every R panel, not matplotlib's DejaVu Sans. Where no Helvetica file exists,
+# matplotlib falls through to Nimbus Sans (URW's metric-compatible Helvetica, /usr/share/fonts/urw-base35).
 matplotlib.rcParams["font.family"] = "sans-serif"
 matplotlib.rcParams["font.sans-serif"] = ["Helvetica", "Nimbus Sans", "Arial", "DejaVu Sans"]
 matplotlib.rcParams["pdf.fonttype"] = 42

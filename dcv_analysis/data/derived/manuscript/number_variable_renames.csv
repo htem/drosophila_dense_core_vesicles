@@ -249,8 +249,6 @@ f3g_top_banc,pn_vs_presyn_largest_positive_residual_banc,override
 f3g_top_fafb,pn_vs_presyn_largest_positive_residual_fafb,override
 f3g_types_banc,pn_vs_presyn_types_banc,override
 f3g_types_fafb,pn_vs_presyn_types_fafb,override
-f3g_umap_neurons_fafb,pn_trace_embedding_neurons_fafb,override
-f3g_umap_types_fafb,pn_trace_embedding_types_fafb,override
 f3glr_a_fb_pooled_ceiling,glom_lr_within_pn_oe_fb_pooled_ceiling,override
 f3glr_a_fb_pooled_hi,glom_lr_within_pn_oe_fb_pooled_hi,override
 f3glr_a_fb_pooled_lo,glom_lr_within_pn_oe_fb_pooled_lo,override
@@ -879,11 +877,6 @@ fig2_cnn_bags,cnn_bags,token fig2 -> (dropped)
 fig2_cnn_bags_fafb,cnn_bags_fafb,token fig2 -> (dropped)
 fig2_cnn_n_dcvs,cnn_n_dcvs,token fig2 -> (dropped)
 fig2_cnn_seeds,cnn_seeds,token fig2 -> (dropped)
-fig2_cnn_types10,cnn_types10,token fig2 -> (dropped)
-fig2_cnn_types128,cnn_types128,token fig2 -> (dropped)
-fig2_cnn_types20,cnn_types20,token fig2 -> (dropped)
-fig2_cnn_types40,cnn_types40,token fig2 -> (dropped)
-fig2_cnn_types64,cnn_types64,token fig2 -> (dropped)
 fig2_cnn_types_fafb,cnn_map_types_fafb,override
 fig2_cnn_types_test,cnn_types_test,token fig2 -> (dropped)
 fig2_cnn_types_train,cnn_types_train,token fig2 -> (dropped)

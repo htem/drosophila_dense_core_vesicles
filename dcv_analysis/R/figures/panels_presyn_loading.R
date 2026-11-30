@@ -1,16 +1,14 @@
 # =============================================================================
-# panels_presyn_loading.R -- Figure S11 (v2), "placement and loading relative to synapses": the f3r exploratory panels
-# re-saved at their page slots into figures/figure_3/links/. ON NO PAGE YET: the page is
+# panels_presyn_loading.R -- Figure S11, "placement and loading relative to synapses": exploratory panels
+# saved at their page slots into figures/figure_3/links/. On no page: the page is
 # assembled by R/figures/assemble_manuscript.R, which this file does not touch.
 #
 #   Rscript R/figures/panels_presyn_loading.R            (from the repo root; system R; ~2 min, j reads a 270 MB cache)
 #
-# PORTED FROM (plotting code copied and re-fitted to a slot) the off-page candidate builders for (a-c), (d), (f),
-# (g, h) and (i, j), which were removed 2026-11-30 (recover from git history: R/figures/f3r_pools_panels.R,
-# f3r_pools_er_panels.R, panels_f3r_slnv_fusion_bands.R, f3r_cns_panels.R, f3r_load_panels.R). Panel e is figures/figure_3/links/
-# cell_dcv_omega_slnv_example_fafb (R/figures/panels_omega_slnv.R), reused as is, not rebuilt here.
+# Panel e is figures/figure_3/links/cell_dcv_omega_slnv_example_fafb (R/figures/panels_omega_slnv.R), reused as
+# is, not rebuilt here.
 #
-# S11 GRID (12 columns over PAGE_W; saved width = house_w(cols / 12 * PAGE_W); printed height = h_main * PANEL_SCALE)
+# S11 grid (12 columns over PAGE_W; saved width = house_w(cols / 12 * PAGE_W); printed height = h_main * PANEL_SCALE)
 #   r1  a cell_dcv_s12v2_two_pools_by_type_fafb (6)   b cell_dcv_s12v2_two_pools_resid_lr_fafb (3)
 #       c cell_dcv_s12v2_two_pools_resid_banc_fafb (3)
 #   r2  d cell_dcv_s12v2_er_bands_combined (5)        e [cell_dcv_omega_slnv_example_fafb] (4)
@@ -18,7 +16,7 @@
 #   r3  g cell_dcv_s12v2_partner_load_bands_combined (6)   h cell_dcv_s12v2_partner_load_lr_combined (6)
 #   r4  i cell_dcv_s12v2_load_fold_definitions_combined (6) j cell_dcv_s12v2_load_point_convention_combined (6)
 #
-# DATA (all already on disk; nothing is recomputed except the summary numbers each _stats.txt quotes)
+# Data (all already on disk; nothing is recomputed except the summary numbers each _stats.txt quotes)
 #   a-c data/derived/presynapse/presyn_pools_by_type.csv, presyn_pools_cross_dataset.csv        (R/analysis/presyn_two_pools.R)
 #   d   data/derived/presynapse/presyn_pools_er_per_neuron.csv.gz, presyn_pools_er_by_type.csv   (R/analysis/presyn_pools_enhancement.R)
 #   f   data/derived/presynapse/slnv_fusion_bands_{pooled,per_neuron}.csv              (R/analysis/slnv_fusion_bands.R)
@@ -27,11 +25,11 @@
 #   j   data/cache/synapse_load/synapse_load_audit_{fafb,banc}_pn_al_synapses.csv.gz (gitignored; synapse_load_audit.R --stage
 #       compute on O2) and data/derived/synapse_load/synapse_load_audit_{fafb,banc}_dnn_quantiles.csv
 #
-# HOUSE STYLE: theme_house(), printed 6 pt text via pt_size(HOUSE_PT$text), colours by name (paper_col / house_col),
-# dataset colours FAFB vermillion / BANC slate, legends one row. Charts are ggplot2 + theme_house as in the originals
+# House style: theme_house(), printed 6 pt text via pt_size(HOUSE_PT$text), colours by name (paper_col / house_col),
+# dataset colours FAFB vermillion / BANC slate, legends one row. Charts are ggplot2 + theme_house
 # (the house chart functions do not cover dodged violins, ECDFs or forest plots).
 # Positional framing: three bands from the neuron's own presynaptic (T-bar) point -- active zone <= 0.2 um,
-# perisynaptic 0.2-1 um, extrasynaptic > 1 um. NP-DCVs only (final cut033 call). FAFB synapse x,y,z is the
+# perisynaptic 0.2-1 um, extrasynaptic > 1 um. NP-DCVs only. FAFB synapse x,y,z is the
 # presynaptic point (synapse_load). BANC has ~3-4x the presynapse rows per um: compare ranks across datasets.
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(tidyr); library(ggrepel) })
@@ -54,13 +52,13 @@ DSL <- c(fafb = "FAFB", banc = "BANC")
 set.seed(20261109)
 stub <- function(name) file.path(OUTDIR, name)
 .fp <- function(p) if (p <= 0) "< 1e-300" else formatC(p, format = "g", digits = 2)   # exact asymptotic P, no 2.2e-16 cap
-# stats sidecars in ASCII: writeLines() under this machine's Rscript locale writes non-ASCII as <U+xxxx>
+# stats sidecars in ascii: writeLines() under this machine's Rscript locale writes non-ascii as <U+xxxx>
 asc <- function(x) { for (k in list(c("\u2264", "<="), c("\u00b5", "u"), c("\u2013", "-"), c("\u2212", "-"),
                                      c("\u03a3", "sum"), c("\u03c1", "rho"), c("\u2192", "->"), c("\n", " ")))
                        x <- gsub(k[1], k[2], x, fixed = TRUE); x }
 write_stat_sidecar_asc <- function(stub, title, lines = character(), ...) write_stat_sidecar(stub, asc(title), asc(lines), ...)
 # rho and P as plotmath with a full-size exponent. house_p() writes the exponent's minus as U+2212 inside plotmath,
-# which this machine's png device prints as "<U+2212>"; a plotmath unary minus is used instead (as in the removed off-page pools builder).
+# which this machine's png device prints as "<U+2212>"; a plotmath unary minus is used instead.
 .pm <- function(what, r, p = NULL) {
   s <- sprintf('"%s,"~rho == "%s"', what, sub("-", "\u2212", sprintf("%+.2f", r)))
   if (is.null(p)) return(s)
@@ -135,14 +133,14 @@ pb <- ggplot(lr, aes(resid_left, resid_right)) + theme_house(legend = "none") +
   geom_hline(yintercept = 0, colour = CL, linewidth = 0.25) + geom_vline(xintercept = 0, colour = CL, linewidth = 0.25) +
   geom_abline(slope = 1, intercept = 0, colour = REF, linewidth = 0.3, linetype = "dashed") +
   geom_point(aes(colour = candidate %in% TRUE), size = 0.6, alpha = 0.8, stroke = 0, shape = 16) +
-  # labels pushed into the empty upper-left half, off the identity line, with leaders (aesthetic review 2026-11-09)
+  # labels pushed into the empty upper-left half, off the identity line, with leaders
   ggrepel::geom_text_repel(data = filter(lr, !is.na(lab)), aes(label = lab), size = TXT, family = "Helvetica",
                            colour = INK, min.segment.length = 0, segment.size = 0.2, segment.colour = INK,
                            box.padding = 0.25, point.padding = 0.1, nudge_x = -0.45, nudge_y = 0.12,
                            direction = "y", hjust = 1, force = 2, max.overlaps = 50, seed = 2) +
   scale_colour_manual(values = c(`TRUE` = CAND, `FALSE` = CM)) + coord_equal(xlim = lim, ylim = lim) +
   scale_x_continuous(labels = house_minus) + scale_y_continuous(labels = house_minus) +
-  # aesthetic review 2026-11-09 (ASB rule): n and rho go to the legend, not the panel
+  # n and rho go to the legend, not the panel
   labs(title = "Left and right residuals from the line (FAFB)",
        subtitle = "Types with >= 2 neurons per side; residual (log10) of each side's median from the type-level line of (a). Dashed: identity.",
        x = "residual, left (log10)", y = "residual, right (log10)") + NOGRID
@@ -165,7 +163,7 @@ pcc <- ggplot(cx, aes(resid, resid_banc)) + theme_house(legend = "none") +
                            seed = 2) +
   scale_colour_manual(values = c(`TRUE` = CAND, `FALSE` = CM)) +
   scale_x_continuous(labels = house_minus) + scale_y_continuous(labels = house_minus) +
-  # aesthetic review 2026-11-09 (ASB rule): n and rho go to the legend, not the panel
+  # n and rho go to the legend, not the panel
   labs(title = "FAFB and BANC residuals from each dataset's own line",
        subtitle = "Types DCV-rich with >= 3 neurons in both datasets (BANC joined on fafb_cell_type). Gold: FAFB candidates.",
        x = "residual, FAFB (log10)", y = "residual, BANC (log10)") + NOGRID
@@ -179,8 +177,8 @@ write_stat_sidecar_asc(stub(nm_c), "S11v2 c: FAFB vs BANC two-pool residual, sha
   sprintf("labelled: %s", paste(na.omit(cx$lab), collapse = ", "))))
 
 # ============================================================== r2: d (ER by band), f (s-LNv fusion) ===============
-# d: per-neuron calibre-matched ER of AXONAL NP-DCVs by band, FAFB and BANC side by side; across datasets only the
-# type RANKS compare (BANC 3-4x presynapse rows per um), so each band carries the FAFB-BANC Spearman of type medians.
+# d: per-neuron calibre-matched ER of axonal NP-DCVs by band, FAFB and BANC side by side; across datasets only the
+# type ranks compare (BANC 3-4x presynapse rows per um), so each band carries the FAFB-BANC Spearman of type medians.
 BANDS_ER <- c(ER_az = "active zone\n\u2264 0.2 \u00b5m", ER_peri = "perisynaptic\n0.2\u20131 \u00b5m", ER_near = "both\n\u2264 1 \u00b5m")
 pn_er <- utils::read.csv(gzfile("data/derived/presynapse/presyn_pools_er_per_neuron.csv.gz"), stringsAsFactors = FALSE,
                          colClasses = c(id = "character"))
@@ -207,7 +205,7 @@ pd <- ggplot(bd, aes(bandf, ER, fill = ds)) + theme_house(legend = "bottom") +
   geom_violin(scale = "width", colour = NA, alpha = 0.6, width = 0.85, position = position_dodge(0.85)) +
   geom_point(data = med_d, aes(bandf, m, group = ds), position = position_dodge(0.85), size = 0.8, colour = INK,
              inherit.aes = FALSE) +
-  # the per-band FAFB-BANC rho moved to the legend (aesthetic review 2026-11-09)
+  # the per-band FAFB-BANC rho goes to the legend
   scale_fill_manual(values = DSCOL, name = NULL) +
   scale_y_log10(labels = log_labels_house, breaks = c(0.01, 0.1, 1, 10, 100)) + logticks_paper(sides = "l") +
   coord_cartesian(ylim = c(0.01, 400)) +
@@ -244,7 +242,7 @@ pick_f <- function(d) {
   d$armf <- factor(ARMS[d$arm], levels = ARMS); d$bandf <- factor(BANDS_F[d$band], levels = BANDS_F); d
 }
 P <- pick_f(po_f); N <- pick_f(pn_f); P0 <- P
-# ASB/coordinator 2026-11-09: omega and docked tags are CATMAID skeleton-node tags (~0.3 um from the vesicle), so the
+# Omega and docked tags are CATMAID skeleton-node tags (~0.3 um from the vesicle), so the
 # <= 0.2 um band cannot be resolved for them; drop those two points (NP-DCV kept). P0 keeps them for the stats.
 P <- P[!(P$arm %in% c("omega", "docked") & P$band == "az"), ]
 OFF <- c(-0.25, 0, 0.25); names(OFF) <- ARMS
@@ -253,8 +251,8 @@ N$xpos <- as.numeric(N$bandf) + OFF[as.character(N$armf)] + runif(nrow(N), -0.05
 P$lowE <- P$E < 2
 P$y <- ifelse(P$O == 0, FLOOR, P$OE); P$lo <- pmax(P$lo, FLOOR); P$hi <- pmax(P$hi, FLOOR)
 N <- N[is.finite(N$OE) & N$E > 0.5, ]; N$y <- pmax(N$OE, FLOOR)
-# the untestable fusion band, explained beside its own symbol (aesthetic review 2026-11-09)
-P$lab <- NA_character_   # no explanatory text on the panel (aesthetic review 2026-11-09)
+# the untestable fusion band, explained beside its own symbol
+P$lab <- NA_character_   # no explanatory text on the panel
 pf <- ggplot(P, aes(xpos, y, colour = armf, fill = armf, shape = armf)) + theme_house(legend = "bottom") +
   geom_hline(yintercept = 1, linetype = "dashed", colour = REF, linewidth = 0.3) +
   geom_point(data = N, size = 0.5, alpha = 0.45, stroke = 0.2, show.legend = FALSE) +
@@ -267,7 +265,7 @@ pf <- ggplot(P, aes(xpos, y, colour = armf, fill = armf, shape = armf)) + theme_
   scale_x_continuous(breaks = seq_along(BANDS_F), labels = BANDS_F, limits = c(0.6, 3.4)) +
   scale_colour_manual(values = COLS_F, name = NULL) + scale_fill_manual(values = COLS_F, name = NULL) +
   scale_shape_manual(values = SHAPES_F, name = NULL) +
-  # log10, not log2, so the house log ticks (base 10) sit at true positions; same breaks as before
+  # log10, not log2, so the house log ticks (base 10) sit at true positions
   scale_y_log10(breaks = c(0.125, 0.25, 0.5, 1, 2, 4, 8),
                 labels = c("\u2264 0.125", "0.25", "0.5", "1", "2", "4", "8"), limits = c(FLOOR, 10)) +
   logticks_paper(sides = "l") +
@@ -366,7 +364,7 @@ LAB_I <- c(`pre-post pair|b1_occupancy` = "occupancy \u2264 200 nm",
            `pre-post pair|b2_occupancy` = "band 2: occupancy",
            `pre-post pair|b2_mean` = "band 2: mean count")
 SRC_I <- c("FAFB", "BANC pre point", "BANC post point")
-PAGE_DEF <- "T-bar site (200 nm)|b1_mean"   # the definition figure 3(k) uses (coordinator, 2026-11-09): drawn in bold
+PAGE_DEF <- "T-bar site (200 nm)|b1_mean"   # the definition figure 3(k) uses: drawn in bold
 # bold for the page row via vectorised element_text(), as panels_appearance_cluster_identity.R does (ggtext::element_markdown is not
 # honoured by ggplot2 4.0 here); faces in break order, bottom to top = levels(def) = rev(LAB_I)
 FACE_I <- ifelse(rev(names(LAB_I)) == PAGE_DEF, "bold", "plain")

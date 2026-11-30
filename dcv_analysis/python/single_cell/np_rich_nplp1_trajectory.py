@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure S5h: the NP-rich fraction across development under the S5d / S5i rule.
 
-Rule (ASB 2026-11-12: S5d, S5h and S5i use one rule at one depth): a cell is NP-rich when it has
+Rule (S5d, S5h and S5i use one rule at one depth): a cell is NP-rich when it has
 >= 1 read of the switch gene (three_region_rule_calibration.SWITCH_GENE, Nplp1) after binomial
 thinning to the common depth. The depth is read from the chosen switch row of
 data/derived/single_cell/cord_rule_transfer.csv (the S5d bars), not typed. Cells below the depth are

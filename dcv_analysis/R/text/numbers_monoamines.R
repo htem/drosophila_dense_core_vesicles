@@ -1,4 +1,4 @@
-# --- A colleague's comments (2026-11-22): monoamines and the DCV-rich call (Methods "Monoamines vs. NP-DCVs"), Figure 6a without
+# --- Monoamines and the DCV-rich call (Methods "Monoamines vs. NP-DCVs"), Figure 6a without
 #     same-cell-type pairs, and proctolin with VGlut in motor-neuron transcriptomes ---------------------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).
 # Isolated run (writes the rows it would append, touches nothing else):

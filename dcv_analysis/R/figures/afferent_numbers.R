@@ -1,7 +1,6 @@
-# numbers.csv rows for Figure 6 (afferents; merged into the pipeline 2026-10-24 by R/text/numbers_afferent.R) -- was: PROPOSED rows for the afferent figure (panels a-f, supplement) and its Results / legend sentences.
-# numbers.csv and R/text/numbers*.R are owned by another session: this writes data/derived/connectivity/afferent_numbers.csv
-# (variable_name, value, type, description) for that owner to merge. Every value is read from a table written by the
-# producers, never typed:
+# numbers.csv rows for Figure 6 (afferents), merged into the pipeline by R/text/numbers_afferent.R.
+# Writes data/derived/connectivity/afferent_numbers.csv (variable_name, value, type, description). Every value
+# is read from a table written by the producers, never typed:
 #   data/derived/connectivity/afferent_connectivity_{stats,wiring_tests}.csv      (python/connectivity/afferent_connectivity.py; panels c, e, S c-e)
 #   data/derived/influence/sensory_rank_dcv_region_summary.csv                 (panels_sensory_rank_dcv.R; panel e, S a)
 #   data/derived/influence/efferent_rank_dcv_summary.csv                       (panels_efferent_rank_dcv.R; panel f, S b)
@@ -12,7 +11,7 @@ suppressMessages({ library(dplyr) })
 
 main <- function() {
   f2 <- function(v) sprintf("%.2f", v); fp <- function(p) formatC(p, format = "g", digits = 2)
-  # at the permutation floor the value is the BOUND 0.0001; the text types "P \u2264 " before the link
+  # at the permutation floor the value is the bound 0.0001; the text types "P ≤ " before the link
   fpp <- function(p, nperm = 10000) if (p <= 1 / (nperm + 1) + 1e-12) "0.0001" else fp(p)
   rows <- list(); add <- function(n, v, d) rows[[length(rows) + 1]] <<- data.frame(variable_name = n, value = as.character(v), type = "auto", description = d)
 
@@ -28,7 +27,7 @@ main <- function() {
     add(paste0(pre, "_rho_within_function"), f2(wf$rho), sprintf("%s: type-level Spearman rho between afferent axonal DCV density and the synapse-weighted somatic DCV density of their %s, computed within cell-function groups (ranks within each group, permuted within group).", toupper(ds), who))
     add(paste0(pre, "_p_within_function"), fpp(wf$p_perm), sprintf("%s: permutation P (10,000 permutations within cell-function groups) for the within-function Spearman rho between afferent axonal DCV density and the synapse-weighted somatic DCV density of their %s.", toupper(ds), who))
   }
-  # ---- (d) sensory_rank_dcv_rho_banc_region (was (e) until the 2026-11-02 cut of the ascending panel) ----
+  # ---- (d) sensory_rank_dcv_rho_banc_region ----
   sm <- read.csv("data/derived/influence/sensory_rank_dcv_region_summary.csv", stringsAsFactors = FALSE)
   so <- sm %>% filter(solved); ns <- sm %>% filter(!solved)
   st <- readLines("figures/figure_5/links/sensory_rank_dcv_rho_banc_region_stats.txt")

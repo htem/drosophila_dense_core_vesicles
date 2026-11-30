@@ -59,7 +59,7 @@ np_carveout <- function(df, cohort, by, key, dens, count, mode = c("soma", "cell
   df <- df %>% dplyr::select(-dplyr::any_of(c("n_det_all", "n_det_np", "np_vox_share"))) %>%
     dplyr::left_join(k, by = by)
   scored <- !is.na(df[[dens]])
-  # A neuron with NO detections has no kind row and needs none: its NP-only value is 0.
+  # A neuron with no detections has no kind row and needs none: its NP-only value is 0.
   empty <- scored & is.na(df$n_det_np) & df[[dens]] == 0
   df$n_det_np[empty] <- 0; df$n_det_all[empty] <- 0; df$np_vox_share[empty] <- 1
   miss <- scored & is.na(df$n_det_np)
@@ -75,7 +75,7 @@ np_carveout <- function(df, cohort, by, key, dens, count, mode = c("soma", "cell
   # Vintage guard: the kind table classifies one detection run, whose counts match n_det_all
   # (median ratio ~1). If the loader's counts come from a different run (e.g. FAFB reannot_v2), do
   # not copy n_det_np across; apply the NP shares to the loader's own values instead (an
-  # approximation until the kind table is rebuilt on the new detections).
+  # approximation, since the kind table classifies another detection run).
   vintage_mismatch <- is.finite(r) && abs(r - 1) > 0.05
   if (vintage_mismatch)
     warning(sprintf("np_carveout(%s): %s / n_det_all has median %.2f (about 1.00 when both come from ", cohort, count, r),

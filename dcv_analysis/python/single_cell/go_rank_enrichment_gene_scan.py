@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure S4e: GO rank enrichment of the nerve-cord hemilineage gene scan (supplement only, ASB 2026-10-20, 2026-11-19).
+"""Figure S4e: GO rank enrichment of the nerve-cord hemilineage gene scan (supplement only).
 
 S4(e) ranks each scanned gene by its Spearman rho with median soma DCV density across hemilineages. Each GO term's
 effect size is the AUC, P(member rho > non-member rho), over the scanned genes (the universe is the scanned genes,

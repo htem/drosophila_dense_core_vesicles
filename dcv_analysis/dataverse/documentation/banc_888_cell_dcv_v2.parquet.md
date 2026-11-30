@@ -9,7 +9,7 @@ content_type: application/vnd.apache.parquet
 id_columns: group_id;root_id
 description: 'Every whole-cell DCV detection in BANC, one row per 2D section, with position, shape and
   intensity. is_rep marks each vesicle''s widest section. Serves figures 1, 2, 3 and Methods, "DCV ground
-  truth and detection" and "Per-DCV measurements and metric classes". Producer: dcv-segmentation, inference/pipeline/generate_instance_seg_cell_level.py.
+  truth and detection" and "Per-DCV measurements". Producer: dcv-segmentation, inference/pipeline/generate_instance_seg_cell_level.py.
   Ids are uint64: read them as text.'
 categories:
 - Data

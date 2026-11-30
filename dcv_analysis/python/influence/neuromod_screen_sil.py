@@ -68,7 +68,7 @@ if __name__ == "__main__":
 
     def chan_gained(j, ps, g):
         """D_k (D_g W) D_k from the cached channel operator: ROWS scaled, a gain on the partners' INPUTS
-        (ASB decision D1). Radii are identical under a row or column gain (D W ~ W D); solved states differ."""
+       . Radii are identical under a row or column gain (D W ~ W D); solved states differ."""
         return IC.scale_rows(Wk[j], ps, g)
 
     def rho_k(j, ps, g):  # radius of gained channel operator j (unsigned: checked against the Perron bound)

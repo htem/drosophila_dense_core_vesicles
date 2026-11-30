@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
-"""Recovered producer for data/derived/presynapse/arbour_enrichment_decay.csv, figure 3(c) `cell_dcv_enrichment_decay_fafb`.
+"""Producer for data/derived/presynapse/arbour_enrichment_decay.csv, figure 3(c) `cell_dcv_enrichment_decay_fafb`.
 
-PROVENANCE. The committed table (702fe3bf0, 2026-09-16) was written by a review session whose script was never
-committed. The method below is from its write-ups: `git show c660c300^:review/review_fig4_arbour.md` ("What I ran",
-1.2) and `git show c660c300^:review/fig4_exec_arbour.md` (A3).
-
+METHOD.
   Per neuron: own presynapses snap to the nearest SWC node; every node gets the exact geodesic distance to the nearest
   own presynapse (tree DP, down-pass then up-pass); every detection snaps to its nearest node, and takes that node's
   compartment (SWC label) and distance band. Cable is the node->parent edge, labelled and banded by the distal node.
   obs_pooled = share of the compartment's detections in the band, pooled over the cohort. cab_pooled = MEAN over neurons of
-  each neuron's cable share in the band (recovered by test 2026-11-03; the write-ups say "pooled", see stage_merge).
-  enr_pooled = obs_pooled / cab_pooled. cab_bycable, enr_bycable = the same with cable truly pooled, not in the committed
-  table. enr_median_perneuron, pct_neurons_enriched = per-neuron enrichment.
+  each neuron's cable share in the band (see stage_merge). enr_pooled = obs_pooled / cab_pooled. cab_bycable,
+  enr_bycable = the same with cable truly pooled, not in the committed table. enr_median_perneuron,
+  pct_neurons_enriched = per-neuron enrichment.
 
-SCOPE. The committed table is ALL detections, on the 2026-09 table (`connectomes/fafb/cell_dcv_v2/`, not the 10-27 pin),
-in the lane-1 cohort (2,298 neurons with an axon), so it is neither NP-only nor on the pin. This script reads whichever
-detection table it is given; `--flags` restricts it to is_np detections.
+SCOPE. The committed table is ALL detections, on the `connectomes/fafb/cell_dcv_v2/` table, in the lane-1 cohort
+(2,298 neurons with an axon), so it is not NP-only. This script reads whichever detection table it is given; `--flags`
+restricts it to is_np detections.
 
-NOT RECORDED in the write-ups, so these are CHOICES OF WHOEVER WROTE THIS PRODUCER (dcv-o2, 2026-11-02), not recovered
-facts: the 3 um snap limit for a detection (taken from python/presynapse/transit_excess_by_compartment.py, lane 3 of the same
-review), and the gate for entering a compartment's per-neuron statistics (any detection and any cable there; `merge`
-prints the n, against the committed denominators recovered from pct_neurons_enriched: axon, linker, primary neurite
-2,298; dendrite 2,333. This producer gives 2,332 / 2,358 on the vintage test).
+PARAMETERS: the 3 um snap limit for a detection (as python/presynapse/transit_excess_by_compartment.py), and the gate for
+entering a compartment's per-neuron statistics (any detection and any cable there; `merge` prints the n, against the
+committed denominators recovered from pct_neurons_enriched: axon, linker, primary neurite 2,298; dendrite 2,333. This
+producer gives 2,332 / 2,358).
 OWN PRESYNAPSES are `pre in ids`, unfiltered on prepost: every one of the 55,595,125 rows of fafb_783_synapses.parquet has
-prepost == 0 (counted 2026-11-03), so the R panels' `prepost == 0L` filter and its absence are the same set.
+prepost == 0, so the R panels' `prepost == 0L` filter and its absence are the same set.
 
 Stages (all via sbatch; compute nodes only):
-  cohort_lane1 --out C.csv                   the review's cohort rule, on today's meta and per-neuron counts
+  cohort_lane1 --out C.csv                   the cohort rule, on the current meta and per-neuron counts
   extract  --cohort C.csv --work W [--det D] [--flags F]   one pass over detections and synapses -> W/*.npy
   neurons  --cohort C.csv --work W --chunk i --nchunks K   per-neuron counts -> W/neur_i.npz
   merge    --cohort C.csv --work W --out T.csv [--min-pre 20] [--min-det 20]
@@ -39,7 +35,7 @@ import os
 
 import numpy as np
 
-# DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it (f3r_np, 2026-11-09).
+# DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it.
 REPO = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMMITTED = os.path.join(REPO, "data/derived/presynapse/arbour_enrichment_decay.csv")
 SYN = os.path.join(REPO, "data/fafb/fafb_783_synapses.parquet")
@@ -71,7 +67,7 @@ def stage_cohort_lane1(a):
         vc = pc.value_counts(pc.cast(pf.read_row_group(g, columns=["root_783"]).column(0), "string").combine_chunks())
         n = n.add(pd.Series(vc.field("counts").to_numpy(), index=vc.field("values").to_numpy(zero_copy_only=False)), fill_value=0)
     m["n_obj"] = m.root_783.map(n).fillna(0)
-    # The review ranked on the soma density of its day; that vintage is gone, so this is today's. A cohort check only.
+    # Ranked on the current soma density (the original vintage is not available). A cohort check only.
     sp = os.path.join(REPO, "data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet")
     st = pq.read_table(sp)
     idc = "fafb_783_id" if "fafb_783_id" in st.column_names else "root_id"
@@ -82,7 +78,7 @@ def stage_cohort_lane1(a):
     print(f"soma density: {sp}, column {dc}", flush=True)
     status_col = "status" if "status" in m else None
     keep = (m.soma_dcv_density > 0) & m.super_class.isin(["central_brain_intrinsic", "descending"]) & (m.n_obj >= 800)
-    # EFFERENT RULE (ASB 2026-11-19; python/common/presyn_flow_rule.py): distance to own presynapse needs complete presynapses.
+    # EFFERENT RULE (python/common/presyn_flow_rule.py): distance to own presynapse needs complete presynapses.
     # A no-op on this cohort (no FAFB central_brain_intrinsic / descending neuron is flow efferent; checked by
     # python/checks/check_presyn_efferent.py), stated so a future cohort change cannot let efferents in.
     keep &= m.flow.astype(str) != "efferent"

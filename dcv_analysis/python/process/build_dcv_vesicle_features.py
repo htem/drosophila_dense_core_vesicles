@@ -34,7 +34,7 @@ def collapse(df):
     df["bb_w"] = df["bbox-3"] - df["bbox-1"]
     # Sort by area descending so "first" = the widest section. x/y/z are the 3D centroid (mean
     # over sections, may fall between sections); x/y/z_amax locate the widest ("best") section,
-    # which is what crops should be cut on (ASB, 2026-08-14).
+    # which is what crops should be cut on.
     df = df.sort_values("area", ascending=False, kind="stable")
     g = df.groupby(["nucleus_id", "group_id"], sort=False)
     out = g.agg(

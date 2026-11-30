@@ -1,10 +1,10 @@
 ---
 filename: numbers.csv
-size_bytes: 668642
-size_human: 668.6 KB
-md5: 1dcefa69e2f47aaefea1f026cc83e49f
-nrows: null
-ncols: null
+size_bytes: 203335
+size_human: 203.3 KB
+md5: b746570a9aea99863e95d708da8e185d
+nrows: 885
+ncols: 4
 content_type: text/csv
 id_columns: variable_name
 description: 'Every statistic the manuscript quotes, with a description of each, in all sections and figures.

@@ -1,5 +1,5 @@
-# Figure S13 v3: placement along the arbor, DCV packets, and DCV class/kind placement on one page of at most 9 in.
-# Each panel keeps its own producer's plot unchanged; this file re-saves it at its S12 v3 slot under a new
+# Figure S13: placement along the arbour, DCV packets, and DCV class/kind placement on one page of at most 9 in.
+# Each panel keeps its own producer's plot unchanged; this file re-saves it at its S13 slot under a
 # cell_dcv_s13v3_* stem, so no asset another page draws is touched. Slots in 28ths of PAGE_W, drawn heights in inches:
 #
 #   row 1  a  cell_dcv_s13v3_placement_axes_fafb       28/28, 1.40   (panels_within_neuron_placement.R)
@@ -20,7 +20,7 @@
 #          S14e cell_dcv_s13v3_al_pn_rn_ratio_combined     16/28, 1.90   (al_tbar_load_continuous_panels.R)
 #
 # Producers that are top-level scripts (panels_within_neuron_placement.R, kind_placement_panels.R) are sourced into a
-# private environment whose save_panel(), write_stat_sidecar() and writeLines() only RECORD, so sourcing them writes
+# private environment whose save_panel(), write_stat_sidecar() and writeLines() only record, so sourcing them writes
 # nothing; the recorded plots are then saved here. Each new stem's _stats.txt is the original's, with a header line
 # naming the re-save, because the statistics are unchanged.
 #
@@ -34,7 +34,7 @@ S12V3_LINKS <- file.path("figures", "figure_3", "links")
 
 #' Source a top-level panel script without letting it write; return its plots by stem. The script's own save_panel()
 #' arguments and file writes ride along as attributes "save_args" (stem -> list) and "writes" (path -> lines), so
-#' .s13v3_replay() can re-save chosen stems at their original slot without re-running the rest (f3r_np, 2026-11-09).
+#' .s13v3_replay() can re-save chosen stems at their original slot without re-running the rest.
 .s13v3_capture <- function(script, cmd_args = character()) {
   env <- new.env(parent = globalenv())
   rec <- new.env(); args <- new.env(); wr <- new.env()
@@ -67,8 +67,8 @@ S12V3_LINKS <- file.path("figures", "figure_3", "links")
 .s13v3_stats_from <- function(old, new) {
   src <- file.path(S12V3_LINKS, paste0(old, "_stats.txt"))
   if (!file.exists(src)) { warning(".s13v3_stats_from: ", src, " is ABSENT; ", new, " gets no stats sidecar", call. = FALSE); return(invisible()) }
-  orig <- gsub("pre-registered", "planned", readLines(src, warn = FALSE), fixed = TRUE)   # house wording (ASB 2026-11-05)
-  # an "NP-DCVs only" header stays the FIRST line (ASB 2026-11-09: the first line says the data are NP-DCVs)
+  orig <- gsub("pre-registered", "planned", readLines(src, warn = FALSE), fixed = TRUE)   # house wording
+  # an "NP-DCVs only" header stays the first line (the first line says the data are NP-DCVs)
   np1 <- length(orig) && grepl("^NP-DCVs only", orig[1])
   writeLines(c(if (np1) orig[1],
                sprintf("Re-save of %s at its figure S12 v3 slot (R/figures/panels_arbor_placement_resave.R); statistics unchanged.", old),
@@ -90,7 +90,7 @@ S12V3_LINKS <- file.path("figures", "figure_3", "links")
 #' stay buildable by name.
 build_fig3_v3_s13_panels <- function(only = c(letters[1:7], "s14a", "s14b", "s14e"), pl = NULL) {
   want <- function(l) l %in% only
-  # a-c: the arbor and packet panels (laptop-runnable from committed derived tables)
+  # a-c: the arbour and packet panels (runnable from committed derived tables)
   if (any(want(c("a", "b", "c"))) && is.null(pl)) pl <- .s13v3_capture("R/figures/panels_within_neuron_placement.R")
   # a 1.30 in, b 1.75 in, c 12.25 / 28 at 2.00 in (11 class rows need it), S12g 13 / 28 at 2.30 in (fills the e-over-f
   # height); the page gives e/f, j and l the room
@@ -127,7 +127,7 @@ build_fig3_v3_s13_panels <- function(only = c(letters[1:7], "s14a", "s14b", "s14
                                   h_main = .s13v3_h(2.00),
                                   stub = "cell_dcv_s13v3_class_compartments_fafb", fig = "figure_3")
   }
-  # S14 a, b, e (retired S14, 2026-11-10): the antennal-lobe producers' plots unchanged, re-saved at this page's slots
+  # S14 a, b, e: the antennal-lobe producers' plots unchanged, re-saved at this page's slots
   # (a at 2.00 in beside g; b and e at 1.90 in).
   # a (density, with the page's one FAFB/BANC key) 14/28; b (occupancy at Somhegyi's radius) 12/28; e (per PN) 16/28.
   if (want("s14a") || want("s14e")) {
@@ -147,11 +147,11 @@ build_fig3_v3_s13_panels <- function(only = c(letters[1:7], "s14a", "s14b", "s14
 
   # i-k: the kinds row
   kd <- .s13v3_capture("R/figures/kind_placement_panels.R")
-  # i carries the page's one dataset key (coordinator 2026-11-09); "size | surround" in words
+  # i carries the page's one dataset key; "size | surround" in words
   .s13v3_save(kd[["cell_dcv_kinds_er_halves_combined"]] +
                 ggplot2::scale_x_discrete(labels = function(x) sub("size | surround", "size, surround-adjusted", x, fixed = TRUE)),
               "cell_dcv_kinds_er_halves_combined", 9, 1.75)
-  # at 9/28 "0.25" and "0.75" ran together; US spelling in the axis title (criterion 17)
+  # wider tick spacing so "0.25" and "0.75" do not run together at 9/28; US spelling in the axis title
   .s13v3_save(suppressMessages(kd[["cell_dcv_kinds_pair_similarity_combined"]] +
                 ggplot2::scale_x_continuous(breaks = c(0.25, 0.75, 1.5), labels = c(".25", ".75", "1.5"), limits = c(0.1, 2.1)) +
                 ggplot2::labs(x = "neighbor distance, bin center (µm)") + ggplot2::theme(legend.position = "none")),

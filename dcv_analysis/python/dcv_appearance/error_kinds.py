@@ -1,35 +1,11 @@
 #!/usr/bin/env python3
 """Which DCV kinds are error-prone: derived from the NEURON level, with the test on the verdict.
 
-ASB, 2026-08-25: "looking at d, I am surprised these enriched clusters are not more dissociable,
-given the extreme dissociation in f and g when considered at the neuron level. Perhaps using the
-answers we get from f/g, and back-porting into d, would more clearly define the error classes?"
+A kind's error status is read from the neurons that hold it, not from the detections alone.
 
-ASB, 2026-08-26: "in (d), I am surprised that cluster 5 is not an error class, though all the
-clusters around it are? Also a large number of our clusters are error classes. You should review
-how you detect an error class." -- and, separately, "perhaps as black dots, we should show the
-locations of DCVs from the lower 10th percentile neurons", which is where the third target below
-comes from.
-
-WHAT WAS WRONG WITH THE OLD RULE, because it is the reason this file was rewritten
------------------------------------------------------------------------------------
-The live definition was `log2 odds > 0.05 on both targets`. Three defects, all fatal:
-
-  1. A THRESHOLD CONSTANT STOOD IN FOR A TEST. CLAUDE.md: "any verdict field must carry the test
-     and the p-value that produced it -- never a threshold constant". 0.05 had no null behind it
-     and no confidence interval; kinds separated by less than the noise landed on opposite sides.
-  2. NO EFFECT-SIZE FLOOR, over 22.5M detections. At that n every kind is significantly
-     *something*: internal 13 was flagged on an enrichment of 1.06x. Significance was doing work
-     that only effect size can do, which is exactly why 7 of 16 kinds came out flagged.
-  3. THE FILE HAD NO PRODUCER. `data/derived/dcv_appearance/error_kinds.json` IS the definition every panel
-     greys from. PROVENANCE.tsv declared this script as its producer at `exact` confidence and
-     this script did not write it -- it wrote only the CSV and the sidecar, and its own internal
-     rule (`> 0`) would have given a different set (eight kinds, including internal 10). The JSON
-     was hand-authored. It is written here now, which is what makes the declared row true.
-
-THE RULE THAT REPLACES IT
--------------------------
-A kind qualifies on two conditions, and the second is the one that answers ASB:
+THE RULE
+--------
+A kind qualifies on two conditions:
 
   GATE     its enrichment CI excludes zero on all THREE targets, bootstrapped over NEURONS.
            Neurons, not detections: two DCVs in one soma are not independent draws, and a
@@ -37,48 +13,46 @@ A kind qualifies on two conditions, and the second is the one that answers ASB:
 
   SIZE     the set is the SMALLEST whose err_share separates the independently-known-bad neurons
            within one standard error of the best any nested set achieves (the 1-SE rule). Set
-           size stops being a choice and becomes a measurement: kinds are added in rank order
-           until adding more stops buying discrimination.
+           size is then a measurement, not a choice: kinds are added in rank order until adding
+           more stops buying discrimination.
+
+A fixed log-odds threshold is not used: it has no null behind it, and over 22.5M detections every
+kind is significantly *something*, so an effect-size criterion is needed.
 
 THREE TARGETS, and which of them may be used for what
 -----------------------------------------------------
   family          the non-neuropeptidergic repertoire families, from the encoder's own census
   review          somata a human REJECTED in FAFB, matched per neuron by BANC fafb_match
-  bottom_decile   the bottom decile of soma DCV density (ASB, 2026-08-26)
+  bottom_decile   the bottom decile of soma DCV density
 
 `family` is NOT independent of the kinds -- the families are built from kind counts, so ranking
 on it would be partly circular. It is therefore used only in the GATE and reported as a
 consistency check. RANKING and SIZE SELECTION use `review` and `bottom_decile`, neither of which
 knows anything about the kinds.
 
-WHAT THIS IS A PROPERTY OF, because the space is about to change
------------------------------------------------------------------
-the appearance space is a continuum (gap statistic never turns over, k-hat none over
-k=2..40; adjacent-centroid valleys SHALLOWER than a covariance-matched continuum null), the 16
-kinds are a quantisation of it, and ASB has chosen to widen the 282-neuron crop sample and move
-to a continuum coordinate. So this rule is deliberately written as "the enrichment of a DCV
-POPULATION in three neuron-level targets", where a population is a column of the count matrix.
-A k-means label is today's population; a coordinate bin is tomorrow's. Nothing below is a
-property of k-means.
+WHAT THIS IS A PROPERTY OF
+--------------------------
+The appearance space is a continuum (the gap statistic never turns over for k = 2..40), and the
+16 kinds are a quantisation of it. The rule is therefore written as "the enrichment of a DCV
+POPULATION in three neuron-level targets", where a population is a column of the count matrix:
+a k-means label or a coordinate bin. Nothing below is a property of k-means.
 
 Out: data/derived/dcv_appearance/error_kinds.json                     THE definition, written HERE
      data/derived/dcv_appearance/error_kind_backport.csv              per-kind odds + CI on all three targets
      data/derived/dcv_appearance/error_kind_selection_curve.csv       the nested-prefix AUC curve (S8 panel)
-     figures/figure_2/links/figure_2_error_kind_backport_stats.txt
 Run: python3 python/dcv_appearance/error_kinds.py [--census-tag v3_ct] [--boot 2000]
 """
 from __future__ import annotations
-import argparse, json, os, datetime
+import argparse, json, os
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DCV_APP = os.path.join(REPO, "data", "derived", "dcv_appearance")   # class display map, canaries, family tables (moved from figures/figure_2/, 2026-11-30)
+DCV_APP = os.path.join(REPO, "data", "derived", "dcv_appearance")   # class display map, canaries, family tables
 DN = os.path.join(REPO, "data", "derived", "dcv_appearance")
-F5 = os.path.join(REPO, "figures", "figure_2")
-HAND_PICKED = [0, 4, 5, 6, 13]          # the hand-picked set, kept only to report the drift
-PREVIOUS_LIVE = [0, 1, 4, 5, 6, 12, 13]  # what the hand-authored JSON held before this rewrite
+HAND_PICKED = [0, 4, 5, 6, 13]          # a hand-picked reference set, kept only to report the drift
+PREVIOUS_LIVE = [0, 1, 4, 5, 6, 12, 13]  # the earlier hand-authored set, kept only to report the drift
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("--census-tag", default="v3_ct")
@@ -143,10 +117,9 @@ if scored.sum() < 200:
           "interval below will be wide and the gate may drop kinds for want of power, not "
           "for want of enrichment.")
 
-# ---- target 3: the bottom decile of soma DCV density (ASB, 2026-08-26) ---------------------
-# NB the superseded score file, matching what figure5_umap_sequence.py hands (f)/(g)/(h) today.
-# Using a DIFFERENT score here would put this rule on a
-# different footing from the panels it greys, which is worse than being consistently behind.
+# ---- target 3: the bottom decile of soma DCV density ---------------------------------------
+# Reads the same score file as figure5_umap_sequence.py, so this rule stands on the same footing
+# as the panels it greys.
 _canon = os.path.join(REPO, "data", "banc", "banc_888_soma_dcv_density_scores.parquet")
 _legacy = os.path.join(REPO, "data", "banc", "banc_somas_w_dcv_scores_cns_02262026.parquet")
 _sp, _fb = ((_canon, _legacy) if A.soma_dcv_source == "canonical" else (_legacy, _canon))
@@ -155,8 +128,8 @@ print(f"soma DCV score: --soma-dcv-source {A.soma_dcv_source} -> "
 if os.path.exists(_sp):
     sc = pd.read_parquet(_sp)
     # `dcv_density_score`, which banc_load_meta.R renames to banc_soma_dcv_density. It is NOT
-    # `dcv_density_by_dcv_voxels`: that is the superseded file's column and this file does not
-    # carry it, so a guess in the wrong order KeyErrors rather than falling back quietly.
+    # `dcv_density_by_dcv_voxels`, which this file does not carry, so a guess in the wrong order
+    # KeyErrors rather than falling back quietly.
     _dcol = next((c for c in ("dcv_density_score", "soma_dcv_density",
                               "dcv_density_by_dcv_voxels") if c in sc), None)
     if _dcol is None:
@@ -343,45 +316,5 @@ json.dump({
     "roadmap": "310, 312, rewritten 332/334",
 }, open(os.path.join(DN, "error_kinds.json"), "w"), indent=1)
 
-sp = os.path.join(F5, "links", "figure_2_error_kind_backport_stats.txt")
-with open(sp, "w") as fh:
-    fh.write(f"Date: {datetime.date.today()}\n")   # staleness test (CLAUDE.md)
-    fh.write(f"census tag: {A.census_tag}; non-NP families {NONNP}\n")
-    fh.write(f"neurons {len(nf):,}; detections {C.sum():,.0f}; "
-             f"bootstrap {A.boot} replicates over NEURONS; seed {A.seed}\n")
-    fh.write(f"soma DCV score: {SCORE_SRC}\n")
-    fh.write(f"human review calls reaching the census: {int(scored.sum())} "
-             f"({int(t_review.sum())} rejected)\n")
-    fh.write(f"bottom decile of soma DCV density: {int(t_bottom.sum()):,} neurons "
-             f"(<= {THR10:.6g})\n")
-    fh.write(f"target agreement (Spearman over {K} populations): {rho}\n\n")
-    fh.write("SELECTED (the definition every panel greys from): "
-             f"internal {sel_set} = display "
-             f"{sorted(int(disp.get(k, k)) for k in sel_set)}\n")
-    fh.write(f"  gate: 95% CI clear of zero on all three targets\n")
-    fh.write(f"  size: 1-SE rule on the nested-prefix AUC curve -- peak {cv.auc_mean.max():.4f} "
-             f"at |S| = {n_best}, SE {SE:.4f}, floor {floor:.4f}, smallest set reaching it "
-             f"|S| = {n_sel}\n")
-    fh.write(f"  was: {PREVIOUS_LIVE} (hand-authored JSON, rule `log2 odds > 0.05`); "
-             f"hand-picked set {HAND_PICKED}\n")
-    fh.write(f"  added {sorted(set(sel_set) - set(PREVIOUS_LIVE))}, "
-             f"removed {sorted(set(PREVIOUS_LIVE) - set(sel_set))}\n\n")
-    fh.write("nested-prefix AUC curve (rank order, kind-independent targets only)\n")
-    fh.write(cv.to_string(index=False) + "\n\n")
-    fh.write("per-population log2 odds with 95% neuron-level bootstrap CI\n")
-    hdr = f"{'kind':>5s}{'disp':>6s}{'share':>7s}"
-    for name in TARGETS:
-        hdr += f"{name[:12]:>26s}"
-    fh.write(hdr + f"{'gate':>6s}{'sel':>5s}\n")
-    for _, w in out.iterrows():
-        ln = (f"{w.kind_internal:>5d}{w.kind_display:>6d}"
-              f"{100 * w.share_of_detections:>6.2f}%")
-        for name in TARGETS:
-            ln += (f"  {w[f'log2odds_{name}']:>+6.3f} "
-                   f"[{w[f'log2odds_{name}_lo']:>+6.3f},{w[f'log2odds_{name}_hi']:>+6.3f}]")
-        ln += f"{'yes' if w.gate_all_three else '':>6s}{'YES' if w.selected else '':>5s}"
-        fh.write(ln + "\n")
-print("\n" + open(sp).read())
-print(f"wrote {os.path.relpath(sp, REPO)}, "
-      f"{os.path.relpath(os.path.join(DN, 'error_kinds.json'), REPO)}, "
+print(f"wrote {os.path.relpath(os.path.join(DN, 'error_kinds.json'), REPO)}, "
       f"error_kind_backport.csv, error_kind_selection_curve.csv")

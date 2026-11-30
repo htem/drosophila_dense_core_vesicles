@@ -15,22 +15,17 @@
 # =============================================================================
 suppressMessages({ library(jsonlite); source("R/startup/load_light.R"); library(dplyr); library(readr) })
 
-# EVERY CSV READ IN THIS FILE GOES THROUGH .rd_csv = read_csv_robust() (R/startup/theme.R,
-# 2026-09-04): readr on O2 dies on the CRLF-terminated and gzipped CSVs this file reads; the
-# helper reads eagerly, warns and falls back to base R, keeping character collectors. One home.
+# Every CSV read in this file goes through .rd_csv = read_csv_robust() (R/startup/review_io.R):
+# readr on O2 dies on CRLF-terminated and gzipped CSVs; the helper reads eagerly, warns and falls
+# back to base R, keeping character collectors.
 options(readr.read_lazy = FALSE)
 .rd_csv <- read_csv_robust
 
 # --- helper: one row per number ----------------------------------------------
-# A GUARDED SIDECAR NUMBER READER, added 2026-10-02. The pattern "grep one line out of a panel's
-# stats sidecar, pull the Nth numeral out of it" appears about a dozen times in this file as an
-# inline `local({...})` block of 11 near-identical lines. The five rows added in 2026-10-02 use this
-# helper instead; THE EXISTING COPIES ARE DELIBERATELY LEFT ALONE, because each carries its own
-# comment explaining what that sidecar's format is and why, and rewriting a dozen working parsers to
-# save lines is churn in a file both sessions touch. Prefer this for new rows.
-# Every failure path WARNS and returns NA rather than falling back to anything, per the project's
-# "a graceful fallback must warn loudly": a row that silently carries a stale number is worse than
-# a row that is absent, because the Doc's var/ link then renders a plausible value in blue.
+# A guarded sidecar number reader: grep one line out of a panel's stats sidecar and pull the Nth
+# numeral out of it. Some inline parsers below predate it; prefer this for new rows.
+# Every failure path warns and returns NA rather than falling back to anything: a row that silently
+# carries a stale number is worse than a row that is absent.
 .eat_side_num <- function(path, line_rx, which = 1L) {
   if (!file.exists(path)) { warning("numbers.R: ", path, " ABSENT -- row SKIPPED."); return(NA_character_) }
   ln <- grep(line_rx, readLines(path, warn = FALSE), value = TRUE)[1]
@@ -48,18 +43,18 @@ options(readr.read_lazy = FALSE)
   n[which]
 }
 
-# DESCRIPTIVE NAMES (ASB 2026-11-20): variables are named for what they measure, never by figure or panel letter, because
-# letters move. data/derived/manuscript/number_variable_renames.csv maps the old figure-coded names (f3g_*, s12e_*, fig6_*) to the new
-# ones; python/manuscript/rename_number_variables.py built it and renamed every literal name in this code. Names still BUILT from an old
-# prefix (paste0("s5i_birthtime_...", x)) are translated here, so every row reaches numbers.csv, the Sheet and the Doc under
-# its new name. Write new rows with a descriptive name; a figure-coded name not in the map warns.
+# DESCRIPTIVE NAMES: variables are named for what they measure, never by figure or panel letter, because
+# letters move. data/derived/manuscript/number_variable_renames.csv maps figure-coded names (f3g_*, s12e_*, fig6_*) to
+# descriptive ones (python/manuscript/rename_number_variables.py). Names built from a figure-coded prefix
+# (paste0("s5i_birthtime_...", x)) are translated here, so every row reaches numbers.csv, the Sheet and the Doc under
+# its descriptive name. Write new rows with a descriptive name; a figure-coded name not in the map warns.
 .rename_map <- local({
   m <- utils::read.csv("data/derived/manuscript/number_variable_renames.csv", colClasses = "character")
   stats::setNames(m$new_name, m$old_name)
 })
-.rename_desc <- function(desc) {   # old names quoted inside a description, e.g. "the n behind pn_vs_presyn_types_banc"
+.rename_desc <- function(desc) {   # figure-coded names quoted inside a description
   if (!length(desc) || is.na(desc) || !grepl("(fig|f|s)[0-9]", desc)) return(desc)
-  # whole names only, never a file stem (the variable dcv_poor_types_banc, now dcv_poor_types_banc, is also a .csv)
+  # whole names only, never a file stem (some variable names are also .csv stems)
   for (o in regmatches(desc, gregexpr("(?<![A-Za-z0-9_/.-])(fig|f|s)[0-9]+[a-z]*_[A-Za-z0-9_]+(?![A-Za-z0-9_-])(?![.][A-Za-z0-9])", desc, perl = TRUE))[[1]])
     if (!is.na(.rename_map[o])) desc <- gsub(paste0("(?<![A-Za-z0-9_/.-])", o, "(?![A-Za-z0-9_-])(?![.][A-Za-z0-9])"), .rename_map[[o]], desc, perl = TRUE)
   desc
@@ -76,9 +71,8 @@ add_row <- function(df, name, val, type = "auto", desc = "") {
 # Row count of a committed detection table, metadata only -- never reads the data.
 # Defined here and not inside the pipe chain: R's |> requires a function CALL as its RHS,
 # so a `<- function` between two add_row() steps is a parse error, not a scoping problem.
-# English ordinal suffix. 11-13 are the exception every naive implementation gets wrong (11th,
-# 12th, 13th -- not 11st/12nd/13rd), which is the whole reason this is a function and not an
-# inline lookup on the last digit.
+# English ordinal suffix. 11-13 are the exception (11th, 12th, 13th, not 11st/12nd/13rd), hence a
+# function rather than an inline lookup on the last digit.
 .soma_map_v2 <- function(ds) {
   f <- "data/derived/dcv_appearance/soma_dcv_map.json"
   if (!file.exists(f)) {
@@ -104,11 +98,9 @@ add_row <- function(df, name, val, type = "auto", desc = "") {
 
 #' One statistic out of figure 3(k)'s per-compartment stats sidecar.
 #'
-#' The panel was split into axon and dendrite on 2026-10-06 (ASB), and its sidecar lines became
+#' The sidecar has one line per compartment, e.g.
 #'   axon      rho -0.307  P = 1.7e-88  (n = 4,029 neurons)
-#' This replaces two parsers that read `^neurons N with` and `^ *all neurons +rho`, neither of
-#' which the new sidecar contains -- they would have returned NA and the rows gone red. One
-#' function rather than four copies, because `arm` and `what` are the only things that vary.
+#' One function rather than four copies, because `arm` and `what` are the only things that vary.
 #'
 #' Every failure path WARNS AND NAMES THE LINE it could not read: a `sub()` that does not match
 #' returns the whole line, which `as.numeric()` turns into NA and `sprintf()` into "NA" -- a
@@ -149,13 +141,10 @@ df <- data.frame(variable_name = character(), value = character(),
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0 || is.na(a)) b else a
 
 # --- Dataset spine -----------------------------------------------------------
-# "How many neurons did we MEASURE" is a dataset-wide question, so it is answered on
-# `banc.dcv.all` (every DCV-scored neuron) and NOT on `banc.dcv` (the cell-type-annotated
-# subset). Using the annotated subset made BANC report ~78k against FAFB's ~107k, i.e. it
-# implied we measured FEWER neurons in the larger volume, when in fact the ~39k difference
-# is neurons we scored but have not typed. Cell-type-keyed numbers still come from
-# banc.dcv; only counts of measurement come from banc.dcv.all. (project rule, "banc.dcv vs
-# banc.dcv.all".)
+# "How many neurons were measured" is a dataset-wide question, so it is answered on
+# `banc.dcv.all` (every DCV-scored neuron), not on `banc.dcv` (the cell-type-annotated
+# subset, which omits scored but untyped neurons). Cell-type-keyed numbers come from
+# banc.dcv; only counts of measurement come from banc.dcv.all.
 n_fafb_soma <- sum(!is.na(fafb.meta$soma_dcv_density) & fafb.meta$soma_dcv_density > 0)
 if (!exists("banc.dcv.all")) {
   warning("numbers.R: banc.dcv.all is ABSENT -- falling back from the dataset-wide DCV-scored ",
@@ -172,8 +161,8 @@ df <- df |>
 
 # --- DCV-rich threshold + fraction of cell types (per dataset) ---------------
 thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
-# The density the DCV-rich cut is fitted on (soma NP-DCV density since 2026-11-28). Every type or neuron
-# call against thr$threshold / thr$banc_threshold uses THESE columns, never the all-DCV soma_dcv_density.
+# The density the DCV-rich cut is fitted on (soma NP-DCV density). Every type or neuron
+# call against thr$threshold / thr$banc_threshold uses these columns, never the all-DCV soma_dcv_density.
 FD <- dcv_rich_density_col("fafb", thr); BD <- dcv_rich_density_col("banc", thr)
 if (!FD %in% names(fafb.meta) || !BD %in% names(banc.dcv))
   stop("numbers.R: the loaders carry no ", FD, " / ", BD, " (NP-DCV soma density); load them through load_meta.R")
@@ -190,8 +179,8 @@ ct_rich_frac <- function(d, dens, thresh) {
 fr_f <- ct_rich_frac(fafb.meta, FD, thr$threshold)
 fr_b <- ct_rich_frac(banc.dcv, BD, thr$banc_threshold)
 # Where the (cell-type-calibrated) threshold falls in each distribution the figures draw.
-# These four numbers reconcile a reading ASB flagged (2026-08-11): the threshold line sits
-# near the 90th percentile gridline of the per-NEURON panels, yet only ~4/7% of intrinsic
+# These four numbers reconcile two readings: the threshold line sits
+# near the 90th percentile gridline of the per-neuron panels, yet only ~4/7% of intrinsic
 # neurons are DCV-rich -- which agree exactly (100 - 96 = 4; 100 - 92 = 8), while the
 # 14-15% DCV-rich figure is the fraction of cell TYPES, whose median distribution puts the
 # same threshold at only the ~86th percentile.
@@ -201,19 +190,9 @@ df <- df |>
   add_row("banc_dcv_rich_threshold_cv_sens", round(thr$banc_cv_sens %||% NA, 2), "auto", "Cross-validated sensitivity of the BANC DCV-rich threshold: fraction of protein-level peptidergic BANC cell types whose median somatic DCV density is above the cut.") |>
   add_row("banc_dcv_rich_threshold_auc", round(thr$banc_auc %||% NA, 3), "auto", "Area under the ROC curve of BANC cell-type median soma NP-DCV density for separating brain cell types with protein-level neuropeptide evidence from other cell types, the classifier behind the BANC DCV-rich threshold.") |>
   add_row("fafb_dcv_rich_celltypes", fr_f$n_rich, "auto", "FAFB cell types with median soma DCV above threshold (DCV-rich).") |>
-  # THESE TWO FRACTIONS WERE NOT INDEPENDENT, AND THE CAUTION HAS NOW INVERTED (2026-09-16).
-  # It read: both are 24.2%, which looks like striking cross-dataset agreement and is largely
-  # built in, because BANC's threshold was SPECIFICITY-MATCHED to FAFB's operating point --
-  # matching a RATE, so matching rich fractions is close to what the calibration asked for.
-  # True until 2026-09-15, when the BANC cut was recalibrated to maximise Cohen's kappa against
-  # FAFB's own DCV-rich CALLS over the 7,232 shared types. Nothing forces the rates to agree any
-  # more: they came out 24.2% and 24.5% then, and 23.5% and 19.5% on the v2 soma scores (2026-10-26),
-  # which is why no rate is written into the descriptions below -- it went stale once already.
-  # A CAUTION THAT HAS INVERTED IS WORSE THAN NO CAUTION, because a description is what travels
-  # with the number into the Sheet and the Doc -- this one would now tell a reader to discount an
-  # agreement that has become a consequence. What must STILL not be quoted as replication is the
-  # CONCORDANCE, the objective the new cut maximises; the independent cross-dataset quantity is
-  # `dcv_celltype_cross_dataset_spearman` (0.795 over 7,381 types), which no threshold touches.
+  # The two DCV-rich fractions are not forced to agree by the calibration, so no rate is written into
+  # the descriptions. The type-level concordance is the objective the cut maximises and is not evidence
+  # of replication; the independent cross-dataset quantity is `dcv_celltype_cross_dataset_spearman`.
   add_row("fafb_dcv_rich_celltypes_frac", fr_f$frac, "auto", "Percentage of FAFB cell types with a somatic DCV score that are DCV-rich (median somatic DCV density above the FAFB DCV-rich threshold).") |>
   add_row("banc_dcv_rich_celltypes", fr_b$n_rich, "auto", "BANC cell types with median soma DCV above threshold (DCV-rich).") |>
   add_row("banc_dcv_rich_celltypes_frac", fr_b$frac, "auto", "Percentage of BANC cell types with a somatic DCV score that are DCV-rich (median somatic DCV density above the BANC DCV-rich threshold).") 
@@ -226,17 +205,12 @@ df <- df |>
 # medians, not neurons, because DCV-rich is a cell-type-level call; the
 # reported figure is the median percentile of the known-peptidergic types.
 
-# Figure 2(a)'s population, as ONE source of truth (ASB, 2026-08-31: "These should all be
-# calculated in numbers.R and kept in sync"). The Doc's legend carried two stale vintages of
-# the same two quantities ("54 of the 65" and "85%", i.e. n_rich and its fraction) that had
-# drifted apart; both now come from here, computed by the PANEL's own rule
+# Figure 2(a)'s population, from one source: n_rich and its fraction, computed by the panel's own rule
 # (panels_soma_dcv_validation.R panel_known_peptides: protein-level evidence, KCs excluded,
 # DCV-rich = type MEDIAN above the banc threshold).
 kp2a <- local({
   thr <- readRDS("data/thresholds/peptidergic_threshold.rds")$banc_threshold
-  # The filter is kept SEPARATE from the group_by so the NEURON count is available too. S21(c)
-  # quoted a neuron count (273, stale; the panel's own output says 311) and nothing computed it
-  # into numbers.csv, so the number could only ever be typed and re-rot (636bc). Now both the
+  # The filter is kept separate from the group_by so the neuron count is available too: the
   # type count and the neuron count come from this one filter.
   cells <- banc.dcv %>%
     dplyr::filter(known_peptides_evidence %in% "protein_expression",
@@ -253,17 +227,13 @@ df <- df |>
   add_row("known_pep_protein_types_rich_banc", kp2a$rich, "auto", "Number of BANC cell types with protein-level neuropeptide evidence and a somatic DCV score (Kenyon cells excluded) whose median somatic DCV density, over the neurons with protein evidence, is above the BANC DCV-rich threshold.")
 
 # --- Ground-truth set sizes ---------------------------------------------------
-# banc_soma_gt_somata was sitting in the Sheet as a BLANK `manual` row owned by
-# Yervand/Stephan -- but the ground-truth table is in this repo, so the count is ours to
-# compute and there is no reason to leave it as a hole. Computing it also surfaces the fact
-# the Methods currently cannot state: the BANC ground truth is NOT brain-only. 16 of the 44
-# somata are in the nerve cord (7 motor, 9 visceral/circulatory), which is why Figure S1
-# drawing only the brain misrepresents the training set.
+# The BANC ground-truth table is in this repo, so the count is computed here. The BANC ground
+# truth is not brain-only: some somata are in the nerve cord (motor, visceral/circulatory).
 #
-# Region comes from the RAW annotation cache, NOT banc.dcv/.all: those are already filtered
+# Region comes from the raw annotation cache, not banc.dcv/.all: those are already filtered
 # on annotation, so joining ground truth to them is circular and silently drops 13 of 44.
 gt_banc_counts <- function() {
-  p <- "data/ground_truth/ground_truth_banc_cv_folds.csv"   # v2: the 46 cross-validated cutouts (ASB 2026-11-01)
+  p <- "data/ground_truth/ground_truth_banc_cv_folds.csv"   # the 46 cross-validated cutouts
   raw_p <- "data/banc/banc_888_annotations_cache.feather"
   if (!file.exists(p)) {
     warning("numbers.R: ", p, " ABSENT -- banc_soma_gt_somata SKIPPED, not guessed.")
@@ -271,11 +241,8 @@ gt_banc_counts <- function() {
   }
   g <- suppressWarnings(.rd_csv(p, col_types = readr::cols(root_id = "c", .default = "?")))
   g <- g[!is.na(g$root_id) & nzchar(g$root_id), , drop = FALSE]
-  # `first_pass` records who a soma was ASSIGNED to, not that they annotated it -- it is
-  # filled for all 44 while the annotation itself (webknossos_link, qualitative call, second
-  # pass) exists for exactly 42. Reading assignment as completion is what produced the wrong
-  # reconciliation prose Meet Zandawala corrected on 2026-08-31: bancdcvsoma039 and 043 were
-  # assigned to Diego and LEFT UNANNOTATED, not merely unreviewed. Count the evidence.
+  # `first_pass` records who a soma was assigned to, not that it was annotated: count the
+  # annotation itself (webknossos_link).
   n_assigned <- nrow(g)
   g <- g[nzchar(trimws(ifelse(is.na(g$webknossos_link), "", g$webknossos_link))), , drop = FALSE]
   if (nrow(g) < n_assigned)
@@ -299,13 +266,11 @@ gt_banc_counts <- function() {
   out$vnc_split <- sort(table(sc[!is.na(sc) & nzchar(sc)]), decreasing = TRUE)
   out
 }
-# FAFB ground truth: the table is in this repo too, so the count is computed rather than left
-# to disagree with itself. The Doc says 410, the Methods say 415 selected / 410 final, and
-# the ground-truth page (Figure S1) drew 406 -- three numbers for one quantity. 410 is what data/ground_truth/ground_truth.csv
-# holds; 406 is how many carry a soma coordinate and could be plotted. Both are recorded, so a
-# panel can never again present the drawable subset as the set. ASB: numbers.csv is authoritative.
+# FAFB ground truth: the table is in this repo too, so the count is computed here. The full set
+# and the subset that carries a soma coordinate (and can be plotted) are both recorded, so the
+# drawable subset is never presented as the set. numbers.csv is authoritative.
 gt_fafb_counts <- function() {
-  p <- "data/ground_truth/ground_truth_fafb_cv_folds.csv"   # v2: the 46 cross-validated cutouts (ASB 2026-11-01)
+  p <- "data/ground_truth/ground_truth_fafb_cv_folds.csv"   # the 46 cross-validated cutouts
   if (!file.exists(p)) {
     warning("numbers.R: ", p, " ABSENT -- fafb_soma_gt_somata SKIPPED, not guessed.")
     return(NULL)
@@ -337,9 +302,6 @@ local({
     "Number of annotated BANC somatic DCV ground-truth cell bodies with a recorded position, drawn on the ground-truth location map.")
 })
 
-# banc_soma_gt_annotated (42) and banc_soma_gt_assigned (44) were RETIRED 2026-11-19: they counted the
-# old 44-soma pool, not the 46 cross-validated cutouts the detector is scored on (banc_soma_gt_somata above), and no var/
-# link in the live Doc used them. The 42-vs-44 history is in git (git log -S banc_soma_gt_annotated).
 
 # --- Hemisphere reproducibility, computed the same way Fig 2A/2B draws it -----
 # Identical recipe to panel_lr_correlation_combined(): per cell type, MEDIAN density of its left
@@ -357,7 +319,7 @@ lr_r2 <- function(d, dens) {
   if (nrow(lr) < 3) return(list(r2 = NA_real_, n = nrow(lr)))
   list(r2 = round(summary(lm(log2(right) ~ log2(left), data = lr))$r.squared, 2), n = nrow(lr))
 }
-# On the density the DCV-rich threshold is fitted on (soma NP-DCV density since 2026-11-28), as Figure 1h draws it.
+# On the density the DCV-rich threshold is fitted on (soma NP-DCV density), as Figure 1h draws it.
 if (is.null(thr$density_col_fafb) || is.null(thr$density_col_banc))
   stop("numbers.R: data/thresholds/peptidergic_threshold.rds names no density_col_fafb/_banc; refit with R/process/compute_threshold.R")
 lr_f <- lr_r2(fafb.meta, thr$density_col_fafb)
@@ -378,7 +340,7 @@ df <- df |>
 
 # --- How many neurons are DCV-rich -------------------------------------------
 # DCV-rich is a CELL-TYPE call (median above threshold); the neuron count is then every
-# neuron belonging to such a type, NOT every neuron individually above threshold.
+# neuron belonging to such a type, not every neuron individually above threshold.
 rich_neurons <- function(d, dens, thresh) {
   m <- d %>%
     dplyr::filter(!is.na(.data[[dens]]), .data[[dens]] > 0, !is.na(cell_type), cell_type != "") %>%
@@ -391,15 +353,14 @@ df <- df |>
   add_row("dcv_rich_cells_frac", rn_f$frac, "auto", "Fraction of DCV-scored FAFB neurons that belong to a DCV-rich cell type. Results: DCV-rich estimate.")
 
 # --- Single-cell transcriptomics ---------------------------------------------
-# Added 2026-08-03, when this work moved into our scope. Every number here reads a
-# summary CSV written by R/analysis/{motor_neuron_peptides.py,allen_brain_peptides.R};
+# Every number here reads a summary CSV written by R/analysis/{motor_neuron_peptides.py,allen_brain_peptides.R};
 # if a summary is absent the rows are skipped rather than faked, so the Doc shows red
-# (nobody has supplied this) instead of a stale value.
+# instead of a stale value.
 #
-# ALWAYS THE DEPTH-MATCHED COLUMN. Detection rate rises with library size however counts
-# are normalised, and the groups being compared differ in depth -- motor neurons are
-# sequenced ~45% deeper than other neurons in the Cachero atlas, which was enough to
-# reverse the Nplp1 result entirely. The `_ds` columns are binomially downsampled to a
+# Always the depth-matched column. Detection rate rises with library size however counts
+# are normalised, and the groups being compared differ in depth (motor neurons are
+# sequenced ~45% deeper than other neurons in the Cachero atlas, enough to reverse the
+# Nplp1 result). The `_ds` columns are binomially downsampled to a
 # common depth; the raw ones are not quotable.
 read_if <- function(p) if (file.exists(p)) suppressMessages(.rd_csv(p, show_col_types = FALSE)) else NULL
 
@@ -410,14 +371,12 @@ if (!is.null(mn_vnc) && nrow(mn_vnc)) {
     add_row("mn_vnc_n", r$n_motor_neurons, "auto", "Motor neurons identified in the Cachero et al. 2026 nerve-cord atlas at 48 h APF (rhea+futsch+twit all detected, Nguyen et al. 2024). Results: motor neurons.")
 }
 
-# Helpers computing numbers that used to be PARSED from the stats sidecars of panels on no page
-# (2026-10-25, ASB: dynamic Doc numbers are computed in numbers.R). Defines functions only.
+# Helpers computing numbers for analyses that have no figure panel. Defines functions only.
 source("R/text/numbers_orphan_panels.R", local = TRUE)
 
-# Cells the soma model was RUN on, read from the v2 per-soma exports (one row per nucleus). FAFB
+# Cells the soma model was run on, read from the v2 per-soma exports (one row per nucleus). FAFB
 # counts distinct fafb_783_id, because 1,513 FAFB roots carry more than one nucleus (112,610 somata
-# over 111,097 cells) and the sentence says "cells"; BANC is one nucleus per banc_888_id. These two
-# rows were typed from KMD's v1 figures (110,085 / 152,273) until 2026-10-26.
+# over 111,097 cells) and the sentence says "cells"; BANC is one nucleus per banc_888_id.
 .soma_attempted <- local({
   rd <- function(ds, file, id) {
     f <- file.path(local_data_root, ds, file)
@@ -431,7 +390,7 @@ source("R/text/numbers_orphan_panels.R", local = TRUE)
   c(fafb = rd("fafb", "fafb_783_soma_dcv_density_scores_reannot_v2.parquet", "fafb_783_id"),
     banc = rd("banc", "banc_888_soma_dcv_density_scores_v2.parquet", "banc_888_id"))
 })
-# Where the soma export's cells go between *_soma_dcv_attempted and *_soma_dcv_scored (2026-11-24, Methods: DCV detection).
+# Where the soma export's cells go between *_soma_dcv_attempted and *_soma_dcv_scored (Methods: DCV detection).
 # BANC: the loader drops glia/trachea/not_a_neuron nuclei, and unannotated nuclei that fail its neuron screen (a predicted
 # transmitter AND >= 1 synapse), before banc.dcv.all. FAFB: cells with no fafb.meta row, then the loader's afferent/ascending
 # NA-out, then other NA or zero densities. Ids cast to text inside arrow (uint64).
@@ -473,11 +432,9 @@ source("R/text/numbers_orphan_panels.R", local = TRUE)
   out
 })
 
-# BANC glia against everything else, on the CURRENT (v2) soma scores. Glia are dropped before
+# BANC glia against everything else, on the v2 soma scores. Glia are dropped before
 # `banc.dcv`, so both glia rows below read the raw score parquet joined to banc.meta on nucleus_id.
-# This read named the v1 file until 2026-10-26, which kept "50%" in the Results
-# after every other BANC soma number had moved to v2; on v2 the ratio is 40%. v2 ids are uint64,
-# so the id is cast to text INSIDE arrow (18-digit ids lose precision as doubles).
+# v2 ids are uint64, so the id is cast to text inside arrow (18-digit ids lose precision as doubles).
 .banc_glia <- local({
   f <- file.path(local_data_root, "banc", "banc_888_soma_dcv_density_scores_v2.parquet")
   if (!file.exists(f)) f <- "data/banc/banc_888_soma_dcv_density_scores_v2.parquet"
@@ -496,8 +453,8 @@ source("R/text/numbers_orphan_panels.R", local = TRUE)
 
 # Proctolin enrichment in motor neurons, both atlases, read from the table the motor-enrichment panel draws
 # (data/derived/single_cell/proctolin_motor_enrichment.csv, python/connectivity/proctolin_motor_enrichment.py; asset np_proc_motor_enrichment_combined).
-# These rows used to read the atlas summaries above, which disagree with the panel: allen_gene_summary_brain.csv holds an
-# older thinning draw (5.5x against 6.1x), and the cord row took the 48 h APF subset (3.3x) where the panel pools all stages (3.5x).
+# Not the atlas summaries above: allen_gene_summary_brain.csv holds another thinning draw, and the panel pools all cord
+# stages rather than the 48 h APF subset.
 local({
   f <- "data/derived/single_cell/proctolin_motor_enrichment.csv"
   if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- mn_vnc_proc_enrichment and mn_brain_proc_enrichment NOT written.", call. = FALSE); return(invisible()) }
@@ -518,41 +475,19 @@ local({
 {
   df <- df |>
     add_row("glia_scored_banc", if (is.null(.banc_glia)) NA_character_ else format(sum(.banc_glia$super_class %in% "glia" & .banc_glia$dens > 0), big.mark = ","), "auto", "Number of BANC glia whose nuclei have a non-zero somatic DCV score, the glia over which the glial median somatic DCV density is taken. Results.") |>
-    # THE RATIO BEHIND THE WORD "half" (closing a 2026-09-18 item). The Doc reads
-    # "The [11,581](var/glia_scored_banc) scored glial nuclei average at half the neuronal median"
-    # -- the COUNT is linked and refreshable while "half" is spelt out with nothing behind it, in
-    # the same sentence. `updateHyperlinkVariables` cannot touch a word and `check_doc_vs_figures`
-    # cannot see one, so nothing would catch it drifting. This is the same shape as the "sixteen
-    # kinds" defect. AUTO, not hardcoded, because that is the whole point.
-    # THE THREE DETECTION TOTALS THE MAP LEGENDS QUOTE AS PLAIN TEXT (closing).
-    # figure 1's three maps each name a detection count -- 21,139,909 / 51,456,929 /
-    # 142,454,767 when this was written (2026-09-21; the maps were then (e), (f), (g) and are
-    # (d), (c), (e) since the 2026-10 re-cut; BANC and FAFB-cell counts have since moved to
-    # 41,542,120 and 149,698,710 -- read them from the rows below) -- and none was a variable, so nothing would catch them drifting when a
-    # detector is re-run. All three are ROW COUNTS of a committed table, so they cost metadata
-    # only: `open_dataset()$num_rows` never reads the data. Verified 2026-09-21 that each equals
-    # the number the legend already carries, so these PROTECT today's values rather than change
-    # them. NB deliberately NOT named `*_dcv_detections` -- fafb_soma_dcv_detections already
-    # exists and is a DIFFERENT quantity (DCVs in FAFB BRAIN somata, 23,515,574); these are
-    # whole-table totals for the maps.
-    # THIS ROW COUNTED THE WRONG MODEL, 2026-09-23. It hardcoded v1's feather (142,454,767 rows)
-    # while the panel it feeds -- then figure 1(g), now 1(e), cell_dcv_vesicle_map_fafb -- is drawn
-    # from v2, and said so in its own subtitle (then 200,000,250 rows; 149,698,710 on 2026-10-23): "Every one of the 200,000,250 detections in
-    # fafb_783_cell_dcv_v2_detections.parquet". `R/startup/cell_dcv_source.R` was written on
-    # 2026-09-10 to be the ONE place that resolves this path, precisely so the model could be
-    # switched without editing sixteen files; numbers.R was missed, so the legend's linked count
-    # stayed on the old model with nothing to say so. It goes through the resolver now, and
-    # therefore follows DCV_CELL_MODEL like everything else.
-    # 2026-11-19: the row count of cell_dcv_path() is NOT figure 1(e)'s count. On a laptop that still holds the
-    # 10-23 table it read 149,698,710 and pulled dcv_total_detections_millions to 375; figure 1(e) is drawn from the 10-27
-    # export's is_rep rows (211,439,033, its own subtitle). Read the same tracked totals file as the BANC row below.
+    # The ratio behind the word "half" in the Results sentence on glial nuclei: a word cannot be refreshed by the
+    # var/ links, so the ratio is a row of its own.
+    # The detection totals the figure 1 map legends quote. These are whole-table totals for the maps, not
+    # `*_dcv_detections` (fafb_soma_dcv_detections is a different quantity: DCVs in FAFB brain somata).
+    # The FAFB whole-cell map is drawn from the export's is_rep rows, so its count is read from the tracked totals
+    # file, as the BANC row below, not from the row count of cell_dcv_path().
     add_row("fafb_cell_dcv_map_detections", {
       .map_totals_fafb <- read_csv_robust("data/derived/maps/cell_dcv_map_totals.csv")
       format(.map_totals_fafb$n_detections[.map_totals_fafb$dataset == "fafb"], big.mark = ",", trim = TRUE)
     }, "auto",
             "Number of whole-cell DCV detections in FAFB, all DCV kinds, counted once per vesicle, drawn on the FAFB whole-cell DCV map.") |>
-    # Both soma map counts read the TRACKED summary the O2 producer writes beside the (gitignored,
-    # 240-330 MB) map tables, so the laptop can quote them without holding the tables.
+    # Both soma map counts read the tracked summary the O2 producer writes beside the (gitignored,
+    # 240-330 MB) map tables, so they can be quoted without the tables.
     add_row("fafb_soma_dcv_map_detections", .soma_map_v2("fafb"), "auto",
             "Number of somatic DCV detections in FAFB, all DCV kinds, one per vesicle, drawn on the FAFB soma DCV maps.") |>
     add_row("banc_soma_dcv_map_detections", .soma_map_v2("banc"), "auto",
@@ -569,7 +504,7 @@ local({
     }, "auto",
             "BANC whole-cell DCV detections, all DCV kinds, counted once per vesicle, in millions to 3 significant figures (the Doc reads \"X million\"). Highlights; Summary.") |>
     add_row("glia_neuron_dcv_ratio", {
-      # THE LOADERS CANNOT SUPPLY THIS: glia carry a DCV score but are DROPPED before
+      # The loaders cannot supply this: glia carry a DCV score but are dropped before
       # `banc.dcv`/`banc.dcv.all`, so the ratio comes from `.banc_glia` (defined above).
       if (is.null(.banc_glia)) NA_character_ else {
         j <- dplyr::filter(.banc_glia, dens > 0)
@@ -597,11 +532,7 @@ local({
                                       is.finite(.data[[BD]]), .data[[BD]] > 0)
       sprintf("%.1f%%", 100 * mean(v[[BD]] > thr$banc_threshold)) },
       "auto", "Percentage of BANC ventral nerve cord neurons with a somatic DCV score whose own somatic DCV density is above the BANC DCV-rich threshold (a per-neuron call, not cell-type membership). Results: how many peptidergic neurons.") |>
-    # THREE PANELS WERE ALL BEING CALLED "the gene panel" and only one had a variable, so the
-    # Results sentence "at least one of the 52 neuropeptide precursor genes" was hyperlinked to
-    # np_genes_candidate (52). The Apps Script would have replaced a correct 31 with 52 and
-    # made the sentence false -- the failure mode this pipeline exists to prevent, arriving
-    # through a mislinked identity rather than a stale value (review, 2026-08-20).
+    # Three gene panels exist, so each has its own variable; a sentence must link the panel it names.
     add_row("np_genes_census_panel", {
       cp <- tryCatch(dcv_ext("allen_et_al_2026", "allen_np_gene_census.csv"), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NA_character_", call. = FALSE); NA_character_ })
       if (is.na(cp) || !file.exists(cp)) {
@@ -613,32 +544,20 @@ local({
         length(setdiff(g, "Arc1"))   # the same NOT_PEPTIDES drop python/single_cell/build_single_cell_np_tables.py makes
       }},
       "auto", "Genes in the CENSUS peptide panel (NOT data/reference/np_gene_panel.csv) that dcv_group_peptide_lists.R runs: the allen_np_gene_census.csv rows, minus Arc1 if present (it is not, so the count is the full 52 -- the drop is kept to mirror python/single_cell/build_single_cell_np_tables.py rather than because it fires). COUNTED from the file: supplement-25's panel called it a '51-gene panel', which was wrong by one. DISTINCT from the ORN/PN panels' 51, which is a different list again (GSE162121's 58 genes minus 7 machinery genes) and is correct as drawn. Supp 15; Supp 13.") |>
-    # The np_metric_peptide_* family (KMD's single-label classifier + our grouped-fold
-    # panel) was RETIRED 2026-09-03: figure 6(a) is now the plane-choice
-    # panel and no page draws the peptide classifier. The rows are in the git history.
-    # `prt`, NOT `pr`: a `{}` block passed as an argument is a promise evaluated in the
-    # CALLING frame, so assigning `pr` here clobbers the outer `pr` (the Allen Proc row)
-    # that mn_brain_proc_frac reads three rows below -- which is exactly what it did.
-    # COMPUTED HERE (2026-10-25), no longer parsed from the panel's sidecar: .cx_np_rho()
-    # (R/text/numbers_orphan_panels.R) re-runs build_allen_cx_np_panel()'s join and its drawn
-    # statistic, on median soma DCV DENSITY (ASB 2026-10-25; the panel drew COUNT); the panel and
-    # its producer file retired 2026-10-25 (git history), so this is now the only implementation. A missing
-    # input warns and the row is SKIPPED (carried forward), never estimated.
+    # `prt`, not `pr`: a `{}` block passed as an argument is a promise evaluated in the
+    # calling frame, so assigning `pr` here would clobber the outer `pr` (the Allen Proc row)
+    # that mn_brain_proc_frac reads three rows below.
+    # Computed here by .cx_np_rho() (R/text/numbers_orphan_panels.R), on median soma DCV density;
+    # this is the only implementation. A missing input warns and the row is skipped (carried
+    # forward), never estimated.
     (\(d) { v <- .cx_np_rho()
       if (is.na(v)) return(d)
       add_row(d, "cx_np_expr_dcv_rho", v, "auto", "Spearman correlation between neuropeptide-gene detection (Allen type-II atlas: the fraction of a type's cells with >= 1 read of >= 1 curated neuropeptide gene) and median somatic DCV DENSITY across central-complex cell types named identically in both. Density, not count (ASB 2026-10-25): cp10k is a concentration, so it is paired with a concentration. Over 12 matched cell types. THE P-VALUE IS DELIBERATELY NOT QUOTED HERE: the number that used to sit here (P = 0.956) matched no statistic the panel computed -- the nearest, 0.939, belonged to the SUPERSEDED census-mean x, so the prose was quoting a test the panel had stopped drawing. Computed in numbers.R from the panel's inputs (.cx_np_rho), not read from its sidecar.") })() |>
-    # FIGURE 3(c): the per-gene hemilineage ranking. Every value is PARSED FROM THE PANEL'S
-    # SIDECAR TABLE, never recomputed here -- the panel owns the permutation bar and the gene set,
-    # and a second implementation is how the Doc and the figure come to disagree. The sidecar
-    # prints a markdown table of every gene that is not "n.s.", so the four clearing genes and the
-    # chance level all come from the same parse.
+    # Figure 3(c): the per-gene hemilineage ranking, read from the analysis's own table, never
+    # recomputed here: the analysis owns the permutation bar and the gene set.
     add_row("hemi_gene_rho", {
-      # REPOINTED 2026-09-01 to the analysis's own CSV. It used to parse a markdown table out of
-      # the panel sidecar, which had already cost one silently-red var/ (the header row parsed as
-      # a data row and gave as.numeric("chance") = NA). The three-region analysis writes
-      # data/derived/single_cell/gene_dcv_rho_by_dataset.csv, so the numbers can be READ rather than
-      # scraped. The variable's meaning is unchanged: it is still the NERVE-CORD hemilineage arm,
-      # the same 32 units and the same permutation bar the old cord-only panel used.
+      # The three-region analysis writes data/derived/single_cell/gene_dcv_rho_by_dataset.csv; these rows
+      # read its nerve-cord hemilineage arm (32 units, the same permutation bar).
       hp <- "data/derived/single_cell/gene_dcv_rho_by_dataset.csv"
       if (!file.exists(hp))
         stop("numbers.R: ", hp, " ABSENT -- the figure 2(f) numbers cannot be read. Rebuild with ",
@@ -659,16 +578,9 @@ local({
                      "across 32 nerve-cord hemilineages -- the strongest of 43 curated peptide and",
                      "machinery genes. Read from the panel sidecar.")) |>
     add_row("hemi_rho_best_peptide", {
-      # The best INDIVIDUAL peptide. It did NOT clear on count (0.380, pre-pin); on the pin, on
-      # density, Nplp1 DOES clear (0.646 against a bar of 0.581, 2026-11-03), so do not
-      # write "not one peptide" from this row. Recomputed from the panel's inputs because the sidecar table prints only the
-      # genes that clear or are flagged, and by construction no peptide is on it.
-      # READ WHAT THE PANEL ACTUALLY TESTED, do not re-derive it. This block used to recompute
-      # the correlations here from cachero_hemilineage_gene_expression.csv filtered on
-      # `family == "neuropeptide"` -- and that column is from the OLD 33-gene panel (written  # panel-count-ok
-      # 2026-08-30, one day before the panel grew to 52), so this row was computed over 33 genes
-      # while figure 2(f) tested 52. An analysis and the number describing it must not be able to
-      # disagree, which is exactly what a second derivation guarantees they can.
+      # The best individual peptide. On density Nplp1 clears the bar, so do not write "not one peptide"
+      # from this row.
+      # Read what the panel tested; do not re-derive it.
       # gene_dcv_rho_by_dataset.csv is what the panel wrote, with the corrected classification.
       z <- .rd_csv("data/derived/single_cell/gene_dcv_rho_by_dataset.csv", show_col_types = FALSE)
       z <- z[z$dataset == "nerve cord" & z$family == "neuropeptide", ]
@@ -689,7 +601,7 @@ local({
     add_row("procr_cardiomyocyte_frac", {
       mm <- .rd_csv("data/single_cell/fca_muscle_npr_expression.csv", show_col_types = FALSE)
       prt <- mm[mm$gene == "Proc-R" & mm$annotation != "leg muscle motor neuron", ]
-      round(max(prt$frac_pos), 3)      # a _frac row stores the FRACTION; fmt() adds the %
+      round(max(prt$frac_pos), 3)      # a _frac row stores the fraction; fmt() adds the %
     }, "auto", "Highest Proc-R detection fraction across FCA muscle populations (GSE218661 body+head): cardiomyocytes. Proctolin receptor is a HEART receptor first (94% cardiomyocytes, 71% alary, 57% heart ventral longitudinal), head skeletal muscle 46%. Supports the motor-neuron/proctolin analysis. Asset `fca_muscle_npr_expression_singlecell`.") |>
     add_row("procr_head_muscle_frac", {
       mmh <- .rd_csv("data/single_cell/fca_muscle_npr_expression.csv", show_col_types = FALSE)
@@ -697,24 +609,17 @@ local({
     }, "auto", "Proc-R detection fraction in FCA head skeletal muscle (covers antennal muscles): single-cell support for proctolin signaling at antennal muscles. Asset `fca_muscle_npr_expression_singlecell` (built by R/figures/panels_fca_muscle_npr.R).")
 }
 
-# --- The aminergic over-call, COMPUTED ("so the caveat is quotable rather than
-# --- re-derived") -------------------------------------------------------------------------
-# Every one of these was `hardcoded` with its counts typed into the description, which is how
-# `nt_da_overcall_factor`'s description came to say "5,898 CENTRAL-BRAIN dopaminergic" when
-# 5,898 is the DATASET-WIDE count. The predicted counts and the recall/precision pair are now
-# measured; only the published aminergic census stays a constant, because it is literature.
+# --- The aminergic over-call, computed so the caveat is quotable -------------------------------
+# The predicted counts and the recall/precision pair are measured; only the published aminergic
+# census is a constant, because it is literature.
 #
-# WHAT THE MEASUREMENT SAYS, AND IT QUALIFIES THE EARLIER CONCLUSION, which read
-# "octopamine survives and should carry the claim" on the strength of 205 predicted against
-# ~106 described. Its precision is 15%, and 51% of the 205 are PHOTORECEPTORS (R1-6/R7/R8).
-# A 2x over-call is far better than dopamine's 28x, but a class that is 85% not-octopaminergic
-# and half photoreceptor is still not something to quote a mean DCV density for. Octopamine is
-# the least contaminated aminergic class, not a clean one.
+# Octopamine is the least contaminated aminergic class, not a clean one: its precision is low and
+# about half of its predicted neurons are photoreceptors (R1-6/R7/R8), so it is not something to
+# quote a mean DCV density for.
 NT_CENSUS <- c(dopamine = 208, serotonin = 33, octopamine = 106)  # the Doc's central-brain census
 NT_KNOWN  <- c(dopamine = "^(PAM|PPL|PPM)", serotonin = "^(5-HT|CSD$|DPM$)", octopamine = "^OA-")
-# The ABBREVIATIONS ARE FIXED, not derived: `nt_da_overcall_factor` and `nt_oa_predicted` are
-# the names that already exist (and may already be linked in the Doc), so a substr() scheme
-# that produced nt_do_* would silently orphan every one of those links.
+# The abbreviations are fixed, not derived: `nt_da_overcall_factor` and `nt_oa_predicted` are
+# linked in the Doc, so a substr() scheme that produced nt_do_* would orphan those links.
 NT_ABB    <- c(dopamine = "da", serotonin = "sert", octopamine = "oa")
 if (exists("fafb.meta") && all(c("top_nt", "cell_type") %in% names(fafb.meta))) {
   .n <- fafb.meta[!is.na(fafb.meta$top_nt) &
@@ -745,19 +650,10 @@ if (exists("fafb.meta") && all(c("top_nt", "cell_type") %in% names(fafb.meta))) 
                "presented as a population -- no mean DCV density, no rank against the other ",
                "transmitters. Asset soma_dcv_vs_neurotransmitter_concordant_banc."),
         .nt, sum(.pred), NT_CENSUS[[.nt]], 100 * (1 - mean(.known[.pred])), .nt)) |>
-      # PRECISION AS ITS OWN ROW. It was computed here already but only ever embedded in the
-      # sentence above, so anything wanting to quote it had to re-derive it or type it -- and a
-      # panel subtitle did exactly that, carrying "~65x" where this computes 64x. A number that
-      # is quoted needs to be a variable.
-      # THE CENSUS ITSELF NEEDS A ROW, and had none until 2026-09-16. `NT_CENSUS` is
-      # quoted inside three DESCRIPTIONS above ("~106 described", "~208", "~33") and nowhere as
-      # a value, so nothing in the Doc could link it -- a drafted Doc sentence
-      # is blocked on exactly this, on `var/nt_oa_census`. It is the same defect as the Methods'
-      # plain-text "10 nerve-cord positive types": a number the manuscript states, living only
-      # in another variable's prose, where no `var/` link can reach it and nothing updates it.
-      # `hardcoded` because it is a LITERATURE count, not something this repo measures.
-      # SOURCE (2026-11-19): literature counts ('Mao & Davis 2009 et al.');
-      # the full reference list for 208 / 33 / 106 was never assembled.
+      # Precision as its own row: a number that is quoted needs to be a variable.
+      # The census as its own row, so the Doc can link it (`var/nt_oa_census`).
+      # `hardcoded` because it is a literature count, not something this repo measures
+      # (Mao & Davis 2009 and others).
       add_row(paste0("nt_", NT_ABB[[.nt]], "_census"), NT_CENSUS[[.nt]], "hardcoded", sprintf(
         paste0("Published central-brain census of %s neurons, the denominator of ",
                "nt_%s_overcall_factor. A literature figure, NOT measured here -- name the source ",
@@ -782,15 +678,14 @@ if (exists("fafb.meta") && all(c("top_nt", "cell_type") %in% names(fafb.meta))) 
 # --- the OTHER half of the same Doc sentence: how broadly the machinery genes are expressed ---
 # "Across three atlases the processing (XXX%) and release genes (XXX%) are expressed broadly,
 # while dimm marks only 0.38% ... and CrebA, only 3.5% (Figure S4e)." The dimm and CrebA halves
-# have had rows since August; the processing and release halves were still XXX placeholders.
+# and the processing and release halves each have rows.
 #
-# READ FROM THE PANEL'S OWN SIDECAR, which is the only record of what S4(e) draws -- the same
-# reason that sidecar was written at all (its header says so). The panel's `kind` column IS the
+# Read from the panel's own sidecar, the only record of what S4(e) draws. The panel's `kind` column is the
 # processing / release / fate grouping the sentence uses, so no gene list is retyped here; a
 # regrouping in panels_np_machinery_landscape.R travels to these rows on the next run.
 #
-# THE VALUE IS A RANGE, DELIBERATELY, AND IT MUST NOT BE COLLAPSED TO ONE FIGURE. The panel's own
-# caption says these three atlases "are NOT comparable BETWEEN" one another (median library sizes
+# The value is a range, deliberately, and must not be collapsed to one figure. The panel's own
+# caption says these three atlases are not comparable with one another (median library sizes
 # differ ~8.7-fold), so a single pooled percentage would be a statistic the panel refuses to draw.
 # The range spans genes AND atlases; the per-atlas medians are in the description so a reader can
 # see which denominator each end comes from.
@@ -830,13 +725,11 @@ if (!file.exists(.mpv)) {
 # to transcriptomic [types]". S6 IS that set drawn out: one row per cell type that carries BOTH a
 # named transcriptomic mapping and an EM DCV measure, in five atlas arms.
 #
-# NOT census_types_known (136), which counts types with a curated LITERATURE peptide annotation --
-# a different population with a different warrant, and reusing it here would have been wrong in a
-# way no check would catch. (This comment used to call those 136 "PROTEIN-level"; measured
-# 2026-10-07, only 65 carry immunohistochemical evidence -- see census_types_known_immuno.)
+# Not census_types_known (136), which counts types with a curated literature peptide annotation,
+# a different population (only some carry immunohistochemical evidence; see census_types_known_immuno).
 #
 # Counted from the panel's own sidecar rather than from the five atlas tables, because the panel
-# DROPS atlas types with no EM measure (its sidecar names every one) and it is the drawn set the
+# drops atlas types with no EM measure (its sidecar names every one) and it is the drawn set the
 # sentence points the reader at.
 .s6 <- "figures/figure_1/links/np_gene_dcv_correlation_combined_stats.txt"
 if (!file.exists(.s6)) {
@@ -884,12 +777,12 @@ if (!file.exists(.nsc_sel)) {
 }
 
 
-DOC_RULE <- "manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA)"   # the Doc's rule BEFORE 2026-08-21; now the NEUROENDOCRINE rule. The manuscript rule is np_rich_manuscript_* (amon & svr & Cadps & >= 1 peptide).
+DOC_RULE <- "manuscript rule: >=1 processing gene + Cadps + (dimm or CrebA)"   # the neuroendocrine rule. The manuscript rule is np_rich_manuscript_* (amon & svr & Cadps & >= 1 peptide).
 
 # --- The same rule across development: embryo -> pupal nerve cord -> adult brain ---
 # Written by R/analysis/np_rich_developmental_trajectory.R. The point of these rows is
-# that ONE rule returns different values at each stage and region, so any number quoted from
-# it has to carry its rule AND its stage. Every description says which.
+# that one rule returns different values at each stage and region, so any number quoted from
+# it has to carry its rule and its stage. Every description says which.
 cach_np <- read_if(dcv_ext("cachero_et_al_2026", "cachero_np_rich_by_stage.csv"))
 if (!is.null(cach_np) && nrow(cach_np)) {
   doc <- cach_np[cach_np$rule == DOC_RULE, ]
@@ -936,22 +829,16 @@ if (!is.null(ol_np) && nrow(ol_np)) {
       "Optic-lobe NEURONS (class N) in the Kurmangaliyev et al. 2020 atlas as analysed here (193,727 cells in total: 162,709 neurons, 15,689 glia, 3,975 photoreceptors, 11,354 unannotated). Denominator for every optic-lobe prevalence. Methods: scRNA-seq.")
 }
 
-# --- THE MANUSCRIPT RULE (ASB, 2026-08-21): amon & svr & Cadps & >= 1 curated neuropeptide ------
+# --- THE MANUSCRIPT RULE: amon & svr & Cadps & >= 1 curated neuropeptide ------
 # Written by python/single_cell/np_rich_rule_prevalence.py from the three PRIMARY per-cell sources with one
 # detection/thinning logic and ONE peptide list, read from data/reference/np_gene_panel.csv at run time
-# (52 genes today; this comment said 33, the size of the hand list that file replaced -- Arc1
-# excluded; the Cachero per-cell cache
-# still counts Arc1 and is NOT used for this). Rows are RAW per atlas -- the main-text set -- plus
+# (52 genes, Arc1 excluded; the Cachero per-cell cache counts Arc1 and is not used for this). Rows are RAW per atlas -- the main-text set -- plus
 # two thinnings kept for the Methods table only: thinning to a common 1,071 UMI REVERSES the
 # tissue ordering (cord 0.09%, brain 2.7%) because UMI-matching is not sensitivity-matching across
 # atlases of different depth and platform, so no cross-atlas claim rests on a thinned value.
 mr <- read_if("data/derived/single_cell/np_rich_manuscript_rule.csv")
-# ---- RETIRED RULE, 2026-09-09 (ASB: "the manuscript rule is an outdated thing ... Retire
-# completely from everywhere"). The np_rich_manuscript_* rows below are KEPT so the Doc's
-# existing var/ links keep resolving rather than turning red mid-edit, but they are no longer
-# the paper's rule and figure 2(e) no longer draws them. The replacement is the calibrated
-# rule -- cell_rule_* -- and the Doc sentences quoting the old numbers are to be aligned
-# with it. Delete these rows once those sentences are rewritten.
+# ---- The np_rich_manuscript_* rows below are not the paper's rule and no figure draws them; they
+# keep existing var/ links resolving. The paper's rule is the calibrated rule, cell_rule_*.
 # ---- The calibrated per-cell rule, three regions ---------------------------------
 # The alignment figure 2(c)/(f) rests on: how well a globally-thresholded expression score
 # reproduces each population's connectome DCV-rich fraction. Read from the producer's CSV, never
@@ -959,10 +846,9 @@ mr <- read_if("data/derived/single_cell/np_rich_manuscript_rule.csv")
 .cal_f <- "data/derived/single_cell/three_region_rule_calibration.csv"
 if (file.exists(.cal_f)) {
   .cal <- read_csv_robust(.cal_f)
-  # DEGENERATE ROWS ARE EXCLUDED, because the panel refuses to draw them and a number the
-  # figure will not show must not be quoted in the text either. Without this, `which.max` picks
-  # the optic lobe's +0.22 -- noise off a near-constant prediction, which figure 2(e) blanks
-  # deliberately -- and the manuscript would carry it as a measurement.
+  # Degenerate rows are excluded, because the panel does not draw them and a number the figure
+  # does not show must not be quoted in the text (e.g. the optic lobe's noise off a near-constant
+  # prediction).
   .best <- function(reg) {
     x <- .cal[.cal$region == reg, ]
     x <- x[!as.logical(x$degenerate), , drop = FALSE]
@@ -982,18 +868,13 @@ if (file.exists(.cal_f)) {
       if (!nrow(x)) return(NULL)
       round(100 * stats::weighted.mean(x$frac_rich, x$n), 1)
     }
-    # THESE ARE NOT THE RATES THE CALIBRATION PANEL MATCHES TO, and the three numbers are close
-    # enough to be mistaken for each other (checked 2026-09-18). This pools `frac_rich` over the
-    # hemilineages/cell types in `.obs`; the rule calibration pools over its OWN 32/20/40
-    # population units and writes the result as `observed_frac_pooled` in
-    # data/derived/single_cell/three_region_rule_calibration.csv. Measured, same day:
-    #   cord    pooled here 16.6   calibration 18.081   <- the Doc quotes 18.1%, correctly
-    #   optic   pooled here  6.1   calibration  9.191   <- the Doc quotes 9.2%, correctly
-    # A reader who "corrects" the Doc towards these variables breaks two right numbers. The
-    # sidecar's rounded "18%" is the calibration figure, not this one.
+    # These are not the rates the calibration panel matches to, though they are close. This pools
+    # `frac_rich` over the hemilineages/cell types in `.obs`; the rule calibration pools over its own
+    # 32/20/40 population units and writes `observed_frac_pooled` in
+    # data/derived/single_cell/three_region_rule_calibration.csv, which is what the Doc quotes.
     .pc <- .pool("nerve cord"); .pb <- .pool("central brain"); 
-    # THE ONE RATE PER REGION, which is what figure 2(a) draws and what the rule's rank
-    # agreement is computed against (ASB, 2026-09-21: choose ONE optic rate and propagate it).
+    # The one rate per region, which is what figure 2(a) draws and what the rule's rank
+    # agreement is computed against.
     # Read from the file that owns the definition; never re-derived here.
     .rr_f <- "data/derived/single_cell/dcv_rich_region_rates.csv"
     if (file.exists(.rr_f)) {
@@ -1012,12 +893,9 @@ if (file.exists(.cal_f)) {
     }
   }
 
-  # NO OPTIC rho ROW WHEN EVERY GENE IS DEGENERATE, which is the measured state: at a 1.5%
-  # DCV-rich rate the error-minimising threshold calls almost nobody, so every optic rho is a
-  # correlation off a near-constant vector. `cell_rule_optic_rho` used to carry that noise and
-  # the Doc could hyperlink it as if it were a result. It is now written only if some gene is
-  # genuinely scorable there; if none is, the identity is absent and shows red in the Doc, which
-  # is the correct display for a number nobody can supply.
+  # No optic rho row when every gene is degenerate: at a 1.5% DCV-rich rate the error-minimising
+  # threshold calls almost nobody, so every optic rho is a correlation off a near-constant vector.
+  # `cell_rule_optic_rho` is written only if some gene is scorable there; otherwise it shows red.
   if (!is.null(.bo)) {
   } else {
     message("numbers.R: no NON-degenerate optic score in ", .cal_f,
@@ -1027,10 +905,10 @@ if (file.exists(.cal_f)) {
 }
 
 # ---- figure S5h: the developmental series, under the rule the panel draws ------------------
-# Since 2026-11-12 (ASB) S5h uses the S5d / S5i rule: >= 1 Nplp1 read after thinning to 2,817 UMI,
+# S5h uses the S5d / S5i rule: >= 1 Nplp1 read after thinning to 2,817 UMI,
 # cells below that depth excluded. One row per drawn point, read from the file the panel plots
 # (R/analysis/np_rich_developmental_trajectory.R <- python/single_cell/np_rich_nplp1_trajectory.py). Two
-# significant figures. The embryo rows replaced a 19% quoted from Lewis et al. 2025.
+# significant figures.
 .traj_f <- "data/derived/single_cell/np_rich_trajectory.csv"
 .tj <- read_if(.traj_f)
 if (is.null(.tj)) warning("numbers.R: ", .traj_f, " MISSING -- no figure S6h rows; run ",
@@ -1068,19 +946,17 @@ if (!is.null(.tj)) {
   }
 }
 
-# ---- figure 2(b): THE RULE, fitted on the cord and transferred -----------------------------
-# ASB, 2026-09-09: "calibrate the rule on cord alone, and apply to other datasets". The legend
+# ---- figure 2(b): the rule, fitted on the cord and transferred -----------------------------
+# The rule is calibrated on the cord alone and applied to the other datasets. The legend
 # quotes the threshold and all three called fractions, so they belong here rather than as typed
 # prose -- the panel and the text then move together.
 .tr_f <- "data/derived/single_cell/cord_rule_transfer.csv"
 if (file.exists(.tr_f)) {
   .tr <- read_csv_robust(.tr_f)
   .tr <- .tr[as.logical(.tr$transferable), , drop = FALSE]
-  # THE RULE CHANGED 2026-09-21: amon alone -> the processing trio (amon + Pal2 + 7B2), applied
-  # as depth-matched detection of at least two of the three. The transfer table now carries the
-  # old single-gene rows beside the new ones, flagged by `chosen`, so these identities must
-  # SELECT rather than take the first row -- untouched, they would have silently switched from
-  # amon to the trio's raw-cp10k variant, which is not the form any panel draws.
+  # The rule is the processing trio (amon + Pal2 + 7B2), as depth-matched detection of at least two
+  # of the three. The transfer table also carries single-gene rows, flagged by `chosen`, so these
+  # identities must select rather than take the first row.
   .ch <- if ("chosen" %in% names(.tr)) .tr[as.logical(.tr$chosen), , drop = FALSE] else .tr
   .ds <- .ch[grepl("thinned", .ch$normalisation), , drop = FALSE]
   if (nrow(.tr)) {
@@ -1106,7 +982,7 @@ if (file.exists(.tr_f)) {
 if (!is.null(mr) && nrow(mr)) {
   g <- function(t, st) mr[mr$tissue == t & mr$stage == st, ][1, ]
   mo <- g("optic lobe", "all")
-  # developmental series under the rule (the stage panel still draws the old neuroendocrine rule)
+  # developmental series under the rule (the stage panel draws the neuroendocrine rule)
   for (st in c("6", "24", "36", "48")) {
     r <- g("nerve cord", st)
     df <- add_row(df, sprintf("np_rich_manuscript_vnc_%sh_frac", st), round(r$frac_rule_raw, 3), "auto",
@@ -1119,12 +995,12 @@ if (!is.null(mr) && nrow(mr)) {
   }
 }
 
-# --- AMINERGIC neurons and the manuscript rule (ASB, 2026-09-02) --------------------------
+# --- AMINERGIC neurons and the manuscript rule --------------------------
 # python/single_cell/aminergic_np_coexpression.py, scored with the SAME rule as np_rich_manuscript_*, so
 # these fractions sit on that scale. The amine call in each atlas is THAT ATLAS'S OWN (Allen's
 # Mono_* subclusters; Cachero's `amines` column; for the optic lobe, which annotates no amines,
-# the photoreceptor class R) -- ASB: "read the source papers to see how they identify aminergic
-# neurons". Each class is quoted against its OWN atlas's non-aminergic reference; the three
+# the photoreceptor class R), following each source paper. Each class is quoted against its own
+# atlas's non-aminergic reference; the three
 # atlases differ several-fold in depth and their raw fractions are not comparable with each other.
 amc <- read_if("data/derived/single_cell/aminergic_np_coexpression.csv")
 if (!is.null(amc)) {
@@ -1208,7 +1084,7 @@ for (tag in names(mn_rule_files)) {
               where, broad_row$frac_motor / strict_row$frac_motor, strict_row$frac_motor,
               broad_row$frac_other, broad_row$frac_motor_ds, broad_row$frac_other_ds))
   # The atlas size and the motor-neuron count come from this table's own n columns rather
-  # than being quoted from a session note, so they cannot drift from the fractions computed
+  # than being typed, so they cannot drift from the fractions computed
   # beside them. The brain atlas total is the only place we state how big Allen et al. is.
   if (tag == "brain")
     df <- df |>
@@ -1219,15 +1095,11 @@ for (tag in names(mn_rule_files)) {
 }
 
 # --- motor neurons expressing ANY neuropeptide, both atlases, on the 52-gene panel ----------
-# RE-POINTED 2026-10-15. Both rows used to count an OLD hand list: the cord value
-# (97.2%) came from motor_neuron_summary_cachero.csv, built on 33 peptides + Arc1 -- and Arc1 is a
-# Gag capsid gene, not a neuropeptide -- while the brain value (94.5%) was computed here over the
-# 30 of a 33-gene list that resolve case-sensitively in the Allen cache (burs, Ccap, hug do not).
-# The paper now names "52 precursor genes" (data/reference/np_gene_panel.csv). The producer is
-# python/connectivity/motor_neuron_peptide_baseline.py -> data/derived/dcv_calls/motor_neuron_peptide_baseline_anypeptide.csv, which reproduces both
-# old values exactly on the old lists (cord old34 = 97.2%, brain nr33 = 94.5%), so the change is the
-# panel and nothing else: np52, >= 1 read, cord = Cachero 48 h APF, brain = Allen central brain.
-# The motor populations are ASSERTED equal to mn_vnc_n / mn_brain_n; a mismatch skips the row.
+# On the 52 precursor genes (data/reference/np_gene_panel.csv; Arc1 is a Gag capsid gene, not a neuropeptide).
+# The producer is python/connectivity/motor_neuron_peptide_baseline.py ->
+# data/derived/dcv_calls/motor_neuron_peptide_baseline_anypeptide.csv: np52, >= 1 read, cord = Cachero 48 h APF,
+# brain = Allen central brain.
+# The motor populations are asserted equal to mn_vnc_n / mn_brain_n; a mismatch skips the row.
 local({
   p <- "data/derived/dcv_calls/motor_neuron_peptide_baseline_anypeptide.csv"
   if (!file.exists(p)) {
@@ -1254,41 +1126,22 @@ local({
     df <<- add_row(df, "mn_brain_any_peptide_frac", sprintf("%.1f%%", 100 * rb$frac_mn), "auto", "Percentage of adult central-brain motor neurons (rhea, futsch and twit positive) in the Allen et al. 2026 atlas with at least 1 read of any of 52 neuropeptide precursor genes. Results: motor neurons.")
 })
 
-# --- vesicle hand measurements that survive BOTH crossings (Figure S12a) --------
-# RE-POINTED 2026-09-03. The old source ranked the metrics by a single
-# left/right robustness score (metric_side_robustness_bilateral300v_cal.csv); today's
-# S12(a) is the DUAL-robustness panel (O2 script figure5_metric_dual_robustness.py),
-# which scores every enriched metric on BOTH axes -- left/right within BANC and
-# FAFB-BANC across connectomes -- each against a pairing-shuffled null. Variable names
-# are KEPT so the Doc's var/ links survive; the values are parsed from the panel's own
-# sidecar, never typed.
-.mdr <- "figures/figure_2/links/figure_2_metric_dual_robustness_stats.txt"
-if (!file.exists(.mdr)) {
-  warning("numbers.R: ", .mdr, " ABSENT -- vesicle_metrics_ranked/_side_robust/_side_artefact ",
-          "SKIPPED, not estimated. Run O2 script figure5_metric_dual_robustness.py.",
-          call. = FALSE)
-}
-
 # --- the bilateral cell types behind the distributional left/right screen (Methods) -----
-# The Methods quoted "[288] bilateral cell types" in plain text (ASB 2026-10-19: into the
-# pipeline). It is the RETIRED distributional screen (metric_side_robustness.py),
+# The Methods quote the number of bilateral cell types. It is the distributional screen (metric_side_robustness.py),
 # not S12(a)'s side axis, which uses 15 two-sided types -- read from the producer's own json.
 
 # --- what the DCV-rich cell types ARE: how many leave the CNS, and as what ----------
 
 # --- Motor types by body part, and the octopaminergic efferents (Discussion; Liessem et al. 2021) --------
-# O2 note REQUEST_motor_peptide_volume_index_2026-10-31.md part A: in the stick-insect leg only the common inhibitor and
+# In the stick-insect leg only the common inhibitor and
 # DUM neurons carry a neuropeptide (MIP). R/analysis/motor_peptide_volume_index.R applies the paper's type rule
 # (median soma density > the BANC cut) per motor cell_class; the rows below read its table, never a second rule.
 
 # --- WHICH classes and hemilineages: filling the Doc's "namely [INSERT]" --------------------
-# The Doc reads "overrepresented in certain classes and developmental origins (hemilineages),
-# namely [INSERT]". The gap is a prose hole, not a missing analysis -- the DCV-rich counts
-# already exist -- so these rows name the groups instead of leaving a sentence nobody can
-# finish. Naming them as VARIABLES rather than typing them in is what stops the list going
-# stale when BANC's annotation is refreshed upstream (counts move with BANC's annotation).
+# The Doc names the classes and hemilineages in which DCV-rich types are overrepresented. Naming them
+# as variables rather than typing them keeps the list current when BANC's annotation changes upstream.
 #
-# HOW "TOP" IS DEFINED, and why it is a fraction rather than a count. Ranking by the NUMBER of
+# How "top" is defined, and why it is a fraction rather than a count. Ranking by the NUMBER of
 # DCV-rich types just re-ranks the groups by how large they are: the biggest class would win in
 # every dataset regardless of whether DCV-rich types are concentrated in it. "Overrepresented"
 # is a rate, so the rank is the FRACTION of a group's cell types that are DCV-rich, read
@@ -1299,7 +1152,6 @@ if (!file.exists(.mdr)) {
 # THE RULE IS NOT REIMPLEMENTED HERE. `dcv_rich_celltypes()` (panels_dcv_rich_counts.R) is the
 # median-of-the-type's-neurons call that the paper fixes as the only way DCV-rich is assigned,
 # and the threshold is read from data/thresholds/peptidergic_threshold.rds, never recomputed. Sourcing
-# that file for the helper is the same thing R/analysis/cns_network/01_territory_dcv.R (removed in aeac5733bf) does.
 #
 # BOTH DATASETS, because a single-dataset list is not a finding under the project's
 # reproducibility tenet -- the FAFB rows are here so the overlap can be read off rather than
@@ -1384,10 +1236,8 @@ local({
 })
 
 # --- aMe4: chromatic vs achromatic photoreceptor input -------------------------------
-# Fills the Doc's figure 8 optic-lobe clause, which ASB flagged
-# "[CHECK THIS IDEA, IF WRONG REPLACE WITH ANOTHER]": aMe4 "closer to chromatic photoreceptor
-# input than achromatic". Computed by python/connectivity/ame4_chromatic_input.py; read from its CSV.
-# It is a WITHIN-NEURON comparison -- both photoreceptor classes reach the same optic lobe --
+# Tests the optic-lobe clause that aMe4 is "closer to chromatic photoreceptor input than achromatic". Computed by python/connectivity/ame4_chromatic_input.py; read from its CSV.
+# It is a within-neuron comparison -- both photoreceptor classes reach the same optic lobe --
 # so it needs no co-location null, and `norm` (fraction of the postsynaptic cell's input)
 # already removes the threefold count advantage R1-6 has over R7/R8.
 pri <- read_if("data/derived/vignettes/ame4_photoreceptor_input.csv")
@@ -1412,16 +1262,11 @@ if (!is.null(pri) && nrow(pri)) {
 }
 
 
-# SOURCE CHANGED (review round). These rows used to loop over
-# allen_transmitter_peptide_brain.csv, which encodes the RETIRED one-marker aminergic call
-# (ple/Trh/Tdc2 at >=1 read) -- so after the review rebuilt the transmitter panel on the
-# strict two-marker rule (Vmat AND the synthesis gene, each >=2 reads) the Sheet would have
-# quoted DA 61.8 / 5-HT 67.7 / OA 70.7 against a panel printing 55.0 / 58.1 / 61.6, and OA's
-# marker was no longer even Tdc2. There is deliberately NO fallback to the retired CSV.
-# COMPUTED HERE since 2026-10-25, not parsed from the panel's sidecar: .tx_np_fractions()
-# (R/text/numbers_orphan_panels.R) evaluates the panel producer's own pure
+# The transmitter classes use the strict two-marker rule (Vmat and the synthesis gene, each >= 2 reads), not
+# the one-marker call in allen_transmitter_peptide_brain.csv; there is deliberately no fallback to that CSV.
+# .tx_np_fractions() (R/text/numbers_orphan_panels.R) evaluates the producer's own pure
 # .tx_transmitter_fractions() on the Allen per-cell caches, so there is one implementation of the
-# class rule and the cut panel can retire. Absent caches -> warning, rows SKIPPED (carried forward).
+# class rule. Absent caches -> warning, rows skipped (carried forward).
 tx <- .tx_np_fractions()
 if (!is.null(tx)) {
   for (i in seq_len(nrow(tx))) {
@@ -1444,26 +1289,16 @@ if (!is.null(tx)) {
 
 # --- Reproducibility / cross-dataset (from Fig 2 panels; manuscript-stable) --
 df <- df |>
-  # SOURCE (2026-11-19): commit b92aac20a; today's value is data/derived/single_cell/gene_dcv_rho_by_dataset.csv
-  # (R/analysis/gene_dcv_rho_three_datasets.R), nerve cord, gene dimm: rho -0.019. AUTO CANDIDATE:
-  # round(.hemi_rho['dimm'], 2).
+  # Source: data/derived/single_cell/gene_dcv_rho_by_dataset.csv (R/analysis/gene_dcv_rho_three_datasets.R),
+  # nerve cord, gene dimm: rho -0.019. Could be computed as round(.hemi_rho['dimm'], 2).
   add_row("dimm_dcv_rho", -0.02, "hardcoded", "Spearman rho, across ventral nerve cord hemilineages, between mean dimm expression in the Cachero et al. 2026 pupal nerve-cord atlas and BANC median somatic DCV density.")
 
 
-# How many DCV-rich neurons carry a segregation index at all? Recomputed here from the two
-# inputs the analysis uses (R/analysis/dcv_placement_vs_segregation.R (removed in aeac5733bf)), not copied from its
-# sidecar -- a number transcribed out of a text file is a number that can go stale silently.
-# root_783 as CHARACTER: let readr guess and the join misses (18-digit ids).
 # ---- THE OFF-SYNAPSE POOL BY COMPARTMENT ------------------------------------------
-# The by-compartment measurement REFUTED the Doc's "most of that pool is
-# dendritic": pooled, the dendrite holds 33%, and per neuron the largest share is PERISOMATIC.
-# Its own write-up ends *"these numbers should come in through numbers.R rows reading the summary
-# CSV, not as typed literals"* -- this is that.
+# Pooled, the dendrite holds a minority of the off-synapse pool, and per neuron the largest share
+# is perisomatic. Read from the summary CSV, never transcribed.
 #
-# READ FROM THE SUMMARY CSV, never transcribed: a number copied out of a prose section is a number
-# that goes stale silently, which is the defect this whole file exists to prevent.
-#
-# CONVENTION B (perisomatic <= 5 um as its own class, nothing dropped) is the one quoted, because
+# Convention B (perisomatic <= 5 um as its own class, nothing dropped) is the one quoted, because
 # it is the only one that does not either hide the soma inside the primary neurite (A) or discard
 # it (C). The convention is named in every description so a reader cannot mix the three.
 if (file.exists("data/derived/presynapse/fafb_783_offsyn_pool_by_compartment_summary.csv")) {
@@ -1500,20 +1335,11 @@ if (file.exists("data/derived/presynapse/fafb_783_offsyn_pool_by_compartment_sum
     df <- add_row(df, "offsyn_axon_pooled_frac",
       round(.get("axon", "pooled"), 4), "auto",
       .desc("POOLED share of all off-synapse DCVs that are axonal, the companion to offsyn_dendrite_pooled_frac. Pooled, the dendrite leads; PER NEURON the axon does, so quote the two together or neither."))
-  # ---- The fifth number O2's sentence needs, and it is NOT in the summary CSV ----------
-  # The supported sentence ends "...the axon holds more of the pool than the dendrite in 62%
-  # of neurons", and that 62% is the one figure of the five that the summary CSV does not carry.
-  # Its recipe was RECOVERED BY REPRODUCTION rather than guessed: cohort = within_tolerance AND
-  # n_axon >= 10 AND n_dendrite >= 10, which reproduces the write-up's n = 6,676 EXACTLY, and the
-  # comparison is off-synapse counts BEYOND 5 um of the root ("beyond the soma", in its words),
-  # which reproduces 61.9% and the median axon share 0.590 EXACTLY. Raw off-synapse counts give
-  # 61.2% / 0.585 and do NOT reproduce it, so the perisomatic subtraction is load-bearing.
-  #
-  # THIS ARITHMETIC BELONGS IN THE PRODUCER, not here. python/presynapse/offsynapse_pool_by_compartment.py
-  # should emit it as a summary row and this block should then read it, exactly as the four rows
-  # above do. It is written here because that producer is O2's and an O2 session is live on it,
-  # and a concurrent edit to someone else's file is the thing this repo's rules forbid. Move it
-  # when O2 next touches the producer, and delete this block in the same commit.
+  # ---- The share of neurons whose axon holds more of the pool than the dendrite (not in the summary CSV) ----
+  # Cohort = within_tolerance and n_axon >= 10 and n_dendrite >= 10; the comparison is off-synapse counts
+  # beyond 5 um of the root (beyond the soma). Raw off-synapse counts give a slightly different value, so the
+  # perisomatic subtraction matters.
+  # This arithmetic could move into python/presynapse/offsynapse_pool_by_compartment.py as a summary row.
   if (file.exists("data/derived/presynapse/fafb_783_offsyn_pool_by_compartment.csv")) {
     .pn <- suppressMessages(.rd_csv("data/derived/presynapse/fafb_783_offsyn_pool_by_compartment.csv",
       show_col_types = FALSE, col_types = readr::cols(root_783 = "c", .default = readr::col_guess())))
@@ -1538,23 +1364,17 @@ if (file.exists("data/derived/presynapse/fafb_783_offsyn_pool_by_compartment_sum
 }
 
 # --- Cross-dataset agreement -------------------------------------------------
-# These five were hardcoded literals, which is how the build script and the rendered panel
-# came to disagree (review_cycle_1 A10). They now read the SAME function the panels draw
-# from, `cross_dataset_stats()` in R/figures/panels_soma_dcv_validation.R, so a number in
-# the text cannot drift from the number in the figure.
+# These read the same function the panels draw from, `cross_dataset_stats()` in
+# R/figures/panels_soma_dcv_validation.R, so a number in the text cannot drift from the figure.
 #
-# THE DECISION: the paper stands behind BOTH, each labelled with its set.
+# The paper stands behind both, each labelled with its set.
 # fafb_banc_celltype_r2 is what the figure draws and what the Doc's cell-type sentence
 # takes; fafb_banc_perneuron_r2 is the stricter test -- the same identified neuron in two
 # animals -- and is the one to quote when the claim is that the measurement reproduces.
-# Quoting either without saying which set it is measured on is what caused the confusion.
+# Always say which set a value is measured on.
 # --- FAFB vs BANC transmitter concordance, and the swap that dominates the disagreements ---
-# "The 30% that DISAGREE is a result in its own right, it is SYSTEMATIC, and it is
-# currently unreported anywhere." Both numbers are COMPUTED from .nt_concordant_banc() rather
-# than typed from the 2026-08-04 characterisation -- and that matters, because the session
-# note says 0.697 and 1,616 while the live data gives 0.701 and 1,604. The structure is
-# identical (69% of disagreements are the same directional swap) but the counts have drifted
-# with the BANC annotation refresh, which is exactly what a hardcoded row would have hidden.
+# The disagreements are systematic (most are the same directional swap). Both numbers are computed
+# from .nt_concordant_banc() rather than typed, because the counts move with the BANC annotation.
 
 source("R/figures/panels_soma_dcv_validation.R")
 xd <- tryCatch(cross_dataset_stats(), error = function(e) {
@@ -1568,14 +1388,12 @@ if (!is.null(xd)) {
     add_row("fafb_banc_celltype_r2", sprintf("%.2f", xd$ct_r2), "auto", "R-squared between FAFB and BANC per-cell-type median somatic DCV density (log-log fit), over cell types present in both connectomes (BANC cell types matched by their FAFB cell-type name). Results.") |>
     add_row("fafb_banc_superclass_rho", round(xd$sc_rho, 2), "auto", sprintf(
       "FAFB<->BANC per-super_class soma DCV Spearman, over the %d super classes with >=30 scored neurons in both connectomes. Asset soma_dcv_fafb_vs_banc_overlay (colored medians).", xd$sc_n)) |>
-    # ONE construction for the cross-dataset rank statistic (batch 6 review round): these two
-    # rows used to come from data/thresholds/peptidergic_threshold.rds (median per type, n 7,315) while
-    # figure 1k prints cross_dataset_stats() (mean per type, n 7,380) -- one statistic, two n.
-    # They now read the SAME object the panel draws, which since 2026-11-27 takes the per-type MEDIAN.
+    # One construction for the cross-dataset rank statistic: these rows read the same object figure 1k
+    # draws (cross_dataset_stats(), per-type median).
     add_row("dcv_celltype_cross_dataset_spearman", round(xd$ct_rho, 3), "auto", "Spearman rho between FAFB and BANC per-cell-type median somatic DCV density, over cell types present in both connectomes. Results.") |>
     # The n travelled as plain prose ("across 7,320 matched cell types") beside its own rho,
     # so half the sentence would refresh in the Doc and half would not. Both ends of a
-    # statistic need a variable (review, 2026-08-20).
+    # statistic need a variable.
     add_row("dcv_celltype_cross_dataset_n", xd$ct_n, "auto", "Number of cell types present in both FAFB and BANC with a somatic DCV density in both, the cell types in the cross-dataset comparison. Results.")
 }
 
@@ -1588,20 +1406,16 @@ if (!is.null(ne_cmp) && "comparison" %in% names(ne_cmp)) {
   m <- ne_cmp[ne_cmp$comparison == "matched", ]
   ne <- m[grepl("^neuroendocrine", m$grp), ][1, ]
   it <- m[grepl("^intrinsic", m$grp), ][1, ]
-  # P-VALUES COME FROM THE CSV NOW, not from a hardcoded string. Three were hardcoded and one
-  # had INVERTED: ne_dcv_ratio_ns asserted "NOT significant (P = 0.20)" against a measured
-  # 2.14e-12, while the `auto` value beside it updated every run. Guarded,
-  # because a CSV written before the producer exported them has no such column and must SAY so
-  # rather than silently print NA.
+  # P-values come from the CSV, never from a hardcoded string. Guarded, because a CSV without
+  # the column must say so rather than silently print NA.
   if (!is.na(ne$grp[1]) && !is.na(it$grp[1])) {
     df <- df |>
       add_row("ne_n", ne$n, "auto", "BANC neurons carrying a `*_neurosecretory_cell` annotation in `cell_sub_class` -- BANC's OWN label, not the rule-defined (DCV-rich + low output) set, which Phase 8 showed is pure co-location and selects lateral-horn interneurons in the brain. All are efferent (visceral_circulatory).")
 
-# --- the three peptidergic classes (ASB 2026-08-05: state the division EARLY) ------------
+# --- the three peptidergic classes ---------------------------------------------------------
 # One definition, R/process/peptidergic_classes.R, so every figure that splits the DCV-rich
-# set splits it the same way. The sensory class is deliberately absent here: it needs a
-# CELL-DCV threshold that has not been calibrated yet, and a placeholder number would be
-# worse than a missing one.
+# set splits it the same way. The sensory class is handled separately below, with the
+# cell-DCV threshold.
 df <- local({
   src <- "R/process/peptidergic_classes.R"
   if (!file.exists(src)) { warning("numbers.R: ", src, " ABSENT -- the peptidergic-class ",
@@ -1624,16 +1438,10 @@ df <- local({
               sprintf("Percentage of %s efferent neurons (motor and visceral/circulatory) that belong to a DCV-rich cell type, 2 significant figures. Results: motor neurons.", toupper(dd$n))) |>
       add_row(paste0("pep_efferent_enrichment_", dd$n), round((re / ne_) / (ri / ni), 1), "auto",
               sprintf("RAW fold enrichment of DCV-rich among %s EFFERENT neurons over intrinsic ones. DO NOT QUOTE THIS ONE -- it is co-location. Use pep_efferent_enrichment_matched_%s, which matches on region. Kept only so the size of the inflation is on record.", toupper(dd$n), dd$n)) |>
-      # UNITS: these percentages carry their "%" IN THE VALUE, and that is not cosmetic. Every
-      # one of them is linked from the Doc, and updateHyperlinkVariables overwrites the visible
-      # text with whatever the Sheet holds -- so a bare 93.8 turns the manuscript's "93.4%
-      # intrinsic ... against 6.6% efferent" into "93.8 intrinsic ... against 6.2 efferent",
-      # silently dropping the unit from the published sentence. That happened on 2026-08-24 and
-      # is what prompted this. Eleven rows in this block were bare; a percentage stored without
-      # its sign is a defect the moment anything downstream prints it verbatim.
-      # THE RATE IS NOT THE POPULATION, and these two rows exist to stop that confusion reaching
-      # the page. About half of efferent neurons are DCV-rich, which is the highest rate of any
-      # class -- but efferents are few, so they are only a small MINORITY of DCV-rich neurons.
+      # Units: these percentages carry their "%" in the value. updateHyperlinkVariables overwrites
+      # the linked text with the Sheet value, so a bare number would drop the unit from the sentence.
+      # The rate is not the population: about half of efferent neurons are DCV-rich, the highest rate
+      # of any class, but efferents are few, so they are a small minority of DCV-rich neurons.
       # The Results text makes exactly this contrast, so both quantities need to be quotable.
       add_row(paste0("pep_efferent_share_of_rich_", dd$n), sprintf("%.1f%%", 100 * re / (ri + re)), "auto",
               sprintf("Percentage of %s DCV-rich neurons that are EFFERENT (%d of %d intrinsic+efferent). Contrast with pep_efferent_frac_%s, the RATE within efferents: the rate is high, the share is small.", toupper(dd$n), re, ri + re, dd$n)) |>
@@ -1644,8 +1452,7 @@ df <- local({
   # brain and nerve cord and essentially never in the optic lobe, while the intrinsic
   # denominator is mostly optic lobe -- 96,054 of 137,992 neurons in FAFB. So the raw ratio is
   # partly "central brain versus optic lobe". Matching on region cuts FAFB's 14.6x to 4.4x and
-  # BANC's 7.8x to 6.1x. Both survive, which is the point of running it; the raw FAFB number
-  # overstated by 3.3-fold, which is the point of never quoting it.
+  # BANC's 7.8x to 6.1x. Both survive; the raw ratio is never quoted.
   for (dd in list(list(d = fafb.meta, n = "fafb", rc = "region"),
                   list(d = banc.dcv,  n = "banc", rc = "banc_region"))) {
     rn <- tryCatch(suppressWarnings(pep_class_region_null(dd$d, dd$n, region_col = dd$rc)),
@@ -1660,35 +1467,25 @@ df <- local({
               sprintf("Region-matched EXPECTED percentage of %s efferent neurons that would be DCV-rich, against %.1f%% observed.",
                       toupper(dd$n), 100 * rn$obs))
   }
-  # THE SENSORY ROWS READ THE PRODUCTION CELL THRESHOLD (2026-10-21). From 2026-09-11 they read a
-  # v1-fitted companion, because the thr0.5 export had no afferents and the v2 fit's sensory set
-  # was a 4-type remnant; the reannot_v2 export covers them, so the pin is gone and these rows are
-  # on the same model as every other cell-DCV number. cell_dcv_sensory_threshold() still WARNS if
-  # the fit carries fewer than 50 sensory types, which is what the remnant looked like.
+  # The sensory rows read the production cell threshold, on the same model as every other cell-DCV
+  # number. cell_dcv_sensory_threshold() warns if the fit carries fewer than 50 sensory types.
   #
-  # Defined out here, not inside the first local(): the BANC sensory block below is a SECOND
-  # local() and cannot see it otherwise. It could not once -- numbers.R halted on "could not find
-  # function '.sens'", which left numbers.csv holding the values from the run BEFORE the gate, so
-  # the manuscript kept the wrong number while the warning fired. A guard that crashes the writer
-  # leaves the wrong value in place as surely as no guard.
+  # Defined out here, not inside the first local(): the BANC sensory block below is a second
+  # local() and cannot see it otherwise.
   .sens_t <- tryCatch(cell_dcv_sensory_threshold(), error = function(e) {
     warning("numbers.R: the cell-DCV threshold is unavailable (", conditionMessage(e),
             ") -- the sensory rows are NA.", call. = FALSE); NULL })
   .sens_ok <- !is.null(.sens_t)
 
-  # --- the sensory arm, now that a CELL-DCV threshold exists ------------------------------
+  # --- the sensory arm, on the cell-DCV threshold -----------------------------------------
   local({
-    # The threshold rows and the sensory counts below come from ONE fit, so the cut quoted beside
-    # "N of M sensory types" is the cut that was applied to them. (They once came from two fits,
-    # and the Doc's figure 2(h) legend nearly received a cut never applied to the set beside it.)
+    # The threshold rows and the sensory counts below come from one fit, so the cut quoted beside
+    # "N of M sensory types" is the cut that was applied to them.
     if (!.sens_ok) { warning("numbers.R: the cell-DCV threshold is unavailable -- the ",
                              "cell-DCV threshold rows are SKIPPED."); return(invisible(NULL)) }
     t <- .sens_t
     out <<- out |>
-      # THE METRIC IS READ FROM THE ARTEFACT, never typed here. These two descriptions said
-      # "per MICROMETRE of axonal cable" for four hours after the threshold moved to a per-um^3
-      # denominator, which is a wrong sentence attached to a right number -- the exact failure
-      # the numbers pipeline exists to prevent.
+      # The metric (per um^3 of axonal volume) must match the threshold artefact.
       add_row("cell_dcv_threshold", signif(t$threshold, 3), "auto",
               "FAFB threshold for calling a sensory cell type DCV-rich, in axonal whole-cell DCV detections per cubic micrometer of axonal volume, fitted by Youden's J on cell types that are DCV-rich by somatic density (positives) against clearly DCV-poor cell types (negatives). Results; Methods.")
   })
@@ -1699,7 +1496,7 @@ df <- local({
     if (is.null(r)) { warning("numbers.R: BANC sensory inheritance unavailable -- SKIPPED."); return(invisible(NULL)) }
     out <<- out
   })
-  # BANC's OWN cell-DCV cut (2026-10-24): BANC whole-cell v2 detections, all-detection axonal table from the 10-27 export since 2026-10-28 (NP-only before)
+  # BANC's own cell-DCV cut: BANC whole-cell v2 detections, all-detection axonal table
   # (data/banc/banc_888_axonal_dcv_density.csv), positives from the BANC soma cut. Independent of FAFB.
   local({
     f <- "data/thresholds/cell_dcv_threshold_banc.rds"
@@ -1716,22 +1513,10 @@ df <- local({
   }
 }
 
-# --- Network structure (Phase 3/6; manuscript-stable) ------------------------
+# --- Network structure (manuscript-stable) -----------------------------------
 
 # --- Figure 6: the joint connectivity embedding and the influence heatmap ------
-# RELABELLED 2026-09-16. This block said "Figure 6" and was two moves stale: the content went
-# figure 6 -> figure 8 on 2026-09-03 (3f6ad68cf -- ASB left figure_5/ empty for a
-# collaborator, and it is still empty), and figure 8 was then absorbed into figure 6 (65bb945d9).
-# Verified rather than assumed: soma_dcv_connectivity_umap_* and soma_dcv_influence_merged_banc
-# are all `dir = "figure_6"` panel() calls today. "the two influence heatmaps" was stale as well
-# -- there is now ONE merged panel.
-# The per-row descriptions below were already correct ("Fig 6b", "Fig 6d"); only this header and
-# the warning text below still named figure 6, which is why no check caught them -- nothing
-# compares a section COMMENT against anything.
-# The original note, kept because it records why the block exists: these numbers were quoted in
-# the legend and entered into the Doc BEFORE they existed here, which is exactly the drift this
-# file is supposed to prevent. Read from the cached artefacts so the panel and the prose cannot
-# disagree.
+# Read from the cached artefacts so the panel and the prose cannot disagree.
 umapj <- tryCatch(readRDS("data/banc/banc_dcv_connectivity_umap_joint.rds"), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 if (is.null(umapj)) {
   warning("numbers.R: banc_dcv_connectivity_umap_joint.rds ABSENT -- figure 5 embedding numbers ",
@@ -1746,10 +1531,9 @@ if (is.null(umapj)) {
     add_row("umap_joint_null_dist", round(mt$med_null, 2), "auto", "Median distance in the joint FAFB and BANC connectivity embedding between FAFB and BANC copies of randomly paired DCV-rich cell types, the null for the matched-type distance.") |>
     add_row("umap_joint_matched_p", signif(mt$p, 2), "auto", "Permutation P for matched versus randomly paired FAFB and BANC cell-type distances in the joint connectivity embedding, 200 permutations (smallest attainable P is 1/201).")
 }
-# Since 2026-11-28/29 (ASB: "new clusters, new names") the embedding is REFITTED on the NP-DCV DCV-rich types,
-# with its own C1..Cn and names; R/process/cluster_match_refit.R records the old -> new overlap ($cluster_match), for the
-# Doc's remapping only. The 2026-11-12 nearest-neighbour assignment ($membership_update) does not apply to a refitted map,
-# so its rows are written only when a map still carries it.
+# The embedding is fitted on the NP-DCV DCV-rich types, with its own C1..Cn and names; R/process/cluster_match_refit.R
+# records the overlap with a reference fit ($cluster_match). A nearest-neighbour assignment ($membership_update) does not
+# apply to a refitted map, so its rows are written only when a map carries it.
 if (!is.null(umapj)) {
   df <- df |>
     add_row("umap_joint_embedded_types", format(nrow(umapj$df), big.mark = ","), "auto", "Number of cell types, each counted once per dataset, in the joint FAFB and BANC connectivity embedding. Methods, connectivity embedding.") |>
@@ -1773,37 +1557,26 @@ if (!is.null(umapj) && !is.null(umapj$membership_update)) {
 }
 
 
-# DOES SHARING A NEUROPEPTIDE MEAN SHARING A CIRCUIT? (2026-09-21, for ASB's new figure-4
-# paragraph.) He wrote two placeholders into it: a statistic for "cell types known to express the
-# same neuropeptides are no more similar in their direct connectivity than a chance pairing", and
-# "XXX% same-neuropeptide-cell-types are spread over separate networks [use spectral clusters from
-# BANC]". Computed by python/connectivity/peptide_sharing_connectivity.py, which permutes peptide repertoires
-# ACROSS THE PEPTIDERGIC POOL ITSELF -- so the null is two peptidergic types picked at random, not
+# Does sharing a neuropeptide mean sharing a circuit? Two statistics: similarity of direct connectivity
+# among cell types expressing the same neuropeptide, and the share of such types spread over separate
+# networks (BANC spectral clusters). Computed by python/connectivity/peptide_sharing_connectivity.py, which
+# permutes peptide repertoires across the peptidergic pool itself, so the null is two peptidergic types picked at random, not
 # two cell types picked at random, and the comparison is the one the sentence makes.
 #
-# READ THE cos_ ROWS BEFORE QUOTING THE SENTENCE. The similarity half is NOT supported: the mean
-# cosine of same-peptide pairs is 3.3x the permuted null in BANC (P = 1e-4) and 3.9x in FAFB. What
-# IS true is the median: the typical same-peptide pair shares NO partner at all, exactly like a
-# chance pairing. The mean excess comes from a minority of tightly wired groups. So the fillable
-# number is the spread one; the similarity clause needs rewriting, not a number.
-# HELD-OUT CROSS-MIDLINE RETRIEVAL (2026-09-22; design corrected 2026-09-23). Read from
-# `matched_retrieval_lrproj_heldout.csv`, never typed. The unsupervised 32-d control is a row
-# too since 2026-09-28 (run on O2): arm pca32w_allpool_nonnp_dropped, banked by
-# lr_metric_apply.py --pca-out, scored on the SAME matched draws, so all three arms are one protocol.
-# The "16%" the text gave before was lr_metric_learning's single-split nn1 (0.164), a different
-# statistic; that split's cross-side top-1 was 13%, and the matched median is 14%.
+# Read the cos_ rows before quoting: the mean cosine of same-peptide pairs exceeds the permuted null
+# (driven by a minority of tightly wired groups), while the typical same-peptide pair shares no partner
+# at all, like a chance pairing.
+# HELD-OUT CROSS-MIDLINE RETRIEVAL. Read from `matched_retrieval_lrproj_heldout.csv`, never typed. The
+# unsupervised 32-d control (arm pca32w_allpool_nonnp_dropped, banked by lr_metric_apply.py --pca-out) is
+# scored on the same matched draws, so all three arms are one protocol.
 .hxs <- tryCatch(read_csv_robust("data/derived/dcv_appearance/matched_retrieval_lrproj_heldout.csv"),
                  error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 if (is.null(.hxs)) {
   warning("numbers.R: matched_retrieval_lrproj_heldout.csv ABSENT -- the held-out ",
           "cross-midline retrieval rows are SKIPPED, not defaulted.", call. = FALSE)
 } else {
-  # THE MATCHED DESIGN, as a median over its 200 draws (2026-09-23). The rows read
-  # design "full" until today: a SINGLE draw (24% / 17%), while the Results text quotes the matched
-  # 200-split medians (25% / 17%, chance 0.19%) -- an audit found the committed seed-42 split at the
-  # 3rd percentile of 400 halves, which is why a single draw is not quoted. Every row of this file is
-  # types_scored = heldout, so the median does not reintroduce the in-sample problem. The chance row
-  # comes from the SAME draws, which settles the "null is not in this table" caution that stood here.
+  # The matched design, as a median over its 200 draws; a single split is not quoted. Every row of
+  # this file is types_scored = heldout. The chance row comes from the same draws.
 }
 
 pcp <- tryCatch(jsonlite::fromJSON("data/derived/dcv_appearance/peptide_pair_connectivity_summary.json"),
@@ -1813,7 +1586,7 @@ if (is.null(pcp)) {
           "connectivity rows are SKIPPED, not defaulted. Run ",
           "python3 python/connectivity/peptide_sharing_connectivity.py.", call. = FALSE)
 } else {
-  bk <- pcp$BANC_committed_all           # ASB's own partition choice, no exclusions applied
+  bk <- pcp$BANC_committed_all           # the primary partition, no exclusions applied
      # the robustness arm
   ff <- pcp$FAFB_committed_no_afferent   # the cross-dataset check
   df <- df |>
@@ -1823,18 +1596,9 @@ if (is.null(pcp)) {
 
 
 
-# WHAT STRUCTURES THE CONNECTIVITY EMBEDDING (2026-09-16). The Doc says "Super class
-# organises the space (Figure 6d), DCV density does not (Figure 6e)" -- and NEITHER panel carried
-# a statistic, so a load-bearing claim rested on two colourings. Measured by
-# R/analysis/umap_structure_by_class_and_density.R: density DOES structure it, weakly (z +21),
-# so "does not" is false and the honest form is a contrast. These rows exist so the replacement
-# sentence is LINKED rather than typed -- a defect found four times in one day.
-# THE NUMBER OF DISCOVERED VESICLE CLASSES, which the manuscript states and nothing carried
-# (2026-09-16). The Doc says "sixteen recurring kinds" -- SIX occurrences of "sixteen"
-# -- and the built figure 6 says "15 classes" three times. Sixteen was true of the v2 variant
-# (the v2 variant's own vocabulary file) and is not true of the production page, which is the
-# scope rot that stale notes cause. Read from the vocabulary file the page
-# is drawn from, so it cannot drift again.
+# WHAT STRUCTURES THE CONNECTIVITY EMBEDDING. Measured by R/analysis/umap_structure_by_class_and_density.R:
+# super class structures it strongly, and DCV density does too, weakly, so the claim is a contrast.
+# THE NUMBER OF DISCOVERED VESICLE CLASSES, read from the vocabulary file the page is drawn from.
 .ac <- "data/derived/dcv_appearance/appearance_discovered_classes.json"
 if (file.exists(.ac)) {
   .acj <- tryCatch(jsonlite::fromJSON(.ac), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
@@ -1844,7 +1608,7 @@ if (file.exists(.ac)) {
              "the adopted resolution, %s detections, vocabulary dated %s). ",
              "Quote this row, never a spelt-out number."),
       format(.acj$n_detections %||% NA, big.mark = ","), .acj$date %||% "unknown"))
-  # THE PCs THE MAP AND ITS CLASSES ARE BUILT ON (2026-10-15). appearance_space_full.json holds 8
+  # The PCs the map and its classes are built on. appearance_space_full.json holds 8
   # components; the layout (O2 script figure5_d_layout.py --pcs, default 6) and the class
   # propagation use the leading `pcs`, which this vocabulary file records.
   if (!is.null(.acj) && !is.null(.acj$pcs))
@@ -1855,7 +1619,7 @@ if (file.exists(.ac)) {
   else warning("numbers.R: ", .ac, " carries no `pcs` -- appearance_pcs NOT written.", call. = FALSE)
 }
 
-# THE v2 APPEARANCE SPACE (ASB 2026-10-22, answering Wei-Chung's two Methods comments with v2 numbers).
+# The v2 appearance space (Methods).
 
 cei <- tryCatch(readRDS("data/banc/banc_cluster_to_effector_influence.rds"), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 if (is.null(cei)) {
@@ -1864,28 +1628,14 @@ if (is.null(cei)) {
 }
 
 
-# --- Axon-dendrite split targeting: RETIRED (2026-08-31) ---------------------
-# The block that read cell_dcv_axon_dendrite_targeting_types_fafb_stats.txt is gone WITH ITS
-# PANEL: figure 4(h) was replaced by the presynapse DCV-load variance analysis (95cc7836), the
-# targeting asset no longer exists, and its `build_axon_dendrite_targeting_panels()` builder is
-# in the git history only. The warning this block emitted every run ("ABSENT -- rebuild with...")
-# named a builder that cannot be called, which is exactly the stale-instruction failure that
-# also hit the .Rmd render commands. The identities it produced
-# (axon_dendrite_types_assessable/_coupled) are linked nowhere in the Doc -- verified against a
-# fresh export before retiring. If the targeting analysis returns, restore the block from git
-# and re-add its rows.
 
 # --- Population axon-vs-dendrite DCV load (Fig 4 supplement) --------------------------------
-# ASB: "We should likely run the analysis on non-DCV rich types as well at least for the
-# supplement." These are the whole-population counterparts of the DCV-rich numbers above --
+# The whole-population counterparts of the DCV-rich numbers above:
 # every FAFB neuron with >= 20 axon-labelled AND >= 20 dendrite-labelled output synapses.
 #
-# THESE ARE THE PLAIN, UNCONTROLLED COMPARISONS AND THAT IS DELIBERATE. A neuropil-matched
-# version was built and DELETED on ASB's instruction (2026-08-21): "stop controlling by region
-# and neuropil for this figure's analysis. I want to be very clear: IT IS NOT MEANINGFUL."
-# The comparison is within ONE neuron -- its axon against its own dendrite -- so the neuron is
-# already its own control, and holding neuropil constant would subtract the polarity being
-# measured. Do not reintroduce a controlled variant here.
+# These are plain, uncontrolled comparisons, deliberately: the comparison is within one neuron
+# (its axon against its own dendrite), so the neuron is its own control, and holding neuropil
+# constant would subtract the polarity being measured.
 pl_json <- "data/derived/presynapse/fafb_783_dcv_presyn_load_summary_all.json"
 pl_comp <- "data/fafb/fafb_783_presyn_load_by_compartment_all.csv"
 if (!file.exists(pl_json)) {
@@ -1909,9 +1659,9 @@ if (!file.exists(pl_json)) {
     ok <- is.finite(a) & is.finite(d)
     frac_ax_higher <- mean(a[ok] > d[ok])
   }
-  # THE LOAD'S OWN PARAMETERS, read from the run record the population pass wrote (2026-10-15):
-  # truncation_radius_nm / lambdas_nm, i.e. POP_TRUNCATION_RADIUS_NM / POP_LAMBDAS_NM in
-  # python/presynapse/compute_presynapse_dcv_load.py as they were when the table was built. Figure 3(i) is
+  # The load's own parameters, read from the run record the population pass wrote:
+  # truncation_radius_nm / lambdas_nm (POP_TRUNCATION_RADIUS_NM / POP_LAMBDAS_NM in
+  # python/presynapse/compute_presynapse_dcv_load.py when the table was built). Figure 3(i) is
   # drawn from this population pass (fafb_783_presyn_load_by_compartment_all.csv ->
   # dcv_load_types_all.csv). NB 3(g)-(h) read the DCV-rich per-synapse table instead
   # (fafb_783_presyn_dcv_load.parquet, 10 um truncation): same lambda, a 3 um vs 10 um window that
@@ -1921,7 +1671,7 @@ if (!file.exists(pl_json)) {
                  "dcv_load_window_um and dcv_load_lambda_nm NOT written.", call. = FALSE)
 }
 
-# --- Figure 3(i): the hDelta family in the axon-only corner (2026-10-15) ----------------------
+# --- Figure 3(i): the hDelta family in the axon-only corner -----------------------------------
 # From the panel's table, not its sidecar: the panel can only draw types with a finite ratio, and a type with exactly zero
 # dendritic load (hDeltaH on NP-DCVs) is the extreme of the family, not outside it.
 local({
@@ -1938,7 +1688,7 @@ local({
     add_row("axon_dend_channel_wedge_types", sum(corner), "auto", "Number of FAFB cell types whose median presynaptic DCV load is DCV-positive in the axon and DCV-negative in the dendrite, including types with zero dendritic load. Methods.")
 })
 
-# --- Figure S13(d): the SIFa reach radius (2026-10-15) ----------------------------------------
+# --- Figure S13(d): the SIFa reach radius -----------------------------------------------------
 # NEAR_UM in R/analysis/sifa_dcv_distance_to_types.R, the producer of
 # data/derived/sifa/sifa_dcv_distance_to_types_fafb.csv (its column is frac_within_<NEAR_UM>um).
 local({
@@ -1954,8 +1704,7 @@ local({
 })
 
 # --- Primary vs secondary neurons ----------------------------------------------------------
-# ASB asked for this figure to be computed and hyperlinked rather than left as prose. It is
-# computable, but ONLY with the region control: `putative_primary` is a value in the
+# Computable, but only with the region control: `putative_primary` is a value in the
 # hemilineage column and is a BRAIN convention, while numbered hemilineages are nerve-cord
 # nomenclature -- so the raw contrast is partly brain-vs-cord (measured: 8 of 3,775 primary
 # neurons are in the cord against 12,202 of 39,799 secondary). Restricting to the brain is
@@ -2003,32 +1752,25 @@ local({
 })
 
 # --- THE TRANSCRIPTOME SIDE OF THE SAME SENTENCE: Cachero birth time -----------------------
-# The Doc reads "(XXX, FAFB, XXX, BANC)" and the two rows above are what fills it, but they
-# cannot carry the sentence ALONE. `putative_primary` is brain nomenclature and numbered
+# The two rows above fill the connectome half of the sentence, but cannot carry it alone. `putative_primary` is brain nomenclature and numbered
 # hemilineages are nerve-cord nomenclature, so the connectome contrast is brain-versus-cord
 # unless it is restricted to the brain -- and once restricted it is a within-brain comparison
 # of two annotation conventions, not a birth-order measurement. The Cachero et al. 2026 VNC
-# atlas carries a REAL per-cell `birthtime` (primary / earlysecondary / secondary) within ONE
+# atlas carries a real per-cell `birthtime` (primary / earlysecondary / secondary) within ONE
 # region, so it tests birth order without the region confound the connectome version has. That
 # is why these rows exist alongside rather than instead of primary_vs_secondary_ratio_*.
 #
-# COMPUTED, NOT TRANSCRIBED. The three medians and both p-values are recomputed here from the
+# Computed, not transcribed: the three medians and both p-values are recomputed here from the
 # per-cell table the panel itself reads (`cachero_percell_birthtime.csv.gz`), so this file and
-# `birthtime_peptide_score_singlecell` cannot drift apart -- the defect the pipeline exists to
-# prevent, and the one that put 0.50 in a row whose panel said 0.48 (vnc_cachero_machinery_*).
-# The PAIRED test is the one to quote: it is computed within the hemilineages that contain both
+# `birthtime_peptide_score_singlecell` cannot drift apart.
+# The paired test is the one to quote: it is computed within the hemilineages that contain both
 # classes, so it cannot be answered by "primary and secondary neurons are different lineages".
 # The unpaired rank-sum over ~209k cells is quoted only as the population statement it is.
 
-# --- Figure 6 (rebuild): the K=15 vocabulary, the calibrated non-NP call, the
+# --- Figure 6: the K=15 vocabulary, the calibrated non-NP call, the
 # --- adopted hybrid representation, and what its communities are (S13) ---------------------
-# Every number the figure-5 text quotes about the rebuilt page is read from the same tracked
-# tables and sidecars the panels draw. Absent files WARN and skip
-# rather than leaving a stale value in place. The retired census family that used to live
-# here (census_mix_*, nonnp_family_frac, np_repertoire_*, cohort/nonnp_below_threshold_*,
-# motor_family_*, umap_abundance_rho_*, h_*, repertoire_*, review_confirmed_*) described
-# constructions no page draws any more and was DELETED, not re-pointed -- git history keeps
-# every row. Its inputs (family_nonnp_table_v3_ct.csv etc.) fell to a later purge.
+# Every number the text quotes about this page is read from the same tracked tables and
+# sidecars the panels draw. Absent files warn and skip rather than leaving a stale value.
 local({
   # (d)-(f): the discovered-class display vocabulary. The res 0.06 row is the adopted K=15
   # partition (every information metric is flat in K, only stability moves, so K=15
@@ -2072,16 +1814,14 @@ local({
                 "The review-calibrated effect-size floor of the rule for classes enriched in DCV-poor neurons: the largest bottom-decile enrichment among classes the independent human-review axis affirmatively clears. A class is called enriched in DCV-poor neurons only when its bootstrap CI sits wholly above this line. Quote WITH nonnp_floor_loo -- the floor currently rests on one class's clearance. Methods.")
     }
   }
-  # The leave-one-out floor, COMPUTED (2026-10-25) from class_nonnp_test.csv rather than parsed
-  # from the class_metric_heatmap sidecar. Same rule as calibrated_floor() in
+  # The leave-one-out floor, computed from class_nonnp_test.csv. Same rule as calibrated_floor() in
   # O2 script nonnp_rule_comparison.py: the floor is max(1, the largest enrichment among the
   # review-cleared classes); drop its anchor class and take the same maximum over the rest.
   # The calibrated floor is an extreme-value statistic anchored on ONE cleared class, which is
   # why its leave-one-out value is quoted beside it.
 
   # (b) of S12: the corpus descriptor re-identifies the below-threshold neurons.
-  # RE-POINTED 2026-09-03 from the retired census mix space (v3_ct, 0.811) to S13(b)'s
-  # corpus-descriptor control; variable names kept so the Doc's var/ links survive.
+  # S13(b)'s corpus-descriptor control.
   nnj <- "data/derived/dcv_appearance/mix_space_nonnp_check_corpus.json"
   if (!file.exists(nnj)) {
     warning("numbers.R: ", nnj, " ABSENT -- nonnp_reid rows SKIPPED, not estimated.", call. = FALSE)
@@ -2136,31 +1876,14 @@ local({
       }
     }
   }
-
-  # S13: what (i)'s communities ARE, parsed from the identity page's own sidecar
-  # (O2 script figure5_cluster_identity.py; every claim carries its test there).
-  s12 <- "figures/figure_2/links/figure_2_cluster_identity_stats.txt"
-  if (!file.exists(s12)) {
-    warning("numbers.R: ", s12, " ABSENT -- the S22 rows are SKIPPED, not estimated. Run ",
-            "O2 script figure5_cluster_identity.py.", call. = FALSE)
-  } else {
-    # First "(NN.N%)"-style parenthesised percentage on the line matching `pat`, as a
-    # fraction. Anchored to the label, never a positional digit index (the scar tissue the
-    # motor-family parser left behind).
-  }
 })
 
 # --- Figure 6c: DCV percentile x percentile wiring -----------------------------------------
-# The paper's only direct test of whether DCV load and wiring track each other, and until now
-# its numbers existed ONLY on the panel and in its sidecar -- so the rewrite had to quote them
-# as plain text, which is exactly how a number goes stale. Parsed from the panel's own sidecar,
-# same discipline as the axon-dendrite counts above.
+# The paper's only direct test of whether DCV load and wiring track each other. Parsed from the
+# panel's own sidecar.
 # --- figure 6's false-positive check: the human review against the discovered classes -----
-# Reads the panel's OWN sidecar, so a number cannot drift from the figure that drew it.
-# Absent sidecars WARN and skip rather than leaving a stale value in place. The other
-# sub-blocks that lived here (handmetric_*, umap_abundance_rho_*, h_*, repertoire_*,
-# review_confirmed_*) described the retired census-era figure 5 and were DELETED
-# 2026-09-03; their replacements are the Figure 6 rebuild block above.
+# Reads the panel's own sidecar, so a number cannot drift from the figure that drew it.
+# Absent sidecars warn and skip rather than leaving a stale value in place.
 
 local({
   pc_stats <- "figures/figure_6/links/soma_dcv_percentile_connectivity_banc_stats.txt"
@@ -2178,7 +1901,7 @@ local({
   }
   # "<from> -> <to> <oe>x (q = ...)" x4, in the order the sidecar writes them.
   oe <- as.numeric(regmatches(corner, gregexpr("[0-9.]+(?=x)", corner, perl = TRUE))[[1]])
-  # two decimals, as the panel prints them (Doc comment 2026-11-03: the legend read "2.1" beside a panel cell "2.10")
+  # two decimals, as the panel prints them
   oe <- sprintf("%.2f", oe)
   qs <- gsub("[()]", "", regmatches(corner, gregexpr("\\(q [^)]+\\)", corner))[[1]])
   if (length(oe) < 4 || length(qs) < 4) {
@@ -2218,8 +1941,7 @@ if (is.null(disc)) {
 extra <- tryCatch(.rd_csv("data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv", show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
 # POOLED over DCVs (n_dcv-weighted), which is the quantity the panel prints and the
 # manuscript quotes ("roughly half of all detected DCVs"). The per-neuron mean of
-# frac_extra is a different denominator; the two agreed only by coincidence (52.29 vs
-# 52.23) in the current cache and disagreed by 5 points in the run before it.
+# frac_extra is a different denominator and can differ by several points.
 if (!is.null(extra)) df <- df |>
   add_row("cell_dcv_extrasynaptic_frac",
           sum(extra$frac_extra * extra$n_dcv, na.rm = TRUE) / sum(extra$n_dcv, na.rm = TRUE),
@@ -2228,14 +1950,8 @@ if (!is.null(extra)) df <- df |>
 
 # --- SIFa volume transmission (Phase 8c) -------------------------------------
 core <- tryCatch(.rd_csv("data/derived/sifa/sifa_core_targets.csv", show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
-rel  <- tryCatch(.rd_csv("data/derived/sifa/sifa_dcv_release_sites_np.csv.gz", show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })   # NP-DCVs only (ASB 2026-11-07)
-# sifa_dcv_total WAS hardcoded 200288 and was wrong by 3.3-fold (2026-09-23 review, FIX-3).
-# `sifa_dcv_release_sites.csv.gz` -- the file panels_sifa.R:28 actually reads -- holds 661,611
-# rows over the four DNc01/02 neurons (229,600 + 166,941 + 165,718 + 99,352). The 200,288 was a
-# v1-detector-era count that survived the file's regeneration; meanwhile sifa_extrasynaptic_frac's
-# own description in this file already said 661,611, so numbers.csv contradicted itself, and the
-# 0.35% in the SAME sentence was computed on the LARGER number. It is `nrow()` of the file now,
-# so it cannot go stale again.
+rel  <- tryCatch(.rd_csv("data/derived/sifa/sifa_dcv_release_sites_np.csv.gz", show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })   # NP-DCVs only
+# sifa_dcv_total is `nrow()` of the release-site file the SIFa panels read, never a literal.
 if (!is.null(rel)) df <- df |>
   add_row("sifa_dcv_total", nrow(.rd_csv("data/derived/sifa/sifa_dcv_release_sites_np.csv.gz", show_col_types = FALSE)), "auto",
           "Number of DCVs detected in the FAFB SIFa neurons (DNc01 and DNc02), the source points of the release-reach analysis.")
@@ -2244,46 +1960,9 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
                           "falling back to the retired 200288 literal.")
 
 
-# --- KMD's numbers, accepted into the Doc 2026-08-21 -------------------------------------
-# ASB: "KMD added some numbers to the gdoc, I have accepted his suggestions, those numbers
-# need to be hard-coded into numbers.R". These are detector-side quantities we cannot compute
-# from the exports we hold -- precision, recall and the raw detection total come from KMD's
-# validation runs, not from anything in this repo -- so `hardcoded` is the right type and the
-# Doc is the citation.
-#
-# TWO THINGS ABOUT THIS BATCH NEED A HUMAN DECISION, AND ARE FLAGGED RATHER THAN SMOOTHED OVER.
-#
-# (1) HIS TWO "SCORED" COUNTS DISAGREE WITH OURS, BECAUSE THEY COUNT DIFFERENT THINGS. KMD's
-#     edit replaced the `var/fafb_soma_dcv_scored` and `var/banc_soma_dcv_scored` LINKS with
-#     plain text 110,085 and 152,273. Ours compute 106,880 and 118,501. The gap is the project's
-#     own documented exclusions: sensory and `flow == "afferent"` neurons are NA'd out in the
-#     loaders because their somata are outside the volume, and BANC requires a non-empty
-#     nucleus_id. 152,273 is close to the raw parquet row count, i.e. detector COVERAGE before
-#     any of that. Both are honest numbers for different sentences.
-#     They are added here under names that say which is which. The auto rows are NOT overwritten,
-#     because `banc_neurons_total`'s own description does arithmetic against
-#     `banc_soma_dcv_scored` ("the dataset-wide measured count is larger ... because N are not
-#     yet typed") and that arithmetic only holds within one convention.
-#     **ASB decides which the Results should quote.** If it is KMD's, the sentence needs to say
-#     "attempted a detection on" rather than "yielded a detection for", because that is what the
-#     larger number means.
-#
-# (2) PRECISION AND RECALL ARE IDENTICAL, WHICH IS ALMOST CERTAINLY A SLIP. The Doc now reads
-#     "a precision of 76.7%/84.5% and a recall rate of 76.7%/84.5% in FAFB/BANC" -- the same two
-#     figures twice. Precision and recall coinciding to three significant figures in BOTH
-#     datasets is not credible; one pair was probably pasted over the other. Recorded as given,
-#     with the anomaly named, so it is visible rather than laundered into the paper.
-#
-# BANC motor neurons by region, for the proctolin sentence's two placeholders.
-
-# The mushroom-body arm's two quotable numbers, read from the files its own producer wrote.
-# COMPUTED (2026-10-25), no longer parsed from the panel's sidecar: .mb_arm() evaluates the
-# producer's pure mb_np_expression_data() (R/text/numbers_orphan_panels.R) and the rho is the
-# panel's own Spearman over the drawn types. NA (with a warning) when an input is missing.
-
 # The sparse human review, at the operating point the paper actually uses.
 #
-# THE RATE IS QUOTED AT THE DCV-RICH CUT, not at the top decile. Every binary call in the paper
+# The rate is quoted at the DCV-rich cut, not at the top decile. Every binary call in the paper
 # is made at that cut, and in this sample it sits at the 96th percentile of the score -- above
 # the decile -- so the decile is both a different question and the more flattering answer
 # (2.0% against 2.4%). The full curve is steep and belongs in the legend: the reviewer saw DCVs
@@ -2292,21 +1971,15 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
 #
 # The join goes through manual_review_calls() (theme.R), which matches the reviewer's id against
 # all three ids the sample carries. Joining on `root_783` alone drops 64 neurons whose mean score
-# percentile is 58.3 against 49.5 for the rest -- a biased loss, silently.
+# percentile is 58.3 against 49.5 for the rest, a biased loss.
 #
-# AND THE PERCENTILE IS RE-DERIVED, not read off the sample CSV (ASB, 2026-08-25). The column the
-# sample carries is the one the sample was STRATIFIED on -- exactly 100 neurons per decile -- and
-# it is a statement about the population as it stood when the draw was made. What figure 1(l)
-# needs on its x-axis is where each neuron sits in the distribution the paper uses now, so
-# manual_review_calls() recomputes it against the live fafb.meta$soma_dcv_density. It moves
-# neurons by a median of 0.6 percentile points (max 1.1) and puts two of them across a bin edge,
-# which is why the deciles above are no longer exactly 100 apiece. The SCORES themselves are
-# unchanged -- bit-identical for all 991 neurons that still resolve -- so the rates below do not
-# move; 8 neurons have been proofread out of the dataset and keep their as-drawn percentile.
-# PARAMETERISED ON THE DATASET, 2026-09-23. There IS a BANC review now -- 914 somata scored by
-# the same annotator, which is what figure 1(m)'s BANC facet is drawn from -- so the FAFB-only
-# shape of this function had become the reason a false row survived (see banc_soma_dcv_fp_rate).
-# One function called twice, not a copy (no parallel FAFB/BANC implementations).
+# The percentile is re-derived, not read off the sample CSV: the sample's column is the one it
+# was stratified on (100 neurons per decile) at the time of the draw, while figure 1(l) needs each
+# neuron's place in the paper's distribution, so manual_review_calls() recomputes it against the live
+# fafb.meta$soma_dcv_density. The scores themselves are unchanged; neurons proofread out of the
+# dataset keep their as-drawn percentile.
+# Parameterised on the dataset: the BANC review (914 somata, the same annotator) feeds figure 1(m)'s
+# BANC facet. One function called twice, not a copy.
 .review_rates <- function(dataset = c("fafb", "banc")) {
   dataset <- match.arg(dataset)
   d <- tryCatch(if (dataset == "banc") manual_review_calls_banc() else manual_review_calls(),
@@ -2328,13 +2001,10 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
     hi <- d[d$dcv_score_percentile_100 >= 90, , drop = FALSE]
     lo <- d[d$dcv_score_percentile_100 < 90, , drop = FALSE]
   } else {
-    # The LIVE soma DCV density, not the score frozen into the sample CSV. They are currently
-    # bit-identical for all 991 neurons that still resolve (checked 2026-08-25), so this changes
-    # no number today -- it is what stops the rate quietly describing an old scoring if the DCV
-    # data is ever re-run. `manual_review_calls()` warns when the two diverge.
-    # BANC: the LIVE NP-carved density (manual_review_calls_banc() re-derives it since 2026-10-23),
-    # not the 2026-08-31 v1 all-kinds value frozen into the sample CSV -- that one sat against a
-    # banc_threshold fitted on today's density, two vintages in one comparison.
+    # The live soma DCV density, not the score frozen into the sample CSV, so the rate follows any
+    # re-run of the DCV data; `manual_review_calls()` warns when the two diverge.
+    # BANC: the live NP-carved density (re-derived by manual_review_calls_banc()), not the value
+    # frozen into the sample CSV, so score and banc_threshold share one vintage.
     sc <- if (dataset == "banc") (if ("banc_soma_dcv_density_now" %in% names(d))
              ifelse(is.na(d$banc_soma_dcv_density_now), d$banc_soma_dcv_density,
                     d$banc_soma_dcv_density_now) else d$banc_soma_dcv_density)
@@ -2343,7 +2013,7 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
     if (is.null(sc) || all(is.na(sc)))
       warning("numbers.R: the ", toupper(dataset), " review carries no usable score column, so ",
               "its rates describe an empty cut.", call. = FALSE)
-    # Since 2026-11-28 the cut is on soma NP-DCV density, so the reviewed neurons are scored on that
+    # The cut is on soma NP-DCV density, so the reviewed neurons are scored on that
     # density, joined through the id their live density resolved through (as panels_manual_review.R does for the ROC).
     if (dataset == "banc") {
       key <- as.character(d$nucleus_id); ref_id <- as.character(banc.dcv$banc_id); ref_v <- banc.dcv[[BD]]
@@ -2358,23 +2028,23 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
     keep <- is.finite(sc_np); d <- d[keep, , drop = FALSE]; sc <- sc_np[keep]
     hi <- d[sc >= th, , drop = FALSE]
     lo <- d[sc < th, , drop = FALSE]
-    # How far above the cut the reviewer's "No" calls sit (Doc comment on 8.1%, 2026-11-02):
+    # How far above the cut the reviewer's "No" calls sit:
     # if they hug the threshold, the false discoveries are marginal calls, not a darker-stained
     # dataset producing confident false positives.
     hi_sc <- sc[sc >= th]   # indexed exactly as hi, so the two stay row-aligned
   }
   # A rate of exactly 0 needs its sample size attached or it reads as a claim of perfection.
   # With no errors in n trials the one-sided 95% upper bound is 3/n (the rule of three), so
-  # that is what is reported: "0% (< 4.3%, n = 70)" is the honest form of "0%".
+  # that is what is reported, e.g. "0% (< 4.3%, n = 70)".
   .rate <- function(x, hit) {
     if (!length(x)) return(NA_character_)
     k <- sum(x == hit)
     if (k == 0) sprintf("0%% (< %.1f%%, n = %d)", 100 * 3 / length(x), length(x))
     else sprintf("%.1f%%", 100 * k / length(x))
   }
-  # fp is the share of ABOVE-cut neurons the reviewer called "No", i.e. 1 - precision (a false
+  # fp is the share of above-cut neurons the reviewer called "No", i.e. 1 - precision (a false
   # discovery rate). fpr is the textbook false-positive rate: of the neurons the reviewer called
-  # "No", the share that sit above the cut. ASB, 2026-10-24: quote them as two rows, not one.
+  # "No", the share that sit above the cut. They are two rows.
   no <- c(hi$called, lo$called) == "No"
   list(fp   = .rate(hi$called, "No"),
        fpr  = if (any(no, na.rm = TRUE)) sprintf("%.1f%%", 100 * sum(hi$called == "No", na.rm = TRUE) /
@@ -2414,9 +2084,9 @@ if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_n
   memo <<- tapply(d$dcv_3d_count, grp, sum, na.rm = TRUE)
   memo }})
 
-# DCV DETECTOR COMPARISONS. Methods, "DCV ground truth and detection" (Doc suggestion 2026-11-20).
+# DCV DETECTOR COMPARISONS. Methods, "DCV ground truth and detection".
 # Three tests, each read from a tracked table. Two scoring rules, never mixed in one sentence:
-#   (1) KMD's CV rule (a GT DCV is detected when >= 25% of its voxels are predicted; object counts summed over cutouts):
+#   (1) the detector CV rule (a GT DCV is detected when >= 25% of its voxels are predicted; object counts summed over cutouts):
 #       cross-dataset transfer and the reverse (Hydra) test.
 #   (2) one-to-one 3D IoU >= 0.5 inside the cell mask, 64 px border excluded: the VesiclePy comparison.
 .dcmp_pct <- function(x) paste0(trimws(formatC(signif(100 * x, 2), format = "fg", digits = 2)), "%")
@@ -2468,18 +2138,17 @@ for (.vpy_ds in c("fafb", "banc")) {
 }
 
 # (c) Reverse test: our production FAFB and BANC soma models (dcvdetect 0.1.0) on VesiclePy's labelled Hydra volume 7-13
-# (30 x 8 x 8 nm), scored inside the neuron mask against all labelled large vesicles (re-instanced), KMD's CV rule.
+# (30 x 8 x 8 nm), scored inside the neuron mask against all labelled large vesicles (re-instanced), the detector CV rule.
 .rv <- read.csv("data/derived/vesiclepy_cmp/reverse_transfer_volume_7-13.csv", stringsAsFactors = FALSE)
 stopifnot(length(unique(.rv$n_gt)) == 1)
 
 df <- df |>
-  # FIVE-FOLD CROSS-VALIDATED INSTANCE SCORES of the v2 soma detectors (ASB 2026-11-02, Doc comments "should be
-  # dynamic number" on 72/84/83/88%). Read from KMD's committed table, htem/dcv-segmentation
-  # eval/results/cv_{fafb,banc}/pooled_instance.csv, row threshold = 0.8 (the production threshold, Methods):
-  # micro_p / micro_r pool the counts over the five folds, which is what the Methods' 83.4/87.6 and 72.2/83.6 are.
+  # FIVE-FOLD CROSS-VALIDATED INSTANCE SCORES of the v2 soma detectors. Read from the committed table,
+  # htem/dcv-segmentation eval/results/cv_{fafb,banc}/pooled_instance.csv, row threshold = 0.8 (the production
+  # threshold, Methods): micro_p / micro_r pool the counts over the five folds, as the Methods quote them.
   (\(d) {
     cvf <- function(ds, col) {
-      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv-segmentation"), "eval", "results",
+      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv_segmentation"), "eval", "results",
                      paste0("cv_", ds), "pooled_instance.csv")
       if (!file.exists(f)) { warning("numbers.R: ", f, " absent -- soma CV rows NA", call. = FALSE); return(NA) }
       x <- read.csv(f); v <- x[[col]][abs(x$threshold - 0.8) < 1e-9]
@@ -2494,12 +2163,11 @@ df <- df |>
                 nm, toupper(ds), toupper(ds)))
     }
     d })() |>
-  # SOMA vs WHOLE-CELL (synapse-rich) VALIDATION PRECISION, voxel-wise at the production threshold 0.8 (ASB Doc
-  # bracket 2026-11-02, "we should evidence this statement" on somatic detections suffering fewer clear-vesicle false
-  # positives). KMD's *FINAL_{soma,syn}_val_summary.json. BANC's syn split is ONE cutout -- say so beside it.
+  # SOMA vs WHOLE-CELL (synapse-rich) VALIDATION PRECISION, voxel-wise at the production threshold 0.8: the
+  # evidence that somatic detections suffer fewer clear-vesicle false positives. *FINAL_{soma,syn}_val_summary.json. BANC's syn split is ONE cutout -- say so beside it.
   (\(d) {
     for (ds in c("fafb", "banc")) for (dom in c("soma", "syn")) {
-      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv-segmentation"), "eval", "results",
+      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv_segmentation"), "eval", "results",
                      sprintf("%sFINAL_%s_val_summary.json", ds, dom))
       v <- if (file.exists(f)) tryCatch(jsonlite::fromJSON(f)$voxel[["0.8"]]$precision, error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NA", call. = FALSE); NA }) else NA
       if (is.null(v) || is.na(v)) warning("numbers.R: no threshold-0.8 voxel precision in ", f, call. = FALSE)
@@ -2510,13 +2178,11 @@ df <- df |>
                         if (ds == "banc" && dom == "syn") "ONE cutout" else "several cutouts"))
     }
     d })() |>
-  # WHOLE-CELL (synapse-rich) INSTANCE PRECISION AND RECALL at threshold 0.8 (2026-11-04, number-links sweep): the
-  # Results' "outside the soma ... BANC achieved a precision of 73% and recall 81% and the FAFB model a precision of 83%
-  # and recall of 74%" were plain text. Whole-cell has NO test split (eval/README.md), so these are its VALIDATION
-  # cutouts; BANC's is ONE cutout.
+  # WHOLE-CELL (synapse-rich) INSTANCE PRECISION AND RECALL at threshold 0.8. Whole-cell has no test split
+  # (eval/README.md), so these are its validation cutouts; BANC's is one cutout.
   (\(d) {
     for (ds in c("fafb", "banc")) for (m in c("precision", "recall")) {
-      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv-segmentation"), "eval", "results",
+      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv_segmentation"), "eval", "results",
                      sprintf("%sFINAL_syn_val_summary.json", ds))
       v <- if (file.exists(f)) tryCatch(jsonlite::fromJSON(f)$instance[["0.8"]][[m]], error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NA", call. = FALSE); NA }) else NA
       if (is.null(v) || is.na(v)) warning("numbers.R: no threshold-0.8 instance ", m, " in ", f, call. = FALSE)
@@ -2526,7 +2192,7 @@ df <- df |>
     }
     # the size of that validation set: cutouts and ground-truth DCVs at threshold 0.8
     for (ds in c("fafb", "banc")) {
-      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv-segmentation"), "eval", "results",
+      f <- file.path(dcv_path("dcv_segmentation", default = "../dcv_segmentation"), "eval", "results",
                      sprintf("%sFINAL_syn_val_summary.json", ds))
       j <- if (file.exists(f)) tryCatch(jsonlite::fromJSON(f), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- validation-set rows NA", call. = FALSE); NULL }) else NULL
       if (is.null(j)) warning("numbers.R: ", f, " unreadable -- ", ds, "_syn_val_cutouts and ", ds, "_syn_val_gt_dcvs NA", call. = FALSE)
@@ -2538,39 +2204,22 @@ df <- df |>
         sprintf("Number of ground-truth DCVs annotated in the %s whole-cell (synapse-rich) validation cutouts. Methods.", toupper(ds)))
     }
     d })() |>
-  # BANC WHOLE-CELL DCV (KMD, 2026-10-21; O2 REQUEST_banc_cell_dcv B1, the afferent-inclusive
-  # rewrite). Per-neuron table from O2, one row per root with >= 1 detection; read here so the
-  # counts follow the file rather than a sentence. ALL KINDS: do not quote these beside an NP-only
-  # number. The NP-only rows are banc_cell_dcv_np_* below (ASB's 2026-10-22 ruling).
+  # BANC WHOLE-CELL DCV (afferent-inclusive export). Per-neuron table from O2, one row per root with
+  # >= 1 detection; read here so the counts follow the file rather than a sentence. All kinds: do not
+  # quote these beside an NP-only number. The NP-only rows are banc_cell_dcv_np_* below.
   add_row("banc_cell_dcv_detections", .v(sum(.bc$n_det)), "auto",
           paste("BANC whole-cell DCV detections, all kinds, one per 3D detection (is_rep) in",
                 "banc_888_cell_dcv_v2: data/derived/supplemental_data/supplemental_data_np_banc.csv.gz. Results /. Methods.")) |>
   (\(d) add_row(d, "dcv_total_detections_millions", .dcv_total_m(d), "auto",
           "Total whole-cell DCV detections in FAFB and BANC combined, all DCV kinds, one per vesicle, in millions. Summary."))() |>
-  # THE SPARSE HUMAN REVIEW, which the Doc has carried as "XXX%" since it was written. A reviewer
-  # was shown one image per neuron for 1,000 FAFB neurons sampled across the whole range of the
-  # somatic DCV score and answered one question: does this soma contain dense core vesicles? The
-  # false-positive rate is quoted AT AN OPERATING POINT, because a rate over the uniform sample
-  # would be a statement about the sampling rather than about the detector: among neurons in the
-  # top decile of the score, the fraction the reviewer said had none. The DCV-rich threshold
-  # itself gives 2.9% (1 of 35 sampled neurons above it), which is the same answer on a smaller
-  # n. THERE IS NO BANC REVIEW, so `banc_soma_dcv_fp_rate` is deliberately absent and the Doc
-  # sentence has to say the review is FAFB-only rather than print a second XXX.
-  # THE BANC HALF OF THE FALSE-POSITIVE SENTENCE. There is no BANC human review, so this row
-  # exists to make the Doc's second `var/banc_soma_dcv_fp_rate` link say THAT rather than render
-  # red as an unsupplied number -- red means "nobody has given us this yet", and the truth here
-  # is different: nobody is going to, because the review was FAFB-only.
-  # THE PREMISE OF THIS ROW EXPIRED, 2026-09-23. It read "no equivalent review" and its comment
-  # said "nobody is going to [review BANC], because the review was FAFB-only". The annotator has
-  # since scored 914 BANC somata (DCV_assessment_SC_banc.csv), which is what figure S1(d)'s BANC
-  # facet is drawn from -- so the sentence this row existed to make truthful had become the
-  # false one. It is computed now, on banc_threshold from the same RDS the FAFB arm uses.
-  # NB BANC WAS RE-SCORED (v2, 2026-10-21), so the review's score is now the LIVE NP-carved
-  # density re-read by manual_review_calls_banc() (2026-10-23), not the value frozen into the
-  # sample CSV; the as-drawn value is the fallback only for a nucleus that no longer resolves.
-  # SPLIT 2026-10-24 (ASB): this was one row, banc_soma_dcv_fp_rate, described as a false-positive
-  # rate while computing 1 - precision. The Doc's var/banc_soma_dcv_fp_rate link must be repointed
-  # to whichever of the two its sentence means; until then it renders red, which is the intent.
+  # THE SPARSE HUMAN REVIEW. A reviewer was shown one image per neuron for neurons sampled across
+  # the whole range of the somatic DCV score and answered one question: does this soma contain dense
+  # core vesicles? The false-positive rate is quoted at an operating point, because a rate over the
+  # uniform sample would describe the sampling rather than the detector.
+  # BANC: 914 somata scored by the same annotator (DCV_assessment_SC_banc.csv; figure S1(d)), on
+  # banc_threshold from the same RDS the FAFB arm uses, with the live NP-carved density re-read by
+  # manual_review_calls_banc(); the as-drawn value is the fallback only for a nucleus that does not resolve.
+  # The false discovery rate (1 - precision) and the false-positive rate are separate rows.
   add_row("banc_soma_dcv_fdr", .REVIEW_BANC$fp, "auto",
           "Percentage of reviewed BANC neurons with somatic DCV density above the DCV-rich threshold in which the human reviewer saw no DCVs (false discovery rate of the per-neuron call). Results.") |>
   add_row("banc_soma_dcv_miss_rate", .REVIEW_BANC$miss, "auto",
@@ -2579,7 +2228,7 @@ df <- df |>
           "Number of BANC neurons in the sparse human review with a somatic DCV score and a Yes/No DCV call, sampled to match the FAFB review by cell type and side.") |>
   add_row("banc_soma_dcv_reviewed_at_cut", .REVIEW_BANC$n_at_cut, "auto",
           "Number of reviewed BANC neurons whose somatic DCV density is above the DCV-rich threshold.") |>
-  # The 8.1% (Doc comment, Alexander/Meet, 2026-11-02): it is k of n_at_cut, every such neuron
+  # The BANC false discovery rate: it is k of n_at_cut, every such neuron
   # sits just over the cut, and it does not differ from FAFB's rate (two-sided Fisher test).
   add_row("banc_soma_dcv_fdr_k", .REVIEW_BANC$k_fp, "auto",
           "Number of reviewed BANC neurons with somatic DCV density above the DCV-rich threshold in which the human reviewer saw no DCVs. Results.") |>
@@ -2596,13 +2245,9 @@ df <- df |>
   add_row("fafb_soma_dcv_fp_rate", .REVIEW$fp, "auto",
           "Percentage of reviewed FAFB neurons with somatic DCV density above the DCV-rich threshold in which the human reviewer saw no DCVs (a per-neuron rate, not a per-detection rate). Results.") |>
   # ---- The efferents that synapse back into the CNS -----------------------
-  # Handed to this session by the O2 session, which owns the rest of figure 5, and NAMED to
-  # its spec: two rows, not the four I first offered. The >= 10 / >= 50 / >= 100 bands stay
-  # in the panel's `_stats.txt` because they are a threshold sweep supporting the headline
-  # rather than sentences the prose will quote, and a numbers.csv row with no consumer is
-  # the failure mode a sweep in this repo already measured at 332 of 421 rows. Both values
-  # are PARSED from that sidecar, so the page and the rows cannot drift, and both
-  # descriptions carry the UNIT word: these are neurons, not cell types.
+  # Two rows. The >= 10 / >= 50 / >= 100 bands stay in the panel's `_stats.txt` because they are a
+  # threshold sweep supporting the headline rather than numbers the prose quotes. Both values are
+  # parsed from that sidecar, and both descriptions carry the unit word: neurons, not cell types.
   add_row("efferent_cns_output_n_banc", {
     p <- "figures/figure_4/links/soma_dcv_efferent_cns_output_banc_stats.txt"
     if (!file.exists(p)) { warning("numbers.R: ", p, " ABSENT -- row SKIPPED."); NA_character_ }
@@ -2617,8 +2262,7 @@ df <- df |>
   }, "auto", paste(
     "Of efferent_cns_output_n_banc NEURONS, the share making at least one CNS connection of",
     sprintf("at least five synapses: %s. THE HEADLINE the body quotes; the point is that", local({
-      # Read from the sidecar, not typed: the description said "205 of 1,031" while the
-      # sidecar read 211 (stale description, fixed 2026-10-19).
+      # Read from the sidecar, not typed.
       p <- "figures/figure_4/links/soma_dcv_efferent_cns_output_banc_stats.txt"
       L <- if (file.exists(p)) readLines(p, warn = FALSE) else character(0)
       k <- sub("^.*: ([0-9,]+) \\(.*$", "\\1", grep("^With >= 1 CNS output", L, value = TRUE)[1])
@@ -2629,20 +2273,11 @@ df <- df |>
     "synapsing interneuron, is recovered by name in the top band, which is the biological",
     "check that the population is real.")) |>
   # ---- the sample-size-matched null behind the brain/cord agreement claim --------------
-  # THE PANEL THAT DRAWS THIS IS BEING CUT ("S18(e) efferent_nmatched_null --
-  # CUT confirmed"), and the Results prose quotes the interval. Until 2026-09-23 the value
-  # existed ONLY as an annotation drawn inside that panel -- no sidecar, so nothing could
-  # check it (the "numbers that exist only as pixels" class). Wiring
-  # `.en_write_cross_neck_stats`'s unused `nulltxt` slot put it in the sidecar; this row is
-  # what makes it survive the panel's removal, which is the whole point of registering it now
-  # rather than after the cut.
-  # COMPUTED HERE, NOT PARSED (2026-10-25). The value is three fields of the summary json the
-  # producer draws (EN_SUM in panels_efferent_neuroendocrine.R, written by
-  # python/influence/efferent_influence_summary_from_table.py), so it is read from there rather than grepped
-  # out of soma_dcv_efferent_brain_vs_cord_banc_stats.txt -- a panel on no page, kept built only
-  # for this row. EN_SUM is taken from the producer file (sourced into its own environment;
-  # constants and functions only, nothing is built), because EN_SRC and EN_SUM are ONE choice
-  # there and repointing one has already put two panels on different datasets.
+  # The Results quote this interval; no figure panel draws it. The value is three fields of the
+  # summary json (EN_SUM in panels_efferent_neuroendocrine.R, written by
+  # python/influence/efferent_influence_summary_from_table.py). EN_SUM is taken from the producer file
+  # (sourced into its own environment; constants and functions only, nothing is built), because EN_SRC
+  # and EN_SUM are one choice there.
   add_row("efferent_nmatched_null_banc", local({
     pe <- new.env(); sys.source("R/figures/panels_efferent_neuroendocrine.R", envir = pe)
     if (!file.exists(pe$EN_SUM)) {
@@ -2677,13 +2312,11 @@ df <- df |>
     "P = 0.00121 these replace were on the raw score with log1p applied downstream, and the 3.0",
     "median was already stale against the 2.0 the builder prints.)")) |>
   # ---- efferent identity: the split, and the re-labelling count (figure 5b, 5c) ---------
-  # THE NUMBER ASB'S REWRITE ASKS FOR. It says "XXX neurons labeled as 'motor' in previous
-  # connectome projects (MANC, maleCNS), may need to be re-labelled". These rows are that XXX and
-  # the evidence for it, parsed from the panels' own sidecars rather than recomputed here.
+  # How many neurons labelled 'motor' in other connectome projects (MANC, maleCNS) may need
+  # re-labelling, and the evidence for it, parsed from the panels' own sidecars.
   #
-  # THE CUT IS NOT THE PAPER'S DCV-RICH THRESHOLD, and prose quoting these must not say it is
-  # (ASB, 2026-09-28: "We do not need to use the paper's DCV-rich threshold for the
-  # 'identification' part"). It is fitted by Youden's J on the light-microscopy-known types alone
+  # The cut is not the paper's DCV-rich threshold, and prose quoting these must not say it is.
+  # It is fitted by Youden's J on the light-microscopy-known types alone
   # and applied unchanged to the unknowns, which is what makes the count out-of-sample.
   add_row("efferent_relabel_candidate_types",
     local({ p <- "figures/figure_4/links/soma_dcv_efferent_unknown_split_banc_stats.txt"
@@ -2700,12 +2333,8 @@ df <- df |>
         }
       } }),
     "auto", "Number of BANC efferent cell types with a motor-neuron (MN) name in MANC or maleCNS, no light-microscopy evidence of identity, still classed as motor in BANC, and median somatic DCV density above an endocrine cut fitted by Youden's J on light-microscopy-known motor and visceral/circulatory efferent types.") |>
-  # THE TWO COUNTS THE SAME SENTENCE QUOTES, added 2026-10-02 so all three can be var/ links.
-  # The Doc reads "Of the 82 cell types whose MANC name begins MN ... 14 sit above the fitted cut
-  # and 6 of those are types BANC still calls motor." The 6 was already linkable; the 82
-  # and the 14 were plain text beside it, which is the half-linked state that lets one number in a
-  # sentence drift away from the other two. All three come off the SAME sidecar line pair, so they
-  # cannot disagree with each other.
+  # The three counts one sentence quotes (cell types whose MANC name begins MN; those above the fitted
+  # cut; those BANC still calls motor), all from the same sidecar line pair so they cannot disagree.
   add_row("efferent_mn_named_types",
     .eat_side_num("figures/figure_4/links/soma_dcv_efferent_unknown_split_banc_stats.txt",
                   "^  MANC MN[*]-named: ", 1L),
@@ -2714,8 +2343,8 @@ df <- df |>
     .eat_side_num("figures/figure_4/links/soma_dcv_efferent_unknown_split_banc_stats.txt",
                   "^  MANC MN[*]-named: ", 3L),
     "auto", "Number of BANC efferent cell types with a MANC motor-neuron (MN) name and no light-microscopy evidence whose median somatic DCV density is above the endocrine cut fitted by Youden's J on light-microscopy-known motor and visceral/circulatory efferent types.") |>
-  # KNOWN motor types above the same fitted cut, added 2026-10-12 (ASB: CMU, the uterine motor
-  # neuron of Cury & Axel 2023, is a known motor neuron and sits above the cut). The prose needs it
+  # Known motor types above the same fitted cut (e.g. CMU, the uterine motor neuron of Cury & Axel
+  # 2023). The prose needs it
   # to say "above the cut" is not "endocrine". The pattern takes the FITTED-cut line, whose "(N%)"
   # is followed by " and"; the paper-threshold line above it reads "(N%) are above it".
   add_row("efferent_known_motor_above_cut_types",
@@ -2723,14 +2352,9 @@ df <- df |>
                   "^  [0-9]+ of [0-9]+ known motor types \\([0-9]+%\\) and ", 1L),
     "auto", "Number of light-microscopy-known BANC motor efferent cell types whose median somatic DCV density is above the endocrine cut fitted by Youden's J on the light-microscopy-known motor and visceral/circulatory efferent types.") |>
   # ---- the agreement test: the statistic that SURVIVES the full-graph estimator ---------
-  # THESE ROWS EXIST BECAUSE THE PAPER QUOTES THE WRONG STATISTIC. The Doc's figure-5 Results
-  # sentence quotes "Spearman rho +0.69 against +0.06" as the headline brain-vs-cord contrast.
-  # That pair is the K = 3, g = 0.5 TRUNCATED influence series: on the full-graph calculator ASB
-  # ruled the paper onto the same statistic is +0.974 against +0.951 and the
-  # separation dies -- which figure 5's own legend (d) already discloses. So the pair has NO live
-  # producer and cannot be made an `auto` var/ link at all; linking it would mean hardcoding a
-  # number the analysis has abandoned. The rank gap is the statistic that survives, and these three
-  # rows make it linkable; the +0.69/+0.06 pair cannot be linked.
+  # The brain-vs-cord Spearman contrast from the truncated influence series (K = 3, g = 0.5) does not
+  # survive the full-graph calculator (the two rho values converge), and has no producer. The rank gap is
+  # the statistic that survives; these three rows make it linkable.
   add_row("efferent_agreement_gap_endocrine",
     # the sidecar prints "4.0"; the S17(d) legend says "4" (a half-integer median stays as it is)
     sub("[.]0$", "", .eat_side_num("figures/figure_4/links/soma_dcv_efferent_agreement_test_banc_stats.txt",
@@ -2777,8 +2401,7 @@ df <- df |>
     "auto", paste(
     "Fold difference between the median somatic DCV density of known visceral/circulatory",
     sprintf("efferent cell types and known motor ones (%s). The CELL", local({
-      # Medians read from the sidecar's cell-type lines; the description used to type
-      # 0.00601 while the sidecar read 0.00609 (fixed 2026-10-19).
+      # Medians read from the sidecar's cell-type lines, never typed.
       p <- "figures/figure_4/links/soma_dcv_efferent_known_split_banc_stats.txt"
       L <- if (file.exists(p)) readLines(p, warn = FALSE) else character(0)
       md <- function(rx) sub("^.*median ([0-9.e-]+).*$", "\\1", grep(rx, L, value = TRUE)[1])
@@ -2787,8 +2410,8 @@ df <- df |>
       else paste(v, "against", m) })),
     "TYPE is the unit, at the median of its scored neurons.")) |>
   # ---- the sensor -> intrinsic -> effector motif (Results) -----------------------------
-  # PARSED from the producer's summary. The BACKGROUND row exists because the headline does not
-  # stand without it: 13.7% reads as a finding until it is set beside the 22.6% it has to beat.
+  # Parsed from the producer's summary. The background row is quoted beside the headline, which
+  # does not stand without it.
   add_row("sie_paths_banc",
     local({ p <- "data/derived/influence/sensor_intrinsic_effector_summary.csv"
     if (!file.exists(p)) { warning("numbers.R: ", p, " ABSENT -- row SKIPPED."); NA_character_ }
@@ -2830,8 +2453,7 @@ df <- df |>
     if (!file.exists(p)) { warning("numbers.R: ", p, " ABSENT -- row SKIPPED."); NA_character_ }
     else as.character(sum(read_csv_robust(p)$p_hypergeom_enriched_ds < 0.05, na.rm = TRUE))
   }), "auto", paste(
-    # COUNTS READ FROM THE TABLE (2026-10-12): this said "(49)" and "30 of 49" as literals, and both
-    # went stale the day the pair table gained Ilp7/Lgr4, Eh/CG10738 and ITP/Gyc76C.
+    # Counts read from the table, never typed.
     local({ p <- "data/derived/single_cell/allen_autocrine_pairs.csv"
       d <- if (file.exists(p)) read_csv_robust(p) else NULL
       n <- if (is.null(d)) NA else nrow(d); r <- if (is.null(d)) NA else sum(d$p_hypergeom_enriched < 0.05, na.rm = TRUE)
@@ -2842,11 +2464,8 @@ df <- df |>
     "genes co-varies with library size, so depth-matched is the defensible arm -- but a reader",
     "cannot tell which one a bare number came from. Results: gene expression.")) |>
   # ---- The endocrine-candidate corner, figure 5(c) and (d) ---------------------
-  # COMPUTED HERE, NOT PARSED (2026-10-25, ASB: "calculations for dynamic numbers of the gdoc
-  # should be consolidated as far as possible into numbers.R"). These five rows grepped the
-  # panel's soma_dcv_endocrine_candidates_banc_stats.txt until then, which kept two panels on no
-  # page built only as a source. The corner is a DECILE OF THE PANEL'S OWN RETAINED SET, so it is
-  # still not RE-DEFINED here: R/text/numbers_endocrine_candidates.R sources the panel file and
+  # Computed here, not parsed. The corner is a decile of the panel's own retained set, so it is
+  # not re-defined here: R/text/numbers_endocrine_candidates.R sources the panel file and
   # uses its ECAND_* constants and .ecand_* readers, so moving ECAND_LABEL_DECILE or ECAND_MIN_N
   # there moves these rows with it. Each row re-sources the helper (cheap: one 1.7 MB CSV), because
   # a `<- function` cannot sit between two add_row() steps of this pipe.
@@ -2896,19 +2515,11 @@ df <- df |>
     "the unthresholded edgelist partner count and the fit never sees it. Conditioning on DCV-rich",
     "holds the circular half constant and the output axis still predicts the label on its own. The",
     "brain arm is 9 of 9 so its odds are infinite; there is deliberately no row for it.")) |>
-  # ---- Numbers the Doc was quoting as PLAIN TEXT -------------------------------
-  # Audited 2026-09-21 against the live Doc: 49 var/ links resolved, and these four
-  # statistics were typed into the body with no variable behind them at all. Each is
-  # PARSED from the sidecar its panel writes, never typed, so the body and the panel
-  # cannot drift the way "about 9%" already had against umap_density_knn_tightening's
-  # 8.8%.
-  # THE SIDECAR'S WORDING CHANGED UNDER THIS PARSE, 2026-09-23, and it wrote NA in silence.
-  # The line used to read "Sampled: 1,000 neurons"; when figure 1(l,m) gained the BANC facet the
-  # producer began writing "FAFB sample: 1,000 targeted, 999 carry a score and a call ...". The
-  # `grep()` then returned NA, `sub()` on NA returns NA, the file EXISTED so the absence guard
-  # never fired, and the row went from 1,000 to NA with nothing to say so. That is the
-  # warn-loudly rule broken at the level of a parse rather than a fallback, so the miss now
-  # WARNS and names both the file and the pattern.
+  # ---- Body statistics, each parsed from the sidecar its panel writes ------------
+  # Never typed, so the body and the panel cannot drift.
+  # The sample-size line reads "FAFB sample: 1,000 targeted, 999 carry a score and a call ...". A parse
+  # that misses warns and names both the file and the pattern (an existing file with a changed line
+  # would otherwise give NA silently).
   add_row("fafb_soma_dcv_reviewed_n", {
     p <- "figures/figure_1/links/soma_dcv_manual_review_fafb_stats.txt"
     if (!file.exists(p)) { warning("numbers.R: ", p, " ABSENT -- row SKIPPED."); NA_character_ }
@@ -2924,15 +2535,12 @@ df <- df |>
     "Somata drawn for the independent sparse human review, sampled across the whole",
     "somatic DCV score range. The n with BOTH a score and a Yes/No call is smaller (999);",
     "quote that one only when the denominator matters. Results.")) |>
-  # cell_dcv_cluster_share_fold RETIRED 2026-11-01: figure 3(f) is ranked by excess over each neuron's null
-  # which crosses zero, so a max/min fold no longer exists. See f3f_excess_* below.
+  # Figure 3(f) is ranked by excess over each neuron's null, which crosses zero, so there is no max/min
+  # fold. See f3f_excess_* below.
   # ---- The two folds the body quotes beside cell_dcv_partner_contrast_types ------------
-  # The sentence reads "a median 1.4-fold ... reaching 5.3-fold at the extreme" and neither had a
-  # row, so neither could be checked. Both are PARSED from the panel's own sidecar. The median is
-  # computed from the sidecar's FULL 104-row ranking rather than read from its header, because the
-  # header's nearest-looking line is "Largest population: Sm15 ... 1.40-fold" -- a different
-  # quantity that happens to coincide with the median (the true median is 1.401). Reading that
-  # line would have been right by accident and wrong the next time the cohort moved.
+  # The median and the extreme fold, both parsed from the panel's own sidecar. The median is computed
+  # from the sidecar's full ranking, not its header: the header's "Largest population: ... -fold" line
+  # is a different quantity.
   add_row("partner_contrast_median_fold", {
     p <- "figures/figure_3/links/cell_dcv_partner_contrasts_fafb_stats.txt"
     if (!file.exists(p)) { warning("numbers.R: ", p, " ABSENT -- row SKIPPED."); NA_character_ }
@@ -2941,8 +2549,8 @@ df <- df |>
                  readLines(p, warn = FALSE), value = TRUE)
       v <- suppressWarnings(as.numeric(sub("^\\s*\\S+\\s+[0-9]+\\s+[0-9]+\\s+([0-9.]+).*$", "\\1", ln)))
       v <- v[!is.na(v)]
-      # THE HEADER LINE IS THE SOURCE SINCE THE D3 REBUILD (2026-10-15): 23 qualifying types, too few
-      # for the >= 50-row ranking guard, so the producer now writes the median itself.
+      # The header line is the source: with few qualifying types (below the >= 50-row ranking guard),
+      # the producer writes the median itself.
       hd <- grep("^Median fold across the [0-9]+ qualifying types:", readLines(p, warn = FALSE), value = TRUE)
       if (length(hd)) sprintf("%.1f-fold", as.numeric(sub("^.*: ([0-9.]+)-fold.*$", "\\1", hd[1])))
       else if (length(v) < 10) { warning("numbers.R: ", p, " -- no median header and only ", length(v),
@@ -2975,34 +2583,14 @@ df <- df |>
              grep("cell types qualify", readLines(p, warn = FALSE), value = TRUE)[1])
   }, "auto", "Number of FAFB presynaptic cell types with at least 5 DCV-rich neurons whose whole-cell DCV targeting differs across postsynaptic partner types at Benjamini-Hochberg q < 0.05.") |>
   # ---- figure 3(k): the demand-scaling panel -----------------------------------------
-  # REPLACES FIVE route-distance rows, retired 2026-10-04 with the panel they described
-  # (route_distance_{neurons,detections,cable_null_excess,volume_null_excess,soma_node_excess}_fafb).
-  # That panel asked WHERE the off-synapse pool sits relative to the soma-to-presynapse routes, and
-  # position cannot separate transit from storage: both predict the same arrangement, and the test
-  # had 0.226 of headroom between a volume-matched null already on-route 77.4% of the time and
-  # saturation. One of the five was `hardcoded` -- a literal +0.015 that no committed file could
-  # reproduce -- and retiring the claim is what finally removes it rather than blessing it.
-  #
-  # ONLY TWO ROWS REPLACE THEM, because only two are quoted in the body. A row with no consumer is
-  # the failure mode this repo has already measured at 332 of 421. The hemisphere pair and the
-  # within-cell-type sign test are in the panel's sidecar and in the legend, not here.
-  # SPLIT INTO FOUR ROWS, 2026-10-06. `demand_scaling_neurons_fafb` and `demand_scaling_rho_fafb`
-  # are RETIRED rather than redefined, and that is deliberate: the panel now reports one rho per
-  # COMPARTMENT, and the axon and the dendrite disagree in SIGN (-0.307 against +0.157), so a row
-  # still called "demand_scaling_rho_fafb" would have to mean one of them silently. Its old value
-  # was a whole-neuron -0.288 carried entirely by the axon. Quietly repointing the name would have
-  # changed what a number in the manuscript MEANS while leaving its link intact -- the worst case,
-  # because nothing would look wrong. The two `var/` links in the Doc go RED until the Results
-  # sentence is replaced with the four below, and red is the correct display for a number nobody
-  # has supplied yet, not a fault.
+  # Only the rows quoted in the body; the hemisphere pair and the within-cell-type sign test are in
+  # the panel's sidecar and in the legend. One rho per compartment: the axon and the dendrite disagree
+  # in sign, so there is no whole-neuron row.
   add_row("demand_scaling_neurons_axon_fafb", .k_arm_stat("axon", "n"), "auto", "Number of FAFB neurons with a whole-cell DCV score and at least 1 presynapse and 1 off-presynapse DCV detection on axonal cable, the axon arm of the demand-scaling analysis.") |>
   add_row("demand_scaling_neurons_dend_fafb", .k_arm_stat("dendrite", "n"), "auto", "Number of FAFB neurons with a whole-cell DCV score and at least 1 presynapse and 1 off-presynapse DCV detection on dendritic cable, the dendrite arm of the demand-scaling analysis.") |>
   add_row("demand_scaling_rho_axon_fafb", .k_arm_stat("axon", "rho"), "auto", "Partial Spearman rho, across FAFB neurons, between the number of off-presynapse whole-cell DCV detections and the number of presynapses on axonal cable, with log10 axonal cable length partialled out of both.") |>
   add_row("demand_scaling_rho_dend_fafb", .k_arm_stat("dendrite", "rho"), "auto", "Partial Spearman rho, across FAFB neurons, between the number of off-presynapse whole-cell DCV detections and the number of presynapses on dendritic cable, with log10 dendritic cable length partialled out of both.") |>
-  # THE ALL-DCV CONTROL, re-homed (2026-10-07). The pre-split panel's legend
-  # carried "on ALL DCVs the partial rho is -0.023 (P = 0.28)"; it was cut from the legend and
-  # never reached the Results, and the split made that number obsolete anyway. Recomputed here,
-  # per arm, by the panel's own method (Spearman on residuals of log10 count and log10 n_pre, each
+  # The all-DCV control, per arm, by the panel's own method (Spearman on residuals of log10 count and log10 n_pre, each
   # on log10 cable) with the off-presynapse count replaced by ALL DCVs (n_ext + n_syn).
   add_row("demand_scaling_alldcv_rho_axon_fafb", local({
       tp <- tryCatch(.rd_csv("data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv",
@@ -3020,14 +2608,11 @@ df <- df |>
     "density, as it must when most DCVs sit at presynapses, so the negative scaling is a property",
     "of the OFF-SYNAPSE pool and not of DCVs in general. Quote beside the -0.31, never instead.",
     "Asset cell_dcv_demand_scaling_fafb.")) |>
-  # SOURCE (2026-11-19): literature count ('Mao & Davis 2009 et al.'); the reference
-  # list for 360 was never assembled.
+  # Source: literature count (Mao & Davis 2009 and others).
   add_row("aminergic_literature_neurons", 360, "hardcoded", "Approximate number of non-sensory aminergic neurons in the FAFB central brain supported by published reports, used in the neurotransmitter comparison. Results: neurotransmitter paragraph.") |>
-  # ITS SHARE OF THE NEURONS IT IS COUNTED AMONG (2026-10-15). The census is "non-sensory ...
-  # in the central brain", so the denominator is FAFB's non-sensory neurons with region ==
-  # "central_brain" (optic lobe and neck connective out). Measured that day: 360 / 32,941 =
-  # 1.1%. The Results had typed "~0.2%", which matches no scope-matched denominator (all
-  # 120,780 non-sensory FAFB neurons, optic lobe included, gives 0.30%).
+  # Its share of the neurons it is counted among. The census is "non-sensory ... in the central
+  # brain", so the denominator is FAFB's non-sensory neurons with region == "central_brain" (optic
+  # lobe and neck connective out).
   add_row("aminergic_literature_neurons_frac", local({
       if (!exists("fafb.meta") || !all(c("region", "super_class") %in% names(fafb.meta))) {
         warning("numbers.R: fafb.meta lacks region/super_class -- aminergic_literature_neurons_frac is NA, not guessed.", call. = FALSE)
@@ -3036,11 +2621,11 @@ df <- df |>
         n_cb <- sum(fafb.meta$region %in% "central_brain" & !grepl("^sensory", fafb.meta$super_class))
         sprintf("%.1f%%", 100 * 360 / n_cb)
       } }), "auto", "Number of literature-supported non-sensory aminergic neurons as a percentage of FAFB non-sensory central-brain neurons. Results: neurotransmitter paragraph.") |>
-  # THE ONLY AUC IN THE PAPER MEASURED AGAINST REAL NEGATIVES (ASB).
+  # The only AUC in the paper measured against real negatives.
   # Every other separation statistic here scores the protein-evidence types against cell types
-  # with NO published evidence -- unlabelled, not negative -- so its "false positives" are
+  # with no published evidence (unlabelled, not negative), so its "false positives" are
   # undefined. The human review is the exception: a reviewer said Yes or No to 990 FAFB somata
-  # sampled across the whole score range. Quote THESE when the paper needs a classifier number.
+  # sampled across the whole score range. Quote these when the paper needs a classifier number.
   add_row("review_auc_neuron", {
     if (!exists("build_manual_review_roc")) source("R/figures/panels_manual_review.R")
     rd <- review_roc_data()
@@ -3060,17 +2645,12 @@ df <- df |>
   add_row("fafb_soma_dcv_reviewed_at_cut", .REVIEW$n_at_cut, "auto",
           "Number of reviewed FAFB neurons whose somatic DCV density is above the DCV-rich threshold.") |>
   add_row("fafb_soma_dcv_detections", {
-    # COMPUTED from the canonical parquet, replacing a hardcoded 20,801,807 whose vintage nobody
-    # could name (ASB, 2026-08-30: "the large fold difference suggests ... the old FAFB detection
-    # was used for that number"). He was right that the numbers mixed vintages: BANC's two Doc
-    # values sum to 61,808,382, within 24 of the CURRENT parquet's 3D total (61,808,406), so BANC
-    # is current 3D counts -- while the FAFB figure matched neither the current 2D (32.1M) nor 3D
-    # (23.5M) sum. 3D is the vesicle count (2D counts one row per z-slice and overstates by
-    # ~1.2-1.4x, per the loader); both connectomes now quote 3D from the same-generation files.
+    # Computed from the canonical parquet. 3D is the vesicle count (2D counts one row per z-slice and
+    # overstates by ~1.2-1.4x, per the loader); both connectomes quote 3D from same-generation files.
     fp <- "data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet"
     if (!file.exists(fp)) stop("numbers.R: ", fp, " absent -- fafb_soma_dcv_detections cannot be computed")
     x <- arrow::read_parquet(fp, col_select = "dcv_3d_count")$dcv_3d_count
-    # 48 v2 somata carry no dcv_3d_count; a bare sum() returned NA and the row went out as NA.
+    # 48 v2 somata carry no dcv_3d_count, so a bare sum() would return NA.
     if (anyNA(x)) warning("numbers.R: fafb_soma_dcv_detections -- ", sum(is.na(x)),
                           " somata with NA dcv_3d_count in ", fp, " left out of the total", call. = FALSE)
     sum(x, na.rm = TRUE)
@@ -3106,11 +2686,10 @@ df <- df |>
           "Number of BANC nuclei scored by the soma DCV detector whose super class is glia, trachea or not a neuron, and so are left out of the scored set. Methods: DCV detection.") |>
   add_row("banc_soma_dcv_excluded_unscreened", .soma_excluded[["banc_unscreened"]], "auto",
           "Number of BANC nuclei scored by the soma DCV detector that have no super class and fail the neuron screen (a predicted transmitter and at least 1 synapse, input or output), and so are left out of the scored set. Methods: DCV detection.") |>
-  # SOURCE (2026-11-19): literature: Nassel and Zandawala 2019; Taghert and Veenstra 2003.
+  # Source: literature (Nassel and Zandawala 2019; Taghert and Veenstra 2003).
   add_row("np_active_peptides_min", 80, "hardcoded",
           "Lower bound, from the literature, on the number of biologically active neuropeptides produced from Drosophila neuropeptide precursor genes. Introduction.") |>
-  # soma_dcv_heldout_prf ('near 80%', hardcoded) RETIRED 2026-11-19 (dcv-laptop2): the Doc now cites the
-  # cross-validated soma precision/recall rows directly, and no var/ link used this one.
+  # The Doc cites the cross-validated soma precision/recall rows directly.
   add_row("np_genes_curated_panel", nrow(utils::read.csv("data/reference/np_gene_panel.csv")), "auto",
           "Number of neuropeptide precursor genes in the gene panel used by the manuscript's peptidergic rule for single-cell data. Results: peptidergic definition.") |>
   add_row("creba_adult_brain_frac", {
@@ -3120,7 +2699,7 @@ df <- df |>
     sprintf("%.1f%%", 100 * v)
   }, "auto", paste("Fraction of the 288,018 Allen adult central-brain neurons with >= 1 CrebA read",
                    "(raw detection).")) |>
-  # SOURCE (2026-11-19): measured 2026-08-29 on the deployed exports. AUTO CANDIDATE:
+  # Source: measured on the deployed exports. Could be computed from
   # data/derived/dcv_calls/detection_units_loglog_summary.json loglog.median_ratio = 6.997 (python/dcv_appearance/detection_units_cross_dataset.py; same file as
   # matched_soma_dcv_n).
   add_row("matched_soma_dcv_ratio", "7.0", "hardcoded",
@@ -3132,20 +2711,17 @@ df <- df |>
   add_row("banc_soma_dcv_attempted", .soma_attempted[["banc"]], "auto",
           "Number of BANC cells the somatic DCV detector was run on, before any exclusion (detector coverage). Results.")
 
-# --- ASB's `hyperlink` comments on the Doc (2026-08-20) ------------------------------------
-# Nine numbers ASB flagged in the manuscript as plain text that ought to be `var/` links. Each
+# --- Numbers the manuscript quotes that are linked as `var/` --------------------------------
+# Each
 # is parsed from the sidecar of the panel it belongs to, or recomputed from the loader, so the
 # prose follows the figure rather than remembering it. Where a number CANNOT be computed from
 # what we hold it is entered as `manual` and named as owed, not estimated.
 local({
   # Pull the number that FOLLOWS a labelled phrase, e.g. after("... Cramer's V = 0.27 ...",
-  # "Cramer's V = "). Positional indexing into a prose line is what put the chi-square 63.34
-  # into `dcv_group_nt_v` on the first run of this block: the two HANDLE lines carry different
-  # counts of incidental digits ("1a", "X2", "nt_x_dcv_family.R"), so the same index means
-  # different things on each. Anchoring to the label cannot drift that way.
+  # "Cramer's V = "). Positional indexing into a prose line is unreliable: lines carry different
+  # counts of incidental digits ("1a", "X2", "nt_x_dcv_family.R"). Anchoring to the label is not.
 
-  # COMPUTED FROM THE POOLED COUNTS (2026-10-25), no longer parsed from the
-  # cell_dcv_extrasynaptic_ecdf_fafb sidecar. cell_dcv_extrasynaptic_axon_frac / _dend_frac are
+  # Computed from the pooled counts. cell_dcv_extrasynaptic_axon_frac / _dend_frac are
   # PER-DCV fractions over the pooled compartment-assigned DCVs; the producer
   # (panels_dcv_extrasynaptic_clusters.R; build_extrasynaptic_pool() rewrites the table alone)
   # writes the per-compartment DCV and extrasynaptic counts to this table.
@@ -3164,12 +2740,8 @@ local({
     }
     round(r$n_extra / r$n_dcv, 4)
   }
-  # FIGURE 3(i)'s THREE NUMBERS ARE COMPUTED, NOT PARSED (2026-10-25). They were read out of
-  # cell_dcv_load_structure_fafb_stats.txt, a panel replaced on the page by
-  # cell_dcv_partner_load_fafb and kept built only for these rows. The panel itself only takes
-  # medians of the table python/presynapse/dcv_load_structure_test.py writes, so the same medians are taken
-  # here from that table (R/figures/panels_load_structure.R (removed in 9763618cf8)'s `s` and `w`, re-implemented; that
-  # producer retired with its panel on 2026-10-25, so this is now the only implementation). Rounded to the 4 dp the sidecar printed.
+  # Three load-structure numbers, computed here as medians of the table python/presynapse/dcv_load_structure_test.py
+  # writes (the only implementation). Rounded to 4 dp.
   ls_csv <- "data/derived/presynapse/fafb_783_load_structure_ratios.csv"
   ls_tab <- if (!file.exists(ls_csv)) {
     warning("numbers.R: ", ls_csv, " ABSENT -- the dcv_load_excess_* rows are SKIPPED. Run ",
@@ -3192,49 +2764,17 @@ local({
                   function(l) unique(ls_tab$pre[ls_tab$label == l]))
     length(Reduce(intersect, ids))
   }
-  # The vesicle-profile-family bridge statistics are COMPUTED (2026-10-25) by .dcv_group_bridge()
-  # (R/text/numbers_orphan_panels.R) from nt_x_dcv_family_banc.csv, not parsed from the
-  # soma_dcv_family_peptide_lists_banc sidecar. NULL (warned) when an input is missing.
+  # The vesicle-profile-family bridge statistics are computed by .dcv_group_bridge()
+  # (R/text/numbers_orphan_panels.R) from nt_x_dcv_family_banc.csv. NULL (warned) when an input is missing.
   grp <- .dcv_group_bridge()
   gv  <- function(k) if (is.null(grp)) NA_real_ else grp[[k]]
 
   rows <- list(
-    # FIGURE 4e's COHORT SIZE, added 2026-08-24. The Doc quotes it as "the 355 DCV-rich neurons
-    # of [stale pointer to OLD figure 4e; today's figure 4 is the wiring page -- cite by ASSET]" and 355 is stale by an order of magnitude: the cohort grew when the
-    # 400-neuron sample cap was lifted.
-    #
-    # I FIRST ADDED A SECOND ROW HERE FOR THE DOC'S OTHER FIGURE-4 COUNT, "349 DCV-rich
-    # neurons ... spanning the full range of the segregation index", and it was wrong twice
-    # over. It duplicated `dcv_rich_segregation_n`, which has existed all along and is the
-    # identity applyDocEdits.gs already stages that sentence against -- so the paper would have
-    # carried two variables for one quantity. And it took its value from
-    # cell_dcv_placement_vs_segregation_stats.txt, which is dated 2026-08-21 and still reports
-    # 349, i.e. it predates the cap being lifted. The tell was there to read: 349 < 400.
-    # `dcv_rich_segregation_n` recomputes from the live per-neuron CSV and gets 3,834 AT THE TIME.
-      # BOTH FIGURES IN THIS PARAGRAPH ARE NOW STALE, checked 2026-09-10. The sidecar no
-      # longer reports 349 -- it was regenerated 2026-09-04 and again 09-09 and now says 6,809 --
-      # and `dcv_rich_segregation_n` is 6,809 too, not 3,834. The two AGREE today, so the
-      # cross-check below passes; what rotted is the worked example, not the mechanism.
-      # The irony is the point: this paragraph's own moral is "a number transcribed out of a text
-      # file is a number that can go stale silently", and it then transcribed two numbers into
-      # itself. Quote the ROW and the SIDECAR by name in future, not their values.
-    #
-    # The comment on that row already said why, in as many words: "not copied from its sidecar
-    # -- a number transcribed out of a text file is a number that can go stale silently." I
-    # read the sidecar anyway. Hence this row reads the CSV too, and only cross-checks against
-    # the panel.
-    # THE PER-NEURON MEDIAN AND IQR, added 2026-08-24. The Doc's SIFa sentence quotes "median
-    # 48%, interquartile range 42-59%" as plain text, pre-cap and unlinked, so it cannot refresh.
-    #
-    # THESE ARE NOT cell_dcv_extrasynaptic_frac, and the near-identical values are exactly why
-    # that matters: the pooled PER-DCV fraction is 49.9% and the PER-NEURON median is 49.4%.
-    # Two different quantities that happen to land half a point apart -- quote one for the other
-    # and nothing looks wrong. The Doc's sentence is about where a NEURON sits among neurons, so
-    # it wants the per-neuron median.
-    #
-    # Worth knowing: lifting the 400-neuron sample cap moved these barely at all (48 -> 49.4,
-    # IQR 42-59 -> 43-58) across an 11x larger cohort. The old sample was not biased; it was
-    # just small, which is why only the n and the rank language needed correcting.
+    # The cohort size of the placement-vs-segregation analysis. `dcv_rich_segregation_n` is the one variable for
+    # this quantity; this row reads the per-neuron CSV and only cross-checks against the panel's sidecar.
+    # The per-neuron median and IQR. These are not cell_dcv_extrasynaptic_frac: the pooled per-DCV fraction
+    # and the per-neuron median are different quantities with similar values. A sentence about where a
+    # neuron sits among neurons wants the per-neuron median.
     list("cell_dcv_extrasynaptic_median_frac", {
            f <- "data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv"
            if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- row SKIPPED.", call. = FALSE); NA_character_ }
@@ -3281,16 +2821,9 @@ local({
     # The compartment split, quoted in Results as "only 19% of axonal DCVs ... against 60% of
     # dendritic ones". PER-DCV distance fractions: recomputing them from the per-neuron
     # ext_/syn_ columns gives 56%/81%, a different quantity, so they must come from the panel.
-    # FIGURE 3(i), the position-conditioned excess (external review C4, 2026-09-10). These
-    # REPLACE nothing -- the retired F ratios were never given var/ rows; the legend quoted
-    # "33x" and "2.2x" as literals, which is how they survived the statistic being invalid.
-    # RE-AIMED 2026-09-18. ASB re-cut the panel on 2026-09-17 so the partner arms are measured
-    # WITHIN ONE COMPARTMENT AT A TIME, and the page became figure 3. The parses below still
-    # resolve -- "^Partner cell type" now matches the WITHIN THE AXON line first, which is the
-    # arm the panel draws, and "^Paired over the" now counts the three-arm cohort -- so the
-    # VALUES follow the sidecar on the next run. It is the DESCRIPTIONS that had rotted: they
-    # said "over the whole neuron" (the pooled arm, which is no longer drawn), quoted a p-value
-    # and a partner-neuron excess from the superseded cohort, and called the page figure 4.
+    # Figure 3(i), the position-conditioned excess. The partner arms are measured within one compartment
+    # at a time: "^Partner cell type" matches the within-the-axon line first, which is the arm the panel
+    # draws, and "^Paired over the" counts the three-arm cohort.
     list("dcv_load_excess_compartment", ls_med("compartment"), "auto",
          paste("The median EXCESS of variance in log10 presynaptic DCV load explained",
                "by the axon/dendrite split, over a null that permutes the label within spatial",
@@ -3317,9 +2850,7 @@ local({
     list("cell_dcv_extrasynaptic_dend_frac", es_frac("dendrite"), "auto",
          paste("The same for DENDRITIC DCVs. The dendrite carries few DCVs in absolute",
                "terms; the contrast is in their placement, not their number.")),
-    # motor_family_null_frac/_sd RETIRED 2026-09-03 with the rest of the motor_family_*
-    # family: the census family space is gone and S13(e)'s max-share null on
-    # (i)'s partition replaced it (community_motor_concentration_pct).
+    # The motor concentration uses S13(e)'s max-share null on (i)'s partition (community_motor_concentration_pct).
     # Hemilineage and transmitter association with vesicle-profile group.
     list("dcv_group_hemilineage_v", gv("v_hemi"), "auto",
          paste("Cramer's V for hemilineage x vesicle-profile family across BANC cell types --",
@@ -3334,12 +2865,7 @@ local({
     df <<- add_row(df, r[[1]], r[[2]], r[[3]], r[[4]])
   }
 
-  # ASB, 2026-08-21: "Some of my comments that say 'hyperlink' are on a number that numbers.R
-  # should be MODIFIED TO PRODUCE." These four are exactly that. The commented span reads
-  # "Cramer's V = 0.74, permutation P < 5e-5 across 175 cell types in 52 hemilineages" and
-  # "V = 0.27, P = 0.03" -- so the V's had variables and everything ELSE in the same sentence
-  # did not. A statistic whose effect size is a live variable and whose P and n are typed
-  # constants is half-wired, and the typed half is the half that goes stale silently.
+  # The P and n beside each Cramer's V, so the whole statistic is linked, not only the effect size.
   n_types <- gv("n_types")
   n_hemi  <- gv("n_hemi")
   p_nt    <- gv("p_nt")
@@ -3347,8 +2873,8 @@ local({
     "BANC cell types entered into the hemilineage x vesicle-profile-family test. Quote it with dcv_group_hemilineage_v.")
   if (!is.na(n_hemi)) df <<- add_row(df, "dcv_group_hemilineage_n_hemilineages", n_hemi, "auto",
     "Hemilineages those types span (each contributing >= 2 types).")
-  # SOURCE (2026-11-19): permutation floor of the hemilineage x family test (sidecar
-  # soma_dcv_family_peptide_lists_banc). AUTO CANDIDATE: add the hemilineage permutation to .dcv_group_bridge()
+  # Source: permutation floor of the hemilineage x family test. Could be computed by adding the hemilineage
+  # permutation to .dcv_group_bridge()
   # (numbers_orphan_panels.R), which already permutes for p_nt.
   if (!is.na(p_nt)) df <<- add_row(df, "dcv_group_nt_p", p_nt, "auto",
     "Permutation P for predicted fast transmitter x vesicle-profile family -- the weaker of the two bridges. Quote with dcv_group_nt_v.")
@@ -3380,30 +2906,9 @@ local({
             "understate the enrichment threefold. Asset",
             "`fca_muscle_npr_expression_singlecell`."))
   }
-  # --- How big is a DCV? (added 2026-08-24, answering Am Zee's Doc comment) -----------------
-  # Am Zee: "not sure if we should specify the size since I am not sure we have an idea of the
-  # size range across the entire brain. Are we able to estimate the size of DCVs (or a size
-  # range)?" We can, over every detection rather than a sample -- 51.5M in BANC, 21.1M in FAFB.
-  # BANC is the one to quote: it is the larger set, spans brain and nerve cord, and is the
-  # dataset whose pixel basis is corroborated by two independent routes.
-  dia <- tryCatch(.rd_csv("data/derived/dcv_appearance/dcv_diameter_summary.csv", show_col_types = FALSE),
-                  error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
-  if (!is.null(dia) && "banc" %in% dia$dataset) {
-    b <- dia[dia$dataset == "banc", ][1, ]
-    f <- dia[dia$dataset == "fafb", ][1, ]
-  }
-  # --- SIFaR prevalence across atlases (added 2026-08-24) -----------------------------------
-  # The Doc's SIFa paragraph reads "SIFaR transcript is detected in [XXX%] of optic lobe
-  # neurons, 3.0% of adult central-brain neurons and [18.9%] of pupal nerve-cord cells". Two of
-  # those three were PLAIN TEXT carrying ASB's `hyperlink` comment and the third was a literal
-  # `var/hyperlink` placeholder URL, which resolves as MALFORMED rather than merely stale. Both
-  # computable values are recovered here FROM THE TRACKED TABLE THAT PRODUCED THEM, so the
-  # prose follows the analysis instead of remembering it.
-  sr_vnc <- tryCatch(.rd_csv("data/derived/sifa/sifar_vnc_hemilineage.csv", show_col_types = FALSE),
-                     error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
-  if (!is.null(sr_vnc) && all(c("n", "sifar_pct") %in% names(sr_vnc))) {
-    v <- stats::weighted.mean(sr_vnc$sifar_pct, sr_vnc$n, na.rm = TRUE)
-  }
+  # --- SIFaR prevalence across atlases ------------------------------------------------------
+  # SIFaR detection in optic lobe, adult central-brain and pupal nerve-cord cells, read from the
+  # tracked tables that produced them.
   sr_cb <- tryCatch(.rd_csv("data/derived/single_cell/allen_autocrine_pairs.csv", show_col_types = FALSE),
                     error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   if (!is.null(sr_cb)) {
@@ -3421,23 +2926,22 @@ local({
               format(r$n_rec[1], big.mark = ","), format(r$n_cells[1], big.mark = ","),
               100 * r$n_rec_ds[1] / r$n_cells_ds[1]))
   }
-  # The optic-lobe third, NO LONGER OWED (computed 2026-08-24). It needed one pass over the
-  # Kurmangaliyev atlas because the committed optic-lobe tables carry peptides and machinery
-  # genes only, no receptors -- python/single_cell/optic_lobe_sifar.py does it, same raw >= 1 read rule and
+  # The optic-lobe third needs one pass over the Kurmangaliyev atlas, because the committed optic-lobe
+  # tables carry peptides and machinery genes only, no receptors: python/single_cell/optic_lobe_sifar.py,
+  # same raw >= 1 read rule and
   # same class == "N" cohort as its two neighbours.
   #
-  # AND THE POOLED NUMBER NEEDS ITS RANGE BESIDE IT, which is why there are two rows. SIFaR in
+  # The pooled number needs its range beside it, hence two rows. SIFaR in
   # this atlas is enormously stage-dependent: 1.2% at 24 h APF, rising to 82.0% at 84 h, then
   # collapsing to 4.9% at 96 h. So 25.8% is a weighted average over whichever stages happened to
   # be sequenced most deeply (48 h alone is 57,002 of 162,709 neurons), and quoting it beside
   # "3.0% of ADULT central-brain neurons" without the range would be the more misleading half of
   # a true sentence.
   #
-  # THE 96 h COLLAPSE IS REAL, NOT A BATCH EFFECT, and that was worth checking rather than
-  # assuming: the atlas's two sets are sampled unevenly across stages (36/60/84 h are DGRP only),
-  # so stage is confounded with set by construction. Split by both, the sets AGREE wherever both
+  # The 96 h collapse is not a batch effect: the atlas's two sets are sampled unevenly across stages (36/60/84 h are DGRP only),
+  # so stage is confounded with set by construction. Split by both, the sets agree wherever both
   # were sampled at 48 h (20.3 vs 17.8%), 72 h (60.5 vs 68.3%) and 96 h (6.0 vs 4.0%) -- the
-  # collapse reproduces INDEPENDENTLY in each genotype. (They disagree only at 24 h, 3.07% vs
+  # collapse reproduces independently in each genotype. (They disagree only at 24 h, 3.07% vs
   # 0.08%, where detection is near the floor anyway.) Reproducibility across independent copies
   # is this project's own filter for signal, and here it passes.
   sr_ol <- tryCatch(.rd_csv("data/derived/optic_lobe/kurmangaliyev_sifar.csv", show_col_types = FALSE),
@@ -3452,10 +2956,7 @@ local({
     }
   }
   # ---------------------------------------------------------------------------------------
-  # FIGURE 5's CUT PANEL, NOW COMPUTED HERE (cut 2026-09-25; computed 2026-10-25). ASB cut
-  # `soma_dcv_efferent_rich_banc` from the page -- *"We do not really need 5a"* -- because four
-  # percentages are a sentence rather than a panel. Until 2026-10-25 these rows parsed that panel's
-  # `_stats.txt`, so the panel stayed BUILT only as their source. They now call the producer's own
+  # Efferent DCV-rich percentages (a sentence, not a panel), from the producer's own
   # `.en_efferent_rich_data()` (R/figures/panels_efferent_neuroendocrine.R, sourced into its own
   # environment: constants and functions only, nothing is built or saved), which is the one
   # definition of the four groups and of the type-median DCV-rich call -- so nothing is copied.
@@ -3489,8 +2990,7 @@ local({
                         "panels_efferent_neuroendocrine.R -- the panel that drew it was CUT from",
                         "figure 4 on 2026-09-25 (ASB), so quote the number, never the figure."),
                   tg[1], format(g$n, big.mark = ",")))
-        # PERCENTAGE FORM for narrative text (ASB 2026-11-04: "Some numbers are words, e.g. 'a third', let's not do
-        # that, let's have percentages"). The words form (dcv_rich_share_words_*) was retired 2026-11-19: no var/ link in the live Doc.
+        # Percentage form for narrative text (percentages, not words such as "a third").
         df <<- add_row(df, paste0("dcv_rich_share_pct_", tg[2]), sprintf("%.0f%%", g$pct), "auto",
           sprintf("Percentage of BANC %s cell types whose median somatic DCV density is above the DCV-rich threshold, rounded to a whole percent.%s",
                   tg[1], if (tg[2] == "motor_efferent") " Summary; Results; Discussion." else ""))
@@ -3500,20 +3000,13 @@ local({
     }
   }
 
-  # np_metric_peptide_accuracy RETIRED 2026-09-03 with the rest of the np_metric_peptide_*
-  # family: the figure-5(a) classifier panel it described is no longer drawn.
-  # Git history keeps the row and python/np_metric_top1_accuracy.py (removed in aeac5733bf).
 })
 
 # --- Figure 7 / S20: the neuromodulation thought experiment -- see R/text/numbers_neuromodulation.R -----
-# REPLACED 2026-10-13 (ASB: "If the older model comparison is no longer valid, then we need to update
-# numbers.R to the most valid calculations"). The block that stood here described the RETIRED three-model
-# comparison (LIF / linear / traversal on the BANC count>=5 graph; 17 rows in numbers.csv). No `var/` link
-# in the Doc cited any of its rows and no page draws that analysis. Its 53 replacements are computed from the
-# tables Figure 7 and S20 draw, in their own file so they can be run and checked without recomputing the
-# rest of the paper. Git history keeps the old block.
+# Computed from the tables Figure 7 and S20 draw, in their own file so they can be run and checked without
+# recomputing the rest of the paper.
 source("R/text/numbers_neuromodulation.R", local = TRUE)
-# DCV-rich BANC types with no neuron in the screen's wiring graph (2026-11-24, Methods): rich = screened + efferent + absent.
+# DCV-rich BANC types with no neuron in the screen's wiring graph (Methods): rich = screened + efferent + absent.
 # Read from the two tables section (h) of numbers_neuromodulation.R reads.
 local({
   f_sb <- "data/derived/influence/neuromod_screen_final_unsigned_sil_banc.csv"
@@ -3609,11 +3102,9 @@ local({
 # natalisin top at 19.2x -- a number retracted the same day as pure ambient.
 
 # =============================================================================
-# PLAIN-TEXT NUMBERS GIVEN A VARIABLE (2026-10-07, ASB: "Scan the gdoc for non-hyperlinked
-# numbers ... make sure they get their var link"). Each row below is a statistic the Doc quoted
-# as plain text that is machine-written somewhere in this tree; the row is the source, and the
-# Doc span was hyperlinked to it the same day (manuscript/preprint/addNumberLinks18.gs). Every value
-# is READ, never typed; a sidecar whose line goes missing leaves the row NA and the link red.
+# STATISTICS THE MANUSCRIPT QUOTES THAT ARE MACHINE-WRITTEN ELSEWHERE IN THIS TREE. The row is the
+# source and the manuscript links it. Every value is read, never typed; a sidecar whose line goes
+# missing leaves the row NA and the link red.
 # =============================================================================
 local({
   rd  <- function(f) if (file.exists(f)) readLines(f, warn = FALSE) else NULL
@@ -3638,7 +3129,7 @@ local({
               "The BANC Youden cut against its protein-level positive types, retained for audit (not the cut the paper uses). Methods quotes it ('under BANC's own Youden cut ... (8.28e-3), 15.2% of BANC cell types'; the share is banc_own_youden_dcv_rich_types_frac).") |>
       add_row("banc_threshold_specmatched_audit", formatC(th$banc_threshold_specmatched_audit, format = "e", digits = 2) |> sub(pattern = "e-0", replacement = "e-"), "auto",
               "The earlier specificity-matched BANC cut, retained for audit. Methods.")
-    # ---- the 2026-10-23 rule: BANC reference cut at the plateau start; FAFB by concordance with BANC (ASB) ----
+    # ---- the rule: BANC reference cut at the plateau start; FAFB by concordance with BANC ----
     if (!is.null(th$banc_plateau_se)) {
       df <<- df |>
         add_row("banc_dcv_rich_types_frac_rule", sprintf("%.1f%%", th$banc_rich_pct_at_cut), "auto",
@@ -3656,7 +3147,7 @@ local({
         add_row("fafb_concordance_sens", sprintf("%.0f%%", 100 * th$fafb_concordance_sens), "auto",
                 "Share of FAFB's own protein-level positive cell types above the BANC-derived FAFB cut: the independent check on FAFB. Methods.")
     }
-    # ---- since 2026-11-28 the threshold is fitted on soma NP-DCV density; the same rule on all-DCV density is
+    # ---- the threshold is fitted on soma NP-DCV density; the same rule on all-DCV density is
     # kept in the RDS (th$all_dcv, th$all_dcv_comparison_<ds>) for the Methods comparison ----
     if (is.null(th$all_dcv) || is.null(th$all_dcv_comparison_banc)) {
       warning("numbers.R: data/thresholds/peptidergic_threshold.rds has no all-DCV comparison (fitted before 2026-11-28?) -- all_dcv_threshold_* rows NOT written.",
@@ -3738,26 +3229,21 @@ local({
               "% of BANC soma detections whose core (mask eroded by one 16 nm pixel) is darker than the adjacent ring (two-pixel dilation annulus). Asset soma_dcv_dense_core_by_percentile_combined.") |>
       add_row("banc_core_darker_lt1_pct", sprintf("%.0f", br("BANC", "<1")), "auto",
               "Percentage of soma DCV detections whose core (mask eroded by one 16 nm pixel) is darker than the surrounding two-pixel ring, in BANC neurons below the 1st percentile of somatic DCV density.") |>
-      # On the 10-27 export the weakest BANC bracket is the TOP one, which the legend now quotes
+      # The weakest BANC bracket is the top one, which the legend quotes
       add_row("banc_core_darker_gt99_pct", sprintf("%.0f", br("BANC", ">99")), "auto",
               "Percentage of soma DCV detections whose core (mask eroded by one 16 nm pixel) is darker than the surrounding two-pixel ring, in BANC neurons above the 99th percentile of somatic DCV density.")
   }
 
-  # -- the error-class shares as PERCENTAGES (the Doc quotes 25.1% / 19.6%; the fraction rows stay)
-  rk <- rd("figures/figure_2/links/figure_2_review_class_composition_stats.txt")
-
   # -- the appearance corpus and the neuron layout (figure 2d, 2i/j)
-  # RE-POINTED 2026-10-29: figure 2(a) draws appearance_map_corpus_banccelldark3 (manifest); this
-  # read umap_quad_known_peptide_banc's "DCV map" line, which describes S11's retired BANC-soma layout sample.
+  # Figure 2(a) draws appearance_map_corpus_banccelldark3 (manifest).
   uq <- rd("figures/figure_2/links/cell_dcv_metric_class_umap_banc_core3_stats.txt")
   if (!is.null(uq)) {
     df <<- df |>
       add_row("appearance_corpus_vesicles", cm(num(uq, "^crops: ")[1]), "auto", "DCV crops in the appearance corpus drawn on the placement-class map (BANC whole cell, asset cell_dcv_metric_class_umap_banc_core3). Results.") |>
       add_row("appearance_corpus_neurons", cm(num(uq, "^neurons: ")[1]), "auto", "Number of BANC neurons that the whole-cell DCV image crops drawn on the placement-class map come from. Legends; Methods.")
   }
-  # RE-POINTED 2026-10-29: figure 2(i) now draws neuron_embedding_cosine_supcon_banc (the redesigned
-  # vision NP-set repertoires; figure_2.manifest.json), so the count is that panel's sidecar "bank: ...; neurons N"
-  # line. It was the _banccelldark3 metric-class layout's row count, which no page draws since the redesign.
+  # Figure 2(i) draws neuron_embedding_cosine_supcon_banc (vision NP-set repertoires; figure_2.manifest.json), so
+  # the count is that panel's sidecar "bank: ...; neurons N" line.
   ne_f <- "figures/figure_2/links/neuron_embedding_cosine_supcon_banc_stats.txt"
   ne_l <- if (file.exists(ne_f)) grep("^bank: ", readLines(ne_f, warn = FALSE), value = TRUE)[1] else NA_character_
   ne_n <- if (is.na(ne_l)) NA else suppressWarnings(as.numeric(gsub(",", "", sub("^.*; neurons ([0-9,]+);.*$", "\\1", ne_l))))
@@ -3767,11 +3253,9 @@ local({
       "Neurons placed in the neuron-level repertoire embedding of figure 2i (BANC whole cell, neurons with >= 10 vision NP-set detections; asset neuron_embedding_cosine_supcon_banc). Results.")
 
   # -- the communities of figure 2(j): motor and visceral/circulatory concentration
-  # RE-POINTED 2026-10-29: figure 2(j) draws celltype_embedding_supcon_banc (manifest), whose sidecar
-  # carries the efferent-concentration test as JSON. These rows came from data/derived/dcv_appearance/cluster_identity_types.csv,
-  # the OLD metric-class embedding whose communities S10 still draws (S10's own rows are s10a_* / s10b_*).
-  # THE CLAIM CHANGES, not only the numbers: motor types concentrate (p 0.001); visceral/circulatory do NOT
-  # (p 0.38). The Doc sentence quoting both as concentrating must change with the numbers.
+  # Figure 2(j) draws celltype_embedding_supcon_banc (manifest), whose sidecar carries the efferent-concentration
+  # test as JSON (S10's metric-class communities have their own rows, s10a_* / s10b_*). Motor types concentrate;
+  # visceral/circulatory types do not.
   ce_f <- "figures/figure_2/links/celltype_embedding_supcon_banc_stats.txt"
   ce_l <- if (file.exists(ce_f)) grep("^efferent concentration", readLines(ce_f, warn = FALSE), value = TRUE)[1] else NA_character_
   ce <- if (is.na(ce_l)) NULL else tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", ce_l)), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
@@ -3793,9 +3277,8 @@ local({
   }
 })
 
-# FIGURE S17(b), THE DCV-RICH MOTOR ANATOMY: its legend quoted "408 neurons across 111 cell
-# types, 65 brain, 343 cord" as plain text, and the panel had moved to 412 / 113 / 65 / 347 under
-# it (2026-10-09). Read from the panel's stats sidecar, which the builder rewrites on every run.
+# FIGURE S17(b), THE DCV-RICH MOTOR ANATOMY: neuron, cell-type, brain and cord counts, read from the
+# panel's stats sidecar, which the builder rewrites on every run.
 .mna <- "figures/figure_1/links/soma_dcv_motor_anatomy_banc_stats.txt"
 if (!file.exists(.mna)) {
   warning("numbers.R: ", .mna, " ABSENT -- the motor_anatomy_* rows are SKIPPED (carried forward ",
@@ -3809,12 +3292,11 @@ if (!file.exists(.mna)) {
             "Number of BANC neurons belonging to DCV-rich motor cell types (median somatic DCV density above the BANC DCV-rich threshold), all drawn.")
 }
 
-# NB these blocks sit AFTER the `df$value <- mapply(fmt, ...)` pass above, so every value is passed
-# through fmt() here by hand -- without it a _frac row reaches the Doc as "0.217" (it did, 2026-10-09).
-# PROC-R IN INDIRECT FLIGHT MUSCLE (added 2026-10-09). Its siblings procr_cardiomyocyte_frac and
-# procr_head_muscle_frac sit inside the motor-neuron block above, which is SKIPPED (carried forward)
-# whenever the per-cell motor cache is offline -- as it is on this machine. The muscle table itself is
-# tracked, so this row stands alone and is computed every run.
+# These blocks sit after the `df$value <- mapply(fmt, ...)` pass above, so every value is passed
+# through fmt() here by hand; otherwise a _frac row reaches the Doc as a bare fraction.
+# PROC-R IN INDIRECT FLIGHT MUSCLE. Its siblings procr_cardiomyocyte_frac and procr_head_muscle_frac
+# sit inside the motor-neuron block above, which is skipped (carried forward) when the per-cell motor
+# cache is offline. The muscle table itself is tracked, so this row stands alone and is computed every run.
 .mmi <- "data/single_cell/fca_muscle_npr_expression.csv"
 if (!file.exists(.mmi)) {
   warning("numbers.R: ", .mmi, " ABSENT -- procr_ifm_frac SKIPPED (carried forward).", call. = FALSE)
@@ -3825,10 +3307,8 @@ if (!file.exists(.mmi)) {
                 "Proc-R detection fraction in FCA indirect flight muscle (GSE218661 body) -- the LOWEST of the eight muscle populations drawn. Legend; asset `fca_muscle_npr_expression_singlecell`.")
 }
 
-# NPLP1 DETECTION PER REGION, AND THE PROCESSING-ENZYME RANGE (added 2026-10-09). ASB's denominator
-# for the Results' "(XXX% also express Nplp1 across the optic lobe, central brain and nerve cord
-# transcriptomes)": "across the allen, kurmangaliyev and cachero datasets, % of cells with 1 Nplp1
-# transcript or more". Read from data/derived/single_cell/rule_candidate_rates.csv, the table figure 1(f)'s rule
+# NPLP1 DETECTION PER REGION, AND THE PROCESSING-ENZYME RANGE. The denominator: across the Allen,
+# Kurmangaliyev and Cachero datasets, % of cells with >= 1 Nplp1 transcript. Read from data/derived/single_cell/rule_candidate_rates.csv, the table figure 1(f)'s rule
 # comparison draws (python/dcv_appearance/rule_candidate_rates.py), so the body number and the panel cannot
 # disagree. Every cell is thinned to the common 2,817 UMI depth before "detected" is asked, which
 # is what makes the three atlases comparable; the per-region rows are the panel's own bars.
@@ -3856,8 +3336,8 @@ if (!file.exists(.rc)) {
               paste0("Denominator of nplp1_detected_", .k, "_frac: ", .r, " cells at or above the thinning depth."))
   }
   # "the processing enzymes range from 6% to 97% by gene and region" -- the min and max detection
-  # over the six processing genes x three regions in the same table (Pal1 in the optic lobe; 7B2 in
-  # the central brain, when this was written). The release genes (IA-2, Cadps) are not in the range.
+  # over the six processing genes x three regions in the same table. The release genes (IA-2, Cadps)
+  # are not in the range.
   .rc_pe <- .rc_t[.rc_t$rule %in% c("amon", "svr", "Phm", "Pal1", "Pal2", "7B2"), ]
   stopifnot(nrow(.rc_pe) == 18L)
   df <- df |>
@@ -3869,8 +3349,7 @@ if (!file.exists(.rc)) {
             "Sequencing depth (UMI per cell) to which every single-cell atlas cell is thinned before a transcriptomic detection rule is applied.")
 }
 
-# EDITORIAL PASS 2 (2026-10-09 evening): plain-text statistics the body and Methods quote that had
-# no row. Each is read from a tracked sidecar or table, never typed. Passed through fmt() by hand
+# Statistics the body and Methods quote, each read from a tracked sidecar or table, never typed. Passed through fmt() by hand
 # because this block sits after the fmt pass (see the note above the Proc-R block).
 .eks <- "figures/figure_4/links/soma_dcv_efferent_known_split_banc_stats.txt"
 .eus <- "figures/figure_4/links/soma_dcv_efferent_unknown_split_banc_stats.txt"
@@ -3897,8 +3376,7 @@ if (!all(file.exists(.eks, .eus))) {
 }
 # The cohort is COUNTED from the segregation set the load cache is built over
 # (compute_presynapse_dcv_load.py load_neuron_set()), not parsed from the axon/dendrite load
-# sidecar: that sidecar dates from 2026-08-21 and still said 3,928 (v1), while the set has held
-# 3,966 since the 2026-09-11 rebuild (b933b00a3).
+# sidecar, which can lag the set.
 .seg <- "data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv"
 if (!file.exists(.seg)) {
   warning("numbers.R: ", .seg, " ABSENT -- placement_neurons_fafb SKIPPED (carried forward).", call. = FALSE)
@@ -3919,22 +3397,6 @@ if (!file.exists(.csr)) {
   }
 }
 
-# CONTRADICTIONS CORRECTED 2026-10-09 (ASB: "correct the contradictions"). Three statements in the
-# Doc disagreed with the machine record; each now reads a row from the record. fmt() by hand (post-pass).
-.cis <- "figures/figure_2/links/figure_2_cluster_identity_stats.txt"
-if (!file.exists(.cis)) {
-  warning("numbers.R: ", .cis, " ABSENT -- appearance_unknown_types SKIPPED (carried forward).", call. = FALSE)
-} else {
-  .cl <- grep("^cell types drawn:", readLines(.cis, warn = FALSE), value = TRUE)[1]
-  .n_drawn <- as.integer(gsub(",", "", sub("^cell types drawn: ([0-9,]+);.*", "\\1", .cl)))
-  .n_ver <- as.integer(sub(".*verified-neuropeptide: ([0-9]+).*", "\\1", .cl))
-  if (is.na(.n_drawn) || is.na(.n_ver)) warning("numbers.R: could not parse ", .cis, " -- appearance_unknown_types SKIPPED.", call. = FALSE) else
-    df <- add_row(df, "appearance_unknown_types", fmt("x", .n_drawn - .n_ver), "auto",
-                  paste0("DCV-rich cell types in the vesicle-appearance community analysis (figure 2k) with NO verified neuropeptide: the ",
-                         format(.n_drawn, big.mark = ","), " types drawn minus the ", .n_ver, " with a verified neuropeptide, read from the panel's sidecar. ",
-                         "Results: 'a first description of the N DCV-rich types whose neuropeptide is unknown'. NOT discovery_types_total (3,217), ",
-                         "which is the paper-wide discovery set over both connectomes by each dataset's threshold; this is the subset drawn in the appearance map."))
-}
 .inf <- "figures/figure_6/links/soma_dcv_influence_merged_banc_stats.txt"
 if (!file.exists(.inf)) {
   warning("numbers.R: ", .inf, " ABSENT -- clusters_top_target_retrocerebral SKIPPED (carried forward).", call. = FALSE)
@@ -3954,34 +3416,23 @@ if (!file.exists(.tev)) {
 
 
 # --- vesicle size in raw-EM pixels ------------------------------
-# ASB's sentence: "in an X,Y image, at 4 nanometer resolution, and with an average radius of XXX,
-# that is only XXX pixels per vesicle."
+# How many pixels a vesicle occupies in an X,Y image at 4 nm resolution.
 #
-# THREE THINGS THIS MEASURES, AND ONE IT DOES NOT.
+# Three things this measures, and one it does not.
 #  - `equiv_diam` in the BANC vesicle-feature table is the circle-equivalent diameter of `area_max`
-#    in the SAME units, verified: equiv_diam == 2*sqrt(area_max/pi) to a ratio of 1.000 and r = 1.
-#  - Those units are 8 nm PIXELS, not nanometres. Traced to the producing pipeline rather than
-#    assumed: dcv-segmentation `inference/configs/banc_888.yaml`, `global_dcvs.mip: [8, 8, 45]`.
-#  - The sentence's 4 nm is the IMAGING resolution of the raw EM, which is the right number for
+#    in the same units: equiv_diam == 2*sqrt(area_max/pi) to a ratio of 1.000 and r = 1.
+#  - Those units are 8 nm pixels, not nanometres (dcv-segmentation `inference/configs/banc_888.yaml`, `global_dcvs.mip: [8, 8, 45]`).
+#  - 4 nm is the imaging resolution of the raw EM, which is the right number for
 #    "how many pixels does a vesicle occupy in an X,Y image". The detector ran at 8 nm; the two
 #    must not be conflated.
-#  - WHAT IT IS NOT: a vesicle's 3-D diameter. 87.2% of the 51,456,929 detections (the pre-2026-10-21 table;
-#    41,542,120 since its rebuild, and the cache below predates that) span a SINGLE
-#    z-plane, so this is the cross-section of the detected DENSE CORE in one 45 nm section. It
-#    comes out at 36 nm across, well under the 60-120 nm usually quoted for a fly DCV, and that
-#    gap is expected from a random section through a sphere plus core-not-membrane segmentation.
-#    THE DOC SENTENCE SAID "radius of a vesicle" AND SHOULD NOT HAVE: it is the width of a core cross-section.
-#    STALE AS A WARNING, checked 2026-09-10 against doc_export_2026-09-09.json: the
-#    phrase is GONE -- "radius of a vesicle", "radius of the vesicle", "vesicle radius" and
-#    "diameter of a vesicle" all occur ZERO times, and so do "36 nm" and any `var/dcv_vesicle_size`
-#    link. The sentence this guarded no longer exists in the Doc, which does not quote the
-#    vesicle-size number at all. Kept as the RECORD of why the number is defined this way --
-#    a cross-section, not a 3-D diameter -- and rewritten in the past tense so it stops
-#    telling the next reader that the manuscript carries an error it does not.
+#  - What it is not: a vesicle's 3-D diameter. Most detections span a single z-plane, so this is the
+#    cross-section of the detected dense core in one 45 nm section. It comes out well under the
+#    60-120 nm usually quoted for a fly DCV, as expected from a random section through a sphere plus
+#    core-not-membrane segmentation. Never describe it as a vesicle radius.
 #
-# CACHED, because numbers.R is the LAST stage of build_paper.sh and runs every build. The source is
-# 41,542,120 rows (51,456,929 when data/thresholds/dcv_vesicle_size.rds was cached -- so that cache is on the
-# pre-rebuild table); the answer is one number. Delete data/thresholds/dcv_vesicle_size.rds to recompute.
+# Cached, because numbers.R is the last stage of build_paper.sh and runs every build. The source is
+# tens of millions of rows; the answer is one number. Delete data/thresholds/dcv_vesicle_size.rds to
+# recompute (the cache may predate the current detection table).
 .vf <- "data/derived/dcv_appearance/banc_dcv_vesicle_features.parquet"
 .vc <- "data/thresholds/dcv_vesicle_size.rds"
 if (file.exists(.vc) || file.exists(.vf)) {
@@ -3991,16 +3442,15 @@ if (file.exists(.vc) || file.exists(.vf)) {
           "The Doc sentence will show them as unresolved rather than stale.", call. = FALSE)
 }
 
-# ==== NUMBER AUDIT, 2026-10-14 ===============================================
-# ASB: "All numbers that can come from our data, should do." The body, Methods and every legend were
-# swept for numbers typed as plain text; each computed one is read here from the sidecar or table its
+# ==== NUMBERS FROM THE DATA ==================================================
+# Every number that can come from our data does. Each is read here from the sidecar or table its
 # producer writes. Parameters, literature values and names stay plain. Per-number decisions (anchor,
 # action, source) are in manuscript/preprint/number_audit_2026-10-14.tsv.
 if (exists("thr") && is.list(thr) && is.numeric(thr$threshold)) {
 } else warning("numbers.R (audit 2026-10-14): `thr` not in scope -- fafb_dcv_rich_threshold_sci SKIPPED.", call. = FALSE)
-# --- Body and Methods numbers that were typed as plain text (number audit, 2026-10-14) ---
-# ASB: "All numbers that can come from our data, should do." Each row reads the table or sidecar
-# the analysis writes; a missing source SKIPS its row with a warning, it never defaults.
+# --- Body and Methods numbers ---
+# Each row reads the table or sidecar the analysis writes; a missing source skips its row with a
+# warning, it never defaults.
 local({
   rdcsv <- function(f) if (file.exists(f)) utils::read.csv(f, stringsAsFactors = FALSE, check.names = FALSE) else {
     warning("numbers.R (audit 2026-10-14): ", f, " ABSENT -- its rows SKIPPED.", call. = FALSE); NULL }
@@ -4114,8 +3564,8 @@ local({
     paste("Spearman, per FAFB neuropil, of whole-cell DCVs per presynapse against presynapse-weighted mean",
           "soma DCV density. Asset cell_dcv_neuropil_direct_vs_soma_imputed_fafb.")) else
     miss("neuropil_direct_vs_imputed_rho_fafb", f)
-  # BANC, brain + nerve cord: what figure 1(k) draws since 2026-11-02 (ASB). The two FAFB rows above stay for the
-  # FAFB twin; their descriptions still say 1k until the page swaps (it falls back to FAFB until O2's table lands).
+  # BANC, brain + nerve cord: what figure 1(k) draws. The two FAFB rows above are for the FAFB twin
+  # (the page falls back to FAFB when the BANC table is absent).
   f <- "figures/figure_1/links/cell_dcv_neuropil_direct_vs_soma_imputed_banc_stats.txt"
   s <- rd(f)
   n_np  <- if (is.null(s)) NA else int_after(s, "^Neuropils: ")
@@ -4130,8 +3580,8 @@ local({
   if (is.finite(rho)) df <<- add_row(df, "neuropil_direct_vs_imputed_rho_banc", sprintf("%.2f", rho), "auto",
     "Spearman rho, across BANC neuropils (brain and nerve cord, at least 50,000 presynapses), between whole-cell DCVs per presynapse and the mean somatic DCV density of the neurons owning those presynapses.") else
     miss("neuropil_direct_vs_imputed_rho_banc", f)
-  # SOURCE (2026-11-19): constant NP_MIN_PRE_BANC in R/figures/panels_dcv_spatial_density.R:1198 (ASB
-  # 2026-11-02). AUTO CANDIDATE: read the constant (or its sidecar line) instead of typing it.
+  # Source: constant NP_MIN_PRE_BANC in R/figures/panels_dcv_spatial_density.R. Could read the constant
+  # (or its sidecar line) instead of typing it.
   df <<- add_row(df, "neuropil_direct_vs_imputed_min_presyn_banc", "50,000", "hardcoded",
     "Minimum number of presynapses for a BANC neuropil to enter the comparison of directly measured whole-cell DCVs per presynapse with soma-imputed DCV density. Methods.")
 
@@ -4145,9 +3595,8 @@ local({
     miss("genes_scanned", f)
 
   # ---- S4(e): gene ontology rank test over the same scan --------------------------------------
-  # No q < 0.05 count (ASB 2026-11-19): the paper reports the ranking as a trend and claims neither
-  # significance nor its absence; s4e_go_terms_q05 (447 under the retired gene-level test, 0 under the permutation null)
-  # is retired.
+  # No q < 0.05 count: the paper reports the ranking as a trend and claims neither
+  # significance nor its absence.
   f <- "data/derived/single_cell/hemilineage_gene_scan_go_rank.csv"   # python/single_cell/go_rank_enrichment_gene_scan.py
   go <- if (file.exists(f)) read.csv(f, stringsAsFactors = FALSE) else NULL
   if (!is.null(go) && nrow(go) > 0) {
@@ -4169,9 +3618,8 @@ local({
     miss("review_roc_celltypes", f)
 
   # ---- S1(l): left/right reproducibility of the visual-column DCV maps -------------------------
-  # COMPUTED (2026-10-25) by .ol_column_lr() (R/text/numbers_orphan_panels.R), which evaluates the
-  # producer's pure ol_column_dcv_table(write = FALSE) and .ol_lr_rho() from
-  # panels_ol_column_dcv.R; no longer parsed from cell_dcv_ol_column_map_fafb_stats.txt.
+  # Computed by .ol_column_lr() (R/text/numbers_orphan_panels.R), which evaluates the
+  # producer's pure ol_column_dcv_table(write = FALSE) and .ol_lr_rho() from panels_ol_column_dcv.R.
   f <- "R/figures/panels_ol_column_dcv.R (inputs data/fafb/column_assignment.csv.gz, data/cache/dcv_counts.rds, fafb.meta)"
   ol <- .ol_column_lr()
   r_cell <- ol$cell; r_soma <- ol$soma; r_den <- ol$soma_den
@@ -4218,10 +3666,10 @@ local({
   } else miss("trio_optic_overcall_fold", f)
 
   # ---- S5(i): birth-order test on Nplp1 detection, depth-matched -------------------------------
-  # NOT birthtime_peptide_score_paired_p: that row tests pep_sum MEDIANS; the panel tests per-hemilineage
-  # MEANS of Nplp1 detected after thinning to 2,817 UMI. Primary cells are sequenced deeper, so native
-  # depth overstated this (P 5.1e-5 native, until 2026-11-04). Every thinned test ran over seeds 1-100:
-  # the unsuffixed row is the MEDIAN over seeds, the row to quote; _min and _max are the spread; _seed1 is
+  # Not birthtime_peptide_score_paired_p: that row tests pep_sum medians; the panel tests per-hemilineage
+  # means of Nplp1 detected after thinning to 2,817 UMI. Primary cells are sequenced deeper, so native
+  # depth would overstate this. Every thinned test ran over seeds 1-100:
+  # the unsuffixed row is the median over seeds, the row to quote; _min and _max are the spread; _seed1 is
   # the draw the panel shows. Read from the tracked table, so this works where the atlas is absent.
   f <- "data/derived/single_cell/cachero_birthtime_nplp1_thinning.csv"
   d <- csv(f)
@@ -4258,7 +3706,7 @@ local({
   } else miss("s5i_birthtime_nplp1_* rows", f)
 
   # ---- S4(k): gene-pool sizes that cap the pooled count ----------------------------------------
-  f <- "figures/figure_1/links/s3f_pooled_pmf_stats.txt"
+  f <- "figures/figure_1/links/pooled_pmf_singlecell_stats.txt"
   s <- rd(f)
   tl <- if (is.null(s)) character(0) else grep("^\\|[0-9]+ *\\|", s, value = TRUE)
   if (length(tl)) {
@@ -4325,9 +3773,9 @@ local({
   } else miss("t1_crz_ozel_adult_pct", f)
 })
 
-# --- Group B: Figure 2 and Figures S8-S11 legend numbers (numaudit, 2026-10-14) ---------------
-# Every value is READ from the sidecar its panel's producer writes; a missing file or line leaves
-# the row ABSENT with a warning naming it, never a typed fallback. Formats follow the legend text.
+# --- Group B: Figure 2 and Figures S8-S11 legend numbers ---------------------------------------
+# Every value is read from the sidecar its panel's producer writes; a missing file or line leaves
+# the row absent with a warning naming it, never a typed fallback. Formats follow the legend text.
 local({
   rd <- function(f) {
     if (file.exists(f)) return(readLines(f, warn = FALSE))
@@ -4354,11 +3802,11 @@ local({
     df <<- add_row(df, name, value, "auto", desc)
   }
   L  <- "figures/figure_2/links/"
-  LC <- L   # the fafbcell stats moved here when figure_2_cell/ was retired, 2026-10-18 (ASB)
-  # RE-POINTED 2026-10-29: each row reads the sidecar of the asset its page DRAWS, per the page
-  # manifests (figures/figure_2/figure_2.manifest.json, figure_S11.manifest.json). After the redesign the
-  # plane-choice / metric-anatomy / metric-vector panels are S11(c)-(e) on _banccelldark3 (BANC whole cell), and
-  # figure 2(b)-(e) draw _banccelldark3 too; the un-suffixed sidecars were the retired BANC-soma family.
+  LC <- L   # the fafbcell stats sidecars live here
+  # Each row reads the sidecar of the asset its page draws, per the page manifests
+  # (figures/figure_2/figure_2.manifest.json, figure_S11.manifest.json). The plane-choice / metric-anatomy /
+  # metric-vector panels are S11(c)-(e) on _banccelldark3 (BANC whole cell), and figure 2(b)-(e) draw
+  # _banccelldark3 too; the un-suffixed sidecars are a BANC-soma family no page draws.
   B3 <- "_banccelldark3"
 
   # ---- Figure 2 ---------------------------------------------------------------------------------
@@ -4370,22 +3818,6 @@ local({
       pct0(num(cap(ln(s, "^sections=1: ", f), "^sections=1: ([0-9.]+)%"))),
       "Percentage of BANC whole-cell DCVs detected on a single EM section (of all DCVs in the corpus). Legend; asset dcv_plane_choice_banccelldark3.")
 
-  # ---- Methods "Per-DCV measurements", whole cell (request H.1, 2026-11-02) --------------------------------------
-  # Computed from the CORPUS SUMMARY the S11(c) sidecar is itself derived from (figure5_plane_choice.py
-  # --suffix _banccelldark3 writes it: one row per sections-spanned value, z_extent bincount over every detection),
-  # not by parsing the sidecar (ASB's rule). section rows = sum(sections x n_vesicles).
-  f <- "data/derived/dcv_appearance/sections_per_dcv_banccelldark3.csv"
-  h <- if (file.exists(f)) .rd_csv(f) else { warning("numbers.R group B: ", f, " ABSENT -- f2wc_* rows NOT written.", call. = FALSE); NULL }
-  if (!is.null(h)) {
-    n_det <- sum(as.numeric(h$n_vesicles)); 
-  }
-
-  # ---- Step 2g: grouping cell types by their DCV distributions (O2 script fig2_step2g/RESULTS.md; none passed) ----------
-  f <- "data/derived/dcv_appearance/clustering_screen_joint_leaderboard.csv"
-  lb <- if (file.exists(f)) .rd_csv(f) else { warning("numbers.R group B: ", f, " ABSENT -- fig2_typegroup_* rows NOT written.", call. = FALSE); NULL }
-  if (!is.null(lb)) {
-    pp <- toupper(as.character(lb$pass_pass)) == "TRUE"
-  }
 
   f <- paste0(L, "dcv_metric_anatomy", B3, "_stats.txt"); s <- rd(f)
 
@@ -4410,27 +3842,21 @@ local({
 
   f <- paste0(L, "heatmap_classes_metrics", B3, "_stats.txt"); s <- rd(f)
 
-  # RE-POINTED 2026-10-29: figure 2(j) is celltype_embedding_supcon_banc; its motor concentration
-  # p replaces the max of the old embedding's motor and neuroendocrine p (figure_2_cluster_identity_stats.txt, which
-  # describes the communities S10 still draws). Visceral/circulatory types are NOT concentrated there (p 0.38).
+  # Figure 2(j) is celltype_embedding_supcon_banc; this is its motor concentration p (S10's communities are in
+  # figure_2_cluster_identity_stats.txt). Visceral/circulatory types are not concentrated there.
   f <- paste0(L, "celltype_embedding_supcon_banc_stats.txt"); s <- rd(f)
   if (!is.null(s)) {
     el <- ln(s, "^efferent concentration", f)
   }
 
   # ---- Figure S8 --------------------------------------------------------------------------------
-  f <- paste0(L, "metric_dual_robustness_stats.txt"); s <- rd(f)
-
   f <- paste0(L, "bilateral_class_validation_stats.txt"); s <- rd(f)
   k <- ln(s, "^K: ", f)
-  # The same ratio under the name the Results' "[0.29] times" sentence links (page now S9c, asset
-  # bilateral_class_validation). The Results said "a third"; the measured ratio is 0.29.
+  # The same ratio under the name the Results' "[0.29] times" sentence links (page S9c, asset
+  # bilateral_class_validation).
 
-  f <- paste0(L, "review_class_composition_stats.txt"); s <- rd(f)
-
-  # COMPUTED (2026-10-25) from the producer's per-type rank table (tight block) by
-  # .pilot_lr_counts() (R/text/numbers_orphan_panels.R), no longer parsed from the
-  # pilot_lr_similarity_wide_ctx _panel_stats sidecar. NULL (warned) skips all four rows.
+  # Computed from the producer's per-type rank table (tight block) by .pilot_lr_counts()
+  # (R/text/numbers_orphan_panels.R). NULL (warned) skips all four rows.
   pl <- .pilot_lr_counts()
   if (!is.null(pl)) {
     x <- pl$k; n <- pl$n; z <- qnorm(0.975)
@@ -4454,20 +3880,14 @@ local({
 
   # ---- Figure S10 -------------------------------------------------------------------------------
   f <- paste0(L, "cluster_identity_density_banc_stats.txt"); s <- rd(f)
-  # The community NUMBER is a Leiden label, so a re-cut renames it (5 -> 4 on 2026-10-27, when the embedding
-  # was re-cut on the current threshold); the legend links it rather than typing it.
+  # The community number is a Leiden label, so a re-cut renames it; the legend links it rather than typing it.
 
   f <- paste0(L, "cluster_identity_super_class_banc_stats.txt"); s <- rd(f)
   m <- ln(s, "^motor community \\d+: ", f)
   te <- ln(s, "^top enrichments: ", f)
 
-  f <- paste0(LC, "figure_2_appearance_map_corpus_fafbcell_stats.txt"); s <- rd(f)
-
-  # BANC kinds with an agreeing FAFB WHOLE-CELL counterpart (2026-10-15). The Results quoted SEVEN;
-  # that 7 is figure5cell_class_correspondence_fafb.json -- the FAFB SOMA vocabulary (22 classes,
-  # 7 mutual pairs, 7/7 agree), whose page was retired (PROVENANCE). The whole-cell run is
-  # the _fafbcell file: 10 mutual pairs, 1 beating the metric-permutation null, error status
-  # agreeing on 6 against a per-pair chance of 0.60. Read the whole-cell value, not the soma one.
+  # BANC kinds with an agreeing FAFB whole-cell counterpart, from the _fafbcell file. Read the whole-cell
+  # value, not the FAFB soma vocabulary in figure5cell_class_correspondence_fafb.json.
   fj <- "data/derived/dcv_appearance/class_correspondence_fafbcell.json"
   cj <- if (file.exists(fj)) tryCatch(jsonlite::fromJSON(fj), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL }) else NULL
   if (is.null(cj)) warning("numbers.R group B: ", fj, " ABSENT/unreadable -- fafbcell_kinds_agree NOT written.", call. = FALSE)
@@ -4486,9 +3906,9 @@ local({
   f <- paste0(L, "peptide_class_matrices", B3, "_stats.txt"); s <- rd(f)   # S11 draws the _banccelldark3 asset (manifest)
 })
 
-# --- Figures 3, 4 and S12-S18: legend numbers that were plain text (numaudit group C, 2026-10-14) ---
-# Every value is READ from a sidecar its builder writes (or a tracked data table), never typed.
-# A missing file or an unmatched line leaves the row ABSENT with a warning naming it; the Doc
+# --- Figures 3, 4 and S12-S18: legend numbers ------------------------------------------------------
+# Every value is read from a sidecar its builder writes (or a tracked data table), never typed.
+# A missing file or an unmatched line leaves the row absent with a warning naming it; the Doc
 # then shows the link red, which is the correct failure.
 local({
   rd <- function(f) {
@@ -4508,7 +3928,7 @@ local({
   }
   num <- function(x) as.numeric(gsub(",", "", x))
   L3 <- "figures/figure_3/links/"
-  L4 <- "figures/figure_6/links/"   # trailing slash (restored 2026-11-01: missing since the 10-25 swap, so every L4 row was carried forward stale): every use is paste0(L4, "<file>") (lost in the 10-25 swap)
+  L4 <- "figures/figure_6/links/"   # trailing slash: every use is paste0(L4, "<file>")
   # ---------------- Figure 3 ----------------
   # (d) transit excess -- read from the labs subtitle, which prints the medians at the legend's 3 dp
   # (the _stats.txt carries 4 dp, and re-rounding +0.0575 there can land on +0.057).
@@ -4534,7 +3954,7 @@ local({
   if (!is.na(pd)) put("demand_scaling_p_dend", sprintf("%.0e", as.numeric(pd)),
       "P value of the partial Spearman correlation, across FAFB neurons, between a neuron's dendritic whole-cell DCV count away from presynapses and its dendritic presynapse count, with log10 dendritic cable length partialled out of both, to 1 significant figure.")
 
-  # (f) cluster share by type: R/text/numbers_dcv_packets.R since 2026-11-08 (packets)
+  # (f) cluster share by type: R/text/numbers_dcv_packets.R (packets)
 
   # (g) partner load
   pl <- rd(paste0(L3, "cell_dcv_partner_load_fafb_stats.txt"))
@@ -4569,7 +3989,6 @@ local({
       "Number of DCVs detected over the whole cell in the FAFB EPG example neuron.")
   put("exemplar_detections_llnv", nex("720575940622355894"),
       "Number of DCVs detected over the whole cell in the FAFB l-LNv example neuron.")
-  # s12b_cluster_cable_neurons retired 2026-11-08: S13(b) cable context dropped with the packet rebuild
   ax <- rd(paste0(L3, "cell_dcv_placement_axes_fafb_stats.txt"))
   ca <- grab(ax, "local cable calib[er][er]\\s+axon\\s+([0-9.]+)-fold", 1, "calibre axon")
   cd <- grab(ax, "local cable calib[er][er]\\s+axon\\s+[0-9.]+-fold\\s+dendrite\\s+([0-9.]+)-fold", 1, "calibre dendrite")
@@ -4594,7 +4013,7 @@ local({
   pn <- grab(ax, "Efferent rule[^\\n]*; ([0-9,]+) neurons with segments\\)", 1, "placement-axes neurons after the efferent rule")
   if (!is.na(pn)) put("placement_axes_neurons_fafb", pn,
       "Number of neurons in the placement-axes fit: FAFB neurons with somatic DCV density above the FAFB DCV-rich threshold and at least 100 DCVs, efferent neurons excluded. Methods.")
-  # s12d_cluster_cargo_*, f3e_offsyn_*, f3e_above_null_* retired 2026-11-08 (voxel clusters); packets: numbers_dcv_packets.R
+  # packet numbers: numbers_dcv_packets.R
 
   mc <- rd(paste0(L3, "cell_dcv_partner_mechanism_counts_fafb_stats.txt"))
   put("partner_sep_testable_types", grab(mc, "\\n([0-9,]+) testable types", 1, "testable types"),
@@ -4693,9 +4112,9 @@ local({
 })
 
 # --- Figure 5 and Figures S17-S21: plain-text legend numbers, read from the panels' sidecars ------
-# (2026-10-14 number audit, group D.) Every value is parsed from a line the panel's PRODUCER writes
-# into its `_stats.txt` or `.labs.tsv`; a missing file or line leaves the row ABSENT with a warning
-# naming it -- a red number in the Doc is the correct failure, a typed fallback is not.
+# Every value is parsed from a line the panel's producer writes into its `_stats.txt` or `.labs.tsv`;
+# a missing file or line leaves the row absent with a warning naming it (a red number in the Doc,
+# never a typed fallback).
 # Figure 7 / S20 legend numbers not already in R/text/numbers_neuromodulation.R are all parameters.
 local({
   L5  <- "figures/figure_4/links/"   # trailing slash: every use is paste0(L5, "<file>") (lost in the 10-25 swap)
@@ -4722,9 +4141,7 @@ local({
   put <- function(name, value, desc) if (!is.null(value) && length(value) == 1 && !is.na(value))
     df <<- add_row(df, name, value, "auto", desc)
 
-  # ---- Figure 5a: soma_dcv_efferent_identity_split_banc (the medians sentence is in its subtitle;
-  # this read the old known_split stem, whose .labs.tsv is no longer written, and carried the
-  # two rows forward silently until 2026-10-24) -------------------------------------------------
+  # ---- Figure 5a: soma_dcv_efferent_identity_split_banc (the medians sentence is in its subtitle) ----
   f <- paste0(L5, "soma_dcv_efferent_identity_split_banc.labs.tsv"); t <- rd(f)
   g <- grab(t, "medians ([0-9.]+) and ([0-9.]+)", f)
   f <- paste0(L5, "soma_dcv_efferent_known_split_banc_stats.txt"); t <- rd(f)
@@ -4733,12 +4150,10 @@ local({
       "Mann-Whitney P comparing median somatic DCV density between BANC efferent cell types known from light microscopy to be visceral or circulatory and those known to be motor, at the cell-type level.")
 
   # ---- Figure 5c: soma_dcv_efferent_count_vs_output_banc --------------------------------------
-  # COMPUTED, NOT PARSED (2026-10-25): the producer's own per-type table, `.ecvo_data()`
-  # (R/figures/panels_efferent_count_vs_output.R, sourced into its own environment -- constants and
-  # functions only), from data/derived/influence/efferent_cns_output.csv + banc.dcv.all. The panel is on no page
-  # (assemble_manuscript.R: "dropped, producer kept"), so it no longer has to be built for these.
-  # "Figure 5c legend" in the descriptions predates that drop and is left until the legend that
-  # quotes these is located.
+  # Computed, not parsed: the producer's own per-type table, `.ecvo_data()`
+  # (R/figures/panels_efferent_count_vs_output.R, sourced into its own environment; constants and
+  # functions only), from data/derived/influence/efferent_cns_output.csv + banc.dcv.all. The panel is on
+  # no page, so it does not have to be built for these.
   ecvo <- tryCatch({
     pe <- new.env(); sys.source("R/figures/panels_efferent_count_vs_output.R", envir = pe)
     pe$.ecvo_data()
@@ -4767,7 +4182,7 @@ local({
         "Number of BANC motor cell types in the nerve cord averaged in the summary of sensory influence by modality (other sensory channels silenced).")
   }
 
-  # ---- Figure 5j: soma_dcv_vc_andn_sharing_banc (added 2026-10-16; the UMAP moved to 5k) ------
+  # ---- Figure 5j: soma_dcv_vc_andn_sharing_banc ----------------------------------------------
   # No stats sidecar: the panel writes its counts into its own subtitle, so read the .labs.tsv.
   f <- paste0(L5, "soma_dcv_vc_andn_sharing_banc.labs.tsv"); t <- rd(f)
   g <- grab(t, "the ([0-9]+) AN/DN cell types supplying at least 2% of the input of 3 or more of the ([0-9]+) VC types.*?a median ([0-9]+)% of", f)
@@ -4781,11 +4196,10 @@ local({
   }
 
   # ---- Figure 5k: soma_dcv_efferent_sensory_influence_umap_banc -------------------------------
-  # COMPUTED, NOT PARSED (2026-10-25): the number embedded is the rows of the influence matrix the
+  # Computed, not parsed: the number embedded is the rows of the influence matrix the
   # producer's `.eiu_read()` keeps (non-zero influence from at least one sensory sub-class; it
   # warns on any it drops). The UMAP layout itself is not needed for the count, so the panel does
-  # not have to be built. "Figure 5k" is stale (figure_4.manifest.json does not draw it) and is
-  # left until the legend quoting it is located.
+  # not have to be built.
   eiu_n <- tryCatch({
     pe <- new.env(); sys.source("R/figures/panels_efferent_influence_umap.R", envir = pe)
     nrow(pe$.eiu_read()$M)
@@ -4796,8 +4210,7 @@ local({
       "BANC efferent neurons embedded on the UMAP of their (silenced, full-graph) influence from the sensory sub-classes. Legend.")
 
   # ---- Figure S17a: soma_dcv_motor_subclass_banc ----------------------------------------------
-  # NB the panel now draws every scored EFFERENT neuron (motor + visceral/circulatory); the legend's
-  # "every BANC motor neuron ... (n = 799)" predates that.
+  # The panel draws every scored efferent neuron (motor + visceral/circulatory).
   f <- paste0(L1, "soma_dcv_motor_subclass_banc.labs.tsv"); t <- rd(f)
   g <- grab(t, "somatic DCV score \\(n = ([0-9,]+)\\)", f)
   if (!is.null(g)) put("efferent_scored_neurons", big(g[1]),
@@ -4855,12 +4268,11 @@ local({
       "Number of BANC visceral or circulatory efferent cell types (rows) in the heatmap of sensory influence (other sensory channels silenced).")
 
   # ---- Figure S21d: soma_dcv_efferent_rich_poor_influence_banc --------------------------------
-  # COMPUTED, NOT PARSED (2026-10-25): the producer's pure helpers (`.erpi_influence()`,
+  # Computed, not parsed: the producer's pure helpers (`.erpi_influence()`,
   # `.erpi_density()`, `.erpi_stats()` in R/figures/panels_efferent_rich_poor_influence.R, sourced
-  # into their own environment -- nothing is built) on the cached silenced calculator table; no
+  # into their own environment; nothing is built) on the cached silenced calculator table; no
   # influence is solved here. The ratio and test counts are the same arithmetic as the producer's
-  # `fc_med` / `fc_max` / `n_sig`. "Figure S21d"/"S24d" are stale (the panel is on no page) and are
-  # left until the legend quoting these is located.
+  # `fc_med` / `fc_max` / `n_sig`.
   erpi <- tryCatch({
     if (!exists("banc.dcv")) stop("banc.dcv is not loaded")
     pe <- new.env(); sys.source("R/figures/panels_efferent_rich_poor_influence.R", envir = pe)
@@ -4887,15 +4299,12 @@ local({
   }
 })
 
-# --- 2026-10-15 batch-2 text suggestions ----------------------------------------
-# Twenty suggestions inserted into the Doc on the evening of 2026-10-15
-# ("Text suggestions batch 2") typed their numbers as plain text. Each row below reads that number
-# from the artefact that produced it, so the typed value can become a var/ link once ASB accepts the
-# suggestion. Producers: R/analysis/dcv_rich_prevalence_uncertainty.R (data/derived/a3_*),
+# --- Prevalence uncertainty, detection units, off-synapse clusters, motor baselines ------
+# Each row below reads its number from the artefact that produced it. Producers: R/analysis/dcv_rich_prevalence_uncertainty.R (data/derived/a3_*),
 # python/dcv_appearance/detection_units_cross_dataset.py (data/derived/detection_units_*), python/presynapse/offsyn_cluster_detector.py (data/derived/a5_*),
 # python/connectivity/motor_neuron_peptide_baseline.py (data/derived/a7_*), and live computation on banc.dcv where the paper's
-# own rule can be re-run here. NB the data/derived/ tables are untracked on 2026-10-15; every read WARNS
-# and skips when its table is absent (carry-forward then keeps the last value, loudly).
+# own rule can be re-run here. Every read warns and skips when its table is absent (carry-forward then
+# keeps the last value, with a warning).
 local({
   put <- function(name, value, desc, type = "auto") {
     if (is.null(value) || length(value) != 1 || is.na(value) || identical(value, "NA")) {
@@ -4915,7 +4324,7 @@ local({
                                               " values -- row SKIPPED.", call. = FALSE); return(NA_real_) }
     v
   }
-  # vintage check: a review table built on a different data vintage from today's loaders
+  # vintage check: a review table built on a different data vintage from the current loaders
   drift <- function(what, table_value, live_value, tol) {
     if (!is.na(table_value) && !is.na(live_value) && abs(table_value - live_value) > tol)
       warning(sprintf("numbers.R batch 2: %s is %.4g in the review table but %.4g live -- the table is ",
@@ -4956,7 +4365,7 @@ local({
       if (reg == "vnc") "nerve-cord" else "brain"))
   }
 
-  # ---- The FAFB/BANC neuron-share gap is the optic lobe (Results; Wei, Doc comment 2026-10-18) ----
+  # ---- The FAFB/BANC neuron-share gap is the optic lobe (Results) ----------------------------
   # dcv_rich_cells_frac (FAFB) is about half banc_brain_dcv_rich_type_neurons_frac although the TYPE shares
   # agree. Outside the optic lobe the neuron shares agree too; the optic lobe is most of the scored FAFB
   # brain and its columnar neurons are DCV-poor. Same type rule as rich_neurons(); OL = these super-classes.
@@ -4997,7 +4406,7 @@ local({
       "('FAFB about 1').", b1))
   }
 
-  # ---- Figure S12c legend (was figure 2a): DCVs spanning four or more sections --------------------------------------
+  # ---- Figure S12c legend: DCVs spanning four or more sections --------------------------------------
   f <- "figures/figure_2/links/dcv_plane_choice_banccelldark3_stats.txt"   # S11(c) draws this asset
   s <- if (file.exists(f)) readLines(f, warn = FALSE) else { warning("numbers.R batch 2: ", f, " ABSENT.", call. = FALSE); NULL }
 
@@ -5008,12 +4417,11 @@ local({
                                         grepl("^all ", sw$cohort) & sw$cutoff_um == cut], paste("cutoff", cut))
     drift("pooled off-synapse share at 1 um", gs(1), suppressWarnings(as.numeric(sub("%", "", df$value[df$variable_name == "cell_dcv_extrasynaptic_frac"][1]))) / 100, 0.006)
   }
-  # offsyn_cluster_share_median / _null_median / offsyn_cluster_cohort_neurons: R/text/numbers_dcv_packets.R since
-  # 2026-11-08 (packets replaced the voxel cluster call).
+  # Off-synapse packet shares: R/text/numbers_dcv_packets.R.
 
   # ---- A5: what 'axon' means in hDelta neurons (Methods) ------------------------------------------
-  # Producer NOT committed: data/derived/presynapse/offsyn_hdelta_split_check_by_type.csv has no script in python/ or R/
-  # on 2026-10-15 (grep). Per-type medians of each neuron's share on the axon side of the split.
+  # data/derived/presynapse/offsyn_hdelta_split_check_by_type.csv has no producer script in python/ or R/.
+  # Per-type medians of each neuron's share on the axon side of the split.
   hd <- rd("data/derived/presynapse/offsyn_hdelta_split_check_by_type.csv")
   if (!is.null(hd)) {
     hd <- hd[!is.na(hd$frac_outputs_on_axon) & !is.na(hd$frac_inputs_on_axon), ]
@@ -5041,50 +4449,42 @@ local({
   }
 
   # ---- Whole-cell detector v2 precision (Results; Figure 1b legend) -------------------------------
-  # No artefact in the repo: the only record is Slack (data/derived/SLACK_MINING_2026-10-15.md, item 24).
-  # fafb_cell_dcv_precision / _recall (v1, 72% / 75%) are KEPT because the Methods still links them.
-  # SOURCE (2026-11-19): Slack DM 2026-10-07 (review/SLACK_MINING_2026-10-15.md item 24, on branch v2
-  # (a710af922); the data/derived/ path below is pre-prune); no evaluation table in any repo.
+  # No evaluation table in the repo: the value is the detector authors' reported figure.
 })
 
-# --- 2026-10-16 suggestions (O2 replies, efferent CV, arbour shape) -- see R/text/numbers_dcv_size_detection_floor.R ---
+# --- DCV size, detection floor, efferent CV, arbour shape -- see R/text/numbers_dcv_size_detection_floor.R ---
 source("R/text/numbers_dcv_size_detection_floor.R", local = TRUE)
-# --- 2026-10-18 suggestions (Figure 3f size gradient, S12i s-LNv DCV density) -- see R/text/numbers_dcv_size_along_neuron.R ---
+# --- Figure 3f size gradient, S12i s-LNv DCV density -- see R/text/numbers_dcv_size_along_neuron.R ---
 source("R/text/numbers_dcv_size_along_neuron.R", local = TRUE)
-# --- 2026-10-19 suggestions (sensorimotor loops as participation) -- see R/text/numbers_sensorimotor_loops.R ---
+# --- Sensorimotor loops as participation -- see R/text/numbers_sensorimotor_loops.R ---
 source("R/text/numbers_sensorimotor_loops.R", local = TRUE)
-# --- 2026-10-19 review tracks (gene size, threshold propagation, clustering robustness, single-section geometry, serial homology) ---
+# --- Robustness checks (gene size, threshold propagation) ---
 source("R/text/numbers_gene_soma_size_control.R", local = TRUE)
 source("R/text/numbers_threshold_propagation.R", local = TRUE)
-source("R/text/numbers_cluster_robustness.R", local = TRUE)
 source("R/text/numbers_cns_network.R", local = TRUE)
-source("R/text/numbers_antennal_lobe.R", local = TRUE)   # antennal lobe paragraph, S[AL] (2026-10-24)
-source("R/text/numbers_serial_homology.R", local = TRUE)
-source("R/text/numbers_influence_sensitivity.R", local = TRUE)
-# --- 2026-10-20 suggestions (O17: off-synapse DCVs on NP classes only) -- see R/text/numbers_offsyn_np_classes.R ---
-source("R/text/numbers_offsyn_np_classes.R", local = TRUE)
-# --- Figure 5 (Figure 6 until 2026-10-27), afferent neurons (2026-10-24) -- see R/text/numbers_afferent.R ---
+source("R/text/numbers_antennal_lobe.R", local = TRUE)   # antennal lobe paragraph
+# --- Afferent neurons -- see R/text/numbers_afferent.R ---
 source("R/text/numbers_afferent.R", local = TRUE)
-# --- Figure S15, antennal lobe (2026-10-25 review) -- see R/text/numbers_al_neuromodulation.R ---
+# --- Figure S15, antennal lobe -- see R/text/numbers_al_neuromodulation.R ---
 source("R/text/numbers_al_neuromodulation.R", local = TRUE)
-# --- Figure 3 follow-ups (ASB review of Wei-Chung Lee's mockup, 2026-11-02) -- see R/text/numbers_presyn_followups.R ---
+# --- Figure 3 follow-ups -- see R/text/numbers_presyn_followups.R ---
 source("R/text/numbers_presyn_followups.R", local = TRUE)
-# --- Figure 3 on packets (ASB 2026-11-08) -- see R/text/numbers_dcv_packets.R ---
+# --- Figure 3 on packets -- see R/text/numbers_dcv_packets.R ---
 source("R/text/numbers_dcv_packets.R", local = TRUE)
-# --- Figure 3 row 2, NP-DCVs on the primary neurite (2026-11-10) -- see R/text/numbers_trunk_pn.R ---
+# --- Figure 3 row 2, NP-DCVs on the primary neurite -- see R/text/numbers_trunk_pn.R ---
 source("R/text/numbers_trunk_pn.R", local = TRUE)
-# --- S11 cytoneme survey (2026-11-10): skips with a warning until the O2 run writes the fafb tables ---
+# --- S11 cytoneme survey: skips with a warning when the FAFB tables are absent ---
 source("R/text/numbers_cytoneme_survey.R", local = TRUE)
-source("R/text/numbers_cytoneme_census.R", local = TRUE)   # mesh-based soma-process census (3d, 2026-11-13)
-# numbers_dcv_membrane.R (dmc_*) and numbers_membrane_density.R (mdn_*) are no longer sourced (2026-11-24: ASB cut
-# the automated membrane-apposition results from the paper). Both still run on their own for the ground-truth work.
-source("R/text/numbers_monoamines.R", local = TRUE)  # monoamines vs the DCV-rich call (Methods); Figure 6a without same-cell-type pairs (2026-11-22)
-source("R/text/numbers_np_multiplicity.R", local = TRUE)  # neuropeptide precursor genes per neuron, Allen central brain (2026-11-22)
-source("R/text/numbers_scg_shift.R", local = TRUE)  # which senses each SCG moves drive toward (Figure 7e, f; 2026-11-22)
-source("R/text/numbers_compartment_volume_transit.R", local = TRUE)  # Figure 3c volume -> NP-DCV shares and 3g primary neurite vs near-presynapse density (BANC; 2026-11-19)
+source("R/text/numbers_cytoneme_census.R", local = TRUE)   # mesh-based soma-process census (3d)
+# numbers_dcv_membrane.R (dmc_*) and numbers_membrane_density.R (mdn_*) are not sourced: the automated
+# membrane-apposition results are not in the paper. Both run on their own for the ground-truth work.
+source("R/text/numbers_monoamines.R", local = TRUE)  # monoamines vs the DCV-rich call (Methods); Figure 6a without same-cell-type pairs
+source("R/text/numbers_np_multiplicity.R", local = TRUE)  # neuropeptide precursor genes per neuron, Allen central brain
+source("R/text/numbers_scg_shift.R", local = TRUE)  # which senses each SCG moves drive toward (Figure 7e, f)
+source("R/text/numbers_compartment_volume_transit.R", local = TRUE)  # Figure 3c volume -> NP-DCV shares and 3g primary neurite vs near-presynapse density (BANC)
 # --- Antennal-lobe projection neurons: NP-DCV load at T-bars onto receptor neurons (Figure 3k, 3p; Figure S11j) ---------
 source("R/text/numbers_al_glom_lr.R", local = TRUE)
-# --- Antennal-lobe PN exemplar load ratio and the PN counts behind the T-bar distance analysis (2026-11-29) -----------
+# --- Antennal-lobe PN exemplar load ratio and the PN counts behind the T-bar distance analysis ------------------------
 # Inputs: data/derived/al_tbar_load/rn_load/al_tbar_load_rn_exemplar.csv (R/analysis/al_tbar_load_load_tables.R; the exemplar's loads are
 # computed from its own NP-DCVs and T-bars, so they do not depend on the DCV-rich cohort) and
 # data/derived/al_glom_lr/tbar_distance/al_tbar_distance_g.csv (R/analysis/al_pn_load_tbar_dcv_distance.R). A missing table skips its rows.
@@ -5108,12 +4508,12 @@ local({
     }
   }
 })
-# --- Figure 3 / S12 Doc rewrite (2026-11-10): legend and Methods rows -----------
+# --- Figure 3 / S12: legend and Methods rows ------------------------------------
 source("R/text/numbers_presyn_placement.R", local = TRUE)
-# --- Whole-cell NP-DCV packets, recalibrated (ASB 2026-11-24): soma-zone NP-DCVs excluded before the scan,
+# --- Whole-cell NP-DCV packets, recalibrated: soma-zone NP-DCVs excluded before the scan,
 # packets <= 1 um of cable, calibrated against NP-DCVs shuffled along each neuron's own cable. Inputs:
 # data/derived/neurite_trunk/wc_summary.csv (python/presynapse/neurite_trunk_wholecell_stats.py, full cohort) and data/derived/packet_calibration/
-# (python/presynapse/packet_calibration_summary.py, fixed-seed sample). Replaces np_in_packets_* and bouton_swell_banc (retired below). ---
+# (python/presynapse/packet_calibration_summary.py, fixed-seed sample). ---
 local({
   put <- function(n, v, d) if (!is.null(v) && length(v) == 1 && !is.na(v)) df <<- add_row(df, n, v, "auto", d)
   f_sum <- "data/derived/neurite_trunk/wc_summary.csv"
@@ -5235,8 +4635,6 @@ local({
                    sprintf("%s share of testable pairs at least 1.5-fold on both sides whose left and right folds share a sign (chance 50%%). Results.", ds))
   }
 })
-# --- Non-NP classes: where they sit and what they measure (2026-11-02) -- see R/text/numbers_nonnp_share.R
-source("R/text/numbers_nonnp_share.R", local = TRUE)
 
 # --- MIP model: gain raised on lLN2P_b partners ------------------------------------------------------------------------
 .mip <- read_csv_robust("data/derived/influence/al_neuromod_example_gain_unsigned_sil.csv")
@@ -5244,7 +4642,7 @@ source("R/text/numbers_nonnp_share.R", local = TRUE)
 df <- add_row(df, "mip_channels_n", length(unique(.mip$channel)), "auto", "FAFB olfactory influence model: sensory channels in the model in which the gain of the direct partners of lLN2P_b (the MIP-expressing local neuron) is raised. Results, modeled neuromodulation.")
 
 
-# --- Figure 7, drive reallocated (2026-11-12, Ramin Khajeh's comments): python/influence/al_neuromod_reallocation.py -------------------
+# --- Figure 7, drive reallocated: python/influence/al_neuromod_reallocation.py --------------------------------------------------------
 # R = 1/2 sum_k |p'_k - p_k| x 100%, a readout neuron's share of summed influence over the 61 channels, mean over readout neurons.
 local({
   f2 <- function(x) paste0(trimws(formatC(signif(x, 2), format = "fg", digits = 2)), "%")
@@ -5257,7 +4655,7 @@ local({
   df <<- add_row(df, "mip_realloc_kc_pct", f2(g("Kenyon cells")), "auto",
     "FAFB olfactory influence model: drive reallocated at Kenyon cells when the gain of the direct partners of lLN2P_b (MIP) is raised 1.34-fold, defined as half the summed absolute change in each neuron's share of influence over all sensory channels, mean over neurons, in percent. Results.")
   m <- read_csv_robust("data/derived/influence/al_neuromod_realloc_by_modulator.csv")
-  pools <- m[grepl("^LH_C[0-9]+$", m$modulator), ]   # lateral-horn types pooled by Figure 6 cluster (2026-11-12), counted apart
+  pools <- m[grepl("^LH_C[0-9]+$", m$modulator), ]   # lateral-horn types pooled by Figure 6 cluster, counted apart
   m <- m[!grepl("^LH_C[0-9]+$", m$modulator), ]
   lh <- m[m$readout == "lateral horn", ]; kc <- m[m$readout == "Kenyon cells", ]
   kc <- kc[match(lh$modulator, kc$modulator), ]
@@ -5288,7 +4686,7 @@ local({
     "FAFB olfactory influence model: median effective number of sensory channels driving a lateral-horn output neuron, 1 / sum of squared baseline channel shares (neurons with no drive dropped). Results.")
 })
 
-# ---- Figure 4(f): brain vs nerve-cord agreement of sensory influence, VC vs motor (re-plot of 2026-11-02) --------
+# ---- Figure 4(f): brain vs nerve-cord agreement of sensory influence, VC vs motor ----------------------------------
 local({
   f <- "figures/figure_4/links/soma_dcv_vc_sensory_influence_summary_banc_stats.txt"
   L <- if (file.exists(f)) readLines(f, warn = FALSE) else character()
@@ -5296,7 +4694,7 @@ local({
   m <- if (length(l) == 1) regmatches(l, regexec("visceral / circulatory ([0-9.]+) \\(n = ([0-9]+)\\), motor ([0-9.]+) \\(n = ([0-9]+)\\)", l))[[1]] else character()
   if (length(m) != 5) warning("numbers.R: 4(f) rho line not found once in ", f, call. = FALSE)
   g <- function(i) if (length(m) == 5) m[i] else NA
-  # 95% bootstrap intervals and the difference test drawn on 4d (ASB 2026-11-09: test on the plot).
+  # 95% bootstrap intervals and the difference test drawn on 4d.
   ci <- grep("^95% bootstrap intervals", L, value = TRUE)
   k  <- if (length(ci) == 1) regmatches(ci, regexec("visceral / circulatory ([-0-9.]+) to ([-0-9.]+), motor ([-0-9.]+) to ([-0-9.]+)", ci))[[1]] else character()
   dl <- grep("^Difference \\(visceral / circulatory - motor\\):", L, value = TRUE)
@@ -5309,10 +4707,8 @@ local({
 })
 
 # ---- S4(c): mitochondria per um of cable and the size-controlled mitochondria excess against soma DCV density ------
-# ASB Doc bracket 2026-11-02 on "more mitochondria": "control for size". Since 2026-11-04 the heatmap reads Noah
-# Pettit's HOST-MAPPED per-neuron counts (O2 script mito_per_neuron.py), not banc_888_meta's CAVE-segment column,
-# which was zero for 69% of cohort neurons with >= 10 host-mapped mitochondria. The old rows soma_density_vs_mito_count_rho_banc /
-# mito_density_rho_banc read that column and are retired.
+# Controlled for neuron size. The heatmap reads host-mapped per-neuron mitochondrion counts (O2 script mito_per_neuron.py),
+# not banc_888_meta's CAVE-segment column, which is zero for most neurons with host-mapped mitochondria.
 # Read from the S4(c) heatmap's sidecar table (row: <series> | neuron | <metric> | rho | n | lo | hi | p).
 local({
   f <- "figures/figure_1/links/soma_dcv_metric_correlation_heatmap_stats.txt"
@@ -5333,10 +4729,10 @@ local({
   }
 })
 
-# ---- Placement classes (formerly the figure 2 metric classes): the step-1 NP call per class (O2 script fig2_step1/CALL_RULE.md, amendment 2) -----------
+# ---- Placement classes: the step-1 NP call per class (O2 script fig2_step1/CALL_RULE.md, amendment 2) -----------
 # Counts quoted in the Methods "Metric classes of whole-cell detections". Input: the committed class tables.
 local({
-  # description words for the class verdicts (ASB 2026-11-29: never "NP classes"; the call_final labels stay as data)
+  # description words for the class verdicts (never "NP classes"; the call_final labels stay as data)
   .cls_word <- c(NP = "not enriched in DCV-poor neurons (other classes)", `non-NP` = "enriched in DCV-poor neurons", unresolved = "unresolved")
   for (fam in c(banc = "banccellcore3", fafb = "fafbcellcore3")) {
     ds <- names(which(c(banc = "banccellcore3", fafb = "fafbcellcore3") == fam))
@@ -5353,7 +4749,7 @@ local({
         "%s whole-cell placement classes %s in the final call (of %d; O2 script fig2_step1/inclusion.py). Results; Methods, Metric classes of whole-cell detections.",
         toupper(ds), .cls_word[[k]], nrow(cl)))
     }
-    # The FINAL calls (evidence call + ASB's rulings, inclusion.py RULE_BANC), which figure 2a/b draw and the
+    # The final calls (evidence call + curator rulings, inclusion.py RULE_BANC), which figure 2a/b draw and the
     # figure 3 NP flags use. FAFB has no ruling, so its final counts equal the evidence counts.
     if ("call_final" %in% names(cl)) {
       for (k in c(np = "NP", nonnp = "non-NP", unresolved = "unresolved")) {
@@ -5369,14 +4765,14 @@ local({
         sprintf("%.1f%%", 100 * sum(cl$share_of_corpus[cl$call_final == "NP"])), "auto", sprintf(
         "Share of %s classed whole-cell detections in the other classes, those not enriched in DCV-poor neurons (final call). Results.", toupper(ds)))
     } else warning("numbers.R fig2 step 1: ", f, " has no call_final -- final-call rows skipped", call. = FALSE)
-    # the total, so "Of the 21 classes" is linked too (ASB 2026-11-02, "should be dynamic number")
+    # the total, so "Of the 21 classes" is linked too
     df <<- add_row(df, sprintf("fig2_classes_n_%s", ds), as.character(nrow(cl)), "auto", sprintf(
       "%s whole-cell placement classes in the step-1 vote, the denominator of fig2_classes_*_%s. Results; Methods.",
       toupper(ds), ds))
   }
 })
 
-# ---- Metric classes: soma enrichment against class size (ASB 2026-11-29) ----------------------------------------
+# ---- Metric classes: soma enrichment against class size ----------------------------------------
 # Spearman rho across the sub-pixel metric classes (the classes figure 1 draws) between each class's soma log2
 # enrichment over the whole corpus (soma_log2e of the class inclusion table, O2 script fig2_step1/inclusion.py) and its
 # median sub-pixel diameter (the "class N ...: median=" lines of the size-density sidecar, O2 script fig2_step3/class_size_density.py).
@@ -5405,9 +4801,9 @@ local({
   }
 })
 
-# ---- Figure 2 on CONTINUOUS axes (O2 2026-11-02) -----------------------------------------
+# ---- Figure 2 on continuous axes ---------------------------------------------------------
 # Inputs are written by O2 script fig2_step3/axes.py (stages table/axes/pertype/crossds/retrieval) and copied small into
-# data/derived/dcv_appearance/; the step-2e grouping verdict is data/derived/dcv_appearance/clustering_screen_leaderboard_banc.csv. Every row WARNS and is
+# data/derived/dcv_appearance/; the step-2e grouping verdict is data/derived/dcv_appearance/clustering_screen_leaderboard_banc.csv. Every row warns and is
 # skipped (then carried forward) if its file is absent. Axis names follow axes.py AXES.
 local({
   rj <- function(f) if (file.exists(f)) jsonlite::fromJSON(f) else { warning("numbers.R fig2 step 3: ", f, " absent -- rows skipped", call. = FALSE); NULL }
@@ -5453,8 +4849,8 @@ local({
 })
 
 # ---- Figure S10 (a): rank of a held-out cell type's other-side copy, CNN against hand-feature set model ----
-# Repointed 2026-11-05 from step 2k's table (0.10, hand 0.13, 190 types; a retired model). Input: the panel's sidecar, and the per-n CIs of its source table.
-# Ranks: 0 = nearest, 0.5 = chance. The four BANC<->FAFB rows of step 2k have no counterpart on this page and are retired.
+# Input: the panel's sidecar, and the per-n CIs of its source table.
+# Ranks: 0 = nearest, 0.5 = chance.
 local({
   f <- "figures/figure_2/links/cell_dcv_setmodel_retrieval_combined_stats.txt"
   if (!file.exists(f)) { warning("numbers.R S10a: ", f, " ABSENT -- fig2_setmodel_* rows NOT written.", call. = FALSE); return(invisible()) }
@@ -5489,7 +4885,7 @@ local({
   } else warning("numbers.R fig2 (d): ", g, " absent -- classes_ruled_np_banc NOT written.", call. = FALSE)
 })
 
-# ---- Figure 2 (d-f), S10 on the final NP-DCV population. These were typed in the Sheet; now read from the sidecars. ----
+# ---- Figure 2 (d-f), S10 on the final NP-DCV population, read from the sidecars. ----
 local({
   add <- function(nm, v, d) { if (!length(v)) return(invisible()); df <<- add_row(df, nm, v, "auto", d) }  # skipped row keeps its carried-forward value
   L <- "figures/figure_2/links/"
@@ -5504,11 +4900,7 @@ local({
   s <- need(paste0(L, "cell_dcv_setmodel_retrieval_combined_stats.txt"))
   if (!is.null(s)) {
     cu <- grep("^s42 curve: ", s, value = TRUE)[1]
-    for (n in c(10, 20, 40, 64, 128)) add(sprintf("fig2_cnn_types%d", n), got(cu, sprintf("n%d [^(]*\\(types ([0-9]+)\\)", n)), sprintf("Held-out test types with enough neurons on both sides for bags of %d DCVs.", n))
-  }
-  s <- need(paste0(L, "cell_dcv_artefact_filter_banc_stats.txt"))
-  if (!is.null(s)) {
-    j <- jsonlite::fromJSON(grep("^\\{", s, value = TRUE)[1])
+    for (n in c(10, 20, 40, 64, 128)) add(sprintf("cnn_types%d", n), got(cu, sprintf("n%d [^(]*\\(types ([0-9]+)\\)", n)), sprintf("Held-out test types with enough neurons on both sides for bags of %d DCVs.", n))
   }
   f <- "data/derived/dcv_appearance/np_metric_classes_banccellcore3.csv"
   if (file.exists(f)) add("vision_fit_classes", nrow(.rd_csv(f)), "Classes of the BANC placement-class fit the vision population is selected from (banccellcore3). Methods.")
@@ -5525,44 +4917,26 @@ local({
       add(sprintf("dcv_disc_px4_%s_%s", k, p$dataset[i]), sprintf("%.0f", p$disc_px_4nm[i]), sprintf("%s: area in pixels, at 4 nm per pixel, of a disc whose diameter is the median diameter of %s. Introduction.", toupper(p$dataset[i]), sub("detections", "DCV detections", p$population[i])))
     }
   }
-  # S10 supervised models and the label-free clustering network.
-  # Read from the committed results, so a missing file warns and writes no row.
-  q_dir <- "data/derived/fig2_cnn/"
-  # Only arm q64 is reported (ASB 2026-11-05); the soma and 160 nm arms chose it and stay in results/ as the record.
-  q_files <- paste0(q_dir, c("q64_summary.json", "q64_tests.json"))
-  if (all(file.exists(q_files))) {
-    q_64 <- jsonlite::fromJSON(q_files[1])
-    add("sup_types_n", q_64$n_types, "Cell types of the supervised neuropeptide classifier: protein-level labels, Kenyon cells excluded, DCV-rich types with at least 2 neurons in the supervised population. Methods.")
-    add("sup_heads_n", q_64$n_heads, "BANC: outputs (one per neuropeptide) of the supervised neuropeptide classifier trained on primary-neurite and linker DCV crops of DCV-rich neurons. Methods.")
-    q_cap <- read.csv(paste0(q_dir, "curve.csv"))
-    q_cap <- q_cap[q_cap$model == "q64", ]
-    # The pair test is drawn in the similarity panel (asset cell_dcv_peptide_cnn_s26_similarity_banc); its sidecar carries the
-    # test JSON that O2 script fig2_step2m/assemble_s26.py read, so these rows quote what the panel shows.
-  } else warning("numbers.R fig2 final: step 2q results ABSENT -- S10 rows NOT written.", call. = FALSE)
-  # S10 (f): non-protein pairs through the q64 models. Read from the committed results; a missing file warns and writes no row.
-  rna_dir <- "data/derived/fig2_cnn/"
-  rna_files <- paste0(rna_dir, c("rna_summary.json", "rna_head_tests.csv", "rna_pair_scores.csv"))
-  if (all(file.exists(rna_files))) {
-    rna_s <- jsonlite::fromJSON(rna_files[1])
-    rna_h <- read_csv_robust(rna_files[2])
-    rna_p <- read_csv_robust(rna_files[3])
+  # The supervised neuropeptide network. sup_types_n is the training population of the q64 run (data/derived/supervised_classifier/q64_summary.json);
+  # the output count and the RNA-evidence test are read from the sidecars of the panels on the pages (figure 2 F1 panel,
+  # S9 RNA panel; O2 script fig2_step2m/assemble_s26.py), so the rows quote the run the panels draw.
+  sc_json <- function(x) { if (is.null(x)) return(NULL); i <- grep("^\\{", x)[1]; k <- grep("^\\}", x); k <- k[k > i][1]
+                           if (is.na(i) || is.na(k)) return(NULL); jsonlite::fromJSON(paste(x[i:k], collapse = "\n")) }
+  q_file <- "data/derived/supervised_classifier/q64_summary.json"
+  if (file.exists(q_file)) {
+    add("sup_types_n", jsonlite::fromJSON(q_file)$n_types, "Cell types of the supervised neuropeptide classifier: protein-level labels, Kenyon cells excluded, DCV-rich types with at least 2 neurons in the supervised population. Methods.")
+  } else warning("numbers.R fig2 final: ", q_file, " ABSENT -- sup_types_n NOT written.", call. = FALSE)
+  f1_s <- sc_json(need(paste0(L, "cell_dcv_peptide_cnn_s26_f1_banc_stats.txt")))
+  if (!is.null(f1_s)) {
+    add("sup_heads_n", f1_s$n_outputs, "BANC: outputs (one per neuropeptide) of the supervised neuropeptide classifier trained on primary-neurite and linker DCV crops of DCV-rich neurons. Methods.")
+  } else warning("numbers.R fig2 final: no JSON block in the figure 2 supervised F1 sidecar -- sup_heads_n NOT written.", call. = FALSE)
+  rna_s <- sc_json(need(paste0(L, "cell_dcv_peptide_cnn_s26_rna_banc_stats.txt")))
+  if (!is.null(rna_s)) {
     add("sup_rna_pairs_n", rna_s$n_pairs, "BANC: (cell type, neuropeptide) pairs with RNA-level or other non-protein evidence, tested on a supervised neuropeptide classifier output that passed the held-out cell-type test.")
     add("sup_rna_types_n", rna_s$n_types, "BANC: cell types in the (cell type, neuropeptide) pairs with RNA-level or other non-protein evidence tested on a passing supervised neuropeptide classifier output.")
-    add("sup_rna_heads_n", rna_s$n_heads_with_pairs, "BANC: supervised neuropeptide classifier outputs that passed the held-out cell-type test and have at least 1 (cell type, neuropeptide) pair with RNA-level or other non-protein evidence.")
-    for (i in which(rna_h$n_carriers >= 2)) {
-      add(sprintf("sup_rna_auc_%s", rna_h$head[i]), sprintf("%.2f", rna_h$auc[i]), sprintf("AUC, carrier types with non-protein evidence against cell types without evidence, output %s. Results.", rna_h$head[i]))
-      add(sprintf("sup_rna_q_%s", rna_h$head[i]), sprintf("%.2g", rna_h$q[i]), sprintf("BH q of that AUC, output %s, cell-type permutation null. Results.", rna_h$head[i]))
-    }
-    for (i in which(rna_h$n_carriers == 1 & rna_h$head != "hug")) {
-      r1 <- rna_p[rna_p$head == rna_h$head[i], ]
-      add(sprintf("sup_rna_rank_%s", rna_h$head[i]), r1$rank, sprintf("Rank of %s on the %s output among cell types without evidence. Results.", r1$ctype, rna_h$head[i]))
-    }
-    rna_hug <- rna_p[rna_p$head == "hug", ]
-    if (nrow(rna_hug) == 1) {
-    } else warning("numbers.R fig2 final: ", nrow(rna_hug), " hug rows in ", rna_files[3],
-                   " (hug is not a passing output of this model) -- sup_rna_hug_rank / sup_rna_hug_bg_n NOT written.", call. = FALSE)
-  } else warning("numbers.R fig2 final: rna_* results ABSENT -- sup_rna rows NOT written.", call. = FALSE)
-  # Doc var/ links that had no row (checked 2026-11-05). Each read from its producer's output, none typed here.
+    add("sup_rna_heads_n", rna_s$n_outputs_with_pairs, "BANC: supervised neuropeptide classifier outputs that passed the held-out cell-type test and have at least 1 (cell type, neuropeptide) pair with RNA-level or other non-protein evidence.")
+  } else warning("numbers.R fig2 final: no JSON block in the S9 RNA-evidence sidecar -- sup_rna rows NOT written.", call. = FALSE)
+  # Rows the Doc links to; each read from its producer's output, none typed here.
   lb <- function(x) need(paste0(L, x))
   s <- lb("cell_dcv_cnn_dcv_umap_banc_stats.txt")
   if (!is.null(s)) add("cnn_bag_size", got(s, "^bags [0-9,]+ of ([0-9]+) DCVs"), "BANC: number of DCVs in one bag, the unit embedded by the CNN map of primary-neurite and linker DCVs.")
@@ -5578,14 +4952,12 @@ local({
   if (!is.null(s)) add("class_rule_log2", got(s, "log2 > ([0-9.]+), 95% CI above 0"), "Enrichment in DCV-poor neurons above which a placement class is called enriched in DCV-poor neurons (log2). Methods.")
   s <- lb("cell_dcv_celltype_profile_banc.labs.tsv")
   if (!is.null(s)) add("profile_metrics_n", got(s, "metrics of Figure 2a \\(([0-9]+) of [0-9]+;"), "Whole-cell metrics drawn in the cell-type matrix, after dropping duplicates.")
-  s <- lb("cell_dcv_metric_class_umap_banc_core3_stats.txt")
   s <- lb("cell_dcv_metric_class_umap_fafb_stats.txt")
   if (!is.null(s)) {
     add("appearance_corpus_vesicles_fafb", big(got(s, "^crops: ([0-9]+)")), "FAFB DCV crops in the metric map layout. Methods.")
     add("appearance_corpus_neurons_fafb", big(got(s, "^neurons: ([0-9]+)")), "Number of FAFB neurons that the whole-cell DCV image crops drawn on the placement-class map come from. Legends; Methods.")
   }
   # The class size densities on figure 2 and S8 are the sub-pixel panels (python/page_assembly/assemble_pages.py: *_sp), so these rows read the _sp sidecars.
-  s <- lb("cell_dcv_class_size_density_banc_sp_stats.txt")
   s <- lb("cell_dcv_class_size_density_fafb_sp_stats.txt")
   if (!is.null(s)) add("size_one_value_classes_fafb", got(s, "^classes with >= [0-9.]+ of detections on one diameter value: ([0-9]+)"), "Metric classes with at least 85% of detections on one sub-pixel diameter value, FAFB.")
   for (ds in c("banc", "fafb")) {
@@ -5596,10 +4968,6 @@ local({
       add(sprintf("dcv_poor_types_of_%s", ds), big(nrow(p)), sprintf("Cell types with a median soma DCV density, %s. Methods.", toupper(ds)))
     } else warning("numbers.R fig2 final: ", f, " ABSENT -- its rows NOT written.", call. = FALSE)
   }
-  f <- "data/derived/fig2_cnn/eval_2r.json"
-  if (file.exists(f)) {
-    r2 <- jsonlite::fromJSON(f); 
-  } else warning("numbers.R fig2 final: ", f, " ABSENT -- its rows NOT written.", call. = FALSE)
 })
 # ---- Housekeeping-gene sentences of the Methods, figures S6 and S4(e) ----------------------------
 # S6 rows read the committed check tables of R/analysis/expression_normalization_check.R. The S4(e) ratio and partial are
@@ -5656,7 +5024,7 @@ local({
   ratio <- apply(x[, genes] / G, 2, sp, y)
 })
 
-# Figure S12 (k): R/text/numbers_dcv_packets.R since 2026-11-08; S12(l) dropped.
+# Figure S12 (k): R/text/numbers_dcv_packets.R.
 
 # ---- Figure 4a: the known VC-motor split with soma size taken out (Methods) ----------------
 # AUC of median soma DCV density over the known types, after regressing log10 median soma volume
@@ -5688,26 +5056,20 @@ df <- df |>
   add_row("efferent_known_auc_soma_volume", sprintf("%.2f", .sv_auc[["volume"]]), "auto",
           "BANC efferent cell types known from light microscopy: AUC separating visceral or circulatory types from motor types on median soma volume alone. Methods.")
 
-# CARRY-FORWARD AND CSV WRITE MOVED HERE, below every block (2026-10-14). They used to sit above the
-# vesicle-size block and everything after it, so those rows reached the Sheet but never numbers.csv --
-# the tracked file a reader checks was silently missing rows the Doc resolved.
-# ROWS THIS RUN COULD NOT COMPUTE ARE CARRIED FORWARD, LOUDLY (added 2026-10-07). Many rows read
-# inputs that can go missing for reasons that say nothing about the number -- the single-cell
-# tree is a Dropbox folder whose files become 0-byte placeholders when it is not "available
-# offline". Each such block already WARNS and skips; but the CSV was then rewritten without the
-# row and write_sheet() REPLACED the Sheet tab, so a dehydrated folder silently deleted 67 rows
-# from the Sheet on 2026-10-07 and would have turned every var/ link to them red in the Doc.
-# A row absent from this run but present in the last committed numbers.csv is now kept at its
-# previous value and NAMED here. Set DCV_NUMBERS_DROP_MISSING=1 to retire such rows on purpose.
-# CUT ROWS (numbers audit, ASB 2026-11-24: "Number definitions should be clear. If definition unclear, and not used, cut.").
-# These rows are unused in the manuscript and their definitions were unclear. Their code is shared with rows that are kept
-# (loops, shared blocks) or feeds a kept row, so it still runs; the rows are dropped from numbers.csv and the Sheet at the write.
-# Rows whose code emitted nothing else were deleted with their code instead. Add a name here to cut a row.
+# CARRY-FORWARD AND CSV WRITE, below every block, so every row reaches numbers.csv.
+# Rows this run could not compute are carried forward, with a warning. Many rows read inputs that can
+# go missing for reasons that say nothing about the number (e.g. single-cell files that are online-only
+# placeholders). Each such block warns and skips; a row absent from this run but present in the last
+# committed numbers.csv is kept at its previous value and named here, so the Sheet does not lose it.
+# Set DCV_NUMBERS_DROP_MISSING=1 to drop such rows on purpose.
+# CUT ROWS: rows unused in the manuscript whose definitions are unclear. Their code is shared with rows
+# that are kept (loops, shared blocks) or feeds a kept row, so it still runs; the rows are dropped from
+# numbers.csv and the Sheet at the write. Add a name here to cut a row.
 .cut_rows <- c(
-  # the NP-adjusted threshold check, retired when the threshold itself moved to NP-DCV density (2026-11-28);
-  # its comparison now runs the other way, as the all_dcv_threshold_* rows
+  # the NP-adjusted threshold check: the threshold itself is on NP-DCV density, and the comparison runs
+  # the other way, as the all_dcv_threshold_* rows
   paste0("np_adjusted_threshold_", rep(c("rich_types_jaccard", "auc", "changed_near_cut_pct"), each = 2), "_", c("banc", "fafb")),
-  # manual placeholders that were never filled; listed so the Sheet merge below does not bring them back
+  # unfilled manual placeholders; listed so the Sheet merge below does not bring them back
   "banc_cell_dcv_precision", "banc_cell_dcv_recall", "fafb_cell_gt_neurons", "banc_cell_gt_neurons",
   "proctolin_motor_neurons_brain", "proctolin_motor_neurons_vnc",
   "ad_load_tertile_hi", "ad_load_tertile_lo", "aff_wiring_inputs_banc_n_types", "aff_wiring_inputs_banc_rho_within_function",
@@ -5890,7 +5252,7 @@ df <- df |>
   "thrprop_wiring_oe_cns_cut_high", "thrprop_wiring_oe_cns_cut_low", "thrprop_wiring_oe_cns_paper", "transit_median_axon",
   "transit_median_dendrite", "transit_median_linker", "transit_median_perisomatic", "transit_median_primary_neurite",
   "trio_optic_overcall_fold", "two_pools_slope_fafb", "types_axes_np_rows", "vision_fit_classes",
-  # unused rows with clear definitions, cut 2026-11-25; their code is shared with kept rows
+  # unused rows with clear definitions; their code is shared with kept rows
   "aff_wiring_inputs_banc_p", "aff_wiring_inputs_banc_p_within_function", "aff_wiring_inputs_banc_rho",
   "aff_wiring_inputs_fafb_p", "aff_wiring_inputs_fafb_p_within_function", "aff_wiring_inputs_fafb_rho",
   "aff_wiring_targets_fafb_p", "aff_wiring_targets_fafb_p_within_function", "aff_wiring_targets_fafb_rho",
@@ -5950,7 +5312,7 @@ df <- df |>
   "soma_density_vs_mito_count_rho_banc", "soma_pile_lr_rho_banc", "soma_pile_lr_rho_fafb",
   "srd_region_rho_internal_median", "sup_rna_auc_astc", "sup_rna_auc_dh31", "sup_rna_auc_dh44", "sup_rna_auc_itp",
   "sup_rna_auc_sifa", "sup_rna_auc_snpf",
-  # built by the cytoneme census blocks (ASB 2026-11-29 cut at >= 5 NP-DCVs), not cited in the Doc
+  # built by the cytoneme census blocks (cut at >= 5 NP-DCVs), not cited in the Doc
   "cyt_named_pos_sifa_fafb", "cyt_named_pos_slnv_fafb", "cyt_named_pos_dn1pa_fafb", "cyt_named_pos_occ02b_fafb", "cyt_named_pos_dm20_fafb", "cyt_named_n_epg_fafb", "cyt_named_pos_epg_fafb", "cyt_named_n_llnv_fafb", "cyt_named_pos_llnv_fafb", "cyt_named_n_sifa_banc", "cyt_named_pos_sifa_banc", "cyt_named_pos_slnv_banc", "cyt_named_n_dn1pa_banc", "cyt_named_pos_dn1pa_banc", "cyt_named_n_occ02b_banc", "cyt_named_pos_occ02b_banc", "cyt_named_n_dm20_banc", "cyt_named_pos_dm20_banc", "cyt_named_n_epg_banc", "cyt_named_pos_epg_banc", "cyt_named_n_llnv_banc", "cyt_named_pos_llnv_banc", "cyt_k10_slnv_banc", "cyt_k10_exp_slnv_fafb", "cyt_k10_exp_sifa_fafb", "cyt_k10_exp_occ02b_fafb", "cyt_k10_exp_dm20_fafb", "cyt_k10_exp_dn1pa_fafb", "cyt_k10_exp_epg_fafb", "cyt_k10_exp_slnv_banc", "cyt_k10_exp_sifa_banc", "cyt_k10_exp_occ02b_banc", "cyt_k10_exp_dm20_banc", "cyt_k10_exp_dn1pa_banc", "cyt_k10_exp_epg_banc")
 .carry_rows <- integer(0)   # row indices of the carried block, for the de-duplication before the CSV write
 .prev_csv <- "manuscript/preprint/numbers.csv"
@@ -5961,9 +5323,8 @@ if (file.exists(.prev_csv) && !identical(Sys.getenv("DCV_NUMBERS_DROP_MISSING"),
   if (length(.bad_type)) stop(.prev_csv, " is malformed: `type` holds ", paste(sQuote(utils::head(.bad_type, 3)), collapse = ", "),
                               ". Look for an unquoted comma in a value before running numbers.R.")
   .carry <- .prev[.prev$type != "manual" & !.prev$variable_name %in% df$variable_name, , drop = FALSE]
-  # RETIRED ROWS (ASB 2026-11-19): no code emits these 46 any more, so they are never carried forward.
-  # Emitters removed in e535c6ea3 (fig7_, 2026-10-13), 75347c7c5 (f3f_, 2026-11-01) and de11da270 (sup_motor_, motor model
-  # decommissioned 2026-11-09). Checked 2026-11-19: none is a var/ link in the live Doc. Add a name here to retire a row.
+  # RETIRED ROWS: no code emits these, so they are never carried forward. None is linked in the manuscript.
+  # Add a name here to retire a row.
   .retired_rows <- c("fig7_model_nodes", "fig7_recruit_unsigned_lif_frac", "fig7_recruit_unsigned_linear_frac",
                      "fig7_recruit_unsigned_traversal_frac", "fig7_recruit_signed_lif_median",
                      "fig7_channel_rho_linear_signed", "fig7_channel_rho_lif_signed", "fig7_modulators_tested",
@@ -5975,28 +5336,25 @@ if (file.exists(.prev_csv) && !identical(Sys.getenv("DCV_NUMBERS_DROP_MISSING"),
                      "sup_motor_single_called_n", "sup_motor_other_types_n", "sup_motor_other_called_n",
                      "sup_motor_other_called_pct", "f3f_cluster_share_median_type",
                      "soma_dcv_heldout_prf",
-                     # 2026-11-19: no var/ link in the live Doc; descriptions pointed at a retired Figure 6.
+                     # not linked in the manuscript
                      "dcv_rich_segregation_n", "dcv_rich_segregation_rho_extra", "dcv_rich_segregation_rho_dist",
-                     # 2026-11-20: Methods condensed to one paragraph; these detector-comparison rows lost their var/ links.
-                     # 2026-11-24: the whole-cell packet caller was fixed and recalibrated; these described the old caller
-                     # (their Doc links are replaced by the packet_* rows).
+                     # detector-comparison and packet rows not linked in the manuscript (see the packet_* rows)
                      "np_in_packets_banc", "np_in_packets_fafb", "bouton_swell_banc",
                      "vesiclepy_fafb_n_gt", "vesiclepy_banc_n_gt", "vesiclepy_fafb_ours_vesicle_precision", "vesiclepy_banc_ours_vesicle_precision", "vesiclepy_fafb_ft_vesicle_precision", "vesiclepy_banc_ft_vesicle_precision", "vesiclepy_reverse_fafb_detected_t03", "vesiclepy_reverse_banc_detected_t03", "vesiclepy_reverse_vpy_recall", "vesiclepy_reverse_vpy_precision",
-                     # 2026-11-29 (ASB minor fixes): SCG-shift example rows named by the PRE-refit cluster numbers. The refit
-                     # renumbered the clusters; numbers_scg_shift.R now writes these examples as c32, c8, c2,
-                     # c1, c13, c12, c4, c5 and c14, so these names were only ever carried forward.
+                     # SCG-shift example rows under cluster numbers the fit does not use; numbers_scg_shift.R writes
+                     # the examples as c32, c8, c2, c1, c13, c12, c4, c5 and c14
                      paste0("scg_shift_c13_antenna_", rep(c("cxout", "clock", "ca"), each = 2), c("_before", "_after")),
                      paste0("scg_shift_c22_midleg_cxout", c("_before", "_after")),
                      paste0("scg_shift_c35_retina_cxout", c("_before", "_after")),
                      paste0("scg_shift_c26_", rep(c("enteric", "pharynx"), each = 2), "_crop", c("_before", "_after")),
                      paste0("scg_shift_c27_antenna_rcc", c("_before", "_after")),
                      paste0("scg_shift_c19_abdomen_repro", c("_before", "_after")),
-                     # 2026-11-29: the nearest-neighbour assignment rows exist only for a map carrying $membership_update (the
-                     # pre-refit map); the refitted map has none, so the block above writes nothing and the rows must not carry.
+                     # the nearest-neighbour assignment rows exist only for a map carrying $membership_update; the fitted
+                     # map has none, so the block above writes nothing and the rows must not carry
                      "umap_joint_assigned_types", "umap_joint_dropped_types", "umap_joint_assign_loo_pct")
   .carry <- .carry[!.carry$variable_name %in% c(.retired_rows, .cut_rows), , drop = FALSE]
-  # ASB 2026-11-24: automated membrane-apposition (dmc_*, mdn_*) and blind MVB-scoring (mvb_blind_*) results cut from
-  # the paper; their emitters are no longer sourced, so retire every row with those prefixes.
+  # Automated membrane-apposition (dmc_*, mdn_*) and blind MVB-scoring (mvb_blind_*) results are not in the paper;
+  # their emitters are not sourced, so retire every row with those prefixes.
   .carry <- .carry[!grepl("^(dmc_|mdn_|mvb_blind_)", .carry$variable_name), , drop = FALSE]
   if (nrow(.carry)) {
     warning(sprintf(paste0("numbers.R: %d row(s) were NOT computed this run and are CARRIED FORWARD at ",
@@ -6007,8 +5365,7 @@ if (file.exists(.prev_csv) && !identical(Sys.getenv("DCV_NUMBERS_DROP_MISSING"),
     df <- dplyr::bind_rows(df |> dplyr::mutate(dplyr::across(dplyr::everything(), as.character)), .carry)
   }
   # A row computed as NA this run (its sidecar was deleted or unreadable) whose committed value was not NA is carried
-  # forward the same way, LOUDLY (2026-11-02: figure 2's retired panels' sidecars were deleted while the Doc still
-  # cites six of their rows; writing "NA" would turn those var/ links red before the text that cites them is replaced).
+  # forward the same way, with a warning (writing "NA" would turn the manuscript's var/ links red).
   .na_now <- df$type != "manual" & (is.na(df$value) | df$value %in% c("NA", ""))
   .pv <- stats::setNames(.prev$value, .prev$variable_name)[df$variable_name]
   .fix <- .na_now & !is.na(.pv) & !(.pv %in% c("NA", ""))
@@ -6175,18 +5532,18 @@ local({
     put(sprintf("fig2_rd_mix_lr_rho_%s", ds), sprintf("%.2f", as.numeric(sub(".*Spearman ([0-9.]+).*", "\\1", l))), sprintf("Spearman rho of held-out cell types' DCV mixedness, left copy against right copy, %s.", ds_name[[ds]]))
     put(sprintf("fig2_rd_mix_lr_types_%s", ds), sub("^[a-z]+: ([0-9]+) held-out types.*", "\\1", l), sprintf("Held-out cell types with both copies in that test, %s.", ds_name[[ds]]))
   }
-  # DCV-mixedness sampling, read from the O2 producer's constants line (copied to data/derived/fig2_cnn/levels_rd_constants.txt) "KS, K_DRAW, N_MIX, N_DRAW, KNN = (...), 256, 40, 20, 10"
-  lv <- grep("^KS, K_DRAW, N_MIX, N_DRAW, KNN = ", readLines("data/derived/fig2_cnn/levels_rd_constants.txt", warn = FALSE), value = TRUE)
+  # DCV-mixedness sampling, read from the O2 producer's constants line (copied to data/derived/supervised_classifier/levels_rd_constants.txt) "KS, K_DRAW, N_MIX, N_DRAW, KNN = (...), 256, 40, 20, 10"
+  lv <- grep("^KS, K_DRAW, N_MIX, N_DRAW, KNN = ", readLines("data/derived/supervised_classifier/levels_rd_constants.txt", warn = FALSE), value = TRUE)
   lm <- if (length(lv) == 1) regmatches(lv, regexec("\\), ([0-9]+), ([0-9]+), ([0-9]+), ([0-9]+)\\s*$", lv))[[1]] else character(0)
   if (length(lm) == 5) {
     put("rd_mix_dcvs_per_neuron", lm[3], "Number of NP-DCVs randomly subsampled per neuron to compute DCV mixedness, the effective number of coarse regions of the label-free network's DCV embedding space that a neuron's DCVs occupy (FAFB and BANC). Methods.")
     put("rd_mix_draws", lm[4], "Number of random NP-DCV subsamples per neuron averaged to compute DCV mixedness, the effective number of coarse regions of the label-free network's DCV embedding space that a neuron's DCVs occupy (FAFB and BANC). Methods.")
-  } else warning("numbers.R fig2 redirect: N_MIX/N_DRAW line not parsed in data/derived/fig2_cnn/levels_rd_constants.txt -- rows NOT written.", call. = FALSE)
+  } else warning("numbers.R fig2 redirect: N_MIX/N_DRAW line not parsed in data/derived/supervised_classifier/levels_rd_constants.txt -- rows NOT written.", call. = FALSE)
   put("rd_seeds", 3, "Training seeds of the label-free network; S9g shows their range. Methods.")
 })
 # Number ranges take an en dash and integers a thousands comma, as the Doc prints them.
 df$value <- gsub("^([0-9.,]+)-([0-9.,]+)(%?)$", paste0("\\1", intToUtf8(8211), "\\2\\3"), as.character(df$value))
-# Two significant figures unless there is a reason otherwise (ASB, 2026-11-05). Counts stay exact, so only decimals move.
+# Two significant figures unless there is a reason otherwise. Counts stay exact, so only decimals move.
 # Left alone: thresholds, cuts and gains the methods apply exactly, a percentage that would round to 100%, and a value already at one or two figures.
 .sf2_keep <- "threshold|_cut($|_)|^influence_model_spectral_radius|_rule_|bandwidth|version|cv_folds|^influence_model_gain_fold"
 .sf2_num <- function(s) {
@@ -6206,8 +5563,7 @@ df$value <- gsub("^([0-9.,]+)-([0-9.,]+)(%?)$", paste0("\\1", intToUtf8(8211), "
     return(paste0(dec(n), rest))
   }
   m <- regmatches(s, regexec(paste0("^(", dp, ")([–])(", dp, ")(%?)$"), s))[[1]]
-  # a range whose two ends would round to the same figure keeps its producer's decimals (2026-11-20: the S11c CI
-  # dmc_banc_apposed_all_ci 10.5-11.4% printed as "11-11%")
+  # a range whose two ends would round to the same figure keeps its producer's decimals (e.g. not "11-11%")
   if (length(m) && dec(m[2]) == dec(m[4])) return(s)
   if (length(m)) return(paste0(dec(m[2]), m[3], dec(m[4]), m[5]))
   m <- regmatches(s, regexec("^([0-9]\\.[0-9]+)( × 10.*|e[-+][0-9]+)$", s))[[1]]
@@ -6217,7 +5573,7 @@ df$value <- gsub("^([0-9.,]+)-([0-9.,]+)(%?)$", paste0("\\1", intToUtf8(8211), "
 .sf2_do <- df$type != "manual" & !grepl(.sf2_keep, df$variable_name)
 df$value <- as.character(df$value)
 df$value[.sf2_do] <- vapply(df$value[.sf2_do], .sf2_num, "", USE.NAMES = FALSE)
-# The gallery's roster is gitignored and laptop-side; where it is absent the row is carried forward.
+# The gallery's roster is gitignored and local; where it is absent the row is carried forward.
 if (file.exists("data/si_gallery/gallery_neurons.tsv"))
   df <- add_row(df, "dcv_rich_gallery_types", format(nrow(readr::read_tsv("data/si_gallery/gallery_neurons.tsv", show_col_types = FALSE)), big.mark = ","), "auto",
                 "Cell types with a tile in Supplemental Information 2, the gallery of DCV-rich cell types (DCV-rich by median somatic DCV density, or for afferents by axonal DCV density), connectivity subtypes pooled. Supplemental Information 2.")
@@ -6227,10 +5583,10 @@ for (.sd in list(list("supplemental_data_neurons_banc", "supplemental_data_file_
 }
 # The second look at BANC somata first called DCV-poor above the cut.
 source("R/text/numbers_cnn_axis.R", local = TRUE); df <- add_cnn_axis_rows(df)
-# CARRIED ROWS RECOMPUTED BELOW THE CARRY BLOCK ARE DROPPED (2026-11-19, off-pin audit). The rows emitted after the
-# carry (dcv_rich_gallery_types, np_dcv_total_banc_million, supplemental_data_neurons_*, banc_second_review_*, census_rich_either, add_cnn_axis_rows ...)
-# are absent from df when the carry runs, so the previous copy was carried AND the row recomputed: one extra copy per run
-# (np_dcv_total_banc_million had three). Keep the computed copy, drop the carried one, and say so.
+# CARRIED ROWS RECOMPUTED BELOW THE CARRY BLOCK ARE DROPPED. The rows emitted after the carry (dcv_rich_gallery_types,
+# np_dcv_total_banc_million, supplemental_data_neurons_*, banc_second_review_*, census_rich_either, add_cnn_axis_rows ...)
+# are absent from df when the carry runs, so the previous copy would be carried and the row recomputed. Keep the computed
+# copy, drop the carried one, and say so.
 if (length(.carry_rows)) {
   .later_names <- df$variable_name[seq.int(max(.carry_rows) + 1L, length.out = nrow(df) - max(.carry_rows))]
   .drop_rows <- .carry_rows[df$variable_name[.carry_rows] %in% .later_names]
@@ -6240,10 +5596,10 @@ if (length(.carry_rows)) {
     df <- df[-.drop_rows, , drop = FALSE]
   }
 }
-# FIGURE 2 ON THE SUB-PIXEL REFIT AND THE CHOSEN LABEL-FREE NETWORK (2026-11-23). One table written on O2 by
+# FIGURE 2 ON THE SUB-PIXEL REFIT AND THE CHOSEN LABEL-FREE NETWORK. One table written on O2 by
 # O2 script fig2_subpixel/fig2_numbers.py from the run's own outputs (class calls, the fit sample, the map corpus, held-out retrieval, the
-# network population, the neuroendocrine neighbour test, the supervised summary, ICC and retest). Its rows REPLACE any earlier row of
-# the same name -- those read figure 2's pre-refit sidecars -- so this block sits after the carry de-duplication.
+# network population, the neuroendocrine neighbour test, the supervised summary, ICC and retest). Its rows replace any earlier row of
+# the same name, so this block sits after the carry de-duplication.
 local({
   f <- "data/derived/dcv_calls/triage_sp_numbers.csv"
   if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- figure 2 rows keep their earlier values", call. = FALSE); return(invisible()) }
@@ -6266,8 +5622,8 @@ local({
   tc <- read_csv_robust(fc, col_types = readr::cols(.default = "c"))
   df <<- add_row(df, "triage_training_types_np_orn_banc", sum(tc$triage_class == "np" & grepl("^ORN", tc$cell_type)), "auto", "Number of BANC olfactory receptor neuron (ORN) cell types in the neuropeptidergic training class of the triage network (a cell type joins that class when any typed neuron has protein-level neuropeptide evidence); as afferents they have no somatic DCV score and are not among the protein-level neuropeptide types used to set the DCV-rich threshold. Methods (Neuropeptide ground truth).")
 })
-# NP-DCV DEFINITION CHECKS AND THE NETWORK POPULATIONS (ASB 2026-11-29). Inputs in data/derived/np_definition_checks/, written by
-# O2 script np_definition_checks/ (O2 run 2026-11-29; see data/PROVENANCE.tsv), plus the DCV-poor placement-class calls and the DCV-rich
+# NP-DCV DEFINITION CHECKS AND THE NETWORK POPULATIONS. Inputs in data/derived/np_definition_checks/, written by
+# O2 script np_definition_checks/ (see data/PROVENANCE.tsv), plus the DCV-poor placement-class calls and the DCV-rich
 # calls on NP-DCV vs all-DCV soma density (R/process/compute_threshold.R). One guarded part per input: a missing file warns and
 # leaves only its own rows out.
 local({
@@ -6366,7 +5722,7 @@ local({
                       nm[[ds]], format(j$A_queries_restricted$neurons, big.mark = ","), j$A_queries_restricted$types))
   }
 })
-# Median DCV diameter and DCV count per triage call, FAFB whole cell (bioRxiv preflight, 2026-11-30). Read from the stats sidecar of the
+# Median DCV diameter and DCV count per triage call, FAFB whole cell. Read from the stats sidecar of the
 # per-call size distribution (O2 script fig2_step3/class_size_density.py --dataset fafb --by-call), whose lines read
 #   call NP: n=4294221 share=0.8044 q25=65.3 median=73.6 q75=83.1 peak_nm=73.4
 # A missing sidecar or line skips the row with a warning.
@@ -6396,14 +5752,10 @@ readr::write_csv(df, "manuscript/preprint/numbers.csv")
 message(sprintf("wrote manuscript/preprint/numbers.csv (%d numbers: %d auto, %d hardcoded).",
                 nrow(df), sum(df$type == "auto"), sum(df$type == "hardcoded")))
 # --- push to the manuscript variable Google Sheet (skips if no key) ----------
-# DCV_NUMBERS_NO_SHEET=1 RECOMPUTES numbers.csv AND STOPS THERE, leaving the Sheet untouched.
-# Added 2026-09-03 because the CSV and the Sheet are two different kinds of act: rewriting a
-# tracked file in the repo is reversible and reviewable in a diff, whereas write_sheet() edits a
-# shared Google Sheet that ASB and others read and that feeds every `var/` link in the manuscript
-# Doc. Anyone -- or any agent -- who wants the first without committing to the second previously
-# had to either push anyway or hand-edit data/private/keys.csv, which is somebody's credentials
-# file and not a switch.
-# The DEFAULT is unchanged: with the key present and this unset, the Sheet is written as before.
+# DCV_NUMBERS_NO_SHEET=1 recomputes numbers.csv and stops there, leaving the Sheet untouched: rewriting a
+# tracked file is reversible and reviewable in a diff, whereas write_sheet() edits the shared Google Sheet
+# that feeds every `var/` link in the manuscript.
+# By default, with the key present and this unset, the Sheet is written.
 keys <- tryCatch(.rd_csv("data/private/keys.csv", show_col_types = FALSE), error = function(e) NULL)
 gsheet_id <- if (!is.null(keys) && "gsheet_dcv_variables_id" %in% keys$name)
   keys$value[keys$name == "gsheet_dcv_variables_id"] else Sys.getenv("DCV_VARIABLES_SHEET_ID", "")

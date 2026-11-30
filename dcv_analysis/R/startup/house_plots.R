@@ -1,13 +1,12 @@
 # =============================================================================
 # HOUSE CHART FUNCTIONS -- one function per data shape
 # =============================================================================
-# ASB 2026-10-21: "we need consistency in font, font type, size, alignment, etc ... heatmaps all from the same
-# plotting functions, bar plots using the same plotting functions ... ggplot2 unless a reason to use something else",
-# and "In general we want legends to be on one, maximum 2 lines".
+# Consistent font, size and alignment across figures: heatmaps all from the same plotting function, bar plots from
+# another, in ggplot2. Legends run on one line, at most two.
 #
 # Sourced by R/startup/load_light.R after theme.R (uses theme_paper, pt_size, pt_theme, house_col, paper_col,
 # scale_fill_paper_div, stat_note, log_labels_plain). Every function returns a ggplot that a builder may extend with
-# labs(), scales for its own colour roles, facets and annotations -- but NOT with theme text sizes, line widths or
+# labs(), scales for its own colour roles, facets and annotations, but not with theme text sizes, line widths or
 # legend geometry; those are set here once.
 #
 # SIZES ARE PRINTED POINTS (after PANEL_SCALE 0.625). HOUSE_PT is the ladder; nothing prints below HOUSE_PT$dense.
@@ -31,7 +30,7 @@ theme_house <- function(dense = FALSE, legend = "bottom", base_family = "Helveti
       plot.subtitle   = ggplot2::element_text(size = pt_theme(HOUSE_PT$text), hjust = 0),
       axis.title      = ggplot2::element_text(size = pt_theme(HOUSE_PT$title)),
       axis.text       = ggplot2::element_text(size = pt_theme(tx), colour = "black"),
-      # PLAIN strips and titles (ASB 2026-11-12: no bold plot titles or strips).
+      # Plain strips and titles: no bold plot titles or strips.
       strip.text      = ggplot2::element_text(size = pt_theme(HOUSE_PT$title), face = "plain", hjust = 0,
                                               margin = ggplot2::margin(2, 0, 2, 0)),
       legend.text     = ggplot2::element_text(size = pt_theme(HOUSE_PT$text)),

@@ -1,15 +1,13 @@
 ########################################################################
 #### Supp-4: which muscles express which neuropeptide receptors       ####
 ########################################################################
-# ASB (2026-08-11, single-cell package item d): "the fly cell atlas shows muscle through
-# different body parts. This can be used alongside our figure 2 analysis on motor neurons
-# that identifies proctolin as a main factor. Which muscles and where do we see
-# neuropeptide receptor genes? Where is the proctolin receptor highly expressed?"
+# Fly Cell Atlas muscle across body parts, beside the motor-neuron analysis that identifies proctolin:
+# which muscles express neuropeptide receptor genes, and where is the proctolin receptor highly expressed?
 #
 # Data: data/single_cell/fca_muscle_npr_expression.csv -- per muscle annotation (GSE218661
 # body + head atlases, afca_annotation containing "muscle"), mean log-normalised expression
 # and detection fraction for 39 neuropeptide receptor genes. "leg muscle motor neuron" is
-# a NEURON caught by the substring and is excluded.
+# a neuron caught by the substring and is excluded.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_fca_muscle_npr.R")
 #   build_fca_muscle_npr_panel()
@@ -22,33 +20,22 @@ build_fca_muscle_npr_panel <- function() {
   if (!file.exists(FCA_MUSC)) {
     warning("panels_fca_muscle_npr: ", FCA_MUSC, " ABSENT -- panel SKIPPED."); return(invisible(NULL))
   }
-  # Enrichment against the whole atlas is the PRIMARY encoding and raw
+  # Enrichment against the whole atlas is the primary encoding and raw
   # prevalence is retained as the printed number, so absolute levels stay visible. See
   # fca_add_enrichment() for why prevalence alone is not the right measure.
   d <- readr::read_csv(FCA_MUSC, show_col_types = FALSE) %>%
     dplyr::filter(annotation != "leg muscle motor neuron") %>%
     fca_add_enrichment() %>%
-    # trim = TRUE: format() pads a vector to one width, which printed "n=   34" on the page
-    # (aesthetic review 2026-10-09).
-    # n moved to a right-hand column (house style 2026-10-21; the aesthetic review measured these labels at 40%
-    # of the page width); the label keeps population and atlas, which together are unique.
+    # trim = TRUE: format() pads a vector to one width, which would print "n=   34".
+    # n in a right-hand column; the label keeps population and atlas, which together are unique.
     dplyr::mutate(muscle = sprintf("%s (%s)", annotation, tissue))
   stopifnot(!any(duplicated(d[, c("muscle", "gene")])))
 
-  # PROC-R LEADS BOTH AXES (ASB, 2026-08-28: "figure_S19a should start with Proc-R as the first
-  # item on the X axis, and rows should be ordered by their expression of ProcR").
+  # Proc-R leads both axes: Proc-R is the first item on the x axis, and rows descend by Proc-R prevalence, so
+  # the panel reads top-left first and the gradient down the outlined column is the result.
   #
-  # This panel exists to answer ONE question -- where the proctolin receptor is -- and it was
-  # ordered for a different one: receptors by their maximum prevalence anywhere, muscles by ward
-  # clustering of the whole receptor profile. Both are defensible orderings of a receptor survey
-  # and neither puts the reader's eye where the claim is. Proc-R now leads the x axis and the
-  # rows descend by Proc-R prevalence, so the panel reads top-left first and the gradient down
-  # the outlined column IS the result.
-  #
-  # The rest of the orderings are UNCHANGED beneath the lead: remaining receptors keep their
-  # max-prevalence order, so the only thing that moved is Proc-R to the front. The ward
-  # clustering is dropped for the rows, and that is a real loss -- it grouped muscles with
-  # similar whole-profile receptor use -- so it is stated here rather than quietly removed.
+  # Remaining receptors keep their max-prevalence order. Rows are not Ward-clustered on the whole receptor profile,
+  # so muscles with similar whole-profile receptor use are not grouped.
   if (!"Proc-R" %in% d$gene)
     stop("panels_fca_muscle_npr: Proc-R is not in the data, so the axis cannot lead with it. ",
          "Genes present: ", paste(sort(unique(as.character(d$gene))), collapse = ", "))
@@ -59,7 +46,7 @@ build_fca_muscle_npr_panel <- function() {
   m_ord <- d %>% dplyr::filter(gene == "Proc-R") %>%
     dplyr::arrange(frac_pos) %>% dplyr::pull(muscle)   # ascending: ggplot draws y bottom-up,
                                                        # so the most Proc-R-positive muscle ends
-                                                       # up at the TOP of the panel
+                                                       # up at the top of the panel
   d <- d %>% dplyr::mutate(gene = factor(gene, levels = g_ord),
                            muscle = factor(muscle, levels = m_ord))
 
@@ -67,7 +54,7 @@ build_fca_muscle_npr_panel <- function() {
   message("Proc-R by muscle (frac positive): ",
           paste(sprintf("%s %.0f%%", procr$annotation, 100 * procr$frac_pos), collapse = "; "))
 
-  # HOUSE STYLE (2026-10-21): tiles from house_heatmap() (dense 5 pt names, values in cells at 5 pt); the builder
+  # House style: tiles from house_heatmap() (dense 5 pt names, values in cells at 5 pt); the builder
   # adds the Proc-R frame, the n column and the house diverging ramp.
   .hx_fold_lab <- function(b) ifelse(b == 0, "1\u00d7", ifelse(b < 0, paste0("1/", signif(2^-b, 2), "\u00d7"),
                                                                   paste0(signif(2^b, 2), "\u00d7")))
@@ -76,38 +63,36 @@ build_fca_muscle_npr_panel <- function() {
   ng <- nlevels(d$gene); nm <- nlevels(d$muscle)
   p <- house_heatmap(d, gene, muscle, log2_enrichment, scale = "none", cells = FALSE, dense = TRUE,
                      tile_border = "white") +
-    # Proc-R framed as ONE thin rectangle around its column, outside the tiles' white gaps, so the stroke never
-    # touches the in-cell numbers (the 0.8 pt per-tile frame did)
+    # Proc-R framed as one thin rectangle around its column, outside the tiles' white gaps, so the stroke never
+    # touches the in-cell numbers (a per-tile frame would)
     annotate("rect", xmin = 0.47, xmax = 1.53, ymin = 0.47, ymax = nm + 0.53, fill = NA,
              colour = house_col("ink"), linewidth = 0.4) +
-    # grey20, not grey95: the fill is white at 1x, and pale text on it was invisible.
+    # grey20, not grey95: the fill is white at 1x, and pale text on it would be invisible.
     house_text(aes(label = ifelse(frac_pos >= 0.10, sprintf("%.0f", 100 * frac_pos), "")),
                pt = HOUSE_PT$dense, colour = "black") +
-    # NO "n cells" COLUMN (no n on panels); the cell counts are in the stats sidecar table (n_cells).
-    # THE PRINTED PREVALENCE STAYS in the cells where it is >= 10%: 304 cells is too many to print all, and dropping them
+    # No "n cells" column (no n on panels); the cell counts are in the stats sidecar table (n_cells).
+    # The printed prevalence stays in the cells where it is >= 10%: 304 cells is too many to print all, and dropping them
     # loses the second measurement the subtitle argues the panel needs; the >= 10% rule is stated in the legend.
-    # Diverging and centred on zero, because the quantity is a RATIO and 1x (log2 = 0) is its
+    # Diverging and centred on zero, because the quantity is a ratio and 1x (log2 = 0) is its
     # meaningful midpoint. The house magma scale is for DCV density, which has no such centre.
     # NA (no gene in the atlas at all) draws grey, never as the bottom of the scale.
-    # THE HOUSE DIVERGING RAMP, one blue-white-red paper-wide.
+    # The house diverging ramp, one blue-white-red paper-wide.
     scale_fill_paper_div(midpoint = 0, na.value = "grey85",
-                         # THREE breaks on a sized bar. Five labels under the default-width bar printed as
+                         # Three breaks on a sized bar: five labels under the default-width bar run together as
 
-                         # "0.25x1x4x16x" (aesthetic review, 2026-08-28, criterion 5).
+                         # "0.25x1x4x16x".
 
-                         # BREAKS INSIDE THE DATA RANGE. A break outside the fill's own limits is
-                         # dropped in silence: `64x` was labelled but the data never reach 64x, so
-                         # the bar rendered with two labels crowded at its left end and nothing at
-                         # the right. Computed from the values actually drawn, symmetric about 1x
+                         # Breaks inside the data range: a break outside the fill's own limits is dropped
+                         # silently, leaving labels crowded at one end. Computed from the values actually drawn, symmetric about 1x
                          # so the two directions read on the same footing.
                          # fold ticks with a true x sign and a fraction below 1x (1/16x, not 0.062x)
-                         # fmt_fold ticks (0.062x, 1x, 16x) and the house 0.6 in bar (style spec 2026-11-09)
-                         # 0.9 in, not the house 0.6: at 0.6 the three fold ticks ran together (tried 2026-11-09)
+                         # fmt_fold ticks (0.062x, 1x, 16x)
+                         # 0.9 in bar, not the house 0.6: at 0.6 the three fold ticks run together
                          breaks = bb, labels = fmt_fold(2^bb, digits = 1),
                          guide = guide_house_bar(width_in = 0.9),
                          name = "enrichment vs whole atlas") +
-    # GRAY TILES GET A KEY ENTRY (aesthetic review 2026-11-04): na.value draws them, and a colorbar cannot show NA,
-    # so an invisible point carries a one-entry legend whose swatch is that gray.
+    # Grey tiles get a key entry: na.value draws them, and a colourbar cannot show NA,
+    # so an invisible point carries a one-entry legend whose swatch is that grey.
     geom_point(data = d[1, ], aes(x = gene, y = muscle, shape = "not defined"), inherit.aes = FALSE,
                alpha = 0, show.legend = TRUE) +
     scale_shape_manual(values = c(`not defined` = 22), name = NULL,
@@ -129,12 +114,12 @@ build_fca_muscle_npr_panel <- function() {
            "Gray tiles: the gene has no whole-atlas background in that file, so no",
            "enrichment is defined."),
          x = NULL, y = NULL) +
-    # GENE SYMBOLS ITALIC. Proc-R is marked by its FRAME alone (a bold label too would be a second channel for one
+    # Gene symbols italic. Proc-R is marked by its frame alone (a bold label too would be a second channel for one
     # emphasis); the legend names the frame.
     theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, face = "italic"),
           plot.margin = margin(.pu(8), 4, 4, 4), legend.justification = "right")
 
-  save_panel(p, "fca_muscle_npr_expression_singlecell", w = (PAGE_W - 8 / 72) / 0.625, h = 4.201,   # less the 8 pt tag gutter (lead 2026-10-21; was 10.96)
+  save_panel(p, "fca_muscle_npr_expression_singlecell", w = (PAGE_W - 8 / 72) / 0.625, h = 4.201,   # less the 8 pt tag gutter
              # 2.55: the height a rotated gene-label block needs, with 8 rows at ~0.15 in saved
              # each (cells still hold their numbers); the rest of the page goes to (f), which has
              # 35x the data, and keeps the page within budget.

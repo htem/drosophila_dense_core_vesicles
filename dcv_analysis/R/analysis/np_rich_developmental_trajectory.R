@@ -189,7 +189,7 @@ if (file.exists(mn_path)) {
 }
 
 # ---- assemble the trajectory (figure S5h) -----------------------------------
-# NOT the seven-gene rule above. S5h uses the S5d / S5i rule (ASB): a cell is
+# Not the seven-gene rule above. S5h uses the S5d / S5i rule: a cell is
 # NP-rich when it has >= 1 Nplp1 read after binomial thinning to the common depth (2,817 UMI, read
 # from cord_rule_transfer.csv); cells below that depth are excluded. One value per stage.
 # Cell sets: embryo = elav+ cells of whole stage-12/14/16 embryos (Seroka et al. 2022, the S5d

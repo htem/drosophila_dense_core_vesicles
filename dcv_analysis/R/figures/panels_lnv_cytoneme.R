@@ -1,19 +1,17 @@
-# Draft panels for the LNv cytoneme question (Meet Zandawala, on Figure S11g).
-# Placement is the figure 3 coordinator's and ASB's call; nothing here is drawn on a page yet.
+# Panels for the LNv cytoneme question (Figure S11g). Nothing here is drawn on a page.
 #
-# Stems (coordinator, 2026-11-09: a 6/12-wide s-LNv_b soma zoom with the control comparison in its stats; the
-# coordinator's note said _fafb, but the mesh and detections are BANC, so the stems end _banc):
+# Stems (the mesh and detections are BANC, so the stems end _banc):
 #   cell_dcv_s12v3_slnv_soma_processes_banc  one s-LNv_b soma (720575941505232578, left), BANC mesh within 10 um of the
-#                                        soma surface, gray; whole-cell NP-DCVs more than 1 um outside the soma
+#                                        soma surface, grey; whole-cell NP-DCVs more than 1 um outside the soma
 #                                        surface (sphere of the measured soma volume), amber; NP-DCVs in the soma,
-#                                        dark gray. Scale bar 2 um. (The shell's thin-process assignment covers only
-#                                        1-3 um, so coloring by it would light DCVs that project onto the soma body.)
+#                                        dark grey. Scale bar 2 um. (The shell's thin-process assignment covers only
+#                                        1-3 um, so colouring by it would light DCVs that project onto the soma body.)
 #   cell_dcv_s12v3_slnv_soma_share_banc      (optional companion) per neuron, the share of NP-DCVs 1-3 um outside the soma that sit in thin
 #                                        processes: s-LNv, l-LNv, and LNv-sized controls from DCV-rich and DCV-poor
 #                                        cell types; bars, medians; Mann-Whitney against DCV-rich controls in the sidecar.
 #   cell_dcv_s12v3_slnv_process_em_fafb      FAFB EM of one s-LNv process per hemisphere where it leaves the soma (views
-#                                        chosen by Meet Zandawala in FlyWire, 2026-11-09), s-LNv outlined (v783 segmentation), our
-#                                        whole-cell detections circled; every circled detection is NP (fig3final flags).
+#                                        chosen in FlyWire), s-LNv outlined (v783 segmentation), whole-cell
+#                                        detections circled; every circled detection is NP (fig3final flags).
 #                                        Crops from python/em_panels/fetch_slnv_process_em.py into data/cache/slnv_em/.
 # Inputs: data/derived/presynapse/lnv_cytoneme_processes.csv, data/derived/presynapse/lnv_cytoneme_points_exemplar.csv.gz
 #         (both from R/analysis/lnv_cytoneme_shell.R), data/banc/banc_888_nuclei.csv.gz, the exemplar's BANC mesh
@@ -23,11 +21,11 @@
 
 CYT_EXEMPLAR <- "720575941505232578"
 
-# The exemplar's NUCLEUS mesh (ASB 2026-11-09, "12e needs the nuclear mesh"; added by the figure 3 coordinator).
+# The exemplar's nucleus mesh.
 # Nucleus id from data/banc/banc_888_nuclei.csv.gz on the root id; mesh from the public BANC nucleus segmentation
 # (precomputed://gs://lee-lab_brain-and-nerve-cord-fly-connectome/nuclei/seg_v1), fetched on O2 by
-# python/em_panels/fetch_banc_nucleus_mesh.py into data/cache_banc_mesh/nucleus_<id>.ply (GCS is not reachable from the
-# laptop sandbox). No fallback shape: a missing mesh stops the build.
+# python/em_panels/fetch_banc_nucleus_mesh.py into data/cache_banc_mesh/nucleus_<id>.ply. No fallback shape: a
+# missing mesh stops the build.
 CYT_NUC_SEG <- "precomputed://gs://lee-lab_brain-and-nerve-cord-fly-connectome/nuclei/seg_v1"
 .cyt_nucleus <- function(id = CYT_EXEMPLAR) {
   nu <- read.csv("data/banc/banc_888_nuclei.csv.gz", colClasses = c(pt_root_id = "character", nucleus_id = "character"))
@@ -40,7 +38,7 @@ CYT_NUC_SEG <- "precomputed://gs://lee-lab_brain-and-nerve-cord-fly-connectome/n
   nv <- as.integer(sub("element vertex ", "", grep("^element vertex", L[1:h], value = TRUE)))
   nf <- as.integer(sub("element face ", "", grep("^element face", L[1:h], value = TRUE)))
   vb <- as.matrix(utils::read.table(text = L[h + seq_len(nv)]))                        # nm, BANC space
-  it <- as.matrix(utils::read.table(text = L[h + nv + seq_len(nf)]))[, 2:4] + 1L       # ASCII PLY is 0-based
+  it <- as.matrix(utils::read.table(text = L[h + nv + seq_len(nf)]))[, 2:4] + 1L       # Ascii PLY is 0-based
   stopifnot(nrow(vb) == nv, all(it <= nv))
   list(nucleus_id = nid, vb = vb, it = it, file = f)
 }
@@ -99,7 +97,7 @@ panel_lnv_cytoneme_share <- function() {
                            colour = house_col("ink")) +
     ggplot2::scale_colour_manual(values = stats::setNames(cols, lab), guide = "none") +
     ggplot2::labs(x = NULL, y = "NP-DCVs 1-3 µm outside the soma\nin thin processes (%)") +
-    theme_house()   # statistics in the legend and the sidecar, not on the panel (ASB 2026-11-09)
+    theme_house()   # statistics in the legend and the sidecar, not on the panel
 }
 
 #' FAFB EM tiles (right, left) of s-LNv processes leaving the soma, NP-DCVs circled. One ggplot: the two sections sit

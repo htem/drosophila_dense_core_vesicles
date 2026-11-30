@@ -1,48 +1,47 @@
 ########################################################################
-#### tbar_bands_panels.R -- figure 3 v4: NP-DCV enrichment in three   ####
+# #### tbar_bands_panels.R -- figure 3: NP-DCV enrichment in three      ####
 #### bands from the neuron's own T-bars, by cell type (e), and how    ####
 #### the bands co-vary across types (correlations)                     ####
 ########################################################################
-# NP-DCVs only (final cut033 call). Bands from
-# the neuron's OWN T-bar sites (medoid points): active zone <= 0.2 um, perisynaptic 0.2-1 um, extrasynaptic > 1 um.
-# O/E = observed share of the neuron's NP-DCVs in the band / share of its cable VOLUME in the band (uniform-volume null
+# NP-DCVs only. Bands from
+# the neuron's own T-bar sites (medoid points): active zone <= 0.2 um, perisynaptic 0.2-1 um, extrasynaptic > 1 um.
+# O/E = observed share of the neuron's NP-DCVs in the band / share of its cable volume in the band (uniform-volume null
 # inside its own SWC cable, same compartment, soma excluded); 1 = uniform filling of the cytoplasm.
 #
 #   cell_dcv_v4_band_oe_by_type_fafb          (10/28, row-3 h_main; type names only, peptides in the sidecar) core DCV-rich types ranked by perisynaptic
 #                                             O/E; three lines (running medians over 51 ranked types) with the type values
-#                                             faint behind; the named types of the current 3e (V2_F_LAB) marked on each line
+#                                             faint behind; the named types of 3e (V2_F_LAB) marked on each line
 #                                             and named under the x axis; neurosecretory and SIFa types in a strip at right.
-#                                             WHOLE ARBOR for every type: FAFB neurosecretory and SIFa neurons have no axon
-#                                             label, so a whole-arbor ranking puts the strip and the ranking on one
-#                                             compartment (the current 3e compares axon types to whole-arbor values).
+#                                             Whole arbour for every type: FAFB neurosecretory and SIFa neurons have no axon
+#                                             label, so a whole-arbour ranking puts the strip and the ranking on one compartment.
 #   cell_dcv_v4_band_oe_correlations_combined (supplement candidate, ~10/24) type-median O/E, pairwise: AZ vs peri, peri vs extra, AZ vs extra;
 #                                             FAFB and BANC points in the dataset colours.
 #   figures/exploratory/tbar_bands/links/cell_dcv_v4_band_oe_by_type_axon_fafb  the same ranking on the axon (reference).
 # No statistics on the panels; legend lines and numbers in the _stats.txt sidecars.
 #
-# INPUTS data/derived/tbar_bands/tbar_bands_by_type.csv, tbar_bands_correlations.csv, tbar_bands_repro.csv
+# Inputs data/derived/tbar_bands/tbar_bands_by_type.csv, tbar_bands_correlations.csv, tbar_bands_repro.csv
 #        (R/analysis/tbar_bands_oe.R)
 #   Rscript R/figures/tbar_bands_panels.R          (repo root)
 
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(data.table); library(patchwork) })
 source("R/figures/panels_presyn_exemplars.R")        # V2_F_LAB, V2_NSC_LAB, V2_BANDS, V2_BAND_COL, v2_w, v2_h, colours, save_panel
 DIR <- "data/derived/tbar_bands"
-# az drawn as "<= 0.2 um of T-bar" (house rule, ASB 2026-11-11: "within 0.2 um of the T-bar" or "<= 0.2 um", never "active zone")
+# az drawn as "<= 0.2 um of T-bar" (house rule: "within 0.2 um of the T-bar" or "<= 0.2 um", never "active zone")
 BLAB <- c(az = "\u2264 0.2 \u00b5m of T-bar", peri = "perisynaptic", extra = "extrasynaptic")
 BSHORT <- c(az = "AZ DCVs", peri = "peri DCVs", extra = "extra DCVs")
 BCOL <- setNames(unname(V2_BAND_COL), names(BLAB))      # V2_BANDS order: az, peri, extra
 SIFA <- c("DNc01", "DNc02")
-source("R/figures/helpers_placement_callouts.R")   # Figure 3 call-out set (ASB 2026-11-19): the only names on (m)
+source("R/figures/helpers_placement_callouts.R")   # Figure 3 call-out set: the only names on (m)
 # strip names kept short (they are rotated under the axis); peptides as in V2_NSC_LAB go in the legend
 STRIP_LAB <- c(m_NSC_DILP = "IPC", m_NSC_DH44 = "m-NSC DH44", l_NSC_CRZ = "l-NSC CRZ", l_NSC_DH31 = "l-NSC DH31",
                m_NSC_DMS = "m-NSC DMS", SEZ_NSC_CAPA = "SEZ CAPA", SEZ_NSC_Hugin = "SEZ Hugin", l_NSC_ITP = "l-NSC ITP",
                m_NSC_unknown = "m-NSC", l_NSC_unknown = "l-NSC", DNc01 = "DNc01", DNc02 = "DNc02")
 K_RUN <- 51L
-# GEOMETRY (ASB 2026-11-10): figure 3 row 3 is e | f | g, so e is 10/28 of PAGE_W at the row-3 height of
-# cell_dcv_v3_two_pools_by_type_fafb (printed 2.1 in); the correlation panel moves to a supplement (S11/S12 candidate),
-# about 10/24 of PAGE_W at the S11 row height of connection_load_panels.R (printed 2.4 in).
-E_COLS <- 19; E_H <- 2.1 / 0.625   # 19/28 (row 3 = i presynapse density 9 | j band O/E 19; 2026-11-29 soma-to-synapse re-letter)
-source("R/figures/helpers_n_key.R")   # shared reliability key (size + alpha = neurons per type; no type floor, ASB 2026-11-11)
+# Geometry: e is 10/28 of PAGE_W at the row-3 height of cell_dcv_v3_two_pools_by_type_fafb (printed 2.1 in);
+# the correlation panel is a supplement candidate, about 10/24 of PAGE_W at the S11 row height of
+# connection_load_panels.R (printed 2.4 in).
+E_COLS <- 19; E_H <- 2.1 / 0.625   # 19/28 (row 3 = i presynapse density 9 | j band O/E 19)
+source("R/figures/helpers_n_key.R")   # shared reliability key (size + alpha = neurons per type; no type floor)
 C_W <- house_w(10 / 24 * PAGE_W); C_H <- 2.4 / 0.625
 bt <- fread(file.path(DIR, "tbar_bands_by_type.csv"))
 st_lines <- function(stem, fig, lines) writeLines(c(paste("Date:", Sys.Date()), "Producer: R/figures/tbar_bands_panels.R", lines),
@@ -73,7 +72,7 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
                                   label_named = TRUE, cols = E_COLS, h_main = E_H) {
   core <- wide("fafb", cp, function(x) x$core) |> as.data.frame() |> arrange(oe_peri) |> mutate(rank = row_number())
   N <- nrow(core)
-  # names on the panel: the Figure 3 call-out set only (ASB 2026-11-19; SMP540, CB1215, CB1508, FB7J dropped); V2_F_LAB
+  # names on the panel: the Figure 3 call-out set only; V2_F_LAB
   # (with peptides) stays the sidecar's list
   callout <- intersect(FIG3_CALLOUT_CORE, core$cell_type); stopifnot(length(callout) >= 4)
   long <- bind_rows(lapply(names(BLAB), function(b) data.frame(rank = core$rank, cell_type = core$cell_type, band = b,
@@ -88,18 +87,17 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
   exw <- wide("fafb", cp, function(x) x$group == "neurosecretory" | x$cell_type %in% SIFA) |> as.data.frame()
   has_strip <- nrow(exw) > 0 && cp == "arbour"
   YL <- c(0.05, 30)
-  # label placement (deterministic, by rule; checked against the ranks so a changed ranking fails loudly):
+  # label placement (deterministic, by rule; checked against the ranks so a changed ranking fails with an error):
   #   left stack: types in the lowest 15% of ranks, x = 0.10 N, rows upward in rank order
   #   beside:     types at 15-45% (the stack's columns): label next to the type's own vertical segment at y = 0.75
-  #   right rows: types above 45%, left-aligned just right of the rank, rows DESCENDING with rank (the lowest-ranked
+  #   right rows: types above 45%, left-aligned just right of the rank, rows descending with rank (the lowest-ranked
   #               type highest) so no leader crosses a label; a type beyond 85% is right-aligned two rows down
   ROWS <- c(6.2, 8.6, 12, 16.5, 23)
   lab_pos <- nm1 |> mutate(zone = ifelse(rank < 0.15 * N, "stack", ifelse(rank < 0.45 * N, "beside", "right"))) |>
     group_by(zone) |> arrange(rank, .by_group = TRUE) |> mutate(k = row_number()) |> ungroup() |>
     mutate(far = zone == "right" & rank > 0.85 * N,
-           # final aesthetic pass 2026-11-14: the stack's rows now run DOWNWARD in rank order (the left-most type takes the
-           # top row) and the stack sits just right of its right-most type, so the leaders fan out without crossing (rows
-           # upward in rank order, at x = 0.10 N with types on both sides of it, crossed four times)
+           # The stack's rows run downward in rank order (the left-most type takes the top row) and the stack sits just
+           # right of its right-most type, so the leaders fan out without crossing.
            ns = sum(zone == "stack"), xs = max(c(rank[zone == "stack"], 0)),
            ly = dplyr::case_when(zone == "stack" ~ ROWS[pmin(pmax(ns - k + 1L, 1L), 5)], zone == "beside" ~ 0.75, far ~ ROWS[2],
                                  TRUE ~ ROWS[pmax(6L - k, 1L)]),
@@ -126,7 +124,7 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
     geom_text(data = lab_pos, aes(lx, ly, label = lab, hjust = hj), vjust = ifelse(lab_pos$lead, 0, 0.5), size = pt_size(HOUSE_PT$dense),
               family = "Helvetica", colour = INK))) +
     # band key in words, coloured like the lines, in the empty lower left
-    annotate("text", x = 0.02 * N, y = YL[1] * c(3.9, 2.7, 1.85), label = BLAB, colour = BCOL, hjust = 0, vjust = 0,   # raised 2026-11-11: the n key sits under them
+    annotate("text", x = 0.02 * N, y = YL[1] * c(3.9, 2.7, 1.85), label = BLAB, colour = BCOL, hjust = 0, vjust = 0,   # raised: the n key sits under them
              size = pt_size(HOUSE_PT$text), family = "Helvetica", fontface = "bold")
   if (has_strip) {
     ex <- exw |> arrange(oe_peri) |> mutate(x = seq(x0, x1, length.out = n()),
@@ -148,8 +146,8 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
       geom_point(data = filter(exl, zero), aes(x, y, fill = band), shape = 25, size = 1.1, colour = INK, stroke = 0.3) +
       (if (any(exl$zero)) annotate("text", x = xsep + 0.01 * N, y = Y0, label = "0", hjust = 0, vjust = 0.5,
                                    size = pt_size(HOUSE_PT$dense), family = "Helvetica", colour = CK)) +
-      # one group label each under the axis (ASB 2026-11-19: neurosecretory as a group, SIFa one label), not a name per column
-      # drawn horizontally in the strip's empty lower band (rotated under the axis, "neurosecretory" ran off the panel)
+      # one group label each under the axis (neurosecretory as a group, SIFa one label), not a name per column,
+      # drawn horizontally in the strip's empty lower band (rotated under the axis, "neurosecretory" runs off the panel)
       geom_text(data = ex |> mutate(g = ifelse(cell_type %in% SIFA, FIG3_SIFA_LAB, "neuro-\nsecretory")) |> group_by(lab = g) |>
                   summarise(x = mean(x), .groups = "drop") |> mutate(x = pmin(x, XR - 0.07 * N)),   # keeps "secretory" inside the panel
                 aes(x, YL[1] * 2.2, label = lab), vjust = 1, lineheight = 0.9,
@@ -164,7 +162,7 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
                           "type's neurons. Types ranked by the perisynaptic value; lines are running medians over 51 types.",
                           "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
                           "so their own presynapses are incomplete."),
-         x = "cell types, ranked"   # one line at 10/28 (aesthetic review 2026-11-10); ranking rule in the legend
+         x = "cell types, ranked"   # one line at 10/28; ranking rule in the legend
          , y = "DCV enrichment (O/E)") + NOGRID +
     theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
           axis.title.x = element_text(hjust = 0.4, margin = margin(t = 4)), plot.margin = margin(4, 4, 30, 4))
@@ -238,7 +236,7 @@ panel_band_oe_correlations <- function(cp = "arbour", stem = "cell_dcv_v4_band_o
   key <- ggplot() + theme_void() +
     annotate("text", x = 0.05, y = c(0.95, 0.80), label = c("FAFB", "BANC"), colour = DCOL, hjust = 0, vjust = 1,
              fontface = "bold", size = pt_size(HOUSE_PT$text), family = "Helvetica") +
-    # (2026-11-10 review: the definitions text moved to the legend; no explanatory text on panels)
+    # (definitions in the legend; no explanatory text on panels)
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE)
   # lower-triangular pairs layout: column x = AZ | peri, row y = peri | extra; the empty corner holds the key
   p <- (one("az", "peri", show_x = FALSE) + key) / (one("az", "extra") + one("peri", "extra", show_y = FALSE)) +

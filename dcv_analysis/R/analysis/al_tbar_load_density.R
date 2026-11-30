@@ -3,11 +3,11 @@
 #### al_tbar_load_density.R -- figure 3(i): NP-DCV density per um of   ####
 #### cable by antennal-lobe class, FAFB and BANC (Somhegyi Q1-3)     ####
 ########################################################################
-# Track al_tbar_load (figure 3 row 4). Laptop, repo root:
+# Figure 3 row 4. Run from the repo root:
 #   /usr/local/bin/Rscript R/analysis/al_tbar_load_density.R
 # CLASS MEMBERSHIP: data/derived/al/al_dcv_neuron_density.csv (R/analysis/al_dcv_questions.R: cell_class; PN split into
 #   uniglomerular / multiglomerular by cell_sub_class; receptor = ORN + HRN + TRN pooled; centrifugal = AL centrifugal).
-#   Only id / class / pn_sub / side / glomerulus are taken from it; its n_dcv (10-21 / O2-port vintage) is NOT used.
+#   Only id / class / pn_sub / side / glomerulus are taken from it; its n_dcv column is not used.
 # DENSITY: NP-DCVs on the FINAL call / cable, data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (run_cut033_20261105,
 #   the table figure 3 uses). Whole cell, as figure 3(b). Somhegyi 2018 divided the DCVs
 #   inside DM6 by the DM6 path length, so her class means are a reference, not a like-for-like value.

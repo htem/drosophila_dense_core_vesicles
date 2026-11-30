@@ -1,4 +1,4 @@
-#### Cohort of the mesh-based soma-process census (ASB 2026-11-13; python/cytonemes/cytoneme_mesh_census.py on O2) ####
+#### Cohort of the mesh-based soma-process census (python/cytonemes/cytoneme_mesh_census.py on O2) ####
 # Per dataset, from the survey's neuron table (python/cytonemes/cytoneme_survey.py; primary neurite found, typed, not afferent; BANC
 # "auto:" names pooled):
 #   rich       every neuron of a DCV-rich type: the paper's rule (R/analysis/celltype_rich_current.R) applied to the survey's

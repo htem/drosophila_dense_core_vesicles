@@ -48,7 +48,7 @@ if __name__ == "__main__":
                 s["pin"] = p; s["gain_used"] = g
                 flows.append(f); stabs.append(s)
         F = pd.concat(flows, ignore_index=True); S = pd.concat(stabs, ignore_index=True)
-        F.to_csv(ROOT / "data/derived/influence/neuromod_sensitivity_banc_unsigned_sil.csv.gz", index=False, float_format="%.9g")   # gz, 9 sf: 35 clusters as plain csv would break the 50 MB rule
+        F.to_csv(ROOT / "data/derived/influence/neuromod_sensitivity_banc_unsigned_sil.csv.gz", index=False, float_format="%.9g")   # gz, 9 sf: 35 clusters as plain csv would exceed the 50 MB file limit
         S.to_csv(ROOT / "data/derived/influence/neuromod_sensitivity_banc_stability_unsigned_sil.csv", index=False)
         print(S.groupby(["pin", "gain_used"]).stable.agg(["sum", "size"]).to_string())
         sys.exit(0)

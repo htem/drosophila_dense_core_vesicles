@@ -1,24 +1,20 @@
 ########################################################################
-#### Figure S20(e) -- the MANC "motor" types above the endocrine cut ####
+# #### Figure S20(e) -- the MANC "motor" types above the endocrine cut ####
 ########################################################################
 #
-# ASB, 2026-10-12: the sentence "Of the 82 cell types the MANC project designated as motor
-# neurons, 14 lie above the fitted cut and 6 of these (Figure SXXX) ..." needs the neurons
-# themselves on a page. Measured that day, three of the six were drawn anywhere -- as unmarked
-# vignette tiles in S14(b) (MNxm03, EFFabg30, EFFabg31) -- and three nowhere (EFFabg16, CMU,
-# sternal_adductor_MesoLN_dorsal_5). So this is a new panel, not a marking of an old one.
+# The MANC "motor" cell types that lie above the fitted endocrine cut, drawn as neurons so the sentence
+# quoting them has a panel.
 #
-# THE SIX ARE COMPUTED, NOT TYPED. They come from panels_efferent_identity_split.R's own tables
+# The types are computed, not typed. They come from panels_efferent_identity_split.R's own tables
 # and its own fitted cut, so this panel and the `efferent_relabel_candidate_types` number
-# (figure 5b's sidecar) cannot disagree. A typed list would keep drawing yesterday's six after
-# a re-fit or an annotation refresh.
+# (figure 5b's sidecar) cannot disagree, including after a re-fit or an annotation refresh.
 #
-# IT REUSES THE S18(a) GALLERY'S MACHINERY AND ITS COUNT SCALE. The tiles go through
+# It reuses the S18(a) gallery's machinery and its count scale. The tiles go through
 # `.cag_tile_prep()` / `.cag_panel()` with VEG_BREAKS and VEG_COLS, so a tile here and a tile in
-# the endocrine gallery above it on the same page are coloured on ONE key: a reader can see that
+# the endocrine gallery above it on the same page are coloured on one key: a reader can see that
 # these "motor" types carry loads in the endocrine range by comparing colours directly.
 #
-# EVERY MEMBER, BOTH SIDES. The endocrine gallery draws the right hemisphere only, because there
+# Every member, both sides. The endocrine gallery draws the right hemisphere only, because there
 # it draws up to eight neurons per tile and a bilateral pair would overprint. Here a type has one
 # to four scored neurons, every one of which is counted in the sentence, so all are drawn.
 #
@@ -31,10 +27,10 @@ if (!exists("VEG_BREAKS")) source("R/figures/panels_vnc_endocrine_gallery.R")
 
 EMC_ASSET <- "cell_dcv_efferent_motor_candidates_banc"
 EMC_FIG   <- "figure_4"
-EMC_W     <- (6.85 - 8 / 72) / 0.625   # 10.78: full page width LESS the 8 pt tag gutter (lead 2026-10-21; was 10.96)
-# SIX COLUMNS, NO KEY TILE. The panel sits on S18 beneath (a), which already draws this exact
-# count key, so a second copy would buy nothing and cost the tiles a seventh of the width.
-EMC_NCOL  <- 6          # the MOST columns; fewer tiles take fewer, wider columns
+EMC_W     <- (6.85 - 8 / 72) / 0.625   # 10.78: full page width less the 8 pt tag gutter
+# Six columns, no key tile. The panel sits on S18 beneath (a), which already draws this exact
+# count key, so a second copy would cost the tiles a seventh of the width.
+EMC_NCOL  <- 6          # the most columns; fewer tiles take fewer, wider columns
 
 #' The candidate types and their members, from the efferent split's own tables and cut.
 .emc_candidates <- function() {
@@ -50,8 +46,8 @@ EMC_NCOL  <- 6          # the MOST columns; fewer tiles take fewer, wider column
     stop("efferent motor candidates: NO MN*-named type BANC calls motor sits above the cut ",
          "(", signif(fit$cut, 3), "). The sentence quotes six; find out what moved before ",
          "drawing an empty panel.")
-  # THE MEMBERS ARE THE SCORED NEURONS THE TYPE MEDIAN WAS TAKEN OVER -- the same rows .eis_types()
-  # summarised -- so the neuron count on each tile is the count behind the sentence's number.
+  # The members are the scored neurons the type median was taken over (the same rows .eis_types()
+  # summarised), so the neuron count on each tile is the count behind the sentence's number.
   mem <- n[n$cell_type %in% cand$cell_type & !is.na(n$banc_soma_dcv_density), , drop = FALSE]
   cnt <- stats::setNames(suppressWarnings(as.numeric(banc.dcv.all$banc_soma_dcv_count)),
                          as.character(banc.dcv.all$banc_root_id))
@@ -76,27 +72,22 @@ build_efferent_motor_candidates <- function() {
          "must not be drawn without their outline.")
   rot <- local({ m <- bancr:::banc_rotation_matrices[["vnc"]]; m[1:3, 4] <- 0; m })
 
-  # A NAME LONGER THAN A TILE IS SPLIT AT AN UNDERSCORE, over two heading lines (`head_in`
-  # splits on "\n"). `sternal_adductor_MesoLN_dorsal_5` is 32 characters against the ~18 a tile
-  # holds, and annotation_custom() does not clip, so unsplit it ran across the next tile's name.
-  # HOUSE STYLE (2026-10-21, aesthetic review): the break drops the underscore it is made at (the name read
-  # "sternal_adductor_ / MesoLN_dorsal_5"), and a name that fits one line gets an empty second heading line, so
-  # every tile reserves two and the count lines under the headings share one baseline across the row.
-  # ONE HEADING LINE, AS IN (a) (aesthetic review 2026-11-04): the reserved blank second line put the count a full
-  # line below the name. Only a name that would run into the next tile's still breaks (sternal_adductor_MesoLN_dorsal_5,
-  # measured on the page: one line reached EFFabg16), dropping the underscore it breaks at.
+  # A name longer than a tile is split at an underscore, over two heading lines (`head_in`
+  # splits on "\n"), dropping the underscore it breaks at. annotation_custom() does not clip, so an unsplit
+  # `sternal_adductor_MesoLN_dorsal_5` (32 characters against the ~18 a tile holds) would run across the next
+  # tile's name. Other names take one heading line, as in (a).
   .wrap_name <- function(nm) {
     if (nchar(nm) <= 26 || !grepl("_", nm)) return(nm)
     cuts <- gregexpr("_", nm)[[1]]
     k <- cuts[which.min(abs(cuts - nchar(nm) / 2))]
     paste0(substr(nm, 1, k - 1), "\n", substr(nm, k + 1, nchar(nm)))
   }
-  .s2 <- .cag_s2_style("banc")   # grey neurons, amber DCVs (supplement 2's idiom, ASB 2026-11-03)
+  .s2 <- .cag_s2_style("banc")   # grey neurons, amber DCVs (supplement 2's idiom)
   preps <- lapply(cand$cell_type, function(ct) {
     .cag_tile_prep(cluster = ct, ds_name = "banc", mem = NULL, surf = surf, rot = rot,
                    fetch = .cag_fetch_banc, vnc_panel = TRUE, head_in = .wrap_name(ct),
                    pick_in = mem[mem$ct == ct, , drop = FALSE], all_members = TRUE,
-                   counts_in = FALSE,   # no neuron count on the tile (ASB panel rule, 2026-11-09); counts in the sidecar
+                   counts_in = FALSE,   # no neuron count on the tile; counts in the sidecar
                    breaks_in = VEG_BREAKS, cols_in = VEG_COLS, faces_in = VEG_MAX_FACES,
                    faces_frac_in = VEG_FACE_FRAC, dcv_fetch = .veg_dcv_fetch, dcv_cap = VEG_DCV_CAP)   # whole-cell NP-DCVs, as (a)
   })
@@ -108,9 +99,9 @@ build_efferent_motor_candidates <- function() {
   preps <- preps[drawn]
   if (!length(preps)) stop("efferent motor candidates: no tile rendered.")
 
-  # (a)'S WINDOW, NOT ITS OWN (aesthetic review 2026-11-04: the legend says "drawn as in (a)", but a self-fitted
-  # window drew the cord ~20% smaller). Read from (a)'s sidecar, so (a) must be built first. A candidate neuron
-  # reaching outside (a)'s frame would be clipped, so that is checked and named rather than drawn short.
+  # (a)'s window, not its own, so the cord draws "as in (a)". Read from (a)'s sidecar, so (a) must be built
+  # first. A candidate neuron reaching outside (a)'s frame would be clipped, so that is checked and named rather
+  # than drawn short.
   win <- veg_read_window()
   n_lab <- max(vapply(preps, function(p) length(p$labels), integer(1)))
   # (a)'s band holds two lines. One extra line is allowed on a broken name's tile: the cord's top sits well below the
@@ -132,10 +123,9 @@ build_efferent_motor_candidates <- function() {
     warning("efferent motor candidates: ", length(no_dcv), " tile(s) draw NO DCVs because ", VEG_DCV_FINAL, " ",
             "has no rows for them: ", paste(no_dcv, collapse = ", "), ". The legend must say so.", call. = FALSE)
 
-  # THE TILES SPREAD ACROSS THE FULL ROW (ASB, 2026-11-03: "e should be spaced to fill the horizontal
-  # extent of the row"). One column per tile at the full panel width; each tile stays the size a
-  # six-column row would give it (coord_equal letterboxes it inside its wider cell), so the row
-  # height is unchanged -- widening the TILES instead would make four tiles 9.45 in tall -- and the
+  # The tiles spread across the full row. One column per tile at the full panel width; each tile stays the
+  # size a six-column row would give it (coord_equal letterboxes it inside its wider cell), so the row
+  # height is unchanged (widening the tiles instead would make four tiles 9.45 in tall) and the
   # spare width falls between the tiles.
   ncol <- length(tiles)
   tile_w <- EMC_W / EMC_NCOL      # what one of EMC_NCOL tiles would be; == VEG_TILE_W, so the cord draws as in (a)
@@ -164,11 +154,11 @@ build_efferent_motor_candidates <- function() {
                                     paste(no_dcv, collapse = ", "), if (length(no_dcv) == 1L) "ies" else "y") else ""))))
   nrow_grid <- 1L
   # Row height from the shared window, as the S18(a) gallery derives it (see VEG_NCOL's note).
-  # The DRAFT asset carries a seven-line subtitle (~1.4 in at this width); the _main asset
-  # strips it. Without the extra height the draft drew the tiles as a sliver under the text.
+  # The draft asset carries a seven-line subtitle (~1.4 in at this width), which the _main asset strips; the
+  # extra height keeps the draft tiles from collapsing under the text.
   # No 1.06 slack: the shared window already reserves a label band
   # for three lines and these tiles use two, so slack would only overrun the page.
-  # (a)'s pitch rule, so a cord in (e) draws at the size it does in (a) (aesthetic review 2026-11-04)
+  # (a)'s pitch rule, so a cord in (e) draws at the size it does in (a)
   h_main <- veg_grid_h(nrow_grid, win)
   save_panel(p, EMC_ASSET, w_save, h_main + 1.6, fig = EMC_FIG, h_main = h_main)
   write_stat_sidecar(

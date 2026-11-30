@@ -1,6 +1,6 @@
 """Figure 7: sensory channels grouped by cell FUNCTION, read out at four FAFB neuron sets.
 
-Channels are grouped by the connectome_influence_maps recipe (ASB 2026-10-06):
+Channels are grouped by the connectome_influence_maps recipe:
 function_label = cell_function_detailed, filled back on cell_function; source_group = function_label +
 " [" + body_part_sensory + "]". This is the only column pair that separates food odour from pheromone and
 sweet from bitter (the franken_* columns are too coarse and are not back-filled onto it). Source channels

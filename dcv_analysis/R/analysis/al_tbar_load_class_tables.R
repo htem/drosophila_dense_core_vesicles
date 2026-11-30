@@ -1,16 +1,16 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### al_tbar_load_class_tables.R -- figure 3 row 4 v4 (ASB 2026-11-09):    ####
+#### al_tbar_load_class_tables.R -- figure 3 row 4:                 ####
 #### three questions on PN -> partner-class DCV load in the AL       ####
 ########################################################################
-# Track al_tbar_load v4. Laptop, repo root:
+# Run from the repo root:
 #   /usr/local/bin/Rscript R/analysis/al_tbar_load_class_tables.R
-# INPUTS (as v3; O2 R/process/al_tbar_load_load_measure.R, jobs f182802a FAFB, d21211a4 BANC)
+# INPUTS (from R/process/al_tbar_load_load_measure.R, run on O2)
 #   data/cache/al_tbar_load/al_tbar_load_load_{sites,partners}_{fafb,banc}.csv.gz (gitignored), data/derived/al_tbar_load/o2_inputs/
 #   al_tbar_load_load_neurons_{fafb,banc}.csv; PN classes data/derived/al/al_dcv_neuron_density.csv.
 # DEFINITIONS
 #   site       one T-bar site of an AL PN (>= 30 AL synapse rows), at its medoid presynaptic point; only sites with >= 1
-#              identified partner. Compartment as v3 (split-SWC label; neuropil stand-in AL = dendrite where no split).
+#              identified partner. Compartment: split-SWC label (neuropil stand-in AL = dendrite where no split).
 #   readouts   load_250 = sum exp(-d / 250 nm) over the PN's 256 nearest own NP-DCVs, and its parts by DCV distance:
 #              active zone (<= 0.2 um), perisynaptic (0.2-1 um), beyond 1 um (> 1 um; 98% of that weight lies 1-2 um for
 #              locally uniform DCVs). Active-zone COUNT n_200 = own NP-DCVs <= 0.2 um. Regional density = own NP-DCVs per
@@ -100,7 +100,7 @@ fold_boot <- function(a, seed = 42) {
     O <- a[[paste0("O_", r)]]; E <- a$nc * a[[paste0("R_", r)]] / a$nr
     fb <- (W %*% O) / (W %*% E); q <- stats::quantile(fb, c(.025, .975), na.rm = TRUE, names = FALSE)
     data.table(readout = r, fold = sum(O) / sum(E), lo95 = q[1], hi95 = q[2], O = sum(O), E = sum(E),
-               fold_rom = (sum(O) / sum(a$nc)) / (sum(a[[paste0("R_", r)]]) / sum(a$nr)))   # v3 ratio of pooled means
+               fold_rom = (sum(O) / sum(a$nc)) / (sum(a[[paste0("R_", r)]]) / sum(a$nr)))   # ratio of pooled means
   }))[, `:=`(n_pn = n, n_sites = sum(a$nc))] }
 cf <- rbindlist(lapply(DSS, function(d) rbindlist(lapply(c("dendrite", "axon"), function(cp) {
   s0 <- st[dataset == d & comp == cp]; cls_set <- if (cp == "dendrite") DCL else ACL

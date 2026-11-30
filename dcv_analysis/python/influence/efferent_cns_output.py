@@ -3,7 +3,7 @@
 
 An efferent's normal targets (muscle, gut, corpora) lie outside the volume, so every output edge in
 the edgelist is a CNS output; no location filter is needed. Connections need >= 5 synapses, as
-elsewhere in the figure-5 rebuild. Soma DCV density is attached from the BANC soma parquet.
+elsewhere in figure 5. Soma DCV density is attached from the BANC soma parquet.
 
 Inputs: data/banc/banc_888_annotations_cache.feather, banc_888_edgelist_simple_v3.feather,
 banc_888_soma_dcv_density_scores_v2.parquet. Output: data/derived/influence/efferent_cns_output.csv.

@@ -125,7 +125,7 @@ def main():
         cv = None
     else:
         from cloudvolume import CloudVolume
-        if a.dataset == "banc":   # graphene needs the CAVE token (the 2026-11-10 BANC fetch, job df933e76, failed without it)
+        if a.dataset == "banc":   # graphene needs the CAVE token
             import caveclient
             cl = caveclient.CAVEclient("brain_and_nerve_cord")
             cv = CloudVolume(cl.info.segmentation_source(), use_https=True, progress=False, secrets=cl.auth.token)

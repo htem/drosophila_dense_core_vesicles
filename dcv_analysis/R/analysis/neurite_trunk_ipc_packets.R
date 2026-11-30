@@ -1,7 +1,7 @@
 ########################################################################
 #### neurite_trunk_ipc_packets.R -- are the big NP-DCV packets of the    ####
 #### insulin-producing cells locally regular, and does their spacing  ####
-#### grow with distance from the soma? (figure 3 row 2, 2026-11-10)   ####
+#### grow with distance from the soma? (figure 3 row 2)             ####
 ########################################################################
 #
 # Formalises an exploratory check (big IPC packets ~21 um apart, locally more regular
@@ -18,13 +18,13 @@
 # spacing growth: Spearman rho of successive spacing vs its midpoint (distance from the soma edge), observed vs the
 # trend null (same draws). Cohort sign tests: share of neurons with CV2 below the null median (one-sided binomial vs
 # 0.5), share with rho above the null median.
-# LEVELS: trunk (X 0.17; the coordinator's check was on the trunk) and primary neurite (X_pn 0.03), FAFB and BANC.
+# LEVELS: trunk (X 0.17) and primary neurite (X_pn 0.03), FAFB and BANC.
 #
 #   Rscript R/analysis/neurite_trunk_ipc_packets.R
 # Inputs: data/derived/neurite_trunk/trunk_{dcv,neurons}_{fafb,banc}*.{parquet,csv} (trunk, named subset) and
 # data/cache/primary_neurite/<ds>/ (primary neurite; O2 $DCV_SSL_DATA1/f3r_trunk/<ds>_pn). Types: TYPES below. The BANC trunk
 # table is read from a snappy copy (data/cache/primary_neurite/banc/trunk_dcv_banc_named_snappy.parquet = pyarrow rewrite of
-# the tracked zstd file) because the laptop's R arrow is built without zstd.
+# the tracked zstd file) because some R arrow builds lack zstd.
 # Writes data/derived/neurite_trunk/ipc_packets_per_neuron.csv, ipc_packets_summary.csv, ipc_packets_positions.csv.
 
 suppressPackageStartupMessages({ library(data.table); library(arrow) })

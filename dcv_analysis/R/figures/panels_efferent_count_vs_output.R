@@ -1,9 +1,9 @@
 ###########################################################################
-####  Efferent cell types: vesicle CARGO against in-volume output      ####
+####  Efferent cell types: vesicle cargo against in-volume output      ####
 ###########################################################################
-# COMPUTE HELPER ONLY, kept for R/text/numbers.R (fig5_count_output_* rows), which sys.sources this
+# Compute helper only, for R/text/numbers.R (fig5_count_output_* rows), which sys.sources this
 # file and calls .ecvo_data(). It draws no panel.
-# Per BANC efferent CELL TYPE: median soma DCV COUNT and median output synapses made inside the volume.
+# Per BANC efferent cell type: median soma DCV count and median output synapses made inside the volume.
 # Input: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py), banc.dcv.all.
 # dplyr verbs are namespace-qualified: startup.R attaches MASS and plyr after dplyr, which mask
 # select() and count().

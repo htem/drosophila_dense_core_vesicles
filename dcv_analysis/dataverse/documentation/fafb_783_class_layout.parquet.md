@@ -8,8 +8,8 @@ ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'FAFB layout of the placement-class space: 948,629 detections from 685 neurons, with 6 principal
-  components, UMAP positions and class. Serves Figure S8a and Methods, "Per-DCV measurements and metric
-  classes". Producer: O2 cluster script oneshots/v2_kinds_chain.sh, step O2 cluster script figure5_d_layout.py.'
+  components, UMAP positions and class. Serves Figure S8a and Methods, "Per-DCV measurements". Producer:
+  O2 cluster script oneshots/v2_kinds_chain.sh, step O2 cluster script figure5_d_layout.py.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/dcv_appearance

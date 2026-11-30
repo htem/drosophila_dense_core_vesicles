@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 ########################################################################
 #### al_pn_load_glom_rn_enrich30.R -- figure 3p restricted to glomeruli ####
-#### with >= 30 PN -> RN T-bars in BOTH datasets (ASB 2026-11-11)   ####
+#### with >= 30 PN -> RN T-bars in BOTH datasets                    ####
 ########################################################################
 # Only glomeruli with at least 30 synapses onto receptor neurons: >= 30 PN -> RN T-bar sites (sides
 # pooled) in both FAFB and BANC (17 glomeruli). Reads R/analysis/al_pn_load_glom_rn_enrich.R's per-glomerulus table

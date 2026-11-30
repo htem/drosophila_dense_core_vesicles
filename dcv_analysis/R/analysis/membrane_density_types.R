@@ -1,6 +1,6 @@
 # =============================================================================
 # membrane_density_types.R -- membrane-apposed NP-DCVs against whole-cell NP-DCV density, one row per cell type
-# (Figure 3, ASB 2026-11-19 via the Figure 3 coordinator; the coordinator's python draft is a check, not an input).
+# (Figure 3).
 #
 #   Rscript R/analysis/membrane_density_types.R        (repo root; system R; ~20 s)
 #

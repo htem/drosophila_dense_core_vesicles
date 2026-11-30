@@ -4,7 +4,7 @@ Every script in dataverse/ imports this module. It owns four things, so that the
 scripts cannot disagree about them:
 
   1. reading dataverse/manifest.csv (one row per deposit file; the machine-readable
-     form of dataverse/data.md);
+     form of the deposit plan);
   2. resolving a row's source to something we can measure: a repo path, a gs://
      object, an O2 path, or a per-machine path reached through data/private/paths.csv;
   3. size + md5, taken from metadata where possible (GCS md5Hash) so that a large
@@ -15,8 +15,8 @@ Per-machine paths are NEVER hard-coded here. A `local_key` source is written
 `<key>:<relative path>` and resolved the same way R's dcv_path() resolves a key:
 the DCV_<KEY> environment variable first, then data/private/paths.csv.
 
-Modelled on BANC-project/manuscript/print/dataverse/upload.py (stage_file) and on
-the wilson-lab-skills `data-deposit-docs` and `harvard-dataverse` skills.
+Modelled on the BANC deposit scripts and the wilson-lab-skills `data-deposit-docs`
+and `harvard-dataverse` skills.
 """
 from __future__ import annotations
 
@@ -36,8 +36,7 @@ MANIFEST = HERE / "manifest.csv"
 DOCS = HERE / "documentation"
 PATHS_CSV = REPO / "data" / "private" / "paths.csv"
 
-# O2 root named in data.md. This is an O2 address (the same for every lab member on the
-# cluster), not a laptop path, so it is safe to carry as the default.
+# The O2 data root: a cluster address shared by all lab members, not a laptop path.
 O2_DEFAULTS = {"DCV_SSL_DATA1": "/n/data1/hms/neurobio/wilson/dcv_ssl"}
 
 MANIFEST_FIELDS = [
@@ -51,8 +50,8 @@ SOURCE_TYPES = {"repo", "gcs", "o2", "local_key", "cite", "git_archive"}
 # this one) made at staging time; the ref is pinned when the row moves from HOLD to DEPOSIT.
 TIERS = {"A", "B", "C"}
 
-# data.md's convention: anything over 2 GB needs special handling. Overridable.
-DEFAULT_MAX_FILE_BYTES = int(46.6 * 2**30)   # the collection limit, 46.6 GB per file (read 2026-11-06)
+# Per-file size limit of the Dataverse collection. Overridable.
+DEFAULT_MAX_FILE_BYTES = int(46.6 * 2**30)   # 46.6 GB per file
 
 ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz")
 
@@ -209,7 +208,7 @@ _GCS = None
 
 
 def gcs_fs():
-    """gcsfs with application-default credentials (CLAUDE.md: token="google_default")."""
+    """gcsfs with application-default credentials (token="google_default")."""
     global _GCS
     if _GCS is None:
         import gcsfs  # imported lazily so the repo-only checks need no cloud deps
@@ -323,8 +322,7 @@ def _resolve_one(source_type: str, source: str, want_md5: bool) -> Resolved:
         path = expand_o2(source)
         r.where = path
         p = Path(path)
-        # On O2 itself the path is local and can be measured; on a laptop it cannot be seen,
-        # which is "remote", not "missing" (CLAUDE.md: an O2 absence must be checked on O2).
+        # On O2 the path can be measured; elsewhere it is reported as remote, not missing.
         if p.exists():
             if p.is_file():
                 r.status, r.size = "LOCAL", p.stat().st_size
@@ -350,7 +348,7 @@ def _resolve_one(source_type: str, source: str, want_md5: bool) -> Resolved:
 
 def resolve(row: dict, want_md5: bool = True) -> Resolved:
     """Resolve a manifest row. A `source_alt` that is a repo path (a local mirror of a
-    gs:// object, e.g. the cached v2 soma parquet) is preferred for staging when it exists
+    gs:// object, e.g. a cached soma parquet) is preferred for staging when it exists
     AND agrees with the primary on size; the primary still decides existence."""
     if row["action"] == "CITE" or row["source_type"] == "cite":
         return Resolved(row_id=row["row_id"], status="CITE", where=row["source"], kind="cite")

@@ -1,6 +1,6 @@
 ########################################################################
 #### Figure 3: share of off-synapse NP-DCVs in packets, per neuron    ####
-#### and per cell type (ASB 2026-11-08, "Rebuild on packets")          ####
+#### and per cell type                                              ####
 ########################################################################
 #
 # A PACKET (python/presynapse/dcv_packets.py): a geodesic ball of 0.5-4 um path radius along the neuron's cable holding

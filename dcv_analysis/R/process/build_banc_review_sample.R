@@ -3,7 +3,7 @@
 #### A BANC review sample matched to the FAFB 1,000-neuron review    ####
 ########################################################################
 # Draws a BANC soma-DCV human-review sample matched to the FAFB 1,000-neuron review sample on
-# (cell type, side) (ASB, 2026-08-31). Matching on identity, not DCV score, so the BANC DCV
+# (cell type, side). Matching on identity, not DCV score, so the BANC DCV
 # distribution is free to differ and the two reviews can be compared. Within each (type, side) the
 # draw is seeded-random, so no preference biases what reviewers judge.
 # Join keys, in order (each row records which matched): `fafb_cell_type` (100% consistent with

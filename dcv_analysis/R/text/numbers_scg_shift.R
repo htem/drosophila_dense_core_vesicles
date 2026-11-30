@@ -1,4 +1,4 @@
-# --- Which senses each shared connectivity group (SCG) moves drive toward (Figure 7e, f; ASB 2026-11-22) ---------------------------
+# --- Which senses each shared connectivity group (SCG) moves drive toward (Figure 7e, f) ---------------------------------------
 # Backs the Results section "DCV-rich groups could turn their targets toward the senses that drive them", the Figure 7 legend and
 # the Methods sentences on the alignment test.
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).

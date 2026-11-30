@@ -12,7 +12,7 @@ if (!file.exists("R/startup/packages.R")) {
     root <- dirname(root)
   }
   if (file.exists(file.path(root, "R", "startup", "packages.R"))) {
-    setwd(root)  # nolint: undesirable_function_linter. Documented entry point (ASB 2026-11-08: keep).
+    setwd(root)  # nolint: undesirable_function_linter. Documented entry point.
     message("Working directory set to project root: ", root)
   } else {
     stop("Could not find project root. Please setwd() to the dcv project directory.")

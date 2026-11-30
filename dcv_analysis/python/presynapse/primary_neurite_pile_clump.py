@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""primary_neurite_pile_clump.py -- two caller-free, interpretable primary-neurite trace metrics per CELL TYPE (Figure 3g, ASB
-2026-11-11: "a two axis scatter of two of the more interpretable metrics by which the traces in f can be understood").
+"""primary_neurite_pile_clump.py -- two caller-free, interpretable primary-neurite trace metrics per CELL TYPE (Figure 3g:
+a two-axis scatter of two interpretable metrics by which the traces in f can be understood).
 Static EM: positions only.
 
 Per neuron (FAFB / BANC DCV-rich types, primary neurite >= 30 um, soma root, >= 10 NP-DCVs on it; positions
-data/cache/primary_neurite/pn5/pn5_dcv_<ds>.parquet, O2 jobs 938d28da / 77f99d6b):
+data/cache/primary_neurite/pn5/pn5_dcv_<ds>.parquet):
   pile     log2((NP-DCVs in the first fifth + 0.5) / (NP-DCVs in the last fifth + 0.5)) of the primary neurite (soma edge ->
            arbor; the fifths are equal length, so this is the density ratio). 0 = even; > 0 = piled near the soma.
   clump    the caller-free clumping index (python/presynapse/primary_neurite_clumpfree.py, data/derived/neurite_trunk/pn_clumpfree_<ds>.csv):
@@ -74,7 +74,7 @@ def run(ds, rng):
     B = M.dropna(subset=["type", "clump"])
     T = B.groupby("type").agg(n=("id", "size"), pile=("pile", "median"), clump=("clump", "median"), density=("density", "median"),
                               pile_null=("pile_null", "median")).reset_index()
-    T = T[T.n >= 1]          # no type-size floor (ASB 2026-11-11; was n >= 2): a type value is a median of neuron values
+    T = T[T.n >= 1]          # no type-size floor: a type value is a median of neuron values
     T.to_csv(f"{DER}/pn_pile_clump_types_{ds}.csv", index=False, float_format="%.5g")
     return M, B, T
 

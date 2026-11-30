@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Tiles for cell_dcv_s11_mvb_candidate_banc (R/figures/panels_mvb_candidate.R): candidate multivesicular bodies (MVBs) in BANC
-neurosecretory cells that the mitochondria model labels as mitochondria (claude-science, ASB 2026-11-12).
+neurosecretory cells that the mitochondria model labels as mitochondria.
 
-Inputs (O2, O2 script mvb_mito_pool.py, job 125d0d2c): seed_crop.npz (EM 4 nm, flat v888 segmentation 16 nm, mitochondria
-segmentation 16 nm, 3.2 um x 27 sections around ASB's seed), positives_crops.npz (1.2 um x 13 sections around each of ASB's
+Inputs (O2, O2 script mvb_mito_pool.py): seed_crop.npz (EM 4 nm, flat v888 segmentation 16 nm, mitochondria
+segmentation 16 nm, 3.2 um x 27 sections around the seed), positives_crops.npz (1.2 um x 13 sections around each of the
 candidates), positives_features.csv.
-Row 1: the seed, six consecutive sections (SEED_Z). Row 2: one section (the clicked one) of six of ASB's other candidates
+Row 1: the seed, six consecutive sections (SEED_Z). Row 2: one section (the clicked one) of six of the other candidates
 (ROW2, chosen for clarity by eye before any blind scoring; 4 IPC-hosted examples have visible intraluminal vesicles).
 EM is mean-pooled 2 x 2 to 8 nm, 800 nm field (100 px), contrast 0.5-99.5th percentile of each crop. Edges are 1 px at 8 nm.
 Host = the segment covering most of a 1-4 px (16 nm) ring around the body's own segment (each body is its own segment); its

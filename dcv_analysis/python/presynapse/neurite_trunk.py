@@ -28,7 +28,7 @@ detection key (FAFB; joins per-DCV appearance), NaN where prep did not carry it.
 CABLE pieces (<= 0.5 um, trunk only; s_um = piece centre, len_um = piece length): radius_swc (nm, SWC interpolated), radius_mesh (nm, dcv_packets' mesh radius from
 $DCV_SSL_DATA1/varicosity/fafb_verts; NA when no vertex file), side_branch_here (a branch node of any size lies in the
 piece), n_own_presyn_1um (own presynapse rows within 1 um of the piece centre), mito (FAFB: piece centre within 0.5 um
-of the bounding box of one of the neuron's own mitochondria, Noah Pettit's mito_table_all.parquet; NA in BANC unless a
+of the bounding box of one of the neuron's own mitochondria, the FAFB mitochondria table mito_table_all.parquet; NA in BANC unless a
 table is added), z_section (round(z / section thickness)).
 
 Stages:  prep <ds> <out> <ntask> | measure <ds> <out> <task> <ntask> | merge <ds> <out> | xscan <ds> <ids_file> <outcsv>
@@ -75,7 +75,7 @@ if os.environ.get("F3R_X_GRID"):                       # "start,stop,step" (prim
     _a, _b, _c = (float(v) for v in os.environ["F3R_X_GRID"].split(","))
     X_GRID = np.round(np.arange(_a, _b + _c / 2, _c), 4)
 # Labels whose initial run on the main path defines the label end: "4,7" = primary neurite + linker (trunk);
-# "7" = primary neurite only (ASB 2026-11-10 redirect: label 7 is the primary neurite, 4 the linker).
+# "7" = primary neurite only (label 7 is the primary neurite, 4 the linker).
 LAB_SET = tuple(int(v) for v in os.environ.get("F3R_LAB_SET", "4,7").split(","))
 X_DEFAULT = float(os.environ.get("F3R_TRUNK_X", "nan"))
 ROOT_TOL_UM = 5.0
@@ -217,7 +217,7 @@ def trunk_geometry(T, X):
     s0 = float((pcs["geo"][kp_] - pcs["len"][kp_] / 2).min())
     # branch points inside the soma zone do not end the trunk: there the skeleton's soma is a hub of spokes (FAFB
     # m_NSC_DILP roots: median 18.5 children over the 18 IPCs) and counting them ends half the IPC trunks at the soma (9/18 vs 18/18
-    # >= 50 um on the local FAFB check, 2026-11-10)
+    # >= 50 um on the local FAFB check)
     M["side_eff"] = np.where(geo_p >= s0, M["side"], 0.0)
     ke = end_index(M["side_eff"], X)
     geo_end = float(geo_p[ke])
@@ -305,7 +305,7 @@ def measure_one(ds_, rid, D, S, MI, soma, X, keep_rows):
     peri = (T["geo"][ni] <= A.PERI_UM) | (np.linalg.norm(D - xyz[root], axis=1) / 1000.0 <= A.SOMA_EUC_UM)
     # nearest piece among ALL pieces (not only kept ones, as a5 / dcv_packets do): with "nearest kept piece", NP-DCVs just
     # outside the 10-um Euclidean soma cut whose nearest cable lies inside it were all moved onto the first kept trunk
-    # piece and piled up at s = 0 (FAFB smoke 2026-11-10: l-LNv 76 NP-DCVs in 0.5 um, all 10.0-10.7 um from the root).
+    # piece and piled up at s = 0 (e.g. l-LNv: 76 NP-DCVs in 0.5 um, all 10.0-10.7 um from the root).
     # A DCV whose nearest piece is in the soma zone is dropped with the soma.
     near = cKDTree(pcs["xyz"]).query(D)[1]
     ok = ~peri & tp[near]

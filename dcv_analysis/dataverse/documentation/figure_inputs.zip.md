@@ -1,7 +1,7 @@
 ---
 filename: figure_inputs.zip
-size_bytes: 85017091986
-size_human: 85.0 GB
+size_bytes: 2040966282
+size_human: 2.0 GB
 md5: null
 nrows: null
 ncols: null
@@ -53,6 +53,6 @@ zipfile.ZipFile("figure_inputs.zip").extractall(".")
 ## Notes
 
 - No single-cell tables: fetch the atlases with `python/fetch/fetch_single_cell_atlases.py`.
-- No third-party tables. Two figure inputs must be fetched or re-made: the FlyWire Codex visual-column assignment (codex.flywire.ai, Downloads), saved as `data/fafb/column_assignment.csv.gz`, and Table 1 of Marin et al. 2026, transcribed into `data/reference/literature/marin2026_table1_serial_homology.csv` with the columns `python/connectivity/serial_homology_dcv.py` reads.
+- No third-party tables. One figure input must be fetched: the FlyWire Codex visual-column assignment (codex.flywire.ai, Downloads), saved as `data/fafb/column_assignment.csv.gz`.
 - Full mitochondrion tables are not deposited. Per-neuron summaries used in figures are in this zip.
 - Read ids as text in every table.

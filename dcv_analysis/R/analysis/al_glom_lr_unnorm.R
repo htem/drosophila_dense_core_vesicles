@@ -2,7 +2,7 @@
 ########################################################################
 #### al_glom_lr_unnorm.R -- UNNORMALISED glomerulus quantities: is   ####
 #### NP-DCV load at RN synapses glomerulus-specific through how       ####
-#### DCV-rich a type's PN dendrites are? (ASB 2026-11-10)             ####
+#### DCV-rich a type's PN dendrites are?                            ####
 ########################################################################
 # Unnormalised form: glomerulus-specific loading as a function of how DCV-rich PN dendrites are, since NP-DCV loading at or
 # near synapses likely differs between types.

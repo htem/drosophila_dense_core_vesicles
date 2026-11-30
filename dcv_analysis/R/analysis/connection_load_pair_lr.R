@@ -1,10 +1,10 @@
 ########################################################################
 #### connection_load_pair_lr.R -- is a cell type's NP-DCV enrichment at its  ####
 #### synapses onto ONE partner cell type the same on the left and    ####
-#### the right? (figure 3h, ASB 2026-11-10)                          ####
+#### the right? (figure 3h)                                         ####
 ########################################################################
-# ASB 2026-11-10: "this needs to be robust for the same cell type pairs, left and right ... It might be the case that only
-# a few cell types have cell type specific targeting. Minimum connection strength to downstream cell type of 5 synapses."
+# Tests whether targeting is reproducible for the same cell-type pair on the left and the right; perhaps only a few cell
+# types have type-specific targeting. Minimum connection strength to a downstream cell type: 5 synapses.
 #
 # Unit: a PAIR = presynaptic cell type X, compartment (axon or dendrite), partner cell type Y.
 # Connection: one neuron of X onto Y within that compartment, >= 5 T-bar sites onto Y (each site holds >= 1 synapse onto Y,
@@ -19,21 +19,21 @@
 # Null: Y labels shuffled among each neuron x compartment's own connections (the neuron's loads and its partner count are
 #   kept), recomputing S for every pair: 999 permutations, then 99,999 for pairs at that floor. BH within dataset.
 # Cell types: FAFB cell_type; BANC cell_type (native). DCV-rich types of data/derived/presynapse/presyn_pools_cohort.csv.
-# NO POSITIONAL NULL, NO NEUROPIL CONTROL (ASB: network-level question).
-# Run: Rscript R/analysis/connection_load_pair_lr.R   (laptop, ~3 min); F3R_PAIR_ARM=whole for the whole-neuron arm (_whole outputs)
+# No positional null and no neuropil control (a network-level question).
+# Run: Rscript R/analysis/connection_load_pair_lr.R   (~3 min); F3R_PAIR_ARM=whole for the whole-neuron arm (_whole outputs)
 # Out: data/derived/connection_load/connection_load_pair_lr_{fafb,banc}.csv.gz, data/derived/connection_load/connection_load_pair_lr_stats.txt
 suppressPackageStartupMessages({ library(data.table) })
 IN <- "data/derived/connection_load"; OUT <- IN
 ARM <- Sys.getenv("F3R_PAIR_ARM", "within")   # within = axon/dendrite apart (primary); whole = whole-neuron mean, so axon-dendrite splits count
 stopifnot(ARM %in% c("within", "whole"))
 UNIT <- Sys.getenv("F3R_PAIR_UNIT", "type")   # type = cell type -> cell type; hemilineage = hemilineage -> hemilineage;
-#   type_hl = cell type -> partner hemilineage (ASB 2026-11-10)
+#   type_hl = cell type -> partner hemilineage
 stopifnot(UNIT %in% c("type", "hemilineage", "type_hl"))
 COHORT <- Sys.getenv("F3R_PAIR_COHORT", "dcvrich")   # dcvrich = DCV-rich cell types; plus_al = + every antennal-lobe neuron
 stopifnot(COHORT %in% c("dcvrich", "plus_al"), COHORT == "dcvrich" || UNIT == "type")
 SUF <- paste0(c(type = "", hemilineage = "_hl", type_hl = "_typehl")[[UNIT]], if (COHORT == "plus_al") "_al" else "",
               if (ARM == "within") "" else "_whole")
-NPERM <- 999L; NPERM2 <- 99999L; ALPHA <- 0.05; MIN_SITES <- 5L; MIN_SIDE <- 1L; MIN_SIDE_OLD <- 2L   # no neuron floor beyond the definitional 1 a side (ASB 2026-11-11)
+NPERM <- 999L; NPERM2 <- 99999L; ALPHA <- 0.05; MIN_SITES <- 5L; MIN_SIDE <- 1L; MIN_SIDE_OLD <- 2L   # no neuron floor beyond the definitional 1 a side
 # weighted BH (Genovese et al. 2006): weights = min(neurons left, right), renormalised to mean 1
 wbh <- function(p, w) { w <- w / mean(w); p.adjust(pmin(p / w, 1), "BH") }
 STATS <- file.path(OUT, sprintf("connection_load_pair_lr%s_stats.txt", SUF))
@@ -74,8 +74,8 @@ for (ds in c("fafb", "banc")) {
   x[, `:=`(ptype = cods$cell_type[match(pre, cods$id)], side = cods$side[match(pre, cods$id)])]
   x <- x[side %in% c("left", "right") & !is.na(ptype) & nzchar(ptype)]
   if (COHORT == "plus_al") {
-    # ASB 2026-11-10: "3h can include non-DCV rich neurons ... so that PN->RN cases come out". Every antennal-lobe neuron
-    # (RN, PN, LN, centrifugal) NOT already in the DCV-rich cohort, from the antennal-lobe track's per-site loads
+    # 3h also includes non-DCV-rich neurons, so that PN -> RN cases appear. Every antennal-lobe neuron
+    # (RN, PN, LN, centrifugal) not already in the DCV-rich cohort, from the antennal-lobe per-site loads
     # (data/cache/al_tbar_load/al_tbar_load_load_{sites,partners}_<ds>.csv.gz, the same load_250 and site medoids: on the 13 FAFB /
     # 9 BANC neurons in both, all 286 / 168 connections give identical loads). Compartment as R/analysis/al_glom_lr.R
     # (unlabelled: antennal-lobe sites dendrite, the rest axon). Neuron x compartment mean over identified-partner sites.
@@ -116,7 +116,7 @@ for (ds in c("fafb", "banc")) {
   g <- factor(x$pair); keep <- levels(g) %in% ok$pair
   obs <- pair_stat(x$y, g, x$side)
   ge <- numeric(nlevels(g))
-  # population-level null (review 2026-11-10): left-right Spearman and sign agreement over the TESTABLE pairs under the same
+  # population-level null: left-right Spearman and sign agreement over the TESTABLE pairs under the same
   # shuffle, so the observed values are judged against it, not against 0 and 50%
   it <- levels(g) %in% ok[testable == TRUE, pair]
   rho_null <- sgn_null <- numeric(NPERM)
@@ -128,7 +128,7 @@ for (ds in c("fafb", "banc")) {
   }
   R <- data.table(pair = levels(g), mL = obs$mL, mR = obs$mR, S = obs$S, ge = ge, p = (1 + ge) / (NPERM + 1))[keep]
   stopifnot(all(is.finite(R$mL)), all(is.finite(R$mR)))
-  # Stage 2: pairs near the stage-1 floor (<= 5 null exceedances; review 2026-11-10: refining only ge = 0 let pairs at
+  # Stage 2: pairs near the stage-1 floor (<= 5 null exceedances; refining only ge = 0 would let pairs at
   # p = 0.002 miss q < 0.05 on resolution alone) get NPERM2 draws. Each neuron holds ONE connection of a given
   # pair, so under the within-neuron shuffle its value is a uniform draw from that neuron x compartment's own y values;
   # neurons are independent. Simulating that directly is the same null at 100x the resolution.
@@ -151,7 +151,7 @@ for (ds in c("fafb", "banc")) {
   R[S == 0, p := 1]
   q1 <- p.adjust(R$p, "BH"); n1 <- sum(q1 < ALPHA)
   R[, q := NA_real_][testable == TRUE, q := wbh(p, pmin(nL, nR))]
-  R[, q_ge2 := NA_real_][nL >= MIN_SIDE_OLD & nR >= MIN_SIDE_OLD, q_ge2 := p.adjust(p, "BH")]   # the old family (sensitivity)
+  R[, q_ge2 := NA_real_][nL >= MIN_SIDE_OLD & nR >= MIN_SIDE_OLD, q_ge2 := p.adjust(p, "BH")]   # the >= 2 a side family (sensitivity)
   say("%s: q < %.2f, BH weighted by min(nL, nR) over all %d pairs: %d; old family (>= 2 a side, plain BH): %d of %d.", toupper(ds), ALPHA,
       R[testable == TRUE, .N], R[q < ALPHA, .N], R[q_ge2 < ALPHA, .N], R[!is.na(q_ge2), .N])
   say("%s: >= 1 neuron per side: %d pairs, q < %.2f (BH over them) %d.", toupper(ds), nrow(R), ALPHA, n1)

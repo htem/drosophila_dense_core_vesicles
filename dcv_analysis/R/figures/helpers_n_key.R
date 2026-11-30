@@ -1,7 +1,7 @@
-# Shared reliability key for type-level panels (Figure 3, S11, S12; ASB 2026-11-11: "i don't think we should use a
-# threshold for inclusion. Many highly peptidergic cell types are rare"). Every type is drawn; how many neurons stand
-# behind a point is encoded by its SIZE and ALPHA together, on one log scale with the same breaks on every panel, so the
-# key reads the same wherever it appears. Use:
+# Shared reliability key for type-level panels (Figure 3, S11, S12). Every type is drawn, with no inclusion
+# threshold (many highly peptidergic cell types are rare); how many neurons stand behind a point is encoded by its
+# size and alpha together, on one log scale with the same breaks on every panel, so the key reads the same wherever
+# it appears. Use:
 #   ggplot(T, aes(x, y, size = n, alpha = n)) + geom_point(shape = 16, stroke = 0) + scale_size_n() + scale_alpha_n() +
 #     theme_house() + n_key(pos = c(0.02, 0.98))
 # Highlighted points (exemplars, named types) keep their own fixed size and are drawn on top without the mapping.
@@ -21,7 +21,7 @@ scale_alpha_n <- function(title = N_KEY_TITLE, range = N_KEY_ALPHA)
   ggplot2::continuous_scale("alpha", palette = scales::rescale_pal(range), name = title, transform = "log10",
                             limits = N_KEY_LIMITS, breaks = N_KEY_BREAKS, labels = as.character(N_KEY_BREAKS), oob = scales::squish)
 
-#' The key's guide: drawn INSIDE the panel (other guides of the panel stay where theme_house put them). compact = title
+#' The key's guide: drawn inside the panel (other guides stay where theme_house puts them). compact = title
 #' above the keys (narrow panels).
 guide_n <- function(compact = FALSE, colour = house_col("mark_dark"), position = "inside", tight = FALSE) {
   th <- NULL

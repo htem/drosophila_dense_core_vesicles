@@ -16,12 +16,12 @@ source("R/startup/gcs_functions.R")
 gt_path <- np_truth_file("gt_np_data.csv")
 gt <- readr::read_csv(gt_path, show_col_types = FALSE)
 # Calls on record that are not neuropeptides (Arc1) carry `neuropeptide` = FALSE on their own rows.
-# They reach no label, count, panel or threshold here (ASB, 2026-11-06).
+# They reach no label, count, panel or threshold here.
 if (!is.logical(gt$neuropeptide))
   stop("gt_np_data.csv has no TRUE/FALSE `neuropeptide` column: pull drosophila_neuropeptides.")
 gt <- dplyr::filter(gt, neuropeptide)
 
-# Normalise as the truth repo now does: strip trailing non-breaking spaces (trimws() does not) and
+# Normalise as the truth repo does: strip trailing non-breaking spaces (trimws() does not) and
 # spell the nerve cord "ventral_nerve_cord", which banc_load_meta.R's VNC route keys on.
 gt$cell_type <- trimws(gsub(" ", " ", gt$cell_type))
 gt$region <- trimws(tolower(as.character(gt$region)))
@@ -32,7 +32,7 @@ meta_cols <- c("species", "region", "hemilineage", "cell_type",
                "neuropeptide_verified_source", "neuropeptide_verified_evidence",
                "neuropeptide_verified_confidence", "neuropeptide")
 peptide_cols <- setdiff(colnames(gt), meta_cols)
-# Excluded peptides (ASB, 2026-08-19): nplp1 (not a neuropeptide) and spab (not in FlyBase's
+# Excluded peptides: nplp1 (not a neuropeptide) and spab (not in FlyBase's
 # neuropeptide group). A type whose only peptide was one of these leaves the positive set, which
 # reaches the threshold fit and every DCV-rich count downstream.
 peptide_cols <- setdiff(peptide_cols, c("nplp1", "spab"))
@@ -49,7 +49,7 @@ peptides <- long %>%
 
 # The peptides attested at PROTEIN level only (immuno etc., same regex as section 3), per cell type.
 # known_peptides above pools every source, so a type with immuno for one peptide and FISH for another
-# lists both; figure 1(l) names only the protein-level ones (ASB 2026-10-30).
+# lists both; figure 1(l) names only the protein-level ones.
 protein_peptides <- gt %>%
   dplyr::filter(grepl("immuno|antibody|protein|peptide|maldi|mass.?spec",
                       tolower(as.character(neuropeptide_verified_evidence)))) %>%
@@ -110,10 +110,10 @@ readr::write_csv(map, "data/banc/banc_888_peptide_map.csv")
 message("Wrote data/fafb/fafb_783_peptide_map.csv and data/banc/banc_888_peptide_map.csv")
 
 ## --- 6. known negatives -----------------------------------------------------------------------
-# Cell types the truth marks as expressing NO neuropeptide (`neuropeptides == -1`, e.g. C3 and Dm2
+# Cell types the truth marks as expressing no neuropeptide (`neuropeptides == -1`, e.g. C3 and Dm2
 # from type-level scRNA-seq) and no peptide anywhere. They are not in the map; figure 1's strip
 # plots draw them beside the positives as a negative control.
-# ONLY TYPE-LEVEL scRNA-seq NEGATIVES (ASB 2026-10-30): the central-complex EASI-FISH negatives
+# Only type-level scRNA-seq negatives: the central-complex EASI-FISH negatives
 # (ExR1, ExR3, FB5B, FB5J, FB6R; Wolff 2024 / Janelia) are not sufficient data to treat a type as
 # expressing no neuropeptide -- ExR3 shows somatic DCVs in many neurons. Only the optic-lobe types
 # with whole-transcriptome evidence (C3, Dm2) are supportable. The truth keeps its -1 calls; this

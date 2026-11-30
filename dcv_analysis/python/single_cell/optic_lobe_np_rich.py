@@ -51,7 +51,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "python"))
 from single_cell.build_single_cell_np_tables import gene_panel, resolve_gene_symbols, singlecell_root  # noqa: E402
 
-# Peptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), the `gene` column only. Do NOT
+# Peptide panel: data/reference/np_gene_panel.csv, the `gene` column only. Do NOT
 # union in the `alt` column: `symbol_of` below handles aliases, and a union creates duplicate,
 # all-zero columns for the aliased genes.
 with open("data/reference/np_gene_panel.csv") as _f:
@@ -59,7 +59,7 @@ with open("data/reference/np_gene_panel.csv") as _f:
 PEPTIDE_GENES = sorted({r["gene"] for r in _np52})
 MACHINERY = gene_panel("all")                 # dimm, CrebA, amon, Fur1, Fur2, 7B2, svr, Phm, Pal1, Pal2, Cadps, IA-2
 # Carried for the heatmaps but kept OUT of PEPTIDE_GENES: Arc1/2 capsids look like DCVs but are
-# not peptides (ASB, 2026-08-28); SIFaR backs the Doc's optic-lobe SIFaR claim.
+# not peptides; SIFaR backs the Doc's optic-lobe SIFaR claim.
 EXTRA_GENES = ["Arc1", "Arc2", "SIFaR"]
 # Monoamine markers (figure-S6 aminergic arm and amine-class calls). Must stay LAST in `wanted`:
 # thin() draws them from a separate random stream so the other columns stay bit-identical.
@@ -147,8 +147,8 @@ def main() -> None:
 
     # --- detection, raw and depth-matched (two targets) ---------------------------------
     rng = np.random.default_rng(SEED)
-    # The aminergic columns get their OWN random stream, so adding them did not shift the draws
-    # (and so the depth-matched fractions numbers.R quotes) for the original columns.
+    # The aminergic columns get their OWN random stream, so they do not shift the draws
+    # (and so the depth-matched fractions numbers.R quotes) for the other columns.
     rng_amin = np.random.default_rng(SEED + 1)
     det = counts > 0
     own_target = float(np.quantile(n_umi[n_umi > 0], DEPTH_MATCH_QUANTILE))

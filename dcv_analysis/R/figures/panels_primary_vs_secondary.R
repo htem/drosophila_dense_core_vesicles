@@ -1,18 +1,18 @@
 # =============================================================================
-# "are PRIMARY (embryonic-born) neurons more peptidergic?"
+# "are primary (embryonic-born) neurons more peptidergic?"
 # -----------------------------------------------------------------------------
 # The BANC connectome cannot test it: BANC's
-# `putative_primary` label is applied in the BRAIN while numbered hemilineages
+# `putative_primary` label is applied in the brain while numbered hemilineages
 # (19A, 12B, ...) are the VNC nomenclature, so "primary vs secondary" there is
-# 86% central-brain vs 88% VNC — a labelling convention, not a birth-order
+# 86% central-brain vs 88% VNC, a labelling convention, not a birth-order
 # contrast. Any DCV difference is a region effect.
 #
-# The Cachero et al. 2026 atlas DOES carry a real per-cell `birthtime`
+# The Cachero et al. 2026 atlas does carry a real per-cell `birthtime`
 # (primary / earlysecondary / secondary) within a single region (the VNC), so the
 # developmental claim is testable there — on transcript, not vesicles.
 #
-# Panels -- SEPARATE assets, not one composite, so each is its own lettered panel with its
-# own `.labs.tsv` and the collected legend names what the reader is actually looking at:
+# Panels are separate assets, not one composite, so each is its own lettered panel with its
+# own `.labs.tsv` and the collected legend names what the reader is looking at:
 #   birthtime_peptide_score_singlecell       per-cell peptidergic score by birth time
 #                                            (Cachero), hemilineage-paired so the result is
 #                                            not driven by which lineages happen to be primary
@@ -23,7 +23,7 @@
 source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(readr); library(patchwork) })
 
-if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # local house helpers (.hx_w: gutter-net saved width)
 build_primary_vs_secondary <- function() {
   outdir <- "figures/figure_1/links"  # supp-4 (scRNA support) lives beside figure 3; dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   pc_path <- dcv_ext("cachero_et_al_2026", "cachero_percell_birthtime.csv.gz")
@@ -34,17 +34,17 @@ build_primary_vs_secondary <- function() {
   prim <- unname(paper.cols[["highlight"]]); sec <- unname(paper.cols[["gaba"]])
   mid  <- unname(paper.cols[["weak"]])   # CSV `weak` #B3B3B3, not a call-site grey
   bcol <- c(primary = prim, earlysecondary = mid, secondary = sec)
-  # HOUSE STYLE (2026-10-16): ONE grey for all three bars. The class is already the x axis, so the
-  # red/grey/blue fill restated it -- and red/blue read as FAFB/BANC on this paper's pages.
+  # House style: one grey for all three bars. The class is already the x axis, so a
+  # red/grey/blue fill would restate it, and red/blue read as FAFB/BANC on this paper's pages.
   bcol[] <- house_col("context")
   # "earlysecondary" is 14 characters and printed straight over its neighbours on a 4 in
   # canvas -- the three birth classes ran together as "primaryearlysecondarysecondary".
   # Break it rather than angling the axis: two short stacked words stay horizontal, which
   # is easier to read than 90-degree type in a panel this small.
   bt_lab <- c(primary = "primary", earlysecondary = "early\nsecondary", secondary = "secondary")
-  # These panels each carry their variable's name in the TITLE and the axis is
+  # These panels each carry their variable's name in the title and the axis is
   # self-describing, so the axis titles ("cls", "birthtime") are noise. `labs(x = NULL)`
-  # does NOT remove an axis title -- blank the element.
+  # does not remove an axis title: blank the element.
   no_x <- theme(axis.title.x = element_blank())
 
   # --- (a) the BANC confound ---
@@ -66,13 +66,11 @@ build_primary_vs_secondary <- function() {
                                  neck_connective = "neck connective",
                                  optic_lobe = "optic lobe"),
                       name = NULL) +
-    # Legend BELOW, not beside: on a 4 in canvas a right-hand legend took 40% of the width
-    # and squeezed the two bars until "primary" and "secondary" collided on the x axis.
+    # Legend below, not beside: on a 4 in canvas a right-hand legend takes 40% of the width
+    # and squeezes the two bars until "primary" and "secondary" collide on the x axis.
     guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
-    # It carries its OWN subtitle now that it is a standalone panel. While it was one third
-    # of a composite the explanation lived in the shared caption, and duplicating it here
-    # printed the same sentence twice in the collected legend; split, there is no shared
-    # caption, so without this the panel would contribute a bare title and no explanation.
+    # It carries its own subtitle as a standalone panel, so the panel contributes an explanation to the
+    # collected legend, not a bare title.
     labs(title = "Why the connectome cannot answer this",
          subtitle = paste("BANC's putative_primary label is a brain convention while numbered",
                           "hemilineages are nerve-cord nomenclature, so the connectome contrast",
@@ -81,12 +79,12 @@ build_primary_vs_secondary <- function() {
     theme_paper() + no_x + theme(legend.position = "bottom")
 
   # --- (b) peptidergic score by birth time (Cachero), hemilineage-paired ---
-  # Cell-level call per birth class; `pep_sum` IS KEPT in the table because numbers.R recomputes the
+  # Cell-level call per birth class; `pep_sum` is kept in the table because numbers.R recomputes the
   # birthtime_peptide_score_* rows from it.
-  # The cell-level call is Nplp1 DETECTED (>= 1 UMI), the paper's NP rule.
-  # `nplp1_detected` is written by python/single_cell/cachero_birthtime_scores.py; the older multi-gene columns
+  # The cell-level call is Nplp1 detected (>= 1 UMI), the paper's NP rule.
+  # `nplp1_detected` is written by python/single_cell/cachero_birthtime_scores.py; the multi-gene columns
   # stay in the table for provenance but nothing here reads them.
-  # DRAWN AT THE COMMON DEPTH, nplp1_detected_2817 (thinned to 2,817 UMI, seed 1, cells below
+  # Drawn at the common depth, nplp1_detected_2817 (thinned to 2,817 UMI, seed 1, cells below
   # it excluded). Primary cells are the deeper-sequenced class in 94% of paired hemilineages, median nUMI
   # 34,659 vs 19,610, so at native depth the panel would partly read depth (P 5.1e-5 native; median
   # 0.060 thinned).
@@ -101,14 +99,14 @@ build_primary_vs_secondary <- function() {
   w <- suppressWarnings(wilcox.test(nplp1_detected_2817 ~ birthtime,
                                     data = dt %>% filter(birthtime %in% c("primary", "secondary")) %>%
                                       mutate(birthtime = droplevels(birthtime))))
-  # paired within hemilineage: only lineages containing BOTH birth classes.
+  # paired within hemilineage: only lineages containing both birth classes.
   # per-hemilineage mean of the 0/1 call = the hemilineage's rate.
   pr <- dt %>% filter(birthtime %in% c("primary", "secondary")) %>%
     group_by(hemilineage, birthtime) %>% summarise(m = mean(nplp1_detected_2817), n = dplyr::n(), .groups = "drop") %>%
     filter(n >= 20) %>% dplyr::select(-n) %>%
     tidyr::pivot_wider(names_from = birthtime, values_from = m) %>% filter(!is.na(primary), !is.na(secondary))
   wp <- if (nrow(pr) >= 5) suppressWarnings(wilcox.test(pr$primary, pr$secondary, paired = TRUE)) else NULL
-  # The paired test carries the claim, so it is the one quoted -- BY NAME (an unnamed "p" is not
+  # The paired test carries the claim, so it is the one quoted, by name (an unnamed "p" is not
   # checkable). The unpaired rank-sum p < 2e-16 on 200k
   # cells is uninformative (any difference at this n is "significant") and is quoted only
   # when the paired test cannot be run.
@@ -145,8 +143,8 @@ build_primary_vs_secondary <- function() {
                                              .stage_p("6 h APF"), .stage_p("24 h APF"), .stage_p("36 h APF"), .stage_p("48 h APF"))
                    else sprintf("\nWilcoxon rank-sum, primary vs secondary cells (unpaired): P %s. Too few hemilineages contain both classes for a paired test.",
                                 format.pval(w$p.value, digits = 2)))
-  # BARS: the cell-level quantity is a call (detected or not), so the honest display is a rate.
-  # THE PER-HEMILINEAGE POINTS are what the violin was there for: they carry the spread, and
+  # Bars: the cell-level quantity is a call (detected or not), so the display is a rate.
+  # The per-hemilineage points carry the spread, and
   # they are the units the paired test in the subtitle is computed on, so the reader can see
   # the test rather than take it on trust.
   hl_rate <- dt %>% filter(!is.na(birthtime)) %>%
@@ -158,21 +156,18 @@ build_primary_vs_secondary <- function() {
     geom_point(data = hl_rate, aes(birthtime, rate), inherit.aes = FALSE,
                position = position_jitter(width = 0.16, height = 0, seed = 1L),
                size = 0.5, alpha = 0.5, colour = unname(paper.cols[["dark_grey"]])) +
-    # bare numbers on the ticks, "(%)" in the title (style spec 2026-11-09: not both)
+    # bare numbers on the ticks, "(%)" in the title (not both)
     scale_y_continuous(labels = function(x) format(100 * x, trim = TRUE, drop0trailing = TRUE), limits = c(0, 1),
                        expand = expansion(mult = c(0, 0.04))) +
     scale_fill_manual(values = bcol, guide = "none") +
-    # The n's live in the TICK LABELS, not floated over the violins: the full
-    # comma-formatted counts overprinted each other across the three violins on this
-    # 3.653 in canvas ("n= 49,844n= 9,817n=159,001"), and even shortened "n = 49.8k"
-    # floats still touched. Under each class name they cannot collide.
-    # CLASS NAMES ONLY (ASB 2026-11-09 panel rule: no n on panels); cells per class are in the stats sidecar
+    # Class names only on the ticks (no n on panels; floated n labels collide); cells per class are in the
+    # stats sidecar
     scale_x_discrete(labels = setNames(sub("^early secondary$", "early\nsecondary", bt_lab[as.character(st$birthtime)]),
                                        as.character(st$birthtime))) +
     labs(title = "Primary neurons more often express Nplp1 early in pupal development",
          subtitle = sub_b,
-         # gene italic via plotmath (aesthetic review 2026-11-04); same 16 characters as before
-         x = NULL, y = expression(italic("Nplp1")^"+" ~ "cells (%)")) +   # meaning + units (ASB 2026-11-01)
+         # gene italic via plotmath; 16 characters
+         x = NULL, y = expression(italic("Nplp1")^"+" ~ "cells (%)")) +   # meaning + units
     # size 8 = 5 pt drawn, the floor: with the n's stacked under the class names, three
     # two-line tick labels at theme_paper's default size ran into each other sideways
     # ("n=49.8ksecondaryn=159k") on this 3.653 in canvas.
@@ -181,29 +176,27 @@ build_primary_vs_secondary <- function() {
     # names run into each other when horizontal ("earlysecondary"), and the row-mates' category labels are at 90 too.
     theme(axis.text.x = element_text(lineheight = 0.85, angle = 90, hjust = 1, vjust = 0.5))
 
-  # dimm by birth time: the summary is still written to cachero_birthtime_summary.csv; the
-  # PANEL (birthtime_dimm_singlecell) was dropped from S4 on 2026-10-07 (ASB) and its
-  # drawing code is in git before that date.
+  # dimm by birth time: the summary is written to cachero_birthtime_summary.csv; no panel is drawn.
   sd_ <- d %>% group_by(birthtime) %>% summarise(mean_dimm = mean(dimm), frac = mean(dimm > 0), .groups = "drop")
 
-  # ---- SEPARATE panels, not one composite -------------------------------------
+  # ---- Separate panels, not one composite --------------------------------------
   # save_panel, not a bare ggsave: the latter writes the draft asset only, with no
   # text-stripped `_main` and no `.labs.tsv`, so the panel cannot be assembled into a
   # figure or contribute to its legend.
   #
-  # WIDTH follows the slot: 5/24 * PAGE_W (S5's bottom row is g, h, i, j at 8/6/5/5 of 24), saved
-  # at slot_in / PANEL_SCALE via .hx_w(), and it must be re-derived whenever the row changes.
-  # `h_main` is PINNED, so panels do not come out different shapes just because their titles
+  # Width follows the slot: 5/24 * PAGE_W (S5's bottom row is g, h, i, j at 8/6/5/5 of 24), saved
+  # at slot_in / PANEL_SCALE via .hx_w(); re-derive it whenever the row changes.
+  # `h_main` is pinned, so panels do not come out different shapes just because their titles
   # wrap to different numbers of lines; the draft `h` is taller only to hold that title block.
   # h_main 2.444: with the tick labels at 90 degrees the x axis sits on the row's common line at
   # this height (see panels_np_machinery_landscape.R). axis_one_line allows
   # floor(h_main * 0.98 / 0.1271) characters (18 here) and the y title is 16; a longer title
-  # would be CLIPPED, not wrapped.
+  # would be clipped, not wrapped.
   sp <- function(p, nm, h) save_panel(p, nm, w = .hx_w(5 / 24 * PAGE_W), h = h, h_main = 2.444,
                                       fig = basename(dirname(outdir)), axis_one_line = TRUE)
-  # pA (the BANC region confound, old S4d) is no longer saved: reorder.md v3 cut it to one
-  # legend sentence on Figure S17 ("the connectome contrast reduces to region, 86% vs 88%").
-  # S5 row-4 x-axis alignment with (g)/(h) REJECTED (aesthetic review 2026-11-04): the spread is set by (g)'s rotated gene names and (h)'s angled stages, not by these n= lines; aligning grows the row 0.27 in and S5 has 0.09 in.
+  # The BANC region confound is one legend sentence on Figure S17, not a panel.
+  # No S5 row-4 x-axis alignment with (g)/(h): the spread is set by (g)'s rotated gene names and (h)'s angled
+  # stages, and aligning would grow the row 0.27 in where S5 has 0.09 in.
   sp(pB, "birthtime_peptide_score_singlecell",      5.8)
   readr::write_csv(st %>% left_join(sd_, by = "birthtime"), dcv_ext("cachero_et_al_2026", "cachero_birthtime_summary.csv"))
   message("wrote birthtime_peptide_score_singlecell")

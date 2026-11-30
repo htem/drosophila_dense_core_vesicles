@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
-# Refresh the DCV columns of the FAFB neuron table (data/fafb/fafb_783_meta_np.csv) to the paper's v2 values, so the
-# full table can be deposited (manifest row B2; ASB 2026-11-27: "Deposit full, why do we need stale columns? Just
-# update them."). Every other column is copied through as text, unchanged.
+# Refresh the DCV columns of the FAFB neuron table (data/fafb/fafb_783_meta_np.csv) to the paper's values, so the
+# full table can be deposited (manifest row B2). Every other column is copied through as text, unchanged.
 #
 # Replaced, per neuron (root_783), from Supplemental Data 2 (manuscript/supplemental_data/supplemental_data_file_2.csv,
 # built by R/process/build_supplemental_data.R from the v2 exports with the loader's exclusions):
@@ -12,7 +11,7 @@
 #   soma_dcv_99 ... soma_dcv_01, soma_dcv_bracket, dcv_99 ... dcv_01, dcv_bracket
 #                     percentile brackets within FAFB, by the rule in R/startup/fafb_load_meta.R (density >= the
 #                     dataset quantile; quantiles over every neuron in Supplemental Data 2)
-# Added: soma_np_share, soma_np_share_source, soma_np_dcv_density (ASB 2026-11-29), copied from Supplemental Data 2 and
+# Added: soma_np_share, soma_np_share_source, soma_np_dcv_density, copied from Supplemental Data 2 and
 #                     placed after soma_dcv_density: the neuron's triage NP share, whether it was taken over soma or whole-neuron
 #                     DCVs, and soma_dcv_density x share, the density the DCV-rich call is made on
 #        dcv_rich     the paper's cell-type call: type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds;
@@ -21,7 +20,7 @@
 #   and the per-type mean blocks soma_dcv_density_ct_mean ... dcv_ct_bracket (the paper's type statistic is dcv_rich).
 # Dropped (not data): the two *_embargoed columns (empty) and the SeaTable bookkeeping columns (_id, _locked,
 #   _locked_by, _archived, _creator, _ctime, _last_modifier, _mtime), which hold editor account ids.
-# Ids: FAFB_nucleus_id is written as a whole number (it was '7335842.0').
+# Ids: FAFB_nucleus_id is written as a whole number (not '7335842.0').
 # Neurons absent from Supplemental Data 2 get NA in the replaced columns.
 #
 # Reads : data/fafb/fafb_783_meta_np_annotation_20260322.csv (the 22 Mar 2026 annotation snapshot, local only)
@@ -86,7 +85,7 @@ rich <- lgl(as.logical(sd2$dcv_rich[m]))
 at <- match("dcv_bracket", names(meta))
 meta <- cbind(meta[, seq_len(at)], dcv_rich = rich, meta[, -seq_len(at)], stringsAsFactors = FALSE)
 
-# per-neuron NP-DCV columns, after soma_dcv_density (ASB 2026-11-29)
+# per-neuron NP-DCV columns, after soma_dcv_density
 NP_COLS <- c("soma_np_share", "soma_np_share_source", "soma_np_dcv_density")
 if (length(setdiff(NP_COLS, names(sd2_txt)))) stop("refresh_fafb_meta_dcv: ", SD2, " lacks ", paste(setdiff(NP_COLS, names(sd2_txt)), collapse = ", "))
 at <- match("soma_dcv_density", names(meta))

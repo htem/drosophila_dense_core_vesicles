@@ -1,12 +1,10 @@
-# NEW FIGURE 6 -- afferent neurons (ASB 2026-10-24: "Figure 4 is on intrinsic neurons, and figure 5 is on efferent
-# neurons. We could have a figure on afferent neurons, a new six, and bump the current figure 6 to a figure 7 ...
-# We could aim at first, at least, to have this as a half-page figure.")
+# Figure 6: afferent neurons (half-page figure).
 #
 # Panels live in figures/figure_5/links (a, b in figures/figure_1/links). Sourced
 # by R/figures/assemble_manuscript.R; built by build_figures("6") / ("5_supplement").
 #
-#   a cell_dcv_sensory_peptidergic_types_banc  (was S4g; R/figures/panels_peptidergic_classes.R)        8/12 (row 1, with c)
-#   b cell_dcv_sensory_examples_banc           (was S4h; same producer)                                  5/12
+#   a cell_dcv_sensory_peptidergic_types_banc  (R/figures/panels_peptidergic_classes.R)                    8/12 (row 1, with c)
+#   b cell_dcv_sensory_examples_banc           (same producer)                                           5/12
 #   c afferent_wiring_targets_banc             (R/figures/panels_afferent_wiring.R)                      4/12
 #   d sensory_rank_dcv_rho_banc_region         (R/figures/panels_sensory_rank_dcv.R, region build)     3.5/12
 #   e efferent_rank_dcv_rho_banc               (R/figures/panels_efferent_rank_dcv.R)                  3.5/12
@@ -17,7 +15,7 @@
 # ranked), so the CB0991 aorta neurons (2 seeds) and the AC thermosensory haemolymph neurons (3) are in, flagged by an
 # open point and "n = k". The efferent panel draws the 30 efferent classes with >= 4 neurons; all 44 are in the table and sidecar.
 #
-# SUPPLEMENT figure_5_supplement() -> figures/figure_5/figure_S17.{png,pdf}:
+# Supplement: figure_5_supplement() -> figures/figure_5/figure_S17.{png,pdf}:
 #   a sensory_rank_dcv_spec_banc_region   specificity profiles, internal organs + each external modality's largest region
 #   b efferent_rank_dcv_spec_banc         specificity profiles, neurosecretory and motor classes
 #   c afferent_wiring_inputs_banc | d afferent_wiring_targets_fafb | e afferent_wiring_inputs_fafb   (4/12 each)
@@ -32,12 +30,10 @@
 
 figure_5 <- function() {
   .seq_reset()
-  # 2026-11-09 (ASB, on (b)): "can the neuron meshes be larger and the EM cut outs be larger ... To make space, could a and
-  # c share a row? But still be labelled a and c." Row 1: (a) 8/12 | (c) 4/12. Row 2: (b) 5/12 (one column of four views, each
-  # the neuron cropped to its own extent with its EM disc to the right; review 2026-11-09: the 2 x 2 grid of squares grew the
-  # meshes only ~15%) | (d) 3.5/12 | (e) 3.5/12, all three re-saved at those widths; (d) re-saved so its axis meets (e)'s. The 4/12 + 4/12 + 4/12
-  # alternative kept (b)'s views at their old size, since a 2-column grid at 4/12 caps each square at ~1 in printed.
-  # (2026-11-04, ASB: "Figure 5b is unnecessary. Remove, and reduce height of a" -- the sub-class violins left then.)
+  # Row 1: (a) 8/12 | (c) 4/12, so the meshes and EM cutouts in (b) can be larger. Row 2: (b) 5/12 (one column of
+  # four views, each the neuron cropped to its own extent with its EM disc to the right) | (d) 3.5/12 | (e) 3.5/12, all
+  # three saved at those widths; (d) saved so its axis meets (e)'s. A 4/12 x 3 row would cap each of (b)'s views at
+  # ~1 in printed.
   A <- panel("cell_dcv_sensory_peptidergic_types_banc", dir = "figure_1", slot_in = 8 / 12 * PAGE_W,
              text = "Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical nerve.")
   B <- panel("cell_dcv_sensory_examples_banc", dir = "figure_1", slot_in = 5 / 12 * PAGE_W,

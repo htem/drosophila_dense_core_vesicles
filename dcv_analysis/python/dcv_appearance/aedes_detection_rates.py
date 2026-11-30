@@ -1,12 +1,9 @@
-# RECOVERED 2026-11-14 for release provenance.
 # Produces: data/derived/single_cell/aedes_detection_rates.csv.  Run: python3 python/dcv_appearance/aedes_detection_rates.py
-# Source: the Claude Science artifact store, artifact a8bbb77b-1121-4400-8519-3d6afcd7a3ab version d799d284-600d-438b-b51b-a74838fce2cc, which is
-# BYTE-IDENTICAL (md5) to the committed data/derived/single_cell/aedes_detection_rates.csv. The code below is that artifact's extracted lineage
-# (producing session frame 3679e900-6c4d-41b5-8444-cdb909807b78, kernel env "dcv"), copied verbatim: it is the code that ran, not a rewrite.
-# The output goes to data/derived/. No machine paths: its one input is public and streamed by HTTP byte range.
+# This is the code that produced the committed CSV (byte-identical output), kept verbatim.
+# No machine paths: its one input is public and streamed by HTTP byte range.
 # Input (public): UCSC Cell Browser mosquito/t010/t010.h5ad (Goldman et al. 2025, Aedes aegypti brain; URL below), the
 # raw_data layer only (~7.5 GB read, nothing large stored); listed in data/sources/single_cell_sources.csv.
-# NB the extraction embedded a pre-computed gene-id mapping (see the comment in the code) instead of the NCBI calls.
+# NB a pre-computed gene-id mapping is embedded (see the comment in the code) in place of the NCBI calls.
 #
 import io
 import json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A7: a matched baseline for "almost all motor neurons ... express at least one neuropeptide".
+"""A matched baseline for "almost all motor neurons ... express at least one neuropeptide".
 
 The Results quote 97.2% (cord) and 94.5% (brain) of motor neurons with >= 1 read of any curated
 peptide. To give that a comparison, each atlas is scored with the same panel and read rule for

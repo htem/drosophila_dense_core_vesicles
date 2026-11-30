@@ -1,4 +1,4 @@
-#### Are the 28 joint connectivity clusters (Figure 4b) a 2-D-UMAP artefact? (review 2026-10-19) ####
+#### Are the 28 joint connectivity clusters (Figure 4b) a 2-D-UMAP artefact? ####
 #
 # The 28 clusters of the joint FAFB+BANC connectivity embedding (Figure 4b; Methods "Joint connectivity
 # embedding and clustering") are cut from the TWO-DIMENSIONAL UMAP coordinates (Ward.D2 + dynamicTreeCut).
@@ -46,8 +46,7 @@ best_jacc <- function(ref, alt) {
 # ---- the published partition and the feature matrix ---------------------------------------------------
 pub <- readRDS(PUB)
 pdf_ <- pub$df
-# Size read from the embedding (it asserted 4,050 rows and 28 clusters, the 2026-10-13 build; the 2026-10-24
-# rebuild on v2 and the plateau-start list has 3,531 and 35).
+# Size is read from the embedding, not asserted.
 stopifnot(nrow(pdf_) > 0, pub$n_clusters == length(setdiff(unique(as.character(pdf_$cluster)), "other")), !anyDuplicated(pdf_$row))
 ref <- as.character(pdf_$cluster)
 message(sprintf("published: %d rows, %d clusters, %d unassigned", nrow(pdf_), pub$n_clusters, sum(ref == "other")))

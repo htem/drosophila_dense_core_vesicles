@@ -1,14 +1,14 @@
 ########################################################################
 #### connection_load_partner_load.R -- does cell type X connect to Y with    ####
-#### NP-DCVs and to Z with far fewer? (continuous load, fig 3 v3)     ####
+#### NP-DCVs and to Z with far fewer? (continuous load, fig 3)      ####
 ########################################################################
 # Inputs  data/derived/connection_load/connection_load_{connections,neuron_comp,status}_{fafb,banc}.csv.gz (R/process/connection_load_measure.R)
 #         data/derived/presynapse/presyn_pools_cohort.csv (cohort, dcv_rich_type TRUE)
-# Run     Rscript R/analysis/connection_load_partner_load.R          (laptop; forks up to 8 cores)
+# Run     Rscript R/analysis/connection_load_partner_load.R          (forks up to 8 cores)
 # Outputs data/derived/connection_load/connection_load_{neuron_tests,type_targeting,type_matrix_<ds>,cross_dataset,split_by_neuron,
 #         split_by_type,band_split,sensitivity,exemplar,parity}.csv(.gz) and connection_load_stats.txt (every number of the report)
 #
-# MEASURE (binding, ASB 2026-11-09): site load = sum exp(-d / 250 nm) over own NP-DCVs at the T-bar site medoid
+# MEASURE: site load = sum exp(-d / 250 nm) over own NP-DCVs at the T-bar site medoid
 #   (load_250); connection load = mean over the connection's sites (>= 5); X -> Y load = median over X's neurons.
 #   Sensitivities l500, l1000, n1um (count within 1 um); n200 (count <= 0.2 um) links to the cns_partner_load band-1 result.
 # (1) NEURON  permutation test of partner spread within compartment (axon, dendrite) and over the whole neuron
@@ -30,7 +30,7 @@
 #     medians over copies.
 # (5) BAND SPLIT  for the reproducible preferences, how much of each X->Y vs X->Z load difference comes from DCVs
 #     <= 0.2 um (l250_b1), 0.2-1 um (l250_b2) and > 1 um (l250_b3); these three sum to load_250 per site.
-# NO POSITIONAL NULL, NO NEUROPIL CONTROL (ASB: network-level question).
+# No positional null and no neuropil control (a network-level question).
 suppressPackageStartupMessages({ library(data.table) })
 IN <- Sys.getenv("F3R_CONN_IN", "data/derived/connection_load"); OUT <- Sys.getenv("F3R_CONN_OUT", "data/derived/connection_load")
 DSETS <- strsplit(Sys.getenv("F3R_CONN_DATASETS", "fafb,banc"), ",")[[1]]

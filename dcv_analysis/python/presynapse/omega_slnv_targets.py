@@ -32,7 +32,7 @@ def leaves(s):  # degree-1 nodes, excluding the root
     return s[(child == 0) & (s.parent > 0)]
 
 
-def branch_points(s):  # nodes with two or more children (ASB 2026-11-03: branch points as a target, S11j)
+def branch_points(s):  # nodes with two or more children (branch points as a target, S11j)
     n_child = s.parent[s.parent > 0].value_counts()
     return s[s.id.map(n_child).fillna(0) >= 2]
 

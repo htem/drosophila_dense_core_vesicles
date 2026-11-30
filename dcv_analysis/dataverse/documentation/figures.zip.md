@@ -1,7 +1,7 @@
 ---
 filename: figures.zip
-size_bytes: 1980264408
-size_human: 2.0 GB
+size_bytes: 307626138
+size_human: 307.6 MB
 md5: null
 nrows: null
 ncols: null

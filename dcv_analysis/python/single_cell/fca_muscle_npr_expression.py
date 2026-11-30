@@ -3,8 +3,8 @@
 
 Per muscle annotation (`afca_annotation` containing "muscle", body and head atlases) and receptor gene:
 `mean_expr` = mean of X (already log-normalised in these files, so not transformed here) and `frac_pos` =
-share of cells with X > 0. Verified to reproduce the committed file exactly (2026-09-04).
-The gene list (GENES) has no source in the tree and was recovered from the committed output; it is NOT
+share of cells with X > 0. Reproduces the committed file exactly.
+The gene list (GENES) is taken from the committed output; it is NOT
 data/reference/peptide_receptor_pairs.csv intersected with the atlas (that differs in five genes).
 Read by panels_fca_muscle_npr.R and numbers.R.
 

@@ -76,8 +76,7 @@ from scipy.stats import spearmanr
 
 SEGREGATION_CSV = "data/derived/presynapse/fafb_783_dcv_synapse_segregation.csv"
 SYNAPSE_PARQUET = "data/fafb/fafb_783_synapses.parquet"
-# Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 parquet only). The name DCV_FEATHER is
-# historical.
+# Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 parquet only), despite the name DCV_FEATHER.
 import time as _time
 from common import cell_dcv_source as _cds
 DCV_FEATHER = _cds.path()
@@ -94,7 +93,7 @@ OUT_SUMMARY_JSON = "data/fafb/fafb_783_dcv_presyn_load_summary.json"
 LAMBDAS_NM = [100, 250, 500, 1000, 2000]
 # Neighbour-search truncation; negligible for lambda <= 1000, load_2000 is a lower bound.
 TRUNCATION_RADIUS_NM = 10_000.0
-BINARY_CALL_RADIUS_NM = 200.0  # the legacy binary "own DCV within 200 nm" call
+BINARY_CALL_RADIUS_NM = 200.0  # the binary "own DCV within 200 nm" call
 MIN_DCV_PER_NEURON = 5         # below this a KD-tree load is meaningless: skip
 NEURON_CHUNK_SIZE = 500        # per-chunk compute + progress reporting
 SYNAPSE_BLOCK_SIZE = 4096      # bounds the flat (synapse, vesicle) pair arrays
@@ -391,8 +390,8 @@ def build_aggregates(per_synapse, segregation, neuron_ids,
              median_load_250=("load_250", "median"),
              median_load_500=("load_500", "median"),
              median_load_1000=("load_1000", "median"),
-             # mean = "total load per connection / synapse count" (ASB 2026-09-21), used by
-             # the figure-3 partner-load analysis; medians kept for earlier panels.
+             # mean = "total load per connection / synapse count", used by
+             # the figure-3 partner-load analysis; medians also kept.
              mean_load_250=("load_250", "mean"),
              mean_load_500=("load_500", "mean"),
              mean_load_1000=("load_1000", "mean"))

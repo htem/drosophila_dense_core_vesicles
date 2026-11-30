@@ -2,9 +2,7 @@
 """validate.py -- check the manifest, the staging dir and the release state before upload.
 
 Step 4 of the workflow in dataverse/README.md. Exits non-zero if any check FAILs; WARNs do
-not block. Prints its COVERAGE (what it checked and what it could not) before its findings,
-because a clean result from a check blind to half the rows is worse than no check
-(CLAUDE.md, "the case you check first is the one that agrees with you").
+not block. Prints its COVERAGE (what it checked and what it could not) before its findings.
 
   python3 dataverse/validate.py                                 # manifest + sources + ids
   python3 dataverse/validate.py --release-tag v1.0              # + Tier A at the tag
@@ -18,7 +16,7 @@ Checks
      remote source, FAILS: nobody else can produce it.
   3. ids are text: in every CSV that will be deposited, each id column (named in the manifest,
      or matching root/_id patterns) has only digit strings: no 'e+', no '.0'. Parquet/feather
-     id columns of float type FAIL; integer types WARN (fine for KMD's uint64 exports, but
+     id columns of float type FAIL; integer types WARN (fine for the uint64 DCV exports, but
      the README must say "read as text").
   4. Tier A tables are at a tagged commit: with --release-tag, every tracked Tier A source
      exists at the tag and the working tree equals the tag. Without it, a WARN lists the

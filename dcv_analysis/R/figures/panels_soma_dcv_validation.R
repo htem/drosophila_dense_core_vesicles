@@ -18,7 +18,7 @@ if (!exists(".hx_scatter_box")) source("R/figures/house_soma_dcv_helpers.R")   #
 
 
 #' Standard dataset handle: one place that knows the FAFB/BANC column differences.
-#' `density` is SOMA NP-DCV DENSITY, the metric the DCV-rich threshold is fitted on (thr$density_col_*), so
+#' `density` is soma NP-DCV density, the metric the DCV-rich threshold is fitted on (thr$density_col_*, so
 #' every panel here that draws the cut draws it on its own metric; `density_all` is the all-DCV soma density.
 dcv_dataset <- function(which = c("fafb", "banc")) {
   which <- match.arg(which)
@@ -37,7 +37,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
 
 #' BANC glia with a scored nucleus: super_class "glia" rows shaped like banc.dcv.
 .banc_glia_dcv <- function() {
-  # The v2 soma export the BANC loader reads (banc.dcv.cache, R/startup/banc_load_meta.R), so glia
+  # The soma export the BANC loader reads (banc.dcv.cache, R/startup/banc_load_meta.R), so glia
   # sit on the same metric as every neuron curve.
   if (!exists("banc.dcv.cache") || !file.exists(banc.dcv.cache))
     stop("the BANC v2 soma DCV export is not cached (banc.dcv.cache); source R/startup/load_meta.R")
@@ -68,7 +68,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
     # ascending_visceral_circulatory folds into visceral_circulatory (claude.md convention)
     mutate(super_class = sub("^ascending_visceral_circulatory$", "visceral_circulatory", super_class))
 
-  # BANC only: add glia as a low-DCV contrast class (ASB, 2026-08-10). The loaders drop
+  # BANC only: add glia as a low-DCV contrast class. The loaders drop
   # glia, so they are joined from the raw per-nucleus parquet (nucleus ids as strings:
   # 17 digits lose precision as doubles). FAFB's exported meta has no glia rows.
   # Glia have no NP share (the triage network scored neuron DCVs only), so on the NP-DCV metric they cannot be drawn.
@@ -88,7 +88,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
 
 .seg_pts <- function(x0, y0, x1, y1, n = 25) cbind(seq(x0, x1, length.out = n), seq(y0, y1, length.out = n))
 
-#' Place one text label per KDE curve so that no label box overlaps ANY curve or another label.
+#' Place one text label per KDE curve so that no label box overlaps any curve or another label.
 #' kd_grid: log10 x grid; kd: matrix (grid x class) of curve heights. Plot geometry in inches (at
 #' saved size) converts text extents into data units. Classes are placed tallest-peak first; each
 #' searches boxes above the curve envelope near its own curve and takes the one nearest a point of
@@ -100,11 +100,10 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
                              pad_in = 0.04, header_frac = 1, header_x = numeric(0), header_lab = character(0),
                              thr_x = NA_real_, tag_in = c(0.55, 0.2), max_leader_in = 0.15,
                              keep_unplaced = FALSE) {
-  # REWRITTEN 2026-11-09 (style review, figure 1 m: "optic lobe" and "nerve cord" hung 0.4 in leaders across three
-  # curves; "descending" and "visual centrifugal" touched the threshold). A label box may now sit ANYWHERE clear of
-  # every curve -- in a gap beside or under the envelope, not only above it -- and a leader longer than
-  # max_leader_in is taken only when no box within that reach exists (then it warns). Obstacles: the horizontal
-  # percentile labels at the top (each just right of its line), the dataset tag, and the DCV-rich threshold line.
+  # Label placement: a label box may sit anywhere clear of every curve (in a gap beside or under the envelope, not
+  # only above it), and a leader longer than max_leader_in is taken only when no box within that reach exists (then it
+  # warns). Obstacles: the horizontal percentile labels at the top (each just right of its line), the dataset tag,
+  # and the DCV-rich threshold line.
   x_span <- diff(range(kd_grid))
   xin <- x_span / plot_w_in; yin <- y_max / plot_h_in          # data units per inch
   char_w <- 0.52 * text_pt / 72 * xin; h <- 0.95 * text_pt / 72 * yin
@@ -160,7 +159,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
       if (!keep_unplaced) warning(".kde_label_place: no box within ", max_leader_in, " in of '", labels[k],
                                   "' -- a longer leader is used", call. = FALSE)
     }
-    # keep_unplaced: a curve with no box within reach is returned UNPLACED (lx = NA) for the caller to key instead
+    # keep_unplaced: a curve with no box within reach is returned unplaced (lx = NA) for the caller to key instead
     if (is.null(best) && keep_unplaced) {
       out[[k]] <- data.frame(super_class = colnames(kd)[k], lab = labels[k], x = NA_real_, y = NA_real_,
                              lx = NA_real_, ly = NA_real_, lx_seg = NA_real_, ly_seg = NA_real_, leader = FALSE)
@@ -190,7 +189,7 @@ panel_density_by_superclass <- function(ds) {
   d$super_class <- factor(d$super_class, levels = ord$super_class)
 
   # Split classes into two groups at the median of the class medians (low-DCV classes,
-  # incl. glia, vs high-DCV). The panel is no longer faceted, but `grp` still places the
+  # incl. glia, vs high-DCV). `grp` places the
   # dataset tag and labels. Every class keeps its own palette colour.
   lv <- levels(d$super_class)
   cols <- sapply(lv, function(sc)
@@ -206,9 +205,9 @@ panel_density_by_superclass <- function(ds) {
   # computed on the full data.
   x_lo <- as.numeric(quantile(d$dens, 0.005, na.rm = TRUE))
   x_hi <- as.numeric(quantile(d$dens, 0.999, na.rm = TRUE))
-  # ...but never short of where any class's KDE falls to a tenth of its own peak (review 2026-11-04: at the pooled
-  # 99.9th, ~0.06 on BANC, the visceral / circulatory curve was still at half height where the axis ended; the class's
-  # own 99.9th percentile, ~0.25, still left the curve at a sixth of its peak).
+  # ...but never short of where any class's KDE falls to a tenth of its own peak (at the pooled 99.9th, ~0.06 on
+  # BANC, the visceral / circulatory curve is still at half height; the class's own 99.9th percentile, ~0.25, still
+  # leaves it at a sixth of its peak).
   x_hi <- max(x_hi, vapply(split(d$dens, d$super_class), function(v) {
     if (length(v) < 2) return(0)
     dd <- stats::density(log10(v), adjust = 1.1); 10 ^ max(dd$x[dd$y > 0.1 * max(dd$y)]) }, 0))
@@ -228,8 +227,8 @@ panel_density_by_superclass <- function(ds) {
   tag_df <- data.frame(grp = factor("higher somatic DCV", levels = levels(d$grp)),
                        x = x_hi, y = tag_ymax)
 
-  # One colour-matched label per curve (ASB 2026-10-30: "organise the labels on the m panel
-  # better"; "words should not overlap each other nor the density lines"). KDEs are computed as
+  # One colour-matched label per curve; words overlap neither each other nor the density lines. KDEs are
+  # computed as
   # geom_density does them (log10 x, adjust 1.1) on one shared grid, and .kde_label_place() searches
   # for each label a box clear of every curve and of the labels already placed.
   kd_grid <- seq(log10(x_lo), log10(x_hi), length.out = 512)
@@ -240,20 +239,20 @@ panel_density_by_superclass <- function(ds) {
   })
   kd <- kd[, colSums(!is.na(kd)) > 0, drop = FALSE]
   y_top <- max(kd, na.rm = TRUE)
-  # full class names (review 2026-11-04), not the .sc_short() abbreviations
-  # Percentile guides, labelled HORIZONTALLY at the top just right of each line (style spec 2026-11-09; they were
-  # rotated 90 degrees). All four are named, the 1st included.
+  # full class names, not the.sc_short abbreviations
+  # Percentile guides, labelled horizontally at the top just right of each line. All four are named, the 1st
+  # included.
   pct_q <- as.numeric(quantile(d$dens, c(.01, .5, .95, .99), na.rm = TRUE))
   pct_df <- data.frame(q = pct_q, lab = c("1st", "50th", "95th", "99th"))
   lab_df <- .kde_label_place(kd_grid, kd, labels = .sc_full(colnames(kd)),
                              plot_w_in = SC_SLOT_IN / 0.625 - 0.75, plot_h_in = (if (ds$name == "banc") FIG1_MN_HM else SC_HM) - 0.55,
                              y_max = y_top * 1.30, text_pt = pt_size(HOUSE_PT$text) * ggplot2::.pt,
                              header_x = pct_q, header_lab = pct_df$lab, thr_x = thr_v, keep_unplaced = TRUE,
-                             tag_in = c(1.15, 1.0))   # the dataset tag AND the buried-class word stack below it
+                             tag_in = c(1.15, 1.0))   # the dataset tag and the buried-class word stack below it
   lab_df$col <- unname(.label_ink(cols[colnames(kd)]))
-  # A curve buried in the bundle (no label box within 0.15 in of it) is NAMED IN A SHORT COLOURED-WORD STACK in the empty
+  # A curve buried in the bundle (no label box within 0.15 in of it) is named in a short coloured-word stack in the empty
   # upper right, under the dataset tag, in order of class median, instead of by a long leader across other curves (style
-  # review 2026-11-09: "optic lobe" and "nerve cord" hung ~0.4 in leaders across three curves).
+  # "optic lobe" and "nerve cord" would otherwise hang long leaders across three curves).
   key_df <- lab_df[is.na(lab_df$lx), , drop = FALSE]
   key_df <- key_df[order(match(key_df$super_class, levels(d$super_class)), decreasing = TRUE), , drop = FALSE]
   if (nrow(key_df)) key_df$ky <- 0.84 - 0.085 * (seq_len(nrow(key_df)) - 1)
@@ -261,14 +260,14 @@ panel_density_by_superclass <- function(ds) {
 
   # Title names the two highest classes.
   top2 <- rev(tail(lv, 2))
-  # Every class in its palette colour (ASB, 2026-10-16); curves are labelled at their peaks.
+  # Every class in its palette colour; curves are labelled at their peaks.
   ggplot() +
     # dataset tag at the very top-right (y = Inf)
     geom_text(data = tag_df, aes(x = x), y = Inf, label = ds$label, hjust = 1, vjust = 1.3,
               size = pt_size(HOUSE_PT$title), fontface = "bold", family = "Helvetica", colour = ds$colour, inherit.aes = FALSE) +
     { if (!is.na(thr_v)) threshold_vline(thr_v) } +
     # Percentile guides thinned to 1st/50th/95th/99th: all seven collide at this width. Dotted grey, labels 6 pt
-    # grey35, horizontal, at the top just right of the line (style spec 2026-11-09).
+    # grey35, horizontal, at the top just right of the line.
     ref_vline(pct_q, "guide") +
     geom_text(data = pct_df, aes(x = q * 1.04, label = lab), y = Inf, hjust = 0, vjust = 1.3,
               size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "grey35", inherit.aes = FALSE) +
@@ -287,10 +286,10 @@ panel_density_by_superclass <- function(ds) {
                  vjust = 1, size = pt_size(HOUSE_PT$text), family = "Helvetica")) } +
     scale_x_log10(labels = log_labels_plain) +
     logticks_paper("b") +
-    # No legend (ASB): the class -> colour key is in the figure legend text.
+    # No legend: the class -> colour key is in the figure legend text.
     scale_colour_manual(values = cols, labels = .sc_short, name = NULL) +
     coord_cartesian(xlim = c(x_lo, x_hi)) +
-    # 30% headroom above the tallest curve for the rotated percentile headers. FIXED limits: the
+    # 30% headroom above the tallest curve for the rotated percentile headers. Fixed limits: the
     # label placer computes in these units, and a label high in the headroom must not stretch them.
     scale_y_continuous(limits = c(-0.02 * y_top, 1.30 * y_top), expand = expansion(0)) +
     labs(
@@ -303,7 +302,7 @@ panel_density_by_superclass <- function(ds) {
                        "The colored tag top right names the dataset.",
                        "Dashed: the NP-DCV threshold (the DCV-rich cut)."),
       # Short axis titles (units in the subtitle) so the x title is not clipped.
-      # "probability density" (style spec 2026-11-09: no scale note in an axis title); the legend says the KDE is
+      # "probability density" (no scale note in an axis title); the legend says the KDE is
       # taken over log10 soma DCV density.
       x = AXIS_SOMA_NP_DCV, y = expression("probability density")   # expression(): the wrapper split it though it fits
     ) +
@@ -314,8 +313,8 @@ panel_density_by_superclass <- function(ds) {
 # Panel: soma and cell DCV on one axis, each as a multiple of its own DCV-rich cut
 # ---------------------------------------------------------------------------
 # Afferents have no in-volume soma, so their DCV comes from the cell model (axonal detections
-# per cubic micrometre), a different measurement from the soma model's voxel fraction (ASB,
-# 2026-10-23). The shared axis is density / each model's own DCV-rich cut, so 1 is the cut for
+# per cubic micrometre), a different measurement from the soma model's voxel fraction.
+# The shared axis is density / each model's own DCV-rich cut, so 1 is the cut for
 # every curve; afferents draw black and dotted. Soma percentile lines are omitted because they
 # do not describe the afferent curve. Curves are per neuron; the sidecar also gives the
 # per-cell-type DCV-rich share (the paper's unit). Returns a ggplot with attr "fold_stats".
@@ -463,7 +462,7 @@ kp_cross_dataset_rho <- function() {
 
 #' Known-neuropeptidergic dot plot (poster panel 5): per-neuron soma DCV for cell types with
 #' protein-level peptide evidence, black median +/- IQR.
-#' @param top_n cap on types drawn. Default Inf draws ALL: ranking by density and showing
+#' @param top_n cap on types drawn. Default Inf draws all: ranking by density and showing
 #'   only the top would make "dense above the 99th percentile" true by construction, whereas
 #'   all types make the panel a sensitivity measurement.
 #' Display form of the truth's lower-case peptide gene symbols (the Zandawala 2024 spellings).
@@ -480,7 +479,7 @@ kp_cross_dataset_rho <- function() {
   ifelse(is.na(out), x, out)
 }
 
-# colour_by = "super_class" (figure 1l) or "cluster" (figure 2, ASB 2026-11-28 re-organisation): the
+# colour_by = "super_class" or "cluster" (figure 2: the
 # second colours each neuron by the appearance cluster (A1-An) of its cell type on the all-cell-types map of figure 2
 # (O2 script fig2_redirect/panels_rd.py DCV_RD_TYPE_POP=all; a copy of its type_clusters.parquet is `cluster_file`), in the
 # simclust_* colours the map uses. Cell types not on the map (fewer than two mapped neurons) are grey. The cluster
@@ -502,17 +501,16 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
   if (nrow(kp) == 0) stop("no known-neuropeptidergic neurons for ", ds$label)
 
   # Points coloured by super class; colour is not the sole encoding (the x axis names each
-  # type), so a key is fine. Group on CELL types, not connectivity types (ASB): LNd_a and
+  # type), so a key is fine. Group on cell types, not connectivity types: LNd_a and
   # LNd_c would otherwise draw as two types. Reducing here keeps medians, n and labels aligned.
   kp <- kp %>% mutate(cell_type = cell_type_from_connectivity(cell_type))
   .sc_fix <- function(x) x %>% mutate(
     super_class = sub("^ascending_visceral_circulatory$", "visceral_circulatory", super_class),
     super_class = ifelse(is.na(super_class) | super_class == "", "unannotated", super_class))
   kp <- .sc_fix(kp)
-  # KNOWN NEGATIVES (ASB 2026-10-24): cell types the ground truth marks as expressing no
+  # Known negatives: cell types the ground truth marks as expressing no
   # neuropeptide (data/reference/np_negative_types.csv, written by R/process/build_np_labels.R; C3 and Dm2
-  # from type-level scRNA-seq only; the central-complex EASI-FISH negatives were dropped, ASB
-  # 2026-10-30). Drawn right of the positives, after a rule, as a negative control.
+  # from type-level scRNA-seq only). Drawn right of the positives, after a rule, as a negative control.
   # They never enter the ordering, the hit rate or the exported positive set.
   neg_types <- readr::read_csv("data/reference/np_negative_types.csv", show_col_types = FALSE)$cell_type
   ng <- d %>%
@@ -594,7 +592,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
 
   qs <- quantile(d$dens, c(.5, .75, .95, .99), na.rm = TRUE)
   ref <- data.frame(q = as.numeric(qs), lab = c("50th", "75th", "95th", "99th"))
-  # Thin crowded HORIZONTAL percentile labels (they collide when two percentiles are close in
+  # Thin crowded horizontal percentile labels (they collide when two percentiles are close in
   # log space). Priority: median, then extremes, then quartile. The 0.25-of-span cut was
   # measured on BANC (50th-75th gap 0.20 of span; others >= 0.39); it differs from
   # percentile_layers()' 0.11 because a horizontal label's footprint is its text height.
@@ -602,7 +600,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
   .span <- diff(range(.lg))
   .keep <- integer(0)
   for (i in order(match(ref$lab, c("50th", "99th", "95th", "75th")))) {
-    # 0.25 -> 0.40 (review 2026-11-04): on BANC the 95th-99th gap is 0.37 of the span, about one text height on
+    # 0.25 -> 0.40: on BANC the 95th-99th gap is 0.37 of the span, about one text height on
     # this 1 in data box, and the two labels overprinted. Now the 95th label drops (its line stays; the legend says).
     if (!length(.keep) || all(abs(.lg[i] - .lg[.keep]) > 0.40 * .span)) .keep <- c(.keep, i)
   }
@@ -627,7 +625,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
   stats_draw <- dplyr::bind_rows(stats %>% mutate(cell_type = as.character(cell_type)), stats_neg) %>%
     mutate(cell_type = factor(cell_type, levels = lev_all))
   face_all <- c(.rich_style$face, if (length(neg_ord)) dcv_rich_label_style(neg_ord, ds$name)$face)
-  # Each positive type's name carries its PROTEIN-LEVEL peptides in brackets (ASB 2026-10-30), from
+  # Each positive type's name carries its protein-level peptides in brackets, from
   # the map's protein_peptides column (build_np_labels.R); a merged type pools its members' sets.
   if (!"protein_peptides" %in% colnames(kp))
     stop("panel_known_peptidergic: no protein_peptides column -- re-run R/process/build_np_labels.R ",
@@ -646,39 +644,35 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
   .ref_xend <- if (length(neg_ord)) n_pos + 0.5 else Inf
   ggplot(kp_draw, aes(x = cell_type, y = dens)) +
     # Only labelled percentile lines are drawn, in dark grey so they stay readable. They and the threshold stop at the
-    # negatives rule (style review 2026-11-09: they ran through the rotated "known negatives" label and the Dm2 column).
+    # negatives rule, clear of the rotated "known negatives" label and the Dm2 column.
     annotate("segment", x = -Inf, xend = .ref_xend, y = ref_lab$q, yend = ref_lab$q,
              linetype = "dotted", colour = "grey60", linewidth = 0.3) +
     # x = 1.5, not < 1: left of the first category the axis clips the label's leading digits
     # ("99th" printed as "9th"); at exactly 1 the axis ticks overprint them.
-    # Review 2026-11-04: the 95th label ran up through the 99th line and the two overprinted (the 95th-99th gap is
-    # about one text height), and the threshold label hung across the 50th line. Now the 95th label is thinned
-    # (above), the 99th sits above its line, and the 50th sits BELOW its line -- the band between the threshold and
-    # the 50th line is too narrow for text, so both the 50th label and the threshold label go under the 50th line.
+    # The 95th label is thinned (above; the 95th-99th gap is about one text height), the 99th sits above its line,
+    # and the 50th sits below its line: the band between the threshold and the 50th line is too narrow for text, so
+    # both the 50th label and the threshold label go under the 50th line.
     house_text(data = dplyr::mutate(ref_lab, vj = ifelse(lab == "50th", 1.3, -0.4)),
                aes(y = q, label = lab, vjust = vj), x = 1.5, hjust = 0,
                colour = unname(paper.cols[["dark_grey"]]), inherit.aes = FALSE) +
     annotate("segment", x = -Inf, xend = .ref_xend, y = thr_v, yend = thr_v,
              linetype = "dashed", colour = house_col("accent"), linewidth = 0.5) +
-    # Super class in its palette colour (ASB, 2026-10-16); key sits inside, top-right.
-    # cluster version: the cluster is a CELL-TYPE property, so it fills the type's median (below) and the neurons stay grey
+    # Super class in its palette colour; key sits inside, top-right.
+    # cluster version: the cluster is a cell-type property, so it fills the type's median (below) and the neurons stay grey
     { if (colour_by == "cluster")
         geom_point(colour = unname(paper.cols[["mid_grey"]]), position = position_jitter(width = 0.22, seed = 42),
                    alpha = 0.45, size = 0.8, stroke = 0)
       else geom_point(aes(colour = super_class), position = position_jitter(width = 0.22, seed = 42),
                       alpha = 0.55, size = 0.9, stroke = 0) } +
-    # The in-plot sentence "DCV-rich threshold. Bold: type median (all neurons) above threshold" is gone (review
-    # 2026-11-04: coloured explanatory prose inside the plot); the dashed line is the house threshold style and the
+    # No explanatory sentence inside the plot: the dashed line is the house threshold style and the
     # subtitle (the legend) says what bold means.
     { if (length(neg_ord)) list(
         geom_vline(xintercept = n_pos + 0.5, colour = house_col("ink"), linewidth = 0.3),
-        # One rotated line in a strip right of the last column. With only C3 and Dm2 left (ASB
-        # 2026-10-30) the two columns are too narrow for a horizontal label: at the floor it fell off
-        # the right edge, above the clouds it ran into the key.
-        # 2026-11-01: it printed "wn negatives" on the page. Now TWO rotated lines (half the length), centred
-        # on the middle of the log y range, in a strip widened to 2.4 columns so neither line meets Dm2.
+        # Two rotated lines (half the length) in a strip right of the last column, centred on the middle of the log y
+        # range, in a strip widened to 2.4 columns so neither line meets Dm2: the two columns (C3 and Dm2) are too narrow
+        # for a horizontal label.
         annotate("text", x = length(lev_all) + 1.35, y = exp(mean(log(range(kp_draw$dens)))), angle = 90, hjust = 0.5,
-                 # two lines (2026-11-01): one rotated line is longer than the 3.5 in panel is tall
+                 # two lines: one rotated line is longer than the 3.5 in panel is tall
                  label = "known\nnegatives", lineheight = 0.85, size = pt_size(HOUSE_PT$text),
                  family = "Helvetica", colour = house_col("ink"))) } +
     # dataset tag left of the negatives rule, so it never meets the rotated "known negatives" line
@@ -705,13 +699,13 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
                            # short labels keep the one-row key from clipping at the right edge
                            labels = c(`FALSE` = "median \u00b1 IQR", `TRUE` = "single neuron"),
                            name = NULL),
-        # One-row keys (ASB, 2026-09-01).
+        # One-row keys.
         scale_colour_manual(values = sc_cols, name = NULL, drop = FALSE, labels = sc_labs),
         guides(colour = guide_house_keys(nrow = 1, order = 1, override.aes = list(alpha = 1, size = 1.6)),
                shape  = guide_house_keys(nrow = 1, order = 2))) } +
-    # ONE key row INSIDE the plot, along the empty bottom of the data band (review 2026-11-04: above the plot it cost
-    # a line of height and read as a title). The corner under the right-hand type labels was tried first: the last
-    # labels ("LMTe01 (DH44)", "DPM (Amn)") leave too little room, and the key overprinted them.
+    # One key row inside the plot, along the empty bottom of the data band (above the plot it would cost
+    # a line of height and read as a title; the corner under the right-hand type labels is too small, so the key
+    # would overprint "LMTe01 (DH44)" and "DPM (Amn)").
     # Decade ticks with house log ticks (every log axis carries log ticks).
     # right expansion leaves a strip for the rotated "known negatives" label
     scale_x_discrete(labels = x_labs, expand = expansion(add = c(0.6, if (length(neg_ord)) 2.4 else 0.6))) +
@@ -728,9 +722,9 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
                  " cell types; grey fill, not on the map, which needs two mapped neurons; a diamond marks a single-neuron type), ")
         else "coloured by super class (settings/paper_colours.csv; key on the panel), ",
         if (colour_by == "cluster") "bars are the IQR. " else "black is median ± IQR; a HOLLOW median marks a type resting on a single neuron. ",
-        # only the LABELLED lines are drawn (ref_hline(ref_lab$q)), so the sentence names those
+        # only the labelled lines are drawn (ref_hline(ref_lab$q)), so the sentence names those
         "Dotted lines are the ", paste(ref_lab$lab, collapse = " and "), " percentiles of all scored neurons.\n",
-      # Hit rate is IN-SAMPLE (the cut was fitted on these types), so the cross-validated
+      # Hit rate is in-sample (the cut was fitted on these types), so the cross-validated
       # sensitivity is quoted beside it.
         sprintf("%.0f%% are above the NP-DCV threshold (gold-brown dashed). NB that is IN-SAMPLE -- the cut was fitted on these types -- and the cross-validated sensitivity is %s. ",
                 100 * hit,
@@ -743,39 +737,36 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
         if (!is.null(xr)) sprintf("Ranking agrees between connectomes: Spearman %.2f over %d cell types shared with %s.",
                                   xr$rho, xr$n, if (ds$name == "banc") "FAFB" else "BANC") else ""
       ),
-    # One-line y title (ASB); units are in the subtitle, which reaches the legend.
-      # NOT AXIS_SOMA_DCV here (O2, 2026-11-01 late): at h_main 3.5 the data region is ~1 in tall, and a
-      # bracket line of either 26 or 19 characters ran past the canvas top (read off two rebuilt PNGs). One
-      # line, units in the legend, until the panel gets more height -- which figure 1 (8.98 of 9.0 in) has not.
-      # Units back on the axis (review 2026-11-04: (m) and (n) give them, (l) did not), as a SECOND line, and the
-      # title TOP-aligned (hjust = 1 below) so it runs down beside the type names instead of past the canvas top.
-      # The bracket goes to line 2 (wrap_axis_titles); the title is placed by hjust below.
+    # One-line y title; units are in the subtitle, which reaches the legend.
+      # Not AXIS_SOMA_DCV here: at h_main 3.5 the data region is ~1 in tall, and a
+      # bracket line of either 26 or 19 characters runs past the canvas top. Units go on the axis as a second line,
+      # with the title top-aligned (hjust = 1 below) so it runs down beside the type names instead of past the canvas
+      # top. The bracket goes to line 2 (wrap_axis_titles); the title is placed by hjust below.
       x = NULL, y = AXIS_SOMA_NP_DCV
     ) +
   # theme_house(): 6 pt type names fit ~67 rotated labels across the page width
     theme_house(legend = "inside") +
-  # DCV-rich types in bold (paper-wide convention), all labels black (ASB, 2026-09-01). The
+  # DCV-rich types in bold (paper-wide convention), all labels black. The
   # face vector is aligned to levels(kp$cell_type), the draw order.
     theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5,
                                      colour = "black", face = face_all),
-          # Top-aligned, so "soma DCV density" sits on the axis and only the unit line overhangs below it (review
-          # 2026-11-04 asked for centred: the unit line is longer than the ~1.2 in band, so centred it ran off the
-          # canvas top -- tried and read off the render; h_main 3.8 shortened the overhang instead).
+          # Top-aligned, so "soma DCV density" sits on the axis and only the unit line overhangs below it (centred,
+          # the unit line, longer than the ~1.2 in band, runs off the canvas top; h_main 3.8 shortens the overhang).
           axis.title.y = element_text(hjust = 1)) +
     house_legend("inside", pos = c(0.005, 0.01)) + theme(legend.box.just = "bottom")
 }
 
 # ---------------------------------------------------------------------------
-# Cross-dataset agreement: ONE computation, three consumers
+# Cross-dataset agreement: one computation, three consumers
 # ---------------------------------------------------------------------------
 # Three cross-dataset R-squareds, computed together so they cannot drift apart:
-#   ct_r2     cell-type medians over EVERY shared type (the panel the paper draws)
+#   ct_r2     cell-type medians over every shared type (the panel the paper draws)
 #   pn_r2     the same identified neuron, matched on fafb_match (the stricter test)
 #   pn_ct_r2  cell-type medians restricted to the matched subset (like-for-like control:
 #             shows pn_r2 is lower because type medians average noise away)
-# The per-type value is the MEDIAN of positive soma densities (log-space statistic, rules 14 and 16), the same
-# statistic R/process/compute_threshold.R fits the DCV-rich cut on; until the 2026-11-27 release review it was the
-# arithmetic mean, which a few very dense neurons pull up.
+# The per-type value is the median of positive soma densities (a log-space statistic), the same
+# statistic R/process/compute_threshold.R fits the DCV-rich cut on (an arithmetic mean would be pulled up by a few
+# very dense neurons).
 # Returns a list of the three with their n, plus super-class and per-neuron tables.
 cross_dataset_stats <- function() {
   stopifnot(exists("fafb.meta"), exists("banc.dcv"))
@@ -857,12 +848,12 @@ cross_dataset_stats <- function() {
            # "vis." shortening keeps the super-class KDE key from clipping
          ventral_nerve_cord_intrinsic = "n. cord", visual_projection = "vis. proj.",
          visual_centrifugal = "vis. centr.", visceral_circulatory = "visceral / circulatory",
-         # never "visceral" alone (ASB 2026-10-30)
+         # never "visceral" alone
          ascending_visceral_circulatory = "visceral / circulatory (asc.)")
   out <- unname(m[x]); ifelse(is.na(out), gsub("_", " ", x), out)
 }
 
-#' FULL display names for super classes, for figure 1's (l) key and (m) curve labels (review 2026-11-04: "cen.
+#' Full display names for super classes, for figure 1's (l) key and (m) curve labels ("cen.
 #' brain", "vis. proj." and "n. cord" are abbreviations a reader must decode). .sc_short() stays for the narrow
 #' panels elsewhere in the paper.
 .sc_full <- function(x) {
@@ -887,7 +878,7 @@ cross_dataset_stats <- function() {
 
 panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
   ct <- st$ct; r2 <- st$ct_r2; rho_ct <- st$ct_rho
-  # Super-class medians are no longer drawn (ASB, 2026-10-15); st$sc stays in the sidecar.
+  # Super-class medians are not drawn; st$sc stays in the sidecar.
 
   rng <- range(c(quantile(ct$fafb, c(.005, .995)), quantile(ct$banc, c(.005, .995))))
 
@@ -899,9 +890,9 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
     # Print the rank statistic over cell types first: it is the one the legend says to
     # quote (scales differ, so agreement is rank-order only).
     # the FAFB (x) and BANC (y) DCV-rich thresholds, and each axis's 50th and 99th percentile of scored neurons
-    # (review 2026-11-04: the soma-density scatters carried no reference)
+    # (so the soma-density scatters carry a reference)
     .hx_soma_refs(x = "fafb", y = "banc") +
-    # NO STATISTICS ON THE PANEL (ASB 2026-11-09 panel rules): rho, R-squared and n are in the stats sidecar
+    # No statistics on the panel: rho, R-squared and n are in the stats sidecar
     # (soma_dcv_fafb_vs_banc_overlay_stats.txt, build_figure_2_panels) and numbers.R.
     # decimal tick labels, as on the L-R pair beside it
     scale_x_log10(breaks = c(0.001, 0.01, 0.1), labels = .hx_log_labels) +
@@ -909,7 +900,7 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
     .hx_logticks() +
     # 1.9x headroom on both axes: rng is the central 99% span, so without it the top cell
     # types draw past the axes.
-    # x reaches at least 0.14 so the 0.1 tick's LABEL lies inside the asset: at rng[2] * 1.9 alone (~0.11)
+    # x reaches at least 0.14 so the 0.1 tick's label lies inside the asset: at rng[2] * 1.9 alone (~0.11)
     # the tick sits on the panel's right edge and the device cuts "0.1" in half.
     coord_cartesian(xlim = c(rng[1], max(rng[2] * 1.9, 0.14)), ylim = c(rng[1], rng[2] * 1.9), clip = "on") +
     labs(
@@ -922,11 +913,11 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
                        "Axes are soma NP-DCV density (NP-DCV volume / soma volume).",
                        "Dashed: the FAFB (vertical) and BANC (horizontal) NP-DCV thresholds; dotted: the 50th and",
                        "99th percentiles of scored neurons in each connectome."),
-    # "soma" dropped from axis titles to fit (ASB, 2026-10-15); the legend says soma.
-      # REJECTED (style review 2026-11-09, "give the y title its unit line"): tried and rendered -- at this 2.41 in canvas
-      # the 2.0 in unit line runs past the 1.65 in box and was cut at the canvas top, and the extra title width pushed
-      # the x title off the right edge. Same quantity as x, whose title carries the unit; the legend says so.
-      x = axis_soma_np_dcv("FAFB"), y = gsub(" ", "\u00a0", sub("\n.*", "", axis_soma_np_dcv("BANC")))   # x the shared two-line title (2026-11-29); y line 1 only: rendered two-line on 2026-11-29, the y unit line pushed the box right and the x title off the canvas edge (17/72 slot). Older notes follow   # no-break spaces, as (j): the wrapper's estimate split it; y ONE line since the 17/72 slot (2026-11-09): two lines clipped both titles at 2.41 in; the x title carries the shared unit   # y ONE line: these pinned-width scatters have no left gutter for a second line (it was cut at the canvas edge); the x title carries the units. Meaning + units (ASB 2026-11-01); shortened on O2 2026-11-01: the 48-character form clipped on both axes at this 2.38 in slot (about 20 characters fit a line)
+    # "soma" dropped from axis titles to fit; the legend says soma.
+      # No unit line on the y title: at this 2.41 in canvas the 2.0 in unit line runs past the 1.65 in box and is cut
+      # at the canvas top, and the extra title width pushes the x title off the right edge. Same quantity as x, whose
+      # title carries the unit; the legend says so.
+      x = axis_soma_np_dcv("FAFB"), y = gsub(" ", "\u00a0", sub("\n.*", "", axis_soma_np_dcv("BANC")))   # x the shared two-line title; y line 1 only (at the 17/72 slot a y unit line pushes the box right and the x title off the canvas edge)
     ) +
   # Fixed panel box shared with the other scatters (theme.R).
     theme_house(legend = "none") + .hx_scatter_box() + .hx_unit_titles()
@@ -939,7 +930,7 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
 # the DCV-rich fractions are comparable).
 #
 # Landmark cell types named on the separation panels:
-#  * The two brain panels name the SAME types, present in both connectomes (matched on
+#  * The two brain panels name the same types, present in both connectomes (matched on
 #    BANC's fafb_cell_type). Dropped for this reason: m_NSC_DH44, DNc01/02 (FAFB only),
 #    m_NSC_CRZ and AstA1-4 (absent under those names), L1 (FAFB only), Tm3 (3 BANC
 #    neurons, cannot be checked within type).
@@ -970,10 +961,10 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
 .threshold_calibration <- function() {
   suppressMessages({ library(pROC); library(tidyr); library(ggrepel) })
   # Brain landmarks: matched in both connectomes; short names so labels fit the facet.
-  # Peptide names in FlyBase case ("Ilp2", not "DILP"; review 2026-11-04). REJECTED from the same review: "label
-  # every point with its cell type (m_NSC_DILP ...)" -- the facets are ~1 in wide at saved size and m_NSC_DILP alone
-  # is 0.7 in, so cell-type names either clip at the facet edge or squeeze the violins to slivers (tried and read off
-  # the render). Known types keep their peptide, the rest their cell type; the legend maps each name to its type.
+  # Peptide names in FlyBase case ("Ilp2", not "DILP"). Cell-type names are not printed on every point: the
+  # facets are ~1 in wide at saved size and m_NSC_DILP alone is 0.7 in, so cell-type names either clip at the facet
+  # edge or squeeze the violins to slivers. Known types keep their peptide, the rest their cell type; the legend maps
+  # each name to its type.
   LAND_BRAIN <- c(m_NSC_DILP = "Ilp2", `l-LNv` = "PDF", DSKMP3 = "DSK", DN1pA = "DN1p",
                   Mi1 = "Mi1", T4a = "T4")
   LAND_VNC   <- c(EN27X010 = "FMRFa", MNad03 = "Dh44/Lk", MNad13 = "Dh44/Lk",
@@ -981,7 +972,7 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
   LAB <- c("FAFB brain", "BANC brain", "BANC cord")
   thr_all <- readRDS("data/thresholds/peptidergic_threshold.rds")
 
-  # ROC per connectome over the rows the threshold was FITTED on: BANC is calibrated on
+  # ROC per connectome over the rows the threshold was fitted on: BANC is calibrated on
   # brain types only (`banc_calibration` in the RDS), so its curve is brain-only. Warns if
   # the drawn AUC differs from the stored one. The single CNS-wide BANC cut is drawn on both
   # BANC separation panels.
@@ -1051,8 +1042,8 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
 
 
 #' The part of the "other cell types" violin above the DCV-rich cut, as polygons (drawn red:
-#' these unlabelled types are likely peptidergic too; grey is not a known-negative set; ASB,
-#' 2026-09-01). Geometry is read from ggplot's own violin layer so the overlay matches the
+#' these unlabelled types are likely peptidergic too; grey is not a known-negative set).
+#' Geometry is read from ggplot's own violin layer so the overlay matches the
 #' violin exactly. Returns NULL with a warning if the layer cannot be read.
 .violin_above <- function(p, thr_by_panel, grp_level = "other cell types") {
   b <- tryCatch(ggplot2::ggplot_build(p), error = function(e) NULL)
@@ -1103,9 +1094,8 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
 #' brain, BANC brain and BANC nerve cord, with the threshold and landmark types (see the note
 #' above .ct_medians()).
 #: Right-hand expansion of the separation panel's discrete x axis (room for call-outs and the percentile labels).
-# Every call-out sits in ONE right-hand column clear of both violins (review 2026-11-04: names stacked against the
-# known violin, over the other violin and on the y axis line); the violins are wider than before (0.65 -> 0.85).
-# A left gutter for the known group's names was tried and failed: each facet's own y tick labels sit there.
+# Every call-out sits in one right-hand column clear of both violins (and of the y axis line); the violins are
+# 0.85 wide. A left gutter for the known group's names would collide with each facet's own y tick labels.
 SEP_LEFT_ADD <- 0.4
 SEP_RIGHT_ADD <- 2.0
 SEP_VIOLIN_W <- 0.9
@@ -1118,12 +1108,9 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
     geom_violin(alpha = 0.6, scale = "width", colour = NA, width = SEP_VIOLIN_W) +
     facet_wrap(~ label, nrow = 1) + scale_y_log10()
   above <- .violin_above(base, s$thr)
-  # REJECTED (review 2026-11-04, "show the jittered points in all three facets"): these dots are the FAFB manual
-  # review's outcome, not the cell types; there is no BANC review, so dots in the BANC facets would mean something else.
-  # Manually reviewed FAFB cell types as dots, coloured by the review outcome (ASB,
-  # 2026-09-01). Position is this panel's per-type median over all its neurons (so the dot
-  # sits on the violin); only the colour comes from the review. FAFB brain facet only: there
-  # is no BANC review.
+  # Manually reviewed FAFB cell types as dots, coloured by the review outcome, in the FAFB brain facet only:
+  # these dots are the FAFB manual review's outcome, and there is no BANC review. Position is this panel's per-type
+  # median over all its neurons (so the dot sits on the violin); only the colour comes from the review.
   rev_dots <- tryCatch({
     if (!exists("review_roc_data")) source("R/figures/panels_manual_review.R")
     rt <- review_roc_data()$type
@@ -1139,31 +1126,28 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
             call. = FALSE)
     NULL
   })
-  # PERCENTILE LINES ARE LABELLED IN ONE FACET ONLY. Flush right in every facet, the
-  # labels shared one band with the call-outs, which are nudged right and repelled only vertically: "DN1p" printed
-  # into "99th" in both brain facets and "DSK" into FAFB's "99th". Three fixes were tried on the render and failed:
-  # a wider right gutter (3.3 units still abutted), the labels as repel obstacles (three labels fill most of the
-  # gutter's height, so a call-out pushed off one landed on the next, or on the threshold), and the labels in a left
-  # gutter (they overprinted the "known" violins, and the narrowed right gutter clipped the gold key). The lines are
-  # the same three percentiles in the same order in every facet, so they are named once, in SEP_PCT_LABEL_FACET --
-  # the nerve cord, whose right side has no call-outs at those heights -- and the legend says so.
+  # Percentile lines are labelled in one facet only. Flush right in every facet, the labels would share one band
+  # with the call-outs, which are nudged right and repelled only vertically, so names would overprint ("DN1p" into
+  # "99th"). A wider right gutter, the labels as repel obstacles, or the labels in a left gutter do not solve it.
+  # The lines are the same three percentiles in the same order in every facet, so they are named once, in
+  # SEP_PCT_LABEL_FACET (the nerve cord, whose right side has no call-outs at those heights), and the legend says so.
   pct_lab <- dplyr::mutate(.pct_h_labels_by(s$ct, "label", "med"),
                            vj = 1.4) |>
-    # every name BELOW its line, and a line within 0.27 decades of the threshold unnamed (style review 2026-11-09: on
-    # the shared y scale the nerve-cord 95th name sat on the threshold and the 50th on the 75th line)
+    # every name below its line, and a line within 0.27 decades of the threshold unnamed (on the shared y scale
+    # the nerve-cord 95th name would sit on the threshold and the 50th on the 75th line)
     dplyr::filter(abs(log10(q) - log10(s$thr$thr[match(label, s$thr$label)])) > 0.27)
   if (!SEP_PCT_LABEL_FACET %in% pct_lab$label)
     warning("panel_threshold_separation: facet '", SEP_PCT_LABEL_FACET, "' is absent, so the percentile lines are ",
             "UNLabeled in every facet (fell back FROM one labeled facet TO none).", call. = FALSE)
   pct_lab <- pct_lab[pct_lab$label == SEP_PCT_LABEL_FACET, , drop = FALSE]
-  # 95th / 99th start further right (laptop1 review 2026-11-29): at x = 2.55 they sat on the "other" violin's gold tail.
+  # 95th / 99th start further right: at x = 2.55 they sit on the "other" violin's gold tail.
   pct_lab$x <- ifelse(pct_lab$lab %in% c("95th", "99th"), 2.85, 2.55)
   rep_dat <- rbind(data.frame(label = s$land$label, med = s$land$med,
                               x = match(as.character(s$land$grp), c("known neuropeptidergic", "other cell types")),
                               nm = s$land$nm, ps = 1.3))
-  # Per-name vertical start offsets, log10 decades (style review 2026-11-09, on the shared y scale): BANC cord IN10B057
-  # down, off the "50th" name now drawn under its line. BANC brain DN1p was tried at +0.12 and +0.3 and did not move (it is
-  # held under DSK by the repel); it sits clear of the threshold on a white halo over the 95th line.
+  # Per-name vertical start offsets, log10 decades (on the shared y scale): BANC cord IN10B057 down, off the
+  # "50th" name drawn under its line. BANC brain DN1p is held under DSK by the repel; it sits clear of the threshold
+  # on a white halo over the 95th line.
   .sep_ny <- c(`BANC cord|IN10B057` = -0.22)
   rep_dat$ny <- unname(ifelse(paste(rep_dat$label, rep_dat$nm, sep = "|") %in% names(.sep_ny),
                               .sep_ny[paste(rep_dat$label, rep_dat$nm, sep = "|")], 0))
@@ -1187,37 +1171,34 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
                    inherit.aes = FALSE,
                    position = position_jitter(width = 0.26, height = 0, seed = 1),
                    size = 1.0, alpha = 0.9, stroke = 0) } +
-    # Percentile lines per facet (within-dataset, never pooled; ASB, 2026-09-16), drawn under
+    # Percentile lines per facet (within-dataset, never pooled), drawn under
     # the threshold and landmarks.
     percentile_layers_h_by(s$ct, "label", "med", label = FALSE) +
     # Labels drawn here, flush right, in one facet (see pct_lab): 95th/99th below their line, the rest above;
     # a label within 0.12 decades of the threshold is dropped.
     ggplot2::geom_text(data = pct_lab,
                        ggplot2::aes(x = x, y = q, label = lab, vjust = vj),
-                       # left-aligned just past the "other" violin, not flush right (review 2026-11-04, second pass: with the
-                       # wider facet spacing the flush-right names slid onto the violin and its box)
+                       # left-aligned just past the "other" violin, not flush right (with the
+                       # wider facet spacing flush-right names slide onto the violin and its box)
                        hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
                        colour = unname(paper.cols[["dark_grey"]]), inherit.aes = FALSE) +
     geom_hline(data = s$thr, aes(yintercept = thr), linetype = "dashed",
                colour = house_col("accent"), linewidth = 0.5) +
-    # No "gold: above cut" key on the panel (ASB 2026-10-30): the legend says it.
+    # No "gold: above cut" key on the panel: the legend says it.
     geom_point(data = s$land, aes(grp, med), inherit.aes = FALSE, colour = "black", size = 1.3) +
     # Call-outs move only vertically, into one column right of the "other" violin (xlim), with a wider box padding.
     house_labels(data = rep_dat, aes(x, med, label = nm, point.size = ps), inherit.aes = FALSE,
-                 # column starts at x 2.6, past the "other" violin's half-width (0.45) and the review dots' jitter (0.26)
-                 # (review 2026-11-04, second pass: "DN1p" and "Mi1" sat on FAFB's dark review dots); gray leaders, so the
-                 # known-group leaders that must cross the "other" violin to reach the column read as leaders, not data
-                 # REJECTED in part (review 2026-11-04, second pass): "widen the facets" -- the panel is pinned to its
-                 # 10/24 page slot (a wider slot is a layout change), so violin width trades 1:1 against the call-out
-                 # column; and a known-group leader must cross the "other" violin to reach a right-hand column (a left
-                 # column collides with the facet's own y tick labels, see SEP_LEFT_ADD). White halo: the threshold
-                 # line runs on through the column and under "DN1p".
+                 # column starts at x 2.8, past the "other" violin's half-width (0.45) and the review dots' jitter (0.26), so
+                 # no name sits on FAFB's dark review dots; grey leaders, so the known-group leaders that must cross the "other"
+                 # violin to reach the column read as leaders, not data. The panel is pinned to its 10/24 page slot, so violin
+                 # width trades 1:1 against the call-out column, and a left column would collide with the facet's own y tick
+                 # labels (see SEP_LEFT_ADD). White halo: the threshold line runs on through the column and under "DN1p".
                  colour = "black", bg.colour = "white", bg.r = 0.12,
-                 # column 2.6 -> 2.8 (style review 2026-11-09: FAFB's "Mi1" and "T4" began on the review dots' edge)
+                 # column at 2.8, clear of the review dots
                  box.padding = 0.35, nudge_x = 0.8, nudge_y = rep_dat$ny, hjust = 0, xlim = c(2.8, Inf),
                  min.segment.length = 0, direction = "y", point.padding = 0.15,
                  segment.colour = "grey40", max.overlaps = 30, seed = 1) +
-    # ONE y scale across the facets (style review 2026-11-09): with free scales a decade spanned 0.64-0.93 in by facet,
+    # One y scale across the facets: with free scales a decade spanned 0.64-0.93 in by facet,
     # so the threshold could not be compared by eye across them.
     facet_wrap(~ label, nrow = 1) +
     # One plain-decimal label format across facets; top headroom for IN13B029's call-out.
@@ -1250,28 +1231,27 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
              sprintf(paste("Nerve-cord neuropeptide records are ported from MANC without an evidence level, so",
                            "its positive set is every type carrying ANY neuropeptide annotation (%d types),",
                            "a looser rule than the brain panels use."), s$n_vnc_pos)),
-         # quantity with its ratio in brackets (ASB 2026-11-01), two lines allowed; the log ticks say it is log
-         # three lines (2026-11-28): the NP-DCV unit line is longer than this 2.2 in panel and was cut at the canvas edge
-         x = NULL, y = AXIS_SOMA_NP_DCV) +   # the shared two-line title (2026-11-29): the shorter unit line fits
+         # quantity with its ratio in brackets, two lines allowed; the log ticks say it is log
+         # three lines: the NP-DCV unit line is longer than this 2.2 in panel and is cut at the canvas edge on one
+         x = NULL, y = AXIS_SOMA_NP_DCV) +   # the shared two-line title: the shorter unit line fits
     # Narrow facets: strip.clip = "off" so dataset names are never cut ("ANC brai" is wrong,
     # not short); x labels vertical so "known"/"other" do not overprint.
-    # strip titles plain, not bold (review 2026-11-04)
+    # strip titles plain, not bold
     # clip off + wider facet spacing and right margin: a call-out may run past its facet's right edge into the gap
-    # (review 2026-11-04: "IN13B029", "FMRFa", "DN1p" were cut at the facet edge)
-    # the shared view is 0.0007-0.2 (style review 2026-11-09): the full shared range ran from FAFB's lowest whisker,
+    # so names such as "IN13B029", "FMRFa" and "DN1p" are not cut at the facet edge
+    # the shared view is 0.0007-0.2: the full shared range ran from FAFB's lowest whisker,
     # ~0.0004, and left the decade too short for the nerve-cord percentile names; ylim only clips the view
     coord_cartesian(ylim = c(7e-4, 0.2), clip = "off") +
-    # strips are the house 7 pt bold, left-aligned (style spec 2026-11-09; were plain and centred)
+    # strips are the house 7 pt bold, left-aligned
     theme_house(legend = "none") + theme(strip.clip = "off",
-                                         # 0.42 -> 0.55 in (review 2026-11-04, second pass: FAFB's "0.001" butted on "IN10B057")
+                                         # 0.55 in, so FAFB's "0.001" does not butt on "IN10B057"
                                          panel.spacing.x = grid::unit(0.55, "in"),
                                          plot.margin = ggplot2::margin(2, 0.3 * 72, 2, 2),
                                          axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
                                          # the two-line y title is longer than the FIG1_MN_HM panel: shift it down so it
-                                         # runs beside the rotated x labels, where the gutter is empty (centred it ran
-                                         # past the canvas top and lost its ")"; at hjust 1 the "(" was cut at the bottom)
-                                         # hjust 1 (top-aligned) since the NP-DCV title (2026-11-28): its longer unit line was
-                                         # cut at the canvas bottom at 0.8
+                                         # runs beside the rotated x labels, where the gutter is empty (centred it runs
+                                         # past the canvas top). hjust 1 (top-aligned): the NP-DCV title's longer unit line is cut at the canvas bottom at
+                                         # 0.8.
                                          axis.title.y = element_text(hjust = 0.5, lineheight = 0.9))
 }
 
@@ -1280,17 +1260,16 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
 # text lands at ~7 pt on the page; change a slot in assemble_manuscript.R and move the size
 # here with it. h_main is pinned so the _main assets of panels sharing a row have identical
 # plot boxes.
-# 2.384 -> 2.562 in (review 2026-11-04): the cell less the 8 pt tag gutter, not 16 pt, so the two-line axis titles
-# (quantity, then UNIT_SOMA_DCV) fit beside the unchanged 1.65 in box. The assembler's f1_row4 moved with it.
-# 17/72 of the page (ASB: "h slightly wider"): (h) takes 7/24 and (i-k) share the rest, 17/72 each.
+# 2.562 in: the cell less the 8 pt tag gutter, not 16 pt, so the two-line axis titles
+# (quantity, then UNIT_SOMA_DCV) fit beside the 1.65 in box. The assembler's f1_row4 matches it.
+# 17/72 of the page: (h) takes 7/24 and (i-k) share the rest, 17/72 each.
 ROW4_W <- .hx_w(17 / 72 * PAGE_W)   # the assembler's f1_row4 slot for (i-k)
 LR_W <- .hx_w(7 / 24 * PAGE_W)      # (h), soma_dcv_lr_hemisphere_combined
-# (h)'s data box is SQUARE again (style review 2026-11-09: an x = y comparison needs its diagonal at 45 degrees; the
-# widened 2.0 x 1.65 in box read left/right agreement as a skew). The 7/24 cell keeps the extra width as gutter; the
-# box cannot grow taller without raising the row, and figure 1 is at the 9 in cap.
+# (h)'s data box is square: an x = y comparison needs its diagonal at 45 degrees. The 7/24 cell keeps the extra
+# width as gutter; the box cannot grow taller without raising the row, and figure 1 is at the 9 in cap.
 LR_BOX_W <- get0("FIG1_SCATTER_PANEL_IN", ifnotfound = 1.65)
 # shorter than square: the scatter box is not square (theme.R), and a taller asset would drive
-# the row height (ASB, 2026-09-16: "Plots should loose some height")
+# the row height
 ROW4_HM <- 2.45
 TRIO_W <- 3 / 12 * PAGE_W / 0.625   # a 3-column slot (2.74 in)
 TRIO_H <- 7.0     # draft asset: plot + title block (less left the overlay a zero viewport)
@@ -1298,14 +1277,12 @@ TRIO_H <- 7.0     # draft asset: plot + title block (less left the overlay a zer
 # Super-class KDE: full page width. SC_H is generous because the BANC subtitle wraps to
 # ~13 lines and the KDE needs its full height under it (less gave a zero viewport).
 SC_H <- 7.7   # draft asset: the KDE plus its title block
-# (m) 13/24 and (n) 11/24 of the page (ASB: "m slightly thinner")
+# (m) 13/24 and (n) 11/24 of the page
 SC_SLOT_IN <- 13 / 24 * PAGE_W
 SEP_SLOT_IN <- 11 / 24 * PAGE_W
-SC_HM <- 2.4  # `_main` asset: the KDE alone (ASB, 2026-10-21: "m and n can lose height"; 2.7 -> 2.4 on
-              # 2026-10-30 to pay for (l)'s taller peptide labels)
-# Figure 1 (m, n) only: 2.4 -> 2.2 (style review 2026-11-09) to pay for the section key band under (f), which put the
-# page at ~9.1 in (2.25 still left it at 9.01). SC_HM stays 2.4 for figure 2's FAFB twin of (m) and the fold-over-cut
-# panels.
+SC_HM <- 2.4  # `_main` asset: the KDE alone, at a reduced height, to pay for (l)'s taller peptide labels
+# Figure 1 (m, n) only: 2.2, to pay for the section key band under (f) and keep the page inside 9 in.
+# SC_HM stays 2.4 for figure 2's FAFB twin of (m) and the fold-over-cut panels.
 FIG1_MN_HM <- 2.2
 
 build_figure_2_panels <- function() {
@@ -1319,12 +1296,12 @@ build_figure_2_panels <- function() {
        # 5.48 for the widened 6/12 slot (see the separation panel below): TRIO_W is the
        # 4-column width this panel had before the legend arrived.
        save_panel(panel_density_by_superclass(ds), paste0("soma_dcv_density_by_superclass_", w),
-               # 14/24 of the page (ASB, 2026-09-21); re-measure the key if the width moves.
-                  # BANC: Figure 2 (c), 0.56 of the python assembler's row (5.58 in saved)
-                  if (w == "banc") 5.58 else .hx_w(SC_SLOT_IN), SC_H, h_main = if (w == "banc") FIG1_MN_HM else SC_HM,   # less the 8 pt tag gutter (O2 2026-11-01: drew at 0.620, PANEL SHRUNK)
+               # 14/24 of the page; re-measure the key if the width moves.
+                  # BANC: Figure 2 (c) since the re-org, 0.56 of the python assembler's row (5.58 in saved)
+                  if (w == "banc") 5.58 else .hx_w(SC_SLOT_IN), SC_H, h_main = if (w == "banc") FIG1_MN_HM else SC_HM,   # less the 8 pt tag gutter, so the panel is not shrunk
                # Both in figure_2/links: BANC is Figure 2 (c)
                   fig = "figure_2"))   # shares a row with (b)
-    # BANC: the super-class version (old 1l) is off the page; it is still built for its _types/_neurons
+    # BANC: the super-class version is off the page; it is still built for its _types/_neurons
     # exports (figure 5, numbers.R), and Figure 2 (a) draws the cluster-coloured version instead
     if (w == "banc") {
       ok("known_peptides_banc_exports", invisible(panel_known_peptidergic(ds)))
@@ -1334,11 +1311,11 @@ build_figure_2_panels <- function() {
       next
     }
     ok(paste0("known_peptides_", w),
-           # axis_one_line: keep "somatic DCV density" on one line (ASB, 2026-09-21).
+           # axis_one_line: keep "somatic DCV density" on one line.
        save_panel(panel_known_peptidergic(ds), paste0("soma_dcv_known_peptides_", w),
                # Full page width (67 rotated type labels). Check the last type label and the
                # key are not clipped after every rebuild.
-                  # The names carry their protein-level peptides (ASB); the key sits in ONE row and the y title is
+                  # The names carry their protein-level peptides; the key sits in one row and the y title is
                   # the short "soma DCV density" (a longer one clips) so the page stays under the 9 in cap.
                   # BANC 3.75 gives a ~0.77 in data band on the page with the key inside it; FAFB keeps 3.5.
                   .hx_w(PAGE_W), 6.2, h_main = if (w == "banc") 3.75 else 3.5, axis_one_line = TRUE,
@@ -1357,7 +1334,7 @@ build_figure_2_panels <- function() {
                           sprintf("log-log lm R2: %.2f", xd$ct_r2)))
   })
   # Figure 1 combined L-R panel, at the same w/h_main as its row-mates.
-  ok("lr_combined", {                                     # figure 1 (h), wider than its row-mates (ASB 2026-11-09)
+  ok("lr_combined", {                                     # figure 1 (h), wider than its row-mates
      .lr <- panel_lr_correlation_combined()
      save_panel(.lr, "soma_dcv_lr_hemisphere_combined", LR_W, TRIO_H, h_main = ROW4_HM, fig = "figure_1")
      write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_lr_hemisphere_combined"),
@@ -1367,13 +1344,13 @@ build_figure_2_panels <- function() {
   })
   ok("threshold_calibration", {
     cal <- .threshold_calibration()
-    # Draft height is DERIVED: h_main + the measured title/subtitle block. A hand-set height
+    # Draft height is derived: h_main + the measured title/subtitle block. A hand-set height
     # is only right at one width; too little collapsed the plot to a zero viewport.
     .sep <- panel_threshold_separation(cal)
-    # 10/24 of the page (ASB, 2026-09-21), so call-outs clear the percentile labels.
+    # 10/24 of the page, so call-outs clear the percentile labels.
     .sep_w <- 2.70 / 0.625   # Figure 2 (b): the python assembler draws it 2.70 in wide (python/page_assembly/assemble_pages.py, row b-c), saved at slot / 0.625
     save_panel(.sep, "soma_dcv_threshold_separation",
-                 # axis_one_line: keep "cell-type median" on one line (ASB).
+                 # axis_one_line: keep "cell-type median" on one line.
                .sep_w, FIG1_MN_HM + label_block_height(plot_label_text(.sep), .sep_w),
                h_main = FIG1_MN_HM, axis_one_line = TRUE, fig = "figure_2")
   })
@@ -1382,7 +1359,7 @@ build_figure_2_panels <- function() {
 
 
 # ---------------------------------------------------------------------------
-# The two L-R panels overlaid in one frame (ASB, 2026-08-25), one colour per connectome.
+# The two L-R panels overlaid in one frame, one colour per connectome.
 # ---------------------------------------------------------------------------
 panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
   get_lr <- function(w) {
@@ -1393,8 +1370,8 @@ panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
       dplyr::filter(!is.na(dens), dens > 0, side %in% c("left", "right"),
                     !is.na(cell_type), cell_type != "") %>%
       dplyr::group_by(cell_type, side) %>%
-      # Per-type MEDIAN of positive densities (rules 14, 16), the statistic compute_threshold.R fits the DCV-rich
-      # cut on; until the 2026-11-27 release review this was the arithmetic mean, which a few dense neurons pull up.
+      # Per-type median of positive densities (log-space statistics), the statistic compute_threshold.R fits the
+      # DCV-rich cut on (an arithmetic mean would be pulled up by a few dense neurons).
       dplyr::summarise(m = median(dens), .groups = "drop") %>%
       tidyr::pivot_wider(names_from = side, values_from = m) %>%
       dplyr::filter(!is.na(left), !is.na(right)) %>%
@@ -1416,15 +1393,12 @@ panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
   # n goes to the subtitle (legend): with it the label overran the plot.
   .n_txt <- paste(sprintf("%s n = %s cell types", stat$dataset, format(stat$n, big.mark = ",")),
                   collapse = "; ")
-  # The R^2 notes double as the key: top-left, in the dataset colours. Two short lines, not one long one (review
-  # 2026-11-04 asked for one line "rho, R2, n" in every scatter: REJECTED -- at this 1.65 in box such a line spans the
-  # whole box top and runs into the top-right data; top-left, at most two lines, is the row's shared placement).
-  # NO STATISTICS ON THE PANEL (ASB 2026-11-09 panel rules): the R-squared notes are now the key alone -- the dataset
-  # names in their colours, top-left -- and R-squared and n go to the stats sidecar (attr "stats").
+  # No statistics on the panel: the notes top-left are the key alone (the dataset names in their colours, at
+  # most two lines, the row's shared placement), and R-squared and n go to the stats sidecar (attr "stats").
   .notes <- .hx_word_key(stats::setNames(unname(cols[as.character(lab$dataset)]), as.character(lab$dataset)),
                          panel_in = LR_BOX_W)
-  # Each connectome's DCV-rich threshold on both axes, dashed in that connectome's colour (review 2026-11-04: the
-  # soma-density scatters carried no reference). Two thresholds, so the dataset colour, not the single gold-brown.
+  # Each connectome's DCV-rich threshold on both axes, dashed in that connectome's colour, so the soma-density
+  # scatters carry a reference. Two thresholds, so the dataset colour, not the single gold-brown.
   thr_all <- readRDS("data/thresholds/peptidergic_threshold.rds")   # cuts on soma NP-DCV density, the metric get_lr() draws
   thr_df <- data.frame(dataset = factor(lvl, levels = lvl),
                        thr = vapply(lvl, function(l) if (l == "BANC") thr_all$banc_threshold else thr_all$threshold, 0))
@@ -1450,14 +1424,14 @@ panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
            "the central 99.8% of cell types, which only clips the view -- the fits ",
            "use every type. Dashed vertical and horizontal lines, each connectome's NP-DCV threshold in ",
            "its color (no percentile lines here: two datasets' would crowd the box). ", .n_txt, "."),
-         # one-line axis titles (ASB, 2026-10-15); the title and subtitle say soma, left, right
-         # quantity on line 1, the paper-wide unit on line 2 (review 2026-11-04)
+         # one-line axis titles; the title and subtitle say soma, left, right
+         # quantity on line 1, the paper-wide unit on line 2
          # "left-hemisphere soma DCV density" (2.4 in at saved size) is wider than this 2.38 in asset, so the side
          # word stays short and the legend says hemisphere. Both titles align to the box's far end (hjust 1), the
          # only alignment at which the 2.0 in unit line stays inside the canvas.
          x = axis_soma_np_dcv("left"),
-         # y ONE line since the NP-DCV axis (2026-11-28): the longer two-line title ran below the box into the x unit line
-         y = axis_soma_np_dcv("right")) +   # the shared two-line title (laptop1 review 2026-11-29); older notes follow   # y ONE line (no left gutter for two on this pinned-width scatter; x carries the units); meaning + units (ASB 2026-11-01); shortened on O2: the long form clipped at 2.38 in
+         # y one line since the NP-DCV axis: the longer two-line title ran below the box into the x unit line
+         y = axis_soma_np_dcv("right")) +   # the shared two-line title
     # house theme and the shared fixed panel box, so it matches its row-mates
     theme_house(legend = "none") + .hx_scatter_box() + .hx_unit_titles() +
     ggplot2::theme(panel.widths = grid::unit(LR_BOX_W, "in"))

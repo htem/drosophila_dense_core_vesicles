@@ -1,13 +1,13 @@
-# S11: an omega profile in a SIFa soma process (ASB 2026-11-10/11: "omega profile in SIFa cytoneme", two consecutive sections,
+# S11: an omega profile in a SIFa soma process (two consecutive sections,
 # FlyWire states 6577461467283456 and 5778468701208576). Stem cell_dcv_sifa_cytoneme_omega_fafb, S11 slot ~12/24 x 2.0 in.
 #
 # Panel: left, the SIFa soma and the soma process (FlyWire v783 mesh within 14 um of the soma centre, faces back to front, the
-# S11b style; dashed circle = the survey's calibrated soma surface; the site ringed); right, the two consecutive sections ASB
-# sent (crosshair sections floor(z) = 3164 and 3165), the same 1.2 um field, FAFB v14 EM shown at 8 nm (2 x 2 mean of 4 nm),
+# S11b style; dashed circle = the survey's calibrated soma surface; the site ringed); right, the two consecutive sections
+# (crosshair sections floor(z) = 3164 and 3165), the same 1.2 um field, FAFB v14 EM shown at 8 nm (2 x 2 mean of 4 nm),
 # the SIFa outline (FlyWire v783, warped onto the v14 pixels with the flywire_v1_inverse offset grid, as S11a), arrowhead on the
 # omega profile, 200 nm bar. No text beyond the tile labels; provenance and coordinates in the _stats.txt sidecar.
 #
-# INPUTS (O2, o2jump): O2 script f3r_main_omega_asb.py --state <id> --field 2.0 --dz 1 (job 84f747f0; states read with
+# Inputs (O2, o2jump): O2 script f3r_main_omega_asb.py --state <id> --field 2.0 --dz 1 (job 84f747f0; states read with
 #   caveclient flywire_fafb_production) -> data/derived/sifa_cytoneme_omega/state_<id>/{state,info}.json, offset_grid.csv;
 #   EM data/cache/sifa_cytoneme_omega/v14_dz{-1,+0,+1}.png (state 6577461467283456; gitignored); python/cytonemes/sifa_cytoneme_extra.py
 #   (job 807eaa1d) -> masks seg_<root>_dz<k>.png and mesh crops

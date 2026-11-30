@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### Exemplar cell-type renderings (FAFB + BANC), from MESHES        ####
+#### Exemplar cell-type renderings (FAFB + BANC), from meshes        ####
 ########################################################################
 # One anatomy panel per exemplar cell type: every member neuron (capped, balanced by side)
 # drawn from its segmentation mesh over a translucent neuropil surface, with the neuron's
@@ -32,7 +32,7 @@ SAVE_FIG   <- "figure_1"   # the exemplar galleries are Figure S3, related to fi
 MESH_PTS   <- 20000   # mesh vertices kept per neuron (cache + plot)
 # Max DCV detections drawn per panel: the house overlay policy in R/startup/theme.R.
 DCV_PTS    <- DCV_MARKER_MAX_POINTS
-DCV_MIN_SZ <- 200     # cell-model v1 detection size floor (only where a `size` column exists)
+DCV_MIN_SZ <- 200     # cell-model detection size floor (only where a `size` column exists)
 PRUNE_OBJ_MB <- 25    # delete a downloaded .obj above this size once its point cloud is cached
 # ---------------------------------------------------------------------------
 # Exemplars
@@ -44,14 +44,13 @@ CHOSEN <- dplyr::bind_rows(
              cell_type = c("SEZ_NSC_Hugin", "DNc01", "AstA1", "APDN3", "EPG")),
   data.frame(dataset = "fafb", group = "unknown, high scoring",
              cell_type = c("aMe4", "MBON21", "v2LN30", "CB1008")),
-  # BANC: nerve-cord exemplars (ASB, 2026-08-10). ENXXX012 is the Capa cell (the XXX is a
+  # BANC: nerve-cord exemplars. ENXXX012 is the Capa cell (the XXX is a
   # literal MANC-style placeholder name); EN27X010 is the FMRFa type. The EFFabg types are
   # current BANC names for MANC types (do not hardcode MANC names: banc_888 renamed them,
   # many-to-many); MANC synonym in the comment.
-  # AN27X013 (ITP; Zandawala lab driver-line match, ground truth 2026-10-24) REPLACES ENXXX012
-  # (the Capa cell) in the second slot: its tile stood out, with few DCVs in the EM inset, and
-  # Capa has one ground-truth type in the cord (Doc comment, Meet, 2026-11-01). Restore ENXXX012
-  # when more CAPA ground truth lands. Its evidence is transgenic, not protein (legend says so).
+  # AN27X013 (ITP; driver-line match, ground truth) takes the second slot in place of ENXXX012 (the Capa cell,
+  # whose tile showed few DCVs in the EM inset; Capa has one ground-truth type in the cord). Its evidence is
+  # transgenic, not protein (legend says so).
   data.frame(dataset = "banc", group = "known peptidergic, nerve cord",
              cell_type = c("EN27X010", "AN27X013",
                            "EFFabg47",   # = MNad03, Dh44/Lk immuno (Maggio et al. 2023)
@@ -69,7 +68,7 @@ EXEMPLAR_EXCLUDE <- data.frame(
                  "(Doc comment on Figure S2e, 2026-11-01)"))
 
 
-#' Exemplar table for one dataset: three sections (ASB, 2026-08-11).
+#' Exemplar table for one dataset: three sections.
 #'   known              protein-evidence peptide types, curated seeds first, then by median density
 #'   above threshold    median above the DCV-rich threshold with no known peptide (discoveries)
 #'   bottom 5th pct     type median below the 5th percentile of type medians
@@ -105,8 +104,8 @@ chosen_exemplar_table <- function(ds, n_known = 6, n_unknown = 6, n_bottom = 3) 
     dplyr::filter(!known, cell_type %in% .rich_np, n >= 2, !cell_type %in% known,
                   !cell_type %in% excl$cell_type,
                   !grepl("XXX", cell_type),       # placeholder names are not discoveries
-                  # named neurosecretory cells are known-neuropeptidergic by CLASS even with
-                  # no peptide assigned (ASB: m_NSC_unknown is not a discovery)
+                  # named neurosecretory cells are known-neuropeptidergic by class even with
+                  # no peptide assigned (m_NSC_unknown is not a discovery)
                   !grepl("NSC", cell_type, ignore.case = FALSE)) %>%
     dplyr::arrange(dplyr::desc(med)) %>% utils::head(n_unknown) %>% dplyr::pull(cell_type)
   p5 <- stats::quantile(tm$med, 0.05)
@@ -192,7 +191,7 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
       surfaces  = list(brain = elmr::FAFB14.surf),
       rotations = list(brain = rot_brain),
       read_mesh = function(id, savedir) fafbseg::read_cloudvolume_meshes(id, savedir = savedir),
-      cache_dir = dcv_mesh_cache("fafb"),   # out of the repo (ASB 2026-09-29)
+      cache_dir = dcv_mesh_cache("fafb"),   # out of the repo
       max_neurons = 4,
       # cell model: DCVs over the whole arbour, not only the soma
       dcv_model = "cell",
@@ -214,17 +213,17 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
       rotations = list(brain = bancr:::banc_rotation_matrices[["front"]],
                        vnc   = bancr:::banc_rotation_matrices[["vnc"]]),
       read_mesh = function(id, savedir) bancr::banc_read_neuron_meshes(id, savedir = savedir),
-      cache_dir = dcv_mesh_cache("banc"),   # out of the repo (ASB 2026-09-29)
+      cache_dir = dcv_mesh_cache("banc"),   # out of the repo
       max_neurons = 6,
-      # whole-cell NP-DCVs, as in FAFB ("We now have whole cell detections for the BANC", ASB, todo for S2 d-f)
+      # whole-cell NP-DCVs, as in FAFB
       dcv_model = "cell",
       dcv_coordinates = banc_dcv_coordinates
     )
   }
-  # The tile label gives the type's WITHIN-DATASET soma DCV percentile, not the raw density (S2
-  # review 2026-11-04: raw FAFB and BANC densities are different measurements, so 0.0767 beside
-  # 0.0864 invited a cross-dataset comparison). The domain is every scored neuron of the dataset,
-  # as in dcv_pct()'s other callers: for BANC that is banc.dcv.all, not the annotated banc.dcv.
+  # The tile label gives the type's within-dataset soma DCV percentile, not the raw density: raw FAFB and BANC
+  # densities are different measurements and must not invite a cross-dataset comparison. The domain is every
+  # scored neuron of the dataset, as in dcv_pct()'s other callers: for BANC that is banc.dcv.all, not the
+  # annotated banc.dcv.
   dom <- if (dataset == "banc" && exists("banc.dcv.all")) banc.dcv.all$banc_soma_dcv_density else {
     if (dataset == "banc")
       warning("chosen_ct_dataset(banc): banc.dcv.all is ABSENT, so the tile percentiles are taken over ",
@@ -240,7 +239,7 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
   # A page drawing density reads no coordinates and keeps its asset names (BANC vignette tiles, soma_dcv_*).
   ds$stub_model <- if (dataset == "banc" && identical(force_mode, "density")) "soma" else ds$dcv_model
   ds$dcv_path <- if (file.exists(NP_FINAL_EXTRACT[[dataset]])) NP_FINAL_EXTRACT[[dataset]] else NULL
-  # Both datasets HAVE per-vesicle coordinates; a NULL path means the file is not on this
+  # Both datasets have per-vesicle coordinates; a NULL path means the file is not on this
   # machine (it is gitignored, so a fresh worktree lacks it), and the tile captions would then
   # tell the reader the dataset has none. Say so loudly.
   if (is.null(ds$dcv_path))
@@ -249,7 +248,7 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
   ds$mode <- if (!is.null(force_mode)) force_mode
              else if (is.null(ds$dcv_path)) "density" else "dots"
   # out_dir also names the colour-scale sidecar, so a caller drawing elsewhere (S16) must pass it
-  # here: setting it afterwards left this call rewriting the S2 gallery's scale file.
+  # here, or this call rewrites the S2 gallery's scale file.
   ds$out_dir <- if (is.null(out_dir)) paste0("chosen_cts_", ds$name) else out_dir
   out <- file.path("figures", SAVE_FIG, "links", ds$out_dir)
   dir.create(out, showWarnings = FALSE, recursive = TRUE)
@@ -272,7 +271,7 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
   } else {
     message("[", ds$name, "] per-detection DCV coordinates found (", ds$dcv_model,
             " model) -- rendering neurons plain with DCVs as dots.")
-    # Dot panels have no colour scale: remove a stale scale sidecar.
+    # Dot panels have no colour scale: remove any outdated scale sidecar.
     if (file.exists(scale_tsv)) unlink(scale_tsv)
   }
   dir.create(ds$cache_dir, showWarnings = FALSE, recursive = TRUE)
@@ -321,7 +320,7 @@ type_members <- function(ct, ds) {
   d <- dplyr::arrange(d, side, id)
   if (!nrow(d)) return(d)
 
-  # Right hemisphere only, opt-in (ASB): `mirror` marks neurons render_chosen_ct() must
+  # Right hemisphere only, opt-in: `mirror` marks neurons render_chosen_ct() must
   # reflect because the type has no right-side member.
   d$mirror <- FALSE
   if (isTRUE(ds$side_right)) {
@@ -424,7 +423,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
     }
   }
 
-  # Median soma DCV density of the WHOLE type (pooled as in type_members()), the
+  # Median soma DCV density of the whole type (pooled as in type_members()), the
   # cell-type-level number used by the DCV-rich convention.
   all_d <- ds$meta$density[ds$meta$cell_type %in% ct |
                              (isTRUE(ds$pool_connectivity) & sub("_[a-z]$", "", ds$meta$cell_type) %in% ct)]
@@ -434,7 +433,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   peps <- unique(members$known_peptides[!is.na(members$known_peptides) & nzchar(members$known_peptides)])
 
   # Frame = the neuropil surface bbox only, so every tile of a view has the same window and
-  # saved aspect and tiles align on the page (ASB, 2026-09-22). A neuron extending past
+  # saved aspect and tiles align on the page. A neuron extending past
   # the surface is clipped, with a warning naming the type and by how much.
   sv <- project(nat::xyzmatrix(surf))
   xlim <- range(sv[, 1]); ylim <- range(sv[, 2])
@@ -452,7 +451,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
                           "exemplar rather than restoring the per-neuron frame."),
                     ct, 100 * .fx, 100 * .fy), call. = FALSE)
   }
-  # The type's median WITHIN-DATASET percentile (dcv_pct() over every scored neuron of the dataset,
+  # The type's median within-DATASET percentile (dcv_pct() over every scored neuron of the dataset,
   # then the median over the type's members), so the number means the same in both connectomes.
   .dom <- if (!is.null(ds$pct_domain)) ds$pct_domain else ds$meta$density[is.finite(ds$meta$density) & ds$meta$density > 0]
   pct_med <- stats::median(100 * stats::ecdf(.dom)(all_d))
@@ -482,7 +481,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   # Tiles are always saved for a third of the page (row alignment depends on it); a caller
   # placing them in a narrower slot (ds$slot_in) gets the label scaled up to compensate.
   .lab_scale <- if (!is.null(ds$slot_in)) (PAGE_W / 3) / ds$slot_in else 1
-  # Tile text at the house 6 pt drawn size (tiles are placed at 0.625); 3.0 drew at 5.3 pt.
+  # Tile text at the house 6 pt drawn size (tiles are placed at 0.625).
   # Compact (vignette) tiles keep their own size.
   .lab_size <- (if (isTRUE(ds$compact_label)) 3 else pt_size(HOUSE_PT$text)) * .lab_scale
 
@@ -506,8 +505,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
                            paste0("em_inset_", gsub("[^0-9A-Za-z_.-]", "_", ct), ".png"))
     # An inset is current only if its type is in the coordinate export the inset builder
     # reads. The PNGs are gitignored and never deleted, so a type that drops out of the
-    # export and comes back (cM08a, 2026-11-04) finds an inset from an OLDER export -- in its
-    # case pre-NP-only and at the old 6 um field -- and would composite it silently.
+    # export and comes back finds an inset from an older export, which would otherwise be composited silently.
     em_coords <- sprintf("data/derived/dcv_appearance/%s_exemplar_em_coords.csv", ds$name)
     in_export <- file.exists(em_coords) &&
       ct %in% utils::read.csv(em_coords, stringsAsFactors = FALSE)$cell_type
@@ -520,26 +518,22 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
               call. = FALSE, immediate. = TRUE)
     } else if (file.exists(inset_png)) {
       rast <- png::readPNG(inset_png, native = TRUE)
-      # Position AND size chosen by an OVERLAP TEST against the neuron's own ink (mesh points and
-      # drawn DCVs), S2 reviews 2026-11-04. Sizes from 28% of the width (the old page's inset) down
-      # in 1% steps; at each size the four corners are tried (bottom-right, top-right under the label
-      # band, top-right IN the band, bottom-left), then every position on a grid over the window,
-      # band included but clear of the label text, taking the clear one farthest from the ink. The
-      # first size with a clear position wins, so an inset is as large as the anatomy allows and is
-      # never shrunk while a clear spot exists anywhere in the tile (the old corners-only search
-      # shrank DNc01, IN13B029 and IN13B017 to 20-24% although the tile had room elsewhere).
+      # Position and size chosen by an overlap test against the neuron's own ink (mesh points and
+      # drawn DCVs). Sizes from 28% of the width down in 1% steps; at each size the four corners are tried
+      # (bottom-right, top-right under the label band, top-right in the band, bottom-left), then every position on a
+      # grid over the window, band included but clear of the label text, taking the clear one farthest from the ink.
+      # The first size with a clear position wins, so an inset is as large as the anatomy allows and is never shrunk
+      # while a clear spot exists anywhere in the tile.
       # Overlap with the pale neuropil surface is allowed (it is not in `ink`).
-      # REJECTED (second S2 review, 2026-11-04: "keep every inset at least at the old 28%, allowing
-      # overlap with pale neuropil only"): on the short cord tiles and DNc01's brain-wide arbor no
-      # 28% disc anywhere in the window misses the neuron's own ink (IN13B017: >= 2,700 mesh points
-      # under the best 28% position), so 28% there means covering arbor, which the first S2 review
-      # removed. These tiles keep the largest CLEAR disc instead.
-      # Top-left CORNER is not a candidate: there it sits beside the left neighbour's top-right
-      # inset and the two read as one pair (2026-11-04).
+      # A fixed 28% minimum is not used: on the short cord tiles and DNc01's brain-wide arbour no 28% disc anywhere in
+      # the window misses the neuron's own ink (IN13B017: >= 2,700 mesh points under the best 28% position), so those
+      # tiles keep the largest clear disc instead.
+      # Top-left corner is not a candidate: there it sits beside the left neighbour's top-right
+      # inset and the two read as one pair.
       ink <- rbind(mesh_pts[, c("X", "Y")], if (!is.null(dcv_pts)) dcv_pts[, c("X", "Y")])
       clear_max <- 10L   # points under the disc (plus a 6% rim) still counted as clear
       y_top <- ylim[2] - band
-      pt <- diff(xlim) / (PAGE_W / 3 * 72)            # one DRAWN point in data units
+      pt <- diff(xlim) / (PAGE_W / 3 * 72)            # one drawn point in data units
       # label text box (left-aligned from the top-left): longest line at ~0.55 em, 3 lines
       lab_box <- c(xlim[1], xlim[1] + max(nchar(strsplit(lab, "\n")[[1]])) * 0.55 * HOUSE_PT$text * pt +
                      4 * pt, ylim[2] - 3.4 * 1.1 * HOUSE_PT$text * pt)
@@ -587,13 +581,11 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
       g <- g + ggplot2::annotation_raster(
         rast, xmin = o[1], xmax = o[1] + w_in, ymin = o[2], ymax = o[2] + w_in)
       {
-        # A legible "500 nm" just above the inset's own bar, inside the circle, on a white plaque,
-        # on EVERY inset (second S2 review, 2026-11-04). Beside the circle it landed on EN27X010's
-        # arbor. The bar is drawn by build_exemplar_em_insets.py at 0.80 of the radius (r = 0.49 of
-        # the square) below the centre. The insets drawn by S2 were all rebuilt on 2026-11-04 and
-        # carry no label of their own; the ones made before that have a ~2 pt label under the plaque.
+        # A legible "500 nm" just above the inset's own bar, inside the circle, on a white plaque, on every inset
+        # (beside the circle it can land on the arbour). The bar is drawn by build_exemplar_em_insets.py at 0.80 of the
+        # radius (r = 0.49 of the square) below the centre.
         cx <- o[1] + w_in / 2; by <- o[2] + w_in / 2 - 0.392 * w_in
-        # The bar's half-thickness is ~0.011 of the square and the stale label spans ~0.065 above it
+        # The bar's half-thickness is ~0.011 of the square and an older inset's own label spans ~0.065 above it
         # (measured on EN27X010's tile), so the plaque starts 0.035 above the bar's centre line, and is opaque so that label leaves no ghost.
         ly <- by + 0.035 * w_in + 3.6 * pt
         g <- g +
@@ -654,10 +646,9 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
             if (length(peps)) paste0("; known peptide(s): ", paste(peps, collapse = ", ")) else "")
   }
 
-  # The label. Non-compact tiles set the NAME line bold when the type is DCV-rich (S2 review
-  # 2026-11-04: rows of DCV-rich exemplars gave no cue), in black, not dcv_rich_label_style()'s
-  # colour; the percentile and peptide lines stay plain. Two layers at one anchor: the plain one
-  # starts with an empty line, so its lines fall exactly under the name.
+  # The label. Non-compact tiles set the name line bold when the type is DCV-rich, in black, not
+  # dcv_rich_label_style()'s colour; the percentile and peptide lines stay plain. Two layers at one anchor: the
+  # plain one starts with an empty line, so its lines fall exactly under the name.
   if (isTRUE(ds$compact_label)) {
     g <- g + ggplot2::annotate("text", x = xlim[1], y = ylim[2], label = lab,
                                hjust = 0, vjust = 1, size = .lab_size, colour = "black", lineheight = 1.1)
@@ -672,7 +663,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
                         hjust = 0, vjust = 1, size = .lab_size, colour = "black", lineheight = 1.1)
   }
   if (isTRUE(scale_bars)) {
-    # One anatomy scale bar per dataset (S2 review 2026-11-04), bottom-right, or bottom-left when
+    # One anatomy scale bar per dataset, bottom-right, or bottom-left when
     # the EM inset holds the bottom-right corner; label above the bar at the house 6 pt.
     um <- 100
     bar_right <- !identical(inset_corner, "br")
@@ -726,7 +717,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
 # ---------------------------------------------------------------------------
 # Build every exemplar panel for the given datasets and print a summary. legend = FALSE:
 # consumers group the panels and draw one shared colour bar. Ignored in dots mode.
-# Tiles drawn in their own colour instead of grey: none at present (S2 e went back to grey, ASB 2026-11-10).
+# Tiles drawn in their own colour instead of grey: none at present.
 # Format: list(banc = c(<cell type> = "<paper_colours.csv key>")).
 CHOSEN_CT_COLOUR_KEYS <- list()
 chosen_ct_colour <- function(ct, dn) {
@@ -782,7 +773,7 @@ if (!interactive() && sys.nframe() == 0) {
 
 # ---------------------------------------------------------------------------
 # Figure 1a: the neuron rendered inside the schematic artwork. One known-peptide FAFB
-# neuron (APDN3, ASB) as a mesh with every cell-model detection, its nucleus, and two
+# neuron (APDN3) as a mesh with every cell-model detection, its nucleus, and two
 # circular zooms (soma; axonal varicosity with presynapses in red). No titles. Writes
 # figures/figure_1/links/cell_dcv_schematic_render_fafb.png and a .soma.csv giving the
 # soma position for python/composite_schematic.py (not in this repo).
@@ -791,7 +782,7 @@ build_schematic_render_asset <- function(ct = "APDN3") {
   ds <- chosen_ct_dataset("fafb")
   members <- type_members(ct, ds)
   if (!nrow(members)) { warning("schematic render: no ", ct, " in fafb meta -- SKIPPED"); return(invisible()) }
-  # Warn only for the default: ASB asked for a brain-intrinsic cell for figure 1a.
+  # Warn only for the default: figure 1a uses a brain-intrinsic cell.
   flows <- fafb.meta$flow[fafb.meta$cell_type %in% ct]
   if (identical(ct, "APDN3") && !any(flows %in% "intrinsic", na.rm = TRUE))
     warning("schematic render: ", ct, " has no intrinsic members (flow: ",
@@ -817,7 +808,7 @@ build_schematic_render_asset <- function(ct = "APDN3") {
   if (is.null(dcv) || !nrow(dcv)) { warning("schematic render: no detections for ", id, " -- SKIPPED"); return(invisible()) }
   rot <- ds$rotations[["brain"]]
   project <- function(m) t(rot[1:3, 1:3] %*% t(as.matrix(m)))
-  # Draw the arbour as a mesh (ASB: not grey points). The mesh is rotated here with the same
+  # Draw the arbour as a mesh, not grey points. The mesh is rotated here with the same
   # project() used for every overlay, and geom_neuron gets an identity matrix, so the two
   # frames cannot part company.
   msh <- tryCatch(ds$read_mesh(id, savedir = ds$cache_dir), error = function(e) { warning("panels_chosen_cell_types.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
@@ -848,12 +839,12 @@ build_schematic_render_asset <- function(ct = "APDN3") {
         nuc_c <- nc
       }
     }
-    # Without the nucleus the soma falls back to the densest bin, a bouton cluster: the zooms swap and the red dots vanish
-    # (2026-11-05, FlyWire materialize 503). Keep the good asset rather than write that.
+    # Without the nucleus the soma falls back to the densest bin, a bouton cluster, which swaps the zooms and loses
+    # the red dots, so keep the existing asset rather than write that.
     if (is.null(nuc_poly)) stop("schematic render: nucleus not drawable for ", id, " (flywire_nuclei unavailable?); asset NOT written")
   }
 
-  # Presynapses for the varicosity inset (ASB, 2026-08-28), same nm frame as the mesh.
+  # Presynapses for the varicosity inset, same nm frame as the mesh.
   psyn <- NULL
   .sp <- if (exists("SYN_PATH")) SYN_PATH else "data/fafb/fafb_783_synapses.parquet"
   if (file.exists(.sp)) {
@@ -879,12 +870,12 @@ build_schematic_render_asset <- function(ct = "APDN3") {
   }
 
   # Soma centre = densest 2-um bin of detections (as for the soma marker below);
-  # varicosity = densest 3-um bin of ARBOUR detections at least 25 um from the soma.
+  # varicosity = densest 3-um bin of arbour detections at least 25 um from the soma.
   soma_bin <- dp %>% dplyr::count(gx = round(X / 2000), gy = round(Y / 2000)) %>%
     dplyr::slice_max(n, n = 1)
   sc <- c(soma_bin$gx * 2000, soma_bin$gy * 2000)
-  # The soma is where the NUCLEUS is. For APDN3 the densest bin of detections is a bouton cluster, not the
-  # soma, so the two zooms were swapped (the nucleus disc sat in the "axonal varicosity" circle).
+  # The soma is where the nucleus is. For APDN3 the densest bin of detections is a bouton cluster, not the
+  # soma, so locating the soma by density would swap the two zooms.
   if (!is.null(nuc_c)) sc <- c(nuc_c[1], nuc_c[2])
   far <- dp[sqrt((dp$X - sc[1])^2 + (dp$Y - sc[2])^2) > 25000, ]
   vari_bin <- far %>% dplyr::count(gx = round(X / 3000), gy = round(Y / 3000)) %>%
@@ -910,8 +901,7 @@ build_schematic_render_asset <- function(ct = "APDN3") {
     nl <- msh_r; nl[[1]] <- sub
     nat.ggplot::geom_neuron(x = nl, cols = c("grey60", "grey60"), rotation_matrix = diag(4), alpha = 1)
   }
-  # In the zooms the DCVs are the FRONT layer, opaque, in the amber key (ASB 2026-11-04: "DCVs should be the
-  # front plotted layer, I cannot see them"; skill lesson 11: gold-brown on grey vanishes).
+  # In the zooms the DCVs are the front layer, opaque, in the amber key (gold-brown on grey vanishes).
   ZOOM_DCV_SIZE <- 0.3; ZOOM_PRESYN_SIZE <- 0.9
   # A marker's radius on the 6 in canvas, in data units: span x 1.1 (ggplot's 5% expansion each side) over 6 in.
   .marker_r <- function(size) (size * ggplot2::.pt + 0.5 * ggplot2::.stroke / 2) * 0.375 / 72 * (span * 1.1 / 6)
@@ -922,7 +912,7 @@ build_schematic_render_asset <- function(ct = "APDN3") {
                                    Y = disp_c[2] + (Y - centre[2]) * sc_f)
     th <- seq(0, 2 * pi, length.out = 120)
     ring <- data.frame(X = disp_c[1] + r_disp * cos(th), Y = disp_c[2] + r_disp * sin(th))
-    # Whole markers only: a point is kept when ALL of it lies inside the ring, not just its centre, or it draws past it.
+    # Whole markers only: a point is kept when all of it lies inside the ring, not just its centre, or it draws past it.
     in_ring <- function(d, size) d[sqrt((d$X - disp_c[1])^2 + (d$Y - disp_c[2])^2) < r_disp - .marker_r(size), , drop = FALSE]
     zd <- in_ring(tx(sel(dp)), ZOOM_DCV_SIZE)
     zmesh <- .zoom_mesh_layer(centre, r_data, disp_c, sc_f)
@@ -930,12 +920,12 @@ build_schematic_render_asset <- function(ct = "APDN3") {
     zn <- if (!is.null(nuc_poly)) { nn <- sel(nuc_poly); if (nrow(nn) > 2) tx(nn) else NULL }
     src_ring <- data.frame(X = centre[1] + r_data * cos(th), Y = centre[2] + r_data * sin(th))
     list(
-      # the SOURCE region, ringed on the neuron, so the reader can see what was magnified and from where
+      # the source region, ringed on the neuron, so the reader can see what was magnified and from where
       ggplot2::annotate("path", x = src_ring$X, y = src_ring$Y, colour = "grey30",
                         linewidth = 0.35),
-      # The magnified arbour is a MESH, drawn first, not the vertex cloud (ASB 2026-11-03: "the mesh should be rendered in
-      # nat.ggplot as a mesh object ... first layer, then DCVs and such on top"): the faces whose three vertices all fall
-      # inside the source circle, moved into the zoom circle by the same transform as the points.
+      # The magnified arbour is a mesh, drawn first (nat.ggplot mesh object, then DCVs and such on top): the faces
+      # whose three vertices all fall inside the source circle, moved into the zoom circle by the same transform as
+      # the points.
       zmesh,
       if (!is.null(zn)) ggplot2::geom_polygon(data = zn, ggplot2::aes(X, Y), fill = "black",
                                               colour = NA),
@@ -949,9 +939,8 @@ build_schematic_render_asset <- function(ct = "APDN3") {
       ggplot2::annotate("path", x = ring$X, y = ring$Y, colour = "grey30", linewidth = 0.5))
   }
   r_disp <- span * 0.13
-  # The two zooms sit in their own band BELOW the arbour. They used to sit inside its y range, so the arbour showed through
-  # both rings and spilled past the axon ring, and composite_schematic.R then erased the arbour below row 1250 to separate
-  # them (ASB 2026-11-04: "the axon cut out has some grey pixels overspilling it"). Soma on the left, varicosity on the right.
+  # The two zooms sit in their own band below the arbour, so the arbour does not show through the rings or spill
+  # past them. Soma on the left, varicosity on the right.
   zoom_y <- yr[1] - r_disp * 1.25
   soma_zoom <- .zoom_layers(sc, 7000, c(xr[1] + span * 0.14, zoom_y), r_disp)
   vari_zoom <- .zoom_layers(vc, 3500, c(xr[1] + span * 0.50, zoom_y), r_disp, show_presyn = TRUE)

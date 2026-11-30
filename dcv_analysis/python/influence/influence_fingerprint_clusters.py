@@ -14,7 +14,7 @@ panels are drawn here; the script is kept for the tables it writes.
 Influence: V = x + gJx + ... + g^K J^K x, g = 0.5, K = 3, input-normalised J.
 Inputs:  data/banc/ edgelist, annotations cache, soma DCV parquet, data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz
          (per-nucleus NP share); the DCV-rich cut from data/thresholds/peptidergic_threshold.json (`banc`, the NP cut).
-Outputs: data/banc/banc_influence_umap_clusters.csv (no current reader; kept on ASB's instruction), and in
+Outputs: data/banc/banc_influence_umap_clusters.csv (no current reader; kept as a record), and in
          figures/figure_6/links soma_dcv_cluster_x_{sensory,effector}_subclass_banc_stats.txt,
          soma_dcv_vs_sensory_influence_banc_stats.txt and soma_dcv_influence_umap_banc_report.json.
 Run:  <venv>/bin/python python/influence/influence_fingerprint_clusters.py
@@ -47,13 +47,13 @@ DATA       = os.path.join(ROOT, "data", "banc")
 EDGELIST   = os.path.join(DATA, "banc_888_edgelist_simple_v3.feather")
 ANNOT      = os.path.join(DATA, "banc_888_annotations_cache.feather")
 DCV        = os.path.join(DATA, "banc_888_soma_dcv_density_scores_v2.parquet")   # v2 soma export
-# Sidecars and the report live in figure_4/links (one home).
+# Sidecars and the report live in figure_6/links (one home).
 OUTDIR     = os.path.join(ROOT, "figures", "figure_6", "links")
 os.makedirs(OUTDIR, exist_ok=True)
 
 NP_SHARE   = os.path.join(ROOT, "data", "derived", "dcv_calls", "np_dcv_soma_density_banc.csv.gz")   # per-nucleus NP share
 # DCV-rich cut: the NP cut from data/thresholds/peptidergic_threshold.json, compared with type medians of soma
-# NP-DCV density. Read from the one source; no env var and no fallback (a stale cut gives a believable wrong answer).
+# NP-DCV density. Read from the one source; no env var and no fallback (an out-of-date cut gives a believable wrong answer).
 _tj = json.load(open(os.path.join(ROOT, "data", "thresholds", "peptidergic_threshold.json")))
 if _tj.get("density_metric") != "soma_np_dcv_density":
     raise SystemExit(f"data/thresholds/peptidergic_threshold.json density_metric={_tj.get('density_metric')!r}; this script "
@@ -101,7 +101,7 @@ dcv = dcv.drop(columns="np_share")
 
 m = ann.merge(dcv, on="nucleus_id", how="left")
 # NA-out soma DCV for afferents (somata outside the volume); sensory neurons with in-volume
-# somata (AC, SNpp54) keep their score (ASB 2026-10-19).
+# somata (AC, SNpp54) keep their score.
 m.loc[m["flow"] == "afferent", ["banc_soma_dcv_density", "banc_soma_np_dcv_density"]] = np.nan
 
 # DCV-rich assigned at CELL-TYPE level: median soma NP-DCV density over members > the NP cut
@@ -228,7 +228,7 @@ log(f"after pruning: {n_targets} targets x ({n_sens_cols} sensory + {n_eff_cols}
 Z = (raw - raw.mean(axis=0)) / raw.std(axis=0)
 
 # ----------------------------------------------------------------------------
-# 5. Dynamic-tree-cut clustering (the 2D UMAP of this space was retired with its panels)
+# 5. Dynamic-tree-cut clustering
 #    (L2-normalise -> PCA -> Ward.D2 -> cutreeHybrid), as in graph-cosine-clustering.
 # ----------------------------------------------------------------------------
 Zl2  = normalize(Z, norm="l2", axis=1)
@@ -270,7 +270,7 @@ _med_by_c = {int(c): float(np.median(_rowsum[clusters == c])) for c in clab}
 _lo_c = min(_med_by_c, key=_med_by_c.get); _hi_c = max(_med_by_c, key=_med_by_c.get)
 log(f"all-zero fingerprints: {int((_rowsum == 0).sum())}/{n_targets}; median total influence "
     f"by cluster spans C{_lo_c}={_med_by_c[_lo_c]:.3g} to C{_hi_c}={_med_by_c[_hi_c]:.3g}")
-# --- cluster x sub-class summary (the heatmap panel it fed was retired 2026-10-24) ---
+# --- cluster x sub-class summary (sidecar tables only) ---
 def _plural(word):
     """'sensory sub-class' -> 'sensory sub-classes' (not '...classs')."""
     return word + ("es" if word.endswith(("s", "x", "ch", "sh")) else "s")

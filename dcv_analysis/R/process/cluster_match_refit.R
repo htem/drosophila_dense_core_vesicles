@@ -1,31 +1,28 @@
 #!/usr/bin/env Rscript
 # ---------------------------------------------------------------------------
-# RECORD of how the refitted connectivity clusters relate to the pre-refit ones (ASB 2026-11-28/29).
-# The DCV-rich call moved to soma NP-DCV density and the joint embedding of DCV-rich types was refitted
-# (R/figures/panels_dcv_connectivity_umap.R, same parameters and seeds). ASB's ruling: "New clusters, new names" -- the
-# refit keeps its own C1..Cn (centroid-dendrogram order, the production numbering) and its own names
-# (data/derived/clusters/cluster_names.csv, written from the members' evidence). NOTHING here relabels or names a
-# cluster. This only writes the old -> new correspondence the Doc lane needs to remap every C-number in the text.
+# Correspondence between the connectivity clusters (joint embedding of DCV-rich types called on soma NP-DCV density;
+# R/figures/panels_dcv_connectivity_umap.R) and a reference fit made with the all-DCV call (same parameters and seeds).
+# The clusters keep their own C1..Cn (centroid-dendrogram order) and names (data/derived/clusters/cluster_names.csv);
+# nothing here relabels or names a cluster.
 #
-# Members are (dataset, cell type) rows. For every old x new pair: shared members, Jaccard, share of each side.
-# `best_new` is each old cluster's highest-Jaccard refit cluster; `hungarian_new` its partner in a one-to-one assignment
-# maximising total Jaccard (clue::solve_LSAP). Split / merge flags: an old cluster is SPLIT when >= 2 refit clusters each
-# hold >= 25% of its members; a refit cluster is a MERGE when it holds >= 25% of each of >= 2 old clusters.
+# Members are (dataset, cell type) rows. For every reference x refit pair: shared members, Jaccard, share of each side.
+# `best_new` is each reference cluster's highest-Jaccard refit cluster; `hungarian_new` its partner in a one-to-one
+# assignment maximising total Jaccard (clue::solve_LSAP). A reference cluster is SPLIT when >= 2 refit clusters each
+# hold >= 25% of its members; a refit cluster is a MERGE when it holds >= 25% of each of >= 2 reference clusters.
 #
-# ONE-SHOT RECORD: the pre-refit membership is a tracked CSV, written once from commit e401c116b (the last
-# pre-refit embedding, 2026-10-24 fit + 2026-11-12 assignment, and its approved names), so the record no longer needs that commit.
-# build_paper.sh skips this step once cluster_refit_match.csv exists. The rds is rewritten only with --write.
+# The reference membership is a tracked CSV. build_paper.sh skips this step once cluster_refit_match.csv exists.
+# The rds is rewritten only with --write.
 # Inputs : data/banc/banc_dcv_connectivity_umap_joint.rds          (the refit)
 #          data/derived/clusters/cluster_membership_pre_refit.csv  (pre-refit dataset, cell_type, cluster, cluster_name)
 #          data/derived/clusters/cluster_names.csv                  (the refit's names)
-# Outputs: data/derived/clusters/cluster_refit_match.csv     (one row per old cluster, then per refit cluster)
-#          data/derived/clusters/cluster_refit_overlap.csv   (every non-zero old x refit overlap)
+# Outputs: data/derived/clusters/cluster_refit_match.csv     (one row per reference cluster, then per refit cluster)
+#          data/derived/clusters/cluster_refit_overlap.csv   (every non-zero reference x refit overlap)
 #          $cluster_match in the rds (the same record; labels untouched), only with --write
 #   Rscript R/process/cluster_match_refit.R [--write]
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr) })
 
-OLD_REF <- "e401c116b"   # provenance only: the commit the pre-refit CSV was written from (never read here)
+OLD_REF <- "e401c116b"   # provenance only: the commit the reference CSV was written from (never read here)
 OLD_MEM <- "data/derived/clusters/cluster_membership_pre_refit.csv"
 WRITE_RDS <- "--write" %in% commandArgs(trailingOnly = TRUE)
 UMAP    <- "data/banc/banc_dcv_connectivity_umap_joint.rds"

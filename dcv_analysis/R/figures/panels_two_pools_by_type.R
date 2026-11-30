@@ -1,13 +1,13 @@
 # =============================================================================
-# panels_two_pools_by_type.R -- Figure 3 v3 (f): the two-pool scatter by cell type, FAFB, for the MAIN figure
-# (ASB 2026-11-09: "S12a should go in Figure 3"). Same data and rule as S12v2(a) in R/figures/panels_presyn_loading.R
-# (ported from the off-page pools builder, removed 2026-11-30), re-fitted to the v3 slot and with self-explaining axis titles.
+# panels_two_pools_by_type.R -- Figure 3 (f): the two-pool scatter by cell type, FAFB, for the main figure.
+# Same data and rule as the corresponding panel in R/figures/panels_presyn_loading.R, fitted to this slot and with
+# self-explaining axis titles.
 #
 #   Rscript R/figures/panels_two_pools_by_type.R           (from the repo root; system R; ~10 s)
 #
 #   cell_dcv_v3_two_pools_by_type_fafb   slot 18/28 of PAGE_W (Figure 3i, row 3), printed height ~2.1 in
 #
-# DATA data/derived/presynapse/presyn_pools_by_type.csv (FAFB, x_metric pre_um, core types; robust line refitted here exactly as in
+# Data: data/derived/presynapse/presyn_pools_by_type.csv (FAFB, x_metric pre_um, core types; robust line refitted here exactly as in
 #   presyn_two_pools.R), data/derived/presynapse/presyn_pools_cross_dataset.csv (BANC reproducibility; FAFB-BANC
 #   residual rho for the stats file). Producer of both: R/analysis/presyn_two_pools.R.
 # Positional framing: "near own synapses" = NP-DCVs <= 1 um from an own presynaptic point per um of that cable;
@@ -19,7 +19,7 @@ stopifnot(exists("paper_col"))
 source("R/startup/theme.R")
 if (!exists("theme_house")) source("R/startup/house_plots.R")
 source("R/startup/stats_sidecar.R")
-source("R/figures/helpers_n_key.R")      # shared reliability key: size + alpha = neurons per type (no type floor, ASB 2026-11-11)
+source("R/figures/helpers_n_key.R")      # shared reliability key: size + alpha = neurons per type (no type floor)
 FIG <- "figure_3"; OUTDIR <- file.path("figures", FIG, "links")
 S <- 0.625
 SLOT_IN <- 18 / 28 * PAGE_W  # row 3 is two pools 18 | omega 10
@@ -37,8 +37,8 @@ X <- "pre_um"
 bt <- utils::read.csv("data/derived/presynapse/presyn_pools_by_type.csv", stringsAsFactors = FALSE)
 cx_all <- utils::read.csv("data/derived/presynapse/presyn_pools_cross_dataset.csv", stringsAsFactors = FALSE)
 repro <- cx_all$cell_type[cx_all$x_metric == X & cx_all$reproducible_candidate %in% TRUE]
-# Figure 3 call-out set (ASB 2026-11-19; R/figures/helpers_placement_callouts.R): clock neurons, EL, EPG, SIFa (one label),
-# neurosecretory as a group; SIFa drawn as rings like the rest of the set, still not fitted.
+# Figure 3 call-out set (R/figures/helpers_placement_callouts.R): clock neurons, EL, EPG, SIFa (one label),
+# neurosecretory as a group; SIFa drawn as rings like the rest of the set, not fitted.
 source("R/figures/helpers_placement_callouts.R")
 NAMED <- setNames(FIG3_CALLOUT_CORE, FIG3_CALLOUT_CORE)
 ta <- bt |> filter(dataset == "fafb", x_metric == X)
@@ -53,7 +53,7 @@ lab_a <- t |> filter(cell_type %in% names(NAMED)) |> mutate(lab = NAMED[cell_typ
 sifa <- ex |> filter(kind == "SIFa")
 sifa_lab <- data.frame(x = 10^mean(log10(sifa$x)), ext = 10^mean(log10(sifa$ext)), lab = "SIFa")
 nsc <- ex |> filter(kind == "neurosecretory")
-# EFFERENT RULE (ASB 2026-11-19; R/startup/presyn_flow_rule.R, applied upstream in R/analysis/presyn_two_pools.R): both axes
+# Efferent rule (R/startup/presyn_flow_rule.R, applied upstream in R/analysis/presyn_two_pools.R): both axes
 # are measured from own presynapses, so efferent neurons are excluded; every neurosecretory type is efferent, so none is drawn.
 nsc_lab <- if (nrow(nsc)) data.frame(x = 10^mean(range(log10(nsc$x))), ext = max(nsc$ext) * 1.9, lab = "neurosecretory") else data.frame(x = numeric(0), ext = numeric(0), lab = character(0))
 EFF_LINE <- grep("^Efferent rule", readLines("data/derived/presynapse/presyn_pools_stats.txt"), value = TRUE)
@@ -64,7 +64,7 @@ fit_lab <- data.frame(x = x_line / 1.25, ext = y_fit, lab = "robust fit")
 ncand <- sum(t$candidate %in% TRUE); nrep <- sum(t$grp == "repro")
 nsc_above <- if (nrow(nsc)) sum(log10(nsc$ext) > predict(f, newdata = nsc)) else 0L
 
-# AXIS TITLES worded as Figure 3i's (verification pass 2026-11-29): near / away from own PRESYNAPSES, with the 1 um cut in
+# Axis titles worded as Figure 3i's: near / away from own presynapses, with the 1 um cut in
 # brackets. x is a plain string that fits one line. y (49 characters) does not fit the 2.1 in plot height, and the wrapper's
 # bracket break leaves a 40-character first line that clips, so y is stacked by hand in plotmath (atop: two lines, which
 # the wrapper leaves alone; mu is plotmath's own, a U+00B5 inside plotmath prints as "<U+00B5>").
@@ -84,7 +84,7 @@ p <- ggplot(t, aes(x, ext)) + theme_house() +
   geom_text(data = fit_lab, aes(label = lab), size = TXT, family = "Helvetica", colour = INK, hjust = 1, vjust = 0.5) +
   scale_x_log10(labels = log_labels_house) + scale_y_log10(labels = log_labels_house) + logticks_paper() +
   scale_size_n() + scale_alpha_n() +
-  # n and rho go to the legend (aesthetic review 2026-11-09)
+  # n and rho go to the legend
   labs(title = "Extrasynaptic against presynaptic DCV load, by cell type (FAFB)",
        subtitle = sprintf(paste("Type medians, %d soma DCV-rich brain-intrinsic types (every type; size = neurons). x: DCVs <= 1 um from an own",
          "presynapse per um of that cable; y: DCVs > 1 um from every own presynapse per um of that cable; soma excluded.",

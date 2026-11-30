@@ -15,7 +15,7 @@ V2_NEUROPIL = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_neuropil.
 
 
 def version():
-    """Always "v2"; exits if DCV_CELL_MODEL asks for another model (v1 is retired)."""
+    """Always "v2"; exits if DCV_CELL_MODEL asks for another model."""
     want = os.environ.get("DCV_CELL_MODEL", "v2")
     if want != "v2":
         raise SystemExit(f"DCV_CELL_MODEL={want} is not supported: only the v2 cell DCV export is "
@@ -45,10 +45,10 @@ def sensory_path():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Whole-cell DCV EXPORTS (one row per 2D section). Only the sub-pixel exports are read (ASB, release prep 2026-11-24:
-# the deposit ships one version). Same rows, order and row groups as the plain exports they replace; the 16 nm
-# binary-mask shape values are renamed crop_<name> and the sub-pixel values take the plain names (area, perimeter,
-# equivalent_diameter_area, axis lengths, eccentricity, core_area, max_diameter_px); solidity is new. Count DCVs with
+# Whole-cell DCV EXPORTS (one row per 2D section). Only the sub-pixel exports are read (the deposit ships one
+# version). Same rows, order and row groups as the plain exports; the 16 nm binary-mask shape values are named
+# crop_<name> and the sub-pixel values take the plain names (area, perimeter, equivalent_diameter_area, axis
+# lengths, eccentricity, core_area, max_diameter_px), plus solidity. Count DCVs with
 # is_rep_subpixel (one row per DCV: the section with the largest sub-pixel area), never is_rep. The deposit splits each
 # export into <stem>_partNN.parquet, so export_files() takes a single file, a folder of parts, or the stem's parts.
 WHOLE_CELL_EXPORT = {"fafb": "fafb_783_cell_dcv_reannot_v2_subpixel.parquet",

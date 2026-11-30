@@ -1,5 +1,5 @@
 # Per-hemilineage peptide-processing MACHINERY expression for the brain, from Clowney
-# GSE298900, so brain hemilineages can be co-plotted on figure 3(b) (ASB, 2026-08-28).
+# GSE298900, so brain hemilineages can be co-plotted on figure 3(b).
 # Figure 3(b)'s x is the geometric mean of amon, svr and Cadps (panels_cachero_validation.R);
 # the existing gse298900_hemilineage_np_expression.csv has peptides only.
 # Units: `mean_*` is the mean of the Seurat `data` layer (log1p normalised) over a hemilineage's

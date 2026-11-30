@@ -19,11 +19,10 @@ Environment (never put the token in the repo or on a command line):
   DATAVERSE_PERSISTENT_ID   the dataset, e.g. doi:10.7910/DVN/XXXXXX (or --persistent-id)
   DATAVERSE_COLLECTION      collection alias, for --create-dataset only
 
-What the BANC deposit (BANC-project/manuscript/print/dataverse/upload.py and its history)
-learned, and how this script applies it:
+Behaviour:
   * The header is `X-Dataverse-key:`. A wrong header is ignored without an error and the draft
     looks empty (harvard-dataverse skill). Here it is written to a 0600 temp file and passed
-    as `curl -H @file`, so the token never appears in `ps` output (BANC passed it inline).
+    as `curl -H @file`, so the token never appears in `ps` output.
   * Python's default urllib User-Agent gets HTTP 403 from the Harvard WAF; curl's does not.
     Dataverse API calls go through curl; the S3 part PUTs set a browser-like User-Agent.
   * The /add endpoint EXTRACTS .zip/.tar.gz on the server (libmagic sniffs the bytes; neither
@@ -32,13 +31,10 @@ learned, and how this script applies it:
     with tabIngest=false, and files >= --direct-s3-bytes go direct-to-S3 (/add balks ~3 GB).
     --direct-s3-all forces every file through S3, which is the only byte-for-byte route.
   * The `uploadurls` endpoint is GET (POST returns 405).
-  * Do not truncate descriptions: a defensive [:1000] cut produced 14 visibly truncated
-    file descriptions on the BANC draft.
-  * Resume from the LIVE DRAFT, not only from a log: BANC's journal-based skip compared the
-    wrong key and never matched, and a hand-pruned journal can duplicate files. Here every
-    run lists the draft first and skips any path already there with the same md5; a path
-    there with a DIFFERENT md5 is reported as DRIFT and left alone (delete it in the UI or
-    via the API, then re-run). BANC found two such drifted files at audit time.
+  * Descriptions are never truncated.
+  * Resume from the LIVE DRAFT, not from a log: every run lists the draft first and skips
+    any path already there with the same md5; a path there with a DIFFERENT md5 is reported
+    as DRIFT and left alone (delete it in the UI or via the API, then re-run).
   * Every file change forces a MAJOR version on publish, so batch changes into one run.
 """
 from __future__ import annotations
@@ -64,7 +60,7 @@ LOG = dvlib.HERE / "upload_log.csv"
 LOG_FIELDS = ("when", "row_id", "deposit_path", "md5", "size_bytes", "dataset_pid", "data_file_id",
               "route", "status")
 UA = "Mozilla/5.0 (DCV dataverse upload script)"
-DEFAULT_DIRECT_S3_BYTES = 1 << 30   # 1 GiB; BANC saw /add fail above ~3 GB
+DEFAULT_DIRECT_S3_BYTES = 1 << 30   # 1 GiB; /add fails above ~3 GB
 
 
 class Client:
@@ -121,7 +117,7 @@ def http(method: str, url: str, data: bytes | None = None, headers: dict | None 
 
 
 def json_data(item: dict) -> dict:
-    return {"description": item["description"],          # never truncated (BANC lesson)
+    return {"description": item["description"],          # never truncated
             "directoryLabel": item["deposit_dir"],
             "categories": [c for c in item["categories"].split(";") if c] or ["Data"],
             "restrict": item.get("restrict", "false") == "true",

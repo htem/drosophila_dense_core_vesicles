@@ -18,7 +18,7 @@ and `Arc1` (a Gag capsid protein) is excluded from the peptide set.
   python3 python/single_cell/build_single_cell_np_tables.py optic      # just the optic lobe
   python3 python/single_cell/build_single_cell_np_tables.py pn         # just the PNs
 
-Atlas root: $DCV_SINGLECELL_ROOT, else `singlecell_root` in data/private/paths.csv, else ASB's
+Atlas root: $DCV_SINGLECELL_ROOT, else `singlecell_root` in data/private/paths.csv, else the
 default path in singlecell_root().
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 
 # --------------------------------------------------------------------------------------
-# Gene-symbol matching (ASB ruling, 2026-11-04). THE one rule for every single-cell atlas
+# Gene-symbol matching. THE one rule for every single-cell atlas
 # script; the R twin is resolve_gene_symbols() in R/startup/get_gene_panels.R.
 #   1. exact match of the wanted symbol, then of each alias (in order);
 #   2. only if none matches exactly: a case-insensitive match, accepted only when it
@@ -58,7 +58,7 @@ class GeneResolution(dict):
 
 
 # Symbols whose case-folded twin is a DIFFERENT gene: never rescued case-insensitively. 'tor' (torso, the PTTH
-# receptor) folds onto 'Tor' (Target of rapamycin) in atlases that lack torso (Ozel); found by the 2026-11-04 audit.
+# receptor) folds onto 'Tor' (Target of rapamycin) in atlases that lack torso (Ozel).
 GENE_NO_CASE_FOLD = {"tor"}
 
 
@@ -125,7 +125,7 @@ def resolve_gene_symbols(wanted, available, aliases=None, context="", stream=Non
 
 def control_gene_sets():
     """[(gene, set, [alt spellings])] from data/reference/control_gene_sets.csv: non-peptide control genes, each in its
-    own labelled set (glycogen: GlyS, GlyP, Glycogenin; mevalonate: Hmgs; ASB 2026-11-24). The R twin is
+    own labelled set (glycogen: GlyS, GlyP, Glycogenin; mevalonate: Hmgs). The R twin is
     control_gene_sets() in R/startup/get_gene_panels.R."""
     with open(os.path.join(REPO, "data", "reference", "control_gene_sets.csv")) as fh:
         return [(r["gene"], r["set"], [a.strip() for a in (r.get("alt") or "").split(";") if a.strip()])
@@ -228,7 +228,7 @@ def census_peptides() -> list[str]:
 # --------------------------------------------------------------------------------------
 # Optic lobe -- Kurmangaliyev et al. 2020 (GSE156455), 193,727 cells, 187 named types.
 # Pupal (24-96 h APF), no adult stage; chosen over Ozel/GSE142787 for data quality and type
-# coverage, accepting the stage mismatch (ASB).
+# coverage, accepting the stage mismatch.
 # --------------------------------------------------------------------------------------
 def build_optic(root: str) -> None:
     d = os.path.join(root, "GSE156455_kurmangaliyev_2020_et_al")

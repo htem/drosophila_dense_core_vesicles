@@ -2,12 +2,12 @@
 ####  BACKWARD influence onto each efferent class: which neurons drive  ####
 ####  each motor / neurosecretory output, and are they DCV-rich?        ####
 ###########################################################################
-# ASB 2026-10-24: "We could consider a figure 'f' that runs influence 'backwards' from efferent cell_sub_classes and
-# so reveals the opposite perspective of figure d." The mirror of sensory_modality_rank_influence.R
+# Influence run backwards from efferent cell_sub_classes, the opposite perspective to figure 6d. The mirror of
+# sensory_modality_rank_influence.R
 # (DCV_MODALITY_GROUPING=function_region): there, influence FROM a sensory channel onto every target; here,
 # influence of every neuron ONTO an efferent class.
 #
-# ORIENTATION (checked 2026-10-24 on three edgelist edges, count 1051 / 226 / 48): the calculator's W is
+# ORIENTATION (checked on three edgelist edges, count 1051 / 226 / 48): the calculator's W is
 # W[post, pre] (rows sum to 1 = normalised by the postsynaptic neuron's input; W[post, pre] > 0 for every edge, and
 # W[pre, post] was 0 for the count-48 edge). The forward solve r = sum_k (aW)^k s therefore moves DOWNSTREAM, and
 # influence_neumann()'s silencing zeroes W's COLUMNS = a neuron's outgoing edges.
@@ -147,7 +147,7 @@ main <- function() {
   cls <- seeds_tab %>% dplyr::filter(.data$n_in_graph >= 1)
   message(sprintf("%d efferent classes (>= 1 neuron in the graph); %d labelled classes absent: %s", nrow(cls),
                   sum(seeds_tab$n_in_graph == 0), paste(seeds_tab$efferent_class[seeds_tab$n_in_graph == 0], collapse = ", ")))
-  # silence EVERY efferent neuron of another class, including those whose class was dropped as unknown
+  # silence every efferent neuron of another class, including those whose class was dropped as unknown
   universe <- unique(ann$root_id[ann$flow %in% "efferent" & ann$root_id %in% ids])
   sets <- lapply(cls$efferent_class, function(e) unique(ef$root_id[ef$efferent_class == e & ef$in_graph]))
   seed_sets <- lapply(sets, function(v) unname(calc$id_to_index[v]))

@@ -6,10 +6,10 @@
 # For each SCG, python/influence/scg_shift_summary.py correlates (Spearman, over the 24 senses) the specificity of the SCG's own
 # sensory input (a sense's share of the SCG's input minus its mean share over SCGs) with the mean shift it causes per sense
 # (percentage points over the 46 targets, centred per sense over SCGs, so a sense every SCG raises does not count).
-# The flow table behind it is Figure 7e's, so efferent member neurons are not sources (rule 17b). This panel draws that correlation for every SCG ("matched": an SCG's
-# inputs against its OWN shifts), ranked, over the same correlation between DIFFERENT SCGs ("mismatched": one SCG's inputs
+# The flow table behind it is Figure 7e's, so efferent member neurons are not sources. This panel draws that correlation for every SCG ("matched": an SCG's
+# inputs against its own shifts), ranked, over the same correlation between different SCGs ("mismatched": one SCG's inputs
 # against another's shifts; band = 5th-95th percentile, dashed line = median). Zero is the solid line.
-# Named on the plot: C32, C8, C2, C1 (the examples the Results name, refit ids of 2026-11-29); every SCG is listed in the stats sidecar.
+# Named on the plot: C32, C8, C2, C1 (the examples the Results name); every SCG is listed in the stats sidecar.
 # Design: one ranked dot plot (not example scatters + two distributions): it shows all 35 SCGs, the sign of each, and the
 # comparison distribution in one frame, and it fits the one free cell of S20 (4/12 of the page, under panel b).
 # Input:  data/derived/influence/scg_shift_alignment_null.csv (input_scg, shift_scg, rho, matched),
@@ -30,7 +30,7 @@ F7SCG_BYSCG <- file.path(F7SCG_DIR, "influence/scg_shift_by_scg.csv")
 F7SCG_STATS <- file.path(F7SCG_DIR, "influence/scg_shift_stats.csv")
 F7SCG_N     <- 35L                                   # SCGs in the Figure 7 BANC model; the panel is not drawn for any other count
 # The four SCGs the Results name. Each is drawn as "Cn <name>" with the name exactly as in data/derived/clusters/cluster_names.csv
-# (read through scg_shift_by_scg.csv, and checked against the CSV in f7scg_read()), never a hand-shortened form (ASB 2026-11-29).
+# (read through scg_shift_by_scg.csv, and checked against the CSV in f7scg_read()), never a hand-shortened form.
 F7SCG_NAMED <- c("C32", "C8", "C2", "C1")
 
 #' Read the three tables and check them against each other. Stops (never draws) when a table is absent, when the matched
@@ -60,8 +60,8 @@ f7scg_read <- function() {
     stop("panels_scg_alignment: medians / counts from ", F7SCG_NULL, " disagree with ", F7SCG_STATS, " -- not drawn.")
   miss <- setdiff(F7SCG_NAMED, m$input_scg)
   if (length(miss)) stop("panels_scg_alignment: named SCG(s) absent from the table: ", paste(miss, collapse = ", "))
-  # The by-SCG table carries the names it was summarised with; a name that has since changed in cluster_names.csv means the
-  # table is stale (rerun python/influence/scg_shift_summary.py), so stop rather than draw an old name.
+  # The by-SCG table carries the names it was summarised with; a name that differs from cluster_names.csv means the
+  # table is out of date (rerun python/influence/scg_shift_summary.py), so stop rather than draw an outdated name.
   live <- cluster_names()
   stale <- m$input_scg[m$input_scg %in% names(live) & m$name != live[m$input_scg]]
   if (length(stale)) stop("panels_scg_alignment: names in ", F7SCG_BYSCG, " differ from ", CLUSTER_NAMES_CSV, " for ",
@@ -94,8 +94,8 @@ plot_f7scg_alignment <- function(d = f7scg_read()) {
              colour = house_col("mark_dark"), linewidth = 0.3) +
     geom_point(aes(colour = named), size = 1.1, stroke = 0) +
     scale_colour_manual(values = c(`FALSE` = house_col("mark"), `TRUE` = house_col("ink")), guide = "none") +
-    # Names above the band are stacked in FIXED slots, 0.11 apart from y = 1 down in order of rho: repel left the C2 and C8
-    # names touching in the PDF (refit, 2026-11-29). Names below the band still repel.
+    # Names above the band are stacked in fixed slots, 0.11 apart from y = 1 down in order of rho, so they do not touch.
+    # Names below the band repel.
     lab_layer(up, -0.8, up_ny, 1) + lab_layer(m$named & !up, 1.3, -0.10, 0) +
     # the comparison, named inside the band where no point falls: the band, and the dashed line at its right end
     annotate("text", x = xr[2] - 0.4, y = s$mm_lo + 0.03, hjust = 1, vjust = 0, lineheight = 0.95, family = "Helvetica",
@@ -106,16 +106,16 @@ plot_f7scg_alignment <- function(d = f7scg_read()) {
     scale_x_continuous(breaks = NULL, limits = xr, expand = c(0, 0)) +
     scale_y_continuous(breaks = c(-0.5, 0, 0.5, 1), labels = house_minus, limits = c(-0.6, 1.02), expand = c(0, 0)) +
     labs(title = "Each group moves drive toward the senses that drive it",
-         # short: the draft asset is 3.5 in wide, so the subtitle wraps at about 30 characters; definitions are in the sidecar
+         # short: the asset is 3.5 in wide, so the subtitle wraps at about 30 characters; definitions are in the sidecar
          subtitle = sprintf(paste("BANC, gain x1.34 at each group's partners. Points: Spearman rho over %d senses, a group's",
                                   "sensory input vs its own shifts (median %.2f; %d of %d positive).",
                                   "Band: vs another group's shifts (median %.2f)."),
                             s$n_senses, s$med, s$n_pos, s$n, s$mm_med),
          x = sprintf("%d DCV-rich groups, ranked", s$n),
-         # Two lines of <= 25 characters: the rotated title has the plot's height (about 1.1 in printed) and no more
-         # (27 characters, "the group", ran into the top edge at this h_main). save_panel() re-flows the title, and its
-         # character estimate (16 per line here) still warns CLIPPED; the estimate assumes x tick labels and a key
-         # under the axis, which this panel does not have. Checked on the render: 0.07 in (saved) clear at each end.
+         # Two lines of <= 25 characters: the rotated title has the plot's height (about 1.1 in printed) and no more.
+         # save_panel() re-flows the title, and its character estimate (16 per line here) still warns CLIPPED; the estimate
+         # assumes x tick labels and a key under the axis, which this panel does not have. Checked on the render: 0.07 in
+         # (saved) clear at each end.
          y = "senses driving a group vs senses gaining drive (\u03c1)") +
     coord_cartesian(clip = "off") + theme_house(legend = "none")
 }
@@ -124,7 +124,7 @@ plot_f7scg_alignment <- function(d = f7scg_read()) {
 #' @param fig output figure directory; where assemble_manuscript.R reads it (figure_7).
 #' @param slot_in width of the panel's cell on the page (S20: 4 of 12 columns, the last row beside panel h).
 #' @param h_main saved height of the page asset (in). 1.95 / 0.625, the height S20h is saved at, so the last row's two
-#'   panels share one height (moved there from the cell under S20b, Wei comment B5Fw6wC4, 2026-11-29; was 2.1).
+#'   panels share one height.
 build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", slot_in = 4 / 12 * PAGE_W, h_main = 1.95 / 0.625) {
   d <- f7scg_read(); m <- d$m; s <- d$s
   save_panel(plot_f7scg_alignment(d), name, w = house_w(slot_in), h = 4.6, fig = fig, h_main = h_main)

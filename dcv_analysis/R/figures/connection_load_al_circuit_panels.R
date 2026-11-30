@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
 invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
 # =============================================================================
-# Figure 3j (ASB 2026-11-09): class-level look at active-zone vs other kinds of NP-DCV enrichment in the antennal-lobe circuit.
-#   MAIN j (8/28; h_main = 3i's)  cell_dcv_v4_al_circuit_bands_combined
-# Rows: AL class-level connections (presynaptic class + compartment -> partner class) whose fold excludes 1 in the SAME
-# direction in BOTH connectomes in at least one band, grouped by where the excess sits (active zone first). Columns: NP-DCV
+# Figure 3j: class-level look at active-zone vs other kinds of NP-DCV enrichment in the antennal-lobe circuit.
+#   Main j (8/28; h_main = 3i's)  cell_dcv_v4_al_circuit_bands_combined
+# Rows: AL class-level connections (presynaptic class + compartment -> partner class) whose fold excludes 1 in the same
+# direction in both connectomes in at least one band, grouped by where the excess sits (active zone first). Columns: NP-DCV
 # distance band, FAFB | BANC. Fill: fold (log2, diverging at 1). Dot: that cell's 95% CI excludes 1.
 # Input: data/derived/connection_load/connection_load_al_circuit_summary.csv (R/analysis/connection_load_class_pair.R alanalyse).
 #   /usr/local/bin/Rscript R/figures/connection_load_al_circuit_panels.R
@@ -17,8 +17,7 @@ if (!exists("write_stat_sidecar")) source("R/startup/stats_sidecar.R")
 FIG <- "figure_3"; PAGE_W <- 6.85; slot_w <- function(cols) house_w(cols / 28 * PAGE_W)
 STUB <- function(n) file.path("figures", FIG, "links", n)
 D <- "data/derived/connection_load"
-# S12 (2026-11-11 aesthetic review): its own height, 1.95 in drawn; it no longer shares a row with the class fold (was that
-# panel's h_in, 3.44 saved = 2.15 drawn, when both sat in figure 3's row 4)
+# S12: its own height, 1.95 in drawn
 H_MAIN <- 1.95 / 0.625
 S <- fread(file.path(D, "connection_load_al_circuit_summary.csv"))
 AB <- c("olfactory RNs" = "ORN", "thermo-/hygrosensory RNs" = "thermo/hygro RN", "uniglomerular PNs" = "uPN", "multiglomerular PNs" = "mPN",
@@ -39,30 +38,27 @@ pr[, group := fcase(az == 1L, "active zone", peri == 1L, "perisynaptic", extra =
 pr[, key := fcase(group == "active zone", m1, group == "perisynaptic", m2, group == "extrasynaptic", m3, default = pmin(m1, m2, m3))]
 shown <- pr[!is.na(group)]
 GL <- c("active zone", "perisynaptic", "extrasynaptic", "deficit only")
-# 2026-11-11 (ASB, S12 move; al_glom_lr report section 18): FAFB's and BANC's synapse points differ by ~0.1-0.2 um, so the <= 0.2 um band
+# FAFB's and BANC's synapse points differ by ~0.1-0.2 um, so the <= 0.2 um band
 # is labelled by distance, not as "active zone" (group keys unchanged).
 GLAB <- c("active zone" = "within 0.2 \u00b5m\nof the T-bar", "perisynaptic" = "perisynaptic", "extrasynaptic" = "extrasynaptic", "deficit only" = "deficit only")
 shown[, group := factor(group, GL)]
 setorder(shown, group, -key)
-CP <- c(axon = "a.", dendrite = "d.")   # 8/28 slot (coordinator 2026-11-09): legend explains a. / d.   # compartment abbreviations keep the six band columns wide enough for horizontal labels
-# no neuron floor (ASB 2026-11-11; was >= 10 neurons per pair and dataset): rows resting on < 10 neurons in either
-# connectome are marked with a dagger (their n in the sidecar; a written n widened the names and crushed the band labels)
+CP <- c(axon = "a.", dendrite = "d.")   # legend explains a. / d.; compartment abbreviations keep the six band columns wide enough for horizontal labels
+# no neuron floor: rows resting on < 10 neurons in either
+# connectome are marked with a dagger (their n in the sidecar; a written n would widen the names and crush the band labels)
 NN <- dcast(S, pre_class + comp + class ~ dataset, value.var = "n_neurons")
 shown <- NN[shown, on = .(pre_class, comp, class)]
-# "to", not an arrow (aesthetic review 2026-11-20): the cairo PDF's Helvetica has no U+2192 and plotmath's %->% (Symbol)
-# drew as an empty box on the assembled page, which rasterises the _main.pdf
+# "to", not an arrow: the cairo PDF's Helvetica has no U+2192 and plotmath's %->% (Symbol)
+# draws as an empty box on the assembled page, which rasterises the _main.pdf
 shown[, row := sprintf("%s %s to %s%s", AB[pre_class], CP[comp], AB[class], fifelse(pmin(fafb, banc) < 10L, "\u2020", ""))]
 HL <- shown[pre_class == "uniglomerular PNs" & comp == "dendrite" & class == "olfactory RNs"]$row
 P <- L[shown[, .(pre_class, comp, class, row, group)], on = .(pre_class, comp, class)]
 P[, `:=`(row = factor(row, rev(shown$row)), ds = factor(c(fafb = "FAFB", banc = "BANC")[dataset], c("FAFB", "BANC")),
          bandl = factor(BND[band], BND), lf = log2(fold))]
 CAP <- log2(1.6)
-# S12 aesthetic review (ASB 2026-11-11: "i's legend sits far from its panel"): the key moves from below the x title (bottom-right,
-# beside the next panel) onto the panel itself; horizontal bar.
-# Placed top-left, over the row names and level with the FAFB / BANC headers (the only free corner: under "deficit only" it
-# read as one phrase with the group label; per-group vjust duplicates strip text). Title "load fold" above the bar,
-# one line (the legend text names the quantity).
-# The 28-pt bottom margin that held it goes. On S12 this panel no longer shares a row with (h), so nothing aligns to it.
+# The key sits on the panel itself, horizontal, placed top-left over the row names and level with the FAFB / BANC
+# headers (the only free corner; per-group vjust would duplicate strip text). Title "load fold" above the bar,
+# one line (the legend text names the quantity). No bottom margin is reserved for it.
 KEY_PAD <- as.numeric(Sys.getenv("F3R_J_PAD", "2")); KEY_X <- as.numeric(Sys.getenv("F3R_J_KX", "-0.08")); KEY_Y <- as.numeric(Sys.getenv("F3R_J_KY", "1.005"))
 # the highlighted row in bold via plotmath
 ylab_fun <- function(x) as.expression(lapply(x, function(s) if (s %in% HL) {
@@ -78,19 +74,19 @@ pj <- ggplot(P, aes(bandl, row)) +
                                                ticks.colour = "white", frame.colour = NA, title.position = "top", title.hjust = 0)) +
   scale_y_discrete(labels = ylab_fun, expand = c(0, 0)) + scale_x_discrete(expand = c(0, 0)) +
   theme_house(legend = "bottom", dense = TRUE) +
-  # key in the empty corner under the row-group strips (coordinator 2026-11-09: the row height must equal 3i's)
+  # key in the empty corner under the row-group strips (the row height must equal 3i's)
   theme(axis.line = element_blank(), axis.ticks = element_blank(),
         legend.position = "inside", legend.position.inside = c(KEY_X, KEY_Y), legend.justification.inside = c(1, 0), legend.direction = "horizontal",
         legend.title = element_text(size = pt_theme(5), lineheight = 0.9, vjust = 0, margin = margin(0, 0, 1, 0)), legend.text = element_text(size = pt_theme(5)),
         legend.background = element_blank(), plot.margin = margin(14, 2, KEY_PAD, 2),   # 14 pt top: room for the key over the row names
-        # final aesthetic pass 2026-11-14: the three band labels are as wide as their 0.13-in columns, so horizontal they ran
-        # together (">1" into the next facet's "<=0.2"); vertical, at the same 5 pt, inside the same panel height
+        # the three band labels are as wide as their 0.13-in columns, so they are vertical (horizontal they run
+        # together), at the same 5 pt, inside the same panel height
         axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = pt_theme(5)),
         panel.spacing.y = unit(2, "pt"), panel.spacing.x = unit(4, "pt"),
-        # plain strips (ASB 2026-11-12: no bold plot titles or strips)
+        # plain strips: no bold plot titles or strips
         strip.text.y = element_text(angle = 0, hjust = 0, size = pt_theme(5), face = "plain", lineheight = 0.8, margin = margin(0, 0, 0, 2)), strip.clip = "off", strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain")) +
   labs(title = "In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their DCV excess within 0.2 \u00b5m of the T-bar",
-       # S12 fix (coordinator 2026-11-12): the dagger and the a. / d. abbreviations get their legend sentence here (auto-collected)
+       # the dagger and the a. / d. abbreviations get their legend sentence here (auto-collected)
        subtitle = paste0("Class-level AL connections with a fold excluding 1 in both connectomes in at least one band; dot = 95% CI excludes 1 in that connectome; ",
                          "a. / d., presynaptic axon / dendrite; \u2020, fewer than 10 presynaptic neurons in at least one connectome",
                          if (any(pmin(shown$fafb, shown$banc) < 10L))

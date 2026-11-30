@@ -2,14 +2,14 @@
 """The detector's OWN instance masks for every EM panel in the paper (never circles).
 
 A circle at `equiv_diam` summarises a mask; it cannot show the detected shape or boundary.
-Panels draw the real mask as a translucent fill with a thin edge (ASB, 2026-09-16 / 2026-10-21).
+Panels draw the real mask as a translucent fill with a thin edge.
 
-v6 models (KMD's 2026-10-21 exports: FAFB `_reannot_v2`, BANC `_v2`): `instance_masks` reads the
+v6 models (exports FAFB `_reannot_v2`, BANC `_v2`): `instance_masks` reads the
 16 nm instance zarr, whose label IS the export's `group_id` (checked at detection centroids on
 whole-cell and soma exports). Nothing is re-thresholded. Masks are 16 nm, drawn over 8 nm (FAFB)
 or 4 nm (BANC) EM.
 
-EXCEPT slab-halo rows (2026-10-23, REQUEST_em_gaps F1): `group_id // 1e8` is the inference slab, the
+EXCEPT slab-halo rows: `group_id // 1e8` is the inference slab, the
 export keeps an object's halo-side sections, and the zarr is written core-only, so a halo row has no
 component on that section. `export_em_coords_v6.halo_rows` drops them; `match_export_rows` checks the rest.
 
@@ -30,7 +30,7 @@ import os
 import numpy as np
 from scipy import ndimage
 
-#: Root of KMD's inference volumes on O2 (read-only; terabyte-scale, so no in-repo default).
+#: Root of the inference volumes on the cluster (read-only; terabyte-scale, so no in-repo default).
 #: Override with DCV_PRED_VOL_ROOT.
 VOL_ROOT = os.environ.get(
     "DCV_PRED_VOL_ROOT",
@@ -65,7 +65,7 @@ INSTANCE = {
 #: One overlay colour for detections on EM: palette key `dcv_em` (amber; the house `dcv` colour
 #: vanishes on mid-grey EM). Read from settings/paper_colours.csv.
 MASK_COLOUR_KEY = "dcv_em"
-#: Fill opacity of the translucent mask (ASB 2026-10-21); see draw_mask.
+#: Fill opacity of the translucent mask; see draw_mask.
 MASK_FILL_ALPHA = 0.40
 
 
@@ -142,7 +142,7 @@ SNAP_PX = 2.0
 
 
 def match_export_rows(lab, x0_nm, y0_nm, res, x_nm, y_nm, group_ids, snap_px=SNAP_PX):
-    """Which zarr component each EXPORT ROW is drawn with, on one section (REQUEST_em_gaps F1, 2026-10-23).
+    """Which zarr component each EXPORT ROW is drawn with, on one section.
 
     For each row (centroid `x_nm`, `y_nm` in the detector's frame, its `group_id`): `own` if a pixel of
     its own label lies within `snap_px` of the centroid; else `other` -- the label under the centroid,
@@ -185,10 +185,8 @@ def em_view_centre(sl):
 
     O2 script export_em_coords_v6.py matches every export row within the view around (crop_cx_fw,
     crop_cy_fw) -- the median of the rows in that view, in the detector's frame -- and the builders must
-    show that same window. Until 2026-10-23 they centred on the median of the DRAWN masks
-    instead, which sits up to ~1.2 um away (DNg80 soma +678/-240 nm, CB0684 inset -1078/+306), so part of
-    every such tile was EM the exporter never looked at: predicted DCVs there were simply never drawn
-    (REQUEST_em_gaps F1, the dark vesicles at the right of the rebuilt DNg80 tile). The detector-frame
+    show that same window. The median of the DRAWN masks can sit up to ~1.2 um away, leaving EM the
+    exporter never matched (predicted DCVs there would not be drawn). The detector-frame
     centre is moved into the EM frame by the tile's median per-detection displacement (x - xfw)."""
     return (float(sl.crop_cx_fw.iloc[0] + (sl.x - sl.xfw).median()),
             float(sl.crop_cy_fw.iloc[0] + (sl.y - sl.yfw).median()))
@@ -305,8 +303,8 @@ def detection_masks(dataset, model, x_nm, y_nm, z_nm, half_nm, det_x_nm, det_y_n
 def draw_mask(ax, poly_um, colour, lw=0.35, alpha=0.9, fill_alpha=MASK_FILL_ALPHA, zorder=5):
     """Draw one detection as a TRANSLUCENT FILLED mask with a thin edge of the same colour.
 
-    Fill opacity MASK_FILL_ALPHA lets the dense core read through (ASB, 2026-10-21; earlier
-    outline-only style is `fill_alpha=0`). A white under-stroke keeps the edge visible on any
+    Fill opacity MASK_FILL_ALPHA lets the dense core read through (`fill_alpha=0` draws
+    an outline only). A white under-stroke keeps the edge visible on any
     grey level.
     """
     import matplotlib.patheffects as pe
@@ -323,7 +321,7 @@ def draw_mask(ax, poly_um, colour, lw=0.35, alpha=0.9, fill_alpha=MASK_FILL_ALPH
     return True
 
 
-#: Dashes of an ADJACENT-section mask (ASB 2026-11-09): the neuron's vesicles on the sections either side of the one
+#: Dashes of an ADJACENT-section mask: the neuron's vesicles on the sections either side of the one
 #: shown, outline only, so they read as "nearby, not in this section" against the filled masks.
 #: Dash lengths are in multiples of the line width (matplotlib scales them), so a heavier line keeps the same pattern.
 ADJACENT_DASH = (0, (2.4, 1.6))
@@ -332,9 +330,8 @@ ADJACENT_DASH = (0, (2.4, 1.6))
 def draw_mask_adjacent(ax, poly_um, colour, lw=0.8, alpha=1.0, zorder=4):
     """One mask from an ADJACENT section: a dashed outline in the mask colour, no fill, under the drawn section's masks.
 
-    lw 0.8 at a panel saved for slot / 0.625 draws ~0.5 pt on the page (review 2026-11-09: at 0.45, ~0.28 pt drawn, the
-    outlines were hair-thin and hard to tell from EM texture at print size). The white under-stroke keeps them legible on
-    dark cytoplasm."""
+    lw 0.8 at a panel saved for slot / 0.625 draws ~0.5 pt on the page; thinner outlines are hard to tell from EM texture
+    at print size. The white under-stroke keeps them legible on dark cytoplasm."""
     import matplotlib.patheffects as pe
     from matplotlib.patches import Polygon
     if poly_um is None or len(poly_um) < 3:
@@ -351,7 +348,7 @@ def draw_adjacent_masks(ax, dataset, tile, half_nm, centre, shift, colour):
     `tile`: the tile's coordinate rows (any plane). Masks are cut from the instance volume at each row's own section
     (`z_index`) around the exporter's window (`crop_cx_fw`, `crop_cy_fw`), and moved into the EM frame exactly as the
     drawn section's masks are: the row's own displacement (x - xfw) plus the panel's rigid residual `shift`, relative to
-    the EM centre `centre`. A table written before 2026-11-09 has no `plane` column: that is said, loudly."""
+    the EM centre `centre`. A table with no `plane` column draws nothing and warns."""
     if "plane" not in tile.columns:
         print("  WARNING: the coordinate table has no `plane` column (written before 2026-11-09), so NO adjacent-section "
               "masks are drawn -- re-run O2 script export_em_coords_v6.py", flush=True)
@@ -374,7 +371,7 @@ def draw_adjacent_masks(ax, dataset, tile, half_nm, centre, shift, colour):
 
 
 def draw_plane_key(fig, ax, colour, band_in, fontsize=9.6):
-    """One-row key in the white band UNDER the images (style review 2026-11-09: the key moves off the EM), right-aligned
+    """One-row key in the white band UNDER the images (kept off the EM), right-aligned
     to `ax`'s right edge and centred in the `band_in` saved inches below it: a filled mask = this section, a dashed
     outline = the sections immediately above and below. The glyphs are drawn as the masks are. One key serves both
     figure 1 strips (f soma, g bouton); it sits under the soma strip, whose builder reserves the band."""
@@ -410,7 +407,7 @@ def frame_shift(dataset, model, x14_nm, y14_nm, z_nm,
     detections; validated against the soma panels, where both frames are known (errors <= ~30 nm).
 
     Candidate shifts need >= 80% of detections inside the patch (a COVERAGE FRACTION; an absolute
-    count wrongly rejected every shift at small n). Refuses (SystemExit) rather than returning a
+    count would reject every shift at small n). Refuses (SystemExit) rather than returning a
     default when there is no lock: peak < min_peak or peak/median < min_ratio.
     Returns ((dx_nm, dy_nm), diagnostics).
     """
@@ -466,7 +463,7 @@ def _centroids(lab, n_comp, x0_nm, y0_nm, rx, ry):
 
 
 def _contour(lab, lid, x0_nm, y0_nm, rx, ry):
-    """Trace one labeled component's boundary, in nm. Sub-pixel, via marching squares."""
+    """Trace one labelled component's boundary, in nm. Sub-pixel, via marching squares."""
     from skimage import measure
     ys, xs = np.nonzero(lab == lid)
     # Work in the component's padded bounding box (fast, and the 1 px pad closes the contour).

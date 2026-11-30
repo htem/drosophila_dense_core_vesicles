@@ -10,8 +10,7 @@
  * Setup:
  *   1. Extensions -> Apps Script in the manuscript Doc; paste this file.
  *   2. Set VARIABLES_SHEET_ID below to the 'variables' Sheet id (== keys.csv gsheet_dcv_variables_id).
- *      NB it is dcv_variables, NOT connectome_agents_variables -- pointing it at the wrong sheet
- *      turns the whole document red and looks exactly like a broken script.
+ *      It must be the dcv_variables Sheet: any other Sheet turns every link red.
  *   3. Run updateHyperlinkVariables (authorise on first run).
  * The sheet's first two columns must be variable_name (A) then value (B) -- the order numbers.R writes.
  *
@@ -25,11 +24,9 @@ const VARIABLES_TAB      = 'variables';
 const COLOUR_RESOLVED    = '#1155CC';                  // Docs hyperlink blue
 const COLOUR_UNRESOLVED  = '#CC0000';                  // unknown identity -> red
 
-// Deliberately tolerant. Docs rewrites what you type into the link box: it adds a scheme, and it
-// often appends a trailing slash. A strict /^var\/(\w+)$/ silently ignores every one of those,
-// which presents as "the script does nothing" rather than as an error.
+// Tolerant on purpose: Docs may add a scheme, "www." or a trailing slash to a typed link.
 const VAR_URL_RE   = /^(?:https?:\/\/)?(?:www\.)?var\/([A-Za-z0-9_]+)\/?$/;
-// Anything mentioning "var" that the matcher still rejects is worth shouting about.
+// Links mentioning "var/" that the matcher rejects are reported as malformed.
 const VAR_ISH_RE   = /(^|\/|\.)var\//i;
 
 function updateHyperlinkVariables() {
@@ -91,21 +88,10 @@ function processContainer_(container, lookup, missing, malformed) {
   while (search) {
     const el = search.getElement().asText();
     const txt = el.getText();
-    // Group maximal runs of characters that share one link URL.
-    //
-    // THIS USED TO CALL getLinkUrl(i) FOR EVERY CHARACTER, and on 2026-09-18 that made the
-    // whole function die with "Exceeded maximum execution time" -- six minutes, nothing
-    // written, after a log line saying "21 resolved" that made it look like it had worked.
-    // (The summary is logged from counters; the document mutations are flushed at the end,
-    // so a timeout loses them. Read the ARTEFACT, not the log: the Doc's modifiedTime had
-    // not moved.) The document had just grown by the 22-legend block, which was enough to
-    // cross the cap -- one API call per character over ~180,000 characters.
-    //
-    // getTextAttributeIndices() returns only the offsets where SOME attribute changes, which
-    // is a few dozen per paragraph rather than thousands, so getLinkUrl is called once per
-    // segment. Segments split on attributes we do not care about (a colour or bold boundary
-    // inside one link), so adjacent segments carrying the same URL are MERGED -- without
-    // that, a link split by a colour boundary would be rewritten twice and corrupt the text.
+    // Group maximal runs of characters that share one link URL. getTextAttributeIndices()
+    // gives the offsets where any attribute changes, so getLinkUrl is called once per segment
+    // (a per-character scan exceeds the execution time limit on a long Doc). Adjacent segments
+    // with the same URL are merged, so a link split by a colour or bold boundary is rewritten once.
     const runs = [];
     const bounds = el.getTextAttributeIndices().slice();
     if (bounds.length === 0 || bounds[0] !== 0) bounds.unshift(0);
@@ -156,8 +142,8 @@ function processContainer_(container, lookup, missing, malformed) {
 /**
  * Read-only diagnostic. Logs every hyperlink run in the Doc whose URL looks like a var/ link,
  * plus any link URL that is not an ordinary http(s) reference, and says whether each one parses.
- * updateHyperlinkVariables now reports the same thing inline, so reach for this only when you
- * want the full inventory including links that resolved.
+ * updateHyperlinkVariables reports problem links inline; use this for the full inventory,
+ * including links that resolved.
  */
 function diagnoseVariableLinks() {
   const lookup = readLookup_();
@@ -173,10 +159,8 @@ function diagnoseVariableLinks() {
     while (search) {
       const el = search.getElement().asText();
       const txt = el.getText();
-      // Same attribute-index walk as processContainer_, and for the same reason: a
-      // per-character getLinkUrl() scan times this function out on the current document.
-      // Kept in the SAME shape as the loop it replaces (start / i / curUrl) so the body
-      // below did not have to be touched.
+      // Same attribute-index walk as processContainer_: a per-character getLinkUrl() scan
+      // exceeds the execution time limit on a long Doc.
       const marks = el.getTextAttributeIndices().slice();
       if (marks.length === 0 || marks[0] !== 0) marks.unshift(0);
       marks.push(txt.length);

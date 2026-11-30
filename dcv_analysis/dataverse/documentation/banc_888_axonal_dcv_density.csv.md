@@ -3,8 +3,8 @@ filename: banc_888_axonal_dcv_density.csv
 size_bytes: 46219448
 size_human: 46.2 MB
 md5: 952da6012ac87e70153799094725bb52
-nrows: null
-ncols: null
+nrows: 189740
+ncols: 24
 content_type: text/csv
 id_columns: id
 description: 'BANC whole-cell DCV counts and densities by compartment, per neuron, all DCV classes. Input

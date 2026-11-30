@@ -4,7 +4,7 @@
 machinery composite.
 
 Mature cells only, hemilineages with >= MIN_CELLS cells. Per (hemilineage, gene), computed per
-developmental stage and then combined so unevenly sampled stages get equal footing (ASB, 2026-09-03):
+developmental stage and then combined so unevenly sampled stages get equal footing:
   * pseudobulk -- per stage, summed counts / summed nUMI x 1e4; summed over stages.
   * mean_cp10k -- per stage, mean of each cell's cp10k; summed over stages (a robustness check).
   * frac_pos   -- per stage, fraction of cells with any count; averaged over stages.
@@ -14,7 +14,7 @@ Only the wanted gene rows of the matrix are read (the full matrix is ~51 GB dens
   python3 python/single_cell/cachero_hemilineage_gene_dcv.py
 Writes: data/single_cell/cachero_hemilineage_gene_expression.csv
 
-  python3 python/single_cell/cachero_hemilineage_gene_dcv.py --s4e      (figure S7 b, ASB 2026-11-10)
+  python3 python/single_cell/cachero_hemilineage_gene_dcv.py --s4e      (figure S7 b)
 Writes: data/single_cell/cachero_hemilineage_gene_expression_s4e.csv -- the same quantities for the
 S4e volcano hits only (rows of data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e"), family
 "s4e_hit". One gene of the main table (CHECK_GENE) is recomputed with them and compared, so a change
@@ -108,7 +108,7 @@ def main() -> int:
               % (ok.sum(), len(keep), MIN_CELLS, tab.size))
 
         idx = {g: k for k, g in enumerate(genes)}
-        # Per stage, then summed (ASB, 2026-09-03): capture is uneven across the four stages, so
+        # Per stage, then summed: capture is uneven across the four stages, so
         # one pooled pseudobulk would weight each hemilineage by whichever stage sampled it most.
         # Matches figure 3's machinery composite.
         stages = sorted(set(stage[ok]))

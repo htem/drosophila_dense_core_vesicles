@@ -37,7 +37,7 @@
 # 5 CONTINUUM REPRODUCIBILITY (R/analysis/primary_neurite_groups.R outputs): BANC type profiles (fafb_cell_type, >= 3
 #   neurons) standardised with BANC's own type-profile centre / scale (within-dataset, rule 27) and projected on the FAFB
 #   principal components;
-# 6 MITOCHONDRIA QC (FAFB Pettit table is error-prone): (a) shift control, R/analysis/primary_neurite_mito_qc.R on O2: share of
+# 6 MITOCHONDRIA QC (FAFB mitochondrion table is error-prone): (a) shift control, R/analysis/primary_neurite_mito_qc.R on O2: share of
 #   primary-neurite pieces flagged with boxes as they are vs shifted 1-4 um; (b) own mitochondria per 100 um of cable
 #   (prep candidates; FAFB all rows of mito_table_all, BANC high-confidence hosts), per type FAFB vs BANC on fafb_cell_type;
 #   (c) blind EM spot check (O2 script f3r_mito_spotcheck.py; 40 table boxes on primary-neurite cable + 20 decoys, scored
@@ -54,16 +54,16 @@
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
 set.seed(20261110)
 DER <- "data/derived/neurite_trunk"; CACHE <- "data/cache/primary_neurite"
-DSS <- c("fafb", "banc"); MIN_TYPE <- 3L; MIN_TYPE_TRANSIT <- 1L;   # transit: no type floor (ASB 2026-11-11; was 3) SHIFT_UM <- 10; N_SHIFT <- 50L; N_BOOT <- 200L; N_PERM <- 99L; CAP_N <- 60L
+DSS <- c("fafb", "banc"); MIN_TYPE <- 3L; MIN_TYPE_TRANSIT <- 1L;   # transit: no type floor; SHIFT_UM <- 10; N_SHIFT <- 50L; N_BOOT <- 200L; N_PERM <- 99L; CAP_N <- 60L
 SEC_NM <- c(fafb = 40, banc = 45)
 NAMED <- c("m_NSC_DILP", "m_NSC_DH44", "l_NSC_CRZ", "l_NSC_DH31", "DNc01", "DNc02", "s-LNv_b", "l-LNv", "DN1a", "EPG",
            "lLN1_bc", "lLN2X12", "Dm3q")
 gm <- function(v) { v <- v[is.finite(v) & v > 0]; if (length(v)) exp(mean(log(v))) else NA_real_ }
 rho <- function(a, b) suppressWarnings(stats::cor(a, b, method = "spearman", use = "complete.obs"))
 sgn <- function(k, n) if (n > 0) stats::binom.test(k, n, 0.5)$p.value else NA_real_
-# PACKET CALLER SWITCH (2026-11-10 audit): F3R_PACKETS=v2 reads the replacement caller's packets
+# PACKET CALLER SWITCH: F3R_PACKETS=v2 reads the Poisson-scan caller's packets
 # (python/presynapse/primary_neurite_packets2.py, Poisson scan W 10 um, alpha 1e-4, >= 5 NP-DCVs) for sections 2-4 and writes every
-# output with the suffix _pk2; the default (old caller) is unchanged.
+# output with the suffix _pk2; the default reads the window caller.
 PKV <- Sys.getenv("F3R_PACKETS", ""); SFX <- if (PKV == "v2") "_pk2" else ""
 outp <- function(f) file.path(DER, sub("(\\.csv\\.gz|\\.csv|\\.txt)$", paste0(SFX, "\\1"), f))
 pk_file <- function(ds, old) if (PKV == "v2") sprintf("trunk_pn_packets_v2_%s.csv.gz", ds) else sprintf(old, ds)
@@ -192,7 +192,7 @@ for (ds in DSS) {
       branch_null = rowMeans(m(nu$branch)), mito_null = if (has_mito) rowMeans(m(nu$mito)) else NA_real_,
       mito_null_cal = if (has_mito) rowSums(m(nu$mito) * same) / pmax(rowSums(same), 1) else NA_real_,
       n_cal_matched = rowSums(same), presyn_null = rowMeans(m(nu$presyn)),
-      presyn_null_cal = rowSums(m(nu$presyn) * same) / pmax(rowSums(same), 1),   # caliber-matched presynapse null (review 2026-11-11)
+      presyn_null_cal = rowSums(m(nu$presyn) * same) / pmax(rowSums(same), 1),   # caliber-matched presynapse null
       calibre_null = rowMeans(m(nu$calibre), na.rm = TRUE))
   }, mc.cores = 8))
   FR[, dataset := ds]; FEATN[[ds]] <- FR

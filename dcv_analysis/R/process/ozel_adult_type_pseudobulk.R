@@ -3,7 +3,7 @@
 #### Ozel 2021 ADULT optic lobe: per-population pseudobulk of the  ####
 #### co-expression gene set -- the fourth arm of figure S7(a)      ####
 ########################################################################
-# Adult optic-lobe arm of figure S7(a) (ASB, 2026-10-16): Ozel et al. 2021 (GSE142787) is adult,
+# Adult optic-lobe arm of figure S7(a): Ozel et al. 2021 (GSE142787) is adult,
 # whereas the Kurmangaliyev arm is pupal. Computes the same quantity as
 # python/single_cell/optic_type_pseudobulk.py: mean cp10k over each population's cells (library size over all
 # genes) for the genes in np_gene_families.csv AND the cord arm.
@@ -55,7 +55,7 @@ OZP_VINTAGE <- "data/derived/optic_lobe/ozel_adult_type_expression.csv"
 }
 
 #' The genes S7(b) can draw: in the family table AND in the cord arm (as optic_type_pseudobulk.py), plus the S4e hits.
-# PLUS THE S4e VOLCANO HITS (ASB 2026-11-10, "add the S4e hits to figure S7"): the rows of
+# Plus the S4e volcano hits (shown in figure S7): the rows of
 # data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e". They are not in the family table, so they are
 # added after the intersection; the cord arm carries them in cachero_hemilineage_gene_expression_s4e.csv.
 .ozp_genes <- function() {

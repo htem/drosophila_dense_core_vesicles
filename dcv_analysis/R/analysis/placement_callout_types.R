@@ -1,11 +1,10 @@
 ########################################################################
-#### placement_callout_types.R -- ONE shared call-out list for Figure 3   ####
-#### (ASB 2026-11-19: "we need a shared pool of outlier types over   ####
-#### our main analyses to call out in our main plots")               ####
+#### placement_callout_types.R -- one shared call-out list for Figure 3 ####
+#### (a shared pool of outlier types over the main analyses)        ####
 ########################################################################
 # Every Figure 3 main type panel (d, g, i, k, m) and S11 / S12 where they name types read data/derived/kind_placement/placement_callout_types.csv
-# and name exactly the listed types present in their data (rings, ink); outliers not in the list are not named -- EXCEPT 3k and
-# 3g, which also name their own extreme types in dark grey (ASB 2026-11-20; rules in the csv header and in their producers).
+# and name exactly the listed types present in their data (rings, ink); outliers not in the list are not named -- except 3k and
+# 3g, which also name their own extreme types in dark grey (rules in the csv header and in their producers).
 #
 # PER-ANALYSIS OUTLIERS (each by its panel's own rule; "reproduced" = same direction in the other connectome)
 #   3d  cytoneme census (FAFB; census_types_fafb.csv): types with >= 3 neurons whose Wilson lower bound of the share with an
@@ -21,7 +20,7 @@
 #       Reproduced: FAFB log2 observed / trend of the same sign.
 #   3m  band O/E (FAFB; tbar_bands_by_type.csv arbour, site, vol, perisynaptic): core types with >= 3 neurons at the top or
 #       bottom 2.5% of perisynaptic O/E. Reproduced: BANC perisynaptic O/E on the same side of the BANC median.
-# FAMILIES (ASB 2026-11-19, approved "independent families"): placement = 3i + 3m (ONE family: both measure where NP-DCVs sit
+# FAMILIES (independent): placement = 3i + 3m (one family: both measure where NP-DCVs sit
 #   relative to the neuron's own synapses), transit = 3g, membrane = 3k, cytoneme = 3d.
 # ANCHORS (independent evidence): s-LNv (s-LNv_a + s-LNv_b ringed under one label where types are split), l-LNv, DN1a, DN1pA
 #   (clock), EL, EPG, SIFa (DNc01 + DNc02, one label); neurosecretory types as one group label (never named one by one).
@@ -35,7 +34,7 @@
 #   Rscript R/analysis/placement_callout_types.R      (repo root; ~10 s)
 suppressPackageStartupMessages(library(dplyr))
 CO_OUT <- "data/derived/kind_placement/placement_callout_types.csv"; CO_LONG <- "data/derived/placement_callout_outliers.csv"
-CO_CAP <- 15                                         # a guard: over it the build warns (the list is ASB-approved, not trimmed)
+CO_CAP <- 15                                         # a guard: over it the build warns (the list is not trimmed)
 CO_FAMILY <- c("3d census" = "cytoneme", "3g PN vs presynapse" = "transit", "3i extrasynaptic pool" = "placement",
                "3m band O/E" = "placement", "3k membrane apposition" = "membrane")
 CO_TILES <- c("OCC02b", "Dm20", "KCg-m", "DNc01", "IbSpsP")

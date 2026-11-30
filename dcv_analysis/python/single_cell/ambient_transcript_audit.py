@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """How much of each peptide's single-cell "expression" rests on a single (possibly ambient) read?
 
-Detection in the single-cell chain is `value > 0`, so one read makes a cell positive (ASB,
-2026-08-28: a rare peptide such as SIFa can be thrown by one spurious transcript). There is no
+Detection in the single-cell chain is `value > 0`, so one read makes a cell positive (a rare
+peptide such as SIFa can be thrown by one spurious transcript). There is no
 soup model (SoupX, CellBender, decontX) anywhere. This audit reports, per curated peptide: cells
 positive at each read threshold in LEVELS, the share of positives resting on ONE read, and the
-median reads among positives (a real producer carries tens to hundreds). It reports only; which
-threshold the paper adopts is ASB's call.
+median reads among positives (a real producer carries tens to hundreds). It reports only; it does
+not choose the paper's threshold.
 
 Cells are pooled across the Cachero stages, NOT summed per stage: ambient contamination is a
 property of the droplet suspension, not of developmental time, so pooling is correct here.

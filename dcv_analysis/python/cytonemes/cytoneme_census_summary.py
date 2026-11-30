@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summaries of the mesh-based soma-process census (python/cytonemes/cytoneme_mesh_census.py, O2): merges the parts, then per type and
 dataset the share of neurons with >= 1 CYTONEME, a soma process carrying >= MIN_NP NP-DCVs (settings/cytoneme_definition.csv,
-min_np; ASB 2026-11-29: 5, was 1) (Wilson 95% CI), median processes per neuron, median cytonemes per neuron, median NP-DCVs on
+min_np) (Wilson 95% CI), median processes per neuron, median cytonemes per neuron, median NP-DCVs on
 processes; the DCV-poor reference sample pooled (same statistics) and the same two pooled shares at the stricter robust_np cut;
 FAFB-BANC agreement over the types measured in both (Spearman of the shares; all shared types, and weighted by min n).
 Describes, does not test. The process table is de-duplicated on (id, proc): neurons measured in two parts appear twice.

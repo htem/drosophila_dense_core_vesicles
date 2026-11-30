@@ -1,42 +1,34 @@
 ########################################################################
 #### Figure 2: the processing rule against DCV load, class by class   ####
 ########################################################################
-# ASB, 2026-09-21, having asked for motor-neuron and neuroendocrine estimates under the new
-# trio rule: *"This might mean a new panel to start the last row, making it 4 panels in total.
-# I think we have enough space."*
 #
-# WHAT THE PANEL IS FOR. Panel (a) asks whether the rule reproduces a REGION's DCV-rich rate.
+# What the panel is for. Panel (a) asks whether the rule reproduces a region's DCV-rich rate.
 # This asks the sharper question: does it reproduce the rate in the two classes the paper makes
 # claims about? The answer is not the same for both, and the disagreement is the content:
 #
-#   NEUROENDOCRINE -- both modalities put it far right. BANC's neurosecretory cells are the
-#     most DCV-rich population in the paper (97% of 70 in the brain, 81% of 117 in the cord),
-#     and the fate-marked cells the rule scores are ~1.7x the population rate.
-#   MOTOR -- the EM puts motor neurons 2.6-2.9x above their region's rate; the rule puts them
-#     1.0-1.2x above. So the transcriptome rule does NOT see the motor DCV load the EM sees.
-#     That is a real limit of a cargo-processing rule and it is drawn, not buried.
+#   Neuroendocrine: both modalities put it far right. BANC's neurosecretory cells are the
+#   most DCV-rich population in the paper (97% of 70 in the brain, 81% of 117 in the cord),
+#   and the fate-marked cells the rule scores are ~1.7x the population rate.
+#   Motor: the EM puts motor neurons 2.6-2.9x above their region's rate; the rule puts them
+#   1.0-1.2x above. So the transcriptome rule does not see the motor DCV load the EM sees,
+#   a real limit of a cargo-processing rule, and it is drawn.
 #
-# WHY A DOT PLOT AND NOT BARS. Three classes x two modalities x two regions is twelve bars in a
-# 3/12 slot, which is 0.14 in per bar. As dots on a shared percentage axis with the class on y,
-# the reader sees the gap between the two modalities directly -- and the "all neurons" row is
-# the baseline, DRAWN rather than turned into a fold-enrichment index (ASB: interpretability
-# over metrics; show the spread, not a z-score landscape).
 #
-# THE TWO ARMS ARE NOT THE SAME KIND OF MEASUREMENT AND THE PANEL MUST NOT IMPLY THEY ARE.
-#   * the EM arm is a per-neuron rate on BANC's own threshold -- a census.
-#   * the RNA arm is a per-cell detection rate after thinning, which is DEPTH-DEPENDENT. Each
-#     atlas is thinned to ITS OWN target by its own producer -- 1,071 UMI for the Allen brain
-#     (the 10th percentile of its non-zero nUMI) and 6,546 UMI for the Cachero cord (read off
-#     the `depth_ok` boundary; NOT that table's 10th percentile, which is 10,598) -- so
-#     motor-vs-other within an atlas is valid while the absolute level is not comparable
-#     between atlases or to panel (a)'s common-depth bars.
-#     Stated in the legend and quantified in the sidecar; the ratio is the number to quote.
-#   * NEUROENDOCRINE CELLS CANNOT BE NAMED IN EITHER TRANSCRIPTOME. The cord's neurosecretory
-#     hemilineage 00B is absent from the Cachero atlas and the Allen per-cell table carries
-#     cluster ids rather than cell types, so the RNA neuroendocrine row is dimm+ cells -- the
-#     classic peptidergic-fate marker, a PROXY. It is marked as one on the panel's y label and
-#     the anatomically-matched cord check (hemilineage 27X, 18% neurosecretory and 67% DCV-rich
-#     in BANC) is in the sidecar, where it comes out higher, not lower.
+# The two arms are not the same kind of measurement, and the panel must not imply they are.
+#   * the EM arm is a per-neuron rate on BANC's own threshold: a census.
+#   * the RNA arm is a per-cell detection rate after thinning, which is depth-dependent. Each
+#   atlas is thinned to its own target by its own producer (1,071 UMI for the Allen brain,
+#   the 10th percentile of its non-zero nUMI, and 6,546 UMI for the Cachero cord, read off
+#   the `depth_ok` boundary, not that table's 10th percentile of 10,598), so
+#   motor-vs-other within an atlas is valid while the absolute level is not comparable
+#   between atlases or to panel (a)'s common-depth bars.
+#   Stated in the legend and quantified in the sidecar; the ratio is the number to quote.
+#   * Neuroendocrine cells cannot be named in either transcriptome. The cord's neurosecretory
+#   hemilineage 00B is absent from the Cachero atlas and the Allen per-cell table carries
+#   cluster ids rather than cell types, so the RNA neuroendocrine row is dimm+ cells, the
+#   classic peptidergic-fate marker, a proxy. It is marked as one on the panel's y label and
+#   the anatomically-matched cord check (hemilineage 27X, 18% neurosecretory and 67% DCV-rich
+#   in BANC) is in the sidecar, where it comes out higher, not lower.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_trio_rule_classes.R")
 #   build_trio_rule_class_panels()
@@ -50,7 +42,7 @@ TRIO_CLASS_SRC <- "data/derived/single_cell/trio_rule_motor_neuroendocrine.csv"
     stop("panels_trio_rule_classes: ", TRIO_CLASS_SRC, " is absent. Run\n",
          "  Rscript R/analysis/trio_rule_motor_neuroendocrine.R")
   d <- readr::read_csv(TRIO_CLASS_SRC, show_col_types = FALSE, progress = FALSE)
-  # the RNA arm at each atlas's OWN depth -- the rows whose region has no "@ ... UMI" suffix
+  # the RNA arm at each atlas's own depth: the rows whose region has no "@ ... UMI" suffix
   rna <- d %>%
     dplyr::filter(atlas %in% c("Allen et al. 2026", "Cachero et al. 2026"),
                   region %in% c("central brain", "nerve cord"),
@@ -68,7 +60,7 @@ TRIO_CLASS_SRC <- "data/derived/single_cell/trio_rule_motor_neuroendocrine.csv"
                                            "neurosecretory cells" = "VC*"),
                      pct = 100 * frac_dcv_rich, n = n_cells)
   out <- dplyr::bind_rows(em, rna)
-  # ONE ROW PER CELL OF THE PANEL, checked. A duplicated group label would silently overplot.
+  # One row per cell of the panel, checked. A duplicated group label would silently overplot.
   stopifnot(!any(duplicated(out[, c("region", "modality", "class")])))
   out$class <- factor(out$class, levels = c("all neurons", "motor", "VC*"))
   out$region <- factor(out$region, levels = c("central brain", "nerve cord"))
@@ -79,46 +71,39 @@ TRIO_CLASS_SRC <- "data/derived/single_cell/trio_rule_motor_neuroendocrine.csv"
 panel_trio_rule_by_class <- function() {
   d <- .trio_class_data()
   # the baseline each class is read against, drawn as a light rule so the eye does not have to
-  # travel to the "all neurons" row. It is the SAME number as that row, not a second estimate.
+  # travel to the "all neurons" row. It is the same number as that row, not a second estimate.
   base <- d[d$class == "all neurons", c("region", "modality", "pct")]
   names(base)[3] <- "base_pct"
 
-  # VERTICAL BARS (ASB, 2026-09-21: "I think f can just be a vertical bar plot"). The earlier
-  # horizontal dot form was chosen because 3 classes x 2 modalities x 2 regions is twelve marks
-  # in a 3/12 slot; dodged vertical bars put only SIX in each facet, side by side across the
-  # full slot width, which is why this fits where a horizontal bar version would not have.
+  # Vertical bars: dodged vertical bars put six marks in each facet, side by side across the full slot width.
   # Class names are wrapped rather than angled: angled ticks at this width push the axis title
-  # off the bottom of the saved panel.
-  # EVERY LABEL WRAPPED, not just the ones with a space in them. `gsub(" ", "\n", ...)` broke
-  # "all neurons" and left "neuroendocrine*" as a single 15-character word, which at a 2.74 in
-  # canvas printed straight through "motor" -- the two rendered as one string,
-  # "motoneuroendocrine*". A soft hyphen is the only break that word has, so it is given
-  # explicitly rather than left to a wrapper that cannot find one.
+  # off the bottom of the saved panel. Every label is wrapped; "neuroendocrine*" has no space, so it is given an
+  # explicit soft hyphen, or it would print straight through "motor" at this width.
   .CLASS_LAB <- c(`all neurons` = "all\nneurons", motor = "motor",
                   # "VC*": the legend names this class VC throughout.
                   `VC*` = "VC*")
   stopifnot(all(levels(d$class) %in% names(.CLASS_LAB)))
   d$class_lab <- factor(.CLASS_LAB[as.character(d$class)],
                         levels = unname(.CLASS_LAB[levels(d$class)]))
-  # HOUSE STYLE (2026-10-21): the bars come from house_bar() (dodged, vertical); the builder sets data, facets,
-  # colour roles and labels. REGION NAMES ARE THE PRECISE ONES, "central brain" / "nerve cord" (aesthetic review
-  # 2026-11-04; was "brain"): the RNA arm is the Allen central-brain atlas and the EM arm is BANC
+  # House style: the bars come from house_bar() (dodged, vertical); the builder sets data, facets,
+  # colour roles and labels. Region names are the precise ones, "central brain" / "nerve cord":
+  # the RNA arm is the Allen central-brain atlas and the EM arm is BANC
   # banc_region == "central_brain" (R/analysis/trio_rule_motor_neuroendocrine.R), so neither includes the optic lobe.
-  # THE ALL-NEURON RULES ARE NEUTRAL INK, told apart by dash (aesthetic review 2026-11-04): the EM one was drawn
-  # in the gold-brown DCV hue and, dashed, read as the DCV-rich threshold. Keyed on the legend's second line.
+  # The all-neuron rules are neutral ink, told apart by dash (a gold-brown dashed line would read as the
+  # DCV-rich threshold). Keyed on the legend's second line.
   base$ref <- c(`DCV-rich (EM)` = "all neurons, EM", `machinery+ (RNA)` = "all neurons, RNA")[as.character(base$modality)]
   p <- house_bar(d, class_lab, pct, fill = modality, position = "dodge", horizontal = FALSE, width = 0.62)
-  # the baseline each class is read against, as a horizontal rule per modality. It is the SAME
-  # number as the "all neurons" bar, not a second estimate. Drawn UNDER the bars, and keyed by
+  # the baseline each class is read against, as a horizontal rule per modality. It is the same
+  # number as the "all neurons" bar, not a second estimate. Drawn under the bars, and keyed by
   # linetype on the legend's second line ("all-neuron rate"), so the dashed lines are named.
   p$layers <- c(geom_hline(data = base, aes(yintercept = base_pct, linetype = ref),
                            colour = house_col("mark_dark"), linewidth = 0.3), p$layers)
   p <- p +
-    # facet_wrap(ncol = 1), NOT facet_grid(region ~ .) with switch = "y": a switched strip puts
-    # the region name ROTATED down the left edge, and at this slot width both names were cut in
-    # half by the panel border ("ntral bra"). A top strip is horizontal and cannot clip.
+    # facet_wrap(ncol = 1), not facet_grid(region ~ .) with switch = "y": a switched strip puts
+    # the region name rotated down the left edge, where at this slot width it is cut by the panel border.
+    # A top strip is horizontal and cannot clip.
     facet_wrap(~ region, ncol = 1, strip.position = "top") +
-    # GOLD-BROWN FOR THE DCV CALL, GREY FOR THE RNA ONE (house style):
+    # Gold-brown for the DCV call, grey for the RNA one (house style):
     # BANC blue and glutamate teal read as a dataset and a transmitter, neither of which this is.
     scale_fill_manual(values = c(`DCV-rich (EM)` = house_col("accent"),
                                  `machinery+ (RNA)` = house_col("mark")),
@@ -130,20 +115,13 @@ panel_trio_rule_by_class <- function() {
                           guide = guide_house_keys(order = 2, override.aes = list(colour = house_col("mark_dark"), linewidth = 0.35))) +
     scale_y_continuous(limits = c(0, 100), breaks = c(0, 25, 50, 75, 100),
                        expand = expansion(mult = c(0, 0.04))) +
-    labs(y = "neurons in class (%)", x = NULL,   # was "% of the class" (2026-11-09 style pass: says what is counted)
-         # RELABELLED 2026-09-28, NOT REBUILT. ASB: "f should be using the same rule as a." It cannot
-    # yet: panel (a) draws Nplp1 detection at 2,817 UMI, and cachero_percell_scores.csv.gz -- this
-    # panel's cord input -- carries the trio and dimm but no Nplp1 at all, raw or thinned. The
-    # cord's Nplp1 counts live in cord_percell_scored_genes.csv.gz, which has 292,916 rows against
-    # this table's 218,664, so there is no row correspondence to borrow them through; and the motor
-    # table's pep_Nplp1 is a BOOLEAN call at native depth, which would put a 62% bar beside panel
-    # (a)'s 19% one. Adding Nplp1 to cachero_percell_scores.py is the fix.
-    #
-    # SO THE BARS ARE HONESTLY RENAMED INSTEAD. They were labelled "rule-positive (RNA)", which
-    # now names a rule this panel does not use. They are machinery detection, and under the
-    # two-level reading that is the RIGHT term for a class comparison: the switch says whether a
-    # neuron runs the programme, the machinery says how much cargo it then makes, and this panel
-    # asks whether the classes that make the most vesicles also carry the most machinery.
+    labs(y = "neurons in class (%)", x = NULL,   # says what is counted
+         # The RNA bars are machinery detection, not the Nplp1 rule of panel (a): the cord input
+         # (cachero_percell_scores.csv.gz) carries the trio and dimm but no Nplp1, and cord_percell_scored_genes.csv.gz
+         # has no row correspondence with it (292,916 vs 218,664 rows). Adding Nplp1 to cachero_percell_scores.py would
+         # allow the panel (a) rule. Machinery detection is the right term for a class comparison: the switch says
+         # whether a neuron runs the programme, the machinery how much cargo it makes, and this panel asks whether the
+         # classes that make the most vesicles also carry the most machinery.
     title = "Motor and neuroendocrine neurons by processing capacity",
          subtitle = paste("Per class, the share of neurons the connectome calls DCV-rich and",
                           "the share of cells the trio rule calls positive. Gray lines mark each",
@@ -153,10 +131,10 @@ panel_trio_rule_by_class <- function() {
                           "the RNA row is a fate-marker proxy. RNA rates are detection after",
                           "thinning each atlas to its own target depth, which differs between",
                           "them, so they are comparable within an atlas and not between.")) +
-    # TWO LEGEND LINES, the house maximum (ASB, 2026-10-21): the two modality keys on the first, the dashed
+    # Two legend lines, the house maximum: the two modality keys on the first, the dashed
     # all-neuron rule on the second. Anchored at the plot's left edge, which has the y-axis
     # title's width to spare; house_bar() supplies theme_house() and the one-line key geometry.
-    # house strips (7 pt bold, left) since the 2026-11-09 style spec; no plain override
+    # house strips (7 pt bold, left); no plain override
     theme(legend.location = "plot", legend.box = "vertical", legend.box.just = "left",
           legend.spacing.y = grid::unit(.pu(1), "pt"))
   attr(p, "stats") <- list(d = d, src = readr::read_csv(TRIO_CLASS_SRC, show_col_types = FALSE,
@@ -166,17 +144,11 @@ panel_trio_rule_by_class <- function() {
 
 build_trio_rule_class_panels <- function() {
   p <- panel_trio_rule_by_class()
-  # 3 of 12 columns on figure 2's last row -> slot 1.713 in, saved at slot / PANEL_SCALE.
-  # The WIDTH is fixed by that contract; height is the free dimension and 2.9 keeps the two
-  # stacked facets from compressing their three class labels.
-  # HEIGHT MATCHED TO ITS ROW NEIGHBOUR (ASB, 2026-09-21: "Panel f should be taller to match g
-  # better"). np_proc_motor_enrichment_combined saves at h_main 4.3, and row 4's height is
-  # already max() over the row, so it was ALREADY 4.3 -- this panel was drawing 1.81 in inside a
-  # 2.69 in cell and the balance was white space. Growing it to 4.3 costs the page nothing.
-  # The saved total keeps its 1.7 in title and label block above h_main.
-  # 3/12 -> 4/12 (aesthetic review 2026-11-04): figure 4 places it in a 4/12 slot, and saved for 3/12 it drew 1.52 in
-  # wide in a 2.17 in cell.
-  save_panel(p, "cell_dcv_trio_rule_by_class_banc_rna", (4 / 12 * PAGE_W - 8 / 72) / 0.625, 5.3,   # less the 8 pt tag gutter (lead 2026-10-21)
+  # 4 of 12 columns on figure 4's row, saved at slot / PANEL_SCALE. The width is fixed by that contract;
+  # height is the free dimension, matched to its row neighbour np_proc_motor_enrichment_combined, so the two
+  # stacked facets do not compress their three class labels. The saved total keeps its 1.7 in title and label
+  # block above h_main.
+  save_panel(p, "cell_dcv_trio_rule_by_class_banc_rna", (4 / 12 * PAGE_W - 8 / 72) / 0.625, 5.3,   # less the 8 pt tag gutter
              fig = "figure_2", h_main = 3.15, axis_one_line = TRUE)   # h_main 3.15 matches its row neighbour
   s <- attr(p, "stats")
   .v <- function(reg, cls, mod) {

@@ -61,7 +61,7 @@ def _resolve_loom():
 # Larval motor-neuron markers (Nguyen et al. 2024), used exactly as the manuscript states.
 MN_MARKERS = ["rhea", "futsch", "twit"]
 
-# Neuropeptide panel from data/reference/np_gene_panel.csv (ASB, 2026-08-31), both `gene` and atlas
+# Neuropeptide panel from data/reference/np_gene_panel.csv, both `gene` and atlas
 # `alt` spellings. Arc1 is excluded: it is a Gag-like capsid protein, not a neuropeptide.
 import csv as _csv
 with open("data/reference/np_gene_panel.csv") as _f:

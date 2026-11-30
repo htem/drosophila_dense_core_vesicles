@@ -53,7 +53,7 @@ main <- function() {
            .data[[AXIS]] != "", .data[[AXIS]] != "unknown", .data$root_id %in% ids)
   grp <- split(sens$root_id, sens[[AXIS]])
   kept <- grp[lengths(grp) >= MIN_SEED_N]
-  # Silencing (ASB, 2026-10-07): when one sensory channel is stimulated, every OTHER sensory
+  # Silencing: when one sensory channel is stimulated, every OTHER sensory
   # neuron is silenced. The universe is all sensory neurons in the graph, including groups too
   # small to be seeds.
   SILENCE_UNIVERSE <- unique(sens$root_id)
@@ -70,7 +70,7 @@ main <- function() {
             paste(head(extra, 4), collapse = ", "), "). The agreement test pairs on sub-class, so ",
             "only the intersection is comparable.", call. = FALSE, immediate. = TRUE)
 
-  # Read and check every target table before any (long) solve runs; drop the old inf_ columns.
+  # Read and check every target table before any (long) solve runs; drop existing inf_ columns.
   outs <- lapply(TARGETS, function(tg) {
     if (!file.exists(tg$src)) stop("missing ", tg$src)
     d <- readr::read_csv(tg$src, col_types = readr::cols(root_id = "c", .default = readr::col_guess()),
@@ -87,7 +87,7 @@ main <- function() {
   .t0 <- Sys.time()
   # Neumann solver (influence_multi_rhs.R): solves (I - alpha W) r = s by sparse mat-vecs for many
   # seed sets at once, with no LU factorisation, applies per-seed silencing as a mask, checks its
-  # residual and stops if unconverged. Writes the ADJUSTED influence (ASB, 2026-09-28: every
+  # residual and stops if unconverged. Writes the ADJUSTED influence (every
   # influence analysis uses adjusted influence, as in BANC-project). Progress is printed per chunk.
   if (identical(Sys.getenv("DCV_INFLUENCE_SOLVER", "calculator"), "neumann")) {
     source("R/process/influence_multi_rhs.R")

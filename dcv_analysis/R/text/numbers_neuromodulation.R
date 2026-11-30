@@ -50,10 +50,10 @@ if (!is.null(.sc) && !is.null(.rj)) {
   .nok <- sum(.sc$status == "ok")
   .sfl <- .f6r("data/derived/dcv_appearance/fafb_celltype_rich_current.csv")
   stopifnot(!is.null(.sfl))
-  # the screen is drawn from the current list: a screened type that is no longer DCV-rich means a stale table
+  # the screen is drawn from the paper's list: a screened type that is not DCV-rich means a stale table
   .stf <- setdiff(.sc$cell_type, .sfl$cell_type[.sfl$rich == 1])
   if (length(.stf)) warning("numbers_neuromodulation.R: ", length(.stf), " screened FAFB types are no longer DCV-rich (e.g. ",
-                            paste(utils::head(.stf, 3), collapse = ", "), ") -- re-run the FAFB screen chain (NEUROMODULATION_PRODUCERS steps 12-13).", call. = FALSE)
+                            paste(utils::head(.stf, 3), collapse = ", "), ") -- re-run the FAFB screen chain (steps 11-12 in the header of R/figures/build_neuromodulation_panels.R).", call. = FALSE)
   df <- df |>
     add_row("influence_model_unstable_measured", nrow(.rj), "auto", "Number of DCV-rich FAFB cell types in the influence-model screen for which stability of the network at 1.8-fold partner gain had to be confirmed by measuring the spectral radius directly.") |>
     add_row("influence_model_unstable_bounded", .nok - nrow(.rj), "auto", "Number of DCV-rich FAFB cell types in the influence-model screen whose perturbed network is shown stable at 1.8-fold partner gain by a sub-network bound, without direct measurement.")
@@ -63,13 +63,13 @@ if (!is.null(.sc) && !is.null(.rj)) {
             "the S26d legend's 'no type reaches it at 1.34-fold' is now false.", call. = FALSE)
 }
 
-# ---- (h) the BANC screen (ASB 2026-10-21: Figure 7h moves to BANC; python/influence/neuromod_screen_banc_sil.py) --------
+# ---- (h) the BANC screen (Figure 7h; python/influence/neuromod_screen_banc_sil.py) -----------------------------------
 .sb <- .f6r("data/derived/influence/neuromod_screen_final_unsigned_sil_banc.csv")
 .sbl <- .f6r("data/derived/dcv_appearance/banc_celltype_rich_current.csv")
 if (!is.null(.sb) && !is.null(.sbl)) {
   stopifnot(length(unique(.sb$n_channels)) == 1, length(unique(.sb$n_readout)) == 1)
   .sbr <- sum(.sbl$rich == 1)
-  # the screen is drawn from the current list: a screened type that is no longer DCV-rich means a stale table
+  # the screen is drawn from the paper's list: a screened type that is not DCV-rich means a stale table
   .stale <- setdiff(.sb$cell_type, .sbl$cell_type[.sbl$rich == 1])
   if (length(.stale)) warning("numbers_neuromodulation.R: ", length(.stale), " screened BANC types are no longer DCV-rich (e.g. ",
                               paste(utils::head(.stale, 3), collapse = ", "), ") -- re-run python/influence/neuromod_screen_banc_sil.py (SCREEN_REFRESH=1).", call. = FALSE)
@@ -82,7 +82,7 @@ if (!is.null(.sb) && !is.null(.sbl)) {
             "Number of DCV-rich BANC cell types solved in the sensory-influence screen, that is, non-efferent types present in the connectivity graph with at least one partner connected by 3 or more synapses and a stable solution.")
   # PARTNER COUNT vs EFFECT, on the panel's OWN axis. Figure 7h draws realloc = sum_abs_pp / 2
   # (the % of sensory drive moved), floored at 1e-4 as the panel does. The panel sidecar's "R2 0.45" is on rel_change,
-  # an axis the panel no longer draws; older runs gave 0.29 / 0.71 / 0.69. Quote THIS row.
+  # an axis the panel does not draw. Quote this row.
   .ok7 <- .sb[.sb$status == "ok", ]
   stopifnot(length(unique(.ok7$gain_used)) == 1, nrow(.ok7) > 100)
   .r2_7 <- summary(stats::lm(log10(pmax(.ok7$sum_abs_pp / 2, 1e-4)) ~ log10(pmax(.ok7$n_part, 1))))$r.squared
@@ -91,13 +91,12 @@ if (!is.null(.sb) && !is.null(.sbl)) {
             "Percentage of the variance in log effect size (percent of sensory drive reallocated when a DCV-rich cell type's partners are manipulated) explained by log partner count, across the stably solved DCV-rich BANC cell types. Results.")
 }
 
-# ---- (d) descending neurons among the labelled known-peptide types (ASB 2026-11-30) ---------------------
+# ---- (d) descending neurons among the labelled known-peptide types ---------------------
 # Figure 7d (f7sd_distribution) labels the top seven types, m_NSC_DILP, and every known-neuropeptide (protein-level)
 # type ranked within F6SD_KNOWN_RANK on drive reallocated. The label rule and the screen read are the panel's own
 # (panels_neuromod_screen_distribution.R, sourced into a private env), so the count follows the panel when the screen is re-solved.
 # Descending = the modal BANC super_class of the pooled cell type's neurons (connectivity-type suffix _[a-z] pooled),
-# the rule python/influence/neuromod_screen_descending_check.py used. Replaces the parse of neuromod_screen_descending_check.txt (11-04),
-# which no longer matched the panel.
+# the rule python/influence/neuromod_screen_descending_check.py uses.
 local({
   fa <- "data/banc/banc_888_annotations_cache.feather"
   if (!file.exists(fa)) { warning("numbers_neuromodulation.R: ", fa, " ABSENT -- reallocation_screen_dn_labelled SKIPPED.", call. = FALSE); return(invisible()) }
@@ -124,7 +123,7 @@ local({
             sprintf("Descending neuron types (modal BANC super_class of the cell type's neurons) among the known-neuropeptide (protein-level) cell types labeled in Figure 7d (BANC sensory-influence screen; labeled = ranked %d or better on drive reallocated, plus the top seven), written 'N of M'. Results.", pe$F6SD_KNOWN_RANK)) |>
     add_row("reallocation_screen_labelled_types", nrow(lab), "auto",
             "Known-neuropeptide (protein-level) cell types labeled in Figure 7d (BANC sensory-influence screen). Results.") |>
-    # the plain count alone, so a legend can link "[8] of the [11] labeled cell types" without the 'N of M' text repeating
+    # the plain count alone, so a legend can link "[8] of the [11] labelled cell types" without the 'N of M' text repeating
     add_row("reallocation_screen_dn_labelled_n", n_dn, "auto",
             sprintf("Number of descending neuron types (modal BANC super_class of the cell type's neurons) among the known-neuropeptide (protein-level) cell types labeled on the BANC sensory-influence screen's distribution of drive reallocated (labeled: ranked %d or better on drive reallocated, or among the top seven types, or m_NSC_DILP); the plain count, read against reallocation_screen_labelled_types. Legend.", pe$F6SD_KNOWN_RANK))
 })
@@ -136,7 +135,7 @@ if (!is.null(.fl)) df <- df |>
           "Number of DCV-rich BANC connectivity clusters whose partners were manipulated in the influence model, with efferent member neurons excluded as sources.")
 
 
-# ---- S22(h): effects off the shortest sensory-to-readout path (2026-10-18) -------------------------
+# ---- S22(h): effects off the shortest sensory-to-readout path --------------------------------------
 # The Results cite the strongest-path OFF-PATH share among the top 10% of gain effects, for the AL modulators and the
 # BANC clusters (python/influence/neuromod_offpath.py; the FAFB screen is not quoted because its readout is the whole central brain).
 .op <- .f6r("data/derived/influence/neuromod_offpath_summary.csv")

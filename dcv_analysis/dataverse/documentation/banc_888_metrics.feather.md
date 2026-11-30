@@ -1,10 +1,10 @@
 ---
 filename: banc_888_metrics.feather
-size_bytes: 12333066
+size_bytes: 12285378
 size_human: 12.3 MB
-md5: dd03547feb53eb134707936bc245b0aa
-nrows: null
-ncols: null
+md5: 347833e54aaaf5cde88f0e25fdbb4002
+nrows: 188508
+ncols: 19
 content_type: application/vnd.apache.arrow.file
 id_columns: banc_888_id
 description: 'BANC v888 per-neuron metrics as this paper read them, including the corrected volume_nm3

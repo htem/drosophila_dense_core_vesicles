@@ -17,7 +17,7 @@ Two analyses:
 
 Rules (constants below):
   * the processing trio amon (PC2 convertase), 7B2 (its chaperone), Pal2 (amidating enzyme),
-    combined as a geometric mean (ASB approved 2026-09-21). A 21,050-gene screen against BANC
+    combined as a geometric mean. A 21,050-gene screen against BANC
     cord hemilineage DCV density put the trio above amon alone and above sparsity-matched random
     three-gene means (data/derived/FIG2A_RULE_GENE_SCREEN.md). Modest margin: two unrelated single
     genes (CtsB1, Sfxn1-3) score about as high. Depth-matched form: ">= 2 of 3 detected".
@@ -28,10 +28,10 @@ Rules (constants below):
     Trio forms and amon alone are kept as unchosen audit rows.
 The cord is the trio's selection set, so only brain and optic lobe are out-of-sample for it.
 
-Ambiguous mappings are pooled on both sides (ASB): a transcriptome cluster naming several
+Ambiguous mappings are pooled on both sides: a transcriptome cluster naming several
 connectome populations (e.g. optic `yDm8,pDm8`) is one unit against their neuron-weighted rate.
-The optic overcall is a property of the rule, not of the optic arm's depth (audited 2026-09-21,
-data/derived/FIG2A_DEPTH_AND_RULE_AUDIT.md).
+The optic overcall is a property of the rule, not of the optic arm's depth
+(data/derived/FIG2A_DEPTH_AND_RULE_AUDIT.md).
 
 Inputs : data/derived/single_cell/population_dcv_rich_fraction.csv        (R/analysis/population_dcv_rich_fraction.R)
          data/single_cell/percell_machinery_brain_optic.csv.gz    (R/analysis/percell_machinery_brain_optic.R)
@@ -92,7 +92,7 @@ OUT_FORMS = os.path.join(REPO, "data/derived", "single_cell/trio_rule_forms.csv"
 def load_region_rates(dataset="BANC"):
     """region key -> the connectome's per-neuron DCV-rich rate for the whole region.
 
-    BANC by default (ASB, 2026-09-21): the only connectome with all three regions, so they share
+    BANC by default: the only connectome with all three regions, so they share
     one threshold. Returns {} if the file is absent; `observed_region_rate` then stays blank.
     """
     if not os.path.exists(REGION_RATES):
@@ -294,7 +294,7 @@ def _stage_of_barcode():
 
 
 def brain_optic_cells(genes):
-    """Per-cell population labels, gene values, normalization and nUMI for brain and optic arms."""
+    """Per-cell population labels, gene values, normalisation and nUMI for brain and optic arms."""
     pops = {"central brain": [], "optic lobe": []}
     vals = {"central brain": defaultdict(list), "optic lobe": defaultdict(list)}
     # each arm's normalisation is read from the file; only cp10k arms can take the cord cut
@@ -371,7 +371,7 @@ def calibrate(score, blk, n_units, target):
         return np.bincount(blk, weights=hit, minlength=n_units)[ok] / counts[ok]
 
     tt = target[ok]
-    # Rate-matched cut (ASB, 2026-09-09): call the same overall fraction the connectome calls.
+    # Rate-matched cut: call the same overall fraction the connectome calls.
     # An error-minimising cut at a low base rate predicted zero for most optic populations.
     bt = float(np.quantile(score, 1.0 - float(tt.mean()))) if score.size else 0.0
     pred = rates(bt)
@@ -461,7 +461,7 @@ def main() -> int:
             print(f"  {reg}: {RULE_GENE} absent -- the vs-{RULE_GENE} bar is OMITTED for this "
                   f"arm, not filled with another gene", file=sys.stderr)
         # Reference columns, each a Spearman of the gene's population means against:
-        #   rho_vs_switch      Nplp1's population means (the column panel (e) draws; ASB 2026-09-28)
+        #   rho_vs_switch      Nplp1's population means (the column panel (e) draws)
         #   rho_vs_rule_score  the trio score's population means (like for like)
         #   rho_vs_rule_call   share of cells with >= 2 of 3 trio genes, at NATIVE depth (audit only)
         #   rho_vs_rule_gene   amon's population means (audit)
@@ -526,7 +526,7 @@ def main() -> int:
             print("    rho %+.3f  MAE %.3f  calls %5.1f%%  (observed mean %5.1f%%)  %s%s"
                   % (rho, mae, 100 * (sc > t).mean(), 100 * tt.mean(), nm, flag))
 
-    # ---- the rule fitted on the CORD ALONE, then applied unchanged elsewhere (ASB, 2026-09-09) --
+    # ---- the rule fitted on the CORD ALONE, then applied unchanged elsewhere --
     # One cord cut, applied to brain and optic lobe. The trio was selected on the cord, so the
     # cord row is not independent evidence (`selection_region`); amon alone is an audit row.
     transfer_rows, form_rows = [], []

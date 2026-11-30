@@ -150,7 +150,7 @@ for knob in ["gain", "time constant"]:
     rows.append(dict(knob=knob, slope=lr.slope, intercept=lr.intercept, r2=lr.rvalue**2, n=len(s)))
 write(pd.DataFrame(rows), "pathway_fits")
 
-# ---- departure_by_modulator (sole writer since the R copy, f7al_write_departure_table, was deleted 2026-10-27) ----
+# ---- departure_by_modulator (the sole writer of this table) ----
 b = MAT[(MAT.cond_b == "baseline") & (MAT.cond_a != "baseline")]
 D = pd.DataFrame(dict(modulator=b.cond_a.values, n_set=b.n_a.values, knob=b.knob.values, metric=b.statistic.values,
                       readout=b.readout.values, similarity=b.rho.values, departure=1 - b.rho.values))

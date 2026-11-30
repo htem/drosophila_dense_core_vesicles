@@ -1,7 +1,7 @@
 # =============================================================================
 # Figure 3 — soma DCV density by predicted fast neurotransmitter
 #
-# MOVED FROM FIGURE 4 (2026-08-04). These two violins are the CONNECTOME half of the
+# Moved from figure 4. These two violins are the connectome half of the
 # transmitter cross-validation: the same question — do the aminergic classes carry more
 # peptide? — is answered independently from the transcriptome in the Allen adult brain,
 # and figure 3 is where the two answers are put side by side
@@ -14,7 +14,7 @@
 # has one home, so no scatter is drawn twice under different rules.
 #
 # What is left here is the one analysis that is not a metric correlation: the
-# distribution of DCV load across the predicted fast transmitters, drawn as ONE BANC panel
+# distribution of DCV load across the predicted fast transmitters, drawn as one BANC panel
 # on the cross-dataset-concordant subset (build_dcv_nt_concordant_panel, below). Colour is
 # redundant with the x axis (the NT palette fails colour-vision checks and must never be
 # the sole encoding), so the violins are safe.
@@ -23,22 +23,21 @@
 # =============================================================================
 
 source("R/startup/load_light.R")
-if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
+if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # local house helpers
 suppressMessages(library(ggplot2))
 
 FIG <- "figure_1"
 
 canonical_nt <- c("acetylcholine", "gaba", "glutamate",
                   "dopamine", "serotonin", "octopamine")
-# BANC now predicts these two as well (ASB 2026-11-03, todo S5e: "we have real tyramine and histamine
-# predictions"). FAFB has no such calls, so they CANNOT pass the BANC-FAFB concordance filter that defines
-# canonical_nt's classes; they are drawn from BANC's own calls, same exclusions, and the legend says so.
+# BANC predicts tyramine and histamine as well. FAFB has no such calls, so they cannot pass the BANC-FAFB
+# concordance filter that defines canonical_nt's classes; they are drawn from BANC's own calls, same exclusions,
+# and the legend says so.
 BANC_ONLY_NT <- c("tyramine", "histamine")
 
-# `save_panel()` is theme.R's -- it writes the draft asset, the title-stripped `_main` asset
-# figures assemble from, and the .labs.tsv sidecar. This script used to define a local
-# `save_panel` one-liner that SHADOWED it, which is why every panel it produced landed in
-# the legend as "no .labs.tsv". Do not reintroduce it.
+# `save_panel()` is theme.R's: it writes the draft asset, the title-stripped `_main` asset
+# figures assemble from, and the .labs.tsv sidecar. Do not define a local `save_panel` that shadows it, or no
+# panel gets a .labs.tsv.
 
 
 # Percentile reference lines for a DCV-density vector (positive values only).
@@ -53,48 +52,46 @@ dcv_percentiles <- function(x) {
 
 
 # =============================================================================
-# ASB 2026-08-04: ONE violin, not two, and on a reproducible subset
+# One violin, on a reproducible subset
 # =============================================================================
-# "For D and E, we do not need to show both the FAFB and the BANC version. Let's show BANC
-# predictions, subsetted to cell types that are cross-mapped between BANC and FAFB and whose
-# neurotransmitter prediction is the same in each dataset."
+# BANC predictions only, subset to cell types that are cross-mapped between BANC and FAFB and whose
+# neurotransmitter prediction is the same in each dataset.
 #
-# That subsetting is not cosmetic -- it is a REPRODUCIBILITY FILTER, and the strongest one
+# That subsetting is a reproducibility filter, the strongest one
 # available for a transmitter call. The NT prediction is made independently in each
 # connectome from synapse morphology, so a type on which the two agree has survived two
 # separate detectors on two different animals. Restricting to it means the violin's x axis
-# is a transmitter identity we have cross-validated, not one dataset's guess. The cost is
-# the neurons dropped, and that number is reported on the panel rather than buried.
+# is a cross-validated transmitter identity, not one dataset's guess. The cost is
+# the neurons dropped, and that number is reported on the panel.
 #
 # The type-level join is `fafb_cell_type`, never BANC's own `cell_type`: the former agrees
 # with the per-neuron ground truth 100% of the time, the latter 91.3%, and it collides with
 # FAFB names on unrelated optic-lobe types.
 
-#' Cell types present in BOTH connectomes whose majority transmitter call agrees.
+#' Cell types present in both connectomes whose majority transmitter call agrees.
 #'
 #' Returns the BANC neurons of those types, plus the counts needed to state the cost.
-#' KNOWN transmitters, from the ground-truth table, for the second group of every class.
+#' Known transmitters, from the ground-truth table, for the second group of every class.
 #'
-#' ASB, 2026-08-30: "we want two groups per neurotransmitter, predicted and 'known', i.e. ground
-#' truth types from drosophila_neurotransmitters. This will extend out of the predicted
-#' neurotransmitter set." The predictor emits SIX classes; the ground truth carries TEN, so
+#' Two groups per neurotransmitter, predicted and known (ground-truth types from drosophila_neurotransmitters),
+#' extending beyond the predicted set. The predictor emits six classes; the ground truth carries ten, so
 #' glycine, tyramine, histamine and nitric oxide get a known group and no predicted counterpart.
 #'
-#' THE JOIN IS SPLIT BY REGION, and it is not cosmetic. `fafb_cell_type` is the
+#' The join is split by region. `fafb_cell_type` is the
 #' verified type-level key (100% against the per-neuron ground truth, against 91.3% for BANC's own
-#' `cell_type`) -- but FAFB is a brain volume, so a nerve-cord type has no `fafb_cell_type` at all
+#' `cell_type`), but FAFB is a brain volume, so a nerve-cord type has no `fafb_cell_type` at all
 #' and joining only that way silently loses the entire cord. So: brain rows join on
-#' `fafb_cell_type`, and nerve-cord rows join on `cell_type` RESTRICTED to ground-truth rows whose
-#' own region is the nerve cord, which is what makes the weaker key safe -- it cannot collide with
+#' `fafb_cell_type`, and nerve-cord rows join on `cell_type` restricted to ground-truth rows whose
+#' own region is the nerve cord, which is what makes the weaker key safe: it cannot collide with
 #' the optic-lobe name clashes that make `cell_type` wrong everywhere else.
 GT_NT_PATH <- file.path(dcv_path("nt_ground_truth",
                                 default = "../synister/drosophila_neurotransmitters"), "gt_data.csv")
 GT_NT_ALL <- c("acetylcholine", "glutamate", "gaba", "glycine", "dopamine",
-               "serotonin", "octopamine", "tyramine", "histamine")   # nitric_oxide dropped (ASB 2026-11-03, todo S5e)
+               "serotonin", "octopamine", "tyramine", "histamine")   # nitric_oxide dropped
 GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
 
-#' banc.dcv with `banc_soma_dcv_density` holding SOMA NP-DCV DENSITY, the metric the dashed DCV-rich cut on the soma
-#' facet is fitted on (thr$density_col_banc): one metric for the facet, the cut and its statistics.
+#' banc.dcv with `banc_soma_dcv_density` holding soma NP-DCV density, the metric the dashed DCV-rich cut on the soma
+#' facet is fitted on (thr$density_col_banc: one metric for the facet, the cut and its statistics.
 .nt_banc_dcv <- function() dplyr::mutate(banc.dcv, banc_soma_dcv_density = .data[[dcv_rich_density_col("banc")]])
 
 .nt_known_banc <- function(path = GT_NT_PATH) {
@@ -157,7 +154,7 @@ GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
   bc <- .nt_banc_dcv() %>%
     dplyr::mutate(super_class = ifelse(super_class == "ascending_visceral_circulatory",
                                        "visceral_circulatory", super_class)) %>%
-    # ASB, 2026-08-07: exclude EFFERENT neurons. About half of them are DCV-rich against a few
+    # Efferent neurons are excluded. About half of them are DCV-rich against a few
     # percent of intrinsics, so leaving them in makes a transmitter comparison partly a
     # comparison of how many efferents each transmitter class happens to contain.
     dplyr::filter(!grepl("sensory", super_class),
@@ -175,7 +172,7 @@ GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
   agree <- j %>% dplyr::filter(nt_fafb == nt_banc)
 
   kept <- bc %>% dplyr::filter(fafb_cell_type %in% agree$cell_type)
-  # THE DISAGREEMENTS ARE RETURNED, not just counted. Most of them are a single
+  # The disagreements are returned, not just counted. Most of them are a single
   # directional swap -- FAFB says acetylcholine, BANC says dopamine -- and that is a result in
   # its own right, because the paper's aminergic claim rests on the dopamine class. If BANC's
   # dopamine class absorbs ~1,600 types FAFB calls cholinergic, the two datasets' "dopamine"
@@ -183,14 +180,14 @@ GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
   dis <- j %>% dplyr::filter(nt_fafb != nt_banc) %>%
     dplyr::count(nt_fafb, nt_banc, sort = TRUE)
   ach_da <- sum(dis$n[dis$nt_fafb == "acetylcholine" & dis$nt_banc == "dopamine"])
-  # AGREEMENT BY TYPE SIZE, returned for the same reason the disagreements are: so numbers.R
+  # Agreement by type size, returned for the same reason the disagreements are: so numbers.R
   # reads a measurement rather than a hardcoded row. Agreement rises with type size --
   # consistent with an extra noise component in the per-neuron call that averages out once a
   # type has several members.
-  # COMPUTED ON THE SAME FILTERED SET as frac_agree, which is the point. A breakdown by super
+  # Computed on the same filtered set as frac_agree, which is the point. A breakdown by super
   # class cannot be: `bc` above excludes motor, sensory, visceral_circulatory and every
   # efferent, so a by-super-class figure beside frac_agree would put two populations in
-  # consecutive sentences. It is deliberately NOT computed here.
+  # consecutive sentences. It is deliberately not computed here.
   by_size <- j %>%
     dplyr::mutate(sz = cut(pmin(n_banc, n_fafb), breaks = c(0, 1, 3, 10, Inf),
                            labels = c("1", "2-3", "4-10", ">10"))) %>%
@@ -209,21 +206,20 @@ GT_MIN_NEURONS <- 20L   # a violin on fewer is a rug with a shape drawn round it
 }
 
 # =============================================================================
-# CELL DCV DENSITY WITH THE SOMA TAKEN OUT (ASB 2026-11-03, todo S5e: "two vertical facets, soma
-# DCV density, and cell DCV density (i.e. which excludes the soma)")
+# Cell DCV density with the soma taken out: two vertical facets, soma DCV density and cell DCV density excluding
+# the soma
 # =============================================================================
 # Per neuron: (whole-cell detections - detections in the soma compartment) / (neuron volume - soma
 # volume), in detections per cubic micrometre. Inputs and why each one:
-#   * data/banc/banc_888_axonal_dcv_density.csv (O2 script banc_cell_compartments.py, the 10-27
-#     pinned BANC whole-cell export, all kinds): n_dcv_total and n_dcv_soma per v888 root, and
-#     volume_nm3 (the CORRECTED 2026-08-28 banc_888_metrics column, the one the BANC cell-DCV
-#     threshold is fitted on). n_dcv_soma is the 5 um soma ZONE of the split skeleton.
+#   * data/banc/banc_888_axonal_dcv_density.csv (O2 script banc_cell_compartments.py, the pinned BANC whole-cell
+#     export, all kinds): n_dcv_total and n_dcv_soma per v888 root, and volume_nm3 (the banc_888_metrics column
+#     the BANC cell-DCV threshold is fitted on). n_dcv_soma is the 5 um soma zone of the split skeleton.
 #   * banc.dcv$soma_vol_um3: the soma segmentation volume from the soma DCV model.
-# VOLUME, NOT CABLE, as the normaliser: it is the unit the paper's cell-DCV threshold already uses
+# Volume, not cable, as the normaliser: it is the unit the paper's cell-DCV threshold already uses
 # (detections per um^3), so the facet speaks the same measurement as the rest of the cell-DCV arm.
 # The two soma terms are not the same object (a 5 um zone vs the segmented soma), so a few neurons
 # can lose more volume than the zone they lose detections from; those with no positive remainder are
-# dropped and COUNTED. Neurons with no split skeleton have no soma compartment and are dropped too.
+# dropped and counted. Neurons with no split skeleton have no soma compartment and are dropped too.
 CELL_DCV_TABLE_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
 .cell_nonsoma_density_banc <- function(path = CELL_DCV_TABLE_BANC) {
   if (!file.exists(path)) {
@@ -239,8 +235,8 @@ CELL_DCV_TABLE_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
     dplyr::mutate(n_out = n_dcv_total - n_dcv_soma,
                   vol_out_um3 = volume_nm3 / 1e9 - soma_vol_um3,
                   cell_nonsoma = n_out / vol_out_um3,
-                  # TWO ROBUSTNESS FORMS (review 2026-11-04). The drawn ratio subtracts a 5 um soma ZONE
-                  # from the numerator but the SEGMENTED soma from the denominator; where little volume is
+                  # Two robustness forms. The drawn ratio subtracts a 5 um soma zone
+                  # from the numerator but the segmented soma from the denominator; where little volume is
                   # left outside the soma that mismatch inflates the ratio. (1) the same detections per um
                   # of cable, which has no soma-volume term; (2) the drawn ratio on neurons whose non-soma
                   # volume is at least half the neuron's. The sidecar reports whether the order survives.
@@ -255,30 +251,18 @@ CELL_DCV_TABLE_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
   j[ok, c("id", "cell_nonsoma", "cell_nonsoma_cable", "frac_out")]
 }
 
-# slot_in 6.85, NOT 3.425. MEASURED 2026-09-03: `assemble_manuscript.R` places this panel with
-# `slot_in = PAGE_W` (6.85) on supplement-21, but this default said 3.425, so the asset was saved
-# 5.47 in wide for a 6.85 in slot. `panel()` pads to a FIXED 0.625 linear scale rather than
-# stretching, so the panel drew at 5.47 x 0.625 = 3.42 in inside a 6.85 in slot -- half the page
-# width, with 3.4 in of dead white beside it. That is what took the page now numbered S14 to 9.1% ink and
-# tripped `page_metrics.py`'s wasted-space flag; the panel itself is fine, its ink filling 92% of
-# the asset. The two ends of the build contract simply disagreed. Changing the DEFAULT rather
-# than build_paper.sh's call site, so an ad-hoc rebuild cannot reintroduce the mismatch.
-# AND IT MOVED AGAIN, to 6/12 (2026-09-16). supplement-21 is decommissioned; this panel is
-# S4(i) now, placed at `PAGE_W / 2`, and the default above still said 6.85 -- so the SAME
-# mismatch recurred in the other direction and `check_panel_scale` had it drawing at 0.325
-# against 0.625, its text 48% smaller than its neighbours. A slot change is a RE-SAVE; the
-# default has to follow the page, which is why it is written here and not passed at the call.
-# slot_in PAGE_W: the panel has its S4 row to itself and the assembler places it at PAGE_W; a
-# half-width save would draw at 1.25x, text twice its neighbours'.
+# slot_in PAGE_W: the panel has its S4 row to itself and the assembler places it at PAGE_W. The default
+# follows the page (a slot change is a re-save): saved narrower than its slot, `panel()` pads to the fixed 0.625
+# scale rather than stretching, and a half-width save would draw its text at half its neighbours' size.
 build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   s <- .nt_concordant_banc()
   # Axis labels are one line of the transmitter name and the x axis title ("transmitter",
   # redundant beside the transmitter names) is blank, so the violins need little height.
   h_main <- 2.8    # two facets (soma DCV density; cell DCV density with the soma excluded), each with its title in a top strip
-  w <- .hx_w(slot_in)   # gutter-net (lead correction 2026-10-21)
+  w <- .hx_w(slot_in)   # gutter-net
   d <- s$neurons
 
-  # THE CO-LOCATION CHECK IS RUN, NOT ASSERTED. Transmitter classes are spatially
+  # The CO-location check is run, not asserted. Transmitter classes are spatially
   # segregated (ACh dominates the optic lobe), so the ordering could be geography.
   # Restrict to central-brain somata and recompute the median ranking; the subtitle only
   # claims robustness if the ordering actually matches, and the sidecar carries both.
@@ -289,7 +273,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   ord_all <- ord_of(d)
   d_cb <- d %>% dplyr::filter(banc_region %in% "central_brain")
   ord_cb <- ord_of(d_cb)
-  # THE CRITERION: the ordering of the classes the claim rests on must be identical, the same
+  # The criterion: the ordering of the classes the claim rests on must be identical, the same
   # rule its neighbouring panel uses for the same control. Dopamine, serotonin and octopamine
   # are voided: the paper's over-calling caveat covers all three (dopamine and serotonin 28x and
   # 65x over-called against the published counts; octopamine 15.1% precision, 51%
@@ -308,10 +292,8 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     paste("The ordering is unchanged when BANC is restricted to the central brain, so it is",
           "not an optic-lobe geography effect (see sidecar).")
   else if (swapped_only_voided)
-    # NAME WHAT ACTUALLY MOVED. Hardcoding "dopamine and serotonin" was wrong the first time
-    # it ran on refreshed data -- the pair that moved was serotonin and GABA. The test is
-    # sound either way (a voided class changed rank, and the surviving order is identical),
-    # but the sentence has to report the run it is printed on.
+    # Name what moved, from the data: the test is sound either way (a voided class changed rank, and the surviving
+    # order is identical), but the sentence has to report the run it is printed on.
     sprintf(paste("Restricting BANC to the central brain moves only %s, whose rank the",
                   "over-calling caveat already voids; the remaining classes keep their order,",
                   "so the ranking this panel relies on is not geography (see sidecar)."),
@@ -345,15 +327,15 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     "outside the soma; the sidecar re-ranks it per um of cable and on neurons with >= half their volume outside.",
     "The predicted DA and 5-HT classes are over-called ~28x and ~65x against the aminergic census, so neither",
     "is a population claim.",
-    # ASB/Meet review, 2026-08-30: the serotonin signal carries a double caveat, stated where
-    # the class is drawn -- monoamines are themselves DCV cargo, and the predictor over-calls
-    # the class, so a high serotonergic score is not clean evidence of peptidergic identity.
+    # The serotonin signal carries a double caveat, stated where the class is drawn: monoamines are themselves
+    # DCV cargo, and the predictor over-calls the class, so a high serotonergic score is not clean evidence of
+    # peptidergic identity.
     "Serotonergic somata may also score DCV-rich partly because monoamines are themselves packaged in",
     "dense-core vesicles, and EM transmitter prediction is known to over-call serotonergic neurons",
     "(Eckstein et al. 2024).", region_sentence)
 
-  # --- PREDICTED beside KNOWN (ASB, 2026-08-30) -------------------------------------------------
-  # Two groups per transmitter. The x order is the median of the PREDICTED group, because that is
+  # --- predicted beside known -------------------------------------------------
+  # Two groups per transmitter. The x order is the median of the predicted group, because that is
   # the group every drawn class has -- ordering on the known group would be undefined for classes
   # the ground truth happens not to cover, and ordering on the pooled values would let a large
   # known group drag a class past one it does not outrank on either measure.
@@ -365,7 +347,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   known <- if (is.null(kn)) pred[0, ] else
     kn %>% dplyr::transmute(id = as.character(banc_root_id), nt = as.character(nt),
                             y = banc_soma_dcv_density, grp = "known")
-  # A KNOWN GROUP TOO SMALL TO DRAW IS DROPPED AND NAMED, never drawn as a shape over four points.
+  # A known group too small to draw is dropped and named, never drawn as a shape over four points.
   small <- known %>% dplyr::count(nt) %>% dplyr::filter(n < GT_MIN_NEURONS)
   if (nrow(small)) {
     warning("known-transmitter groups below ", GT_MIN_NEURONS, " neurons are NOT drawn: ",
@@ -375,12 +357,10 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   dd <- dplyr::bind_rows(pred, known) %>% dplyr::filter(is.finite(y), y > 0)
   # order: predicted classes by their predicted median, then the known-only classes by theirs,
   # appended rather than interleaved so a reader can see which half of the axis has both groups
-  # ORDER FROM `dd`, THE DRAWN DATA, NOT FROM `pred`/`known` (2026-09-21). `dd` is the pair
-  # filtered to `is.finite(y), y > 0` -- the log2 axis needs it -- so a median taken before
-  # that filter is a median of a DIFFERENT set from the one the boxes show, and the axis could
-  # in principle be ordered by numbers the panel does not draw. ASB asked for this panel to be
-  # "ordered by the medians of the 'predicted' categories"; taking those medians off the drawn
-  # rows is what makes the ordering checkable against the boxes a reader can see.
+  # Order from `dd`, the drawn data, not from `pred`/`known`. `dd` is the pair
+  # filtered to `is.finite(y), y > 0` (the log2 axis needs it), so a median taken before
+  # that filter is a median of a different set from the one the boxes show. The axis is ordered by the medians of
+  # the predicted categories taken off the drawn rows, so the ordering is checkable against the boxes.
   .med_by <- function(g) dd %>% dplyr::filter(grp == g) %>% dplyr::group_by(nt) %>%
     dplyr::summarise(m = stats::median(y), .groups = "drop") %>% dplyr::arrange(m)
   ord_pred <- .med_by("predicted") %>% dplyr::pull(nt)
@@ -388,8 +368,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   ord_only <- .med_by("known") %>% dplyr::filter(nt %in% only_known) %>% dplyr::pull(nt)
   dd$nt <- factor(dd$nt, levels = c(ord_pred, ord_only))
   dd$grp <- factor(dd$grp, levels = c("predicted", "known"))
-  # THE ORDER SENTENCE IS WRITTEN FROM THE DRAWN LEVELS (review 2026-11-04: it said "all six" and
-  # "the known-only classes follow" while eight classes were drawn and none was known-only).
+  # The order sentence is written from the drawn levels, so it matches the classes drawn.
   no_known <- setdiff(ord_pred, unique(as.character(known$nt)))
   order_sentence <- paste0(
     sprintf("Classes are ordered by the median of the PREDICTED soma group, which all %d drawn classes have",
@@ -397,22 +376,18 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     if (length(no_known)) sprintf(" (%s has no known group)", paste(no_known, collapse = ", ")) else "",
     if (length(ord_only)) sprintf("; the known-only classes (%s) follow.", paste(ord_only, collapse = ", ")) else ".")
   sub <- sub("ORDER_SENTENCE", order_sentence, sub, fixed = TRUE)
-  # THE SECOND FACET: the same neurons, the same groups, the same x order (the SOMA predicted
+  # The second facet: the same neurons, the same groups, the same x order (the soma predicted
   # medians, so a class sits in one column in both facets), on cell DCV density with the soma out.
-  # EACH STRIP CARRIES ITS FACET'S UNIT (review 2026-11-04): the facets read 0.0001-0.1 and 1-1k and
-  # are different quantities, so a shared "DCV density" title alone let them pass as one scale.
-  # FULL TITLES ON TOP (aesthetic review 2026-11-04): the rotated left strips could hold only
-  # 'soma vol. fraction' / 'cell − soma per µm³' under a shared 'DCV density'; across the top each strip
-  # names its quantity and unit in words, and the shared y title goes.
-  # AND EACH AXIS TITLED (aesthetic review 2026-11-04: with no y title, neither axis had one). The full
-  # names did not fit as rotated per-facet titles (a ~0.9 in facet clipped 'soma DCV density'), so the
-  # QUANTITY is printed bold above each facet and the UNIT is that facet's y title, as a left strip.
+  # Each strip carries its facet's unit: the facets read 0.0001-0.1 and 1-1k and
+  # are different quantities, so a shared "DCV density" title alone would let them pass as one scale.
+  # The quantity is printed bold above each facet (full names do not fit as rotated per-facet titles) and the unit
+  # is that facet's y title, as a left strip.
   # The data keep the one-line names (they key the group_n.csv sidecar).
   FACET_SOMA <- "soma DCV density (volume fraction)"
   FACET_CELL <- "cell DCV density, soma excluded (DCVs per µm³)"
   .facet_unit <- c("volume\nfraction", "DCVs\nper µm³")
   names(.facet_unit) <- c(FACET_SOMA, FACET_CELL)
-  # ONE WORDING PER QUANTITY (style spec 2026-11-09): the bold heading above each facet carries the quantity AND its
+  # One wording per quantity: the bold heading above each facet carries the quantity and its
   # unit, horizontally, where the page width has room for it; the left unit strips ("volume fraction") are blanked.
   # Upright mu (\u03bc; Helvetica slants the micro sign).
   .facet_head <- data.frame(metric = c(FACET_SOMA, FACET_CELL),
@@ -427,14 +402,13 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     dd <- dplyr::bind_rows(dd, dc)
   }
   dd$metric <- factor(dd$metric, levels = c(FACET_SOMA, FACET_CELL))
-  # AXIS LABELS ARE THE TRANSMITTER NAME AND NOTHING ELSE. The first build put the two group
-  # counts under each name; rotated 90 degrees they took two thirds of the panel's height and the
-  # violins were squeezed into a strip. The counts belong in the sidecar, which already carries
-  # them per class. Underscores become spaces (aesthetic review, criterion 13).
+  # Axis labels are the transmitter name and nothing else: group counts under each name, rotated 90 degrees,
+  # would take two thirds of the panel's height. The counts are in the sidecar, per class.
+  # Underscores become spaces.
   nlab <- dd %>% dplyr::distinct(nt) %>%
-    dplyr::mutate(l = sub("^gaba$", "GABA", gsub("_", " ", as.character(nt))))   # 'GABA' (review S5 e)
-  # 50th / 95th / 99th only (review should-fix S5 e: five dotted lines plus the threshold crowded the violins)
-  # PER FACET: each facet's lines are percentiles of ITS OWN metric over the drawn concordant neurons
+    dplyr::mutate(l = sub("^gaba$", "GABA", gsub("_", " ", as.character(nt))))   # 'GABA'
+  # 50th / 95th / 99th only (more dotted lines plus the threshold crowd the violins)
+  # Per facet: each facet's lines are percentiles of its own metric over the drawn concordant neurons
   # (the two measurements are on different scales, so one set of lines cannot serve both).
   pts.df <- dd %>% dplyr::filter(grp == "predicted") %>% dplyr::group_by(metric) %>%
     dplyr::group_modify(~ dcv_percentiles(.x$y)) %>% dplyr::ungroup() %>%
@@ -447,7 +421,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   p <- ggplot2::ggplot(dd, ggplot2::aes(x = nt, y = y, fill = grp)) +
     ggplot2::geom_hline(data = pts.df, ggplot2::aes(yintercept = x), linetype = 3,
                         colour = unname(paper.cols[["reference_grey"]]), linewidth = 0.5) +
-    # house threshold (2026-10-16), SOMA FACET ONLY: the BANC cell-DCV threshold is fitted on AXONAL
+    # house threshold, soma facet only: the BANC cell-DCV threshold is fitted on axonal
     # density, a different metric from the cell-minus-soma one drawn below it, so no line is drawn there.
     { if (is.finite(.th))
         ggplot2::geom_hline(data = data.frame(metric = factor(FACET_SOMA, levels = levels(dd$metric)),
@@ -457,20 +431,19 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
       else NULL } +
     ggplot2::geom_violin(alpha = 0.6, scale = "width", colour = NA,
                          position = ggplot2::position_dodge(width = 0.8)) +
-    # `group` IS SET EXPLICITLY, and it has to be. Passing fill = "white" as a constant removes the
-    # fill AESTHETIC, and with it the only variable telling geom_boxplot there are two groups per
-    # x -- so it collapsed both into a single box drawn between the violins (ASB spotted it:
-    # "each member of the group should have its own box plot"). The violins were unaffected
-    # because they still map fill. interaction() restores the grouping without re-mapping fill.
+    # `group` is set explicitly, and it has to be. Passing fill = "white" as a constant removes the
+    # fill aesthetic, and with it the only variable telling geom_boxplot there are two groups per
+    # x, so it would collapse both into a single box drawn between the violins; each member of the group needs its
+    # own box plot. interaction() restores the grouping without re-mapping fill.
     ggplot2::geom_boxplot(ggplot2::aes(group = interaction(nt, grp)),
                           width = 0.12, fill = "white", alpha = 0.5, outlier.shape = NA,
                           position = ggplot2::position_dodge(width = 0.8)) +
-    # plain decimals (house axis vocabulary, 2026-10-16), not 2^x
-    # DECADE ticks (review should-fix S5 e: the log2 axis printed 0.062 / 0.0078 / 0.00098)
+    # plain decimals (house axis vocabulary), not 2^x
+    # Decade ticks (a log2 axis prints 0.062 / 0.0078 / 0.00098)
     ggplot2::scale_y_log10(labels = .hx_log_labels) +
     .hx_logticks("l") +
     ggplot2::scale_x_discrete(labels = stats::setNames(nlab$l, nlab$nt)) +
-    # the evidence-class keys `nt_predicted` / `nt_known` (colour restore, ASB 2026-10-16)
+    # the evidence-class keys `nt_predicted` / `nt_known`
     ggplot2::scale_fill_manual(values = c(predicted = unname(paper.cols[["nt_predicted"]]),
                                           known = unname(paper.cols[["nt_known"]])), name = NULL,
                                guide = guide_house_keys(nrow = 1)) +
@@ -482,34 +455,31 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
                pt = HOUSE_PT$title, fontface = "bold", inherit.aes = FALSE) +
     house_text(data = pts.df, ggplot2::aes(y = x, label = dcv_bracket), x = Inf,
                hjust = -0.1, colour = "grey35", inherit.aes = FALSE, check_overlap = TRUE) +
-    # x TITLE BLANKED, not shortened. Eight transmitter names run vertically under this axis,
+    # x title blanked, not shortened. Eight transmitter names run vertically under this axis,
     # so a title reading "transmitter" repeats them and costs ~0.2 in of height on a panel
-    # whose row-mate on S4 sets the row (aesthetic review criterion 15, ASB 2026-09-21).
-    # `labs(x = NULL)` does not remove an axis title in this ggplot -- blank the leaf element,
+    # whose row-mate on S4 sets the row.
+    # `labs(x = NULL)` does not remove an axis title in this ggplot: blank the leaf element,
     # which is done in the theme() call below.
-    # SHORT y title (2026-10-07): at h_main 2.5 "soma DCV density" clipped to "soma DCV densit",
-    # and wrap_axis_titles() re-flows a hand newline away. "DCV density" fits the run; the
-    # legend says it is the soma model.
-    # TWO FACETS, stacked (ASB 2026-11-03), free y: soma density is a voxel fraction and the cell
+    # Short y title: at h_main 2.5 "soma DCV density" clips, and wrap_axis_titles() re-flows a hand newline away.
+    # "DCV density" fits the run; the legend says it is the soma model.
+    # Two facets, stacked, free y: soma density is a voxel fraction and the cell
     # one is detections per um^3, so the strips on the left name each axis and the shared title is the quantity.
-    # SOMA FACET LOWER LIMIT KEPT AT THE DATA (review 2026-11-04 asked ~5e-4): the violins' thin lower tails
-    # reach ~1.5e-4, so a 5e-4 floor would cut drawn neurons off the plot -- rejected, not a presentation change.
+    # Soma facet lower limit kept at the data: the violins' thin lower tails reach ~1.5e-4, so a higher floor would
+    # cut drawn neurons off the plot.
     ggplot2::facet_grid(metric ~ ., scales = "free_y", switch = "y",
                         labeller = ggplot2::as_labeller(.facet_unit)) +
-    ggplot2::labs(x = NULL, y = NULL,   # ONE line (O2 2026-11-01): AXIS_SOMA_DCV, and a 19-character bracket after it, both ran off the top of this ~1 in tall axis; units in the legend
+    ggplot2::labs(x = NULL, y = NULL,   # One line: AXIS_SOMA_DCV, and a 19-character bracket after it, both ran off the top of this ~1 in tall axis; units in the legend
                   title = "Soma and cell DCV density by transmitter, predicted beside known",
                   subtitle = sub) +
     ggplot2::coord_cartesian(clip = "off") +
-    # HORIZONTAL (design review 2026-10-07): eight categories fit across PAGE_W, and the vertical
-    # labels cost 0.55 in -- as tall as the violins -- on a page at its cap.
-    # KEY INSIDE the soma facet, above histamine (2026-11-04): that column tops out near 0.015, so the
-    # band above it is empty, and the bottom key's line is height the page does not have.
-    # KEY ON THE HEADING LINE, top right above the soma facet (style review 2026-11-09: inside, it sat over the 0.1 band)
+    # Horizontal: eight categories fit across PAGE_W, and the vertical
+    # labels cost 0.55 in (as tall as the violins) on a page at its cap.
+    # Key on the heading line, top right above the soma facet, clear of the data.
     theme_house(legend = "inside") + house_legend("inside", pos = c(1, 1)) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 0, vjust = 1, hjust = 0.5,
                                                        lineheight = 0.9),
                    axis.title.x = ggplot2::element_blank(), axis.title.y = ggplot2::element_blank(),
-                   # the left strips ARE the y titles: axis-title size and weight (plain), outside the tick labels
+                   # the left strips are the y titles: axis-title size and weight (plain), outside the tick labels
                    strip.placement = "outside",
                    strip.text.y.left = ggplot2::element_blank(),
                    legend.justification.inside = c(1, 0),
@@ -519,7 +489,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
              w = w, h = h_main + label_block_height(plot_label_text(p), w),
              fig = FIG, h_main = h_main)
 
-  # the counts the axis used to carry, written where the legend can quote them
+  # the counts the axis does not carry, written where the legend can quote them
   readr::write_csv(dd %>% dplyr::count(metric, nt, grp, name = "neurons") %>%
                      tidyr::pivot_wider(names_from = grp, values_from = neurons, values_fill = 0),
                    file.path("figures", FIG, "links",
@@ -528,14 +498,10 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     dplyr::summarise(n_neurons = dplyr::n(),
                      median_density = signif(median(banc_soma_dcv_density), 3), .groups = "drop") %>%
     dplyr::arrange(dplyr::desc(median_density))
-  # THE KNOWN GROUPS' ORDERING, recorded because the legend says THEY are what carries the
-  # claim: "READ THE PREDICTED AMINERGIC GROUPS AS DIAGNOSTIC, NOT AS POPULATIONS ... The
-  # KNOWN groups carry the transmitter claim; the predicted ones show only how the
-  # predictor's classes are placed." Until now this sidecar held only the PREDICTED medians,
-  # so the one ordering a writer is permitted to quote was the one ordering nowhere on file,
-  # while the forbidden one sat at the bottom of the page under no heading. That is how a
-  # caveated panel gets miscited -- not by ignoring the caveat, but by quoting the only table
-  # there is.
+  # The known groups' ordering, recorded because the legend says they are what carries the
+  # claim ("read the predicted aminergic groups as diagnostic, not as populations ... The
+  # known groups carry the transmitter claim; the predicted ones show only how the
+  # predictor's classes are placed"), so the ordering a writer may quote is on file here.
   ktab <- dd %>% dplyr::filter(grp == "known", metric == FACET_SOMA) %>% dplyr::group_by(nt) %>%
     dplyr::summarise(n_neurons = dplyr::n(),
                      median_density = signif(stats::median(y), 3), .groups = "drop") %>%
@@ -544,7 +510,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     warning("concordant NT panel: the KNOWN groups are EMPTY, so the sidecar records only the ",
             "predicted ordering -- which the legend explicitly forbids quoting as a transmitter ",
             "claim. Check GT_NT_PATH.", call. = FALSE)
-  # ROBUSTNESS OF THE LOWER FACET (review 2026-11-04). The drawn ratio mixes a 5 um soma ZONE
+  # Robustness of the lower facet. The drawn ratio mixes a 5 um soma zone
   # (numerator) with the segmented soma (denominator). Re-rank the class x group medians (1) per um
   # of cable, which has no soma-volume term, and (2) on the drawn ratio restricted to neurons with
   # >= half their volume outside the soma. Spearman over the class x group medians, and the

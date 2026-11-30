@@ -3,13 +3,13 @@ filename: cluster_names.csv
 size_bytes: 21611
 size_human: 21.6 KB
 md5: 746ca0065ad90eccaf3c3d2494712398
-nrows: null
-ncols: null
+nrows: 35
+ncols: 4
 content_type: text/csv
 id_columns: null
 description: Names of the 35 DCV-rich connectivity clusters, with confidence and evidence. Serves Figure
-  6b, Figure S21 and Methods, "DCV-percentile wiring and connectivity clusters". Hand-written from each
-  cluster's network, transmitters, neuropeptides, influence and member types.
+  6b, Figure S21 and Methods, "DCV-percentile wiring and shared connectivity groups". Hand-written from
+  each cluster's network, transmitters, neuropeptides, influence and member types.
 categories:
 - Data
 directoryLabel: dcv_data/derived/clusters

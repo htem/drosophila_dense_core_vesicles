@@ -10,14 +10,14 @@
 # (CG13248 51%, Phm 59%) and dropout leaves few cells with every marker, so a per-cell ">= k markers" cut
 # picks noise; the AUC uses the expression level of every marker at once.
 #
-# m_NSC_DH44 (Meet Zandawala, Doc comment 2026-11-25: Dh44 is broadly expressed, so Dh44 + CG13248, CG13743, Lkr,
+# m_NSC_DH44 (Dh44 is broadly expressed, so Dh44 + CG13248, CG13743, Lkr,
 # Phm). Dh44 alone is >= 94% detected in three clusters (c17-AstC, c19-Dh44,Ms, c23-Crz,sNPF). With the five
 # markers, c19 scores 0.93 against 0.81 (c17) and 0.76 (c23); c19 has the highest Dh44 level (mean log-norm 5.1 vs
 # 2.9 and 3.0), and CG13743 is enriched there (73% of cells vs 34% of all cells); CG13248, Lkr and Phm are not
 # enriched in any Dh44 cluster in this atlas. 4 of the 5 cells with all five markers detected are in c19
-# (Fisher p = 6e-7). The rule therefore keeps c19, now on the five-marker evidence.
+# (Fisher p = 6e-7). The rule therefore keeps c19, on the five-marker evidence.
 #
-# EXPECTED_CLUSTERS are the clusters Meet Zandawala chose on 2026-11-11. The rule is applied, and a class whose top
+# EXPECTED_CLUSTERS are the clusters chosen by expert review. The rule is applied, and a class whose top
 # cluster differs from the expected one stops the script, so a changed object or marker list cannot silently
 # re-assign a class.
 #

@@ -7,10 +7,10 @@
 # One image per neuron for 1,000 FAFB neurons sampled across the whole range of the somatic DCV
 # score, judged by eye: does this soma contain dense core vesicles?
 #
-# THE JOIN IS THE WHOLE PROBLEM. The sample was drawn before a proofreading round renumbered
-# some segments, so `1000_sample_meta_fafb.csv` carries THREE ids per neuron -- `root_783`, `old_id`
-# and `new_id` -- while the reviewer's file carries one. Joining on `root_783` alone drops 64
-# neurons, and they are NOT a random 64: their mean score percentile is 58.3 against 49.5 for
+# The join matters. The sample was drawn before a proofreading round renumbered some segments,
+# so `1000_sample_meta_fafb.csv` carries three ids per neuron (`root_783`, `old_id`, `new_id`)
+# while the reviewer's file carries one. Joining on `root_783` alone drops 64
+# neurons, and they are not a random 64: their mean score percentile is 58.3 against 49.5 for
 # the rest, and 12 of them are in the top decile. Every one of the 64 is recoverable through
 # `new_id`. Both the figure-1 panel and numbers.R read this function so they cannot disagree.
 # ---------------------------------------------------------------------------
@@ -20,13 +20,12 @@ MANUAL_REVIEW_DIR <- "data/ground_truth/dcv_detection_manual_review"
 #'
 #' readr 2.1.6 / vroom 1.6.7 on O2 dies with "cannot create std::vector larger than max_size()"
 #' on CRLF-terminated CSVs (both manual-review exports, data/ground_truth/ground_truth_banc.csv) and on
-#' data/derived/sifa/sifa_dcv_release_sites.csv.gz -- measured 2026-09-04 with VROOM_THREADS 96 and 1;
-#' plain LF files read fine. Every numbers.R run on the cluster died on the first of them. The
-#' read is EAGER (lazy = FALSE) so a failure surfaces here, inside the tryCatch, and not later
+#' data/derived/sifa/sifa_dcv_release_sites.csv.gz, with VROOM_THREADS 96 and 1; plain LF files
+#' read fine. The read is eager (lazy = FALSE) so a failure surfaces here, inside the tryCatch, and not later
 #' when a column is first touched; the fallback warns, naming the file and what it fell back
 #' to (a fallback must warn loudly), keeps every character collector in col_types so
 #' 18-digit ids are never parsed as doubles, and repairs the empty header cells the hand-kept
-#' CSVs carry the way readr would (...9). ONE home: numbers.R's .rd_csv is this function.
+#' CSVs carry the way readr would (...9). numbers.R's .rd_csv is this function.
 read_csv_robust <- function(file, col_types = NULL, show_col_types = FALSE, ...) {
   tryCatch(readr::read_csv(file, col_types = col_types, show_col_types = show_col_types,
                            lazy = FALSE, ...),
@@ -47,8 +46,8 @@ read_csv_robust <- function(file, col_types = NULL, show_col_types = FALSE, ...)
                }
              }
              con <- if (grepl("\\.gz$", file)) gzfile(file) else file
-             # na.strings MATCHES readr's default (na = c("", "NA")). read.csv alone keeps a blank in a character column as
-             # "", so `!is.na(flow)` passed every row: banc_cell_dcv_neurons_annotated read 186,954 on O2 and 158,895 on the laptop.
+             # na.strings matches readr's default (na = c("", "NA")); read.csv alone keeps a blank in a character column as
+             # "", so a filter such as `!is.na(flow)` would pass every row.
              tibble::as_tibble(utils::read.csv(con, stringsAsFactors = FALSE, check.names = FALSE, na.strings = c("", "NA"),
                                                skipNul = TRUE, colClasses = cc),
                                .name_repair = "unique_quiet")
@@ -57,11 +56,11 @@ read_csv_robust <- function(file, col_types = NULL, show_col_types = FALSE, ...)
 
 #' The BANC half of the sparse manual review.
 #'
-#' A SEPARATE FUNCTION, NOT A `dataset` ARGUMENT ON THE FAFB ONE, because the two joins are not
-#' the same shape. FAFB's sample carries THREE ids (`root_783`, `old_id`, `new_id`) and the
+#' A separate function, not a `dataset` argument on the FAFB one, because the two joins are not
+#' the same shape. FAFB's sample carries three ids (`root_783`, `old_id`, `new_id`) and the
 #' reviewer's file one, so that join fans out and takes the first hit. BANC's sample carries a
 #' `nucleus_id` and the reviewer's file carries exactly that, once. Forcing one function to do
-#' both would mean a branch at every step, which is how a join silently does the wrong thing.
+#' both would mean a branch at every step.
 #'
 #' THE SHEET'S FIRST COLUMN IS HEADED `root_888` AND HOLDS `soma_<nucleus_id>`. The fetcher in
 #' dcv-gt strips the prefix, so this file's key is a bare nucleus_id and joins directly. A BANC
@@ -102,8 +101,8 @@ manual_review_calls_banc <- function(dir = MANUAL_REVIEW_DIR) {
 #   - reference population: every banc.dcv.all neuron carrying a soma density (FAFB uses every
 #     fafb.meta neuron carrying one; banc.dcv.all is BANC's dataset-wide-percentile table);
 #   - join: `nucleus_id`, the one id both the sample and the reviewer's file carry.
-# The as-drawn values survive as `*_sampled`. A neuron whose nucleus no longer resolves keeps its
-# AS-DRAWN percentile, and the function says how many.
+# The as-drawn values survive as `*_sampled`. A neuron whose nucleus does not resolve keeps its
+# as-drawn percentile, and the function says how many.
 .review_remap_percentile_banc <- function(out) {
   bm <- if (exists("banc.dcv.all", envir = globalenv())) get("banc.dcv.all", envir = globalenv()) else NULL
   if (is.null(bm) || !all(c("banc_id", "banc_soma_dcv_density") %in% names(bm))) {
@@ -181,10 +180,8 @@ manual_review_calls <- function(dir = MANUAL_REVIEW_DIR) {
 # `fafb.meta$soma_dcv_density`, joined on the root id -- matching ANY of the sample's three ids,
 # because proofreading is exactly why a sampled neuron's id would have moved.
 #
-# Measured 2026-08-25: `dcv_score` is bit-identical to today's density for all 992 sampled neurons
-# that still resolve (ratio min = max = 1.000000), so the SCORE has not drifted; the percentile had
-# moved by a median of 0.6 points (max 1.1) purely through the denominator. The check stays in
-# because it is the thing that would catch a re-score silently changing what figure 1(l) bins on.
+# `dcv_score` matches the current density for every sampled neuron that resolves; the percentile
+# can move through the denominator. The check catches a re-score changing what figure 1(l) bins on.
 .review_remap_percentile <- function(out) {
   fm <- if (exists("fafb.meta", envir = globalenv())) get("fafb.meta", envir = globalenv()) else NULL
   if (is.null(fm) || !all(c("root_783", "soma_dcv_density") %in% names(fm))) {
@@ -207,11 +204,9 @@ manual_review_calls <- function(dir = MANUAL_REVIEW_DIR) {
     key[take] <- ids[[cl]][take]
   }
   out$soma_dcv_density_now <- ref$dens[match(key, ref$rid)]
-  # THE RESOLVED ID IS CARRIED OUT, because every later join must use it (2026-10-23, review of
-  # S1 round 5). review_roc_data() joined cell_type on `key` -- the REVIEWER's id, which can be an
-  # old root -- while the density came through whichever of the three ids resolved here, so 63
-  # reviewed neurons had a live density but "no cell_type" and dropped out of the per-type ROC.
-  # Through this id, 0 of 990 lack one. Join on `.id_live`, never on `key`.
+  # The resolved id is carried out, because every later join must use it: `key` is the
+  # reviewer's id, which can be an earlier root, while the density came through whichever of the
+  # three ids resolved here. Join on `.id_live`, never on `key`.
   out$.id_live <- key
   n_lost <- sum(is.na(out$soma_dcv_density_now))
   if (n_lost > 0)

@@ -3,8 +3,8 @@ filename: banc_888_meta.feather
 size_bytes: 57550730
 size_human: 57.6 MB
 md5: 623cab0026fcbfcaf627fdaaf9e9fb1d
-nrows: null
-ncols: null
+nrows: 188508
+ncols: 81
 content_type: application/vnd.apache.arrow.file
 id_columns: banc_888_id
 description: 'BANC v888 neuron metadata as this paper read it: the BANC connectome deposit''s copy plus

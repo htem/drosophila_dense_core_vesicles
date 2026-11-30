@@ -3,8 +3,8 @@ filename: fafb_783_verified_annotations.csv
 size_bytes: 7102850
 size_human: 7.1 MB
 md5: 2fb272cc48747f0d36c0de5d40bc0a52
-nrows: null
-ncols: null
+nrows: 88496
+ncols: 4
 content_type: text/csv
 id_columns: fafb_783_id
 description: 'FAFB literature annotations of transmitters and neuropeptides with citations: 88,496 neurons
@@ -50,7 +50,7 @@ x = pd.read_csv("fafb_783_verified_annotations.csv", dtype={"fafb_783_id": str})
 ## Related files
 
 - `fafb_783_peptide_map.csv`: neuropeptides per cell type, the form the paper uses for ground truth.
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation. Not deposited here.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation. Not deposited here.
 
 ## Notes
 

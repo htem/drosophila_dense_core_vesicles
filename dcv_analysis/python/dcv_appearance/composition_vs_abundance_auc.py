@@ -13,7 +13,7 @@ BANC NP cut (comparable to the original claim, but not the paper's DCV-rich defi
 labels each neuron by its cell type's median soma NP-DCV density against the same cut (the paper's
 definition), drops soma-out-of-volume neurons, and groups the CV folds by cell type.
 CAVEAT: the NP share comes from the triage network's per-detection NP calls, which are themselves an
-appearance read-out, so composition now enters the label as well as the features; the count-only
+appearance read-out, so composition enters the label as well as the features; the count-only
 AUC beside it is the baseline, and the json says so.
 
 Inputs: data/derived/dcv_appearance/appearance_class_neuron_shares.parquet, BANC soma density parquet,
@@ -36,13 +36,13 @@ from sklearn.preprocessing import StandardScaler
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHARES = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_class_neuron_shares.parquet")
-DENS = os.path.join(REPO, "data", "banc", "banc_888_soma_dcv_density_scores_v2.parquet")   # v2: the vintage the cut is fitted on
+DENS = os.path.join(REPO, "data", "banc", "banc_888_soma_dcv_density_scores_v2.parquet")   # the vintage the cut is fitted on
 OUT = os.path.join(REPO, "data", "derived", "dcv_appearance", "composition_vs_abundance_auc_k15.json")
 ANNO = os.path.join(REPO, "data", "banc", "banc_888_annotations_cache.feather")
 NP_SHARE = os.path.join(REPO, "data", "derived", "dcv_calls", "np_dcv_soma_density_banc.csv.gz")
 # Neurons without an in-volume soma are excluded here (the loaders do this, but this script
 # reads the parquet directly).
-# The NP cut, compared with soma NP-DCV density; read, never typed (a literal here went stale at 0.00599).
+# The NP cut, compared with soma NP-DCV density; read from file, never typed.
 _TJ = json.load(open(os.path.join(REPO, "data", "thresholds", "peptidergic_threshold.json")))
 if _TJ.get("density_metric") != "soma_np_dcv_density":
     sys.exit(f"FATAL: data/thresholds/peptidergic_threshold.json density_metric={_TJ.get('density_metric')!r}; the label compares "
@@ -88,7 +88,7 @@ def main() -> int:
         an["nucleus_id"] = an["nucleus_id"].astype(str)
         d = d.merge(an, on="nucleus_id", how="inner")
         n_pre = len(d)
-        d = d[d["flow"].fillna("") != "afferent"]   # rule of 2026-10-19: no-soma neurons by flow, not super_class
+        d = d[d["flow"].fillna("") != "afferent"]   # no-soma neurons by flow, not super_class
         d = d[d["cell_type"].notna() & (d["cell_type"].astype(str).str.len() > 0)]
         print(f"type-level: {n_pre:,} joined to annotations -> {len(d):,} after dropping "
               f"soma-out-of-volume (sensory / afferent) and unnamed types")

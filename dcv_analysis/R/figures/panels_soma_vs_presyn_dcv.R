@@ -1,36 +1,27 @@
 #' Somatic DCV density against DCV load at the presynapse -- figure 1 (j)
 #'
-#' ASB, 2026-09-21: *"Change j to a correlation between soma DCVs and DCVs at presynapse"*, then
-#' *"it is not meant to use the SAME neurons as figure 3, it is using the same idea on
-#' calculating DCV density relative to presynapses"*, and *"whatever recipe produces the highest
-#' correlation"*.
+#' Correlation between soma DCV density and DCVs at the presynapse, on the idea of figure 3 (DCV density
+#' relative to presynapses) but not on the same neurons; the recipe is the one that gives the highest correlation.
 #'
-#' THE RECIPE WAS CHOSEN BY MEASUREMENT, AND THE DISTANCE-BASED ONES LOST. A pilot over 1,682
-#' neurons in 399 cell types, reading the full per-vesicle detection table
-#' (`data/fafb/fafb_783_cell_dcv_detection.feather`, 142.5M rows) against every neuron's own
-#' presynapses (`data/fafb/fafb_783_synapses.parquet`, 55.6M rows) with a per-neuron KD-tree:
+#' The recipe was chosen by measurement. A pilot over 1,682 neurons in 399 cell types, reading the full
+#' per-vesicle detection table (`data/fafb/fafb_783_cell_dcv_detection.feather`, 142.5M rows) against every
+#' neuron's own presynapses (`data/fafb/fafb_783_synapses.parquet`, 55.6M rows) with a per-neuron KD-tree:
 #'
-#'     mean DCV -> nearest own presynapse distance      rho +0.067
-#'     median distance                                  rho -0.062
-#'     fraction of DCVs within 1 um of a presynapse     rho +0.113
-#'     DCVs within 500 nm, per presynapse               rho +0.652
-#'     DCVs within 1 um, per presynapse                 rho +0.675
-#'     DCVs per presynapse, no distance term            rho +0.716   <- drawn
+#'   mean DCV -> nearest own presynapse distance      rho +0.067
+#'   median distance                                  rho -0.062
+#'   fraction of DCVs within 1 um of a presynapse     rho +0.113
+#'   DCVs within 500 nm, per presynapse               rho +0.652
+#'   DCVs within 1 um, per presynapse                 rho +0.675
+#'   DCVs per presynapse, no distance term            rho +0.716   <- drawn
 #'
-#' The radius series is MONOTONE -- 500 nm 0.652, 1 um 0.675, no cut-off 0.716 -- so every
-#' distance restriction costs correlation and no radius can beat the unrestricted count. Pure
-#' distance is uncorrelated. The reason is that somatic DCV density tracks ABUNDANCE, and
-#' dividing by a distance throws that away: two neurons with very different vesicle loads can
-#' share a mean DCV-to-presynapse distance. The pilot script is kept at
-#' an O2 pilot script (pilot_presyn.py, in the session record); re-run it before trusting these.
+#'     The radius series is monotone, so every distance restriction costs correlation and pure distance is
+#'     uncorrelated: somatic DCV density tracks abundance, and dividing by a distance throws that away.
 #'
-#' SO THE SCORE IS DCV COUNT PER PRESYNAPSE, which needs only per-neuron aggregates and is
-#' therefore available for EVERY FAFB neuron -- 7,980 cell types, against 495 for figure 3's
-#' placement set. That matters for two reasons ASB raised: the panel no longer looks sparse
-#' beside its row-mates (which carry 7,381 and 8,590 types), and KENYON CELLS ARE PRESENT.
-#' They are absent from figure 3's set entirely (0 of 4,111 neurons), because that set is
-#' DCV-rich by construction and Kenyon cells are DCV-POOR at the soma -- which is precisely the
-#' claim the KC highlight exists to make.
+#' So the score is DCV count per presynapse, which needs only per-neuron aggregates and is
+#' available for every FAFB neuron (7,980 cell types, against 495 for figure 3's placement set),
+#' so the panel is as dense as its row-mates and Kenyon cells are present. They are absent from
+#' figure 3's set, which is DCV-rich by construction, because Kenyon cells are DCV-poor at the soma,
+#' the claim the KC highlight makes.
 #'
 #' Inputs:  fafb.meta -- soma_dcv_density, dcv_count (cell model), total_outputs, cell_type
 #' Outputs: figures/figure_1/links/soma_dcv_vs_presyn_dcv_fafb.{png,pdf} + _main + sidecars
@@ -41,23 +32,22 @@ SPD_MIN_PRE <- 20    # a load per release site is meaningless on a handful of th
 SPD_MIN_N   <- 3     # a per-cell-type call needs members to reproduce across
 
 # Saved at the slot x 1.6 (build contract). (j) is one of figure 1's four row-4 scatters, and
-# all four are drawn to ONE fixed data box (FIG1_SCATTER_PANEL_IN), so this must match the
-# geometry of the panel it replaces or the row stops being uniform.
-SPD_W  <- (17 / 72 * PAGE_W - 8 / 72) / 0.625  # 2.410 in: the assembler's f1_row4 slot, 17/72 since ASB 2026-11-09 widened (h) (6/24 = 2.562 before)
+# all four are drawn to one fixed data box (FIG1_SCATTER_PANEL_IN), so the row stays uniform.
+SPD_W  <- (17 / 72 * PAGE_W - 8 / 72) / 0.625  # 2.410 in: the assembler's f1_row4 slot, 17/72
 SPD_H  <- 9.5                     # draft asset: the title block wraps at this width
 SPD_HM <- 2.45                    # `_main`; matches SVC_HM / ROW4_HM
 
 soma_vs_presyn_stats <- function() {
   meta <- get0("fafb.meta", ifnotfound = NULL)
   if (is.null(meta)) stop("soma_vs_presyn_stats(): fafb.meta not loaded -- source load_meta.R.")
-  # x is SOMA NP-DCV DENSITY, the DCV-rich threshold's metric (thr$density_col_fafb), so the cut drawn on
+  # x is soma NP-DCV density, the DCV-rich threshold's metric (thr$density_col_fafb), so the cut drawn on
   # the axis is on the axis's own metric
   scol <- dcv_rich_density_col("fafb")
   need <- c("root_783", scol, "dcv_count", "total_outputs", "cell_type", "flow")
   miss <- setdiff(need, colnames(meta))
   if (length(miss)) stop("soma_vs_presyn_stats(): fafb.meta lacks ", paste(miss, collapse = ", "))
 
-  # EFFERENT NEURONS OUT: their axons leave the dataset, so
+  # Efferent neurons out: their axons leave the dataset, so
   # total_outputs and the whole-cell dcv_count miss what lies outside it; the denominator is
   # their own presynapses, so the ratio is not comparable. Every affected type is wholly efferent.
   n_eff <- sum(meta$flow %in% "efferent")
@@ -81,7 +71,7 @@ soma_vs_presyn_stats <- function() {
                      .groups = "drop") |>
     dplyr::filter(n >= SPD_MIN_N) |>
     # The paper's filter for known-peptidergic work is `!grepl("^KC", cell_type)`; here the
-    # Kenyon cells are the POINT, so they are kept and flagged instead.
+    # Kenyon cells are the point, so they are kept and flagged instead.
     dplyr::mutate(kc = grepl("^KC", cell_type))
 
   rt <- suppressWarnings(cor.test(log10(ct$soma), log10(ct$presyn), method = "spearman"))
@@ -104,42 +94,32 @@ soma_vs_presyn_stats <- function() {
 
 panel_soma_vs_presyn_dcv <- function(st) {
   ct <- st$types
-  # GREY FOR THE POPULATION, HIGHLIGHT FOR THE KENYON CELLS (ASB, 2026-09-21: "we still want j
-  # to highlight KCs, other points in grey, as before"). This is the convention the retired
-  # soma-vs-cell panel used and the row's other scatters follow. `highlight` is #EE4244 and the
-  # threshold line below is BLACK, so the two never compete -- drawing both red is what made the
-  # first version of this panel unreadable.
+  # Grey for the population, highlight for the Kenyon cells, as the row's other scatters do.
   p <- ggplot2::ggplot(ct, ggplot2::aes(x = soma, y = presyn))
-  # the DCV-rich threshold (gold-brown dashed) and the 50th and 99th percentiles of FAFB soma DCV density (dotted;
-  # review 2026-11-04: j had the threshold but no percentile guide)
+  # the DCV-rich threshold (gold-brown dashed) and the 50th and 99th percentiles of FAFB soma DCV density (dotted)
   if (!is.null(st$threshold)) p <- p + .hx_soma_refs(x = "fafb")
   p <- p +
     ggplot2::geom_point(data = dplyr::filter(ct, !kc),
                         colour = house_col("mark"), alpha = 0.35, size = 0.7, stroke = 0) +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
                          colour = house_col("ink"), linewidth = 0.6) +
-    # KCs in DARK GREY, not red (house style 2026-10-16): they are a named exception, not a
+    # KCs in dark grey, not red (house style): they are a named exception, not a
     # dataset and not DCV identity, so they take the non-accent highlight.
     ggplot2::geom_point(data = dplyr::filter(ct, kc),
                         colour = house_col("mark_dark"), alpha = 0.95, size = 1.3, stroke = 0) +
-    # TOP-LEFT on two lines, as its row-mates h and i (review 2026-11-04: it was bottom-right on three); on a white
-    # ground, so the threshold line that once ran through "R² = 0.45" here passes under it.
-    # NO STATISTICS ON THE PANEL (ASB 2026-11-09 panel rules): rho, R-squared and n are in the stats sidecar.
-    # The label sits ON the Kenyon-cell cluster, not in a free corner. A corner label forces the
-    # reader to match a colour across the panel; at this point size the KC cloud is small and
-    # the label reads as its caption. Placed at the cluster's own median, lifted clear of it.
-    # On a WHITE GROUND (style review 2026-11-09: the dotted 50th-percentile line ran through "Kenyon"; moving the label
-    # left of the line clipped the K at the y axis, and right of it the label meets the threshold), so the line breaks
-    # behind the text. Two lines from the cluster's left edge, lifted clear of it.
+    # No statistics on the panel: rho, R-squared and n are in the stats sidecar.
+    # The label sits on the Kenyon-cell cluster, not in a free corner, so it reads as the cluster's caption
+    # rather than a colour to match across the panel. On a white ground so the dotted 50th-percentile line
+    # breaks behind the text. Two lines from the cluster's left edge, lifted clear of it.
     ggplot2::annotate("label",
                       x = min(ct$soma[ct$kc]),
-                      y = stats::median(ct$presyn[ct$kc]) * 6,   # x6 (O2, 2026-10-24): lower, the v2 fit ran through the label
-                      # hjust 0 NOT 0.5: a centred label put the K outside the panel.
+                      y = stats::median(ct$presyn[ct$kc]) * 6,   # x6 keeps the fit line clear of the label
+                      # hjust 0 not 0.5: a centred label puts the K outside the panel.
                       hjust = 0, vjust = 0, fill = "white", border.colour = NA, label.padding = grid::unit(0.6, "pt"),
                       label.r = grid::unit(0, "pt"),
                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = house_col("mark_dark"),
                       lineheight = 0.9, label = "Kenyon\ncells") +
-    # three decades labelled, horizontal (review finding f-i); every decade keeps its log tick
+    # three decades labelled, horizontal; every decade keeps its log tick
     ggplot2::scale_x_log10(breaks = c(0.001, 0.01, 0.1), labels = .hx_log_labels) +
     ggplot2::scale_y_log10(labels = .hx_log_labels) +
     .hx_logticks() +
@@ -159,18 +139,17 @@ panel_soma_vs_presyn_dcv <- function(st) {
         format(st$n_kc_types, big.mark = ","), format(st$n_kc_neurons, big.mark = ","),
         if (st$kc_resid > st$other_resid) "ABOVE" else "BELOW", st$kc_resid, st$other_resid),
       # the paper-wide unit on a second line, the far-end alignment that keeps it inside the canvas (.hx_unit_titles);
-      # y "DCVs per presynapse", worded as k (review 2026-11-04)
-      # NO-BREAK SPACES: wrap_axis_titles() estimates ~18 characters fit this run and split the 19-character title in
-      # two; it is ~1.3 in against the 1.65 in box (read off the render).
-      x = AXIS_SOMA_NP_DCV, y = "DCVs\u00a0per\u00a0presynapse") +   # "vol." both sides (review 2026-11-04: "(DCV / soma volume)" read as a count per volume); the unabbreviated 26-character bracket clipped at this 2.38 in slot (re-measured locally 2026-11-04)
-        # x is a density (ASB, 2026-10-15)
-    # HOUSE THEME + the shared panel box, as its row-mates (h), (i) use (2026-10-24): under
-    # theme_fig1_scatter() the x labels drew rotated 90 degrees beside three horizontal rows.
+      # y "DCVs per presynapse", worded as k.
+      # No-break spaces: wrap_axis_titles() estimates ~18 characters fit this run and would split the 19-character
+      # title in two; it is ~1.3 in against the 1.65 in box (read off the render).
+      x = AXIS_SOMA_NP_DCV, y = "DCVs\u00a0per\u00a0presynapse") +   # "vol." both sides ("(DCV / soma volume)" reads as a count per volume); the unabbreviated 26-character bracket clips at this 2.38 in slot
+        # x is a density
+        # House theme + the shared panel box, as its row-mates (h), (i) use (theme_fig1_scatter() rotates the x labels).
     theme_house(legend = "none") + .hx_scatter_box() + .hx_unit_titles() +
     ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
                    axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 2), hjust = 1),
                    # y title lowered along the axis, as in (g): drawn at full size its top end
-                   # ran under the panel tag on the assembled page (2026-10-15).
+                   # runs under the panel tag on the assembled page.
                    axis.title.y = ggplot2::element_text(hjust = 0.3))
   p
 }

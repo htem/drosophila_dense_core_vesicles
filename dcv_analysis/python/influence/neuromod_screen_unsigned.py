@@ -1,12 +1,12 @@
 """Figure 7h: the DCV-rich cell-type screen on the UNSIGNED whole-brain FAFB operator, and the shared builder.
 
-build() reproduces the signed screen's objects (originally an uncommitted session cell): FAFB 783 edges at
+build() reproduces the signed screen's objects: FAFB 783 edges at
 count >= 3, W[post, pre] = sign(pre) * count / total_input(post) (GABA / glutamate / histamine inhibitory,
 neurotransmitter_verified then FAFB_top_nt), scaled so every row with input sums to 0.99, hence rho(|W|) =
 0.99 by construction. Channels: the most numerous sensory type of each of the 13 sensory cell_class values.
 Readout: central_brain_intrinsic neurons. Effect: sum|x' - x0| / sum|x0| over readout x channels.
 Unsigned operator = |W|. Manipulation: row gain on the type's direct postsynaptic partners (own neurons
-excluded; ASB decision D1). |W| has 1% headroom and its radius rises with any gain (Perron), so `--rho`
+excluded). |W| has 1% headroom and its radius rises with any gain (Perron), so `--rho`
 measures rho(|W'|) per type at x1.8 (ARPACK, warm-started; checked against the Perron bound and a
 first-order estimate) and walks rejected types down the ladder [1.5, 1.35, 1.2, 1.1, 1.05]. `--solve` solves
 at x1.8 for stable types and at the largest ladder gain stable for >= 95% of types, writing
@@ -40,8 +40,8 @@ def build():
     """The signed screen's graph, channels, readout and type list (its original code, reproduced), plus |W|."""
     E = pd.read_feather(B + "data/fafb/fafb_783_simple_edgelist.feather", columns=["pre", "post", "count"])
     E = E[E["count"] >= 3]
-    # O2 cannot read the laptop's fafb_783_meta_np.csv: O2's copy of that name is an older schema with no fafb_id and no sensory rows.
-    # The six columns below, extracted, are all the screen needs and are what travels.
+    # The six columns below, extracted from fafb_783_meta_np.csv, are all the screen needs; the compact file travels
+    # between machines where other copies of fafb_783_meta_np.csv may differ in schema.
     _ext = B + "data/fafb/fafb_783_meta_np_screen.csv.gz"
     M = pd.read_csv(_ext if os.path.exists(_ext) else B + "data/fafb/fafb_783_meta_np.csv", low_memory=False,
                     usecols=["fafb_id", "cell_class", "super_class", "cell_type", "FAFB_top_nt",
@@ -77,7 +77,7 @@ def build():
     S = np.zeros((N, len(CH)))
     for j, t in enumerate(CH): S[np.flatnonzero(is_sens & (ct == t)), j] = 1.0
     ro = np.flatnonzero(sup == "central_brain_intrinsic")
-    # the CURRENT DCV-rich list (ASB 2026-10-20), written by R/analysis/celltype_rich_current.R fafb from the
+    # the CURRENT DCV-rich list, written by R/analysis/celltype_rich_current.R fafb from the
     # paper's rule (type median soma density > threshold)
     R = pd.read_csv(B + "data/derived/dcv_appearance/fafb_celltype_rich_current.csv")
     rich = set(R[R.rich.astype(str).str.lower().isin(["true", "1", "yes"])].cell_type.astype(str))
@@ -129,7 +129,7 @@ def efferent_excluded(G, t):
 
 
 def gained(G, ps, g):
-    """|W| with the partners' ROWS scaled by g: a gain on their INPUTS (D_g @ W; ASB decision D1). D_g W
+    """|W| with the partners' ROWS scaled by g: a gain on their INPUTS (D_g @ W). D_g W
     and W D_g are similar, so radii measured under the older column gain are unchanged."""
     d = np.ones(G["N"]); d[ps] = g
     return (sp.diags(d) @ G["Wu"]).tocsr()
@@ -230,7 +230,7 @@ if __name__ == "__main__":
             if len(bi) == 1:
                 continue
             d = np.where(np.isin(bi, ps), g, 1.0)
-            A = Wu[bi][:, bi].toarray() * d[:, None]      # row gain (ASB D1)
+            A = Wu[bi][:, bi].toarray() * d[:, None]      # row gain
             r = float(np.abs(np.linalg.eigvals(A)).max())
             if r > worst: worst = r
             if r > 0.99 + 1e-9: touched_closed = True
@@ -239,7 +239,7 @@ if __name__ == "__main__":
     def rho_giant(ps, g):
         pg = gpos[ps]; pg = pg[pg >= 0]
         d = np.ones(len(gi)); d[pg] = g
-        return rho_eigs((sp.diags(d) @ Wg).tocsr(), v0=vg, tol=1e-8)   # row gain (ASB D1)
+        return rho_eigs((sp.diags(d) @ Wg).tocsr(), v0=vg, tol=1e-8)   # row gain
 
     def one_rho(t):
         src, ps = partners(G, t)

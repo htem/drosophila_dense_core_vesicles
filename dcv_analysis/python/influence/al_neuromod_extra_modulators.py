@@ -1,17 +1,16 @@
-"""Figure 7c: solve extra antennal-lobe modulators on the SAME operator as the 20 (ASB 2026-11-12).
+"""Figure 7c: solve extra antennal-lobe modulators on the SAME operator as the 20.
 
 TRN_VP3b is the one antennal receptor-neuron type whose axonal cell-DCV density clears the sensory DCV-rich threshold
-(data/thresholds/cell_dcv_threshold.rds: 22.3 vs 17.1 DCVs per um^3 of axon; 2 neurons). ASB: "Aren't there more DCV-rich RNs to
-add to c?" -> add it. It is gained like ORN_DM1/DM5 in their source form: row gain x1.3416 on its direct postsynaptic
+(data/thresholds/cell_dcv_threshold.rds: 22.3 vs 17.1 DCVs per um^3 of axon; 2 neurons), so it is added. It is gained
+like ORN_DM1/DM5 in their source form: row gain x1.3416 on its direct postsynaptic
 partners (python/influence/al_neuromod_sweeps_sil.py SETS["<type>_src"]), on the unsigned, silenced operator pinned at the signed
 radius (0.852), solved by influence_common.silenced_steady -- exactly the recipe of the cached amp_<mod>_1.3416 arrays.
 
 Importing al_neuromod_sweeps_sil builds the network at module level and would rewrite data/derived/al_neuromod_unsigned_ladder_sil.csv
 (its conservative full-operator ladder, x1.2); that write is suppressed and the file checked byte-identical afterwards.
 Check: re-solves lLN2P_b at x1.3416 and compares with the cached amp_lLN2P_b_1.3416 (must agree to 1e-8 absolute; amplitudes
-reach 0.52, so that is ~2e-8 relative. 1e-9 until 2026-11-29: the cache re-built that day by al_neuromod_sil_unsigned_ladder2.py in
-worker processes differed from a main-process re-solve by 4.2e-9 in one run and 6.6e-11 in the next: solver round-off,
-not a different operator).
+reach 0.52, so that is ~2e-8 relative; solves in worker processes differ from a main-process re-solve by up to ~4e-9,
+which is solver round-off, not a different operator).
 Also the DCV-rich lateral-horn types onto PNs, pooled by Figure 6 cluster (see the block below).
 Out: handoff/f7_extra_mods_unsigned_sil.npz (amp_<mod>_1.3416 arrays over the same readout rows, n_set per modulator),
      data/derived/al_neuromod_extra_modulators.csv (modulator, cell_type, n_neurons, n_partners, rho at x1.3416).
@@ -67,8 +66,8 @@ print(f"re-solve check lLN2P_b x{GAIN}: max |diff| vs cache {err:.2e}", flush=Tr
 if err > 1e-8:
     sys.exit("re-solve does not reproduce the cached lLN2P_b solve: stop")
 
-# ---- DCV-rich lateral horn types onto PNs, pooled by Figure 6 cluster (ASB 2026-11-12: "add the LH ones by figure 6 cluster";
-# PPL203, the one mushroom-body candidate, excluded). Candidate: a lateral-horn cell class (FAFB meta cell_class), DCV-rich in FAFB
+# ---- DCV-rich lateral horn types onto PNs, pooled by Figure 6 cluster (PPL203, the one mushroom-body candidate,
+# excluded). Candidate: a lateral-horn cell class (FAFB meta cell_class), DCV-rich in FAFB
 # (Supplemental Data 1 census, fafb_rich), with >= 5% of its >= 5-synapse output onto antennal-lobe projection neurons. A type's
 # cluster is the majority cluster of its neurons in data/derived/clusters/fafb_neuron_clusters.csv; types with no cluster are left out.
 # Most of these neurons are NOT nodes of the olfactory network, and adding them would change its input normalisation (and every

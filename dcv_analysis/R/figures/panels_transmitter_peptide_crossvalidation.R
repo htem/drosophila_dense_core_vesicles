@@ -1,9 +1,8 @@
 # =============================================================================
-# Transmitter class x peptidergic capacity, transcriptome arm: COMPUTE HELPERS ONLY
+# Transmitter class x peptidergic capacity, transcriptome arm: compute helpers only
 # -----------------------------------------------------------------------------
-# Kept for R/text/numbers.R (np_<transmitter>_frac, via .tx_np_fractions in
-# R/text/numbers_orphan_panels.R) and R/analysis/transmitter_np_enrichment.R (removed in aeac5733bf), which both call
-# .tx_transmitter_fractions(): the fraction of each transmitter class expressing amon in the Allen
+# For R/text/numbers.R (np_<transmitter>_frac, via .tx_np_fractions in R/text/numbers_orphan_panels.R),
+# which calls .tx_transmitter_fractions(): the fraction of each transmitter class expressing amon in the Allen
 # et al. 2026 adult brain, depth-matched.
 #
 #   source("R/figures/panels_transmitter_peptide_crossvalidation.R"); .tx_transmitter_fractions()
@@ -13,18 +12,18 @@ suppressMessages({ library(dplyr); library(readr) })
 
 # Allen per-cell caches, written by R/analysis/allen_brain_peptides.R. DET_CACHE: detection
 # (det_*) and depth-matched detection (ds_*); EXPR_CACHE: log1p counts-per-10k (expr_*).
-# Do not use allen_transmitter_peptide_brain.csv: it encodes the retired one-marker amine call.
+# Do not use allen_transmitter_peptide_brain.csv: it encodes a one-marker amine call.
 DET_CACHE  <- dcv_ext("allen_et_al_2026", "allen_percell_brain.csv.gz")
 EXPR_CACHE <- dcv_ext("allen_et_al_2026", "allen_percell_expr_brain.csv.gz")
 
 # ---------------------------------------------------------------------------
 # Transcriptome arm, computed from the per-cell caches
 # ---------------------------------------------------------------------------
-# Aminergic identity needs TWO markers (review by Meet, 2026-08-30): Vmat plus the synthesis gene
+# Aminergic identity needs two markers: Vmat plus the synthesis gene
 # (ple DA, Trh 5-HT, Tbh OA; Tdc2 alone marks tyramine), each at >= 2 observed reads, above the
 # ambient-RNA range. Fast classes keep the published one-marker rule (>= 1 read). The Vmat+Tdc2
-# variant and the retired one-marker calls are returned as `variants`.
-# Thresholds are on observed READS, recovered from the log1p CP10K cache as expm1(x)*nUMI/1e4
+# variant and the one-marker calls are returned as `variants`.
+# Thresholds are on observed reads, recovered from the log1p CP10K cache as expm1(x)*nUMI/1e4
 # (asserted near-integer). Amine membership uses raw reads (a 2-read call cannot survive
 # depth-thinning); only the peptide-detection fraction is depth-matched.
 TX_FAST_MARKERS  <- c(acetylcholine = "VAChT", gaba = "Gad1", glutamate = "VGlut")
@@ -32,7 +31,7 @@ TX_AMINE_SYNTH   <- c(dopamine = "ple", serotonin = "Trh", octopamine = "Tbh")
 TX_AMBIENT_READS <- 2
 
 .tx_transmitter_fractions <- function() {
-  # Returns list(classes, variants, n_peptide_genes). No fallback to the retired CSV.
+  # Returns list(classes, variants, n_peptide_genes). No fallback to the one-marker CSV.
   for (f in c(DET_CACHE, EXPR_CACHE)) if (!file.exists(f))
     stop("transmitter cross-validation: ", f, " is ABSENT and there is no acceptable ",
          "fallback -- the pre-aggregated allen_transmitter_peptide_brain.csv uses the ",
@@ -44,7 +43,7 @@ TX_AMBIENT_READS <- 2
                          col_select = dplyr::all_of(c("cell_id", "nUMI", paste0("expr_", mk))))
   stopifnot(identical(det$cell_id, ex$cell_id))   # same producer, same pass, same order
 
-  # Peptidergic = amon detected (ASB, 2026-09-15): the convertase every precursor needs, the same
+  # Peptidergic = amon detected: the convertase every precursor needs, the same
   # rule figure 2(b) calibrates on, rather than >= 1 read of any of the 52 panel genes.
   TX_RULE_GENE <- "amon"
   .hit <- intersect(paste0("det_", TX_RULE_GENE), names(det))
@@ -92,7 +91,7 @@ TX_AMBIENT_READS <- 2
     amine_row(cl, TX_AMINE_SYNTH[[cl]])))
 
   # Cross-checks, returned as `variants`: the Vmat+Tdc2 (tyramine/octopamine)
-  # variant, and the retired one-marker >=1-read calls for all three amines.
+  # variant, and the one-marker >=1-read calls for all three amines.
   variants <- dplyr::bind_rows(
     amine_row("octopamine (Tdc2 variant)", "Tdc2"),
     lapply(names(TX_AMINE_SYNTH), function(cl) {

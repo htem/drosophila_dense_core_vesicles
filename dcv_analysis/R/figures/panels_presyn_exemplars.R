@@ -1,9 +1,9 @@
 ########################################################################
-#### Figure 3 v2, rows 2-3: exemplars (d, e), ER by type (f),         ####
-#### active-zone occupancy vs Poisson (g)                             ####
+# #### Figure 3, rows 2-3: exemplars (d, e), ER by type (f),            ####
+# #### active-zone occupancy vs Poisson (g)                             ####
 ########################################################################
-# POSITIONAL framing only: a static EM snapshot shows where DCVs sit, not release. Bands are measured from the neuron's
-# OWN presynaptic (T-bar) points: active zone <= 0.2 um, perisynaptic 0.2-1 um, extrasynaptic > 1 um. NP-DCVs only (the
+# Positional framing only: a static EM snapshot shows where DCVs sit, not release. Bands are measured from the neuron's
+# own presynaptic (T-bar) points: active zone <= 0.2 um, perisynaptic 0.2-1 um, extrasynaptic > 1 um. NP-DCVs only (the
 # final cut033 call). Grid: 28 columns over PAGE_W; d 14, e 14 | f 16, g 12. Each panel is saved at
 # house_w(cols / 28 * PAGE_W) (the slot less the 8 pt tag gutter, / PANEL_SCALE) and h_main = V2_ROW_H / 0.625.
 #
@@ -12,7 +12,7 @@
 #   f cell_dcv_v2_er_by_type_axon_fafb   calibre-matched presynaptic enhancement ratio per cell type, FAFB axon
 #   g cell_dcv_v2_az_poisson_combined    share of T-bar sites with >= 1 own NP-DCV within 0.2 um vs 1 - exp(-m)
 #
-# INPUTS
+# Inputs
 #   f  data/derived/presynapse/presyn_pools_er_by_type.csv, presyn_pools_er_per_neuron.csv.gz (R/analysis/presyn_pools_enhancement.R)
 #   g  data/derived/cns_partner_load/cns_partner_load_polyady.csv (R/analysis/cns_partner_load_partner_load.R)
 #   d,e data/derived/presyn_exemplars/presyn_exemplar_{dcv,pre,neurons}.csv(.gz) (R/process/presyn_exemplar_bands.R, from the
@@ -22,7 +22,7 @@
 #
 #   Rscript R/figures/panels_presyn_exemplars.R            (from the repo root; all four)
 #   Rscript R/figures/panels_presyn_exemplars.R f g        (a subset)
-#   Rscript R/figures/panels_presyn_exemplars.R v3         (figure 3 v3 e + the S11 v3 copies, below)
+#   Rscript R/figures/panels_presyn_exemplars.R v3         (figure 3 e + the S11 copies, below)
 # 3-D renders are exempt from the chart functions: theme_void() + house text.
 
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(tidyr) })
@@ -55,16 +55,16 @@ V2_BAND_COL <- setNames(c(paper_col("near_black"), paper_col("dcv"), paper_col("
 # =====================================================================================================================
 # ER_near = NP-DCVs per um of cable within 1 um of an own presynapse over NP-DCVs per um beyond 1 um, Mantel-Haenszel over
 # the neuron's SWC-radius deciles; type value = median over its neurons. Core: soma DCV-rich brain-intrinsic types with
-# >= 3 neurons. NEUROSECRETORY TYPES AND THE SIFa NEURONS (DNc01, DNc02) HAVE NO AXON LABEL in the FAFB split SWC
+# >= 3 neurons. Neurosecretory types and the SIFa neurons (DNc01, DNc02) have no axon label in the FAFB split SWC
 # (presyn_pools_er_by_type.csv has only arbour and dendrite rows for them), so they cannot sit on the axon ranking. They are
-# drawn in a separate strip on their WHOLE-ARBOUR ER, beside the core types' arbour median (5.98 vs 3.10 on axon), which
+# drawn in a separate strip on their whole-arbour ER, beside the core types' arbour median (5.98 vs 3.10 on axon), which
 # makes the comparison conservative: arbour ER runs higher than axon ER for core types.
-# v3 (ASB 2026-11-09): named types carry their known peptides in brackets, from data/fafb/fafb_783_peptide_map.csv
+# Named types carry their known peptides in brackets, from data/fafb/fafb_783_peptide_map.csv
 # (s-LNv pools the map's s-LNv_b, PDF and sNPF, and s-LNv_a, ITP); EPG and CB1508 have no entry.
 V2_F_LAB <- c(`s-LNv` = "s-LNv (PDF, sNPF, ITP)", `l-LNv` = "l-LNv (NPF, PDF)", DN1a = "DN1a (CCHa1, DH44)",
               DN1pA = "DN1pA (AstC, CNMa, DH31)", EL = "EL (SIFa)", EPG = "EPG",
               CB1508 = "CB1508",
-              # v3 (ASB 2026-11-09: "canaries" at the high end, preferably with a cell_function or known peptide). Rule:
+              # Known-peptide types at the high end. Rule:
               # no type above the 90th percentile has a cell_function, so these are the known_peptides types
               # (data/fafb/fafb_783_peptide_map.csv) ranked above the 75th percentile: FB7J 86th, CB1215 81st, SMP540 76th.
               FB7J = "FB7J (DH44)", CB1215 = "CB1215 (AstA, AstC, DH31, DH44)", SMP540 = "SMP540 (AstA)")
@@ -73,10 +73,9 @@ V2_NSC_LAB <- c(m_NSC_DILP = "IPC (ILP2, 3, 5)", m_NSC_DH44 = "m-NSC DH44", l_NS
                 SEZ_NSC_Hugin = "SEZ Hugin", CB2748 = "CB2748 (CCAP, Hugin)",
                 DNc01 = "DNc01 (SIFa)", DNc02 = "DNc02 (SIFa)")
 
-# v3 (figure 3 v3, panel e, 14/28; ASB 2026-11-09: "f looks interesting but hard to understand from the plot panel
-# alone, as axis labels are pretty opaque"): the same data and marks, with self-explaining labels on the panel itself --
+# Figure 3, panel e, 14/28: the same data and marks, with self-explaining labels on the panel itself --
 # y "DCV enrichment near own synapses", the ratio stated in words at the top left, x "cell types, ranked", the ER = 1 line
-# labelled "no enrichment", the Robinson band "cultured neurons (Robinson et al. 2016)", the strip titled plainly.
+# labelled "no enrichment", the strip titled plainly.
 panel_v2_er_by_type <- function(v3 = FALSE) {
   bt <- utils::read.csv("data/derived/presynapse/presyn_pools_er_by_type.csv", stringsAsFactors = FALSE)
   core <- bt |> filter(dataset == "fafb", comp == "axon", metric == "ER_near", group == "core", n >= 3, ER > 0) |>
@@ -98,15 +97,15 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
                    by = "cell_type")
   rfb <- .sp(fb$ER, fb$ER_b)
   med <- median(core$ER); gt1 <- mean(core$ER > 1)
-  # THE STRIP sits on the same x axis, right of the ranking (a facet with space = "free_x" gave it zero width): a gap,
+  # The strip sits on the same x axis, right of the ranking (a facet with space = "free_x" gives it zero width): a gap,
   # a thin separator, then one diamond per type spread left to right by ER, names to their right; the core types'
-  # ARBOUR median as a dotted reference across the strip only.
+  # arbour median as a dotted reference across the strip only.
   N <- nrow(core); amed <- median(arb_core$ER)
   x0 <- N + 0.08 * N; x1 <- x0 + 0.20 * N; xsep <- N + 0.04 * N
   ex <- ex |> arrange(ER) |> mutate(x = seq(x0, x1, length.out = n()), lab = unname(V2_NSC_LAB[cell_type]))
   YL <- c(0.15, 20)
   p <- ggplot() + theme_house(legend = "none") +
-    # v3 (ASB 2026-11-09): no Robinson band on the panel (rat hippocampal culture, not fly); its 2.55-3.26 range is in the
+    # no Robinson band on the panel (rat hippocampal culture, not fly); its 2.55-3.26 range is in the
     # legend and the Results cite it
     (if (!v3) annotate("rect", xmin = -Inf, xmax = xsep, ymin = ROB[1], ymax = ROB[2], fill = CP, alpha = 0.6)) +
     geom_hline(yintercept = 1, colour = house_col("ref"), linewidth = 0.3, linetype = "dashed") +
@@ -116,7 +115,7 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
     annotate("text", x = x1 + 0.40 * N, y = amed * 1.1, label = if (v3) "median of ranked types,\nwhole arbor" else
              "core-type arbor median", hjust = 1, vjust = 0, lineheight = 0.9,
              size = pt_size(HOUSE_PT$dense), family = "Helvetica", colour = CK) +
-    # v3 (ASB 2026-11-09): the left side names its measure too, matching the strip's header
+    # the left side names its measure too, matching the strip's header
     (if (v3) annotate("text", x = 0.02 * N, y = YL[2], label = "cell types (axon)", hjust = 0, vjust = 1, lineheight = 0.95,
                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK)) +
     annotate("text", x = xsep + 0.02 * N, y = YL[2], label = if (v3) "neurosecretory and SIFa\n(whole arbor)" else
@@ -127,7 +126,7 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
     (if (!v3) house_labels(data = filter(core, !is.na(lab), rank < 0.3 * N), aes(rank, ER, label = lab), nudge_x = 0.1 * N,
                  nudge_y = -0.05, direction = "y", hjust = 0, box.padding = 0.18, force = 2, seed = 4,
                  xlim = c(NA, 0.35 * N)) else {
-      # v3: the five low-ranked names at fixed heights clear of the ER = 1 line (repel put l-LNv on it), with leaders
+      # the five low-ranked names at fixed heights clear of the ER = 1 line (repel would put l-LNv on it), with leaders
       lo <- filter(core, !is.na(lab), rank < 0.3 * N) |> arrange(ER) |>
         mutate(ly = c(0.38, 0.465, 0.57, 0.70, 0.86)[seq_len(n())], lx = 0.13 * N)  # below ER = 1; lowest type to the lowest label, so leaders do not cross
       list(geom_segment(data = lo, aes(x = rank, y = ER, xend = lx - 0.01 * N, yend = ly), colour = "grey45", linewidth = 0.25),
@@ -135,7 +134,7 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
                      family = "Helvetica", colour = INK))
     }) +
     # the mid-ranked named types (EPG, CB1508) labelled below the curve, where the ranking leaves the space empty
-    # v3: the known-peptide types at the high end, at fixed heights in the empty space above the curve, with leaders
+    # the known-peptide types at the high end, at fixed heights in the empty space above the curve, with leaders
     (if (v3) {
       hi <- filter(core, !is.na(lab), rank >= 0.7 * N) |> arrange(rank) |>
         mutate(ly = c(7.5, 10, 13.5)[seq_len(n())], lx = rank - c(0.06, 0.01, 0.04)[seq_len(n())] * N)  # CB1215's long label clears the y axis
@@ -152,7 +151,7 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
     scale_fill_manual(values = c(neurosecretory = "white", SIFa = INK)) +
     (if (!v3) annotate("text", x = xsep - 0.01 * N, y = ROB[1] / 1.06, label = "Robinson et al. 2016", hjust = 1, vjust = 1,
              lineheight = 0.95, size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = CK)) +
-    # v3 (ASB 2026-11-09): no explanatory block on the panel; the definition and the type summary are legend text
+    # no explanatory block on the panel; the definition and the type summary are legend text
     (if (!v3) annotate("text", x = 0.02 * N, y = YL[2],
                label = sprintf("%d cell types, ranked: median %.2f, %.1f%% > 1", N, med, 100 * gt1),
              hjust = 0, vjust = 1, size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK, lineheight = 0.95))
@@ -244,12 +243,12 @@ panel_v2_az_poisson <- function(stem = "cell_dcv_v2_az_poisson_combined", w = v2
 # =====================================================================================================================
 # Pattern: R/figures/panels_cluster_exemplar_mesh.R (opaque mid_grey mesh via nat.ggplot::geom_neuron, frontal view with
 # dorsal up, whole arbour left + a boxed zoom right, scale bar in a band under the frame, the type named on the render in
-# bold when DCV-rich). Both exemplars use the SAME view (V2_ROT) and the same dot sizes; the zoom side differs (V2_ZOOM_UM:
-# d 15 um, e 6 um, coordinator review 2026-11-09, so e's single varicosity fills its inset),
+# bold when DCV-rich). Both exemplars use the same view (V2_ROT) and the same dot sizes; the zoom side differs (V2_ZOOM_UM:
+# d 15 um, e 6 um, so e's single varicosity fills its inset),
 # so the two compare directly. DCVs are coloured by band (V2_BAND_COL); own T-bars (unique presynaptic points) synapse
 # red; in (e) annotated fusion sites (omega) are open diamonds drawn last. Draw order: extrasynaptic, perisynaptic,
 # T-bars, active zone, fusion. Zoom window: the V2_ZOOM_UM square whose inner 80% holds the most own T-bars on axon (d)
-# or the most fusion sites (e). The zoom draws the FULL-RESOLUTION mesh cropped to the window; the whole view the mesh
+# or the most fusion sites (e). The zoom draws the full-resolution mesh cropped to the window; the whole view the mesh
 # decimated to 30,000 faces (house CXM_FACES). The band key is drawn once, under (d); (e) carries only the fusion key.
 V2_ROT <- local({ m <- diag(4); m[2, 2] <- -1; m })      # frontal, dorsal up (CXM_ROT / .EX_ROT)
 V2_ZOOM_UM <- c(d = 15, e = 6)                   # zoom side (um): d 15; e tighter, so its one varicosity fills the inset
@@ -412,7 +411,7 @@ build_v2_exemplars <- function(which = c("d", "e")) for (w in which) panel_v2_ex
 if (sys.nframe() == 0) {
   what <- commandArgs(TRUE); if (!length(what)) what <- c("d", "e", "f", "g", "v3")
   if ("f" %in% what) panel_v2_er_by_type()
-  # figure 3 v3 (2026-11-09): e = ER by type at 14/28 with plain labels; S12 copies of the s-LNv exemplar (6/12 of
+  # figure 3: e = ER by type at 14/28 with plain labels; S12 copies of the s-LNv exemplar (6/12 of
   # PAGE_W) and the Poisson panel (4/12)
   if ("v3" %in% what) {
     panel_v2_er_by_type(v3 = TRUE)

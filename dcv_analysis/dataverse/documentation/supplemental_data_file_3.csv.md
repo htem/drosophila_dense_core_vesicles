@@ -3,12 +3,12 @@ filename: supplemental_data_file_3.csv
 size_bytes: 471127
 size_human: 471.1 KB
 md5: eafbc0f0644d209d3a42626c3f0b8e62
-nrows: null
-ncols: null
+nrows: 2600
+ncols: 18
 content_type: text/csv
 id_columns: cell_type
 description: 'Supplemental Data 3: census of cell types, matched across connectomes on FAFB cell-type
-  names: neuron count, median soma NP-DCV density, percentile and DCV-rich call in FAFB and BANC, with known
+  names: neuron count, median soma DCV density, percentile and DCV-rich call in FAFB and BANC, with known
   neuropeptides and citations. Methods, "The DCV-rich threshold". Producer: R/process/discovery_table.R,
   copied by R/process/build_supplemental_data.R.'
 categories:
@@ -64,7 +64,7 @@ x = pd.read_csv("supplemental_data_file_3.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation of neuropeptide expression. Not deposited here. It is the more authoritative resource for the neuropeptide columns.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It is the more authoritative resource for the neuropeptide columns.
 - `peptidergic_threshold.json`: the two cuts.
 - `banc_888_peptide_map.csv`, `fafb_783_peptide_map.csv`: the annotation as applied to each connectome.
 - `supplemental_data_file_1.csv`, `_2.csv`: per-neuron values.

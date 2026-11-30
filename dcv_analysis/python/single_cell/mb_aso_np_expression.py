@@ -2,7 +2,7 @@
 """Mushroom-body cell types: neuropeptide-gene expression from Aso et al. 2019 (GSE139889).
 
 Aso's samples are FACS-sorted from split-GAL4 lines, so each is already ONE mushroom-body cell type in
-connectome nomenclature (ASB, 2026-08-25), unlike the ORN, CX and PN arms, which need a cluster-to-type
+connectome nomenclature, unlike the ORN, CX and PN arms, which need a cluster-to-type
 match. It is BULK RNA-seq: there is no fraction of cells expressing, and the x axis is the summed
 expression of the curated peptide panel per cell type.
 The join: Aso names types by compartment (`MBON-γ1pedc>α/β`), the connectome by number (`MBON11`). The
@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(REPO, "python"))
 from single_cell.build_single_cell_np_tables import resolve_gene_symbols  # noqa: E402  (the project gene-symbol rule)
 OUT_DIR = os.path.join(REPO, "data", "single_cell")
 
-# The curated peptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), gene plus alt spellings.
+# The curated peptide panel: data/reference/np_gene_panel.csv, gene plus alt spellings.
 # Arc1 is deliberately absent: it is not a neuropeptide.
 import csv as _csv
 with open("data/reference/np_gene_panel.csv") as _f:
@@ -44,7 +44,7 @@ with open("data/reference/np_gene_panel.csv") as _f:
 PANEL = sorted({r["gene"] for r in _np52})
 PANEL_ALIASES = {r["gene"]: [r["alt"]] for r in _np52 if r["alt"]}
 
-# dARC1/2 (ASB, 2026-08-28): not neuropeptides but DCV lookalikes (Arc capsids); drawn in their own
+# dARC1/2: not neuropeptides but DCV lookalikes (Arc capsids); drawn in their own
 # `arc_capsid` heatmap family so a reader can judge the detection.
 EXTRA = ["Arc1", "Arc2"]
 
@@ -57,8 +57,8 @@ AMINERGIC = ["Vmat", "Trh", "Tbh", "Tdc2", "ple"]
 # AMINERGIC, so `Pal1`/`pal1`-style collisions are not summed together.
 MACHINERY = ["amon", "svr", "Cadps", "Phm", "Pal1", "Pal2", "7B2", "IA-2", "dimm", "CrebA",
              "Fur1", "Fur2"]
-# The machinery-tracking genes figure S6 draws as its 'discovered' block (np_gene_discovery_heldout.csv `selected_top`;
-# ASB 2026-11-14, "S6 also has some gaps"). Not peptides: kept out of the panel total, like MACHINERY.
+# The machinery-tracking genes figure S6 draws as its 'discovered' block (np_gene_discovery_heldout.csv `selected_top`).
+# Not peptides: kept out of the panel total, like MACHINERY.
 with open(os.path.join(REPO, "data", "derived", "dcv_appearance", "np_gene_discovery_heldout.csv")) as _f:
     DISCOVERED = [r["gene"] for r in _csv.DictReader(_f) if r["selected_top"].strip().upper() == "TRUE"]
 WANTED = list(dict.fromkeys(PANEL + EXTRA + AMINERGIC + MACHINERY + DISCOVERED))

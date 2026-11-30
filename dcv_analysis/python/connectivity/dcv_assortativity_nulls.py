@@ -310,7 +310,7 @@ def main(work, n_draws=1000, n_proc=8):
             res.loc[g.index, "q_emp_bh"] = bh(g["p_emp"].to_numpy())
             res.loc[g.index, "q_z_bh"] = bh(g["p_z"].to_numpy())
     # a smoke test (< 100 draws) writes into <work>, never into the tracked data/derived/ tables, so a partial
-    # result cannot be committed by a missed restore (it happened once, 2026-10-24, through NFS lag)
+    # result cannot be committed by a missed restore
     out_dir = os.path.join(REPO, "data/derived/connectivity") if n_draws >= 100 else work
     if out_dir == work:
         print(f"WARNING: {n_draws} draws < 100 -- treated as a SMOKE TEST; tables go to {work}, "

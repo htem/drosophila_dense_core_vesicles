@@ -1,6 +1,6 @@
-# --- Figure 3 follow-ups from ASB's review of Wei-Chung Lee's mockup (2026-11-02) -----------------------------------
+# --- Figure 3 follow-ups ---------------------------------------------------------------------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row), after numbers_al_neuromodulation.R.
-# Report: data/derived/figure3_followups_2026-11-02.md. A missing input SKIPS its rows with a warning.
+# Report: data/derived/figure3_followups_2026-11-02.md. A missing input skips its rows with a warning.
 #   f3v_*  PN receptor-synapse enrichment by odour class, per glomerulus (R/analysis/al_pn_valence.R)
 #   f3c_*  antennal lobe classes: median whole-cell DCV percentile and DCV-rich cell types (R/analysis/al_class_dcv_percentile.R)
 local({
@@ -39,5 +39,5 @@ local({
     }
   }
 
-  # f3f_cohort_* and f3x_* moved to R/text/numbers_dcv_packets.R on 2026-11-08 (packets)
+  # f3f_cohort_* and f3x_* are in R/text/numbers_dcv_packets.R (packets)
 })

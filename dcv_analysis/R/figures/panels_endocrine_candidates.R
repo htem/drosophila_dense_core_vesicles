@@ -1,14 +1,13 @@
 ########################################################################
-#### Figure 5's endocrine-candidate corner: COMPUTE HELPERS ONLY       ####
+# #### Figure 5's endocrine-candidate corner: compute helpers only       ####
 ########################################################################
-# Kept for R/text/numbers.R (fig5 corner rows), via R/text/numbers_endocrine_candidates.R, which
+# For R/text/numbers.R (fig5 corner rows), via R/text/numbers_endocrine_candidates.R, which
 # sys.sources this file and uses ECAND_SRC, ECAND_MIN_N, ECAND_LABEL_DECILE, .ecand_read(),
-# .ecand_known() and .ecand_threshold() -- so a change to the corner here moves those numbers.
+# .ecand_known() and .ecand_threshold(), so a change to the corner here moves those numbers.
 # One row per BANC cell type: somatic DCV density against CNS output partners; the
-# corner is DCV-rich AND in the lowest output decile of its OWN ganglion. The candidate thresholds
-# are ASB's open decision and live in R/analysis/endocrine_candidates.R (removed in aeac5733bf).
-# x = UNTHRESHOLDED edgelist partner count (ASB, 2026-09-21): the annotation column
-# output_connections is wrong, and thresholded counts leave endocrine cells with ~0 partners.
+# corner is DCV-rich and in the lowest output decile of its own ganglion.
+# x = unthresholded edgelist partner count: the annotation column output_connections is unreliable, and
+# thresholded counts leave endocrine cells with ~0 partners.
 # Input: data/derived/influence/endocrine_candidate_stats.csv (python/influence/endocrine_candidate_stats.py),
 #   data/thresholds/peptidergic_threshold.rds, banc.meta.all.
 suppressMessages({ library(dplyr) })
@@ -22,7 +21,7 @@ ECAND_LABEL_DECILE <- 0.10   # the corner: lowest output decile of the ganglion
 ECAND_CLASSES <- c("motor", "visceral_circulatory", "ascending",
                    "ventral_nerve_cord_intrinsic", "central_brain_intrinsic", "other")
 
-#' Known neurosecretory cell types, from the cell_sub_class ANNOTATION (a name pattern such as
+#' Known neurosecretory cell types, from the cell_sub_class annotation (a name pattern such as
 #' "_NSC_" misses every nerve-cord one). The one definition used for both labels and statistics.
 .ecand_known <- function(warn_stats = FALSE) {
   if (!exists("banc.meta.all")) {

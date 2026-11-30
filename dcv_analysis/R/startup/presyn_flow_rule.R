@@ -1,7 +1,6 @@
 # =============================================================================
-# presyn_flow_rule.R -- paper-wide rule (ASB 2026-11-19, verbatim): "efferent neurons should not be used in analyses that
-# focus on presynapses, since their axons are missing from the dataset. Execute this, and make a note of it in figure
-# legends."
+# presyn_flow_rule.R -- paper-wide rule: efferent neurons are not used in analyses that focus on their own presynapses,
+# because their axons leave the dataset. Affected figure legends say so.
 #
 # Scope: every analysis whose measure depends on a neuron's OWN presynapses (distance to own presynapse, near / away
 # splits, NP-DCVs per presynapse or per um near presynapses, T-bar bands / occupancy, partner loads, packets at own

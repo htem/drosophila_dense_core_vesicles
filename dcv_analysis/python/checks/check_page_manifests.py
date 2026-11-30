@@ -11,7 +11,7 @@ which assets it read. Content hashes, not mtimes: a no-op rebuild moves an mtime
 pixel.
 A finding = an asset now hashes differently -> reassemble with the assembler the manifest names.
 Reported as coverage, not findings:
-  * no manifest yet (the page has not been reassembled since this check existed);
+  * no manifest yet (the page has not been reassembled by a manifest-writing assembler);
   * assets absent here (panel PNGs are gitignored, so a page built elsewhere cannot be verified);
   * CROSS-MACHINE VINTAGE: an asset that differs but PREDATES the page. The tracked manifest
     travels between machines while the gitignored PNGs do not, so this machine holds its own
@@ -115,7 +115,7 @@ def main() -> None:
         # whole of assemble_manuscript.R would flag every R page on any edit), which needs R.
         asrc, amd5 = man.get("assembler_src"), man.get("assembler_md5")
         if asrc and not os.path.exists(os.path.join(REPO, asrc)):
-            # rule 37: a check that silently stops applying is worse than one that fails
+            # a check that silently stops applying is worse than one that fails
             src_findings.append(
                 f"{rel} names assembler_src {asrc}, which does NOT EXIST (renamed or deleted?), so "
                 f"its layout cannot be checked. Re-run the page's current assembler, or point "

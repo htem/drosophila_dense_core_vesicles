@@ -1,16 +1,13 @@
-# RECOVERED 2026-11-14 for release provenance.
 # Produces: data/derived/single_cell/dimm_optic_test.csv.  Run: python3 python/single_cell/dimm_optic_test.py
-# Source: the Claude Science artifact store, artifact c2128fea-334b-4c5c-af82-106169081012 version 083b9ff6-88f5-46eb-b073-3199d15c12d9, which is
-# BYTE-IDENTICAL (md5) to the committed data/derived/single_cell/dimm_optic_test.csv. The code below is that artifact's extracted lineage
-# (producing session frame 3679e900-6c4d-41b5-8444-cdb909807b78, kernel env "dcv"), copied verbatim: it is the code that ran, not a rewrite.
-# Not re-runnable from a public checkout: its per-cell gene counts (optic_dimm_genes.npz) are a session intermediate whose
-# producer was not recovered.
+# This is the code that produced the committed CSV (byte-identical output), kept verbatim.
+# Not re-runnable from a public checkout: its per-cell gene counts (optic_dimm_genes.npz) are an intermediate with no
+# producer in this repository.
 # Paths resolve through dcv_path() keys and repo_file(); the output goes to data/derived/.
 # Inputs:
-#   (not public) optic_dimm_genes.npz, artifact-store version 6c5a1530-cd39-49a4-8d7f-c38f197c8c3e: per-cell raw counts of
+#   (not public) optic_dimm_genes.npz: per-cell raw counts of
 #     dimm, amon, Pal2, 7B2, CrebA, svr and total UMI (`tot`) over the GSE156455 _main cells, with a leading pad element
-#     dropped below; path from key optic_dimm_genes_npz (data/private/paths.csv). Its producer, a session cell, read
-#     GSE156455_{matrix,features}_main from GEO and was not recovered.
+#     dropped below; path from key optic_dimm_genes_npz (data/private/paths.csv). It was read from
+#     GSE156455_{matrix,features}_main from GEO.
 #   (public) GEO GSE156455 GSE156455_metadata_main.tsv.gz (Kurmangaliyev et al. 2020) in
 #     <singlecell_root>/GSE156455_kurmangaliyev_2020_et_al/ (data/sources/single_cell_sources.csv;
 #     `python3 python/fetch/fetch_single_cell_atlases.py --execute` fetches it).
@@ -26,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common.dcv_paths import dcv_path, repo_file  # noqa: E402
 from single_cell.build_single_cell_np_tables import singlecell_root  # noqa: E402
 
-# Load the pre-computed per-cell gene counts (not a public file: a session intermediate, see header)
+# Load the pre-computed per-cell gene counts (not a public file, see header)
 d = np.load(dcv_path("optic_dimm_genes_npz"))
 tot = d["tot"][1:]
 G = {g: d[g][1:] for g in d.files if g != "tot"}

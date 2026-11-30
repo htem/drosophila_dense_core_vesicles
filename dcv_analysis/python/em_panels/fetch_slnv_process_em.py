@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FAFB EM of s-LNv processes leaving the soma, with the NP-DCVs inside them (figure S11, beside the BANC mesh zoom).
 
-Meet Zandawala chose the sites and sent the FlyWire views (2026-11-09; cytoneme and omega locations), one per hemisphere:
+Sites chosen by eye in FlyWire (cytoneme and omega locations), one per hemisphere:
   right  https://ngl.flywire.ai/?json_url=https://globalv1.flywire-daf.com/nglstate/6362173345890304
   left   https://ngl.flywire.ai/?json_url=https://globalv1.flywire-daf.com/nglstate/5328779182866432
 Both states show the 8 FAFB s-LNv (FlyWire v783 root ids below).

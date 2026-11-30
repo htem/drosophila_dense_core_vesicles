@@ -1,50 +1,49 @@
 ########################################################################
 #### Figure 5(a) -- does somatic DCV density separate motor from endocrine efferents? ####
-# (ONE panel of three columns, panel_efferent_identity_split().)
+# (one panel of three columns, panel_efferent_identity_split().)
 ########################################################################
 #
-# THE ARGUMENT THE TWO PANELS MAKE TOGETHER. An endocrine efferent releases into the
+# The argument the two panels make together. An endocrine efferent releases into the
 # haemolymph, which needs a bolus of dense core vesicles; a motor neuron modulates its own
 # neuromuscular junction locally and needs far fewer. If somatic DCV density carries that
-# distinction, then it must first separate the efferents we ALREADY KNOW the answer for from
-# light microscopy -- that is panel (b), the calibration. Only then is it worth reading on the
+# distinction, then it must first separate the efferents we already know the answer for from
+# light microscopy (panel (b), the calibration). Only then is it worth reading on the
 # efferents nobody has imaged, which is panel (c).
 #
-# (b) IS A TEST, NOT AN ILLUSTRATION. The two known sets separate at type-level AUC ~0.87,
-# Mann-Whitney p ~4e-06, and the SEPARATION is the result; the cut drawn across it is only how
-# that separation is applied to (c). The cut is FITTED HERE on the knowns (Youden's J) and is
-# NOT the paper's DCV-rich threshold -- ASB, 2026-09-28, and .eis_fit_cut()'s header gives the
-# measurement behind the ruling: the DCV-rich threshold lands on the known-motor MEDIAN, so
-# about half the light-microscopy-CONFIRMED motor types sit above it and a re-labelling count
-# taken from it would have had a denominator that was half noise. Both numbers are in the
-# sidecar -- the fitted cut's, and the paper's threshold's, read from the RDS -- so a reader
-# can see the difference the ruling makes rather than being told about it.
+# (b) is a test, not an illustration. The two known sets separate at type-level AUC ~0.87,
+# Mann-Whitney p ~4e-06, and the separation is the result; the cut drawn across it is only how
+# that separation is applied to (c). The cut is fitted here on the knowns (Youden's J) and is
+# not the paper's DCV-rich threshold: .eis_fit_cut's header gives the reason (the DCV-rich threshold lands on
+# the known-motor median, so about half the light-microscopy-confirmed motor types sit above it and a
+# re-labelling count taken from it would have a denominator that is half noise). Both numbers are in the
+# sidecar (the fitted cut's, and the paper's threshold's, read from the RDS), so a reader
+# can see the difference.
 #
-# (c) IS THE SAME AXIS AND THE SAME FITTED CUT ON THE EFFERENTS WITH NO RETAINED LIGHT-
-# MICROSCOPY EVIDENCE, marking the ones whose MANC name begins MN -- i.e. the ones a previous
+# (c) is the same axis and the same fitted cut on the efferents with no retained light-
+# microscopy evidence, marking the ones whose MANC name begins MN, i.e. the ones a previous
 # dataset called motor neurons. Those are the candidates for re-labelling, and counting them is
 # the number this pair of panels exists to produce. It is fitted on the knowns and applied to
 # the unknowns, so that count is out-of-sample rather than a restatement.
 #
-# WHY THE UNIT IS THE CELL TYPE. DCV-rich is a cell-type-level call, never per neuron, made
-# on the MEDIAN of the type's neurons, because the distribution is right-skewed and a
+# Why the unit is the cell type. DCV-rich is a cell-type-level call, never per neuron, made
+# on the median of the type's neurons, because the distribution is right-skewed and a
 # couple of outlier neurons would otherwise flip a whole type. So one drawn point is one cell
 # type. The neuron-level statistics are computed too and go in the sidecar -- they agree (AUC
 # 0.870 against 0.866) -- but the drawn claim is the type-level one.
 #
-# WHICH DCV COLUMN, CHECKED RATHER THAN ASSUMED. `data/derived/influence/efferent_cns_output.csv` carries a
+# Which DCV column, checked rather than assumed. `data/derived/influence/efferent_cns_output.csv` carries a
 # `dcv_density_score` column and the BANC loader carries `banc_soma_dcv_density`. They are the
-# SAME quantity: measured over the 1,018 efferent neurons present in both, max absolute
-# difference 2.8e-17 and Pearson r = 1. This file takes the value from the LOADER, because that
+# same quantity: over the 1,018 efferent neurons present in both, max absolute
+# difference 2.8e-17 and Pearson r = 1. This file takes the value from the loader, because that
 # is where every other soma-DCV panel takes it from and because the loader applies the
-# project's exclusions (no in-volume soma -> NA), and it RE-CHECKS the agreement at build time
+# project's exclusions (no in-volume soma -> NA), and it re-checks the agreement at build time
 # so a future divergence is loud rather than silent.
 #
-# WHAT IS NOT INDEPENDENT (inherited from the source table, and worth restating). The direction
-# of the light-microscopy call -- motor or visceral -- is read from the same knowledge-vault
-# pages that a curator also used to fill BANC's own cell_class, so (b) is NOT an independent
-# validation of BANC's annotation. What IS independent is the DCV measurement, which comes from
-# the EM and knows nothing about either. See the PROVENANCE note on efferent_lm_evidence.csv.
+# What is not independent (inherited from the source table). The direction
+# of the light-microscopy call (motor or visceral) is read from the same knowledge-vault
+# pages that a curator also used to fill BANC's own cell_class, so (b) is not an independent
+# validation of BANC's annotation. What is independent is the DCV measurement, which comes from
+# the EM and knows nothing about either. See the provenance note on efferent_lm_evidence.csv.
 #
 #   source("R/startup/startup.R"); source("R/startup/load_meta.R")
 #   source("R/figures/panels_efferent_identity_split.R"); build_efferent_identity_split_panels()
@@ -54,31 +53,27 @@ EIS_FIG  <- "figure_4"
 EIS_LM   <- "data/derived/influence/efferent_lm_evidence.csv"       # python/influence/efferent_lm_evidence.py
 EIS_EFF  <- "data/derived/influence/efferent_cns_output.csv"        # python/influence/efferent_cns_output.py
 EIS_ANN  <- "data/banc/banc_888_annotations_cache.feather"
-EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .eis_types()
+EIS_MIN_N <- 1L   # every type with at least one scored neuron is drawn; see .eis_types()
 
-# GEOMETRY CONTRACT: save at slot_in / PANEL_SCALE so the panel draws at the fixed
+# Geometry contract: save at slot_in / PANEL_SCALE so the panel draws at the fixed
 # linear scale 0.625. Both panels take a half-width slot: 6/12 * 6.85 = 3.425 in placed, and
 # 3.425 / 0.625 = 5.48 in saved. The literals are written out because this file is sourced
 # without assemble_manuscript.R, which is where PAGE_W and PANEL_SCALE are defined.
-# THE CUT IS FITTED HERE, AND IT IS DELIBERATELY *NOT* THE PAPER'S DCV-RICH THRESHOLD.
-# ASB, 2026-09-28: "We do not need to use the paper's DCV-rich threshold for the 'identification'
-# part of figure 5 ... don't use it. It's just an observation that motor and VCs are DCV-rich
-# often."
+# The cut is fitted here, and it is deliberately not the paper's DCV-rich threshold: the motor/VC observation
+# does not need that threshold.
 #
-# He is right, and the first build of this panel showed why in its own numbers. The DCV-rich
-# threshold is a PEPTIDERGIC-vs-NOT calibration fitted on cell-type concordance with known
+# The DCV-rich threshold is a peptidergic-vs-not calibration fitted on cell-type concordance with known
 # neuropeptide expression. It is not a motor-vs-endocrine boundary and it does not behave as one:
-# it lands at 0.0060, which is the known-motor MEDIAN, so about half the light-microscopy-known
-# MOTOR types sit above it. Counting "types above the DCV-rich line" would therefore have
-# reported a re-labelling number whose denominator was half noise.
+# it lands at 0.0060, which is the known-motor median, so about half the light-microscopy-known
+# motor types sit above it. Counting "types above the DCV-rich line" would therefore
+# report a re-labelling number whose denominator was half noise.
 #
-# What replaces it is a cut FITTED TO THIS QUESTION, on the light-microscopy-known types only:
+# The cut is fitted to this question, on the light-microscopy-known types only:
 # Youden's J on the empirical ROC of known VC against known motor (the threshold maximising
-# sensitivity + specificity - 1). That is honest in a way the borrowed threshold was not --
-# it is fitted on the knowns and then APPLIED to the unknowns, so the knowns are the training
-# set and the number in (c) is an out-of-sample call rather than a restatement.
+# sensitivity + specificity - 1). It is fitted on the knowns and then applied to the unknowns, so the knowns
+# are the training set and the number in (c) is an out-of-sample call rather than a restatement.
 #
-# ITS COST IS STATED ON THE PANEL: the cut is fitted on ~57 cell types (the sidecar reads the count), so it carries real
+# Its cost is stated: the cut is fitted on ~57 cell types (the sidecar reads the count), so it carries real
 # sampling error, and a reader must be able to see that the separation (AUC) matters more than
 # the exact cut. Both go in the sidecar.
 .eis_fit_cut <- function(known) {
@@ -107,11 +102,11 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
   list(cut = best, auc = auc, sens = mean(v >= best), spec = mean(m < best))
 }
 
-#' The paper's DCV-rich threshold, READ from the calibration (never typed) and used HERE FOR
-#' COMPARISON ONLY -- the line the panels draw is the fitted cut above.
+#' The paper's DCV-rich threshold, read from the calibration (never typed) and used here for
+#' comparison only -- the line the panels draw is the fitted cut above.
 #'
 #' It is still read because the sidecar's case for fitting a cut rests on a number this returns:
-#' how many light-microscopy-CONFIRMED motor types sit above the paper's threshold. Quoting that
+#' how many light-microscopy-confirmed motor types sit above the paper's threshold. Quoting that
 #' from memory would be the "a citation is not a verification" failure; quoting it from the RDS
 #' is one line.
 .eis_paper_threshold <- function() {
@@ -127,12 +122,12 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
   dcv_rich_cut("banc", readRDS(f))$cut
 }
 
-#' One row per efferent NEURON: identity, light-microscopy evidence class, MANC name, DCV.
+#' One row per efferent neuron: identity, light-microscopy evidence class, MANC name, DCV.
 #'
 #' Pooling: `efferent_cns_output.csv` still carries the connectivity type `PSn_u`, whereas the
-#' evidence table pools it onto the cell type `PSn` (a trailing `_` plus ONE
-#' LOWER-CASE letter is a connectivity type, and a panel that names a neuron to the reader uses
-#' the CELL type). The same `sub()` is applied here so the join cannot miss.
+#' evidence table pools it onto the cell type `PSn` (a trailing `_` plus one
+#' lower-case letter is a connectivity type, and a panel that names a neuron to the reader uses
+#' the cell type). The same `sub()` is applied here so the join cannot miss.
 .eis_neurons <- function() {
   for (f in c(EIS_LM, EIS_EFF, EIS_ANN))
     if (!file.exists(f))
@@ -141,7 +136,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
     stop("panels_efferent_identity_split: banc.dcv.all is not loaded -- ",
          "source R/startup/load_meta.R first.")
 
-  # root ids are 18-digit: CHARACTER, or every join misses and the panel still draws.
+  # root ids are 18-digit: character, or every join misses and the panel still draws.
   eff <- readr::read_csv(EIS_EFF, show_col_types = FALSE, progress = FALSE,
                          col_types = readr::cols(root_id = readr::col_character(),
                                                  nucleus_id = readr::col_character(),
@@ -169,7 +164,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
          " efferent neurons got no evidence_class from ", EIS_LM,
          " -- the two tables have drifted apart; the PSn_u pooling is the usual cause.")
 
-  # THE AGREEMENT CHECK, run every build rather than trusted from the header comment.
+  # The agreement check, run every build rather than trusted from the header comment.
   both <- n %>% filter(!is.na(.data$dcv_density_score), !is.na(.data$banc_soma_dcv_density))
   dmax <- max(abs(both$dcv_density_score - both$banc_soma_dcv_density))
   message(sprintf("  DCV source check: loader banc_soma_dcv_density vs %s dcv_density_score, ",
@@ -182,7 +177,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
             "written, so one of the two has been re-exported -- find out which before ",
             "quoting any number from this panel.", call. = FALSE)
 
-  # DROPPED, LOUDLY: an efferent with no soma DCV score has no position on this axis.
+  # Dropped, loudly: an efferent with no soma DCV score has no position on this axis.
   nodcv <- sum(is.na(n$banc_soma_dcv_density))
   if (nodcv)
     message("  ", nodcv, " of ", nrow(n), " efferent neurons carry NO soma DCV score and are ",
@@ -191,7 +186,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
   n
 }
 
-#' Per-CELL-TYPE table: the median of the type's scored neurons, which is the unit of the
+#' Per-cell-type table: the median of the type's scored neurons, which is the unit of the
 #' DCV-rich call. `mn_manc` is the mark panel (c) draws; `mn_any` is the wider reading kept for
 #' the sidecar (see .eis_stats()).
 .eis_types <- function(n) {
@@ -213,7 +208,7 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
     filter(.data$n_neurons >= EIS_MIN_N)
 }
 
-#' A rank-based AUC: the probability that a randomly drawn member of the POSITIVE group scores
+#' A rank-based AUC: the probability that a randomly drawn member of the positive group scores
 #' above a randomly drawn member of the negative one, ties counted as a half.
 #'
 #' Formula, written out because a constant standing in for a statistic is exactly what this
@@ -231,19 +226,18 @@ EIS_MIN_N <- 1L   # every type with at least one SCORED neuron is drawn; see .ei
 
 # ---- the shared geometry, so (b) and (c) are literally the same axis --------------------
 
-# CLASS HUES FROM THE PALETTE (ASB, 2026-10-16: "we do want to use color to denote things in the
-# settings/ color specs"). The morning's one-grey violins were reverted the same day.
+# Class hues from the palette (settings/ colour specs).
 EIS_GROUP_COLS <- function() c(
   lm_motor  = unname(paper.cols[["motor"]]),
   lm_vc     = unname(paper.cols[["visceral_circulatory"]]),
   mn_named  = unname(paper.cols[["motor"]]),
   not_named = unname(paper.cols[["unknown"]]))
-# THE FITTED CUT IS INK, NOT THE GOLD-BROWN THRESHOLD. threshold_hline() is the paper's DCV-rich
+# The fitted cut is ink, not the gold-brown threshold. threshold_hline() is the paper's DCV-rich
 # threshold; this line is a motor-vs-endocrine cut fitted on these panels' knowns, and the subtitle
-# insists it is NOT that threshold -- so it must not borrow that threshold's colour.
+# insists it is not that threshold -- so it must not borrow that threshold's colour.
 EIS_CUT_COL <- function() house_col("ink")
 
-#' The common y scale. Both panels are handed the SAME limits, computed over every drawn type in
+#' The common y scale. Both panels are handed the same limits, computed over every drawn type in
 #' both, because two panels sharing a threshold line but not a scale would invite exactly the
 #' comparison they cannot support.
 .eis_ylim <- function(ct) {
@@ -290,33 +284,30 @@ EIS_CUT_COL <- function() house_col("ink")
        med_mn = stats::median(mn$dcv), med_other = stats::median(ot$dcv))
 }
 
-# ---- (a) ONE PANEL: the knowns calibrate, the cut is applied to the rest ----------------
+# ---- (a) one panel: the knowns calibrate, the cut is applied to the rest ----------------
 #
-# ASB, 2026-10-16: "Figure 5 a and b should be sort of combined, so we see groups known-motor,
-# known-VC, and then the cut being applied to 'other' efferent neurons." The two panels were
-# already on one axis with one fitted cut; drawing them as three columns of ONE plot makes that
-# literal. The two known columns are the calibration (black points, as before); the third is every
-# efferent type with no retained light-microscopy evidence, each point FILLED by the side of the
-# cut it falls on (motor-level below, endocrine-level above) and SHAPED by whether MANC named it
-# MN*, which is the re-labelling count the Results quote. BANC's own class -- the old (b)'s shape
-# -- is dropped from the drawing and kept in the unknown-split sidecar. Both sidecars are still
-# written under their old stems, because numbers.R reads them there.
+# Known-motor, known-VC, and the cut applied to the other efferent neurons, as three columns of one plot on one
+# axis with one fitted cut. The two known columns are the calibration (black points); the third is every
+# efferent type with no retained light-microscopy evidence, each point filled by the side of the
+# cut it falls on (motor-level below, endocrine-level above) and shaped by whether MANC named it
+# MN*, which is the re-labelling count the Results quote. BANC's own class is not drawn and is kept in the
+# unknown-split sidecar. Both sidecars keep their stems, because numbers.R reads them there.
 EIS_COMBINED <- "soma_dcv_efferent_identity_split_banc"
-EIS_NAME_LINE <- 0.115  # height of one dense text line on this axis, log10 decades (0.098 until the 2026-11-09 headroom for the line key stretched the axis)
+EIS_NAME_LINE <- 0.115  # height of one dense text line on this axis, log10 decades
 EIS_NAME_GAP <- 0.025   # gap between stacked names, log10 decades
 EIS_LINE_END <- 3.25    # reference lines end here, short of the name gutter (x units of the three columns)
-EIS_COMBINED_W <- 3.43   # 4/12 slot LESS the 8 pt letter gutter: (4/12 * 6.85 - 8/72) / 0.625 (figure 4abc equal thirds, ASB 2026-11-03)
+EIS_COMBINED_W <- 3.43   # 4/12 slot less the 8 pt letter gutter: (4/12 * 6.85 - 8/72) / 0.625 (figure 4abc equal thirds)
 
 #' A label at the panel's left edge, on a horizontal reference line, haloed in white and never moved.
 .eis_edge_text <- function(y, label, vjust, colour)
   ggrepel::geom_text_repel(data = data.frame(y = y, label = label), aes(x = 0.42, y = .data$y, label = .data$label),
                            inherit.aes = FALSE, hjust = 0, vjust = vjust, colour = colour,
-                           size = pt_size(HOUSE_PT$dense), family = "Helvetica", force = 0, force_pull = 0,   # 5 pt: at 6 pt "99th" met the known-motor violin (tried 2026-11-09)
+                           size = pt_size(HOUSE_PT$dense), family = "Helvetica", force = 0, force_pull = 0,   # 5 pt: at 6 pt "99th" met the known-motor violin
                            max.iter = 0, min.segment.length = Inf, box.padding = 0, point.size = NA,
                            bg.colour = "white", bg.r = 0.15, seed = 1)
 
 panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
-  # "known VC" spelled out (aesthetic review 2026-11-04): the paper's word is "visceral / circulatory"
+  # "known VC" spelled out: the paper's word is "visceral / circulatory"
   grp_lab <- c(lm_motor = "known\nmotor", lm_vc = "known\nvisceral /\ncirculatory",
                none = "other\nefferents")
   d <- ct %>% filter(.data$evidence_class %in% c("lm_motor", "lm_vc", "none")) %>%
@@ -332,27 +323,24 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
     mutate(side = factor(if (is.na(thr)) NA_character_ else
                            ifelse(.data$dcv > thr, "above cut", "below cut"),
                          levels = c("below cut", "above cut")),
-           # SHORT key labels (aesthetic pass 2026-11-02): "MANC MN* name ... other name" ran 3 characters off the 5.3 in canvas; the legend names MANC
-           # "MN* name" read as code (aesthetic review 2026-11-04): the key now says what the name means
+           # Short key labels that say what the name means; the legend names MANC.
            named = factor(ifelse(.data$mn_manc, "MANC motor name", "other"),
                           levels = c("MANC motor name", "other")))
   sk <- .eis_known_stats(known, thr); su <- .eis_unknown_stats(other, thr)
-  # JITTER COMPUTED HERE, not by position_jitter(), so the repelled names below can point at the
+  # Jitter computed here, not by position_jitter(), so the repelled names below can point at the
   # same drawn positions (a jitter re-drawn inside the label layer lands somewhere else).
   set.seed(42)
   known$xj <- as.numeric(known$grp) + stats::runif(nrow(known), -0.16, 0.16)
   other$xj <- as.numeric(other$grp) + stats::runif(nrow(other), -0.16, 0.16)
-  # THE FLAGGED TYPES ARE NAMED (aesthetic review 2026-11-04: the lead says the cut flags motor-named
-  # types at endocrine-level loads, and none was named). Named: the MANC-MN types above the cut that BANC
-  # still calls motor -- the count the subtitle and the Results quote. Bold = DCV-rich (type median above
-  # the paper's BANC threshold), the paper-wide meaning of bold.
+  # The flagged types are named: the MANC-MN types above the cut that BANC still calls motor, the count the
+  # subtitle and the Results quote. Bold = DCV-rich (type median above the paper's BANC threshold), the
+  # paper-wide meaning of bold.
   paper_thr <- .eis_paper_threshold()
   nm <- other %>% filter(!is.na(thr), .data$mn_manc, .data$banc_class %in% "motor", .data$dcv > thr) %>%
     mutate(.face = ifelse(!is.na(paper_thr) & .data$dcv_np > paper_thr, "bold", "plain"),
            # a long name is written with spaces for its underscores and wrapped on the spaces into lines of <= 11
-           # characters; nothing is cut. ONE-BREAK WRAP REJECTED (2026-11-09 style pass, tried): "sternal adductor" alone
-           # is 16 characters and the name gutter holds ~11 at the dense size, so a two-line break clipped at the canvas
-           # edge. Underscores left at the line ends read as debris (S13 review 2026-11-28), so they are spaces now.
+           # characters; nothing is cut. A single break would not fit: "sternal adductor" alone
+           # is 16 characters and the name gutter holds ~11 at the dense size.
            .lab = vapply(.data$cell_type, function(n) {
              n <- gsub("_", " ", n)
              if (nchar(n) <= 11) return(n)
@@ -368,16 +356,12 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
     nm$.ly <- 10^(.top - .h / 2)
   }
   p <- ggplot(d, aes(.data$grp, .data$dcv))
-  # DCV PERCENTILE GUIDES AND THE PAPER'S DCV-RICH THRESHOLD (aesthetic review 2026-11-04): the axis is
-  # somatic DCV density, so the reader gets the paper's scale beside the fitted cut. Percentiles are of
-  # every scored BANC neuron (dotted); the paper's threshold is no longer drawn (see below). Lines are
-  # drawn UNDER the violins; their labels, with "fitted cut" (which left the right axis to make room
-  # for the names), are drawn LAST at the left edge so no violin covers them. A percentile label within
-  # 0.1 decade of either cut is dropped (its line stays): the 95th sat on the fitted cut.
-  # THE REFERENCE LINES STOP AT THE NAME GUTTER (aesthetic review 2026-11-04: the named types sat on the
-  # fitted-cut and 75th lines). Each line ends at EIS_LINE_END, so the gutter right of the third column holds
-  # only the names and, at the end of their lines, the "fitted cut" and "DCV-rich" labels -- which left the
-  # left edge, where their white halos clipped known-motor points.
+  # DCV percentile guides beside the fitted cut: the axis is somatic DCV density, so the reader gets the
+  # paper's scale. Percentiles are of every scored BANC neuron (dotted). Lines are drawn under the violins; their
+  # labels are drawn last so no violin covers them. A percentile label within 0.1 decade of the cut is dropped
+  # (its line stays).
+  # The reference lines stop at the name gutter: each line ends at EIS_LINE_END, so the gutter right of the third
+  # column holds only the names and, at the end of their lines, the "fitted cut" label.
   ref_lab <- NULL
   if (length(pct_ref)) {
     ref_all <- .pct_h_ref(pct_ref[is.finite(pct_ref)], c(50, 75, 95, 99))
@@ -387,10 +371,10 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
     ref_lab <- ref_all$lab
     ref_lab <- ref_lab[vapply(ref_lab$q, function(q) all(abs(log10(q) - log10(thr)) > 0.1, na.rm = TRUE), TRUE), ]
   }
-  # THE DASHED LINE IS NAMED IN THE KEY, not written on the plot (2026-11-09 style pass: no explanatory text on panels).
-  # ONLY THE FITTED CUT IS DRAWN (2026-11-28, coordinator ruling B): the paper's DCV-rich threshold is fitted on soma
-  # NP-DCV density and this axis is ALL-DCV soma density, so drawing it here would put two metrics on one
-  # axis. The NP comparison stays in the sidecar; bold names still mark the DCV-rich call (type median NP-DCV density).
+  # The dashed line is named in the key (no explanatory text on panels).
+  # Only the fitted cut is drawn: the paper's DCV-rich threshold is fitted on soma NP-DCV density and this axis is
+  # all-DCV soma density, so drawing it here would put two metrics on one axis. The NP comparison stays in the
+  # sidecar; bold names still mark the DCV-rich call (type median NP-DCV density).
   cut_kinds <- c(fitted = "fitted cut (all-DCV)")
   cuts <- data.frame(kind = factor("fitted", levels = names(cut_kinds)), y = thr)
   cuts <- cuts[is.finite(cuts$y), , drop = FALSE]
@@ -406,16 +390,15 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
                  colour = unname(paper.cols[["dark_grey"]]), linewidth = 0.3)
   p <- p +
     geom_point(data = known, aes(x = .data$xj), shape = 16, size = 1.4, alpha = 0.85, colour = "black") +
-    # FILLED shapes with a black stroke: the motor hue is pale, and as an open outline it vanished
-    # into the grey violin on the first build (seen in the PNG).
-    # new_scale_fill() BEFORE this layer: it renames the fill of every layer ADDED BEFORE it, so
-    # placed after the points it detached them from the side scale and they drew grey.
+    # Filled shapes with a black stroke: the motor hue is pale, and as an open outline it vanishes
+    # into the grey violin.
+    # new_scale_fill() before this layer: it renames the fill of every layer added before it, so
+    # placed after the points it would detach them from the side scale and they would draw grey.
     ggnewscale::new_scale_fill() +
     geom_point(data = other, aes(x = .data$xj, shape = .data$named, fill = .data$side),
                size = 1.5, stroke = 0.35, alpha = 0.95, colour = "black") +
-    # NAMES STACKED BY HAND IN THE GUTTER, ABOVE THE CUT, in the order of their points (aesthetic review 2026-11-04:
-    # ggrepel stacked them in a column far from their points, one below both cuts with no leader, and given a
-    # floor above the cut it printed them over each other). Lowest point, lowest name, so no two leaders cross;
+    # Names stacked by hand in the gutter, above the cut, in the order of their points (ggrepel stacks them far
+    # from their points or over each other). Lowest point, lowest name, so no two leaders cross;
     # each leader runs from its point to the name's left edge.
     geom_segment(data = nm, aes(x = .data$xj, y = .data$dcv, xend = EIS_LINE_END + 0.06, yend = .data$.ly),
                  inherit.aes = FALSE, colour = unname(paper.cols[["mid_grey"]]), linewidth = 0.3) +
@@ -429,33 +412,30 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
     scale_linetype_manual(values = c(fitted = "dashed"), labels = cut_kinds, name = NULL, drop = FALSE) +
     scale_shape_manual(values = c("MANC motor name" = 24, "other" = 21), name = NULL,
                        drop = FALSE) +
-    # THE SIDE OF THE CUT IS CARRIED BY COLOUR *AND* POSITION (above or below the dashed line),
+    # The side of the cut is carried by colour *and* position (above or below the dashed line),
     # so colour is never the only channel. The hues are the two classes the cut separates.
     scale_fill_manual(values = c("below cut" = unname(paper.cols[["motor"]]),
                                    "above cut" = unname(paper.cols[["ventral_nerve_cord_visceral_circulatory"]])),
-                        labels = c("below cut" = "below cut", "above cut" = "above cut"),   # the Doc legend: "Fill, side of the cut" (D-20)
+                        labels = c("below cut" = "below cut", "above cut" = "above cut"),   # the legend: "Fill, side of the cut"
                         name = NULL, drop = FALSE, na.translate = FALSE) +
-    # HOUSE STYLE (2026-10-21): both keys on ONE line (guide_house_keys), fill first.
-    # TWO KEY LINES KEPT (aesthetic review 2026-11-04 asked for one): the four keys on one line measured wider
-    # than the 3.43 in canvas and lost "named motor (MANC)" off the right edge; the row is x-aligned instead.
+    # House style: keys via guide_house_keys, fill first, on two lines: the four keys on one line are wider
+    # than the 3.43 in canvas.
     guides(shape = guide_house_keys(order = 2, nrow = 2, override.aes = list(size = 2, fill = "white")),
            fill = guide_house_keys(order = 1, nrow = 2, override.aes = list(size = 2, shape = 21)),
-           # the line key INSIDE, top-left over the empty space above the known-motor violin (a <= 3-level key may sit in
-           # free whitespace): at the bottom it was a third key column that ran off the 3.43 in canvas
+           # the line key inside, top-left over the empty space above the known-motor violin (a <= 3-level key may sit in
+           # free whitespace): at the bottom it would be a third key column off the 3.43 in canvas
            colour = guide_legend(order = 3, ncol = 1, position = "inside"),
            linetype = guide_legend(order = 3, ncol = 1, position = "inside")) +
-    # ylim: the shared one's top is headroom for an annotation the old (b) carried; this panel
-    # has none, so the top is the data maximum with a little air.
-    # top limit clears the highest point by more than a marker radius (aesthetic review 2026-10-21: the points
-    # sat on the frame); ticks in the house log form (0.1, not 0.100)
+    # ylim: the top is the data maximum with a little air, clearing the highest point by more than a marker
+    # radius; ticks in the house log form (0.1, not 0.100)
     scale_y_log10(limits = c(ylim[1], max(d$dcv, na.rm = TRUE) * 2.6), labels = log_labels_house) +   # x 2.6: headroom for the inside line key
     # room right of the third column for the named types (the "fitted cut" right-axis label moved inside)
     scale_x_discrete(expand = expansion(add = c(0.6, 1.75))) +
-    logticks_paper(sides = "l") +   # house black ticks (style spec 2026-11-09)
+    logticks_paper(sides = "l") +   # house black ticks
     theme_house(legend = "bottom") +
     theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
           # key anchored at the canvas's left edge, not centred under the panel: centred, its right column
-          # ran off the canvas (aesthetic review 2026-11-04)
+          # ran off the canvas
           legend.location = "plot", legend.justification = "left",
           legend.position.inside = c(0.01, 0.99), legend.justification.inside = c(0, 1),
           legend.key.width = grid::unit(.pu(10), "pt")) +
@@ -482,10 +462,10 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
 build_efferent_identity_split_panels <- function() {
   n <- .eis_neurons()
   ct <- .eis_types(n)
-  # THE CUT IS FITTED ON THE KNOWNS, then applied unchanged to the unknowns in (c). Fitting it
-  # here rather than reading data/thresholds/peptidergic_threshold.rds is ASB's ruling of 2026-09-28 and the
-  # reason is in .eis_fit_cut()'s header: the DCV-rich threshold is a peptidergic-vs-not
-  # calibration that lands on the known-motor MEDIAN, so it is not a motor/endocrine boundary.
+  # The cut is fitted on the knowns, then applied unchanged to the unknowns in (c). The reason for fitting it
+  # here rather than reading data/thresholds/peptidergic_threshold.rds is in .eis_fit_cut()'s header: the
+  # DCV-rich threshold is a peptidergic-vs-not calibration that lands on the known-motor median, so it is not a
+  # motor/endocrine boundary.
   fit <- .eis_fit_cut(ct[ct$evidence_class %in% c("lm_motor", "lm_vc"), ] |>
                         transform(grp = ifelse(evidence_class == "lm_vc", "vc", "motor")))
   thr <- fit$cut
@@ -497,9 +477,9 @@ build_efferent_identity_split_panels <- function() {
                 collapse = ", "), ")")
   ylim <- .eis_ylim(ct)
 
-  # ONE PANEL (ASB): the two splits are drawn as three columns of
+  # One panel: the two splits are drawn as three columns of
   # soma_dcv_efferent_identity_split_banc. The two split stems are not drawn; their
-  # SIDECARS are written, below, because numbers.R reads them by those stems.
+  # sidecars are written, below, because numbers.R reads them by those stems.
   pa <- panel_efferent_identity_split(ct, ylim, thr, pct_ref = banc.dcv.all$banc_soma_dcv_density)
   save_panel(pa, EIS_COMBINED, EIS_COMBINED_W, 3.15 + label_block_height(plot_label_text(pa), EIS_COMBINED_W),
              fig = EIS_FIG, h_main = 3.15)       # draws ~3.3 x 1.97 in, level with (b) and (c)
@@ -514,7 +494,7 @@ build_efferent_identity_split_panels <- function() {
   link <- function(x) file.path("figures", EIS_FIG, "links", x)
   b <- ct %>% filter(.data$evidence_class %in% c("lm_motor", "lm_vc"))
   sb <- .eis_known_stats(b, thr)
-  # the paper's threshold, READ, and what it would have called -- the evidence for fitting one
+  # the paper's threshold, read, and what it would have called -- the evidence for fitting one
   paper_thr <- .eis_paper_threshold()
   pm_above <- if (is.na(paper_thr)) NA_integer_
               else sum(b$dcv_np[b$evidence_class == "lm_motor"] > paper_thr, na.rm = TRUE)
@@ -545,7 +525,7 @@ build_efferent_identity_split_panels <- function() {
       if (is.null(fit)) "          (fit statistics unavailable)" else
         sprintf("          fit: AUC %.3f, sensitivity %.2f on known visceral, specificity %.2f on known motor.",
                 fit$auc, fit$sens, fit$spec),
-      # The count is read, not typed: it said 56 until CMU joined the known motor set (2026-10-12).
+      # The count is read, not typed.
       sprintf("          It is fitted on these %d known types and applied unchanged to the unknowns in",
               sum(ct$evidence_class %in% c("lm_motor", "lm_vc"))),
       sprintf("          (c), so (c)'s count is out-of-sample. %d types is a small fit: the SEPARATION",
@@ -612,15 +592,15 @@ build_efferent_identity_split_panels <- function() {
   allmn <- ct %>% filter(.data$mn_manc)
   all_above <- if (is.na(thr)) NA_integer_ else sum(allmn$dcv > thr)
   all_above_n <- if (is.na(thr)) NA_integer_ else sum(allmn$n_neurons[allmn$dcv > thr])
-  # THE STRICT NEURON COUNT, for the sidecar's own disclosure: how many individual neurons in
+  # The strict neuron count, for the sidecar's own disclosure: how many individual neurons in
   # the unknown set carry an MN* MANC name themselves, rather than belonging to a type that does.
   nn <- n %>% filter(!is.na(.data$banc_soma_dcv_density), .data$evidence_class == "none",
                      !is.na(.data$manc_cell_type), grepl("^MN", .data$manc_cell_type))
   strict <- list(named = nrow(nn),
                  above = if (is.na(thr)) NA_integer_
                          else sum(nn$cell_type %in% sc$mn_above_names))
-  # the known-set counts at the SAME fitted cut, so (c)'s closing caveat quotes a measurement
-  # rather than the word "half" -- which was true of the paper's threshold and is not of this cut.
+  # the known-set counts at the same fitted cut, so (c)'s closing caveat quotes a measurement
+  # rather than the word "half".
   sb2 <- sb
   # the cross-check the task supplied, recomputed from the annotation at BANC cell_type level
   x <- .eis_crosscheck(sc$mn_above_names)
@@ -716,7 +696,7 @@ build_efferent_identity_split_panels <- function() {
   en <- a %>% filter(!is.na(.data$manc_cell_type), grepl("^EN", .data$manc_cell_type),
                      .data$sc == "motor") %>%
     distinct(.data$manc_cell_type, .data$cell_type)
-  # EFFabg SPLITS BY NUMBER, NOT BY PREFIX (brief: 01-34 motor, 35-50 neurosecretory). The
+  # EFFabg splits by number, not by prefix (brief: 01-34 motor, 35-50 neurosecretory). The
   # check is whether the drawn above-threshold set contains both halves -- if it does, the
   # prefix alone cannot be used to decide which of them is mis-labelled.
   eff <- grep("^EFFabg[0-9]", above_names, value = TRUE)

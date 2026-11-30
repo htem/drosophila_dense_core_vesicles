@@ -1,7 +1,0 @@
-FAFB DCV-rich neurons with a measured primary neurite (>= 30 um, soma root) and >= 10 NP-DCVs on it: n = 6072 in 1816 types; UMAP hellinger, n_neighbors 30, min_dist 0.3, random_state 20261111; k-means k = 8
-soma-pile score log2(first / last fifth of the shape): median 2.31, IQR 1.31 to 3.35; null (caliber shuffle) median 0.10
-null: 3502 neurons with a cable table projected; share of real neurons in grid cells the null does not reach: 0.675 (all), 0.652 (the same 3502 neurons); cells with < 3 null points: 0.850
-share of real neurons with soma-pile score above the null's 95th percentile (1.68): 0.665
-L-R: 1518 types with both sides; mean L-R centroid distance 2.47 vs random pairings 3.19 (ratio 0.77; permutation p = 0.0010)
-FAFB vs BANC (BANC PREVIEW: >= 30 cohort positions, 3506 DCV-rich neurons projected into the FAFB map; types on fafb_cell_type): 796 shared types; mean centroid distance 2.48 vs random 2.85 (ratio 0.87; p = 0.0010); Spearman UMAP1 0.23, UMAP2 0.15, soma-pile score 0.22
-regions (k-means): 1: n 724, pile 4.10; 2: n 915, pile 2.47; 3: n 829, pile 0.62; 4: n 690, pile 3.45; 5: n 753, pile 0.85; 6: n 702, pile 3.59; 7: n 730, pile 2.28; 8: n 729, pile 2.12

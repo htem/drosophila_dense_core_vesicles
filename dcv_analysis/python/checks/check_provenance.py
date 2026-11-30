@@ -134,7 +134,7 @@ def main() -> int:
                 debts.append((path, confidence, producer))
 
     # A row whose path ends in "/" declares every file under that directory (the per-run output dirs such as
-    # data/derived/slnv_packets/ carry one row for the run; release audit 2026-11-14).
+    # data/derived/slnv_packets/ carry one row for the run).
     dir_rows = tuple(p for p in rows if p.endswith("/"))
     def declared_path(f):
         return f in rows or (bool(dir_rows) and f.startswith(dir_rows))
@@ -271,7 +271,7 @@ def main() -> int:
         return 1
 
     # Rows whose path does not exist: MOVED (the basename exists exactly once elsewhere, so the
-    # row is stale) or absent (often an O2-side artefact). Reported, never failed; gs:// and /n/
+    # row is out of date) or absent (often a cluster-side artefact). Reported, never failed; gs:// and /n/
     # paths are skipped. Paths are tested relative to the current directory: run from repo root.
     stale, gone = [], []
     for _p in sorted(rows):

@@ -1,8 +1,6 @@
 # writes data/derived/influence/al_neuromod_pin_check_unsigned_sil.csv (read by R/text/numbers.R).
 # Inputs: handoff/f6_W22_signed.npz and handoff/f6_setup22_sil.npz (gitignored scratch written by the figure 7 AL
 # pipeline: python/influence/al_neuromod_sweeps_sil.py / python/influence/neuromod_offpath.py name them). Run: NWORK=8 python3 python/influence/al_neuromod_pin_check.py
-# ONE EDIT on restore: the output path review/ -> data/derived/ (the prune moved review/ to data/derived/; every other
-# script was rewritten the same way). Otherwise identical to 536d2ba12 (2026-10-24).
 #
 """Which pin for the unsigned AL operator: 0.99 (the stated convention, used by the whole-brain screen) or
 0.852 (the signed operator's radius)? Decided by measurement (silencing rule: every sensory channel but the stimulated one is silenced): the spectral

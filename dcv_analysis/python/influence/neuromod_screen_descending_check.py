@@ -1,4 +1,4 @@
-"""Why do descending neurons crowd the labels of Figure 7h (f7sd_distribution)? (Doc comment, 2026-11-04)
+"""Why do descending neurons crowd the labels of Figure 7h (f7sd_distribution)?
 
 Figure 7h ranks every stable DCV-rich BANC cell type by the share of central-brain sensory drive its
 partners' gain change moves between sensory body parts. Six of the ten known-peptide types it labels

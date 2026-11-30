@@ -1,6 +1,6 @@
-# --- Figure S15 (antennal lobe), 2026-10-25 review and re-cut -------------------------------------------------
+# --- Figure S15 (antennal lobe) -------------------------------------------------------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df`), right after numbers_afferent.R. The rows the S13 legend
-# and the antennal lobe Results paragraph quote that numbers_antennal_lobe.R (2026-10-24, al_*) does not already
+# and the antennal lobe Results paragraph quote that numbers_antennal_lobe.R (al_*) does not already
 # carry. Prefix s15al_. From data/derived/al/* (R/analysis/al_dcv_questions.R, R/analysis/al_dcv_reference.R); the
 # receptor-neuron fold and its interval come from the panel's own helper (al_rn_fold(), panels_al_dcv_questions.R),
 # so the legend and panel (f) cannot disagree. Review: data/derived/al_s15_review.md. A missing table SKIPS the rows.
@@ -32,7 +32,7 @@ local({
     put(sprintf("s15al_rn_sd_%s", tolower(ds)), f2(s[["RN"]]), sprintf("The same over receptor neurons (pooled olfactory, hygro-, thermosensory), %s.", ds))
   }
   # (d) LN types
-  # CELL types: connectivity types (`_` + lower-case letter) pooled, as in panel_al_ln_types (ASB 2026-11-02)
+  # CELL types: connectivity types (`_` + lower-case letter) pooled, as in panel_al_ln_types
   dl <- d[d$class == "LN" & d$density > 0, ]; dl$cell_type <- sub("_[a-z]$", "", dl$cell_type)
   t <- stats::aggregate(density ~ dataset + cell_type, dl, function(v) if (length(v) >= 2) stats::median(v) else NA)
   w <- stats::reshape(t, idvar = "cell_type", timevar = "dataset", direction = "wide"); w <- w[stats::complete.cases(w), ]

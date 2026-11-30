@@ -1,12 +1,12 @@
-# ==== Figure S22 (h): are the large neuromodulation effects ON the shortest sensory -> readout path? ====
-# Tests figure 7's claim (ASB 2026-10-18) that modulation can redirect sensory-to-readout flow even
-# when neither the DCV-rich modulator nor its direct targets lie on the shortest path.
+# ==== Figure S22 (h): are the large neuromodulation effects on the shortest sensory -> readout path? ====
+# Tests whether modulation can redirect sensory-to-readout flow even when neither the DCV-rich modulator
+# nor its direct targets lie on the shortest path.
 # Input: data/derived/influence/neuromod_offpath_{summary,examples}.csv from python/influence/neuromod_offpath.py.
 # Each effect (modulator m; partners P whose inputs are gained x1.34; channel k -> readout r) is
 # classed on the model's silenced, thresholded graph as:
-#   ON-PATH-MODULATOR  a neuron of m is on the path;
-#   ON-PATH-PARTNER    m is not, a partner is (an edge INTO a partner is on the path: the gain rule);
-#   OFF-PATH           neither.
+#   on-path modulator  a neuron of m is on the path;
+#   on-path partner    m is not, a partner is (an edge into a partner is on the path: the gain rule);
+#   off-path           neither.
 # Facets: path = all fewest-hop paths, or the single strongest path (sum of -log W). Bars compare the
 # top 10% of |effect| per experiment with the rest. Effect sizes: AL = |rank change| of k among 61
 # channels; FAFB screen and BANC clusters = |change in k's share of the readout's drive|, pp.
@@ -54,7 +54,7 @@ build_f7op_offpath <- function() {
     ggplot2::scale_fill_manual(values = cols, labels = F6OP_LABELS, name = NULL, guide = guide_house_keys(nrow = 2)) +
     ggplot2::scale_y_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = c(0, 0)) +
     ggplot2::labs(x = "top 10% (T) vs rest (R)", y = "fraction of effects") +
-    ggplot2::theme(strip.text = ggplot2::element_text(face = "plain"),   # plain (ASB 2026-11-12: no bold titles on plots)
+    ggplot2::theme(strip.text = ggplot2::element_text(face = "plain"),   # plain: no bold titles on plots
                    strip.text.y = ggplot2::element_text(angle = -90, hjust = 0.5, face = "plain"),
                    panel.spacing.x = grid::unit(.pu(4), "pt"), panel.spacing.y = grid::unit(.pu(7), "pt"))
 }

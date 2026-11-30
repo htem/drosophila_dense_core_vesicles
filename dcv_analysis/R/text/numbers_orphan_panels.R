@@ -1,12 +1,10 @@
-# --- Numbers once PARSED from the stats sidecars of panels that are on no page (2026-10-25) ---
-# Sourced by R/text/numbers.R (local = TRUE). ASB: "Calculations for dynamic numbers of the gdoc
-# should be consolidated as far as possible into numbers.R." Each helper below computes, from the
-# data its panel's producer reads, a value numbers.R used to grep out of that panel's
-# `*_stats.txt`, so the panel can retire without taking the number with it (they retired 2026-10-25). The producer is named
+# --- Numbers computed from the data behind analyses that have no figure panel ---
+# Sourced by R/text/numbers.R (local = TRUE). Dynamic manuscript numbers are computed in numbers.R, not
+# parsed from sidecars. Each helper below computes a value from the data its producer reads. The producer is named
 # on each helper; where a producer's compute function is PURE it is evaluated from the producer
 # file itself (one implementation), otherwise the few lines are reimplemented here.
-# EVERY MISSING INPUT WARNS AND RETURNS NA/NULL; the caller then SKIPS the row (numbers.R's
-# carry-forward keeps the last value, loudly). Nothing here falls back to a sidecar.
+# Every missing input warns and returns NA/NULL; the caller then skips the row (numbers.R's
+# carry-forward keeps the last value, with a warning). Nothing here falls back to a sidecar.
 # Defines functions only; no I/O happens at source time.
 
 # Evaluate a producer file's DEFINITIONS into a fresh environment, skipping its top-level
@@ -32,14 +30,11 @@
 }
 
 # ---- cx_np_expr_dcv_rho: Allen CX type-II types, detection fraction vs median soma DCV DENSITY ---
-# Producer was R/figures/panels_allen_cx_np_expression.R build_allen_cx_np_panel(), deleted with its
-# panel on 2026-10-25 (git history); this is now the only implementation. Same inputs, same
-# join: x = fraction of the type's cells with >= 1 read of >= 1 curated neuropeptide gene
+# This is the only implementation. Join: x = fraction of the type's cells with >= 1 read of >= 1 curated neuropeptide gene
 # (np_celltype_peptide_fraction.csv, arm CX), for labels that also carry a census (non-machinery)
 # row; y = median soma_dcv_density of the FAFB neurons of the label's member types ("FB6E, FB7E"
 # pools both; a trailing "*" is the atlas's uncertain-call mark), soma_dcv_density > 0.
-# DENSITY, not the count the retired panel drew (ASB 2026-10-25; house rule: transcriptomics
-# comparisons use density, since cp10k is a concentration).
+# Density, not count (house rule: transcriptomics comparisons use density, since cp10k is a concentration).
 .cx_np_rho <- function() {
   cx_ex <- "data/single_cell/allen_cx_typeII_np_expression.csv"
   cx_fr <- "data/derived/single_cell/np_celltype_peptide_fraction.csv"
@@ -143,8 +138,7 @@
 }
 
 # ---- community_*_types_*: motor / neuroendocrine cell types per figure 2(k) community -------------
-# Drawn until 2026-10-25 by R/figures/panels_appearance_cluster_identity.R .s12_count_panel() (retired), from the bank
-# data/derived/dcv_appearance/cluster_identity_types.csv (O2 script figure5_cluster_identity.py). Returns
+# From the bank data/derived/dcv_appearance/cluster_identity_types.csv (O2 script figure5_cluster_identity.py). Returns
 # c(focal = most types in one community, total) or c(NA, NA). Cross-checked against the stats
 # bank's total, as the panel does; a disagreement means two producer runs and SKIPS the rows.
 
@@ -159,9 +153,7 @@
   tab <- env$ol_column_dcv_table(write = FALSE)
   if (is.null(tab)) return(out)
   r <- lapply(split(tab, tab$model), env$.ol_lr_rho)
-  cm <- r[["cell model (whole arbor)"]] %||% r[["cell model (whole arbour)"]]  # US spelling since 2026-10-31; old sidecars carry the UK form
-  # (the `sm <-` assignment below had been swallowed into the comment above by 7ffef318e, so numbers.R died
-  # with "object 'sm' not found"; restored on its own line 2026-11-01)
+  cm <- r[["cell model (whole arbor)"]] %||% r[["cell model (whole arbour)"]]  # the model label may carry either spelling
   sm <- r[["soma model (cell body)"]]
   if (!is.null(cm)) out$cell <- unname(cm["rho"])
   if (!is.null(sm)) { out$soma <- unname(sm["rho"]); out$soma_den <- unname(sm["rho_den"]) }
@@ -169,8 +161,7 @@
 }
 
 # ---- s8e_*: the pilot encoder's bilateral test, tight block --------------------------------------
-# Drawn until 2026-10-25 by R/figures/panels_appearance_verification.R build_figure5_s10_encoder_lr(arm =
-# "wide_ctx", block = "tight") (retired; git history), from O2 script pilot_lr_test.py's per-type rank table. Returns
+# Arm "wide_ctx", block "tight", from O2 script pilot_lr_test.py's per-type rank table. Returns
 # list(types, k, n) = types in the test, held-out types ranked top-1, held-out types; or NULL.
 .pilot_lr_counts <- function(arm = "wide_ctx", block = "tight") {
   f <- sprintf("figures/figure_2/links/pilot_lr_similarity_%s_ranks.csv", arm)

@@ -6,7 +6,7 @@
 # plus nUMI and nGene. The cord arm reads the Cachero loom directly in python.
 # Per cell, not per-hemilineage means, because the calibration asks what PROPORTION of each
 # population clears one global threshold. cp10k everywhere (brain from the `counts` layer, not
-# Seurat's log1p `data` layer) so a cord-fitted threshold can transfer (ASB, 2026-09-09); any
+# Seurat's log1p `data` layer) so a cord-fitted threshold can transfer; any
 # fallback to `data` is recorded in the `normalisation` column and warned about.
 # Brain pooling map: copied from population_dcv_rich_fraction.R -- if you change one, change both.
 #
@@ -27,7 +27,7 @@ scored_genes <- function(limit_gene = "amon", max_q = 0.05) {
   if (!file.exists(SCAN))
     stop("percell_machinery_brain_optic: ", SCAN, " ABSENT -- refusing to guess a gene list")
   s <- readr::read_csv(SCAN, show_col_types = FALSE, progress = FALSE)
-  # MUST MATCH top_correlates() in python/single_cell/three_region_rule_calibration.py EXACTLY, or genes are
+  # Must match top_correlates() in python/single_cell/three_region_rule_calibration.py exactly, or genes are
   # scored in the cord only. If you change one, change both.
   .rho <- if ("rho_dcv_density" %in% names(s)) "rho_dcv_density" else "rho_dcv_count"
   lim <- s[[.rho]][s$gene == limit_gene]
@@ -206,8 +206,8 @@ if (!is.null(op_raw)) {
   } else {
     op <- op %>% dplyr::mutate(unit = .data$type)
   }
-  # Comma-separated names (one cluster spanning several connectome types) are KEPT verbatim;
-  # the calibration pools both sides of them, per ASB 2026-09-08.
+  # Comma-separated names (one cluster spanning several connectome types) are kept verbatim;
+  # the calibration pools both sides of them.
   gcols <- setdiff(names(op), c("type", "barcode", "unit", "nUMI", "nGene", "class", "time"))
   op <- op %>%
     dplyr::transmute(region = "optic lobe", population = .data$unit,

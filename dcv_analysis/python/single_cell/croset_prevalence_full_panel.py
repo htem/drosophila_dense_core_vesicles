@@ -21,8 +21,7 @@ Run:     python3 python/single_cell/croset_prevalence_full_panel.py [--panels-di
          Compares each region with the committed file. The CSV is written only if it is absent, or with --write.
          A region whose inputs are missing is reported and skipped (no write without --write); with --write its
          committed rows are carried over unchanged, so an incomplete run never drops a region.
-Vintage: logic from the session cells that wrote the committed file (claude-science frame e328eadc, idx 196-204,
-         2026-09-21). Re-run 2026-11-19 on the laptop: adult_central_brain 52/52 genes, n = 167,343, max |diff|
+Vintage: reproduces the committed file: adult_central_brain 52/52 genes, n = 167,343, max |diff|
          1.8e-15; pupal_nerve_cord 54/54, n = 302,765, max |diff| 2.2e-16 (float summation order); pupal_optic_lobe
          54/54, n = 162,709, max |diff| 2.2e-16, from the public GEO GSE156455 _main files plus the per-cell table
          python/single_cell/optic_lobe_np_rich.py writes from them (that run also reproduced data/derived/optic_lobe/kurmangaliyev_np_rich.csv
@@ -42,7 +41,7 @@ FLAG = {"spab", "Nplp1", "Nplp2", "Nplp3", "Nplp4", "CG14075", "jeb"}
 FLAG_WHY = {"spab": "secreted signalling protein? (ASB)", "Nplp1": "secreted signalling protein? (ASB)",
             "Nplp2": "Nplp family, same doubt", "Nplp3": "Nplp family, same doubt", "Nplp4": "Nplp family, same doubt",
             "CG14075": "marmite; secreted signalling protein? (ASB)", "jeb": "Alk ligand, not a neuropeptide"}
-# genes kept in each panel parquet (as the session built them; the extra markers are for croset_replication.py)
+# genes kept in each panel parquet (the extra markers are for croset_replication.py)
 OPTIC_WANT = sorted(set(PANEL) | {"CG14075", "amon", "Pal2", "7B2", "VAChT", "VGlut", "Gad1", "repo", "nrv2", "jeb"})
 CORD_WANT = sorted(set(PANEL) | {"CG14075", "amon", "Pal2", "7B2", "jeb"})
 N_OPTIC_CELLS = 193727
@@ -170,7 +169,7 @@ def main():
         print("all three regions re-run and matching (to 1e-9):", identical)
         if a.write:
             # Never drop a region that was not re-run: carry its committed rows over, in the committed order
-            # (review 2026-11-19; on the laptop the optic inputs are placeholders, so --write would lose 54 rows).
+            # (where the optic inputs are placeholders, --write would otherwise lose 54 rows).
             missing = [r for r in old.region.unique() if r not in set(new.region)]
             if missing:
                 print("WARNING: --write on an incomplete run: committed rows carried over for", missing)

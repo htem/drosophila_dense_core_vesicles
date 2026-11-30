@@ -1,21 +1,20 @@
-"""Bring KMD's whole-cell map bins off origin/kmd into a table R can read.
+"""Bring the whole-cell map bins off origin/kmd into a table R can read.
 
 Figure 1's two whole-cell maps (cell_dcv_vesicle_map_{fafb,banc}) draw these bins. They come from one
 streaming pass over each dataset's v2 whole-cell export on O2 (figures/from_authors/from_kmd/scripts/
 cell_stream_fafb.py on origin/kmd): every vesicle once, at its widest section (`is_rep`), in a 3D histogram
 of isotropic bins, then the MAXIMUM over the slabs along the viewing axis. The export is 19-20 GB per dataset,
-so the laptop cannot re-bin it; the 2D result is 70-80 KB.
+so it is not re-binned locally; the 2D result is 70-80 KB.
 
 Writes data/derived/maps/cell_dcv_map_bins.csv (one row per occupied bin) and cell_dcv_map_totals.csv.
-NB cnt.sum() is the sum of per-column MAXIMA, not a detection count (KMD's sidecars printed it as "vesicles",
-15,752,499 for FAFB); the real count is the per-root table's n_vesicles, 211,439,033 for FAFB.
+NB cnt.sum() is the sum of per-column MAXIMA, not a detection count (15,752,499 for FAFB); the real count is the per-root table's n_vesicles, 211,439,033 for FAFB.
 
     python3 python/process/import_kmd_cell_map_bins.py
 """
 import io, subprocess
 import numpy as np, pandas as pd
 
-COMMIT = "4ba534000"   # the origin/kmd commit of KMD's figure-1 rebuild; these files last changed before it
+COMMIT = "4ba534000"   # the origin/kmd commit the files are read from; they last changed before it
 DIR = "figures/from_authors/from_kmd/data"
 
 

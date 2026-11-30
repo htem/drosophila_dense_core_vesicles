@@ -1,7 +1,7 @@
 ########################################################################
 #### Mushroom-body cell types: Aso 2019 expression vs somatic DCV     ####
 ########################################################################
-# COMPUTE HELPERS ONLY, kept for R/text/numbers.R (.mb_arm in R/text/numbers_orphan_panels.R loads
+# Compute helpers only, for R/text/numbers.R (.mb_arm in R/text/numbers_orphan_panels.R loads
 # these definitions: mb_np_expression_data(), MB_EXPR). No panel is drawn from this file.
 # Mushroom-body cell types from Aso et al. 2019 (eLife 49257, GSE139889; bulk RNA-seq of FACS-sorted
 # split-GAL4 types) against FAFB soma DCV density. Each sample is already one MB type, mapped to

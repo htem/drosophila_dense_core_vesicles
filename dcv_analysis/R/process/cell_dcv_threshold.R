@@ -3,32 +3,32 @@
 ########################################################################
 # Sensory afferents have peripheral somata, so the soma model cannot score them. This fits a
 # separate DCV-rich cut on a cell-DCV metric measured on the AXON (an afferent in the volume is
-# axon), as ASB specified (2026-08-05): positives = neurons of soma-DCV DCV-rich cell types (soma NP-DCV density),
+# axon): positives = neurons of soma-DCV DCV-rich cell types (on soma NP-DCV density),
 # negatives = clearly poor types, cut = Youden's J at cell-type level, mirroring
 # R/process/compute_threshold.R. The fitted cut is then applied to sensory cell types.
 # Inputs:  data/fafb/fafb_783_axonal_dcv_density.csv (R/process/axonal_dcv_density.R) or, for
 #          BANC, data/banc/banc_888_axonal_dcv_density.csv (O2 script banc_cell_compartments.py);
 #          data/thresholds/peptidergic_threshold.rds; fafb.meta / banc.dcv / banc.meta.all.
 # Outputs: data/thresholds/cell_dcv_threshold.rds (FAFB), data/thresholds/cell_dcv_threshold_banc.rds (BANC).
-# Each dataset gets its own cut (ASB, 2026-10-23), as for the soma threshold.
+# Each dataset gets its own cut, as for the soma threshold.
 #   Rscript R/process/cell_dcv_threshold.R          # fits both (build_paper.sh stage 1b)
 # NB sourcing this file at top level also runs both fits (see the guard at the end).
 
 suppressMessages({ library(dplyr); library(arrow) })
 
-# The metric, carried in the saved object. Per unit axonal VOLUME (ASB, 2026-08-28), so a thick
+# The metric, carried in the saved object. Per unit axonal VOLUME, so a thick
 # and a thin axon are not charged alike; the per-cable alternative is also scored and its AUC
-# saved. (The older synapse-coverage fraction was retired: it divided by presynapse count.)
+# saved. (A synapse-coverage fraction is not used: it divides by presynapse count.)
 CDT_METRIC     <- "dcv_per_um3_axon"
 CDT_METRIC_ALT <- "dcv_per_um_axon"
 CDT_METRIC_LONG <- c(
   dcv_per_um3_axon = "axonal cell-DCV detections per cubic micrometre of axonal volume (L2 volume, split by SWC frustum)",
   dcv_per_um_axon  = "axonal cell-DCV detections per micrometre of axonal cable (split SWC)")
-# FAFB cell DCV is the v2 model only (R/startup/cell_dcv_source.R); see axonal_dcv_density.R.
+# FAFB cell DCV: one model (R/startup/cell_dcv_source.R); see axonal_dcv_density.R.
 CDT_OUT     <- "data/thresholds/cell_dcv_threshold.rds"
 CDT_DENSITY <- "data/fafb/fafb_783_axonal_dcv_density.csv"
 
-# BANC has one model (the v2 whole-cell export); nothing to pin.
+# BANC has one model (the whole-cell export); nothing to pin.
 CDT_DENSITY_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
 CDT_OUT_BANC     <- "data/thresholds/cell_dcv_threshold_banc.rds"
 
@@ -38,7 +38,7 @@ CDT_OUT_BANC     <- "data/thresholds/cell_dcv_threshold_banc.rds"
 .cdt_banc_groups <- function(den) {
   if (!exists("banc.dcv") || !exists("banc.meta.all"))
     stop("cell_dcv_threshold(banc): banc.dcv / banc.meta.all not loaded -- source R/startup/load_meta.R.")
-  # soma NP-DCV density and its cut; dcv_rich_cut() stops on a threshold RDS fitted on all-DCV density
+  # soma NP-DCV density and its cut; dcv_rich_cut() stops on an RDS fitted on another metric
   rc <- dcv_rich_cut("banc")
   cut <- rc$cut; dc <- rc$col
   if (!dc %in% names(banc.dcv)) stop("cell_dcv_threshold(banc): banc.dcv has no `", dc, "` (NP-DCV soma density).")
@@ -137,9 +137,9 @@ compute_cell_dcv_threshold <- function(dataset = c("fafb", "banc")) {
       dplyr::mutate(cell_type = dplyr::if_else(is.na(.ct), NA_character_, .ct)) %>%
       dplyr::select(-.ct) %>%
       dplyr::filter(!is.na(cell_type), cell_type != "")
-    # RE-GROUPED HERE ON THE CURRENT SOMA CALL (soma NP-DCV density), by the BANC rule: DCV-rich = type
-    # median above the cut, clearly poor = below half of it, n >= 2. The density table's `grp` was drawn on O2 under the
-    # all-DCV cut; its measured neurons are re-labelled, not re-sampled (a fresh O2 run of axonal_dcv_density.R re-samples).
+    # Re-grouped here on the soma call (soma NP-DCV density), by the BANC rule: DCV-rich = type median above the cut,
+    # clearly poor = below half of it, n >= 2. The density table's `grp` was drawn on O2 under the all-DCV cut; its
+    # measured neurons are re-labelled, not re-sampled (a fresh O2 run of axonal_dcv_density.R re-samples).
     # Sensory rows keep their label.
     rc <- dcv_rich_cut("fafb")
     if (!rc$col %in% names(fafb.meta)) stop("cell_dcv_threshold(fafb): fafb.meta has no `", rc$col, "` (NP-DCV soma density).")
@@ -202,9 +202,8 @@ compute_cell_dcv_threshold <- function(dataset = c("fafb", "banc")) {
               sensory_ids = unique(as.character(cov$id[cov$grp == "sensory" & !is.na(cov[[CDT_METRIC]])])),
               n_sensory_types = nrow(sens), n_sensory_rich = sum(sens$dcv_rich))
   # Stamp the model the cut was fitted on; consumers check it with assert_cell_dcv_model()
-  # (R/startup/cell_dcv_source.R) so a v1 cut is never applied to v2 densities.
-  # source the version helper rather than stamping NA when it happens not to be loaded: the FAFB cut
-  # fitted 2026-10-23 carries NA for exactly that reason
+  # (R/startup/cell_dcv_source.R) so a cut is never applied to densities from another model.
+  # Source the version helper if it is not loaded, rather than stamping NA.
   if (!exists("cell_dcv_version")) source("R/startup/cell_dcv_source.R")
   out$cell_dcv_model <- if (dataset == "banc") "banc_v2" else cell_dcv_version()
   out$fitted_at <- as.character(Sys.time())
@@ -216,7 +215,7 @@ compute_cell_dcv_threshold <- function(dataset = c("fafb", "banc")) {
 
 
 #' Drop FAFB sensory NEURONS whose BANC counterpart (per-neuron `fafb_match`) is an ascending
-#' interneuron: its soma is in the nerve cord, so it is not an afferent (ASB, 2026-08-05).
+#' interneuron: its soma is in the nerve cord, so it is not an afferent.
 #' Per neuron, not per type, so real types such as LgAG1 survive and are re-resolved from their
 #' remaining members. Returns `cov` minus those rows, with their ids in attr "dropped_ids".
 .drop_misassigned_sensory_neurons <- function(cov) {
@@ -241,10 +240,10 @@ compute_cell_dcv_threshold <- function(dataset = c("fafb", "banc")) {
 }
 
 
-#' Resolve FAFB sensory cell-type names against BANC (ASB, 2026-08-05). Input: per-type table
+#' Resolve FAFB sensory cell-type names against BANC. Input: per-type table
 #' (cell_type, f, n); output: the same with BANC names, unresolvable SA_ types dropped and
 #' same-name types merged.
-#' SA_ types are now resolved upstream in fafb_load_meta.R, so normally none reach here; the
+#' SA_ types are resolved upstream in fafb_load_meta.R, so normally none reach here; the
 #' SA_ branch remains as a fallback. CB* types are kept: their BANC matches are all `sensory`.
 .resolve_sensory_names <- function(sens) {
   sens$fafb_name <- sens$cell_type

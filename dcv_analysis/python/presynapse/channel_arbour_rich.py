@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Producer for data/derived/presynapse/channel_arbour_rich.csv, read by cell_dcv_axon_dendrite_channel_fafb (S11).
 
-The committed table (55ca13d6a) had no recorded producer. Its rule is in the panel's own comment
+The rule is in the panel's own comment
 (R/figures/panels_axon_dendrite_channel.R): a type enters if it is DCV+ (above the pooled upper tertile) in its axon OR
 its dendrite. Input is python/presynapse/dcv_load_channel_calibration.py's every-type table, so this runs after that script.
 

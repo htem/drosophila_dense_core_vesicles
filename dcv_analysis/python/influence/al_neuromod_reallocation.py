@@ -1,6 +1,6 @@
 """Figure 7 (antennal lobe): drive reallocated by raising a modulator's partners' gain, from the cached solves.
 
-Ramin Khajeh / ASB (2026-11-12): Figure 7 reports ONE measure, the reallocation of a readout's sensory drive
+Figure 7 reports ONE measure, the reallocation of a readout's sensory drive
 among the sensory channels, the measure the BANC panels (Figure 7h-j) already use. For each readout neuron n and
 sensory channel k, p_nk is channel k's share of n's summed steady-state influence over the 61 channels:
     p_nk = x_nk / sum_j x_nj,      R_n = 1/2 * sum_k |p'_nk - p_nk| * 100%   (drive reallocated)
@@ -50,7 +50,7 @@ cat = CAT.reindex(chan).to_numpy()
 
 MODS = sorted(FL.modulator.unique())
 assert len(MODS) == 20, MODS
-# extra modulators solved on the same operator by python/influence/al_neuromod_extra_modulators.py (TRN_VP3b, ASB 2026-11-12)
+# extra modulators solved on the same operator by python/influence/al_neuromod_extra_modulators.py (TRN_VP3b)
 XU = np.load(B + "handoff/f7_extra_mods_unsigned_sil.npz", allow_pickle=True)
 assert np.array_equal(np.asarray(XU["ro"]), np.asarray(U["ro"])), "extra solves use different readout rows"
 XMODS = [str(m) for m in XU["mods"]]
@@ -129,7 +129,7 @@ if len(chk) != 20 or err > 1e-6:
 M = M.merge(NSET, left_on="modulator", right_index=True, how="left")
 M.to_csv(B + "data/derived/influence/al_neuromod_realloc_by_modulator.csv", index=False)
 C.to_csv(B + "data/derived/influence/al_neuromod_realloc_by_category.csv", index=False)
-pd.DataFrame(rows_g).to_csv(B + "data/derived/influence/al_neuromod_realloc_by_channel.csv", index=False)   # Figure 7d (glomerulus level, ASB 2026-11-12)
+pd.DataFrame(rows_g).to_csv(B + "data/derived/influence/al_neuromod_realloc_by_channel.csv", index=False)   # Figure 7d (glomerulus level)
 
 # the MIP example: lLN2P_b partners' gain raised and lowered
 rows_e = []
@@ -144,7 +144,7 @@ for g, d in [("1.3416", "raised"), ("0.7454", "lowered")]:
 E = pd.DataFrame(rows_e)
 E.to_csv(B + "data/derived/influence/al_neuromod_realloc_mip.csv", index=False)
 
-# ---- rank versus reallocation (ASB 2026-11-12: one measure in the main figure, the other in S21, both interpreted) ----
+# ---- rank versus reallocation (one measure in the main figure, the other in S21) ----
 # Rank departure (1 - Spearman rho of a neuron's channel vector before/after, al_neuromod_lhon_vs_kc_within_neuron_unsigned_sil.csv)
 # weighs every channel equally; drive reallocated weighs channels by share. Why they order the two readouts differently:
 # how many channels drive a readout neuron. Effective number of channels = 1 / sum_k p_k^2 at baseline (neurons with no drive

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Which senses each shared connectivity group (SCG) moves drive toward, and where (Figure 7e, f; ASB 2026-11-22).
+"""Which senses each shared connectivity group (SCG) moves drive toward, and where (Figure 7e, f).
 
-ASB: the SCG section should say "which drives are reallocated by which cell types/SCGs, and so how DCV-rich modulators act in
-network-specific ways". This script only SUMMARIZES tables that already exist; it solves nothing.
+It summarises which drives are reallocated by which cell types/SCGs, and so how DCV-rich modulators act in
+network-specific ways. This script only summarises tables that already exist; it solves nothing.
 
 Inputs
   data/derived/influence/neuromod_cluster_sensory_effector_flow_unsigned_sil.csv   (python/influence/neuromod_cluster_flow_unsigned_sil.py): for each SCG whose
@@ -72,9 +72,8 @@ by_scg.to_csv(os.path.join(D, "influence/scg_shift_by_scg.csv"))
 by_t = pd.DataFrame({"mean_moved_pp": M.mean(axis=0), "effective_senses": enc[M.columns], "top_sense": base.idxmax(axis=1)[M.columns],
                      "top_share": base.max(axis=1)[M.columns], "n_scg_largest_here": M.idxmax(axis=1).value_counts().reindex(M.columns).fillna(0).astype(int)})
 by_t.sort_values("mean_moved_pp", ascending=False).to_csv(os.path.join(D, "scg_shift_by_target.csv"))
-# Examples the Results and the Figure 7 legend name, in the refit clustering (laptop1 2d3579ff2; ASB: new clusters, new
-# names, nothing inherited). Ids are those of the refit; values are re-solved. Chosen 2026-11-29 as the refit groups that carry the same
-# effect the text names (antennal lobe local C32; proboscis motor and leg premotor C8; pharyngeal and neurosecretory C2; the
+# Examples the Results and the Figure 7 legend name, in the refit clustering (cluster ids are those of the refit; values are
+# re-solved). Chosen as the groups that carry the effect the text names (antennal lobe local C32; proboscis motor and leg premotor C8; pharyngeal and neurosecretory C2; the
 # neurosecretory groups C1, C13, C12 at the retrocerebral complex; abdominal C4, C5; accessory medulla clock C14).
 EX = [("C32", "antenna", "CX output"), ("C32", "antenna", "circadian neurons"), ("C32", "antenna", "corpus_allatum (visceral)"), ("C32", "retina", "CX input"),
       ("C8", "middle_leg", "CX output"), ("C8", "antenna", "CX output"),

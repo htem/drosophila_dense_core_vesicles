@@ -1,10 +1,10 @@
 ########################################################################
 #### neurite_trunk_measure.R -- NP-DCVs along the TRUNK (primary neurite  ####
 #### + linker, soma to where the arbour starts), shared FAFB/BANC     ####
-#### format (figure 3 panel d, ASB 2026-11-10)                       ####
+#### format (figure 3 panel d)                                      ####
 ########################################################################
 #
-# QUESTION (ASB). Along the trunk, do NP-DCVs sit in PACKETS at intervals (IPC / m_NSC_DILP: clumps spaced down the
+# QUESTION. Along the trunk, do NP-DCVs sit in PACKETS at intervals (IPC / m_NSC_DILP: clumps spaced down the
 # trunk), in a continuous STREAM, or SPECKLED? This producer writes the positions; R/analysis/neurite_trunk_waves.R scores
 # them. Static EM cannot show motion: the tables describe placement only.
 #
@@ -17,12 +17,12 @@
 #             points do not end the trunk: the FAFB soma is a hub of skeleton spokes (m_NSC_DILP roots: median 18.5
 #             children over the 18 IPCs), and counting them ended 9 of 18 IPC trunks at the soma.
 #   X         (ties in the median |end difference|, within 0.5 um, go to the largest share within 5 um)
-#             SHARED_X = 0.17 in FAFB and BANC (coordinator decision 2026-11-10, final: keep the X both datasets were
-#             measured at; FAFB optimum 0.17, BANC optimum 0.15 at 22.51 vs 22.79 um median end difference, a flat curve). Stage `choosex` still writes each dataset's
+#             SHARED_X = 0.17 in FAFB and BANC (one X for both datasets; FAFB optimum 0.17, BANC optimum 0.15 at
+#             22.51 vs 22.79 um median end difference, a flat curve). Stage `choosex` still writes each dataset's
 #             agreement table and its own optimum (chosen_x.txt) for the record; `measure` uses SHARED_X unless
 #             F3R_TRUNK_X is set.
 #   s         path distance from the soma exclusion edge; NP-DCVs take their nearest 0.5-um piece of the whole
-#             neuron and are kept when it is a kept trunk piece (NOT a5's nearest KEPT piece, which piled NP-DCVs just
+#             neuron and are kept when it is a kept trunk piece (not the nearest kept piece, which would pile NP-DCVs just
 #             outside the 10-um soma cut onto s = 0).
 #   cohort    also requires a soma root: neurons whose soma lies outside the volume (flow afferent, ascending,
 #             sensory classes) are measured but left out (root_is_soma column).
@@ -32,7 +32,7 @@
 #         >= 50 NP-DCVs in total and an SWC is measured; the all-neuron table keeps the status of each.
 #
 # STAGES (heavy ones on O2; F3R_TRUNK_OUT = output dir, default $DCV_SSL_DATA1/f3r_trunk/<ds>)
-#   soma    <ds>                       laptop, FAFB: soma centres from the soma-model detections (positions only)
+#   soma    <ds>                       local, FAFB: soma centres from the soma-model detections (positions only)
 #   prep    <ds> <ntask>               NP-DCVs, presynapse rows and mito boxes of the candidates, split by task
 #   xscan   <ds> <task> <ntask>        per candidate and X: skeleton end and label end
 #   choosex <ds>                       agreement table -> trunk_xscan_summary_<ds>.csv, chosen_x.txt
@@ -42,7 +42,7 @@
 # The python helper (python/presynapse/neurite_trunk.py; it imports python/presynapse/dcv_packets.py for the a5 SWC reader, 0.5-um pieces, soma
 # rule and the mesh radius) does the geometry; this file is the entry point and holds the X choice.
 #
-# PRIMARY NEURITE ONLY (ASB redirect 2026-11-10): the same stages with F3R_LAB_SET=7 (label 7 = primary neurite),
+# PRIMARY NEURITE ONLY: the same stages with F3R_LAB_SET=7 (label 7 = primary neurite),
 # F3R_X_GRID=0.005,0.15,0.005, F3R_X_RANGE=0.005,0.15, F3R_LAB_MIN=2, F3R_COH_LEN=30, F3R_COH_N=30, F3R_TRUNK_X = the
 # chosen X_pn (data/derived/neurite_trunk/pn_x_choice.csv) and F3R_TRUNK_OUT = $DCV_SSL_DATA1/f3r_trunk/<ds>_pn. The
 # primary neurite is the main path from the soma edge to the first branch point beyond the soma zone whose side

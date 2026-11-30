@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """neurite_trunk_wholecell.py -- WHOLE-CELL NP-DCV packets (replacement Poisson caller on the piece tree) and the cable features
-they sit at (figure 3 row 2, panel h; ASB 2026-11-11: "h just be whole cell"). Static EM: positions only.
+they sit at (figure 3 row 2, panel h). Static EM: positions only.
 
 CABLE   a5 pieces (FAFB <= 0.5 um; BANC finer) of the soma-excluded skeleton (keep: > 5 um geodesic and > 10 um Euclidean
         from the root, as every whole-arbour table). Graph = kept piece tree.
-NP-DCVs SOMA_EXCLUDE (default True, ASB 2026-11-24): NP-DCVs in the soma zone (nearest SWC node <= 5 um geodesic from the root,
+NP-DCVs SOMA_EXCLUDE (default True): NP-DCVs in the soma zone (nearest SWC node <= 5 um geodesic from the root,
         or <= 10 um Euclidean from it: the same a5 rule as the cable) are dropped BEFORE the scan; the rest go to their nearest
         kept piece. (False = every NP-DCV snapped to its nearest kept piece, which piles the soma-zone NP-DCVs onto the first
         kept pieces and creates artificial packets next to the nucleus.)
@@ -13,7 +13,7 @@ CALLER  the primary-neurite Poisson scan (python/presynapse/primary_neurite_pack
         window densities c/len over the pieces within W = 10 um geodesic, floored at 0.5 x the neuron's mean density;
         significant when P(Poisson(baseline x len) >= c) < alpha. COMPONENT = a connected component of the union of the
         significant pieces' windows holding >= m NP-DCVs.
-        CAP_UM (default 1 um, ASB 2026-11-24): each component is split into PACKETS of at most CAP_UM of cable by greedy
+        CAP_UM (default 1 um): each component is split into PACKETS of at most CAP_UM of cable by greedy
         growth (split_capped): seed = the unassigned piece with the largest window count c; add the adjacent unassigned
         component piece with the most NP-DCVs while the packet's cable stays <= CAP_UM; keep the packet if it holds >= m
         NP-DCVs; repeat until every piece is assigned. PEAK = the seed. (CAP_UM None = the whole component is the packet and
@@ -21,11 +21,11 @@ CALLER  the primary-neurite Poisson scan (python/presynapse/primary_neurite_pack
         packet piece (>= HW).
 FEATURES (a packet window = the ball of radius R around the peak; the null uses the same R around each null piece)
         presyn / postsyn   an own presynapse / postsynapse within 1 um of a window piece centre
-        mito               a window piece within 0.5 um of an own mitochondrion box (FAFB Pettit QC-passed; BANC mito_demix)
+        mito               a window piece within 0.5 um of an own mitochondrion box (FAFB mito_table_all QC-passed; BANC mito_demix)
         branch             a branch point of the skeleton after nat::prune_twigs(twig_length = 5000 nm) -- re-implemented
                            here node for node (prune_twigs: each leaf whose farthest ancestral branch point lies within
                            5 um is cut back to it; branchpoints = degree > 2 on the pruned tree); checked against nat on a
-                           sample (nat_check_<ds>_*.csv, compared on the laptop)
+                           sample (nat_check_<ds>_*.csv, compared locally)
         near_nucleus       a window piece within NUC_X = 10 um of the nucleus surface (sphere: nucleus centre, radius from
                            the nucleus segmentation volume; FAFB CAVE nuclei_v1 at 783, BANC banc_nucleus_ref_export;
                            missing radius -> dataset median). The soma zone is excluded, so this is the first ~5-8 um of

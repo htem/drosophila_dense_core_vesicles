@@ -1,7 +1,7 @@
 """BANC EM strip: one section through each of four ground-truth somata, detections as masks.
 
-RETIRED: no page draws soma_dcv_em_exemplars_banc and build_paper.sh no longer runs it; kept
-because O2 script export_em_coords_v6.py imports HALF_UM from here.
+Not on any page and not run by build_paper.sh; kept because O2 script export_em_coords_v6.py
+imports HALF_UM from here.
 BANC counterpart of build_soma_em_panel.py (FAFB). BANC coordinates are native, so there is no
 cross-alignment transform; one rigid per-panel shift (printed, refused above 150 nm) guards
 against alignment-version drift.
@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import os as _os, sys as _sys  # noqa: E402
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
 from common.plot_style import use_house_style  # noqa: E402
-use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
+use_house_style()   # python/matplotlibrc, the house font
 import matplotlib.pyplot as plt
 from cloudvolume import CloudVolume
 
@@ -85,7 +85,7 @@ DCV_COLOUR = mask_colour()   # dcv_masks: one overlay colour (`dcv_em`) for ever
 
 
 def residual_shift(img, sl, x0, y0, res, span_nm=96, step_nm=8):
-    """One rigid (dx, dy) per panel minimising mean EM intensity at detection centers."""
+    """One rigid (dx, dy) per panel minimising mean EM intensity at detection centres."""
     best, best_v = (0.0, 0.0), np.inf
     H, W = img.shape
     for dy in np.arange(-span_nm, span_nm + 1, step_nm):

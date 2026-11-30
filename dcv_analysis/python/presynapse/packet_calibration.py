@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """packet_calibration.py -- calibrate the whole-cell NP-DCV packet caller (python/presynapse/neurite_trunk_wholecell.py, Figure 3h) against
-NP-DCVs shuffled along each neuron's own cable (ASB 2026-11-24: "The packet analysis isn't calibrated").
+NP-DCVs shuffled along each neuron's own cable.
 
 CALLER   neurite_trunk_wholecell.call_packets() as the producer runs it (its defaults SOMA_EXCLUDE and CAP_UM): the Poisson scan on
          the kept piece tree (window +-0.5 um geodesic, baseline = median window density within 10 um floored at 0.5 x the neuron

@@ -1,4 +1,4 @@
-# --- Figure 6 (afferent neurons, 2026-10-24) -------------------------------------------------------------------
+# --- Figure 6 (afferent neurons) -------------------------------------------------------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df`). The rows are computed by
 # R/figures/afferent_numbers.R from the producers' tables (data/derived/afferent_connectivity_*.csv,
 # data/derived/{sensory,efferent}_rank_dcv*_summary.csv, the panels' stats sidecars, data/derived/influence/aorta_seed_audit.csv); this block
@@ -15,9 +15,8 @@ local({
   }
 })
 
-# Seed DCV load vs channel rho (ASB 2026-10-25: "rho ... in d and f [now e and f] would correlate with the DCV density of the
-# afferent/efferent groups used, themselves"; "This point could just be for the legend, and a textual point in the main
-# text"). From data/derived/influence/seed_dcv_vs_channel_rho_stats.csv (R/analysis/seed_dcv_vs_channel_rho.R).
+# Seed DCV load vs channel rho: does rho in 6e and 6f track the DCV density of the afferent / efferent seed groups?
+# From data/derived/influence/seed_dcv_vs_channel_rho_stats.csv (R/analysis/seed_dcv_vs_channel_rho.R).
 local({
   p <- "data/derived/influence/seed_dcv_vs_channel_rho_stats.csv"
   if (!file.exists(p)) { warning("numbers_afferent: missing ", p, " -- seed-load rows skipped"); return(invisible()) }
@@ -28,8 +27,8 @@ local({
   e <- g("6f efferent classes", "rho_type", "seed soma DCV density")
   e4 <- g("6f efferent classes (>= 4 seeds)", "rho_type", "seed soma DCV density")
   dc <- g("6d internal vs external, adjusting seed DCV", "rho_type"); ec <- g("6f NSC vs skeletal motor, adjusting seed DCV", "rho_type")
-  # The "6d ..."/"6f ..." set names are JOIN KEYS written by R/analysis/seed_dcv_vs_channel_rho.R, kept from before the
-  # 2026-10-27 re-letter: the sensory-channel panel is now 6e (sensory_rank_dcv_rho_banc_region). Descriptions use the new letter.
+  # The "6d ..."/"6f ..." set names are join keys written by R/analysis/seed_dcv_vs_channel_rho.R; the sensory-channel
+  # panel is 6e (sensory_rank_dcv_rho_banc_region), and the descriptions use that letter.
   put <- function(n, v, desc) df <<- add_row(df, n, v, desc = desc)
   put("srd_seed_dcv_rho", f2(d$rho), "BANC: Spearman rho, across sensory channels, between each channel's type-level rho (influence from the channel vs somatic DCV density of intrinsic cell types) and the median axonal DCV density of the channel's seed afferent neurons. Results.")
   put("srd_seed_dcv_p", fp(d$p), "BANC: P for the Spearman rho, across sensory channels, between each channel's type-level influence rho and the median axonal DCV density of its seed afferent neurons. Legend.")

@@ -3,13 +3,13 @@ filename: banc_888_synapses_v2_enriched.parquet
 size_bytes: 10324724529
 size_human: 10.3 GB
 md5: c25d7b561be7c15b81a25580c7c953db
-nrows: null
-ncols: null
+nrows: 168930931
+ncols: 21
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'BANC v888 enriched synapses (168,930,931 rows), the set the DCV-percentile wiring analysis
-  read. Serves Figure 6a and Methods, "DCV-percentile wiring and connectivity clusters". Producer: bancpipeline;
-  read by python/connectivity/dcv_percentile_connectivity.py.'
+  read. Serves Figure 6a and Methods, "DCV-percentile wiring and shared connectivity groups". Producer:
+  bancpipeline; read by python/connectivity/dcv_percentile_connectivity.py.'
 categories:
 - Data
 directoryLabel: dcv_data/connectome_snapshots/banc

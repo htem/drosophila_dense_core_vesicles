@@ -5,8 +5,8 @@ Sums the one-row-per-3D-detection table per neuron. Reads the as-exported
 `..._detections_all.parquet`, never the NP-filtered one: R/startup/np_carveout.R removes the
 non-NP kinds, and doing it here too would remove them twice.
 
-`cell_dcv_area_sum_px8_v2` is the sum of each detection's LARGEST-SECTION area (`area_px8`), as
-the original was -- not `area_sum_px8`, which sums every section and reads about 6% higher.
+`cell_dcv_area_sum_px8_v2` is the sum of each detection's LARGEST-SECTION area (`area_px8`), not
+`area_sum_px8`, which sums every section and reads about 6% higher.
 
 Writes: data/fafb/fafb_783_cell_dcv_v2_agg.csv
 Run   : python3 python/process/build_fafb_cell_dcv_v2_agg.py

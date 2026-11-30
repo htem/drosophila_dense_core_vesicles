@@ -3,14 +3,14 @@
 #                    soma DCV density/count, annotations, positions (nm) and known peptides;
 #   banc.dcv.all  -- every DCV-scored neuron incl. unannotated ones (maps, percentiles);
 #   banc.meta / banc.meta.all -- annotations with a nucleus / all annotations (incl. afferents).
-# Inputs: KMD's v2 soma DCV export (GCS dcv/), the banc_888 meta feather (GCS), and the peptide
+# Inputs: the v2 soma DCV export (GCS dcv/), the banc_888 meta feather (GCS), and the peptide
 # maps data/banc/banc_888_peptide_map.csv and data/derived/known_peptides/manc_cell_type_peptide_map.csv.
 
 ###############
 ## BANC DCV ###
 ###############
 
-# Soma DCV export, v2 (joint soma + whole-cell model; ASB approved 2026-10-23).
+# Soma DCV export, v2 (joint soma + whole-cell model).
 # `dcv_density_score` = DCV volume / cytoplasm volume (nucleus removed); `soma_vol_nm3` is in nm^3.
 # The metric differs from older exports, so the DCV-rich threshold is refit for it
 # (R/process/compute_threshold.R), never carried over.
@@ -96,7 +96,7 @@ if (!file.exists(banc.cache.path) &&
 }
 
 # BANC meta: the Harvard Dataverse copy plus the spiracle labels only the GCS copy has
-# (ASB 2026-11-02). python/process/merge_banc_meta.py builds it; data/sources/data_sources.csv lists the sources.
+#. python/process/merge_banc_meta.py builds it; data/sources/data_sources.csv lists the sources.
 banc.meta.file <- paste0(banc.version, "_meta.feather")
 
 # Annotation columns to keep (root_id is handled separately; nucleus_id is the DCV join key).
@@ -376,7 +376,7 @@ if (banc.annotations.loaded) {
     .both <- !is.na(banc.dcv$banc_root_id) & !is.na(banc.dcv$banc_888_id) &
              nzchar(banc.dcv$banc_root_id) & nzchar(as.character(banc.dcv$banc_888_id))
     .bad <- sum(banc.dcv$banc_root_id[.both] != as.character(banc.dcv$banc_888_id[.both]))
-    # A few nuclei (62 in v2) are claimed by two v888 roots and the export keeps the other one.
+    # A few nuclei (62) are claimed by two v888 roots and the export keeps the other one.
     # That is not the live-root failure (thousands of rows), so keep the annotation's root and warn.
     if (.bad > 0 && .bad <= 200) {
       .sw <- which(.both)[banc.dcv$banc_root_id[.both] != as.character(banc.dcv$banc_888_id[.both])]
@@ -436,9 +436,9 @@ if (banc.annotations.loaded) {
   }
   # Neurons whose somata are outside the volume cannot carry a real soma DCV score, so NA-out
   # their somatic fields: flow == "afferent" (the neuron enters the volume; soma is peripheral).
-  # NOT super_class "sensory" (ASB 2026-10-19): sensory neurons with in-volume somata -- AC
+  # Not super_class "sensory": sensory neurons with in-volume somata -- AC
   # (aDT4) thermosensors, SNpp54 -- are `flow = intrinsic` and have a real soma score.
-  # BANC annotates SLP444's one neuron sensory/afferent; it is a central-brain neuron with an in-volume soma (ASB, 2026-11-06).
+  # BANC annotates SLP444's one neuron sensory/afferent; it is a central-brain neuron with an in-volume soma.
   .slp444 <- banc.dcv$cell_type %in% "SLP444" & banc.dcv$flow %in% "afferent"
   if (any(.slp444)) {
     message("banc_load_meta: relabelled ", sum(.slp444), " SLP444 neuron(s) afferent -> intrinsic (BANC annotation error)")
@@ -477,7 +477,7 @@ if (banc.annotations.loaded) {
   for (v in c("nucleus_x_nm","nucleus_y_nm","nucleus_z_nm","root_x_nm","root_y_nm","root_z_nm")) {
     banc.dcv[[v]] <- NA_real_
   }
-  if ("nucleus_position_nm" %in% colnames(banc.dcv)) {          # legacy layouts
+  if ("nucleus_position_nm" %in% colnames(banc.dcv)) {          # alternative layouts
     pos.mat <- .parse_pos_mat(banc.dcv$nucleus_position_nm)
     banc.dcv$nucleus_x_nm <- pos.mat[, 1]
     banc.dcv$nucleus_y_nm <- pos.mat[, 2]
@@ -517,7 +517,7 @@ if (banc.annotations.loaded) {
   message("BANC DCV data loaded without cell type annotations.")
 }
 
-# ---- NP-DCV soma density (ASB 2026-11-28): the metric the DCV-rich threshold is fitted on ----
+# ---- NP-DCV soma density: the metric the DCV-rich threshold is fitted on ----
 # banc_soma_np_dcv_density = banc_soma_dcv_density x NP share (R/startup/np_dcv_density.R), joined on banc_root_id (the v888 id
 # the triage scores carry); after the afferent NA-out, so the exclusions carry. Both banc.dcv and banc.dcv.all get it.
 if (!exists("attach_np_dcv_density")) source("R/startup/np_dcv_density.R")
@@ -556,7 +556,7 @@ if (banc.has.annotations && file.exists(banc.peptide.map.path)) {
   banc.dcv <- banc.dcv %>%
     dplyr::select(-dplyr::any_of(pep.join.cols))
 
-  # Join on fafb_cell_type, NOT cell_type: BANC's cell_type disagrees with FAFB names on ~35% of
+  # Join on fafb_cell_type, not cell_type: BANC's cell_type disagrees with FAFB names on ~35% of
   # rows (mostly optic lobe, with string collisions such as "Pm05"), which admits false-positive
   # peptidergic neurons and lowers the threshold and its AUC.
   if (!"fafb_cell_type" %in% colnames(banc.dcv)) {

@@ -1,61 +1,56 @@
-# ---- ROW 5: the screen as a screen -- effect size over all DCV-rich cell types -----------------
+# ---- Row 5: the screen as a screen -- effect size over all DCV-rich cell types ------------------
 #
-# ASB 2026-10-05: "for the screen, I think another plot that shows the size of the effect over the
-# distribution of all DCV-rich neurons and reveals the most efficacious cell types would be
-# useful." It is, and it fixes what I had flagged as row 5's weakness: the BANC cluster-by-effector
-# panel is a REACHABILITY map with no knob turned, so it could not say which types are efficacious.
+# The size of the effect over the distribution of all DCV-rich cell types, revealing the most efficacious types
+# (the BANC cluster-by-effector panel is a reachability map with no knob turned, so it cannot say which types
+# are efficacious).
 #
-# WHAT THIS IS. Every one of the 1,084 DCV-rich cell types present in the FAFB graph, perturbed on
+# What this is. Every one of the 1,084 DCV-rich cell types present in the FAFB graph, perturbed on
 # its own at gain x1.8, 13 modality-representative sensory channels in, all 32,369 central-brain
 # intrinsic neurons out. Effect size is the relative change in the influence field,
-# sum|x - x_baseline| / sum|x_baseline| -- unit-free, so it is comparable across types. 1,075
+# sum|x - x_baseline| / sum|x_baseline|, unit-free, so it is comparable across types. 1,075
 # stable, 5 rejected for taking the spectral radius above baseline, 4 with no partners at the
-# three-synapse threshold. Stability was checked PER TYPE before each solve, because the pooled
-# SIFa arm taught us that a partner set can carry an unstable mode and BiCGSTAB will return a
-# least-squares artefact on a divergent operator without raising an error.
+# three-synapse threshold. Stability is checked per type before each solve, because a partner set can carry
+# an unstable mode and BiCGSTAB returns a least-squares artefact on a divergent operator without raising an
+# error.
 #
-# THE RESULT IS AN INDEPENDENT VALIDATION OF ROWS 1-3, WHICH WAS NOT THE INTENTION. Rows 1-3 chose
-# antennal lobe local neurons as modulators by hypothesis -- they are DCV-rich and sit where they
-# could gate olfactory input. This screen ranks them 1st, 2nd, 3rd, 4th, 5th, 6th and 7th out of
-# 1,075 without being told anything about the antennal lobe. The top type is 469x the median.
+# The result independently validates rows 1-3: those chose antennal lobe local neurons as modulators by
+# hypothesis (they are DCV-rich and sit where they could gate olfactory input), and this screen ranks them 1st
+# to 7th out of 1,075 without being told anything about the antennal lobe. The top type is 469x the median.
 #
-# AND IT IS NOT PARTNER COUNT, which is the control to run before claiming "most efficacious"
-# means anything. Spearman(effect, partners) = +0.471 and a log-log fit gives R2 = 0.294, so
+# It is not partner count: Spearman(effect, partners) = +0.471 and a log-log fit gives R2 = 0.294, so
 # partner count explains 29% of the variance and 71% is something else. After residualising on
-# partner count, 7 of the top 10 are still antennal lobe local neurons -- and the counter-example
-# is direct (in the 2026-10 screen; the sidecar names the current pair from the data).
+# partner count, 7 of the top 10 are still antennal lobe local neurons; the sidecar names the
+# counter-example pair from the data.
 #
-# ONE TYPE WORTH NAMING SEPARATELY. m_NSC_DILP, the insulin-producing neurosecretory cells, rank
-# 2nd on the size-residualised measure with THREE partners. For a paper about peptidergic state
-# signalling that is the kind of hit a size-driven screen would have buried.
+# One type worth naming separately: m_NSC_DILP, the insulin-producing neurosecretory cells, rank
+# 2nd on the size-residualised measure with three partners, the kind of hit a size-driven screen would bury.
 
-# SILENCING RULE (ASB 2026-10-07, paper-wide): every sensory neuron outside the stimulated channel
+# Silencing rule (paper-wide): every sensory neuron outside the stimulated channel
 # is deleted for that channel's solve. Both tables below are produced under the rule (suffix _sil).
 # The unsilenced signed table data/derived/neuromod_screen_celltypes.csv is a reference only; no panel reads it.
 #
-# THE BASIS (ASB 2026-10-09: "Let's go to unsigned then, and rebuild the main figure and
-# supplemental analyses around unsigned (with un-used sensory channels silenced)"). The main-figure
-# screen is the UNSIGNED operator under the paper-wide convention in settings/influence_convention.csv
-# (AL track, 2026-10-09): rho(|W|) pinned to 0.851677, gain x1.3416 (the convention's gain_top), gate
-# rho(W_k') < 1 on every channel operator before any solve. Produced by python/influence/neuromod_screen_final_sil.py.
-# At the convention's gain NO type is rejected (a relative gate rho <= rho0 + 1e-3 would reject 5),
-# and the AL local neurons' critical gains are 1.64-1.71 -- they fail only the x1.8 probe, which the
+# The basis: the main-figure screen is the unsigned operator (with unused sensory channels silenced) under the
+# paper-wide convention in settings/influence_convention.csv: rho(|W|) pinned to 0.851677, gain x1.3416 (the
+# convention's gain_top), gate rho(W_k') < 1 on every channel operator before any solve. Produced by
+# python/influence/neuromod_screen_final_sil.py.
+# At the convention's gain no type is rejected (a relative gate rho <= rho0 + 1e-3 would reject 5),
+# and the AL local neurons' critical gains are 1.64-1.71: they fail only the x1.8 probe, which the
 # supplement panel below shows. The ranking is partner-count dominated either way; the sidecar
 # states the log-log R2 and the size-residualised top ten so the reader is not left to infer it.
 #
-# THE SWITCH. F6_INFLUENCE (default now "unsigned") picks the table and the output directory:
+# The switch. F6_INFLUENCE (default "unsigned") picks the table and the output directory:
 #   unsigned (default)  data/derived/influence/neuromod_screen_final_unsigned_sil.csv  -> figures/figure_7/links/
 #   signed              data/derived/influence/neuromod_screen_celltypes_sil.csv       -> figures/figure_7_sil/links/
-# The signed table is the screen on the signed operator at ITS pin (0.99, the signed screen's own)
+# The signed table is the screen on the signed operator at its pin (0.99, the signed screen's own)
 # and is read by the basis-comparison supplement (panels_f7_supp_basis.R), not by the main figure.
 # F6_SCREEN_GAIN picks a gain in a table that holds several; the default is the convention's
 # gain_top for unsigned and the smallest gain in the table for signed.
 F7SD_SIGNED   <- "data/derived/influence/neuromod_screen_celltypes_sil.csv"
 F7SD_UNSIGNED <- "data/derived/influence/neuromod_screen_final_unsigned_sil.csv"
-# FIGURE 7h IS BANC SINCE 2026-10-21 (ASB: "change ... to using BANC"). python/influence/neuromod_screen_banc_sil.py runs the
-# same screen on the BANC operator of panels (i), (j), with THEIR channels (sensory body parts) and the
+# Figure 7h is BANC: python/influence/neuromod_screen_banc_sil.py runs the
+# same screen on the BANC operator of panels (i), (j), with their channels (sensory body parts) and the
 # central-brain intrinsic readout. F6_SCREEN_DATASET=fafb draws the FAFB screen, which the S22 rejection
-# panel still reads. The table carries its own channel and readout counts, so the sidecar types neither.
+# panel reads. The table carries its own channel and readout counts, so the sidecar types neither.
 F7SD_UNSIGNED_BANC <- "data/derived/influence/neuromod_screen_final_unsigned_sil_banc.csv"
 f7sd_dataset <- function() {
   v <- Sys.getenv("F6_SCREEN_DATASET", "banc")
@@ -68,7 +63,7 @@ f7sd_known_table <- function() if (f7sd_dataset() == "banc") "data/derived/influ
   "data/derived/influence/neuromod_screen_known_peptide_types.csv"
 F7SD_REJECT   <- "data/derived/influence/neuromod_screen_rejections_unsigned_sil.csv"
 F7SD_CONVENTION <- "settings/influence_convention.csv"
-F7SD_SUPP_FIG <- "figure_7"   # S22 panels beside the page (was figure_7_supplement/, 2026-10-16)
+F7SD_SUPP_FIG <- "figure_7"   # S22 panels beside the page
 
 f7sd_influence <- function() {
   v <- Sys.getenv("F6_INFLUENCE", "unsigned")
@@ -103,32 +98,26 @@ f7sd_read <- function() {
 }
 f7sd_is_alln <- function(x) grepl("^(l|v)[0-9]?LN", x)
 F6SD_LABEL_PITCH <- 0.14   # decades between label slots on (d) (log10 axis)
-F6SD_KNOWN_RANK <- 300   # known-peptide types ranked within this are labelled on (h) (ASB: "more labels for known peptide cell types can be added to h")
+F6SD_KNOWN_RANK <- 300   # known-peptide types ranked within this are labelled on (h)
 
 build_f7sd_distribution <- function(slot_in = 6.85 * 7 / 12) {
   d <- f7sd_read()
   d <- d[d$status == "ok", ]
-  # Y = % OF SENSORY DRIVE REALLOCATED (ASB 2026-10-12: "The y axis is hard to interpret in h, can we
-  # use % shifts in share or something?"). sum_abs_pp is the summed |change| in each of the 13 modality
-  # channels' percentage share of the central brain's sensory drive (neuromod_screen_final_sil.py), so half of
-  # it is the percentage of drive that moved from one modality to another. Spearman with the old
-  # relative-change axis is 0.95; the ranking barely moves, the axis now has a unit a reader can use.
+  # y = % of sensory drive reallocated, a unit a reader can use. sum_abs_pp is the summed |change| in each of
+  # the 13 modality channels' percentage share of the central brain's sensory drive (neuromod_screen_final_sil.py),
+  # so half of it is the percentage of drive that moved from one modality to another. Spearman with the
+  # relative-change axis is 0.95, so the ranking barely moves.
   d$realloc <- d$sum_abs_pp / 2
   d <- d[order(-d$realloc), ]
   d$rank <- seq_len(nrow(d))
-  # TWO TYPES HAVE rel_change EXACTLY 0 -- both have a single partner, and the perturbation moved
-  # the field by less than double precision resolves at this scale. A log axis DROPS them silently
-  # with only a warning, which makes the distribution look shorter-tailed than it is, so they are
-  # floored at the smallest non-zero value and flagged in the `floored` column of the CSV.
-  # Under the silencing rule those two come out at 1e-14 rather than exactly 0 -- solver noise
-  # (explicit residual ~5e-8), not a measurement -- and a floor at the smallest non-zero value
-  # would stretch the axis to 1e-13 and flatten the whole distribution. The floor is therefore
-  # the solve resolution, 1e-6 (the same floor the size-residualisation already applies), or the
-  # smallest non-zero value if that is larger; values below it are drawn AT the floor.
+  # Two types have rel_change near 0: both have a single partner, and the perturbation moves the field by less
+  # than the solve resolves (~1e-14, solver noise; explicit residual ~5e-8). A log axis drops them silently, and a
+  # floor at the smallest non-zero value would stretch the axis and flatten the distribution, so the floor is the
+  # solve resolution, 1e-6 (the floor the size-residualisation applies), or the smallest non-zero value if that is
+  # larger; values below it are drawn at the floor and flagged in the `floored` column of the CSV.
   flr <- max(min(d$realloc[d$realloc > 0]), 1e-4)
   d$realloc <- pmax(d$realloc, flr)
-  # KNOWN-PEPTIDE CALL-OUTS (ASB 2026-10-12: "for i, more named cell types in the known peptides set
-  # could be called out"). data/derived/influence/neuromod_screen_known_peptide_types.csv = screen types whose peptide is
+  # Known-peptide call-outs: data/derived/influence/neuromod_screen_known_peptide_types.csv = screen types whose peptide is
   # known at protein level (gt_np_data confidence >= 3), with the peptide(s). Those ranked within
   # F6SD_KNOWN_RANK are drawn in a third colour and labelled "type (peptide)".
   kp <- read.csv(f7sd_known_table(), stringsAsFactors = FALSE)
@@ -136,28 +125,27 @@ build_f7sd_distribution <- function(slot_in = 6.85 * 7 / 12) {
   d$class <- ifelse(grepl("^(l|v)[0-9]?LN", d$cell_type), "antennal lobe local neuron",
              ifelse(!is.na(d$peptides), "known neuropeptide (protein evidence)", "other DCV-rich type"))
   d$class <- factor(d$class, levels = c("antennal lobe local neuron", "known neuropeptide (protein evidence)", "other DCV-rich type"))
-  # EVERY peptide of the type, not the first (Doc audit F-08, 2026-11-11: DNp32 is ccap/ms and the Results name
-  # myosuppressin from this panel, but the label read "(CCAP)" only)
+  # every peptide of the type, not the first (DNp32 is ccap/ms, and the Results name myosuppressin from this
+  # panel)
   pep_lab <- vapply(strsplit(ifelse(is.na(d$peptides), "", d$peptides), "/", fixed = TRUE),
                     function(p) paste(np_symbol(p), collapse = ", "), character(1))
   d$lab <- ifelse(!is.na(d$peptides), sprintf("%s (%s)", d$cell_type, pep_lab), d$cell_type)
   lab <- d[d$rank <= 7 | d$cell_type == "m_NSC_DILP" | (!is.na(d$peptides) & d$rank <= F6SD_KNOWN_RANK), ]
-  # HOUSE STYLE (2026-10-21): the names at the 6 pt label size (were 5 pt) in a column right of the curve. The
+  # House style: the names at the 6 pt label size in a column right of the curve. The
   # dashed median and the curve's own tail are seeded into the label layer as unlabelled points, so ggrepel keeps
-  # the names off both (the aesthetic review saw the curve run through two names and the line strike a third).
+  # the names off both.
   med <- stats::median(d$realloc)
   xs <- seq(0.28 * max(d$rank), max(d$rank), length.out = 30)
   seeds <- rbind(data.frame(rank = xs, realloc = med, lab = ""),
                  data.frame(rank = d$rank[d$rank >= 0.28 * max(d$rank)], realloc = d$realloc[d$rank >= 0.28 * max(d$rank)], lab = "")[
                    seq(1, sum(d$rank >= 0.28 * max(d$rank)), by = 10), ])
   lab_ <- rbind(lab[, c("rank", "realloc", "lab")], seeds)
-  # ONE ALIGNED COLUMN (2026-11-02): every name is nudged to the same x, so labels stack only in y and each leader
-  # runs right to its own name. With xlim alone the names landed at different x and three leaders (AstA1, LHPV6q1,
-  # DNg68) struck through neighbouring names once O2 re-solved the screen on the 1,931-type list.
+  # One aligned column: every name is nudged to the same x, so labels stack only in y and each leader
+  # runs right to its own name.
   lab_$nx <- ifelse(lab_$lab != "", 0.30 * max(d$rank) - lab_$rank, 0)
-  # EVENLY PITCHED COLUMN (2026-11-29): with 18 names (the NP-DCV screen) repel alone packed three of them on top of one
-  # another in the PDF. Each name is nudged to its own slot, F6SD_LABEL_PITCH decades apart in rank order from the top
-  # point down (force 0: the slots are the positions). "median" sits under its line so the column can reach it.
+  # Evenly pitched: each name is nudged to its own slot, F6SD_LABEL_PITCH decades apart in rank order from the top
+  # point down (force 0: the slots are the positions), so no name sits on another.
+  # "median" sits under its line so the column can reach it.
   is_lab <- lab_$lab != ""
   o <- order(lab_$rank[is_lab], -lab_$realloc[is_lab])
   slot <- log10(max(lab_$realloc[is_lab])) + 0.22 - (seq_along(o) - 1) * F6SD_LABEL_PITCH
@@ -166,28 +154,28 @@ build_f7sd_distribution <- function(slot_in = 6.85 * 7 / 12) {
   ggplot2::ggplot(d, ggplot2::aes(rank, realloc)) +
     ggplot2::geom_hline(yintercept = stats::median(d$realloc), linetype = "dashed",
                         linewidth = 0.25, colour = paper_col("mid_grey")) +
-    # the dashed line named on the panel (aesthetic review 2026-11-04: nothing said what it was)
+    # the dashed line named on the panel
     house_text(data = data.frame(rank = max(d$rank), realloc = med), ggplot2::aes(label = "median"),
                hjust = 1, vjust = 1.4, colour = paper_col("ink")) +
     ggplot2::geom_point(ggplot2::aes(colour = class, size = class), stroke = 0) +
-    # LABELS IN A COLUMN in the empty upper right (xlim), stacked in y only, with leader lines back to
-    # the points: free 2-D repel left the 17 labels tangled over the steep top of the curve.
+    # Labels in a column in the empty upper right (xlim), stacked in y only, with leader lines back to
+    # the points: free 2-D repel tangles the labels over the steep top of the curve.
     # bold: every point here is a DCV-rich type, and DCV-rich names are bold paper-wide (ink, not the red style colour)
     house_labels(data = lab_, ggplot2::aes(label = lab), colour = paper_col("ink"), fontface = "bold",
                  xlim = c(0.28 * max(d$rank), NA), direction = "y", hjust = 0, nudge_x = lab_$nx, nudge_y = lab_$ny,
                  segment.size = 0.15, segment.colour = paper_col("mid_grey"), segment.curvature = -0.05,
                  min.segment.length = 0, box.padding = 0.11, point.padding = 0.05, force = 0, seed = 7,
                  max.iter = 50000, max.time = 5) +
-    # 4 ticks overprinted at 3/12 (2026-10-21). Breaks stop at the last ranked type: on the 1,858-type list of
-    # 2026-11-02 pretty() put a "2000" in the right expansion, where its label ran off the panel and was clipped.
+    # 4 ticks overprint at 3/12. Breaks stop at the last ranked type: pretty() can put a break in the right
+    # expansion, where its label runs off the panel and is clipped.
     ggplot2::scale_x_continuous(breaks = function(l) { b <- pretty(l, n = 3); b[b <= max(d$rank)] }, labels = scales::label_comma(),   # 1,000
                                 # right 0.18: the bold names are wide, and at 0.12 the widest
                                 # ("LHPV6q1 (FMRFa)") met the edge and ggrepel pulled it out of the column
                                 expand = ggplot2::expansion(mult = c(0.02, 0.18))) +
-    ggplot2::scale_y_log10(breaks = c(1e-4, 1e-3, 0.01, 0.1, 1, 10),   # BANC tail reaches the 1e-4 floor (2026-10-21)
+    ggplot2::scale_y_log10(breaks = c(1e-4, 1e-3, 0.01, 0.1, 1, 10),   # BANC tail reaches the 1e-4 floor
                           labels = function(x) paste0(format(x, drop0trailing = TRUE, trim = TRUE, scientific = FALSE), "%")) +
     logticks_paper("l") +   # every log axis carries log ticks
-    # AL local neurons in their CLASS hue (`antennal_lobe_local_neuron`, as 6(e-g) and S22(a-c) draw the
+    # AL local neurons in their class hue (`antennal_lobe_local_neuron`, as 6(e-g) and S22(a-c) draw the
     # class), known peptide dark grey, the rest pale grey.
     ggplot2::scale_colour_manual(values = c(`antennal lobe local neuron` = paper_col("alln"),
                                             `known neuropeptide (protein evidence)` = house_col("mark_dark"),
@@ -219,7 +207,7 @@ f7sd_sidecar <- function() {
   gain <- unique(d$gain_used)
   unsigned <- f7sd_influence() == "unsigned"
   pin <- if ("pin" %in% names(d)) unique(d$pin) else 0.99
-  # efferent rule (ASB 2026-11-19): wholly efferent types are not perturbed (their own postsynaptic partners are incomplete)
+  # efferent rule: wholly efferent types are not perturbed (their own postsynaptic partners are incomplete)
   if (!"n_src_efferent_excluded" %in% names(d)) stop("f7sd_sidecar: screen table predates the efferent rule; re-run its producer")
   eff_txt <- sprintf("Efferent rule: %d wholly efferent types (%d neurons, flow == \"efferent\") are not perturbed and not drawn.",
                      sum(d$status == "efferent excluded"), sum(d$n_src_efferent_excluded))
@@ -268,8 +256,8 @@ f7sd_sidecar <- function() {
       sprintf("After residualising on partner count, %d of the top 10 are antennal lobe local neurons.",
               n_alln_resid10),
       sprintf("SIZE-RESIDUALISED TOP TEN: %s.", paste(resid10, collapse = ", ")),
-      # Partner-count contrast, named from the data (was hard-coded to LHPV12a1 / lLN2X03, which left the screen when
-      # lLN2X03 stopped being DCV-rich): the top-ten type with the most partners against the top-ten type with the fewest.
+      # Partner-count contrast, named from the data: the top-ten type with the most partners against the top-ten
+      # type with the fewest.
       local({ t10 <- ok[ok$rank <= 10, ]; hi <- t10$cell_type[which.max(t10$n_part)]; lo <- t10$cell_type[which.min(t10$n_part)]
         sprintf("Among the top ten, %s has the most partners (%d) and ranks %d; %s has the fewest (%d) and ranks %d.",
                 hi, at(hi, "n_part"), at(hi, "rank"), lo, at(lo, "n_part"), at(lo, "rank")) }),
@@ -283,18 +271,17 @@ f7sd_sidecar <- function() {
   invisible(TRUE)
 }
 
-# ---- SUPPLEMENT: which types the x1.8 probe rejects on the unsigned operator, and at what gain ----
+# ---- Supplement: which types the x1.8 probe rejects on the unsigned operator, and at what gain ----
 #
 # The screen's gain is the convention's x1.3416, at which every type passes the per-channel gate.
 # The x1.8 probe (the signed screen's gain) is where the unsigned operator starts to fail, and the
 # types it fails on are informative: five of the nine are the antennal lobe local neurons that the
-# signed screen ranked first. On a non-negative operator a gain on a large partner set (on their INPUTS
-# since ASB decision D1, 2026-10-15; D W and W D are similar, so every radius is the same as under the
-# column gain used before)
-# raises the Perron root until it reaches 1, and these are the types with the largest reach, so
+# signed screen ranked first. On a non-negative operator a gain on a large partner set (on their inputs;
+# D W and W D are similar, so every radius equals the column-gain one) raises the Perron root until it
+# reaches 1, and these are the types with the largest reach, so
 # they go unstable soonest rather than being out-ranked. Each is drawn at its largest per-channel
-# radius at x1.8 (the binding channel, python/influence/neuromod_screen_final_sil.py), with its critical gain --
-# the gain at which that channel operator's radius reaches 1 -- in the label. Only the 130 types
+# radius at x1.8 (the binding channel, python/influence/neuromod_screen_final_sil.py), with its critical gain
+# (the gain at which that channel operator's radius reaches 1) in the label. Only the 130 types
 # whose radius had to be measured are drawn; the other 950 are bounded below the pin by the Perron
 # argument (their full-operator radius at x1.8 did not move) and have nothing to show.
 # python writes True/False, which read.csv leaves as character
@@ -315,7 +302,7 @@ build_f7sd_rejections <- function(slot_in = 6.85 * 5 / 12) {
   ggplot2::ggplot(r, ggplot2::aes(rank, rho_max_x18)) +
     ggplot2::geom_hline(yintercept = 1, linetype = "dashed", linewidth = 0.3, colour = paper_col("ink")) +
     ggplot2::geom_hline(yintercept = pin, linetype = "dotted", linewidth = 0.3, colour = paper_col("mid_grey")) +
-    # lines NAMED, values in the legend (review 2026-11-09): "rho" here meant the spectral radius, while S25(b, c) use rho for
+    # lines named, values in the legend: "rho" here would mean the spectral radius, while S25(b, c) use rho for
     # Spearman and Figure 7a writes lambda_max(W); the pin (0.852) is in the legend and Figure 7a
     ggplot2::annotate("text", x = nrow(r), y = 1, label = "stability limit", hjust = 1, vjust = -0.4,
                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = paper_col("ink")) +
@@ -330,10 +317,10 @@ build_f7sd_rejections <- function(slot_in = 6.85 * 5 / 12) {
     ggplot2::scale_colour_manual(values = c(`antennal lobe local neuron` = paper_col("alln"),
                                             `other DCV-rich type` = house_col("context")), name = NULL,
                                  labels = c("AL local neuron", "other DCV-rich type")) +   # full name clipped at the panel edge
-    # "other" at 0.8 (was 0.5): the leaders of the top two labels ended on near-invisible points (aesthetic review)
+    # "other" at 0.8, so the leaders of the top two labels end on visible points
     ggplot2::scale_size_manual(values = c(`antennal lobe local neuron` = 1.1,
                                           `other DCV-rich type` = 0.8), guide = "none") +
-    # shortened 2026-10-16: both titles clipped (wrap_axis_titles); the measured count is in the legend
+    # short titles (longer ones clip in wrap_axis_titles); the measured count is in the legend
     ggplot2::labs(x = "cell type, ranked",
                   y = "spectral radius at gain \u00d71.8") +   # the gain is a condition, not a unit (spectral radius is unitless)
     ggplot2::guides(colour = guide_house_keys()) +

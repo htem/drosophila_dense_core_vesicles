@@ -1,78 +1,77 @@
-# LM-EM match galleries (M. Zandawala's matches, 2026-10-22): Figure S4 (a, b; S3 until 2026-11-28) and Figure S21.
+# LM-EM match galleries: Figure S4 (a, b) and Figure S21.
 #
-#   S3 (a) FAFB, (b) BANC: one row per neuropeptide -- the matched cell type(s) as meshes on the neuropil,
-#       and to the right of each row a slot for the light-microscopy image that was matched to it.
-#   S21: the 11 MANC MNad types matched by Meet -- skeleton on the cord, and a 10 um circular EM field
+#   S4 (a) FAFB, (b) BANC: one row per neuropeptide -- the matched cell type(s) as meshes on the neuropil,
+#       and to the right of each row a slot for the light-microscopy image matched to it.
+#   S21: the 11 MANC MNad types matched to LM -- skeleton on the cord, and a 10 um circular EM field
 #       through one soma.
 #
-# SOURCE RENDERS. The meshes and EM crops are Meet's (thm commit 53ee2ad18, tmckim):
+# Source renders: the meshes and EM crops come from the curated gallery scripts
 #   R/analysis/thm/{fafb,banc}_np_gallery.R, R/analysis/thm/manc_mnad_gallery.R
 #   -> figures/exploratory/{fafb_np_gallery,banc_np_gallery,manc_mnad}/*.pdf (+ *_members.csv).
-# EXCEPT the rows of S3 (a) and (b), which are REDRAWN here in the S2 idiom with NP-DCVs (LMEM_REDRAW, 2026-11-04);
-# Meet's FAFB and BANC pages are still read for the row order and peptide names.
+# The rows of S4 (a) and (b) are redrawn here in the S2 idiom with NP-DCVs (LMEM_REDRAW); the curated
+# FAFB and BANC pages are still read for the row order and peptide names.
 # Those scripts need CAVE / neuPrint tokens, mesh fetches and the system R (nat, bancr, malevnc), so this
-# producer does NOT re-render them: it reads Meet's 300 dpi PNGs, removes his text (word boxes from the matching
+# producer does not re-render them: it reads their 300 dpi PNGs, removes the text (word boxes from the matching
 # PDFs, which carry the text layer), cuts one tile
 # per row, and lays the tiles out at house size with labels redrawn on the house ladder
-# (7 pt peptide, 6 pt cell types). Re-running Meet's scripts and then this one picks up any change.
+# (7 pt peptide, 6 pt cell types). Re-running those scripts and then this one picks up any change.
 #
-# LM IMAGES. data/derived/lm_images/<dataset>_<peptide>.(png|jpg|jpeg|tif|tiff), e.g. fafb_CNMa.png. When present
+# LM images. data/derived/lm_images/<dataset>_<peptide>.(png|jpg|jpeg|tif|tiff), e.g. fafb_CNMa.png. When present
 # the image is fitted into its slot (aspect kept, centred); when absent the slot is a dashed box reading
-# "LM image in preparation". Nothing else changes when Meet's images arrive.
+# "LM image in preparation". Nothing else changes when the images arrive.
 #
-# FIGURE NUMBERS: S3 and S21.
+# Figure numbers: S4 and S21.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries()
 
-LMEM_DPI  <- 300      # Meet's PNG renders are 300 dpi of his page (2055 px / 6.85 in)
-LMEM_OUT_DPI <- 600   # tiles are resampled DOWN to their printed size at this resolution, never up
-# Meet's FINISHED pages (2026-10-23, with his LM images), copied from ASB's Downloads. python/em_panels/extract_lm_images.py
+LMEM_DPI  <- 300      # the curated PNG renders are 300 dpi of the page (2055 px / 6.85 in)
+LMEM_OUT_DPI <- 600   # tiles are resampled down to their printed size at this resolution, never up
+# The curated final pages (with their LM images). python/em_panels/extract_lm_images.py
 # renders each to <name>.png at 300 dpi and writes the LM images + their scales to data/derived/lm_images/.
 LMEM_PDF  <- c(fafb = "data/external/meet_galleries/fafb_np_gallery.pdf",
                banc = "data/external/meet_galleries/banc_np_gallery.pdf",
                manc = "data/external/meet_galleries/manc_mnad_gallery.pdf")
 LMEM_LM_INDEX <- "data/derived/lm_images/lm_images_index.csv"
-LMEM_BAR_UM <- 50     # LM scale bar, as on Meet's pages
+LMEM_BAR_UM <- 50     # LM scale bar, as on the curated pages
 LMEM_LM_MIN_H <- 1.00  # a portrait LM image gets at least this x the LM column width of height (see the row-height rule)
 LMEM_LM_DIR <- "data/derived/lm_images"
-# Label colours for rows still cut from Meet's renders (BANC): his type colours.
-# Palette keys only (style review 2026-11-09; lacroix blue/purple were not paper_colours.csv keys). Amber vs blue is
-# ASB's ruling for two-type rows (todo "yellow versus blue DCVs"), so it overrides the one-amber-per-render rule here.
+# Label colours for rows still cut from the curated renders (BANC): their type colours.
+# Palette keys only. Amber vs blue for two-type rows overrides the one-amber-per-render rule here.
 LMEM_TYPE_COLS <- function() c(paper_col("dcv_em"), paper_col("dcv_em_second"))
 LMEM_EM_FIELD_UM <- 10        # manc_mnad_gallery.R: EM_HALF_UM = 5, so each circular field is 10 um across
 
-# ---- rows REDRAWN in the S2 idiom ---------------------------------------------------------------------------------------
+# ---- rows redrawn in the S2 idiom ---------------------------------------------------------------------------------------
 # Grey neurons (rendered meshes, .lmem_mesh_layer: point clouds leave a speckled edge, and plain geom_neuron draws faces
-# with no outline, so thin neurons vanish) on the pale neuropil, with each type's NEUROPEPTIDERGIC whole-cell DCV
+# with no outline, so thin neurons vanish) on the pale neuropil, with each type's neuropeptidergic whole-cell DCV
 # detections on top. Where a row has two types, the meshes are dark vs light grey and the DCVs amber vs blue (first vs
 # second type).
 # NP-DCVs: the final class call in both datasets, one rule and one code path (O2 script fig3_write_flags.py):
 # non-NP iff the class is enriched in DCV-poor neurons. Read from the per-neuron extract of
 # O2 script gallery_np_final_extract.py. The class fits are separate, FAFB's K = 30 and BANC core3 K = 20.
-# Cell types per peptide are Meet's final pages: LNd_b is not drawn (out of the ground truth) and the CCAP/DNp32 row
-# is not on his final page. Members come from the current meta.
+# Cell types per peptide follow the curated final pages: LNd_b is not drawn (out of the ground truth) and the
+# CCAP/DNp32 row is not on the final page. Members come from the current meta.
 LMEM_REDRAW <- c(fafb = TRUE, banc = TRUE)
 LMEM_NP_TYPES <- list(
   fafb = list(CNMa = c("ISN", "DN1pA"), CAPA = c("SEZ_NSC_CAPA", "SLP374"), Trissin = "DNp27", CCHa1 = "Sm15",
-              # extra rows (ASB 2026-11-11, figure_S4.ai): Deng et al. 2019 optic-lobe confocals, bars 50 um (ASB). AstA is
-              # Pm05 and Pm09, as on Meet's figure_S3.pdf of 2026-11-11 (Pm05 AstA: Deng et al. 2019, added to the ground truth 2026-11-11); his page has no sNPF row
+              # extra rows (figure_S4.ai): Deng et al. 2019 optic-lobe confocals, bars 50 um. AstA is
+              # Pm05 and Pm09 (Pm05 AstA: Deng et al. 2019, in the ground truth); the curated page has no sNPF row
               AstA = c("Pm05", "Pm09"), AstC = "MLt5"),
   banc = list(FMRFa = "EN27X010", CAPA = c("ENXXX012", "SNpp54"), ITP = "AN27X013",
-              # not on Meet's page (an extra row, after his): CCHa1-M nerve-cord confocal from Deng et al. 2019, moved from
-              # Figure S2 e; ASB 2026-11-10 matches it to AN05B100. LM image from python/em_panels/extract_lm_images.py EXTRA.
+              # not on the curated page (an extra row, after its rows): CCHa1-M nerve-cord confocal from Deng et al. 2019,
+              # matched to AN05B100. LM image from python/em_panels/extract_lm_images.py extra.
               CCHa1 = "AN05B100"))
 LMEM_NP_EXTRACT <- c(fafb = "data/si_gallery/np_dcv_final_fafb.parquet",   # gitignored; written on O2, the flag files stay there
                      banc = "data/si_gallery/np_dcv_final_banc.parquet")
 LMEM_NP_RULE <- c(fafb = "fig3final_fafbcellcore3", banc = "fig3final_banccellcore3")
-LMEM_MESH_CACHE <- c(fafb = "data/cache/fafb_np_gallery",   # Meet's 20,000-vertex point clouds, <root>_pts.rds (gitignored)
+LMEM_MESH_CACHE <- c(fafb = "data/cache/fafb_np_gallery",   # curated 20,000-vertex point clouds, <root>_pts.rds (gitignored)
                      banc = "data/cache/banc_np_gallery")
 LMEM_MESH_PTS <- 20000          # the point clouds now only set each row's view and window; the drawing is the mesh
 LMEM_MESH_FACES <- 30000L       # decimated mesh drawn (.cag_cache_read_small key; shared cache data/<ds>/cluster_meshes)
 LMEM_MESH_BAR_UM <- 100         # one mesh scale bar per column, under the last row (50 um was ~0.08 in at this scale)
-LMEM_BANC_BRAIN_FRAC <- 0.01   # Meet's rule: a BANC row is drawn brain + cord if > 1% of any neuron's vertices are in the brain
+LMEM_BANC_BRAIN_FRAC <- 0.01   # a BANC row is drawn brain + cord if > 1% of any neuron's vertices are in the brain
 # Rendered as S2 renders its tiles: at 1/0.625 of the printed width (here lmem_np_gallery's 1.62 in mesh column) with
-# S2's marker size, then drawn at 0.625. A tile rendered AT its printed width draws every mark 1.6x too big, because a
-# point's stroke sets a floor on its size whatever `size` says (measured 2026-11-04: dots ~1 pt across at size 0.11).
+# S2's marker size, then drawn at 0.625. A tile rendered at its printed width draws every mark 1.6x too big, because a
+# point's stroke sets a floor on its size whatever `size` says (dots ~1 pt across at size 0.11).
 LMEM_TILE_PRINT_IN <- 1.62
 LMEM_TILE_W_IN <- LMEM_TILE_PRINT_IN / 0.625
 LMEM_ANAT_SIZE <- 0.18      # S2's (panels_chosen_cell_types.R render_chosen_ct)
@@ -80,20 +79,20 @@ LMEM_DCV_MAX <- round(DCV_MARKER_MAX_POINTS * (LMEM_TILE_PRINT_IN / (PAGE_W / 3)
 .lmem_mesh_cols <- function() c(paper_col("np_gallery_mesh_first"), paper_col("np_gallery_mesh_second"))
 .lmem_dcv_cols  <- function() c(paper_col("dcv_em"), paper_col("dcv_em_second"))
 
-# ---- reading Meet's renders --------------------------------------------------------------------------------------
+# ---- reading the curated renders ----------------------------------------------------------------------------------
 .lmem_words <- function(pdf) {
   d <- pdftools::pdf_data(pdf, font_info = TRUE)[[1]]
   d$bold <- grepl("Bold", d$font_name)
   d
 }
 # The PNG, not the PDF rasterised: the BANC PDF's embedded point images render garbled at 600 dpi (stripes, speckle,
-# a magenta bar; 2026-10-22), and the speckle widened the ITP row to the whole page.
+# a magenta bar), and the speckle widens the ITP row to the whole page.
 .lmem_raster <- function(pdf, words) {
   png <- sub("\\.pdf$", ".png", pdf); stopifnot(file.exists(png))
   im <- magick::image_read(png)
   stopifnot(abs(as.numeric(magick::image_info(im)$width) / LMEM_DPI - pdftools::pdf_pagesize(pdf)$width[1] / 72) < 0.02)
-  # Text is blanked IN A PIXEL ARRAY. magick::image_draw() + rect() on these 300 dpi pages striped every tile and laid a
-  # yellow cast over the MANC top row (2026-10-22); the array route touches only the word boxes.
+  # Text is blanked IN A PIXEL array. magick::image_draw() + rect() on these 300 dpi pages striped every tile and laid a
+  # yellow cast over the MANC top row; the array route touches only the word boxes.
   a <- as.integer(magick::image_data(im, "rgba"))            # height x width x 4
   al <- a[, , 4] / 255; for (ch in 1:3) a[, , ch] <- round(a[, , ch] * al + 255 * (1 - al))   # flatten onto white
   a <- a[, , 1:3]
@@ -109,8 +108,8 @@ LMEM_DCV_MAX <- round(DCV_MARKER_MAX_POINTS * (LMEM_TILE_PRINT_IN / (PAGE_W / 3)
 # bounding box (pixels) of non-white content in an image region
 # `edges` = which sides get the border guard. Left and top keep it (the region's top edge cuts through the circle of the
 # row above, whose sliver the guard drops); right and bottom drop it for interior regions.
-# Applied to every side it clipped the right and bottom of each MANC EM circle by ~0.04 in (Theresa, Doc comment on
-# S16, 2026-11-03): the region edge is a cut through white space just outside the circle, not a page edge.
+# Applied to every side it would clip the right and bottom of each MANC EM circle by ~0.04 in: the region edge
+# is a cut through white space just outside the circle, not a page edge.
 .lmem_bbox <- function(im, thr = 245, edges = c(left = TRUE, right = TRUE, top = TRUE, bottom = TRUE)) {
   a <- as.integer(magick::image_data(im, "gray"))[, , 1]
   ink <- a < thr
@@ -157,7 +156,7 @@ LMEM_DCV_MAX <- round(DCV_MARKER_MAX_POINTS * (LMEM_TILE_PRINT_IN / (PAGE_W / 3)
 }
 
 # The neurons of one type as a neuronlist of decimated meshes, for geom_neuron (the drawing); .lmem_mesh's point cloud
-# still sets the view and the window, so the scale and framing are what they were.
+# still sets the view and the window, so the scale and framing do not change.
 .lmem_meshlist <- function(ds, ids) {
   if (!exists(".cag_cache_read_small")) source("R/figures/panels_cluster_anatomy_gallery.R")
   fetch <- if (ds == "fafb") .cag_fetch_fafb else .cag_fetch_banc
@@ -171,8 +170,8 @@ LMEM_DCV_MAX <- round(DCV_MARKER_MAX_POINTS * (LMEM_TILE_PRINT_IN / (PAGE_W / 3)
   nat::as.neuronlist(ms)
 }
 
-# The meshes as ONE rasterised polygon layer, with an OUTLINE. nat.ggplot::geom_neuron() draws mesh faces with colour = NA,
-# and at this scale (a whole brain in 1.6 in) a neurite is ~0.001 in wide: the first rebuild with it (2026-11-04) left DNp27
+# The meshes as one rasterised polygon layer, with an outline. nat.ggplot::geom_neuron() draws mesh faces with colour = NA,
+# and at this scale (a whole brain in 1.6 in) a neurite is ~0.001 in wide: the first rebuild with it left DNp27
 # and most arbors invisible. The outline (same colour) gives each face a minimum printed stroke, as the point size did for
 # the clouds, while keeping the mesh's continuous edge. Triangles from geom_neuron's own projection (same rotation).
 LMEM_MESH_LWD <- 0.12
@@ -197,9 +196,9 @@ LMEM_MESH_LWD <- 0.12
   d
 }
 
-# BANC (Meet's banc_np_gallery.R): the nerve cord alone, unless a neuron reaches the brain, when the row is brain + cord
+# BANC (banc_np_gallery.R): the nerve cord alone, unless a neuron reaches the brain, when the row is brain + cord
 # in bancr's "main" view. bancr's "vnc" view lays the cord out horizontally while "main" has it vertical, so one column
-# drew the same neuropil turned 90 degrees between rows (S3 review 2026-11-04). The cord-only view is turned a quarter
+# drew the same neuropil turned 90 degrees between rows. The cord-only view is turned a quarter
 # so the neck is at the top, as in "main" and as on the S14 MNad tiles (.lmem_banc_mnad_tiles).
 .lmem_view <- function(ds, verts) {
   if (ds == "fafb") return(list(name = "brain", surfs = list(elmr::FAFB14.surf), rot = diag(c(1, -1, 1, 1))))
@@ -210,8 +209,8 @@ LMEM_MESH_LWD <- 0.12
             rot = local({ m <- bancr:::banc_rotation_matrices[["vnc"]]; m[1:3, 4] <- 0; r <- m; r[1, ] <- -m[2, ]; r[2, ] <- m[1, ]; r }))
 }
 
-# One PNG per peptide row. Rows in the same view share ONE window (the surface and every neuron drawn in that view), and
-# every row is drawn at ONE scale (inches per nm), so the anatomy is comparable down the column. Returns per peptide
+# One PNG per peptide row. Rows in the same view share one window (the surface and every neuron drawn in that view), and
+# every row is drawn at one scale (inches per nm), so the anatomy is comparable down the column. Returns per peptide
 # list(file, types, view, n_neurons, n_dcv, n_np, n_drawn, w_in, h_in).
 .lmem_tiles <- function(ds, np_types = LMEM_NP_TYPES[[ds]], dir = tempfile(paste0("lmem_", ds, "_"))) {
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
@@ -232,7 +231,7 @@ LMEM_MESH_LWD <- 0.12
     n_all <- vapply(types, function(t) sum(d$cell_type == t), 0)
     d <- d[d$is_np, ]
     # house cap on drawn detections (theme.R DCV_MARKER_MAX_POINTS, set for an S2 tile printed PAGE_W / 3 wide), scaled
-    # by printed AREA to this smaller tile so the marks per square inch match S2; uniform over the row's NP-DCVs
+    # by printed area to this smaller tile so the marks per square inch match S2; uniform over the row's NP-DCVs
     if (nrow(d) > LMEM_DCV_MAX) { set.seed(42); d <- d[sample.int(nrow(d), LMEM_DCV_MAX), ] }
     xy <- proj(d[, c("global_x_nm", "global_y_nm", "global_z_nm")], view$rot); xy$k <- match(d$cell_type, types)
     list(peptide = np, types = types, view = view, mesh = mesh, dcv = xy,
@@ -288,8 +287,8 @@ LMEM_MESH_LWD <- 0.12
   redraw <- isTRUE(LMEM_REDRAW[[ds]])
   if (redraw) {
     rd <- .lmem_tiles(ds)
-    # the redraw covers every one of Meet's rows; rows beyond his page (LMEM_NP_TYPES entries he did not draw, each with
-    # an LM image in the index) are appended after his, in LMEM_NP_TYPES order
+    # the redraw covers every curated row; rows beyond the curated page (LMEM_NP_TYPES entries it does not draw,
+    # each with an LM image in the index) are appended after them, in LMEM_NP_TYPES order
     stopifnot(all(lines$text[ti] %in% names(rd)))
     extra <- setdiff(names(rd), lines$text[ti])
     if (length(extra)) {
@@ -309,7 +308,7 @@ LMEM_MESH_LWD <- 0.12
     w_in <- (bb["x1"] - bb["x0"]) / LMEM_DPI; h_in <- (bb["y1"] - bb["y0"]) / LMEM_DPI; stats <- NULL
     type_names <- NULL; type_n <- NULL
     if (redraw) {
-      # the redrawn tile replaces Meet's; labels carry today's neuron counts
+      # the redrawn tile replaces the curated one; labels carry the current neuron counts
       r <- rd[[lines$text[ti[i]]]]
       tile <- magick::image_read(r$file); w_in <- r$w_in; h_in <- r$h_in
       types <- r$types; stats <- r
@@ -326,8 +325,8 @@ LMEM_MESH_LWD <- 0.12
   out
 }
 
-# a tile resampled to its PRINTED size at 600 dpi (Meet's renders are rasterised at 600 dpi of HIS page size, so a
-# tile drawn at scale s < 1 would otherwise embed 1/s^2 too many pixels: the MANC panel was 37 MB)
+# a tile resampled to its printed size at 600 dpi (the curated renders are rasterised at 600 dpi of their page
+# size, so a tile drawn at scale s < 1 would otherwise embed 1/s^2 too many pixels)
 .lmem_fit <- function(tile, w_print_in) {
   want <- round(w_print_in * LMEM_OUT_DPI)
   if (want >= as.numeric(magick::image_info(tile)$width)) tile else magick::image_resize(tile, paste0(want, "x"))
@@ -341,9 +340,9 @@ LMEM_MESH_LWD <- 0.12
 .lmem_bar <- function(x1, y0, img_w_in, width_um, um = LMEM_BAR_UM, pad = 0.04, colour = "white") {
   L <- img_w_in * um / width_um; bx1 <- x1 - pad; by <- y0 + pad
   list(ggplot2::annotate("segment", x = bx1 - L, xend = bx1, y = by, yend = by, linewidth = 0.5, colour = colour, lineend = "butt"),
-       # label centred above the bar, 6 pt, upright mu (\u03bc: Helvetica slants the micro sign; style spec 2026-11-09), but
-       # never past the image's right edge: over a bar shorter than its label (FAFB's wide LM fields) the centred label ran
-       # off the panel and was clipped (S3 rebuild 2026-11-09). Label width ~0.55 em per character at 6 pt.
+       # label centred above the bar, 6 pt, upright mu (μ: Helvetica slants the micro sign), but
+       # never past the image's right edge: over a bar shorter than its label (FAFB's wide LM fields) a centred label runs
+       # off the panel and is clipped. Label width ~0.55 em per character at 6 pt.
        ggplot2::annotate("text", x = min(bx1 - L / 2, x1 - 0.02 - nchar(sprintf("%g um", um)) * 0.55 * HOUSE_PT$text / 72 / 2),
                          y = by + 0.015, label = sprintf("%g \u03bcm", um), vjust = 0,
                          size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = colour))
@@ -362,19 +361,19 @@ LMEM_MESH_LWD <- 0.12
   p
 }
 
-# ---- EM inset per row (ASB 2026-11-09: "Add exemplar EM cut outs to figure_S3, in the style of S2") ------------------
+# ---- EM inset per row: exemplar EM cut-outs in the style of S2 -----------------------------------------------------
 # One circular EM cut-out per row through one soma of the row's first type (python/em_panels/build_exemplar_em_insets.py LMEM_TYPES,
 # sets lmem_fafb / lmem_banc; coordinates from O2 script export_em_coords_v6.py insets_lmem_<ds>, NP-only). The PNGs are
 # S2's (panels_chosen_cell_types.R render_chosen_ct): same field, NP-DCV masks in dcv_em amber, grey rim, white 500 nm bar,
-# and here the same "500 nm" label on a white plaque. SIZE ON THE PAGE IS S2's: S2 tries 28% down to 20% of its tile's
-# printed width (PAGE_W / 3), so 0.64 to 0.46 in. POSITION is S2's overlap test against the row's own neuron ink
+# and here the same "500 nm" label on a white plaque. Size on the page is S2's: S2 tries 28% down to 20% of its tile's
+# printed width (PAGE_W / 3), so 0.64 to 0.46 in. Position is S2's overlap test against the row's own neuron ink
 # (meshes and DCVs; the pale neuropil may be covered), over the row's mesh half and its label band clear of the labels.
 LMEM_INSET_DIR <- c(fafb = "figures/figure_1/links/lmem_insets_fafb", banc = "figures/figure_1/links/lmem_insets_banc")
 LMEM_INSET_COORDS <- c(fafb = "data/derived/dcv_appearance/fafb_lmem_em_coords.csv", banc = "data/derived/dcv_appearance/banc_lmem_em_coords.csv")
 LMEM_INSET_W_IN <- seq(0.28, 0.20, by = -0.01) * PAGE_W / 3
 LMEM_INSET_CLEAR_MAX <- 10L    # ink pixels (of the 240 px wide tile) under the disc plus a 6% rim still counted as clear
 
-# The inset of the first of `types` that has a CURRENT one (its type in the coordinate export, as S2 checks: the PNGs are
+# The inset of the first of `types` that has a current one (its type in the coordinate export, as S2 checks: the PNGs are
 # never deleted, so a type that left the export would otherwise composite an older inset). NULL, with a warning, if none.
 .lmem_em_inset <- function(ds, types) {
   co <- if (file.exists(LMEM_INSET_COORDS[[ds]]))
@@ -455,19 +454,19 @@ LMEM_INSET_CLEAR_MAX <- 10L    # ink pixels (of the 240 px wide tile) under the 
 }
 
 # ---- (a, b) one dataset's column ---------------------------------------------------------------------------------
-# Layout in PRINTED inches; saved at house_w(slot) so it places at 0.625 with type on the ladder.
+# Layout in printed inches; saved at house_w(slot) so it places at 0.625 with type on the ladder.
 lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10) {
   rows <- .lmem_rows(ds); ix <- .lmem_index(); ix <- ix[ix$dataset == ds, ]
   stopifnot(setequal(unique(ix$peptide), vapply(rows, function(r) r$peptide, "")))
   # printed width inside the tag gutter, less a house gap: at slot_in - 8/72 the LM column ran to the cell edge and (b)'s
-  # letter sat 0.03 in from it, so (a) and (b) read as one strip (S3 review 2026-11-04)
+  # letter sat 0.03 in from it, so (a) and (b) read as one strip
   W  <- slot_in - 8 / 72 - 0.10
-  lm_w <- (W - gap) / 2; Wm <- W - lm_w - gap  # mesh and LM halves, as on Meet's pages
-  s  <- Wm / max(vapply(rows, function(r) r$w_in, 0))   # ONE scale for every row: anatomy comparable down the column
+  lm_w <- (W - gap) / 2; Wm <- W - lm_w - gap  # mesh and LM halves, as on the curated pages
+  s  <- Wm / max(vapply(rows, function(r) r$w_in, 0))   # One scale for every row: anatomy comparable down the column
   lh_t <- HOUSE_PT$title * 1.2 / 72; lh <- HOUSE_PT$text * 1.2 / 72
   # DCV-rich types (median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()) are named in bold, the house marking
   rich <- dcv_rich_types(ds)
-  # printed width of a string at HOUSE_PT$text (coordinates here ARE printed inches), to set "(n = N)" beside its name
+  # printed width of a string at HOUSE_PT$text (coordinates here are printed inches), to set "(n = N)" beside its name
   str_in <- function(x) { grDevices::pdf(NULL); on.exit(grDevices::dev.off())
     grid::convertWidth(grid::grobWidth(grid::textGrob(x, gp = grid::gpar(fontsize = HOUSE_PT$text, fontfamily = "Helvetica"))),
                        "inches", valueOnly = TRUE) }
@@ -479,26 +478,26 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
     lab_h <- lh_t + lh * length(r$types)
     mh <- r$h_in * s; mw <- r$w_in * s
     im_r <- ix[ix$peptide == r$peptide, ]; im_r <- im_r[order(im_r$k), ]
-    # the row is as tall as its meshes or its LM images at the LM column's width, whichever is taller -- but a PORTRAIT
-    # image may not stretch the row past its meshes (ASB 2026-11-11 optic-lobe rows: Pm09's AstA image at full column
-    # width made a 2.6 in row and a 9.24 in page). It is capped at the mesh height, or LMEM_LM_MIN_H of the column width
+    # the row is as tall as its meshes or its LM images at the LM column's width, whichever is taller -- but a portrait
+    # image may not stretch the row past its meshes (e.g. Pm09's AstA image at full column
+    # width would make a 2.6 in row and a 9.24 in page). It is capped at the mesh height, or LMEM_LM_MIN_H of the column width
     # if that is taller, and .lmem_lm_stack() then fits it inside the box at a narrower width.
     mesh_rh <- lab_h + mh + if (last && !is.null(r$redraw)) bar_h else 0
     lm_h <- lm_w * sum(im_r$px_h / im_r$px_w) + 0.02 * (nrow(im_r) - 1)
     rh <- max(mesh_rh, min(lm_h, max(mesh_rh, LMEM_LM_MIN_H * lm_w)))
-    # labels: LEFT-aligned at the mesh area's left edge, in a band above the mesh (style spec 2026-11-09: tile titles
+    # labels: left-aligned at the mesh area's left edge, in a band above the mesh (tile titles
     # top-left on every gallery). The peptide is plain black at the title size (bold is for DCV-rich type names).
     p <- p + ggplot2::annotate("text", x = 0, y = -(y + lh_t / 2), label = r$peptide, hjust = 0, vjust = 0.5,
                                size = pt_size(HOUSE_PT$title), family = "Helvetica", colour = "black")
     for (j in seq_along(r$types)) {
       yj <- -(y + lh_t + lh * (j - 0.5))
-      if (is.null(r$type_n)) {   # rows cut from Meet's render: one label in his type colour
+      if (is.null(r$type_n)) {   # rows cut from the curated render: one label in its type colour
         p <- p + ggplot2::annotate("text", x = 0, y = yj, label = r$types[j], hjust = 0, vjust = 0.5,
                                    size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = r$type_cols[j])
         next
       }
-      # the name in BLACK, bold when DCV-rich, after a swatch in its DCV colour (the key to the dots): amber text on
-      # white was the least legible label on the page. NO "(n = N)" (ASB 2026-11-09 panel rule): counts go to the
+      # the name in black, bold when DCV-rich, after a swatch in its DCV colour (the key to the dots): amber text on
+      # white is the least legible label colour. No "(n = N)": counts go to the
       # stats sidecar (build_lmem_galleries()).
       sw <- HOUSE_PT$text * 0.7 / 72
       p <- p + ggplot2::annotate("point", x = sw / 2, y = yj, shape = 16, size = sw * 25.4 / 0.625 * 0.9,
@@ -525,7 +524,7 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
                            inset$cell_type, inset$soma_id, inset$z_index, inset$n_masks, pick$w, pick$where)
     }
     # one mesh scale bar per column (one scale per column), under the last row's tile at its right edge, its label
-    # centred ABOVE the bar, 6 pt, upright mu (style spec 2026-11-09)
+    # centred above the bar, 6 pt, upright mu
     if (last && !is.null(r$redraw)) {
       L <- LMEM_MESH_BAR_UM * 1000 * r$redraw$in_per_nm * s; bx1 <- x0 + mw; by <- -(y + lab_h + mh) - bar_h + 0.012
       p <- p + ggplot2::annotate("segment", x = bx1 - L, xend = bx1, y = by, yend = by, linewidth = 0.5, colour = "black", lineend = "butt") +
@@ -555,31 +554,30 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
 
 
 # ---- BANC meshes for the MNad tiles ------------------------------------------------------------------------------
-# ASB 2026-11-03: "we do not want MANC meshes, use BANC ones for the given cell types". The left half of each S16
+# BANC meshes, not MANC ones, for the given cell types. The left half of each S16
 # tile is drawn from BANC meshes (the S2 idiom: pale neuropil, neurons in opaque dark grey, one shared window), of
-# the BANC neurons whose `manc_cell_type`, `malecns_cell_type` (ASB 2026-11-09) or `cell_type` is the MNad type. banc_888
 # renamed many MANC types (many-to-many: MNad13 is EFFabg44/48/49, MNad03 is EFFabg47/48 ...), so the match is made on the
-# type-name columns and
-# ONLY the neurons carrying the MNad name are drawn, never the whole renamed cell type. Types with no BANC
+# type-name columns, and
+# only the neurons carrying the MNad name are drawn, never the whole renamed cell type. Types with no BANC
 # counterpart keep their tile (the neuropil and a note) rather than a drawing from another type.
-# THE WINDOW IS THE POSTERIOR CORD (S16 review 2026-11-04): every MNad arbour lies in the metathoracic and abdominal
+# The window is the posterior cord: every MNad arbour lies in the metathoracic and abdominal
 # neuromeres, and the whole-cord window drew them in ~0.5 in of a tall, narrow cord. The shared window is cut to the
-# T3 + abdominal neuropils (BANC COURT regions) plus the drawn neurons below them; processes running further anterior
+# T3 + abdominal neuropils (BANC court regions) plus the drawn neurons below them; processes running further anterior
 # (MNad18, MNad21) leave the top of the frame, which the legend states.
 LMEM_MNAD_CROP_REGIONS <- c("COURT_vnc_MetaNM-T3", "COURT_vnc_ABDNM")
 LMEM_MNAD_BAR_UM <- 100        # the mesh scale bar, first tile only (one window, one scale)
-# The EM circle is drawn at 0.85 of its column-filling size so the mesh column gains its width (S16 review 2026-11-04:
-# 0.55 in of mesh against a 1.45 in circle); the circle still shows the whole soma. The LM image keeps its old height.
+# The EM circle is drawn at 0.85 of its column-filling size so the mesh column gains its width;
+# the circle still shows the whole soma. The LM image keeps its height.
 LMEM_MNAD_EM_K <- 0.85
-# NO NP-DCV OVERLAY on these tiles (S16 review 2026-11-04 asked for one "if available"): the BANC whole-cell NP flags are
-# on GCS only and O2 script gallery_np_final_extract.py has no extract for these MNad neurons, so adding them is new
-# content (an O2/GCS extraction), not presentation. The neurons are grey, as in the S2/S3 idiom, with no DCVs.
+# No NP-DCV overlay on these tiles: the BANC whole-cell NP flags are on GCS only and
+# O2 script gallery_np_final_extract.py has no extract for these MNad neurons. The neurons are grey, as in the
+# S2/S3 idiom, with no DCVs.
 LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21", "MNad25", "MNad52", "MNad03", "MNad07", "MNad37")
 
 .lmem_banc_mnad_members <- function(types = LMEM_MNAD_TYPES) {
   if (!exists("banc.meta.all")) { source("R/startup/load_meta.R") }
   m <- banc.meta.all
-  # MATCH RULE (ASB 2026-11-09): manc_cell_type OR malecns_cell_type equals the MNad name (plus BANC cell_type, which
+  # Match rule: manc_cell_type OR malecns_cell_type equals the MNad name (plus BANC cell_type, which
   # carries an MNad name for MNad07 only). NBLAST-only matches (manc_nblast_match, malecns_nblast_match) stay out, as
   # do "auto:" type calls. malecns_cell_type is not among the loader's annot.cols, so it is read from the same meta
   # feather and joined on the v888 id (banc.meta.all$root_id is banc_888_id after normalise_root_id()).
@@ -600,13 +598,13 @@ LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21",
   out
 }
 
-# One PNG per type at its printed size (mesh_h_in tall), all in ONE shared window. Returns list(files, n_drawn, aspect).
+# One PNG per type at its printed size (mesh_h_in tall), all in one shared window. Returns list(files, n_drawn, aspect).
 .lmem_banc_mnad_tiles <- function(types, mesh_h_in, max_w_in, dir = tempfile("lmem_banc_")) {
   if (!exists(".cag_panel")) source("R/figures/panels_cluster_anatomy_gallery.R")
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   mem <- .lmem_banc_mnad_members(types)
   surf <- bancr::banc_vnc_neuropil.surf
-  # the "vnc" view lays the cord out horizontally; turned a quarter so the neck is at the top, as on Meet's tiles
+  # the "vnc" view lays the cord out horizontally; turned a quarter so the neck is at the top, as on the curated tiles
   rot <- local({ m <- bancr:::banc_rotation_matrices[["vnc"]]; m[1:3, 4] <- 0; r <- m; r[1, ] <- -m[2, ]; r[2, ] <- m[1, ]; r })
   preps <- lapply(types, function(t) {
     pick <- mem[mem$ct == t, , drop = FALSE]
@@ -632,7 +630,7 @@ LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21",
   if (w_in > max_w_in) { w_in <- max_w_in; h_in <- w_in * aspect }
   files <- character(); n_drawn <- integer()
   for (pr in preps) {
-    # opaque dark grey (the S2/S3 mesh grey), not the amber reserved for DCVs (S16 review 2026-11-04)
+    # opaque dark grey (the S2/S3 mesh grey), not the amber reserved for DCVs
     g <- .cag_panel(pr, win = win, neuron_col = unname(paper.cols[["np_gallery_mesh_first"]]), neuron_alpha = 1, surf_alpha = 0.22)
     f <- file.path(dir, paste0(pr$cluster, ".png"))
     ggplot2::ggsave(f, g, width = w_in, height = h_in, dpi = LMEM_OUT_DPI, bg = "white", limitsize = FALSE)
@@ -642,9 +640,9 @@ LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21",
 }
 
 # ---- S21: MANC MNad types ---------------------------------------------------------------------------------------
-# One EM circle's own ring, on Meet's grey page (height x width): radial rays from a seed, each stopping at the first
+# One EM circle's own ring, on the curated grey page (height x width): radial rays from a seed, each stopping at the first
 # run of white past 0.85 r0, then a least-squares circle with outliers dropped. Rays that catch the near-touching circle
-# of the next row, or a pale stretch of EM inside the ring, are the outliers. Returns the OUTER edge of the ring.
+# of the next row, or a pale stretch of EM inside the ring, are the outliers. Returns the outer edge of the ring.
 .lmem_ring_fit <- function(a, cx0, cy0, r0, white = 245, run = 4L) {
   th <- seq(0, 2 * pi, length.out = 721)[-721]; cx <- cx0; cy <- cy0; r <- r0; keep <- rep(TRUE, length(th))
   for (pass in 1:3) {
@@ -663,7 +661,7 @@ LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21",
   }
   c(cx = cx, cy = cy, r = r, frac_rays = mean(keep))
 }
-# The complete disc from Meet's page: a square around the fitted ring, everything outside the ring transparent
+# The complete disc from the curated page: a square around the fitted ring, everything outside the ring transparent
 # (antialiased over 1 px), so no neighbouring circle or page white comes with it.
 .lmem_disc <- function(im, ring) {
   pad <- 2L; x0 <- floor(ring[["cx"]] - ring[["r"]]) - pad; y0 <- floor(ring[["cy"]] - ring[["r"]]) - pad
@@ -674,7 +672,7 @@ LMEM_MNAD_TYPES <- c("MNad13", "MNad59", "MNad38", "MNad27", "MNad18", "MNad21",
   a[, , 4] <- round(255 * pmin(1, pmax(0, ring[["r"]] + 0.5 - d)))
   magick::image_read(a / 255)
 }
-# Meet's page is a 3 x 4 grid of (skeleton | EM circle) tiles; each tile's label is two lines ("MNad13", "n = 12").
+# The curated page is a 3 x 4 grid of (skeleton | EM circle) tiles; each tile's label is two lines ("MNad13", "n = 12").
 lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_gap = 0.08) {
   pdf <- LMEM_PDF[["manc"]]; stopifnot(file.exists(pdf))
   w <- .lmem_words(pdf); im <- .lmem_raster(pdf, w); k <- LMEM_DPI / 72
@@ -682,14 +680,14 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
   nm <- w[grepl("^MNad", w$text), ]
   nn <- w[w$text != "n" & w$text != "=" & !grepl("^MNad", w$text), ]       # the counts
   ys <- sort(unique(nm$y)); colw <- Wpx / ncol
-  # row boundaries: the emptiest pixel row in the 0.6 in above each label row (a fixed offset cut through the
-  # circles of the row above, 2026-10-22)
+  # row boundaries: the emptiest pixel row in the 0.6 in above each label row (a fixed offset would cut through the
+  # circles of the row above)
   gray <- as.integer(magick::image_data(im, "gray"))[, , 1]
   g <- gray < 245
   cut <- vapply(ys, function(y) { hi <- round(y * k); lo <- max(1, hi - round(0.6 * LMEM_DPI))
                                   lo - 1 + which.min(rowSums(g[lo:hi, , drop = FALSE])) }, 0)
-  # column boundaries: just right of each column's EM circles. The circles end PAST the page's thirds (column 1's at
-  # 4.22 in of 12.6), so an even split -- or the emptiest column near the third -- clipped them (2026-10-22).
+  # column boundaries: just right of each column's EM circles. The circles end past the page's thirds (column 1's at
+  # 4.22 in of 12.6), so an even split -- or the emptiest column near the third -- clipped them.
   dk <- colSums(gray < 120) > 50
   rr <- rle(dk); e <- cumsum(rr$lengths); st <- e - rr$lengths + 1
   circ <- data.frame(x0 = st[rr$values], x1 = e[rr$values]); circ <- circ[circ$x1 - circ$x0 > 1.5 * LMEM_DPI, ]
@@ -702,9 +700,9 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
     bb <- .lmem_bbox(reg, edges = c(left = TRUE, right = cl == ncol - 1, top = TRUE, bottom = r == length(ys))); stopifnot(!is.null(bb))
     cnt <- nn[abs(nn$y - (nm$y[i] + 12)) < 8 & abs(nn$x - nm$x[i]) < 60, ]
     stopifnot(nrow(cnt) == 1)
-    # THE EM CIRCLE IS CUT BY ITS OWN RING, not by the tile region. Meet's circles run past the emptiest pixel row that
-    # bounds a region, so a circle cropped to its region lost its bottom: 9 of 11 flat, chords 134-165 px against ~64
-    # at the top (Theresa, Doc comment on S16; measured 2026-11-04). The fit searches across the row boundary.
+    # The EM circle is cut by its own ring, not by the tile region. The curated circles run past the emptiest pixel
+    # row that bounds a region, so a circle cropped to its region would lose its bottom (9 of 11 flat). The fit
+    # searches across the row boundary.
     r0 <- (circ$x1[cl + 1] - circ$x0[cl + 1]) / 2
     ring <- .lmem_ring_fit(gray, (circ$x0[cl + 1] + circ$x1[cl + 1]) / 2, nm$y[i] * k + r0, r0)
     message(sprintf("  EM ring %s: centre (%.1f, %.1f) px, diameter %.1f px, %.0f%% of rays on the fit",
@@ -719,10 +717,10 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
   W <- slot_in - 8 / 72; cw <- (W - col_gap * (ncol - 1)) / ncol
   s <- cw / max(vapply(tiles, function(t) t$w_in, 0))
   lh <- HOUSE_PT$text * 1.25 / 72
-  rowh0 <- lh + max(vapply(tiles, function(t) t$h_in, 0)) * s       # the row at Meet's circle size (sets the LM image)
+  rowh0 <- lh + max(vapply(tiles, function(t) t$h_in, 0)) * s       # the row at the curated circle size (sets the LM image)
   K <- LMEM_MNAD_EM_K; rowh <- lh + max(vapply(tiles, function(t) t$h_in, 0)) * s * K
   lk <- .lmem_index(); lk <- lk[lk$dataset == "manc", ]; stopifnot(nrow(lk) == 1)
-  # the left half of each tile is a BANC mesh drawing (not Meet's MANC skeleton); only his EM circle is kept
+  # the left half of each tile is a BANC mesh drawing (not the MANC skeleton); only the EM circle is kept
   # the circle keeps its right edge and shrinks by K, so the mesh column runs to its new left edge
   em_l <- function(t) t$em[["x1"]] * s - (t$em[["x1"]] - t$em[["x0"]]) * s * K     # circle's left edge, tile inches
   mesh_w <- min(vapply(tiles, em_l, 0)) - 0.04
@@ -738,8 +736,8 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
     t <- tiles[[i]]; r <- (i - 1) %/% ncol; cl <- (i - 1) %% ncol
     x0 <- cl * (cw + col_gap); y0 <- r * (rowh + row_gap)
     p <- p + ggplot2::annotate("text", x = x0, y = -(y0 + lh / 2), hjust = 0, vjust = 0.5,
-                               # "(n = N)" KEPT on this panel (ASB-approved S16a spec, 2026-11-09, overrides the panel-rule
-                               # style pass): the reader needs to see how many BANC neurons each tile draws
+                               # "(n = N)" kept on this panel, an exception to the panel rule: the reader needs to see how many BANC neurons
+                               # each tile draws
                                label = sprintf("%s (n = %s)", t$type, t$n),
                                size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black") +
       ggplot2::annotation_raster(grDevices::as.raster(.lmem_fit(t$disc, (t$em[["x1"]] - t$em[["x0"]]) * s * K)),
@@ -748,14 +746,14 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
       ggplot2::annotation_raster(grDevices::as.raster(magick::image_read(bm$files[[t$type]])),
                                  xmin = x0 + (mesh_w - bm$w_in) / 2, xmax = x0 + (mesh_w + bm$w_in) / 2,
                                  ymin = -(y0 + lh + bm$h_in), ymax = -(y0 + lh))
-    # "no BANC match" ON A TYPE WITH NO BANC COUNTERPART (ASB-approved S16a spec, 2026-11-09; the style pass had removed it)
+    # "no BANC match" on a type with no BANC counterpart
     if (bm$n_drawn[[t$type]] == 0L)
       p <- p + ggplot2::annotate("text", x = x0 + mesh_w / 2, y = -(y0 + lh + bm$h_in * 0.5), label = "no BANC\nmatch",
                                  fontface = "italic", lineheight = 0.9, size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black")
     if (i == 1)     # 100 um bar on the first mesh tile, bottom right (the cord tip is central, so the corner is clear)
       p <- p + .lmem_bar(x0 + (mesh_w + bm$w_in) / 2, -(y0 + lh + bm$h_in), bm$w_in, bm$win_w_nm / 1000,
                          um = LMEM_MNAD_BAR_UM, pad = 0.02, colour = "black")
-    if (i == 1) {   # 2 um scale bar INSIDE the first EM field, bottom right, white, label above (style spec 2026-11-09)
+    if (i == 1) {   # 2 um scale bar inside the first EM field, bottom right, white, label above
       d_in <- (t$em[["x1"]] - t$em[["x0"]]) * s * K; bar <- d_in * 2 / LMEM_EM_FIELD_UM; R <- d_in / 2
       cx <- x0 + em_l(t) + R; cy <- -(y0 + lh) - R
       bx1 <- cx + 0.55 * R; by <- cy - 0.72 * R      # (0.55, -0.72) R lies inside the disc, as does the bar's left end
@@ -765,7 +763,7 @@ lmem_manc_gallery <- function(slot_in = PAGE_W, ncol = 3, col_gap = 0.10, row_ga
                           size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "white")
     }
   }
-  # the light-microscopy image (Meet: "Lk > GFP") in the next grid slot, at the tiles' height, with its own 50 um bar
+  # the light-microscopy image ("Lk > GFP") in the next grid slot, at the tiles' height, with its own 50 um bar
   i <- length(tiles) + 1; r <- (i - 1) %/% ncol; cl <- (i - 1) %% ncol
   x0 <- cl * (cw + col_gap); y0 <- r * (rowh + row_gap)
   ih <- rowh0 - lh; iw <- ih * lk$px_w / lk$px_h; if (iw > cw) { iw <- cw; ih <- cw * lk$px_h / lk$px_w }
@@ -796,7 +794,7 @@ build_lmem_galleries <- function(datasets = c("fafb", "banc"), manc = TRUE) {
         sprintf("Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()): %s",
                 if (length(a$rich)) paste(a$rich, collapse = ", ") else "none"),
         sprintf("Row %s: %s; LM image(s): %s (field width %s um); scale bars 50 um", a$rows$peptide, a$rows$types, a$rows$lm_image, a$rows$lm_width_um),
-        # neurons per type, which the tile titles no longer print (ASB 2026-11-09 panel rule)
+        # neurons per type, which the tile titles no longer print
         sprintf("Row %s neurons per type: %s", a$rows$peptide, a$rows$type_n),
         sprintf("Row %s EM inset: %s", a$rows$peptide, a$rows$em_inset),
         sprintf(paste("EM insets: python/em_panels/build_exemplar_em_insets.py lmem_%s (S2's builder and style: 3 um field, one section, NP-DCV masks",

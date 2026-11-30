@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How many neuropeptide precursor genes does a neuropeptidergic neuron express? (ASB 2026-11-22)
+"""How many neuropeptide precursor genes does a neuropeptidergic neuron express?
 
 Supports the Figure 2 Results sentence "Transcriptomics suggests that most neuropeptidergic neurons probably express several
 neuropeptides". Adult central brain, Allen et al. 2026, per-cell cache allen_percell_expr_brain.csv.gz (Kenyon cells excluded

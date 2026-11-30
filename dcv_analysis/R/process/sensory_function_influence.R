@@ -2,7 +2,7 @@
 ####  BANC sensory-FUNCTION influence onto efferents (or DCV-rich       ####
 ####  clusters), following the connectome_influence_maps recipe         ####
 ###########################################################################
-# Recipe (connectome_influence_maps/python/01_function_bodypart_influence.py; ASB, 2026-09-30):
+# Recipe (connectome_influence_maps/python/01_function_bodypart_influence.py):
 #   1. seed one (cell_type x body_part_sensory) combo at a time (>= MIN_SEED_N neurons);
 #   2. influence_per_neuron = unsigned influence / number of seed neurons;
 #   3. function_label = cell_function_detailed, else cell_function;
@@ -104,7 +104,7 @@ main <- function() {
   seed_sets <- lapply(sets, function(v) unname(calc$id_to_index[v]))
   stopifnot(all(lengths(seed_sets) == combos$n_source))
 
-  # Silence every other sensory channel (ASB, 2026-10-07): for each combo, every sensory neuron
+  # Silence every other sensory channel: for each combo, every sensory neuron
   # in the graph outside it -- labelled or not -- has its outgoing edges zeroed.
   universe <- unique(ann$root_id[grepl("sensory", ann$super_class) & ann$root_id %in% ids])
   sil_sets <- lapply(sets, function(v) unname(calc$id_to_index[setdiff(universe, v)]))
@@ -170,8 +170,8 @@ main <- function() {
     agg <- res %>% dplyr::inner_join(tgt_cluster, by = "root_id") %>%
       dplyr::group_by(.data$source_group, .data$cluster) %>%
       dplyr::summarise(median_influence_per_neuron = stats::median(.data$influence_per_neuron),
-                       # Total raw influence, NOT seed-normalised (ASB, 2026-10-16: normalising
-                       # over-represented small channels).
+                       # Total raw influence, not seed-normalised (normalising
+                       # over-represents small channels).
                        total_influence = sum(.data$influence_per_neuron * .data$n_source),
                        n_source_types = dplyr::n_distinct(.data$source_cell_type),
                        n_target_neurons = dplyr::n_distinct(.data$root_id),

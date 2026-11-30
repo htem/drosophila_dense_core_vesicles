@@ -1,14 +1,14 @@
 ---
 filename: banc_cluster_to_effector_influence.rds
-size_bytes: 545641
-size_human: 545.6 KB
-md5: 2d89627d3726b56487963997044cb5d6
+size_bytes: 531653
+size_human: 531.7 KB
+md5: 7d018c2741c64c008584fd7d0bc85fe7
 nrows: null
 ncols: null
 content_type: application/octet-stream
 id_columns: null
 description: 'Influence of each BANC DCV-rich connectivity cluster onto effector neurons (R list). Serves
-  Figure 6c and Methods, "DCV-percentile wiring and connectivity clusters". Producer: R/process/cluster_effector_influence.R.'
+  Figure 6c and Methods, "DCV-percentile wiring and shared connectivity groups". Producer: R/process/cluster_effector_influence.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence

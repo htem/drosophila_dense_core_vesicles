@@ -23,23 +23,23 @@
 #   CLASSES (per site, so a site is never counted twice within a family): same type as the presynaptic neuron vs other
 #   identified; sensory partner (super_class sensory*, or flow afferent) vs non-sensory identified; DCV-rich partner
 #   type vs DCV-poor (type-level soma call, the cohort's rule; sensory/no-soma types have no call). Values *_only, mixed.
-#   NOTHING POSITIONAL IS PERMUTED OR MATCHED (ASB: network-level question).
+#   Nothing positional is permuted or matched (a network-level question).
 #
 # STAGES
-#   lookup  (laptop; R/startup/load_light.R)  Rscript R/process/cns_partner_load_measure.R lookup
+#   lookup  (local; R/startup/load_light.R)  Rscript R/process/cns_partner_load_measure.R lookup
 #           -> data/derived/cns_partner_load/cns_partner_load_lookup_{fafb,banc}.csv.gz: id -> partner key, native type, super_class,
 #              flow, side, sensory, type DCV-rich call (NA if the type has no soma density).
 #   prep    (O2)  F3R_WORK=./work Rscript cns_partner_load_measure.R prep <ds>  -> $F3R_WORK/<ds>_syn.parquet (cohort pre rows:
 #           pre, post, x, y, z nm, pre_label). The NP-DCV positions come from the presyn_pools prep stage, run unchanged
 #           before it (Rscript presyn_pools_measure.R prep <ds> -> $F3R_WORK/<ds>_det.parquet), so the NP population is
 #           byte-for-byte that of presyn_pools (final cut033 fafbcellcore3 / banccellcore3 call). Local smoke test only:
-#           F3R_CNS_DET_LOCAL=1 writes <ds>_det.parquet from the laptop's 10-21 FAFB NP table (a sensitivity, warned).
+#           F3R_CNS_DET_LOCAL=1 writes <ds>_det.parquet from a local FAFB NP table (a sensitivity, warned).
 #   measure (O2)  Rscript cns_partner_load_measure.R measure <ds> <task> <ntask> -> $F3R_WORK/<ds>_{partner,class,status}_<task>.csv.gz
 #   merge   (O2)  Rscript cns_partner_load_measure.R merge <ds> -> $F3R_WORK/cns_partner_load_{partner,class,status}_<ds>.csv.gz
 #           (copied by hand to data/derived/cns_partner_load/)
 #
 # COHORT: data/derived/presynapse/presyn_pools_cohort.csv rows with dcv_rich_type TRUE (soma DCV-rich pooled cell types, >= 100
-#   NP-DCVs; R/process/presyn_pools_measure.R cohort). FAFB figure-3-only neurons of non-rich types are NOT measured.
+#   NP-DCVs; R/process/presyn_pools_measure.R cohort). FAFB figure-3-only neurons of non-rich types are not measured.
 #
 # OUTPUT COLUMNS (partner and class tables; one row per pre x comp x key x polyady bin 1/2/3+):
 #   n_sites, n_rows, s_b1, ss_b1 (sum, sum of squares of site band-1 mean count), s_occ (sites occupied), s_b2, ss_b2,
@@ -52,7 +52,7 @@ args <- commandArgs(TRUE)
 stage <- if (length(args)) args[1] else ""
 WORK <- Sys.getenv("F3R_WORK", "f3r_work")
 COHORT <- Sys.getenv("F3R_COHORT", "data/derived/presynapse/presyn_pools_cohort.csv")
-# F3R_NEUROPIL = 1 (2026-11-09, AL circuit panel) also keeps the synapse table's neuropil label in <ds>_syn.parquet.
+# F3R_NEUROPIL = 1 (AL circuit panel) also keeps the synapse table's neuropil label in <ds>_syn.parquet.
 NEUROPIL <- identical(Sys.getenv("F3R_NEUROPIL", "0"), "1")
 LOOKUP_DIR <- Sys.getenv("F3R_CNS_LOOKUP", "data/derived/cns_partner_load")
 HELPER <- Sys.getenv("F3R_HELPER", "R/process/synapse_dcv_load.R")

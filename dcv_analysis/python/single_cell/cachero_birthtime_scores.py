@@ -46,7 +46,7 @@ THIN_DEPTH = 2817      # the paper's common depth (python/single_cell/three_regi
 THIN_SEED = 1          # the seed three_region_rule_calibration.py thins with; chosen for that reason, not by its P
 SWEEP_SEEDS = range(1, 101)
 MIN_CELLS = 20         # per hemilineage x birth class, as the panel and numbers.R require
-# The figure-2(a) rule (python/single_cell/three_region_rule_calibration.py), carried per cell (ASB, 2026-09-21):
+# The figure-2(a) rule (python/single_cell/three_region_rule_calibration.py), carried per cell:
 # amon (PC2 convertase), Pal2 (amidating enzyme), 7B2 (PC2 chaperone).
 #   trio_geo  geometric mean of the three cp10k values; zero if any is undetected. No log1p
 #             smoothing, so a cell missing one step keeps a score of zero.
@@ -63,9 +63,8 @@ g = np.array([x.decode() if isinstance(x, bytes) else str(x) for x in f["row_att
 matur = dec("maturation")
 mask = np.array([bool(re.search("mature", m, re.I)) and not re.search("immature", m, re.I) for m in matur])
 lib = np.asarray(ca["nUMI"][:], float)[mask]
-# The project gene-symbol rule (exact, then a unique case-insensitive match; ASB 2026-11-04). Until
-# then this matched exactly and silently lost Ccap, burs and hug, which this atlas spells CCAP, Burs
-# and Hug, so pep_sum summed 25 of the 28 peptides.
+# The project gene-symbol rule (exact, then a unique case-insensitive match): this atlas spells
+# Ccap, burs and hug as CCAP, Burs and Hug, which an exact match would lose.
 res = resolve_gene_symbols(PEPS + ["dimm", "Nplp1"] + list(TRIO), g, context="Cachero VNC loom")
 for need in ("dimm", "Nplp1") + TRIO:
     if need not in res:

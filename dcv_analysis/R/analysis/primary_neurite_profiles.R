@@ -11,7 +11,7 @@
 # mid-neurite peak (correlation with the share in bins 6-15). Axes are read from the mean profiles of the types in the
 # top and bottom 10% of each PC (written out and drawn beside the panel).
 #
-# COHORTS (ASB 2026-11-10 priority 1): "rich" = neurons of DCV-rich types (data/derived/presynapse/presyn_pools_cohort.csv
+# COHORTS: "rich" = neurons of DCV-rich types (data/derived/presynapse/presyn_pools_cohort.csv
 # dcv_rich_type, per dataset) -> primary candidate; "all" = every measured neuron, coloured by DCV-rich status -> second
 # candidate. Inclusion: PN measured (status ok), soma root verified, PN >= 30 um, >= MIN_N NP-DCVs on the PN (10;
 # sensitivity 5 and 20 via F3R_PROF_MIN). The measure ran on prep candidates only (>= 50 NP-DCVs per neuron in total,

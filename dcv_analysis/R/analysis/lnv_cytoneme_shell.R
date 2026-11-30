@@ -1,7 +1,7 @@
 # Thin processes leaving the soma, and the NP-DCVs inside them: LNv against LNv-sized controls (BANC).
 #
-# Question (Meet, Doc comment on Figure S12g, 2026-11-09): do s-LNv and l-LNv somata carry DCV-filled protrusions
-# (cytonemes) that a zoom panel could show? ASB: read the MESH shape at the soma, not the skeleton.
+# Question: do s-LNv and l-LNv somata carry DCV-filled protrusions (cytonemes) that a zoom panel could show?
+# The mesh shape at the soma is read, not the skeleton.
 #
 # Per neuron:
 #   soma centre  the nucleus (data/banc/banc_888_nuclei.csv.gz, one nucleus on the root)
@@ -14,12 +14,12 @@
 #                banccellcore3.parquet, the flags every figure 3 producer applies) in the same shell, each assigned to the
 #                nearest process vertex within 1 um
 # Readout: share of the shell's DCVs that sit in thin processes. The count of thin processes per soma area is
-# reported too: it does NOT separate LNv from controls (thin processes are a general feature of BANC somata).
+# reported too: it does not separate LNv from controls (thin processes are a general feature of BANC somata).
 #
 # Inputs (O2, `O2 script perisomatic_dcv_shell.py`; copy the files into one directory and pass it as <points-dir>):
 #   banc_888_perisomatic_dcv_bands.csv.gz          all neurons; read here only for soma_r_um
 #   banc_888_perisomatic_dcv_points_np.csv.gz      --focus = the 16 LNv + the 51 controls, --np-flags as above,
-#                                                  --tag np. ASB 2026-11-09: NP-DCVs only.
+#                                                  --tag np. NP-DCVs only.
 # Controls: neurons with soma R 2.7-5.5 um (the LNv range), one per cell type (right side if present), 25 random
 # DCV-rich and 25 random DCV-poor types (median soma dcv_density_score against data/thresholds/peptidergic_threshold.rds
 # banc_threshold), numpy default_rng(42); the drawn list is written to data/derived/presynapse/lnv_cytoneme_processes.csv.

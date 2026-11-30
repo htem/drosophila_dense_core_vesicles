@@ -276,7 +276,7 @@ for (set in c("res", "raw")) {
   tt <- x[, .N, by = .(dataset, ct = fifelse(dataset == "fafb", cell_type, paste0(cell_type, " [", fafb_cell_type, "]")))][order(-N)]
   say("     types: %s", paste(head(sprintf("%s %s (%d)", toupper(tt$dataset), tt$ct, tt$N), 40), collapse = "; "))
 }
-# ---- descriptive, NOT planned: the length scale of the like-with-like excess in two-kind neurons (residualised
+# ---- descriptive, not planned: the length scale of the like-with-like excess in two-kind neurons (residualised
 # labels, posterior >= 0.9), as same-kind share among the k-th nearest labelled own DCVs minus the share expected from the
 # kind proportions alone; k = 1, 8, 32, 128, with the median distance to the k-th neighbour
 say("")

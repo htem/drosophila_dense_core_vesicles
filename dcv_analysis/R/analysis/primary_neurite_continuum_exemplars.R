@@ -24,7 +24,7 @@ E <- merge(pick[, .(role, cell_type, n_type = n, pc1, pc2, id = exemplar_id)], W
 stopifnot(nrow(E) == 4L)
 E <- E[match(c("packet end", "centre", "dense end", "stream end"), role)]
 fwrite(E, file.path(D, "pn_exemplars_fafb.csv"))
-# e only (ASB 2026-11-10 "Can e include DNg26?"): a fifth row, DNg26 (n = 4, off-scale in the continuum at -PC1 9.8,
+# e only: a fifth row, DNg26 (n = 4, off-scale in the continuum at -PC1 9.8,
 # PC2 10.8; < MIN_N so not a continuum pick), its type exemplar neuron, role "soma-proximal pile". f / g keep the four.
 G2 <- fread(file.path(D, "pn_groups_fafb.csv"), colClasses = c(exemplar_id = "character"))[cell_type == "DNg26"]
 E5 <- merge(G2[, .(role = "soma-proximal pile", cell_type, n_type = n, pc1, pc2, id = exemplar_id)],

@@ -27,7 +27,7 @@ import pyarrow.parquet as pq
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 V1 = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_detection.feather")
-# The as-exported table (2026-10-21), a superset of the NP-only one; output is keyed on group_id,
+# The as-exported table, a superset of the NP-only one; output is keyed on group_id,
 # so labelling every detection also serves NP-only readers.
 V2 = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_detections_all.parquet")
 OUT = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_neuropil.parquet")

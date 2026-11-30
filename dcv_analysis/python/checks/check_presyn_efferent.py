@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Efferent rule check (ASB 2026-11-19): "efferent neurons should not be used in analyses that focus on presynapses, since
-their axons are missing from the dataset." For every Figure 3 / S11 / S12 panel whose measure uses the neuron's OWN
+"""Efferent rule check: efferent neurons are left out of analyses of their own presynapses, because their axons are
+missing from the dataset. For every Figure 3 / S11 / S12 panel whose measure uses the neuron's OWN
 presynapses, verify that its neuron-level input carries no flow == "efferent" neuron (python/common/presyn_flow_rule.py), or, where
 the cohort lives on O2 only, that its cohort rule cannot admit one. Exit 1 on any FAIL.
 
@@ -50,11 +50,11 @@ line_check("3f wc stats", "data/derived/neurite_trunk/wc_stats.txt")
 # Figure 3 j: T-bar bands (cell_dcv_v4_band_oe_by_type_fafb)
 ids_check("3j bands per neuron", "data/derived/tbar_bands/tbar_bands_per_neuron.csv.gz")
 line_check("3j bands stats", "data/derived/tbar_bands/tbar_bands_stats.txt")
-# S11 a: placement axes (O2; cohort data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv): filter in
-# O2 script placement_axes_numeric.py cohort_ids(), effective at the next O2 regeneration -> PENDING until then
+# S11 a: placement axes (cohort data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv); the filter is in
+# O2 script placement_axes_numeric.py cohort_ids(). PENDING while the committed tables lack it.
 co = pd.read_csv("data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv", dtype={"root_783": str}, usecols=["root_783"])
 n_a = int(co.root_783.isin(E["fafb"]).sum())
-# 2026-11-20: O2 fit --regenerate --reuse-work dropped them; PASS once the S11a sidecar states the exclusion with this count
+# PASS once the S11a sidecar states the exclusion with this count
 _sa = "figures/figure_3/links/cell_dcv_s13v3_placement_axes_fafb_stats.txt"
 _sa_ok = os.path.exists(_sa) and any(l.startswith("Efferent rule") and f"{n_a} of the {len(co):,}" in l for l in open(_sa))
 rows.append(("S11a placement axes", "PASS" if (n_a == 0 or _sa_ok) else "PENDING",

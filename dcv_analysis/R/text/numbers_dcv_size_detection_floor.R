@@ -1,4 +1,4 @@
-# --- Numbers for the 2026-10-16 text: DCV size, BANC detection floor, Figure 4a null, efferent cut CV,
+# --- DCV size, BANC detection floor, Figure 4a null, efferent cut CV,
 # arbour vesicle shape. Sourced by R/text/numbers.R (local = TRUE; appends rows to `df`); each row is
 # linked in the Doc as var/<name>. O2 outputs are read from data/derived/, or from DCV_O2_SCRATCH if set.
 # A missing table skips its rows with a warning; nothing defaults.

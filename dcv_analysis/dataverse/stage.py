@@ -16,19 +16,19 @@ and writes <stage>/inventory.csv (size + md5 of what was staged), which describe
 validate.py and upload.py all read. The staging directory must be outside the repo; it
 defaults to DCV_DATAVERSE_STAGE or the `dataverse_stage` key in data/private/paths.csv.
 
-Rules (each one learned on the BANC deposit or written in CLAUDE.md):
+Rules:
   * Tracked files are staged AS AT THE RELEASE TAG (`git show TAG:path`) when --release-tag
-    is given, never from a dirty working tree; data.md step 1.
+    is given, never from a dirty working tree.
   * gs:// sizes and md5s come from object metadata, so a dry run never downloads anything.
-    A real run fetches (gcsfs) only with --fetch-gcs. BANC upload.py used `gsutil cp`
-    per file into scratch; here gsutil runs anonymously and gets 401 on the dcv/ prefix.
+    A real run fetches (gcsfs) only with --fetch-gcs; an anonymous gsutil gets 401 on the
+    dcv/ prefix.
   * O2 paths are reported REMOTE_UNVERIFIED from a laptop: an O2 absence can only be checked
     on O2. Run this script on O2 to measure them; a real laptop run writes
     <stage>/o2_fetch_plan.sh rather than guessing.
   * Directories with package=zip are zipped into ONE atomic archive. Dataverse cannot take
     188k zarr chunk objects, and its /add endpoint extracts zips (upload.py handles that).
-  * Files over --max-file-bytes are refused unless --allow-large (BANC: /add balks above
-    ~3 GB; anything that large must go direct-to-S3, and the collection must allow it).
+  * Files over --max-file-bytes are refused unless --allow-large (/add fails above ~3 GB;
+    larger files go direct-to-S3, and the collection must allow it).
 """
 from __future__ import annotations
 
@@ -214,8 +214,7 @@ def stage_one(row: dict, res: dvlib.Resolved, stage: Path, tag: str | None,
     if kind == "gcs" and not res.is_dir:
         if not fetch_gcs:
             return "REMOTE_NOT_FETCHED", None
-        # gcsfs with application-default credentials, as everywhere else in this repo: the
-        # gsutil on this laptop runs anonymously and gets 401 on the dcv/ prefix.
+        # gcsfs with application-default credentials: an anonymous gsutil gets 401 on the dcv/ prefix.
         dvlib.gcs_fs().get(row["source"][len("gs://"):], str(dest))
         return "STAGED", dest
     if row["package"] == "split" and res.status == "LOCAL" and not res.is_dir:
@@ -285,7 +284,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="report only; copy nothing, write nothing")
     ap.add_argument("--stage-dir", help="staging dir outside the repo (default DCV_DATAVERSE_STAGE / paths.csv)")
-    ap.add_argument("--release-tag", help="git tag to stage tracked files from (data.md step 1)")
+    ap.add_argument("--release-tag", help="git tag to stage tracked files from")
     ap.add_argument("--only", help="comma-separated row_ids")
     ap.add_argument("--include-hold", action="store_true", help="also stage HOLD rows (decision pending)")
     ap.add_argument("--max-file-bytes", type=int, default=dvlib.DEFAULT_MAX_FILE_BYTES)

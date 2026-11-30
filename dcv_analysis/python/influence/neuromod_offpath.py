@@ -1,7 +1,7 @@
 """Figure S15 (h): do the Figure 7 neuromodulation effects need the modulator, or its partners, ON the
 shortest sensory -> readout path?
 
-ASB 2026-10-18: the Figure 7 thought experiment claims flow can be altered even when the DCV-rich neuron, and
+The Figure 7 thought experiment claims flow can be altered even when the DCV-rich neuron, and
 its direct targets, are NOT on the shortest path. For every reported manipulation (modulator m; partner set P,
 m's direct postsynaptic partners whose INPUTS are gained) and every (sensory channel k -> readout r) pair, the
 shortest path from k's neurons to r's neurons is found on the model's own unmodulated graph (unsigned pinned

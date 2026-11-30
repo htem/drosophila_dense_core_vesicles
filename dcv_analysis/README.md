@@ -1,9 +1,9 @@
 # Analysis code for the DCV preprint
 
 This folder holds the code that builds every figure panel, assembled page and quoted number in *Dense core vesicles
-map neuropeptide signaling across the fly brain-and-cord* (Azatian, Delgado et al. 2026). It is the tree of tag
-`preprint_v1-reorg` in htem/dcv. The inputs are dense core vesicles (DCVs) detected in two *Drosophila* electron
-microscopy connectomes, FAFB v783 (adult female brain) and BANC v888 (brain and nerve cord).
+map neuropeptide signaling across the fly brain-and-cord* (Azatian, Delgado et al. 2026). The inputs are
+dense core vesicles (DCVs) detected in two *Drosophila* electron microscopy connectomes, FAFB v783 (adult female brain)
+and BANC v888 (brain and nerve cord).
 
 ## Setup
 
@@ -44,6 +44,7 @@ Environment variables the build reads:
 | `DCV_NO_META_CACHE=1` | load the connectome tables from source, not from the local cache |
 | `DCV_NUMBERS_NO_SHEET=1` | write `numbers.csv` and leave the Google Sheet untouched |
 | `DCV_MESH_CACHE` | folder that keeps downloaded neuron meshes between builds |
+| `DCV_SSL_DATA1` | folder holding the large per-detection inputs (detection tables, NP flag files) |
 
 ## Layout
 
@@ -62,6 +63,7 @@ data/reference/   curated tables (gene panels, modulator classes, marker lists)
 data/thresholds/  the fitted DCV-rich thresholds
 data/ground_truth/ manual DCV assessments and review samples
 data/derived/     everything this code computes, by topic
+data/derived/codex/  per-neuron DCV scores in the format FlyWire Codex reads (also at gs://brain-and-nerve-cord_exports/dcv/)
 data/banc, data/fafb  per-dataset tables built from the exports
 data/sources/     every external input and where to get it
 figures/          built pages, draft legends and panels (links/); panel_producers.tsv
@@ -78,7 +80,10 @@ behind every panel.
 - **DCV predictions and connectome exports** on Google Cloud Storage (`gs://brain-and-nerve-cord_exports/dcv/`,
   `gs://brain-and-nerve-cord_exports/processed_data/`). `data/sources/data_sources.csv` gives each file's location,
   size and md5; `python3 python/fetch/fetch_data.py --for <script>` fetches what one script reads.
-- **The data deposit** on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ.
+- **The data deposit** on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ. Supplemental Information 2 (127 MB, over GitHub's
+  file limit) is there, not in this repository.
+- **BANC DCV detections as a Neuroglancer layer** (whole volume, 8 × 8 × 45 nm):
+  `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1`.
 - **Published single-cell atlases**, fetched by `python3 python/fetch/fetch_single_cell_atlases.py --execute`
   (accessions in `data/sources/single_cell_sources.csv`). The tables built from them are not tracked; `data/single_cell/README.md`
   says how to rebuild them.
@@ -87,8 +92,10 @@ The per-detection work ran on the HMS O2 cluster: the whole-cell DCV tables, the
 panels of Figure 2 and Supplementary Figures S8-S10, and the neuropeptide (NP) flag of each detection. Those scripts are
 not in this release. Their outputs are committed here or deposited, and `PROVENANCE.tsv` marks them "O2 cluster script".
 The per-vesicle panels (maps, morphology and compartment analyses) read detection tables filtered to NP-DCVs with the
-NP flag files, which are built on O2 and are to be deposited with the Dataverse record. A fresh build without them draws
-all detection classes in those panels.
+NP flag files. These are deposited on Dataverse as `dcv_detections/<dataset>/<ds>_cell_dcv_np_class.parquet`, with each
+detection's placement class and the NP call used for these panels. The loaders look for them under `$DCV_SSL_DATA1` as
+`fig2_step1/flags/detection_np_flag_fig3final_<dataset>cellcore3.parquet`; a build without them draws all detection
+classes in those panels.
 
 ## Running
 

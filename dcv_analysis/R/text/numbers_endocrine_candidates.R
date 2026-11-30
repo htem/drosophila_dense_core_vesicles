@@ -1,15 +1,11 @@
 # --- Figure 5's endocrine-candidate corner, COMPUTED (not parsed). Sourced by R/text/numbers.R (local = TRUE).
 # Defines `.nr_ecand()` only; sourcing it writes nothing and adds no rows.
 #
-# Until 2026-10-25 numbers.R grepped these five values out of
-# figures/figure_5/links/soma_dcv_endocrine_candidates_banc_stats.txt, which kept two panels that are on
-# no page (soma_dcv_endocrine_candidates_{brain,cord}_banc, retired 2026-10-25) built only to feed it. The corner is a
-# decile of the panel's OWN retained set, so the definition must not be copied: this sources
+# The corner is a decile of the panel's own retained set, so the definition is not copied: this sources
 # R/figures/panels_endocrine_candidates.R (constants and functions only -- no build, no save at top
 # level) and uses its ECAND_MIN_N, ECAND_LABEL_DECILE, `.ecand_read()`, `.ecand_known()` and
 # `.ecand_threshold()`, so a change to the corner there moves these numbers with it. The few lines
-# below were `.ecand_stats()`'s arithmetic without its writeLines(); since the two panels retired
-# (2026-10-25) they are the only implementation.
+# below are the only implementation of the summary arithmetic.
 #
 # Returns list(brain = ..., cord = ...) with n_drawn, corner, known_in, known_n, odds_rich (the
 # DCV-rich-conditioned Fisher odds), or NULL with a warning when an input is missing.

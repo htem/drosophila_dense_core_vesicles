@@ -1,6 +1,6 @@
 """Shared machinery for every influence solve in the paper: the operator, and THE SILENCING RULE.
 
-The rule (ASB 2026-10-07, paper-wide): when sensory channel k is stimulated, every sensory neuron NOT in
+The rule (paper-wide): when sensory channel k is stimulated, every sensory neuron NOT in
 channel k is removed from propagation (rows and columns of W deleted, i.e. clamped at zero), while channel
 k's own neurons stay, so feedback onto them is preserved. The operator W_k and the baseline x*_k are
 therefore channel-specific. Never compare a silenced result with an unsilenced one; producers suffix

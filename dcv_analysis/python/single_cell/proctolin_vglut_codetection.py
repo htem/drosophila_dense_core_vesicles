@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do proctolin-positive motor-neuron transcriptomes also carry VGlut? (A. Crown's comment on the 2026-11-05 draft; ASB 2026-11-22)
+"""Do proctolin-positive motor-neuron transcriptomes also carry VGlut?
 
 Fly motor neurons are glutamatergic, so "motor neurons co-transmit proctolin" predicts that the Proc-positive motor
 transcriptomes also detect VGlut. Adult central brain only (Allen et al. 2026 per-cell cache): the nerve-cord arm of

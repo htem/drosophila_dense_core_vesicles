@@ -1,4 +1,4 @@
-# --- Which CNS networks hold the DCV-rich neurons (ASB, 2026-10-24). Sourced by R/text/numbers.R (local = TRUE).
+# --- Which CNS networks hold the DCV-rich neurons. Sourced by R/text/numbers.R (local = TRUE).
 # From data/banc/cns_network_dcv_richness.csv (R/analysis/cns_network_dcv_richness.R). One row per network:
 # the share of its scored neurons that belong to a DCV-rich cell type. A missing table SKIPS the rows.
 local({

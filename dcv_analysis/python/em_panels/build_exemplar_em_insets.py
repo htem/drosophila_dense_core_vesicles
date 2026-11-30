@@ -3,13 +3,12 @@
 Each inset: real EM through the exemplar soma's chosen section, every detection there drawn as a
 translucent mask of its own v6 16 nm instance, the crop clipped to a circle with a grey rim.
 Which detections are drawn is decided upstream in export_em_coords_v6.py, which draws EVERY kind by
-default since 2026-10-28. Figure S2 shows NP-DCVs only, so its coordinates MUST be exported with
-DCV_EM_NP_ONLY=1 (the 2026-10-23/24 tables were). Non-NP detections are then left unmasked, which
-the S2 legend says.
+default. Figure S2 shows NP-DCVs only, so its coordinates MUST be exported with DCV_EM_NP_ONLY=1.
+Non-NP detections are then left unmasked, which the S2 legend says.
 R/figures/panels_chosen_cell_types.R composites each PNG top-right and warns if one is missing.
 Output: figures/figure_1/links/chosen_cts_<dataset>/em_inset_<cell type>.png
 
-THE SAME INSETS FOR FIGURE S3 (ASB 2026-11-09: "Add exemplar EM cut outs to figure_S3, in the style of S2"). One inset
+THE SAME INSETS FOR FIGURE S3, in the style of S2. One inset
 per S3 row (lmem_np_gallery_<dataset>, R/figures/panels_lmem_galleries.R), of the row's first cell type in
 LMEM_NP_TYPES: LMEM_TYPES below lists them. Sets `lmem_fafb` and `lmem_banc`, coordinates from the exporter's
 insets_lmem_<dataset> jobs, PNGs in figures/figure_1/links/lmem_insets_<dataset>/. Same neuron rule (the type's member
@@ -33,7 +32,7 @@ matplotlib.use("Agg")
 import os as _os, sys as _sys  # noqa: E402
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
 from common.plot_style import use_house_style  # noqa: E402
-use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
+use_house_style()   # python/matplotlibrc, the house font
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 from cloudvolume import CloudVolume
@@ -56,13 +55,13 @@ DATASETS = {
 }
 # Figure S3: one inset per row, of the row's FIRST type in panels_lmem_galleries.R LMEM_NP_TYPES (keep the two in step;
 # the R side warns when a row has no inset). The exporter's insets_lmem_<dataset> jobs read this list.
-LMEM_TYPES = {"fafb": ["ISN", "SEZ_NSC_CAPA", "DNp27", "Sm15", "Pm09", "MLt5", "Li03"],   # Pm09/MLt5/Li03: S3 optic-lobe rows (2026-11-11)
-              "banc": ["EN27X010", "ENXXX012", "AN27X013", "AN05B100"]}   # AN05B100: CCHa1 row (ASB 2026-11-10)
+LMEM_TYPES = {"fafb": ["ISN", "SEZ_NSC_CAPA", "DNp27", "Sm15", "Pm09", "MLt5", "Li03"],   # Pm09/MLt5/Li03: S3 optic-lobe rows
+              "banc": ["EN27X010", "ENXXX012", "AN27X013", "AN05B100"]}   # AN05B100: CCHa1 row
 for _d in ("fafb", "banc"):
     DATASETS[f"lmem_{_d}"] = dict(DATASETS[_d], dataset=_d, coords=f"data/derived/dcv_appearance/{_d}_lmem_em_coords.csv",
                                   out_dir=f"figures/figure_1/links/lmem_insets_{_d}", job=f"insets_lmem_{_d}")
-HALF_UM = 1.5          # a 3 um field (ASB asked for this zoom). Re-run on O2 with the EM volumes.
-BAR_UM = 0.5           # scale bar drawn in every inset (ASB 2026-11-03: at least the first S2 panel); 500 nm
+HALF_UM = 1.5          # a 3 um field. Re-run on O2 with the EM volumes.
+BAR_UM = 0.5           # scale bar drawn in every inset; 500 nm
 SPAN_NM, STEP_NM = 96, 8   # residual rigid registration search (safety net)
 
 
@@ -103,7 +102,7 @@ def build(ds_name):
         # The exporter wrote ONE section per exemplar: every row is a mask drawn in it.
         zc = float(v.z.iloc[0])
         sl = v
-        # THE EXPORTER'S WINDOW, not the drawn masks' median (dcv_masks.em_view_centre, 2026-10-23)
+        # THE EXPORTER'S WINDOW, not the drawn masks' median (dcv_masks.em_view_centre)
         cx, cy = em_view_centre(sl)
         half_x = int(HALF_UM * 1000 / res[0]); half_y = int(HALF_UM * 1000 / res[1])
         ix, iy, iz = int(cx / res[0]), int(cy / res[1]), int(zc / res[2])
@@ -153,7 +152,7 @@ def build(ds_name):
         ax.plot([cxk - BAR_UM / 2, cxk + BAR_UM / 2], [by, by], color="black", lw=3.4, solid_capstyle="butt", zorder=9)
         ax.plot([cxk - BAR_UM / 2, cxk + BAR_UM / 2], [by, by], color="white", lw=2.0, solid_capstyle="butt", zorder=10)
         # No length label on the bar: the inset is drawn ~0.3x on the page, so any label legible here
-        # lands near 2 pt there (S2 review, 2026-11-04). The legend states the bar is 500 nm.
+        # lands near 2 pt there. The legend states the bar is 500 nm.
 
         out = os.path.join(ds["out_dir"], f"em_inset_{re.sub(r'[^0-9A-Za-z_.-]', '_', ct)}.png")
         fig.savefig(out, dpi=300, transparent=True)

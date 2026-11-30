@@ -2,15 +2,15 @@
 # Supplemental-information gallery: one tile per BANC DCV-rich cell type, in the file python/manuscript/si_gallery_pdf.py lays out
 # (intrinsic, efferent, afferent, each by descending DCV density; tiles are gitignored in figures/si_dcv_rich_gallery/).
 # Per type, one neuron (the member with the most whole-cell DCV detections, si_gallery_neurons()) as large as it fits over
-# pale neuropil, cropped to the neuropil and soma, dark gray mesh with small amber NP-DCVs and its own scale bar; in the
+# pale neuropil, cropped to the neuropil and soma, dark grey mesh with small amber NP-DCVs and its own scale bar; in the
 # view's bottom left a standard-size brain or cord context (ascending and descending neurons: both, side by side, cut at
-# the neck) with the whole type in both hemispheres, colored by depth in magma; then a square of nine NP-DCV crops from
+# the neck) with the whole type in both hemispheres, coloured by depth in magma; then a square of nine NP-DCV crops from
 # its primary neurite and linker, or its soma where those run short, with the surround blurred as in figure
 # 2 (O2 script si_gallery_crops.py). Printed: super class, soma DCV density percentile and median soma DCV
 # count (afferents: axonal density percentile and median axonal DCV count), known peptides.
 # Which types: the census's soma call (supplemental_data_1, banc_rich) for every type with an
 # in-volume soma, and the axonal cut fitted for afferents (data/thresholds/cell_dcv_threshold_banc.rds, drawn in
-# S4(g)) for afferent types, whose somata lie outside the volume (ASB 2026-10-24). So a tile says
+# S4(g)) for afferent types, whose somata lie outside the volume. So a tile says
 # exactly what the paper's call says, on the basis the paper uses for that type.
 #
 #   detections: O2 script gallery_np_final_extract.py --roster <roster.csv> --out <dir>, on O2
@@ -49,7 +49,7 @@ si_type_rows <- function(ct, meta = banc.meta.all) {
 si_gallery_types <- function(census = readr::read_csv(SI_CENSUS, show_col_types = FALSE)) {
   cut <- cell_dcv_sensory_threshold("banc")
   assert_cell_dcv_model(cut, SI_AXON_CUT)
-  soma <- si_collapse_types(census$cell_type[census$banc_rich %in% TRUE & !grepl("^auto:", census$cell_type)])     # no auto: names (ASB, 2026-11-06)
+  soma <- si_collapse_types(census$cell_type[census$banc_rich %in% TRUE & !grepl("^auto:", census$cell_type)])     # no auto: names
   aff <- cut$sensory_types$cell_type[cut$sensory_types$dcv_rich]
   junk <- grep("_cut$", aff, value = TRUE)
   if (length(junk)) warning("si_gallery_types: not a cell type, dropped: ", paste(junk, collapse = ", "), call. = FALSE)
@@ -57,7 +57,7 @@ si_gallery_types <- function(census = readr::read_csv(SI_CENSUS, show_col_types 
   data.frame(cell_type = c(soma, aff), basis = rep(c("soma", "axon"), c(length(soma), length(aff))))
 }
 
-#' ONE neuron per type: the member with the most whole-cell DCV detections, on either side (ASB, 2026-11-06), and no neuron
+#' One neuron per type: the member with the most whole-cell DCV detections, on either side, and no neuron
 #' twice: overlapping types are served smallest first, so a type takes its next neuron when a smaller type has used the top
 #' one. Counts join on root_id, the v888 id in banc.meta.all (186,954 of 188,508 neurons match; root_id_live, 170,663). A
 #' type with no counted member warns and takes the member with the most synapses.
@@ -150,7 +150,7 @@ si_type_facts <- function(ct, census = readr::read_csv(SI_CENSUS, show_col_types
   # floor, never round up into a bracket the type is not in; two decimals above 99.9 (99.97th)
   p <- if (p >= 99.9) floor(p * 100) / 100 else floor(p * 10) / 10
   txt <- format(p, nsmall = if (p != round(p)) 1 else 0)
-  # the suffix follows the LAST PRINTED DIGITS, not p's units: 99.91 is "99.91st", which p %% 10 called "th"
+  # the suffix follows the last printed digits, not p's units: 99.91 is "99.91st", which p %% 10 would call "th"
   last2 <- as.integer(substr(gsub("[^0-9]", "", txt), nchar(gsub("[^0-9]", "", txt)) - 1, nchar(gsub("[^0-9]", "", txt))))
   last1 <- last2 %% 10
   suf <- if (last1 == 1 && last2 != 11) "st" else if (last1 == 2 && last2 != 12) "nd" else if (last1 == 3 && last2 != 13) "rd" else "th"
@@ -159,7 +159,7 @@ si_type_facts <- function(ct, census = readr::read_csv(SI_CENSUS, show_col_types
 
 #' One gallery tile: a two-line header, then context, zoomed neuron and nine NP-DCV crops. 60 tiles per 6.85 x 9 in
 #' page is five across and twelve down, so a tile is SI_COMPACT_IN. The crops sit beside the neuron, never over it,
-#' because many cell types live where an inset would fall (ASB, 2026-10-24).
+#' because many cell types live where an inset would fall.
 SI_COMPACT_IN <- c(w = 1.37, h = 0.76)
 SI_SPANS_NECK <- c("ascending", "descending")
 SI_BODY_IN <- c(zoom = 0.87, crops = 0.50)   # column widths of the tile body
@@ -167,7 +167,7 @@ SI_CONTEXT_W_IN <- 0.36                      # width of a standard context view,
 SI_BODY_H_IN <- 0.58
 SI_SOMA_RADIUS_NM <- 6000                    # mesh within this of the root position counts as soma when cropping a view
 
-#' One view in the figure S2 look: pale neuropil clipped to the view, the mesh dark gray, NP-DCVs on top in `dcv_em`
+#' One view in the figure S2 look: pale neuropil clipped to the view, the mesh dark grey, NP-DCVs on top in `dcv_em`
 #' amber, cropped to the neuron, with its own scale bar in a band below it. Mesh and DCVs go through one rotation, so the frames cannot part.
 si_mesh_view <- function(m, np, rot, surf, frame, aspect = SI_BODY_H_IN / SI_BODY_IN[["zoom"]], panel_in = SI_BODY_IN[["zoom"]], reserve = c(0, 0), bar_top = TRUE) {
   project <- function(v) t(rot[1:3, 1:3] %*% t(as.matrix(v))) / 1000   # micrometers
@@ -217,7 +217,7 @@ si_mesh_view <- function(m, np, rot, surf, frame, aspect = SI_BODY_H_IN / SI_BOD
     sum(whole[, 1] > a$r - bar_w & whole[, 1] < a$r & abs(whole[, 2] - a$y) < 0.05 * h)
   }, 0)
   bar_right <- places[[which.min(ink)]]$r; bar_y <- places[[which.min(ink)]]$y
-  # dot opacity follows how many dots fall on each part of the drawn neuron (ASB, 2026-11-06): dots per occupied cell of the
+  # dot opacity follows how many dots fall on each part of the drawn neuron: dots per occupied cell of the
   # mesh on a 3 px grid, in this view. A sparse neuron's dots stay opaque, and a dense neuron's mesh still shows through.
   cell <- w / (panel_in * 600 / 3)
   on_view <- function(q) q[, 1] >= xl[1] & q[, 1] <= xl[2] & q[, 2] >= yw[1] & q[, 2] <= yw[2]
@@ -240,7 +240,7 @@ si_mesh_view <- function(m, np, rot, surf, frame, aspect = SI_BODY_H_IN / SI_BOD
 }
 
 #' The vertices a view crops to: those inside the neuropil, plus the soma, so a long run of cable outside the neuropil (the
-#' neck connective, a nerve) goes off the view and does not shrink the arbor (ASB, 2026-11-06). A neuron with under 5% of
+#' neck connective, a nerve) goes off the view and does not shrink the arbour. A neuron with under 5% of
 #' its vertices inside this surface warns and crops to the whole mesh.
 si_frame_vertices <- function(m, surf, soma_nm) {
   v <- nat::xyzmatrix(m)
@@ -277,7 +277,7 @@ si_context_meshes <- function(ids, ds, total_faces = 150000) {
 }
 
 #' The context: one standard window per region, the neuropil pale, the whole type in both hemispheres as meshes, each
-#' face colored by depth on the magma scale over that region's own depth range, bright nearest (ASB, 2026-11-06). Every
+#' face coloured by depth on the magma scale over that region's own depth range, bright nearest. Every
 #' brain context in the gallery is the same size, and so is every cord context. Faces draw back to front.
 si_context_view <- function(region, meshes, ds, spans) {
   rot <- ds$rotations[[region]]; surf <- ds$surfaces[[region]]
@@ -416,7 +416,7 @@ si_type_tile <- function(ct, nr, ds = si_dataset(), census = readr::read_csv(SI_
   invisible(g)
 }
 
-#' The page order (ASB, 2026-11-06): intrinsic, then efferent, then afferent, each ranked by descending DCV density, on the
+#' The page order: intrinsic, then efferent, then afferent, each ranked by descending DCV density, on the
 #' density the type's call rests on (soma median, or axonal median for types called on the axonal cut). The two are
 #' different scales, so within a flow a type ranks by its percentile among types on its own scale. A type's flow is the
 #' majority among its members.

@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_1/figure_S6",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_2_supplement()'",
- "builder_body_md5": "3838d21fc96398c5ae5cc680fc4c9797",
- "written": "2026-11-29T14:44:20",
+ "builder_body_md5": "3fb9cce2a5de58a97de389e2e225a0c3",
+ "written": "2026-11-30T14:20:13",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/soma_dcv_vs_neurotransmitter_concordant_banc_main.pdf": "8fff0d4884bea578e57c5e4f696608f3",

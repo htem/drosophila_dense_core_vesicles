@@ -7,9 +7,11 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
-description: 'BANC whole-cell DCV detections with their placement class and whether that class is enriched in DCV-poor neurons (call_final, is_np),
-  one row per detection. Serves Figure 2a and Methods, "Per-DCV measurements and metric classes". Producer:
-  O2 cluster script fig3_write_flags.py. Ids are uint64: read them as text.'
+description: 'BANC whole-cell DCV detections with their placement class and the call used for the per-vesicle
+  panels in this version (call_final, is_np: TRUE outside the placement classes enriched in DCV-poor neurons),
+  one row per detection. This is not the triage network''s NP-DCV call (README, glossary). Serves Figure
+  2a and Methods, "Per-DCV measurements". Producer: O2 cluster script fig3_write_flags.py. Ids are uint64:
+  read them as text.'
 categories:
 - Data
 directoryLabel: dcv_detections/banc

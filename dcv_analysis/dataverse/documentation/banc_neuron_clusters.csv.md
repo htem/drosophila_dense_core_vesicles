@@ -3,8 +3,8 @@ filename: banc_neuron_clusters.csv
 size_bytes: 711274
 size_human: 711.3 KB
 md5: fdbc7703a23675c7f67d698a034b3137
-nrows: null
-ncols: null
+nrows: 6664
+ncols: 8
 content_type: text/csv
 id_columns: root_id;nucleus_id
 description: 'BANC neuron to DCV-rich connectivity cluster map, one row per neuron. Serves Figure 6b and

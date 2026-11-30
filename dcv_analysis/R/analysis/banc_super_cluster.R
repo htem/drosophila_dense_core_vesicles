@@ -1,7 +1,7 @@
 ########################################################################
 #### The BANC `super_cluster` typology, pulled from the SeaTable    ####
 ########################################################################
-# `super_cluster` (e.g. "visceral control", the AN/DN group) exists ONLY in the full SeaTable
+# `super_cluster` (e.g. "visceral control", the AN/DN group) exists only in the full SeaTable
 # (`banctable_query("SELECT * FROM banc_meta")`); banc.meta.all, the annotations cache and
 # bancr::banc_meta() do not carry it. Cached here so panels avoid a slow authenticated query.
 # Not the same as the connectivity-UMAP clusters in data/derived/clusters/cluster_names.csv.

@@ -8,7 +8,7 @@
 # supplement (panels_optic_dcv_supplement.R).
 # Input: <singlecell_root>/ozel_lab/Adult.rds (3.8 GB). Output: data/derived/optic_lobe/
 #   ozel_adult_type_expression.csv (only with write = TRUE; by default it compares group sizes
-#   with the committed CSV). Validated 2026-10-05: all seven group sizes reproduce exactly.
+#   with the committed CSV; all seven group sizes reproduce exactly).
 # Two connectome types are split into subtypes by Ozel and are merged OVER CELLS (never by
 # averaging the subtypes' percentages): Pm09 <- Pm3a + Pm3b, Tm9 <- Tm9d + Tm9v. An atlas name
 # that does not appear is usually a split type, not a missing one.
@@ -34,7 +34,7 @@ OZEL_NP   <- c("AstA", "AstC", "CCHa1", "CCHa2", "Capa", "Crz", "Dh31", "Dh44", 
                "Mip", "NPF", "Nplp1", "Pdf", "Proc", "Tk", "sNPF")
 OZEL_MACH <- c("CrebA", "Pal2", "Phm", "amon", "dimm", "svr")
 
-# Housekeeping denominator for the bar plots (ASB, 2026-10-05). RpL32 (rp49) is the fly standard
+# Housekeeping denominator for the bar plots. RpL32 (rp49) is the fly standard
 # and the most stable candidate across the mapped types (CV 0.103 vs 0.156-0.245 for the others).
 # Dividing by it puts Ozel (adult cp10k) and the developmental atlas on one dimensionless scale.
 OZEL_HK <- "RpL32"

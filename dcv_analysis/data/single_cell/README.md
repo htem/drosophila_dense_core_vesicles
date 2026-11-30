@@ -5,7 +5,7 @@ tables. They re-host other people's expression data, so they are not tracked. On
 
 To rebuild them, fetch the atlases (`python3 python/fetch/fetch_single_cell_atlases.py --execute`, accessions in
 `data/sources/single_cell_sources.csv`) and run the producer that `data/PROVENANCE.tsv` names for each table (rows whose
-note begins "UNTRACKED since 2026-11-30"). The Allen et al. (2026) processed objects are not public, so the tables
+note begins "UNTRACKED"). The Allen et al. (2026) processed objects are not public, so the tables
 built from them can be rebuilt only with the authors' files.
 
 Our own statistics computed from these tables (detection rates, correlations, gene scans, tests) are tracked in

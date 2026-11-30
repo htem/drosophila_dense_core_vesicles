@@ -2,19 +2,17 @@
 ### panels_spectral_umap_dcv.R
 ###
 ### The connectome embedded in connectivity space: spectral embeddings, their clusters and 2D
-### UMAP coordinates, written as DATA for downstream analyses (PROVENANCE rows; the spectral
+### UMAP coordinates, written as data for downstream analyses (provenance rows; the spectral
 ### communities feed python/connectivity/peptide_sharing_connectivity.py and so numbers.R):
 ###   per-neuron     data/{banc,fafb}/{banc,fafb}_spectral_umap_soma_dcv.csv
 ###   per cell type  data/derived/clusters/{banc,fafb}_spectral_umap_celltype_soma_dcv.csv
-###   joint BANC+FAFB (cocoa/coconatfly: each cell type described by its IN+OUT connectivity to
-###   the cell types SHARED across both datasets, PCA(30)): data/combined_spectral_umap_soma_dcv.csv
-### The 30 soma_dcv_spectral_umap_* panels this script used to draw were on no page and were
-### retired on 2026-10-24; it now writes data only. It was deleted once as an orphan panel
-### script (0bd9de87) and RESTORED (ASB, 2026-09-02) because of these data writes.
+# joint BANC+FAFB (cocoa/coconatfly: each cell type described by its in+out connectivity to
+# the cell types shared across both datasets, PCA(30)): data/combined_spectral_umap_soma_dcv.csv
+# This script writes data only; it draws no panel.
 ###
 ### UMAP: cosine metric, min_dist 0, n_neighbors 30 (per-neuron) / 20 (cell-type, combined);
 ### PCA(30) before the combined UMAP.
-### CLUSTERING is done in FEATURE space, not on the 2D UMAP:
+# Clustering is done in feature space, not on the 2D UMAP:
 ###   - cell-type & combined: dynamicTreeCut (Ward.D2 + cutreeHybrid), as in the
 ###     graph-cosine-clustering skill / influence_fingerprint_clusters.py.
 ###   - per-neuron (75k / 43k nodes): a full NxN distance matrix for cutreeHybrid
@@ -40,8 +38,8 @@ t0 <- Sys.time()
 dir.create("data/banc", showWarnings = FALSE, recursive = TRUE)
 dir.create("data/fafb", showWarnings = FALSE, recursive = TRUE)
 
-## Same input-normalised edge cutoff for BOTH datasets (fraction of the post
-## node's inputs). Small enough that MOST neurons are retained.
+## Same input-normalised edge cutoff for both datasets (fraction of the post
+## node's inputs). Small enough that most neurons are retained.
 NORM_CUTOFF    <- 0.005   # per-neuron graph
 NORM_CUTOFF_CT <- 0.005   # cell-type graph
 
@@ -168,7 +166,7 @@ run_neuron_umap <- function(dataset, node_ids, edgelist, meta_lookup, emb_rds, c
     message(sprintf("  eligible nodes: %d", length(node_ids)))
     el <- edgelist %>%
       dplyr::mutate(pre = as.character(pre), post = as.character(post)) %>%
-      dplyr::filter(norm >= NORM_CUTOFF)     # SAME input-normalised cutoff both datasets
+      dplyr::filter(norm >= NORM_CUTOFF)     # same input-normalised cutoff both datasets
     mat <- spectral_embedding_matrix(el, node_ids)
     saveRDS(mat, emb_rds)
   }
@@ -289,8 +287,8 @@ run_celltype_umap("FAFB", fafb_id2ct, fafb_ct_meta, fafb.edgelist,
 
 ##############################################################################
 ### 3. Combined BANC + FAFB UMAP (cocoa / coconatfly cross-dataset comparison)
-### Each cell type (per dataset) is described by its connectivity — outputs AND
-### inputs — to the cell types SHARED across both datasets. PCA(30) the stacked
+# Each cell type (per dataset) is described by its connectivity (outputs and
+# inputs) to the cell types shared across both datasets. PCA(30) the stacked
 ### feature matrix, then UMAP (cosine) so conserved types land together while
 ### BANC-only (e.g. VNC) types keep their own territory.
 ##############################################################################

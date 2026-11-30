@@ -1,14 +1,13 @@
-# Pages for M. Zandawala's LM-EM matches, kept OUT of assemble_manuscript.R so that
-# other sessions' edits there do not collide with these while the pages are WIP. Uses that file's helpers.
+# Pages for the LM-EM matches, kept separate from assemble_manuscript.R; uses that file's helpers.
 #
-#   Figure S4 (S3 until the 2026-11-28 renumber; S2b until 2026-10-24): (a) FAFB, (b) BANC neuropeptide cell types with LM images.
-#   Figure S14 (S16 until the 2026-11-10 renumber): the 11 MANC MNad types, skeleton + soma EM field.
+# Figure S4: (a) FAFB, (b) BANC neuropeptide cell types with LM images.
+#   Figure S14: the 11 MANC MNad types, skeleton + soma EM field.
 #
 #   Rscript -e 'source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R");
 #               source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries();
 #               source("R/figures/assemble_lmem_pages.R"); figure_1_supplement_lmem(); figure_4_supplement_mnad()'
 #
-# Built by build_paper.sh stage 5 ("5-lmem"). Inputs: Meet's final
+# Built by build_paper.sh stage 5 ("5-lmem"). Inputs: the curated
 # pages in data/external/meet_galleries/ -> python/em_panels/extract_lm_images.py -> data/derived/lm_images/ -> R/figures/panels_lmem_galleries.R.
 
 figure_1_supplement_lmem <- function() {
@@ -23,7 +22,7 @@ figure_1_supplement_lmem <- function() {
   .check_design(design, length(plots), "figure_1_supplement_lmem", heights = hs)
   fig <- Reduce(`+`, plots) + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_1_supplement_lmem")
-  .save(.tags(fig), "1_supplement_lmem", PAGE_W, sum(hs), file = "supplement-4",   # S4 (was S3; S2 freed for the triage supplement, 2026-11-28)
+  .save(.tags(fig), "1_supplement_lmem", PAGE_W, sum(hs), file = "supplement-4",   # S4
         title = "Neuropeptidergic cell types matched between light microscopy and the connectomes",
         lead = paste("Each row is one neuropeptide: the cell types matched to it, drawn on the neuropil, and the",
                      "light-microscopy image they were matched to. Matches by M. Zandawala's lab",

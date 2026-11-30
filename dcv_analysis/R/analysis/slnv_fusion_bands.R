@@ -1,11 +1,10 @@
 # slnv_fusion_bands.R -- where do s-LNv_b fusion sites sit relative to their own presynapses: active zone,
-# perisynaptic, or extrasynaptic? (ASB 2026-11-08: "'enriched at presynapses' and
-# 'outside the active zone' are different categories; extrasynaptic release must be distinguishable from
-# non-active-zone release")
+# perisynaptic, or extrasynaptic? "Enriched at presynapses" and "outside the active zone" are different
+# categories, so extrasynaptic release is kept distinct from non-active-zone release.
 #
 #   Rscript R/analysis/slnv_fusion_bands.R             (from the repo root)
 #
-# ARMS   omega (fusion) and docked DCVs: data/derived/presynapse/omega_slnv_points.csv (McKim/Zandawala CATMAID annotations,
+# ARMS   omega (fusion) and docked DCVs: data/derived/presynapse/omega_slnv_points.csv (CATMAID annotations,
 #          FAFB14 -> FlyWire nm, python/presynapse/omega_slnv.py); model NP-DCVs: data/derived/presynapse/omega_slnv_model_dcv.csv
 #          (python/presynapse/omega_slnv.py run in the figure-3 final NP worktree; its per-root counts equal the a5 NP cache
 #          for the 6 roots that cache holds, and the NP rows of data/derived/presynapse/slnv_detection_labels.csv for all 7

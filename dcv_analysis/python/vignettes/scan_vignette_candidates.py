@@ -2,7 +2,7 @@
 """Scan every DCV-rich cell type for an interpretable sensor -> type -> effector story.
 
 WHY. Figure 5 shows the DCV-rich population as 28 connectivity clusters with influence
-heatmaps; ASB wants three circuit VIGNETTES (optic lobe, central brain, nerve cord) that
+heatmaps; three circuit VIGNETTES (optic lobe, central brain, nerve cord)
 unwind one cluster each into named sensors, a DCV-rich focus type and named effectors. This
 script ranks focus candidates by how much of their input comes from one sensory population
 and how much of their output reaches one effector population within two hops, per

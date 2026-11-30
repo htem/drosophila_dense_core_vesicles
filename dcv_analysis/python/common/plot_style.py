@@ -1,8 +1,7 @@
 """The house matplotlib style, loaded from python/matplotlibrc.
 
-matplotlib reads a `matplotlibrc` from the working directory, so while the file sat at the repo
-root every script run from the root picked it up without asking. It now lives in python/, which
-matplotlib does not search. Entry points that draw call `use_house_style()` once after importing
+matplotlib reads a `matplotlibrc` from the working directory only; this one lives in python/,
+which matplotlib does not search. Entry points that draw call `use_house_style()` once after importing
 matplotlib; build_paper.sh and O2 script o2_env.sh also export MATPLOTLIBRC for scripts that do not.
 """
 from __future__ import annotations

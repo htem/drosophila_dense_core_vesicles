@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### DCVs in the antennal lobe: the questions (ASB, 2026-10-24)     ####
+#### DCVs in the antennal lobe: the questions                       ####
 ########################################################################
 # Each question is asked of the data and answered by one panel of a candidate supplement, and the
 # answers feed one narrative paragraph (a deep dive that sets up the MIP LN modelling).
@@ -15,7 +15,7 @@
 #   8. Do multiglomerular PNs use DCVs differently from uniglomerular PNs?
 #   9. Are AL centrifugal inputs more DCV-rich than the sensory inputs?
 # RECEPTOR NEURONS (RN) are ORNs + HRNs + TRNs, the olfactory, hygro- and thermosensory inputs of
-# the AL (ASB: "in any analysis that has ORNs also include the HRNs and TRNs").
+# the AL; any analysis that includes ORNs also includes HRNs and TRNs.
 #
 # MEASURES
 #   density (1-3, 8, 9; both connectomes): NP whole-cell DCV detections per micrometre of cable.
@@ -33,10 +33,10 @@
 #     receptor neurons, <glomerulus>_<lineage>PN for uniglomerular PNs (cell_sub_class), the
 #     convention in drosophila_cell_functions -- other partners are left unplaced. Per glomerulus
 #     (>= GLOM_MIN_SYN placed presynapses) a one-sided binomial test of f_g against the LN's own f,
-#     BH over EVERY LN x glomerulus test (q_all; 2026-10-25 review: the within-LN BH, q_low, is kept
+#     BH over every LN x glomerulus test (q_all; the within-LN BH, q_low, is kept
 #     for reference); DCV-POOR needs q_all < 0.05 AND f_g < f / 4 -- the effect size as well as the
 #     test, because DCV+ status clumps at bouton scale and the binomial counts are overdispersed.
-#   4 multiple testing (2026-10-25 review): q_hi / q_lo, BH over the testable PNs.
+#   4 multiple testing: q_hi / q_lo, BH over the testable PNs.
 #   Glomerulus odour scene: cell_function_detailed of that glomerulus's receptor neurons.
 #
 #   Rscript R/analysis/al_dcv_questions.R

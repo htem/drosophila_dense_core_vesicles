@@ -3,7 +3,7 @@
 
 Supplies the optic-lobe share in the SIFa paragraph, beside the central-brain and nerve-cord shares.
 Rule matches those neighbours: raw detection (>= 1 read), no depth matching, neurons = class "N".
-Also reports >= 2 reads (single reads in droplet data are mostly ambient; the Doc quotes this one).
+Also reports >= 2 reads (single reads in droplet data are mostly ambient; the manuscript quotes this one).
 Rows: neurons (headline), glia/photoreceptors/unannotated, all cells, each pupal stage, and
 stage x sequencing set (stage and set are confounded in this atlas).
 Exact-symbol matching only: SIFa (the ligand) is in the same feature list.

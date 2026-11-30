@@ -7,7 +7,7 @@
 # ER = DCV occupancy in boutons / occupancy in the nearby extrasynaptic shaft = 2.55 (fraction occupied) to 3.26 (mean
 # intensity), and no enrichment at spines. This is the connectome-scale counterpart, per neuron and compartment.
 #
-# THREE POSITIONAL BANDS (binding, user 2026-11-08), each NP-DCV by its own distance d to the nearest own presynaptic point:
+# THREE POSITIONAL BANDS, each NP-DCV by its own distance d to the nearest own presynaptic point:
 #   band 1 ACTIVE ZONE d <= 0.2 um (sensitivity 0.1, 0.3 um; cf. Hammarlund et al. 2008, docked DCVs excluded within
 #          ~150 nm of the dense projection);  band 2 PERISYNAPTIC 0.2-1 um;  band 3 EXTRASYNAPTIC > 1 um.
 # Cable cannot be cut at 0.2 um (presynaptic points sit ~0.35 um off the skeleton axis), so bands 1 and 2 are both
@@ -22,7 +22,7 @@
 #   ER = 1: no denser at/near release sites than on matched cable away from them. Robinson's axons: 2.55-3.26.
 # PRESYNAPSE-CENTRED BANDS (Longden et al. bioRxiv 2024.04.21.590464, for mitochondria): share of a neuron's own
 #   presynaptic points whose nearest own arbour NP-DCV is < 0.2, 0.2-1, 1-3, > 3 um.
-# PLACEMENT IS NOT RELEASE (van de Bospoort et al. 2012: DCVs fuse preferentially at synapses without accumulating there).
+# Placement is not release (van de Bospoort et al. 2012: DCVs fuse preferentially at synapses without accumulating there).
 #
 # INPUT  data/derived/presynapse/presyn_pools_strata_{fafb,banc}.csv.gz (R/process/presyn_pools_measure.R, O2): compartment x within-
 #        neuron radius decile x band (near <= 1 um / local 1-5 um / far > 5 um), cable and NP-DCVs
@@ -61,7 +61,7 @@ mh <- function(nb, ln, n3, l3) {          # Mantel-Haenszel rate ratio over stra
 }
 rr <- function(nb, ln, n3, l3) if (sum(n3) > 0 && sum(ln) > 0 && sum(l3) > 0) (sum(nb) / sum(ln)) / (sum(n3) / sum(l3)) else NA_real_
 er <- st |> dplyr::group_by(dataset, id, comp) |>
-  # ORDER MATTERS: summarise() masks a column with its summary as soon as a same-named output is made, so every ratio is
+  # Order matters: summarise() masks a column with its summary as soon as a same-named output is made, so every ratio is
   # computed from the per-stratum vectors BEFORE any total is taken (totals get new names).
   dplyr::summarise(ER_near = mh(n_az + n_peri, cable_near, n_local + n_far, cable_local + cable_far),
                    ER_az = mh(n_az, cable_near, n_local + n_far, cable_local + cable_far),

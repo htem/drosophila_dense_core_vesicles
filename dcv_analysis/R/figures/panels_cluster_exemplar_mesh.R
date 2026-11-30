@@ -3,22 +3,21 @@
 #### meshes                                                            ####
 ########################################################################
 #
-# PACKETS. A packet is a stretch of cable, a geodesic ball of
+# Packets. A packet is a stretch of cable, a geodesic ball of
 # 0.5-4 um path radius, holding >= 5 off-synapse NP-DCVs (> 1 um from every own presynapse) and significantly more than
 # uniform placement on the neuron's eligible cable predicts (Kulldorff Poisson scan, Monte Carlo over every window and
-# scale; python/presynapse/dcv_packets.py). Colors: NP-DCVs at the neuron's own presynapses near-black, away and in a packet olive (paper_col dcv),
+# scale; python/presynapse/dcv_packets.py). Colours: NP-DCVs at the neuron's own presynapses near-black, away and in a packet olive (paper_col dcv),
 # away and scattered amber (dcv_em); own presynapses red dots, drawn over every DCV except those in packets, which stay
 # on top. DCVs within 5 um (geodesic) or 10 um (Euclidean) of the soma are left out, as from every share on the page.
 #
-# THE NEURONS (unchanged by the packet rebuild). 3d VP1m+VP2_lvPN1 720575940626682682 (ASB 2026-11-03: the most
-# DCV-rich antennal-lobe PN). 3e FB1A 720575940629229586 (ASB 2026-11-07: "a cell type with obvious cluster packets";
-# chosen as the top type of the old voxel ranking, it now ranks in the upper tenth of 3(g)).
+# The neurons. 3d VP1m+VP2_lvPN1 720575940626682682 (the most DCV-rich antennal-lobe PN).
+# 3e FB1A 720575940629229586 (a cell type with obvious packets; in the upper tenth of 3(g)).
 #
-# Visibility (figure 3 reviews, 2026-11-04): the mesh is opaque mid_grey; scattered DCVs are drawn smaller than those in
+# Visibility: the mesh is opaque mid_grey; scattered DCVs are drawn smaller than those in
 # packets, which are drawn largest and last. The colour key is drawn once, as a strip under 3(d). Each asset is one
 # neuron: the whole arbour (left) and a zoom on its densest packet window (right, boxed on the left view).
 #
-# INPUTS. data/derived/presynapse/dcv_packets_exemplar_dcv.csv.gz (every arbour NP-DCV of the exemplars with x, y, z, `off` and
+# Inputs. data/derived/presynapse/dcv_packets_exemplar_dcv.csv.gz (every arbour NP-DCV of the exemplars with x, y, z, `off` and
 # `packet`) and data/derived/presynapse/dcv_packets_exemplar_pre.csv.gz (own presynapses), from python/presynapse/dcv_packets.py --stage export
 # (O2 script dcv_packets.sh); the per-neuron shares from data/derived/presynapse/packet_shares_per_neuron.csv
 # (R/process/build_packet_shares.R), or for a neuron outside the cohort, data/derived/presynapse/dcv_packets_exemplar_rows.csv.
@@ -116,13 +115,13 @@ CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered"
   s <- span * CXM_ZOOM
   g <- expand.grid(cx = seq(min(h$X), max(h$X), length.out = 40),
                    cy = seq(min(h$Y), max(h$Y), length.out = 40))
-  # counted in the INNER 80% of the window, so the chosen clusters are not cut by its edge (2026-11-02)
+  # counted in the inner 80% of the window, so the chosen clusters are not cut by its edge
   g$n <- mapply(function(cx, cy) sum(abs(h$X - cx) < 0.4 * s & abs(h$Y - cy) < 0.4 * s), g$cx, g$cy)
   b <- g[which.max(g$n), ]
   list(x = b$cx + c(-1, 1) * s / 2, y = b$cy + c(-1, 1) * s / 2)
 }
 
-#' scale bar drawn in a band BELOW the frame [xl, yl] (clip off), so it never lands on the anatomy; `um` is the
+#' scale bar drawn in a band below the frame [xl, yl] (clip off), so it never lands on the anatomy; `um` is the
 #' largest of 1/2/5/10/20/50/100 um that is at most a fifth of the frame width
 .cxm_bar <- function(xl, yl, y0 = yl[1] - diff(yl) * 0.05) {
   um <- max(Filter(function(u) u * 1000 <= diff(xl) / 5, c(1, 2, 5, 10, 20, 50, 100)))
@@ -146,10 +145,10 @@ CXM_CLASSES <- c("at its own presynapses", "away, in packets", "away, scattered"
   isTRUE(stats::median(v, na.rm = TRUE) > rc$cut)
 }
 
-# The class key as its own strip, drawn ONCE below 3(d) (figure 3 review, 2026-11-04: inside the render it sat on (e)'s
-# descending branch, and it was drawn twice). Two rows of two; dots carry the colour, black words the meaning.
+# The class key as its own strip, drawn once below 3(d), clear of (e)'s descending branch.
+# Two rows of two; dots carry the colour, black words the meaning.
 .cxm_key_strip <- function(cols, pre_col, vertical = FALSE) {
-  # "NP-DCVs": the drawn DCVs are NP-DCVs only (ASB 2026-11-09: say NP-DCV wherever the data are NP-DCVs)
+  # "NP-DCVs": the drawn DCVs are NP-DCVs only (say NP-DCV wherever the data are NP-DCVs)
   lab <- c(`at its own presynapses` = "NP-DCVs at own presynapses", `away, in packets` = "NP-DCVs away, in packets",
            `away, scattered` = "NP-DCVs away, scattered")
   # packets and scattered on the left (the claim), the two presynapse classes on the right
@@ -170,10 +169,9 @@ panel_cluster_exemplar_mesh <- function(id, label, rot = CXM_ROT, pt_whole = 0.2
   mv <- .cxm_rot(m$vb[1, ], m$vb[2, ], m$vb[3, ], rot)
   xr <- range(mv$X); yr <- range(mv$Y); span <- max(diff(xr), diff(yr))
   win <- .cxm_window(d, span)
-  # Figure 3 review (2026-11-04): the mesh was structural_grey at alpha 0.22, so at drawn size (e)'s cable vanished and the
-  # arbour read as scattered dots. It is now opaque mid_grey. DCVs at own presynapses are near-black (they sit under the
-  # red presynapse dots). Scattered DCVs were dark grey, which at drawn size merged with both the mesh and the black
-  # class (review 2026-11-04), so they take the saturated dcv_em amber, the house colour for DCVs on a mesh render.
+  # The mesh is opaque mid_grey, so at drawn size the cable stays visible. DCVs at own presynapses are
+  # near-black (they sit under the red presynapse dots). Scattered DCVs take the saturated dcv_em amber, the house
+  # colour for DCVs on a mesh render, so they separate from both the mesh and the black class.
   cols <- setNames(c(house_col("ink"), paper_col("dcv"), paper_col("dcv_em")),
                    levels(d$where))
   mesh_col <- paper_col("mid_grey")
@@ -247,9 +245,8 @@ build_cluster_exemplar_mesh_panels <- function() {
 #### Figure S11 (k) -- an insulin-producing cell's packets              ####
 ########################################################################
 #
-# Wei-Chung Lee (Doc comment) liked an insulin-producing cell (IPC) example; ASB (2026-11-04) added one to S12. The cell,
-# 720575940628199802, was CHOSEN POST HOC for the picture under the voxel cluster call (one of the 4 IPCs whose clusters
-# did not pile up at the soma edge), and is kept on packets (ASB 2026-11-08: same neurons). It lies on its side (soma
+# An insulin-producing cell (IPC) example. The cell, 720575940628199802, was chosen post hoc for the picture
+# (one of the IPCs whose packets do not pile up at the soma edge). It lies on its side (soma
 # left, the descending neurite running right), in figure 3(d, e)'s colours, with its own key strip. Its skeleton carries
 # only dendrite labels, so it is not in the figure 3(g) cohort; its shares come from the exemplar rows.
 #
@@ -261,7 +258,7 @@ build_cluster_exemplar_mesh_panels <- function() {
 IPC_EXEMPLAR <- "720575940628199802"
 # on its side: x' = FlyWire y (dorsal -> ventral runs left -> right), y' = FlyWire x
 IPC_ROT <- local({ m <- diag(4); m[1:2, 1:2] <- matrix(c(0, 1, 1, 0), 2); m })
-# saved size for S12's last sub-row: (k) 16 of 24 columns since (l) was dropped, less the 8 pt letter gutter
+# saved size for S12's last sub-row: (k) 16 of 24 columns, less the 8 pt letter gutter
 IPC_K_W <- (PAGE_W * 16 / 24 - 8 / 72) / 0.625
 IPC_H   <- 2.2
 
@@ -279,10 +276,9 @@ panel_ipc_cluster_exemplar <- function(id = IPC_EXEMPLAR) {
 build_ipc_cluster_panels <- function() {
   k <- panel_ipc_cluster_exemplar()
   save_panel(k, "cell_dcv_cluster_exemplar_ipc_fafb", IPC_K_W, IPC_H, fig = "figure_3", h_main = IPC_H)
-  # THE SOMA EDGE. Under the voxel call most IPCs carried a pile of clustered DCVs just past the 10 um soma exclusion
-  # (spill-over from the soma), and this cell had none. On packets it does: the distance of each DCV from the soma centre
-  # is read from the voxel run's per-DCV table of the same NP-DCVs (data/derived/presynapse/offsyn_cluster_example_<root>_dcv.csv.gz,
-  # soma_um; matched by position), and the sidecar gives the share with and without the first 25 um.
+  # The soma edge: the distance of each DCV from the soma centre is read from the per-DCV table of the same
+  # NP-DCVs (data/derived/presynapse/offsyn_cluster_example_<root>_dcv.csv.gz, soma_um; matched by position), and
+  # the sidecar gives the share with and without the first 25 um.
   d <- .cxm_dcv(IPC_EXEMPLAR)
   a5 <- utils::read.csv(gzfile(file.path("data/derived/presynapse", paste0("offsyn_cluster_example_", IPC_EXEMPLAR, "_dcv.csv.gz"))))
   key <- function(x) paste(round(x$x), round(x$y), round(x$z))

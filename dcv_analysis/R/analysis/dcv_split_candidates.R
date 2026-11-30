@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 ########################################################################
-# Splittable cell types, to ASB's 2026-08-31 specification:
+# Splittable cell types:
 #  1. SCREEN: per type, within-side spread of log soma DCV COUNT (pooled sd) vs left-right
 #     difference of medians. Candidates sit in the high-spread, low-L/R corner (thresholds are
 #     within-dataset quantiles, printed). A type that reads differently L vs R is a measurement
@@ -8,10 +8,9 @@
 #  2. Per candidate: DCV+/DCV- partition by a two-component mixture; separation in sd units;
 #     pairwise neuron-neuron cosine of partner-type profiles within vs between pools; hemilineage
 #     composition of the two pools.
-# Descriptive screen, deliberately less strict than the earlier bimodality gates (ASB: "overly
-# rigorous controls"); the connectivity comparison is where the evidence is.
-# DCV COUNT throughout, per ASB's statement of the question.
-# Columnar optic-lobe intrinsic types are omitted (detection varies across columns; ASB); the
+# Descriptive screen, deliberately lenient; the connectivity comparison is where the evidence is.
+# DCV COUNT throughout, as the question is posed.
+# Columnar optic-lobe intrinsic types are omitted (detection varies across columns); the
 # excluded classes are named in the output. Wide-field optic intrinsics are kept.
 # FAFB for brain types, BANC for nerve-cord types (FAFB has no cord), each on its own edgelist;
 # never pooled, since DCV counts are not comparable between connectomes.
@@ -31,7 +30,7 @@ MIN_WEIGHT   <- 3
 Q_WITHIN     <- 0.80   # within-side spread must be in the top quintile (a generous screen; the
                        # connectivity test downstream is where the evidence is)
 
-# Retinotopic, one-or-few-per-column classes. Wide-field and tangential optic classes are NOT here.
+# Retinotopic, one-or-few-per-column classes. Wide-field and tangential optic classes are not here.
 COLUMNAR <- c("transverse_neuron", "transmedullary", "medulla_intrinsic", "lamina_monopolar",
               "distal_medulla", "transmedullary_y", "y_neuron", "lamina_intrinsic",
               "lamina_wide_field", "distal_medulla_dorsal_rim_area",
@@ -51,14 +50,14 @@ COLUMNAR <- c("transverse_neuron", "transmedullary", "medulla_intrinsic", "lamin
                             pt = sub("_(L|R)$", "", as.character(cell_type))),
          edges = fafb.edgelist)
   } else if (identical(name, "BANC nerve cord")) {
-    # Cord only: brain types are screened in FAFB, the better brain connectome (ASB, 2026-08-29).
+    # Cord only: brain types are screened in FAFB, the better brain connectome.
     list(name = "BANC nerve cord",
          neurons = banc.dcv %>%
            dplyr::filter(banc_region == "ventral_nerve_cord",
                          !is.na(banc_soma_dcv_count), banc_soma_dcv_count > 0,
                          side %in% c("left", "right"), !is.na(cell_type), cell_type != "",
                          !is.na(banc_root_id), banc_root_id != "") %>%
-           # In the cord the unit is hemilineage_neuromere (ASB, 2026-08-31): a hemilineage repeats
+           # In the cord the unit is hemilineage_neuromere: a hemilineage repeats
            # down the segments, and the segment is a likely axis of a split.
            dplyr::transmute(id = as.character(banc_root_id), cell_type, side,
                             cell_class = NA_character_, super_class,
@@ -78,7 +77,7 @@ COLUMNAR <- c("transverse_neuron", "transmedullary", "medulla_intrinsic", "lamin
 # Screen one connectome: per-type within-side sd and L/R difference, candidate flag.
 .screen_one <- function(h) {
   d0 <- h$neurons
-  # PFNp and PFNm are hard to tell apart, so they are screened as one population (ASB, 2026-11-05).
+  # PFNp and PFNm are hard to tell apart, so they are screened as one population.
   d0 <- d0 %>% dplyr::mutate(cell_type = ifelse(cell_type %in% c("PFNp", "PFNm"), "PFNp/m", cell_type))
   if (identical(h$name, "FAFB")) {
     drop <- d0 %>% dplyr::filter(super_class == "optic_lobe_intrinsic", cell_class %in% COLUMNAR)

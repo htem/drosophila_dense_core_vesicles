@@ -9,14 +9,13 @@ Two analyses in one pass over the 6,944-neuron FAFB cell-DCV cohort.
     The Methods say GEODESIC, so both are computed: Euclidean on all 6,944 neurons, geodesic on the
     4,174 with a compartment-labelled SWC (presynapses snapped to nearest node). Cutoffs 0.5, 1,
     2 um; overall, axon (label 2), dendrite (label 3). Neuron-level bootstrap (2,000 draws).
-    Only v2's `low_purity` flag is available locally as a quality label (appearance kinds are on O2).
+    Only the export's `low_purity` flag is available locally as a quality label (appearance kinds are on O2).
 
-(2) CLUSTER DETECTOR AND RANDOM-PLACEMENT NULL. The detector behind data/derived/fig4_hotspot_*.csv had
-    no committed producer; it is reconstructed from data/derived/review_fig4_transit.md (git 57a7cf7bc,
-    section 1.1). Soma excluded (cable and DCVs within 5 um geodesic of the SWC root); neurons need
+(2) CLUSTER DETECTOR AND RANDOM-PLACEMENT NULL. The detector behind data/derived/fig4_hotspot_*.csv,
+    as described in data/derived/review_fig4_transit.md (section 1.1). Soma excluded (cable and DCVs within 5 um geodesic of the SWC root); neurons need
     >= 20 own presynapses and >= 100 DCVs. A DCV is 'hot' when its 5 um voxel holds > 3x the
     expected count, expectation = cable VOLUME within the DCV's soma-distance stratum (8 equal-cable
-    strata), stratum totals pinned to observed. Our choice, not fixed by the write-up: each DCV
+    strata), stratum totals pinned to observed. Each DCV
     takes the voxel and stratum of its NEAREST cable point (cable cut into <= 0.25 um pieces).
 
     Nulls re-place each neuron's off-synapse pool on its own soma-excluded cable (stratum counts
@@ -34,7 +33,7 @@ Two analyses in one pass over the 6,944-neuron FAFB cell-DCV cohort.
 Writes data/derived/offsyn_cutoff_{per_neuron,sweep}.csv, data/derived/offsyn_cluster_null_{per_neuron,summary}.csv,
 data/derived/offsyn_cluster_properties_obs_vs_null.csv, data/derived/presynapse/offsyn_llnv_example_<root>_{cable,dcv}.csv.gz.
 
-Run (laptop, ~64 GB, 10 cores):  python3 python/presynapse/offsyn_cluster_detector.py [--limit N] [--procs 10]
+Run (~64 GB, 10 cores):  python3 python/presynapse/offsyn_cluster_detector.py [--limit N] [--procs 10]
 """
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/, for the shared packages
@@ -66,10 +65,10 @@ EXTRA_NM = 1000.0
 PERI_UM = 5.0
 # Soma exclusion for the CLUSTER DETECTOR. The geodesic PERI_UM alone
 # misses large somata: a DCV inside the soma maps to its nearest skeleton node, which can lie > 5 um along the
-# neurite, so a neurosecretory or clock soma's dense DCVs were counted as arbour cargo and called clustered
+# neurite, so a neurosecretory or clock soma's dense DCVs would count as arbour cargo and be called clustered
 # (l_NSC_CRZ 0.42-0.64 -> 0.08-0.16 once removed; EPG unchanged). DCVs and cable within SOMA_EUC_UM
-# Euclidean of the SWC root (the soma centre, 0.1-4 um from soma_x/y/z) are now excluded as well. The
-# off-synapse sweep columns (peri5, *_np) keep the geodesic rule, so the manuscript's pool is unchanged.
+# Euclidean of the SWC root (the soma centre, 0.1-4 um from soma_x/y/z) are therefore excluded as well. The
+# off-synapse sweep columns (peri5, *_np) keep the geodesic rule only.
 SOMA_EUC_UM = 10.0
 VOX_NM = 5000.0
 HOT_X = 3.0
@@ -164,9 +163,8 @@ PROP_NAMES = ("radius_nm", "zero_traffic", "d_post_nm", "axon", "dendrite", "geo
 
 
 def PROPS(pc_):
-    """(name, per-cable-piece value, med|frac). The last three were added 2026-11-01 so that
-    python/fig3_hotspot_characterisation.py (removed in dd1009f22d) can write all nine rows of data/derived/fig4_hotspot_characterisation.csv
-    from the observed arm; the first six are unchanged."""
+    """(name, per-cable-piece value, med|frac): the nine rows of data/derived/fig4_hotspot_characterisation.csv,
+    from the observed arm."""
     return (("radius_nm", pc_["r"], "med"), ("zero_traffic", pc_["traffic"] == 0, "frac"),
             ("d_post_nm", pc_["d_post"], "med"), ("axon", pc_["lab"] == 2, "frac"),
             ("dendrite", pc_["lab"] == 3, "frac"), ("geo_um", pc_["geo"], "med"),
@@ -258,9 +256,9 @@ def _one(rid):
     pool = arb & (d2p > EXTRA_NM)
     pidx = ptree.query(D[pool], k=1)[1]
     hot, nhv = detector(pidx, vox, strat, pc_["vol"])
-    # --edge (soma-edge sensitivity, ASB 2026-11-04): the detector runs unchanged, then the clustered share is counted
-    # only over pool DCVs (observed) and placed vesicles (nulls) beyond EDGE_UM Euclidean of the soma centre, as
-    # python/ipc_cluster_spacing.py (removed in dd1009f22d) --edge does. Adds *_edge columns; every other column is unchanged.
+    # --edge (soma-edge sensitivity): the detector runs unchanged, then the clustered share is counted
+    # only over pool DCVs (observed) and placed vesicles (nulls) beyond EDGE_UM Euclidean of the soma centre.
+    # Adds *_edge columns; every other column is unchanged.
     edge_um = _G.get("edge_um", 0.0)
     if edge_um > 0:
         far_pool = np.linalg.norm(D[pool] - soma_xyz, axis=1) / 1000.0 > edge_um

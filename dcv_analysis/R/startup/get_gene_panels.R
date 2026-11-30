@@ -78,7 +78,7 @@ peptide_receptor_pairs <- function(min_confidence = c("low", "medium", "high"),
 }
 
 
-# Peptide display names (Nassel & Zandawala 2019 abbreviations; ASB, 2026-09-02), for DRAWING only.
+# Peptide display names (Nassel & Zandawala 2019 abbreviations), for drawing only.
 # Defined here, not in functions.R, so the load_light.R path has it too.
 # settings/peptide_display_names.csv is generated from drosophila_neuropeptides
 # gt_sources/zandawala_2024/neuropeptide_meta.csv; regenerate it there, do not hand-edit.
@@ -108,12 +108,12 @@ np_display <- function(x) {
   ifelse(is.na(out), as.character(x), out)
 }
 
-#' Match wanted gene symbols to an atlas's gene names (ASB ruling, 2026-11-04).
-#' THE one rule for every single-cell atlas script; the python twin is resolve_gene_symbols() in
+#' Match wanted gene symbols to an atlas's gene names.
+#' The one rule for every single-cell atlas script; the python twin is resolve_gene_symbols() in
 #' python/single_cell/build_single_cell_np_tables.py.
 #'   1. exact match of the wanted symbol, then of each alias (in order);
 #'   2. only if none matches exactly: a case-insensitive match, accepted only when it identifies
-#'      ONE atlas gene, and warned about loudly;
+#'      one atlas gene, with a warning;
 #'   3. anything unresolved or ambiguous is reported by name (warning), never silently dropped.
 #' Exact first because atlases carry unrelated case-distinct genes (Phm/phm, Trh/trh, Hdc/hdc,
 #' DAT/Dat, Caps/caps).
@@ -126,7 +126,7 @@ np_display <- function(x) {
 #'   with attribute "how" (exact / alias / case_insensitive / ambiguous / unresolved).
 #'   `resolved[!is.na(resolved)]` gives the usable pairs.
 # Symbols whose case-folded twin is a DIFFERENT gene: never rescued case-insensitively. 'tor' (torso, the PTTH
-# receptor) folds onto 'Tor' (Target of rapamycin) in atlases that lack torso (Ozel); found by the 2026-11-04 audit.
+# receptor) folds onto 'Tor' (Target of rapamycin) in atlases that lack torso (Ozel).
 GENE_NO_CASE_FOLD <- c("tor")
 resolve_gene_symbols <- function(wanted, available, aliases = NULL, context = "") {
   wanted <- unique(as.character(wanted))
@@ -173,7 +173,7 @@ resolve_gene_symbols <- function(wanted, available, aliases = NULL, context = ""
   out
 }
 
-#' Non-peptide control gene sets from data/reference/control_gene_sets.csv (ASB 2026-11-24): `glycogen` (GlyS, GlyP,
+#' Non-peptide control gene sets from data/reference/control_gene_sets.csv: `glycogen` (GlyS, GlyP,
 #' Glycogenin) and `mevalonate` (Hmgs), each its own labelled set, never merged into machinery. The python twin is
 #' control_gene_sets() in python/single_cell/build_single_cell_np_tables.py.
 #' @return data.frame gene, set, alt (";"-separated alternate spellings, e.g. Glycogenin -> Gyg), description

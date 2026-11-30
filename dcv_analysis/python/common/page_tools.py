@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Page-assembly helpers shared by the python page assemblers.
 
-`_DRAWN` is one dict: imread_panel() records each asset it reads, write_page_manifest() writes them to the page
-manifest.
+O2 script panel_utils.py re-exports every name here. `_DRAWN` is one dict shared by both modules: imread_panel()
+records each asset it reads, write_page_manifest() writes them to the page manifest.
 """
 from __future__ import annotations
 import os
@@ -12,7 +12,7 @@ import numpy as np
 def trim_white(im, tol=0.995, pad=2):
     """Crop the white margin off an embedded raster.
 
-    A panel drawn at a legible size renders small because the PNG carries its own
+    A panel drawn at a legible size renders small when the PNG carries its own
     wide white border -- the page spends inches on the raster's margins, not on its ink.
     Returns the array unchanged if it is not mostly white, so it cannot silently eat a
     panel with a pale background.
@@ -30,16 +30,10 @@ def trim_white(im, tol=0.995, pad=2):
 
 
 # --- the page manifest: what a page was actually ASSEMBLED FROM -------------------------------
-# The gap this closes: `python/checks/check_asset_staleness.py` parses
-# `assemble_manuscript.R`, so it cannot see a PYTHON-assembled page at all. On 2026-09-14
-# ELEVEN of the thirty pages in `figures/` are outside
-# it, and three of those (figure_S2, figure_S14, figure_S16) are assembled by R, missed because
-# they place their panels with `panel_group()` rather than `panel()`.
+# `python/checks/check_asset_staleness.py` parses `assemble_manuscript.R`, so it cannot see a
+# python-assembled page, nor R pages that place panels with `panel_group()`.
 #
-# It is a CONTENT hash and not an mtime, because an mtime rule is what produced five
-# phantom stale pages: the no-op rebuilds run that day to prove a shared builder had not disturbed
-# production were md5-identical before and after, and only their mtimes moved. A hash cannot
-# report those, and it still catches the rebuild that did change a pixel.
+# It is a CONTENT hash, not an mtime: a no-op rebuild moves an mtime without changing a pixel.
 #
 # The assembler is the only thing that knows which assets it drew (the paths are built from a
 # --suffix at run time), so the record is written HERE rather than parsed out of the source.
@@ -62,13 +56,10 @@ def imread_panel(path, trim=True):
     through here is what lets `write_page_manifest()` state what the page drew without any
     assembler having to keep a second list that could drift from the first.
 
-    THE TRACKED-PDF FALLBACK (2026-09-17) mirrors the R side. Panel PNGs
-    are gitignored (.gitignore: figures/*/links/**/*.png) and the PDFs are tracked, so on any
-    machine that did not BUILD a panel only the PDF is there -- and this assembler's FATAL then
-    reports a missing input for a panel sitting right beside it. It rasterises at 600 dpi, matching
-    .find_panel(), and it SAYS SO on stderr: the fallback is for machines with no choice, and
-    599rb measured what taking it needlessly costs (a page 3.4x the file size, and a different
-    trimmed height). Where the PNG exists it is still preferred.
+    Tracked-PDF fallback, as on the R side: panel PNGs are gitignored and the PDFs are tracked,
+    so a machine that did not build a panel has only the PDF. It is rasterised at 600 dpi,
+    matching .find_panel(), with a note on stderr (the result is larger and may trim differently).
+    Where the PNG exists it is preferred.
     """
     import matplotlib.image as mpimg
     # HANDED A PDF DIRECTLY. Callers differ: some pass the .png and let the branch below swap it,
@@ -96,7 +87,7 @@ def imread_panel(path, trim=True):
 
 
 def _pdf_to_array(pdf, dpi=600):
-    """First page of `pdf` as an array, via pdftoppm (poppler; present on O2 and in dcvssl)."""
+    """First page of `pdf` as an array, via pdftoppm (poppler)."""
     import subprocess, tempfile
     import os as _os
     import matplotlib.image as mpimg
@@ -111,11 +102,10 @@ def write_page_manifest(out_stem, repo=None, note=None):
 
     Called by an assembler immediately after it writes the page, so the manifest and the page
     are one act. `check_page_manifests.py` re-hashes the assets and reports any that have moved
-    since -- which is the "rebuilt a panel, forgot to reassemble" defect CLAUDE.md calls the
-    commonest in this repo, for the pages the existing checker cannot see.
+    since (a panel rebuilt without reassembling its page).
 
-    Writes NOTHING and warns loudly when no asset was recorded: a manifest claiming a page has
-    no inputs would read as a clean check forever (the graceful-fallback tenet).
+    Writes nothing and warns when no asset was recorded: a manifest claiming a page has no
+    inputs would always read as clean.
     """
     import json
     import sys
@@ -127,12 +117,8 @@ def write_page_manifest(out_stem, repo=None, note=None):
               "is nothing to record -- NOT writing a manifest that would claim this page has no "
               "inputs. Route the assembler's imread calls through imread_panel().", flush=True)
         return None
-    # THE ASSEMBLER'S OWN HASH, and it is not an afterthought: the first real defect this
-    # manifest was pointed at -- figure_2_encoder_version carrying the pre-swap (e)/(f) order
-    # -- has EVERY PANEL UNCHANGED. The page went stale because the assembler
-    # moved, which is the multi-page trap CLAUDE.md names ("THE UNIT IS THE BUILDER, NOT THE
-    # PANEL"): one script writes figure_2, the encoder mirror and the fafbcell draft, and only
-    # the first was rebuilt after ASB's swap. Hashing panels alone cannot see that.
+    # The assembler's own hash: a page also goes stale when the assembler changes and every
+    # panel is unchanged, which hashing panels alone cannot see.
     src = os.path.abspath(sys.argv[0]) if sys.argv and sys.argv[0] else ""
     man = {
         "page": os.path.relpath(out_stem, repo),
@@ -164,21 +150,14 @@ def read_labs(path):
         "subtitle"	"Each discovered class's enrichment for ..."
 
     The python panels write WIDE -- a `title\tsubtitle` header and one data row. A collector that
-    assumes either shape does not FAIL on the other: it reads row 2 and prints something. Measured
-    2026-09-11 on figure_2_cell's draft legend, the wide reader gave the R panel the line
-    `"title" "How the error classes are identified"` and silently dropped its subtitle, which is
-    the whole legend for that panel.
+    assumes either shape does not fail on the other: it silently reads the wrong cells.
 
-    AND THERE IS A THIRD SHAPE, which is why this is detected rather than assumed: some python
-    panels write LONG WITHOUT A HEADER -- `title\t<the title>` then `subtitle\t<the subtitle>`.
-    Its first cell is `title`, exactly like the wide header's, so a two-way test reads it as wide
-    and returns `{"title": "subtitle"}`. That is what the first version of this function did, and
-    the draft legend then described a panel as, in full, "subtitle".
+    Some python panels write LONG WITHOUT A HEADER -- `title\t<the title>` then
+    `subtitle\t<the subtitle>`. Its first cell is `title`, like the wide header's, so the shape is
+    detected rather than assumed.
 
-    FOUR shapes are in the tree, counted 2026-09-11 over every sidecar under figures/. The header
-    word for the key column is `field` in R's and `label` in figure 4's, so matching one literal
-    misses the other -- the first version of this function did, and returned an empty title for
-    `cell_dcv_hdelta_dendrite_em_spotcheck`.
+    The header word for the key column is `field` in R's sidecars and `label` in figure 4's, so
+    the test is on the content column's name.
 
     Separated on what the FIRST ROW is, in this order:
       [<anything>, "text"]           -> LONG, headed. The key word varies (`field`, `label`), so

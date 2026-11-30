@@ -1,4 +1,4 @@
-# --- Figure 3 / S12 Doc rewrite: rows the rewritten legends and Methods link to ---
+# --- Figure 3 / S12: rows the legends and Methods link to ---
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row). Every value is READ from the panel sidecar or the
 # table it names; a missing input or an unmatched line leaves the row NA (red in the Doc) with a warning, never a typed value.
 local({
@@ -86,7 +86,7 @@ local({
     g <- function(cm) { x <- u$rho[u$comparison == cm]; if (length(x) == 1) sprintf("%.2f", x) else NA }
   } else warning("numbers_presyn_placement: ", fu, " missing -- rows left NA")
 
-  # --- Row 2 numbers after the scientific review (added 2026-11-11) ---
+  # --- Row 2 numbers ---
   pct1 <- function(x) if (is.na(x)) NA else paste0(x, "%")
   pct0 <- function(x) if (is.na(x)) NA else paste0(round(100 * as.numeric(x)), "%")
   ord  <- function(x) { if (is.na(x)) return(NA); n <- as.numeric(x); i <- round(n) %% 100; j <- floor(n) %% 10
@@ -100,21 +100,6 @@ local({
   pat <- "of ([0-9,]+) FAFB DCV-rich neurons with a measured +primary neurite >= 30 um and a soma root, ([0-9.]+)% carry >= 1 NP-DCV on it, ([0-9.]+)% >= 10"
   put("pn_cov_neurons_fafb", grab(sp1, pat, 1), "FAFB DCV-rich neurons with a measured primary neurite >= 30 um and a soma root (cell_dcv_v4_pn_strips_fafb). cell_dcv_v4_pn_strips_fafb legend.")
   put("pn_cov_any_fafb", pct1(grab(sp1, pat, 2)), "FAFB: percentage of DCV-rich neurons with a measured primary neurite of at least 30 um and a soma root that have at least 1 NP-DCV on the primary neurite. cell_dcv_v4_pn_strips_fafb legend.")
-
-  # 3f: position-based survey (held-out order, soma-pile contrast, caliber null)
-  sv <- rd(paste0(L, "cell_dcv_v4_pn_survey_fafb_stats.txt"))
-  for (ds in c("fafb", "banc")) {
-    D <- toupper(ds)
-    put(paste0("f3f_types_", ds), big(grab(sv, sprintf("^%s: held-out order: .* = [0-9.]+ over ([0-9]+) types", ds))),
-        sprintf("%s DCV-rich cell types with included neurons on both sides in the primary-neurite survey (cell_dcv_v4_pn_survey_fafb). cell_dcv_v4_pn_survey_fafb legend.", D))
-    put(paste0("f3f_lr_rho_", ds), grab(sv, sprintf("^%s: held-out order: Spearman\\(left soma-pile score, right soma-pile score\\) = ([0-9.]+)", ds)),
-        sprintf("%s Spearman across types of the left and right neurons' soma-pile scores (held-out order). cell_dcv_v4_pn_survey_fafb legend.", D))
-    cp <- sprintf("^%s: soma-pile contrast .*: data median ([0-9.]+) \\(types > 0: ([0-9.]+)\\); first 2 um dropped ([0-9.]+) \\(([0-9.]+)\\); caliber-weighted null ([0-9.]+)", ds)
-    put(paste0("f3f_pile_med_", ds), grab(sv, cp, 1), sprintf("%s median over types of log2(NP-DCV density in the first / last 20%% of the primary neurite), right neurons. cell_dcv_v4_pn_survey_fafb legend.", D))
-    put(paste0("f3f_pile_pos_", ds), pct0(grab(sv, cp, 2)), sprintf("%s share of types with a soma-pile contrast above 0. cell_dcv_v4_pn_survey_fafb legend.", D))
-    put(paste0("f3f_pile_drop2_", ds), grab(sv, cp, 3), sprintf("%s median soma-pile contrast with the first 2 um of the neurite dropped (soma-edge check). cell_dcv_v4_pn_survey_fafb legend.", D))
-    put(paste0("f3f_pile_null_", ds), grab(sv, cp, 5), sprintf("%s median soma-pile contrast after shuffling NP-DCVs within the neurite by caliber (pi r^2 x length). cell_dcv_v4_pn_survey_fafb legend.", D))
-  }
 
   # 3g: matched neurosecretory types, percentile of the type ratio
   tr1 <- paste(tr, collapse = " ")
@@ -132,35 +117,8 @@ local({
           sprintf("%s primary-neurite packets at an own presynapse over chance positions in the same caliber tercile (%s). cell_dcv_v4_pn_survey_fafb legend.", toupper(ds), fr))
     }
   } else warning("numbers_presyn_placement: ", fr, " missing -- 3h rows left NA")
-  sr <- "uniform ([0-9.]+)% \\(FAFB\\) / ([0-9.]+)% \\(BANC\\); caliber-weighted ([0-9.]+)% / ([0-9.]+)%"
 
-  # 3i: BANC residual percentiles of the neurosecretory and SIFa types
-  fp <- "data/derived/presynapse/presyn_pools_by_type.csv"
-  if (file.exists(fp)) {
-    po <- utils::read.csv(fp, stringsAsFactors = FALSE)
-    x  <- po$resid_pct[po$dataset == "banc" & po$x_metric == "pre_um" & grepl("NSC|^DNc0[12]$", po$cell_type)]
-  } else warning("numbers_presyn_placement: ", fp, " missing -- 3i BANC rows left NA")
-
-  # Results (row 4, antennal lobe sentence): "about 1.3-fold in both connectomes" = the two pooled folds, both rounded down
-  # to one decimal (FAFB 1.30, BANC 1.37); NA unless they agree at one decimal.
-  az <- rd(paste0(L, "cell_dcv_al_rn_az_robustness_combined_stats.txt"))
-  fz <- sapply(c("FAFB", "BANC"), function(D) as.numeric(grab(az, sprintf("^ *1 %s, all PNs, pooled: ([0-9.]+) \\[", D))))
-
-  # --- Final Figure 3 layout (page c292800a2, 2026-11-11): cytoneme score, pile clump, trace embedding, AZ robustness ---
-  # 3d: per-neuron soma-process score, share beyond the null's 99th percentile
-  cz <- rd(paste0(L, "cell_dcv_v4_cytoneme_score_combined_stats.txt"))
-  # 3e: mesh check, rejected types
-  # 3g: trace embedding
-  te <- rd(paste0(L, "cell_dcv_v4_pn_trace_embedding_fafb_stats.txt"))
-  pe <- "and >= 10 NP-DCVs on it: n = ([0-9]+) in ([0-9]+) types"
-  # 3j whole-cell packets (np_in_packets_*, bouton_swell_banc): retired 2026-11-24; the recalibrated packet
-  # rows (packet_*) are computed in numbers.R from data/derived/neurite_trunk/wc_summary.csv and data/derived/packet_calibration/.
-
-  # --- Final pages 7250526ae (Doc sync 2026-11-14): soma pile x clumping, two pools (cell_dcv_v3_two_pools_by_type_fafb), T-bar bands (cell_dcv_v4_band_oe_by_type_fafb), S-cyt soma contacts ---
-  pcl <- rd(paste0(L, "cell_dcv_v4_pn_pile_clump_fafb_stats.txt"))
-  pc1 <- "^FAFB: ([0-9,]+) DCV-rich neurons with >= 10 primary-neurite NP-DCVs; .* ([0-9,]+) types drawn"
-  i0 <- grep("^FAFB: ", pcl)[1]; 
-
+  # two pools (cell_dcv_v3_two_pools_by_type_fafb)
   tp2 <- rd(paste0(L, "cell_dcv_v3_two_pools_by_type_fafb_stats.txt"))
   put("axon_dend_pools_types_fafb", big(grab(tp2, "^core types plotted: ([0-9]+);")), "FAFB brain-intrinsic DCV-rich cell types in the two-pools panel (every type; cell_dcv_v3_two_pools_by_type_fafb). cell_dcv_v3_two_pools_by_type_fafb legend.")
   put("axon_dend_pools_slope_fafb", { x <- grab(tp2, "^robust MM fit .*slope ([0-9.]+)"); if (is.na(x)) NA else sprintf("%.2f", as.numeric(x)) },
@@ -185,7 +143,7 @@ local({
   put("cyt_app_cells_above", grab(am, pam, 1), "FAFB: cell-type pairs in the soma-process apposition matrix whose apposition exceeds a local-soma permutation null at BH q < 0.1. Cytoneme supplementary figure, panel b legend.")
   put("cyt_app_cells_n", grab(am, pam, 2), "FAFB: cell-type pairs in the full soma-process apposition matrix. Cytoneme supplementary figure, panel b legend.")
 
-  # S12d (transit, every type; the old 3g numbers rows read the pre-floor sidecar text)
+  # S12d (transit, every type)
   tr2 <- rd(paste0(L, "cell_dcv_v4_pn_transit_combined_stats.txt")); tr2c <- paste(tr2, collapse = " ")
   for (ds in c("fafb", "banc"))
     put(paste0("s12d_transit_types_", ds), big(grab(tr2, sprintf("^%s_n_types = ([0-9]+) ", ds))),
@@ -194,7 +152,7 @@ local({
   put("pn_arbor_nsc_pctl_fafb", ord(grab(tr2c, ps, 1)), "FAFB percentile among all cell types of the median primary-neurite / arbor ratio of the 7 neurosecretory types matched in both connectomes.")
   put("pn_arbor_nsc_pctl_banc", ord(grab(tr2c, ps, 2)), "BANC percentile, among all cell types, of the median primary-neurite / arbor NP-DCV density ratio of the neurosecretory cell types matched in both connectomes.")
 
-  # 3g: median ratio of near-presynapse to primary-neurite NP-DCV density over brain-intrinsic types (review 2026-11-20, 2.4)
+  # 3g: median ratio of near-presynapse to primary-neurite NP-DCV density over brain-intrinsic types
   fg <- "data/derived/neurite_trunk/pn_presyn_density_types.csv"
   if (file.exists(fg)) {
     G <- utils::read.csv(fg, stringsAsFactors = FALSE)
@@ -205,14 +163,14 @@ local({
     }
   } else warning("numbers_presyn_placement: ", fg, " missing -- f3g_median_ratio rows SKIPPED")
 
-  # S10a: cargo-matched odds ratio of an NP-DCV-carrying soma process, DCV-rich vs reference (review 2026-11-20, 2.1)
+  # S10a: cargo-matched odds ratio of an NP-DCV-carrying soma process, DCV-rich vs reference
   cs <- paste(rd(paste0(L, "cell_dcv_s11_cytoneme_survey_rank_combined_stats.txt")), collapse = " ")
   for (ds in c("FAFB", "BANC")) {
     pat <- sprintf("%s [0-9,]+ neurons \\([^)]*\\): raw OR ([0-9.]+); adjusted OR ([0-9.]+ \\[[0-9.]+, [0-9.]+\\])", ds)
     put(sprintf("cyt_census_or_adj_%s", tolower(ds)), grab(cs, pat, 2),
         sprintf("%s: odds of a cytoneme (soma process carrying >= cyt_min_np NP-DCVs), DCV-rich vs DCV-poor reference, among neurons with >= 1 process, adjusted for soma-window NP-DCVs and process length (logistic; 95%% CI). Census sidecar.", ds))
     put(sprintf("cyt_census_or_raw_%s", tolower(ds)), grab(cs, pat, 1), sprintf("%s: the same odds ratio unadjusted. Census sidecar.", ds))
-    # cargo-matched expectation (round 2026-11-20c): rich-type neurons observed vs expected from soma NP-DCVs; named types
+    # cargo-matched expectation: rich-type neurons observed vs expected from soma NP-DCVs; named types
     pe <- sprintf("%s cargo-matched expectation: rich-type neurons observed ([0-9]+%%) positive vs expected ([0-9]+%%) \\(([0-9,]+) neurons\\)", ds)
     put(sprintf("cyt_exp_rich_obs_%s", tolower(ds)), grab(cs, pe, 1), sprintf("%s: share of DCV-rich-type neurons with a cytoneme (soma process carrying >= cyt_min_np NP-DCVs; observed). cell_dcv_v4_cytoneme_score_combined and cell_dcv_s11_cytoneme_survey_rank_combined legends. Census sidecar.", ds))
     put(sprintf("cyt_exp_rich_exp_%s", tolower(ds)), grab(cs, pe, 2), sprintf("%s: percentage of neurons of DCV-rich cell types expected to have an NP-DCV-carrying soma process, expected from each neuron's NP-DCV count in the soma window and its soma process length, by a logistic fit on DCV-poor reference neurons. cell_dcv_v4_cytoneme_score_combined and cell_dcv_s11_cytoneme_survey_rank_combined legends.", ds))
@@ -220,7 +178,7 @@ local({
       pn <- sprintf("%s named \\(observed vs expected, n\\):.*?[ ;:]%s ([0-9]+%% vs [0-9]+%%) \\(", ds, gsub("-", "\\\\-", ty))
       put(sprintf("cyt_exp_%s_%s", tolower(gsub("-", "", ty)), tolower(ds)), grab(cs, pn, 1),
           sprintf("%s: %s neurons with a cytoneme (soma process carrying >= the cytoneme cut of NP-DCVs, cyt_min_np), observed vs expected from soma NP-DCVs. Census sidecar.", ds, ty))
-      # robustness line (ASB 2026-11-29): the same at the stricter cut (cyt_robust_np NP-DCVs), expectation refitted at that cut
+      # robustness line: the same at the stricter cut (cyt_robust_np NP-DCVs), expectation refitted at that cut
       pr <- sprintf("%s \\[robustness, >= [0-9]+ NP-DCVs\\] named \\(observed vs expected, n\\):.*?[ ;:]%s ([0-9]+%% vs [0-9]+%%) \\(", ds, gsub("-", "\\\\-", ty))
       put(sprintf("cyt_k10_exp_%s_%s", tolower(gsub("-", "", ty)), tolower(ds)), grab(cs, pr, 1),
           sprintf("%s: %s neurons with >= 1 soma process carrying >= cyt_robust_np NP-DCVs (robustness line), observed vs expected from soma NP-DCVs (model refitted at that cut). Methods. Census sidecar.", ds, ty))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optic-lobe arm: per-cell-type peptide/machinery expression from Kurmangaliyev et al. 2020 (GSE156455).
 
-For the optic cell types in figure S24(g) (ASB, 2026-08-28). Reads the per-cell raw counts and nUMI
+For the optic cell types in figure S24(g). Reads the per-cell raw counts and nUMI
 cached by optic_lobe_np_rich.py, so cp10k = n / nUMI * 1e4 as in the other arms.
 Neurons only (class N), types with >= MIN_CELLS cells, all pupal timepoints pooled. The atlas's
 `type` labels are FAFB/BANC names, so the EM side joins on `cell_type` directly.
@@ -27,7 +27,7 @@ from single_cell.build_single_cell_np_tables import singlecell_root  # noqa: E40
 
 OUT = os.path.join(REPO, "data", "single_cell", "optic_type_np_expression_by_gene.csv")
 CACHE = os.path.join("GSE156455_kurmangaliyev_2020_et_al", "kurmangaliyev_percell_np.csv.gz")
-# Minimum cells per type (PN arm uses 5; this atlas is far larger and ASB asked for the large types).
+# Minimum cells per type (PN arm uses 5; this atlas is far larger, so only the large types are kept).
 MIN_CELLS = 50
 
 

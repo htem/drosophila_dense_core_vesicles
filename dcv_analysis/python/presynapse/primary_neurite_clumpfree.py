@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """primary_neurite_clumpfree.py -- a packet-caller-free clumping index for NP-DCVs on the primary neurite (figure 3 row 2 f).
 
-ASB 2026-11-10: f must rest on the NP-DCV positions themselves, not on the packet caller. Per neuron (primary neurite,
+Panel f rests on the NP-DCV positions themselves, not on the packet caller. Per neuron (primary neurite,
 neurite_trunk X_pn 0.03, s from the soma edge 0 to L):
   VMR      variance-to-mean ratio of NP-DCV counts in 1-um bins over [0, L] (1 = Poisson-like; > 1 = clumped).
   null     B = 100 shuffles that keep the neuron's NP-DCV count in each 10-um block of the neurite (so the soma-to-arbour

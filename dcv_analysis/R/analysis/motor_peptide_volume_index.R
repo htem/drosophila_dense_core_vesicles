@@ -1,23 +1,22 @@
 #!/usr/bin/env Rscript
-# ==== Two small descriptive analyses on the 10-27 pin (O2 note REQUEST_motor_peptide_volume_index_2026-10-31.md) ====
+# ==== Two small descriptive analyses on the pinned DCV exports ====
 #
-# A. Motor-neuron peptide literature (Tony Azevedo). In the stick insect only the common
+# A. Motor-neuron peptide literature. In the stick insect only the common
 #    inhibitor and the DUM neurons of a leg carry a neuropeptide (MIP; Liessem et al. 2021, J Neurosci 41:2911); the
 #    excitatory motor neurons carry none. Here, BANC, cell-type calls (median soma DCV density > the BANC cut, the
 #    paper's rule, read from data/thresholds/peptidergic_threshold.rds):
 #      A1 DCV-rich share of MOTOR cell types by body part (cell_class *_motor_neuron)
 #      A2 the octopaminergic efferents (neurotransmitter_verified contains octopamine, flow efferent): DCV-rich calls and
-#         any MIP in neuropeptide_verified. (The transcript side is read from data/single_cell/aminergic_np_per_gene.csv
-#         in the request's answer; the atlases themselves are not on O2.)
-# B. Volume-transmission index: per neuron, whole-cell DCV detections NOT in the soma (axon +
+#         any MIP in neuropeptide_verified. (The transcript side is read from data/single_cell/aminergic_np_per_gene.csv.)
+# B. Volume-transmission index: per neuron, whole-cell DCV detections not in the soma (axon +
 #    dendrite + linker + primary neurite of the split skeleton; somatic and unassigned-node DCVs excluded) divided by
 #    the neuron's presynaptic sites (deduplicated on coordinate); cell-type medians, connectivity types (`_` + one
 #    lower-case letter) pooled to cell types. Afferents and efferents are EXCLUDED from the ranked set (their outputs
 #    lie outside the CNS); the neurosecretory efferent types are written as separate rows, positive_control = TRUE.
-#    DESCRIPTIVE ONLY: no null, no neuropil matching (spatial nulls do not apply to network-level questions).
+#    Descriptive only: no null, no neuropil matching (spatial nulls do not apply to network-level questions).
 #
 # Inputs : banc.dcv / banc.dcv.all (R/startup/load_meta.R -> the pinned soma export), data/thresholds/peptidergic_threshold.rds,
-#          data/banc/banc_888_axonal_dcv_density.csv (10-27 pin whole cell by compartment),
+#          data/banc/banc_888_axonal_dcv_density.csv (pinned export whole cell by compartment),
 #          data/banc/banc_888_placement_per_neuron.csv (n_pre_sites, O2 script banc_cell_compartments.py --placement),
 #          data/banc/banc_888_annotations_cache.feather (flow, cell_class, neurotransmitter/neuropeptide_verified)
 # Outputs: data/derived/vnc/motor_dcv_rich_by_body_part.csv, data/derived/vnc/octopaminergic_efferent_dcv.csv,
@@ -118,7 +117,7 @@ b <- nn %>% dplyr::filter(.data$set != "excluded", .data$n_pre_sites > 0) %>%
   dplyr::group_by(cell_type = .data$cell_type_pooled) %>%
   dplyr::summarise(n = dplyr::n(), med_dcv = stats::median(.data$arbor_dcvs),
                    med_presyn = stats::median(.data$n_pre_sites),
-                   # `ratio` = med_dcv / med_presyn, the definition R/figures/panels_volume_index.R (removed in aeac5733bf) draws;
+                   # `ratio` = med_dcv / med_presyn, the ratio of medians;
                    # the median of the per-neuron ratios is kept beside it
                    ratio = stats::median(.data$arbor_dcvs) / stats::median(.data$n_pre_sites),
                    ratio_neuron_median = stats::median(.data$ratio),

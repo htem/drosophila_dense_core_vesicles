@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cytoneme_soma_contact_prep.py -- build the O2 inputs of python/cytonemes/cytoneme_soma_contact.py (laptop).
+"""cytoneme_soma_contact_prep.py -- build the cluster inputs of python/cytonemes/cytoneme_soma_contact.py (runs locally).
 
 probes_fafb.json   one 'proc' probe per process the FAFB mesh check judged (cytoneme_mesh_check_fafb.csv + dnc_mesh_check_fafb.csv:
                    seeds = that process's NP-DCVs) and one 'pn' probe per checked neuron (its primary-neurite path, proc -2 rows);

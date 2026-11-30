@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inputs for the figure S6 normalization check: housekeeping-gene expression per cell type, per atlas.
+"""Inputs for the figure S6 normalisation check: housekeeping-gene expression per cell type, per atlas.
 
 Figure S6's test ranks each gene's pooled type-mean cp10k (`pseudobulk_type` in
 data/single_cell/np_celltype_expr_fold.csv, python/single_cell/np_expression_vs_atlas.py) against DCV density. The
@@ -15,8 +15,7 @@ Arms read here: ORN (GSE162121), PN (GSE161228), OPTIC (GSE156455), MB (Aso 2019
 R object, so R/analysis/expression_normalization_check.R --extract-cx reads it.
 
   python3 python/dcv_appearance/expression_normalization_inputs.py --orn <h5ad> --pn <h5ad> --optic-dir <dir> --mb <xlsx> --out <csv>
-Run 2026-11-04: ORN, PN and OPTIC on O2 from GEO files (the Dropbox copies are 0-byte placeholders on the
-laptop), in agent_scratch/s6norm; MB on the laptop from the same xlsx mb_aso_np_expression.py reads.
+ORN, PN and OPTIC are read from the GEO files; MB from the same xlsx mb_aso_np_expression.py reads.
 
 Any arm may be omitted; rows for arms not read are kept from --out if it exists. Output columns:
 arm, cell_type, gene, pb_cp10k, n_cells, median_lib (median per-cell raw library size if the atlas stores

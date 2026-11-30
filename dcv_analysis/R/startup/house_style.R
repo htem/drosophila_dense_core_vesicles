@@ -2,11 +2,10 @@
 # theme.R sources this file, so source theme.R, not this.
 
 # =============================================================================
-# HOUSE STYLE HELPERS (ASB, 2026-10-16; figure-aesthetic-review SKILL.md "House style")
+# HOUSE STYLE HELPERS
 # -----------------------------------------------------------------------------
-# All OPT-IN: nothing above changes when these exist, so a page restyles only when its panels
-# call them and it is rebuilt. Figure 1 was the pilot (2026-10-16); later pages follow the recipe
-# in the skill. Every colour is a ROLE read from settings/paper_colours.csv, never a hex here.
+# All opt-in: a page restyles only when its panels call them and it is rebuilt.
+# Every colour is a role read from settings/paper_colours.csv, never a hex here.
 #
 #   house_col("mark")        grey for every ordinary mark (points, curves, bars)
 #   house_col("context")     paler grey for the background population a highlight sits on

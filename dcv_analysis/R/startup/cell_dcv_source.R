@@ -1,16 +1,15 @@
-# cell_dcv_source.R -- the one place that names the FAFB whole-cell DCV detection table (v2, KMD's
+# cell_dcv_source.R -- the one place that names the FAFB whole-cell DCV detection table (v2,
 # reannot_v2 export), so callers never hardcode its path. Details: FAFB_CELL_DCV_V2.md.
 #   data/fafb/fafb_783_cell_dcv_v2_detections.parquet: typed, `root_783` character, x/y/z in nm
 #   (FlyWire space); no `size`, `supervoxel_id` or `neuropil`.
 # Callers must handle: (1) there is no `size`; `n_voxels_16nm` and `area_sum_px8` (2D area, not a
 # volume) are different quantities, so neither is renamed to `size`; (2) neuropil comes from
-# cell_dcv_neuropil() (python/process/assign_cell_dcv_v2_neuropil.py). Only v2 is supported: the v1 table
-# is retired.   source("R/startup/cell_dcv_source.R")
+# cell_dcv_neuropil() (python/process/assign_cell_dcv_v2_neuropil.py).   source("R/startup/cell_dcv_source.R")
 
 CELL_DCV_V2 <- "data/fafb/fafb_783_cell_dcv_v2_detections.parquet"
 CELL_DCV_V2_NEUROPIL <- "data/fafb/fafb_783_cell_dcv_v2_neuropil.parquet"
 
-#' The cell-DCV model this session uses: always "v2". Stops if DCV_CELL_MODEL asks for another.
+#' The cell-DCV model in use: always "v2". Stops if DCV_CELL_MODEL asks for another.
 #' Kept as a function because thresholds and caches are stamped with it.
 cell_dcv_version <- function() {
   want <- Sys.getenv("DCV_CELL_MODEL", "v2")
@@ -60,10 +59,8 @@ cell_dcv_sensory_threshold <- function(dataset = c("fafb", "banc")) {
   t
 }
 
-#' Stop if a cell-DCV threshold was fitted on a different model from the one this session uses.
-#' RESTORED 2026-10-24: removed in 36ee593c6 (the v1 pin) while R/process/aminergic_compartment_dcv.R
-#' still called it, so that script could not finish. Dataset-aware now: a BANC cut is stamped
-#' "banc_v2" (compute_cell_dcv_threshold), a FAFB cut with cell_dcv_version().
+#' Stop if a cell-DCV threshold was fitted on a different model from the one in use. Dataset-aware:
+#' a BANC cut is stamped "banc_v2" (compute_cell_dcv_threshold), a FAFB cut with cell_dcv_version().
 assert_cell_dcv_model <- function(obj, what = "this artefact") {
   got <- obj$cell_dcv_model
   want <- if (identical(obj$dataset, "banc")) "banc_v2" else cell_dcv_version()
@@ -78,9 +75,9 @@ assert_cell_dcv_model <- function(obj, what = "this artefact") {
 }
 
 # --------------------------------------------------------------------------------------------------------------------
-# Whole-cell DCV EXPORTS (one row per 2D section). Only the sub-pixel exports are read (ASB, release prep 2026-11-24:
-# the deposit ships one version); mirrors python/common/cell_dcv_source.py. Same rows, order and row groups as the plain
-# exports they replace; 16 nm binary-mask shape values are crop_<name>, sub-pixel values take the plain names (area,
+# Whole-cell DCV EXPORTS (one row per 2D section). Only the sub-pixel exports are read (the
+# deposit ships one version); mirrors python/common/cell_dcv_source.py. Same rows, order and row groups as the plain
+# exports; 16 nm binary-mask shape values are crop_<name>, sub-pixel values take the plain names (area,
 # perimeter, equivalent_diameter_area, axis lengths, eccentricity, core_area, max_diameter_px). Count DCVs with
 # is_rep_subpixel, never is_rep. The deposit splits each export into <stem>_partNN.parquet.
 CELL_DCV_EXPORT <- c(fafb = "fafb_783_cell_dcv_reannot_v2_subpixel.parquet",

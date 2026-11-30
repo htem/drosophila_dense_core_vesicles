@@ -2,9 +2,8 @@
 
 On macOS numpy/scipy link Apple Accelerate, which is not fork-safe: once the parent has run a
 multithreaded BLAS/LAPACK call (an eigensolve, an LU), forked workers block forever at 0% CPU and
-the pool never returns (measured 2026-10-24: the FAFB figure-6 chain sat 52 min at 0% CPU; a
-20-line reproducer hangs by default and runs with VECLIB_MAXIMUM_THREADS=1). Single-threaded
-BLAS in the parent removes the hazard. The variables must be set BEFORE numpy is imported, so
+the pool never returns. Single-threaded BLAS in the parent (VECLIB_MAXIMUM_THREADS=1) removes
+the hazard. The variables must be set BEFORE numpy is imported, so
 this cannot fix it from inside the script; it stops with the command instead of hanging.
 
     from common.fork_safe import fork_pool

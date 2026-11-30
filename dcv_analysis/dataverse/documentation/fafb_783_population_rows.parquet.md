@@ -7,9 +7,9 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
-description: 'FAFB DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
-  primary-neurite or linker DCV of a DCV-rich cell type, outside the placement classes enriched in DCV-poor neurons. Serves Figure S8c-f and Methods, "4 nm mask
-  features" and "Contrastive CNN of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py, rows_2p.py.'
+description: 'FAFB NP-DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
+  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure S8c-f and Methods, "4 nm mask
+  features" and "Contrastive network of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py, rows_2p.py.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/dcv_appearance

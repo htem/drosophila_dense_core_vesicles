@@ -10,8 +10,7 @@
 # Inputs: banc.dcv; dcv_ext("cachero_et_al_2026") tables from cachero_percell_scores.py.
 # Outputs: cachero_metric_league.csv (read by panels_np_machinery_landscape.R),
 #   cachero_correspondence_fractions.csv, cachero_stage_rho.csv and the joined table in the
-#   Cachero directory. The six-panel figure drawn from them (cachero_metric_comparison_banc)
-#   was on no page and was retired on 2026-10-24.
+#   Cachero directory. Draws no panel.
 #   source("R/startup/load_light.R"); source("R/figures/panels_cachero_metric_comparison.R")
 #   build_cachero_metric_comparison()
 # =============================================================================
@@ -117,7 +116,7 @@ build_cachero_metric_comparison <- function(min_n_mature = 20, B = 5000) {
     arrange(desc(rho))
   readr::write_csv(lg, file.path(CACH_DIR, "cachero_metric_league.csv"))
 
-  # ---- (d) DISTRIBUTION SHAPE: does spread/skew correspond, not just the median? ----
+  # ---- (d) Distribution shape: does spread/skew correspond, not just the median? ----
   shape <- tibble::tibble(
     comparison = c("median\n(level)", "spread\n(CV)", "skew\n(log)", "upper tail\n(90th pct)"),
     rho = c(suppressWarnings(cor(m$dcv_med,      m$med_pep_sum,  method = "spearman")),
@@ -132,12 +131,10 @@ build_cachero_metric_comparison <- function(min_n_mature = 20, B = 5000) {
     shape$lo[i] <- ci["lo"]; shape$hi[i] <- ci["hi"]
   }
   shape <- shape %>% mutate(comparison = factor(comparison, levels = comparison))
-  # ---- (e) SET-level correspondence, with the cutoff made comparable. The two "fractions" are not
-  # natively comparable: BANC uses an ROC-derived DCV threshold, the transcriptome originally used the
-  # global top decile of pep_sum, which forces the average hemilineage to ~10% by construction. We
-  # therefore rate-match the transcriptomic cutoff to BANC's pooled DCV-rich rate before comparing, and
-  # report the partial correlation given the level metrics — because if that is ~0, this panel is a
-  # restatement of panel a, not new evidence.
+  # ---- (e) Set-level correspondence, with the cutoff made comparable. BANC uses an ROC-derived DCV threshold;
+  # a global top decile of pep_sum would force the average hemilineage to ~10% by construction. So the
+  # transcriptomic cutoff is rate-matched to BANC's pooled DCV-rich rate, and the partial correlation given the
+  # level metrics is reported: if that is ~0, this panel restates panel a.
   pc <- readr::read_csv(file.path(CACH_DIR, "cachero_percell_scores.csv.gz"), show_col_types = FALSE) %>%
     mutate(h = norm_h(hemilineage))
   base <- m %>% dplyr::select(h, hemilineage, banc_n, dcv_frac_rich, dcv_med, med_pep_sum, nplp1_prev)
@@ -154,7 +151,7 @@ build_cachero_metric_comparison <- function(min_n_mature = 20, B = 5000) {
   par_lvl <- partial_rho(corr$dcv_frac_rich, corr$cach_frac_strong, corr$dcv_med)
   par_pep <- partial_rho(corr$dcv_frac_rich, corr$cach_frac_strong, corr$med_pep_sum)
   readr::write_csv(corr %>% arrange(desc(dcv_frac_rich)), file.path(CACH_DIR, "cachero_correspondence_fractions.csv"))
-  # ---- (f) PUPAL vs ADULT internal validity: Cachero spans 6-48 h APF, BANC is adult. If the
+  # ---- (f) Pupal vs adult internal validity: Cachero spans 6-48 h APF, BANC is adult. If the
   # correspondence is developmental biology rather than a batch coincidence, it should not decay
   # towards the adult-adjacent 48 h stage.
   bys_path <- file.path(CACH_DIR, "cachero_hemilineage_metrics_by_stage.csv")
@@ -173,7 +170,7 @@ build_cachero_metric_comparison <- function(min_n_mature = 20, B = 5000) {
     readr::write_csv(stg, file.path(CACH_DIR, "cachero_stage_rho.csv"))
   }
 
-  # ---- head-to-head tests (returned; the panel's stats sidecar was retired with it) ----
+  # ---- head-to-head tests (returned) ----
   hh <- rbind(
     c("Pal2 vs median neuropeptide level", boot_rho_diff(m$dcv_med, m$mean_Pal2, m$med_pep_sum, B = B)),
     c("Pal2 vs fraction expressing any neuropeptide", boot_rho_diff(m$dcv_med, m$mean_Pal2, m$frac_any_pep, B = B)),

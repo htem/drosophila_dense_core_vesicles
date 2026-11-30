@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""S11 cytoneme EM proof (ASB 2026-11-11: "For main cytoneme cell type hits, can we show EM cutouts in the supp, so reader is
-assured they are indeed cytonemes of that neuron and not false merges of another neuron.").
+"""S11 cytoneme EM proof: EM cutouts for the main cytoneme cell types, showing each process belongs to that neuron and is
+not a false merge of another neuron.
 
 One row per Figure 3e gallery hit (the SAME neuron and the SAME process as 3e, `cell_dcv_v4_cytoneme_gallery_stats.txt`):
 s-LNv_b (BANC 720575941505232578), DNc02 720575940625733351, DNc01 720575940632991815 (the SIFa neuron of S11's omega panel),
@@ -26,9 +26,9 @@ junction field means the soma and the process were already one object before any
 the BANC chunkedgraph; a failure is recorded, not hidden.
 
 Stages
-  points  (laptop)  -> data/derived/cytoneme_em_proof/em_proof_tiles.csv, em_proof_dcvs.csv
+  points  (local)   -> data/derived/cytoneme_em_proof/em_proof_tiles.csv, em_proof_dcvs.csv
   fetch   (O2)      python cytoneme_em_proof.py fetch em_proof_tiles.csv out/   -> out/em_proof_crops.npz, out/em_proof_merge.csv
-  tiles   (laptop)  python python/em_panels/cytoneme_em_proof.py tiles <dir with em_proof_crops.npz>  -> data/derived/cytoneme_em_proof/tiles/*.png,
+  tiles   (local)   python python/em_panels/cytoneme_em_proof.py tiles <dir with em_proof_crops.npz>  -> data/derived/cytoneme_em_proof/tiles/*.png,
                     em_proof_tile_marks.csv, em_proof_locator.csv
 Panel: R/figures/panels_cytoneme_em_proof.R.
 """
@@ -139,8 +139,8 @@ def points():
             Pt = bp.loc[bp.in_thin, ["dx_nm", "dy_nm", "dz_nm"]].values / 1000
             dmr = bp.loc[bp.in_thin, "d_minus_r_um"].values
             cl = fcluster(linkage(Pt, "single"), 0.8, "distance")
-            # the cluster of >= 10 thin-process NP-DCVs that reaches farthest past the soma surface (median d - R): v1 took the
-            # largest (30 NP-DCVs, median 1.2 um out), whose tiles were 82-87% s-LNv segment, i.e. soma cytoplasm, not a process
+            # the cluster of >= 10 thin-process NP-DCVs that reaches farthest past the soma surface (median d - R); the largest
+            # cluster can sit in soma cytoplasm rather than in a process
             cs = pd.DataFrame(dict(cl=cl, d=dmr)).groupby("cl").d.agg(["size", "median"])
             top = cs[cs["size"] >= 10]["median"].idxmax()
             P = Pt[cl == top]

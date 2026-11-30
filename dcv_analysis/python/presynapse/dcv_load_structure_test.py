@@ -11,7 +11,7 @@ Do not go back to an F ratio (scales with 1/(k-1), so arms of different k are no
 raw omega-squared (every grouping is confounded with position along the arbour).
 
 Arms: compartment; partner_type pooled and within axon / within dendrite only (so partner structure
-cannot borrow the axon/dendrite contrast; ASB 2026-09-17); partner_neuron. Blocks are computed once
+cannot borrow the axon/dendrite contrast); partner_neuron. Blocks are computed once
 per neuron on all its synapses so every arm faces the same null.
 Cohort: neurons with >= 100 own DCV detections, groups with >= 5 synapses, axon/dendrite synapses;
 efferent neurons dropped (rule 17b, python/common/presyn_flow_rule.py; n neurons/types printed to stdout).
@@ -48,7 +48,7 @@ d = d[(d.n_dcv >= MIN_DCV) & (d.load_250 > 0) & d.pre_label.isin(["axon", "dendr
 d["yv"] = np.log10(d.load_250)
 d["pre"] = d.pre.astype(str)
 d["post"] = d.post.astype(str)
-# Rule 17b (ASB 2026-11-19): efferent neurons leave out their own presynapses (axons outside the volume)
+# Rule 17b: efferent neurons leave out their own presynapses (axons outside the volume)
 own = pd.read_feather(META, columns=["fafb_783_id", "cell_type"]).rename(columns={"fafb_783_id": "pre"})
 own["pre"] = own.pre.astype(str)
 d = d.merge(own.drop_duplicates("pre"), on="pre", how="left")

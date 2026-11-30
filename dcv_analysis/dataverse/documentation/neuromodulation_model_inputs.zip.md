@@ -25,7 +25,7 @@ These arrays and tables let a reader redraw Figure 7 without rerunning the solve
 
 ## Provenance
 
-Written by the `python/fig7_*.py` scripts of the code repository. File names keep their code prefixes (`f6_`, `fig6_`, `screen_`), which are the names those scripts use for Figure 7's model. Screens and the antennal-lobe sweeps use FAFB v783 connectivity; the cluster flow fields use BANC v888. When a channel is seeded, every sensory neuron outside it is removed for that solve (files named `_sil`).
+Written by the `python/influence/al_neuromod_*.py` and `python/influence/neuromod_*.py` scripts of the code repository, which read the files under these names (the `f6_` and `fig6_` prefixes are file names, not figure numbers). Screens and the antennal-lobe sweeps use FAFB v783 connectivity; the cluster flow fields use BANC v888. When a channel is seeded, every sensory neuron outside it is removed for that solve (files named `_sil`).
 
 ## Schema
 
@@ -33,8 +33,8 @@ A zip of 26 files.
 
 | files | contents | read by |
 |---|---|---|
-| `f6_setup.npz, f6_setup22_sil.npz` | Antennal-lobe subnetwork: nodes, cell classes and types, signs, readout neurons and modulator sets (8 and 22 modulators). | `R/figures/panels_al_neuromodulation.R`, `python/influence/influence_common.py`, `python/al_neuromod_*.py` |
-| `f6_channels62.npz` | The 62 sensory channels of that subnetwork. | `python/al_neuromod_*.py` |
+| `f6_setup.npz, f6_setup22_sil.npz` | Antennal-lobe subnetwork: nodes, cell classes and types, signs, readout neurons and modulator sets (8 and 22 modulators). | `R/figures/panels_al_neuromodulation.R`, `python/influence/influence_common.py`, `python/influence/al_neuromod_*.py` |
+| `f6_channels62.npz` | The 62 sensory channels of that subnetwork. | `python/influence/al_neuromod_*.py`, `python/influence/neuromod_offpath.py` |
 | `f6_W22_signed.npz` | Signed weight matrix of the subnetwork, as sparse parts (`indices`, `indptr`, `data`, `shape`, `format`). | `python/influence/neuromod_offpath.py` |
 | `f6_sweeps22_sil.npz, f6_sweeps22_unsigned_sil.npz, f6_sweeps22_signed_gain134_sil.npz` | Solved responses, readout neuron (6,394) by channel (62): `XB` baseline response, `LB` baseline latency, `amp_<modulator>_<gain>` modulated response. Signed and unsigned operators. | `python/influence/al_neuromod_tables_sil.py`, `python/influence/al_neuromod_within_neuron_sil.py`, `python/influence/al_neuromod_rerank_unsigned_sil.py` |
 | `fig6_arm_channel_shifts.npz` | Baseline and modulated influence for named manipulations, per sensory channel (132). | `python/influence/neuromod_arms.py` |
@@ -64,7 +64,7 @@ print(z.files); baseline = z["XB"]   # readout x channel
 
 ## Related files
 
-- `python/fig7_*.py` in the code repository: readers and producers.
+- `python/influence/` in the code repository: readers and producers.
 - `figures.zip`: the panels.
 
 ## Notes

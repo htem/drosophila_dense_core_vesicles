@@ -1,18 +1,16 @@
 ########################################################################
 #### The visceral-control ANs/DNs, output and input budgets        ####
 ########################################################################
-# ASB, 2026-09-22: "We want stacked bar plots of the ANs/Dns in the viscerla control cluster,
-# which show the proportion of direct output they give to brain/vnc efferent neurons (colour by
-# region, chunk by cell type), and another that shows their input budget, coloured and grouped
-# the same way."
+# Stacked bars of the ANs/DNs in the visceral-control cluster: the proportion of direct output they give to
+# brain / nerve-cord efferent neurons (colour by region, chunk by cell type), and their input budget, coloured
+# and grouped the same way.
 #
-# WHICH CLUSTER. Not a connectivity-UMAP cluster -- ASB: "It's a 'super cluster' in the BANC meta
-# data." `super_cluster == "visceral control"` holds 91 neurons, 67 ascending and 24 descending,
-# which is the population the sentence describes. The column exists ONLY in the SeaTable and is
-# cached by R/analysis/banc_super_cluster.R; see that file for the four routes that do not have
-# it.
+# Which cluster: a "super cluster" in the BANC metadata, not a connectivity-UMAP cluster.
+# `super_cluster == "visceral control"` holds 91 neurons, 67 ascending and 24 descending,
+# which is the population the sentence describes. The column exists only in the SeaTable and is
+# cached by R/analysis/banc_super_cluster.R; see that file for the four routes that do not have it.
 #
-# THE TWO PANELS ARE ONE STATEMENT, so they share their grouping, their colours and their order:
+# The two panels are one statement, so they share their grouping, their colours and their order:
 # the same cell types on the same x, so a reader can put an input bar against its output bar.
 #
 #   source("R/startup/load_light.R"); source("R/startup/load_meta.R")
@@ -39,9 +37,9 @@ vcb_members <- function() {
                         col_types = readr::cols(root_id = "c"))
   m <- sc %>% filter(.data$super_cluster == "visceral control",
                      grepl("^ascending|^descending", .data$super_class)) %>%
-    # CELL TYPES, NOT CONNECTIVITY TYPES:
+    # Cell types, not connectivity types:
     # ANXXX202_a/_b/_c, AN05B101_b and AN09B018_b are within-type wiring splits, and figure 5(l)
-    # already pools ANXXX202 -- so the bars pool their members under the cell type.
+    # pools ANXXX202, so the bars pool their members under the cell type.
     mutate(cell_type = sub("_[a-z]$", "", .data$cell_type))
   if (!nrow(m))
     stop("panels_visceral_control_budget: no ascending or descending neuron in the ",
@@ -53,8 +51,8 @@ vcb_members <- function() {
 
 #' Budget of one direction, as a share per cell type.
 #'
-#' `dir` is "out" (the members are PRE) or "in" (the members are POST). The classification of the
-#' PARTNER is the same in both: brain efferent, nerve-cord efferent, or neither.
+#' `dir` is "out" (the members are PRE) or "in" (the members are post). The classification of the
+#' partner is the same in both: brain efferent, nerve-cord efferent, or neither.
 .vcb_budget <- function(mem, dir = c("out", "in"), scheme = c("efferent", "sensory")) {
   dir <- match.arg(dir); scheme <- match.arg(scheme)
   e <- arrow::open_dataset(.vcb_need(VCB_EDGES, "it ships with the repo's BANC cache"),
@@ -62,17 +60,14 @@ vcb_members <- function() {
   ids <- unique(mem$root_id)
   self <- if (dir == "out") "pre" else "post"; other <- if (dir == "out") "post" else "pre"
   d <- e %>% filter(.data[[self]] %in% ids) %>%
-    dplyr::select(all_of(c(self, other, "count"))) %>% collect() %>%   # dplyr:: -- a later-attached package masks select() after load_meta (2026-10-16)
+    dplyr::select(all_of(c(self, other, "count"))) %>% collect() %>%   # dplyr:: -- a later-attached package masks select() after load_meta
     rename(me = !!self, them = !!other)
-  # PARTNER CLASS, FROM `banc.meta.all` AND NOT `banc.dcv`: `banc.dcv` CANNOT SEE SENSORY NEURONS: the loaders NA-out sensory and
-  # afferent cells because they have no soma in the volume -- correct for SOMA DCV, and silently
-  # wrong here, because the exclusion follows the table into a connectivity join it was never
-  # meant to govern. Measured: banc.dcv holds 39 sensory neurons, banc.meta.all holds 16,563.
-  # The three sensory inputs Theresa's ANXXX202_b circuit names (SNabg02, ENS5, ENS4) are absent
-  # from banc.dcv entirely and would be counted as `unclassified partner` -- 41% of that cell's
-  # input. A partner we still cannot classify is SHOWN, never dropped, so each
-  # bar remains a whole budget.
-  # NB the column names differ between the two tables: banc.meta.all is `root_id` / `region`,
+  # Partner class from `banc.meta.all`, not `banc.dcv`: the loaders NA-out sensory and afferent cells in
+  # banc.dcv because they have no soma in the volume (correct for soma DCV, wrong for a connectivity join).
+  # banc.dcv holds 39 sensory neurons, banc.meta.all 16,563; the three sensory inputs of the ANXXX202_b circuit
+  # (SNabg02, ENS5, ENS4) are absent from banc.dcv and would be counted as `unclassified partner` (41% of that
+  # cell's input). A partner that cannot be classified is shown, never dropped, so each bar remains a whole budget.
+  # The column names differ between the two tables: banc.meta.all is `root_id` / `region`,
   # banc.dcv is `banc_root_id` / `banc_region`. Using the banc.dcv names here fails loudly
   # ("Column `banc_root_id` doesn't exist").
   ann <- banc.meta.all %>% dplyr::select(root_id, super_class, banc_region = "region") %>%
@@ -80,10 +75,8 @@ vcb_members <- function() {
   d <- d %>% mutate(them = as.character(.data$them)) %>%
     left_join(ann, by = c("them" = "root_id")) %>%
     mutate(kind = if (identical(scheme, "sensory")) dplyr::case_when(
-      # THE INPUT PANEL COLOURS BY SENSORY, NOT EFFERENT (ASB, 2026-09-23: "figure_S18 c should
-      # change the color focus from 'efferent' to brain/nerve cord sensory neurons"). An input
-      # budget asks what DRIVES these cells, and the efferent split answered the output panel's
-      # question twice. This is only meaningful on banc.meta.all -- see the note above.
+      # The input panel colours by sensory, not efferent: an input budget asks what drives these cells.
+      # This is only meaningful on banc.meta.all (see the note above).
       is.na(.data$super_class) ~ "unclassified",
       .data$super_class %in% "sensory" & .data$banc_region %in% "ventral_nerve_cord" ~
         "nerve-cord sensory",
@@ -110,12 +103,11 @@ VCB_LV <- c("brain efferent", "nerve-cord efferent", "not efferent", "unclassifi
 VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassified")
 .vcb_levels <- function(scheme) if (identical(scheme, "sensory")) VCB_LV_SENS else VCB_LV
 
-# ONE PAIR OF REGION COLOURS FOR BOTH SCHEMES, so brain is the same colour on the output panel
-# and the input panel and a reader learns the key once. Only the CATEGORY NAMES change.
+# One pair of region colours for both schemes, so brain is the same colour on the output panel
+# and the input panel and a reader learns the key once. Only the category names change.
 .vcb_cols <- function(scheme = "efferent") {
   lv <- .vcb_levels(scheme)
-  # BRAIN AND NERVE CORD IN THEIR REGION HUES (ASB, 2026-10-16: restore category colours; the
-  # morning's black / mid-grey pair was reverted the same day). The bulk ("not efferent") stays
+  # Brain and nerve cord in their region hues. The bulk ("not efferent") stays
   # near-white and the rare unclassified remainder pale grey, so only the two efferent shares
   # carry hue.
   stats::setNames(c(unname(paper.cols[["brain"]]), unname(paper.cols[["ventral_nerve_cord"]]),
@@ -125,37 +117,27 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
 .vcb_panel <- function(b, ord, ttl, sub, scheme = "efferent", ylab = NULL) {
   b <- b %>% mutate(kind = factor(.data$kind, levels = .vcb_levels(scheme)),
                     cell_type = factor(.data$cell_type, levels = ord))
-  # HOUSE STYLE (2026-10-21): stacked bars from house_bar() (vertical: 28 named columns); "unclassified" is drawn
-  # WHITE WITH A GREY OUTLINE so it cannot be mistaken for the light-grey "not efferent / not sensory" at bar width
-  # (aesthetic review).
-  # "unclassified" FILLED line_grey, stacked like the others (2026-11-09 style pass): the white box with a grey outline
-  # drew as an open rectangle at the 0% baseline under several bars and read as an artefact. line_grey is two steps
-  # darker than the near-white "not efferent / not sensory", so the two still tell apart.
+  # House style: stacked bars from house_bar() (vertical: 28 named columns). "unclassified" filled
+  # line_grey, stacked like the others (an outlined box would draw as an open rectangle at the 0% baseline);
+  # line_grey is two steps darker than the near-white "not efferent / not sensory", so the two still tell apart.
   cl <- .vcb_cols(scheme); cl[["unclassified"]] <- paper_col("line_grey")
-  # DCV-RICH NAMES IN BOLD (S18 aesthetic review 2026-11-04): a face vector over the drawn levels, from the type-level
+  # DCV-rich names in bold: a face vector over the drawn levels, from the type-level
   # call (median BANC soma density above data/thresholds/peptidergic_threshold.rds); black stays black.
   lv_drawn <- levels(droplevels(b$cell_type))
   rich_face <- ifelse(cell_type_from_connectivity(lv_drawn) %in% dcv_rich_types("banc"), "bold", "plain")
   house_bar(b, cell_type, share, fill = kind, horizontal = FALSE, width = 0.78) +
     scale_fill_manual(values = cl, name = NULL, drop = FALSE,
-                      # TWO ROWS at the 4.5/12 slot (2026-10-16): one row clipped "unclassified".
+                      # two rows at the 4.5/12 slot: one row clips "unclassified".
                       guide = guide_house_keys(nrow = 2)) +
-    # A SLIVER OF EXPANSION AT THE TOP. With expand = c(0, 0) the 100% label sits exactly on the
-    # panel edge and the assembled page clipped its first glyph -- it read "0%". The bars still
+    # A sliver of expansion at the top. With expand = c(0, 0) the 100% label sits exactly on the
+    # panel edge and the assembled page clips its first glyph. The bars still
     # start flush at zero, which is the property that matters for a share axis.
     scale_y_continuous(labels = scales::percent_format(accuracy = 1),
                        expand = expansion(mult = c(0, 0.04))) +
-    labs(title = ttl, subtitle = sub, x = NULL, y = ylab) +   # y label added 2026-11-03 (ASB, S16e)
-    # ROOM FOR THE PANEL TAG, AND IT IS A LEFT MARGIN, NOT A TOP ONE. The note this replaces had
-    # the occluder right -- the bold letter, not a clipped axis -- and the direction wrong. Measured
-    # on the assembled S16 at 250 dpi (2026-09-30): the tag and the "100%" label sit at the SAME
-    # height, side by side, with the tag's right edge over the "1". Top margin moves the plot down
-    # and the tag moves with it, which is why `t = 9` was added on 09-23 and the collision was
-    # still there a week later on an asset built after it. Horizontal separation is what the
-    # geometry needs, so the room goes on the LEFT.
-    # l 14 -> 24, tick size 6 -> 8, "unclassified partner" -> "unclassified" (design review
-    # 2026-10-07): the page letter sat on "100%", the key clipped to "unclassified partne", and
-    # 6 pt printed at 3.75 pt.
+    labs(title = ttl, subtitle = sub, x = NULL, y = ylab) +   # y label
+    # Room for the panel tag, as a left margin, not a top one: the tag and the "100%" label sit at the same
+    # height, side by side, so a top margin moves both together and only horizontal separation clears them.
+    # l 24, tick size 8, "unclassified" (not "unclassified partner", which clips in the key).
     # 28 cell-type names at the dense 5 pt (house ladder; rotated pitch ~6 pt at the 4.5/12 slot)
     theme(plot.margin = margin(t = 9, r = 2, b = 2, l = 24),
           axis.text.x = suppressWarnings(element_text(angle = 90, vjust = 0.5, hjust = 1, size = pt_theme(HOUSE_PT$dense),
@@ -165,13 +147,11 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
 
 #' Write the pair's numbers beside the assets, so a claim made about this panel can be checked.
 #'
-#' Note what this file does and does NOT settle -- it records SYNAPSE SHARE onto efferent neurons, which is
-#' what these panels draw. It is not a count of endocrine partners, and must not be read as one.
+#' This file records synapse share onto efferent neurons, which is what these panels draw. It is not a count
+#' of endocrine partners, and must not be read as one.
 .vcb_stats <- function(mem, out, inp, ord) {
-  # THE TWO PANELS USE DIFFERENT CATEGORY NAMES, so this takes them as arguments. Hard-coding
-  # the efferent names would filter the input panel's sensory
-  # rows to nothing and print a table of ZEROS -- a silent wrong answer in the very file written
-  # so a claim about these panels could be checked.
+  # The two panels use different category names, so this takes them as arguments. Hard-coding
+  # the efferent names would filter the input panel's sensory rows to nothing and print a table of zeros.
   eff <- function(b, b_lab, c_lab) b %>%
     dplyr::filter(.data$kind %in% c(b_lab, c_lab)) %>%
     dplyr::group_by(.data$cell_type) %>%
@@ -218,23 +198,20 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
   invisible(p)
 }
 
-# THE DEFAULT MUST MATCH THE SLOT THE PAGE GIVES IT. `assemble_manuscript.R:4146-4147` places both
-# panels at `6 / 12 * PAGE_W` = 3.425 in, so a no-argument rebuild at the old 6.85 default would
-# have saved them 2x too wide and halved their apparent text size -- silently, because a panel that
-# underfills its slot is legitimate. The committed assets are CORRECT (5.47 in saved, 3.42 drawn),
-# so whoever last built them passed slot_in explicitly; the default was the trap, not the output.
-# Second instance today: `build_efferent_agreement_test` had the same stale default.
+# The default must match the slot the page gives it: assemble_manuscript.R places both panels at
+# `6 / 12 * PAGE_W` = 3.425 in, so a 6.85 default would save them 2x too wide and halve their apparent text
+# size, without any warning, because a panel that underfills its slot is legitimate.
 build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
   mem <- vcb_members()
   out <- .vcb_budget(mem, "out", scheme = "efferent")
   inp <- .vcb_budget(mem, "in",  scheme = "sensory")
-  # ONE ORDER FOR BOTH PANELS, so an input bar sits under its own output bar. Ordered by the
-  # efferent share of OUTPUT, descending: the panel's subject is where the output goes.
+  # One order for both panels, so an input bar sits under its own output bar. Ordered by the
+  # efferent share of output, descending: the panel's subject is where the output goes.
   ord <- out %>% filter(.data$kind %in% c("brain efferent", "nerve-cord efferent")) %>%
     group_by(.data$cell_type) %>% summarise(e = sum(.data$share), .groups = "drop") %>%
     arrange(desc(.data$e)) %>% pull(.data$cell_type)
   ord <- c(ord, setdiff(union(out$cell_type, inp$cell_type), ord))
-  # SAVE WIDTH (lead, 2026-10-21): (slot - 8 pt tag gutter) / 0.625, so the panel is not shrunk at placement
+  # save width: (slot - 8 pt tag gutter) / 0.625, so the panel is not shrunk at placement
   w <- (slot_in - 8 / 72) / 0.625
   n_ct <- length(ord)
   for (sp in list(
@@ -258,8 +235,8 @@ build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
   )) {
     p <- .vcb_panel(sp$b, ord, sp$t, sp$s, scheme = sp$scheme,
                     ylab = if (sp$scheme == "efferent") "output share" else "input share")
-    # h_main 2.6 -> 3.4 (S18 aesthetic review 2026-11-04): the rotated names took the lower band, so the bars' axis sat
-    # 0.49 in above the agreement test's beside them; a taller plot meets that axis instead of padding white space above.
+    # h_main 3.4: the rotated names take the lower band, so a taller plot meets the agreement test's axis
+    # beside it instead of padding white space above.
     h <- 3.4 + label_block_height(plot_label_text(p), w)
     save_panel(p, sp$nm, w, h, fig = VCB_FIG, h_main = 3.4)
   }

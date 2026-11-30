@@ -1,6 +1,6 @@
 """Figure 3 vignette: where do s-LNv dense-core vesicles fuse, relative to presynapses and to DCV stores?
 
-Hand annotations (McKim / Zandawala, data/DCV_descript.xlsx) on the CATMAID tracing of Hofbauer et al.,
+Hand annotations (data/DCV_descript.xlsx) on the CATMAID tracing of Hofbauer et al.,
 Eur J Neurosci (doi 10.1111/ejn.16294): 7 s-LNvs, omega (fusion) profiles and docked DCVs, each tagged
 terminal / kink / axon. Three things must be right:
  1. Units: sheet coordinates are FAFB14 voxels (4 x 4 x 40 nm) -> nm.

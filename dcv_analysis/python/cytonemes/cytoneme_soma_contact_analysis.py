@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""cytoneme_soma_contact_analysis.py -- tests, neighbourhoods and the type x type apposition matrix from the O2 contact run
-(python/cytonemes/cytoneme_soma_contact.py). Laptop; FAFB primary, BANC where run.
+"""cytoneme_soma_contact_analysis.py -- tests, neighbourhoods and the type x type apposition matrix from the contact run
+(python/cytonemes/cytoneme_soma_contact.py). Runs locally; FAFB primary, BANC where run.
 
 PROBE GROUPS  cyt       mesh-confirmed soma processes (FAFB mesh check, incl. DNc01/DNc02)
               rejected  processes the mesh check called broad / primary / not_attached (same neurons)
@@ -35,7 +35,7 @@ OUT = "data/derived/cytoneme_contacts"
 SV = "data/derived/cytoneme_survey"
 SEED = 20261111
 LOCAL_UM = 10.0
-VIGNETTE = {"720575940643031240": "right", "720575940623486090": "left"}   # CB2919 roots of ASB's states 1 and 2
+VIGNETTE = {"720575940643031240": "right", "720575940623486090": "left"}   # CB2919 roots of curated states 1 and 2
 
 
 def read_runs(dirs, stem):
@@ -148,7 +148,7 @@ def main(dirs):
 
 
 def crosshair_sites(R, st):
-    """ASB's three crosshairs (pass 2 'site' probes): every neuron within 100 nm of the cable, its distance to the source's
+    """The three curated crosshairs (pass 2 'site' probes): every neuron within 100 nm of the cable, its distance to the source's
     primary-neurite path (survey path, proc -2 points), calibre (equivalent diameter from voxels per 0.1 um segment)."""
     meta, syn = R["meta"], dict(zip(zip(R["el"].pre, R["el"].post), R["el"]["count"]))
     E = pd.read_csv(f"{SV}/cytoneme_survey_exemplar_points_fafb.csv.gz", dtype={"id": str}); N = R["N"]
@@ -301,7 +301,7 @@ def matrix(R, nperm=2000):
 
 
 def neighbourhood(R):
-    """Every neuron within 100 nm of each CB2919 process (soma or any compartment), with ASB's highlighted ids flagged."""
+    """Every neuron within 100 nm of each CB2919 process (soma or any compartment), with the highlighted ids flagged."""
     Q, meta = R["Q"], R["meta"]
     hl = {"720575940630442783": "state 4576848520937472 (orange; CB2280)", "720575940617498324": "states 5910288948264960, 5528453084872704 (LHAV6a3)",
           "720575940612631445": "state 5528453084872704 (CB2532)"}

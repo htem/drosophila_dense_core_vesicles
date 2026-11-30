@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 7, reallocation version (Ramin Khajeh's comments, ASB 2026-11-12)
+# Figure 7, reallocation version
 # -----------------------------------------------------------------------------
 # One measure throughout the main figure: how a readout's sensory drive is reallocated among the sensory channels
 # when a DCV-rich modulator raises the gain of its direct partners (the measure Figure 7 f-h already use for BANC).
@@ -8,10 +8,10 @@
 # Tables: python/influence/al_neuromod_reallocation.py (from the cached solves; checked against the independent share-moved table).
 #
 # Builders:
-#   build_f7_schematic()        (a) toy: two feedforward channels onto a readout, modulator off / on (Ramin Khajeh's
-#                                   version, 2026-11-14); shares solved on the toy graph with the same model
+#   build_f7_schematic()        (a) toy: two feedforward channels onto a readout, modulator off / on;
+#                                   shares solved on the toy graph with the same model
 #   build_f7al_mip_realloc()    (c) MIP (lLN2P_b partners): share change of DM1, DM4, DM2, DM5 at KC and LH
-#   build_f7al_cat_realloc()    (d) 20 AL modulators x odor category: share change at LH, gain raised
+#   build_f7al_cat_realloc()    (d) 20 AL modulators x odour category: share change at LH, gain raised
 #   build_f7al_realloc_bars()   (e) drive reallocated per modulator, LH and KC, rows as (d)
 #   source("R/figures/panels_neuromod_realloc.R")  (after load_light.R and panels_al_neuromodulation.R)
 # =============================================================================
@@ -29,11 +29,11 @@ F7RA_READ_COLS <- function() c(`Kenyon cells` = paper_col("KCab"), `lateral horn
 }
 
 # ---- (a) the toy network ----------------------------------------------------------------------------------------
-# Ramin Khajeh's version (Slack 2026-11-13; ASB 2026-11-14 "build Ramin's version"): two feedforward sensory channels,
+# Two feedforward sensory channels,
 # green and blue, each through one interneuron onto one readout. A DCV-rich modulator synapses onto the green
 # interneuron only. Line width = synapse count. Left, modulator off: blue carries more of the readout's drive. Right,
 # modulator on: the gain of its partner rises x1.34 (as in the figure) and green carries more. Same model as the
-# figure: W input-normalized (each row sums to 1 over its inputs), one channel driven at a time with the other
+# figure: W input-normalised (each row sums to 1 over its inputs), one channel driven at a time with the other
 # silenced, x = (I - W)^-1 s. A feedforward graph has no nonzero eigenvalue, so the 0.852 rescaling does not apply.
 .f7_toy <- function(gain = 1.3416) {
   nodes <- data.frame(id = c("G", "B", "Ig", "Ib", "M", "R"),
@@ -157,7 +157,7 @@ build_f7al_mip_realloc <- function() {
     labs(x = "change in share of drive (points)", y = NULL) +
     theme_house(legend = "bottom") +
     theme(strip.text = element_text(face = "plain"), strip.text.y = element_text(angle = 270, face = "plain"),
-          panel.spacing = grid::unit(0.08, "in"),   # plain strips: ASB 2026-11-12, no bold titles on plots
+          panel.spacing = grid::unit(0.08, "in"),   # plain strips: no bold titles on plots
           legend.direction = "vertical")
 }
 
@@ -176,8 +176,8 @@ f7al_mip_realloc_sidecar <- function() {
 }
 
 # ---- (d), (e) the 20 modulators -------------------------------------------------------------------------------
-# Row order of Figure 7c: Ward's clustering (ward.D2, Euclidean) of the modulators' glomerulus share-change profiles at LH
-# (ASB 2026-11-12: "allow matrix in c to cluster by Ward's"); the two dumbbell columns share it. Bottom-to-top as drawn.
+# Row order of Figure 7c: Ward's clustering (ward.D2, Euclidean) of the modulators' glomerulus share-change profiles at LH;
+# the two dumbbell columns share it. Bottom-to-top as drawn.
 .f7ra_wide <- function() {
   d <- .f7ra_read(file.path(F7RA_DIR, "influence/al_neuromod_realloc_by_channel.csv"))
   d <- d[d$readout == "lateral horn", ]
@@ -209,7 +209,7 @@ build_f7al_cat_realloc <- function() {
     geom_tile(data = cls, aes(x = 0, y = modulator, fill = cls), inherit.aes = FALSE, width = 0.7) +
     scale_fill_manual(values = f7al_class_colours(), labels = F6AL_CLASS_LABELS, name = NULL,
                       guide = guide_legend(nrow = 2, override.aes = list(colour = NA))) +
-    # categories along the TOP, so the bottom edge is the last modulator row and (d)'s right half shares it
+    # categories along the top, so the bottom edge is the last modulator row and (d)'s right half shares it
     scale_x_discrete(position = "top", expand = expansion(add = c(1.2, 0))) +
     labs(x = NULL, y = NULL) +
     theme_house(legend = "bottom") +
@@ -248,8 +248,7 @@ f7al_realloc_sidecar <- function() {
   w <- w[order(-w$`lateral horn`), ]
   ct <- suppressWarnings(stats::cor.test(log(w$n_partners), w$`lateral horn`, method = "spearman"))
   wt <- stats::wilcox.test(w$`Kenyon cells`, w$`lateral horn`, paired = TRUE)
-  # The header counts are read from the table (an "LH_Cn" row is a lateral-horn SCG pooled into one modulator), never typed:
-  # a typed "6" outlived the refit, which pools 7 (2026-11-29).
+  # The header counts are read from the table (an "LH_Cn" row is a lateral-horn SCG pooled into one modulator), never typed.
   n_lh <- sum(grepl("^LH_C[0-9]+$", w$modulator)); n_al <- nrow(w) - n_lh
   write_stat_sidecar(file.path("figures", "figure_7", "links", "f7al_realloc"),
     sprintf("Figure 7c: %d antennal-lobe modulators and %d pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure",
@@ -262,7 +261,7 @@ f7al_realloc_sidecar <- function() {
     table = w)
 }
 
-# ---- (c) glomerulus level (ASB 2026-11-12: "drop c and make d glomerulus level, with odour category in brackets") -----
+# ---- (c) glomerulus level, with odour category in brackets ---------------------------------------------------------
 F7RA_GLOM <- file.path(F7RA_DIR, "influence/al_neuromod_realloc_by_channel.csv")
 .f7ra_glom_label <- function(channel, category) {
   g <- sub("^(ORN|HRN|TRN)_", "", channel)
@@ -305,13 +304,13 @@ build_f7al_glom_realloc <- function() {
                          breaks = c(-1, 0, 1), labels = house_minus, guide = guide_house_bar(order = 2)) +
     ggnewscale::new_scale_fill() +
     geom_tile(data = cls, aes(x = 0, y = modulator, fill = cls), inherit.aes = FALSE, width = 0.9) +
-    # Key order is fixed (Figure 7c legend, ASB 2026-11-28): without `order` ggplot2 sorts the three fill keys by an
-    # internal hash, and a rebuild moved the cell-class key below the other two. Side bar (cell class) first, then
-    # the heatmap's colour bar, then the top bar (odor category), stacked flush left under the heatmap.
+    # Key order is fixed (Figure 7c legend): without `order` ggplot2 sorts the three fill keys by an
+    # internal hash. Side bar (cell class) first, then the heatmap's colour bar, then the top bar (odour category),
+    # stacked flush left under the heatmap.
     scale_fill_manual(values = f7al_class_colours(), labels = F6AL_CLASS_LABELS, name = NULL,
                       guide = guide_legend(nrow = 2, override.aes = list(colour = NA), order = 1)) +
     ggnewscale::new_scale_fill() +
-    # odor category as its own column colour bar (ASB 2026-11-12), the top row
+    # odour category as its own column colour bar, the top row
     geom_tile(data = cats, aes(x = glom, y = modulator, fill = grp), inherit.aes = FALSE, height = 0.9) +
     scale_fill_manual(values = cat_cols, breaks = names(cat_cols), name = NULL,
                       guide = guide_legend(nrow = 2, override.aes = list(colour = NA), order = 3)) +
@@ -324,7 +323,7 @@ build_f7al_glom_realloc <- function() {
           legend.box = "vertical", legend.box.just = "left", legend.spacing.y = grid::unit(2, "pt"))
 }
 
-# ---- (d), third column: rank departure (channel ORDER changed), same rows (ASB 2026-11-12: "show both") ------------
+# ---- (d), third column: rank departure (channel order changed), same rows -------------------------------------------
 # 1 - Spearman rho of a readout neuron's 61-channel vector before vs after, mean over readout neurons; the independent table
 # python/influence/al_neuromod_within_neuron_unsigned_sil.py writes. Weighs every channel equally, where drive reallocated weighs by share.
 F7RA_RANK <- file.path(F7RA_DIR, "influence/al_neuromod_lhon_vs_kc_within_neuron_unsigned_sil.csv")

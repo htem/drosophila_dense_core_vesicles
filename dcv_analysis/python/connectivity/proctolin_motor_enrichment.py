@@ -2,7 +2,7 @@
 """Is proctolin ENRICHED in motor neurons, in brain and nerve-cord transcriptomes? (Figure 4a)
 
 Microscopy shows proctolin is present in motor neurons; enrichment needs a comparison with
-other neurons (ASB, 2026-09-01). Two independent transcriptomes:
+other neurons. Two independent transcriptomes:
 
   BRAIN  Allen et al. 2026 adult central brain, per-cell cache (allen_percell_expr_brain.csv.gz)
   CORD   Cachero et al. 2026 pupal nerve cord, raw counts from VNC.neurons.loom
@@ -12,7 +12,7 @@ as in motor_neuron_peptides.py and allen_brain_peptides.R. The motor call does N
 detection threshold below: it stays the manuscript's definition of a motor neuron.
 
 DETECTION THRESHOLD. A panel gene counts as detected in a cell when it has at least `--min-reads`
-reads there (default 1, the Figure 4a rule; ASB 2026-11-24 compared 10 and kept 1). The threshold is applied to the raw counts (frac_mn, frac_other, enrichment) and to
+reads there (default 1, the Figure 4a rule). The threshold is applied to the raw counts (frac_mn, frac_other, enrichment) and to
 the DEPTH-MATCHED counts (the `_ds` columns, which the panel draws and the ranking uses). Depth
 matching binomially thins every cell to a common library size D (the 10th percentile of nUMI in
 each atlas; cells shallower than D are left out of the matched comparison, never counted as

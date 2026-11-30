@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
 # =============================================================================
-# Figure 3 row 4 v4 (ASB 2026-11-09): three questions on PN -> partner-class NP-DCV load in the antennal lobe.
-#   q1  cell_dcv_v4_al_class_fold_combined      (9/28; 7/28 until v4.1)  Q1 class-level fold, dendrite and axon; carries the dataset key
-#   q2  cell_dcv_v4_al_class_band_combined      (9/28; 7/28 until v4.1)  Q2 fold by DCV distance band x dendritic class (FAFB | BANC)
+# Figure 3 row 4: three questions on PN -> partner-class NP-DCV load in the antennal lobe.
+#   q1  cell_dcv_v4_al_class_fold_combined      (9/28)  Q1 class-level fold, dendrite and axon; carries the dataset key
+#   q2  cell_dcv_v4_al_class_band_combined      (9/28)  Q2 fold by DCV distance band x dendritic class (FAFB | BANC)
 #   q3  cell_dcv_v4_al_type_fold_combined       (28/28, S14) Q3 RN fold per uniglomerular type, four hemispheres
 #   r   cell_dcv_v4_al_type_repro_combined      (14/28, S14) Q3 reproducibility against ceiling and null
 #   g   cell_dcv_v4_al_glom_compact_combined    (10/28) compact glomerulus scatter, copy vs copy (exploratory / S14 candidate)
@@ -24,10 +24,10 @@ CF <- paper_col("fafb"); CB <- paper_col("banc"); DSC <- c(FAFB = CF, BANC = CB)
 NOGRID <- theme(panel.grid = element_blank()); .ln <- function(...) sprintf(...)
 want <- commandArgs(trailingOnly = TRUE); if (!length(want)) want <- c("q1", "q2", "q3", "r")
 XL <- c(0.5, 2.4); BRK <- c(0.5, 1, 2)
-XTH <- theme(axis.title.x = element_text(hjust = 1))   # two-line plotmath titles span the y-label gutter (as figure 3 j, k v5)
+XTH <- theme(axis.title.x = element_text(hjust = 1))   # two-line plotmath titles span the y-label gutter (as figure 3 j, k)
 ci <- function(r) .ln("%.2f [%.2f-%.2f]", r$fold, r$lo95, r$hi95)
 cf <- fread(file.path(D, "al_tbar_load_byclass_class_fold.csv")); cf[, ds := factor(DSN[dataset], c("BANC", "FAFB"))]
-# short labels (ASB 2026-11-09, panel i at 7/28); the long names are in the stats file
+# short labels for the narrow slot; the long names are in the stats file
 DLAB <- c("receptor neurons" = "RNs", "ORN" = "ORNs", "HRN/TRN" = "hygro-/thermo-RNs", "uniglomerular PN" = "uPNs",
           "multiglomerular PN" = "mPNs", "LN" = "LNs", "CN/other" = "centrifugal/other")
 ALAB <- c("KC" = "KCs", "LH neuron" = "LH neurons", "PN" = "PNs", "APL" = "APL", "other" = "other")
@@ -44,7 +44,7 @@ if ("q1" %in% want) {
     facet_grid(cmp ~ ., scales = "free_y", space = "free_y") +
     scale_x_log10(breaks = BRK, labels = format(BRK, drop0trailing = TRUE, trim = TRUE)) + logticks_paper("b") + coord_cartesian(xlim = XL) +
     scale_colour_manual(values = DSC, breaks = c("FAFB", "BANC"), name = NULL, guide = guide_house_keys()) +
-    labs(x = "DCV load fold", y = NULL,   # one line (aesthetic review 2026-11-09, criterion 1); the legend defines the fold
+    labs(x = "DCV load fold", y = NULL,   # one line; the legend defines the fold
          title = "At the PN dendrite, receptor-neuron synapses carry more DCV load; at the axon, Kenyon-cell synapses do",
          subtitle = "Within each PN: load (\u03bb 250 nm) at its T-bars onto the class \u00f7 at its other T-bars in that compartment; 95% CI over PNs") +
     theme_house(legend = "bottom") + NOGRID + XTH +
@@ -74,7 +74,7 @@ if ("q2" %in% want) {
   f <- cf[stratum == "both" & comp == "dendrite" & class %in% names(QC) & readout %in% names(BND)]
   f[, band := factor(BND[readout], BND)]; f[, cls := factor(QL[class], QL)]; f[, ds := factor(DSN[dataset], c("FAFB", "BANC"))]
   f[, rn := class == "receptor neurons"]
-  # v4.1 (coordinator 2026-11-09): receptor neurons dominant -- other classes thin, light and drawn first; the RN line thick,
+  # receptor neurons dominant: other classes thin, light and drawn first; the RN line thick,
   # ink-cased so the pale yellow reads, with its CIs, drawn last
   fo <- f[rn == FALSE]; fr <- f[rn == TRUE]
   p <- ggplot(f, aes(band, fold, group = cls, colour = cls)) + ref_hline(1) +
@@ -170,7 +170,7 @@ if ("r" %in% want) {
       "Source: data/derived/al_tbar_load/class_load/al_tbar_load_byclass_type_repro.csv."),
     table = rp[, .(comparison, readout, n_types, rho = signif(rho, 2), ceiling_med = signif(ceiling_med, 2), null_lo = signif(null_lo, 2), null_hi = signif(null_hi, 2), tau = signif(tau, 2), tau_lo = signif(tau_lo, 2), tau_hi = signif(tau_hi, 2))])
 }
-# ---- g: compact glomerulus panel (figure 3 row 4, 10/28; ASB 2026-11-09) ---------------------------------------------------
+# ---- g: compact glomerulus panel (figure 3 row 4, 10/28) -----------------------------------------------------------------
 # Each uniglomerular type's PN -> RN fold (within-PN O/E of NP-DCV load, lambda 250 nm) in one copy against another:
 # FAFB left vs right, BANC left vs right, FAFB vs BANC (each dataset's fold with both sides pooled). Copies need >= 10 RN sites.
 if ("g" %in% want) {
@@ -218,26 +218,26 @@ if ("g" %in% want) {
       "Source: data/derived/al_tbar_load/class_load/al_tbar_load_byclass_type_fold.csv, al_tbar_load_byclass_type_fold_ds.csv, al_tbar_load_byclass_type_repro.csv."),
     table = pts[order(set, type), .(set = as.character(set), type, x = signif(x, 3), y = signif(y, 3))])
 }
-# ---- h: glomerulus heatmap (figure 3k; replaces the compact scatter, ASB 2026-11-09 "very hard to interpret") ----------------
+# ---- h: glomerulus heatmap (figure 3k) -----------------------------------------------------------------------------------
 # Rows: uniglomerular PN types qualifying in all four hemispheres (>= 10 RN T-bar sites per copy), ordered by the pooled fold;
 # columns FAFB left/right, BANC left/right; fill = log2 within-PN fold of NP-DCV load (lambda 250 nm), house diverging ramp
-# centred at 1 and capped at 1/4 and 4. No CI dots (coordinator 2026-11-09: site-resample CIs ignore between-PN variation, so
-# dots would overstate certainty; the per-cell CIs stay in the sidecar).
+# centred at 1 and capped at 1/4 and 4. No CI dots: site-resample CIs ignore between-PN variation, so
+# dots would overstate certainty; the per-cell CIs stay in the sidecar.
 if ("h" %in% want) {
   t <- fread(file.path(D, "al_tbar_load_byclass_type_fold.csv"))[readout == "load_250"]
   ncp <- t[, .N, by = type]; keep <- ncp[N == 4, type]
   h_all <- t[type %in% keep]; h_all[, glom := sub("_[^_]*PN[0-9]*$", "", type)]
-  h <- h_all[dataset == "fafb"]   # FAFB only on the panel (ASB 2026-11-09, 6/28); BANC folds stay in the sidecar
+  h <- h_all[dataset == "fafb"]   # FAFB only on the panel (6/28); BANC folds stay in the sidecar
   ord <- unique(h[, .(glom, pooled_fold)])[order(pooled_fold), glom]                 # factor bottom-up: highest at top
   h[, g := factor(glom, ord)]; h[, ds := factor(DSN[dataset], c("FAFB", "BANC"))]; h[, sd := factor(side, c("left", "right"))]
-  # column order (ASB 2026-11-09): FAFB left, FAFB right, BANC right, BANC left
+  # column order: FAFB left, FAFB right, BANC right, BANC left
   CPY <- c("FAFB left", "FAFB right", "BANC right", "BANC left"); h[, cp := factor(paste(ds, side), CPY[1:2])]
   h_all[, ds := factor(DSN[dataset], c("FAFB", "BANC"))]; h_all[, cp := factor(paste(ds, side), CPY)]; h_all[, g := factor(glom, ord)]
   h[, lf := pmin(pmax(log2(fold), -2), 2)]; h[, sig := lo95 > 1 | hi95 < 1]
   p <- ggplot(h, aes(cp, g, fill = lf)) + geom_tile(colour = "white", linewidth = 0.4) +
     facet_grid(~ds, scales = "free_x", space = "free_x") +
     scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"),
-                         name = "DCV load fold",   # one line (aesthetic review); the legend says RN / other T-bars
+                         name = "DCV load fold",   # one line; the legend says RN / other T-bars
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"),
                                                  barwidth = grid::unit(55, "pt"), order = 1)) +
     scale_x_discrete(expand = c(0, 0), labels = function(x) sub("^(FAFB|BANC) ", "", x)) + scale_y_discrete(expand = c(0, 0)) +
@@ -270,7 +270,7 @@ if ("h" %in% want) {
 # Reports in which glomeruli DCV-loaded PN-RN connections occur, without normalising between them: within each PN, RN
 # synapses are not more loaded than its others, so a ratio per glomerulus would misdescribe the effect. Cell = share of the glomerulus's uniglomerular
 # PN dendritic T-bars onto receptor neurons (ORN/HRN/TRN) with an own NP-DCV within 200 nm ("DCV-loaded", as 3i-j), per
-# hemisphere; no normalisation. Rows: glomeruli (uPN types pooled by glomerulus) with >= 10 such T-bars in BOTH FAFB
+# hemisphere; no normalisation. Rows: glomeruli (uPN types pooled by glomerulus) with >= 10 such T-bars in both FAFB
 # hemispheres, ordered by the pooled share. FAFB on the panel (6/28, as h); BANC per glomerulus in the sidecar.
 # Inputs: data/cache/al_tbar_load/al_tbar_load_load_sites_<ds>.csv.gz (n_200, n_rn_rows), data/derived/al_tbar_load/o2_inputs/
 # al_tbar_load_load_neurons_<ds>.csv (side, cell type), data/derived/al/al_dcv_neuron_density.csv (uPN class).

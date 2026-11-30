@@ -29,7 +29,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0001-7424-8533"
                 }
               },
               {
@@ -43,7 +55,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0009-0006-7504-0826"
                 }
               },
               {
@@ -57,7 +81,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Aware LLC"
+                  "value": "Aware LLC, Zurich, Switzerland"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0003-4454-6171"
                 }
               },
               {
@@ -71,7 +107,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
+                  "value": "Department of Biology, University of Nevada Reno, Reno, NV, USA; Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0002-8501-6487"
                 }
               },
               {
@@ -85,7 +133,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0009-0001-2937-807X"
                 }
               },
               {
@@ -99,21 +159,7 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
-                }
-              },
-              {
-                "authorName": {
-                  "typeName": "authorName",
-                  "multiple": false,
-                  "typeClass": "primitive",
-                  "value": "Shin, Joel"
-                },
-                "authorAffiliation": {
-                  "typeName": "authorAffiliation",
-                  "multiple": false,
-                  "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
+                  "value": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
                 }
               },
               {
@@ -127,7 +173,7 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
+                  "value": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
                 }
               },
               {
@@ -141,7 +187,21 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
+                  "value": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
+                }
+              },
+              {
+                "authorName": {
+                  "typeName": "authorName",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Shin, Joel"
+                },
+                "authorAffiliation": {
+                  "typeName": "authorAffiliation",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA"
                 }
               },
               {
@@ -155,7 +215,7 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Princeton University"
+                  "value": "Princeton Neuroscience Institute, Princeton University, Princeton, NJ, USA"
                 }
               },
               {
@@ -169,7 +229,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Northeastern University"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0009-0002-8673-770X"
                 }
               },
               {
@@ -183,7 +255,7 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Northeastern University"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
                 }
               },
               {
@@ -197,21 +269,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Northeastern University"
-                }
-              },
-              {
-                "authorName": {
-                  "typeName": "authorName",
-                  "multiple": false,
-                  "typeClass": "primitive",
-                  "value": "Somhegyi, Hannah"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
                 },
-                "authorAffiliation": {
-                  "typeName": "authorAffiliation",
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "0009-0001-4192-4192"
                 }
               },
               {
@@ -225,21 +295,7 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Würzburg"
-                }
-              },
-              {
-                "authorName": {
-                  "typeName": "authorName",
-                  "multiple": false,
-                  "typeClass": "primitive",
-                  "value": "Pettit, Noah"
-                },
-                "authorAffiliation": {
-                  "typeName": "authorAffiliation",
-                  "multiple": false,
-                  "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany"
                 }
               },
               {
@@ -253,7 +309,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "MRC Laboratory of Molecular Biology"
+                  "value": "Neurobiology Division, MRC Laboratory of Molecular Biology, Cambridge, UK; Department of Zoology, University of Cambridge, Cambridge, UK"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0002-0587-9355"
                 }
               },
               {
@@ -267,7 +335,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "University of Nevada Reno"
+                  "value": "Institute for Neuroscience, University of Nevada Reno, Reno, NV, USA; Department of Biochemistry, Molecular Biology and Biotechnology, University of Nevada Reno, Reno, NV, USA; Department of Neurobiology and Genetics, University of Würzburg, Würzburg, Germany; Department of Biology, KU Leuven, Leuven, Belgium"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0001-6498-2208"
                 }
               },
               {
@@ -281,7 +361,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0002-1195-0445"
                 }
               },
               {
@@ -295,7 +387,19 @@
                   "typeName": "authorAffiliation",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Harvard Medical School"
+                  "value": "Department of Neurobiology, Harvard Medical School, Boston, MA, USA; F.M. Kirby Neurobiology Center, Boston Children's Hospital, Harvard Medical School, Boston, MA, USA"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0000-0002-4618-295X"
                 }
               }
             ]
@@ -331,7 +435,7 @@
                   "typeName": "dsDescriptionValue",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Data for Azatian, Delgado, et al. (2026), <i>Dense core vesicles map neuropeptide signaling across the fly brain-and-cord</i>: dense core vesicles (DCVs) detected in two electron microscopy (EM) connectomes of the adult female <i>Drosophila melanogaster</i> nervous system, FAFB (FlyWire v783, whole brain) and BANC (v888, brain and nerve cord). Start with README.md. documentation/ has one page per file.<br>\n<br>\n<b>Where things are</b><br>\n* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, soma and whole cell, with position, shape and intensity; each detection's compartment and neuropeptidergic class; per-neuron scores; the DCV-rich thresholds; the detector weights; and the probability, instance and soma-mask volumes (zarr).<br>\n* <b>dcv_data/</b>: the annotated ground-truth EM cutouts (ground_truth/); the paper's tables, Supplemental Data and Information, figure inputs, figures and every number quoted (derived/); and the connectome tables as the paper read them (connectome_snapshots/).<br>\n* <b>drosophila_neuropeptides/</b>: the neuropeptide ground truth, github.com/flyconnectome/drosophila_neuropeptides at the commit used.<br>\n* <b>dcv_analysis/, dcv_gt/, dcv_segmentation/</b>: the code, as in github.com/htem/drosophila_dense_core_vesicles.<br>\nFiles over the 46.6 GB per-file limit are split into numbered parts (_part01, ...); README.md says how to rejoin them.<br>\n<br>\n<b>Identifiers.</b> Neurons are root ids (v783 in FAFB, v888 in BANC). Read ids as text or unsigned 64-bit integers, never as doubles.<br>\n<b>EM.</b> Not re-hosted. BANC: BossDB, doi:10.60533/boss-2025-941r. FAFB: BossDB (project flywire); Zheng, Lauritzen et al. 2018, CC BY-NC 4.0. FAFB positions are in FlyWire space (FAFB14.1).<br>\n<b>Related.</b> BANC connectome: Harvard Dataverse doi:10.7910/DVN/7WTH1N. FAFB connectome: FlyWire Codex, https://codex.flywire.ai."
+                  "value": "Data for Azatian, Delgado, et al. (2026), <i>Dense core vesicles map neuropeptide signaling across the fly brain-and-cord</i>: dense core vesicles (DCVs) detected in two electron microscopy (EM) connectomes of the adult female <i>Drosophila melanogaster</i> nervous system, FAFB (FlyWire v783, whole brain) and BANC (v888, brain and nerve cord). Start with README.md. documentation/ has one page per file.<br>\n<br>\n<b>Where things are</b><br>\n* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, soma and whole cell, with position, shape and intensity; each detection's compartment and placement class; per-neuron scores; the DCV-rich thresholds; the detector weights; and the probability and instance volumes (zarr).<br>\n* <b>dcv_data/</b>: the annotated ground-truth EM cutouts (ground_truth/); the paper's tables, Supplemental Data and Information, figure inputs, figures and every number quoted (derived/); and the connectome tables as the paper read them (connectome_snapshots/).<br>\n* <b>drosophila_neuropeptides/</b>: the neuropeptide ground truth, github.com/flyconnectome/drosophila_neuropeptides at the commit used.<br>\nFiles over the 46.6 GB per-file limit are split into numbered parts (_part01, ...); README.md says how to rejoin them.<br>\n<br>\n<b>Identifiers.</b> Neurons are root ids (v783 in FAFB, v888 in BANC). Read ids as text or unsigned 64-bit integers, never as doubles.<br>\n<b>EM.</b> Not re-hosted. BANC: BossDB, doi:10.60533/boss-2025-941r. FAFB: BossDB (project flywire); Zheng, Lauritzen et al. 2018, CC BY-NC 4.0. FAFB positions are in FlyWire space (FAFB14.1).<br>\n<b>Code.</b> Analysis code: github.com/htem/drosophila_dense_core_vesicles. DCV detector package: dcvdetect, doi:10.5281/zenodo.24693671.<br>\n<b>Related.</b> BANC connectome: Harvard Dataverse doi:10.7910/DVN/7WTH1N. FAFB connectome: FlyWire Codex, https://codex.flywire.ai."
                 }
               }
             ]
@@ -341,6 +445,7 @@
             "multiple": true,
             "typeClass": "controlledVocabulary",
             "value": [
+              "Computer and Information Science",
               "Medicine, Health and Life Sciences"
             ]
           },
@@ -438,6 +543,18 @@
                   "value": ""
                 }
               }
+            ]
+          },
+          {
+            "typeName": "relatedMaterial",
+            "multiple": true,
+            "typeClass": "primitive",
+            "value": [
+              "dcvdetect v1.0.0, the DCV detector as a Python package. Zenodo, doi:10.5281/zenodo.24693671 (all versions: doi:10.5281/zenodo.24693670). https://github.com/htem/dcvdetect",
+              "drosophila_neuropeptides v1.2.0, the literature annotation of neuropeptide expression by cell type. Zenodo, doi:10.5281/zenodo.24693672 (all versions: doi:10.5281/zenodo.20818143). https://github.com/flyconnectome/drosophila_neuropeptides",
+              "Analysis code: https://github.com/htem/drosophila_dense_core_vesicles",
+              "BANC connectome v888. Harvard Dataverse, doi:10.7910/DVN/7WTH1N",
+              "BANC DCV detections as a Neuroglancer layer, whole volume at 8 x 8 x 45 nm: precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1"
             ]
           }
         ]

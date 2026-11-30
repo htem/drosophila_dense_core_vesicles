@@ -1,18 +1,14 @@
 # dataverse/: building the Harvard Dataverse deposit
 
-Scripts, manifest and documentation for the paper's Harvard Dataverse deposit. **Nothing here has been uploaded and
-the dataset DOI is below**; the top-level README writes it as `doi:10.7910/DVN/AJTJKJ`. A reader who wants the data
-should start at [`../README.md`](../README.md), section "Data".
-
-The design follows the BANC deposit (doi:10.7910/DVN/7WTH1N), whose tooling is in
-`BANC-project/manuscript/print/dataverse/`.
+Scripts, manifest and documentation for the paper's Harvard Dataverse deposit, `doi:10.7910/DVN/AJTJKJ`. A reader
+who wants the data should start at [`../README.md`](../README.md), section "Getting the data", and
+[`../data/README.md`](../data/README.md). The design follows the BANC deposit (doi:10.7910/DVN/7WTH1N).
 
 ## Files
 
 | file | what it is |
 |---|---|
-| `data.md` | The human manifest: Tier A (release tables), Tier B (reproducibility inputs), Tier C (cite only), with locations, sizes and producers. Read it first. |
-| `manifest.csv` | The machine form of `data.md`: one row per deposit file. Every script reads it. Hand-edited. |
+| `manifest.csv` | One row per deposit file: Tier A (release tables), Tier B (reproducibility inputs), Tier C (cite only), with sources and producers. Every script reads it. Hand-edited. |
 | `dvlib.py` | Shared helpers: manifest reading, source resolution, md5, git state. |
 | `stage.py` | Resolve and measure every row; with no `--dry-run`, copy into a staging dir outside the repo. |
 | `describe.py` | Per-file docs (`documentation/<file>.md`), folder READMEs, `dataset_metadata.json`. Manifest `notes` are internal and do not reach these. |
@@ -32,7 +28,7 @@ the FAFB and BANC loaders use that for the meta, the simple edgelist and the som
 
 | order | route | column | credentials | warns? |
 |---|---|---|---|---|
-| 0 | a copy already on disk: `<data_root>/...`, `local_path`, then the O2 pin | `local_path` | none | only if its md5 differs |
+| 0 | a copy already on disk: `<data_root>/...`, then `local_path` | `local_path` | none | only if its md5 differs |
 | 1 | the exports bucket, when application-default credentials work (checked once per bucket, cached a day) | `source = gcs` | application-default credentials and a grant | no |
 | 2 | this paper's deposit, doi:10.7910/DVN/AJTJKJ | `deposit_path` | none once published; until then `DATAVERSE_API_TOKEN` or `~/.dataverse_api_key` | no |
 | 3 | the BANC deposit, doi:10.7910/DVN/7WTH1N | `source = dataverse` | none | no |
@@ -75,10 +71,10 @@ into one archive. `deposit_dir` becomes the Dataverse `directoryLabel`. Never wr
 export DCV_DATAVERSE_STAGE=/path/to/big/disk/dcv_dataverse_stage
 export DATAVERSE_API_TOKEN=...            # or ~/.dataverse_api_key, chmod 600
 
-# 1. Manifest. Edit manifest.csv (and data.md) until every row's action is decided.
+# 1. Manifest. Edit manifest.csv until every row's action is decided.
 python3 dataverse/validate.py                     # manifest + sources + ids, no staging
 
-# 2. Tag the release commit (data.md step 1), then stage.
+# 2. Tag the release commit, then stage from the tag.
 git tag dcv-data-v1.0
 python3 dataverse/stage.py --dry-run --release-tag dcv-data-v1.0
 python3 dataverse/stage.py --release-tag dcv-data-v1.0 --fetch-gcs      # copies; writes inventory.csv
@@ -124,32 +120,5 @@ Design choices in these tools:
 - **Staging is a separate step.** `stage.py` fetches GCS files and zips directories up front, pinned to a git tag, so
   validate.py can check the exact bytes that will be uploaded before any request is sent.
 - **Dry run is the default.**
-- **The tooling is written in python.**
 - **gcsfs measures the exports bucket.** Anonymous `gsutil` gets 401 on the `dcv/` prefix. Readers need neither tool: see
   the resolver above.
-
-## Which files serve which tier of the top-level README
-
-Tier 0 needs nothing from here. Tier 1 needs the Tier A and Tier B rows that `data/sources/data_sources.csv` routes to the
-deposit. Tier 2 needs the per-detection exports (A16, HOLD) and tier 3 the mask-EM crops (B29, HOLD), and until those
-two rows are decided neither tier has a data route for a reader. `data.md`'s Tiers A, B and C sort files by why they
-are deposited, and are a different scale from the README's tiers 0 to 3.
-
-## Current state
-
-- `python3 dataverse/validate.py` fails one row on its content, and also fails any row whose source key is not set in
-  `data/private/paths.csv`. The content failure is `fafb_783_meta_np.csv` (B2), which writes `FAFB_nucleus_id` as
-  `7335842.0`. Rewrite its ids as text before deposit, or replace the file (data.md, B2).
-- In a clean worktree, gitignored files are absent. `DCV_DATAVERSE_IGNORED_FROM=<checkout that holds them>`
-  lets validate.py and stage.py --dry-run measure them there. stage.py copies from that path too, so use it
-  only for a dry run, or stage from the checkout itself.
-- Several rows must wait until figures 2 and 3 are final, and their notes say which.
-- Uploads are under way to the DRAFT doi:10.7910/DVN/AJTJKJ, which is NOT published (only ASB publishes). From the laptop,
-  `dataverse/upload_log.csv` records 12 files added on 2026-11-25 (thresholds, ground truth, neuropeptide repo). The large
-  volume parts are staged and uploaded from O2 by sbatch (direct-to-S3, md5-checked, then a verify pass); most recently,
-  B29g (13 parts), finished on 2026-11-27 (job 60916877), leaving 50 files in the draft and 0 md5 mismatches. The
-  O2 runs log to the O2 staging directory, not to `upload_log.csv`.
-- Harvard's per-file limit: the BANC deposit holds single files of 45.5 and 19.7 GB, so about 64 GB of detection
-  exports is feasible, direct to S3. stage.py still refuses files over 2 GB until `--allow-large`. Whether a new
-  DOI's quota allows the 150+ GB of A16 plus mask EM needs confirming with Harvard. Whether the target collection
-  allows direct-S3 upload has not been checked.

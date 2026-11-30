@@ -1,8 +1,8 @@
 ---
 filename: peptidergic_threshold.rds
-size_bytes: 1630
-size_human: 1.6 KB
-md5: b2b29778f2073dd6028ada0994214df2
+size_bytes: 853619
+size_human: 853.6 KB
+md5: 68372edaef932d38442a06e08a1aff8b
 nrows: null
 ncols: null
 content_type: application/octet-stream
@@ -70,7 +70,7 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 - `peptidergic_threshold.json`: the same cuts, readable without R.
 - `supplemental_data_file_3.csv`: the calls per cell type.
 - `cell_dcv_threshold.rds`, `cell_dcv_threshold_banc.rds`: the axonal cuts for sensory types.
-- `drosophila_neuropeptides` (github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation behind the positive set. Not deposited here.
+- `drosophila_neuropeptides` (github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation behind the positive set. Not deposited here.
 
 ## Notes
 

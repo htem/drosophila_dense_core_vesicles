@@ -1,8 +1,7 @@
-# Figure 3 call-out set (ASB 2026-11-19 via the Figure 3 coordinator: "SAME CALL-OUT SET in i, k, m and the new g").
-# Named on every Figure 3 type panel, and nothing else; neurosecretory types as a group (open diamonds + one group label).
-# Call-outs are drawn as ink rings (shape 21, no fill) with ink labels on every panel; a type absent from a panel's data is
-# said so in its sidecar.
-# The set is READ from data/derived/kind_placement/placement_callout_types.csv
+# Figure 3 call-out set: the same named types on every Figure 3 type panel, and nothing else; neurosecretory
+# types as a group (open diamonds + one group label). Call-outs are ink rings (shape 21, no fill) with ink labels;
+# a type absent from a panel's data is reported in its sidecar.
+# The set is read from data/derived/kind_placement/placement_callout_types.csv
 # (R/analysis/placement_callout_types.R): the anchors + types that are outliers in >= 2 families (scope "all"); the cytoneme tiles
 # (scope "3d,3e") only on 3d and 3e. FIG3_CALLOUT_CORE = every non-SIFa name of scope "all".
 .fig3_co <- utils::read.csv("data/derived/kind_placement/placement_callout_types.csv", comment.char = "#", stringsAsFactors = FALSE)

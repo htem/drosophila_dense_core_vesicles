@@ -3,8 +3,8 @@ filename: banc_888_annotations_cache.feather
 size_bytes: 30556882
 size_human: 30.6 MB
 md5: a24eb2f7a02a1ac1d9d20fa06f7df81d
-nrows: null
-ncols: null
+nrows: 188508
+ncols: 40
 content_type: application/vnd.apache.arrow.file
 id_columns: root_id;root_id_live
 description: 'Snapshot of the BANC annotation table as this paper read it, including nerve-cord typing

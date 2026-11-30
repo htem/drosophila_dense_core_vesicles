@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Per-cell PROCESSING x CARGO conjunction: the trio detected AND >= 1 neuropeptide precursor.
 
-ASB: "Add transcriptome bars that can be stated per cell, Amon + neuropeptide." With the rule
-switch the processing term is the trio, so per cell: (a) amon/Pal2/7B2 detected (three forms) AND
+Transcriptome bars that can be stated per cell, processing + neuropeptide. The processing term
+is the trio, so per cell: (a) amon/Pal2/7B2 detected (three forms) AND
 (b) >= 1 canonical neuropeptide precursor detected, at one common depth.
 The conjunction is much lower than the NP-only rate, so both (and trio-only) get their own
 column and must never be swapped.
 Depth: 1,071 UMI for every arm (the Croset lane's target), NOT figure 2(a)'s 2,817 UMI, so these
 are not on the same depth as panel 2(a)'s bars.
 Canonical panel: read from data/derived/single_cell/croset_prevalence_full_panel.csv (`canonical precursor`), so it
-matches the NP-only rate's genes (spab, Nplp1, jeb excluded; ASB 2026-09-21).
+matches the NP-only rate's genes (spab, Nplp1, jeb excluded).
 Stage is confounded with region: brain is adult (Allen 2026), optic and cord are pupal.
 
 Writes data/derived/single_cell/trio_np_conjunction_rates.csv.

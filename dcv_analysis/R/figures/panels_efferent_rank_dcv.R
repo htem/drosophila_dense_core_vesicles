@@ -1,16 +1,12 @@
-# DCV density along each EFFERENT class's backward influence axis (BANC) -- panel (f) of the afferent figure, the
-# mirror of (d) (panels_sensory_rank_dcv.R, region build).
+# DCV density along each efferent class's backward influence axis (BANC) -- panel (f) of the afferent figure, the
+# mirror of (d) (panels_sensory_rank_dcv.R, region build): influence run backwards from efferent cell_sub_classes.
 #
-# ASB 2026-10-24: "I think this figure starts with afferents, but by d has ended with networks and so is tying together
-# some of the threads of figures 4 and 5. We could consider a figure 'f' that runs influence 'backwards' from efferent
-# cell_sub_classes and so reveals the opposite perspective of figure d."
-#
-# INPUT  data/banc/efferent_subclass_backward_influence_silenced.parquet (R/process/efferent_class_backward_influence.R:
-#        influence of every neuron ONTO each efferent class; every other efferent neuron silenced)
+# Input  data/banc/efferent_subclass_backward_influence_silenced.parquet (R/process/efferent_class_backward_influence.R:
+#        influence of every neuron onto each efferent class; every other efferent neuron silenced)
 #        banc.dcv (R/startup/load_light.R): per-neuron soma DCV density, NP classes (banc_soma_dcv_density)
 #        data/thresholds/peptidergic_threshold.rds: the BANC DCV-rich cut
-# TARGETS intrinsic neurons only: not sensory (super_class), flow neither afferent nor efferent, with a soma DCV score.
-# READOUT as (d): per class, Spearman over cell types of type-median adjusted influence vs type-median soma density;
+# Targets intrinsic neurons only: not sensory (super_class), flow neither afferent nor efferent, with a soma DCV score.
+# Readout as (d): per class, Spearman over cell types of type-median adjusted influence vs type-median soma density;
 #        the specificity variant ranks on influence onto E minus the mean onto the other classes; profiles of the
 #        DCV-rich-type share along the rank (20 equal-count bins).
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); source("R/figures/panels_efferent_rank_dcv.R")
@@ -22,18 +18,15 @@ ERD_IN  <- "data/banc/efferent_subclass_backward_influence_silenced.parquet"
 ERD_FIG <- "figure_5"
 ERD_KEY_NROW <- 1L                   # figure 5(e) key rows
 ERD_FAMILY_LEVELS <- c("neurosecretory", "visceral motor", "skeletal motor", "other")
-# Palette keys by effector class (aesthetic review 2026-11-04), not house accent: accent is the DCV gold-brown (DCV
-# identity, the threshold), and it coloured both "neurosecretory" here and "internal organ" in (e). Neurosecretory cells
-# take their super class's key (visceral / circulatory, beige -- the hue (a), (d) and (e) give the visceral side),
-# visceral motor neurons the nerve-cord endocrine/visceral brown, skeletal motor neurons the motor super class green.
-# REJECTED (review 2026-11-04, second pass): a separate key for NSCs. NSCs are BANC super class visceral / circulatory,
-# so they take that super class's own palette key, the key (a), (b), (d) and (e) use for the visceral side; the (f)
-# legend entry says so.
+# Palette keys by effector class, not the house accent (accent is the DCV gold-brown: DCV identity, the threshold).
+# Neurosecretory cells take their super class's key (visceral / circulatory, beige: NSCs are BANC super class visceral /
+# circulatory, the hue (a), (b), (d) and (e) give the visceral side; the (f) legend entry says so), visceral motor
+# neurons the nerve-cord endocrine/visceral brown, skeletal motor neurons the motor super class green.
 .erd_family_cols <- function() c(neurosecretory = paper_col("visceral / circulatory"), `visceral motor` = paper_col("vnc_endocrine"),
                                  `skeletal motor` = paper_col("vnc_motor_neuron"), other = house_col("mark"))
 
 # Display names: underscores out, "neurosecretory cell" -> "NSC", "motor neuron" -> "motor" (the key says "motor
-# neurons"; aesthetic review 2026-11-04: "MN", "cx." and "abd." were jargon on the main page).
+# neurons"; abbreviations such as "MN", "cx." and "abd." are avoided as jargon).
 .erd_label <- function(e) {
   x <- gsub("_", " ", e)
   x <- sub(" neurosecretory cell", " NSC", x); x <- sub(" motor neuron", " motor", x)
@@ -44,8 +37,8 @@ ERD_FAMILY_LEVELS <- c("neurosecretory", "visceral motor", "skeletal motor", "ot
   x
 }
 
-# Facet strips (supplement): the SAME names as the main lollipop (style review 2026-11-09: "retrocer. NSC (PI)" in S19b
-# beside "retrocerebral complex NSC (PI)" in 5e was one class under two names); long names take two strip lines.
+# Facet strips (supplement): the same names as the main lollipop, so one class has one name across pages;
+# long names take two strip lines.
 .erd_facet_label <- function(e) .erd_label(e)
 
 .erd_data <- function() {
@@ -103,7 +96,7 @@ efferent_rank_dcv_tables <- function() {
   sm$label <- .erd_label(sm$efferent_class)
   seeds <- utils::read.csv("data/derived/influence/efferent_subclass_backward_seeds.csv", stringsAsFactors = FALSE)
   sm <- sm %>% dplyr::left_join(seeds %>% dplyr::select("efferent_class", "n_labelled", "cell_class", "super_class"), by = "efferent_class")
-  # family contrast: permute FAMILY labels over classes (neurosecretory vs motor of either kind)
+  # family contrast: permute family labels over classes (neurosecretory vs motor of either kind)
   fam_perm <- function(col, n_perm = 10000L) {
     v <- sm[[col]]; s <- sm$family == "neurosecretory"; m <- sm$family %in% c("skeletal motor", "visceral motor")
     v2 <- v[s | m]; s2 <- s[s | m]; obs <- stats::median(v2[s2]) - stats::median(v2[!s2]); set.seed(1)
@@ -118,7 +111,7 @@ efferent_rank_dcv_tables <- function() {
   invisible(list(prof = prof, sm = sm, n_neurons = D$n_neurons, thr = D$thr, perm = perm))
 }
 
-# MAIN (f) shows the classes with >= SRD_FLAG_SEED seeds (30 of 44): the 14 smaller ones (1-3 neurons; flagged as in (d))
+# Main (f) shows the classes with >= SRD_FLAG_SEED seeds (30 of 44): the 14 smaller ones (1-3 neurons; flagged as in (d))
 # do not fit a 4/12 slot at a legible row pitch, and are in the sidecar and data/derived/influence/efferent_rank_dcv_summary.csv.
 # min_seed = 1 draws every class (review).
 panel_efferent_rank_rho <- function(t, lim = NULL, min_seed = SRD_FLAG_SEED) {
@@ -127,7 +120,7 @@ panel_efferent_rank_rho <- function(t, lim = NULL, min_seed = SRD_FLAG_SEED) {
     dplyr::mutate(efferent_class = factor(.data$efferent_class, .data$efferent_class, .data$row_lab),
                   fam = factor(.data$family, ERD_FAMILY_LEVELS))
   if (is.null(lim)) lim <- srd_rho_limits(s$rho_type)
-  # no value-on-mark labels (aesthetic review 2026-11-04): the axis reads them; the values are in the sidecar
+  # no value-on-mark labels: the axis reads them; the values are in the sidecar
   g <- house_lollipop(s, efferent_class, rho_type, colour = fam, values = FALSE, legend = "bottom")
   for (i in seq_along(g$layers)) if (inherits(g$layers[[i]]$geom, c("GeomText", "GeomTextRepel"))) g$layers[[i]]$show.legend <- FALSE
   sf <- s[s$n_seed < SRD_FLAG_SEED, , drop = FALSE]
@@ -137,21 +130,21 @@ panel_efferent_rank_rho <- function(t, lim = NULL, min_seed = SRD_FLAG_SEED) {
   # key aligned to the whole plot (row names included), so one line fits the 4/12 slot
   g <- g + ggplot2::theme(legend.location = "plot", legend.justification = "left")
   cols <- .erd_family_cols(); cols <- cols[names(cols) %in% unique(as.character(s$fam))]
-  # key in short words (style review 2026-11-09: three stacked rows hung below (d)'s one-line key); the row names
+  # key in short words (so it does not hang below (d)'s one-line key); the row names
   # already say "motor", and the legend spells out NSC. ERD_KEY_NROW rows (1 when it fits the 3.5/12 slot).
   key_lab <- c(neurosecretory = "NSC", `visceral motor` = "visceral motor",
                `skeletal motor` = "skeletal motor", other = "other")
   g + ggplot2::scale_colour_manual(values = cols, limits = names(cols), labels = unname(key_lab[names(cols)]), name = NULL,
                                    guide = guide_house_keys(nrow = ERD_KEY_NROW)) +
     ggplot2::scale_y_continuous(labels = house_minus, limits = lim, breaks = seq(-0.8, 0.8, 0.2), expand = ggplot2::expansion(mult = 0)) +
-    # as (e): "Spearman rho (influence vs DCV density)" (second pass 2026-11-04). NOT "... upstream DCV density" (aesthetic review 2026-11-04): 36 characters wrap to two lines
+    # as (e): "Spearman rho (influence vs DCV density)". Not "... upstream DCV density": 36 characters wrap to two lines
     # at 4/12 and would drop (f)'s axis below (e)'s; the legend says "upstream".
     ggplot2::labs(x = NULL, y = "Spearman \u03c1 (influence vs DCV density)") +
     ggplot2::theme(axis.title.x = ggplot2::element_text(hjust = 1))   # as (e): right-aligned, so line 2 is not clipped
 }
 
 # Supplement: every neurosecretory and visceral-motor class with >= 4 seeds, and the skeletal-motor classes with >= 20 (the
-# leg, abdominal, proboscis and wing power / steering motor neurons; 10 -> 20 so the supplement page stays <= 9 in), by family
+# leg, abdominal, proboscis and wing power / steering motor neurons; the cut keeps the supplement page <= 9 in), by family
 # block; the others are in data/derived/influence/efferent_rank_dcv_summary.csv and the review-only _all panel.
 erd_supplement_classes <- function(sm, min_skeletal = 20L) {
   ord <- sm$efferent_class   # summary order (rho descending)
@@ -176,7 +169,7 @@ panel_efferent_rank_profile <- function(t, axis = "modality", layout = "suppleme
   }
   sel <- erd_supplement_classes(t$sm)
   # block headings name the block only; the inclusion rule (skeletal motor classes with >= 20 neurons) is in the
-  # legend and sidecar (ASB panel rule, no definitions on panels; style review 2026-11-09)
+  # legend and sidecar (no definitions on panels)
   yl <- "DCV-rich upstream neurons (%)"
   a <- .srd_profile_facets(mk(sel$nsc), overall, vals, xlab, ncol = ncol, title = "neurosecretory cells", ylab = yl,
                            strip_wrap = SRD_STRIP_WRAP) + ggplot2::labs(x = NULL)
@@ -192,7 +185,7 @@ panel_efferent_rank_profile <- function(t, axis = "modality", layout = "suppleme
 build_efferent_rank_dcv <- function(t = NULL, lim = NULL, slot_in = SRD_RHO_SLOT_IN, h = SRD_RHO_H) {
   if (is.null(t)) t <- efferent_rank_dcv_tables(); dir <- file.path("figures", ERD_FIG, "links")
   sel <- erd_supplement_classes(t$sm); ncol <- SRD_SUP_NCOL
-  # the same height rule as S19(a), so the two panels' tiles match (style review 2026-11-09)
+  # the same height rule as S19(a), so the two panels' tiles match
   h_sup <- SRD_SUP_ROW_H * (ceiling(length(sel$nsc) / ncol) + ceiling(length(sel$motor) / ncol)) + SRD_SUP_FIXED_H
   save_panel(panel_efferent_rank_rho(t, lim = lim), "efferent_rank_dcv_rho_banc", house_w(slot_in), h, fig = ERD_FIG, h_main = h)
   h_rv <- 0.13 * nrow(t$sm) + 1.2    # review only: every class, flagged (0.13 saved in per row clears the 5 pt names)
@@ -236,17 +229,16 @@ build_efferent_rank_dcv <- function(t = NULL, lim = NULL, slot_in = SRD_RHO_SLOT
   invisible(t)
 }
 
-# The afferent page's twin lollipops: (d) sensory channels and (f) efferent classes on ONE rho axis.
+# The afferent page's twin lollipops: (d) sensory channels and (f) efferent classes on one rho axis.
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); source("R/figures/panels_efferent_rank_dcv.R")
 #   build_rank_dcv_twins()
 build_rank_dcv_twins <- function() {
   td <- sensory_rank_dcv_tables("region"); te <- efferent_rank_dcv_tables()
   lim <- srd_rho_limits(td$sm$rho_type, te$sm$rho_type)
   .srd_build_region(td, lim = lim); build_efferent_rank_dcv(te, lim = lim)
-  # ONE AXIS LINE across figure 5 (d | e) (review 2026-11-09): (e)'s three-line key sat under a shorter plot area than (d)'s
-  # one-line key, so at one saved height (e)'s x axis stood ~0.17 in above (d)'s. (d) is re-saved shorter by the
-  # difference of the plot-area bottoms read from the two _main_geom.json sidecars, so both axes end level and the row's
-  # height is still (e)'s.
+  # One axis line across figure 5 (d | e): (e)'s three-line key sits under a shorter plot area than (d)'s
+  # one-line key, so (d) is saved shorter by the difference of the plot-area bottoms read from the two
+  # _main_geom.json sidecars; both axes end level and the row's height is (e)'s.
   geo <- function(nm, fig) jsonlite::read_json(file.path("figures", fig, "links", paste0(nm, "_main_geom.json")))
   gd <- geo("sensory_rank_dcv_rho_banc_region", SRD_INPUTS$region$fig); ge <- geo("efferent_rank_dcv_rho_banc", ERD_FIG)
   delta <- gd$bottom - ge$bottom

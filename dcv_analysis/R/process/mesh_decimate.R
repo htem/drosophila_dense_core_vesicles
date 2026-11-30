@@ -2,7 +2,7 @@
 # pre-pass; depends only on Rvcg (batch workers run without the project metadata).
 # Two stages: random face subsampling to a cap (O(n)), then Rvcg quality decimation, whose cost is
 # superlinear in faces (a 4.4M-face FAFB mesh took ~53 s uncapped).
-# The random stage leaves a holey surface; invisible at tile size, but do NOT use this for a figure
+# The random stage leaves a holey surface; invisible at tile size, but do not use this for a figure
 # that draws one neuron large -- use Rvcg alone there.
 MESH_DECIM_STAGE1 <- 60000L   # faces handed to Rvcg; above this, subsample first
 

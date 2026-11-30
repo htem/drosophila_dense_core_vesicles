@@ -14,7 +14,7 @@
 #   resamples:
 #   a  as 3k.
 #   b  every site's readout capped at the PN's 95th percentile of its other sites (3m's rule). For the sparse az / count readouts
-#      the cap is usually 0, so b is replaced there by occupancy (>= 1 NP-DCV <= 0.2 um) and reported as such.
+#      the cap is usually 0, so b uses occupancy there (>= 1 NP-DCV <= 0.2 um) and is reported as such.
 #   c  per PN: median over PNs of the PN's ratio mean(RN) / mean(other) (count: (O + 0.5) / (E + 0.5)); PN-bootstrap CI;
 #      for PNs with >= 1 and >= 5 RN sites; plus the share of PNs with ratio > 1.
 #   d  pooled fold after dropping the 5% of PNs with the highest mean dendritic load (all their dendritic sites), and (d2) after

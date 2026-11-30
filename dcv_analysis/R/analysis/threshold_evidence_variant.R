@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Does the DCV-rich threshold look too strict, and what changes if RNA-level evidence is
-# allowed into the calibration? (ASB, 2026-08-21, prompted by the transcriptome prevalences.)
+# allowed into the calibration? (Prompted by the transcriptome prevalences.)
 #
 # This is a VARIANT run of compute_threshold.R's machinery. It writes NOTHING the paper reads:
 # data/thresholds/peptidergic_threshold.rds is untouched. It reports, for FAFB and BANC:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Whole-cell packet features from python/presynapse/neurite_trunk_wholecell.py at its defaults (since 2026-11-24: soma-zone NP-DCVs excluded
-before the scan, packets <= 1 um of cable; O2 run record packet_calibration_20261124/wc.sh). The Figure 3h panel draws the
+"""Whole-cell packet features from python/presynapse/neurite_trunk_wholecell.py at its defaults (soma-zone NP-DCVs excluded
+before the scan, packets <= 1 um of cable; run record packet_calibration_20261124/wc.sh). The Figure 3h panel draws the
 shuffle-calibrated ratios of python/presynapse/packet_calibration_summary.py; the ratios here (observed packets vs local chance, full cohort)
 go to the panel's sidecar and the numbers.
 Rows (packets at feature / chance): own presynapse, own postsynapse, mitochondrion, branch point (nat prune_twigs 5 um),
@@ -8,13 +8,13 @@ bouton (k 1.5), near the nucleus (<= 10 um from the surface), caliber. Per row: 
 geodesic shift, K = 20) and the same-caliber chance (null pieces in the packet window's radius tercile); near nucleus
 also vs the same-soma-distance chance (pieces at the packet's geodesic distance from the soma +-1 um, anywhere).
 Ratio = sum over packets of observed / sum of chance (caliber: exp mean log ratio); 95% CI = 200 bootstraps over
-CELL TYPES (ASB 2026-11-11: resample types with replacement, each type's neurons as measured; FAFB cell_type, BANC
+CELL TYPES (types resampled with replacement, each type's neurons as measured; FAFB cell_type, BANC
 fafb_cell_type then cell_type; an untyped neuron is its own unit).
-AGREEMENT RULE (pre-stated 2026-11-11, before the values were re-read): a row is kept on the panel only if, for the main
+AGREEMENT RULE (stated before the values were read): a row is kept on the panel only if, for the main
 model (chance on the local cable), FAFB and BANC agree in direction (both > 1 or both < 1) AND |log2 FAFB - log2 BANC| < 1
 (fold estimates within 2x). Rows failing it are listed in wc_stats.txt and the report, not drawn. Bouton contrast: share of boutons vs of presynapse-free swellings that overlap a packet, Mantel-Haenszel risk
 ratio stratified by neuron x swelling cable tercile x peak-ratio tercile (k 1.3 / 1.5 / 2), bootstrap over neurons.
-Efferent neurons are excluded (ASB 2026-11-19; python/common/presyn_flow_rule.py): their own presynapses are incomplete.
+Efferent neurons are excluded (python/common/presyn_flow_rule.py): their own presynapses are incomplete.
 Writes data/derived/neurite_trunk/wc_features.csv, wc_bouton_contrast.csv, wc_summary.csv (per dataset: neurons, efferent
 exclusions, packets, share of NP-DCVs outside the soma zone in packets, packet cable), wc_stats.txt.
 """
@@ -109,7 +109,7 @@ def main():
         TYPE.clear(); TYPE.update({i: t for i, t in zip(tn.id, tn.cell_type) if isinstance(t, str) and t})
         P = pd.read_csv(f"{SRC}/wc_packets_{ds}.csv.gz", dtype={"id": str})
         N = pd.read_csv(f"{SRC}/wc_neurons_{ds}.csv.gz", dtype={"id": str})
-        # EFFERENT RULE (ASB 2026-11-19; python/common/presyn_flow_rule.py): the panel is about packets at own presynapses, and an
+        # EFFERENT RULE (python/common/presyn_flow_rule.py): the panel is about packets at own presynapses, and an
         # efferent neuron's axon leaves the dataset, so its own presynapses are incomplete -> the whole cohort drops efferents.
         N = N.assign(cell_type=N.id.map(TYPE))
         N, ex = drop_efferent(N, ds)

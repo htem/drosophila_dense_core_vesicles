@@ -1,8 +1,8 @@
-# --- S11 (was S12) cytoneme survey ---------
+# --- S11 cytoneme survey ---------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).
 # Inputs: data/derived/cytoneme_survey/cytoneme_survey_{types,run}_{fafb,banc}.{csv,json} (python/cytonemes/cytoneme_survey.py on the
 # final-chain NP tables, O2), cytoneme_mesh_check_fafb.csv (python/cytonemes/cytoneme_mesh_check.py). Skips with a warning when the
-# FAFB tables are absent. The 2026-11-10 laptop pilot (`fafb_pilot`) is never read here.
+# FAFB tables are absent. The pilot table (`fafb_pilot`) is never read here.
 local({
   put <- function(n, v, desc) df <<- add_row(df, n, v, "auto", desc)
   big <- function(v) format(v, big.mark = ",", trim = TRUE)

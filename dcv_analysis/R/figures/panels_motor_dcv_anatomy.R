@@ -2,59 +2,40 @@
 ########################################################################
 #### DCV-rich BANC motor neurons, tiled by the body part they move ####
 ########################################################################
-# THE SPECIFICATION, in three instalments, the third of which reverses part of the second.
+# Every DCV-rich BANC motor neuron type, as meshes, tiled by body-part effector, brain and VNC separated with
+# bancr::banc_decapitate, the brain zoomed to the GNG rather than the whole brain (most of which is blank).
 #
-#   2026-08-30 (ASB): "As figure_S19d we want a nat.ggplot of all the DCV-rich motor neuron types
-#     in BANC. Show the brain and vnc separately using bancr::banc_decapitate."
-#   2026-09-03 (ASB): "Figure_S6d need to just show DCV rich motor cell types (no longer color by
-#     DCV density), coloured by their body_part_effector. ... The brain and VNC should be scale
-#     matched."
-#   2026-09-22 (ASB): "enlarge the neuroanatomy images; zoom to the GNG rather than drawing the
-#     whole brain, most of which is blank; tile the space, facet on body-part effector, colour
-#     neurons by soma DCV density."
+#     What is drawn, one tile per (region x effector): the block's neuropil surface in grey, then
+#   that effector's neurons coloured by cell class. The brain block is framed on the SEZ rather than
+#     the whole brain. MN_SCALE_MATCHED sets whether the two blocks share one scale, with the measurement that
+#     shows what that costs.
 #
-# WHY THE THIRD IS NOT A CONTRADICTION OF THE SECOND, and why the 2026-09-03 argument still
-# stands. That instruction removed a DCV colour because effector WAS the colour channel: it was a
-# choice between two encodings for one channel, and DCV lost because every neuron here is
-# DCV-rich by the cell-type median, so the colourbar spent itself telling the reader that the
-# cells chosen for being DCV-rich are DCV-rich. The third instalment moves effector to the TILE,
-# which frees the channel, so nothing has to lose. The old argument still defeats a paper-wide
-# PERCENTILE domain, which is why this panel does not use one -- see .mn_bins(), where the
-# measurement that settles it is recorded.
-#
-# WHAT IS DRAWN, one tile per (region x effector): the block's neuropil surface in grey, then
-# that effector's neurons grouped by colour bin. The brain block is framed on the SEZ rather than
-# the whole brain, which is the zoom ASB asked for. MN_SCALE_MATCHED carries the one instruction
-# that could not be kept alongside that zoom, with the measurement that shows why.
-#
-# WHY DECAPITATE RATHER THAN SORT BY SOMA. `banc_decapitate` cuts GEOMETRY at y = 325000, so the
-# half of a neuron that leaves its own region is not drawn. Sorting whole neurons by soma
-# position alone would put a cord neuron's entire ascending arbour in the cord block. BOTH rules
-# are applied: the SOMA decides which block a neuron appears in (ASB, 2026-09-01 -- before that a
-# cord neuron's ascending arbour appeared in the brain tile carrying no soma and no vesicles,
-# which reads as "motor neurons in the brain with no DCVs"), and the CUT decides how much of it
-# is drawn there. A neuron therefore appears in exactly ONE tile.
+#     Why decapitate rather than sort by soma. `banc_decapitate` cuts geometry at y = 325000, so the
+#     half of a neuron that leaves its own region is not drawn. Sorting whole neurons by soma
+# position alone would put a cord neuron's entire ascending arbour in the cord block. Both rules
+# are applied: the soma decides which block a neuron appears in (otherwise a cord neuron's ascending arbour
+# would appear in the brain tile with no soma and no vesicles), and the cut decides how much of it
+# is drawn there. A neuron therefore appears in exactly one tile.
 #
 #   Rscript R/figures/panels_motor_dcv_anatomy.R
 suppressMessages({ library(dplyr); library(ggplot2); library(patchwork) })
 source("R/startup/load_light.R")
 if (!exists("dcv_decimate_any")) source("R/process/mesh_decimate.R")
 
-MN_FACES     <- 9000L    # 9000 (ASB: "must use neuron meshes not skeletons" -- the source is meshes; at fewer faces decimation makes them read as wireframe at drawn size)
+MN_FACES     <- 9000L    # meshes, not skeletons; at fewer faces decimation makes them read as wireframe at drawn size
 MN_BATCH     <- 20L      # ids per CloudVolume call
 MN_MIN_N     <- 10L      # effectors rarer than this are folded into "other"
-# OUT OF THE REPO (ASB, 2026-09-29). Was data/banc/mesh_cache, 2,330 files and 4.8 GB.
+# Outside the repo.
 MESH_DIR     <- dcv_mesh_cache("banc")
 
-#' Every DCV-rich BANC motor neuron. DCV-rich is a CELL-TYPE call on the median --
+#' Every DCV-rich BANC motor neuron. DCV-rich is a cell-type call on the median --
 #' never per neuron -- and the threshold is the one computed once in R/process/compute_threshold.R.
 .mn_select <- function() {
   .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # the DCV-rich call on soma NP-DCV density
   m <- banc.dcv %>%
     dplyr::filter(super_class %in% "motor", !is.na(banc_soma_dcv_density), banc_soma_dcv_density > 0)
-  # NEUROSECRETORY CELLS ARE NOT MOTOR NEURONS (ASB, 2026-08-31: "Some non-motor neurons seem
-  # to be plotted?"). banc_888 carries at least one abdomen_neurosecretory_cell with
-  # super_class == "motor"; a panel titled motor must not draw it. Excluded LOUDLY.
+  # Neurosecretory cells are not motor neurons: banc_888 carries at least one abdomen_neurosecretory_cell with
+  # super_class == "motor"; a panel titled motor must not draw it. Excluded loudly.
   nsec <- grepl("neurosecretory", dplyr::coalesce(as.character(m$cell_class), ""), ignore.case = TRUE) |
           grepl("neurosecretory", dplyr::coalesce(as.character(m$cell_sub_class), ""), ignore.case = TRUE)
   if (any(nsec)) {
@@ -70,7 +51,7 @@ MESH_DIR     <- dcv_mesh_cache("banc")
   d <- m %>% dplyr::filter(cell_type %in% rich$cell_type,
                            !is.na(banc_root_id), banc_root_id != "",
                            !is.na(banc_id), banc_id != "")
-  # the percentile is taken against EVERY scored BANC neuron, not against these
+  # the percentile is taken against every scored BANC neuron, not against these
   ref <- banc.dcv$banc_soma_dcv_density
   ref <- ref[is.finite(ref) & ref > 0]
   if (!length(ref)) stop("motor anatomy: no BANC DCV values to set the color scale")
@@ -78,7 +59,7 @@ MESH_DIR     <- dcv_mesh_cache("banc")
   eff <- d$body_part_effector
   eff[is.na(eff) | eff == ""] <- "unknown"
   keep <- names(which(table(eff) >= MN_MIN_N))
-  # FOLDED, AND SAID SO. 15 effectors is more than a small legend can carry legibly; the rare ones
+  # Folded, and said so. 15 effectors is more than a small legend can carry legibly; the rare ones
   # go to "other" and the caption names them, rather than quietly vanishing into a colour.
   d$effector <- ifelse(eff %in% keep, eff, "other")
   attr(d, "folded") <- sort(setdiff(unique(eff), keep))
@@ -129,62 +110,56 @@ MESH_DIR     <- dcv_mesh_cache("banc")
 }
 
 # ---------------------------------------------------------------------------------------------
-# THE GRID. One tile per (region x effector), not one tile per region. ASB, 2026-09-22:
-# "tile the space, facet on body-part effector". `facet_wrap` cannot do it -- nat.ggplot's
+# The grid. One tile per (region x effector), not one tile per region.
+# `facet_wrap` cannot do it: nat.ggplot's
 # geom_neuron builds each layer's data internally (X/Y/Z/group only) and installs its own fill
 # scale per call, so there is no facet variable in the data and a facet would replicate every
 # neuron into every panel. Every mesh gallery in this repo is patchwork tiles; so is this.
 #
-# THE REGION IS PART OF THE TILE KEY, not just the effector, because the two regions are drawn in
+# The region is part of the tile key, not just the effector, because the two regions are drawn in
 # different projections on different surfaces. `neck` is the only effector that straddles them
-# (8 brain, 9 cord, measured 2026-09-22), and it appears in both blocks with the region in its
-# name -- a silent split would read as two different populations.
-# 5 -> 6 columns (aesthetic review 2026-11-04): with 5, the three brain tiles and the key each sat on a
-# half-empty row and the panel drew in three rows. With 6 the brain row holds the key in its spare cells
-# and the six cord tiles fill the second row, so the panel is two rows of ONE grid (see the layout below).
+# (8 brain, 9 cord), and it appears in both blocks with the region in its
+# name: a silent split would read as two different populations.
+# 6 columns: the brain row holds the key in its spare cells and the six cord tiles fill the second row, so the
+# panel is two rows of one grid (see the layout below).
 MN_NCOL          <- 6L
 MN_LAB_IN        <- 0.20     # saved inches reserved at the top of each tile for its name
 MN_PAD           <- 1.04     # the window is the content bbox plus 2% on each side
 MN_BAR_NM        <- 100000   # the drawn scale bar, 100 um
-# Key names that would otherwise collide (aesthetic review 2026-11-04). BANC's `leg_motor_neuron` class does not
+# Key names that would otherwise collide. BANC's `leg_motor_neuron` class does not
 # say which leg -- its neurons sit in all three leg tiles -- while `hind_leg_motor_neuron` is a separate class, so
 # "leg" beside "hind leg" read as if the hind-leg tile should be brown. The classes are kept as BANC has them.
 MN_KEY_LABEL     <- c(leg_motor_neuron = "leg (unspecified)")
 
-# THE BRAIN FRAME IS THE SEZ BLOCK, NOT THE BRAIN (ASB, 2026-09-22: "zoom to the GNG rather than
-# drawing the whole brain, most of which is blank"). GNG alone is 229,474 nm wide in the front
-# projection and the proboscis and pharyngeal motor neurons run outside it, so the frame is the
-# GNG with the neuropils it is continuous with -- 284,315 nm, against 780,162 for the whole brain.
+# The brain frame is the SEZ block, not the brain (most of the whole brain would be blank). GNG alone is
+# 229,474 nm wide in the front projection and the proboscis and pharyngeal motor neurons run outside it, so the
+# frame is the GNG with the neuropils it is continuous with: 284,315 nm, against 780,162 for the whole brain.
 MN_BRAIN_REGIONS <- c("ITO_midbrain_GNG", "ITO_midbrain_PRW", "ITO_midbrain_SAD",
                       "ITO_midbrain_AMMC_L", "ITO_midbrain_AMMC_R")
 
-# ONE SCALE FOR BOTH BLOCKS, OR ONE PER BLOCK. THIS IS THE ONE PLACE THE TWO ASB INSTRUCTIONS
-# CANNOT BOTH HOLD, and the constant exists so the choice is one word rather than a rewrite.
+# One scale for both blocks, or one per block: scale matching and the GNG zoom cannot both hold, so the choice
+# is one switch.
 #
-#   2026-09-03: "The brain and VNC should be scale matched."
-#   2026-09-22: "zoom to the GNG rather than drawing the whole brain, most of which is blank."
-#
-# MEASURED, which is what makes them incompatible. Each block's window must hold its
-# own surface AND the neurons that leave it: the cord block spans 717,542 nm in x (the VNC
+#   Measured: each block's window must hold its
+#   own surface and the neurons that leave it: the cord block spans 717,542 nm in x (the VNC
 # neuropil is 512,743 and the leg and abdominal nerves run outside it), the brain block 343,188.
-# A shared window is therefore ~746,000 nm wide -- so the brain tiles would be framed 746,000 nm
+# A shared window is therefore ~746,000 nm wide, so the brain tiles would be framed 746,000 nm
 # across to show a 284,315 nm SEZ, which is 96% of the 780,162 nm whole-brain frame. Scale
-# matching does not merely cost some white space here; it CANCELS THE ZOOM ASB ASKED FOR.
+# matching does not merely cost some white space here; it cancels the zoom.
 #
-# Every tile carries a 100 um scale bar drawn in DATA coordinates, which makes the scale legible
+# Every tile carries a 100 um scale bar drawn in data coordinates, which makes the scale legible
 # without any nm-per-inch claim; the window widths are printed in the subtitle, the sidecar and
-# the legend. TRUE (ASB: "neuroanatomy facets need to be better aligned"): with FALSE each block's
+# the legend. TRUE, so the neuroanatomy facets align: with FALSE each block's
 # window is its own union-of-drawn-extent, so the brain tiles and the cord tiles run at different
 # nm-per-inch and the two rows do not register. TRUE sets `spanx[] <- max(spanx)`, which makes the
-# scales equal by construction. NB this fixes the SCALE, not the FRAMING: the centring is still per
+# scales equal by construction. This fixes the scale, not the framing: the centring is still per
 # block (`cx`, `cy` from each block's own window), so the tiles are the same size without being
-# registered to a common landmark; "aligned" could mean either, and the y centring has no switch.
+# registered to a common landmark; the y centring has no switch.
 MN_SCALE_MATCHED <- TRUE
 
-#' Neuron colour: the BANC `cell_class` (ASB, 2026-11-03: "Color neurons by cell class, rather than by
-#' DCV density"). The class labels are keys of settings/paper_colours.csv (type `cell_class`), so the
-#' palette lives in the one place colour is allowed to. Soma DCV density no longer colours anything
-#' here: every neuron belongs to a DCV-rich type by the selection, so the colour only restated it.
+#' Neuron colour: the BANC `cell_class`. The class labels are keys of settings/paper_colours.csv (type
+#' `cell_class`), so the palette lives in the one place colour is allowed to. Soma DCV density colours nothing
+#' here: every neuron belongs to a DCV-rich type by the selection, so the colour would only restate it.
 .mn_class_levels <- function(x) {
   lv <- names(sort(table(x), decreasing = TRUE))
   miss <- setdiff(lv, names(paper.cols))
@@ -192,32 +167,24 @@ MN_SCALE_MATCHED <- TRUE
   lv
 }
 
-#' The ORDER of the grid, head to tail (ASB, 2026-11-03: "Facet neuroanatomy into a grid. Arrangement is
-#' rather illogical"). Ranking by neuron count would put a different effector first in each
+#' The order of the grid, head to tail. Ranking by neuron count would put a different effector first in each
 #' block. Brain row, then the cord from the legs backwards, so a body part sits in the same place
 #' on every rebuild; `other` (effectors with fewer than MN_MIN_N neurons) closes each block.
 MN_ORDER <- list(brain = c("proboscis", "pharynx", "other"),
                  cord  = c("front_leg", "middle_leg", "hind_leg", "haltere", "abdomen", "other"))
 
-#' Project into the tile's drawn coordinates -- THE ROTATION BLOCK ONLY, NO TRANSLATION.
+#' Project into the tile's drawn coordinates: the rotation block only, no translation.
 #'
 #' This must match what `nat.ggplot` actually does, not what the matrix offers. Its
 #' `ggplot2_neuron_path.mesh3d` projects with `rotation_matrix[, 1:3] %*% t(vertices)`: it takes
-#' COLUMNS 1:3 and DROPS column 4, so the translation never enters the drawing. Every other mesh
+#' columns 1:3 and drops column 4, so the translation never enters the drawing. Every other mesh
 #' panel in this repo zeroes that column at the call site for the same reason
 #' (`panels_cluster_anatomy_gallery.R`, `panels_vnc_endocrine_gallery.R`, `fafb_mesh_fetch.R`).
-#'
-#' THIS DOCSTRING SAID THE OPPOSITE UNTIL 2026-09-22 -- "`rot` carries a translation that the vnc
-#' matrix uses ... so it has to be applied" -- and the code did apply it. `banc_rotation_matrices`
-#' has a zero translation for `front` and **(169877, 8135, -598)** for `vnc`, so the brain block
-#' was framed correctly and the CORD block's window sat 169,877 nm to the right of its own ink.
-#' With `coord_equal(expand = FALSE)` that clips: in the committed 13:35 asset the VNC surface was
-#' flush against the left edge of all five cord tiles with ~40% of each tile blank on the right,
-#' and the `cord abdomen` arbour was cut flat. Textual checks cannot see that; opening the panel
-#' can, and the tile I opened before committing was a BRAIN tile, where the translation is zero.
+#' `banc_rotation_matrices` has a zero translation for `front` and (169877, 8135, -598) for `vnc`, so applying it
+#' would shift the cord block's window 169,877 nm off its own ink and, with `coord_equal(expand = FALSE)`, clip it.
 #'
 #' A translation shifts `range()` by a constant and leaves `diff()` alone, so the spans, nm-per-inch
-#' and row heights below are all unaffected. Only the window's POSITION moves.
+#' and row heights below are all unaffected. Only the window's position moves.
 .mn_proj <- function(z, rot) {
   xyz <- tryCatch(nat::xyzmatrix(z), error = function(e) NULL)
   if (is.null(xyz) || !nrow(xyz)) return(NULL)
@@ -226,57 +193,48 @@ MN_ORDER <- list(brain = c("proboscis", "pharynx", "other"),
 
 #' One tile: the block's surface, then the neurons of one effector grouped by colour bin.
 #'
-#' GROUPED BY BIN, NOT DRAWN ONE BY ONE. `geom_neuron` takes a list and one colour, so 412 calls
+#' Grouped by bin, not drawn one by one. `geom_neuron` takes a list and one colour, so 412 calls
 #' become at most 7 per tile. It also installs its own `z` scale per call, which is why the key is
 #' drawn by hand below instead of being a guide: a tile with seven layers would otherwise carry
 #' seven colourbars titled "z", and `guides()` cannot suppress them because each is a scale.
 .mn_tile <- function(by_bin, cols, surf, rot, win, lab, sy_lab, bar) {
   p <- ggplot()
   if (!is.null(surf))
-    # AND THE GREY GOES BACK, in the same pass. "More opaque neurons" fails if the surface comes
-    # up with them -- on figure 5's axis the fix was as much about pushing the context back as
-    # about the subject. 0.20 -> 0.12.
+    # The grey surface is pushed back as the neurons are made more opaque: alpha 0.12.
     p <- p + ggrastr::rasterise(nat.ggplot::geom_neuron(x = surf, cols = c("grey90", "grey78"),
                                 rotation_matrix = rot, alpha = 0.12), dpi = 300)
   for (b in seq_along(by_bin)) {
     if (!length(by_bin[[b]])) next
     cc <- cols[[b]]
-    # STROKED, WHICH IS WHAT "MORE OPAQUE" ACTUALLY NEEDS (ASB: "neurons need to be more
-    # opaque"). At alpha 0.85 the tiles still read as faint dust, because `geom_neuron.mesh3d` is
-    # `geom_polygon(color = NA)`, so a 9,000-face neurite triangle -- ~100 nm in a tile spanning
-    # most of a brain -- is far under one pixel and antialiases away whatever the opacity. Raising
-    # alpha alone cannot fix a sub-pixel polygon. `dcv_stroked_neuron()` gives every triangle a
-    # visible minimum width; alpha to 0.95 with it.
+    # Stroked, so the neurons read as opaque: `geom_neuron.mesh3d` is `geom_polygon(color = NA)`, so a 9,000-face
+    # neurite triangle (~100 nm in a tile spanning most of a brain) is far under one pixel and antialiases away
+    # whatever the opacity. `dcv_stroked_neuron()` gives every triangle a visible minimum width; alpha 0.95 with it.
     #
-    # lw 0.06, MEASURED BY LOOKING. At 0.22 the neurons come back solid -- the stroke is
-    # per TRIANGLE, and a 9,000-face arbour at this tile size has enough of them that a heavy
-    # stroke fills the whole arbour into a blob and deletes the morphology the panel is for. The
-    # figure-5 axis panel uses 0.30 because its meshes are ~110,000 vertices drawn at 4.6 in; this
+    # lw 0.06, judged by eye: a heavier stroke fills the whole arbour into a blob and deletes the morphology the
+    # panel is for. The figure-5 axis panel uses 0.30 because its meshes are ~110,000 vertices drawn at 4.6 in; this
     # is a twelfth of that width. The stroke has to be sized to the drawn tile, not copied.
-    # GUARDED, because `dcv_stroked_neuron()` returns NULL for an object it cannot project and
-    # `ggrastr::rasterise(NULL)` dies with `UseMethod("rasterise", input)` -- an error naming the
+    # Guarded, because `dcv_stroked_neuron()` returns NULL for an object it cannot project and
+    # `ggrastr::rasterise(NULL)` dies with `UseMethod("rasterise", input)`, an error naming the
     # dispatch rather than the cause.
     .lay <- dcv_stroked_neuron(by_bin[[b]], rot, cc, alpha = 0.95, lw = 0.06)
     if (!is.null(.lay)) p <- p + ggrastr::rasterise(.lay, dpi = 300)
   }
   y1 <- win$y[2] + sy_lab
-  # THE TILE NAME LIVES INSIDE THE COORD, not in a plot title: these are sub-plots of a patchwork
+  # The tile name lives inside the COORD, not in a plot title: these are sub-plots of a patchwork
   # and `strip_plot_labels()` recurses into them, so a labs(title=) is present in the draft asset
-  # and GONE from the `_main` one the page draws. The band is the same number of NANOMETRES in
+  # and gone from the `_main` one the page draws. The band is the same number of nanometres in
   # every tile, so it costs the same inches everywhere and cannot bend the scale.
   p <- p +
     annotate("text", x = mean(win$x), y = y1 - sy_lab / 2, label = lab,
-             # HOUSE LADDER: 6 pt, the size the sibling mesh galleries (S19 a, e) name their tiles at;
+             # House ladder: 6 pt, the size the sibling mesh galleries (S19 a, e) name their tiles at;
              # larger sizes clip the longer names at the tile edge.
              size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black", hjust = 0.5, vjust = 0.5) +
     { if (!isFALSE(bar$draw)) annotate("segment", x = bar$x0, xend = bar$x0 + MN_BAR_NM, y = bar$y, yend = bar$y,
                                        linewidth = 0.4, colour = house_col("ink")) } +
-    # THE BAR IS LABELLED ON THE FIRST TILE (aesthetic review 2026-11-04: a bare line said nothing); every tile
-    # is at one scale, so one number serves the grid.
-    # LEFT of the bar, level with it: above it the label clipped at the tile edge and met the anatomy
-    # centred ABOVE the bar, upright mu (style spec 2026-11-09); was left of the bar
-    # RIGHT-ALIGNED to the bar's end (layout fix 2026-11-11): centred, the label is wider than the bar and the tile
-    # clipped it to "100 \u03bcr"; the bar ends 4% inside the tile edge, so a right-aligned label stays inside.
+    # The bar is labelled on the first tile; every tile is at one scale, so one number serves the grid.
+    # Centred above the bar, upright mu, clear of the tile edge and the anatomy.
+    # Right-aligned to the bar's end: centred, the label is wider than the bar and the tile
+    # clips it; the bar ends 4% inside the tile edge, so a right-aligned label stays inside.
     { if (isTRUE(bar$label)) annotate("text", x = bar$x0 + MN_BAR_NM, y = bar$y + bar$gap, label = "100 \u03bcm",
                                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black",
                                       hjust = 1, vjust = 0) } +
@@ -287,7 +245,7 @@ MN_ORDER <- list(brain = c("proboscis", "pharynx", "other"),
 
 #' The class key, drawn by hand as a cell of the grid rather than as a guide (see .mn_tile).
 #'
-#' LAID OUT IN INCHES of its own cell (aesthetic review 2026-11-04): it now sits in the brain row's spare cells,
+#' Laid out in inches of its own cell: it sits in the brain row's spare cells,
 #' which are wide and short, so the entries run in `n_col` columns of `n_row` lines with the title inline at
 #' the left rather than above. `w_in`/`h_in` are the cell's saved size; the coord maps one unit to one inch.
 .mn_key_tile <- function(lv, cols, w_in, h_in, n_row = 3L) {
@@ -295,7 +253,7 @@ MN_ORDER <- list(brain = c("proboscis", "pharynx", "other"),
   kd <- data.frame(i = seq_along(lv), lab = unname(lab), fill = factor(seq_along(lv)))
   title_w <- 0.75                                  # saved inches for "cell class"
   kd$col  <- (kd$i - 1L) %/% n_row
-  # COLUMNS AS WIDE AS THEIR LONGEST NAME (6 pt drawn = 9.6 pt saved, ~0.075 in per character), spread over
+  # Columns as wide as their longest name (6 pt drawn = 9.6 pt saved, ~0.075 in per character), spread over
   # the cell: equal columns put "leg (unspecified)" into the next column's swatch. 4 lines a column overprinted
   # their descenders in this short row, hence 3.
   need    <- tapply(nchar(kd$lab), kd$col, max) * 0.075 + 0.16
@@ -307,8 +265,7 @@ MN_ORDER <- list(brain = c("proboscis", "pharynx", "other"),
   ggplot() +
     geom_tile(data = kd, aes(x = x + 0.06, y = y, fill = fill), width = 0.12, height = 0.09) +
     house_text(data = kd, aes(x = x + 0.16, y = y, label = lab), hjust = 0, vjust = 0.5, colour = "black") +
-    # plain, at the entries' size (aesthetic review 2026-11-04: the bold title was decorative); the other key
-    # titles on this page ("enrichment vs whole atlas") are plain too
+    # plain, at the entries' size; the other key titles on this page ("enrichment vs whole atlas") are plain too
     annotate("text", x = 0.02, y = top, hjust = 0, vjust = 0.5, size = pt_size(HOUSE_PT$text),
              fontface = "plain", family = "Helvetica", label = "cell class") +
     scale_fill_manual(values = stats::setNames(cols, as.character(seq_along(lv)))) +
@@ -331,11 +288,10 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
   cls_cols <- unname(paper.cols[lv])
   d$bin <- match(d$cell_class, lv)   # colour index = cell class, most numerous first
 
-  # EACH NEURON IS DRAWN IN ONE TILE ONLY -- the one its SOMA is in (ASB, 2026-09-01), and its
+  # Each neuron is drawn in one tile only (the one its soma is in), and its
   # geometry is still cut at the decapitation plane so the half that leaves its own region is not
-  # drawn either. invert = TRUE keeps the BRAIN: measured 2026-09-02 on bancr's own surfaces,
-  # because the sign is not guessable from the argument's name and reasoning from the plane's
-  # normal got it wrong once (brain 8, nerve cord 0, on a page that still rendered).
+  # drawn either. invert = TRUE keeps the brain, checked on bancr's own surfaces,
+  # because the sign is not guessable from the argument's name.
   d$region <- ifelse(d$banc_region %in% "ventral_nerve_cord", "cord", "brain")
   rots <- list(brain = tryCatch(bancr:::banc_rotation_matrices[["front"]], error = function(e) diag(4)),
                cord  = tryCatch(bancr:::banc_rotation_matrices[["vnc"]],   error = function(e) diag(4)))
@@ -361,7 +317,7 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
   drawn <- !vapply(cut_ms, is.null, logical(1))
   if (!any(drawn)) stop("motor anatomy: every mesh cut to nothing -- check the `invert` sign")
 
-  # THE TILE ROSTER, ordered within each block by how many neurons it holds.
+  # The tile roster, ordered within each block by how many neurons it holds.
   d$tile <- paste(d$region, d$effector, sep = ":")
   roster <- d[drawn, ] %>% dplyr::count(region, effector, tile) %>%
     dplyr::mutate(ord = mapply(function(g, e) match(e, MN_ORDER[[g]]), region, effector)) %>%
@@ -370,7 +326,7 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
     stop("motor anatomy: effector(s) with no place in MN_ORDER: ",
          paste(roster$tile[is.na(roster$ord)], collapse = ", "))
 
-  # THE WINDOW, per block: the union of the block's surface and everything drawn in it, so every
+  # The window, per block: the union of the block's surface and everything drawn in it, so every
   # tile of a block frames the identical field and a reader can compare positions between them.
   .bbox <- function(pts) if (is.null(pts) || !nrow(pts)) NULL else
     list(x = range(pts[, 1], na.rm = TRUE), y = range(pts[, 2], na.rm = TRUE))
@@ -387,7 +343,7 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
   ok_win <- !vapply(win, is.null, logical(1))
   if (!any(ok_win)) stop("motor anatomy: no drawn extent in either block")
 
-  # THE SCALE. Per block by default; one scale for both under MN_SCALE_MATCHED -- see the header.
+  # The scale. Per block by default; one scale for both under MN_SCALE_MATCHED -- see the header.
   spanx <- vapply(win[ok_win], function(v) diff(v$x), numeric(1))
   spany <- vapply(win[ok_win], function(v) diff(v$y), numeric(1))
   if (MN_SCALE_MATCHED) spanx[] <- max(spanx)
@@ -397,25 +353,25 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
     win[[g]]$x <- cx + c(-1, 1) * spanx[[g]] * MN_PAD / 2
     win[[g]]$y <- cy + c(-1, 1) * spany[[g]] * MN_PAD / 2
   }
-  # nm per saved inch, PER BLOCK: every tile is the same width in inches, so a block's own x span
+  # nm per saved inch, per block: every tile is the same width in inches, so a block's own x span
   # sets its scale. Equal spans (MN_SCALE_MATCHED) make these equal by construction.
-  # SAVE WIDTH (lead, 2026-10-21): (slot - 8 pt tag gutter) / 0.625, so the panel is not shrunk at placement
+  # Save width: (slot - 8 pt tag gutter) / 0.625, so the panel is not shrunk at placement
   w       <- (slot_in - 8 / 72) / 0.625
   MARG_IN <- MN_NCOL * 2 * 2 / 72              # the 2 pt tile margins, MN_NCOL of them per row
   tile_w  <- (w - MARG_IN) / MN_NCOL
-  # KEPT, AND ITS ONE REMAINING USE IS LEGITIMATE. `nm_in` is analytic and therefore wrong about
-  # the DELIVERED scale (see the stats block below), but `sy_lab` only needs it to be
-  # SELF-CONSISTENT: the label band and the anatomy sit in the same coord and letterbox together,
+  # Kept, and its one remaining use is legitimate. `nm_in` is analytic and therefore wrong about
+  # the delivered scale (see the stats block below), but `sy_lab` only needs it to be
+  # self-consistent: the label band and the anatomy sit in the same coord and letterbox together,
   # so a band specified as a fixed number of inches stays a fixed number of inches whatever the
   # row delivers. Nothing outside this file may quote it.
   nm_in   <- vapply(win[ok_win], function(v) diff(v$x) / tile_w, numeric(1))
 
-  # THE LABEL BAND, in nanometres, is the same INCHES in every tile -- so it is a different number
+  # The label band, in nanometres, is the same inches in every tile -- so it is a different number
   # of nm per block whenever the blocks are at different scales. Computing it per block is what
   # keeps the anatomy's scale untouched by the band.
   sy_lab <- MN_LAB_IN * nm_in
 
-  # WHICH TILE CARRIES THE BAR (layout fix 2026-11-11): the first brain tile is too short, so its label ran into the
+  # Which tile carries the bar: the first brain tile is too short, so its label ran into the
   # proboscis meshes; the cord tiles have free space at bottom right except the front-leg tile, whose tail reaches it.
   # The second cord tile, else the first, else tile 1.
   cord_r <- which(roster$region != "brain"); bar_r <- if (length(cord_r) >= 2L) cord_r[2] else if (length(cord_r)) cord_r[1] else 1L
@@ -424,25 +380,23 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
     g <- roster$region[r]; e <- roster$effector[r]
     sel <- which(drawn & d$region == g & d$effector == e)
     by_bin <- lapply(seq_along(lv), function(b) cut_ms[sel[d$bin[sel] == b]])
-    # "brain: proboscis (31)" -- one separator, not a double space (aesthetic review 2026-10-21). "cord" kept
-    # short: this panel could not be re-rendered here (meshes not local), so the tile width is not re-checked.
-    # NO NEURON COUNT since the 2026-11-09 style pass (ASB panel rule: no n on panels); counts in the sidecar
+    # "brain: proboscis": one separator, not a double space. "cord" kept short.
+    # No neuron count (no n on panels); counts in the sidecar
     lab <- sprintf("%s: %s", if (g == "brain") "brain" else "cord", gsub("_", " ", e))
-    # BOTTOM-RIGHT (aesthetic review 2026-11-04): bottom-left left the bar floating in empty space beside the
-    # cord tiles and far left of the small SEZ render. Labelled once, on the first CORD tile, which has empty
+    # Bottom-right: bottom-left left the bar floating in empty space beside the
+    # cord tiles and far left of the small SEZ render. Labelled once, on the first cord tile, which has empty
     # space left of its bar (the first brain tile's SEZ render runs up to it).
     bar <- list(x0 = win[[g]]$x[2] - diff(win[[g]]$x) * 0.04 - MN_BAR_NM,
                 y  = win[[g]]$y[1] + diff(win[[g]]$y) * 0.05 + 0.05 * nm_in[[g]],   # + 0.05 in: room for the label's descender
-                # ONE BAR FOR THE GRID since the 2026-11-09 style pass (spec: one per gallery when every tile shares
-                # the scale, in the first tile, label above): nine bars, one labelled, before
+                # One bar for the grid: every tile shares the scale, so one bar in the first tile, label above
                 draw = r == bar_r, label = r == bar_r, gap = 0.03 * nm_in[[g]])
     tiles[[length(tiles) + 1L]] <- .mn_tile(by_bin, cls_cols, surfs[[g]], rots[[g]], win[[g]],
                                             lab, sy_lab[[g]], bar)
     labs_ord <- c(labs_ord, g)
   }
 
-  # THE GRID. A row's HEIGHT is its block's y window over its own x window -- that is how the
-  # brain tiles stay short instead of being padded to the cord's aspect. ONE design shares the
+  # The grid. A row's height is its block's y window over its own x window -- that is how the
+  # brain tiles stay short instead of being padded to the cord's aspect. One design shares the
   # column widths across every row, so the brain row's tile centres sit over the cord row's
   # columns. The key takes the brain row's spare cells (when there are at least two), else a cell
   # after the cord tiles. No `.` in the design (patchwork 1.3.2 mis-assigns every plot in a
@@ -519,18 +473,14 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
                sprintf("cord frame: banc_vnc_neuropil.surf (%s nm x %s nm)",
                        format(round(diff(win$cord$x)), big.mark = ","),
                        format(round(diff(win$cord$y)), big.mark = ",")),
-               # WINDOW WIDTHS, NOT nm-PER-INCH. An nm/in computed ANALYTICALLY -- `diff(win$x) /
-               # tile_w`, with `tile_w` derived from the saved width -- measured 14-21% wrong against
-               # the 100 um bars the panel itself draws, because `plot_layout(heights = )` takes
-               # RELATIVE heights: the set is normalised into whatever `h_main` gives, and
-               # `coord_equal` then letterboxes a row whose delivered height is short, shrinking
-               # the drawn tile in WIDTH too. So the inches the scale was computed from are not
-               # the inches delivered, and no arithmetic here can know that.
+               # Window widths, not nm-per-inch. An nm/in computed analytically (`diff(win$x) / tile_w`, with `tile_w` derived
+               # from the saved width) is 14-21% wrong against the 100 um bars the panel itself draws, because
+               # `plot_layout(heights = )` takes relative heights: the set is normalised into whatever `h_main` gives, and
+               # `coord_equal` then letterboxes a row whose delivered height is short, shrinking the drawn tile in width too.
                #
-               # A WINDOW WIDTH IS A PROPERTY OF THE DATA and cannot rot. And the panel never
-               # needed nm-per-inch to defend its scaling: the 100 um bar is drawn in DATA
-               # coordinates (`MN_BAR_NM`), so it is correct at whatever scale is delivered --
-               # it is self-calibrating, which is exactly what letterboxing cannot break.
+               # A window width is a property of the data and does not change. The 100 um bar is drawn in data
+               # coordinates (`MN_BAR_NM`), so it is correct at whatever scale is delivered: it is self-calibrating, which
+               # letterboxing cannot break.
                if (MN_SCALE_MATCHED)
                  sprintf(paste("scale: MATCHED -- both blocks share one window %s nm wide, and the",
                                "tiles are one grid of %d equal columns, so every tile is at one",

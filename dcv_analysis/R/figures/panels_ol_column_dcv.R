@@ -1,5 +1,5 @@
 # =============================================================================
-# FAFB visual-column DCV load: COMPUTE HELPERS ONLY, kept for R/text/numbers.R (s1l_ol_column_*).
+# FAFB visual-column DCV load: compute helpers only, for R/text/numbers.R (s1l_ol_column_*).
 # -----------------------------------------------------------------------------
 # No panel is drawn from this file. numbers.R (.ol_column_lr in R/text/numbers_orphan_panels.R) loads this
 # file's definitions and calls ol_column_dcv_table(write = FALSE) and .ol_lr_rho().
@@ -7,14 +7,14 @@
 # it / number of those neurons. The denominator is a count of cells, not of
 # reconstruction (a synapse-cloud denominator produces a false bright rim).
 # Two models: `cell` = whole-arbour cell-DCV detections (data/cache/dcv_counts.rds; a neuron
-# missing from it has ZERO detections); `soma` = somatic 3D vesicle count
+# missing from it has zero detections); `soma` = somatic 3D vesicle count
 # (fafb.meta$new_csv_dcv_3d_count; NA = never scored, so excluded).
 # Input: data/fafb/column_assignment.csv.gz. write = TRUE also writes OL_COL_OUT (untracked).
 # =============================================================================
 suppressMessages({ library(dplyr); library(readr) })
 
 OL_COL_CSV   <- "data/fafb/column_assignment.csv.gz"   # Codex per-neuron column assignment
-OL_CNT_CACHE <- "data/cache/dcv_counts.rds"            # per-neuron CELL-model detection counts
+OL_CNT_CACHE <- "data/cache/dcv_counts.rds"            # per-neuron cell-model detection counts
 OL_COL_OUT   <- "data/fafb/cell_dcv_ol_column_per_neuron.csv"
 
 #' Per-column mean DCVs per neuron, both detection models, from the Codex assignment.
@@ -26,9 +26,9 @@ ol_column_dcv_table <- function(write = FALSE) {
             "nothing faked.", call. = FALSE)
     return(NULL)
   }
-  # 18-digit root ids as CHARACTER (doubles lose precision); short ids get the 720575940 prefix
-  # read_csv_robust (R/startup/theme.R): readr 2.1.6 on O2 dies on this file with "cannot create std::vector
-  # larger than max_size()" and took numbers.R down with it (2026-10-28); the fallback is warned and keeps ids as text
+  # 18-digit root ids as character (doubles lose precision); short ids get the 720575940 prefix
+  # read_csv_robust (R/startup/theme.R): readr on O2 fails on this file with "cannot create std::vector
+  # larger than max_size()"; the fallback warns and keeps ids as text
   .rd <- if (exists("read_csv_robust")) read_csv_robust else readr::read_csv
   ca <- .rd(OL_COL_CSV, show_col_types = FALSE,
                         col_types = readr::cols(root_id = readr::col_character(),
@@ -41,7 +41,7 @@ ol_column_dcv_table <- function(write = FALSE) {
 
   out <- list()
 
-  # ---- CELL model: whole-arbour detections. Missing from the cache = zero detections.
+  # ---- Cell model: whole-arbour detections. Missing from the cache = zero detections.
   if (file.exists(OL_CNT_CACHE)) {
     cnt <- readRDS(OL_CNT_CACHE) %>% dplyr::mutate(root_783 = as.character(root_783))
     d <- ca %>% dplyr::left_join(cnt, by = "root_783") %>%
@@ -59,7 +59,7 @@ ol_column_dcv_table <- function(write = FALSE) {
             "written by panels_within_neuron_dcv.R).", call. = FALSE)
   }
 
-  # ---- SOMA model: per-neuron 3D vesicle count. NA = never scored, so excluded.
+  # ---- Soma model: per-neuron 3D vesicle count. NA = never scored, so excluded.
   if (exists("fafb.meta") && "new_csv_dcv_3d_count" %in% names(fafb.meta)) {
     sm <- fafb.meta %>%
       dplyr::transmute(root_783 = as.character(root_783),
@@ -85,7 +85,7 @@ ol_column_dcv_table <- function(write = FALSE) {
   tab
 }
 
-#' Left/right Spearman of a per-column measure over columns present in BOTH eyes, plus the
+#' Left/right Spearman of a per-column measure over columns present in both eyes, plus the
 #' reliability-restricted values. Warns and returns NA if too few columns.
 .ol_lr_rho <- function(d) {
   L <- d[d$hemisphere == "left",  c("p", "q", "per_neuron")]

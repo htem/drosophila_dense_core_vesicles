@@ -1,19 +1,19 @@
 # =============================================================================
 # kind_placement_panels.R -- supplement row (S12, "along the arbour"): does DCV appearance change where NP-DCVs sit, and do
-# two kinds made by one neuron go to different places? ON NO PAGE: R/figures/assemble_manuscript.R does not draw it.
+# two kinds made by one neuron go to different places? On no page: R/figures/assemble_manuscript.R does not draw it.
 #
 #   Rscript R/figures/kind_placement_panels.R      (from the repo root; system R; < 1 min)
 #
-# ROW (12 columns over PAGE_W; saved width house_w(cols / 12 * PAGE_W); printed height ROW_IN)
+# Row (12 columns over PAGE_W; saved width house_w(cols / 12 * PAGE_W); printed height ROW_IN)
 #   a cell_dcv_kinds_er_halves_combined (4)       calibre-matched ER (bands 1-2, axon) of the neuron's upper vs lower
 #                                                 half of each appearance variable, per neuron; random half = floor
-#   b cell_dcv_kinds_pair_similarity_combined (4) appearance similarity to the nearest OWN DCV vs the nearest OTHER-
-#                                                 neuron DCV at the same distance (amendment A2), surround-adjusted
+#   b cell_dcv_kinds_pair_similarity_combined (4) appearance similarity to the nearest own DCV vs the nearest other-
+#                                                 neuron DCV at the same distance, surround-adjusted
 #   c cell_dcv_kinds_twokind_shares_combined (4)  two-kind neurons: share of kind A in axon vs dendrite, and within
 #                                                 1 um of an own presynapse vs beyond
-# DATA data/derived/kind_placement/ kind_placement_q1_per_neuron.csv.gz, kind_placement_q1_summary.csv, kind_placement_pairs_summary.csv,
+# data data/derived/kind_placement/ kind_placement_q1_per_neuron.csv.gz, kind_placement_q1_summary.csv, kind_placement_pairs_summary.csv,
 #      kind_placement_twokind_shares.csv, kind_placement_twokind.csv (R/analysis/kind_placement.R)
-# HOUSE STYLE: theme_house(), 6 pt text via pt_size(HOUSE_PT$text), colours by name, FAFB vermillion / BANC slate.
+# House style: theme_house(), 6 pt text via pt_size(HOUSE_PT$text), colours by name, FAFB vermillion / BANC slate.
 # Charts are ggplot2 + theme_house (dodged horizontal boxes and faceted line pairs are not covered by the house chart
 # functions), as in R/figures/panels_presyn_loading.R. Positional framing only.
 # =============================================================================

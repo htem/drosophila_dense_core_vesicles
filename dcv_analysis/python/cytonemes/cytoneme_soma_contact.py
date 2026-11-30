@@ -23,8 +23,8 @@ CONTACT  a boundary voxel of the probe (own voxel with a 6-neighbour that is not
 NP-DCVs  each NP-DCV of the neuron (final-chain NP table) is snapped to the nearest probe voxel (<= 0.3 um) and inherits
          that segment's contact flags.
 
-    python cytoneme_soma_contact.py states  <out>                         read ASB's FlyWire states (O2 CAVE token)
-    python cytoneme_soma_contact.py probes  <ds> <probes.json> <out> <nproc> [<keep_segment_roots>]   measure prepared probes (built on the laptop)
+    python cytoneme_soma_contact.py states  <out>                         read the curated FlyWire states (CAVE token)
+    python cytoneme_soma_contact.py probes  <ds> <probes.json> <out> <nproc> [<keep_segment_roots>]   measure prepared probes
     python cytoneme_soma_contact.py matched <ds> <matched.csv> <out> <nproc>  pn probes of matched neurons (SWC here)
     python cytoneme_soma_contact.py called  <ds> <out> <nproc> <budget_s> [<priority_types>]  every called K=2 process
     python cytoneme_soma_contact.py siteprobes <out> <nproc>              cable at each state's crosshair (after states)
@@ -136,7 +136,7 @@ def measure(p, ds, S, getbox=fetch_box, keep_segments=False):
     path = p.get("path"); path = None if path is None or len(path) == 0 else np.asarray(path, float)
     if p["kind"] == "proc":
         reg = np.asarray(p["seeds"], float); pad = PAD_PROC_UM; dhi = D_HI_UM
-    elif p["kind"] == "site":                    # ASB's crosshair: own cable within SITE_UM of it, >= SITE_DLO_UM past the surface
+    elif p["kind"] == "site":                    # a state's crosshair: own cable within SITE_UM of it, >= SITE_DLO_UM past the surface
         reg = np.asarray(p["seeds"], float); pad = SITE_UM + 0.3; dhi = D_HI_UM
     else:
         if path is None:
@@ -437,7 +437,7 @@ def cmd_states(out):
     res = {}
     for sid in STATES:
         st = None
-        for tok in toks:                          # every secret is tried: one of them is stale (401 on 2026-11-11)
+        for tok in toks:                          # every secret is tried, as some may have expired
             r = requests.get(f"https://globalv1.flywire-daf.com/nglstate/{sid}", headers={"Authorization": f"Bearer {tok}"}, timeout=60)
             if r.ok:
                 st = r.json(); break
@@ -510,7 +510,7 @@ def cmd_vignette(out, idsfile, centre_root, ds="fafb"):
 
 
 def cmd_sites(out, centres, n_hl=3):
-    """EM sites and mesh ids for the vignette. highlighted.csv (staged): id, state, x, y, z (crosshair nm) of ASB's
+    """EM sites and mesh ids for the vignette. highlighted.csv (staged): id, state, x, y, z (crosshair nm) of the states'
     highlighted segments. Mesh ids: every neuron within 100 nm (soma or any compartment) of the centre neurons' process
     and site probes, plus the highlighted ones. EM sites: each state crosshair, and for each site/process probe of a
     centre neuron the soma-contact segments with each highlighted neuron (3 per pair, 20/50/80% of the contact's geodesic
@@ -550,7 +550,7 @@ def cmd_sites(out, centres, n_hl=3):
 
 def cmd_siteprobes(out, nproc, ds="fafb"):
     """One 'site' probe per (state, selected surveyed neuron of the source type): own cable within SITE_UM of the state's
-    crosshair, >= SITE_DLO_UM past the soma surface (ASB's views sit ~1 um past the spherical surface, inside the 1 um the
+    crosshair, >= SITE_DLO_UM past the soma surface (the state views sit ~1 um past the spherical surface, inside the 1 um the
     process probes leave out). Writes highlighted.csv (every selected segment of every state) for cmd_sites."""
     import pyarrow.parquet as pq
     st = json.load(open(os.path.join(out, "states_summary.json")))

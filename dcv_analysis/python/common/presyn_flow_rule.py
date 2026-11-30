@@ -1,5 +1,5 @@
-"""Paper-wide rule (ASB 2026-11-19): "efferent neurons should not be used in analyses that focus on presynapses, since
-their axons are missing from the dataset." Python twin of R/startup/presyn_flow_rule.R (same constant, same raw metadata
+"""Paper-wide rule: efferent neurons are left out of analyses that focus on their own presynapses, because their axons
+are missing from the dataset. Python twin of R/startup/presyn_flow_rule.R (same constant, same raw metadata
 files). flow == "efferent" in data/banc/banc_888_meta.feather (banc_888_id, root_id) / data/fafb/fafb_783_meta.feather (fafb_783_id).
 
     from common.presyn_flow_rule import efferent_ids, drop_efferent, rule_line

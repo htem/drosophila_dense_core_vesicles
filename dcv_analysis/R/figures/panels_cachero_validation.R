@@ -2,31 +2,31 @@
 # Cachero et al. 2026 VNC transcriptome x BANC DCV — hemilineage validation
 # -----------------------------------------------------------------------------
 # The Cachero atlas gives per-hemilineage neuropeptide expression (mature VNC
-# neurons); BANC gives per-hemilineage soma DCV COUNT. Hemilineage is the
+# neurons); BANC gives per-hemilineage soma DCV count. Hemilineage is the
 # shared key. Validation question: does a hemilineage's DCV count track its
-# EXPECTED neuropeptide expression? If DCV predictions are meaningful, high-DCV
+# expected neuropeptide expression? If DCV predictions are meaningful, high-DCV
 # hemilineages should be the peptide-expressing ones.
 #
-# HONEST NAMING. The headline x-axis metric is not "the most-prevalent
+# Honest naming. The headline x-axis metric is not "the most-prevalent
 # neuropeptide per hemilineage" in general: that peptide is **Nplp1 in 33/34 hemilineages**, so the
 # metric is Nplp1 prevalence and is labelled as such — it is one broad DCV cargo, not a
 # generic peptidergic score. The aggregate readouts (all 34 neuropeptides, per-cell maxima,
 # processing machinery) are screened with multiplicity correction, bootstrap intervals and
 # a sequencing-depth control in panels_cachero_metric_comparison.R.
 #
-# IMPORTANT (ASB): unlike fast-transmitter identity — which is unitary and
-# hemilineage-restricted (Lacin et al. 2019) — neuropeptide expression is NEITHER
+# Important: unlike fast-transmitter identity — which is unitary and
+# hemilineage-restricted (Lacin et al. 2019) — neuropeptide expression is neither
 # restricted nor unitary: every hemilineage co-expresses several peptides and
-# nplp1/arc1 are near-universal. But a peptide CAN be unique to a hemilineage.
+# nplp1/arc1 are near-universal. But a peptide can be unique to a hemilineage.
 #
 # ...and that last point is where the first pass over-claimed. A "hemilineage-restricted"
 # call made at a single arbitrary expression cutoff (frac_expr > 0.2) is not a finding: a
 # label permutation returns exactly as many such hits as we observe (5 vs a null mean of
 # 5.0), because "above the cutoff in exactly one hemilineage" is a statement about a
 # peptide's overall sparsity, not about specificity, and the z > 2 filter is then automatic.
-# Worse, the hit LIST turns over almost completely between cutoffs (0.10 -> amn/Ccap/Dh44/
+# Worse, the hit list turns over almost completely between cutoffs (0.10 -> amn/Ccap/Dh44/
 # Mip/Ms, 0.20 -> AstA/AstC/ITP/Lk/Mip). So the call is now made robustly: a peptide is
-# restricted only if it is confined to one hemilineage across a MAJORITY of cutoffs AND is
+# restricted only if it is confined to one hemilineage across a majority of cutoffs and is
 # at least 2-fold more prevalent there than in the runner-up hemilineage. Three survive, and only
 # ITP -> 27X and Mip -> 10B clear 3-fold; AstC -> 27X sits right on the 2-fold bar.
 #
@@ -42,40 +42,33 @@
 # =============================================================================
 source("R/startup/load_light.R")
 if (!exists(".hx_log_labels")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
-# patchwork must be ATTACHED, not just available: panel (b) composes with `pB1 | pB2`, and
+# patchwork must be attached, not just available: panel (b) composes with `pB1 | pB2`, and
 # `|` is an S3/S7 operator method that only dispatches once the package is on the search
 # path. `patchwork::plot_annotation()` works either way, which is what hid this -- the file
 # ran under the full startup, which attaches patchwork, and failed under load_light.
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(readr)
                    library(ggrepel); library(patchwork) })
 
-# THE X AXIS IS THE PAPER'S RULE: the SWITCH TERM, the fraction of a hemilineage's cells in which
+# The X axis is the PAPER'S rule: the switch term, the fraction of a hemilineage's cells in which
 # Nplp1 is detected after thinning to a common 2,817 UMI -- the same quantity, on the same cells,
 # that panel (a) draws as a regional rate.
 #
-# READ, NOT RECOMPUTED. The rate comes from the calibration producer's own per-population output
+# Read, not recomputed. The rate comes from the calibration producer's own per-population output
 # so that this panel and panel (a) cannot disagree about what the rule calls: one thinning draw,
 # one depth, one definition. Recomputing it here from the per-cell cache would give a second
 # answer differing by the RNG.
 #
-# WHAT THIS COSTS, stated because it is a real loss. The by-stage metrics table carries ten
-# machinery genes and NOT Nplp1, so the x error bars -- the spread of the score across pupal
+# What this costs, stated because it is a real loss. The by-stage metrics table carries ten
+# machinery genes and not Nplp1, so the x error bars -- the spread of the score across pupal
 # stages -- cannot be computed for this axis and are omitted rather than drawn at zero width.
 # The cerebral arm goes the same way for the same reason. Adding mean_Nplp1 to
 # cachero_hemilineage_metrics_by_stage.csv would restore both.
 SWITCH_RATES <- "data/derived/single_cell/three_region_rule_predicted_rates.csv"
 SWITCH_SCORE <- "Nplp1"
 SWITCH_REGION <- "nerve cord"
-# COLOURS COME FROM settings/paper_colours.csv, NOT FROM LITERALS (ASB, 2026-09-28: "Make sure
-# all colours in this figure are chosen from paper_colours.csv in settings/, to keep the palette
-# consistent."). The greys below were hardcoded R colour names -- "grey55", "black" and so on --
-# which meant this figure's furniture drifted from every other figure's by a few percent lightness
-# and could not be restyled centrally. Each was mapped to the palette's NEAREST PURPOSE-NAMED
-# NEUTRAL by RGB distance, restricted to the nine labels whose NAME is furniture (ink, near_black,
-# dark_grey, light_grey_label, reference_grey, mid_grey, line_grey, structural_grey, pale_grey).
-# The restriction matters: the nearest entry by distance alone was often a domain term that happens
-# to be grey -- "weak", "medium", "nucleus", "5th" -- and paper_col("weak") on an axis line would
-# tell the next reader it meant a weak connection. Mapping and distances in the 2026-09-28 commit.
+# Colours come from settings/paper_colours.csv, not from literals, so the panels are consistent and can be
+# restyled centrally. Each grey is mapped to the palette's nearest purpose-named key, restricted to purpose names:
+# the nearest entry by distance alone is often a domain term that happens to share the hex.
 .switch_rate <- function() {
   if (!file.exists(SWITCH_RATES)) {
     warning("panels_cachero_validation: ", SWITCH_RATES, " is absent, so the x axis CANNOT be ",
@@ -105,24 +98,24 @@ RESTRICT_MIN_CUTS <- 3      # confined to one hemilineage at >= this many cutoff
 RESTRICT_MIN_RATIO <- 2     # and >= this fold prevalence over the runner-up hemilineage
 
 # `slot_in` is the width panel (a) will occupy on the assembled page. It exists because
-# this builder used to write panel (a) with a bare `ggsave(width = 9)`: no `_main` asset,
-# no `.labs.tsv`, so the figure drew the DRAFT asset -- title, four-line subtitle, a
+# save_panel(), not a bare `ggsave()`: without it there is no `_main` asset,
+# no `.labs.tsv`, so the figure drew the draft asset -- title, four-line subtitle, a
 # five-line statistics block and a three-line caption -- inside a 2.5 in slot, where all
-# of it was a grey smear (ASB, 2026-08-04). It now goes through `save_panel()` like every
+# so the panel goes through `save_panel` like every
 # other panel: the text moves to the sidecar and thence to the legend, and the page keeps
 # only the plot. Saved at slot_in / 0.625 so the type lands at the house scale.
 build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 5000,
-                                     # HALF WIDTH again (ASB, 2026-09-16: "fig 2, a and b in
+                                     # Half width (fig 2, a and b in one row):
                                      # one row"). It had the row to itself for one day. A slot
-                                     # change is a RE-SAVE, not a re-slot -- PANEL_SCALE fixes
+                                     # change is a RE-save, not a re-slot -- PANEL_SCALE fixes
                                      # the saved width at slot / 0.625 at both ends.
                                      slot_in = PAGE_W / 2, seed = 1) {
   outdir <- "figures/figure_1/links"; dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
-  # SEEDED: this panel BOOTSTRAPS the confidence intervals it draws -- six `sample(x, n, TRUE)`
+  # Seeded: this panel bootstraps the confidence intervals it draws -- six `sample(x, n, TRUE)`
   # calls inside `replicate(200, ...)` -- and nothing here called set.seed(), so the intervals on
-  # figure 3(b) were a different realisation on every rebuild. Found by sweeping for the same
+  # figure 3(b) would be a different realisation on every rebuild.
   # defect after panels_dcv_extrasynaptic_clusters.R turned out to have set.seed() in a branch
-  # production never takes (2026-09-03). Unlike that one, these values are DRAWN, so the figure
+  # production never takes. Unlike that one, these values are drawn, so the figure
   # itself moved between builds.
   set.seed(seed)
   wA <- .hx_w(slot_in)
@@ -132,15 +125,15 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
 
   # --- BANC per-hemilineage soma DCV (VNC) ---
   VNC_SC <- c("ascending", "ventral_nerve_cord_intrinsic", "intrinsic", "motor", "visceral_circulatory", "ascending_visceral_circulatory")
-  # `banc_soma_dcv_density` here holds SOMA NP-DCV DENSITY, the metric the DCV-rich cut drawn on (a) is fitted on
-  # (thr$density_col_banc): one metric for the axis, the cut and every statistic beside them
+  # `banc_soma_dcv_density` here holds soma NP-DCV density, the metric the DCV-rich cut drawn on (a) is fitted on
+  # (thr$density_col_banc: one metric for the axis, the cut and every statistic beside them
   bc <- banc.dcv %>% mutate(super_class = ifelse(super_class == "ascending_visceral_circulatory", "visceral_circulatory", super_class),
                             banc_soma_dcv_density_all = banc_soma_dcv_density,
                             banc_soma_dcv_density = .data[[dcv_rich_density_col("banc")]])
   is_vnc <- (if ("banc_region" %in% names(bc)) grepl("nerve_cord|vnc|ventral", bc$banc_region, ignore.case = TRUE) else FALSE) | bc$super_class %in% VNC_SC
-  # DCV COUNT, NOT DENSITY, FOR EVERY TRANSCRIPTOME COMPARISON (ASB, 2026-08-21: "All DCV
+  # DCV count, not density, for every transcriptome comparison here:
   # detection to transcriptome analyses should use DCV count not DCV density"). The reason is
-  # ASB's own: "the transcriptomes are not normalised by the cell volume". A transcriptomic
+  # the transcriptomes are not normalised by the cell volume. A transcriptomic
   # peptide score is a per-cell quantity, so the comparable EM quantity is how many vesicles
   # the cell carries -- dividing by soma volume introduces a normalisation the other side of
   # the comparison does not have, and a hemilineage of large cells is then penalised for being
@@ -149,11 +142,11 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                           !is.na(banc_soma_dcv_count), banc_soma_dcv_count > 0,
                           !is.na(hemilineage), !hemilineage %in% c("", "TBD", "NA")) %>%
     group_by(hemilineage) %>%
-    # DENSITY ALONGSIDE COUNT (external review M1, 2026-09-09). Downstream consumers pair this
+    # Density alongside count. Downstream consumers pair this
     # against per-cell expression, which is a concentration, so they need the intensive quantity;
     # count is kept because (a)'s y axis and the sensitivity analysis still use it.
-    # y IS DENSITY (external review M1, ASB 2026-09-09). x is mean cp10k -- a CONCENTRATION --
-    # so a vesicle TOTAL on y imported soma size: median soma DCV count correlates with median
+    # y is density. x is mean cp10k -- a concentration --
+    # so a vesicle total on y imported soma size: median soma DCV count correlates with median
     # soma volume at rho +0.92 across cord hemilineages, against +0.56 for density. The count is
     # still computed, written to the summary file and reported as the sensitivity analysis.
     summarise(banc_n = dplyr::n(), banc_med_dcv = median(banc_soma_dcv_density, na.rm = TRUE),
@@ -161,13 +154,13 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
               banc_med_dcv_density = median(banc_soma_dcv_density, na.rm = TRUE),
               banc_med_dcv_density_all = median(banc_soma_dcv_density_all, na.rm = TRUE),
               banc_pct_pep = mean(!is.na(known_peptides) & known_peptides != ""),
-              # ASB: mark hemilineages that CONTAIN efferent neurons, so the reader can see
+              # Hemilineages that contain efferent neurons are marked, so the reader can see
               # which ones leave the CNS. Efferent by flow, or by super_class where flow is
               # missing -- the same union rule peptidergic_classes.R uses.
-              # THE INTERVAL MUST BOOTSTRAP THE QUANTITY THE POINT SHOWS. It bootstrapped
-              # `banc_soma_dcv_count` while `banc_med_dcv` above is the median DENSITY -- so the
-              # panel drew density points with COUNT error bars on one log axis. Found in the
-              # 2026-09-16 aesthetic review, by looking: the points sit at 3e-03 to 1e-02 and the
+              # The interval must bootstrap the quantity the point shows. It bootstrapped
+              # `banc_soma_dcv_count` while `banc_med_dcv` above is the median density -- so the
+              # panel drew density points with count error bars on one log axis. Found in the
+              # the points sit at 3e-03 to 1e-02 and the
               # bars at 1e+02 to 1e+04, which is why the y axis spanned six decades to hold both
               # and the bars rendered as unreadable specks far above their own points.
               # It is the leftover half of the switch the comment above describes -- the panel
@@ -181,9 +174,9 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
               .groups = "drop") %>%
     filter(banc_n >= min_n_banc)
 
-  # WRITTEN OUT, because figure 3(c) needs the SAME y and must not build its own. (c) originally
+  # Written out, because figure 3(c) needs the same y and must not build its own. (c) originally
   # took `banc_med` from the external cachero_machinery_vs_banc_dcv.csv, which is a soma DCV
-  # DENSITY -- so the panel that says "follow on from (b)" was correlating against a different
+  # density, so a panel that "follows on from (b)" would be correlating against a different
   # quantity from (b), and against the convention stated in the comment above. Exporting the
   # aggregate is the fix that cannot drift: there is one definition of a hemilineage's DCV count
   # and both panels read it.
@@ -191,7 +184,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   dir.create(dirname(.bh_out), showWarnings = FALSE, recursive = TRUE)
   readr::write_csv(banc_h %>% dplyr::select(hemilineage, banc_n,
                                             banc_med_dcv = banc_med_dcv_count,
-                                            # ALL-DCV density, as before: the gene scans and S7 read this file and
+                                            # All-DCV density, as before: the gene scans and S7 read this file and
                                             # are not on the NP-DCV metric (only the cut-drawing panel (a) is)
                                             banc_med_dcv_density = banc_med_dcv_density_all), .bh_out)
   message("  wrote ", .bh_out, " (", nrow(banc_h), " nerve-cord hemilineages, median soma DCV COUNT and DENSITY)")
@@ -213,18 +206,18 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
 
   # per-hemilineage sequencing depth + the sibling-lineage cluster key (attacks: depth, pseudoreplication)
   #
-  # THE AXIS IS THE PAPER'S RULE, AND THE RULE IS NOW THE PROCESSING TRIO -- amon (the PC2
+  # The axis is the PAPER'S rule, and the rule is now the processing trio -- amon (the PC2
   # convertase), 7B2 (the chaperone amon cannot fold without) and Pal2 (the amidating enzyme),
-  # as a geometric mean. ASB, 2026-09-21: *"Whatever rule is used for 2a, should be the X axis
+  # as a geometric mean. The x axis is whatever rule figure 2a uses:
   # of b, and used in d. and f."* Figure 2(a) adopted the trio that day
   # (data/derived/FIG2A_TRIO_REBUILD.md), so this axis follows it rather than carrying a rule of its
   # own.
   #
-  # WHY THESE THREE GENES. amon alone is the single best predictor of the connectome's DCV-rich
-  # call (AUC 0.820 against 0.527 for geo3(amon, svr, Cadps)), because Cadps runs the OTHER WAY
+  # Why these three genes. amon alone is the single best predictor of the connectome's DCV-rich
+  # call (AUC 0.820 against 0.527 for geo3(amon, svr, Cadps)), because Cadps runs the other way
   # (rho -0.33 with DCV count where amon is +0.58; on the 32 matched cord hemilineages Cadps
   # -0.389 and svr +0.225 against soma DCV density, where amon is +0.583), so averaging it in
-  # cancels signal. The trio EXCLUDES Cadps and svr: every member points the same way (Pal2
+  # cancels signal. The trio excludes Cadps and svr: every member points the same way (Pal2
   # +0.761, 7B2 +0.636, amon +0.583 on this panel's own units), so the composite pools signal.
   # Nplp1 prevalence and the other single genes are kept in the statistics block for comparison.
   geo3 <- function(a, b, c) {
@@ -238,21 +231,21 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     exp(rowMeans(log(v)))
   }
   # one definition of the rho this panel quotes, so the audit table below cannot compute it a
-  # different way from the drawn statistic. Default y is the DRAWN y.
+  # different way from the drawn statistic. Default y is the drawn y.
   sp_ <- function(x, y = NULL) suppressWarnings(stats::cor(
     x, if (is.null(y)) m$banc_med_dcv else y, method = "spearman", use = "complete.obs"))
-  # THE MACHINERY COMPOSITE IS SUMMED ACROSS PUPAL STAGES, not read from the pooled file: data with
+  # The machinery composite is summed across pupal stages, not read from the pooled file: data with
   # time points are averaged across replicates and summed across time, on a hemilineage basis (the
   # same recipe as for the optic atlas).
   #
-  # WHY IT MATTERS HERE, measured: `VNC.neurons.loom` has four stages and the capture is uneven by
+  # Why it matters here, measured: `VNC.neurons.loom` has four stages and the capture is uneven by
   # 2.7x -- 68,185 / 100,678 / 37,711 / 86,342 mature cells at 6 / 24 / 36 / 48 h APF. The pooled
-  # file weights every hemilineage by how many of ITS cells landed in each stage, so a hemilineage
-  # sampled heavily at 24 h was largely a 24 h measurement and the panel said nothing about it.
+  # file weights every hemilineage by how many of its cells landed in each stage, so a hemilineage
+  # sampled heavily at 24 h would be largely a 24 h measurement.
   # Summing per stage gives each stage equal footing.
   #
-  # PER GENE FIRST, THEN THE COMPOSITE. geo3 of stage-summed genes is NOT the sum of per-stage
-  # geo3s, and `kurmangaliyev_v11a_types.py` sums per GENE -- so per-gene-then-composite is what
+  # Per gene first, then the composite. geo3 of stage-summed genes is not the sum of per-stage
+  # geo3s, and `kurmangaliyev_v11a_types.py` sums per gene -- so per-gene-then-composite is what
   # keeps the cord and optic arms comparable. Getting this order wrong would silently make the two
   # arms different statistics wearing the same axis label.
   by_stage <- readr::read_csv(dcv_ext("cachero_et_al_2026",
@@ -267,23 +260,22 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                      amon = sum(mean_amon, na.rm = TRUE),
                      Pal2 = sum(mean_Pal2, na.rm = TRUE),
                      `7B2` = sum(mean_7B2, na.rm = TRUE),
-                     # svr and Cadps are no longer on the axis (see the history above) but stay
-                     # SUMMED here, because the sidecar reports each retired member's own rho
+                     # svr and Cadps are not on the axis but stay summed here, because the sidecar reports each former member's own rho
                      # against the drawn y -- that is what makes "the trio excludes Cadps
                      # because Cadps runs the other way" a measurement in the file rather than
                      # an assertion in a comment.
                      svr  = sum(mean_svr,  na.rm = TRUE),
                      Cadps = sum(mean_Cadps, na.rm = TRUE), .groups = "drop") %>%
-    # THE RULE, AS A CONTINUOUS SCORE. Panel (a) needs a per-cell CALL (">= 2 of 3 detected"
-    # after thinning) because it draws a RATE; this panel is a scatter of one point per
+    # The rule, as a continuous score. Panel (a) needs a per-cell call (">= 2 of 3 detected"
+    # after thinning) because it draws a rate; this panel is a scatter of one point per
     # hemilineage against median soma DCV density, so it takes the trio's continuous form --
     # the geometric mean of mean cp10k. Both forms were measured on these 32 hemilineages
-    # before choosing, and the choice is NOT the rho-maximising one: see .rule_form_audit()
+    # before choosing, and the choice is not the rho-maximising one: see .rule_form_audit()
     # below, which writes both into the sidecar.
-    # `mach` is now JOINED from the calibration output, not computed from the trio here.
+    # `mach` is now joined from the calibration output, not computed from the trio here.
     dplyr::select(h, n_stages, amon, Pal2, `7B2`, svr, Cadps) %>%
     dplyr::inner_join(.switch_rate(), by = "h") %>%
-    # depth and n_mature stay POOLED: they are properties of the sampling, not of expression, and
+    # depth and n_mature stay pooled: they are properties of the sampling, not of expression, and
     # summing a median nUMI across stages would be meaningless.
     dplyr::left_join(pooled %>% transmute(h = norm_h(hemilineage), med_nUMI, n_mature), by = "h")
   if (any(depth$n_stages < 2))
@@ -292,20 +284,20 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
             call. = FALSE)
   message("  machinery composite summed over stages: ", nrow(depth), " hemilineages, ",
           paste(range(depth$n_stages), collapse = "-"), " stages each")
-  # ASB: error bars in BOTH dimensions. The two come from different sources and the panel says so
+  # Error bars in both dimensions. The two come from different sources and the panel says so
   # rather than implying one kind of uncertainty.
-  #   x -- spread of the machinery composite ACROSS PUPAL STAGES for that hemilineage. There is
+  #   x -- spread of the machinery composite across pupal stages for that hemilineage. There is
   #        no per-cell value in the summary, so a sampling SE on the mean is not available; the
   #        across-stage spread is what the data can honestly support, and it is labelled as that.
-  #   y -- bootstrap CI of the median soma DCV COUNT across the hemilineage's BANC neurons,
+  #   y -- bootstrap CI of the median soma DCV count across the hemilineage's BANC neurons,
   #        i.e. real sampling error.
-  # THE x ERROR BARS ARE NOW OMITTED, and that is deliberate (2026-09-28). The comment below
+  # The x error bars are now omitted, and that is deliberate. The comment below
   # states the governing rule -- the SE must follow the axis, or the bar is the spread of a
   # quantity the panel does not draw, which is exactly the M8 defect. The axis is now Nplp1
-  # detection, and cachero_hemilineage_metrics_by_stage.csv carries ten machinery genes but NOT
-  # Nplp1, so the across-stage spread of the DRAWN quantity cannot be computed. Leaving the trio's
-  # spread in place would re-commit M8 with a new gene. Restoring the bars means adding
-  # mean_Nplp1 to that table upstream; until then the panel draws y error bars only and the
+  # detection, and cachero_hemilineage_metrics_by_stage.csv carries ten machinery genes but not
+  # Nplp1, so the across-stage spread of the drawn quantity cannot be computed. Leaving the trio's
+  # spread in place would repeat the error with a new gene. Drawing x bars needs
+  # mean_Nplp1 in that table upstream; without it the panel draws y error bars only and the
   # sidecar says so.
   stage_sd <- NULL
   .stage_sd_unavailable <- TRUE
@@ -316,46 +308,46 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   if (nrow(m) < 5) { message("too few matched hemilineages; check hemilineage naming."); print(m); return(invisible(m)) }
   readr::write_csv(m, dcv_ext("cachero_et_al_2026", "cachero_banc_hemilineage_join.csv"))
 
-  # ---- THE CEREBRAL ARM (ASB, 2026-08-28: "there are a small number of cross-mapped
+  # ---- the cerebral arm: a small number of cross-mapped
   # hemilineages for brain, from allen, that could be used, can they be co-plotted on this
   # plot?") -----------------------------------------------------------------------------------
   #
-  # Yes, and "a small number" is right: THIRTEEN of the 55 hemilineages in Clowney GSE298900
+  # Yes, and "a small number" is right: thirteen of the 55 hemilineages in Clowney GSE298900
   # carry a name BANC also uses (ALLv1, ALv2, AOTUv2, CLp1, LB7, LHa2, PSa1, SLPal5, SLPpl3,
   # SLPpm2, SMPad2, VESa1, VLPl1orVLPl5); the rest are numeric cluster ids with no connectome
   # counterpart.
   #
-  # THEY GO ON THE SAME AXIS BECAUSE THE STATISTIC AND THE UNIT ARE THE SAME, checked rather
-  # than assumed. Unit: a hemilineage, not a cell type. Statistic: geo3 over the PROCESSING
-  # TRIO -- the same three genes, in the same order, as the cord arm above (2026-09-21; it was
-  # geo3(mean_amon, mean_svr, mean_Cadps) until then, and had to follow the cord because the
+  # They GO on the same axis because the statistic and the unit are the same, checked rather
+  # than assumed. Unit: a hemilineage, not a cell type. Statistic: geo3 over the processing
+  # Trio: the same three genes, in the same order, as the cord arm above, so the two arms use one rule
+  # (the cerebral arm follows the cord
   # sidecar reports this arm as "the same statistic in the other two atlases"). Scale: both
   # tables report the mean of a log1p-normalised layer, and the two atlases' ranges very nearly
   # coincide -- amon 0.28-0.97 (cord) against 0.38-0.85 (brain), svr 0.56-1.22 against
   # 0.55-1.20, Cadps 1.51-1.96 against 1.69-2.17. A scale offset between atlases would have
   # read as biology. GSE298900's table carries mean_Pal2 and mean_7B2 already, so no upstream
-  # rebuild was needed; the arm is DROPPED rather than built on a subset if either is missing.
+  # rebuild is needed; the arm is dropped rather than built on a subset if either is missing.
   #
-  # THE OPTIC TYPES ARE NOW IN (ASB, 2026-09-01: "Try putting the optic lobe cell types into
-  # figure_3b"), on PERCENTILE AXES, which is the condition that makes it honest.
+  # The optic types are included:
+  # figure_3b"), on percentile axes, which is the condition that makes it honest.
   #
-  # This block used to say they could not be added, because Kurmangaliyev's svr ran 0.18-0.72
-  # against 0.55-1.22 in both hemilineage atlases. That comparison was itself wrong -- it set a
-  # DETECTION FRACTION against a MEAN of a log1p layer -- but the conclusion survives being
+  # Kurmangaliyev's svr range (0.18-0.72) cannot be set against the hemilineage atlases' (0.55-1.22) directly:
+  # that comparison sets a
+  # detection fraction against a mean of a log1p layer -- but the conclusion survives being
   # measured properly: on mean normalised expression the optic types run Cadps 3.82-13.27
   # against the cord's 1.51-1.96 and amon 0.69-7.37 against 0.28-0.97. Kurmangaliyev is
-  # counts-per-10k, Cachero a log1p layer, so a shared RAW axis would separate the two clouds by
+  # counts-per-10k, Cachero a log1p layer, so a shared raw axis would separate the two clouds by
   # normalisation and a reader would see biology in it.
   #
-  # So BOTH AXES ARE WITHIN-SERIES PERCENTILES. Each series pairs one transcriptome atlas with
+  # So both axes are within-series percentiles. Each series pairs one transcriptome atlas with
   # one EM set, and is ranked inside that pairing: x against its own atlas's machinery, y against
-  # its own connectome's DCV counts. That is the same argument as for the DCV COLOUR domain --
+  # its own connectome's DCV counts. That is the same argument as for the DCV colour domain --
   # FAFB and BANC soma DCV are different measurements on scales that differ several-fold, so the
   # house rule is the within-dataset percentile. It applies with
   # more force here, where the y of two series is BANC and of the third is FAFB.
   #
-  # The CI endpoints are pushed through the SAME within-series ECDF rather than dropped: a rank
-  # transform is monotone, so the interval maps exactly and the error bars ASB asked for in both
+  # The CI endpoints are pushed through the same within-series ECDF rather than dropped: a rank
+  # transform is monotone, so the interval maps exactly and the error bars in both
   # dimensions survive the change of axis.
   BRAIN_MACH <- "data/derived/single_cell/gse298900_hemilineage_machinery.csv"
   mb <- NULL
@@ -375,9 +367,9 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
       dplyr::mutate(h = norm_h(hemilineage),
                     mach = geo3(mean_amon, mean_Pal2, mean_7B2)) %>%
       dplyr::select(h, mach, med_nUMI, brain_n_cells = n_cells)
-    # BANC's BRAIN hemilineages, aggregated exactly as `banc_h` does for the nerve cord -- same
+    # BANC's brain hemilineages, aggregated exactly as `banc_h` does for the nerve cord -- same
     # filters, same statistics. `banc_h` is `is_vnc` by construction (it is the Cachero arm's
-    # partner), so reusing it here joined ZERO of 55: the cerebral hemilineage names simply are
+    # partner), so reusing it here joined zero of 55: the cerebral hemilineage names simply are
     # not in a nerve-cord table. Caught because the arm reported 0 of 55 rather than drawing.
     banc_brain_h <- bc %>% filter(!is_vnc, !grepl("sensory", super_class),
                                   !is.na(banc_soma_dcv_count), banc_soma_dcv_count > 0,
@@ -405,10 +397,10 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     }
   }
 
-  # --- statistics, reported so a reviewer cannot ask for anything we have not already done:
+  # --- statistics, reported in full:
   #     the headline rho with a bootstrap CI; the same rho dropping the 27X leverage point and
   #     dropping the top 3 hemilineages by DCV; a partial rho controlling per-hemilineage
-  #     sequencing depth; and a permutation p that shuffles DCV between LINEAGES (siblings kept
+  #     sequencing depth; and a permutation p that shuffles DCV between lineages (siblings kept
   #     together) so the 32 hemilineages are not silently treated as 32 independent draws. ---
   ct_f  <- suppressWarnings(cor.test(m$banc_med_dcv, m$mach, method = "spearman"))
   ci_f  <- boot_rho_ci(m$banc_med_dcv, m$mach, B = B)
@@ -425,34 +417,34 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   banccol <- unname(paper.cols[["banc"]]); hi <- unname(paper.cols[["highlight"]])
 
   # --- (a) DCV vs Nplp1 prevalence, per hemilineage. 27X is ringed as the sole leverage point. ---
-  # NO PER-REGION rho (ASB, 2026-08-28: "in figure_3, do not provide per region rhos"). The
-  # cerebral hemilineages are still DRAWN -- they are 13 more points on the same axis -- but the
-  # panel no longer makes a region-level statistical claim, so the cerebral fit goes with the
-  # cerebral rho. A fit without a number is worse than neither, and a number ASB does not want is
+  # No per-region rho: the
+  # cerebral hemilineages are still drawn -- they are 13 more points on the same axis -- but the
+  # panel makes no region-level statistical claim, so it draws no cerebral fit and no
+  # cerebral rho (a fit without a number is worse than neither).
   # not made acceptable by drawing it as a line.
-  # The DRAFT asset carries the full robustness block; the PUBLISHED one carries the
+  # The draft asset carries the full robustness block; the published one carries the
   # headline rho and the n only. Everything else -- bootstrap interval, leverage drops,
   # depth partial, cluster permutation -- is in the stats sidecar and thence the legend,
   # which is where five lines of statistics belong. Same plot otherwise, so the data is
   # drawn identically in both assets.
-  # TWO LINES, so the right-aligned block stays in the right half of the panel: on one line it
-  # ran back across the cloud and printed through 10B (design review follow-up).
-  # Legends UNDER the plot. At 6 in wide a right-hand legend box took a third of the
+  # Two lines, so the right-aligned block stays in the right half of the panel: on one line it
+  # would run back across the cloud and print through 10B.
+  # Legends under the plot. At 6 in wide a right-hand legend box took a third of the
   # width from a scatter whose entire content is where 32 labelled points sit.
-  # ASB 2026-08-04: "rather than the current colour scale for the point, just count the
+  # Count, rather than a colour scale for the point:
   # number of neurons in that hemilineage, with a GT label (simpler)."
-  # Colour is a BINARY ground-truth mark, not a continuous scale of `banc_pct_pep` (that
+  # Colour is a binary ground-truth mark, not a continuous scale of `banc_pct_pep` (that
   # would put two continuous legends on 32 points) -- does this hemilineage contain any neuron with a literature-reported peptide --
   # which is the question a reader actually asks of it, and size continues to carry the
   # neuron count. One continuous legend and one two-level legend instead of two colourbars.
-  # Ground truth is INDEPENDENT of both axes, so marking it is a validation cue and not a
+  # Ground truth is independent of both axes, so marking it is a validation cue and not a
   # restatement of the data: it says where the correlation passes through known biology.
-  # ---- THE OPTIC ARM: Kurmangaliyev cell types x FAFB optic-lobe DCV ------------------------
-  # Same composite as the other two (geo3 over the PROCESSING TRIO) on the same kind of
+  # ---- the optic arm: Kurmangaliyev cell types x FAFB optic-lobe DCV ------------------------
+  # Same composite as the other two (geo3 over the processing trio) on the same kind of
   # quantity -- a mean of a normalised layer -- read from the fold table S7 also uses, so the
   # three arms cannot drift apart: this arm exists only to be reported as "the same
   # statistic elsewhere", so it is worth nothing if it is a different statistic. The fold table
-  # carries all three trio genes for the OPTIC arm, checked below rather than assumed. The
+  # carries all three trio genes for the optic arm, checked below rather than assumed. The
   # scale difference between atlases is handled by the percentile axis above, not here.
   OPTIC_FOLD <- "data/single_cell/np_celltype_expr_fold.csv"
   mo <- NULL
@@ -497,15 +489,15 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     }
   }
 
-  # NERVE CORD ONLY. The cerebral and optic series are not drawn: on the raw x axis the two
+  # Nerve cord only. The cerebral and optic series are not drawn: on the raw x axis the two
   # hemilineage atlases occupy 0.3-1.0 and the optic atlas 1.5-3.0, so they barely overlap and a
-  # pooled rank would largely be a rank of WHICH ATLAS sequenced a unit (pooled rho 0.02 over 87
-  # units, against a cord rho of 0.48 over 32). Figure 3(c) carries brain and optic at CELL-TYPE
+  # pooled rank would largely be a rank of which atlas sequenced a unit (pooled rho 0.02 over 87
+  # units, against a cord rho of 0.48 over 32). Figure 3(c) carries brain and optic at cell-type
   # level, 41 and 42 units, which is the better key for both of them.
   #
-  # `mb` and `mo` are COMPUTED above and reported in the sidecar -- only the drawing is
+  # `mb` and `mo` are computed above and reported in the sidecar -- only the drawing is
   # cord-only -- so the cross-atlas comparison the sidecar exists to record is kept.
-  # `mg_all` keeps all three series for the SIDECAR comparison line; `mg` below is what is DRAWN.
+  # `mg_all` keeps all three series for the sidecar comparison line; `mg` below is what is drawn.
   # Two objects rather than one filtered at the point of use, so it is impossible to plot the
   # wrong one by forgetting a filter.
   mg_all <- dplyr::bind_rows(
@@ -522,28 +514,28 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                 levels = c("known neuropeptidergic", "no ground truth")))
   n_gt <- sum(mg$gt == "known neuropeptidergic")
 
-  # NO WITHIN-SERIES PERCENTILE: with the panel on the nerve cord there is one connectome, and
+  # No within-series percentile: with the panel on the nerve cord there is one connectome, and
   # y is the raw count, so there is nothing to rank. The per-series comparison below
   # uses the raw count directly: Spearman is rank-based, so within a region it is the identical
   # number.
 
-  # THE PANEL'S STATISTIC IS COMPUTED ON THE DRAWN QUANTITIES (raw machinery score, raw DCV
+  # The PANEL'S statistic is computed on the drawn quantities (raw machinery score, raw DCV
   # count), so the number and the line cannot disagree, even if either ever stops being a
   # monotone transform of the other. The panel is cord only, so the drawn statistic is a
-  # SINGLE-ATLAS statistic; the other two atlases go to the sidecar labelled as not drawn.
+  # single-atlas statistic; the other two atlases go to the sidecar labelled as not drawn.
   # `rho_pool` below is, despite its name, the cord rho -- the same number as `rho_f`.
   .ok <- is.finite(mg$mach) & is.finite(mg$banc_med_dcv)
   ct_pool <- suppressWarnings(stats::cor.test(mg$mach[.ok], mg$banc_med_dcv[.ok],
                                               method = "spearman"))
   rho_pool <- unname(ct_pool$estimate)
-  # per-series from mg_all, NOT mg: these are the not-drawn comparison numbers.
+  # per-series from mg_all, not mg: these are the not-drawn comparison numbers.
   #
-  # THEY ARE NOT THE DRAWN STATISTIC, AND THE CAPTION MUST NOT SAY THEY ARE (audit, 2026-09-28).
-  # `mach` means two different things across these rows after the 2026-09-25 axis change: for the
-  # NERVE CORD it is Nplp1 detection at 2,817 UMI, the drawn quantity; for the CEREBRAL and OPTIC
-  # arms it is still the retired trio composite, because their per-population tables carry the
+  # They are not the drawn statistic, and the caption must not say they are.
+  # `mach` means two different things across these rows: for the
+  # nerve cord it is Nplp1 detection at 2,817 UMI, the drawn quantity; for the cerebral and optic
+  # arms it is the trio composite, because their per-population tables carry the
   # machinery genes and no Nplp1 at all. Reporting all three on one line as "the same statistic in
-  # the other two atlases" was therefore false in two ways at once -- it called a trio number an
+  # the other two atlases" would be false in two ways at once: it would call a trio number an
   # Nplp1 number, and it listed the cord under a "NOT DRAWN" heading when the cord IS what is
   # drawn. The cord row is dropped here and the remaining two are labelled for what they are.
   per_series <- mg_all %>% dplyr::group_by(region) %>%
@@ -555,35 +547,35 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
           " units; RETIRED TRIO composite in the arms that cannot take this axis: ",
           paste(sprintf("%s %.2f (n=%d)", per_other$region, per_other$rho, per_other$n),
                 collapse = "; "))
-  # THE OPTIC ARM'S SIGN WAS MEASURE-DEPENDENT UNDER THE OLD COMPOSITE, and part of the reason
-  # is a gene the trio no longer contains. On the MEAN of a normalised layer, geo3(amon, svr,
-  # Cadps) came out at -0.25 (p = 0.11) while on Kurmangaliyev's DETECTION FRACTIONS the same
+  # The optic arm's sign is measure-dependent under a composite, and part of the reason
+  # is a gene the trio does not contain. On the mean of a normalised layer, geo3(amon, svr,
+  # Cadps) came out at -0.25 (p = 0.11) while on Kurmangaliyev's detection fractions the same
   # three genes over the same cell types gave +0.41 -- so this panel and figure 3(c) disagreed
-  # in sign about one construct. The diagnosis offered then was a ceiling on Cadps (detected in
+  # in sign about one construct; one diagnosis is a ceiling on Cadps (detected in
   # a median 96% of optic cells, 3rd quartile 0.974), whose detection fraction is saturated and
   # therefore carries depth rather than level.
-  # Cadps and svr are OUT of the composite as of 2026-09-21, so that particular conflict is no
+  # Cadps and svr are not in the composite, so that particular conflict is no
   # longer this panel's to carry. The trio's own optic rho is reported in the sidecar's
-  # per-series line and in the rule-form audit, computed rather than asserted -- and it is still
+  # per-series line and in the rule-form audit, computed rather than asserted, and it is still
   # an un-drawn comparison number on a 42-type arm, so it is not to be quoted as settled either.
 
-  # THE DRAWN FIT IS THE CORD FIT, so it leads. The other two atlases are computed and reported
-  # here as a COMPARISON; they are not drawn, and the caption must not imply otherwise.
-  # WHY THE CONTINUOUS SCORE AND NOT THE TWO-OF-THREE CALL, measured rather than argued.
-  # Panel (a) draws a RATE, so its form of the trio has to be a per-cell CALL (">= 2 of 3
-  # detected" after thinning to a common 2,817 UMI). This panel draws a SCATTER of one
+  # The drawn fit is the cord fit, so it leads. The other two atlases are computed and reported
+  # here as a comparison; they are not drawn, and the caption must not imply otherwise.
+  # Why the continuous score and not the two-of-three call, measured rather than argued.
+  # Panel (a) draws a rate, so its form of the trio has to be a per-cell call (">= 2 of 3
+  # detected" after thinning to a common 2,817 UMI). This panel draws a scatter of one
   # hemilineage against its median soma DCV density, so the continuous geometric mean is the
   # matching form -- and three properties decide it, none of them the size of rho:
   #   1. it is the only form the other two arms can carry. The cerebral and optic atlases reach
-  #      this file as per-population MEANS of a normalised layer; there is no per-cell table
+  #      this file as per-population means of a normalised layer; there is no per-cell table
   #      behind them here, so a call rate could be computed for the cord alone and the
   #      "same statistic in the other two atlases" line would stop being true.
-  #   2. it is the only form that can be SUMMED OVER PUPAL STAGES, which this axis requires.
-  #      A detection RATE cannot be summed over four stages.
+  #   2. it is the only form that can be summed over pupal stages, which this axis requires.
+  #      A detection rate cannot be summed over four stages.
   #   3. it keeps the panel off a third depth convention. The call rate is only computable at
   #      whatever depth its atlas was thinned to (6,546 UMI for Cachero), which is neither this
   #      panel's un-thinned means nor panel (a)'s 2,817 UMI common depth.
-  # THE CALL FORM ACTUALLY SCORES HIGHER, and the sidecar says so: it is not being suppressed.
+  # The call form actually scores higher, and the sidecar says so: it is not being suppressed.
   .rule_form_audit <- function() {
     out <- data.frame(form = c("trio score, geo mean (drawn until 2026-09-25)", "amon alone (until 2026-09-21)",
                                "Pal2 alone", "7B2 alone", "svr alone (retired member)",
@@ -611,10 +603,10 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     }
     out
   }
-  # NAMES THE DRAWN QUANTITY. This read "processing-trio expression vs soma DCV DENSITY, the
-  # DRAWN fit" after the axis became Nplp1 detection, so the caption -- which save_panel() writes
-  # into the .labs.tsv the manuscript legend reads -- described the drawn fit as the retired rule.
-  # An audit caught it after the title had already been corrected: the sweep that found the title
+  # Names the drawn quantity. This read "processing-trio expression vs soma DCV density, the
+  # drawn fit" after the axis became Nplp1 detection, so the caption -- which save_panel() writes
+  # into the .labs.tsv the manuscript legend reads, so it must describe the drawn fit, not the trio rule.
+  # The sweep that checks the title
   # only grepped the title field, and this panel has four.
   ann <- sprintf(paste0("Nplp1 detection vs soma NP-DCV DENSITY, the DRAWN fit:  Spearman rho = %.2f,  bootstrap 95%% CI [%.2f, %.2f]\n",
                         "     (p = %s, n = %d nerve-cord hemilineages; depth-matched to 2,817 UMI)\n",
@@ -627,19 +619,19 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                  paste(sprintf("%s %.2f (n=%d)", per_other$region, per_other$rho,
                                per_other$n), collapse = ";  "),
                  rho_t, fmt_p_value(ct_t$p.value), rho_t_no)
-  # NO SEPARATE SHORT ANNOTATION ANY MORE. It existed because the page asset could not carry the
-  # full statistics block in-plot; now that the block is a CAPTION, `save_panel` strips it from
+  # No separate short annotation any more. It existed because the page asset could not carry the
+  # full statistics block in-plot; now that the block is a caption, `save_panel` strips it from
   # the `_main` variant and files it in the `.labs.tsv` for the legend, which is where this
   # material belongs (house rule: no conclusion text on the panel). A second, shorter copy of the
   # same number would just be a second thing to keep in step.
 
-  # y IS THE RAW MEDIAN DCV COUNT. The panel draws one connectome (the nerve cord), so a
+  # y is the raw median DCV count. The panel draws one connectome (the nerve cord), so a
   # within-connectome percentile would only convert a real quantity into a rank. Raw count, on
   # log10 like every other DCV axis in the paper.
     # Percentile guides on the DCV axis, as every other density panel in the paper carries --
-    # drawn at the ACTUAL count quantiles now, not at the fixed 25/50/75 of a percentile axis.
-  # the three dotted y-quartile lines are DROPPED (review should-fix S3 f: unexplained in the panel)
-  # DCV-RICH THRESHOLD AND PERCENTILE GUIDES (style review 2026-11-09, criteria 7 and 14): the y axis is soma DCV
+    # drawn at the actual count quantiles now, not at the fixed 25/50/75 of a percentile axis.
+  # no dotted y-quartile lines (they would be unexplained on the panel)
+  # DCV-rich threshold and percentile guides: the y axis is soma DCV
   # density, so it carries BANC's threshold and the dotted percentiles of BANC's scored neurons that fall in view,
   # labelled at the right end above each line, as on S4(a, b, d).
   .thrA <- readRDS("data/thresholds/peptidergic_threshold.rds")$banc_threshold
@@ -654,48 +646,48 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     geom_text(data = .pctA, aes(x = Inf, y = q, label = lab), inherit.aes = FALSE, hjust = 1.05, vjust = -0.35,
               size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "grey35") +
     threshold_hline(.thrA) +
-    # Crosses BEFORE the points and deliberately faint: they are context, not the message.
+    # Crosses before the points and deliberately faint: they are context, not the message.
     geom_errorbar(aes(ymin = banc_dcv_lo, ymax = banc_dcv_hi), width = 0,
                   colour = paper_col("line_grey"), linewidth = 0.25, na.rm = TRUE) +
     geom_errorbarh(aes(xmin = mach - mach_se, xmax = mach + mach_se), height = 0,
                    colour = paper_col("line_grey"), linewidth = 0.25, na.rm = TRUE) +
-    # TWO FITS, because one point carries the axis. 27X sits ~2.5x the rest of the cluster's own
+    # Two fits, because one point carries the axis. 27X sits ~2.5x the rest of the cluster's own
     # spread out along x, so a single fit draws its band across a 4x empty gap on the strength of
-    # that one hemilineage -- and 27X is a small-n, undetermined ("X") bin. Drawing the fit WITH
-    # (grey, dashed) and WITHOUT it (solid) shows the leverage instead of hiding it, and costs no
-    # page: figure 3 is already at 9.99 of its 10 inches, so an axis break or inset was not
+    # that one hemilineage -- and 27X is a small-n, undetermined ("X") bin. Drawing the fit with
+    # (grey, dashed) and without it (solid) shows the leverage instead of hiding it, and costs no
+    # page: figure 3 has no spare height, so an axis break or inset is not
     # available. The stats sidecar already reported the rho both ways; now the panel does too.
-    # The two nerve-cord fits are now RESTRICTED to the nerve cord: before the cerebral arm
-    # existed they were the only data, and left unrestricted they would silently pool two
+    # The two nerve-cord fits are now restricted to the nerve cord: before the cerebral arm
+    # exist they are the only data, and left unrestricted they would silently pool two
     # atlases into one line -- which is the thing the region split exists to avoid.
-    # TWO FITS: the panel is one series on raw axes, and 27X sits at x ~5.2 while every
+    # Two fits: the panel is one series on raw axes, and 27X sits at x ~5.2 while every
     # other hemilineage is 2.6-3.5, so a single fit would draw its line across a 4x empty gap on the
-    # strength of one small-n, undetermined ("X") bin. Solid EXCLUDES 27X, dashed INCLUDES it;
+    # strength of one small-n, undetermined ("X") bin. Solid excludes 27X, dashed includes it;
     # the reader sees the leverage instead of having to trust that it was checked. `m_no` is the
     # same drop-27X set the sidecar's robustness number is computed from, so the line and the
     # number cannot disagree.
-    # WEIGHTS: the SOLID fit is the trustworthy one and must read first. geom_smooth spans only
+    # Weights: the solid fit is the trustworthy one and must read first. geom_smooth spans only
     # its own data's x range, so the drop-27X fit is a short segment inside the cluster while the
     # with-27X fit stretches the full width -- left at equal weight, the eye takes the long
     # dashed line for the result, which is the opposite of the message. Solid heavier and drawn
-    # LAST (on top); dashed thinner and paler.
-    # DOTTED, not dashed (aesthetic review 2026-11-04): a dashed fit read as the dashed 'efferent' key
-    # ONE FIT (style review 2026-11-09): the unkeyed dotted with-27X line is dropped; its rho is in the sidecar.
+    # last (on top); dashed thinner and paler.
+    # Dotted, not dashed: a dashed fit read as the dashed 'efferent' key
+    # one fit: the unkeyed dotted with-27X line is dropped; its rho is in the sidecar.
     geom_smooth(data = m_no, method = "lm", formula = y ~ x, se = FALSE, linewidth = 0.8,
                 colour = unname(paper.cols[["structural_grey"]])) +
-    # ONE SERIES, SO NO SHAPE KEY. The scale is kept -- it still fixes the point shape at
+    # One series, so no shape key. The scale is kept -- it still fixes the point shape at
     # 21, which is what lets `fill` show at all -- but its guide is dropped: a legend with a
     # single entry spends a line telling the reader that the only thing on the panel is the thing
     # on the panel. `drop = FALSE` also goes, or the unused cerebrum and optic levels would be
     # held open and drawn as empty key rows.
-    # thin WHITE edge (aesthetic review 2026-11-04): the dark outline encoded nothing; only the dashed ring does
-    # known-neuropeptidergic points drawn LAST, on top of the grey bubbles (style review 2026-11-09)
+    # thin white edge: the dark outline encoded nothing; only the dashed ring does
+    # known-neuropeptidergic points drawn last, on top of the grey bubbles
     geom_point(data = mg[mg$gt != "known neuropeptidergic", , drop = FALSE],
                aes(size = banc_n, fill = gt, shape = region), colour = "white", stroke = 0.3) +
     geom_point(data = mg[mg$gt == "known neuropeptidergic", , drop = FALSE],
                aes(size = banc_n, fill = gt, shape = region), colour = "white", stroke = 0.3) +
     scale_shape_manual(values = c("nerve cord (Cachero)" = 21), name = NULL, guide = "none") +
-    # THE EFFERENT RING IS A POINT-SIZED MARK (aesthetic review 2026-11-04, S4 f). It was a geom_path ellipse
+    # The efferent ring is a point-sized mark, not a geom_path ellipse
     # with rx and ry each scaled to its own axis's log range, so its drawn aspect followed the plot area's
     # (4.3 x 1.4 in): rings came out ~3x wider than tall and far larger than their point, and in the 2-30 %
     # band they tangled into each other. Now a dashed open circle 1.5 mm wider than the point it marks,
@@ -707,7 +699,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
       stat = "identity", position = "identity", inherit.aes = FALSE,
       show.legend = c(linetype = TRUE, size = FALSE),   # the ring keys "efferent" only, never the n = 100 / 600 dots
       params = list(na.rm = TRUE, shape = 21, fill = NA, colour = paper_col("near_black"), stroke = 0.45,
-        # the KEY is a dashed CIRCLE (aesthetic review 2026-11-04): a dashed line key read as the dashed fit
+        # the key is a dashed circle: a dashed line key read as the dashed fit
         key_glyph = function(data, params, size) grid::circleGrob(r = grid::unit(0.32, "npc"),
           gp = grid::gpar(col = data$colour, fill = NA, lty = data$linetype, lwd = 0.3 * ggplot2::.pt))),
       geom = ggplot2::ggproto("GeomDashedRing", ggplot2::GeomPoint,
@@ -718,26 +710,26 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
           g$gp$lty <- data$linetype   # grid honours lty on pch 21 outlines (checked on the cairo png device)
           g
         })) +
-    # key text "efferent": the key glyph IS the dashed ring, so "dashed:" printed as a stray "- dashed:" (2026-10-16)
+    # key text "efferent": the key glyph IS the dashed ring, so "dashed:" printed as a stray "- dashed:"
     scale_linetype_manual(values = c("efferent" = "dashed"),
                           name = NULL,
-                          # a WIDE dashed key, so 'efferent' reads as a dashed ring, not a bare '-' (review S3 f)
+                          # a wide dashed key, so 'efferent' reads as a dashed ring, not a bare '-'
                           guide = guide_house_keys(nrow = 1, order = 2, keywidth = grid::unit(.pu(8), "pt"),
                                                    keyheight = grid::unit(.pu(8), "pt"),
                                                    override.aes = list(colour = paper_col("near_black"),
                                                                        linewidth = 0.4))) +
-    # house style 2026-10-16: the call-out ring is near-black, not red -- red is FAFB's colour
-    # the big black ring round 27X is DROPPED (review S3 f: unexplained); 27X keeps its name label, and the
+    # house style: the call-out ring is near-black, not red (red is FAFB's colour);
+    # no black ring round 27X (it would be unexplained); 27X keeps its name label, and the
     # dashed fit line that includes it is described in the legend
-    # LABEL THE ONES THAT CARRY THE CLAIM, not all 32. In a half-width panel the full
+    # label the ones that carry the claim, not all 32. In a half-width panel the full
     # set could not be placed -- ggrepel drew them over each other with leader lines crossing,
     # so no hemilineage could actually be read and the labels cost more than they gave. Labelled
     # now: the ones containing known neuropeptidergic neurons (the point of the panel), 27X (the
     # leverage point, already ringed), and the extremes of each axis. The rest keep their points
     # and their contribution to rho; the caption says how many are unlabelled.
-    # TWO LABEL LAYERS (aesthetic review 2026-11-04): the low-left cluster (11A, 07B, 10B) is placed in the empty
+    # Two label layers: the low-left cluster (11A, 07B, 10B) is placed in the empty
     # band under the cloud, so its labels stop fusing ("07B10B") and stop crossing the 2-3% points; every other
-    # label repels freely. Unlabelled points stay in BOTH layers as obstacles (label ""), so no label sits on a circle.
+    # label repels freely. Unlabelled points stay in both layers as obstacles (label ""), so no label sits on a circle.
     lapply(c(TRUE, FALSE), function(low) ggrepel::geom_text_repel(
       data = dplyr::mutate(mg, .lab = ifelse(
         gt == "known neuropeptidergic" | hemilineage == "27X" |
@@ -750,68 +742,67 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
           ifelse(has_efferent, 1.5, 0)),   # an efferent point's obstacle is its dashed ring
       aes(label = .lab, point.size = .psz), size = pt_size(HOUSE_PT$text), family = "Helvetica", max.overlaps = Inf,
       min.segment.length = 0, segment.size = 0.25, segment.colour = paper_col("ink"),
-      ylim = if (low) c(NA, log10(0.0028)) else c(NA, NA),   # ggrepel limits are in the TRANSFORMED (log10) scale
+      ylim = if (low) c(NA, log10(0.0028)) else c(NA, NA),   # ggrepel limits are in the transformed (log10) scale
       box.padding = if (low) 0.25 else 0.5, point.padding = 0.1, force = 8, force_pull = if (low) 0.1 else 0.5,
       max.time = 5, max.iter = 1e5, seed = 1, colour = paper_col("ink"))) +
-    # a little extra room UNDER the data, which is where the statistic now sits: at the bare
-    # minimum it printed through the 01B label (design review follow-up)
-    # BOTH axes are log10 now, so both carry annotation_logticks() -- the house rule. The repel
+    # a little extra room under the data, which is where the statistic now sits: at the bare
+    # minimum it would print through the 01B label
+    # Both axes are log10 now, so both carry annotation_logticks() -- the house rule. The repel
     # radii above are computed in log space for the same reason.
-    # TOP EXPANSION 0.14. 27X sits at the top-right extreme and its label is CLIPPED by the panel
+    # Top expansion 0.14. 27X sits at the top-right extreme and its label is clipped by the panel
     # edge at the default at this drawn height. Expansion is the fix that does not touch the data range.
     scale_y_log10(labels = .hx_log_labels, expand = ggplot2::expansion(mult = c(0.30, 0.14))) +   # bottom 0.30: room under 11A/07B so they separate; plain ticks (0.01, not 0.010)
-    # RIGHT EXPANSION 0.13 (aesthetic review 2026-11-19): the percentile labels are right-aligned at the panel edge,
+    # Right expansion 0.13: the percentile labels are right-aligned at the panel edge,
     # and at the default 0.05 the "75th" label sits under 09B, the rightmost point.
     scale_x_log10(labels = .hx_log_labels, expand = ggplot2::expansion(mult = c(0.03, 0.13))) +
     logticks_paper() +
     # known neuropeptidergic in its evidence-class key (`known_peptidergic`, as figure 1(l)), pale
-    # grey = no ground truth (colour restore, ASB 2026-10-16)
+    # grey = no ground truth
     scale_fill_manual(values = setNames(c(unname(paper.cols[["known_peptidergic"]]), house_col("context")),
                                         levels(mg$gt)), name = NULL,
                       labels = c("known neuropeptidergic" = "known neuropeptidergic type",
-                                 "no ground truth" = "no ground truth"),   # short key (style review 2026-11-09)   # ASB 2026-11-03 (S4f); level strings unchanged
-                      # SHAPE 21 IN THE KEY, or the fill never shows. Without it ggplot draws the
+                                 "no ground truth" = "no ground truth"),   # short key; level strings unchanged
+                      # Shape 21 in the key, or the fill never shows. Without it ggplot draws the
                       # key with the default solid shape 19, which takes `colour` and ignores
-                      # `fill` -- so the two entries rendered as IDENTICAL dark circles and the
+                      # `fill` -- so the two entries rendered as identical dark circles and the
                       # key explaining the panel's whole point (which hemilineages contain known
                       # peptidergic neurons) distinguished nothing. Verified at full asset
                       # resolution, not on the downscaled page.
                                            # nrow 2 -> 1: with legend.box horizontal the two
                                            # scales sit side by side, so the fill scale wrapping
-                                           # to two rows was the only thing keeping the legend
-                                           # off one line (ASB standing rule, 2026-09-09).
+                                           # to two rows is what keeps the legend
+                                           # on one line (standing rule).
                       guide = guide_house_keys(override.aes = list(size = 3.4, shape = 21,
                                                                colour = paper_col("dark_grey"), stroke = 0.3),
                                            nrow = 1, order = 1)) +   # 1 -> 2: the long key text does not fit one row below the plot
-    # SIZE CARRIES NO KEY (ASB, 2026-08-30: "Legend in figure_3b takes up too much space"). The
+    # Size carries a small key, not a four-row ramp (the ramp takes too much space). The
     # legend block ran to four stacked rows -- shape, fill, and a three-key size ramp -- under a
     # panel it was crowding. Point size is the hemilineage's BANC neuron count, which is a minor
     # cue that no reader reads a value off; it is stated in the figure legend instead. Shape and
     # fill keep their keys because they carry the two distinctions the panel is about.
-    # A SIZE KEY AGAIN (aesthetic review 2026-11-04: size encoded the neuron count with no scale on the panel):
-    # three reference dots on the key line, not the four-row ramp the 2026-08-30 note above removed.
+    # A size key: three reference dots on the key line, so the neuron-count encoding has a scale on the panel.
     scale_size_continuous(range = c(1.5, 6), name = NULL, breaks = c(100, 600),
-                          labels = function(b) format(b, big.mark = ","),   # sizes without "n =" (style spec 2026-11-09)
-                          # INSIDE, in the empty band under the cloud (x ~ 4-25 %): on the key line it ran off the canvas
+                          labels = function(b) format(b, big.mark = ","),   # sizes without "n ="
+                          # Inside, in the empty band under the cloud (x ~ 4-25 %): on the key line it ran off the canvas
                           guide = guide_house_keys(nrow = 1, order = 3, position = "inside",
                                                    override.aes = list(shape = 21, fill = house_col("context"),
                                                                        colour = paper_col("dark_grey"), stroke = 0.3))) +
-    # THE STATISTIC SITS BELOW THE PANEL, NOT INSIDE IT, and the reason is worth more than the
-    # answer because four renders were spent finding it. While x was a within-series percentile
-    # the points were spread evenly and the bottom-right corner was free. On the reverted RAW x
+    # The statistic sits below the panel, not inside it, and the reason is worth more than the
+    # answer, found by rendering. With x a within-series percentile the points spread evenly and the bottom-right
+    # corner is free; on the raw x
     # the two atlas groups pack into two dense columns -- cord and cerebrum at 0.3-1.0, optic at
     # 1.5-3.0 -- and the cord column runs the full height of the panel, so bottom right (optic
     # cloud, LC10a/LC10b), bottom left (07B, 23B, a red ground-truth point), the band between the
     # columns (narrower than the text) and top left (the cord column reaches y = 97) are all
     # occupied. There is no free region left, so no placement constant can be right; a caption
     # cannot collide with data at all, which is the only property that actually holds here.
-    # NB THE OPTIC SIGN IS MEASURE-DEPENDENT AND UNRESOLVED -- see the sidecar. Do not harden
+    # NB the optic sign is measure-dependent and unresolved -- see the sidecar. Do not harden
     # this title into a claim until that is settled. The title describes only the series on the
     # page: a title whose support is not on the page is a degraded output that looks intended.
-    # FOLLOWS THE AXIS, like the error bars. The title said "Peptide-processing capacity", which
+    # Follows the axis, like the error bars. The title said "Peptide-processing capacity", which
     # named the trio, which this panel does not draw. Because
-    # save_panel() writes the title into the .labs.tsv that seeds the manuscript legend, a stale
-    # title here becomes a stale legend sentence: the legend would have described an Nplp1 panel
+    # save_panel() writes the title into the .labs.tsv that seeds the manuscript legend, so an outdated
+    # title becomes an outdated legend sentence: the title must describe the panel drawn.
     # as a machinery panel.
     labs(title = "The switch rule tracks vesicle load across nerve-cord hemilineages",
          subtitle = sprintf(paste0("One point per HEMILINEAGE, the shared developmental key between connectome and transcriptome. CIRCLES are nerve-cord hemilineages (Cachero 2026); ONLY nerve-cord hemilineages are DRAWN: scale_shape_manual maps one shape, and the cerebral arm (13 hemilineages that Clowney GSE298900 and BANC both name) cannot be put on this axis because its per-population table carries the machinery genes and no Nplp1. Its correlation is reported in the sidecar as a comparison, explicitly NOT DRAWN. The fit and the correlation shown are the NERVE CORD's, the only arm on the axis. Optic-lobe types are not here either. Original description follows \u2014 the shared developmental key between connectome (BANC, adult) and transcriptome ",
@@ -830,37 +821,37 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                                       length(lo), if (length(lo)) paste0(" (", paste(lo, collapse=", "), ")") else "")
                             }),
                             sum(mg$has_efferent), nrow(mg)),
-         # The axis NAMES ITS GENES (undergrad-comprehensibility review, 2026-08-30): the
+         # The axis names its genes, so a reader can see what is plotted: the
          # bare "neuropeptide machinery" left the ranking variable undefined on the panel
          # itself. "(log)" is still redundant once annotation_logticks() is on the axis.
-         # THE LABEL SAYS SUMMED: each gene is summed over the four pupal stages first and the
+         # The label says summed: each gene is summed over the four pupal stages first and the
          # geometric mean taken of those sums, so the axis runs ~2.6-5.2. A reader who takes 3.1
          # for a mean expression level would be out by the number of stages.
-         # TWO LINES, not three (aesthetic-review criterion 1). At the panel's new width the
+         # Two lines, not three. At the panel's width the
          # old string wrapped to three; "summed over pupal stages" is in the legend and the
          # stats sidecar, so it is the clause that can go.
-         # ONE LINE (ASB, 2026-09-09, standing rule for every panel). "(summed over pupal
+         # One line (standing rule for every panel). "(summed over pupal
          # stages)" wrapped it to two; that aggregation is stated in the legend and the sidecar.
-         # NAMES THE GENES, NOT THE WORD "RULE" (2026-09-21). The axis is the paper's processing
+         # Names the genes, not the word "RULE". The axis is the paper's processing
          # rule, but "processing rule score" tells a reader nothing they can check, whereas the
          # three symbols are the rule. Kept to one line by dropping "expression", which the
          # units on the axis already imply.
-         x = expression(paste("cells with ", italic("Nplp1"), " detected (%)")),   # gene symbol italic (2026-11-04)
-         # DENSITY, and it always WAS -- this label was simply wrong (ASB, 2026-09-16:
+         x = expression(paste("cells with ", italic("Nplp1"), " detected (%)")),   # gene symbol italic
+         # Density, and the label says so:
          # "c should be DCV density on Y axis"). The y aesthetic is `banc_med_dcv`, defined
          # at the top of this file as median(banc_soma_dcv_density), and the panel's own
          # subtitle already argues at length for density over count: x is counts per 10,000
-         # UMI, a CONCENTRATION, so pairing it with a vesicle TOTAL imports soma size (rho
+         # UMI, a concentration, so pairing it with a vesicle total imports soma size (rho
          # +0.92 between median DCV count and median soma volume across cord hemilineages,
-         # against +0.56 for density). So the number was right, the axis lied about it, and
+         # against +0.56 for density); the axis must name the quantity drawn.
          # the two disagreed in print -- the dangerous kind, because nothing errors.
-         # NB the CSV this builder writes renames a DIFFERENT column to `banc_med_dcv` for
+         # NB the CSV this builder writes renames a different column to `banc_med_dcv` for
          # export (`banc_med_dcv = banc_med_dcv_count`); that is the file, not the plot.
          # "vol." both sides, as on soma_vs_presyn_dcv: "(DCV / soma volume)" reads as a count per volume,
          # and the full bracket "(DCV volume / soma volume)" runs off the canvas top at this 1.43 in drawn axis
          # (three lines would break the two-line rule).
-         y = AXIS_SOMA_NP_DCV,   # the shared two-line title (2026-11-29); the shorter unit line replaced the three-line form
-         # `annot` LEADS the caption: it is the panel's statistic and the caption is where it now
+         y = AXIS_SOMA_NP_DCV,   # the shared two-line title; the shorter unit line replaced the three-line form
+         # `annot` leads the caption: it is the panel's statistic and the caption is where it now
          # lives, for the reason given at the top of this function.
          caption = paste0(annot, "  ",
                           "27X (labeled) is a small-n, undetermined-hemilineage ('X') bin; the correlation holds without it and without the top 3 by DCV. ",
@@ -870,23 +861,23 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                            "(This axis has carried, in order: Nplp1 prevalence, Pal2, amon/svr/Cadps, amon alone, the trio's geometric mean, and now ",
                            "Nplp1 prevalence again.) Full statistics, including the retired trio forms and each member's own correlation and the bootstrap ",
                           "interval and the lineage-cluster permutation, in cachero_dcv_vs_np_hemilineage_banc_stats.txt.")) +
-    # LEGENDS STACK, they do not sit side by side (aesthetic review, 2026-08-28, criterion 5).
+    # Legends stack, they do not sit side by side.
     # Three keys in one horizontal box are wider than the panel, and ggplot centres the box and
     # clips it -- the page lost the head of "nerve cord (Cachero)" and the tail of the BANC size
-    # key at the same time, so BOTH ends were wrong and neither looked like an error.
+    # key at the same time, so both ends would be wrong and neither would look like an error.
     # The three legend blocks stacked with default spacing take a band roughly 40% of the
     # panel's height, so the spacing is tightened.
     # Tightened rather than moved: a right-hand box costs a third of the width at this size, which
     # is why they are underneath in the first place.
-    # VERTICAL again (undergrad review, 2026-08-30): the one-row horizontal box was wider
+    # Vertical: the one-row horizontal box is wider
     # than the panel and clipped "cerebrum (GSE298900)" mid-word, and the new dashed-ring
     # key makes it wider still. Three key blocks stack with the tight spacing below.
-    # legend.box HORIZONTAL so the three keys sit on ONE line (ASB standing rule, 2026-09-09).
+    # legend.box horizontal so the three keys sit on one line (standing rule).
     # "vertical" stacked the fill scale, the shape scale and the linetype scale into three rows.
-    # INSIDE, top-left, still ONE line (house style 2026-10-16 + the 2026-09-09 one-line rule):
+    # Inside, top-left, one line (house style and the one-line rule):
     # under the axis the key cost a band of height and put this plot area out of line with (m).
     # keys inside top-left on one line (fill, then the dashed efferent ring), house ladder throughout
-    theme_house(legend = "bottom") +   # below the plot, as in S4e (ASB 2026-11-03); the long key text no longer fits inside
+    theme_house(legend = "bottom") +   # below the plot, as in S4e; the long key text does not fit inside
     
     theme(legend.box.just = "top", legend.spacing.x = grid::unit(.pu(4), "pt"),
           legend.position.inside = c(0.62, 0.01), legend.justification.inside = c(0.5, 0),
@@ -899,20 +890,20 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   # two plot areas stay level. Height is what a scatter of 32 labelled points can give up most
   # cheaply (ggrepel re-flows the labels), but at half width the labels have little horizontal
   # room: if they collide, take height from the row-mate's whitespace rather than from here.
-  # The shared two-line NP-DCV title (2026-11-29) has a unit line longer than this plot area, so the title is TOP-aligned
+  # The shared two-line NP-DCV title has a unit line longer than this plot area, so the title is top-aligned
   # (hjust 1) and runs down into the x-axis band instead of past the canvas top. A taller panel (2.50) put S5 at 9.04 in.
   hA <- 2.33
   .y_low <- ggplot2::theme(axis.title.y = ggplot2::element_text(hjust = 1))
   pA <- .pA(ann) + .y_low
   # axis_one_line: the y title "median soma DCV density" wrapped to two lines under the
-  # wrapper's conservative budget (it charges the ROTATED title against the 3.10 in height
+  # wrapper's conservative budget (it charges the rotated title against the 3.10 in height
   # minus 1.00 in of furniture). 23 characters at 7 pt is ~1.1 in against a run of over 2 in,
   # so this is the wrapper's documented under-estimate case and not a title that is too long.
   save_panel(pA, nameA, w = wA, h = hA + label_block_height(plot_label_text(pA), wA),
-             fig = "figure_1", h_main = hA, p_main = .pA(ann) + .y_low)   # two-line y title allowed (ASB 2026-11-01): AXIS_SOMA_DCV is 43 characters and one line would clip it
-  # "soma DCV" alone was the one place in this panel's paper trail that did not say COUNT --
+             fig = "figure_1", h_main = hA, p_main = .pA(ann) + .y_low)   # two-line y title allowed: AXIS_SOMA_DCV is 43 characters and one line would clip it
+  # "soma DCV" alone would be the one place in this panel's provenance that does not say count;
   # the legend says it and the builder computes it, but the sidecar header is what a writer
-  # reads first, and density is the metric everywhere ELSE in the paper. Naming it here closes
+  # reads first, and density is the metric everywhere else in the paper. Naming it here closes
   # the only gap through which this could be quoted as a density correlation.
   .rfa <- .rule_form_audit()
   write_stat_sidecar(stubA, "BANC soma DCV DENSITY vs THE SWITCH RULE (Nplp1 detected at 2,817 UMI) -- the same rule figure 2(b) draws as a regional rate (ASB, 2026-09-21: 'Whatever rule is used for 2a, should be the X axis of b'; and 2026-09-28: 'shouldn''t B now be correlated against Nplp1?'), per hemilineage: nerve cord (Cachero)",
@@ -1000,8 +991,8 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
                             100 * EXPR, sum(mult$core_only), nrow(mult)), 84),
          x = "neuropeptides expressed", y = "hemilineage (BANC DCV increasing upward)") + theme_paper()
 
-  # cutoff-robust restriction call: confined to ONE hemilineage across a majority of cutoffs AND
-  # markedly more prevalent there than in the runner-up. The COUNT of single-hemilineage peptides is
+  # cutoff-robust restriction call: confined to one hemilineage across a majority of cutoffs and
+  # markedly more prevalent there than in the runner-up. The count of single-hemilineage peptides is
   # not itself informative (a label permutation reproduces it exactly), so the claim is about identity.
   n_cuts <- purrr::map_dfr(RESTRICT_CUTS, function(cut)
     npf %>% group_by(peptide_gene) %>%
@@ -1033,9 +1024,9 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
   pB2 <- ggplot(breadth, aes(n_hl, peptide_gene, colour = kind)) +
     geom_segment(aes(x = 0, xend = n_hl, y = peptide_gene, yend = peptide_gene), colour = paper_col("ink"), linewidth = 0.4) +
     geom_point(size = 2.6) +
-    # Labels sit to the RIGHT of each point, so raising the type widens them and they run
+    # Labels sit to the right of each point, so raising the type widens them and they run
     # off unless the right-hand expansion grows with them. 2.6 drew at 4.6 pt; pt_size(8) is
-    # ~50% wider, hence 0.38 -> 0.58. nudge_x is in DATA units and does not need scaling.
+    # ~50% wider, hence 0.38 -> 0.58. nudge_x is in data units and does not need scaling.
     geom_text(aes(label = lab), hjust = 0, nudge_x = 0.4, size = pt_size(8), colour = paper_col("ink"), show.legend = FALSE) +
     scale_colour_manual(values = kcol, name = NULL, guide = guide_legend(nrow = 2, byrow = TRUE)) +
     scale_x_continuous(expand = expansion(mult = c(0.02, 0.58))) +
@@ -1057,7 +1048,7 @@ build_cachero_validation <- function(min_n_banc = 10, min_n_mature = 20, B = 500
     subtitle = "Neuropeptide expression is not restricted or unitary per hemilineage the way fast-transmitter identity is; a few peptides are nonetheless confined to one hemilineage.",
     theme = theme_paper())
   stubB <- file.path(outdir, "cachero_np_assignment_banc")
-  # HEIGHT IS SET BY THE CATEGORY COUNT, not by taste. The left panel is one row per
+  # Height is set by the category count, not by taste. The left panel is one row per
   # hemilineage (~32 of them); at 6.8 in the plot area gave ~12 pt per row, which the
   # 12.65 pt axis text overlapped. 8.6 in gives ~16 pt per row and they
   # clear. If the hemilineage count grows, this must grow with it.

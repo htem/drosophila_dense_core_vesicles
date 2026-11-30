@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Calibrate DCV+ / DCV- on the LOAD measure, and screen for axon-channel cell types.
 
-Neurons need >= 100 own DCV detections in axon + dendrite (ASB, 2026-08-28). `median_load_250`
+Neurons need >= 100 own DCV detections in axon + dendrite. `median_load_250`
 (from compute_presynapse_dcv_load.py) sums exp(-d/250 nm) over a neuron's own vesicles within
 3 um of each presynapse, so it is graded rather than a binary nearest-vesicle call; it tracks
 volumetric DCV density (DCV per um3) and little else.
@@ -35,7 +35,7 @@ OUT_N = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_load_bands.csv")
 OUT_T = os.path.join(REPO, "data", "fafb", "fafb_783_axon_channel_types_load.csv")
 OUT_T_ALL = os.path.join(REPO, "data", "derived", "presynapse", "fafb_783_dcv_load_types_all.csv")
 
-MIN_DCV = 100          # ASB: >= 100 detections per neuron, axon + dendrite
+MIN_DCV = 100          # >= 100 detections per neuron, axon + dendrite
 MIN_MEMBERS = 8
 LO_Q, HI_Q = 1 / 3, 2 / 3   # the bands ARE the pooled tertiles; see the docstring
 
@@ -82,7 +82,7 @@ if os.path.exists(VOL):
 g.to_csv(OUT_N, index=False)
 
 # type-median soma DCV density (largest soma per neuron), for the panel's colour scale
-# The O2 pin first (no download; the 2026-11-03 figure 3 NP rebuild failed here because dcvssl has no gcsfs), then GCS.
+# The O2 pin first (no download, and needs no gcsfs), then GCS.
 PIN = os.path.join(o2_root(),
                    "pinned_exports_v2_20261027", "fafb_783_soma_dcv_density_scores_reannot_v2.parquet")
 try:

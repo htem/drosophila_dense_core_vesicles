@@ -5,7 +5,7 @@
 # Spearman of each gene's expression against DCV load across units, in three datasets, with a
 # family-wise permutation bar (95th percentile of the max |rho| under shuffled DCV). One table
 # feeds figure 3(c) (machinery genes + one collapsed neuropeptide sum per dataset) and the
-# supplement (every gene), so the two cannot drift (ASB, 2026-09-01).
+# supplement (every gene), so the two cannot drift.
 #
 # Each atlas is joined on the key it supports:
 #   cord   Cachero pupal nerve cord         HEMILINEAGE x BANC cord-hemilineage DCV
@@ -87,7 +87,7 @@ MACHINERY <- c("amon", "svr", "Cadps", "Phm", "Pal1", "Pal2", "7B2", "IA-2", "IA
   # is correlated as its own column (not a mean of per-gene rhos).
   npcols <- intersect(colnames(M)[!colnames(M) %in% MACHINERY], .panel_np_genes)
   if (exists(".cach_fam") && dataset == "nerve cord") {
-    # NEVER sum the discovery genes into the neuropeptide bar -- they are receptors and channels
+    # Never sum the discovery genes into the neuropeptide bar -- they are receptors and channels
     disc <- .cach_fam$gene[.cach_fam$family == "discovery"]
     npcols <- setdiff(npcols, disc)
   }
@@ -184,7 +184,7 @@ message("brain: ", nrow(wdb), " cell types join (",
 res$brain <- .one(wdb, "dcv_count", "brain", "cell type")
 
 # ---- OPTIC: Kurmangaliyev cell types x FAFB optic cell-type DCV --------------------------------
-# Kurmangaliyev V1.1a (ASB, 2026-09-03): `expr_sum_time` = mean over replicates, summed over time
+# Kurmangaliyev V1.1a: `expr_sum_time` = mean over replicates, summed over time
 # points (python/single_cell/kurmangaliyev_v11a_types.py).
 # Join key: Matsliah name first (e.g. only Matsliah calls Pm09 "Pm09"), then Schlegel, then Nern.
 # Comma-separated names (one cluster spanning several connectome types) are dropped and counted.

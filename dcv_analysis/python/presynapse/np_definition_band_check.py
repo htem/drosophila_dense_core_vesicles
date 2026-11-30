@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check 1 analysis (laptop, repo root as cwd). Near-presynapse O/E (share of DCVs within 1 um of own T-bar sites over the share
+"""Check 1 analysis (runs locally, repo root as cwd). Near-presynapse O/E (share of DCVs within 1 um of own T-bar sites over the share
 of cable VOLUME within 1 um; R/analysis/tbar_bands_oe.R oe_near, whole arbor, T-bar medoid, uniform-volume null) for three DCV
 sets of the capped triage sample, with the published null counts reused.
 Scoring per set as tbar_bands_oe.R: n_o >= 20, n_sites >= 5, >= 5 expected DCVs in each of az / peri / extra; group core
@@ -8,7 +8,7 @@ Usage: LOOSE=1 python3 python/presynapse/np_definition_band_check.py <obs3 dir w
 With <out dir> it also writes np_band_check_per_neuron.csv.gz (one row per neuron measured with status ok: capped sample size, per-set
 counts, whole-arbor near O/E and scored flag per set, group and efferent flag) and np_band_check_summary.json (the numbers printed below).
 The LOOSE scoring (n * e_near >= 5 instead of >= 5 expected in each band) is the run behind check1_report_loose.txt and numbers.R.
-The obs3 band counts come from the O2 run (O2 script np_definition_checks/: c1_prep.sh -> check1_prep_det.py; c1_obs.sh -> check1_bands_obs3.R, 2026-11-29,
+The obs3 band counts come from the O2 run (O2 script np_definition_checks/: c1_prep.sh -> check1_prep_det.py; c1_obs.sh -> check1_bands_obs3.R,
 /n/data1/hms/neurobio/wilson/dcv_ssl/checks1129/out); the null counts are the committed tbar_bands_counts_<ds>.csv.gz (src vol)."""
 import json
 import glob, os, sys, warnings

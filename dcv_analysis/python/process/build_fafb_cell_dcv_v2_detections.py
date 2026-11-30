@@ -2,8 +2,8 @@
 """Reshape the FAFB cell-DCV v2 export (one row per 2D section) to one row per 3D
 detection, in v1's shape, so the v1 consumers can read it locally.
 
-The source is the SUB-PIXEL whole-cell export (release prep 2026-11-24: the plain 10-27 export is no longer read;
-O2 copy $DCV_SSL_DATA1/pinned_exports_v2_20261027/fafb_783_cell_dcv_reannot_v2_subpixel.parquet, pass it with --src;
+The source is the SUB-PIXEL whole-cell export (O2 copy
+$DCV_SSL_DATA1/pinned_exports_v2_20261027/fafb_783_cell_dcv_reannot_v2_subpixel.parquet, pass it with --src;
 --src also takes a folder of parts or the deposit's <stem>_partNN.parquet). A detection is one group_id; the export
 carries a boundary merge and an `is_rep_subpixel` flag (one per group_id: the section of largest sub-pixel area), the
 detection takes that row's root, position and measurements, and the output row count is checked against the
@@ -148,8 +148,8 @@ if __name__ == "__main__":
                     for t, _, _ in cds.iter_row_groups(files, [REP], fs))
         print(f"{REP} rows in the source: {n_rep:,}; reduced rows: {m.num_rows:,}", flush=True)
         if n_rep != m.num_rows:
-            # A detection whose sections straddle row groups beyond the 3-section carry is reduced twice (the 10-27
-            # boundary merge makes this commoner: 30,842 extra rows on 2026-10-28). Re-reduce exactly those
+            # A detection whose sections straddle row groups beyond the 3-section carry is reduced twice (the
+            # boundary merge makes this commoner: ~30,000 extra rows). Re-reduce exactly those
             # group_ids from every source row, and rewrite the output without their partial copies.
             import pyarrow.compute as pc
             import pyarrow.dataset as pads

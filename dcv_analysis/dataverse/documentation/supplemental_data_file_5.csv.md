@@ -3,8 +3,8 @@ filename: supplemental_data_file_5.csv
 size_bytes: 37309
 size_human: 37.3 KB
 md5: 3cfe1c4c19702dc2c2750e5302647d9b
-nrows: null
-ncols: null
+nrows: 64
+ncols: 25
 content_type: text/csv
 id_columns: null
 description: 'Supplemental Data 5: neuropeptide genes, mature peptides and receptors, one row per neuropeptide
@@ -70,7 +70,7 @@ x = pd.read_csv("supplemental_data_file_5.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation of neuropeptide expression. Not deposited here. It records which cell types express each neuropeptide. This table describes the genes.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It records which cell types express each neuropeptide. This table describes the genes.
 - `supplemental_data_file_3.csv`: neuropeptides per cell type.
 
 ## Notes

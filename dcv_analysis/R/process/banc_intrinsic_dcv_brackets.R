@@ -43,7 +43,7 @@ build_banc_intrinsic_dcv_brackets <- function() {
   invisible(d)
 }
 
-# ---- Region of each bracketed neuron (figure 4a region facets, ASB 2026-10-16) ----
+# ---- Region of each bracketed neuron (figure 4a region facets) ----
 # Region = the neuron's intrinsic super class. Written as a separate file keyed on the brackets
 # file's ids, so the brackets themselves are not regenerated.
 BIB_REGION_OUT <- "data/derived/dcv_appearance/banc_intrinsic_dcv_regions.csv"

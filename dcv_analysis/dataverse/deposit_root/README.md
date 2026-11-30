@@ -17,7 +17,7 @@ We detected dense core vesicles (DCVs) in two electron microscopy (EM) connectom
 | The share of a neuron's DCVs called NP-DCVs | `soma_np_share` in Supplemental Data 1 (BANC) and 2 (FAFB) |
 | Each detection's placement class, and whether that class is enriched in DCV-poor neurons | `dcv_detections/banc/banc_888_cell_dcv_np_class.parquet`, `dcv_detections/fafb/fafb_783_cell_dcv_np_class.parquet` |
 | A look at each DCV-rich cell type | `dcv_data/derived/supplemental_information/supplemental_information_2.pdf` |
-| To redraw the figures | `dcv_data/derived/figure_inputs/figure_inputs.zip` and the code (`dcv_analysis/`) |
+| To redraw the figures | `dcv_data/derived/figure_inputs/figure_inputs.zip` and the analysis code (github.com/htem/drosophila_dense_core_vesicles) |
 
 Each file has its own description in `documentation/`: its purpose, how it was made, every column and how to read it.
 
@@ -43,7 +43,7 @@ Each file has its own description in `documentation/`: its purpose, how it was m
 
 `_v2` and `_reannot_v2` name the detector behind a file: `_reannot_v2` is the FAFB detector, trained on re-annotated FAFB soma ground truth, and `_v2` is the BANC detector. `_v2_merged` and `_v6_merged` mark soma assignments merged across processing blocks. These suffixes are part of a name. Each table here has one version.
 
-Inside the zips, file names keep their code prefixes. `data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv`, `supplemental_data_2_cluster_membership.csv` and `supplemental_data_3_peptide_receptor_pairs.csv` hold or feed Supplemental Data 3, 4 and 5. `f6_`, `fig6_` and `screen_` files belong to Figure 7's model.
+Inside the zips, file names keep their code prefixes. `data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv`, `supplemental_data_2_cluster_membership.csv` and `supplemental_data_3_peptide_receptor_pairs.csv` hold or feed Supplemental Data 3, 4 and 5. The `f6_`, `fig6_` and `screen_` files in `neuromodulation_model_inputs.zip` are the inputs of the neuromodulation model (Figure 7); their prefixes are file names, not figure numbers.
 
 ## Identifiers
 
@@ -80,7 +80,7 @@ Positions are in nanometers in the columns `global_x_nm`, `global_y_nm`, `global
 - **FAFB, FlyWire images.** At 4 nm resolution, x / 4, y / 4, z / 40. At 8 nm (`mip=1`), x / 8, y / 8, z / 40. Both are true. In the public volume the 4 nm scale is a placeholder with no image data, so read `mip=1`. CloudVolume indexes these images in absolute coordinates, with no further offset. We checked this on 80 DCVs from the public volume: the center was darker than its surround by 31.8 gray levels at the computed section, and by 17.0 and 16.6 one section either side.
 - **FAFB, FAFB14 images** (for example CATMAID, or the CLAHE volume at `gs://neuroglancer-fafb-data/fafb_v14/fafb_v14_clahe`). These are a different alignment, offset from FlyWire by a median of about 719 nm in xy. Convert first, with `fafbseg::flywire2fafb()` in R (`method = "mapmany"`), then divide by the voxel size.
 
-Detection masks are in `dcv_detections/<dataset>/volumes/`: the detector's probability volume, the instance segmentation (16 nm, threshold 0.8) and the soma masks, as zarr stores zipped in numbered parts. Unzip every part of one store into the same folder. The segmentation can also be viewed in Neuroglancer through [neuromaps.app](https://neuromaps.app).
+Detection masks are in `dcv_detections/<dataset>/volumes/`: the detector's probability volume and the instance segmentation (16 nm, threshold 0.8), as zarr stores zipped in numbered parts. Unzip every part of one store into the same folder. The segmentation can also be viewed in Neuroglancer through [neuromaps.app](https://neuromaps.app).
 
 ### From ground truth to the EM
 `dcv_data/ground_truth/` holds annotated cutouts as Zarr. Each has the EM at `volumes/em` and the annotation at `volumes/dcv_annot`, indexed (z, y, x). `documentation/` says which set trained which model.
@@ -215,8 +215,8 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 |---|---|
 | BANC connectome | Harvard Dataverse, [doi:10.7910/DVN/7WTH1N](https://doi.org/10.7910/DVN/7WTH1N); [Codex](https://codex.flywire.ai/banc) |
 | FAFB connectome | [FlyWire Codex](https://codex.flywire.ai) |
-| The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM and fine-tunes them | [GitHub](https://github.com/htem/dcvdetect); Zenodo DOI on release |
-| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818144](https://doi.org/10.5281/zenodo.20818144) |
+| The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM and fine-tunes them | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693671](https://doi.org/10.5281/zenodo.24693671) (v1.0.0) |
+| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.24693672](https://doi.org/10.5281/zenodo.24693672) (v1.2.0) |
 | Single-cell atlases | Not deposited here. GEO and Zenodo accessions are in the code repository's `data/sources/single_cell_sources.csv`, and `python/fetch/fetch_single_cell_atlases.py` downloads them. A few authors' files are not public; the code names them and says to contact those authors |
 | Mitochondrion tables | Not deposited here. Per-neuron summaries used in figures are in `dcv_data/derived/figure_inputs/figure_inputs.zip` |
 
@@ -224,14 +224,13 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Folder | Holds |
 |---|---|
 | `dcv_detections/banc/`, `dcv_detections/fafb/` | Every detection: soma per-vesicle tables, whole-cell detections (sub-pixel measurements, in parts), soma assignments, block-boundary merges, each detection's compartment and placement class, per-soma scores and axonal density per neuron |
-| `dcv_detections/<dataset>/volumes/` | Probability, instance and soma-mask volumes (zarr, zipped in parts) |
+| `dcv_detections/<dataset>/volumes/` | Probability and instance volumes (zarr, zipped in parts) |
 | `dcv_detections/thresholds/` | DCV-rich cuts |
 | `dcv_detections/models/` | Detector weights |
 | `dcv_data/ground_truth/` | Annotated EM cutouts (zarr, zipped) |
 | `dcv_data/derived/` | Supplemental Data and Information, clusters, neuropeptide ground truth as applied, figure inputs, figures, `numbers.csv` (every statistic the paper quotes), and inputs that are slow to recompute |
 | `dcv_data/connectome_snapshots/` | Connectome tables as the paper read them |
 | `drosophila_neuropeptides/` | flyconnectome/drosophila_neuropeptides at the commit used, and its `gt_np_data.csv` |
-| `dcv_analysis/`, `dcv_gt/`, `dcv_segmentation/` | Code snapshots of github.com/htem/drosophila_dense_core_vesicles |
 | `documentation/` | One description per file |
 
 **Files in parts.** Files over the 46.6 GB per-file limit are split. A parquet split into `_part01`, `_part02`, ... keeps the original row order and row groups: read all parts as one table (`pyarrow.dataset.dataset(sorted(parts))`, or `arrow::open_dataset(parts)` in R). A zarr store split into `.part01.zip`, `.part02.zip`, ... rebuilds when every part is unzipped into the same folder.

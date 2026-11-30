@@ -2,7 +2,7 @@
 # The Supplemental Data files, in manuscript/supplemental_data/.
 #   1, every BANC v888 neuron; 2, every FAFB v783 neuron: identity, whole-cell and soma DCV counts and densities, volumes.
 #      Whole-cell counts come from O2 script supplemental_data_np_counts.py. Per-neuron NP-DCV columns sit beside the soma
-#      DCV density (ASB 2026-11-29): soma_np_share (the share of the neuron's sampled DCVs the triage network calls
+#      DCV density: soma_np_share (the share of the neuron's sampled DCVs the triage network calls
 #      neuropeptidergic), soma_np_share_source ("soma" when >= 10 soma DCVs were sampled, else "whole" neuron) and
 #      soma_np_dcv_density = soma_dcv_density x soma_np_share, the density the DCV-rich threshold is fitted on (R/startup/np_dcv_density.R).
 #   3, cell-type census; 4, connectivity-cluster membership: copies of data/derived/supplemental_data/, whose file names other scripts read.
@@ -81,7 +81,7 @@ fafb$dcv_rich <- call_rich(fafb, census$cell_type[census$fafb_rich %in% TRUE], "
 fafb <- check(finish(fafb, "fafb"), "fafb")
 readr::write_csv(fafb, file.path(OUT, "supplemental_data_file_2.csv"))
 
-# 3: the census without BANC's provisional "auto:" FAFB names (ASB, 2026-11-07). Lines are filtered as text so the
+# 3: the census without BANC's provisional "auto:" FAFB names. Lines are filtered as text so the
 # remaining rows keep the census's bytes; cell_type is the first column.
 census_lines <- readLines("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")
 auto_rows <- grepl('^"?auto:', census_lines)
@@ -89,10 +89,10 @@ message("Supplemental Data 3: ", sum(auto_rows), " auto: rows left out, ", lengt
 writeLines(census_lines[!auto_rows], file.path(OUT, "supplemental_data_file_3.csv"))
 file.copy("data/derived/supplemental_data/supplemental_data_2_cluster_membership.csv", file.path(OUT, "supplemental_data_file_4.csv"), overwrite = TRUE)
 
-# 5: everything we hold on neuropeptides: the transcriptomic gene panel, Meet Zandawala's table and the cited receptor pairs.
+# 5: everything we hold on neuropeptides: the transcriptomic gene panel, the curated neuropeptide table and the cited receptor pairs.
 meta <- as.data.frame(readxl::read_excel("data/external/Neuropeptide_meta.xlsx", sheet = "Sheet1"), check.names = FALSE)
 meta <- meta[!is.na(meta$Symbol), ]
-# Columns by header, not position (Meet Zandawala's table; "Is neuropeptide" added in his 2026-11-09 corrections).
+# Columns by header, not position (the curated peptide table, including its "Is neuropeptide" column).
 META_COLS <- c(Symbol = "gene", Name = "name", `Other names` = "other_names", `Annotation ID` = "annotation_id", Cytology = "cytology",
                Scaffold = "scaffold", `Mature peptide sequence*` = "mature_peptide_sequence", `Molecular mass` = "molecular_mass_da",
                Receptors = "receptor_annotation_ids", `Vertebrate ortholog` = "vertebrate_ortholog", `Ortholog abbreviation` = "ortholog_abbreviation",
@@ -101,7 +101,7 @@ META_COLS <- c(Symbol = "gene", Name = "name", `Other names` = "other_names", `A
 if (length(setdiff(names(META_COLS), names(meta)))) stop("build_supplemental_data: data/external/Neuropeptide_meta.xlsx lacks ",
                                                           paste(setdiff(names(META_COLS), names(meta)), collapse = ", "))
 meta <- stats::setNames(meta[names(META_COLS)], unname(META_COLS))
-spell <- function(g) g   # one spelling everywhere since Meet's corrections ("natalisin", lower case, in the table too)
+spell <- function(g) g   # one spelling everywhere ("natalisin", lower case, in the table too)
 panel <- spell(readr::read_csv("data/reference/np_gene_panel.csv", show_col_types = FALSE)$gene)
 pairs <- readr::read_csv("data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv", show_col_types = FALSE)
 pairs$neuropeptide <- spell(pairs$neuropeptide)

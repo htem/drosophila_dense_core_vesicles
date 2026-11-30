@@ -5,8 +5,7 @@
 # Per neuron: axonal cell-DCV count divided by axonal cable length (um) and by axonal volume
 # (um^3), for three groups -- neurons of DCV-rich types, of clearly DCV-poor types, and all
 # sensory/afferent neurons. Used to calibrate the cell-DCV threshold and for the sensory panels.
-# Replaces the old "coverage" statistic (fraction of axonal presynapses near a DCV), which was
-# confounded by presynapse density (ASB, 2026-08-11).
+# Density, not "coverage" (fraction of axonal presynapses near a DCV), which is confounded by presynapse density.
 # DCVs are assigned to axon or dendrite by nearest node of the SPLIT SWC skeleton (Label 2 = axon),
 # not pro-rated by cable. For an afferent the axon is nearly the whole in-volume neuron.
 # Inputs: data/fafb/fafb_783_axonal_dcv_coverage.csv (neuron set), split SWCs (GCS, cached in
@@ -18,7 +17,7 @@ suppressMessages({ library(dplyr); library(arrow); library(nat) })
 source("R/startup/load_light.R")
 
 IN_CACHE  <- "data/fafb/fafb_783_axonal_dcv_coverage.csv"   # supplies the neuron set + grp
-OUT       <- "data/fafb/fafb_783_axonal_dcv_density.csv"   # v2 cell DCV (the only model kept)
+OUT       <- "data/fafb/fafb_783_axonal_dcv_density.csv"   # cell DCV
 # DCV_FAFB_SWC_DIR points at an existing split-SWC set instead of the download cache (on O2:
 # /n/data1/hms/neurobio/wilson/connectomes/fafb/fafb_fafb_space_swc, the same GCS set already copied).
 SWC_DIR   <- Sys.getenv("DCV_FAFB_SWC_DIR", "data/fafb/swc_cache")
@@ -35,13 +34,13 @@ dir.create(SWC_DIR, showWarnings = FALSE, recursive = TRUE)
 
 set <- readr::read_csv(IN_CACHE, show_col_types = FALSE,
                        col_types = readr::cols(id = "c", .default = readr::col_guess()))
-# Re-derive the groups on the CURRENT soma threshold (IN_CACHE's old `grp` labels are stale):
+# Re-derive the groups on the paper's soma threshold (IN_CACHE's `grp` labels are not used):
 # DCV-rich = type median soma density above the cut, DCV-poor = below half of it (types with
 # n >= 2, at most 3,000 neurons each), sensory = every sensory/afferent neuron. Same rule as
 # build_cell_dcv_coverage() in cell_dcv_threshold.R. Neurons already in IN_CACHE are sampled
 # first because their SWCs are cached.
-# The soma metric is NP-DCV density: cut and column both from dcv_rich_cut(). RUN ON O2 against the
-# pinned 10-27 detections (the laptop's cell-DCV parquet is an older vintage with ~2x the per-neuron counts).
+# The soma metric is NP-DCV density: cut and column both from dcv_rich_cut(). Run on O2 against the
+# pinned whole-cell detections.
 .rc  <- dcv_rich_cut("fafb")
 .thr <- .rc$cut
 if (!.rc$col %in% names(fafb.meta)) stop("axonal_dcv_density: fafb.meta has no `", .rc$col, "` (NP-DCV soma density).")
@@ -122,7 +121,7 @@ dsplit <- split(dcv[, c("x", "y", "z")], dcv$root_783)
 }
 
 #' Fraction of a neuron's VOLUME that lies in the axon, from a split SWC (frustum volumes).
-#' Per-volume density corrects for axon calibre, which varies several-fold (ASB, 2026-08-28).
+#' Per-volume density corrects for axon calibre, which varies several-fold.
 #' Only the RATIO is used: SWC radii are L2-chunk proxies with a wrong absolute scale, so the
 #' absolute volume comes from `volume_nm3`. Volume, not cable fraction, because axons are thicker
 #' per um than dendrites. Returns 1 for an all-axon neuron (every afferent), NA if no radii.

@@ -1,19 +1,17 @@
 ########################################################################
 #### Exosome-biogenesis genes against DCV density, per hemilineage ####
 ########################################################################
-# ASB, 2026-11-13: could some DCV detections be exosomes (intraluminal vesicles of
-# multivesicular bodies, MVBs), and is that widespread enough to matter? Expression cannot
-# say which cells release exosomes, because the ESCRT genes that build them are expressed in
-# most cells. It can say whether the exosome machinery tracks DCV density the way the
-# neuropeptide-processing genes do. If it did, exosomes would be a candidate confound for
-# the density signal; if not, they are not driving it.
+# Could some DCV detections be exosomes (intraluminal vesicles of multivesicular bodies, MVBs)? Expression cannot
+# say which cells release exosomes, because the ESCRT genes that build them are expressed in most cells. It can say
+# whether the exosome machinery tracks DCV density the way the neuropeptide-processing genes do: if it did,
+# exosomes would be a candidate confound for the density signal; if not, they are not driving it.
 #
-# No new computation: the genes are read from the nerve-cord hemilineage scan
+# Genes are read from the nerve-cord hemilineage scan
 # (data/derived/single_cell/hemilineage_dcv_gene_scan.csv, python/single_cell/hemilineage_dcv_gene_scan.py;
 # 32 hemilineages, Cachero et al. 2026 against BANC), the same table as the volcano.
 # Gene sets:
 #   processing -- the secretory-pathway genes the Results name (Pal2, amon, 7B2, CtsB1,
-#                 Phm, Rab3, Vha68-1), plus the precursor Nplp1 (ASB 2026-11-13);
+#                 Phm, Rab3, Vha68-1), plus the precursor Nplp1;
 #   exosome    -- ESCRT-0 (Hrs, Stam), -I (TSG101, Vps28, Vps37B), -II (Vps25, Vps36),
 #                 -III (shrb, Vps2, Vps24, Chmp1), Vps4, ALiX, nSMase (ceramide route),
 #                 Rab27 / Rab35 / Rab11 (MVB docking and release), Ykt6 (exosomal Wingless
@@ -23,15 +21,14 @@
 #   lysosome   -- Lamp1, cathD, Npc1a, Rab7 (degradative endosomes and lysosomes, the other
 #                 fate of an MVB);
 #   monoamine  -- the vesicular transporter Vmat and the synthesis enzymes ple (TH), Ddc and
-#                 Tbh (ASB 2026-11-13: beside the Results' Vmat sentence). Trh and Tdc2 are not
+#                 Tbh. Trh and Tdc2 are not
 #                 in the scan (it keeps genes detected in at least 5% of cells in at least half the
 #                 hemilineages; python/single_cell/hemilineage_dcv_gene_scan.py MIN_DET_FRAC), so they
 #                 cannot be shown;
 #   glycogen   -- GlyS, GlyP, Glycogenin (Gyg in the scan) from data/reference/control_gene_sets.csv
-#                 (ASB 2026-11-24): the Doc argues DCV detections are not glycogen granules (Saez et
-#                 al. 2014; Sinadinos et al. 2014), so glycogen metabolism is a control beside the
-#                 exosome genes;
-#   mevalonate -- Hmgs (HMG-CoA synthase), from the same file and request; NOT a glycogen gene, so
+#                 as a control (DCV detections are argued not to be glycogen granules: Saez et
+#                 al. 2014; Sinadinos et al. 2014);
+#   mevalonate -- Hmgs (HMG-CoA synthase), from the same file; not a glycogen gene, so
 #                 its own set.
 # Syt4 is left out: it rides exosomes at the NMJ but is also a DCV synaptotagmin, so it
 # cannot separate the two.
@@ -59,7 +56,7 @@ exosome_gene_table <- function() {
   sets <- tibble::tibble(set = rep(names(EXO_SETS), lengths(EXO_SETS)),
                          gene = unlist(EXO_SETS, use.names = FALSE))
   # The scan's spelling of each gene: the control sets carry older symbols as aliases (Glycogenin is Gyg in
-  # Cachero et al. 2026); every other set is spelled as the scan spells it. The panel shows our spelling.
+  # Cachero et al. 2026); every other set is spelled as the scan spells it. The panel shows the reference spelling.
   # Only the control sets go through resolve_gene_symbols(), so no other set gains a case-insensitive rescue.
   is_cs <- sets$set %in% unique(.exo_cs$set)
   sym <- resolve_gene_symbols(sets$gene[is_cs], d$gene, aliases = control_gene_aliases(.exo_cs),
@@ -96,7 +93,7 @@ panel_exosome_genes <- function(d = exosome_gene_table()) {
                  linewidth = 0.4) +
     geom_point(aes(colour = .data$set, shape = .data$sig), size = 1.8, stroke = 0.6, fill = "white") +
     scale_colour_manual(values = set_col, guide = "none") +
-    # no shape key: the legend says "filled, q < 0.05" (compact row on S7, ASB 2026-11-14)
+    # no shape key: the legend says "filled, q < 0.05" (compact row on S7)
     scale_shape_manual(values = setNames(c(16, 21), c("q < 0.05", "q \u2265 0.05")), guide = "none") +
     scale_y_continuous(limits = c(-1, 1), breaks = c(-1, 0, 1)) +
     facet_grid(. ~ set, scales = "free_x", space = "free_x") +
@@ -110,7 +107,7 @@ if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")
 build_exosome_gene_panels <- function() {
   d <- exosome_gene_table()
   p <- panel_exosome_genes(d)
-  # Compact (ASB 2026-11-14): a full-width row at the foot of S7, under the co-expression grid.
+  # Compact: a full-width row at the foot of S7, under the co-expression grid.
   save_panel(p, "exosome_gene_dcv_correlation_singlecell", .hx_w(PAGE_W), 3.1,
              fig = EXO_FIG, h_main = 1.8)
   rng <- function(s, col) range(d[[col]][d$set == s])

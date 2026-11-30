@@ -1,6 +1,6 @@
 """SIFa omega site: v783 masks of the selected SIFa roots and of the crosshair fragment on sections z0-1..z0+1 (same 2 um
 field as f3r_main_omega_asb.py, FlyWire frame, 16 nm), plus mesh crops within RAD_UM of the site for each root. Producer of data/derived/sifa_cytoneme_omega/extra.json, read by
-R/figures/panels_sifa_cytoneme_omega.R (O2 job 807eaa1d).
+R/figures/panels_sifa_cytoneme_omega.R.
 
 Usage: python python/cytonemes/sifa_cytoneme_extra.py data/derived/sifa_cytoneme_omega/state_6577461467283456/info.json <out_dir>
 Writes seg_<root>_dz<k>.png, mesh_<root>_{v,f}.csv.gz and extra.json into <out_dir>; the masks and meshes belong in

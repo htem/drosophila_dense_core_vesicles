@@ -1,9 +1,9 @@
 ########################################################################
-#### np_placement_resave.R -- re-save the figure 3 / S12 panels of f3r_np   ####
+# #### np_placement_resave.R -- re-save the figure 3 / S12 panels of f3r_np   ####
 ########################################################################
-# Every figure 3 analysis is on
-# NP-DCVs, and a panel on NP-DCVs says "NP-DCV" in its axis titles and keys. Re-saves, through each panel's own producer
-# and at its existing slot and h_main, ONLY these stems (nothing else those producers draw is rewritten):
+# Every figure 3 analysis is on NP-DCVs, and a panel on NP-DCVs says "NP-DCV" in its axis titles and keys.
+# Re-saves, through each panel's own producer and at its existing slot and h_main, only these stems
+# (nothing else those producers draw is rewritten):
 #   3b  cell_dcv_example_neuron_density_fafb         panels_example_neuron_mesh.R  build_example_neuron_density_panel()
 #   3c  cell_dcv_enrichment_decay_fafb               panels_within_neuron_placement.R (replayed save_panel + sidecar)
 #   S12a cell_dcv_placement_axes_fafb + cell_dcv_s13v3_placement_axes_fafb
@@ -11,7 +11,7 @@
 #   S12d cell_dcv_size_distance_fafb  + cell_dcv_s13v3_size_distance_fafb   (label only; data already NP)
 #   S12f cell_dcv_cluster_exemplar_ipc_fafb, and 3d/3e cell_dcv_cluster_exemplar_{pn,fb1a}_fafb (key "NP-DCVs ...", shared
 #        .cxm_key_strip(); the S12e FB1A re-save draws no key and is not rebuilt)
-# Laptop: reads committed derived tables and the example caches in data/cache/.
+# Reads committed derived tables and the example caches in data/cache/.
 #   Rscript R/figures/np_placement_resave.R
 suppressMessages(library(patchwork))
 source("R/startup/load_light.R")

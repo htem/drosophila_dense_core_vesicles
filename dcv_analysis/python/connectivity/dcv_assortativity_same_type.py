@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Figure 6a sensitivity: is the excess of connections among DCV-rich neurons carried by pairs of the SAME cell type?
 
-A. Crown (comments on the 2026-11-05 draft): the control should not let neurons of one cell type, which share a
-DCV bracket and often interconnect, stand in for wiring between DCV-rich cell types. ASB 2026-11-22: "This is a case
-of re-framing, and maybe a re-consideration of our control."
+Neurons of one cell type share a DCV bracket and often interconnect, so they could stand in for wiring between
+DCV-rich cell types; this control measures how much of the excess they carry.
 
 The 8 x 8 DCV-percentile wiring matrix (BANC intrinsic neurons, brackets from
 data/derived/dcv_appearance/banc_intrinsic_dcv_brackets.csv) is rebuilt from the local neuron-to-neuron edge list, and observed /
@@ -11,7 +10,7 @@ expected is computed twice: over all ordered pairs, and with pairs of the same a
 the observed and the expected counts. Expectation here is the ANALYTIC DEGREE NULL (the `global` row of
 data/derived/connectivity/assortativity_matrix_nulls.csv): E[i, j] = out-synapses of bracket i x in-synapses of bracket j / N,
 minus, for the second arm, the same product summed within each cell type. The edge list has no neuropil, so this is
-not the published neuropil-preserving null (python/connectivity/dcv_assortativity_nulls.py, which needs the O2 connection table);
+not the published neuropil-preserving null (python/connectivity/dcv_assortativity_nulls.py, which needs the full connection table);
 it measures how much of the diagonal same-type pairs carry, which does not depend on the null's stratification.
 The script checks that its all-pairs diagonal agrees with the stored `global` null to within 10%.
 

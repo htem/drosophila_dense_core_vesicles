@@ -1,6 +1,6 @@
 ########################################################################
-#### compartment_panels.R -- figure 3 row 1: share of ALL mapped        ####
-#### NP-DCVs by compartment, one thin stacked bar per dataset          ####
+# #### compartment_panels.R -- figure 3 row 1: share of all mapped        ####
+# #### NP-DCVs by compartment, one thin stacked bar per dataset          ####
 ########################################################################
 # NP-DCVs only (FAFB fafbcellcore3 cut033 is_np,
 # BANC banccellcore3), every neuron with >= 1 NP-DCV (roots annotated glia / trachea / not_a_neuron left out).
@@ -12,7 +12,7 @@
 #                                             (comp_unsplit, comp_no_skeleton). Compartment names beside the BANC bar
 #                                             with leaders; no legend, no statistics (percentages in the _stats.txt).
 #
-# INPUT  data/derived/compartment/compartment_pooled.csv (R/analysis/compartment_shares.R), arm `main` by default
+# Input  data/derived/compartment/compartment_pooled.csv (R/analysis/compartment_shares.R), arm `main` by default
 #   Rscript R/figures/compartment_panels.R            (repo root)
 #   Rscript R/figures/compartment_panels.R strict_split   (the arm in which one-sided neurons are unsplit)
 
@@ -28,7 +28,7 @@ CAT_COL <- c(soma = paper_col("nucleus"), primary_neurite = paper_col("primary_n
              no_skeleton = paper_col("comp_no_skeleton"))
 # label text in the segment colour, as 3a writes its compartment names; the two greys are too pale for text
 TXT_COL <- CAT_COL; TXT_COL[c("unsplit", "no_skeleton")] <- paper_col("dark_grey")
-# DRAWN categories (ASB 2026-11-10: "combine 'no skeleton' and 'unsplit' into 'undetermined'"); the tables and the sidecar
+# Drawn categories: "no skeleton" and "unsplit" are combined into "undetermined"; the tables and the sidecar
 # keep the two apart
 CATS_DRAW <- c(setdiff(CATS, c("unsplit", "no_skeleton")), "undetermined")
 CAT_LAB <- c(CAT_LAB, undetermined = "undetermined"); CAT_COL <- c(CAT_COL, undetermined = paper_col("comp_unsplit"))
@@ -44,10 +44,10 @@ spread_y <- function(y, h, lo, hi) {   # label centres: sorted, adjacent centres
   r <- numeric(length(y)); r[o] <- z; r
 }
 
-# WIDTH AT LEAST 4/28, NOT 3/28: at 3/28 (0.62 in printed) the y title + ticks (~0.35 in printed), two
+# Width at least 4/28: at 3/28 (0.62 in printed) the y title + ticks (~0.35 in printed), two
 # bars far enough apart for their rotated 6 pt names (~0.19 in) and 6 pt compartment names ("skeleton", "dendrite"
-# ~0.31 in) do not fit; the names were clipped off entirely. 4/28 is the narrowest whole column that holds them at 6 pt.
-# 5/28 (ASB: white gap between b and c)
+# ~0.31 in) do not fit. 4/28 is the narrowest whole column that holds them at 6 pt; 5/28 is used to leave a gap
+# between b and c.
 panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_main = H_MAIN) {
   pl <- fread(file.path(DIR, "compartment_pooled.csv"))[arm == arm_drawn]
   stopifnot(nrow(pl) == 2 * length(CATS), setequal(pl$category, CATS))
@@ -64,7 +64,7 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
   line_y <- 100 * (HOUSE_PT$text * 1.25 / 72) / plot_in
   lb[, nl := 1 + grepl("\n", CAT_LAB[category])][, hgt := nl * line_y]
   lb[, ylab := spread_y(ymid, hgt, -2, 102)]
-  # PHYSICAL x layout (saved inches): the y axis block takes ~AXIS_IN, the two bars BARS_IN, the rest is the label column
+  # physical x layout (saved inches): the y axis block takes ~AXIS_IN, the two bars BARS_IN, the rest is the label column
   AXIS_IN <- 0.56; BARS_IN <- 0.30; LEAD_IN <- 0.06
   unit_in <- BARS_IN / 2.1                                        # bars span x 0.45-2.55
   XMAX <- 0.45 + (w - AXIS_IN) / unit_in
@@ -80,7 +80,7 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
     scale_colour_manual(values = TXT_COL, guide = "none") +
     # the x axis line runs under the two bars only (the label column to their right has no axis)
     annotate("segment", x = 0.5, xend = 2.5, y = -2, yend = -2, colour = AX$colour, linewidth = AX$linewidth) +
-    # dataset names in the dataset colours, drawn as text under the bars (figure 3 aesthetic pass 2026-11-11: one FAFB / BANC
+    # dataset names in the dataset colours, drawn as text under the bars (one FAFB / BANC
     # palette across the page; element_text() does not take a colour vector)
     annotate("text", x = 1:2, y = -4.5, label = c("FAFB", "BANC"), angle = 90, hjust = 1, vjust = 0.5,
              colour = c(paper_col("fafb"), paper_col("banc")), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
@@ -123,11 +123,10 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
   invisible(p)
 }
 
-#' Figure 3c (ASB: "two more bars, that show how the cell volume itself is partitioned between compartments.
-#' ... let's just see BANC. Possibly a Sankey plot, i.e. going from volume in compartments to DCVs in compartments"): BANC
-#' only, cell VOLUME by compartment (left) -> NP-DCVs by compartment (right), joined by one ribbon per compartment.
+#' Figure 3c: BANC only, cell volume by compartment (left) -> NP-DCVs by compartment (right), joined by one
+#' ribbon per compartment.
 #' Table: data/derived/compartment/compartment_volume.csv (R/analysis/compartment_volume.R: soma export volume with the nucleus
-#' excluded + cable x pi r_med^2 per neurite compartment, on the presyn_pools cohort that has radii; NP-DCVs on the SAME
+#' excluded + cable x pi r_med^2 per neurite compartment, on the presyn_pools cohort that has radii; NP-DCVs on the same
 #' neurons). Ribbons are drawn as polygons (smoothstep between the bars), not ggalluvial, so the labels column and the house
 #' axis stay as in panel_comp_shares(). FAFB's bars go to the sidecar only. The two-dataset NP-DCV asset
 #' (cell_dcv_v4_compartment_shares_combined) stays built, off the page.

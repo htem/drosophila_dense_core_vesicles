@@ -3,10 +3,8 @@
 ########################################################################
 # Betweenness centrality of every neuron in the directed count>=5 graph (BANC-Project
 # convention), with a path-length cutoff (exact Brandes on ~150k nodes is intractable;
-# bounded-distance betweenness approximates it). Writes the per-node table, which
-# panels_cluster_characterisation.R and python/vignettes/cluster_context_table.py (removed in aeac5733bf) read.
-# The four betweenness panels this file drew (rich vs poor, by GT peptide, by influence
-# cluster, vs density) were on no page and were retired on 2026-10-24.
+# bounded-distance betweenness approximates it). Writes the per-node table read by
+# panels_cluster_characterisation.R. Draws no panel.
 # Method follows BANC-Project panels_betweenness_layers.R (Brandes, directed, count>=5).
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_dcv_betweenness.R")

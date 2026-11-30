@@ -2,13 +2,13 @@
 #### Per-population DCV-rich FRACTION: the calibration target for the expression rule ####
 ########################################################################
 # A per-cell expression rule is calibrated so the proportion of cells it calls matches the
-# connectome's DCV-rich fraction, in all three regions (ASB, 2026-09-08). This writes the target:
+# connectome's DCV-rich fraction, in all three regions. This writes the target:
 # per population (BANC cord hemilineage, brain hemilineage, optic cell type), the fraction of
 # neurons with soma NP-DCV density > the dataset's threshold (read from peptidergic_threshold.rds).
 # FAFB optic is written too, labelled as a comparison only.
 #
 # Ambiguous Clowney <-> BANC hemilineage mappings are pooled on both sides to the coarser common
-# unit (ASB, 2026-09-08), so no cell is assigned to a hemilineage it might not be in.
+# unit, so no cell is assigned to a hemilineage it might not be in.
 #
 # Second part: one DCV-rich rate per region and dataset (see below).
 #   Rscript R/analysis/population_dcv_rich_fraction.R
@@ -97,7 +97,7 @@ message("brain: ", nrow(brain), " hemilineage units after pooling (",
         dplyr::n_distinct(map_bh$unit_pooled), " of them pooled from an ambiguous mapping)")
 
 # ---- OPTIC: BANC optic cell types -------------------------------------------------------
-# BANC for all three regions, so one connectome and one threshold (ASB, 2026-09-09).
+# BANC for all three regions, so one connectome and one threshold.
 # Population key: `fafb_cell_type`, else BANC's own `cell_type` (which reaches more optic types).
 banc_optic <- banc.dcv.all %>%
   dplyr::filter(banc_region %in% "optic_lobe",
@@ -154,7 +154,7 @@ for (r in unique(out$region)) {
 #### ONE DCV-RICH RATE PER REGION -- the panel's bar and the rho's base ####
 ########################################################################
 # One rate per region so the panel's bar and the correlation beneath it use the same measurement
-# (ASB, 2026-09-21): the PER-NEURON rate, i.e. the share of scored neurons in the region whose soma
+#: the PER-NEURON rate, i.e. the share of scored neurons in the region whose soma
 # DCV density exceeds the dataset threshold. Per neuron rather than the cell-type-median census
 # rule because the calibration target above is per neuron, and in the optic lobe a population IS a
 # cell type, so a type-level call would collapse to 0/1. The census rate is written beside it

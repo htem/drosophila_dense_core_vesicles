@@ -7,59 +7,36 @@
 .Rapp.history
 # Session Data files
 .RData
-# raw neuron data, for now
+# raw neuron data
 .rda
 *.rda
 .rda
-# .rds STAYS IGNORED BY DEFAULT, and the default is load-bearing: there are 25,488 .rds files
-# in a full working tree, the largest 865 MB (data/single_cell/GSE298900_Final_integrated.rds),
-# and thousands of 30-80 MB mesh caches under */cluster_meshes/ and */mesh_cache/. Blanket-
-# ignoring them is what keeps this repo pushable -- see CLAUDE.md on the 1.43 GB CSV that once
-# required a filter-repo over 184 commits.
+# .rds files are ignored by default: a full working tree holds tens of thousands of them, some
+# hundreds of MB (single-cell objects, mesh caches).
 *.rds
-# ...BUT THE SMALL ANALYSIS-DEFINING ONES ARE SHARED (ASB, 2026-09-02: "allow lightweight .rds
-# files like the threshold .rds files to be commit and pushed, for other to use in their
-# analyses"). These define quantities the whole project is calibrated on, they are read by a
-# dozen scripts each, and a collaborator cannot reproduce a single DCV-rich call without them.
-#
-# EXPLICIT PATHS, NEVER A PATTERN. A rule like `!data/*.rds` would silently admit whatever
-# lands in data/ next; today that would include the 43 MB combined_spectral_features.rds.
-# Naming each file means adding one costs a deliberate line, which is the point.
-#
-# TO ADD ONE: check the size first (`ls -lh`), keep it well under a megabyte, add the `!` line
-# here AND a row in data/PROVENANCE.tsv naming its producer -- python/checks/check_provenance.py FAILS
-# on a tracked figure input with no row, so an un-ignore without a provenance row breaks the
-# build for everyone.
+# Small .rds files that define shared calibrations are tracked, each by EXACT PATH (never a
+# pattern, which would admit whatever lands in the folder next).
+# To add one: keep it well under 1 MB, add the `!` line here AND a row in data/PROVENANCE.tsv
+# naming its producer (python/checks/check_provenance.py fails on a tracked figure input with no row).
 !data/thresholds/peptidergic_threshold.rds
 !data/thresholds/cell_dcv_threshold.rds
 !data/thresholds/dcv_vesicle_size.rds
-# BANC's cell-DCV (axonal) calibration, the sibling of cell_dcv_threshold.rds: the BANC afferent
-# DCV-rich calls rest on it. Exact path, with its PROVENANCE.tsv row.
+# BANC cell-DCV (axonal) calibration, the sibling of cell_dcv_threshold.rds; the BANC afferent
+# DCV-rich calls rest on it.
 !data/thresholds/cell_dcv_threshold_banc.rds
-# The joint connectivity UMAP and the cluster-to-effector influence cache (BANC). Small (124 KB,
-# 546 KB), and every cluster panel reads them; O2 cannot rebuild them on the pin without
-# re-running the UMAP, which must NOT be regenerated (cluster ids would move). ASB 2026-11-02.
+# The joint connectivity UMAP and the cluster-to-effector influence cache (BANC). Small, read by
+# every cluster panel, and not regenerated (cluster ids would move).
 !data/banc/banc_dcv_connectivity_umap_joint.rds
 !data/banc/banc_cluster_to_effector_influence.rds
-# neurite_trunk primary-neurite placement groups (R/analysis/primary_neurite_groups.R): the fitted mixture the BANC track uses
-# to assign its types (small; ASB 2026-11-10).
+# Primary-neurite placement groups (R/analysis/primary_neurite_groups.R): the fitted mixture used
+# to assign BANC types.
 !data/derived/neurite_trunk/pn_groups_model_fafb.rds
-# The v1 companion to cell_dcv_threshold.rds, un-ignored for the same reason as its sibling: it
-# DEFINES a calibration the paper rests on, and without it a collaborator cannot reproduce a single
-# sensory DCV-rich call. It exists because ASB pinned the sensory arm to cell DCV v1 on 2026-09-11
-# while v2 lacks afferents; it and its row in data/PROVENANCE.tsv go together, and both go when
-# KMD's re-export lands. Un-ignored BY EXACT PATH, never by pattern (a full tree holds 25,488
-# .rds, the largest 865 MB).
 .swc
 *.swc
-# Figure panel exports: commit the vector PDF, not the redundant PNG raster duplicate.
+# Figure panel exports: commit the vector PDF, not the PNG duplicate.
 figures/*/links/**/*.png
-# EXCEPTION: the figure-1a schematic renders are PNG-ONLY artwork inputs -- there is no vector
-# duplicate to prefer, because build_schematic_render_asset() writes a transparent raster for
-# the compositor. Ignoring them means the assets Meet works from never reach the repo, which
-# is how the AstA1 render came to live only on one machine. Tracked deliberately.
+# Exception: the figure 1 schematic renders are PNG-only artwork inputs with no vector version.
 !figures/figure_1/links/cell_dcv_schematic_render*.png
-# Root images/ is retired -- misc renders now live under figures/images/ (tracked).
 # python bytecode
 __pycache__/
 *.pyc
@@ -105,16 +82,15 @@ Thumbs.db
 *.zip
 data/gt_detected_vesicle_metrics.csv
 *.czi
-# sjcabs GCS bucket data (downloaded locally)
 # Local cache of large GCS-derived data (regenerable; see R/startup/*_load_meta.R).
-# Convention borrowed from BANC-project: only small, curated CSVs are tracked.
+# Only small, curated CSVs are tracked.
 data/cache/
-# Large regenerable metadata tables. These exceed GitHub's 100 MiB hard limit
-# and are rebuilt from gs://brain-and-nerve-cord_exports by the load_meta scripts.
+# Large regenerable metadata tables, over GitHub's 100 MiB limit; rebuilt from
+# gs://brain-and-nerve-cord_exports by the load_meta scripts.
 data/flywire_meta_np.csv
 data/flywire_meta_np_backup.csv
 data/cell_type_meta_backup.csv
-# Large binary assets (talks/posters) — keep out of git history
+# Large binary assets (talks/posters)
 *.pptx
 *.key
 # External skills repos (cloned, not vendored)
@@ -125,66 +101,45 @@ data/fafb/*.parquet
 data/fafb/fafb_dcv_scores_metadata_ya_3_5_26.csv
 data/banc/*.feather
 data/banc/*.parquet
-# UN-IGNORED BY EXACT PATH. 3.6 MB, and figure 5(e) cannot be built without it -- a
-# collaborator would otherwise face a 65-minute solve before the page exists. Declared in
-# data/PROVENANCE.tsv (producer R/process/sensory_function_influence.R), which
-# check_provenance.py requires for any tracked figure input.
+# Tracked by exact path (3.6 MB): a figure input that otherwise needs a long influence solve.
+# Producer R/process/sensory_function_influence.R (row in data/PROVENANCE.tsv).
 !data/banc/sensory_function_influence_to_efferent.parquet
-# Its count_thresh = 0 sibling (ROADMAP 644q.3), 3.8 MB; the thresh-0 solve is ~8 h of O2.
+# Its count_thresh = 0 sibling (3.8 MB; the solve takes hours on a cluster).
 !data/banc/sensory_function_influence_to_efferent_silenced_t0.parquet
-# The SILENCED table (ROADMAP §615/§656w), 3.8 MB -- what figure 5(i) and S21(e) read since 2026-10-07.
+# The silenced influence table (3.8 MB), a figure input.
 !data/derived/influence/sensory_function_influence_to_efferent_silenced.parquet
-# per-neuron set definition for the endocrine sensory-modality analysis (12 MB);
-# regenerated by python/influence/endocrine_sensory_modality.py alongside the feather
+# Per-neuron set definition for the endocrine sensory-modality analysis (12 MB);
+# regenerated by python/influence/endocrine_sensory_modality.py.
 data/banc/endocrine_sensory_modality_sets.csv
-# Per-synapse DCV load (python/presynapse/compute_presynapse_dcv_load.py). The per-synapse
-# cache is 107 MB of intermediate geometry and is already covered by the blanket
-# data/fafb/*.parquet rule above -- named here only so its absence is legible.
-# Its by-connection AGGREGATE is 8.2 MB and IS tracked, so it needs an exception
-# to that blanket rule.
+# Per-synapse DCV load (python/presynapse/compute_presynapse_dcv_load.py): the per-synapse cache
+# (107 MB) is ignored; its by-connection aggregate (8.2 MB) is tracked.
 data/fafb/fafb_783_presyn_dcv_load.parquet
 !data/fafb/fafb_783_presyn_load_by_connection.parquet
-# Agent config (local instructions, not part of the public repo)
-# CLAUDE.md is TRACKED as of 2026-08-12 (ASB): it is the project rulebook, and a
-# gitignored rulebook reaches no collaborator and does not survive a fresh clone.
-# Its absolute paths are one machine's layout -- see the "Paths in this file" section
-# at the top of CLAUDE.md, which tells a reader how to resolve each one.
-# NB the bare lowercase `claude.md` that used to sit here still ignored CLAUDE.md on macOS,
-# whose filesystem is case-insensitive -- removing only the uppercase entry looked like it
-# worked and did not.
 # run-all step logs
 logs/
-# ============ Pre-merge shareability: keep large regenerable/dead assets out of git ============
-# Dead old DCV tracing data (recoverable from git history; unused by active code)
+# ============ Large regenerable or unused assets ============
 dcv_synapses/
-# Superseded meta CSVs (recoverable from history; data/superseded/retired_rmds/ kept for reference)
 data/superseded/*.csv
 # GCS-derived FAFB supplement cache (rebuilt by R/startup/fafb_load_meta.R from GCS)
 data/fafb/fafb_783_meta_np.csv
 data/fafb/fafb_783_meta_np_annotation_20260322.csv
 data/fafb/fafb_783_meta_np_deposit.csv
-# Retired Rmd HTML renders (regenerable)
+# Rmd HTML renders (regenerable)
 figures/**/fig_*.html
-# Pathologically large rendered figures (regenerable via panels_*.R + assemble_*.R / dcv-run-all-analyses.sh)
+# Very large rendered figures (regenerable from panels_*.R and the assemblers)
 figures/**/sensory_influence_heatmap_*.png
-figures/figure_1/figure.png
-figures/figure_1/figure.pdf
-figures/figure_1/supplement-1.pdf
-figures/figure_2/figure.pdf
-# stray poster binaries (poster PDFs kept as the reference aesthetic; sources are not)
+# poster binaries (poster PDFs are kept as the style reference)
 posters/*.pptx
 posters/berlin_connectomics_meeting_2024.png
-# Cachero et al 2026 VNC transcriptome (large, regenerable download; see README to obtain)
+# Cachero et al. 2026 VNC transcriptome (large download)
 data/single_cell/cachero_et_al_2026/*.loom
-# knitr renders: large, derived, not needed alongside the panels
+# knitr renders: large, derived
 figures/**/*.html
 # assembled manuscript figures: keep PDFs, PNGs are large previews
 figures/manuscript/*.png
-# Allen et al. 2026 single-cell: the 11 GB source RDS lives in Dropbox, and the per-cell
-# extract is regenerable by R/analysis/allen_brain_peptides.R. Summaries are committed.
+# Allen et al. 2026 single-cell: per-cell extracts, regenerable by R/analysis/allen_brain_peptides.R.
 data/allen_et_al_2026/allen_percell_brain.csv.gz
-# Neuron mesh caches — regenerable by R/figures/panels_chosen_cell_types.R, and large
-# (FAFB meshes run to hundreds of MB). Never commit these; see the 100 MB hard rule.
+# Neuron mesh caches: large and regenerable by R/figures/panels_chosen_cell_types.R.
 data/*/mesh_cache/
 data/allen_et_al_2026/allen_percell_expr_brain.csv.gz
 # per-DCV coordinate exports: 1-2 GB each, re-fetchable from gs://brain-and-nerve-cord_exports/dcv/
@@ -192,166 +147,111 @@ data/derived/dcv_appearance/*.parquet
 data/derived/dcv_appearance/*.zip
 build_fixes.log
 build_assemble2.log
-# bake*.log joins b_*.log below: transient bakeoff run output, tracked by an over-broad
-# `git add -A` and referenced by nothing. Removed 2026-08-13.
+# transient build and run logs
 bake*.log
 build_paper*.log
-# transient build logs from figure rebuilds (b_*.log) -- regenerated on every run,
-# never an input to anything. They were briefly tracked by an over-broad `git add -A`.
 b_*.log
-# Per-machine configuration (ASB 2026-08-12, 2026-11-30): data/private/ holds paths.csv (your data roots) and
-# keys.csv (the numbers Sheet id). The whole folder is private and never shipped; the templates a collaborator
-# copies from are tracked as settings/paths.example.csv and settings/keys.example.csv.
+# Per-machine configuration: data/private/ holds paths.csv (data roots) and keys.csv (the numbers Sheet id).
+# Templates are tracked as settings/paths.example.csv and settings/keys.example.csv.
 data/private/
-# --- O2 / ROADMAP 136 self-supervised pipeline ---------------------------------
-# SLURM logs. Must exist as a directory before submit or jobs die with an empty
-# log, so the directory is kept and its contents ignored.
-# `jobs/` alone would exclude the directory itself, and git cannot re-include a
-# file inside an excluded directory — so ignore the CONTENTS and keep the marker.
-# ANCHORED TO THE REPO ROOT, because that is where the logs actually go: every sbatch
-# header writes to the checkout's jobs/ directory.
+# --- Cluster pipeline -------------------------------------------------------------
+# SLURM logs: the directory must exist before submission, so its contents are ignored and a
+# marker file is kept (git cannot re-include a file inside an excluded directory).
 /jobs/*
 !/jobs/.gitkeep
-# Local torch venv for the O2 smoke test.
+# Local torch venv for the smoke test.
 .venv-ssl/
-# The SSL label tables are small (<20 MB) and MUST travel with the repo — they
-# define the positives, negatives and held-out splits, and a run against a
-# silently regenerated copy under a different seed is not the same experiment.
-# The blanket `data/derived/dcv_appearance/*.parquet` rule above would swallow them.
+# Small SSL label tables, tracked: they define the positives, negatives and held-out splits.
 !data/derived/dcv_appearance/ssl_labels_banc.parquet
 !data/derived/dcv_appearance/ssl_labels_fafb.parquet
 !data/derived/dcv_appearance/ssl_matched_type_pairs.parquet
-# ssl_soma_positions_*.csv is the per-neuron soma position (median of the neuron's own
-# detections). It is 15 MB, it is derived from a 1.3 GB gitignored parquet, and every
-# depth-matching decision in ROADMAP 136 depends on it, so it travels with the repo.
+# Per-neuron soma positions (median of the neuron's own detections), tracked: 15 MB, derived from a
+# large ignored parquet, and used for depth matching.
 !data/derived/dcv_appearance/ssl_soma_positions_banc.csv
 !data/derived/dcv_appearance/ssl_soma_positions_fafb.csv
+# Smoke-test outputs
+O2 script smoke/
 Rplots.pdf
 .venv-umap/
 data/vesicle_classes/umap_sweep*
-# The manuscript rewrite working document (ROADMAP 211) -- a scratch pad for the
-# figure-by-figure pass, not a deliverable.
+# Manuscript working drafts, not deliverables.
 rewrite.md
-# gt_canary_centres.parquet is the crop-centre table for the ~30 human-rated BANC neurons
-# (ROADMAP 172). 6.4 MB, distilled from the 2.1 GB detection parquet that lives in $DATA, and
-# every canary step reads it -- so it travels with the repo rather than being re-derived.
+# Crop-centre table for the human-rated BANC neurons (6.4 MB), distilled from a large detection
+# parquet; tracked.
 !data/derived/dcv_appearance/gt_canary_centres.parquet
-# §518b.3 (2026-09-04): the drawn points behind figure S10(b), 4.8 MB -- tracked by EXACT PATH so a
-# clone can draw the panel without the 33 MB descriptor + a 3-min kNN pass. PROVENANCE row beside it.
 rewrite_draft.md
-# Population axon/dendrite per-neuron tables (2026-08-21). 41 MB across three files, one row
-# per neuron (or per neuron x neuropil) over all 78,529 FAFB neurons with >= 20 axon- AND
-# >= 20 dendrite-labelled output synapses. Regenerable, and the rebuild commands are in
-# data/PROVENANCE.tsv:
+# Population axon/dendrite per-neuron tables (41 MB across three files). Regenerable (commands in
+# data/PROVENANCE.tsv):
 #   python/presynapse/compute_presynapse_dcv_load.py --population        (~8 min)
 #   python/axon_dendrite_partner_overlap.py --all             (~7 min)
-# What figures and numbers.R actually read is the TYPE-level distillation
-# (fafb_783_axon_dendrite_load_types_all.csv, 512 KB) and the summary JSON, both tracked.
+# Figures read the type-level table (fafb_783_axon_dendrite_load_types_all.csv) and the summary JSON, both tracked.
 data/fafb/fafb_783_axon_dendrite_partner_overlap_all.csv
 data/fafb/fafb_783_presyn_load_by_compartment_all.csv
 data/fafb/fafb_783_presyn_load_by_neuropil_all.csv
-# §289: the alternative-recipe census tables are 43 MB each and regenerate in ~20 min
-# from the banked shards (O2 script oneshots/o2_census_v3_{ct,counts}.sh). Only v3_dens — the
-# deployed figure space — is tracked; the type-level tables of all three are small and are.
+# Alternative-recipe census tables (43 MB each), regenerable from the banked shards. Only the
+# type-level tables are tracked.
 data/derived/dcv_appearance/v3_counts_neuron_families.csv
 data/derived/dcv_appearance/v3_dens_neuron_families.csv
-# session scaffolding for the O2 agent -- not project content (swept in by a blanket
-# `git add -A` on 2026-08-25 and untracked again; they belong to a run, not to the paper)
+# agent run scaffolding, not project content
 PROMPT.txt
 agent_loop.sh
 run_agent.sh
 o2_resume.log
-# CLAUDE.md forbids _backup/_old/_new files: keep the safety copy on disk if you want it,
-# but the history already has every prior version of the feather.
+# safety copies of refreshed files
 *.pre_refresh_*
-# 1.3 GB, 18.7M rows: one row per optic-lobe DCV detection with its assigned visual column.
-# Rebuild with `Rscript R/process/assign_dcv_columns.R`. The SUMMARY beside it
-# (cell_dcv_ol_column_summary.csv) is small, is what the figure reads, and IS tracked.
-# This was committed by accident on 2026-08-31 and the push was rejected at 1,295 MB against
-# GitHub's 100 MB limit -- exactly the failure CLAUDE.md's "never commit a file over 100 MB"
-# rule describes, where the rejection arrives long after the commit.
+# One row per optic-lobe DCV detection with its visual column (1.3 GB, 18.7M rows).
+# Rebuild with `Rscript R/process/assign_dcv_columns.R`. The figure reads the tracked summary
+# cell_dcv_ol_column_summary.csv.
 data/fafb/cell_dcv_ol_column_assignment.csv
-# ROADMAP 433/437: the k=5 family EVIDENCE build (ASB, "I expected more ... more like 8-16").
-# 43 MB of per-neuron assignments, regenerable in ~30 min and not adopted -- the live space is
-# still v3_ct at k=4. The 330 KB per-TYPE table beside it IS committed, because that is what the
-# cascade comparison reads. Rebuild:
+# Per-neuron family assignments at k=5 (43 MB), regenerable; the per-type table is tracked. Rebuild:
 #   SHARDS=$(for i in $(seq 0 15); do echo -n "data/derived/dcv_appearance/v3_all_class_counts_shard${i}.parquet "; done)
 #   O2 script census_families.py --counts-parquet ${SHARDS} --expect-shards 16 \
 #       --recipe counts_total --viz umap --k-fam 5 --tag v3_ct_k5
 data/derived/dcv_appearance/v3_ct_k5_neuron_families.csv
-# ROADMAP 447.1: the per-NEURON family table at k=7 (43 MB), ASB's ruling. Same treatment as the
-# k=5 sibling above and for the same reason: it is regenerable in one command and the 330 KB
-# per-TYPE table beside it IS committed, which is what the comparisons read. Rebuild:
+# Per-neuron family assignments at k=7 (43 MB), regenerable; the per-type table is tracked. Rebuild:
 #   sbatch --export=ALL,K=7 O2 script oneshots/o2_census_v3_ct_k.sh
-# (The LIVE space's own v3_ct_neuron_families.csv is tracked -- it is what the figures build
-# from. If k=7 is adopted, that tracked/ignored split moves with it, deliberately and in the
-# adoption commit, not silently here.)
 data/derived/dcv_appearance/v3_ct_k7_neuron_families.csv
-# ROADMAP 448: the FIXED layout figure 5(d) and its downstream UMAPs share. Regenerable and
-# vintage-sensitive (it joins the corpus crop store to the appearance space and the corpus
-# encoder classes), so it is rebuilt rather than tracked:
-#   O2 script figure5_d_layout.py --neurons 4000     # or --all
+# Shared layout for the appearance UMAPs, regenerable:
+#   python3 O2 script figure5_d_layout.py --neurons 4000     # or --all
 data/derived/dcv_appearance/figure_5_d_layout.parquet
 data/derived/dcv_appearance/v4_metric_k10_neuron_families.csv
-# Drive exports of the manuscript Doc, for python/checks/check_doc_vs_figures.py (stage 0e).
-# NOT tracked deliberately. A committed export is a snapshot that looks authoritative and goes
-# stale the moment anyone edits the Doc, and the check cannot tell a fresh export from a
-# three-month-old one -- the exact stale-artefact failure the build guards exist to catch.
-# RECIPE: in a Claude session, read_file_content on the Doc id
-# 1L4kqpEBO51EC5TSZb3fgj4qXeVIBuYEtSmHt0i0oLEU writes the JSON to a tool-results path; point
-# DCV_DOC_EXPORT at it, or copy it here with the date in the name.
+# Drive exports of the manuscript Doc, read by python/checks/check_doc_vs_figures.py. Not tracked:
+# a committed export goes stale as soon as the Doc changes. Fetch a fresh export of the Doc and
+# point DCV_DOC_EXPORT at it, or copy it here with the date in the name.
 manuscript/preprint/doc_export_*.json
 # Atomic-write scratch from .ggsave_atomic()/save_panel(): "<dir>/.<name>.tmp<pid>.<ext>".
-# These are mid-write files, never artefacts. Two were committed by an unscoped `git add -A`
-# (one 0 bytes, one already deleted) before this rule existed, 2026-09-03.
 .*.tmp[0-9]*.pdf
 .*.tmp[0-9]*.png
-# §513b: the encoder v2 pair index lives on DATA1 (data/derived/dcv_appearance/encoder_v2_pairs is a SYMLINK to it) and the
-# smoke index beside it is a code-path artefact; the blanket data/derived/dcv_appearance/*.parquet rule does not reach a subdirectory.
+# Encoder pair index (stored outside the repo) and its smoke index.
 data/derived/dcv_appearance/encoder_v2_pairs*
 data/single_cell/vnc_gene_by_dcv_class_K25.csv
 # The sensor->intrinsic->effector path table (4 MB, 86k rows). Regenerate with
 #   python3 python/influence/sensor_intrinsic_effector_paths.py
-# Only its SUMMARY is tracked and read (data/derived/influence/sensor_intrinsic_effector_summary.csv);
-# the per-triple table is a working artefact nothing consumes.
+# Only its summary is read (data/derived/influence/sensor_intrinsic_effector_summary.csv).
 data/derived/influence/sensor_intrinsic_effector_paths.csv
-# Figure 7 per-item column-dominance tables: 105-112 MB each, over GitHub's limit (§611s). Now written to
-# $FIG7NL/readout_tables/ instead; this line guards against a stray local copy.
+# Per-item column-dominance tables (over 100 MB each), written outside the repo.
 # Rebuild: sbatch --export=ALL,MODEL=<lif|traversal|linear|linear_w50> O2 script fig7_nonlinear/readout.sbatch
 data/derived/fig7_nonlinear_*_col_dominance.csv
 figures/.axis_title_violations.tsv
 # extracted 10X matrices from GSE202987_RAW.tar -- regenerate with developmental_arms.py
 data/single_cell/*_aggregated_*.gz
 # ---------------------------------------------------------------------------
-# COMPUTE SCRATCH from the figure-7 / cross-species sessions (ROADMAP 612l).
-# These are intermediate arrays -- solved influence fields, thinned latency
-# grids, per-cell detection caches -- written by python/al_neuromod_sweeps.py and
-# the analysis cells that feed data/derived/*.csv. They are NOT deliverables: every
-# one is regenerated by its producer, and the committed data/derived/*.csv tables are
-# what the panels and sidecars actually read.
-#
-# I committed 559 MB of them across 85 files before noticing, and GitHub
-# rejected the push on two that exceed its 100 MB hard limit
-# (handoff/cachero_pooled_raw.npy at 134 MB, handoff/f7_sweeps.npz at 122 MB).
-# CLAUDE.md is explicit that large data belongs here with a rebuild recipe
-# rather than in the tree.
-#
-# REBUILD RECIPE: python/al_neuromod_sweeps.py regenerates f7_sweeps.npz,
-# f7_setup.npz and f7_Jp.npz in about 25 minutes from data/fafb/*; the
-# cachero_pooled_* and t0xx_* caches come from the loom and h5ad readers
-# documented in ROADMAP 611q and 612i.
+# Compute scratch: intermediate arrays (influence fields, latency grids, detection caches)
+# regenerated by their producers; the tracked data/derived/*.csv tables are what panels read.
+# python/influence/al_neuromod_sweeps_sil.py regenerates the f6_*_sil.npz sweeps from data/fafb/*
+# (run order: the header of R/figures/build_neuromodulation_panels.R); the cachero_pooled_* and
+# t0xx_* caches come from the loom and h5ad readers.
 handoff/
 .secrets
 
 # GO consortium files for the hemilineage gene-scan GO rank test; fetch recipe in data/reference/go/README
 data/reference/go/fb.gaf.gz
 data/reference/go/go-basic.obo
-# §680 (2026-10-20): per-detection dense-core check over the merged700vv crop store, 5.4 MB --
-# tracked by EXACT PATH because figure_1's soma_dcv_dense_core_banc panel reads it and the crops
-# that produce it are O2-only. PROVENANCE row beside it.
+# Per-detection dense-core check (5.4 MB), tracked by exact path: a figure 1 panel reads it and
+# its inputs are cluster-only.
 !data/derived/dcv_appearance/dense_core_check_banc_merged700vv.parquet
 
-# SI DCV-rich gallery: per-type tiles and cached detections, regenerable, not committed (ASB 2026-10-24)
+# SI DCV-rich gallery: per-type tiles and cached detections, regenerable
 data/si_gallery/
 figures/si_dcv_rich_gallery*
 
@@ -365,7 +265,7 @@ figures/figure_*/links/*.pdf
 !figures/figure_1/links/manual/asta_optic_lobe_deng.png
 !figures/figure_1/links/manual/astc_optic_lobe_deng.png
 !figures/figure_1/links/manual/snpf_optic_lobe_deng.png
-# Figure S4 EM insets: built on O2 (O2 script export_em_coords_v6.py insets_lmem_<ds> -> python/em_panels/build_exemplar_em_insets.py lmem_<ds>), so tracked by exact path.
+# Figure S4 EM insets: built on the cluster (O2 script export_em_coords_v6.py insets_lmem_<ds> -> python/em_panels/build_exemplar_em_insets.py lmem_<ds>), so tracked by exact path.
 !figures/figure_1/links/lmem_insets_fafb/em_inset_DNp27.png
 !figures/figure_1/links/lmem_insets_fafb/em_inset_ISN.png
 !figures/figure_1/links/lmem_insets_fafb/em_inset_MLt5.png
@@ -384,13 +284,13 @@ data/derived/lm_images/*.png
 # Supplemental Information 2: 126 MB, over the commit limit; rebuild with python/manuscript/si_gallery_pdf.py
 manuscript/supplemental_information/supplemental_information_2.pdf
 
-# Exploratory review sheets stay local (ASB 2026-11-24). The one page input is kept.
+# Exploratory review sheets stay local; the one page input is kept.
 figures/exploratory/*
 !figures/exploratory/neurite_trunk/
 figures/exploratory/neurite_trunk/*
 !figures/exploratory/neurite_trunk/flow_spotcheck_blind.png
 
-# ============ Other people's data is not shipped (ASB 2026-11-30) ============
+# ============ Other people's data is not shipped ============
 # Verbatim third-party files and anything that re-hosts expression values (per-cell, pseudobulk or per-type
 # expression from published atlases) stay local. Each is regenerated by its producer (data/PROVENANCE.tsv names
 # it) or fetched by python/fetch/fetch_data.py from the source in data/sources/data_sources.csv. Our own statistics
@@ -413,5 +313,26 @@ data/derived/peptide_receptor_reach/kurmangaliyev_type_mapping.csv
 data/DCV_descript.xlsx
 # The preprint PDF is a build product of manuscript/preprint/build_preprint_pdf.R (~85 MB).
 manuscript/preprint/*.pdf
-# ...except the current compressed draft (~21 MB, under the 50 MB limit), which ships (ASB 2026-11-30).
+# ...except the current compressed draft (~21 MB, under the 50 MB limit), which ships.
 !manuscript/preprint/dcv_preprint_compressed.pdf
+# connection_load site and partner tables (tens of MB each) and the outputs no page reads. REBUILD RECIPE: the O2 stage in
+# the header of R/analysis/connection_load_class_pair.R (F3R_SITES=1 R/process/connection_load_measure.R), then its alanalyse.
+data/derived/connection_load/connection_load_*sites_*.csv.gz
+data/derived/connection_load/connection_load_*incp_*.csv.gz
+data/derived/connection_load/connection_load_al_circuit_neuron.csv.gz
+data/derived/connection_load/connection_load_al_rules_stats.txt
+data/derived/connection_load/connection_load_al_rules_summary.csv
+data/derived/connection_load/connection_load_class_pair_*
+data/derived/connection_load/connection_load_class_map_*.csv.gz
+# primary-neurite outputs no page or number reads (re-written by R/analysis/neurite_trunk_waves.R, primary_neurite_profiles.R,
+# R/process/neurite_trunk_measure*.R); the tables the panels and numbers read stay tracked.
+data/derived/neurite_trunk/trunk_waves_spectra_*
+data/derived/neurite_trunk/trunk_waves_sens_*
+data/derived/neurite_trunk/trunk_waves_summary_*
+data/derived/neurite_trunk/trunk_waves_by_type_*
+data/derived/neurite_trunk/trunk_cable_*_named.parquet
+data/derived/neurite_trunk/pn_profiles_*_loadings.csv
+data/derived/neurite_trunk/pn_profiles_*_coverage.csv
+data/derived/neurite_trunk/trunk_xscan_summary_banc.csv
+data/derived/neurite_trunk/trunk_xscan_summary_fafb.csv
+data/derived/neurite_trunk/trunk_xscan_summary_pn_fafb.csv

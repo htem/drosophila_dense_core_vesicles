@@ -1,17 +1,17 @@
-# Figure 3 (f): DCVs get smaller, and their core a smaller share, from soma to arbour -- within neuron, FAFB-CELL.
+# Figure 3 (f): DCVs get smaller, and their core a smaller share, from soma to arbour -- within neuron, FAFB-cell.
 #
 # Prior work (data/derived/LITERATURE_NOTES_DCV_2026-10-16.md):
 #   Geffen & Ostberg 1969 J Physiol 204:583, cat splenic sympathetic neurones, Table 1: large granular vesicles
 #     787 A in the soma (n 21) and 688 A in constricted axons (n 661), 87% of soma. (Their 443 A terminal vesicles
-#     are small dense-core vesicles, a different organelle, so they are NOT drawn.)
+#     are small dense-core vesicles, a different organelle, so they are not drawn.)
 #   Merighi 2018 Front Cell Neurosci 12:272, rat DRG, immunogold: terminal/soma LDCV diameter 68.9/105.8 nm
 #     (unlabelled), 75.1/100.3 (single-labelled), 78.3/164.5 (double-labelled), 878 LDCVs.
 # Ours: per neuron, the median of each compartment's whole-cell DCVs divided by the median of its perisomatic DCVs
 # (data/derived/presynapse/fafb_783_appearance_by_compartment_nponly_per_neuron.csv; trunk = primary neurite + linker). Root ids are
-# read AS TEXT: read as double, distinct 64-bit ids collide.
-# NP KINDS ONLY: the table is python/presynapse/appearance_by_compartment.py DCV_NP_ONLY=1, which drops detections of the
+# read as text: read as double, distinct 64-bit ids collide.
+# NP kinds only: the table is python/presynapse/appearance_by_compartment.py DCV_NP_ONLY=1, which drops detections of the
 # _fafbcell kinds the bottom-decile test calls non-NP. Against an every-kind table the gradient halves (dendrite
-# 95.1% vs 90.6%, axon 92.2% vs 85.8%, trunk 97.5% vs 95.1% of perisomatic diameter) and keeps its direction -- so part
+# 95.1% vs 90.6%, axon 92.2% vs 85.8%, trunk 97.5% vs 95.1% of perisomatic diameter) and keeps its direction, so part
 # of the every-kind gradient is error kinds that sit in the arbour, not NP vesicles shrinking.
 
 GRAD_FILE <- "data/derived/presynapse/fafb_783_appearance_by_compartment_nponly_per_neuron.csv"
@@ -37,15 +37,14 @@ dcv_size_gradient <- function() {
   long
 }
 
-# `metrics`: Figure 3(f) draws DCV diameter alone (ASB 2026-10-18: "Figure 3e has a lot of space ... squeeze in
-# another panel ... report the DCV size result, promoting that up"); both metrics remain available for a supplement.
+# `metrics`: Figure 3(f) draws DCV diameter alone; both metrics remain available for a supplement.
 panel_dcv_size_gradient <- function(d, metrics = c("DCV diameter", "core fraction")) {
   one <- length(metrics) == 1L
   d <- d[d$metric %in% metrics, ]; d$metric <- droplevels(d$metric)
   cols <- c(trunk = unname(paper_col("linker")), dendrite = unname(paper_col("dendrite")), axon = unname(paper_col("axon")))
   med <- stats::aggregate(pct ~ cls + metric, d, stats::median)
   lit <- GRAD_LIT; lit$metric <- factor(lit$metric, levels = levels(d$metric)); lit$x <- 3.42
-  # HOUSE STYLE: house_box() owns the box geometry and the theme; the builder adds the literature
+  # House style: house_box() owns the box geometry and the theme; the builder adds the literature
   # points, the 100% reference and the colour roles.
   p <- house_box(d, cls, pct, fill = cls, legend = "inside") +
     ref_hline(100, "threshold") +
@@ -53,16 +52,15 @@ panel_dcv_size_gradient <- function(d, metrics = c("DCV diameter", "core fractio
     (if (!one) ggplot2::facet_wrap(~ metric, ncol = 1, scales = "free_y")) +
     ggplot2::scale_fill_manual(values = cols, guide = "none") +
     ggplot2::scale_shape_manual(values = c("cat axon" = 5, "rat terminal" = 2), name = NULL, guide = guide_house_keys(nrow = 2)) +
-    # medians in the x labels (diameter / core fraction): in-box labels overprinted the boxes at a third-page width
-    # ONE METRIC (Figure 3f): names only -- the box draws the median and the legend gives it; two-line labels
-    # could not fit three compartments into the 6/28 slot, flat or angled (2026-10-18)
+    # One metric (Figure 3f): names only in the x labels; the box draws the median and the legend gives it.
+    # Two-line labels cannot fit three compartments into the 6/28 slot.
     ggplot2::scale_x_discrete(labels = function(k) vapply(k, function(z) if (one) z else sprintf("%s\n%.0f / %.0f%%", z,
       med$pct[med$cls == z & med$metric == "DCV diameter"], med$pct[med$cls == z & med$metric == "core fraction"]), ""),
       expand = ggplot2::expansion(add = c(0.6, 0.9))) +
     # the literature points sit outside the boxes' whisker range, so the whiskers show the full range, not the house crop
     ggplot2::coord_cartesian(ylim = NULL) +
     ggplot2::scale_y_continuous(labels = function(v) paste0(v, "%")) +
-    # ONE METRIC: the metric is named in the y title, not in a facet title (aesthetic review 2026-10-21, 3f);
+    # One metric: named in the y title, not in a facet title;
     # "DCV diameter, % of perisomatic" does not fit one line of the 2.05 in plot height
     ggplot2::labs(x = if (one) NULL else "median, diameter / core",
                   y = if (one) "DCV diameter (% of perisomatic)" else "% of the neuron's perisomatic DCVs") +

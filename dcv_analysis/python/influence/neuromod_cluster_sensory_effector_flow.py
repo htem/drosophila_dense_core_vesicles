@@ -52,8 +52,8 @@ CANON = ["front_leg", "middle_leg", "hind_leg", "wing_margin", "wing_base", "win
 
 def banc_members(memb):
     """BANC rows of the cluster membership table, which holds DCV-rich types only, called by
-    cluster_membership_table.R at the table's own vintage (since 2026-10-24: v2 BANC soma and the
-    plateau-start cut; minimum 0.01149). No cut is re-applied here, so a refit reaches figure 7 only
+    cluster_membership_table.R at the table's own vintage (v2 BANC soma and the plateau-start cut;
+    minimum 0.01149). No cut is re-applied here, so a refit reaches figure 7 only
     through a re-run of the clustering chain (build_paper.sh stage 1b2-1k)."""
     return memb[memb.dataset == "BANC"]
 

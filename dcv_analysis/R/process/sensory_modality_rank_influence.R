@@ -2,10 +2,8 @@
 ####  Influence from each sensory MODALITY onto every non-afferent BANC  ####
 ####  neuron -- the axis along which DCV density is read (Figure 4 supp) ####
 ###########################################################################
-# ASB 2026-10-23: "If we take the 'cell_function' labels from BANC afferent neurons, and use adjusted
-# influence to rank-order all downstream non-afferent cells in the BANC, how does this correlate with
-# DCV-density / what is the shape of DCV-density along these axes? I expect vision for example to be
-# DCV-poor early, and get denser, whereas gustation will be dense early."
+# Seeded by BANC afferent `cell_function` labels, adjusted influence rank-orders every downstream non-afferent cell.
+# How does DCV density vary along these axes (e.g. vision DCV-poor early and denser later; gustation dense early)?
 #
 # SEEDS. One channel per afferent `cell_function` (the coarse modality) with >= MIN_SEED_N neurons, the
 # "unknown_*" labels excluded. Seeding the modality as one set (not per cell type, as
@@ -24,8 +22,7 @@ suppressMessages({ library(dplyr); library(arrow) })
 
 CALC <- "data/banc/banc_influence_calculator.rds"
 ANN  <- "data/banc/banc_888_annotations_cache.feather"
-# GROUPING (ASB 2026-10-24: "where are the internal sensors, like ISN and the aorta sensory neurons? May be useful to
-# separate by body_part"). "function" = one channel per cell_function (>= 10 neurons).
+# GROUPING: "function" = one channel per cell_function (>= 10 neurons).
 # "function_region" = cell_function x body region (data/reference/sensory_body_region.csv: external regions head, eye, legs,
 # wing & haltere, neck & thorax, abdomen; INTERNAL organs pharynx, gut, reproductive tract, uterus, aorta, haemolymph),
 # >= 1 neuron in the graph; "unknown_sensory" dropped (modality unknown),
@@ -34,9 +31,9 @@ GROUPING <- Sys.getenv("DCV_MODALITY_GROUPING", "function")
 stopifnot(GROUPING %in% c("function", "function_region"))
 OUT  <- if (GROUPING == "function") "data/banc/sensory_modality_influence_all_targets_silenced.parquet" else
   "data/banc/sensory_modality_region_influence_all_targets_silenced.parquet"
-# 2026-10-24 (ASB: "We need to add in the aorta, and other small groups"): function_region solves EVERY labelled
-# channel with >= 1 seed in the graph (one seed defines a channel); channels with < 4 seeds are flagged downstream
-# (panels_sensory_rank_dcv.R: open point + "n = k" label, sidecar), not dropped. 4 -> 1 added six channels.
+# function_region solves every labelled channel with >= 1 seed in the graph (one seed defines a channel), so small
+# groups such as the aorta neurons are included; channels with < 4 seeds are flagged downstream
+# (panels_sensory_rank_dcv.R: open point + "n = k" label, sidecar), not dropped.
 # Why some labelled seeds are not in the graph (CB0991: 3 of 5) -- data/derived/influence/aorta_seed_audit.csv: not an id mismatch
 # (the v888 id is consistent across the edgelist-free v888 tables), but v888 fragments with no edge in
 # banc_888_edgelist_simple_v3, or neurons whose every edge is < 5 synapses (the calculator's count threshold).
@@ -73,7 +70,7 @@ main <- function() {
                            silenced_sets = sil_sets)
   message(sprintf("solved %d channels: %d iterations, residual %.2e, %.1f min", length(sets), sol$iters,
                   sol$residual, as.numeric(difftime(Sys.time(), t0, units = "mins"))))
-  # TARGETS: every neuron in the graph that is NOT a sensory neuron
+  # TARGETS: every neuron in the graph that is not a sensory neuron
   tix <- which(!(ids %in% universe))
   raw <- sol$influence[tix, , drop = FALSE]
   res <- data.frame(root_id = rep(ids[tix], times = ncol(raw)),

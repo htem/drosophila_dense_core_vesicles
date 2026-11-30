@@ -3,7 +3,7 @@
 ###########################################################################
 #
 # Do BANC's per-neuron transmitter predictions, summarised per CELL TYPE, correlate with the
-# DCV profile families and the k=16 vesicle content classes (ASB, 2026-08-19)?
+# DCV profile families and the k=16 vesicle content classes?
 #
 # Inputs
 #   data/derived/dcv_appearance/dcv_profile_groups_types_bilateral300v_sol085.csv
@@ -13,7 +13,7 @@
 #       carried through every output here.
 #   data/banc/banc_888_annotations_cache.feather
 #       per-neuron `neurotransmitter_predicted` (categorical) + `neurotransmitter_score`
-#       (the confidence of that call). banc_888 has NO per-NT probability columns
+#       (the confidence of that call). banc_888 has no per-NT probability columns
 #       (unlike FAFB's fw.meta), so "confidence-weighted" here means: per type, each
 #       NT's weight is the sum of the winning-call confidences of the neurons carrying
 #       that call, normalised over the type. Dominant NT = argmax; the type's
@@ -21,7 +21,7 @@
 #   data/derived/dcv_appearance/three_level_merged700vv_k16_ssl_segx1.npz
 #       profiles_type (72 NP-ground-truth types x 16 classes, pooled crop-level class
 #       composition). Its rows follow np.unique(neuron_ct) -- numpy's C/ASCII byte
-#       order, NOT R's locale collation (asserted in section 4). This is the GT store:
+#       order, not R's locale collation (asserted in section 4). This is the GT store:
 #       all 72 types are literature-annotated peptidergic, so the class x NT test is
 #       CONDITIONED on known-peptidergic types.
 #
@@ -280,7 +280,7 @@ hm <- as.data.frame(as.table(resid)) %>%
             by = c("nt", "family")) %>%
   mutate(family_lab = fam_lab[as.character(family)],
          nt = factor(nt, levels = rev(sort(unique(as.character(nt))))),
-         # n = 0 cells get NO fill: a rare NT (n = 1 across all families) has a small
+         # n = 0 cells get no fill: a rare NT (n = 1 across all families) has a small
          # but non-zero expected count everywhere, so its empty cells would otherwise
          # colour on tiny residuals and read as signal. Grey = no types observed.
          fill_resid = ifelse(n == 0, NA_real_, pearson_resid))

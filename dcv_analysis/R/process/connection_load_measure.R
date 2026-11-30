@@ -46,10 +46,10 @@ LOOKUP_DIR <- Sys.getenv("F3R_CNS_LOOKUP", "data/derived/cns_partner_load")
 HELPER <- Sys.getenv("F3R_HELPER", "R/process/synapse_dcv_load.R")
 NPERM <- as.integer(Sys.getenv("F3R_NPERM", "999"))
 # F3R_NULLDRAWS = K > 0 also writes, per neuron x compartment, the first K permutation values of T for load_250 (the null
-# behind panel 3h's shuffled-label distribution; added 2026-11-09). It consumes no extra random numbers, so with the same
+# behind panel 3h's shuffled-label distribution). It consumes no extra random numbers, so with the same
 # seed, task split and inputs the permutations -- and every other output -- are identical to the run without it.
 NULLDRAWS <- as.integer(Sys.getenv("F3R_NULLDRAWS", "0"))
-# F3R_SITES = 1 (added 2026-11-09 for R/analysis/connection_load_class_pair.R) writes the SITE level instead of the connection
+# F3R_SITES = 1 (for R/analysis/connection_load_class_pair.R) writes the SITE level instead of the connection
 # level: <ds>_sites_<task> (pre, tbar_id, comp, l250, l250_b1, l250_b2, l250_b3, n200; axon/dendrite T-bar sites) and
 # <ds>_incp_<task> (pre, tbar_id, post: each identified partner neuron of the site, i.e. post ids with a lookup key, as
 # the connection tables use). No permutation test and no connections / neuron_comp in this mode.

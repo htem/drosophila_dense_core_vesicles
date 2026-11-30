@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
 # ---------------------------------------------------------------------------
-# Writes per-neuron cluster names for the connectivity clusters (names approved by ASB,
-# 2026-08-25). Keyed on root id (and BANC nucleus_id) rather than cell type, because type names
+# Writes per-neuron cluster names for the connectivity clusters. Keyed on root id (and BANC nucleus_id) rather than cell type, because type names
 # are renamed between releases and a type-keyed table would silently lose rows.
 # Inputs : data/derived/clusters/cluster_names.csv                  (the approved names, hand-authored)
 #          data/banc/banc_dcv_connectivity_umap_joint.rds   (R/figures/panels_dcv_connectivity_umap.R)

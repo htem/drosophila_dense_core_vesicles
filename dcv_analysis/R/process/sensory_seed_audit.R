@@ -1,6 +1,5 @@
 # Why are labelled BANC sensory neurons missing from the influence graph, and how DCV-laden are the CB0991 aorta
-# neurons? (ASB 2026-10-24: "We need to add in the aorta, and other small groups. I think the aorta neurons are very
-# peptidergic.")
+# neurons?
 # MISSING SEEDS. data/banc/banc_influence_calculator.rds is built from banc_888_edgelist_simple_v3 at count >= 5. A
 # labelled neuron can be absent for two reasons, told apart here:
 #   no_edge_v888      its v888 id has no edge at all in the edgelist (any count) -- in v888 it is a fragment;
@@ -10,7 +9,7 @@
 # the afferent cut, data/thresholds/cell_dcv_threshold_banc.rds) and the soma density score (banc_888_soma_dcv_density_scores_v2,
 # the measure of the BANC reference cut, data/thresholds/peptidergic_threshold.rds$banc_threshold).
 #   Rscript R/process/sensory_seed_audit.R
-#   -> data/derived/influence/sensory_seed_coverage_audit.csv (one row per labelled sensory neuron NOT in the graph, with the reason)
+#   -> data/derived/influence/sensory_seed_coverage_audit.csv (one row per labelled sensory neuron not in the graph, with the reason)
 #      data/derived/influence/aorta_seed_audit.csv            (the five CB0991 neurons: graph status, edges, DCV measures, percentiles)
 suppressMessages({ library(dplyr); library(arrow) })
 

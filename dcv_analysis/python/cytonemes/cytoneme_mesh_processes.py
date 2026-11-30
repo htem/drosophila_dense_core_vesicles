@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Soma processes segmented from the MESH (not from NP-DCVs), for the Figure 3e / S11 cytoneme galleries (ASB 2026-11-12:
-"colour the processes themselves") and the positive-control recall audit. One rule for every neuron:
+"""Soma processes segmented from the MESH (not from NP-DCVs), for the Figure 3e / S11 cytoneme galleries (the processes
+themselves are coloured) and the positive-control recall audit. One rule for every neuron:
 
   window       mesh within L = R_surf + 6 um of the soma centre (the survey's centre and calibrated surface R_surf =
                SURF_K x R, the surface the NP-DCV screen uses)
@@ -171,7 +171,7 @@ def neck_width(cm, vox):
 
 
 def is_process(pc):
-    """Tube, not lobe (ASB 2026-11-13): thin (equivalent radius < THIN_R_UM), not a lamella (planarity < SHEET_PLANARITY),
+    """Tube, not lobe: thin (equivalent radius < THIN_R_UM), not a lamella (planarity < SHEET_PLANARITY),
     a neck (widest soma contact <= NECK_MAX_UM) and elongated (length off the soma >= ELONG_MIN x its diameter)."""
     return (pc["r_eq_um"] < THIN_R_UM and pc["planarity"] < SHEET_PLANARITY and pc["neck_um"] <= NECK_MAX_UM
             and pc["elong"] >= ELONG_MIN)
@@ -326,7 +326,7 @@ def recall_tile(ds, rid, label, d):
     # screen processes onto mesh processes
     sm = []
     for _, s in sp.iterrows():
-        if True:   # both datasets carry per-DCV screen labels (BANC since the recall-audit job)
+        if True:   # both datasets carry per-DCV screen labels
             q = pts[(pts.proc == s.proc)]
             qs = q[(q.d_um >= 2) & (q.d_um <= 3)]; q = qs if len(qs) else q
             labs = q.mesh_lab.to_numpy()

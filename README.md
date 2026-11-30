@@ -9,7 +9,6 @@
 **First authors:** Yervand Azatian, Kevin M. Delgado
 **Corresponding authors:** Meet Zandawala, [Alexander Shakeel Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en), [Wei-Chung Allen Lee](https://scholar.google.com/citations?user=y2s07ssAAAAJ&hl=en)
 
-[![bioRxiv](https://img.shields.io/badge/bioRxiv-to%20come-bd2c00?style=flat)](#citation)
 [![Harvard Dataverse](https://img.shields.io/badge/Dataverse-10.7910%2FDVN%2FAJTJKJ-orange?style=flat)](https://doi.org/10.7910/DVN/AJTJKJ)
 [![dcvdetect](https://img.shields.io/badge/code-dcvdetect-1f6feb?style=flat)](https://github.com/htem/dcvdetect)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green?style=flat)](LICENSE)
@@ -33,12 +32,13 @@ drosophila_dense_core_vesicles/
 │   │   ├── figures/         # panels_*.R: one function per panel; assemble_manuscript.R builds the pages
 │   │   └── text/            # numbers.R: every number quoted in the paper, written to numbers.csv
 │   ├── python/              # Python analyses by topic (presynapse, connectivity, influence, cytonemes, dcv_appearance,
-│   │                        #   single_cell, em_panels), fetch/ for inputs, page_assembly/, common/ and checks/
+│   │                        #   single_cell, em_panels, vignettes), process/, fetch/, page_assembly/, manuscript/,
+│   │                        #   common/ and checks/
 │   ├── data/                # reference/, thresholds/, ground_truth/, derived/<topic>/, banc/, fafb/, and sources/ (where
 │   │                        #   every external file lives); PROVENANCE.tsv names the producer of each file
 │   ├── settings/            # Colors, display labels, analysis parameters and the *.example.csv templates
 │   ├── figures/             # figure_N/: the assembled pages, and links/ with every panel and its legend text
-│   ├── manuscript/          # preprint/ (numbers.csv, the Doc number-link script, the PDF builder), Supplemental Data and Information
+│   ├── manuscript/          # preprint/ (numbers.csv, the Doc number-link script, the PDF builder), Supplemental Data, Supplemental Information 1
 │   ├── README.md            # How to set up and run the analysis code
 │   ├── DEPENDENCIES.md      # R and Python packages and their versions
 │   ├── dataverse/           # Manifest, per-file documentation and upload scripts for the deposit
@@ -52,14 +52,15 @@ drosophila_dense_core_vesicles/
 
 ## Related resources
 
-This repository is one of four resources from the paper.
+This repository is one of five resources from the paper.
 
 | Resource | What it holds | Where |
 |---|---|---|
-| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo DOI on release |
-| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo DOI on release |
-| DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes and the paper's tables | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
-| `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818144](https://doi.org/10.5281/zenodo.20818144) |
+| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles) |
+| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
+| DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes, the paper's tables and Supplemental Information 2 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
+| BANC DCV detections as a Neuroglancer layer | Whole volume, 8 × 8 × 45 nm | `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1` |
+| `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) |
 
 ## Figure 1. Detecting dense core vesicles in two connectomes, and which of them are neuropeptidergic
 
@@ -162,7 +163,7 @@ This repository is one of four resources from the paper.
 
 ## The Dataverse deposit
 
-[doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) (draft until publication) holds the data behind the paper, about 1.5 TB. Each file has its own description in `documentation/`: its purpose, how it was made, and every column.
+[doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) holds the data behind the paper, about 1.5 TB. Each file has its own description in `documentation/`: its purpose, how it was made, and every column.
 
 ```
 AJTJKJ/
@@ -190,7 +191,7 @@ The EM itself is not re-hosted: BANC and FAFB images are on BossDB (links in the
 Please cite the paper and the Dataverse deposit:
 
 > Azatian Y, Delgado KM, Gerhard S, McKim TH, Salman F, Chang Z, Anastassatos D, Chen S, Shin J, Gauthey W, Yacharn E, Joroff J, Xue E, Maggio R, Jefferis GSXE, Zandawala M, Bates AS, Lee W-CA (2026).
-> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (2026), DOI to be added.
+> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (2026).
 
 ```bibtex
 @article{azatian2026dcv,
@@ -198,7 +199,7 @@ Please cite the paper and the Dataverse deposit:
   title   = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord},
   journal = {bioRxiv},
   year    = {2026},
-  note    = {Preprint; DOI to be added}
+  note    = {Preprint}
 }
 
 @misc{azatian2026dcvdata,

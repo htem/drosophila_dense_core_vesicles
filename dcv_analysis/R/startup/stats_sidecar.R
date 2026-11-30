@@ -142,8 +142,7 @@ np_power_note <- function(n, rho_ref = .np_power_rho_ref(), alpha = 0.05, B = 40
 #' sidecar is "<stub>_stats.txt".
 #'
 #' @param cluster_names TRUE for builders whose output prints cluster names: stamps the
-#'   cluster-name state used (cluster_name_stamp(), theme.R), checked by
-#'   R/process/check_cluster_name_stamp.R (removed in aeac5733bf). Opt-in so panels without names never report stale.
+#'   cluster-name state used (cluster_name_stamp(), theme.R). Opt-in so panels without names never report stale.
 write_stat_sidecar <- function(stub, title, lines = character(), table = NULL,
                                cluster_names = FALSE) {
   out <- c(title, strrep("-", max(3, nchar(title))),

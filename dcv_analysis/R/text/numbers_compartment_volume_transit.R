@@ -1,4 +1,4 @@
-# --- Figure 3c (volume -> NP-DCV bars, BANC), 3g (primary neurite vs near-presynapse density, BANC), 3i SIFa percentiles (2026-11-19) --
+# --- Figure 3c (volume -> NP-DCV bars, BANC), 3g (primary neurite vs near-presynapse density, BANC), 3i SIFa percentiles --
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).
 # Isolated run (writes the rows it would append, touches nothing else):
 #   Rscript -e 'source("R/text/numbers_compartment_volume_transit.R")'   -> data/derived/compartment/numbers_fig3_cg_rows.csv

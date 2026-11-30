@@ -1,30 +1,28 @@
 # =============================================================================
-# panels_primary_neurite_vs_presyn.R -- Figure 3g: NP-DCVs per um of PRIMARY NEURITE against NP-DCVs per um near own
-# presynapses, one dot per cell type, log-log (ASB 2026-11-19; the soma pile x
-# clumping panel cell_dcv_v4_pn_pile_clump_fafb stays built, off the page). Re-made in ggplot from the
-# coordinator's python draft; every number recomputed here.
+# panels_primary_neurite_vs_presyn.R -- Figure 3g: NP-DCVs per um of primary neurite against NP-DCVs per um near own
+# presynapses, one dot per cell type, log-log (the soma pile x clumping panel cell_dcv_v4_pn_pile_clump_fafb stays
+# built, off the page).
 #
 #   Rscript R/figures/panels_primary_neurite_vs_presyn.R        (repo root; system R; ~20 s)
 #
-#   cell_dcv_v4_pn_presyn_density_banc   Figure 3 row 2, 9/28 of PAGE_W: BANC only, with the robust fit line (ASB 2026-11-19:
-#        "BANC only ... line of best fit rather than unity"; the FAFB inset of the first draft is dropped). FAFB's fit, rho
-#        and its agreement with BANC are in the sidecar.
+#   cell_dcv_v4_pn_presyn_density_banc   Figure 3 row 2, 9/28 of PAGE_W: BANC only, with the robust fit line.
+#        FAFB's fit, rho and its agreement with BANC are in the sidecar.
 #
-# DATA
+# Data
 #   x  per type: sum n_np_trunk / sum trunk_len_um over the type's neurons in data/derived/neurite_trunk/
 #      trunk_neurons_all_{banc,fafb}.csv.gz (status ok, trunk_len_um > 5), types with >= 5 primary-neurite NP-DCVs.
-#      Cell type from data/derived/presynapse/presyn_pools_cohort.csv (joined on id): the trunk table carries CONNECTIVITY types
+#      Cell type from data/derived/presynapse/presyn_pools_cohort.csv (joined on id): the trunk table carries connectivity types
 #      (s-LNv_a / s-LNv_b, SMP105_a ...: a trailing _ plus one lower-case letter), so a join on that name misses s-LNv.
 #   y  per type: Figure 3i's near-synapse density, data/derived/presynapse/presyn_pools_by_type.csv x_metric "pre_um", column x (type
 #      median NP-DCVs per um of cable <= 1 um from an own presynapse).
 #   groups from presyn_pools_by_type.csv: core = dots (shared n key; n = neurons behind x), SIFa (DNc01, DNc02; group
 #      descending; flow intrinsic) = rings with one label. Other groups are not drawn.
-#   EFFERENT RULE (ASB 2026-11-19, R/startup/presyn_flow_rule.R): efferent neurons are excluded (their own presynapses are
-#      incomplete); every neurosecretory type is flow efferent in both datasets, so the neurosecretory diamonds are gone.
+#   Efferent rule (R/startup/presyn_flow_rule.R): efferent neurons are excluded (their own presynapses are
+#      incomplete); every neurosecretory type is flow efferent in both datasets, so no neurosecretory type is drawn.
 # A static count is traffic x residence time (Little's law), so y / x is a relative pooling index, not a release rate; the
 # residual from the fit line (not y / x) is what names a type in the transit family of the Figure 3 call-out list.
 # Labels: exactly the shared call-out list (data/derived/kind_placement/placement_callout_types.csv via helpers_placement_callouts.R) present here.
-# OUTPUT data/derived/neurite_trunk/pn_presyn_density_types.csv; the sidecar carries the statistics.
+# Output data/derived/neurite_trunk/pn_presyn_density_types.csv; the sidecar carries the statistics.
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(patchwork) })
 for (.e in parse("R/startup/get_colours.R")) try(eval(.e, globalenv()), silent = TRUE)
@@ -36,7 +34,7 @@ source("R/figures/helpers_n_key.R")
 source("R/figures/helpers_placement_callouts.R")
 source("R/startup/presyn_flow_rule.R")
 
-PNP_STEM <- "cell_dcv_v4_pn_presyn_density_banc"; PNP_SLOT <- 9 / 28 * PAGE_W; PNP_H <- 2.1   # 9/28 (row 2 = f 11 | g 9 | h decay 8; 2026-11-28 re-letter)
+PNP_STEM <- "cell_dcv_v4_pn_presyn_density_banc"; PNP_SLOT <- 9 / 28 * PAGE_W; PNP_H <- 2.1   # 9/28 (row 2 = f 11 | g 9 | h decay 8)
 PNP_OUT <- "data/derived/neurite_trunk/pn_presyn_density_types.csv"
 PNP_MIN_TRUNK_UM <- 5; PNP_MIN_NP <- 5
 PNP_XLIM <- c(0.025, 60); PNP_YLIM <- c(0.25, 200)       # BANC data 0.032-39 (x), 0.36-100 (y); stopifnot below guards drift
@@ -50,15 +48,15 @@ build_pn_presyn_types <- function(write = TRUE) {
     t <- t[t$status == "ok" & is.finite(t$trunk_len_um) & t$trunk_len_um > PNP_MIN_TRUNK_UM, c("id", "n_np_trunk", "trunk_len_um")]
     inner_join(t, co[co$dataset == ds, ], by = "id")
   }))
-  # EFFERENT RULE (ASB 2026-11-19): y is NP-DCVs near own presynapses, so efferent neurons (axons leave the dataset) are
+  # Efferent rule: y is NP-DCVs near own presynapses, so efferent neurons (axons leave the dataset) are
   # excluded from both axes; presyn_pools_by_type.csv (y) already applies it. This removes every neurosecretory type.
   T <- presyn_drop_efferent(T, what = "3g"); PNP_EXCL <<- attr(T, "presyn_excluded")
   X <- T |> group_by(dataset, cell_type) |> summarise(n = n(), np_trunk = sum(n_np_trunk), trunk_um = sum(trunk_len_um), .groups = "drop") |>
     filter(np_trunk >= PNP_MIN_NP) |> mutate(x = np_trunk / trunk_um)
   D <- inner_join(X, P, by = c("dataset", "cell_type")) |> filter(is.finite(y), y > 0) |>
     mutate(log_ratio = log10(y / x), sifa = cell_type %in% FIG3_SIFA)
-  # ASB 2026-11-19: "show line of best fit rather than unity" -- the same robust fit as 3i (lmrob KS2014, log10-log10, weights =
-  # neurons per type) over CORE types, per dataset; every drawn type gets its residual from its dataset's line, and the
+  # Line of best fit: the same robust fit as 3i (lmrob KS2014, log10-log10, weights =
+  # neurons per type) over core types, per dataset; every drawn type gets its residual from its dataset's line, and the
   # standardised residual (residual / the fit's robust scale) is the outlier measure (R/analysis/placement_callout_types.R).
   D <- bind_rows(lapply(split(D, D$dataset), function(d) {
     f <- robustbase::lmrob(log10(y) ~ log10(x), data = d[d$group == "core", ], weights = n, setting = "KS2014")
@@ -71,7 +69,7 @@ build_pn_presyn_types <- function(write = TRUE) {
 }
 
 PNP_N_X <- 5; PNP_MIN_N_X <- 3; PNP_XCOL <- "grey35"
-PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square (2026-11-20)
+PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square
 # the most extreme core types off the fit, both sides (standardised residual = residual / the fit's robust scale), excluding
 # the call-out list; FAFB same direction = the FAFB core type of the same name lies on the same side of FAFB's own fit
 .pnp_extra <- function(d, D = PNP_D) {
@@ -87,15 +85,14 @@ PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square (2026-11
 .pnp_plot <- function(d) {
   INK <- house_col("ink"); CM <- house_col("mark")
   core <- d |> filter(group == "core"); nsc <- d |> filter(group == "neurosecretory"); sf <- d |> filter(sifa)
-  # SIFa (DNc01 + DNc02, one label): co-author review 2026-11-25 found DNc02's ring unlabelled, because the one repelled label sat at
-  # the pair's geometric mean and its leader pointed between the rings. Now one FIXED label above the pair with a leader to EACH
-  # ring; invisible empty-label points across the label's footprint keep the repelled names off it.
+  # SIFa (DNc01 + DNc02, one label): one fixed label above the pair with a leader to each ring, so both rings
+  # are labelled; invisible empty-label points across the label's footprint keep the repelled names off it.
   L <- core |> filter(cell_type %in% FIG3_CALLOUT_CORE) |> transmute(x, y, lab = cell_type)
   sfl <- if (nrow(sf)) data.frame(x = 10^mean(log10(sf$x)), y = max(sf$y) * 1.75, lab = FIG3_SIFA_LAB) else NULL
   sfo <- if (nrow(sf)) data.frame(x = sfl$x * 10^seq(-0.16, 0.16, length.out = 7), y = sfl$y, lab = "") else NULL
   sfs <- if (nrow(sf)) data.frame(x = sfl$x, y = sfl$y / 1.12, xend = sf$x * (sfl$x / sf$x)^0.12, yend = sf$y * 1.12) else NULL
   rings <- bind_rows(core |> filter(cell_type %in% FIG3_CALLOUT_CORE), sf)
-  # EXTRA OUTLIERS (ASB 2026-11-20: "Same with some of the more extreme outliers in g"; with 3k, the panels where outliers
+  # Extra outliers (as in 3k, the panels where outliers
   # outside the shared list are named, data/derived/kind_placement/placement_callout_types.csv): the PNP_N_X largest standardised residuals on
   # each side among core types with >= PNP_MIN_N_X neurons, neutral dark grey
   XO <- .pnp_extra(d); PNP_EXTRA <<- XO
@@ -108,7 +105,7 @@ PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square (2026-11
   nlab <- if (nrow(nsc)) data.frame(x = 10^stats::quantile(log10(nsc$x), 0.25), y = 10^stats::quantile(log10(nsc$y), 0.05), lab = FIG3_NSC_LAB) else NULL
   dd <- d; dd$lab <- ""; LL <- bind_rows(dd |> select(x, y, lab), fl |> transmute(x, y, lab = ""), sfo, L, nlab)
   LL$col[is.na(LL$col)] <- house_col("ink")
-  # EPG's name starts up and left of its point (2026-11-28, 9/28 slot: repel alone left it on aMe1 and CB2238); log10 decades
+  # EPG's name starts up and left of its point (at 9/28 repel alone leaves it on aMe1 and CB2238); log10 decades
   LL$nx <- ifelse(LL$lab %in% "EPG", -0.55, 0); LL$ny <- ifelse(LL$lab %in% "EPG", 0.12, 0)
   ggplot(d, aes(x, y)) + theme_house() +
     geom_point(data = arrange(core, n), aes(size = n, alpha = n), colour = CM, shape = 16, stroke = 0) +
@@ -118,21 +115,21 @@ PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square (2026-11
     { if (!is.null(sfl)) list(
         geom_segment(data = sfs, aes(x = x, y = y, xend = xend, yend = yend), inherit.aes = FALSE, colour = "grey45", linewidth = 0.25),   # the house leader (house_labels)
         house_text(data = sfl, aes(x, y, label = lab), vjust = 0, colour = INK)) } +
-    # grey outliers: ring = the FAFB type of the same name exists; open square = BANC only, no FAFB type (review 870d1c77b
-    # 2.6, ASB via the coordinator 2026-11-20); key in the empty lower right
+    # grey outliers: ring = the FAFB type of the same name exists; open square = BANC only, no FAFB type;
+    # key in the empty lower right
     geom_point(data = XO, aes(shape = ifelse(fafb_same == "no FAFB row", 22, 21)), size = 1.2, stroke = 0.3, colour = PNP_XCOL, fill = NA) +
     scale_shape_identity() +
     annotate("point", x = I(PNP_KEY_XY[1]), y = I(PNP_KEY_XY[2]), shape = 22, size = 1.2, stroke = 0.3, colour = PNP_XCOL) +
     annotate("text", x = I(PNP_KEY_XY[1] + 0.03), y = I(PNP_KEY_XY[2]), label = "BANC only", hjust = 0, vjust = 0.5,
              size = pt_size(HOUSE_PT$dense), family = "Helvetica", colour = PNP_XCOL) +
     house_labels(data = LL, aes(label = lab, colour = col), nudge_x = LL$nx, nudge_y = LL$ny, box.padding = 0.22, point.padding = 0.08, force = 6, seed = 2, min.segment.length = 0,
-                 max.time = 12, max.iter = 1e6) + scale_colour_identity() +   # 1e5 / 6 s left EPG on aMe1 and CB2238 at 9/28 (2026-11-28)
+                 max.time = 12, max.iter = 1e6) + scale_colour_identity() +   # fewer iterations leave EPG on aMe1 and CB2238 at 9/28
     scale_x_log10(labels = log_labels_house, limits = PNP_XLIM, expand = c(0, 0)) +
     scale_y_log10(labels = log_labels_house, limits = PNP_YLIM, expand = c(0, 0)) +
     scale_size_n(range = N_KEY_SIZE) + scale_alpha_n() +
     annotation_logticks(sides = "bl", linewidth = 0.2, short = unit(1, "pt"), mid = unit(1.5, "pt"), long = unit(2, "pt"), colour = "grey30") +
     # x title as plotmath on two lines (save_panel's wrapper re-flows character titles to the narrow canvas: 4 lines)
-    # ASB / text pass 2026-11-20: y = near own PRESYNAPSES, x = primary neurite, worded as such
+    # y = near own presynapses, x = primary neurite, worded as such
     labs(x = quote("DCVs per " * mu * "m of primary neurite"), y = "DCVs per \u00b5m near own presynapses") +
     n_key(where = "bottom", tight = TRUE) + theme(panel.grid = element_blank())
 }

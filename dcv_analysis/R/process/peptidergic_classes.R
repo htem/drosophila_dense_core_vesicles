@@ -1,7 +1,7 @@
 ########################################################################
 #### The three peptidergic classes -- ONE definition for the paper    ####
 ########################################################################
-# ASB (2026-08-05): split the DCV-rich set into intrinsic, efferent and sensory classes early
+# Split the DCV-rich set into intrinsic, efferent and sensory classes early
 # and apply it consistently, so every panel calls `peptidergic_class()` rather than combining
 # `flow` and `super_class` its own way.
 #   1. SENSORY   -- afferents. Somata are peripheral, so soma DCV is NA; scored on FAFB axonal
@@ -165,7 +165,7 @@ peptidergic_class <- function(data, dataset = c("fafb", "banc"),
 }
 
 
-#' Per-region DCV-rich rates under the cell-type-median rule (ASB, 2026-09-16, figure 2).
+#' Per-region DCV-rich rates under the cell-type-median rule (figure 2).
 #' FAFB `region` and BANC `banc_region` share the vocabulary optic_lobe / central_brain /
 #' ventral_nerve_cord; `neck_connective` is returned too, so the caller decides whether to drop it.
 #' @return data frame: dataset, region, n, n_rich, frac (one row per region).

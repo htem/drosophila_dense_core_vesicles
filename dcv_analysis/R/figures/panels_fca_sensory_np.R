@@ -1,9 +1,8 @@
 ########################################################################
 #### Supp-4: sensory neurons by body part and their peptide potential ####
 ########################################################################
-# ASB (2026-08-11, single-cell package item c): "use the fly cell atlas data to identify
-# sensory neurons in different body parts, and their potential peptide expression ...
-# pairs with panel g in figure 2" (the DCV-rich sensory types are gustatory/enteric).
+# Fly Cell Atlas sensory neurons in different body parts, and their potential peptide expression
+# (pairs with panel g in figure 2: the DCV-rich sensory types are gustatory/enteric).
 #
 # Data: data/single_cell/fca_sensory_np_expression.csv -- GSE218661 body + head,
 # afca_annotation matching sensory patterns, per population: NP census genes, the
@@ -22,7 +21,7 @@ SENS_MARK <- c("ppk", "nan", "iav", "nompC", "Piezo", "Orco", "Ir25a", "Ir76b",
 # Aminergic markers as their own faceted block -- synthesis enzymes
 # (Trh 5-HT, Tbh/Tdc2 OA/TA, ple DA), the shared vesicular transporter (Vmat) and the
 # reuptake transporters (SerT, DAT). Rows come from python/single_cell/fca_sensory_aminergic.py,
-# which extends the cache measured on the SAME cell sets (n_cells verified exactly).
+# which extends the cache measured on the same cell sets (n_cells verified exactly).
 SENS_AMIN <- c("Vmat", "Trh", "Tbh", "Tdc2", "ple", "SerT", "DAT")
 # Spab is Spatzle-family (a Toll-pathway ligand relative), not a
 # neuropeptide by the project's census, so it must not sit among the peptide rows. The
@@ -34,13 +33,12 @@ build_fca_sensory_np_panel <- function(top_np = 18) {
   if (!file.exists(FCA_SENS)) {
     warning("panels_fca_sensory_np: ", FCA_SENS, " ABSENT -- panel SKIPPED."); return(invisible(NULL))
   }
-  # Enrichment against the whole atlas is the PRIMARY encoding, raw
+  # Enrichment against the whole atlas is the primary encoding, raw
   # prevalence retained as the printed number. See fca_add_enrichment().
   d <- readr::read_csv(FCA_SENS, show_col_types = FALSE) %>%
     fca_add_enrichment() %>%
-    # trim = TRUE: format() pads a vector to one width, which printed "n= 2,483" and "n=  701"
-    # on the page (aesthetic review 2026-10-09; the muscle panel had the same defect).
-    # n moved to a right-hand column (house style 2026-10-21, as S20c); population + atlas stay unique.
+    # trim = TRUE: format() pads a vector to one width, which would print "n= 2,483" and "n=  701".
+    # n in a right-hand column; population + atlas stay unique.
     dplyr::mutate(pop = sprintf("%s (%s)", annotation, tissue))
   stopifnot(!any(duplicated(d[, c("pop", "gene")])))
 
@@ -50,7 +48,7 @@ build_fca_sensory_np_panel <- function(top_np = 18) {
     dplyr::arrange(dplyr::desc(m)) %>% dplyr::slice_head(n = top_np) %>% dplyr::pull(gene)
   amin <- SENS_AMIN[SENS_AMIN %in% d$gene]
   if (length(amin) < length(SENS_AMIN))
-    # Loud, per the fallback tenet: a missing marker must read as "not measured", never
+    # Loud: a missing marker must read as "not measured", never
     # vanish as if the panel had considered and rejected it.
     warning("panels_fca_sensory_np: aminergic marker(s) ABSENT from ", FCA_SENS, ": ",
             paste(setdiff(SENS_AMIN, amin), collapse = ", "),
@@ -72,7 +70,7 @@ build_fca_sensory_np_panel <- function(top_np = 18) {
   dd <- dd %>% dplyr::mutate(gene = factor(gene, levels = g_ord),
                              pop = factor(pop, levels = p_ord))
 
-  # HOUSE STYLE (2026-10-21): tiles from house_heatmap() (dense 5 pt names and cell values), house diverging ramp,
+  # House style: tiles from house_heatmap() (dense 5 pt names and cell values), house diverging ramp,
   # population sizes in a right-hand column of the last block.
   .hx_fold_lab <- function(b) ifelse(b == 0, "1\u00d7", ifelse(b < 0, paste0("1/", signif(2^-b, 2), "\u00d7"),
                                                                   paste0(signif(2^b, 2), "\u00d7")))
@@ -82,40 +80,38 @@ build_fca_sensory_np_panel <- function(top_np = 18) {
   ncell <- dplyr::distinct(dd, pop, n_cells) %>% dplyr::mutate(block = factor(last, levels(dd$block)))
   p <- house_heatmap(dd, gene, pop, log2_enrichment, scale = "none", cells = FALSE, dense = TRUE,
                      tile_border = "white") +
-    # grey20, not grey95: the fill is white at 1x and pale text on it was invisible.
+    # grey20, not grey95: the fill is white at 1x and pale text on it would be invisible.
     house_text(aes(label = ifelse(frac_pos >= 0.10, sprintf("%.0f", 100 * frac_pos), "")),
                pt = HOUSE_PT$dense, colour = "black") +
-    # NO "n cells" COLUMN (no n on panels); counts in the sidecar table.
+    # No "n cells" column (no n on panels); counts in the sidecar table.
     # The printed prevalence (>= 10%) stays, as on the muscle heatmap beside it (see the note there).
-    # Diverging and centred on zero: the quantity is a RATIO whose meaningful midpoint is 1x.
+    # Diverging and centred on zero: the quantity is a ratio whose meaningful midpoint is 1x.
     # NA (gene absent from the atlas entirely) draws grey, never the bottom of the scale.
-    # THE HOUSE DIVERGING RAMP, one blue-white-red paper-wide.
+    # The house diverging ramp, one blue-white-red paper-wide.
     scale_fill_paper_div(midpoint = 0, na.value = "grey85",
-                         # THREE breaks on a sized bar. Five labels under the default-width bar printed as
+                         # Three breaks on a sized bar: five labels under the default-width bar run together as
 
-                         # "0.25x1x4x16x" (aesthetic review, 2026-08-28, criterion 5).
+                         # "0.25x1x4x16x".
 
-                         # BREAKS INSIDE THE DATA RANGE. A break outside the fill's own limits is
-                         # dropped in silence: `64x` was labelled but the data never reach 64x, so
-                         # the bar rendered with two labels crowded at its left end and nothing at
-                         # the right. Computed from the values actually drawn, symmetric about 1x
+                         # Breaks inside the data range: a break outside the fill's own limits is dropped
+                         # silently, leaving labels crowded at one end. Computed from the values actually drawn, symmetric about 1x
                          # so the two directions read on the same footing.
                          # fold ticks with a true x sign and a fraction below 1x (1/16x, not 0.062x)
-                         # fmt_fold ticks and the house 0.6 in bar (style spec 2026-11-09)
-                         # 0.9 in, not the house 0.6: at 0.6 the three fold ticks ran together (tried 2026-11-09)
+                         # fmt_fold ticks
+                         # 0.9 in bar, not the house 0.6: at 0.6 the three fold ticks run together
                          breaks = bb, labels = fmt_fold(2^bb, digits = 1),
                          guide = guide_house_bar(width_in = 0.9),
                          name = "enrichment vs whole atlas") +
-    # GRAY TILES GET A KEY ENTRY (aesthetic review 2026-11-04): na.value draws them, and a colorbar cannot show NA,
-    # so an invisible point carries a one-entry legend whose swatch is that gray.
+    # Grey tiles get a key entry: na.value draws them, and a colourbar cannot show NA,
+    # so an invisible point carries a one-entry legend whose swatch is that grey.
     geom_point(data = dd[1, ], aes(x = gene, y = pop, shape = "not defined"), inherit.aes = FALSE,
                alpha = 0, show.legend = TRUE) +
     scale_shape_manual(values = c(`not defined` = 22), name = NULL,
                        guide = guide_legend(order = 2, override.aes = list(alpha = 1, fill = "grey85",
                                                                            colour = NA, size = 3))) +
     facet_grid(. ~ block, scales = "free_x", space = "free_x") +
-    # Title names the two encodings separately (batch 6 review round): sNPF in ORNs is the
-    # highest RAW prevalence (48%), while the ENRICHMENT peaks on Hug and Capa.
+    # Title names the two encodings separately: sNPF in ORNs is the
+    # highest raw prevalence (48%), while the enrichment peaks on Hug and Capa.
     labs(title = "Sensory neurons across body parts carry the peptide machinery; sNPF is the most prevalent peptide (ORNs) and Hug and Capa the most enriched",
          subtitle = paste(
            "Fly Cell Atlas (GSE218661, body + head): sensory populations (rows; identity",
@@ -138,16 +134,14 @@ build_fca_sensory_np_panel <- function(top_np = 18) {
            "which peripheral populations have peptide POTENTIAL, the connectome says which",
            "central axons carry DCVs."),
          x = NULL, y = NULL) +
-    # GENE SYMBOLS ITALIC. Strips at the house strip size.
+    # Gene symbols italic. Strips at the house strip size.
     theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, face = "italic"),
           plot.margin = margin(4, 4, 4, 4), legend.justification = "right",
-          strip.text = element_text(face = "plain"))   # facet titles not bold (ASB 2026-11-03, S17d)
+          strip.text = element_text(face = "plain"))   # facet titles not bold
 
-  # h is the DRAFT height only (h_main pins the published asset, see save_panel): at
-  # 4.384 the title + 15-line subtitle ate the whole page and the tiles collapsed to a
-  # sliver -- already true before the aminergic block, worse after. 7.0 gives the draft
-  # a readable heatmap; the assembled figure still takes the 3.4 in _main.
-  save_panel(p, "fca_sensory_np_expression_singlecell", w = (PAGE_W - 8 / 72) / 0.625, h = 7.0,   # less the 8 pt tag gutter (lead 2026-10-21; was 10.96)
+  # h is the draft height only (h_main pins the published asset, see save_panel): 7.0 gives the draft
+  # a readable heatmap under its long subtitle; the assembled figure takes the _main height.
+  save_panel(p, "fca_sensory_np_expression_singlecell", w = (PAGE_W - 8 / 72) / 0.625, h = 7.0,   # less the 8 pt tag gutter
              # h_main 2.85: (f) needs the height and the page has a fixed budget; 9 rows keep
              # ~0.16 in saved each, above the 8 pt label pitch.
              fig = "figure_1", h_main = 2.85)

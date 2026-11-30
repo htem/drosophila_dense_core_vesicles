@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Direct ascending/descending (AN/DN) -> neuroendocrine connectivity in BANC, by cell type.
 
-Behind the "shared axis of neuroendocrine control" claim and the collaborator's bar charts
+Behind the "shared axis of neuroendocrine control" claim and its bar charts
 (mock-up panels 3.4/3.5). One long table with the synapse count and both
 denominators: share of the target type's total input, and share of the source type's total output.
-Edges below MIN_SYN (the collaborator's threshold) are dropped; prints a spot-check of target
-totals against the collaborator's chart.
+Edges below MIN_SYN (the mock-up's threshold) are dropped; prints a spot-check of target
+totals against the mock-up chart.
 
 Input  data/banc/banc_888_annotations_cache.feather, data/banc/banc_888_edgelist_simple_v3.feather
 Output data/derived/connectivity/nsc_andn_connectivity.csv

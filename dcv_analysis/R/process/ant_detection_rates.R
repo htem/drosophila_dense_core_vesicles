@@ -1,10 +1,6 @@
-# RECOVERED 2026-11-14 for release provenance.
 # Produces: data/derived/single_cell/ant_detection_rates.csv. Run from the repo root: Rscript R/process/ant_detection_rates.R
-# Source: the Claude Science artifact store, artifact 023438b1-dc15-49d1-b4bc-d77522b38f87 version 27668e41-74c0-4216-af35-ec770791f3c6, which is
-# BYTE-IDENTICAL (md5) to the committed data/derived/single_cell/ant_detection_rates.csv. The code below is that artifact's extracted lineage
-# (producing session frame 3679e900-6c4d-41b5-8444-cdb909807b78, kernel env "dcv"), copied verbatim: it is the code that ran, not a rewrite.
-# The atlas path is read with dcv_path("singlecell_root") and the output goes to data/derived/; the computation is the
-# artifact's.
+# The code is the computation that produced the committed CSV (md5-identical output), copied verbatim; only the atlas
+# path (dcv_path("singlecell_root")) and the output directory (data/derived/) are adapted.
 # Input (public): Li et al. 2022 ant brain Seurat object Mpha.rds, figshare 16616353 file 33881081
 # (md5 a1f14945a19c66e752deb0cdef4d829f), listed in data/sources/single_cell_sources.csv;
 # `python3 python/fetch/fetch_single_cell_atlases.py --execute` puts it in <singlecell_root>/Ant_bee_single_cell_RNA/.

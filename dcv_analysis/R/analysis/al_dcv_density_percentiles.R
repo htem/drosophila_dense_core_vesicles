@@ -2,13 +2,13 @@
 ########################################################################
 #### Dataset-wide percentiles of whole-cell DCV density (S14a)       ####
 ########################################################################
-# ASB 2026-11-03 on S14(a) (cell_dcv_al_density_by_class_combined): "DCV density percentiles should be shown."
+# Dataset-wide DCV density percentiles for S14(a) (cell_dcv_al_density_by_class_combined).
 # The panel draws whole-cell DCV detections per micrometre of cable for antennal lobe neurons
 # (data/derived/al/al_dcv_neuron_density.csv, al_dcv_questions.R). This script writes the 1st-99th percentiles of the SAME
 # measure over EVERY neuron of the dataset with a cable length (zero detections kept), so the dotted lines on the
 # panel say where an antennal lobe neuron sits among all neurons.
 #   Both datasets: NP-DCVs per neuron / cable, data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (final call).
-#   The script STOPS if the panel table no longer matches it.
+#   The script stops if the panel table does not match it.
 #   Rscript R/analysis/al_dcv_density_percentiles.R
 # Writes data/derived/al/al_dcv_density_percentiles.csv (dataset x percentile: density, n reference neurons).
 suppressMessages({ library(dplyr); library(arrow) })

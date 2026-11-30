@@ -2,7 +2,7 @@
 ########################################################################
 #### DCV-free reference for the antennal-lobe density panel          ####
 ########################################################################
-# 2026-10-25 review of Figure S15 (data/derived/al_s15_review.md, item a). The whole-cell detector finds
+# The whole-cell detector finds
 # at least one neuropeptidergic DCV in EVERY neuron of both connectomes, so "every AL neuron carries
 # DCVs" describes the detector, not the biology. The reference that IS informative is the whole-cell
 # density of neurons whose SOMATA a reviewer judged DCV-free (the paper's manual soma review,

@@ -11,7 +11,7 @@
 # Common depth: all atlases are compared at 1,071 UMI (Allen's 10th percentile, the
 # shallowest, so reachable by all). Allen's `ds_` columns are already at that depth;
 # optic lobe and cord are binomially thinned from raw counts here. Raw detection
-# rates are never compared across atlases. Croset's own depth is unknown, so his
+# rates are never compared across atlases. Croset et al.'s depth is unknown, so their
 # percentages are compared as a rank order only.
 #
 # NT association is reported as log2 enrichment over each atlas's own background
@@ -42,7 +42,7 @@ SEED = 20260921
 TARGET = 1071.0                 # common thinning depth, UMI (Allen 10th percentile)
 
 # Croset Figure 2A panel, in current FlyBase symbols. spab, Nplp1-4, jeb (an Alk ligand)
-# and CG14075/Mmt are CONTROLS, not neuropeptides (ASB 2026-09-21): secreted proteins
+# and CG14075/Mmt are CONTROLS, not neuropeptides: secreted proteins
 # with signal peptides. CG14075 appears only in the cord arm.
 NP16 = ['sNPF', 'CCHa2', 'Tk', 'spab', 'jeb', 'amn', 'Dh31', 'Nplp1', 'AstA',
         'NPF', 'AstC', 'Dh44', 'Ms', 'Mip', 'Pdf', 'SIFa']

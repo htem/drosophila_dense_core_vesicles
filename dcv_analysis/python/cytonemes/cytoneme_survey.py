@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Soma cytoneme survey across cell types (S12). One code path for FAFB and BANC.
 
-Definition (ASB 2026-11-10): a soma cytoneme is a soma-attached NON-primary process that reaches 2-3 um past the soma
+Definition: a soma cytoneme is a soma-attached NON-primary process that reaches 2-3 um past the soma
 surface and carries NP-DCVs (>= 2; sensitivity 1 and 5). Skeletor soma spikes are artefacts, so no skeleton side
 branch counts as a process: the skeleton is used ONLY to find the primary neurite, which is excluded.
 
@@ -16,17 +16,17 @@ Per neuron (stage `call`):
               are never on this path, and they are not used for anything else.
   off-axis    NP-DCVs with 2 <= d <= 6 um farther than PN_EXCL_UM (1.5) from the primary-neurite path.
   candidate   off-axis NP-DCVs linked by single linkage at LINK_UM (1.0) that have NP-DCVs in the 2-3 um shell (the
-  process     reach ASB's definition asks for; a group wholly beyond 3 um is not soma-attached and is dropped). Per
+  process     reach the definition asks for; a group wholly beyond 3 um is not soma-attached and is dropped). Per
               candidate: n NP-DCVs (d 2-6 um), base, reach, width (2 x median distance of its SHELL DCVs from the radial
               line through their centroid; 0 for one DCV; the S12g mesh rule's width, read on DCVs).
   cytoneme    candidate with width < THIN_UM (1.0; S12g's thin rule) and n >= K (K = 2 main; 1 and 5 sensitivity);
               sensitivity `reach3`: K = 2 and an NP-DCV at d >= 3 um.
-  A first version linked DCVs from d = 1 um: the soma's own DCV rim leaks past any sphere (somata are not round), so
-  cytoneme DCVs merged with it into broad groups and s-LNv scored 1 of 7 (pilot, 2026-11-10); the shell rule replaced it.
+  Linking starts at the 2 um shell, not at d = 1 um: the soma's own DCV rim leaks past any sphere (somata are not
+  round), so cytoneme DCVs would merge with it into broad groups.
   soma load   NP-DCVs with d < 0 per soma um^3 (the same detections), the matching variable of the null.
 The call is a DCV-geometry SCREEN with no surface support: it cannot see a process that carries no DCVs and it cannot
 tell a cytoneme from a non-spherical soma bulge or an adjacent neuron's segmentation error. The mesh check
-(stage `mesh`, top types only) is what confirms a process; until then calls are candidates.
+(stage `mesh`, top types only) is what confirms a process; unchecked calls are candidates.
 
 Stage `types`: per cell type, prevalence (share of neurons with >= 1 cytoneme; Wilson 95% CI), processes per neuron,
 NP-DCVs per process; expected prevalence from a matched null (each neuron's KNN_NULL nearest neurons of OTHER types in
@@ -35,12 +35,11 @@ BH-adjusted; sensitivity: the same null drawn within region class (optic lobe vs
 per type. FAFB-BANC agreement is computed in the R panel producer when both
 datasets' tables exist.
 
-Inputs: --cfg picks one of CFG below. `fafb_pilot` is the LAPTOP substitute (2026-11-10, O2 unreachable): the 10-21
-FAFB export with the PROVISIONAL fafbcellv2 NP flags (not the figure 3 fafbcellcore3 flags), only the neurons in
-data/fafb/swc_cache with a soma volume (11,501 of 112,610). Its outputs are a pilot, labelled `_pilot` everywhere.
-`fafb` / `banc` are the final-chain O2 configs (run_final_20261107/np/..., the NP-only tables every figure 3 producer
-reads); run on O2. The types stage needs only the neurons table and
-runs anywhere.
+Inputs: --cfg picks one of CFG below. `fafb_pilot` is a local pilot: the FAFB export with the fafbcellv2 NP flags
+(not the figure 3 fafbcellcore3 flags), only the neurons in data/fafb/swc_cache with a soma volume (11,501 of
+112,610). Its outputs are labelled `_pilot` everywhere.
+`fafb` / `banc` are the final-chain configs (run_final_20261107/np/..., the NP-only tables every figure 3 producer
+reads); run on O2. The types stage needs only the neurons table and runs anywhere.
 
     python python/cytonemes/cytoneme_survey.py --cfg fafb_pilot --stage extract,call,types --out data/derived/cytoneme_survey
     python python/cytonemes/cytoneme_survey.py --cfg fafb_pilot --stage exemplars --ids <root,root,...>   (gallery points)
@@ -108,7 +107,7 @@ LINK_UM = 1.0
 THIN_UM = 1.0
 K_MAIN, K_SENS = 2, (1, 5)
 KNN_NULL = 50
-MIN_TYPE_N = 1        # no type-size floor (ASB 2026-11-11: "i don't think we should use a threshold for inclusion"); was 4
+MIN_TYPE_N = 1        # no type-size floor for inclusion
 E_FLOOR = 0.5 / 50    # matched-null expectation floor per neuron (half of one neighbour in KNN_NULL): a neighbour set with no positive
                       # neuron estimates the rate as 0, which makes any positive type P = 0 (an artefact, audit row 1)
 OL_CLASSES = ("optic_lobe_intrinsic", "visual_projection", "visual_centrifugal")
@@ -473,7 +472,7 @@ def types(cfg, out):
     T.to_csv(os.path.join(out, f"cytoneme_survey_types_{cfg['tag']}.csv"), index=False)
     N[["id", "cell_type", "side", "pos_k2", "exp_pos_k2"]].to_csv(os.path.join(out, f"cytoneme_survey_null_{cfg['tag']}.csv.gz"), index=False)
     from scipy.stats import spearmanr
-    lr2 = T[(T.n_L >= 2) & (T.n_R >= 2)]                  # sensitivity (the old floor)
+    lr2 = T[(T.n_L >= 2) & (T.n_R >= 2)]                  # sensitivity (>= 2 neurons a side)
     rho_lr2 = spearmanr(lr2.prev_L, lr2.prev_R)
     lr = T[(T.n_L >= 1) & (T.n_R >= 1)]                   # definitional: >= 1 neuron a side; weighted by min(nL, nR)
     rho_lr = spearmanr(lr.prev_L, lr.prev_R)

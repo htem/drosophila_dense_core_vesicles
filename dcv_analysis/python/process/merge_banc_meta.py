@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build data/banc/banc_888_meta.feather from the Dataverse and GCS copies of the BANC v888 meta.
 
-The Dataverse copy is the base, because it fills `side` for every neuron. The GCS copy (2026-08-21)
+The Dataverse copy is the base, because it fills `side` for every neuron. The GCS copy
 leaves `side` blank for 14,901 neurons, but it labels 18 ENXXX226 motor neurons as spiracle motor
 neurons, which the Dataverse copy does not. Those labels are taken from GCS.
 
 This script stops if the two copies differ in any other way, so a change at either source cannot
-pass unnoticed. It can be retired once bancpipeline publishes one copy that has both.
+pass unnoticed.
 
     python3 python/process/merge_banc_meta.py
 """

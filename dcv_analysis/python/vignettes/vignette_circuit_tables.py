@@ -43,7 +43,7 @@ def _cluster_of(types: list[str]) -> str:
         raise SystemExit(f"_cluster_of: {types} sit in clusters {sorted(found)}, not one; relabel the node by hand")
     return found.pop()
 MIN_SYN = 5
-# Per-vignette synapse floor (ASB, 2026-09-28): the figure-5 endocrine vignettes drop to 1 so weak
+# Per-vignette synapse floor: the figure-5 endocrine vignettes drop to 1 so weak
 # motor outputs can be drawn (the drawer uses log edge widths). Only those vignettes: the others'
 # committed pages must not change. The lower floor applies only to edges touching the focus node.
 MIN_SYN_OF = {"EN1_AN05B096": 1, "EN2_ANXXX202": 1, "EN3_DNp58": 1}
@@ -52,7 +52,7 @@ MIN_SYN_OF = {"EN1_AN05B096": 1, "EN2_ANXXX202": 1, "EN3_DNp58": 1}
 # nodes evenly within a layer in the order given. Chains follow manuscript/vignette_candidates.md.
 SPEC: dict[str, dict] = {
     # A node is (cell_type, layer, role) or (label, [member cell types], layer, role). A GROUP
-    # collapses several types of one class into one symbol (ASB 2026-08-22); its edges are summed
+    # collapses several types of one class into one symbol; its edges are summed
     # and its percentile is the members' median. `draw` = the connectome the panel draws (BANC
     # except the optic lobe, where FAFB has the lamina and eyelet); both are tabulated.
     "OL1_aMe4": dict(title="OL-1 aMe4: retina to the PDF clock", datasets=["fafb", "banc"], draw="fafb", nodes=[
@@ -68,7 +68,7 @@ SPEC: dict[str, dict] = {
         ("CB0962", 3, "relay"), ("CB0213", 3, "relay"), ("CB0901", 3, "relay"),
         ("DNb06", 4, "relay"), ("DNge070", 4, "relay"),
         ("neck MNs", ["CvN4", "CvN6", "CvN7"], 5, "effector")]),
-    # OL-3 ends on the medulla columns it writes to (ASB: a centrifugal neuron's output can be the
+    # OL-3 ends on the medulla columns it writes to (a centrifugal neuron's output can be the
     # optic-lobe columns; no effector needed). FAFB names the thermo/hygro afferents TRN_VP3a/b.
     "OL3_cM08b": dict(title="OL-3 cM08b: a cold-sensitive centrifugal neuron writing into the medulla", datasets=["fafb", "banc"], draw="fafb", nodes=[
         ("thermosensory\nafferents", ["TRN_VP3a", "TRN_VP3b", "TRN_VP3"], 0, "sensor"), ("photoreceptors\nR7 / R8", ["R7", "R8"], 0, "sensor"),
@@ -85,7 +85,7 @@ SPEC: dict[str, dict] = {
         ("ENS3/4\nafferents", ["ENS3", "ENS4"], 0, "sensor"), ("SAabg01", 0, "sensor"),
         ("CB2506", 2, "focus"), ("CB1022", 2, "focus"),
         # these relays share the focus types' cluster; the label reads its NUMBER from the cluster
-        # table, because a typed number went stale when the embedding was rebuilt (C20 -> C27; Doc audit E-03)
+        # table, because a typed number would go out of date when the embedding is rebuilt
         (f"other {_cluster_of(['CB3658', 'CB1096', 'CB1814', 'CB2573'])}\ntypes", ["CB3658", "CB1096", "CB1814", "CB2573"], 3, "relay"),
         ("m_NSC_DH44", 5, "effector")]),
     "CB3_DNg26": dict(title="CB-3 DNg26: a descending neuron (AstC/hugin reported) between abdomen and wing", datasets=["fafb", "banc"], draw="banc", nodes=[
@@ -123,7 +123,7 @@ SPEC: dict[str, dict] = {
     # endocrine neurons than EN-1's AN05B096. Legend caveat: its largest input is
     # unannotated, so the drawn drive is the largest NAMED input.
     "EN2_ANXXX202": dict(title="EN-2 ANXXX202: a descending-driven ascending cell type onto endocrine output in both ganglia", datasets=["banc"], draw="banc", nodes=[
-        # Sensory layer added 2026-09-28: on the refreshed annotation ~30% of its input is sensory
+        # Sensory layer: ~30% of its input is sensory
         # (enteric ENS3-5, aorta CB0991), which also makes EN-2 and EN-3 the same shape.
         # Layer span 0..4 like EN-1's wide span, so two-line effector labels clear their glyphs.
         ("sensory\n(enteric)", ["ENS5", "ENS4", "ENS3"], 0, "sensor"),
@@ -135,7 +135,7 @@ SPEC: dict[str, dict] = {
         # asymmetry. Not reproducible across the focus neurons or sides; the legend says so.
         ("motor neurons\n(cord)", ["ENXXX226", "MN13", "MNxm03", "EFFabg11", "EFFabg12", "EFFabg27",
                             "EFFabg33", "EFFabg34", "MNad53", "hi1 MN"], 4, "effector")]),
-    # EN-3 is DNp58 (not DNp48, changed 2026-09-28): DNp58 shares EN-2's aorta-sensory input and
+    # EN-3 is DNp58 (not DNp48): DNp58 shares EN-2's aorta-sensory input and
     # brain target (m_NSC_DMS), which the Results' "parallel routes" claim needs; DNp48 shares
     # neither. Caveat for the legend: only the LEFT DNp58 is in the edgelist, so no within-type or
     # between-hemisphere check is possible. Relays were cut after viewing the panel: their bypass

@@ -16,7 +16,7 @@ X nm of a SIFa DCV. For neuron i with c_ik postsynapses in neuropil k:
     Significance: O_i ~ Poisson(E_i), one-sided sf; BH q across neurons.
 The CORE SET = neurons with e_i >= EMIN and q < QMAX (and enough synapses to be meaningful).
 Output: data/derived/sifa/sifa_enrichment_by_neuron.csv.gz, read by sifa_core_set.py.
-(A jittered-DCV decoy control was planned but is not implemented in this script.)
+(No jittered-DCV decoy control is implemented in this script.)
 
   <venv>/python python/connectivity/sifa_enrichment.py --x_nm 500 --emin 2 --qmax 0.05
 """
@@ -26,8 +26,7 @@ from scipy.spatial import cKDTree
 from scipy import stats
 
 SYN = "data/fafb/fafb_783_synapses.parquet"
-# Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 only).
-# SIFa counts differ ~3.3x between v1 and v2, so never quote a v1 SIFa count against v2 results.
+# Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 export only).
 import sys, os as _os
 # repo root is three levels above this file (R/analysis/<file>)
 _REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
@@ -69,8 +68,8 @@ def main():
     sifa_ids = set(meta.loc[meta.cell_type.isin(["DNc01", "DNc02"]), "root_783"])
     proof = set(meta.root_783)
 
-    # v1 is feather with a per-detection `neuropil`; v2 is parquet without one, so its neuropil
-    # comes from the transfer map keyed on group_id (python/process/assign_cell_dcv_v2_neuropil.py).
+    # The v2 parquet has no per-detection `neuropil`, so it comes from the transfer map keyed on
+    # group_id (python/process/assign_cell_dcv_v2_neuropil.py).
     if _cds.version() == "v2":
         import pyarrow.parquet as _pq
         dcv = _pq.read_table(DCV, columns=["x", "y", "z", "root_783", "group_id"]).to_pandas()

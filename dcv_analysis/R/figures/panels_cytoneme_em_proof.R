@@ -1,10 +1,9 @@
 # =============================================================================
-# panels_cytoneme_em_proof.R -- EM along each main cytoneme hit's soma process (ASB 2026-11-11: "For main cytoneme cell type
-# hits, can we show EM cutouts in the supp, so reader is assured they are indeed cytonemes of that neuron and not false merges
-# of another neuron.").
+# panels_cytoneme_em_proof.R -- EM along each main cytoneme hit's soma process, showing each is a cytoneme of
+# that neuron and not a false merge with another neuron.
 #
 #   cell_dcv_s11_cytoneme_em_proof_combined   cytonemes page: one row per Figure 3e hit (s-LNv_b BANC; DNc02, DNc01, KCg-m,
-#                                             OCC02b, Dm20, IbSpsP FAFB), the SAME neuron and process as 3e. Per row: a locator
+#                                             OCC02b, Dm20, IbSpsP FAFB), the same neuron and process as 3e. Per row: a locator
 #                                             (the neuron's mesh projected on the EM section plane, x right / y down as in the
 #                                             tiles; amber = the process's NP-DCVs; 1-4 = tile centres) and four 2.0 um EM tiles:
 #                                             1 where the process leaves the soma, 2 the next section, 3 mid-process, 4 the
@@ -32,8 +31,8 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
     rw <- rows[i]; t <- T[T$row == rw, ]; ds <- t$ds[1]
     li <- (i - 1) %/% per_line; ci <- (i - 1) %% per_line
     bx <- ci * (W1 + BGAP); y1 <- -li * (1 + RGAP); y0 <- y1 - 1
-    # host outline in the dataset colour; BANC slate is mid-dark and vanishes on EM (lesson 11 of the aesthetic review), so it is
-    # drawn as a 45% tint toward white -- the same hue, lighter
+    # host outline in the dataset colour; BANC slate is mid-dark and vanishes on EM, so it is
+    # drawn as a 45% tint toward white (same hue, lighter)
     hcol <- if (ds == "banc") grDevices::colorRampPalette(c(paper_col("banc"), "white"))(100)[46] else paper_col(ds)
     # locator
     lm <- rd(file.path(EMP_CACHE, sprintf("%s_locator.png", rw))) > 0.5
@@ -43,8 +42,8 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
     d <- l[l$what == "dcv", ]; lpts[[i]] <- data.frame(x = bx + d$fx, y = y1 - d$fy)
     tt <- l[grepl("^tile", l$what) & l$what != "tile2", ]
     lnum[[i]] <- data.frame(x = bx + tt$fx, y = y1 - tt$fy, lab = sub("tile", "", tt$what))
-    # the row name in the full dataset colour, as in 3e (the 45% BANC tint is for the outline on EM only; as text on white it
-    # read pale grey -- final aesthetic pass 2026-11-14)
+    # the row name in the full dataset colour, as in 3e (the 45% BANC tint is for the outline on EM only; as text
+    # on white it reads pale grey)
     labs[[i]] <- data.frame(x = bx + 0.02, y = y1 - 0.02, lab = rw, col = paper_col(ds))
     for (k in 1:4) {
       x0 <- bx + k * (1 + GAP)
@@ -70,10 +69,10 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
   nl <- ceiling(length(rows) / per_line)
   W_U <- per_line * W1 + (per_line - 1) * BGAP; H_U <- nl * (1 + RGAP) - RGAP
   p <- p +
-    # locator NP-DCVs in 3e's NP-DCV colour (final aesthetic pass 2026-11-14: they were amber, the EM-overlay colour, so the
-    # same process read in two colours between 3e and S11c). The EM arrowheads stay amber (lesson 11: DCV ON EM is dcv_em).
+    # locator NP-DCVs in 3e's NP-DCV colour, so the process reads in one colour between 3e and S11c. The EM
+    # arrowheads stay amber (DCVs on EM use dcv_em).
     # The process itself is not drawn sky blue as in 3e: the locator is a section-plane mask with no process geometry.
-    # gold-brown on the grey mask has mid-grey lightness (lesson 11), so each dot gets a thin white rim to stay visible
+    # gold-brown on the grey mask has mid-grey lightness, so each dot gets a thin white rim to stay visible
     ggplot2::geom_point(data = LP, ggplot2::aes(x, y), shape = 21, fill = paper_col("dcv_detection"), colour = "white", size = 0.8, stroke = 0.12) +
     ggplot2::geom_label(data = LN, ggplot2::aes(x, y, label = lab), size = pt_size(HOUSE_PT$dense), family = "Helvetica",
                         label.padding = grid::unit(0.6, "pt"), label.r = grid::unit(0.6, "pt"), label.size = 0.15,

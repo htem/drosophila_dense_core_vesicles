@@ -1,11 +1,10 @@
 ########################################################################
 #### primary_neurite_groups.R -- do cell types fall into discrete        ####
 #### statistical groups of NP-DCV placement along the primary neurite? ####
-#### (ASB 2026-11-10)                                                  ####
 ########################################################################
 #
-# ASB: "I am interested to know about neurons/cell types that exhibit different sorts of trafficking phenomena down the
-# primary neurite" and "Can we discriminate different statistical groups?". Static EM: these are placement phenotypes.
+# Which neurons and cell types show different trafficking phenomena down the primary neurite, and can they be
+# separated into statistical groups? Static EM: these are placement phenotypes.
 #
 # 1. FEATURES per neuron, each referenced to the neuron's own null, so NP-DCV count drops out:
 #      density   log10 NP-DCVs per um

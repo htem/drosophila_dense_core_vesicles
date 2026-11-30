@@ -1,12 +1,12 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### Figure S6 robustness: does the negative depend on normalization? ####
+#### Figure S6 robustness: does the negative depend on normalisation? ####
 ########################################################################
-# ASB, 2026-11-04: "Should expression in figure S6 be normalised against a house keeping gene?"
+# Does the figure S6 result change if expression is normalised against a housekeeping gene?
 #
 # S6 (np_gene_dcv_correlation_combined) ranks each gene's pooled type-mean cp10k against DCV density
 # per atlas, against the family-wise 95% chance level of 2,000 shuffles over the displayed genes
-# (.ngd_arm). This repeats EXACTLY that test -- same types, genes, y, seed and function -- on the matrix
+# (.ngd_arm). This repeats exactly that test -- same types, genes, y, seed and function -- on the matrix
 # re-expressed four ways. It changes no figure, number or Methods text.
 #
 #   cp10k        the published statistic (every S6 arm's chance level, strongest |rho| and per-gene rho must
@@ -99,7 +99,7 @@ if (!"soma_volume_um3" %in% names(fafb.meta)) stop("fafb.meta has no soma_volume
   if (length(v)) stats::median(v) else NA_real_
 }
 
-# ---- one arm: all normalizations through .ngd_arm ----------------------------------------------
+# ---- one arm: all normalisations through .ngd_arm ----------------------------------------------
 one_arm <- function(arm, m, y, hk_mat, all_t, excl_t, compare_to = NULL) {
   G <- exp(rowMeans(log(hk_mat + 1)))
   norm <- list(cp10k = m, hk = m / G, hk_numpc = (m + 1) / G)

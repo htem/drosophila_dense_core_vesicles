@@ -37,9 +37,9 @@
 #      Packet spacing: CV of the gaps between consecutive packet centres (>= 3 packets) against the CV of the centres
 #      placed by the pp null (regular spacing = CV below its null; p_regular = share of null CV <= observed).
 #      clump_score = g0 / q95 of g0 under uni; p_clump as above. g0_cal, g0_trend = g0 against the calibre and
-#      local-trend nulls' means (a soma-to-arbour gradient alone raises g0 over uniform). The trend null does NOT keep
+#      local-trend nulls' means (a soma-to-arbour gradient alone raises g0 over uniform). The trend null does not keep
 #      packets, so its periodicity p also responds to clumping; the pp null is the periodicity test.
-#  (e) LOCAL regularity (ASB 2026-11-10): packets against the 25-um local trend (KDE SD 0.5 um, >= 4 NP-DCVs within
+#  (e) LOCAL regularity: packets against the 25-um local trend (KDE SD 0.5 um, >= 4 NP-DCVs within
 #      +- 0.5 um of the peak, peak >= 2.5x the local trend); CV2 of successive spacings = mean 2|d_i+1 - d_i| /
 #      (d_i+1 + d_i) (>= 3 packets) against K packets placed uniformly with hard core 1 um (B draws); p_cv2 = share of
 #      null CV2 <= observed (small = more regular than chance).
@@ -71,7 +71,7 @@ DELTA <- 0.025; OVERS <- 4; F_MAX <- 1 / 1.5; F_MIN_PERIODS <- 3
 G0_R <- 0.5; BIN_UM <- 2
 BW_UM <- 0.5; FOLD <- 3; MIN_N <- 5
 TREND_FWHM <- 25; TREND_LAMBDA_MAX <- 12
-LP_BW <- 0.5; LP_FOLD <- 2.5; LP_MIN_N <- 4; LP_WIN <- 1; LP_HARD <- 1   # local-trend packets for CV2 (ASB 2026-11-10)
+LP_BW <- 0.5; LP_FOLD <- 2.5; LP_MIN_N <- 4; LP_WIN <- 1; LP_HARD <- 1   # local-trend packets for CV2
 N_PKNULL <- 19                                                           # uniform draws for the null packet share
 SENS <- list(bw0.25 = list(bw = 0.25, fold = FOLD, min_n = MIN_N), bw1 = list(bw = 1, fold = FOLD, min_n = MIN_N),
              min3 = list(bw = BW_UM, fold = FOLD, min_n = 3), min10 = list(bw = BW_UM, fold = FOLD, min_n = 10),

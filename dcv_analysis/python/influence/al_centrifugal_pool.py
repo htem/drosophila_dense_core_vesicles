@@ -12,18 +12,15 @@ Rule:    edges with >= 3 synapses; for each presynaptic cell type, the fraction 
          has >= 200 output synapses. Sorted by that fraction, descending.
 Run:     python3 python/influence/al_centrifugal_pool.py            (compares with the committed file; writes it only if absent)
          python3 python/influence/al_centrifugal_pool.py --write    (overwrites the committed file)
-Vintage: logic from the session cell that wrote the committed file (claude-science frame 3679e900, idx 10131, then
-         review/al_neuromod_centrifugal_pool.csv). Re-run 2026-11-19: output BYTE-IDENTICAL to the committed file (exact),
-         both with the laptop's full annotation snapshot and with BOTH meta reads (here and in build_al_network)
-         pointed at the then deposit subset. Re-run 2026-11-27 on the deposited table (DCV columns refreshed by
-         R/process/refresh_fafb_meta_dcv.R; md5 in data/sources/data_sources.csv): BYTE-IDENTICAL, so it is exact from the
-         declared public input.
-FOR ASB: the DCV-rich call read here, data/derived/dcv_appearance/fafb_celltype_rich.csv (10 Aug, hand-derived), predates the v2
-         re-export. With the v2-based call data/derived/dcv_appearance/fafb_celltype_rich_current.csv
-         (R/analysis/celltype_rich_current.R) the pool is 73 types, not 48 (adds 27, incl. OA-VUMa5, DNp32,
-         LHPV4b1/b2, LHPV5b1; drops CB1664, CB1943) and POOL9 becomes 13 types (adds OA-VUMa5, CB2729, CB1509,
-         CB2770), which breaks al_neuromod_sweeps_sil.py's assert of 9. This producer keeps the old call so it
-         reproduces the committed figure 7 pool; switching is ASB's decision (re-runs the figure 7 AL sweeps).
+Vintage: output is byte-identical to the committed file when run on the deposited table (DCV columns from
+         R/process/refresh_fafb_meta_dcv.R; md5 in data/sources/data_sources.csv), so it is exact from the declared
+         public input.
+NOTE:    the DCV-rich call read here, data/derived/dcv_appearance/fafb_celltype_rich.csv (hand-derived), is not the
+         v2-based call data/derived/dcv_appearance/fafb_celltype_rich_current.csv (R/analysis/celltype_rich_current.R).
+         With the latter the pool is 73 types, not 48 (adds 27, incl. OA-VUMa5, DNp32, LHPV4b1/b2, LHPV5b1; drops
+         CB1664, CB1943) and POOL9 becomes 13 types (adds OA-VUMa5, CB2729, CB1509, CB2770), which breaks
+         al_neuromod_sweeps_sil.py's assert of 9. This producer keeps the hand-derived call so it reproduces the
+         figure 7 pool.
 """
 import os, sys, filecmp, tempfile
 import numpy as np, pandas as pd

@@ -6,7 +6,7 @@ Inputs to the single-cell supplement panels (c)-(f):
     gene (PEPTIDE_GENES of np_rich_rule_prevalence.py, Arc1 excluded), from per-cell data.
   * fold = log2 fold change of the type's mean over the WHOLE-ATLAS mean (Seurat avg_log2FC:
     log2(mean(cp10k) + 1) type minus atlas). Every atlas is put on counts-per-10k first: the ORN and PN
-    h5ads hold log2(CPM + 1), so cp10k = (2**X - 1) / 100. Measured on O2, 2026-11-04: sum(2**X - 1) is
+    h5ads hold log2(CPM + 1), so cp10k = (2**X - 1) / 100. Measured: sum(2**X - 1) is
     1e6 per cell in both, and in PN CPM * n_counts / 1e6 is an integer for every gene.
 Atlases and their backgrounds (the denominator):
   ORN    GSE162121_ORN.h5ad (McLaughlin et al.): adult cells by `matched_decoded` glomerulus; background
@@ -71,7 +71,7 @@ def added_genes():  # the genes figure S6 adds beyond the panel families, in fil
 def with_allen_added(df, cache_path):
     """Join the companion cache of added genes (R/process/allen_added_genes_percell.R) onto an Allen
     per-cell table by cell_id. Absent cache: WARN and return the table unchanged, so the added genes are
-    absent from this arm (gray on the panel), never zero."""
+    absent from this arm (grey on the panel), never zero."""
     added = cache_path.replace(".csv.gz", "_added.csv.gz")
     if not os.path.exists(added) or os.path.getsize(added) == 0:
         print(f"  WARNING: {added} absent or an online-only placeholder -- the S6 added genes are NOT "
@@ -122,20 +122,20 @@ def gene_table(symbols_available: set[str]):
 
     add(machinery, "machinery", "machinery")
     add(discovered, "discovered", "discovered genes")
-    # dARC1/dARC2 (ASB, 2026-08-28): Gag capsid proteins released in extracellular vesicles that the
+    # dARC1/dARC2: Gag capsid proteins released in extracellular vesicles that the
     # detector could mistake for DCVs, so a candidate false-positive source. They get their own family;
     # Arc1 is deliberately excluded from the curated peptides.
     add(("Arc1", "Arc2"), "arc_capsid", "Arc capsid genes")
     # Aminergic markers: Vmat plus Trh, Tbh, Tdc2, ple. Tbh and ple already sit in `discovered` and keep
     # that family (a gene has one family), so the R side selects the five BY NAME.
     add(AMINERGIC, "aminergic", "aminergic markers")
-    # Control sets from data/reference/control_gene_sets.csv, each its own family (ASB 2026-11-24): `glycogen` (GlyS, GlyP,
+    # Control sets from data/reference/control_gene_sets.csv, each its own family: `glycogen` (GlyS, GlyP,
     # Glycogenin; the Doc argues DCV detections are not glycogen granules) and `mevalonate` (Hmgs). Aliases carry the
     # older symbols an atlas may use (Glycogenin is Gyg in Cachero et al. 2026).
     for cset in dict.fromkeys(s for _, s, _ in control_gene_sets()):
         members = [(g, alt) for g, s, alt in control_gene_sets() if s == cset]
         add([g for g, _ in members], cset, f"{cset} control genes", aliases={g: alt for g, alt in members})
-    # Genes figure S6 adds (ASB 2026-11-09): the S4e volcano labels plus Rab2, Sytbeta, unc-13, one block.
+    # Genes figure S6 adds: the S4e volcano labels plus Rab2, Sytbeta, unc-13, one block.
     # After the families above, so a gene already drawn keeps its family (Nplp1 stays a neuropeptide).
     add(added_genes(), "added", "S6 added genes")
     add(census_peptides(), "census_other", "census peptides")
@@ -207,7 +207,7 @@ def summarise(arm, atlas, types, type_of_cell, X, lin, gsyms, bg_masks, gene_row
 
 def h5ad_cp10k(f, genes, gene_rows):
     """The wanted columns of a dense log2(CPM + 1) h5ad X, plus the same columns on counts-per-10k.
-    Stops if a cell's total is not near 1e6 CPM (genes filtered after normalization leave up to 1.5% short
+    Stops if a cell's total is not near 1e6 CPM (genes filtered after normalisation leave up to 1.5% short
     in PN), since then X is not on that scale. Returns the raw library
     size (`n_counts`) for pseudobulk when the atlas stores one (PN), and None when it does not (ORN):
     a type's pooled value then is the equal-cell mean."""
@@ -289,7 +289,7 @@ def arm_cx(frac_out, fold_out):  # central complex: Allen et al. 2026 type-II ce
     n_umi_brain = (brain.pop("nUMI").to_numpy(np.float64) if "nUMI" in brain.columns
                    else np.full(len(brain), np.nan))
     ct = t2["cell_type"].fillna("").astype(str).to_numpy()
-    # A trailing "*" is Allen's own uncertain-identity mark (EL*, PFGs* ...); such types are KEPT (ASB, 2026-08-28).
+    # A trailing "*" is Allen's own uncertain-identity mark (EL*, PFGs* ...); such types are KEPT.
     ok = ~np.char.startswith(ct.astype(str), "unknown_") & (ct != "") & (ct != "Vmat/VAChT") & (ct != "nan")
     types = sorted(set(ct[ok]))
     type_of = np.where(ok, ct, "")
@@ -325,8 +325,8 @@ def arm_optic(frac_out, fold_out):
         print("  OPTIC SKIPPED: %s absent (python/single_cell/optic_lobe_np_rich.py writes it)" % p)
         return
     df = pd.read_csv(p, low_memory=False)
-    # Companion cache of the genes S6 draws beyond the main cache (python/single_cell/kurmangaliyev_percell_added.py; ASB
-    # 2026-11-14). Absent: WARN, and those genes stay absent from this arm (striped on the panel), never zero.
+    # Companion cache of the genes S6 draws beyond the main cache (python/single_cell/kurmangaliyev_percell_added.py).
+    # Absent: WARN, and those genes stay absent from this arm (striped on the panel), never zero.
     pa = p.replace(".csv.gz", "_added.csv.gz")
     if os.path.exists(pa) and os.path.getsize(pa) > 0:
         a = pd.read_csv(pa, low_memory=False)
@@ -366,9 +366,8 @@ def arm_mb(frac_out, fold_out):
         return
     d = pd.read_csv(p)
     gene_rows, missing = gene_table(set(d.gene.unique()))
-    # Key on the ATLAS symbol and carry the panel name, as the other arms do. Keying `fam` on the
-    # panel name and filtering the atlas's `gene` column against it silently dropped every gene the
-    # table spelled differently (Burs/CCAP/Hug against burs/Ccap/hug).
+    # Key on the ATLAS symbol and carry the panel name, as the other arms do: keying `fam` on the
+    # panel name would drop every gene the table spells differently (Burs/CCAP/Hug against burs/Ccap/hug).
     fam = {sym: f for _, f, sym in gene_rows}
     panel_name = {sym: g for g, _, sym in gene_rows}
     d = d[d.gene.isin(fam)].copy()
@@ -400,10 +399,9 @@ def arm_mb(frac_out, fold_out):
                          "frac_any_peptide": np.nan,
                          "frac_rule_amon_svr_cadps_peptide": np.nan,
                          "sum_frac_pos_peptides": np.nan,
-                         # aminergic markers stay OUT of this summary so it matches the tracked
-                         # fraction table, which predates them
-                         # (and so do the machinery-tracking genes added 2026-11-14)
-                         # (and so do the control sets of data/reference/control_gene_sets.csv, 2026-11-24)
+                         # aminergic markers, the machinery-tracking genes and the control sets of
+                         # data/reference/control_gene_sets.csv stay OUT of this summary so it matches
+                         # the tracked fraction table
                          "mean_log_peptides": float(sub.expr_mean[~sub.gene.isin(AMINERGIC) &
                                                                   ~sub.gene.map(fam).eq("discovered") &
                                                                   ~sub.gene.map(fam).isin(CONTROL_FAMILIES)].mean())})
@@ -411,11 +409,9 @@ def arm_mb(frac_out, fold_out):
 
 # Neurosecretory cells: the medial NSC classes of McKim et al. 2025 (eLife 102684) plus the lateral ITP class,
 # taken as CLUSTERS of the atlas's neuroendocrine object (GSE296540_endo.rds), as McKim et al. identify NSC
-# transcriptomes (Meet Zandawala's cluster choices, 2026-11-11; R/process/allen_endo_nsc_clusters.R writes the
-# cell list, each class the cluster scoring highest on its markers in data/reference/allen_nsc_markers.csv; DH44 uses
-# Dh44 + CG13248, CG13743, Lkr, Phm since 2026-11-25). Label = the connectome cell type the class maps to, so the DCV join is on `cell_type`. Until
-# 2026-11-11 each class was inferred per cell from its marker level (log1p cp10k >= 5, top of four, no other
-# NSC peptide); the clusters replace that rule.
+# transcriptomes (expert cluster choices; R/process/allen_endo_nsc_clusters.R writes the cell list, each class the
+# cluster scoring highest on its markers in data/reference/allen_nsc_markers.csv; DH44 uses Dh44 + CG13248, CG13743,
+# Lkr, Phm). Label = the connectome cell type the class maps to, so the DCV join is on `cell_type`.
 PI_CLASSES = ("m_NSC_DILP", "m_NSC_DMS", "l_NSC_ITP", "m_NSC_DH44")
 PI_CELLS = os.path.join(REPO, "data", "single_cell", "allen_endo_nsc_cells.csv")
 OUT_PI_SELECTION = os.path.join(REPO, "data", "derived", "single_cell", "pi_nsc_allen_selection.csv")

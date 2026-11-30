@@ -1,38 +1,38 @@
 """Per-cell count of detected neuropeptide-precursor + processing-machinery genes ("pooled detections"), at a common
-depth of 2,817 UMI, as a probability mass function per atlas arm (figure S4 panel s3f_pooled_pmf).
+depth of 2,817 UMI, as a probability mass function per atlas arm (panel pooled_pmf_singlecell, figure S5).
 
 Writes:  data/derived/single_cell/pooled_pmf.csv (10 arms x k = 0..20 = 210 rows; columns arm, group, pool_genes, n_cells, k,
          pmf, median, mean, depth_umi). Reader: R/figures/panels_pooled_pmf.R.
-STATUS 2026-11-19: PARTIAL, COMPARE-ONLY. The committed file was assembled in one claude-science session (frame
-3679e900, idx 7506-7669, 2026-09-30) from kernel arrays and per-arm tables, several drawn from numpy Generators that
-earlier cells had already advanced. This script replays what can be replayed and compares each arm with the
+STATUS: PARTIAL, COMPARE-ONLY. The committed file was assembled in the original run from kernel arrays and
+per-arm tables, several drawn from numpy Generators that
+earlier steps had already advanced. This script replays what can be replayed and compares each arm with the
 committed rows; it writes only with --write, and then carries over the committed rows of every arm it could not
 rebuild (named in the output).
 
 Arms and how each is handled here:
   fly nerve cord (Cachero)    REBUILT FROM PUBLIC INPUT: Zenodo 19051788 VNC.neurons.loom in --cord-raw-dir (default
                               cachero_root, else <singlecell_root>/cachero_2026_et_al), panel = data/reference/np_gene_panel.csv
-                              gene + alt present in the loom (sorted) + amon, Phm, svr, 7B2, Pal1, Pal2 (idx 7506);
-                              rng = default_rng(55): first draw = the peptide rows (idx 7514), second = all rows (idx 7520).
-  mosquito brain (t010)       REBUILT FROM PUBLIC INPUT (2026-11-19): UCSC Cell Browser mosquito/t010/t010.h5ad (Goldman et
+                              gene + alt present in the loom (sorted) + amon, Phm, svr, 7B2, Pal1, Pal2;
+                              rng = default_rng(55): first draw = the peptide rows, second = all rows.
+  mosquito brain (t010)       REBUILT FROM PUBLIC INPUT: UCSC Cell Browser mosquito/t010/t010.h5ad (Goldman et
                               al. 2025, brain; MOSQ_URL, 30,698,193,370 bytes, Last-Modified 2025-09-30), via --mosquito-h5ad
                               (default <singlecell_root>/Goldman_etal_2025_aedes_scRNA/t010.h5ad; pass the URL to stream it:
                               only the layers/raw_data rows are read, by byte range, ~6-13 min, nothing large stored;
                               --mosquito-cache keeps the 14 MB extract). raw_data = integer counts (X and the browser's
                               matrix.mtx.gz are normalised); sha256 of its 7,546,811,328 bytes:
-                              09c8eac428332689f6b24e12db880cb48790f220723f6e9a73b3711eec7a80a6. Logic: session cells 2621 (extract) + 2623 (draw),
-                              frame 3679e900, 2026-09-30. Cells: every cell (no neuron or feeding filter) with obs
+                              09c8eac428332689f6b24e12db880cb48790f220723f6e9a73b3711eec7a80a6. Logic: as the original run.
+                              Cells: every cell (no neuron or feeding filter) with obs
                               total_counts >= 2,817 -> 42,843 of 68,898, obs order. Depth = obs total_counts (it differs
-                              from the raw_data row sum by <= 7 UMI in 3,336 cells; the session used total_counts). Pool:
-                              MOSQ_POOL, the session's 26 AAEL ids from NCBI Gene searches, fixed here = 16 peptide labels
+                              from the raw_data row sum by <= 7 UMI in 3,336 cells; the original run used total_counts). Pool:
+                              MOSQ_POOL, the original run's 26 AAEL ids from NCBI Gene searches, fixed here = 16 peptide labels
                               + amon, Pal2, Pal1, 7B2, svr, Phm = 22 (a label with two ids counts once). SEED: ONE
                               Generator, default_rng(91), one binomial draw over ALL 68,898 cells per id in MOSQ_POOL order,
-                              then the cells at depth are kept. Laptop run 2026-11-19: the extract equals
+                              then the cells at depth are kept. Check: the extract equals
                               handoff/t010_pool_cols.npy, the vector equals the handoff/ replay element for element, n_cells
                               42,843 and median 6 match, pmf TV 2.0e-16 against the committed one; tolerance (always
                               computed) = 95th pct of pairwise TV between 20 fresh seeds (1000-1019) = 0.0108. Without the
                               h5ad the arm falls back to the handoff/ replay (assembly only), else carried over.
-  fly embryo (Seroka)         REBUILT FROM PUBLIC INPUT (2026-11-19): GEO GSE202987, the three per-stage aggregated 10X
+  fly embryo (Seroka)         REBUILT FROM PUBLIC INPUT: GEO GSE202987, the three per-stage aggregated 10X
                               matrices GSM6145582_stg12 / GSM6145584_stg14 / GSM6145586_stg16 _aggregated_{features.tsv,
                               matrix.mtx}.gz in --embryo-raw-dir (default <singlecell_root>/GSE202987_seroka_2022_et_al).
                               Cells: every barcode of each stage (no cell-class filter) with nUMI = matrix column sum
@@ -41,129 +41,128 @@ Arms and how each is handled here:
                               amon, Phm, svr, 7B2, Pal1, Pal2, in feature order: 51 panel symbols + 6 machinery = 57
                               (Ccap, Gpa2, burs, hug absent). A gene counts once if >= 1 UMI survives binomial thinning
                               to 2,817 UMI. SEED: default_rng(77), a FRESH Generator per stage, each drawing once (genes
-                              x cells), as the session did (execution_log cell 2611, 2026-09-30, which wrote
-                              handoff/pool_embryo.npy). Laptop run 2026-11-19: n_cells 25,989 matches, the vector equals
+                              x cells), as the original run did (which wrote
+                              handoff/pool_embryo.npy). Check: n_cells 25,989 matches, the vector equals
                               handoff/pool_embryo.npy element for element, and the pmf is the committed one (TV ~1e-16);
                               tolerance (always computed) = 95th percentile of the pairwise total-variation distance
                               between 20 fresh seeds (1000-1019, same per-stage structure).
-  fly larva (Cocanougher)     REBUILT FROM PUBLIC INPUT (2026-11-19): GEO GSE135810 GSE135810_RAW.tar (273,152,000 bytes,
+  fly larva (Cocanougher)     REBUILT FROM PUBLIC INPUT: GEO GSE135810 GSE135810_RAW.tar (273,152,000 bytes,
                               md5 21d64295e8a9110f1ecc1d7fe3c6245c), read in place, or its members extracted, in
                               --larva-raw-dir (default <singlecell_root>/GSE135810_cocanougher_2020_et_al). Samples: the four
-                              the session read, GSM4030593/4/5/6 = sample_1, 2, 4, 6, in that order (the tar holds 34; the
+                              the original run read, GSM4030593/4/5/6 = sample_1, 2, 4, 6, in that order (the tar holds 34; the
                               other 30 were never used). Cells: every barcode (no cell-class filter) with nUMI = matrix column
                               sum >= 2,817 (84 + 206 + 167 + 395 = 852), concatenated. Pool and thinning as the embryo arm:
                               every feature whose symbol (genes.tsv column 2) is a panel `gene` or `alt` or a machinery gene,
                               in feature order: 52 + 6 = 58 (Ccap, burs, hug absent). SEED: default_rng(77), a FRESH
-                              Generator per sample, one draw each (execution_log cell 2611, 2026-09-30, which wrote
-                              handoff/pool_larva.npy). Laptop run 2026-11-19: n_cells 852 matches, the vector equals
+                              Generator per sample, one draw each (which wrote
+                              handoff/pool_larva.npy). Check: n_cells 852 matches, the vector equals
                               handoff/pool_larva.npy element for element, pmf TV 3.4e-16 against the committed one, median 2;
                               tolerance (always computed) = 95th pct of pairwise TV between 20 fresh seeds (1000-1019) =
                               0.058 (wide: only 852 cells).
-  fly central brain (Allen 26) REBUILT FROM THE AUTHORS' OBJECT (2026-11-19): Seurat object
+  fly central brain (Allen 26) REBUILT FROM THE AUTHORS' OBJECT: Seurat object
                               GSE296540_central_brain_neurons.rds (15.2 GB, md5 87aa1759b8a9342c7ec0495fc82a8a82 as in the
                               MD5.txt the authors shipped with it) in --allen-raw-dir (default dcv_path allen_root). NOT A
-                              PUBLIC FILE (checked 2026-11-19): GEO GSE296540's supplementary listing (filelist.txt) holds
+                              PUBLIC FILE: GEO GSE296540's supplementary listing (filelist.txt) holds
                               only GSE296540_RAW.tar, four per-sample 10x matrices; the processed objects are not on GEO
                               (python/fetch/fetch_single_cell_atlases.py says the same), so a public checkout carries this arm
                               over. R reads it (Rscript +
-                              SeuratObject; ALLEN_R below mirrors session cells 2610 + 2613, 2026-09-30, which wrote
+                              SeuratObject; ALLEN_R below mirrors the original run, which wrote
                               review/pool_pmf_allen_cb.csv). Cells: every cell of the object (it is neurons only; no
                               further filter) with nUMI = column sum of the counts layer >= 2,817 -> 143,646 of 329,466,
                               object order. Pool: intersect(unique(c(panel gene, non-empty alt)), rownames) in panel
                               order (52) + amon, Phm, svr, 7B2, Pal1, Pal2 (6) = 58. A gene counts once if >= 1 UMI
                               survives binomial thinning to 2,817 UMI. SEED: R set.seed(66), ONE rbinom over the dense
-                              genes x cells matrix (the arm's vector uses R's RNG, as the session did). Laptop run
-                              2026-11-19: n_cells 143,646 matches, the pmf is the committed one (max |diff| 2.2e-16,
+                              genes x cells matrix (the arm's vector uses R's RNG, as the original run did). Check:
+                              n_cells 143,646 matches, the pmf is the committed one (max |diff| 2.2e-16,
                               TV 4.7e-16), median 5 and mean 5.45 match; tolerance (always computed, numpy
                               default_rng(1000..1019) on the same counts) = 95th pct of pairwise TV = 0.0064. Without the
-                              raw object the arm falls back to a710af922:review/pool_pmf_allen_cb.csv (assembly only).
-  ant brain (Li)              REBUILT FROM PUBLIC INPUT (2026-11-19): Li et al. 2022 figshare 16616353, Mpha.rds (file
+                              raw object the arm falls back to the PRE_PRUNE review/pool_pmf_allen_cb.csv (assembly only).
+  ant brain (Li)              REBUILT FROM PUBLIC INPUT: Li et al. 2022 figshare 16616353, Mpha.rds (file
                               33881081, 6,643,297,643 bytes, md5 a1f14945a19c66e752deb0cdef4d829f as in the deposit's
                               MD5.txt) in --ant-raw-dir (default <singlecell_root>/Ant_bee_single_cell_RNA). R reads it
-                              with the same R step as the central brain (ALLEN_R, prefix "ant"), which is session cell
-                              2612 (2026-09-30, wrote review/pool_pmf_mpha.csv) line for line. Cells: every cell of the
+                              with the same R step as the central brain (ALLEN_R, prefix "ant"), which is the original run
+                              (wrote review/pool_pmf_mpha.csv) line for line. Cells: every cell of the
                               object (no cell-class filter) with nUMI = column sum of the RNA counts layer >= 2,817 ->
                               22,194 of 206,367, object order. Pool: intersect(unique(c(panel gene, non-empty alt)),
                               rownames) in panel order = 11 (AstA, Burs, Dh31, Dh44, Dsk, Eh, ITP, Nplp1, Pburs, spab, Tk)
                               + amon, Phm, svr, 7B2, Pal1, Pal2 = 17. SEED: R set.seed(88), ONE rbinom over the dense
-                              genes x cells matrix. Laptop run 2026-11-19: n_cells 22,194 and median 4 match, the pmf is
+                              genes x cells matrix. Check: n_cells 22,194 and median 4 match, the pmf is
                               the committed one (max |diff| 3.9e-16, TV 7.6e-16); tolerance (always computed, numpy
                               default_rng(1000..1019) on the same counts) = 95th pct of pairwise TV = 0.0100. The public
                               Mpha.umi.geneMatrix.gz in the same deposit does NOT reproduce the arm: it has 15,666 genes
                               (the object 12,728) and a different cell order, so 22,226 cells reach 2,817 UMI. Without
-                              the object the arm falls back to a710af922:review/pool_pmf_mpha.csv (assembly only).
-  honeybee brain (Li)         REBUILT FROM PUBLIC INPUT (2026-11-19): Li et al. 2022 figshare 16616353, Amel.rds (file
+                              the object the arm falls back to the PRE_PRUNE review/pool_pmf_mpha.csv (assembly only).
+  honeybee brain (Li)         REBUILT FROM PUBLIC INPUT: Li et al. 2022 figshare 16616353, Amel.rds (file
                               34314752, 180,800,944 bytes, md5 524c8ff456ce48fb89bfb6686ea8024c as in the deposit's
                               computed_md5) in --bee-raw-dir (default: --ant-raw-dir, the same deposit). R reads it with
-                              the ALLEN_R step (prefix "bee") given an explicit pool, which is session cell 2620
-                              (2026-09-30, wrote review/pool_pmf_bee_loc.csv). The object names its rows by NCBI LOC id,
-                              so the pool is BEE_PEPTIDE_LOC + BEE_MACHINERY_LOC below: the session's picks from an NCBI
-                              Gene search per panel gene (cell 2619), fixed here; rows present in the object = 14
+                              the ALLEN_R step (prefix "bee") given an explicit pool, which is the original run
+                              (wrote review/pool_pmf_bee_loc.csv). The object names its rows by NCBI LOC id,
+                              so the pool is BEE_PEPTIDE_LOC + BEE_MACHINERY_LOC below: the original run's picks from an NCBI
+                              Gene search per panel gene, fixed here; rows present in the object = 14
                               peptides + 4 machinery (amon, Phm, svr, 7B2) = 18. Three picks are not the peptide (see
                               BEE_PEPTIDE_LOC). Cells: every cell (no cell-class filter) with nUMI = column sum of the RNA
                               counts layer >= 2,817 -> 879 of 2,205, object order. SEED: R set.seed(88), ONE rbinom over
-                              the dense genes x cells matrix. Laptop run 2026-11-19: n_cells 879 and median 3 match, the
+                              the dense genes x cells matrix. Check: n_cells 879 and median 3 match, the
                               pmf is the committed one (max |diff| 4.2e-16, TV 7.2e-16); tolerance (always computed, numpy
                               default_rng(1000..1019) on the same counts) = 95th pct of pairwise TV = 0.062 (wide: only
-                              879 cells). Without the object the arm falls back to a710af922:review/pool_pmf_bee_loc.csv
+                              879 cells). Without the object the arm falls back to the PRE_PRUNE review/pool_pmf_bee_loc.csv
                               (assembly only).
-  spider brain (Jin)          REBUILT FROM THE AUTHORS' OBJECT (2026-11-19): Jin et al. 2023 Seurat object
+  spider brain (Jin)          REBUILT FROM THE AUTHORS' OBJECT: Jin et al. 2023 Seurat object
                               Jin_etal2023_Spider_scRNA_Seurat.harmony.rds.gz (689,533,174 bytes, md5
                               9b5f5664d9152019a958a966afe2c3ef; gzip inside gzip) in --spider-raw-dir (default
                               <singlecell_root>/GSE241696_Jin_et_al_2023). NOT A PUBLIC FILE: GEO GSE241696 holds only
                               per-sample 10x matrices and figshare 22303228 only the annotation and the QC script, so a
                               public checkout without the object carries this arm over. R reads it with the ALLEN_R step
-                              (prefix "spider", explicit pool), which is session cells 2417 (extract) + 2598 (draw, wrote
-                              review/pool_pmf_spider.csv), frame 3679e900, 2026-09-30. Cells: every cell (no cell-class
+                              (prefix "spider", explicit pool), which is the original run (wrote
+                              review/pool_pmf_spider.csv). Cells: every cell (no cell-class
                               filter) with nUMI = column sum of the RNA counts layer >= 2,817 -> 14,486 of 30,877, object
                               order. Pool: SPIDER_PEPTIDE_IDS (71 curated neuropeptide genes of the authors' public
                               annotation, figshare 22303228 file 42310044, in sheet order) + SPIDER_MACHINERY_IDS (fly RBHS
                               of amon, Pal1, 7B2, svr, Phm; Pal2 has none) = 76; --spider-xlsx re-derives both from the
                               xlsx and checks. SEED: R set.seed(99), ONE rbinom over the dense genes x cells matrix.
-                              Laptop run 2026-11-19: n_cells 14,486 and median 7 match, the pmf is the committed one (max |diff| 2.2e-16,
+                              Check: n_cells 14,486 and median 7 match, the pmf is the committed one (max |diff| 2.2e-16,
                               TV 6.0e-16); tolerance (always computed, numpy default_rng(1000..1019) on the same counts) =
                               95th pct of pairwise TV = 0.0204 (median 0.015). Without the object the arm falls back to
-                              a710af922:review/pool_pmf_spider.csv (assembly only).
-  fly optic, pupal (Kurm.)    REBUILT FROM PUBLIC INPUT (2026-11-19): GEO GSE156455 GSE156455_{features,matrix}_main
+                              the PRE_PRUNE review/pool_pmf_spider.csv (assembly only).
+  fly optic, pupal (Kurm.)    REBUILT FROM PUBLIC INPUT: GEO GSE156455 GSE156455_{features,matrix}_main
                               (.tsv.gz / .mtx.gz) in --optic-raw-dir (default <singlecell_root>/GSE156455_kurmangaliyev_
                               2020_et_al). Cells: ALL 193,727 cells of the _main matrix (every class: N, G, C, R; the
-                              session did not restrict to neurons) with nUMI = column sum of the matrix >= 2,817 ->
+                              original run did not restrict to neurons) with nUMI = column sum of the matrix >= 2,817 ->
                               172,940. Pool: the 52 `gene` symbols of data/reference/np_gene_panel.csv (python-sorted, exact
                               symbol, aliases Burs/burs CCAP/Ccap Hug/hug) + amon, Phm, svr, 7B2, Pal1, Pal2 = 58.
-                              SEED: ONE Generator, default_rng(31), replaying the session chain (execution_log cells
-                              2571, 2572, 2599, 2026-09-30): draw 1 = the 52 peptide columns (cells x 52), draw 2 = the
+                              SEED: ONE Generator, default_rng(31), replaying the original run's
+                              chain: draw 1 = the 52 peptide columns (cells x 52), draw 2 = the
                               six machinery columns one at a time in the order above, draw 3 = all 58 columns (cells x
-                              58), which gives the pooled count. Laptop run 2026-11-19: n_cells 172,940 matches and the
+                              58), which gives the pooled count. Check: n_cells 172,940 matches and the
                               pmf is the committed one to 1e-16 (TV 2.8e-16); tolerance (always computed) = 95th
                               percentile of the pairwise total-variation distance between 20 fresh seeds (1000-1019).
-  mosquito cord (t011)        REBUILT FROM PUBLIC INPUT (2026-11-19): UCSC Cell Browser mosquito/t011/t011.h5ad (Goldman et
+  mosquito cord (t011)        REBUILT FROM PUBLIC INPUT: UCSC Cell Browser mosquito/t011/t011.h5ad (Goldman et
                               al. 2025, thoracic ganglia; T011_URL, 3,985,508,384 bytes, Last-Modified 2025-03-01), via
                               --mosquito-cord-h5ad (default <singlecell_root>/Goldman_etal_2025_aedes_scRNA/t011.h5ad; pass
                               the URL to stream it: only the layers/raw_data rows are read, by byte range, ~2 min, nothing
                               large stored; --mosquito-cord-cache keeps the 3 MB extract). raw_data = uint32 counts, 17,610
                               x 13,352; sha256 of its 940,514,880 bytes:
-                              821e68f1bdaf4ce708105042afc76833e0753360aa67912b95988c80c33670a5. Logic: session cells 2555
-                              (extract), 2559, 2572, 2597, 2599 (draws), frame 3679e900, 2026-09-30, from the claude-science
-                              execution_log. Cells: NEURONS only (obs annotation starts with "Neuron") with obs total_counts
+                              821e68f1bdaf4ce708105042afc76833e0753360aa67912b95988c80c33670a5. Logic: as the original run.
+                              Cells: NEURONS only (obs annotation starts with "Neuron") with obs total_counts
                               >= 2,817 -> 11,562 of 17,610 (13,691 cells of every class reach depth), obs order. Depth = obs
                               total_counts (it differs from the raw_data row sum in 4,801 cells, by <= 256 UMI; the
-                              session used total_counts). Pool: T011_PEP (17 peptide labels; a shared id is NOT merged
+                              original run used total_counts). Pool: T011_PEP (17 peptide labels; a shared id is NOT merged
                               here, so pep_Burs / pep_Pburs and pep_Gpb5 / pep_Gpa2 each count separately) + T011_MACH (6) = 23. SEED: ONE
                               Generator, default_rng(23), five draw rounds over ALL cells (see mosquito_cord_from_counts):
                               the peptide labels (kept), machinery and futsch/VGlut and per-id peptide UMI (discarded, they
-                              only advance the Generator), machinery again (kept). Laptop run 2026-11-19: the streamed extract
+                              only advance the Generator), machinery again (kept). Check: the streamed extract
                               equals handoff/t011_cols.npy (and obs total_counts and annotation equal handoff/t011_obs.json),
                               n_cells 11,562 and median 5 match, the pmf is the committed one (max |diff| 9.7e-17, TV
                               3.2e-16); tolerance (always computed) = 95th pct of pairwise TV between 20 fresh seeds
                               (1000-1019, same five-round chain) = 0.0202 (median 0.0134, mean 0.0137).
                               Without the h5ad the arm falls back to the handoff/ replay (assembly only), else carried over.
-The `mean` column was typed by hand for three arms in the session (optic 2.19, cord 1.91, central brain 5.45) and is
+The `mean` column was typed by hand for three arms in the original run (optic 2.19, cord 1.91, central brain 5.45) and is
 empty for the rest; here it is the mean of the per-cell vector where one exists, else the committed value.
 IN A PUBLIC CHECKOUT 8 of 10 arms can be rebuilt from public raw inputs: cord, optic, embryo, larva, ant, bee (files in
 data/sources/single_cell_sources.csv: `python3 python/fetch/fetch_single_cell_atlases.py --execute` puts them where the defaults
 look) and mosquito brain and cord (streamed from UCSC by default when no local h5ad exists; --no-stream turns that off).
 The central-brain and spider arms need the authors' Seurat objects, which are not public; without them (handoff/ is
-gitignored and a release repo has no history at a710af922) they fall through to "committed rows carried over".
+gitignored and a release repo has no PRE_PRUNE history) they fall through to "committed rows carried over".
 CHECKS: an arm passes when n_cells and the number of genes it actually pooled equal the committed values AND its pmf is
 an exact replay (max |diff| < 1e-12, same median). When the replay is not exact (another numpy or R RNG stream), a TV
 inside the seed-noise tolerance passes it, flagged NOT EXACT; the tolerance alone cannot see a dropped rarely detected
@@ -172,8 +171,8 @@ checked separately. pool_genes in the output is the counted pool. EXIT STATUS: 1
 not rebuilt from a public raw input (assembly-only, authors' object, or carried over) unless --allow-partial; else 0.
 This script is not run by build_paper.sh (it needs ~25 GB of atlases, ~13 GB RAM and two HTTP streams); the build reads
 the committed CSV.
-THE ARMS DO NOT SHARE ONE RULE (each replays what the session drew; changing any rule moves the committed pmf and is
-ASB's call, not this script's): cells are every class at depth in every arm except mosquito cord (neurons only); larva
+THE ARMS DO NOT SHARE ONE RULE (each replays what the original run drew; changing any rule moves the committed pmf and is
+an analysis decision, not this script's): cells are every class at depth in every arm except mosquito cord (neurons only); larva
 reads 4 of the 34 GSE135810 samples; optic pools panel `gene` only, cord/embryo/larva pool `gene` + `alt`; t010 and the
 Seurat arms merge a shared id, t011 counts Burs/Pburs and Gpb5/Gpa2 twice (23 labels, 21 ids); three bee pool rows are
 NCBI mis-hits (see BEE_PEPTIDE_LOC).
@@ -203,7 +202,7 @@ TARGET = 2817
 KS = np.arange(0, 21)
 MACHINERY = ["amon", "Phm", "svr", "7B2", "Pal1", "Pal2"]
 PRE_PRUNE = "a710af922"
-# arm label, group, pool size, as in the session's ARMS list (idx 7610)
+# arm label, group, pool size, as in the original run's ARMS list
 ARMS = [("fly embryo (Seroka)", "fly", 57), ("fly larva (Cocanougher)", "fly", 58),
         ("fly optic, pupal (Kurm.)", "fly", 58), ("fly central brain (Allen 26)", "fly", 58),
         ("fly nerve cord (Cachero)", "fly", 58), ("ant brain (Li)", "sp", 17), ("honeybee brain (Li)", "sp", 18),
@@ -233,14 +232,14 @@ def cord_pool(raw_dir):
     at_depth = numi >= TARGET
     rng = np.random.default_rng(55)
     p = np.minimum(TARGET / np.maximum(numi, 1), 1.0)
-    # first draw (idx 7514: peptide UMI per cell, used for another claim); kept only to advance the Generator
+    # first draw (peptide UMI per cell, used for another claim); kept only to advance the Generator
     rng.binomial(raw[pep_rows][:, at_depth].astype(np.int64), np.repeat(p[at_depth][None, :], len(pep_rows), axis=0))
-    # second draw (idx 7520): every pooled gene; a gene counts once if >= 1 UMI survives
+    # second draw: every pooled gene; a gene counts once if >= 1 UMI survives
     return (rng.binomial(raw[:, at_depth].astype(np.int64),
                          np.repeat(p[at_depth][None, :], raw.shape[0], axis=0)) > 0).sum(0), raw.shape[0]
 
 
-OPTIC_SEED = 31                       # the session's Generator for this arm (cell 2571); one Generator, three draws
+OPTIC_SEED = 31                       # the original run's Generator for this arm; one Generator, three draws
 OPTIC_NOISE_SEEDS = range(1000, 1020)  # fresh seeds that set the sampling-noise tolerance
 OPTIC_ALIASES = {"Burs": ["burs"], "CCAP": ["Ccap"], "Hug": ["hug"]}   # as python/single_cell/optic_lobe_np_rich.py
 
@@ -257,7 +256,7 @@ def optic_counts(raw_dir):
         symbols = [(l.rstrip("\n").split("\t") + ["", ""])[1] for l in fh]
     panel = pd.read_csv(os.path.join(REPO, "data/reference/np_gene_panel.csv"))
     peptides = sorted(set(panel.gene))
-    res = resolve_gene_symbols(peptides + MACHINERY, symbols, aliases=OPTIC_ALIASES, context="Kurmangaliyev GSE156455 (s3f)")
+    res = resolve_gene_symbols(peptides + MACHINERY, symbols, aliases=OPTIC_ALIASES, context="Kurmangaliyev GSE156455 (pooled PMF)")
     peptides = [g for g in peptides if g in res.index]
     machinery = [g for g in MACHINERY if g in res.index]
     genes = peptides + machinery
@@ -283,7 +282,7 @@ def optic_counts(raw_dir):
 
 
 def optic_pool(counts, n_umi, n_pep, seed):
-    """Pooled detections per cell at TARGET UMI. Replays the session chain on ONE Generator: draw 1 the peptide
+    """Pooled detections per cell at TARGET UMI. Replays the original run chain on ONE Generator: draw 1 the peptide
     columns, draw 2 each machinery column in turn (both only advance the Generator), draw 3 every pooled column."""
     keep = n_umi >= TARGET
     x = counts[keep]; p = np.minimum(TARGET / n_umi[keep], 1.0)
@@ -294,7 +293,7 @@ def optic_pool(counts, n_umi, n_pep, seed):
     return (rng.binomial(x, np.repeat(p[:, None], x.shape[1], axis=1)) > 0).sum(1)
 
 
-EMBRYO_SEED = 77                      # the session's seed for this arm (cell 2611): a fresh Generator per stage
+EMBRYO_SEED = 77                      # the original run's seed for this arm: a fresh Generator per stage
 EMBRYO_STAGES = [("GSM6145582", "stg12"), ("GSM6145584", "stg14"), ("GSM6145586", "stg16")]
 
 
@@ -313,7 +312,7 @@ def embryo_counts(raw_dir):
     for (g, s), (feats, mtx) in zip(EMBRYO_STAGES, files):
         with gzip.open(feats, "rt") as fh:
             symbols = [(l.rstrip("\n").split("\t") + [""])[1] for l in fh]
-        rows = [i for i, x in enumerate(symbols) if x in want]          # feature order, as the session
+        rows = [i for i, x in enumerate(symbols) if x in want]          # feature order, as the original run
         with gzip.open(mtx, "rb") as fh:
             m = sio.mmread(io.BytesIO(fh.read())).tocsr()
         n_umi = np.asarray(m.sum(0)).ravel()
@@ -325,7 +324,7 @@ def embryo_counts(raw_dir):
 
 
 def embryo_pool(stages, seed):
-    """Pooled detections per cell, stages concatenated; a fresh default_rng(seed) per stage replays the session."""
+    """Pooled detections per cell, stages concatenated; a fresh default_rng(seed) per stage replays the original run."""
     out = []
     for counts, p in stages:
         rng = np.random.default_rng(seed)
@@ -333,9 +332,9 @@ def embryo_pool(stages, seed):
     return np.concatenate(out)
 
 
-LARVA_SEED = 77                       # the session's seed for this arm (cell 2611): a fresh Generator per sample
+LARVA_SEED = 77                       # the original run's seed for this arm: a fresh Generator per sample
 LARVA_TAR = "GSE135810_RAW.tar"
-# The four samples the session read (cell 2611), in its order; GEO's RAW.tar holds 34, the rest were never used.
+# The four samples the original run read, in its order; GEO's RAW.tar holds 34, the rest were never used.
 LARVA_SAMPLES = [("GSM4030593", "1"), ("GSM4030594", "2"), ("GSM4030595", "4"), ("GSM4030596", "6")]
 
 
@@ -359,7 +358,7 @@ def larva_counts(raw_dir):
     try:
         for (g, s), (feats, mtx) in zip(LARVA_SAMPLES, names):
             symbols = [(l.rstrip("\n").split("\t") + [""])[1] for l in gzip.decompress(read(feats)).decode().splitlines()]
-            rows = [i for i, x in enumerate(symbols) if x in want]          # feature order, as the session
+            rows = [i for i, x in enumerate(symbols) if x in want]          # feature order, as the original run
             m = sio.mmread(io.BytesIO(gzip.decompress(read(mtx)))).tocsr()
             n_umi = np.asarray(m.sum(0)).ravel()
             keep = n_umi >= TARGET
@@ -372,16 +371,16 @@ def larva_counts(raw_dir):
     return samples
 
 
-ALLEN_SEED = 66                       # the session's R seed for this arm (cell 2613): set.seed(66), one rbinom draw
+ALLEN_SEED = 66                       # the original run's R seed for this arm: set.seed(66), one rbinom draw
 ALLEN_RDS = "GSE296540_central_brain_neurons.rds"
-# R step (the deposit is a Seurat object, so R reads it). Mirrors the session's cells 2610 + 2613 (2026-09-30) line for
+# R step (the deposit is a Seurat object, so R reads it). Mirrors the original run line for
 # line: counts layer of the first assay; pool = intersect(unique(c(gene, non-empty alt)), rownames) then the machinery
 # in MACHINERY order; nUMI = column sums of the counts layer; cells with nUMI >= TARGET in object order; set.seed(SEED)
 # and ONE rbinom over the dense genes x cells matrix (column-major). Writes the counts and nUMI of the kept cells and
 # the R-thinned pooled count per cell, as little-endian binaries named <prefix>_* (prefix = 7th argument, default
-# "allen"). The ant arm (Mpha.rds) runs the same step: session cell 2612 is this code with set.seed(88). Optional 8th
+# "allen"). The ant arm (Mpha.rds) runs the same step with set.seed(88). Optional 8th
 # and 9th arguments give the pool as explicit row names (comma-separated) and how many of them are peptides; the bee
-# arm (Amel.rds, LOC ids) uses them, as session cell 2620 did.
+# arm (Amel.rds, LOC ids) uses them, as the original run did.
 ALLEN_R = r"""
 a <- commandArgs(TRUE); rds <- a[1]; panel <- a[2]; out <- a[3]; TARGET <- as.numeric(a[4]); SEED <- as.integer(a[5])
 MACH <- strsplit(a[6], ",")[[1]]; PFX <- if (length(a) >= 7) a[7] else "allen"
@@ -425,7 +424,7 @@ def seurat_arm_counts(rds, cache_dir, seed, prefix, label, fallback, rows=None, 
     if not (os.path.isfile(rds) and os.path.getsize(rds) > 0):
         print("WARNING: %s not rebuilt:" % label, rds, "missing or 0-byte (a 0-byte Dropbox placeholder does not count);",
               "falling back to", fallback); return None
-    out = cache_dir or tempfile.mkdtemp(prefix="s3f_%s_" % prefix)
+    out = cache_dir or tempfile.mkdtemp(prefix="pooled_pmf_%s_" % prefix)
     os.makedirs(out, exist_ok=True)
     names = [prefix + x for x in ("_counts.i32", "_numi.f64", "_pool_r.i32", "_genes.txt", "_dims.txt")]
     try:
@@ -462,7 +461,7 @@ def allen_counts(raw_dir, cache_dir):
                              "the a710af922 pmf table")
 
 
-ANT_SEED = 88                         # the session's R seed for this arm (cell 2612): set.seed(88), one rbinom draw
+ANT_SEED = 88                         # the original run's R seed for this arm: set.seed(88), one rbinom draw
 ANT_RDS = "Mpha.rds"                  # figshare 16616353 file 33881081, 6,643,297,643 bytes, md5 a1f14945a19c66e752deb0cdef4d829f
 
 
@@ -472,14 +471,14 @@ def ant_counts(raw_dir, cache_dir):
                              "ant brain (fetch Mpha.rds from figshare 16616353)", "the a710af922 pmf table")
 
 
-BEE_SEED = 88                         # the session's R seed for this arm (cell 2620): set.seed(88), one rbinom draw
+BEE_SEED = 88                         # the original run's R seed for this arm: set.seed(88), one rbinom draw
 BEE_RDS = "Amel.rds"                  # figshare 16616353 file 34314752, 180,800,944 bytes, md5 524c8ff456ce48fb89bfb6686ea8024c
-# The bee object names 97% of its rows by NCBI LOC id, so the session (cells 2619 + 2620, 2026-09-30) mapped each panel
+# The bee object names 97% of its rows by NCBI LOC id, so the original run mapped each panel
 # gene (python-sorted panel `gene`, then MACHINERY) to Apis mellifera NCBI Gene records (esearch '(<g>[Gene Name] OR
 # "<g>"[All Fields]) AND "Apis mellifera"[Organism]', retmax 3) and kept the FIRST hit whose description does not match
 # BEE_BAD_DESC. Those picks are fixed here (NCBI search ranking drifts, so re-querying would not replay the arm). 18 of
 # the 27 are rows of the object. Three picks are not the peptide (CCAP -> uncharacterized LOC724113; Eh -> dynamin
-# associated protein 160; Mip -> a Rho guanine nucleotide exchange factor); they are kept because the session used them.
+# associated protein 160; Mip -> a Rho guanine nucleotide exchange factor); they are kept because the original run used them.
 BEE_BAD_DESC = r"receptor|recepto|-R\b|GPCR|kinase|reductase|peroxidase|nexin|channel|ligase|Brahma|pleckstrin|achaete"
 BEE_PEPTIDE_LOC = [("Akh", "LOC102656552"), ("AstA", "LOC724880"), ("AstC", "LOC725616"), ("AstCC", "LOC100578004"),
                    ("Burs", "LOC413045"), ("CCAP", "LOC724113"), ("CCHa1", "LOC551717"), ("Crz", "LOC503862"),
@@ -491,7 +490,7 @@ BEE_MACHINERY_LOC = [("amon", "LOC408835"), ("Phm", "LOC412898"), ("svr", "LOC72
 
 
 def bee_check_picks(handoff):
-    """If the session's NCBI result (gitignored handoff/apis_panel_ids.json) is present, re-derive the picks from it."""
+    """If the original run's NCBI result (gitignored handoff/apis_panel_ids.json) is present, re-derive the picks from it."""
     import re
     f = os.path.join(handoff, "apis_panel_ids.json")
     if not os.path.exists(f):
@@ -515,16 +514,16 @@ def bee_counts(raw_dir, cache_dir):
                              rows=rows, n_pep=len(BEE_PEPTIDE_LOC))
 
 
-SPIDER_SEED = 99                      # the session's R seed for this arm (cell 2598): set.seed(99), one rbinom draw
+SPIDER_SEED = 99                      # the original run's R seed for this arm: set.seed(99), one rbinom draw
 SPIDER_GZ = "Jin_etal2023_Spider_scRNA_Seurat.harmony.rds.gz"   # 689,533,174 bytes, md5 9b5f5664d9152019a958a966afe2c3ef
 SPIDER_INNER_BYTES = 690934361        # the inner gzipped rds that the outer layer holds
 SPIDER_XLSX_URL = "https://ndownloader.figshare.com/files/42310044"   # figshare 22303228, Supplmentary_Data_1_19.xlsx
 SPIDER_XLSX_MD5 = "23ad3d37bde6aee3aa3f950c4a3f11e7"
-# The pool, as session cells 2417 (extract) + 2598 (draw) built it (2026-09-30): the 71 curated neuropeptide genes of the
+# The pool, as the original run built it: the 71 curated neuropeptide genes of the
 # authors' annotation (sheet 1 of the public xlsx: column 1 the gene id, column 21 `neuropeptide`; a row counts if that
-# column is not blank/0/NA/None/nan/- and does not mention "receptor"), unique, in sheet order (the session read them from
+# column is not blank/0/NA/None/nan/- and does not mention "receptor"), unique, in sheet order (the original run read them from
 # data/single_cell/spider_fly_gene_map.csv, pruned from the repo; same ids, same order), then the machinery genes' 1:1
-# reciprocal best hits to the fly (column 15) in the session's order: amon, Pal1, 7B2, svr, Phm (Pal2 has no hit), 76 in
+# reciprocal best hits to the fly (column 15) in the original run's order: amon, Pal1, 7B2, svr, Phm (Pal2 has no hit), 76 in
 # all. Fixed here so a public checkout needs no xlsx; --spider-xlsx re-derives them and checks.
 SPIDER_PEPTIDE_IDS = [
     "evm.TU.CTG-1051.1", "evm.TU.CTG-1075.4", "evm.TU.CTG-1084.3", "evm.TU.CTG-1026.2", "evm.TU.CTG-1085.8",
@@ -558,7 +557,7 @@ def spider_check_ids(xlsx):
     spider, rbhs, np_col = (x[c].fillna("").str.strip() for c in (0, 14, 20))
     pep = list(dict.fromkeys(spider[~np_col.isin({"", "0", "NA", "None", "nan", "-"})
                                     & ~np_col.str.contains("receptor", case=False)]))
-    mach = [(g, list(spider[rbhs == g])) for g in ("amon", "Pal1", "Pal2", "7B2", "svr", "Phm")]   # session cell 2417's order
+    mach = [(g, list(spider[rbhs == g])) for g in ("amon", "Pal1", "Pal2", "7B2", "svr", "Phm")]   # the original run's order
     mach = [(g, h[0]) for g, h in mach if len(h) == 1]
     same = pep == SPIDER_PEPTIDE_IDS and mach == SPIDER_MACHINERY_IDS
     print("spider pool equals the one re-derived from the public xlsx (%d rows, md5 %s): %s (%d peptides + %d machinery)"
@@ -587,7 +586,7 @@ def spider_counts(raw_dir, cache_dir):
         print("WARNING: spider brain not rebuilt: %.2f GiB free in %s, %.2f GiB needed to decompress %s; set TMPDIR to a"
               " disk with room. Falling back to the a710af922 pmf table" % (free / 2**30, tempfile.gettempdir(),
                                                                            need / 2**30, SPIDER_GZ)); return None
-    tmp = tempfile.mkdtemp(prefix="s3f_spider_rds_")
+    tmp = tempfile.mkdtemp(prefix="pooled_pmf_spider_rds_")
     try:
         inner = os.path.join(tmp, "spider.rds")
         with gzip.open(gz, "rb") as src, open(inner, "wb") as dst:
@@ -622,13 +621,13 @@ def pmf_of(v):
     return np.array([float((v == t).mean()) for t in KS])
 
 
-MOSQ_SEED = 91                        # the session's Generator for this arm (cell 2623): ONE default_rng(91), one draw per column
+MOSQ_SEED = 91                        # the original run's Generator for this arm: ONE default_rng(91), one draw per column
 MOSQ_URL = "https://mosquito.cells.ucsc.edu/mosquito/t010/t010.h5ad"   # UCSC Cell Browser, Goldman et al. 2025, brain
 MOSQ_SIZE = 30698193370               # bytes (Content-Length; Last-Modified 2025-09-30, ETag "725c141da-64009d5390305")
 MOSQ_H5AD = "t010.h5ad"
-# The pool, as session cell 2621 laid it out (2026-09-30, wrote handoff/t010_pool_layout.json): pooled label and the AAEL
-# gene id (h5ad var index) of each column, in the session's order. The labels and ids came from NCBI Gene searches for
-# Aedes aegypti (cell 2543: fly cord peptide repertoire -> handoff/aedes_peptide_repertoire.json; cell 2346: machinery ->
+# The pool, as the original run laid it out (wrote handoff/t010_pool_layout.json): pooled label and the AAEL
+# gene id (h5ad var index) of each column, in the original run's order. The labels and ids came from NCBI Gene searches for
+# Aedes aegypti (fly cord peptide repertoire -> handoff/aedes_peptide_repertoire.json; machinery ->
 # handoff/aedes_aael_ids.json), kept only where the id is a row of t010; when two labels share an id the first (the
 # peptide repertoire) wins, so AAEL012640 is pep_Nplp1, AAEL013722 is pep_Burs (not Pburs) and AAEL004399 is pep_Gpb5
 # (not Gpa2). Fixed here because NCBI ranking drifts. 16 peptide labels (20 ids) + 6 machinery = 22 pooled genes; a label
@@ -749,10 +748,10 @@ def mosquito_brain_counts(src, cache_dir):
 
 
 def mosquito_brain_from_counts(counts, tot, seed):
-    """Pooled detections per cell at TARGET UMI, replaying session cell 2623: p = min(TARGET / total_counts, 1) with
+    """Pooled detections per cell at TARGET UMI, replaying the original run: p = min(TARGET / total_counts, 1) with
     obs total_counts as the depth; ONE default_rng(seed) draws a binomial over ALL 68,898 cells for each column, label by
     label in MOSQ_POOL order (a label counts once if any of its ids keeps >= 1 UMI); then the cells with total_counts >=
-    TARGET are kept, in obs order (no neuron or feeding filter: the s3f arm takes every cell)."""
+    TARGET are kept, in obs order (no neuron or feeding filter: the pooled-PMF arm takes every cell)."""
     rng = np.random.default_rng(seed)
     p = np.minimum(TARGET / np.maximum(tot, 1), 1.0)
     labels = list(dict.fromkeys(lab for lab, _ in MOSQ_POOL))
@@ -762,7 +761,7 @@ def mosquito_brain_from_counts(counts, tot, seed):
 
 
 def mosquito_brain_pool(handoff):
-    """Fallback: the same replay from the session's gitignored handoff/ intermediates (not in a public checkout)."""
+    """Fallback: the same replay from the original run's gitignored handoff/ intermediates (not in a public checkout)."""
     cols_f, layout_f, tot_f = (os.path.join(handoff, x) for x in ("t010_pool_cols.npy", "t010_pool_layout.json", "aedes_tot.json"))
     if not all(os.path.exists(x) for x in (cols_f, layout_f, tot_f)):
         print("WARNING: mosquito brain not replayed: handoff intermediates missing in", handoff); return None
@@ -780,12 +779,12 @@ def mosquito_brain_pool(handoff):
     return detected.sum(0)[total >= TARGET]
 
 
-T011_SEED = 23                        # the session's Generator for this arm (cell 2559): ONE default_rng(23), five draw rounds
+T011_SEED = 23                        # the original run's Generator for this arm: ONE default_rng(23), five draw rounds
 T011_URL = "https://mosquito.cells.ucsc.edu/mosquito/t011/t011.h5ad"   # UCSC Cell Browser, Goldman et al. 2025, thoracic ganglia
 T011_SIZE = 3985508384                # bytes (Content-Length; Last-Modified 2025-03-01, ETag "ed8e0820-62f3cf44519c4")
 T011_H5AD = "t011.h5ad"
-# The session's peptide labels and AAEL ids (h5ad var index), in the order its `gcol` dict held them (cell 2559 built gcol
-# from handoff/t011_cols_meta.json, written by cell 2555 from the same NCBI picks as MOSQ_POOL). Unlike the t010 arm, a
+# The original run's peptide labels and AAEL ids (h5ad var index), in the order its `gcol` dict held them (built
+# from handoff/t011_cols_meta.json, from the same NCBI picks as MOSQ_POOL). Unlike the t010 arm, a
 # shared id was NOT de-duplicated here: pep_Burs and pep_Pburs both map to AAEL013722, and pep_Gpb5 and pep_Gpa2 both
 # hold AAEL004399, and each label is drawn and counted on its own. 17 peptide labels + 6 machinery = 23 = pool_genes.
 T011_PEP = [("pep_Nplp1", ["AAEL012640"]), ("pep_Capa", ["AAEL005444"]), ("pep_Trissin", ["AAEL004732", "AAEL008756"]),
@@ -796,7 +795,7 @@ T011_PEP = [("pep_Nplp1", ["AAEL012640"]), ("pep_Capa", ["AAEL005444"]), ("pep_T
             ("pep_Gpb5", ["AAEL001474", "AAEL004399"]), ("pep_Gpa2", ["AAEL004399"]), ("pep_sNPF", ["AAEL013505"])]
 T011_MACH = [("amon", ["AAEL014523"]), ("Pal1", ["AAEL001565"]), ("Pal2", ["AAEL014450"]), ("7B2", ["AAEL002055"]),
              ("svr", ["AAEL017499"]), ("Phm", ["AAEL001394"])]
-T011_MOTOR = {"futsch": ["AAEL009847"], "VGlut": ["AAEL001867"]}   # drawn in cell 2572 only to advance the Generator
+T011_MOTOR = {"futsch": ["AAEL009847"], "VGlut": ["AAEL001867"]}   # drawn only to advance the Generator
 T011_IDS = list(dict.fromkeys(a for _, ids in T011_PEP + T011_MACH + list(T011_MOTOR.items()) for a in ids))
 
 
@@ -888,12 +887,12 @@ def mosquito_cord_counts(src, cache_dir):
 
 
 def mosquito_cord_from_counts(counts, tot, ann, seed):
-    """Pooled detections per cell at TARGET UMI, replaying session cells 2559, 2572, 2597 and 2599 (frame 3679e900,
-    2026-09-30) on ONE default_rng(seed). Depth p = min(TARGET / obs total_counts, 1); every draw is a binomial over ALL
+    """Pooled detections per cell at TARGET UMI, replaying the original run
+    on ONE default_rng(seed). Depth p = min(TARGET / obs total_counts, 1); every draw is a binomial over ALL
     17,610 cells; a label counts once if any of its ids keeps >= 1 UMI. Draw order: (1) each T011_PEP label, sorted by
-    python's sort, id by id (the peptide detections); (2) each T011_MACH label (cell 2559's `any machinery`, discarded);
-    (3) futsch, VGlut three times over (cell 2572, discarded); (4) every T011_PEP id in T011_PEP order (cell 2597's
-    peptide UMI, discarded); (5) each T011_MACH label (cell 2599: the machinery detections). Pooled = (1) + (5), kept for
+    python's sort, id by id (the peptide detections); (2) each T011_MACH label (`any machinery`, discarded);
+    (3) futsch, VGlut three times over (discarded); (4) every T011_PEP id in T011_PEP order (the
+    peptide UMI, discarded); (5) each T011_MACH label (the machinery detections). Pooled = (1) + (5), kept for
     cells that are neurons (obs annotation starts with "Neuron") with total_counts >= TARGET, in obs order."""
     col = {a: j for j, a in enumerate(T011_IDS)}
     rng = np.random.default_rng(seed)
@@ -919,7 +918,7 @@ def mosquito_cord_from_counts(counts, tot, ann, seed):
 
 
 def mosquito_cord_handoff(handoff):
-    """Fallback: the same replay from the session's gitignored handoff/ intermediates (not in a public checkout)."""
+    """Fallback: the same replay from the original run's gitignored handoff/ intermediates (not in a public checkout)."""
     fs = [os.path.join(handoff, x) for x in ("t011_cols.npy", "t011_cols_meta.json", "t011_obs.json", "t011_layout.json")]
     if not all(os.path.exists(x) for x in fs):
         print("WARNING: mosquito cord not replayed: handoff intermediates missing in", handoff); return None
@@ -1109,7 +1108,7 @@ def main():
         t = pre_prune_table(path)
         if t is not None:
             # n_cells comes from the table itself, so the n check below is a real comparison, not the
-            # committed file against itself (review 2026-11-19). These tables are same-vintage session
+            # committed file against itself. These tables are same-vintage
             # intermediates with no producer: an agreement here checks reshaping only, not the atlas.
             pmfs[lab] = (t.pmf.values, int(t.n_cells.iloc[0])); how[lab] = f"assembled from {PRE_PRUNE}:{path}"
 
@@ -1125,7 +1124,7 @@ def main():
         else:
             print(f"WARNING: {lab:30s} NOT REBUILT: committed rows carried over")
             rows.append(old); not_raw.append(lab); continue
-        n_pool = pooled.get(lab)   # None: assembled from a session table or handoff/, the pool cannot be counted
+        n_pool = pooled.get(lab)   # None: assembled from an intermediate table or handoff/, the pool cannot be counted
         new = pd.DataFrame(dict(arm=lab, group=group, pool_genes=pool if n_pool is None else n_pool, n_cells=n, k=KS,
                                 pmf=pmf, median=med, mean=mean if not np.isnan(mean) else old["mean"].iloc[0],
                                 depth_umi=TARGET))

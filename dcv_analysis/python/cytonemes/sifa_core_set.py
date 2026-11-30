@@ -31,8 +31,7 @@ def main():
     args = ap.parse_args()
 
     d = pd.read_csv(ENR, dtype={"root_783": str})
-    # Pool connectivity types ("_" + one lower-case letter, e.g. lLN2P_a) into their cell type
-    # (ASB, 2026-09-28). This changes the result: it took the core set from 9 types to 6.
+    # Pool connectivity types ("_" + one lower-case letter, e.g. lLN2P_a) into their cell type.
     d["cell_type"] = d.cell_type.astype(str).str.replace(r"_[a-z]$", "", regex=True)
     d["pct_own"] = d.obs_in_range / d.n_postsyn
     d["apposed"] = d.obs_in_range >= args.min_obs

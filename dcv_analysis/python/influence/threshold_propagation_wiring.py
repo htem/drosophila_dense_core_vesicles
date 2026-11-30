@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Threshold propagation (a), step 2 of 3: does DCV-rich -> DCV-rich wiring enrichment survive a threshold shift?
 
-Review 2026-10-19. Figure 6a bins BANC intrinsic neurons by soma-DCV percentile, so the panel itself has no
+Figure 6a bins BANC intrinsic neurons by soma-DCV percentile, so the panel itself has no
 threshold. The claim a threshold could move is the DCV-rich -> DCV-rich enrichment. This collapses the same
 synapses into DCV-rich / not and recomputes observed over expected at each threshold scenario
 (data/derived/influence/threshold_propagation_scenarios.csv), with Figure 6a's region-controlled expectation, unchanged:
@@ -21,7 +21,7 @@ check against the published bracket matrix.
 
 SYNAPSE SET: the Dataverse v888 v2 table (doi:10.7910/DVN/7WTH1N), extracted by
 python/connectivity/dcv_assortativity_extract_synapses.py -- 17.7M synapses, against 19.2M in the GCS copy the published
-matrix was streamed from (unreachable from this machine; see data/derived/A4_track_assortativity.json).
+matrix was streamed from (see data/derived/A4_track_assortativity.json).
 
     python python/influence/threshold_propagation_wiring.py <DIR with banc_intrinsic_synapses.parquet + bracket_index.csv>
 -> data/derived/influence/threshold_propagation_wiring.csv, data/derived/threshold_propagation_wiring_sweep.csv

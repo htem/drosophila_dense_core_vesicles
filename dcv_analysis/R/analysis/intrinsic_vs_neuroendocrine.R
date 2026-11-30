@@ -2,7 +2,7 @@
 #### Intrinsic peptidergic vs neuroendocrine: two ways to be DCV-rich  ####
 ########################################################################
 # BANC. Do neuroendocrine (efferent, release into haemolymph) and intrinsic DCV-rich neurons
-# differ in synaptic in/out-degree and soma DCV density (figure 6 framing, ASB)? A raw contrast,
+# differ in synaptic in/out-degree and soma DCV density? A raw contrast,
 # then each neurosecretory cell matched to an intrinsic DCV-rich neuron from the SAME region with
 # the closest total synapse count (handles truncated efferent arbours and regional co-location).
 # Wilcoxon p-values are written to the CSV for numbers.R.
@@ -128,9 +128,9 @@ dir.create(dirname(OUT), showWarnings = FALSE, recursive = TRUE)
 readr::write_csv(res, OUT)
 message("\nwrote ", OUT)
 
-# --- the panel (RETIRED page asset: built but never saved; see the end of the file) -------
+# --- the panel (built but not saved; no page draws it) ----------------------------------
 # Output / input synapses / soma DCV density, matched pair plus unmatched intrinsic non-DCV-rich
-# neurons for scale (ASB, 2026-08-05).
+# neurons for scale.
 suppressMessages({ library(ggplot2); library(tidyr) })
 other <- d %>% dplyr::filter(grp == "other", flow %in% "intrinsic")
 plot_df <- dplyr::bind_rows(
@@ -208,6 +208,5 @@ p_ne <- ggplot(plot_df, aes(grp, v, fill = grp)) +
        x = NULL, y = NULL) +
   theme_paper() +
   theme(axis.text.x = element_text(lineheight = 0.9))
-# The page asset (`soma_dcv_intrinsic_vs_neuroendocrine_banc`) was RETIRED 2026-08-21 (ASB);
-# the numbers reach the paper via the CSV above and numbers.R.
+# The numbers reach the paper via the CSV above and numbers.R.
 invisible(p_ne)

@@ -10,7 +10,7 @@
 #     and a bootstrap over CELL TYPES (1,000 resamples) with the cut REFITTED inside every
 #     resample by the paper's own rule -> data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv (+ _draws.csv)
 #
-# REUSES THE PAPER'S RULES EXACTLY, copied (not re-derived) from:
+# Reuses the paper's rules exactly, copied (not re-derived) from:
 #   R/text/numbers.R  ct_rich_frac() / rich_neurons()  -- prevalence: per-type MEDIAN of
 #       soma density > 0, cell_type non-empty, KC types INCLUDED in the denominator;
 #       neuron share = neurons belonging to a DCV-rich type.
@@ -41,7 +41,7 @@ type_tab <- function(d, dens, region_col = NULL) {
 }
 ft <- type_tab(fafb.meta, FCOL)
 bt <- type_tab(banc.dcv, BCOL, "banc_region")
-# BANC ROC training set = every non-KC type, CNS-wide (the 2026-10-23 rule trains on brain AND nerve cord).
+# BANC ROC training set = every non-KC type, CNS-wide (the rule trains on brain and nerve cord).
 bt_train <- bt %>% dplyr::filter(!is_kc)
 
 # Youden-optimal cut for positives pos01 on score x.
@@ -69,7 +69,7 @@ youden_scan <- function(med, is_pep) {
 SE <- thr$banc_plateau_se
 plateau_cut <- function(med, is_pep) { s <- youden_scan(med, is_pep); s$cut[min(which(s$J >= max(s$J) - SE))] }
 # FAFB: argmax kappa against BANC's calls over the shared types, candidate cuts = midpoints of the sorted FAFB
-# medians plus 0.5*min and 2*max, ties toward FAFB's own Youden (compute_threshold.R, "THE RULE SINCE 2026-10-23").
+# medians plus 0.5*min and 2*max, ties toward FAFB's own Youden (compute_threshold.R).
 concord_cut <- function(fafb_med, bcall, youden_f) {
   cand <- sort(unique(fafb_med))
   cuts <- c(cand[1] * 0.5, (utils::head(cand, -1) + utils::tail(cand, -1)) / 2, cand[length(cand)] * 2)
@@ -121,7 +121,7 @@ for (nm in c("exported_plateau", "banc_own_youden")) {
     add("nerve cord", "neurons individually above cut", round(pv[["frac"]] * pv[["n"]]), pv[["n"]]))
 }
 a_tab <- do.call(rbind, a_rows); rownames(a_tab) <- NULL
-# sensitivity / specificity of each BANC cut on BANC's CNS-wide training set (the cord is no longer held out)
+# sensitivity / specificity of each BANC cut on BANC's CNS-wide training set (the cord is not held out)
 for (nm in c("exported_plateau", "banc_own_youden")) {
   cut <- if (nm == "exported_plateau") b_cut0 else b_you0
   a_tab <- rbind(a_tab,

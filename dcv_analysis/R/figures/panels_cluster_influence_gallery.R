@@ -1,37 +1,36 @@
 ########################################################################
 #### Figure 6c -- every DCV-rich connectivity cluster: its shape and what it reads and drives
 ########################################################################
-# ASB, 2026-11-04, retiring the lollipop gallery (soma_dcv_cluster_influence_gallery_combined): "Figure 6c is an
-# aesthetic tragedy. Needs a total re-design. We want 1. all cluster morphologies, back in black. And 2. Cluster
-# influence summaries." One panel, one asset, soma_dcv_cluster_morphology_influence_combined, a grid of tiles:
-#  * MORPHOLOGY: every intrinsic member of the cluster, one neuron per side per L/R-paired cell type (.cag_tile_prep,
-#    the code S21 draws with), in black on one pale silhouette of the region. One view per block and ONE SCALE FOR THE
-#    WHOLE PANEL, brain and cord alike: FAFB brain from the front for brain clusters, BANC nerve cord upright for
-#    cord clusters (.cag_cluster_tissue). So the panel carries one scale bar.
-#    "Back in black" is the 2026-11-03 tiles (79e895551), before the black-to-grey depth ramp (5f4167346). Sub-pixel
-#    cables antialias to grey at this size, so the neuron layer's coverage is darkened after downsampling (CIG_DARKEN).
-#  * INFLUENCE: two bars under the morphology, one share each. Upper, the cluster's sensory input by body part (total
-#    influence of each sensory group on the cluster, other sensory channels silenced); lower, the
-#    cluster's output by effector group (total influence on those neurons; the seeds are the cluster, so no sensory
-#    channel is stimulated and the rule has nothing to silence). The number beside a bar is that block's total, a.u.:
-#    a share hides that clusters C14-C16 drive effectors a hundred times less than C22 does.
-#    Same quantity as the retired lollipops (raw total, ASB's ruling 2026-10-16), summed by body part.
-# The per-channel ranking the lollipops drew stays in the stats sidecar; soma_dcv_influence_merged_banc (S23) is the
+# Every DCV-rich connectivity cluster: all cluster morphologies in black, and cluster influence summaries.
+# One panel, one asset, soma_dcv_cluster_morphology_influence_combined, a grid of tiles:
+# * Morphology: every intrinsic member of the cluster, one neuron per side per L/R-paired cell type (.cag_tile_prep,
+#   the code S21 draws with), in black on one pale silhouette of the region. One view per block and one scale for the
+#   whole panel, brain and cord alike: FAFB brain from the front for brain clusters, BANC nerve cord upright for
+#   cord clusters (.cag_cluster_tissue). So the panel carries one scale bar.
+#   Sub-pixel cables antialias to grey at this size, so the neuron layer's coverage is darkened after
+#   downsampling (CIG_DARKEN).
+#    * Influence: two bars under the morphology, one share each. Upper, the cluster's sensory input by body part (total
+#   influence of each sensory group on the cluster, other sensory channels silenced); lower, the
+#   cluster's output by effector group (total influence on those neurons; the seeds are the cluster, so no sensory
+#   channel is stimulated and the rule has nothing to silence). The number beside a bar is that block's total, a.u.:
+#   a share hides that clusters C14-C16 drive effectors a hundred times less than C22 does.
+#   Raw totals, summed by body part.
+#    The per-channel ranking stays in the stats sidecar; soma_dcv_influence_merged_banc (S23) is the
 # per-channel view on a page.
 #
-# REJECTED, so the next review does not re-raise them:
-#  * "normalize the lower bars because they look alike": the raw total is ASB's ruling (2026-10-16), the likeness is the
-#    Results claim ("similar influence profiles over effector groups"), and the totals beside the bars carry the spread;
-#  * relabel "visceral/circulatory" as "neurosecretory": ASB via dcv-writer, 2026-11-04, the class's name in the paper;
+# Design choices not taken:
+#  * normalising the lower bars: the raw total is the measure, the likeness is the Results claim ("similar influence
+#   profiles over effector groups"), and the totals beside the bars carry the spread;
+#  * relabelling "visceral/circulatory" as "neurosecretory": the class keeps its name in the paper;
 #  * white hairlines between bar segments, or folding small segments: hairlines erase them, and folding loses C26's pharynx
-#    and C25's aorta at the small end; the sidecar lists every share;
-#  * re-leveling the cord: the view is bancr's own "vnc" rotation turned -90 degrees (ASB 2026-11-02), and turned a
-#    further 180 degrees at composition (ASB 2026-11-09), so the tile cache is the -90 view.
-#  * a heatmap panel of clusters x body parts (tried 2026-11-04): grey rows dominated by how many seeds a body part has,
-#    every column alike, and a reader has to carry a column index back to a tile;
-#  * one left-side neuron and a hemisphere frame (ASB's device for size, 2026-11-02): arbors that cross the midline are
-#    cut at the frame, and a one-scale tile only gains 1.5x;
-#  * per-tile framing (ASB 2026-11-02): the reason the old tiles could not be compared; one scale is the brief now.
+#   and C25's aorta at the small end; the sidecar lists every share;
+#  * re-levelling the cord: the view is bancr's own "vnc" rotation turned -90 degrees, and turned a
+#   further 180 degrees at composition, so the tile cache is the -90 view.
+#  * a heatmap of clusters x body parts: grey rows dominated by how many seeds a body part has,
+#   every column alike, and a reader has to carry a column index back to a tile;
+#  * one left-side neuron and a hemisphere frame: arbours that cross the midline are
+#   cut at the frame, and a one-scale tile only gains 1.5x;
+#  * per-tile framing: tiles at different scales cannot be compared.
 #
 # Long render (~40 min, ~2,600 neurons at 30,000 faces): run detached, with DCV_CIG_TILE_DIR set to a directory
 # outside the repo, which keeps finished tiles across runs. Delete it when the anatomy changes.
@@ -51,12 +50,12 @@ CIG_RENDER_PX_UM <- 3.4 # render density, px per um (rasterise is 300 dpi, so de
 CIG_DOWN    <- 3L       # box downsample after rendering: 1.13 px/um, ~660 dpi at drawn size
 CIG_STORE_GAMMA <- 0.55 # tile PNGs hold coverage^this, so 8 bits keep the faint cables and the darkening below needs no re-render
 CIG_DARKEN  <- 0.65     # stored ink^this at composition (effective coverage^0.36): keeps sub-pixel cables black at print size
-CIG_SIL_TONE <- 0.94    # the region silhouette's gray level (a level for a raster, not a palette color)
+CIG_SIL_TONE <- 0.94    # the region silhouette's grey level (a level for a raster, not a palette colour)
 CIG_PAD_UM  <- 5        # window margin round the region surface
 CIG_BAR_UM  <- 100      # the panel's one scale bar
 CIG_TXT_PT  <- 6        # tile tags and key, drawn pt
 CIG_HYPHEN  <- c(protocerebral = "proto")   # allowed title hyphenation points (prefix kept on line 1), see wrap_name()
-CIG_NUM_PT  <- 5        # the totals, drawn pt (the dense size ASB approved for 6c, 2026-10-16)
+CIG_NUM_PT  <- 5        # the totals, drawn pt (the dense size)
 CIG_BAR_H   <- 0.085    # bar height, authored in: 3.3 pt drawn
 CIG_BAR_GAP <- 0.02     # between the two bars; pitch 4.7 pt drawn, which the 5 pt digits need
 CIG_NUM_W   <- 0.24     # width kept for the totals to the right of the bars, authored in
@@ -97,13 +96,13 @@ CIG_KEYS <- c(eye = "eye", antenna = "antenna", maxillary_palp = "maxillary palp
   key
 }
 
-#' EFFERENT MARKERS. Efferents stay in the joint UMAP, and the neuroanatomy panel MARKS the clusters that include them,
+#' Efferent markers. Efferents stay in the joint UMAP, and the neuroanatomy panel marks the clusters that include them,
 #' one marker for 'includes motor' and one for 'includes VC'. Efferent axons leave the dataset, so an efferent row of the joint embedding is placed partly by an incomplete output
 #' vector; the markers say which clusters carry such rows. A cluster "includes motor" when any of its member cell types,
-#' in EITHER dataset's rows of the joint embedding, has super_class motor in that dataset's annotation; "includes VC"
+#' in either dataset's rows of the joint embedding, has super_class motor in that dataset's annotation; "includes VC"
 #' likewise for visceral_circulatory (BANC ascending_visceral_circulatory folded in, as everywhere). The morphology tiles
-#' stay intrinsic-only. Shape AND label carry the marker, not colour alone (rule 22).
-#' SHAPE AND COLOUR MATCH S13e: circle = motor, triangle = visceral/circulatory,
+#' stay intrinsic-only. Shape and label carry the marker, not colour alone.
+#' Shape and colour match S13e: circle = motor, triangle = visceral/circulatory,
 #' filled from the same paper_colours.csv keys (`motor`, `visceral_circulatory`) as panel_efferent_cns_output()
 #' (R/figures/panels_efferent_cns_output.R), so one class reads the same on both pages. The key spells VC out; the
 #' markers are a member-type tag, not the seed exclusion (C32 is marked through FAFB rows and lost no seeds), which
@@ -207,7 +206,7 @@ cluster_influence_summary <- function() {
   saveRDS(s, f); s
 }
 
-#' One cluster's tile, written as a gray PNG of neuron ink (coverage^CIG_STORE_GAMMA, downsampled); returns its counts.
+#' One cluster's tile, written as a grey PNG of neuron ink (coverage^CIG_STORE_GAMMA, downsampled); returns its counts.
 .cig_one_tile <- function(cl, S, tile_dir) {
   mem <- S$mem; vk <- isTRUE(S$tis$is_vnc[[cl]]); ds <- if (vk) "banc" else "fafb"; name <- if (vk) "cord" else "brain"
   b <- S$blk[[name]]
@@ -232,8 +231,8 @@ cluster_influence_summary <- function() {
   list(cl = cl, block = name, dataset = toupper(ds), drawn = drawn, want = want, nonint = nrow(all_mem) - nrow(pk))
 }
 
-#' MEMORY: R's resident size grows ~0.5-1 GB per tile even after gc() (malloc keeps the mesh pages), and all tiles in one
-#' process reached 13 GB and hung (2026-11-04). fork() segfaults here (CoreFoundation/ragg on macOS), so a fresh Rscript
+#' Memory: R's resident size grows ~0.5-1 GB per tile even after gc() (malloc keeps the mesh pages), so all tiles
+#' in one process can exhaust memory. fork() segfaults here (CoreFoundation/ragg on macOS), so a fresh Rscript
 #' draws each group, exits and returns its memory.
 .cig_worker <- function(cls, tile_dir, out) {
   mem <- .cag_members(); clusters <- unique(mem$cl$cluster)
@@ -260,7 +259,7 @@ cluster_influence_summary <- function() {
   res
 }
 
-#' Build the panel. Absolute layout: one ggplot whose data units ARE authored inches, so every length below is a length
+#' Build the panel. Absolute layout: one ggplot whose data units are authored inches, so every length below is a length
 #' on the saved canvas, and PANEL_SCALE takes it to the page.
 build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_DIR", tempfile("cig_tiles_"))) {
   mem <- .cag_members()
@@ -274,7 +273,7 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
   inf <- cluster_influence_summary()
   miss <- setdiff(clusters, inf$cluster)
   # A cluster too small for either influence block (fewer than SCI_MIN_TARGETS BANC target neurons for the sensory block, and fewer
-  # than 5 non-efferent seeds for the effector block; C33 at the 2026-11-29 refit) keeps its morphology tile and gets no bars.
+  # than 5 non-efferent seeds for the effector block, e.g. C33) keeps its morphology tile and gets no bars.
   if (length(miss)) warning("cluster influence: NO influence rows for ", paste(miss, collapse = ", "),
                             " (too few BANC neurons for either block) -- tile(s) drawn WITHOUT bars", call. = FALSE)
   effm <- .cig_efferent_markers(clusters); effs <- attr(effm, "summary")
@@ -284,20 +283,20 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
 
   blk <- .cig_blocks()
   um_x <- diff(blk$brain$win$x) / 1000; um_y <- diff(blk$brain$win$y) / 1000
-  in_per_um <- CIG_TILE_W / um_x                                                  # THE scale
+  in_per_um <- CIG_TILE_W / um_x                                                  # the scale
   th <- um_y * in_per_um
   cord_w <- diff(blk$cord$win$x) / 1000 * in_per_um; cord_h <- diff(blk$cord$win$y) / 1000 * in_per_um
   bars_h <- 2 * CIG_BAR_H + CIG_BAR_GAP + 0.02
   cell_w <- CIG_W / CIG_NCOL
   line_h <- CIG_NUM_PT * 1.2 / 72 / 0.625                                         # one 5 pt line, authored in (PANEL_SCALE)
 
-  # ---- titles and known neuropeptides (ASB 2026-11-09, later: "per tile, the cluster title ABOVE the neuroanatomy, the
-  # known neuropeptides BELOW the anatomy in a smaller font, then the influence bars") ---------------------------------
+  # ---- titles and known neuropeptides: per tile, the cluster title above the neuroanatomy, the known
+  # neuropeptides below it in a smaller font, then the influence bars ------------------------------------------------
   # Title: "Cn <approved name>" (cluster_label(), data/derived/clusters/cluster_names.csv; the sidecar is stamped) at the tile
   # size, CIG_TXT_PT, above the anatomy; a title wider than its cell breaks at a space onto a second line, and only that
   # row pays for it (C11 is the widest two-line title, 67 of 68 pt). Neuropeptides: under the anatomy at the dense size,
-  # CIG_NUM_PT, gray, left-aligned like the title and wrapped inside the tile, so they cannot reach the next row's title
-  # or the bar totals (review 2026-11-09: C8's line read as C15's, C7's "Eh" sat under a total).
+  # CIG_NUM_PT, grey, left-aligned like the title and wrapped inside the tile, so they cannot reach the next row's title
+  # or the bar totals.
   nm_full <- cluster_label(clusters, with_tag = TRUE)
   if (any(nm_full == clusters)) stop("cluster morphology: no approved name for ", paste(clusters[nm_full == clusters], collapse = ", "))
   names(nm_full) <- clusters
@@ -313,13 +312,13 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
     fits <- vapply(seq_len(length(w) - 1), function(k) str_pt(paste(w[1:k], collapse = " "), CIG_TXT_PT) <= room_pt, TRUE)
     k <- max(which(fits))
     # A line 1 that fills its cell and ends on a short joining word reads on into the next title ("C17 ventrolateral brain
-    # to" against "C18", 2026-11-29): carry the word to line 2 when line 2 still fits.
+    # to" against "C18"): carry the word to line 2 when line 2 still fits.
     if (k > 1 && w[k] %in% c("to", "and", "of") && str_pt(paste(w[1:k], collapse = " "), CIG_TXT_PT) > room_pt - CIG_TXT_PT &&
         str_pt(paste(w[-(1:(k - 1))], collapse = " "), CIG_TXT_PT) <= room_pt - CIG_TXT_PT) k <- k - 1
     if (str_pt(paste(w[-(1:k)], collapse = " "), CIG_TXT_PT) > room_pt) stop("cluster morphology: the title of ", s, " needs three lines.")
     l1 <- paste(w[1:k], collapse = " "); l2 <- paste(w[-(1:k)], collapse = " ")
-    # A SECOND LINE THAT FILLS ITS CELL READS ON INTO THE NEXT CELL'S TITLE (C11 "protocerebral association", 67 of 68 pt,
-    # ran into "superior brain" of C12; verifier 2026-11-09). Such a line hyphenates its first word at a point listed in
+    # A second line that fills its cell reads on into the next cell's title (C11 "protocerebral association", 67 of 68 pt,
+    # against "superior brain" of C12). Such a line hyphenates its first word at a point listed in
     # CIG_HYPHEN when the prefix fits line 1; a third line would cost the row height the page does not have.
     if (str_pt(l2, CIG_TXT_PT) > room_pt - CIG_TXT_PT) {
       w2 <- w[-(1:k)]; hy <- CIG_HYPHEN[w2[1]]
@@ -332,8 +331,8 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
   }
   nm_lab <- vapply(nm_full, wrap_name, "")
   # Known neuropeptides: each cluster's protein-level known types and the peptides they carry (umap_cluster_peptides(),
-  # panels_dcv_connectivity_umap.R), written out in alphabetical order (twelve glyphs in three greys could not keep some
-  # 30 neuropeptides apart; review 2026-11-09). "natalisin" stays lower case (Meet Zandawala's spelling, 2026-11-09).
+  # panels_dcv_connectivity_umap.R), written out in alphabetical order (glyphs could not keep some
+  # 30 neuropeptides apart). "natalisin" stays lower case.
   if (!exists("umap_cluster_peptides")) source("R/figures/panels_dcv_connectivity_umap.R")
   cp <- umap_cluster_peptides()
   lost <- setdiff(unique(cp$cluster), clusters)
@@ -359,7 +358,7 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
   # ---- positions: y runs down from 0 ------------------------------------------------------------------------
   brain <- clusters[!is_cord]; cord <- clusters[is_cord]
   # Every cluster on one CIG_NCOL-column grid, so all bars are one length and line up down the page; the narrow upright
-  # cord is centered over its bars. The cord tiles take the free cells of the last brain row when they fit: that row is
+  # cord is centred over its bars. The cord tiles take the free cells of the last brain row when they fit: that row is
   # as tall as a cord tile, and its neuropeptides and bars sit at the row's foot.
   n_last <- length(brain) %% CIG_NCOL
   mixed <- n_last > 0 && (CIG_NCOL - n_last) >= length(cord)
@@ -398,8 +397,8 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
     ink <- png::readPNG(file.path(tile_dir, paste0(pos$cl[i], ".png")))
     # black ink over one flat tone, so the silhouette is a ground and not a shape to read
     im <- (1 - (1 - CIG_SIL_TONE) * sil[[pos$block[i]]]) * (1 - ink^CIG_DARKEN)
-    # NERVE CORD TURNED 180 DEGREES AT COMPOSITION (ASB 2026-11-09: "the VNC are the wrong way round, we want to show
-    # their long axis, but rotate 180 from current position"). The cached tiles keep the old view; the turn is here.
+    # Nerve cord turned 180 degrees at composition, to show its long axis the right way round. The cached tiles keep
+    # the -90 view; the turn is here.
     if (pos$block[i] == "cord") im <- im[rev(seq_len(nrow(im))), rev(seq_len(ncol(im)))]
     g <- g + annotation_raster(im, pos$x0[i], pos$x0[i] + pos$w[i], pos$yt[i] - pos$h[i], pos$yt[i], interpolate = TRUE)
   }
@@ -422,13 +421,13 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
   pep_df <- data.frame(x = pos$cell, y = pos$ypep,
                        label = vapply(pos$cl, function(cl) paste(pep_lines[[cl]], collapse = "\n"), ""))
   pep_df <- pep_df[nzchar(pep_df$label), ]
-  # the panel's one scale bar, label centred above (style spec 2026-11-09): bottom-right of the SECOND tile's anatomy,
-  # because C1's optic lobe fills the first tile's bottom-right corner and the label sat on it.
+  # the panel's one scale bar, label centred above: bottom-right of the second tile's anatomy,
+  # because C1's optic lobe fills the first tile's bottom-right corner.
   sb_len <- CIG_BAR_UM * in_per_um
   sb <- data.frame(x1 = pos$x0[2] + pos$w[2] - 0.03, y = pos$yt[2] - pos$h[2] + 0.03)
   sb$x0 <- sb$x1 - sb_len
-  # GREEK MU (U+03BC), NOT THE MICRO SIGN (U+00B5): Helvetica draws the micro sign slanted, so "µm" read as italic
-  # (style spec 2026-11-09, tested in ragg and cairo_pdf).
+  # Greek mu (U+03BC), not the micro sign (U+00B5): Helvetica draws the micro sign slanted, so "µm" would read as italic
+  # (tested in ragg and cairo_pdf).
   g <- g + geom_rect(data = seg, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = key)) +
     geom_text(data = nums, aes(x = xn, y = (ymin + ymax) / 2, label = sprintf("%.0f", total)), hjust = 1, vjust = 0.5,
               size = pt_size(CIG_NUM_PT), colour = "black", family = "Helvetica") +
@@ -443,7 +442,7 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
     scale_fill_manual(values = cols, guide = "none")
   # ---- efferent markers: top-right corner of each marked tile's cell, glyph at the edge and its tag to the left; motor
   # above VC. The corner is clear on every marked tile (brain tiles: above the right optic lobe; cord tiles: beside the
-  # narrow cord), checked on the PNG 2026-11-19.
+  # narrow cord), checked on the PNG.
   mk <- do.call(rbind, lapply(seq_len(nrow(pos)), function(i) {
     e <- effs[effs$cluster == pos$cl[i], ]; k <- CIG_MARK$key[c(e$motor, e$vc)]
     if (!length(k)) return(NULL)
@@ -460,8 +459,8 @@ build_cluster_influence_gallery <- function(tile_dir = Sys.getenv("DCV_CIG_TILE_
       geom_text(data = d, aes(x = x - 0.06, y = y, label = tag), hjust = 1, vjust = 0.5, size = pt_size(CIG_NUM_PT),
                 colour = "black", family = "Helvetica")
   }
-  # ---- the body-part key, under the grid. The sentence that explained the bars and the dataset line ("brain, FAFB /
-  # nerve cord, BANC / influence, BANC") are in the figure_6() legend (review 2026-11-09: no explanatory text on panels).
+  # ---- the body-part key, under the grid. The sentence that explains the bars and the dataset line ("brain, FAFB /
+  # nerve cord, BANC / influence, BANC") are in the figure_6() legend (no explanatory text on panels).
   # 0.3 in (authored) held back at the right, so the last column's text ends clear of the page edge.
   n_key_col <- ceiling(length(CIG_KEYS) / n_key_row); key_w <- (CIG_W - 0.3) / n_key_col
   kdf <- data.frame(key = names(CIG_KEYS), lab = unname(CIG_KEYS),

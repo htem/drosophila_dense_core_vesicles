@@ -1,13 +1,13 @@
-"""Light-microscopy images out of M. Zandawala's finished gallery PDFs (2026-10-23), for Figures S3 and S14.
+"""Light-microscopy images out of the finished gallery PDFs, for Figures S3 and S14.
 
 Python because it reads PDF page objects (embedded rasters, vector scale bars), which R's PDF tools do not expose.
 Everything drawn from these images is done in R (R/figures/panels_lmem_galleries.R).
 
-Inputs  data/external/meet_galleries/{fafb_np_gallery,banc_np_gallery,manc_mnad_gallery}.pdf   (Meet's finals, from ASB's Downloads)
+Inputs  data/external/meet_galleries/{fafb_np_gallery,banc_np_gallery,manc_mnad_gallery}.pdf   (the final gallery PDFs)
 Outputs data/external/meet_galleries/<name>.png        the page at 300 dpi (meshes and EM tiles are cut from this in R)
         data/derived/lm_images/<dataset>_<peptide>[_<k>].png   each LM image at its native resolution, with no overlay
-        data/derived/lm_images/lm_images_index.csv     dataset, peptide, k, file, px size, um_per_px, placement on Meet's page
-        (plus the EXTRA images below, which are not on Meet's pages)
+        data/derived/lm_images/lm_images_index.csv     dataset, peptide, k, file, px size, um_per_px, placement on the gallery page
+        (plus the EXTRA images below, which are not on the gallery pages)
 
 Scale: each LM image carries a 50 um bar (a vector line) and a "50µm" label. um_per_px = 50 / bar_length_pt *
 image_width_pt / image_width_px. An image without its own bar stops the script.
@@ -23,16 +23,16 @@ OUT = "data/derived/lm_images"
 PNG_DPI = 300
 BAR_UM = 50.0
 PAGES = {"fafb": "fafb_np_gallery", "banc": "banc_np_gallery", "manc": "manc_mnad_gallery"}
-# LM images that are NOT on Meet's pages, added as extra gallery rows. Each: the source image, a crop box
+# LM images that are NOT on the gallery pages, added as extra gallery rows. Each: the source image, a crop box
 # (left, top, right, bottom px), a counterclockwise rotation (degrees) and the source's own scale (px per 50 um).
-#   banc CCHa1 (ASB 2026-11-10: moved from Figure S2 e to S3, matched type AN05B100): CCHa1-M nerve-cord confocal from
-#   Deng et al. 2019, ASB's file MAX_CCHa1-M-VNC(Deng_50micron_scale).png. Cropped to the cord (tissue at x 149-623,
-#   y 0-758 of 778 x 839; the crop drops the source's bar, x 684-761 = 78 px = 50 um). Upright, anterior up (ASB
-#   2026-11-11: turned back 90 degrees to match the AN05B100 render beside it; it was laid left-right 11-10).
-#   fafb AstA, AstC (ASB 2026-11-11, from figure_S4.ai in ASB's Downloads): Deng et al. 2019 optic-lobe confocals
+#   banc CCHa1 (S3, matched type AN05B100): CCHa1-M nerve-cord confocal from Deng et al. 2019, source file
+#   MAX_CCHa1-M-VNC(Deng_50micron_scale).png. Cropped to the cord (tissue at x 149-623,
+#   y 0-758 of 778 x 839; the crop drops the source's bar, x 684-761 = 78 px = 50 um). Upright, anterior up, to
+#   match the AN05B100 render beside it.
+#   fafb AstA, AstC (from figure_S4.ai): Deng et al. 2019 optic-lobe confocals
 #   for Pm09 (AstA) and MLt5 (AstC). Each carries a white bar (AstA 144 px of 612, rows 862-866; AstC 108 px of 350,
 #   rows 531-534), read as 50 um (Deng et al.'s bars; it puts the medulla at ~150 um in both); the crop drops it.
-#   The sNPF image for Li03 (manual/snpf_optic_lobe_deng.png) has no bar, so it is not listed until its scale is known.
+#   The sNPF image for Li03 (manual/snpf_optic_lobe_deng.png) has no bar, so it is not listed (its scale is unknown).
 EXTRA = [dict(dataset="banc", peptide="CCHa1", src="figures/figure_1/links/manual/ccha1_m_vnc_deng.png",
               crop=(160, 0, 620, 770), rotate=0, bar_px=78),
          dict(dataset="fafb", peptide="AstA", src="figures/figure_1/links/manual/asta_optic_lobe_deng.png",

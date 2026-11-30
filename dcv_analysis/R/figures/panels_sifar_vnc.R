@@ -1,31 +1,30 @@
 # =============================================================================
-# Which VNC populations can RESPOND to descending SIFa? (ASB idea)
-# -----------------------------------------------------------------------------
-# SIFa (DNc01/02) are DESCENDING neurons, so their peptide reaches the nerve cord.
-# The connectome cannot read receptor expression — but the Cachero VNC atlas can, and
-# hemilineage is our shared key. So we can map SIFaR across VNC hemilineages and ask
+# Which VNC populations can respond to descending SIFa?
+# SIFa (DNc01/02) are descending neurons, so their peptide reaches the nerve cord.
+# The connectome cannot read receptor expression, but the Cachero VNC atlas can, and
+# hemilineage is the shared key, so SIFaR can be mapped across VNC hemilineages to ask
 # which populations are equipped to respond.
 #
 # Two panels, each its own asset, so each can be lettered and reviewed alone:
 #   sifar_vnc_receptor_map_banc        supplement-7(d): the receptor field. Every VNC
 #                                      hemilineage is 11-40% SIFaR+; 15B (octopaminergic) tops.
 #   sifar_vnc_receptor_vs_wiring_banc  supplement-7(e): receptor field vs synaptic field.
-#                                      DNc01/02 make few synapses on labeled VNC neurons (about
+#                                      DNc01/02 make few synapses on labelled VNC neurons (about
 #                                      one per partner; counts from the table), so the receptor
 #                                      field vastly exceeds the wiring — volume transmission
 #                                      in one contrast. Read the wiring as an upper bound,
 #                                      not a graded null: at ~1 synapse per partner the test
 #                                      could not have detected a graded relationship.
 #
-# No plot of SIFaR% against the hemilineage's OWN soma-DCV density: a near-zero Spearman over
+# No plot of SIFaR% against the hemilineage's own soma-DCV density: a near-zero Spearman over
 # 34 aggregated points is weak evidence of orthogonality, and no outcome of that correlation
 # would surprise a fly neurobiologist. The underlying columns go to
 # data/derived/sifa/sifar_vnc_hemilineage.csv for anyone who wants them.
 #
-# DNc01/02 ARE in BANC, though not in the loaded `banc.dcv`, whose loader whitelists 18 of the
+# DNc01/02 are in BANC, though not in the loaded `banc.dcv`, whose loader whitelists 18 of the
 # raw meta's 77 columns and keeps only DCV-scored neurons. In the raw GCS meta all four
 # DNc01/02 neurons are present and carry the correct `fafb_cell_type`, recoverable via
-# `fafb_match`. That is what lets the connectivity test (panel e) run at all.
+# `fafb_match`, which is what lets the connectivity test (panel e) run.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_sifar_vnc.R"); build_sifar_vnc()
 # =============================================================================
@@ -50,7 +49,7 @@ build_sifar_vnc <- function() {
   }
   s <- readr::read_csv(sp, show_col_types = FALSE) %>% rename(hemilineage = h, sifar_pct = pct_pos)
   id <- if (file.exists(ip)) readr::read_csv(ip, show_col_types = FALSE) %>% rename(hemilineage = h) else NULL
-  # the BANC DCV columns no longer feed a panel (see header) but stay in the exported table
+  # the BANC DCV columns feed no panel (see header) but stay in the exported table
   bd <- banc.dcv %>% filter(!is.na(banc_soma_dcv_density), banc_soma_dcv_density > 0,
                             !is.na(hemilineage), !hemilineage %in% c("", "TBD", "NA")) %>%
     group_by(hemilineage) %>% summarise(banc_n = dplyr::n(), banc_med_dcv = median(banc_soma_dcv_density), .groups = "drop")
@@ -59,18 +58,16 @@ build_sifar_vnc <- function() {
   m <- m %>% mutate(call = dplyr::case_when(hemilineage == "15B" ~ "aminergic (15B)",
                                             hemilineage == "27X" ~ "neurosecretory (27X)",
                                             TRUE ~ "other"))
-  # Purpose-named palette keys, not `gaba` for 15B (an OCTOPAMINERGIC hemilineage would be drawn
+  # Purpose-named palette keys, not `gaba` for 15B (an octopaminergic hemilineage would be drawn
   # in the colour that means GABA everywhere else) or `highlight` for 27X. `sifar_aminergic` carries octopamine's hue (semantically right, and
   # both calls are direct-labelled in bold so colour is never the sole encoding);
   # `neurosecretory` is the CSV's existing purpose key for that class.
-  # The two calls keep their palette keys (ASB: not ink and gold-brown; "removed way too much color").
+  # The two calls keep their palette colours rather than ink and gold-brown.
   ccol <- c(`aminergic (15B)`      = unname(paper.cols[["sifar_aminergic"]]),
             `neurosecretory (27X)` = unname(paper.cols[["neurosecretory"]]),
             other = unname(paper.cols[["structural_grey"]]))
 
-  # The SIFaR map across VNC hemilineages (sifar_vnc_receptor_map_banc, old S13 d) was RETIRED
-  # 2026-10-07 (ASB: "We can drop S13b,d"); its code is in the history before this date. The
-  # receptor % per hemilineage it drew now reaches the page as the x axis of
+  # The receptor % per hemilineage reaches the page as the x axis of
   # panels_sifa.R::panel_sifa_axon_proximity_vnc().
 
   # --- (supplement-7e) the receptor field is far larger than the wiring ---
@@ -80,29 +77,20 @@ build_sifar_vnc <- function() {
       mutate(call = dplyr::case_when(hemilineage == "15B" ~ "aminergic (15B)",
                                      hemilineage == "27X" ~ "neurosecretory (27X)", TRUE ~ "other"),
              syn_pct = 100 * syn_frac)
-    # The subtitle's counts are read from this table, so the text cannot drift from it. The table
-    # comes from R/analysis/sifa_dnc_vnc_connectivity.R on an earlier BANC annotation (see its
-    # PROVENANCE row). It counts synapses onto neurons with a hemilineage label, so it is not the
-    # neuron's whole nerve-cord output.
+    # The subtitle's counts are read from this table, so the text stays in step with it. The table
+    # comes from R/analysis/sifa_dnc_vnc_connectivity.R (see its PROVENANCE row for the BANC annotation vintage).
+    # It counts synapses onto neurons with a hemilineage label, so it is not the neuron's whole nerve-cord output.
     n_synapses <- sum(cn$syn, na.rm = TRUE)
     n_partners <- sum(cn$n_partners, na.rm = TRUE)
     rc <- suppressWarnings(cor(cn$sifar_pct, cn$syn_pct, method = "spearman"))
     pc <- suppressWarnings(cor.test(cn$sifar_pct, cn$syn_pct, method = "spearman"))$p.value
-    # SEEDED: this panel's labels CONTEND, and without a seed it does not reproduce.
-    # Measured 2026-09-22 across two separate `Rscript` processes (SS622af):
-    # `sifar_vnc_receptor_vs_wiring_banc` differs by 32,806 px, 1.46% of `_main`, all of it label
-    # placement. `ggrepel` starts each label from a random jitter and consumes the RNG, so
-    # identical code on identical data gives different bytes -- which inverts what
-    # `check_page_manifests` is for: it hashes CONTENT precisely because an mtime can move
-    # without a pixel moving, and an unseeded repel moves pixels without anything changing. The
-    # page then reads stale on every rebuild and a real edit cannot be told from jitter.
-    # THE SIBLING PANEL IN THIS FILE IS NOT SEEDED and must not be: `sifar_vnc_receptor_map_banc`
-    # tested identical across processes, so seeding it would move its committed bytes -- and its
-    # page with them -- to fix nothing. Jitter changes the OUTCOME only where labels crowd.
-    # The seed goes immediately before the plot that consumes it, so an edit inserting another
-    # RNG user between them cannot silently unfix this.
+    # Seeded: this panel's labels contend, and without a seed ggrepel's random starting jitter makes identical code
+    # on identical data give different bytes, so check_page_manifests (which hashes content) would report the page
+    # as changed on every rebuild. The sibling panel `sifar_vnc_receptor_map_banc` is reproducible unseeded and is
+    # left unseeded so its committed bytes do not move. The seed goes immediately before the plot that consumes it,
+    # so no other RNG user can come between them.
     set.seed(42)
-    # HOUSE STYLE (2026-10-21): names at 6 pt (were 7, the axis-title size; review S13f), keys on two lines
+    # House style: names at 6 pt, keys on two lines
     pC <- ggplot(cn, aes(syn_pct, sifar_pct)) + theme_house(legend = "inside") +
       geom_point(aes(colour = call), size = 2.4, alpha = 0.9) +
       house_labels(aes(label = hemilineage), max.overlaps = 12, min.segment.length = 0) +
@@ -113,10 +101,10 @@ build_sifar_vnc <- function() {
                                      "No relation (Spearman %.2f, p = %.2f); 15B, the highest-SIFaR\n",
                                      "hemilineage, receives zero. Sparse wiring = upper bound, not a null."),
                               n_synapses, n_partners, n_synapses / n_partners, rc, pc),
-           # one wording for the quantity on (e) and (f) (review S12 e,f)
+           # one wording for the quantity on (e) and (f)
            x = "% of DNc01/02 VNC synapses received", y = "cells expressing SIFaR (%)") +
       house_legend("inside", pos = c(0.98, 0.98))   # 662e: inside, top-right (empty corner)
-    # half slot less the tag gutter; h_main 4.567 -> 3.4, (e)'s plot height, so the row's x axes align (review S13 e,f)
+    # half slot less the tag gutter; h_main 3.4, (e)'s plot height, so the row's x axes align
     save_panel(pC, "sifar_vnc_receptor_vs_wiring_banc", w = (PAGE_W / 2 - 8 / 72) / 0.625, h = 4.5, h_main = 3.4,
                fig = basename(dirname(outdir)), axis_one_line = TRUE)   # x title fits one line
   } else {

@@ -2,7 +2,7 @@
 # Where a neuron puts its DCVs: at its own release sites, in non-synaptic
 # clusters, and onto selected partners
 # -----------------------------------------------------------------------------
-# WHY THIS IS A SECOND PRODUCER FOR THE SAME TOPIC AS panels_within_neuron_dcv.R
+# Why this is a second producer for the same topic as panels_within_neuron_dcv.R
 #
 # That file runs the geodesic pipeline itself -- L2 skeletons, flywire_partners,
 # the 142M-row cell-level detection feather, igraph geodesics, per-neuron
@@ -10,73 +10,73 @@
 # `cell_dcv_geodesic_signed_fafb` and `cell_dcv_enrichment_vs_scale_fafb`.
 # It cannot run outside O2.
 #
-# This file draws the panels whose statistics are already COMPUTED and committed
-# as derived tables under `data/derived/` (see DATA below). It needs nothing but those
+# This file draws the panels whose statistics are already computed and committed
+# as derived tables under `data/derived/` (see data below). It needs nothing but those
 # CSVs, ggplot2 and R/startup/theme.R, so the page can be rebuilt on a laptop.
 # No stem is owned by both files -- checked against every `cell_dcv_*` asset in
-# figures/*/links on 2026-09-16.
+# figures/*/links.
 #
-# ASSET STEMS (all fig = "figure_3"; `.save()` derives the directory from the
+# Asset stems (all fig = "figure_3"; `.save()` derives the directory from the
 # tag prefix, so the supplement assets live beside their parent page):
 #   cell_dcv_enrichment_decay_fafb            vesicles vs cable by distance band
 #   cell_dcv_transit_excess_fafb              is the leftover pool in transit?
 #   cell_dcv_demand_scaling_fafb              does the pool scale with presynaptic demand?
 #   cell_dcv_cluster_share_by_type_fafb       share of off-synapse DCVs in packets, ranked by type
-#   cell_dcv_cargo_location_exemplars_fafb    seven named types (SUPPLEMENT, ASB 2026-09-17)
+#   cell_dcv_cargo_location_exemplars_fafb    seven named types (supplement)
 #   cell_dcv_partner_contrasts_fafb           named partner pairs, one compartment
 #   cell_dcv_placement_axes_fafb              calibre vs branch order vs distance
 #   cell_dcv_partner_mechanism_counts_fafb    how types separate partners
 #
-# NOT A PANEL HERE: the page opens with a three-view strip of ONE neuron, which
-# is three EXISTING assets -- cell_dcv_example_neuron_fafb,
+# Not a panel here: the page opens with a three-view strip of one neuron, which
+# is three existing assets -- cell_dcv_example_neuron_fafb,
 # cell_dcv_detection_scatter_fafb, cell_dcv_example_neuron_density_fafb -- and is
 # composed by the assembler, not re-saved as a fourth asset.
 #
-# CUT, ASB 2026-09-16: store-vs-ship (how much cargo a type keeps in clusters
-# against how unevenly it loads its partners) was a null -- Spearman -0.02 over
+# Not drawn: store-vs-ship (how much cargo a type keeps in clusters
+# against how unevenly it loads its partners) is a null -- Spearman -0.02 over
 # 315 types -- and re-drew the ranked panel's x-axis at a fifth the width. It is
 # one sentence of Results. `data/derived/fig4_two_axes.csv` keeps the numbers.
 #
-# TITLES ARE DELIBERATELY PRESENT on every ggplot here, which is what ASB's
-# "no titles on panels" instruction of 2026-09-16 actually requires under this
-# repo's mechanism: save_panel() writes a TITLED draft asset for reviewing the
-# panel on its own, a `_main` asset with the text STRIPPED for the page, and a
+# Titles are deliberately present on every ggplot here, which is what the
+# "no titles on panels" rule requires under this
+# repo's mechanism: save_panel() writes a titled draft asset for reviewing the
+# panel on its own, a `_main` asset with the text stripped for the page, and a
 # `.labs.tsv` carrying that text so the legend can be seeded from it. The page
 # takes `_main`. Removing the titles at source would produce a page that looks
 # right and a legend with a "[no .labs.tsv]" stub (assemble_manuscript.R:63).
 #
-# GEOMETRY: w = slot_in / PANEL_SCALE and h_main = placed_h_in / PANEL_SCALE,
-# the house contract. h_main is PINNED on every panel rather than derived, for
+# Geometry: w = slot_in / PANEL_SCALE and h_main = placed_h_in / PANEL_SCALE,
+# the house contract. h_main is pinned on every panel rather than derived, for
 # the reason panels_within_neuron_dcv.R:574 records -- a derived stripped height
 # stretches the data when the label block is long.
 #
-# DATA (committed derived tables, produced by the analysis lanes):
+# Data (committed derived tables, produced by the analysis lanes):
 #   data/derived/presynapse/arbour_enrichment_decay.csv
 #   data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv  (through-traffic excess
 #       and per-arm cable/presynapse counts)
-#   data/derived/presynapse/packet_shares_{by_type,per_neuron}.csv (R/process/build_packet_shares.R; packets, 2026-11-08)
+#   data/derived/presynapse/packet_shares_{by_type,per_neuron}.csv (R/process/build_packet_shares.R; packets)
 #   data/derived/presynapse/offsyn_cluster_shares_by_type.csv (python/presynapse/offsyn_cluster_shares.py; type truncation flags only)
 #   data/derived/named_contrasts.csv
 #   data/derived/presynapse/axis_rel_rate.csv
 #   data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv  (python/presynapse/partner_load_contrast.py, type stage;
-#       REPLACES data/derived/fig4_type_targeting.csv + fig4_partner_contrasts_by_type.csv, which had no
-#       producer and carried the spatial null ASB retired, D3 2026-10-15)
+#       Replaces data/derived/fig4_type_targeting.csv + fig4_partner_contrasts_by_type.csv, which had no
+#       producer and carried a spatial null that is not used)
 # =============================================================================
 
 suppressPackageStartupMessages({
   library(ggplot2); library(dplyr); library(tidyr)
 })
-# `get_colours.R` cannot be sourced whole off O2: ONE expression in it (line 6, `match.cols`)
+# `get_colours.R` cannot be sourced whole off O2: one expression in it (line 6, `match.cols`)
 # reaches into `hemibrainr:::hemibrain_bright_colors`, and that package is not installable here.
 # Everything this producer needs -- `paper.cols` read from settings/paper_colours.csv, and the
-# `paper_col()` accessor WITH its duplicate-label guard -- is in the other expressions. So
+# `paper_col()` accessor with its duplicate-label guard -- is in the other expressions. So
 # evaluate them one at a time and let the hemibrainr one fail, rather than reimplementing the
 # accessor and losing the guard (six labels in the CSV carry two different hexes; a hand-rolled
 # lookup returns whichever sorts first, silently).
 for (.e in parse("R/startup/get_colours.R")) try(eval(.e, globalenv()), silent = TRUE)
 stopifnot(exists("paper_col"), exists("paper.cols"), length(paper.cols) > 0)
 source("R/startup/theme.R")
-# DCV-RICH NAMES BOLD (figure 3 review 2026-11-04): (f) and (g) mark a DCV-rich cell-type name bold black, by the rule
+# DCV-rich names bold: (f) and (g) mark a DCV-rich cell-type name bold black, by the rule
 # 3(d) uses. That test, .cxm_dcv_rich() (median FAFB soma DCV density over the type's neurons above
 # data/thresholds/peptidergic_threshold.rds), is read out of panels_cluster_exemplar_mesh.R rather than copied: one definition.
 # It needs fafb.meta, so run this file after source("R/startup/load_light.R"); without it the test warns and the
@@ -85,25 +85,24 @@ for (.e in parse("R/figures/panels_cluster_exemplar_mesh.R"))
   if (is.call(.e) && identical(.e[[1]], as.name("<-")) && identical(.e[[2]], as.name(".cxm_dcv_rich"))) eval(.e, globalenv())
 stopifnot(exists(".cxm_dcv_rich"))
 
-RV <- "data/derived"   # was "review" until the 2026-11-02 prune moved review/ -> data/derived/ (aeac5733b missed this line)
+RV <- "data/derived"   # data/derived (not review/)
 FIG <- "figure_3"
 
-# PAGE_W and PANEL_SCALE live in assemble_manuscript.R (lines 20 and 208), NOT in R/startup/.
+# PAGE_W and PANEL_SCALE live in assemble_manuscript.R (lines 20 and 208), not in R/startup/.
 # Sourcing that file would define every figure builder as a side effect, so read the two constant
 # definitions out of it and evaluate just those: one source of truth, no second copy to drift, and
 # it fails loudly if either is renamed or moved.
 #
-# This block exists because the first version of this producer used `PANEL_SCALE` without defining
-# it and appeared to work -- a variable of that name was left in the session by the scratch
+# This block exists because using `PANEL_SCALE` without defining it can appear to work when
+# a variable of that name is left in the session by a scratch
 # preamble this file replaced. On a clean kernel it failed with "object 'PANEL_SCALE' not found".
 # A constant inherited from the caller's session is not a dependency, it is a coincidence.
 .assembler <- readLines("R/figures/assemble_manuscript.R", warn = FALSE)
 .consts <- grep("(^|\\) *)(PAGE_W|PANEL_SCALE) *<- *[0-9.]+", .assembler, value = TRUE)
-# THE `(^|\\) *)` ALTERNATION IS LOAD-BEARING, not defensive tidying. `PAGE_W` was anchored at the
-# start of its line when this guard was written and is now `if (!exists('PAGE_W')) PAGE_W <- 6.85`,
-# so a `^`-anchored pattern matched PANEL_SCALE only, found 1 of 2, and stopped this file and
-# panels_efferent_cns_output.R from being sourced AT ALL (found 2026-10-04). The guard did its job --
-# it failed loudly rather than saving every panel at the wrong width -- but it was reading for one
+# The `(^|\\) *)` alternation is load-bearing: `PAGE_W` is defined as `if (!exists('PAGE_W')) PAGE_W <- 6.85`,
+# so a `^`-anchored pattern would match PANEL_SCALE only and stop this file and
+# panels_efferent_cns_output.R from being sourced at all. The guard fails loudly rather than saving every panel
+# at the wrong width; it must read every spelling of a constant it does not own.
 # spelling of a constant it does not own. Evaluating the guarded form is still correct: it is a no-op
 # when the caller already defines PAGE_W.
 if (length(.consts) != 2L) stop("panels_within_neuron_placement: expected PAGE_W and PANEL_SCALE ",
@@ -112,10 +111,10 @@ if (length(.consts) != 2L) stop("panels_within_neuron_placement: expected PAGE_W
 eval(parse(text = .consts))
 S <- PANEL_SCALE
 slot <- function(cols) cols / 12 * PAGE_W
-# width to SAVE at, LESS the 8 pt panel-letter gutter every cell gives up (aesthetic pass 2026-11-02:
-# without it four panels drew at 0.618-0.619 -- PANEL SHRUNK on figure 3 and S11)
+# width to save at, less the 8 pt panel-letter gutter every cell gives up:
+# without it four panels drew at 0.618-0.619 -- panel shrunk on figure 3 and S11)
 sw   <- function(cols) (slot(cols) - 8 / 72) / S
-hm   <- function(placed_in) placed_in / S      # stripped height to SAVE at
+hm   <- function(placed_in) placed_in / S      # stripped height to save at
 
 CA <- paper_col("axon"); CD <- paper_col("dendrite"); CT <- paper_col("linker")
 CV <- paper_col("dcv");  CM <- paper_col("mid_grey")
@@ -123,7 +122,7 @@ CL <- paper_col("line_grey"); CK <- paper_col("dark_grey")
 
 # No gridlines (house criterion 7); theme_paper() ships them on.
 NOGRID <- theme(panel.grid = element_blank())
-# HOUSE STYLE: every plot below opens with theme_house() so its type is on the printed ladder;
+# House style: every plot below opens with theme_house() so its type is on the printed ladder;
 # text geoms use house_text() at HOUSE_PT sizes. `.hx_pm()` writes a rho / P pair as
 # plotmath, P as "2 \u00d7 10^-88" with a true superscript (never 2e-88); a candidate for house_plots.R.
 # the same as a plotmath string: '"axon" ~ rho == -0.307 * "," ~ P == 2 %*% 10^-88'
@@ -141,24 +140,24 @@ dec <- read.csv(file.path(RV, "presynapse/arbour_enrichment_decay.csv"), strings
          comp = factor(comp, levels = c("axon","dendrite")),
          dcv = 100*obs_pooled, cable = 100*cab_pooled)
 d0 <- dec |> filter(band == "0")
-# THE THREE POSITIONAL BANDS, drawn as brackets ABOVE the plot area (ASB 2026-11-09: "show our thresholds for active zone,
+# The three positional bands, drawn as brackets above the plot area (the thresholds for active zone,
 # perisynaptic and extrasynaptic"; the bands are those of the figure 3 taxonomy, active zone <= 0.2 um, perisynaptic
 # 0.2-1 um, extrasynaptic > 1 um). Brackets, not shading: shading under three narrow bins competed with the ribbons. The
-# '0' bin is a presynapse-bearing SKELETON NODE, which cannot resolve 0.2 um, so its bracket is dashed and paler: an
+# '0' bin is a presynapse-bearing skeleton node, which cannot resolve 0.2 um, so its bracket is dashed and paler: an
 # approximate match, explained in the sidecar, not on the panel. Two tiers because the bins are narrower than their
 # labels (the upper one is one line). In data units above the 0-60 window (clip off; the top margin holds them).
 DEC_BR <- data.frame(
-  # final aesthetic pass 2026-11-14: the upper-tier label sat ABOVE its bracket, jammed between the panel letter and the
-  # perisynaptic label; it now runs to the RIGHT of its bracket on the bracket's own line (vertically centred), and the
+  # the upper-tier label sits above its bracket, between the panel letter and the
+  # perisynaptic label; it now runs to the right of its bracket on the bracket's own line (vertically centred), and the
   # tier is raised clear of the two-line perisynaptic label below it
   x0 = c(0.62, 1.62, 2.62), x1 = c(1.38, 2.38, 8.38), y = c(75, 62, 62), approx = c(TRUE, FALSE, FALSE),
-  lx = c(1.55, 2.38, 2.75), hj = c(0, 1, 0), beside = c(TRUE, FALSE, FALSE),   # 8/28 (Figure 3h, 2026-11-28): perisynaptic right-aligned to its bracket end, extrasynaptic from its bracket start, so the two do not touch   # extrasynaptic centred on its bracket at 12/28 (2026-11-12)   # extrasynaptic label right of centre on its bracket (8/28)   # 2026-11-10 (c at 9/28): perisynaptic label centred on its bracket, clear of extrasynaptic
-  # first label: house rule (ASB 2026-11-11) -- "within 0.2 um of the T-bar" or "<= 0.2 um", never "active zone"
+  lx = c(1.55, 2.38, 2.75), hj = c(0, 1, 0), beside = c(TRUE, FALSE, FALSE),   # 8/28 (Figure 3h): perisynaptic right-aligned to its bracket end, extrasynaptic from its bracket start, so the two do not touch
+  # first label: house rule -- "within 0.2 um of the T-bar" or "<= 0.2 um", never "active zone"
   lab = c("\u2264 0.2 \u00b5m of T-bar", "perisynaptic\n0.2\u20131 \u00b5m", "extrasynaptic\n> 1 \u00b5m"))
 DEC_BR_TICK <- 1.6
-DEC_BR_MARGIN_PT <- 46   # saved pt; 36 -> 46 (aesthetic review 2026-11-09: the active-zone label was clipped at the top edge)
+DEC_BR_MARGIN_PT <- 46   # saved pt; 46 so the active-zone label is not clipped at the top edge
 .dec_brackets <- function() {
-  col <- house_col("ink"); col_ap <- house_col("ink")   # ASB 2026-11-10: "grey text in 3c should be black" (brackets too; the AZ one stays dashed)
+  col <- house_col("ink"); col_ap <- house_col("ink")   # black text and brackets, not grey (the AZ one stays dashed)
   seg <- function(d, ...) list(
     geom_segment(data = d, aes(x = x0, xend = x1, y = y, yend = y), inherit.aes = FALSE, linewidth = 0.3, ...),
     geom_segment(data = rbind(transform(d, xe = x0), transform(d, xe = x1)),
@@ -169,8 +168,8 @@ DEC_BR_MARGIN_PT <- 46   # saved pt; 36 -> 46 (aesthetic review 2026-11-09: the 
          house_text(data = DEC_BR[DEC_BR$beside, ], aes(x = lx, y = y - DEC_BR_TICK / 2, label = lab, hjust = hj), vjust = 0.5,
                     colour = col, inherit.aes = FALSE)))
 }
-# Direct labels at the RIGHT END of each vesicle line, clear of the other curve; the solid / dashed meaning is a
-# one-line key inside the panel (aesthetic review 2026-10-21, 3c: "dendrite" sat on the blue line and "cable"
+# Direct labels at the right end of each vesicle line, clear of the other curve; the solid / dashed meaning is a
+# one-line key inside the panel, clear of the lines (so "dendrite" does not sit on the blue line and "cable"
 # named the dashed lines in grey text).
 p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   geom_ribbon(aes(ymin = pmin(dcv, cable), ymax = dcv, fill = comp, group = comp),
@@ -186,8 +185,8 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   scale_linetype_manual(values = c(DCVs = "solid", cable = "22"), breaks = c("DCVs", "cable"), name = NULL,
                         guide = guide_house_keys(nrow = 1, override.aes = list(colour = CK))) +
   house_legend("inside", pos = c(0.98, 0.88)) +   # 0.98 -> 0.88: clear of the extrasynaptic bracket above
-  # ranges with an en dash (house notation; aesthetic pass 2026-11-11: "0-1" etc. were hyphens)
-  scale_x_continuous(breaks = seq_along(BANDS), labels = gsub("-", "\u2013", BANDS), expand = expansion(add = c(0.3, 3.1))) +   # room for the "dendrite" end label: 1.9 at 12/28 (2026-11-12), 3.1 at 8/28 (Figure 3h, 2026-11-28; 1.9 clipped it)
+  # ranges with an en dash (house notation)
+  scale_x_continuous(breaks = seq_along(BANDS), labels = gsub("-", "\u2013", BANDS), expand = expansion(add = c(0.3, 3.1))) +   # room for the "dendrite" end label: 1.9 at 12/28, 3.1 at 8/28 (Figure 3h)
   .dec_brackets() +
   coord_cartesian(ylim = c(0, 60), clip = "off") +
   labs(title = "Vesicles pile at a neuron's own release sites",
@@ -201,31 +200,31 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
          d0$dcv[d0$comp=="axon"], d0$cable[d0$comp=="axon"],
          d0$dcv[d0$comp=="dendrite"], d0$cable[d0$comp=="dendrite"],
          dec$dcv[dec$band==">50" & dec$comp=="axon"], dec$dcv[dec$band==">50" & dec$comp=="dendrite"]),
-       x = "\u00b5m from own presynapse",   # one line at 9/28 (2026-11-10)
-       # AESTHETIC REVIEW 2026-09-17: this authored TWO lines and RENDERED three, because the
+       x = "\u00b5m from own presynapse",   # one line at 9/28
+       # This authored two lines and rendered three, because the
        # second segment wraps again at this panel's width -- a defect under criterion 1 (one line
        # if possible, two at the most). "the compartment's" is dropped rather than the (solid)/
        # (dashed) cue: the inline axon/dendrite labels already say whose compartment it is, and
        # the cue is what makes the panel readable on its own.
-       y = "DCVs or cable (%)") +   # solid/dashed is in the legend (criterion 1, 2026-10-07); NP-DCV in titles (ASB 2026-11-09)
+       y = "DCVs or cable (%)") +   # solid/dashed is in the legend; NP-DCV in titles
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         plot.margin = margin(DEC_BR_MARGIN_PT, 4, 4, 4)) + NOGRID   # top margin holds the band brackets
 # `sw()` is in twelfths, so 8/28 of the page is sw(8 * 12 / 28).
-save_panel(p_decay, "cell_dcv_enrichment_decay_fafb", sw(8 * 12 / 28), 5.0, fig = FIG, h_main = hm(2.11))   # 8/28 (the compartment-share bar beside it needs 4/28; ASB)
+save_panel(p_decay, "cell_dcv_enrichment_decay_fafb", sw(8 * 12 / 28), 5.0, fig = FIG, h_main = hm(2.11))   # 8/28 (the compartment-share bar beside it needs 4/28)
 
 # ---- cell_dcv_transit_excess_fafb ---------------------------------------------------------
-# FIVE ARMS, NOT THREE (trunk split into soma, primary neurite and linker). A pooled `trunk` arm
-# hides a real difference rather than summarising one: the LINKER sits at +0.399 with 94.4% of neurons above zero, the primary neurite
+# five arms, not three (trunk split into soma, primary neurite and linker). A pooled `trunk` arm
+# hides a real difference rather than summarising one: the linker sits at +0.399 with 94.4% of neurons above zero, the primary neurite
 # at +0.214 / 85.7%, and perisomatic cable is near-null at +0.058 / 61.6%. Pooling averaged a strong
 # arm with a weak one and then explained the result by "every path from the soma passes through it"
-# -- which is true of the primary neurite above all, and the primary neurite is the WEAKER of the
-# two. The away-pool gathers on the cable BETWEEN compartments.
+# -- which is true of the primary neurite above all, and the primary neurite is the weaker of the
+# two. The away-pool gathers on the cable between compartments.
 #
-# THE SOURCE is `python/presynapse/transit_excess_by_compartment.py`, which writes the per-arm counts the split
+# The source is `python/presynapse/transit_excess_by_compartment.py`, which writes the per-arm counts the split
 # needs (4,111 of 4,174 cached SWCs).
 #
-# `perisomatic` IS NOT THE SWC SOMA LABEL. It is any node within 5 um geodesic of the root, and it
-# OVERRIDES the compartment label, because the soma blob is not skeletonised and its cable carries a
+# `perisomatic` is not the SWC soma label. It is any node within 5 um geodesic of the root, and it
+# overrides the compartment label, because the soma blob is not skeletonised and its cable carries a
 # neurite label. The arm is named for what it measures, and the subtitle says so -- calling it
 # "soma" would claim a compartment the skeleton does not contain.
 TP_SRC  <- file.path("data", "derived", "presynapse", "fafb_783_transit_excess_by_compartment.csv")
@@ -243,18 +242,18 @@ tr <- bind_rows(lapply(seq_along(ARMS), function(i)
   filter(!is.na(v)) |> mutate(arm = factor(arm, levels = rev(ARMS)))
 sm <- tr |> group_by(arm) |> summarise(med = median(v), pos = 100*mean(v > 0), n = n(), .groups = "drop")
 g <- function(a, f) sm[[f]][sm$arm == a]
-# Colour is REDUNDANT here -- the arm is also the y category -- which is what makes a five-colour
+# Colour is redundant here -- the arm is also the y category -- which is what makes a five-colour
 # key safe under the project's secondary-encoding rule. `perisomatic` was added to
 # settings/paper_colours.csv rather than reusing `soma`, which shares #C70E7B with
 # `primary_neurite` and would have drawn two of these five arms in one colour.
 ARM_COL_HEX <- setNames(c(paper_col("perisomatic"), paper_col("primary_neurite"),
                           paper_col("linker"), CA, CD), ARMS)
-# COLOUR (ASB: "removed way too much color"): the arms are compartments, a
+# Colour: the arms are compartments, a
 # palette category the reader identifies across the page, so each keeps its paper-wide hue even
 # though the y axis also names it.
 p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(legend = "none") +
   geom_vline(xintercept = 0, colour = house_col("ink"), linewidth = 0.3) +
-  # per-neuron points under the violins (S13 aesthetic review 2026-11-04: the flat violins alone left the shapes hard
+  # per-neuron points under the violins (flat violins alone leave the shapes hard
   # to read); rasterised, ~6,800 per arm would otherwise bloat the vector PDF
   ggrastr::rasterise(geom_point(position = position_jitter(width = 0, height = 0.28, seed = 1), size = 0.3, alpha = 0.22, stroke = 0, shape = 16),
                      dpi = 600) +
@@ -263,12 +262,12 @@ p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(leg
                alpha = 0.9, colour = CK) +
   scale_fill_manual(values = ARM_COL_HEX, guide = "none") +
   scale_colour_manual(values = ARM_COL_HEX, guide = "none") +
-  # 0.85 -> 1.0: the perisomatic and primary-neurite violins ran off the right limit (aesthetic review 3e)
+  # 1.0, so the perisomatic and primary-neurite violins stay inside the right limit
   coord_cartesian(xlim = c(-0.5, 1.0)) +
   scale_x_continuous(labels = house_minus) +
-  # DESCRIPTIVE ONLY (review criterion 9): the conclusion this panel used to carry in its own
+  # Descriptive only: the conclusion belongs in the legend, not in its own
   # subtitle -- "the leftover pool is therefore not cargo in transit" -- belongs in the legend, and
-  # on this panel it was doing double duty as the result AND the caption.
+  # on this panel it would do double duty as the result and the caption.
   labs(title = "Where the away-from-presynapse pool sits on traffic-bearing cable",
        subtitle = sprintf(paste(
          "Per neuron, whether the NP-DCVs sitting AWAY from that neuron's own presynapses lie on cable carrying traffic",
@@ -285,65 +284,65 @@ p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(leg
          g("axon","med"), g("axon","pos"),
          g("dendrite","med"), g("dendrite","pos"),
          format(min(sm$n), big.mark = ","), format(max(sm$n), big.mark = ",")),
-       x = "DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles (ASB 2026-11-09); the unit is a fraction (sidecar)
+       x = "DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles; the unit is a fraction (sidecar)
 # Half width (6 of 12): the panel fills its row, which also lets the x title sit on one line.
 save_panel(p_transit, "cell_dcv_transit_excess_fafb", axis_one_line = TRUE, sw(6), 5.0, fig = FIG, h_main = hm(2.05))
 
 # ---- cell_dcv_demand_scaling_fafb ---------------------------------------------------------
-# REPLACES cell_dcv_route_distance_fafb (ASB 2026-10-04, who read the Results sentence that panel
+# Replaces cell_dcv_route_distance_fafb, whose Results sentence
 # supported and said: "I can't understand the conclusion that DCVs are not mostly trafficking, is
 # well supported. Neural skeletons are not exact. The effect size and correlation, ~0.052 seem
-# small?"). He was right, and the review found worse than a small effect: THE PROSE ASSERTED THE
-# REVERSE OF THE PANEL'S OWN DATA.
+# small?"); the effect was not only small:
+# reverse of the PANEL'S own data.
 #
 # What the route panel measured, and why it could not answer the question:
 #   - the share of the off-presynapse pool lying ON a soma-to-presynapse route is 0.816 (median per
 #     neuron) and the median geodesic distance to a route is 0.00 um. The pool IS on the routes, so
 #     "it would lie along the routes ... and it does not" was false as written.
-#   - the panel drew the EXCESS over a null instead, which has almost no dynamic range: the route
+#   - the panel drew the excess over a null instead, which has almost no dynamic range: the route
 #     covers a median 49.8% of the skeleton and a volume-matched point is already on-route 77.4% of
-#     the time, leaving 0.226 between chance and saturation. 38% of neurons came out NEGATIVE.
+#     the time, leaving 0.226 between chance and saturation. 38% of neurons came out negative.
 #   - the volume null absorbs the hypothesis it tests, because cargo in transit must be IN
-#     cytoplasm. ASB's skeleton-inexactness point bites hardest here: on/off-route is binary,
+#     cytoplasm. Skeleton inexactness bites hardest here: on/off-route is binary,
 #     assigned by nearest node, and the producer's own header records a 301 nm median
 #     synapse-to-node distance -- registration error pushes assignments on-route in a test with
 #     0.226 of headroom.
 #
-# POSITION CANNOT SETTLE IT AT ALL, which is why the panel changed rather than being re-nulled:
-# transit and storage make the SAME positional prediction. (e) shares that limitation -- cargo
+# Position cannot settle it at all, which is why the panel changed rather than being re-nulled:
+# transit and storage make the same positional prediction. (e) shares that limitation -- cargo
 # moving soma -> trunk -> axon would pile on the shared trunk and be scarce in dendrites, which is
-# exactly what (e) draws -- so (e) stays, as DESCRIPTION of where the pool sits, not as evidence.
+# exactly what (e) draws -- so (e) stays, as description of where the pool sits, not as evidence.
 #
-# THIS PANEL ASKS ABOUT AMOUNT, which transit and storage answer differently: a neuron merely
-# supplying its release sites should carry MORE cargo when it has MORE sites to supply. It carries
+# This panel asks about amount, which transit and storage answer differently: a neuron merely
+# supplying its release sites should carry more cargo when it has more sites to supply. It carries
 # less.
 #
-# THE HEADLINE STATISTIC IS A PARTIAL CORRELATION, NOT THE PLOTTED RATIO, and the distinction is
-# load-bearing. Plotting per-um against per-um puts `cable_um` in BOTH denominators, and a shared
+# The headline statistic is a partial correlation, not the plotted ratio, and the distinction is
+# load-bearing. Plotting per-um against per-um puts `cable_um` in both denominators, and a shared
 # denominator induces a correlation of its own. Measured here by permuting the two counts against
-# paired cable, that artefact is rho = +0.323 -- POSITIVE, so it cannot manufacture the negative we
+# paired cable, that artefact is rho = +0.323 -- positive, so it cannot manufacture the negative we
 # report; it works against it. The quoted rho residualises log10(count) and log10(n_pre) on
 # log10(cable) separately and correlates the residuals, so no denominator is shared.
 #
-# AND THE PLAIN VERSION OF THIS TEST IS NULL, which is worth knowing before anyone re-derives it:
-# on ALL DCVs the partial rho is -0.023 (P = 0.28). The effect is specific to the OFF-PRESYNAPSE
-# pool (-0.288), which is the pool the passage is about. A first pass quoted the all-DCV RATIO at
+# And the plain version of this test is NULL, which is worth knowing before anyone re-derives it:
+# on all DCVs the partial rho is -0.023 (P = 0.28). The effect is specific to the off-presynapse
+# pool (-0.288), which is the pool the passage is about. A first pass quoted the all-DCV ratio at
 # -0.100 and read it as the result; it is the denominator artefact above, and it is not significant
 # once the denominator is unshared.
-# SPLIT INTO AXON AND DENDRITE, trunk and soma omitted. Two things follow from the split, and
+# Split into axon and dendrite, trunk and soma omitted. Two things follow from the split, and
 # neither is cosmetic:
 #
-#   1. THE SOURCE. A whole-neuron table cannot be split by compartment; the per-arm counts come
+#   1. The source. A whole-neuron table cannot be split by compartment; the per-arm counts come
 #      from `python/presynapse/transit_excess_by_compartment.py`, which emits `n_ext_*`, `n_pre_*` and
 #      `cable_um_*` for each arm.
-#   2. THE COHORT is the transit table's 4,111 neurons.
+#   2. The cohort is the transit table's 4,111 neurons.
 #
-# Omitting trunk and soma is the right call for THIS test and worth saying why: the question is
+# Omitting trunk and soma is the right call for this test and worth saying why: the question is
 # whether cargo scales with the release sites it would be supplying, and the trunk and the soma
 # hold almost no presynapses, so their `pre_per_um` is a ratio of a near-zero numerator that adds
 # noise rather than signal. (e) is where the trunk belongs; it asks a different question.
 #
-# COLOUR: axon red and dendrite cyan, the same keys (a), (d) and (i) use, so the reader meets one
+# Colour: axon red and dendrite cyan, the same keys (a), (d) and (i) use, so the reader meets one
 # compartment vocabulary across the page. Colour is redundant here -- the two decile tracks are
 # also separated by position and are directly labelled.
 KARMS <- c("axon", "dendrite")
@@ -363,10 +362,10 @@ kk <- bind_rows(lapply(KARMS, function(a) {
          comp = factor(comp, levels = KARMS))
 
 #' Spearman rho between an off-presynapse count and the presynapse count, with cable length
-#' partialled out of BOTH -- see the note above on why the plotted ratio is not the statistic.
+#' partialled out of both -- see the note above on why the plotted ratio is not the statistic.
 .pcor <- function(x, min_n = 30L) {
-  # `min_n` IS A PARAMETER BECAUSE A FIXED FLOOR OF 30 SILENTLY EMPTIED THE PER-CELL-TYPE ARM
-  # (2026-10-04). Cell types here hold 8-20 neurons, so every one returned NA, `filter(is.finite)`
+  # `min_n` IS a parameter because a fixed floor of 30 silently emptied the per-cell-type arm
+  # . Cell types here hold 8-20 neurons, so every one returned NA, `filter(is.finite)`
   # dropped them all, and the sidecar reported "0 of 0 cell types" -- a clean run, no warning, and
   # a reproducibility check that had silently tested nothing. The arm passes min_n = 8 and accepts
   # that each rho is weak; that weakness is the finding it reports, not a reason to hide it.
@@ -381,13 +380,13 @@ PCK_LR <- lapply(split(kk, kk$comp), function(d) {
             r <- lapply(split(d, d$side), .pcor)
             r[vapply(r, function(v) is.finite(v[["rho"]]), logical(1))]
           })
-# THE RATIO rho, which is what the eye reads off the panel. Quoted beside the partial, never
+# The ratio rho, which is what the eye reads off the panel. Quoted beside the partial, never
 # instead of it.
 RHO_RATIO <- vapply(split(kk, kk$comp),
                     function(d) suppressWarnings(stats::cor(d$pre_per_um, d$off_per_um,
                                                             method = "spearman")), 0)
 
-# WITHIN-CELL-TYPE REPRODUCIBILITY, per compartment -- reported because this project's
+# Within-cell-type reproducibility, per compartment -- reported because this project's
 # reproducibility tenet asks for three levels and a caveat you write yourself is a to-do, not a
 # disclaimer.
 CTR <- bind_rows(lapply(KARMS, function(a)
@@ -399,8 +398,8 @@ CT_SUM <- CTR |> group_by(comp) |>
             p = if (dplyr::n() > 0) stats::binom.test(sum(rho < 0), dplyr::n(), 0.5)$p.value
                 else NA_real_, .groups = "drop")
 
-# DECILE MEDIANS, drawn over the cloud, ONE TRACK PER COMPARTMENT.
-# NB the deciles are assigned on a PLAIN VECTOR inside each split, not in the data mask.
+# Decile medians, drawn over the cloud, one track per compartment.
+# NB the deciles are assigned on a plain vector inside each split, not in the data mask.
 # `mutate(.d = dplyr::ntile(pre_per_um, 10))` fails here with "object 'pre_per_um' not found"
 # raised from vec_rank: ntile holds its argument as a promise and forces it inside row_number(),
 # by which point the mask is gone. It is a masking quirk, not a missing column.
@@ -410,7 +409,7 @@ DEC <- kk |> group_by(comp, .dec) |>
   summarise(pre = median(pre_per_um), off = median(off_per_um), n = dplyr::n(), .groups = "drop")
 KFILL <- setNames(c(CA, CD), KARMS)
 
-# HOUSE STYLE: each compartment is named on its own decile line -- axon past the right end
+# House style: each compartment is named on its own decile line -- axon past the right end
 # of its line, dendrite under the left end of its own -- so the bottom key is gone; the statistic
 # is a stat_note() bottom-left, where the cloud leaves room.
 DEC_LAB <- DEC |> filter((comp == "axon" & .dec == max(.dec)) | (comp == "dendrite" & .dec == min(.dec))) |>
@@ -423,17 +422,17 @@ p_demand <- ggplot(kk, aes(pre_per_um, off_per_um, colour = comp)) + theme_house
                                  hjust = hj, vjust = vj), pt = HOUSE_PT$title, show.legend = FALSE) +
   scale_colour_manual(values = KFILL, guide = "none") +
   scale_x_log10(labels = log_labels_plain) + scale_y_log10(labels = log_labels_plain) +
-  # LOG AXES CARRY LOG TICKS (ASB, standing instruction).
+  # Log axes carry log ticks (standing house rule).
   logticks_paper() +
-  # rho, true minus and 10^n (aesthetic review S11a); top-left, where the log-log cloud leaves the corner empty
+  # rho, true minus and 10^n; top-left, where the log-log cloud leaves the corner empty
   # (plotmath, one line each: Helvetica has no superscript minus or digits 4-9, so "10\u207b\u2078\u2078" drew as "10")
-  # black, two lines (S12 aesthetic review 2026-11-04): the third line "(cable partialled)" is legend material -- the
+  # black, two lines: the third line "(cable partialled)" is legend material -- the
   # subtitle (-> legend) says the rho is a partial on log10 cable length
   stat_note(.hx_pm("axon", PCK[["axon"]][["rho"]], PCK[["axon"]][["p"]]), parse = TRUE,
             x = 0.03, y = 0.97, vjust = 1, drawn_pt = HOUSE_PT$text) +
   stat_note(.hx_pm("dendrite", PCK[["dendrite"]][["rho"]], PCK[["dendrite"]][["p"]]), parse = TRUE,
             x = 0.03, y = 0.89, vjust = 1, drawn_pt = HOUSE_PT$text) +
-  # DESCRIPTIVE TITLE, not the conclusion (house criterion 9: the conclusion belongs in the
+  # Descriptive title, not the conclusion (house criterion 9: the conclusion belongs in the
   # legend). It reads "against", not "falls with", because the panel's job is to show the
   # relation and the legend's is to say what it rules out.
   labs(title = "Extrasynaptic DCV load against presynaptic density, by compartment",
@@ -448,28 +447,25 @@ p_demand <- ggplot(kk, aes(pre_per_um, off_per_um, colour = comp)) + theme_house
          PCK[["axon"]][["rho"]], PCK[["dendrite"]][["rho"]]),
        x = "presynapses per \u00b5m cable",
        y = "extrasynaptic DCV/\u00b5m") +
-  NOGRID + theme(plot.margin = margin(5.5, 9, 5.5, 5.5))   # right margin: the last x tick "10" was clipped (S12 review 2026-11-04)
+  NOGRID + theme(plot.margin = margin(5.5, 9, 5.5, 5.5))   # right margin: the last x tick "10" would be clipped
 
-# ONE-LINE TITLES (design review 2026-10-07; criterion 1 allows no two-line axis title since
-# 2026-09-21). "extrasynaptic DCV/um" (ASB's one term, 2026-10-30; was "off-synapse") keeps the word that matters -- on ALL DCVs this test is null.
+# One-line titles (no two-line axis titles). "extrasynaptic DCV/um" (the paper's one term) keeps the word that
+# matters: on all DCVs this test is null.
 #
-# h_main 1.45 -> 1.85 ON 2026-10-07, AND IT IS A CLIPPING FIX, NOT A RESIZE. The note that used to
-# sit on the `y =` line above said 18 characters fit this run; they do not. On the assembled page
-# the title rendered as "off-synapse DCV/un" with the final `m` cut off at the canvas edge --
-# visible only by opening the PNG, which is why the character count was believed for a day.
-# A y-axis title runs along the PLOT HEIGHT, so the fix is run, not wording, and the two-line
-# escape is closed by the design review above.
+# h_main 1.85: a clipping fix, not a resize. A y-axis title runs along the plot height, and at a smaller h_main
+# the title is cut at the canvas edge (visible only by opening the PNG). The fix is run, not wording, and a
+# two-line title is not allowed.
 #
-# IT COSTS THE PAGE NOTHING. This panel shares figure 3's row 2 with cell_dcv_transit_excess_fafb
-# at h_main 2.05, and `row_h()` takes the TALLER of a pair -- so anything up to 2.05 is free.
-save_panel(p_demand, "cell_dcv_demand_scaling_fafb", sw(4), 4.9, fig = FIG, h_main = hm(2.065),   # S12 row 1 in thirds (ASB); 2.065: x axis level with (b) and (c) in the ALIGN REPORT
+# It costs the page nothing. This panel shares figure 3's row 2 with cell_dcv_transit_excess_fafb
+# at h_main 2.05, and `row_h()` takes the taller of a pair -- so anything up to 2.05 is free.
+save_panel(p_demand, "cell_dcv_demand_scaling_fafb", sw(4), 4.9, fig = FIG, h_main = hm(2.065),   # S12 row 1 in thirds; 2.065: x axis level with (b) and (c) in the align report
            axis_one_line = TRUE)
 
 # Packets sit at local swellings of the cable more often than matched cable (dcv_packets_summary.csv, varicosity
 # rows), but mesh swellings are largely mitochondria, so that is one cautious sentence, not a panel.
 
 # ---- packets: the figure 3(f, g) tables ---------------------------------------------------
-# PACKETS: a stretch of cable (geodesic ball, 0.5-4 um path
+# packets: a stretch of cable (geodesic ball, 0.5-4 um path
 # radius) holding >= 5 off-synapse NP-DCVs and significantly more than uniform placement on the neuron's eligible cable
 # predicts (python/presynapse/dcv_packets.py). Per neuron (R/process/build_packet_shares.R):
 #   share       share of its off-synapse NP-DCVs in packets (the headline)
@@ -481,11 +477,11 @@ pkN <- read.csv(file.path(RV, "presynapse/packet_shares_per_neuron.csv"), colCla
 pkT <- read.csv(file.path(RV, "presynapse/packet_shares_by_type.csv"), stringsAsFactors = FALSE)
 
 # ---- cell_dcv_cluster_share_by_type_fafb --------------------------------------------------
-# RANKED BY PAIR CORRELATION g0, NOT BY PACKET SHARE. The packet share is a significance-test output: it rises with a
+# ranked by pair correlation g0, not by packet share. The packet share is a significance-test output: it rises with a
 # neuron's DCV count (Spearman 0.69 per neuron, 0.22 for g0), so ranking types on it would rank DCV count. g0 is an effect size:
 # off-synapse NP-DCV pairs within 0.5 um along the cable over the exact uniform expectation (1 = uniform placement).
 # Packets stay the unit for the exemplars (3d, e) and the shares in 3(f).
-# LABELS, by rule: the 3(e) exemplar (FB1A) and every named type of 3(f) that is in this ranking.
+# Labels, by rule: the 3(e) exemplar (FB1A) and every named type of 3(f) that is in this ranking.
 ph <- pkT |> filter(!(truncation_risk %in% c("True","TRUE",TRUE)), !is.na(g0)) |>
   arrange(desc(g0)) |>
   mutate(rank = row_number(), pp = 100*share, pc = 100*share_cal, pn = 100*share_null,
@@ -510,7 +506,7 @@ p_rank <- ggplot(ph, aes(rank, g0)) + theme_house() +
                segment.colour = CM, min.segment.length = 0, box.padding = 0.4, point.padding = 0.3,
                fontface = nm_face, colour = "black",
                # left half: right and slightly up (an upward nudge past the axis limit makes ggrepel drop the label,
-               # which lost FB1A on the first build); right half: left and down. nudge_y in log10 units.
+               # which can lose FB1A); right half: left and down. nudge_y in log10 units.
                nudge_x = c(ifelse(lab_up, 140, -90), rep(0, nrow(ph))),
                nudge_y = c(ifelse(lab_up, 0.08, -0.25), rep(0, nrow(ph))), max.overlaps = Inf) +
   scale_colour_manual(values = setNames(c(CP, CK), c("neuropeptide reported","no reported neuropeptide")), name = NULL,
@@ -532,7 +528,7 @@ p_rank <- ggplot(ph, aes(rank, g0)) + theme_house() +
 save_panel(p_rank, "cell_dcv_cluster_share_by_type_fafb", axis_one_line = TRUE, sw(6), 4.4, fig = FIG, h_main = hm(2.15))
 
 # ---- cell_dcv_cargo_location_exemplars_fafb -----------------------------------------------
-# CELL TYPES, NOT CONNECTIVITY TYPES (house rule, ASB 2026-09-28): s-LNv = s-LNv_a + s-LNv_b, lLN2P = lLN2P_b + lLN2P_c,
+# cell types, not connectivity types: s-LNv = s-LNv_a + s-LNv_b, lLN2P = lLN2P_b + lLN2P_c,
 # pooled over the members' neurons. Per named type: the share of off-synapse NP-DCVs in packets (median over neurons),
 # beyond calibre, and chance. Above them every cell type with a neuron in the cohort, by super class (median over its
 # types of each type's median; super classes with >= 5 types). Truncation flag: TRUE if any member has it.
@@ -565,7 +561,7 @@ SC <- pkN |> dplyr::filter(!is.na(super_class), super_class != "") |>
                 lab = sprintf("%s (%s types)", sub(" intrinsic$", "", gsub("_", " ", super_class)), format(n, big.mark = ",", trim = TRUE)))
 ON <- dplyr::bind_rows(SC[, c("cell_type", "n", "obs", "cal", "null", "pos", "trunc", "rich", "lab", "grp")], ON)
 ON$lab <- factor(ON$lab, levels = rev(ON$lab))
-# y labels as plotmath so a DCV-rich type's NAME (not its count) is bold
+# y labels as plotmath so a DCV-rich type's name (not its count) is bold
 .ex_rich <- setNames(ON$rich, as.character(ON$lab)); .ex_name <- setNames(ON$cell_type, as.character(ON$lab))
 .ex_ylab <- function(b) parse(text = vapply(b, function(l) {
   q <- function(x) deparse(x)
@@ -599,34 +595,33 @@ p_exem <- ggplot(ON, aes(y = lab)) + theme_house() +
 save_panel(p_exem, "cell_dcv_cargo_location_exemplars_fafb", axis_one_line = TRUE, sw(6), 4.6, fig = FIG, h_main = hm(2.15))
 
 # ---- cell_dcv_partner_contrasts_fafb ------------------------------------------------------
-# MANY CELL TYPES, NOT FIVE CONTRASTS (ASB, 2026-09-17: *"In i, seems like we should have more
-# cell types"*). The old panel drew five hand-picked contrasts from three types (EPG, EL, Pm09),
-# which is an existence proof rather than a survey. This draws one row per CELL TYPE for the
+# Many cell types, not five contrasts.
+# which is an existence proof rather than a survey. This draws one row per cell type for the
 # strongest FDR-passing partner contrasts in the census, so the reader sees how widespread the
 # effect is and which types carry it.
 #
-# NO SPATIAL NULL: partner identity is not tested against positionally permuted labels. This panel
+# No spatial NULL: partner identity is not tested against positionally permuted labels. This panel
 # and S11(e) read data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv, written by the type stage of
-# python/presynapse/partner_load_contrast.py on (g)'s own unit: one presynaptic neuron, one partner CELL type
+# python/presynapse/partner_load_contrast.py on (g)'s own unit: one presynaptic neuron, one partner cell type
 # (connectivity types pooled), one compartment, >= 10 synapses, mean load per synapse.
 #
-# THE TEST is a Kruskal-Wallis across partner types of each connection's load against its own
+# The test is a Kruskal-Wallis across partner types of each connection's load against its own
 # neuron's median connection, over the type's neurons; a partner is tested only if >= 2 member
-# neurons reach it, so a significant type is one whose COPIES load the same partners high and the
+# neurons reach it, so a significant type is one whose copies load the same partners high and the
 # same partners low. BH over types. Nothing is permuted and no position enters.
 #
-# SELECTION, stated because a top-versus-bottom span is a maximum over many partners and so is
+# Selection, stated because a top-versus-bottom span is a maximum over many partners and so is
 # optimistically selected by construction: types with >= 5 DCV-rich neurons whose targeting clears
 # BH q < 0.05, ranked by the p10-p90 fold across their own partner types (not max/min). The 14 with
 # the largest fold are drawn (all of them when fewer qualify); the full list is in the sidecar.
 #
-# THE MARKER: filled = the partner effect ALSO clears BH q < 0.05 within a single compartment
+# The marker: filled = the partner effect also clears BH q < 0.05 within a single compartment
 # (axon or dendrite alone, centred within neuron x compartment), so it is not the axon/dendrite
 # split relabelled.
 TT_FILE <- "data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv"
 if (!file.exists(TT_FILE)) stop(TT_FILE, " is absent -- run python/presynapse/partner_load_contrast.py first.")
-# DCV-RICH here is the producer's call: type median soma NP-DCV density above the FAFB NP cut.
-# EFFERENT RULE (rule 17b): the producer drops flow == efferent presynaptic neurons before the type stage and records the
+# DCV-rich here is the producer's call: type median soma NP-DCV density above the FAFB NP cut.
+# Efferent rule (rule 17b): the producer drops flow == efferent presynaptic neurons before the type stage and records the
 # count in its summary JSON (written by the same run); the line is carried into both sidecars below.
 .pl_json <- "data/fafb/fafb_783_partner_load_summary.json"
 .pl_eff <- if (file.exists(.pl_json)) jsonlite::fromJSON(.pl_json)$efferent_excluded else NULL
@@ -637,8 +632,8 @@ PL_EFF_LINE <- sprintf(paste("Efferent rule (ASB 2026-11-19; python/common/presy
                              "axons leave the dataset, so their own presynapses are incomplete."),
                        .pl_eff$n_neurons, .pl_eff$n_types, paste(.pl_eff$types, collapse = ", "))
 .tt <- read.csv(TT_FILE, stringsAsFactors = FALSE)
-# pandas writes booleans as "True"/"False", which read.csv leaves as CHARACTER -- and `"True" %in%
-# TRUE` is FALSE, so an unconverted column silently counts zero (it did, on the first build).
+# pandas writes booleans as "True"/"False", which read.csv leaves as character -- and `"True" %in%
+# TRUE` is FALSE, so an unconverted column silently counts zero.
 .as_lgl <- function(x) { if (is.logical(x)) return(x)
   if (!all(x %in% c("True", "False", NA))) stop("not a pandas boolean column: ", paste(unique(x), collapse = ","))
   x == "True" }
@@ -648,7 +643,7 @@ for (.b in c("within_one_compartment", "compartment_route_available", "compartme
 N_QUALIFY <- nrow(.q)
 if (N_QUALIFY == 0) stop("cell_dcv_partner_contrasts_fafb: no type qualifies -- nothing to draw.")
 N_WITHIN  <- sum(.q$within_one_compartment %in% TRUE)
-# pcf is the FULL qualifying ranking that the sidecar carries -- built from the census so it
+# pcf is the full qualifying ranking that the sidecar carries -- built from the census so it
 # cannot drift from the selection rule above. Column order is load-bearing: numbers.R parses
 # the first five columns of each printed row.
 pcf <- .q[order(-.q$fold_p10_p90),
@@ -663,7 +658,7 @@ pc <- head(pcf, N_DRAW) |>
             top = top_partner_type, bottom = bottom_partner_type,
             within = within_one_compartment %in% TRUE) |>
   # grouped connectivity types ("SMP292,SMP293,SMP584") are abbreviated to the first name + the count of the
-  # rest; the full list is in the stats sidecar (aesthetic review S11d)
+  # rest; the full list is in the stats sidecar
   mutate(lab = sprintf("%s: %s / %s", .hx_grp(cell_type), .hx_grp(top), .hx_grp(bottom))) |>
   arrange(fold) |>
   mutate(lab = factor(lab, levels = lab))
@@ -672,10 +667,10 @@ p_part <- ggplot(pc, aes(fold, lab)) + theme_house() +
   geom_segment(aes(x = 1, xend = fold, yend = lab), colour = CL, linewidth = 0.4) +
   geom_point(aes(fill = within), shape = 21, colour = CK, stroke = 0.3, size = 1.9) +
   # "%.1f\u00d7", not fmt_fold(): fmt_fold(3) prints "3.000\u00d7" (library request filed)
-  # no per-point fold labels (S12 aesthetic review 2026-11-04): they repeated the x axis; the folds are in the sidecar
-  # HOUSE STYLE: "also clears FDR within one compartment" is a second, binary channel on a
+  # no per-point fold labels: they repeated the x axis; the folds are in the sidecar
+  # house style: "also clears FDR within one compartment" is a second, binary channel on a
   # lollipop -- filled dark grey vs hollow (recipe step 4), not a hue.
-  # filled vs hollow is keyed on the panel (aesthetic review S11d)
+  # filled vs hollow is keyed on the panel
   scale_fill_manual(values = c(`TRUE` = house_col("mark_dark"), `FALSE` = "white"), name = NULL,
                     breaks = c("TRUE", "FALSE"),
                     labels = c(`TRUE` = "also within one compartment", `FALSE` = "pooled only"),
@@ -695,32 +690,32 @@ p_part <- ggplot(pc, aes(fold, lab)) + theme_house() +
          pc$cell_type[nrow(pc)], pc$fold[nrow(pc)], pc$top[nrow(pc)], pc$bottom[nrow(pc)],
          pc$n_partners[nrow(pc)]),
        x = "fold difference in DCV load", y = NULL) + NOGRID
-  # (the 8.5-pt axis.text.y override is retired: theme_house() sets ticks at 6 pt printed, above the floor)
-# h_main IS SET BY THE PAGE, NOT BY TASTE, and it took three tries because the obvious
+  # (theme_house() sets ticks at 6 pt printed, above the floor)
+# h_main is set by the page, not by taste, and it took three tries because the obvious
 # arithmetic is wrong twice over. (i) shares the last two design rows with (h) while (j) spans
 # both, so rows 4+5 must sum to at least (j)'s own allocation or patchwork scales (j) down and
 # its text with it -- figure_3()'s .span_ok guard refuses to build in that case.
-#   1. A row's ALLOCATION is rows_in(row_h()), i.e. the ink MINUS the tag margin, so asking for
+#   1. A row's allocation is rows_in(row_h()), i.e. the ink minus the tag margin, so asking for
 #      a 1.715 in allocation needs more than 1.715 in of ink.
-#   2. asp() is NOT the saved width/height ratio. Measured: this panel at 5.48 x 2.88 in
+#   2. asp() is not the saved width/height ratio. Measured: this panel at 5.48 x 2.88 in
 #      reports asp 2.116, not 1.903 -- a factor of 1.112, which is the tag margin panel() adds
 #      to the height before taking the ratio. A closed form built on w/h undershoots by 11%.
 # Solving the measured relation alloc = 0.5623 * h_saved - 0.0694 for the 1.715 in that
 # (j)'s 3.110 in leaves after (h)'s 1.395 in gives h_saved >= 3.173 in; hm(2.00) is that plus
 # 0.015 in. Re-saving (h) or (j) invalidates this -- the guard will say so.
-# 2.00 -> 1.972 (S12 review 2026-11-04): x axis level with (e), cell_dcv_axon_dendrite_channel_fafb, without growing the row
+# 2.00 -> 1.972: x axis level with (e), cell_dcv_axon_dendrite_channel_fafb, without growing the row
 save_panel(p_part, "cell_dcv_partner_contrasts_fafb", axis_one_line = TRUE, sw(6), 4.6, fig = FIG, h_main = hm(1.972))
 
 # =============================================================================
-# SUPPLEMENT (same figure_3 directory, beside its parent page)
+# Supplement (same figure_3 directory, beside its parent page)
 # =============================================================================
 
 # ---- cell_dcv_placement_axes_fafb ---------------------------------------------------------
 RRt <- read.csv(file.path(RV, "presynapse/axis_rel_rate.csv"), stringsAsFactors = FALSE)
-# NUMERIC AXES (ASB 2026-10-16: "in figure 3d, we do need numeric X axes"; chose numeric ticks on the same
+# Numeric axes (numeric ticks on the same
 # bins). O2's O12 (data/derived/presynapse/placement_axes_numeric.csv) recovered the producer and gave each bin's median
-# value per compartment. It also found the bins are NOT per-neuron fifths, as this panel used to say:
-# radius and distance are equal-cable quintiles of the POOLED cohort, Strahler is raw orders 1-5+, and
+# value per compartment. The bins are not per-neuron fifths:
+# radius and distance are equal-cable quintiles of the pooled cohort, Strahler is raw orders 1-5+, and
 # normalised order is fixed 0.2 steps of (S-1)/(S_max-1). Radius is the SWC node radius; its absolute
 # calibration is unverified (O12 caveat 3), so the facet says so.
 nm_ax <- c(log_r = "cable radius (nm, uncalibrated)", strahler = "branch order (Strahler)",
@@ -748,13 +743,13 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
   house_text(data = dlab, aes(label = as.character(comp)), hjust = -0.22, pt = HOUSE_PT$title, show.legend = FALSE) +
   house_text(data = xlab, aes(x = quintile, y = y, label = lab, colour = comp_col), inherit.aes = FALSE,
              show.legend = FALSE) +
-  # log ticks on the FIRST facet only, beside the one drawn y axis (S13 review 2026-11-04); a tick stack in every
+  # log ticks on the first facet only, beside the one drawn y axis; a tick stack in every
   # facet of the strip read as data marks
   (function() { lt <- logticks_paper("l"); lt$data <- data.frame(pred = factor(nm_ax[["log_r"]], levels = unname(nm_ax))); lt })() +
   facet_wrap(~ pred, nrow = 1) +
   scale_colour_manual(values = c(axon = CA, dendrite = CD, both = CM), guide = "none") +
   scale_y_log10(breaks = c(0.1,0.25,0.5,1,2,4), labels = c("0.1","0.25","0.5","1","2","4"),
-                expand = expansion(mult = c(0.04, 0.10))) +   # 0.30 -> 0.04 (S13 review 2026-11-04): a 0.3 in dead band sat under the bin numbers
+                expand = expansion(mult = c(0.04, 0.10))) +   # 0.30 -> 0.04: a 0.3 in dead band sat under the bin numbers
   scale_x_continuous(breaks = NULL, expand = expansion(c(0.10, 0.45))) +
   labs(title = "DCV placement follows cable caliber, not branch order or distance from the soma",
        subtitle = sprintf(paste("Rate of DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:",
@@ -769,28 +764,28 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
          sg("log_r","axon"), sg("log_r","dendrite"), sg("strahler","axon"), sg("strahler","dendrite"),
          sg("geo_um","axon"), sg("geo_um","dendrite"), sg("norm_str","axon"), sg("norm_str","dendrite")),
        x = "bin (median value)",
-       # 36 characters where ~21 fit this 2.75 in run -- and the embedded newline does NOT help,
+       # 36 characters where ~21 fit this 2.75 in run -- and the embedded newline does not help,
        # because `axis_one_line = TRUE` collapses it. Shortened rather than grown: the subtitle
        # already says "relative to that neuron's average" in full, so the axis loses no meaning,
        # and the alternative (36/21 x 2.75 = 4.7 in of run) would have nearly doubled a
        # four-facet strip's height to carry a label the subtitle already carries.
-       y = "relative DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles (ASB 2026-11-09)
-  # facet titles plain, not bold (ASB 2026-11-03, S13a)
+       y = "relative DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles
+  # facet titles plain, not bold
   theme(panel.spacing.x = unit(.pu(5), "pt"), strip.text = element_text(face = "plain")) + NOGRID
-save_panel(p_axes, "cell_dcv_placement_axes_fafb", axis_one_line = TRUE, sw(12), 4.6, fig = FIG, h_main = hm(1.60))   # 1.72 -> 1.60 with the smaller lower expansion (S13 review 2026-11-04)
+save_panel(p_axes, "cell_dcv_placement_axes_fafb", axis_one_line = TRUE, sw(12), 4.6, fig = FIG, h_main = hm(1.60))   # 1.72 -> 1.60 with the smaller lower expansion
 
 
 # ---- cell_dcv_partner_mechanism_counts_fafb -----------------------------------------------
-# Same table as (h), same test, rebuilt without the spatial null (ASB D3, 2026-10-15). ONE
-# classification now: the old permissive/strict pair existed because the old compartment call
+# Same table as (h), same test, rebuilt without the spatial null. One
+# classification: the permissive/strict pair is not needed because the compartment call
 # had two non-equivalent versions. Here the compartment route is a Mann-Whitney of axonal vs
 # dendritic connections (each against its neuron's median), BH over types, and it is only
-# AVAILABLE when the type uses both compartments (>= 50 synapses each) and >= half its partner
+# available when the type uses both compartments (>= 50 synapses each) and >= half its partner
 # types are compartment-exclusive -- otherwise the split cannot be what separates partners.
 tg <- .tt
 cls <- c("within_compartment_only","both","compartment_only","neither")
 cl_lab <- c("partner identity only,\nwithin one compartment","both routes",
-            "the axon/dendrite\nsplit only","no detectable\npartner preference")   # not first person (S12 review 2026-11-04)
+            "the axon/dendrite\nsplit only","no detectable\npartner preference")   # not first person
 v <- table(factor(tg$mech_class, levels = cls))
 N_AVAIL <- sum(tg$compartment_route_available %in% TRUE)
 md <- data.frame(cls = factor(cl_lab, levels = rev(cl_lab)), n = as.integer(v))
@@ -807,7 +802,7 @@ p_mech <- ggplot(md, aes(n, cls)) + theme_house(legend = "none") +
          "separate partners within a compartment alone, %d do both and %d show no partner preference detectable at this depth."),
          nrow(tg), N_AVAIL, v[["compartment_only"]], v[["within_compartment_only"]], v[["both"]], v[["neither"]]),
        x = "number of DCV-rich presynaptic cell types", y = NULL) + NOGRID
-# This is the CONTROL for figure 3(i)/(j). The first objection to "one presynaptic type loads
+# This is the control for figure 3(i)/(j). The first objection to "one presynaptic type loads
 # one named partner and starves another" is that it is the axon/dendrite difference relabelled,
 # and this panel is the answer. Half width: it shares (k)'s row.
 save_panel(p_mech, "cell_dcv_partner_mechanism_counts_fafb", axis_one_line = TRUE, sw(6), 4.4, fig = FIG, h_main = hm(1.57))
@@ -817,21 +812,21 @@ save_panel(p_mech, "cell_dcv_partner_mechanism_counts_fafb", axis_one_line = TRU
 # -----------------------------------------------------------------------------
 # No checker requires these, but this is where the repo puts the numbers a legend quotes (49 of
 # them under figures/*/links), and these legends quote about forty. Writing them here means the
-# legend text and the checkable numbers come from ONE run over the same tables, so they cannot
+# legend text and the checkable numbers come from one run over the same tables, so they cannot
 # drift apart the way a hand-maintained legend does.
 # =============================================================================
-# NP-DCVs ONLY (ASB 2026-11-09: every figure 3 analysis is on NP-DCVs). The three tables these sidecars describe
-# (decay, transit, axes) were written by O2 run fig3_np_rebuild/run_final_20261107, whose detection table IS the NP-only
-# table; they were reproduced with an explicit is_np filter.
+# NP-DCVs only (every figure 3 analysis is on NP-DCVs). The three tables these sidecars describe
+# (decay, transit, axes) come from O2 run fig3_np_rebuild/run_final_20261107, whose detection table is the NP-only
+# table, reproduced with an explicit is_np filter.
 NP_LINE <- "NP-DCVs only (is_np, cut033)"
 NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin under the final call (flags",
                 "detection_np_flag_fig3final_fafbcellcore3.parquet, log2 cut 0.33); O2 run fig3_np_rebuild/run_final_20261107;",
                 "reproduced with an explicit is_np filter.")
 .stats <- function(stem, header, lines, table = NULL) {
   p <- file.path("figures", FIG, "links", paste0(stem, "_stats.txt"))
-  # `table` appends a full ranking beneath the prose. A panel that draws a SUBSET and says so in
+  # `table` appends a full ranking beneath the prose. A panel that draws a subset and says so in
   # its subtitle owes the reader the whole list here -- the contrast panel promised "full ranking
-  # in the sidecar" while the sidecar still carried the five retired hand-picked contrasts.
+  # in the sidecar", so the sidecar carries the current contrasts.
   tab <- character()
   if (!is.null(table))
     tab <- c("", strrep("-", 60), sprintf("FULL RANKING (%d rows)", nrow(table)), "",
@@ -873,7 +868,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
 
 .stats("cell_dcv_transit_excess_fafb",
   paste(NP_LINE, "-- is the away-from-presynapse NP-DCV pool on soma-to-presynapse transit cable? (FAFB v2)"),
-  # NO PADDING IN THESE LINES, deliberately. figure_3()'s `lead` PARSES this sidecar with
+  # No padding in these lines, deliberately. figure_3()'s `lead` parses this sidecar with
   # `^dendrite median [+-][0-9.]+, ([0-9.]+)% of .*$` rather than carrying a typed literal, so a
   # cosmetic "%-16s" column alignment here makes the whole page refuse to assemble. The parse is
   # the contract between this panel and its legend; alignment is not worth breaking it for.
@@ -1023,8 +1018,8 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
 .stats("cell_dcv_partner_mechanism_counts_fafb",
   "How each DCV-rich presynaptic type separates its partners (FAFB v2)",
   c(sprintf("%d testable types.", nrow(tg)), "",
-    # 'permissive' is kept as a TOKEN ONLY: numbers.R's s12e_* parser matches "<label> permissive N".
-    # There is ONE criterion; there is no strict/permissive pair.
+    # 'permissive' is kept as a token only: numbers.R's s12e_* parser matches "<label> permissive N".
+    # There is one criterion; there is no strict/permissive pair.
     sprintf("%-28s permissive %4d   (one criterion; the word is kept for numbers.R's parser)",
             c("partner identity only","both routes","axon/dendrite split only","no detectable preference"),
             as.integer(v)),

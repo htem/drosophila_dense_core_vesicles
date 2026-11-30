@@ -1,20 +1,16 @@
-# RECOVERED 2026-11-14 for release provenance.
 # Produces: data/derived/single_cell/peptide_diversity.csv.  Run: python3 python/single_cell/peptide_diversity.py
-# Source: the Claude Science artifact store, artifact d4f11500-b645-4fe6-9faa-9c0436291608 version 7eb72699-28de-483d-a42a-dba72687746a, which is
-# BYTE-IDENTICAL (md5) to the committed data/derived/single_cell/peptide_diversity.csv. The code below is that artifact's extracted lineage
-# (producing session frame 3679e900-6c4d-41b5-8444-cdb909807b78, kernel env "dcv"), copied verbatim: it is the code that ran, not a rewrite.
-# Not re-runnable from a public checkout: its mosquito-cord extract (handoff/t011_*) is a gitignored session intermediate.
+# This is the code that produced the committed CSV (byte-identical output).
+# Not re-runnable from a public checkout: its mosquito-cord extract (handoff/t011_*) is a gitignored intermediate.
 # Paths resolve through repo_file(), dcv_path("cachero_root") and singlecell_root(); the output goes to data/derived/.
 # Three reads of spider tables (review/dist_spider.csv, surv_spider_family.csv,
-# dist_spider_family.csv) were dropped: no value from them reached the output (the spider rows are typed constants).
-# The computation is otherwise unchanged.
+# dist_spider_family.csv) are not read: no value from them reaches the output (the spider rows are typed constants).
 # Inputs:
 #   (repo)  data/single_cell/cachero_percell_peptides.csv.gz (python/single_cell/cachero_percell_peptides.py), data/reference/np_gene_panel.csv.
 #   (derived from public) cachero_banc_hemilineage_metrics_join.csv in cachero_root (default
 #           <singlecell_root>/cachero_2026_et_al; written by R/figures/panels_cachero_metric_comparison.R; a pinned copy is
 #           data/derived/single_cell/cachero_banc_hemilineage_metrics_join_pin.csv), and kurmangaliyev_percell_np.csv.gz in
 #           <singlecell_root>/GSE156455_kurmangaliyev_2020_et_al/ (python/single_cell/optic_lobe_np_rich.py, from GEO GSE156455).
-#   (not public) handoff/t011_cols.npy, t011_cols_meta.json, t011_obs.json: the session's extract of the UCSC Cell Browser
+#   (not public) handoff/t011_cols.npy, t011_cols_meta.json, t011_obs.json: an extract of the UCSC Cell Browser
 #           mosquito/t011/t011.h5ad (Goldman et al. 2025, public); python/dcv_appearance/pooled_pmf.py streams the same extract.
 #
 import numpy as np
@@ -81,7 +77,7 @@ fo_full = (Pd_o > 0).sum(1)
 Do = (Pd_o > 0).T
 fo_m = matched(Do, seed=11)
 
-# Mosquito ganglia data (not public files: gitignored session intermediates, see header)
+# Mosquito ganglia data (not public files: gitignored intermediates, see header)
 import json
 T = np.load(repo_file("handoff", "t011_cols.npy"))
 TM = json.load(open(repo_file("handoff", "t011_cols_meta.json")))

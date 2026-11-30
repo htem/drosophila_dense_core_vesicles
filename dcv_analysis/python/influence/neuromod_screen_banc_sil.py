@@ -12,7 +12,7 @@ settings/influence_convention.csv:
             not sources: their axons leave the volume, so their own postsynaptic partners are incomplete. A type
             with no non-efferent neuron gets status 'efferent excluded' and is not solved or drawn; efferents stay
             as targets and as partners of other types
-  gain      x gain_top on the partners' inputs, D_g @ W_k (ASB decision D1)
+  gain      x gain_top on the partners' inputs, D_g @ W_k
   gate      rho(W_k') < 1 for every channel; one radius on the unsilenced gained operator bounds them all
             (non-negative principal submatrices), so only types failing it are measured per channel; any
             channel >= 1 marks the type 'unstable' (not solved, still listed)

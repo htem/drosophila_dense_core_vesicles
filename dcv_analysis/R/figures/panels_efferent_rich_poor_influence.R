@@ -1,18 +1,17 @@
 ###########################################################################
 ####  Sensory drive onto the 20 most and 20 least DCV-rich efferents   ####
 ###########################################################################
-# COMPUTE HELPERS ONLY, kept for R/text/numbers.R (s21_rich_poor_* rows), which sys.sources this file
-# and calls .erpi_stats(.erpi_influence(), .erpi_density()) and reads ERPI_ALPHA. The panel it drew,
-# `soma_dcv_efferent_rich_poor_influence_banc`, is on no page.
+# Compute helpers only, for R/text/numbers.R (s21_rich_poor_* rows), which sys.sources this file
+# and calls .erpi_stats(.erpi_influence(), .erpi_density()) and reads ERPI_ALPHA. It draws no panel.
 # Mean sensory influence, by modality, onto the 20 most and 20 least soma-DCV-dense efferent
 # neurons in each of four cells: (motor | neuroendocrine) x (central brain | nerve cord).
 # Input: data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv
 # (adjusted influence per sensory sub-class), the BANC annotation cache, banc.dcv.
 #
-# Caveat: a 20-vs-20 per-NEURON rank is not the paper's DCV-rich call (a cell-type median vs the
-# stored threshold), and binary rich/poor splits have not been robust in this project. The only
-# quotable result is the CONTINUOUS one: Spearman rho of density vs influence over every scored
-# neuron, reported per row with whether the 20-vs-20 difference agrees in sign.
+# Caveat: a 20-vs-20 per-neuron rank is not the paper's DCV-rich call (a cell-type median vs the
+# stored threshold), and binary rich/poor splits are not robust. The quotable result is the continuous
+# one: Spearman rho of density vs influence over every scored neuron, reported per row with whether the
+# 20-vs-20 difference agrees in sign.
 #
 # The 107 sensory sub-classes are mapped to modalities by majority `cell_function` of their
 # own members, with the same recode as python/influence/endocrine_sensory_modality.py.
@@ -22,7 +21,7 @@
 # No log1p is applied: the input is adjusted influence, already log-scaled
 # (.assert_adjusted_influence checks it).
 #
-# select() is always qualified: startup.R attaches MASS after dplyr, which masks it.
+# select() is always qualified: startup.R attaches mass after dplyr, which masks it.
 suppressMessages({ library(dplyr) })
 
 
@@ -184,10 +183,10 @@ ERPI_ENTERIC_PARTS   <- c("pharynx", "anterior_digestive_tract", "hemolymph", "c
                                        use = "complete.obs")),
       n_cont = dplyr::n(), .groups = "drop")
 
-  # Display x = each modality's SHARE of that group's total sensory influence (ASB, 2026-09-28),
-  # normalised within klass x region x group. Absolute influence differs by orders of magnitude
-  # between modalities, which hid the rich/poor gap. Applied after the tests, which use the
-  # unnormalised values, so it changes readability only.
+  # Display x = each modality's share of that group's total sensory influence,
+  # normalised within klass x region x group: absolute influence differs by orders of magnitude
+  # between modalities. Applied after the tests, which use the unnormalised values, so it changes
+  # readability only.
   means <- means %>%
     dplyr::group_by(.data$klass, .data$region, .data$group) %>%
     dplyr::mutate(tot = sum(.data$m, na.rm = TRUE),

@@ -20,7 +20,7 @@ gcs_data_path <- "gs://brain-and-nerve-cord_exports/processed_data"
 })
 
 #' Session-local mesh cache directory (under tempdir(); never inside the repo). Meshes stream from
-#' GCS (ASB, 2026-09-29); this only avoids re-fetching within one build. DCV_MESH_CACHE overrides it
+#' GCS; this only avoids re-fetching within one build. DCV_MESH_CACHE overrides it
 #' with a persistent path and warns once: for transient fetch failures use the retries in
 #' cluster_meshes_fetch() instead.
 dcv_mesh_cache <- function(dataset = NULL, create = TRUE) {

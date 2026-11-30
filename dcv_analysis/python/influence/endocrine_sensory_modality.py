@@ -96,7 +96,7 @@ dcv = dcv.drop(columns="np_share")
 m = ann.merge(dcv, on="nucleus_id", how="left")
 
 # Soma-DCV exclusion: flow == "afferent" has no soma in the volume. Sensory neurons with
-# in-volume somata (AC, SNpp54) keep their score (ASB 2026-10-19).
+# in-volume somata (AC, SNpp54) keep their score.
 no_soma = m["flow"] == "afferent"
 m.loc[no_soma, ["banc_soma_dcv_density", "banc_soma_np_dcv_density"]] = np.nan
 

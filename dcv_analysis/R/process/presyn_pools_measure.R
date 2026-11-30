@@ -21,7 +21,7 @@
 # Compartments: pnl = primary neurite + linker (labels 7, 4), axon 2, dendrite 3, and `arbour` = all four labels.
 #
 # STAGES
-#   cohort  (laptop; needs fafb.meta, banc.dcv)  Rscript R/process/presyn_pools_measure.R cohort
+#   cohort  (local; needs fafb.meta, banc.dcv)  Rscript R/process/presyn_pools_measure.R cohort
 #           -> data/derived/presynapse/presyn_pools_cohort.csv. ONE RULE in both datasets: every neuron of a soma DCV-rich CELL TYPE
 #           (connectivity types `_[a-z]` pooled; median soma DCV density over the type's neurons > the dataset's
 #           threshold in data/thresholds/peptidergic_threshold.rds, .cxm_dcv_rich's rule) with >= 100 NP-DCVs on the final call
@@ -40,7 +40,7 @@
 #           (copied to data/derived/ by hand)
 #
 # INPUTS (O2 defaults; override with env vars F3R_<DS>_{DET,SYN,SWC})
-#   FAFB NP-DCVs  connectomes/fafb/cell_dcv_v2_20261027/fafb_783_cell_dcv_v2_detections.parquet (10-27 pin, one row per
+#   FAFB NP-DCVs  connectomes/fafb/cell_dcv_v2_20261027/fafb_783_cell_dcv_v2_detections.parquet (pinned export, one row per
 #                 detection) x is_np of $DCV_SSL_DATA1/fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet
 #                 (the final NP call; the same flags the figure-3 final run cut its NP tables and a5 cache from)
 #   BANC NP-DCVs  $DCV_SSL_DATA1/fig3_np_rebuild/run_final_20261107/np/banc_888_cell_dcv_v2.parquet (per section)
@@ -268,8 +268,7 @@ one_neuron <- function(rid, D, Sx, swc_path) {
       r_med_elig_nm = if (any(pk & elig)) stats::median(pc$r[pk & elig]) else NA_real_,
       r_med_near_nm = if (any(pk & !elig)) stats::median(pc$r[pk & !elig]) else NA_real_)
   }))
-  # STRATA for the calibre-matched enhancement ratio (coordinator request 2026-11-08, after Robinson et al. 2016 Biophys J
-  # 111:852; band definitions binding from the user the same day). Each NP-DCV is classed by ITS OWN Euclidean distance d
+  # STRATA for the calibre-matched enhancement ratio (after Robinson et al. 2016 Biophys J 111:852). Each NP-DCV is classed by ITS OWN Euclidean distance d
   # to the nearest own presynaptic point:
   #   band 1  AT THE ACTIVE ZONE     d <= 0.2 um   (sensitivity: d <= 0.1 um, d <= 0.3 um)
   #   band 2  PERISYNAPTIC           0.2 < d <= 1 um
@@ -307,8 +306,8 @@ one_neuron <- function(rid, D, Sx, swc_path) {
   rows[, `:=`(n_az100 = vapply(COMPS[comp], function(L) sum(syn & lk %in% L & d2p <= 100), 0),
               n_az    = vapply(COMPS[comp], function(L) sum(syn & lk %in% L & d2p <= 200), 0),
               n_az300 = vapply(COMPS[comp], function(L) sum(syn & lk %in% L & d2p <= 300), 0))]
-  rows[, n_perisyn := n_syn - n_az]   # band 2 (0.2-1 um); NOT n_peri_soma below
-  # PRESYNAPSE-CENTRED view, Longden et al.'s bands for mitochondria (coordinator, 2026-11-08): for each own presynaptic
+  rows[, n_perisyn := n_syn - n_az]   # band 2 (0.2-1 um); not n_peri_soma below
+  # PRESYNAPSE-CENTRED view, Longden et al.'s bands for mitochondria: for each own presynaptic
   # point, the distance to the nearest own arbour NP-DCV (soma-excluded); count of presynapse rows per band, by the
   # presynapse's compartment. Bands < 0.2 / 0.2-1 / 1-3 / > 3 um.
   dP <- if (any(arb)) nn1(D[arb, , drop = FALSE], Sx)$d else rep(Inf, nrow(Sx))

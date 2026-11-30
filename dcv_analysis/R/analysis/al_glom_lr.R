@@ -6,7 +6,7 @@
 # Track al_glom_lr. The biology should be stereotyped,
 # so poor left-right agreement of glomerulus-level NP-DCV loading means the metric or the normalisation is suspect.
 #   /Library/Frameworks/R.framework/Resources/bin/Rscript R/analysis/al_glom_lr.R
-# DATA  as R/analysis/al_tbar_load_glom_estimators.R (v11): uniglomerular-PN dendritic T-bar sites (PNs >= 30 AL rows) with >= 1
+# DATA  as R/analysis/al_tbar_load_glom_estimators.R: uniglomerular-PN dendritic T-bar sites (PNs >= 30 AL rows) with >= 1
 #       identified partner; RN site = >= 1 receptor-neuron partner row; load_250 = sum exp(-d / 250 nm) over the PN's own
 #       NP-DCVs (final-chain cut033 core3 flags); glomerulus = uPN type; copy = glomerulus x dataset x side, entering with
 #       >= MIN_RN RN sites. The same copies for every estimator.
@@ -15,10 +15,10 @@
 #   vol      volume-expected O/E: the expected load of an RN T-bar = its K250 (O2 R/process/al_glom_lr_calibre.R: cytoplasm within
 #            ~2 um weighted exp(-d / 250 nm), from the PN's SWC radii) x the PN's load per unit K250 at its other T-bars. Sites > 1.5 um
 #            from their skeleton or with K250 = 0 are dropped (BANC 5.6%, FAFB 0.1%). vol_wins: the same on the capped load.
-#   cal      calibre-matched O/E: strata = K250 quintiles within dataset (2026-11-10 morning: the T-bar-to-skeleton offset proxy,
-#            which is the same quantity as d_node, rho = 1; that run is in the report as "proxy"). wins_cal: capped load, K250 strata.
+#   cal      calibre-matched O/E: strata = K250 quintiles within dataset (the T-bar-to-skeleton offset proxy gives the same
+#            strata, rho = 1 with d_node; reported as "proxy"). wins_cal: capped load, K250 strata.
 #   pos      tuft-depth matched O/E: strata = terciles of geodesic distance from the SWC root, ranked within PN. pos_euc: the
-#            earlier Euclidean version (distance from the PN's dendritic-site centroid).
+#            Euclidean version (distance from the PN's dendritic-site centroid).
 #   nbr      clustering matched O/E: strata = terciles of the number of the PN's own T-bar sites within 1 um.
 #   calpos   calibre x position strata (5 x 3).
 #   occ      within-PN O/E of occupancy (>= 1 own NP-DCV <= 0.2 um; robust to heavy tails).
@@ -44,11 +44,11 @@
 # SETS    GLR_SET=np (default; figure 3) | all | non: the vesicle set whose load_250 / n_200 enter every estimator (other sets from
 #         O2 R/process/al_glom_lr_dcvsets.R -> data/derived/al_glom_lr/dcvsets/; outputs under data/derived/al_glom_lr/sets/<set>/<unit>/).
 # OUTPUTS data/derived/al_glom_lr/<unit>/: al_glom_lr_{copy,copy_se,rho,ceiling,pnsplit,controls,pn_scores,pn_pairs,varcomp,
-#         varcomp_by_dataset,covariates,asym,asym_test,dm6}.csv   (GLR_UNIT=type primary; GLR_UNIT=glom the v11 unit)
+#         varcomp_by_dataset,covariates,asym,asym_test,dm6}.csv   (GLR_UNIT=type primary; GLR_UNIT=glom per glomerulus)
 suppressMessages({ library(data.table); library(lme4); library(nabor) })
-UNIT <- Sys.getenv("GLR_UNIT", "type")   # type = uPN cell type (primary); glom = glomerulus, types pooled (v11 unit; 7 glomeruli pool 2 types)
+UNIT <- Sys.getenv("GLR_UNIT", "type")   # type = uPN cell type (primary); glom = glomerulus, types pooled (7 glomeruli pool 2 types)
 stopifnot(UNIT %in% c("type", "glom"))
-SET <- Sys.getenv("GLR_SET", "np")    # vesicle set (ASB 2026-11-10): np = NP-DCVs (figure 3); all = every DCV detection; non = non-NP only
+SET <- Sys.getenv("GLR_SET", "np")    # vesicle set: np = NP-DCVs (figure 3); all = every DCV detection; non = non-NP only
 stopifnot(SET %in% c("np", "all", "non"))
 OUT <- if (SET == "np") file.path("data/derived/al_glom_lr", UNIT) else file.path("data/derived/al_glom_lr/sets", SET, UNIT)
 OUT <- Sys.getenv("GLR_OUT", OUT); VSDIR <- Sys.getenv("GLR_DCVSETS_DIR", "data/derived/al_glom_lr/dcvsets"); IN <- "data/cache/al_tbar_load"; O2 <- "data/derived/al_tbar_load/o2_inputs"
@@ -73,8 +73,8 @@ if (SET != "np") {   # swap in the set's load and active-zone count from R/proce
   vs <- rbindlist(lapply(DSS, function(d) fread(file.path(VSDIR, sprintf("al_glom_lr_dcvsets_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
   s <- merge(s, vs[, !"pre"], by = c("dataset", "tbar_id"), all.x = TRUE)
   stopifnot(!anyNA(s$load_np))
-  # O2 run 4176d186 (2026-11-10): same detections (n_own = n_np for every PN), n_200 identical, load r = 0.9999999; 0.4% of FAFB
-  # sites differ by <= 0.09 (k = 256 boundary ties), so the check is on agreement, not bit identity
+  # The O2 recomputation has the same detections (n_own = n_np for every PN), identical n_200, load r = 0.9999999; 0.4% of
+  # FAFB sites differ by <= 0.09 (k = 256 boundary ties), so the check is on agreement, not bit identity
   chk <- s[, .(max_dload = max(abs(load_np - load_250)), share_dload_gt_1e3 = mean(abs(load_np - load_250) > 1e-3), r_load = stats::cor(load_np, load_250),
                share_n200_equal = mean(n200_np == n_200)), by = dataset]
   message("dcvsets np vs cache: ", paste(capture.output(print(chk)), collapse = " "))
@@ -84,7 +84,7 @@ if (SET != "np") {   # swap in the set's load and active-zone count from R/proce
 }
 s[, rn := as.integer(n_rn_rows > 0)]; s[, glom := if (UNIT == "type") type else sub("_[^_]*PN[0-9]*$", "", type)]; s[, occ := as.numeric(n_200 >= 1)]
 stopifnot(!anyNA(s$comp_offset_nm), all(s$side %in% c("left", "right")))
-# SWC geometry per site (O2 R/process/al_glom_lr_calibre.R, job 61e760aa, 2026-11-10): K250 = expected load_250 per unit NP-DCV
+# SWC geometry per site (R/process/al_glom_lr_calibre.R, on O2): K250 = expected load_250 per unit NP-DCV
 # density under a uniform-by-volume density in the PN's own cable; geo_um = geodesic distance from the SWC root (tuft depth)
 geo <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/calibre", sprintf("al_glom_lr_calibre_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
 s <- merge(s, geo[, .(dataset, tbar_id, K250, d_node, r_node, geo_um, leaf_um)], by = c("dataset", "tbar_id"), all.x = TRUE)

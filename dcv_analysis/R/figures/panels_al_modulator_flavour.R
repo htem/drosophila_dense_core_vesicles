@@ -1,7 +1,6 @@
 # ---- The flavour of each modulator's shift: is it the same odour space for each? ---------------
-# Figure 7 / S22 heatmap (ASB, 2026-10-02): for each antennal-lobe DCV-rich modulator, its shift at
-# the lateral horn per odour category (rows = (function, modality) pairs), z-scored WITHIN each
-# modulator so the fill shows the shape of its bias with magnitude removed (raw shifts mostly track
+# Figure 7 / S22 heatmap: for each antennal-lobe DCV-rich modulator, its shift at
+# the lateral horn per odour category (rows = (function, modality) pairs), z-scored within each
 # how many partners a modulator has). Per-modulator strength goes to the sidecar.
 # Finding: profiles largely share one odour space but are not identical (pairwise rho with bootstrap
 # CIs in data/derived/al_neuromod_profile_agreement.csv), and the shape is not a headroom artefact.
@@ -14,7 +13,7 @@ F6AL_FLAV_RV <- "data/derived/al_neuromod_odour_profiles.csv"   # the signed tab
 # Read one readout's odour-profile table and z-score each modulator's shifts; returns the long
 # table with factor-ordered modulator columns (Ward clustering of shapes) and category rows.
 # The table is chosen by f7al_rv() (panels_al_neuromodulation.R):
-#   knob = "tau" (primary, ASB 2026-10-09): pp_shift = mean change in latency to half-maximum at
+#   knob = "tau" (primary): pp_shift = mean change in latency to half-maximum at
 #     tau x3, in base time constants.
 #   knob = "gain" (supplement panel f7al_flavour_gain): pp_shift = mean log-fold change of influence.
 .f7al_flavour <- function(readout = "lateral horn", knob = "tau") {
@@ -25,7 +24,7 @@ F6AL_FLAV_RV <- "data/derived/al_neuromod_odour_profiles.csv"   # the signed tab
   d$z <- stats::ave(d$pp_shift, d$modulator, FUN = function(v) {
     s <- stats::sd(v); if (!is.finite(s) || s == 0) rep(0, length(v)) else (v - mean(v)) / s })
   mu <- stats::aggregate(pp_shift ~ modulator, d, mean)
-  # columns ordered by clustering the SHAPES, so shared flavour reads as adjacency
+  # columns ordered by clustering the shapes, so shared flavour reads as adjacency
   Z <- stats::reshape(d[, c("cat", "modulator", "z")], idvar = "cat",
                       timevar = "modulator", direction = "wide")
   rownames(Z) <- Z$cat; Z$cat <- NULL
@@ -41,9 +40,8 @@ F6AL_FLAV_RV <- "data/derived/al_neuromod_odour_profiles.csv"   # the signed tab
 }
 
 # Heatmap of z-scored lateral-horn shifts (modulator x odour category) with a modulator-class side
-# bar; returns the ggplot. bar_bottom = TRUE is the narrow S20(a) slot: the colour bar stays BELOW the plot (house) but
-# shorter, and the class key is left to Figure 7e (review 2026-11-09: S25a's bar sat on top and its four-row key filled
-# the lower half of the cell; S20b/c beside it already draw the class bars without a key).
+# bar; returns the ggplot. bar_bottom = TRUE is the narrow S20(a) slot: the colour bar stays below the plot (house) but
+# shorter, and the class key is left to Figure 7e (the neighbouring panels already draw the class bars without a key).
 build_f7al_flavour <- function(slot_in = F6AL_PAGE * 5 / 12, h_main = 2.0, knob = "tau", bar_bottom = FALSE) {
   d <- .f7al_flavour("lateral horn", knob = knob)
   lim <- max(abs(d$z))
@@ -52,7 +50,7 @@ build_f7al_flavour <- function(slot_in = F6AL_PAGE * 5 / 12, h_main = 2.0, knob 
   leg <- data.frame(modulator = levels(d$modulator)[1], cat = levels(d$cat)[1],
                     cls = intersect(names(F6AL_CLASS_LABELS), f7al_modulator_class(levels(d$modulator))),   # only classes on this panel
                     stringsAsFactors = FALSE)
-  # Class as a side bar (ASB 2026-10-12): an extra "class" row filled through a second fill scale.
+  # Class as a side bar: an extra "class" row filled through a second fill scale.
   bar <- data.frame(modulator = factor(levels(d$modulator), levels(d$modulator)), cat = "class",
                     cls = f7al_modulator_class(levels(d$modulator)), stringsAsFactors = FALSE)
   d$cat <- factor(as.character(d$cat), c("class", levels(d$cat))); bar$cat <- factor("class", levels(d$cat))
@@ -62,7 +60,7 @@ build_f7al_flavour <- function(slot_in = F6AL_PAGE * 5 / 12, h_main = 2.0, knob 
     scale_fill_paper_div(limits = c(-lim, lim),   # house diverging ramp, symmetric: 0 = the modulator's own average
                                   breaks = if (bar_bottom) c(-2, 0, 2) else ggplot2::waiver(), labels = house_minus,   # true minus
                                   # one-line horizontal legend title in both layouts
-                                  name = "shift vs modulator's mean (SD)",   # units named (aesthetic review 2026-11-04; was "bias vs its own average")
+                                  name = "shift vs modulator's mean (SD)",   # units named
                                   guide = ggplot2::guide_colourbar(position = "bottom", direction = "horizontal",
                                     title.position = "left", order = 1,
                                     theme = ggplot2::theme(legend.key.width = grid::unit(if (bar_bottom) 0.5 else 0.95, "in"), legend.key.height = grid::unit(0.06, "in")))) +
@@ -71,7 +69,7 @@ build_f7al_flavour <- function(slot_in = F6AL_PAGE * 5 / 12, h_main = 2.0, knob 
                        colour = "white", linewidth = 0.2, height = 0.6) +
     ggplot2::scale_fill_manual(values = f7al_class_colours(), guide = "none") +
     ggplot2::scale_y_discrete(labels = function(x) ifelse(x == "class", "", x)) +
-    ggplot2::scale_x_discrete(labels = function(x) sub("_src$", "", x)) +   # ORN_<glom>_src is the source-form key; display the type (ASB 2026-11-03)
+    ggplot2::scale_x_discrete(labels = function(x) sub("_src$", "", x)) +   # ORN_<glom>_src is the source-form key; display the type
     # Placed via the discrete levels, not x = 1, y = 1: a numeric constant on a discrete scale
     # collapses the heatmap to a sliver.
     ggplot2::geom_point(data = leg, ggplot2::aes(modulator, cat, colour = cls),

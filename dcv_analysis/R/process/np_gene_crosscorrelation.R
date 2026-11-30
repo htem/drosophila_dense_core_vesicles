@@ -2,7 +2,7 @@
 # single-cell populations (Allen et al. 2026 brain subclusters; Cachero et al. 2026 cord
 # hemilineages as a second facet), plus held-out discovery of non-peptide genes that track the
 # machinery set, and a held-out score for the tightest co-expressed peptide module. Supplement
-# heatmap (ASB request).
+# heatmap.
 # Method: correlate POPULATION means, not cells (per-cell sparse transcripts correlate through
 # shared dropout); use depth-matched values (`dsexpr_*`) so sequencing depth does not enter every
 # pair. Discovery is selected on a random half of the populations and reported on the other half,
@@ -103,7 +103,7 @@ build_np_gene_crosscorrelation <- function(seed = 1, top_n = 15) {
     dplyr::mutate(dplyr::across(c(gene1, gene2), as.character),
                   atlas = "Allen et al. (brain)")
 
-  # ---- second atlas: Cachero et al. (nerve cord), ASB 2026-08-21 --------------------------
+  # ---- second atlas: Cachero et al. (nerve cord) -----------------------------------------
   # Recomputed on Cachero's cells, over only the genes both atlases carry (Cachero has ten
   # machinery genes and no per-peptide matrix). Aggregated to hemilineages (>= 20 depth-matched
   # cells) so it is at the same population level as Allen's matrix.

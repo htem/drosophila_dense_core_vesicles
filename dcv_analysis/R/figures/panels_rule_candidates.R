@@ -12,17 +12,17 @@
 #   indicate if the DCV-making programme is active in a cell, whereas then the machinery
 #   expression might indicate 'how much' is then made."*
 #
-# The panel draws the FIRST half of that -- WHETHER -- because that half is a like-for-like
+# The panel draws the first half of that -- whether -- because that half is a like-for-like
 # comparison the data supports outright: four candidate rules, three regions, one observed rate
-# per region, no statistics needed to read it. The second half (HOW MUCH) is a different
-# quantity measured on a different set and is the weaker half; it is NOT drawn here (see the
+# per region, no statistics needed to read it. The second half (how much) is a different
+# quantity measured on a different set and is the weaker half; it is not drawn here (see the
 # sidecar).
 #
-# WHY A PANEL RATHER THAN A SENTENCE. The failure of the machinery rules is the reason the switch
+# Why a panel rather than a sentence. The failure of the machinery rules is the reason the switch
 # rule is credible: showing the rule that won without what it beat would leave the reader to
 # take the choice on trust.
 #
-# EVERY NUMBER IS READ, NONE IS TYPED. The three depth-matched rules come from the calibration
+# Every number is read, none is typed. The three depth-matched rules come from the calibration
 # producer's own transfer table, so this panel and panel (a) cannot disagree about what a rule
 # calls. dimm is not in that table (it is not a candidate rule there) and comes from the dimm
 # test table instead.
@@ -32,38 +32,26 @@
 #   build_rule_candidates_panel()
 # =============================================================================
 source("R/startup/load_light.R")
-if (!exists(".hx_logticks")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers
+if (!exists(".hx_logticks")) source("R/figures/house_soma_dcv_helpers.R")   # local house helpers
 suppressMessages({ library(ggplot2); library(dplyr); library(readr) })
 
 RC_TRANSFER <- "data/derived/single_cell/cord_rule_transfer.csv"
 RC_DIMM     <- "data/derived/single_cell/dimm_optic_test.csv"
 RC_EM       <- "data/derived/single_cell/dcv_rich_region_rates.csv"
 
-# The rule labels, in the order the argument needs them: the switch factor itself, then the two
-# machinery rules that over-call, then the switch READOUT that lands. Not alphabetical, and not
-# by performance -- by the argument.
-# SEVEN RULES, ordered the way ASB asked the argument to run (2026-09-28: "Include CrebA, and
-# separate Pal2 and 7B2, rather than keep them [combined]. Include an entry for 'any neuropeptide
-# gene'." and, for the text, "report gross % for what the reader might find most likely: fate
-# factors, neuropeptides themselves, machinery, then bring in Nplp1"). The panel now runs in that
-# same order so the figure and the paragraph tell it identically:
-#   FATE FACTORS      dimm, CrebA        -- what you would reach for first, and they under-call
-#   CARGO             any neuropeptide   -- the naive reading, and it saturates
-#   MACHINERY         amon, Pal2, 7B2, and the retired trio -- separated per ASB, and they over-call
-#   SWITCH READOUT    Nplp1              -- the rule that lands
-#   the RETIRED COMPOSITE is NOT a level. ASB asked for Pal2 and 7B2 SEPARATED rather than kept
-#   combined, so the trio is no longer a row -- and leaving it in RC_LEVELS printed it into the
-#   stats sidecar as "amon+Pal2+7B2  --  --  --", a rule listed with no values, which an audit
-#   correctly read as stale. The composite's own numbers live in cord_rule_transfer.csv and in
-#   cell_rule_calibration_combined's sidecar; they are not lost by dropping the row.
-#   svr and Phm ADDED 2026-09-28 (ASB: "Add svr and Phm"). Ordered so the machinery block runs
-#   in PATHWAY order -- amon cuts at the dibasic site, svr trims the C-terminal basics, Phm
-#   amidates -- with Pal2 and 7B2, the chaperone and the PC2 helper, alongside. A reader can then
-#   see whether a cell can finish a peptide, not only start one (Lee 2023, PMID 37364299).
-#   IA-2, Cadps and Pal1 added the same day, on the same question. Ordered as the PATHWAY runs,
-#   so the panel reads top to bottom as a cell's progress from fate to release: what decides it
-#   will be peptidergic, what cargo it makes, whether it can process that cargo, whether it has
-#   a vesicle to put it in, and whether it can release it.
+# The rule labels, in the order the argument needs them, matching the text: fate factors, the neuropeptides
+# themselves, machinery, then Nplp1:
+#   Fate factors      dimm, CrebA        -- what you would reach for first, and they under-call
+#   Cargo             any neuropeptide   -- the naive reading, and it saturates
+#   Machinery         amon, Pal2, 7B2, svr, Phm, ... -- each gene separately, and they over-call
+#   Switch readout    Nplp1              -- the rule that lands
+# The amon+Pal2+7B2 composite is not a level; its numbers are in cord_rule_transfer.csv and in
+# cell_rule_calibration_combined's sidecar.
+#   The machinery block runs in pathway order (amon cuts at the dibasic site, svr trims the C-terminal basics, Phm
+#   amidates), with Pal2 and 7B2, the chaperone and the PC2 helper, alongside, then IA-2, Cadps and Pal1, so the
+#   panel reads top to bottom as a cell's progress from fate to release: what decides it will be peptidergic, what
+#   cargo it makes, whether it can process that cargo, whether it has a vesicle to put it in, and whether it can
+#   release it (Lee 2023, PMID 37364299).
 RC_LEVELS <- c("dimm", "CrebA",
                "any neuropeptide", "Nplp1",
                "amon", "svr", "Phm", "Pal1", "Pal2", "7B2",
@@ -75,13 +63,9 @@ RC_REGIONS <- c("optic lobe", "central brain", "nerve cord")
 #' Returns a long data frame with one row per rule x region, or NULL if an input is missing --
 #' never a partial frame silently missing a rule, because the panel's whole point is the
 #' comparison between them.
-# THE SEVEN RATES COME FROM ONE PRODUCER, not from three sources reconciled here. Until
-# 2026-09-28 this function rebuilt the panel from cord_rule_transfer.csv plus the dimm test table,
-# which could only ever yield the four rules those two files happen to contain -- so ASB's ask for
-# CrebA, separated Pal2/7B2 and an any-neuropeptide entry was unreachable by editing the levels.
-# python/dcv_appearance/rule_candidate_rates.py computes all seven at the paper's common depth with the depth,
-# cell count and source recorded per row, and that file is now the input. rho is still taken from
-# the transfer table, for the three rules that have one.
+# The rates come from one producer: python/dcv_appearance/rule_candidate_rates.py computes every rule at the
+# paper's common depth with the depth, cell count and source recorded per row. rho is taken from the transfer
+# table, for the three rules that have one.
 RC_RULES <- file.path("data/derived", "single_cell/rule_candidate_rates.csv")
 
 rc_data <- function() {
@@ -126,7 +110,7 @@ rc_data_legacy <- function() {
   }
   tf <- readr::read_csv(RC_TRANSFER, show_col_types = FALSE, progress = FALSE) %>%
     dplyr::filter(grepl("thinned", .data$normalisation))
-  # The transfer table names rules by their drawn form. Map to the short labels, and keep ONLY
+  # The transfer table names rules by their drawn form. Map to the short labels, and keep only
   # the ">= 2 of 3" form of the trio -- "all 3" and "any of 3" are its rejected forms and live
   # in data/derived/single_cell/trio_rule_forms.csv, not on the page.
   tf <- tf %>% dplyr::mutate(rule = dplyr::case_when(
@@ -140,7 +124,7 @@ rc_data_legacy <- function() {
                      rho = as.numeric(.data$rho_pred_vs_observed))
 
   # dimm, from the stage-resolved test table. For the optic lobe the only available measurement
-  # is PUPAL, so the latest stage is used and the sidecar says so -- an adult optic atlas would
+  # is pupal, so the latest stage is used and the sidecar says so; an adult optic atlas would
   # replace it. Using an earlier stage would flatter dimm, since its optic detection falls
   # 15-fold across pupal development.
   dm <- NULL
@@ -161,12 +145,12 @@ rc_data_legacy <- function() {
             call. = FALSE)
   }
 
-  # The EM rate, the fold and the verdict are rc_finish's job now, for both paths.
+  # The EM rate, the fold and the verdict are rc_finish's job, for both paths.
   rc_finish(dplyr::bind_rows(tf, dm))
 }
 
 #' Attach the EM rate, the fold and the verdict. Shared by both paths so the producer route and
-#' the legacy route cannot disagree about what "over-predicts" means.
+#' the fallback route cannot disagree about what "over-predicts" means.
 rc_finish <- function(d) {
   em <- readr::read_csv(RC_EM, show_col_types = FALSE, progress = FALSE)
   key <- c(`optic lobe` = "optic_lobe", `central brain` = "central_brain",
@@ -214,28 +198,21 @@ if (!exists("PAGE_W")) {
   eval(parse(text = sub(".*PAGE_W *<-", "PAGE_W <-", .pw)))
 }
 
-# FULL PAGE WIDTH, not half. The panel opens figure 2 on its own row: four
+# Full page width, not half. The panel opens figure 2 on its own row: four
 # rules x three regions with a fold label beside each point needs the width.
 build_rule_candidates_panel <- function(slot_in = PAGE_W) {
   d <- rc_data()
   if (is.null(d)) return(invisible(NULL))
   dd <- d[is.finite(d$pred), ]
-  # COLOUR BY GENE FAMILY, NOT BY VERDICT. The first version coloured points
-  # over-/under-/within-2-fold, which put `accent` (#FC6882) beside `highlight` (#EE4244) -- two
-  # pinks a reader cannot separate at 8 pt, encoding something the geometry already says: the
-  # distance from the dashed line IS the error. Family is the biological grouping the argument
-  # actually uses, and it needs three hues that survive printing.
-  # FOUR FAMILIES now that CrebA and the any-neuropeptide row are on the panel. Cargo gets its
-  # own hue rather than being folded into machinery: "any neuropeptide gene" is what a reader
-  # would try first and it fails for a different reason (it saturates -- 100% of adult
-  # central-brain cells express at least one), so collapsing it into the machinery colour would
-  # hide the one row whose failure mode is not over-calling by a factor.
-  # EVERY RULE NEEDS A FAMILY, or it draws under an "NA" key -- which is what the first render
-  # with IA-2 and Cadps did, because FAM had not been extended with them. svr, Phm and Pal1 join
-  # the machinery block; IA-2 and Cadps get their own, because they are NOT processing:
-  # IA-2 is a transmembrane resident of the granule and Cadps primes its exocytosis, so between
-  # them they report having a vesicle and being able to release it. Calling that "machinery"
-  # would hide the distinction the panel was extended to show.
+  # Colour by gene family, not by verdict: the distance from the dashed line already encodes the error, and
+  # family is the biological grouping the argument uses.
+  # Cargo gets its own hue rather than being folded into machinery: "any neuropeptide gene" is what a reader
+  # would try first and it fails for a different reason (it saturates: 100% of adult central-brain cells express at
+  # least one), so collapsing it into the machinery colour would hide the one row whose failure mode is not
+  # over-calling by a factor.
+  # Every rule needs a family, or it draws under an "NA" key. svr, Phm and Pal1 join the machinery block; IA-2 and
+  # Cadps get their own, because they are not processing: IA-2 is a transmembrane resident of the granule and Cadps
+  # primes its exocytosis, so between them they report having a vesicle and being able to release it.
   FAM <- c(dimm = "fate factor", CrebA = "fate factor",
            `any neuropeptide` = "neuropeptide cargo",
            amon = "processing machinery", svr = "processing machinery",
@@ -246,24 +223,23 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
   dd$family <- factor(FAM[as.character(dd$rule)],
                       levels = c("fate factor", "neuropeptide cargo", "switch readout",
                                  "processing machinery", "vesicle and release"))
-  # HOUSE STYLE (2026-10-16): the accent on the switch readout (Nplp1), the rule the paper adopts.
-  # Blue/orange/red were the GABA, ACh and FAFB-highlight hues on a page about neither.
-  # COLOUR RESTORE (ASB 2026-10-16): the two families with a gene-class key take it --
+  # House style: the accent on the switch readout (Nplp1), the rule the paper adopts.
+  # The two families with a gene-class key take it:
   # cargo `gene_peptide`, machinery `gene_machinery` (as figure 1(m) and S4). Fate factors and
   # release have no class key and stay ink / pale grey; the switch readout keeps the accent.
   cols <- c(`fate factor` = house_col("ink"),
             `neuropeptide cargo` = unname(paper.cols[["gene_peptide"]]),
             # not accent (`dcv`, reserved for DCV identity and the threshold) and not the gene's
             # own key `Nplp1` (amber #E8A33D): on S5 that sat beside the FAFB afferent orange of the
-            # DCV-rich-by-region panel, two variables in one hue (aesthetic review 2026-11-04)
+            # DCV-rich-by-region panel, two variables in one hue
             `switch readout` = unname(paper.cols[["switch_readout"]]),
             `processing machinery` = unname(paper.cols[["gene_machinery"]]),
-            # a SECOND neutral, not a fifth hue: vesicle-and-release is a sibling of processing
+            # a second neutral, not a fifth hue: vesicle-and-release is a sibling of processing
             # machinery rather than a different kind of claim, so it reads as a darker grey
             # beside it instead of competing with the three semantic colours.
             `vesicle and release` = house_col("context"))
 
-  # HORIZONTAL, because the four rule names are long. Rotated 30-degree x labels cost two thirds
+  # Horizontal, because the four rule names are long. Rotated 30-degree x labels cost two thirds
   # of the panel height to blank space (criterion 15) and still collided with the log ticks.
   # On y they read straight, and the value labels sit to the right of each point with room.
   dd$rule <- factor(as.character(dd$rule), levels = rev(RC_LEVELS))
@@ -273,25 +249,23 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
     geom_segment(aes(yend = .data$rule, x = .data$observed, xend = .data$pred),
                  linewidth = 0.4, colour = paper_col("line_grey")) +
     geom_point(aes(x = .data$pred, colour = .data$family), size = 1.6) +
-    # Fold-error labels ("Nx high/low") CUT (ASB 2026-11-03, todo S5f): readers read the x axis.
+    # Fold-error labels ("Nx high/low") cut: readers read the x axis.
     scale_colour_manual(values = cols, name = NULL, drop = FALSE, guide = guide_house_keys(nrow = 1)) +
     scale_x_log10(breaks = c(0.1, 1, 10, 100), labels = c("0.1", "1", "10", "100"),
                   expand = expansion(mult = c(0.10, 0.10))) +
-    # gene rows italic via plotmath, 'any neuropeptide' (a rule, not a gene) plain (aesthetic review 2026-11-04)
+    # gene rows italic via plotmath, 'any neuropeptide' (a rule, not a gene) plain
     scale_y_discrete(expand = expansion(add = c(1.0, 0.6)),   # room so the bottom row's fold labels do not sit on the x axis
                      labels = function(x) lapply(x, function(g)
                        if (g == "any neuropeptide") bquote(plain(.(g))) else bquote(italic(.(g))))) +
     .hx_logticks("b") +
-    # strips name the region only: the connectome rate is the dotted line (aesthetic review 2026-11-04)
+    # strips name the region only: the connectome rate is the dotted line
     facet_wrap(~ region, nrow = 1) +
-    labs(# "NEURONS", NOT "CELLS" (ASB, 2026-09-28: "it should be 'neurons called' not 'cells called'
-       # (subset to only neurons in your analyses)"). Verified 2026-09-28 that all three arms
-       # already ARE neurons, so this is a label catching up with the data rather than a label
-       # asserting something new: the optic arm filters class == "N" (excluding 15,689 glia,
+    labs(# "neurons", not "cells": every arm is subset to neurons
+       # All three arms are neurons: the optic arm filters class == "N" (excluding 15,689 glia,
        # 11,354 C and 3,975 retina); the Allen central-brain subset is neurons by construction,
        # its 243 subclusters all being transmitter classes (Achl, GABA, Glut, Mono,
        # Neuroendocrine, Motor) with no glial label among them; and the Cachero source is
-       # VNC.neurons.loom, which carries zero glia and is now additionally filtered to mature
+       # VNC.neurons.loom, which carries zero glia and is additionally filtered to mature
        # neurons for the any-neuropeptide row.
        x = "neurons called (%)", y = NULL,
          title = "Which rule recovers the connectome's DCV-rich rate",
@@ -300,29 +274,19 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
                           "region (dotted line). All rules are depth-matched detection at a common",
                           "2,817 UMI. The optic dimm value is pupal 96 h, the",
                           "latest stage available.")) +
-          # 7 pt (2026-10-07): at h_main 2.6 on S4 the twelve gene rows overprinted at 11 pt.
-    # gene names italic at the 6 pt step (were 4.4 pt); family key on one line below
+          # 7 pt: at h_main 2.6 on S4 the twelve gene rows would overprint at 11 pt.
+          # gene names italic at the 6 pt step; family key on one line below
     theme_house(legend = "bottom") +
     theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
           axis.text.y = element_text(face = "plain"))   # face set per label by the plotmath above
   attr(p, "stats") <- list(d = d)
-  # TALLER (ASB, 2026-09-28: "The new b and c can loose some height, so it
-  # [a] can gain some height."). It also needs the height on its own account: the panel
-  # went from FOUR rule rows to SEVEN the same day. 4.3 was tried first and was not enough:
-  # at that height the seven y labels collided with each other and the fold annotations
-  # overlapped their own points. 5.6 is 1.4x the four-row height for 1.75x the rows, which
-  # is the ratio that clears them. The page can afford it -- it was 1.84 in under the cap
-  # at 4.3 -- and (b) and (c) still give up 0.45 and 0.35 in as ASB asked.
-  # h_main IS THE ONE THAT MATTERS, and getting this wrong cost two rebuilds. save_panel() writes
-  # TWO assets: the titled draft at `h`, and the text-stripped `_main` at `h_main` -- and the
-  # PAGE uses _main. Raising `h` alone made a 5.6 in draft nobody looks at while the page kept
-  # drawing a 2.05 in panel with seven rows crushed into it.
-  #
-  # 2.05 -> 3.20. At 2.05 the plot area was about 1.2 in for FOUR rows, so 0.30 in per row; seven
-  # rows at that spacing need 2.10 in of plot plus roughly 0.85 in of fixed furniture (x axis,
-  # title strip, one-line legend) = 3.0, and 3.20 leaves the fold annotations clear of each
-  # other. The draft stays at 4.3 -- it carries a title and caption the _main variant drops.
-  # S4 page budget: with 7 pt gene labels the twelve rows keep a ~9 pt pitch at this height.
+  # Taller, for the rule rows: at too small a height the y labels collide with each other and the fold
+  # annotations overlap their own points.
+  # h_main is the one that matters: save_panel() writes two assets, the titled draft at `h` and the text-stripped
+  # `_main` at `h_main`, and the page uses _main.
+  # At h_main 3.20 the rows keep a ~9 pt pitch with 7 pt gene labels and the fold annotations clear each other
+  # (about 0.85 in is fixed furniture: x axis, title strip, one-line legend). The draft carries a title and caption
+  # the _main variant drops.
   save_panel(p, "rule_candidates_by_region", .hx_w(slot_in), 3.8,
              fig = "figure_1", h_main = 2.6, axis_one_line = TRUE)   # h_main 2.6: the twelve row labels clear each other, with compact_legend()
 
@@ -343,8 +307,7 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
 #' One line per (region, rule) carrying the producer's own source / depth / note columns, so the
 #' sidecar's rates are auditable without opening the CSV.
 .provenance_lines <- function() {
-  # RC_RULES, the constant this file already uses for the producer's table -- not a re-derived
-  # path. The first version built one from REPO, which is not defined in this file's scope.
+  # RC_RULES, the constant this file already uses for the producer's table, not a re-derived path.
   f <- RC_RULES
   if (!file.exists(f)) return("  (producer table absent -- provenance unavailable)")
   p <- readr::read_csv(f, show_col_types = FALSE, progress = FALSE)
@@ -382,22 +345,18 @@ build_rule_candidates_panel <- function(slot_in = PAGE_W) {
         sprintf("%-16s %14s %14s %14s", r,
                 .f(r, RC_REGIONS[1]), .f(r, RC_REGIONS[2]), .f(r, RC_REGIONS[3])),
         character(1)), collapse = "\n"),
-      # READ d$observed, NOT .f(). A first version of this row called .f("Nplp1", ...), which
-      # returns the PREDICTED rate, so the line labelled OBSERVED printed Nplp1's prediction for
-      # one region and left the other two blank -- while every fold and verdict in this same
-      # sidecar is computed against d$observed. Caught by audit.
+      # Read d$observed, not .f(): .f() returns the predicted rate, and every fold and verdict in this sidecar is
+      # computed against d$observed.
       sprintf("%-16s %14s %14s %14s", "OBSERVED (EM)",
               sprintf("%.2f%%", d$observed[match(RC_REGIONS[1], as.character(d$region))]),
               sprintf("%.2f%%", d$observed[match(RC_REGIONS[2], as.character(d$region))]),
               sprintf("%.2f%%", d$observed[match(RC_REGIONS[3], as.character(d$region))])),
       "",
-      # THE PRODUCER'S PER-ROW PROVENANCE, CARRIED HERE RATHER THAN LEFT IN THE CSV. Each row of
-      # rule_candidate_rates.csv records its source, its depth and a note -- which atlas it came
-      # from, which developmental stage, what was done about depth. An audit found this sidecar
-      # reporting seven rates with none of that, so a reader could not tell that the cord
+      # The producer's per-row provenance, carried here rather than left in the CSV. Each row of
+      # rule_candidate_rates.csv records its source, its depth and a note (which atlas it came
+      # from, which developmental stage, what was done about depth), so a reader can tell, e.g., that the cord
       # any-neuropeptide row is 48h pupal while the other cord rows are stage-pooled, or that the
-      # brain arm is Allen rather than Elkahlah. The rates and their provenance now travel
-      # together, which is the whole point of a sidecar.
+      # brain arm is Allen rather than Elkahlah. The rates and their provenance travel together.
       "PER-ROW PROVENANCE (source, depth, and what was done about stage):",
       .provenance_lines(),
       "",

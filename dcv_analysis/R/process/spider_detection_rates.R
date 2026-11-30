@@ -1,8 +1,8 @@
 # =============================================================================
 # Spider (Hylyphantes graminicola, Jin et al. 2023) brain detection rates for the nine rule genes, at a common depth.
 #
-# Writes:  data/derived/single_cell/spider_detection_rates.csv (9 rows: species, gene, pct, n_cells; n_cells 14,486 at the committed
-#          vintage). Reader: R/figures/panels_crossspecies_rule.R (panel crossspecies_rule_consistency, figure S4).
+# Writes:  data/derived/single_cell/spider_detection_rates.csv (9 rows: species, gene, pct, n_cells; n_cells 14,486 in the committed
+#          file). Reader: R/figures/panels_crossspecies_rule.R (panel crossspecies_rule_consistency, figure S4).
 # Inputs:
 #   1. figshare article 22303228, file 42310044 Supplmentary_Data_1_19.xlsx (public; md5 23ad3d37bde6aee3aa3f950c4a3f11e7),
 #      sheet 1: the authors' gene annotation. Downloaded to a temporary directory if --xlsx is not given.
@@ -10,17 +10,15 @@
 #      Phm, dimm and CrebA; Proc has no RBHS, so it is the authors' own proctolin gene from their `neuropeptide`
 #      column (column 21).
 #   2. <singlecell_root>/GSE241696_Jin_et_al_2023/Jin_etal2023_Spider_scRNA_Seurat.harmony.rds.gz, the authors'
-#      Seurat object (30,877 cells x 19,195 genes; double-gzipped). NOT PUBLIC: GEO GSE241696 holds only per-sample
+#      Seurat object (30,877 cells x 19,195 genes; double-gzipped). Not public: GEO GSE241696 holds only per-sample
 #      10x matrices and figshare 22303228 only the QC script (7.singlecellQC_and_cluster.R). Override with --seurat.
 # Method:  nUMI = column sums of the RNA counts; keep cells with nUMI >= 2,817; each gene's counts are binomially
 #          thinned to 2,817 UMI (p = 2817 / nUMI, set.seed(300 + i) for the i-th gene in the order below); pct = percent
 #          of kept cells with >= 1 count.
 # Run:     Rscript R/process/spider_detection_rates.R [--seurat PATH] [--xlsx PATH] [--write]
 #          Compares with the committed file; overwrites it only with --write (or writes it if absent).
-# Vintage: logic from the session cells that wrote the committed file (claude-science frame 3679e900, idx 7029-7041,
-#          2026-09-30; written to review/ then moved to data/derived/). STATUS 2026-11-19: PARTIAL. The gene-id
-#          derivation from the public xlsx was re-run and gives the session's nine ids; the thinning step was NOT re-run
-#          (the Seurat object is an online-only Dropbox placeholder on the laptop and is not public).
+# Provenance: the logic that wrote the committed file. The gene-id derivation from the public xlsx reproduces its nine
+#          ids; the thinning step needs the Seurat object, which is not public.
 # =============================================================================
 args <- commandArgs(trailingOnly = TRUE)
 arg_value <- function(flag) { i <- match(flag, args); if (is.na(i)) NA_character_ else args[i + 1] }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The manuscript's peptidergic rule (ASB, 2026-08-21), scored per cell in three atlases.
+"""The manuscript's peptidergic rule, scored per cell in three atlases.
 
 A cell is PEPTIDERGIC if it expresses amon AND svr AND Cadps AND >= 1 curated neuropeptide gene
 (data/reference/np_gene_panel.csv; Arc1 excluded, it is a Gag capsid protein). One script and one panel for all
@@ -32,7 +32,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "python"))
 from single_cell.build_single_cell_np_tables import cfg_path, resolve_gene_symbols, singlecell_root  # noqa: E402
 
-# The curated peptide panel: data/reference/np_gene_panel.csv is the single source of truth (ASB, 2026-08-31).
+# The curated peptide panel: data/reference/np_gene_panel.csv is the single source of truth.
 # PEPTIDE_GENES is the `gene` column only: unioning in `alt` counted Burs/burs, CCAP/Ccap, Hug/hug twice
 # and over-reported n_panel_genes. Alt spellings go into ALIASES instead. Changing the gene set changes
 # the seeded RNG's draws, so thinned columns reproduce only for a fixed gene set.

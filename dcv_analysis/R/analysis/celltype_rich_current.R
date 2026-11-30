@@ -1,5 +1,5 @@
 #### Current DCV-rich cell-type lists (for the Figure 7h screen) ####
-# Per-cell-type DCV-rich call under the current threshold, for FAFB or BANC (ASB 2026-10-20/21).
+# Per-cell-type DCV-rich call under the paper's threshold, for FAFB or BANC.
 # Rule = the paper's (R/text/numbers.R ct_rich_frac; R/analysis/threshold_propagation_sets.R): a type is DCV-rich
 # when its MEDIAN soma DCV density over scored neurons (density > 0) exceeds that dataset's threshold in
 # data/thresholds/peptidergic_threshold.rds ($threshold for FAFB, $banc_threshold for BANC), on soma NP-DCV density (thr$density_col_*).
@@ -12,7 +12,7 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 ds <- commandArgs(TRUE)[1]
 if (!ds %in% c("fafb", "banc")) stop("celltype_rich_current.R: pass fafb or banc")
 thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
-# The cut is on soma NP-DCV density; dcv_rich_cut() stops on an RDS fitted on all-DCV density.
+# The cut is on soma NP-DCV density; dcv_rich_cut() stops on a threshold RDS fitted on another metric.
 .rc <- dcv_rich_cut(ds, thr)
 th <- .rc$cut
 stopifnot(is.numeric(th), length(th) == 1, th > 0)

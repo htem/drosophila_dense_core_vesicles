@@ -2,12 +2,12 @@
 # panels_mvb_candidate.R -- a candidate multivesicular body (MVB) in a neurosecretory cell that the BANC mitochondria model labels
 # as a mitochondrion; the legend gives the speculation that it is an MVB and its BANC location.
 #
-#   cell_dcv_s11_mvb_candidate_banc   supplement 11, half width: top row, ASB's seed in six consecutive 45 nm sections; bottom row,
-#                                     six of ASB's further candidates (one section each). BANC EM 8 nm (native 4 nm, 2 x 2 mean), 800 nm
-#                                     field; host outline faint (amber); no mitochondria-model outline (ASB 2026-11-29); arrow from the upper right = the
+#   cell_dcv_s11_mvb_candidate_banc   supplement 11, half width: top row, the seed in six consecutive 45 nm sections;
+#                                     bottom row, six further candidates (one section each). BANC EM 8 nm (native 4 nm, 2 x 2 mean), 800 nm
+#                                     field; host outline faint (amber); no mitochondria-model outline; arrow from the upper right = the
 #                                     candidate MVB, arrow from the lower left = a model-labelled mitochondrion beside the seed.
 #
-# INPUTS data/derived/mvb_candidate/seed_tiles/ (python/presynapse/mvb_seed_tiles.py, from O2 script mvb_mito_pool.py seed_crop.npz)
+# Inputs: data/derived/mvb_candidate/seed_tiles/ (python/presynapse/mvb_seed_tiles.py, from O2 O2 script mvb_mito_pool.py seed_crop.npz)
 #   Rscript R/figures/panels_mvb_candidate.R
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr) })
@@ -19,7 +19,7 @@ source("R/startup/stats_sidecar.R")
 FIG <- "figure_3"; OUTDIR <- file.path("figures", FIG, "links"); DER <- "data/derived/mvb_candidate"
 TXT <- pt_size(HOUSE_PT$text); INK <- house_col("ink")
 
-panel_mvb_candidate <- function(stem = "cell_dcv_s11_mvb_candidate_banc", slot_w = PAGE_W) {   # full width: S12e, its own row since the 2026-11-28 re-letter
+panel_mvb_candidate <- function(stem = "cell_dcv_s11_mvb_candidate_banc", slot_w = PAGE_W) {   # full width: S12e, its own row
   tl <- utils::read.csv(file.path(DER, "seed_tiles", "seed_tiles.csv"), stringsAsFactors = FALSE, colClasses = c(state = "character"))
   s1 <- tl[tl$row == 1, ]; stopifnot(nrow(s1) %in% 5:6, all(diff(s1$z) == 1))
   rd <- function(f) { a <- png::readPNG(file.path(DER, "seed_tiles", f)); if (length(dim(a)) == 3) a[, , 1] else a }

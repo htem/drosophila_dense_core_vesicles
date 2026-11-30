@@ -4,13 +4,13 @@
 #### per T-bar site, per PN and per (PN cell type x side)             ####
 ########################################################################
 # Track al_pn_load (AL reassessment for Figure 3).
-# Laptop, from the repo root:  Rscript R/analysis/al_pn_load_tables.R
+# From the repo root:  Rscript R/analysis/al_pn_load_tables.R
 #
-# INPUT (no new O2 read is needed): the per-synapse tables written ON O2 by
+# INPUT: the per-synapse tables written on O2 by
 #   R/analysis/synapse_load_audit.R --stage compute --dataset fafb|banc
 #   -> data/cache/synapse_load/synapse_load_audit_{fafb,banc}_pn_al_synapses.csv.gz (gitignored)
 #   One row per AL-PN presynapse (pre-post pair, neuropil == "AL") x point kind, scored against the PN's OWN NP-DCVs:
-#   10-27 pins reduced to one row per 3D detection (largest section), NP = the figure-3 flags
+#   pinned exports reduced to one row per 3D detection (largest section), NP = the figure-3 flags
 #   detection_np_flag_fig3final_{fafbcellcore3,banccellcore3} (cut033_20261105), the family run_final_20261107 uses
 #   (synapse_load_REPORT.md section 1; per-neuron NP counts equal data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz).
 #   Point: FAFB's single (presynaptic) point; BANC presyn_xyz (point == "pre"). Other inputs: the per-neuron files

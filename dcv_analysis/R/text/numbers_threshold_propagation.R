@@ -1,4 +1,4 @@
-# --- Numbers for the 2026-10-19 review: propagating the DCV-rich threshold through Figures 4a, 4b, 5a and 6h.
+# --- Propagating the DCV-rich threshold through Figures 4a, 4b, 5a and 6h.
 # Sourced by R/text/numbers.R (local = TRUE; appends rows to `df`). Read from data/derived/threshold_propagation_*.csv:
 #   R/analysis/threshold_propagation_sets.R      -> _scenarios.csv, _efferent.csv, _screen.csv
 #   R/analysis/threshold_propagation_wiring_labels.R + python/influence/threshold_propagation_wiring.py -> _wiring.csv
@@ -28,14 +28,13 @@ local({
         "Smallest observed over expected BANC synapses from DCV-rich onto DCV-rich intrinsic neurons, whole CNS, against the neuropil-composition expectation, over four DCV-rich thresholds (the paper's threshold, the low and high ends of its bootstrap interval, and BANC's own Youden threshold). Results; Methods.")
     put("thrprop_wiring_oe_cns_max", sprintf("%.2f", max(sapply(c("paper", "cut_low", "cut_high", "banc_own_youden"), oe, g = "whole CNS"))),
         "BANC whole CNS, intrinsic neurons: largest observed/expected ratio of synapses from DCV-rich to DCV-rich neurons over 4 choices of the DCV-rich threshold (the paper threshold, the low and high ends of its bootstrap interval, and a BANC-only Youden cut), with the expectation from neuropil composition. Results; Methods.")
-    # The direction is read from the value: it said "DEPLETED (below 1)" as a literal, and on the plateau rule
-    # (2026-10-24) the value became 1.10, so the description asserted the opposite of the number beside it.
+    # The direction is read from the value, never written as a literal.
   }
 
   cl <- csv("data/derived/influence/threshold_propagation_clusters.csv")
   if (!is.null(cl)) {
     md <- function(k) sprintf("%.2f", stats::median(cl$ari_vs_paper[cl$scenario == k]))
-    # counts read from the table, not typed (the typed "1,276 of the 4,050" and "adds 894" went stale with the rule)
+    # counts read from the table, never typed
     cnt <- function(k, col) format(cl[[col]][cl$scenario == k][1], big.mark = ",")
   }
 

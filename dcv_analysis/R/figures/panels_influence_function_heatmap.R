@@ -2,28 +2,28 @@
 #### Figure 2 -- the two influence matrices, connectome_influence_maps style ####
 ########################################################################
 # Rows = cell_function_detailed [body part], falling back to cell_function where missing,
-# clustered, NOT a grid layout. The design follows the connectome_influence_maps repo's
+# clustered, not a grid layout. The design follows the connectome_influence_maps repo's
 # `sensory_function_bodypart_to_target_*_concise_grouped.png`
 # (R/02_create_heatmaps.R (not in this repo):create_bodypart_heatmap_concise, a pheatmap call):
-#   * ROWS are sources, COLUMNS are targets, always;
+#   * rows are sources, columns are targets, always;
 #   * the sensory row unit is `function [body part]`, function = cell_function_detailed with
 #     cell_function as the fallback, body part kept because one function spans several parts
 #     and the two differ (tactile [antenna] is not tactile [hind leg]);
-#   * median RAW influence per source group x target, then log(median) + 24 -- the repo's
+#   * median raw influence per source group x target, then log(median) + 24 -- the repo's
 #     adjusted influence, median before the log;
-#   * the "concise" filter: sources whose MAXIMUM never reaches the 75th percentile of the
+#   * the "concise" filter: sources whose maximum never reaches the 75th percentile of the
 #     matrix are dropped, so a row that drives nothing strongly does not spend page height;
-#   * hierarchical clustering (euclidean, ward.D2) on BOTH axes, drawn as dendrograms;
-#   * magma, light = high, as in the inspiration (the paper's BRIGHT = HIGH magma rule is the
-#     DCV-DENSITY convention and does not apply to influence);
+#   * hierarchical clustering (euclidean, ward.D2) on both axes, drawn as dendrograms;
+#   * magma, light = high, as in the inspiration (the paper's bright = high magma rule is the
+#     DCV-density convention and does not apply to influence);
 #   * a colour strip over the columns naming the target's group, and one beside the rows
 #     naming the source's body part.
 # Two matrices, one per asset, each full page width:
-#   soma_dcv_influence_merged_banc   ONE matrix: clusters down the rows, sensory sources and
+#   soma_dcv_influence_merged_banc   one matrix: clusters down the rows, sensory sources and
 #                                    effector groups as two column blocks.
 #
-# THE DATA. The sensory block is data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv
-# (R/process/sensory_function_influence.R with DCV_INFLUENCE_TARGETS=dcv_rich_clusters): one SILENCED
+# The data. The sensory block is data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv
+# (R/process/sensory_function_influence.R with DCV_INFLUENCE_TARGETS=dcv_rich_clusters): one silenced
 # seed set per sensory (cell type x body part) combo, aggregated to (function [body part], cluster).
 # The effector block is `banc_cluster_to_effector_influence.rds`, every cluster ->
 # effector neuron score; clusters are the seeds there, so the sensory silencing rule does not apply.
@@ -42,43 +42,39 @@ suppressMessages({ library(dplyr); library(ggplot2); library(tidyr); library(pat
 if (!exists("cluster_effector_matrix")) source("R/figures/panels_sensory_cluster_influence.R")
 
 IFH_WIDTH      <- 10.96   # PAGE_W / PANEL_SCALE: full-width slot
-# 0.80, NOT the repo's 0.75 "concise" filter: at 0.75 the
+# 0.80, not the repo's 0.75 "concise" filter: at 0.75 the
 # sensory-function heatmap draws 122 rows = 9.68 in at house scale, over the 9 in page cap
-# even ALONE on a page. 0.80 (114 rows) is the loosest filter whose page fits under 9 in
+# even alone on a page. 0.80 (114 rows) is the loosest filter whose page fits under 9 in
 # without shrinking the type (measured: 0.85 / 102 rows assembled at 7.96 in, so ~0.071 in
 # per row). The dropped rows are named in the panel's _stats.txt, so nothing is hidden.
 IFH_PERCENTILE <- 0.80
-IFH_ROW_IN     <- 0.125   # authored inches per row: 9 pt pitch, 5.6 pt PRINTED -- the pitch the 5 pt dense
-                          # row names need (house style 2026-10-21; 0.105 printed 4.7 pt and carried the
-                          # names at 3.75 pt). Paid for by the column labels, which became group labels.
-                          # History: was 0.105 for 6 pt AUTHORED row labels (ROW_PT).
-                          # row labels (ROW_PT). REDUCED from 0.118 on 2026-09-15 (ASB: "reduce
-                          # cell height in f") when figure 6 absorbed figure 8 and the page had to
-                          # carry two vignette rows as well. The cells are strongly elongated --
+IFH_ROW_IN     <- 0.125   # authored inches per row: 9 pt pitch, 5.6 pt printed -- the pitch the 5 pt dense
+                          # row names need (house style). Paid for by the column labels, which are group labels.
+                          # The cells are strongly elongated:
                           # 159 columns over ~8.4 in is 0.053 in wide against a 0.150 in effective
-                          # pitch, so ~2.9x taller than wide -- and SQUARE IS NOT REACHABLE: 30
+                          # pitch, so ~2.9x taller than wide, and square is not reachable: 30
                           # square cells would be a 1.6 in matrix, which cannot carry 30 named
                           # cluster labels at any legible size. The binding constraint is the row
-                          # NAME, not the cell.
+                          # name, not the cell.
 IFH_DENDRO_IN  <- 0.55    # dendrogram depth, both axes
 IFH_STRIP_IN   <- 0.11    # annotation strip thickness, both axes
-# ADJUSTED INFLUENCE, AND ONLY ONCE. All influence analyses use the adjusted influence, as the
+# Adjusted influence, and only once. All influence analyses use the adjusted influence, as the
 # BANC-project repo defines it: `log(influence_original) + 24`, in that repo's
 # R/figures/panels_an_dn_influence.R (not in this repo).
 #
-# NO DOUBLE LOG: `adjusted_influence` is ALREADY log(raw) + 24, so applying log(.) + 24 again
+# No double log: `adjusted_influence` is already log(raw) + 24, so applying log(.) + 24 again
 # would give values ~26 and compress the colour ramp into its top two log units. The rule, for
 # both blocks:
-#   SENSORY  median of RAW per-seed-neuron influence (raw / n source neurons) over every
-#            (source combo in the group) x (target neuron in the cluster), THEN log + 24 --
+#   Sensory  median of raw per-seed-neuron influence (raw / n source neurons) over every
+#            (source combo in the group) x (target neuron in the cluster), then log + 24 --
 #            the connectome_influence_maps order, computed by the producer
 #            (R/process/sensory_function_influence.R, DCV_INFLUENCE_TARGETS=dcv_rich_clusters);
-#   EFFECTOR median of (adjusted_influence - log n seed neurons) over the effector group's
+#   Effector median of (adjusted_influence - log n seed neurons) over the effector group's
 #            neurons, NO further transform.
 # Both are log(influence / n seeds) + 24; a median commutes with the monotone log, so the two
 # orders agree up to the calculator's clip of adjusted values at 0.
 IFH_RAW        <- "adjusted_influence"
-# THE SENSORY BLOCK IS THE SILENCED PRODUCER'S AGGREGATE (every other sensory channel
+# The sensory block is the silenced PRODUCER'S aggregate (every other sensory channel
 # silenced when one is seeded).
 IFH_SENSORY    <- "data/derived/influence/sensory_function_influence_to_dcv_rich_clusters_silenced.csv"
 # The cluster -> effector cache and its tiny-cluster guard live here, with their only consumer.
@@ -90,7 +86,7 @@ CEI_MIN_TYPES <- 8   # a cluster needs this many cell types to give a usable row
 ########################################################################
 
 #' Target neuron -> connectivity cluster (banc.dcv cell type joined to the joint UMAP cluster).
-# THE TARGET UNIT IS A PARAMETER. Figure 4(e) groups influence targets by DCV-rich CLUSTER;
+# The target unit is a parameter. Figure 4(e) groups influence targets by DCV-rich cluster;
 # figure 5 draws the same matrix with VC cell types as the rows (targets) and no effector block.
 # That is the same computation with a different grouping, so it is one parameterised function
 # rather than a second copy-pasted implementation. `unit = "cluster"` is the default.
@@ -126,8 +122,8 @@ CEI_MIN_TYPES <- 8   # a cluster needs this many cell types to give a usable row
   dplyr::inner_join(key, cl, by = "ct") %>% dplyr::distinct(id, .keep_all = TRUE)
 }
 
-#' Median of `value` per (row, col), as a matrix. NO TRANSFORM: the value must already be adjusted
-#' influence (see IFH_RAW's note -- this helper used to log an already-logged column).
+#' Median of `value` per (row, col), as a matrix. No transform: the value must already be adjusted
+#' influence (see IFH_RAW's note).
 .ifh_median_matrix <- function(d, row, col, value = IFH_RAW) {
   agg <- d %>%
     dplyr::group_by(.r = .data[[row]], .c = .data[[col]]) %>%
@@ -141,8 +137,8 @@ CEI_MIN_TYPES <- 8   # a cluster needs this many cell types to give a usable row
 
 #' Normalise and filter, in the repo's order.
 #'
-#' "minmax": per-COLUMN min-max, drop rows whose max < the 75th percentile of the normalised
-#' matrix, then min-max AGAIN so the drawn matrix spans the 0-1 its legend promises (the
+#' "minmax": per-column min-max, drop rows whose max < the 75th percentile of the normalised
+#' matrix, then min-max again so the drawn matrix spans the 0-1 its legend promises (the
 #' re-normalisation is the fix recorded at .minmax_filter_normalize). "log": the filter on the
 #' log matrix, then 1st-99th percentile saturation so one extreme cell does not own the ramp.
 .ifh_normalise <- function(M, mode = c("minmax", "log"), percentile = IFH_PERCENTILE, what = "rows") {
@@ -181,7 +177,7 @@ influence_sensory_function_matrix <- function(mode = "log", percentile = IFH_PER
   }
   x <- readr::read_csv(IFH_SENSORY, show_col_types = FALSE, progress = FALSE)
   # The producer has already divided by the seed count (influence_per_neuron = raw / n_source,
-  # BANC-project's seed normalisation) and taken the median on the raw scale; log + 24 ONCE here.
+  # BANC-project's seed normalisation) and taken the median on the raw scale; log + 24 once here.
   inf <- x %>%
     dplyr::filter(!is.na(.data$source_body_part), .data$source_body_part != "unknown",
                   .data$n_target_neurons >= SCI_MIN_TARGETS) %>%
@@ -201,8 +197,8 @@ influence_sensory_function_matrix <- function(mode = "log", percentile = IFH_PER
 
 #' Effector group label for one effector neuron: cell_sub_class, retreating to cell_class,
 #' then to "<super_class> (ungrouped)". 254 of the 469 BANC effectors have no cell_sub_class
-#' but DO have a cell_class (abdomen_motor_neuron, proboscis_motor_neuron, ...), so the old
-#' "motor (ungrouped)" bucket is mostly recoverable.
+#' but do have a cell_class (abdomen_motor_neuron, proboscis_motor_neuron, ...), so most of the
+#' "motor (ungrouped)" bucket is recoverable.
 .ifh_effector_group <- function(sub_class, cell_class, super_class, abbreviate = TRUE) {
   g <- dplyr::coalesce(dplyr::na_if(as.character(sub_class), ""),
                        dplyr::na_if(as.character(cell_class), ""),
@@ -212,7 +208,7 @@ influence_sensory_function_matrix <- function(mode = "log", percentile = IFH_PER
   g <- sub(" neurosecretory cell$", " NS", g)
   g <- sub(" motor neuron$", " MN", g)
   g <- sub(" intrinsic neuron$", " intrinsic", g)
-  g <- sub("^visceral circulatory", "visceral / circulatory", g)   # not "visc. circ." (ASB 2026-10-30)
+  g <- sub("^visceral circulatory", "visceral / circulatory", g)   # not "visc. circ."
   g <- sub("^retrocerebral complex", "retrocerebral cx", g)
   g <- sub("^subesophageal zone", "SEZ", g)
   g <- sub("^ventral nerve cord", "VNC", g)
@@ -223,8 +219,8 @@ influence_sensory_function_matrix <- function(mode = "log", percentile = IFH_PER
 #' the tiny-cluster guard (fewer than CEI_MIN_TYPES cell types), because such a seed set is the
 #' minimum for every target and reports its own size. No weak-row filter -- a cluster that
 #' reaches no effector is a dark row, which is the finding, and 27 rows are legible.
-#' `total = TRUE` (figure 4c, ASB 2026-10-16): NOT seed-normalised -- per (cluster, effector group)
-#' log(SUM of raw influence over the group's neurons) + 24, the cluster's total drive on the group.
+#' `total = TRUE`: not seed-normalised -- per (cluster, effector group)
+#' log(sum of raw influence over the group's neurons) + 24, the cluster's total drive on the group.
 influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   if (!file.exists(CEI_CACHE)) {
     warning("panels_influence_function_heatmap: ", CEI_CACHE, " ABSENT -- effector matrix ",
@@ -239,12 +235,12 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   inf <- x$influence %>% dplyr::inner_join(x$effectors, by = "id") %>%
     dplyr::left_join(grp, by = "id") %>%
     dplyr::filter(!is.na(adjusted_influence))
-  # SEED-NORMALISE THIS BLOCK TOO, or the merged panel puts two different quantities under one
-  # colour bar. Here the SOURCE is the cluster, so the seed count is the cluster's neuron count and
+  # Seed-normalise this block too, or the merged panel puts two different quantities under one
+  # colour bar. Here the source is the cluster, so the seed count is the cluster's neuron count and
   # the subtraction is per cluster rather than per column. The cache's own producer already
   # diagnosed this defect -- "C8 (5 cell types) had mean raw influence 1.8e-4 against C15's 0.70,
   # ~4000x lower ... a statement about cluster size, not about what the cluster reaches" -- and
-  # answered it with a size FILTER. A filter hides the smallest offenders; it does not put the
+  # answered it with a size filter. A filter hides the smallest offenders; it does not put the
   # survivors on a common scale. This does (R/startup/influence_norm.R).
   if (is.null(x$cluster_size) || !"n_seeds" %in% names(x$cluster_size))
     stop("panels_influence_function_heatmap: ", CEI_CACHE, " carries no cluster_size$n_seeds, so ",
@@ -255,9 +251,9 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     dplyr::filter(!is.na(.data$n_seeds), .data$n_seeds > 0) %>%
     dplyr::mutate(adjusted_influence = if (isTRUE(total)) .data$adjusted_influence
                                        else .data$adjusted_influence - log(.data$n_seeds))
-  # A SENSORY neuron is not an effector. One slipped into the cache's effector set through
-  # flow == "efferent" (SNpp54, an annotation slip) and drew as a full column, "sensory
-  # (ungrouped)" (batch 6 review round). Dropped here, by name in the message; the cache
+  # A sensory neuron is not an effector. One enters the cache's effector set through
+  # flow == "efferent" (SNpp54, an annotation slip) and would draw as a full column, "sensory
+  # (ungrouped)". Dropped here, by name in the message; the cache
   # owner (R/process/cluster_effector_influence.R) is the right place to fix the set.
   n_sens <- dplyr::n_distinct(inf$id[inf$super_class %in% "sensory"])
   if (n_sens) {
@@ -268,7 +264,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   inf <- inf %>%
     dplyr::mutate(tgt_full = .ifh_effector_group(cell_sub_class, cell_class, super_class, abbreviate = FALSE),
                   tgt = .ifh_effector_group(cell_sub_class, cell_class, super_class))
-  # Effector CLASS for the column strip is read off the FULL label: the abbreviations
+  # Effector class for the column strip is read off the full label: the abbreviations
   # ("visc. circ.") defeat .effector_class()'s "visceral|circulatory" match, which is how the
   # old panel's strip never showed a visceral-circulatory column.
   col_class <- inf %>% dplyr::distinct(tgt, tgt_full) %>%
@@ -304,8 +300,8 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     m <- M; lim <- unname(stats::quantile(as.vector(M), c(0.01, 0.99)))
     m[m < lim[1]] <- lim[1]; m[m > lim[2]] <- lim[2]
   }
-  # n NEURONS PER COLUMN, for the column labels: many effector groups are one or two neurons,
-  # and "median influence per group" over one neuron is that neuron (batch 6 review round).
+  # n neurons per column, for the column labels: many effector groups are one or two neurons,
+  # and "median influence per group" over one neuron is that neuron.
   col_n <- inf %>% dplyr::distinct(tgt, id) %>% dplyr::count(tgt) %>% { stats::setNames(.$n, .$tgt) }
   list(m = m, m_log = M, limits = lim, dropped = dropped,
        col_class = unname(col_class[colnames(m)]),
@@ -324,7 +320,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   seg <- ggdendro::dendro_data(stats::as.dendrogram(hc), type = "rectangle")$segments
   n <- length(hc$order)
   p <- if (horizontal) {
-    # rows: leaf index up the y axis, height running LEFT from the matrix edge
+    # rows: leaf index up the y axis, height running left from the matrix edge
     ggplot(seg) + geom_segment(aes(x = y, xend = yend, y = x, yend = xend),
                                linewidth = 0.3, colour = "grey20", lineend = "square") +
       scale_x_reverse(expand = c(0, 0)) +
@@ -341,12 +337,12 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
 #' One clustered heatmap: dendrogram + strip on each axis, row labels on the right, column
 #' labels below, magma fill, legends collected on the right.
 #'
-#' @param M the matrix to DRAW (already normalised); clustering runs on it, euclidean + ward.D2.
+#' @param M the matrix to draw (already normalised); clustering runs on it, euclidean + ward.D2.
 #' @param row_keys,col_keys annotation key per row / column of M (same order as dimnames).
 #' @param row_cols,col_cols named colour vectors for those keys (from the CSV).
 #' @param col_text_in inches reserved under the matrix for the rotated column labels.
-#' @param row_order optional character vector of rownames giving a FIXED row order. When given,
-#'   the rows are NOT clustered here and no row dendrogram is drawn -- the order is inherited
+#' @param row_order optional character vector of rownames giving a fixed row order. When given,
+#'   the rows are not clustered here and no row dendrogram is drawn -- the order is inherited
 #'   from elsewhere. This is what lets figure 6's two influence heatmaps share one DCV-rich
 #'   cluster order, driven by their clustering in the sensory influence heatmap.
 #'   Clustering each panel independently gives two orders that look comparable and are
@@ -372,8 +368,8 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     hr <- stats::hclust(stats::dist(M), method = "ward.D2")
     rl <- rownames(M)[hr$order]
   }
-  # A FIXED column order, for the same reason row_order exists: the merged panel keeps its two
-  # blocks contiguous, so its columns are ordered within each block and NOT clustered across
+  # A fixed column order, for the same reason row_order exists: the merged panel keeps its two
+  # blocks contiguous, so its columns are ordered within each block and not clustered across
   # them. No column dendrogram is drawn in that case -- one would claim a clustering the panel
   # did not compute.
   if (!is.null(col_order)) {
@@ -389,8 +385,8 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     cl <- colnames(M)[hc$order]
   }
   long <- as.data.frame(as.table(M)); names(long) <- c("r", "c", "v")
-  # NOT MEASURED IS A TINT, NOT A GREY (2026-10-16): on the white-to-black house ramp the old grey NA
-  # (#d9d9d9) read as a low value. `heatmap_not_measured` is pale blue, a hue the ramp never makes.
+  # Not measured is a tint, not a grey: on the white-to-black house ramp a grey NA
+  # (#d9d9d9) would read as a low value. `heatmap_not_measured` is pale blue, a hue the ramp never makes.
   message(sprintf("  heatmap: %d of %d cells not measured (drawn heatmap_not_measured)",
                   sum(is.na(long$v)), nrow(long)))
   long$r <- factor(as.character(long$r), levels = rl)
@@ -398,13 +394,12 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   lab_map <- stats::setNames(row_labels, rownames(M))
   cmap <- stats::setNames(col_labels, colnames(M))
 
-  # TWO COLOUR SCALES WHEN THE PANEL HAS TWO BLOCKS (ASB, 2026-09-30: "Figure 4e needs a
-  # different color scale for the from-sensory and the to-effector blocks"). The blocks measure
-  # different things -- what the senses drive INTO a cluster, and what that cluster drives OUT to
-  # effectors -- so one shared bar invited the reader to compare a number on the left with a
-  # number on the right, which is not a comparison that means anything. `ggnewscale` lets the two
-  # rasters live in ONE plot, so the row order, both strips, the row labels and the column labels
-  # are untouched; only the fill is split. Both layers are drawn from the SAME `long` with the
+  # Two colour scales when the panel has two blocks (from-sensory and to-effector). The blocks measure
+  # different things (what the senses drive into a cluster, and what that cluster drives out to
+  # effectors), so one shared bar would invite comparing a number on the left with a
+  # number on the right, which means nothing. `ggnewscale` lets the two
+  # rasters live in one plot, so the row order, both strips, the row labels and the column labels
+  # are untouched; only the fill is split. Both layers are drawn from the same `long` with the
   # same factor levels, so the axes stay complete and neither block shifts.
   two_block <- !is.null(col_block) && dplyr::n_distinct(col_block[colnames(M)]) == 2
   if (two_block) {
@@ -412,15 +407,15 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     b1 <- sort(unique(bl))[1]
     L1 <- long[bl == b1, , drop = FALSE]; L2 <- long[bl != b1, , drop = FALSE]
     lim2 <- if (is.null(block2_limits)) range(L2$v, na.rm = TRUE) else block2_limits
-    # EACH BLOCK GETS ITS OWN RANGE. Passing the merged range to block 1 would put it back on the
+    # Each block gets its own range. Passing the merged range to block 1 would put it back on the
     # scale the split exists to get rid of -- the effector block sits higher, so a shared floor
     # and ceiling flattens the sensory block exactly as the pre-split panel did.
     limits <- range(L1$v, na.rm = TRUE)
     hm <- ggplot(mapping = aes(c, r, fill = v)) +
       geom_tile(data = L1) +
-    # MAGMA = INFLUENCE ONTO EFFECTORS, VIRIDIS = SENSORY INFLUENCE, with a key. This panel is the
+    # Magma = influence onto effectors, VIRIDIS = sensory influence, with a key. This panel is the
     # declared exception to "magma is the DCV percentile". `b1` (sorts first) is the effector block.
-    # Each block keeps its OWN range. The bars are HORIZONTAL because the key sits at the bottom,
+    # Each block keeps its own range. The bars are horizontal because the key sits at the bottom,
     # under the full-width matrix. Three breaks, not ggplot's default every integer: at 13-18 six
     # labels run together as "131415161718" under the short horizontal bar.
     scale_fill_gradientn(colours = unname(paper.cols[paste0("effector_ramp_", 1:6)]),
@@ -435,13 +430,11 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
                            oob = scales::squish, breaks = scales::breaks_pretty(n = 3),
                            na.value = paper_col("heatmap_not_measured"),
                            guide = guide_house_bar(order = 2)) +
-      # LIMITS PINNED EXPLICITLY, and this is not belt-and-braces -- it is a BUG FIX. With the
-      # data supplied per LAYER rather than to `ggplot()`, the discrete scales are trained from
-      # the layers and the imposed `cl` / `rl` order is LOST: measured 2026-09-30, the first
-      # drawn column went from "tactile [eye]" to "corpus allatum NS", i.e. the effector block
-      # jumped from the right-hand end to the left, and the row order changed with it. Nothing
-      # errored and the panel looked plausible. Naming the limits restores the order the caller
-      # asked for and makes it independent of how ggplot trains the scale.
+      # Limits pinned explicitly, and this is required: with the
+      # data supplied per layer rather than to `ggplot()`, the discrete scales are trained from
+      # the layers and the imposed `cl` / `rl` order is lost (the effector block can jump from the right-hand end to the
+      # left and the row order change with it), with no error. Naming the limits keeps the order the caller
+      # asked for, independent of how ggplot trains the scale.
       scale_x_discrete(limits = cl, expand = c(0, 0), labels = function(x) unname(cmap[x]))
   } else {
     hm <- ggplot(long, aes(c, r, fill = v)) +
@@ -457,7 +450,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
     scale_y_discrete(limits = rl, expand = c(0, 0), position = "right",
                      labels = function(x) unname(lab_map[x])) +
     labs(x = NULL, y = NULL) +
-    # HOUSE STYLE: dense (5 pt) row names; with `col_groups` the ~130 column names give way
+    # House style: dense (5 pt) row names; with `col_groups` the ~130 column names give way
     # to one label per group in a strip below (individual names would print at 2.6 pt, under the floor).
     theme_house(dense = TRUE) +
     theme(axis.text.x = if (is.null(col_groups)) element_text(angle = 90, hjust = 1, vjust = 0.5) else element_blank(),
@@ -471,7 +464,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   rstrip <- .row_strip(rl, row_keys[match(rl, rownames(M))], row_cols, row_name, show_labels = FALSE)
   cstrip <- .col_strip(cl, col_keys[match(cl, colnames(M))], col_cols, col_name,
                        show_legend = col_legend)
-  # An optional SECOND column strip, drawn above the first: an additional column-side colour for
+  # An optional second column strip, drawn above the first: an additional column-side colour for
   # the first grouping category -- the block a column belongs to -- so it sits above the existing
   # per-column key rather than replacing it.
   cstrip2 <- if (!is.null(col_keys2))
@@ -498,10 +491,10 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   # no column dendrogram (a given column order) -> no dendrogram band either (it printed as 0.34 in of white)
   hts <- unit(c(if (is.null(hc)) 0 else IFH_DENDRO_IN, rep(IFH_STRIP_IN, nrow_top - 1), 1, if (!is.null(glab)) attr(glab, "band_in")),
               c("in", rep("in", nrow_top - 1), "null", if (!is.null(glab)) "in"))
-  # When the row order is inherited there is no dendrogram, so its column is given ZERO width
+  # When the row order is inherited there is no dendrogram, so its column is given zero width
   # rather than an inch of blank page. That inch goes to the matrix, which is what makes a
-  # wide column axis labellable (ASB, 2026-08-25: "the heatmap wider, and so the column
-  # labels wider"). `.ifh_matrix_width_in()` below assumes this, so the two must move together.
+  # wide column axis labellable (a wider heatmap with wider column labels). `.ifh_matrix_width_in()` below
+  # assumes this, so the two must move together.
   patchwork::wrap_plots(plots, design = lay,
                         widths  = unit(c(if (inherit_rows) 0 else IFH_DENDRO_IN, IFH_STRIP_IN, 1),
                                        c("in", "in", "null")),
@@ -514,9 +507,9 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
           legend.box.spacing = unit(.pu(4), "pt"))
 }
 
-#' GROUP LABELS FOR A HEATMAP'S COLUMNS (house migration 2026-10-21; LOCAL helper, library request
+#' Group labels for a heatmap's columns (local helper; candidate library function
 #' `house_heatmap(col_groups =)`). `cl` is the drawn column order and `grp` a named vector column -> group;
-#' consecutive runs of one group get a bracket and ONE rotated dense label. Labels are spread along x only
+#' consecutive runs of one group get a bracket and one rotated dense label. Labels are spread along x only
 #' as far as needed to keep a 1.2 x type-size pitch, with a thin elbow leader to their bracket, so a
 #' one-column group is still named and no two names touch. The strip's height (authored in) rides
 #' along as attr "band_in" for the caller's layout.
@@ -525,7 +518,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   r <- rle(g); end <- cumsum(r$lengths); start <- end - r$lengths + 1
   lab <- gsub("_", " ", r$values)
   d <- data.frame(lab = lab, x0 = start - 0.45, x1 = end + 0.45, xm = (start + end) / 2)
-  # pitch in COLUMN units: the printed matrix width is unknown here, so it is taken from the slot
+  # pitch in column units: the printed matrix width is unknown here, so it is taken from the slot
   # (full width less the row-name and strip allowance the caller already measured, ~0.8 of the slot)
   cols_per_pt <- length(cl) / (PAGE_W * 0.80 * 72)
   dmin <- 1.2 * pt * cols_per_pt
@@ -564,30 +557,33 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
 #### Build                                                            ####
 ########################################################################
 
+#' Height of an asset: the two annotation tracks, the rows at their pitch, and the rotated
+#' column-label band (8 pt type, ~0.06 in per character plus a margin).
+.ifh_height <- function(n_rows, col_labels, col_pt = 8) {
+  # The label band scales with the label size: 0.06 in per character is the 8 pt figure, and the
+  # merged panel draws its column names at ~4 pt, so charging 8 pt would reserve ~1.5 in of blank
+  # band under the matrix.
+  IFH_DENDRO_IN + IFH_STRIP_IN + n_rows * IFH_ROW_IN + 0.06 * col_pt / 8 * max(nchar(col_labels)) + 0.25
+}
+
 
 ########################################################################
-#### The MERGED influence heatmap (ASB, 2026-08-25)                 ####
+#### The MERGED influence heatmap                 ####
 ########################################################################
-# ASB: "f and g can be merged into the same heatmap plot, with an additional columnside colour,
-# which is the first grouping category, which is 'sensory influence to DCV-rich targets' and
-# 'DCV-rich influence from to effectors'."
+# One matrix: the sensory-influence-to-DCV-rich-targets and DCV-rich-influence-to-effectors heatmaps merged,
+# with an additional column-side colour for that first grouping category.
 #
 # One matrix, clusters down the rows, and the columns are the sensory sources followed by the
 # effector groups, with a colour strip over the columns saying which block each belongs to.
 #
-# THE NORMALISATION HAD TO CHANGE, and the change is the reason this is not a simple cbind.
-# Both source panels min-max each COLUMN on its own. In (f) a column is a CLUSTER, in (g) a column
-# is an EFFECTOR GROUP -- so once (f) is transposed to put clusters on the rows, its normalisation
-# runs along the merged matrix's ROWS while (g)'s runs along its COLUMNS. Pasting them under one
-# colour bar would have meant one scale over two different quantities. Here BOTH blocks are
-# re-min-maxed down the merged COLUMNS, so every column reads the same way: which clusters this
-# sensory source, or this effector group, engages most. That is a different question from the one
-# (f) used to answer, and the legend says so.
-#' Order the columns of `B` by GROUP first, then by clustering inside each group.
+# The normalisation is the reason this is not a simple cbind: in the sensory matrix a column is a cluster, in the
+# effector matrix a column is an effector group, so once the sensory matrix is transposed its normalisation would
+# run along the merged matrix's rows. Here every column reads the same way: which clusters this sensory source,
+# or this effector group, engages most, and the legend says so.
+#' Order the columns of `B` by group first, then by clustering inside each group.
 #'
-#' Used on both axes of the merged heatmap: on the columns so a body part is one contiguous band
-#' (ASB, 2026-08-25), and on the rows so the region strip is (ASB, same day: "the first level of
-#' clustering for the rows should also be by rowsidelabel colour"). The GROUPS themselves are
+#' Used on both axes of the merged heatmap: on the columns so a body part is one contiguous band,
+#' and on the rows so the region strip is too (the first level of row clustering is the row-side label colour).
 #' ordered by their mean profile, so neighbouring groups are the ones that behave alike; ties and
 #' singletons fall back to name order rather than erroring. NA keys collapse to "other" rather
 #' than dropping the column, so nothing disappears silently.
@@ -608,7 +604,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
   }), use.names = FALSE)
 }
 
-#' Width in inches of the widest of `x` when drawn at `pt`, MEASURED rather than assumed.
+#' Width in inches of the widest of `x` when drawn at `pt`, measured rather than assumed.
 #' A guessed row-label width is what made the column-label size a guess too.
 .ifh_text_width_in <- function(x, pt) {
   if (!length(x)) return(0)
@@ -618,7 +614,7 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
 
 #' Inches left for the matrix itself on a `w_in`-wide asset, after the annotation tracks and the
 #' row names. This is what the column-label size is computed from: a rotated label needs its own
-#' FONT HEIGHT of column pitch or it collides with its neighbour, so the pitch has to be known,
+#' font height of column pitch or it collides with its neighbour, so the pitch has to be known,
 #' not estimated. `row_dendro` is FALSE when the row order is inherited (no dendrogram drawn and
 #' its column given zero width in .ifh_heatmap -- the two must agree).
 .ifh_matrix_width_in <- function(w_in, row_labels, row_pt, row_dendro = FALSE, pad_in = 0.20) {
@@ -628,13 +624,13 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
 
 panel_influence_merged <- function(s = influence_sensory_function_matrix(),
                                    e = influence_cluster_effector_matrix()) {
-  # e = NULL DRAWS THE SENSORY BLOCK ALONE. ASB asked for figure 5's version "but no 'to effector'
-  # influence, ofc" -- the effector half is figure 4's question (what the DCV-rich clusters DRIVE),
-  # and on figure 5 the targets ARE the effectors, so a to-effector block would be circular.
+  # e = NULL draws the sensory block alone (figure 5's version, with no to-effector influence): the effector
+  # half is figure 4's question (what the DCV-rich clusters drive), and on figure 5 the targets are the effectors,
+  # so a to-effector block would be circular.
   if (is.null(e)) {
     if (is.null(s)) { warning("influence heatmap SKIPPED: the sensory matrix is absent.",
                               call. = FALSE); return(NULL) }
-    # A ZERO-COLUMN EFFECTOR BLOCK, not a second drawing path. Everything below -- the padding,
+    # A zero-column effector block, not a second drawing path. Everything below -- the padding,
     # the per-column rescale, the two strips, the within-group clustering, the dendrograms -- is
     # the drawing this panel already does, and duplicating it for a sensory-only variant would be a
     # parallel implementation. The block simply has no columns.
@@ -642,7 +638,7 @@ panel_influence_merged <- function(s = influence_sensory_function_matrix(),
                          dimnames = list(character(0), character(0))),
               col_class = character(0))
   }
-  # ONE heatmap for both halves, with an additional column-side colour for the first grouping
+  # One heatmap for both halves, with an additional column-side colour for the first grouping
   # category ('sensory influence to DCV-rich targets' and 'DCV-rich influence to effectors').
   # Both halves have the DCV-rich clusters on their rows, so the merge is a cbind, and a cluster
   # is read along one axis rather than tracked between two panels.
@@ -661,24 +657,15 @@ panel_influence_merged <- function(s = influence_sensory_function_matrix(),
     out
   }
   Ms <- pad(Ms); Me <- pad(Me)
-  # a cluster measured by only one side stays NA there and must READ as not measured
+  # a cluster measured by only one side stays NA there and must read as not measured
   n_only_s <- sum(rowSums(!is.na(Ms)) > 0 & rowSums(!is.na(Me)) == 0)
   n_only_e <- sum(rowSums(!is.na(Me)) > 0 & rowSums(!is.na(Ms)) == 0)
   if (n_only_s + n_only_e > 0)
     message(sprintf("  merged influence: %d cluster(s) measured only on the sensory side and %d only on the effector side; drawn as not-measured",
                     n_only_s, n_only_e))
 
-  # ONE NORMALISATION FOR BOTH BLOCKS. The two source panels rescale along DIFFERENT axes --
-  # the sensory matrix is min-maxed per cluster (its columns before transposing), the effector
-  # matrix per effector group -- so cbinding them unchanged would put two meanings of "1.0" in
-  # one colour bar. Both blocks are re-rescaled down the MERGED columns, i.e. every column says
-  # which clusters that source or effector engages most, and the subtitle states it.
-  # NO LONGER RESCALES, AND THE REASON IT USED TO IS GONE. This existed because the two blocks were
-  # min-maxed along DIFFERENT axes, so cbinding them put two meanings of "1.0" in one colour bar.
-  # On adjusted influence nothing is min-maxed and both blocks are already on ONE common scale --
-  # log(influence) -- so the cbind is legitimate untouched, and rescaling would reintroduce exactly
-  # the incomparability it was written to remove (ASB, 2026-09-29: "we should anyway not be
-  # normalising but just using adjusted influence score").
+  # No rescaling: on adjusted influence nothing is min-maxed and both blocks are already on one common scale,
+  # log(influence), so the cbind is legitimate untouched, and rescaling would make the two blocks incomparable.
   rescale_cols <- function(M) {
     return(M)
   }
@@ -686,56 +673,54 @@ panel_influence_merged <- function(s = influence_sensory_function_matrix(),
   keep <- rowSums(!is.na(M)) > 0
   M <- M[keep, , drop = FALSE]
 
-  # (the column order is built below, once the group keys exist -- ASB, 2026-08-25: "Group the
-  # columns by the source / effector labels, and allow for clustering within those labels")
+  # (the column order is built below, once the group keys exist: columns grouped by the source / effector
+  # labels, clustered within those labels)
 
-  # column keys. STRIP 1 (nearest the matrix) keeps each block's own key -- body part for a
-  # sensory source, effector class for an effector group -- and STRIP 2 above it carries the
-  # block itself, which is the grouping ASB asked for.
-  # NAMES ARE THE SOURCE GROUPS, i.e. the ROWS of the sensory matrix -- `s$body_part` is one
-  # entry per drawn source. Keying it on colnames(s$m_log) named it by CLUSTER, so every
-  # lookup missed and the whole sensory half of the strip drew grey "NA".
+  # column keys. Strip 1 (nearest the matrix) keeps each block's own key -- body part for a
+  # sensory source, effector class for an effector group -- and strip 2 above it carries the
+  # block itself.
+  # Names are the source groups, i.e. the rows of the sensory matrix: `s$body_part` is one
+  # entry per drawn source (keyed on colnames(s$m_log) every lookup would miss and the sensory half of the strip
+  # would draw grey "NA").
   bpk <- stats::setNames(.ifh_body_part_key(s$body_part), rownames(s$m))
   eck <- stats::setNames(e$col_class, colnames(e$m))
   k1 <- c(bpk[colnames(Ms)], eck[colnames(Me)])
   cols1 <- c(.label_colours(unname(bpk), "sensory body parts"),
              .label_colours(unname(eck), "effector classes"))
   cols1 <- cols1[!duplicated(names(cols1))]
-  # SHORT block names so the page's keys fit ONE line (house style 2026-10-21). They also decide which
+  # Short block names so the page's keys fit one line. They also decide which
   # block takes which ramp in .ifh_heatmap (the first in sort order takes the effector ramp), and
-  # "cluster to effector" still sorts before "sensory to cluster", as the old names did.
+  # "cluster to effector" sorts before "sensory to cluster".
   BLOCKS <- c("sensory to cluster", "cluster to effector")
   k2 <- stats::setNames(rep(BLOCKS, c(ncol(Ms), ncol(Me))), c(colnames(Ms), colnames(Me)))
   cols2 <- stats::setNames(unname(paper.cols[c("sensory", "efferent")]), BLOCKS)
   if (!ncol(Me)) { BLOCKS <- BLOCKS[1]; cols2 <- cols2[1] }
 
-  # COLUMN ORDER: block, then GROUP, then clustering WITHIN the group (ASB, 2026-08-25). The
+  # Column order: block, then group, then clustering within the group. The
   # previous order clustered each block as a whole, which scattered a body part across the axis --
   # readable as a colour strip, unreadable once the columns carry names. Now every `antenna`
   # column is adjacent, and the columns inside `antenna` are ordered by their own similarity, so
   # the strip is a set of contiguous bands and a reader can find a body part by eye.
   col_order <- c(.ifh_group_then_cluster(Ms, bpk), .ifh_group_then_cluster(Me, eck))
 
-  # THE STRIPS ARE IN COLOUR AGAIN (ASB, 2026-10-16: "if the heatmap is grey the side bars need to
-  # be in color"). The fills went to the house grey ramp, so the strips -- block (sensory /
-  # efferent), body part or effector class, and the row region -- are where the panel's
-  # categories are read, in their palette hues. The morning's all-grey strips were reverted.
+  # The strips are in colour: the fills use the house grey ramp, so the strips (block (sensory /
+  # efferent), body part or effector class, and the row region) are where the panel's
+  # categories are read, in their palette hues.
 
   cn <- .cluster_modal_region(rownames(M))       # row strip, as in both source panels
 
-  # ROW ORDER: region first, then clustering within the region (ASB, 2026-08-25: "the first level
-  # of clustering for the rows should also be by rowsidelabel colour"). The row strip IS the
-  # region, so this makes it read as contiguous bands exactly as the column strips now do. The
-  # cost is the row dendrogram: an imposed order is not the tree hclust would draw, so drawing one
+  # Row order: region first, then clustering within the region (the first level of row clustering is the
+  # row-side label colour). The row strip is the region, so this makes it read as contiguous bands as the column
+  # strips do. The cost is the row dendrogram: an imposed order is not the tree hclust would draw, so drawing one
   # would claim a clustering the panel did not compute (.ifh_heatmap replaces it with a spacer of
-  # ZERO width, which is also where some of the extra width for the column names comes from).
+  # zero width, which also gives the column names extra width).
   row_order <- .ifh_group_then_cluster(t(M), cn)
 
-  # ROW NAMES SMALLER, MATRIX WIDER, COLUMN NAMES BIGGER (ASB, 2026-08-25). The three are one
+  # Row names smaller, matrix wider, column names bigger. The three are one
   # change: the row names are the only elastic part of the width budget, so shrinking them is what
   # buys column pitch. 6 pt authored is 3.75 pt drawn -- below the 5 pt print floor, but these are
   # 28 short cluster names read at zoom, and the alternative is spending the width on them instead
-  # of on 149 column names. The column size is then MEASURED off what is actually left, not
+  # of on 149 column names. The column size is then measured off what is actually left, not
   # estimated: 0.85 of the pitch, so a rotated label cannot touch its neighbour.
   ROW_PT <- HOUSE_PT$dense / 0.625          # authored pt of the dense row names (5 pt printed)
   mw <- .ifh_matrix_width_in((PAGE_W - 8 / 72) / 0.625, cluster_label(rownames(M)), ROW_PT, row_dendro = FALSE)
@@ -743,60 +728,51 @@ panel_influence_merged <- function(s = influence_sensory_function_matrix(),
   message(sprintf(paste("  merged heatmap: %.2f in of matrix for %d columns = %.1f pt column",
                         "labels (%.1f pt DRAWN at PANEL_SCALE; the print floor is 5)."),
                   mw, ncol(M), col_pt, col_pt * 0.625))
-  # LIMITS COME FROM THE DATA, NOT FROM c(0, 1). The 0-1 domain was correct only while every
-  # column was min-max rescaled; on adjusted influence the values are log(influence) + 24, i.e.
-  # ~25-27, and `oob = scales::squish` clamped EVERY cell to the top colour -- the panel rendered
-  # as one flat block of red with no structure at all, and nothing errored (ASB, 2026-09-29).
+  # Limits come from the data, not from c(0, 1): on adjusted influence the values are log(influence) + 24,
+  # i.e. ~25-27, and with `oob = scales::squish` a 0-1 domain would clamp every cell to the top colour.
   fill_lim <- range(M, na.rm = TRUE)
   message(sprintf("  merged heatmap fill limits (adjusted influence): %.2f to %.2f",
                   fill_lim[1], fill_lim[2]))
   p <- .ifh_heatmap(M,
-                    # TWO SCALES: `k2` already labels every column with its block, so the split
+                    # Two scales: `k2` already labels every column with its block, so the split
                     # reuses the key the strip is drawn from rather than inventing a second one.
                     col_block = k2,
-                    # NAMES FOLLOW THE BLOCKS (fixed 2026-10-19): `fill_name` titles the block that
-                    # sorts FIRST, which is the effector block, so it was titled "from sensory" and
-                    # the viridis bar "to effectors" -- invisible while the key was cropped out.
-                    # ONE-LINE titles, beside their bars (house_legend)
+                    # Names follow the blocks: `fill_name` titles the block that sorts first, which is the effector block.
+                    # One-line titles, beside their bars (house_legend)
                     block2_name = "from sensory (log)",
                     fill_name = "to effectors (log)",
                     limits = fill_lim,
                     row_keys = cn, row_cols = .region_strip_cols(cn), row_name = NULL,   # keys name the regions; no title, so the keys fit one line
-                    # THE CLUSTERS ARE NAMED (ASB approved the names 2026-08-25). `C7` is still
+                    # The clusters are named (approved names). `C7` is still
                     # the key everywhere; only the drawn label carries the name.
                     row_labels = cluster_label(rownames(M)),
                     col_keys = k1, col_cols = cols1, col_name = "source / effector",
-                    # NO KEY FOR THE BODY-PART / EFFECTOR-CLASS STRIP (2026-10-19): 28 entries would
+                    # No key for the body-part / effector-class strip: 28 entries would
                     # need ~1 in of page, and every column label already carries its body part
                     # ("[middle_leg]") or class ("... MN", "... NS"). Block, region and both bars keep keys.
                     col_legend = FALSE,
                     col_keys2 = k2, col_cols2 = cols2, col_name2 = NULL,
-                    # COLUMN NAMES ARE DRAWN (ASB, 2026-08-25). They were suppressed when this
-                    # panel shared a row with a legend column; with the legend cropped out (see
-                    # below) the matrix takes the full page width, and the columns are grouped so
+                    # Column groups are drawn: the matrix takes the full page width, and the columns are grouped so
                     # a name sits inside a contiguous band of its own kind.
                     col_labels = colnames(M),
                     row_order = row_order,
                     row_text_size = ROW_PT,
-                    # SIZED TO THE PITCH, from the MEASURED matrix width above rather than
+                    # Sized to the pitch, from the measured matrix width above rather than
                     # from an assumed one. A rotated label needs its font height of column pitch
                     # or it overlaps its neighbour; the message printed above states what the size
                     # came out as and what it is when drawn, because the honest lever for print
-                    # legibility is FEWER COLUMNS, not a smaller font.
+                    # legibility is fewer columns, not a smaller font.
                     col_text_size = col_pt,
                     col_order = col_order,
-                    # GROUP LABELS, not 130 column names (aesthetic review 2026-10-21, must-fix: they
-                    # printed at 2.6 pt). Each body-part / effector-class run of the lower strip is
-                    # named once; the full column list is the stats sidecar's table.
+                    # Group labels, not 130 column names (those would print at 2.6 pt). Each body-part / effector-class run of
+                    # the lower strip is named once; the full column list is the stats sidecar's table.
                     col_groups = k1)
-  # THE KEY IS BACK (ASB, 2026-10-19: the panel "needs a key"), at the BOTTOM rather than in the
-  # right-hand column the 2026-08-25 crop removed -- a bottom key costs height, not the matrix
+  # The key sits at the bottom: a bottom key costs height, not the matrix
   # width the column labels need.
   p <- p & theme(legend.position = "bottom", legend.box = "horizontal")
   attr(p, "n_sensory_cols") <- ncol(Ms); attr(p, "n_effector_cols") <- ncol(Me)
-  # The builder REPORTS these; it does not recompute them. It used to, from its own copy of the
-  # width constant, and the copy went stale the moment the row labels shrank -- the log said 3.5
-  # pt while the panel drew 3.8.
+  # The builder reports these; it does not recompute them from its own copy of the width constant, which
+  # could fall out of step with the row labels.
   attr(p, "col_text_size") <- col_pt; attr(p, "matrix_width_in") <- mw
   p + patchwork::plot_annotation(
     title = "One influence map: what reaches the DCV-rich clusters, and what they reach",
@@ -820,7 +796,7 @@ build_influence_function_heatmaps <- function(mode = "log", percentile = IFH_PER
     return(invisible(NULL))
   }
 
-  # ONE PANEL, FULL WIDTH: sensory and effector blocks merged.
+  # One panel, full width: sensory and effector blocks merged.
   p <- panel_influence_merged(s, e)
   IFH_FULL_W <- (PAGE_W - 8 / 72) / 0.625     # full-width slot less the 8 pt tag gutter
   # Height: dendrogram + strips + rows + the group-label band (column names are group labels, not
@@ -829,8 +805,8 @@ build_influence_function_heatmaps <- function(mode = "log", percentile = IFH_PER
   h <- 2 * IFH_STRIP_IN + ncol(s$m) * IFH_ROW_IN +
     attr(.hx_col_group_labels(unique(.k), stats::setNames(unique(.k), unique(.k))), "band_in") + 0.25
   message(sprintf("  merged heatmap saved height: %.2f in", h))
-  # + IFH_KEY_IN for the key row restored on 2026-10-19, so the matrix keeps the height its row
-  # labels need (a first build without it overprinted all 28 cluster names).
+  # + IFH_KEY_IN for the key row, so the matrix keeps the height its row labels need (without it the 28
+  # cluster names overprint).
   IFH_KEY_IN <- 0.6
   h <- h + IFH_KEY_IN
   save_panel(p, "soma_dcv_influence_merged_banc", w = IFH_FULL_W,
@@ -859,9 +835,8 @@ build_influence_function_heatmaps <- function(mode = "log", percentile = IFH_PER
       as.data.frame(as.table(e$m)) %>% stats::setNames(c("cluster", "column", "value")) %>%
         dplyr::mutate(block = "effector group")) %>%
       dplyr::mutate(value = round(value, 4)),
-    # This panel's ROWS are approved cluster names, as its first stats line says, so it stamps
-    # the name state it was built against -- see write_stat_sidecar()'s note and
-    # R/process/check_cluster_name_stamp.R (removed in aeac5733bf).
+    # This panel's rows are approved cluster names, as its first stats line says, so it stamps
+    # the name state it was built against (see write_stat_sidecar()'s note).
     cluster_names = TRUE)
 
   .ncol <- nrow(s$m) + ncol(e$m)

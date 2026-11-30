@@ -1,7 +1,7 @@
 import fitz, sys
 src, out, rot = sys.argv[1], sys.argv[2], int(sys.argv[3])
-# optional 4th argument "alln": draw one antennal-lobe LOCAL neuron (ASB 2026-11-02: "Figure 3G can also support the AL
-# parts of figure 7, so should include an ALLN"). The thesis graphic has none -- its green local neurons are the
+# optional 4th argument "alln": draw one antennal-lobe LOCAL neuron (ALLN), so the graphic also supports the
+# antennal-lobe parts of figure 7. The thesis graphic has none -- its green local neurons are the
 # lateral horn's, dropped below -- so it is drawn here: a soma below-right of the lobe, one neurite to a hub, and a
 # branch with a small tuft into five glomeruli, in the palette's `alln` colour.
 ALLN = len(sys.argv) > 4 and sys.argv[4] == "alln"
@@ -42,7 +42,7 @@ for x in keep:
               lineCap=max(x.get("lineCap", (0,))) if isinstance(x.get("lineCap"), (list, tuple)) else (x.get("lineCap") or 0),
               lineJoin=x.get("lineJoin") or 0)
 if ALLN:
-    import csv   # the ALLN colour is the palette's `alln` key (ASB 2026-11-03: green), never a typed hex
+    import csv   # the ALLN colour is the palette's `alln` key, never a typed hex
     with open("settings/paper_colours.csv") as fh:
         _alln = [r["hex"] for r in csv.DictReader(fh) if r["label"] == "alln"]
     if not _alln:

@@ -1,12 +1,10 @@
 ########################################################################
-#### Cell volume by compartment beside NP-DCVs by compartment         ####
-#### (Figure 3c, ASB 2026-11-19: "two more bars, that show how the    ####
-#### cell volume itself is partitioned between compartments")         ####
+#### Cell volume by compartment beside NP-DCVs by compartment       ####
+#### (Figure 3c): how cell volume is partitioned between compartments ####
 ########################################################################
-# ASB 2026-11-19 via the Figure 3 coordinator: 3c becomes BANC only, volume share -> NP-DCV share by compartment, with
-# alluvial ribbons; FAFB to the sidecar.
+# 3c is BANC only, volume share -> NP-DCV share by compartment, with alluvial ribbons; FAFB goes to the sidecar.
 #
-# VOLUME PER NEURON AND COMPARTMENT (what the repo holds on 2026-11-19; O2 and GCS were not reachable this session)
+# VOLUME PER NEURON AND COMPARTMENT
 #   soma            soma_vol_nm3 of the soma export (cytoplasm mask with the nucleus PUNCHED OUT: nucleus excluded).
 #                   BANC data/banc/banc_888_soma_dcv_density_scores_v2.parquet (banc_888_id); FAFB
 #                   data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet (fafb_783_id).
@@ -15,7 +13,7 @@
 #                   node radius from data/derived/presynapse/presyn_pools_measures_{ds}.csv.gz (R/process/presyn_pools_measure.R; comps axon,
 #                   dendrite, pnl = primary neurite + linker, arbour = all). Primary neurite and linker share the pnl radius;
 #                   undetermined (unlabelled cable) takes the arbour radius; a compartment with cable but no radius takes the
-#                   arbour radius. NOT the requested truncated-cone sum over edges (that needs every split SWC, on O2 / GCS):
+#                   arbour radius. This approximation (the exact truncated-cone sum needs every split SWC, on O2 / GCS):
 #                   pi r_med^2 L under-counts a compartment whose calibre varies (mean r^2 > r_med^2), most for the
 #                   primary neurite, which tapers. The cable-length shares are written beside it as the radius-free check.
 #   no L2-cache volume per compartment exists in the repo.
@@ -51,7 +49,7 @@ CV_CATS <- c("soma", "primary_neurite", "linker", "dendrite", "axon", "undetermi
              dendrite = um3(cable_dendrite_um, rr(dendrite)), axon = um3(cable_axon_um, rr(axon)),
              undetermined = um3(cable_other_um, arbour))]
   V_est <- V; method <- "estimate (cable x pi x r_med^2)"
-  # EXACT neurite volume where O2's truncated-cone sum exists (BANC, 2026-11-20; R/process/compartment_cone_volume.R): the frustum
+  # Exact neurite volume where the truncated-cone sum exists (BANC; R/process/compartment_cone_volume.R): the frustum
   # sum over every 0.5 um piece of the split skeleton, same keep mask and labels as the cable above (cable agrees to 1e-6)
   cf <- file.path(CV_DIR, sprintf("compartment_cone_volume_%s.csv.gz", ds))
   if (file.exists(cf)) {

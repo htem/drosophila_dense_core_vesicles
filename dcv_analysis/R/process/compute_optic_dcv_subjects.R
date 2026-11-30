@@ -2,7 +2,7 @@
 ########################################################################
 #### Subject tables for the optic-lobe DCV supplement                ####
 ########################################################################
-# Writes the two subject tables read by R/figures/panels_optic_dcv_supplement.R (removed in aeac5733bf):
+# Writes the two optic-lobe subject tables:
 #   data/derived/optic_lobe/optic_dcv_rich_subjects.csv        panel (a): DCV-rich in both connectomes
 #   data/derived/optic_lobe/optic_known_peptide_dcv_status.csv panel (b): known peptide, DCV-poor in both
 # Inputs: fafb.meta, banc.dcv (from load_meta.R) and data/thresholds/peptidergic_threshold.rds.
@@ -19,7 +19,7 @@ suppressMessages({ library(dplyr) })
 # dcv_cell_type() lives in functions.R, which load_light.R does not source.
 if (!exists("dcv_cell_type")) source("R/startup/functions.R")
 
-# Optic lobe intrinsic types only (ASB, 2026-10-05). Projection/centrifugal types have somata or
+# Optic lobe intrinsic types only. Projection/centrifugal types have somata or
 # arbours outside the optic lobe, so they answer a different question.
 OPTIC_SUPER <- c("optic_lobe_intrinsic")
 
@@ -27,7 +27,7 @@ ODS_A_OUT <- "data/derived/optic_lobe/optic_dcv_rich_subjects.csv"
 ODS_B_OUT <- "data/derived/optic_lobe/optic_known_peptide_dcv_status.csv"
 
 #' Pool a connectivity type (`_` + one lower-case letter, e.g. `s-LNv_a`) to its cell type
-#' (ASB, 2026-09-28). Upper-case suffixes (`EN00B008_T2`) and bare trailing letters (`SMP361b`)
+#'. Upper-case suffixes (`EN00B008_T2`) and bare trailing letters (`SMP361b`)
 #' are kept.
 .ods_pool_ct <- function(x) dcv_cell_type(x)   # the house helper; R/startup/functions.R
 
@@ -135,7 +135,7 @@ compute_optic_dcv_subjects <- function(write = FALSE, min_n = 10L) {
                   nrow(a), sum(a$fafb_n >= min_n & !is.na(a$banc_n) & a$banc_n >= min_n), min_n,
                   nrow(b)))
 
-  # Compare the cell-type sets with the committed tables (and the older data/derived/ copies).
+  # Compare the cell-type sets with the committed tables (and the data/derived/ copies).
   .cmp <- function(new, path, key = "cell_type") {
     if (!file.exists(path)) { message("  no committed ", path, " to compare against"); return(invisible()) }
     old <- utils::read.csv(path, stringsAsFactors = FALSE)

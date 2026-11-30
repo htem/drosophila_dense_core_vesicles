@@ -1,13 +1,13 @@
 ########################################################################
-#### S11d -- the omega profile ASB located in FlyWire, as EM         ####
-#### (cell_dcv_s12v3_omega_em_fafb, 12/24 of PAGE_W)                  ####
-########################################################################
-# The omega profile ASB located in FlyWire (state 4854244822220800); this builds the stem in place of
-# R/figures/panels_omega_slnv_flywire.R build_panel (our own pick). Panel: the EM cut-out of the omega (200 nm bar, arrow at the pore) and a small arbor
-# locator with the site ringed; label "s-LNv"; NO explanatory text or coordinates on the panel (ASB's rule); provenance in
+# #### S11d -- an omega profile located in FlyWire, as EM            ####
+# #### (cell_dcv_s12v3_omega_em_fafb, 12/24 of PAGE_W)                  ####
+# ########################################################################
+# An omega profile located in FlyWire (state 4854244822220800); this builds the stem in place of
+# R/figures/panels_omega_slnv_flywire.R build_panel. Panel: the EM cut-out of the omega (200 nm bar, arrow at the pore) and a small arbour
+# locator with the site ringed; label "s-LNv"; no explanatory text or coordinates on the panel; provenance in
 # the _stats.txt sidecar.
 #
-# INPUTS (O2 script f3r_main_omega_asb.py; authenticated GET of the state with the O2 CAVE token)
+# Inputs (O2 script f3r_main_omega_asb.py; authenticated GET of the state with the O2 CAVE token)
 #   data/derived/presyn_exemplars/omega_asb/state.json   the Neuroglancer state as read
 #   data/derived/presyn_exemplars/omega_asb/info.json    crosshair (voxelCoordinates x voxelSize = FlyWire nm), selected segments, the
 #        v783 root under the crosshair, EM attempts and the source used
@@ -15,14 +15,14 @@
 #   data/cache/presyn_exemplars/omega_asb/v14_dz<k>.png, seg_dz<k>.png (gitignored): 2 um fields, sections 4456-4460 (the fetch
 #        centred on 4458 after rounding 4457.85; the crosshair section is floor() = 4457, file dz-1)
 #   data/cache/presyn_exemplars/<root>.ply   FlyWire v783 mesh (O2 script f3r_main_fetch_meshes.py)
-# EM SOURCE: the state's image layer (bossdb flywire/fafbv14) and FlyWire's aligned image (microns-seunglab image_rechunked)
-#   both read BLANK on O2, so the EM is fafb_v14_orig (4 nm) at the crosshair mapped FlyWire -> FAFB14 (services.itanna.io
+# EM source: the state's image layer (bossdb flywire/fafbv14) and FlyWire's aligned image (microns-seunglab image_rechunked)
+#   both read blank on O2, so the EM is fafb_v14_orig (4 nm) at the crosshair mapped FlyWire -> FAFB14 (services.itanna.io
 #   flywire_v1, mip 4; round trip 6 nm), and the FlyWire v783 outline is warped onto it (flywire_v1_inverse offset grid).
 #
 #   Rscript R/figures/panels_omega_flywire_profile.R [gallery|site1|fig3]   (from the repo root; default gallery = S11d; fig3 = Figure 3(i),
 #   cell_dcv_v4_omega_em_fafb, sites 1-3)
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(patchwork) })
-source("R/figures/panels_presyn_exemplars.R")              # house setup, .v2_rot, .v2_mesh_dec, V2_ROT, INK (runner guarded)
+source("R/figures/panels_presyn_exemplars.R")              # house setup, .v2_rot, .v2_mesh_dec, V2_ROT, ink (runner guarded)
 suppressPackageStartupMessages({ library(nat); library(nat.ggplot) })
 
 OA_DIR <- "data/derived/presyn_exemplars/omega_asb"; OA_EM <- "data/cache/presyn_exemplars/omega_asb"
@@ -125,14 +125,14 @@ build_omega_asb <- function(stem = "cell_dcv_s12v3_omega_em_site1_fafb") {
 
 
 # =====================================================================================================================
-# S12d GALLERY (2026-11-09, report section 11): the five omega profiles ASB located, in ASB's order. Site 1 = state
-# 4854244822220800 (section 10); sites 2-5 = 5942672146038784, 5293160683536384, 5121259650678784, 5661141653520384
-# (O2 script f3r_main_omega_asb.py). Locator: the arbors of every s-LNv carrying a site, faint, sites
+# S12d gallery: the five located omega profiles, in a fixed order. Site 1 = state
+# 4854244822220800; sites 2-5 = 5942672146038784, 5293160683536384, 5121259650678784, 5661141653520384
+# (O2 script f3r_main_omega_asb.py). Locator: the arbours of every s-LNv carrying a site, faint, sites
 # ringed and numbered; five equal 600 nm EM tiles (crosshair section = floor of the state's z), arrow at the pore, number,
 # faint warped s-LNv outline; one 200 nm bar on tile 1. No other text; provenance per site in the _stats.txt sidecar.
 # PORE and CEN: by eye on 4 nm pixel grids of each crosshair section (crop px of the 500 x 500 fetch, row/col).
-# SURE: TRUE where the vesicle's opening to the plasma membrane is resolved in the crosshair section by my reading; FALSE
-# = the dense-core vesicle abuts the membrane at the crosshair but I cannot resolve an opening at 4 nm (flagged for ASB).
+# SURE: TRUE where the vesicle's opening to the plasma membrane is resolved in the crosshair section; FALSE
+# = the dense-core vesicle abuts the membrane at the crosshair but no opening is resolved at 4 nm.
 GAL <- data.frame(
   site  = 1:5,
   state = c("4854244822220800", "5942672146038784", "5293160683536384", "5121259650678784", "5661141653520384"),
@@ -159,14 +159,14 @@ GAL <- data.frame(
   list(mask = matrix(m, NPX, NPX), off = c(bil(DX)[1], 0), DX = DX, DY = DY, gv = gv)
 }
 
-# Defaults = the S11 asset (five sites, 3 x 2, 6/12 of PAGE_W). Figure 3(i) (aesthetic pass 2026-11-11, ASB: "re-save a
-# narrower version (e.g. 3 EM tiles, not 5, plus the neuron) as a Figure 3 asset (new name), leave S11's version alone"):
+# Defaults = the S11 asset (five sites, 3 x 2, 6/12 of PAGE_W). Figure 3(i) is a narrower version (3 EM tiles
+# plus the neuron) under its own asset name:
 #   build_omega_gallery("cell_dcv_v4_omega_em_fafb", sites = 1:3, design = "AB\nCD", slot_in = 9 / 28 * PAGE_W, h_print = 2.05)
-# Sites 1-3 are the three whose opening we resolve (GAL$sure); 4 and 5 stay on S11 only.
+# Sites 1-3 are the three whose opening is resolved (GAL$sure); 4 and 5 are on S11 only.
 build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = seq_len(nrow(GAL)), design = "ABC\nDEF",
                                 slot_in = 6 / 12 * PAGE_W, h_print = 2.15, field_h_px = FIELD_PX) {
   # field_h_px > FIELD_PX: taller-than-wide EM fields (same 600 nm width), so the gallery can fill a taller cell without
-  # white space (S11b(e), final aesthetic pass 2026-11-14: 180 px = 720 nm). Default = square, as before.
+  # white space (S11b(e): 180 px = 720 nm). Default = square.
   FH <- field_h_px; stopifnot(FH >= FIELD_PX, FH %% 2 == 0)
   catm <- utils::read.csv("data/derived/presynapse/omega_slnv_points.csv", colClasses = c(root_783 = "character", neuron = "character"))
   catm <- unique(catm[, c("neuron", "root_783")])
@@ -217,7 +217,7 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
     annotate("text", x = xr[1], y = yr[2] + 0.05 * span, label = "s-LNv", hjust = 0, vjust = 0, size = pt_size(HOUSE_PT$title),
              family = "Helvetica", fontface = "bold") +
     .v2_bar(c(mean(xr) - 0.55 * span, mean(xr) + 0.55 * span), NULL, y0 = mean(yr) - 0.50 * span, um = 20) +
-    # a taller tile cell extends the locator window DOWNWARD by the same aspect (lesson 20), the neuron at the same scale
+    # a taller tile cell extends the locator window downward by the same aspect, the neuron at the same scale
     coord_equal(xlim = mean(xr) + c(-0.58, 0.58) * span, ylim = mean(yr) + c(0.58 - 1.16 * FH / FIELD_PX, 0.58) * span + 0.015 * span,
                 expand = FALSE, clip = "off") +
     theme_void(base_family = "Helvetica") + theme(legend.position = "none")
@@ -258,14 +258,13 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
   invisible(p)
 }
 
-#' Figure 3j (ASB 2026-11-11, wider row-3 slot): the s-LNv neurons LARGER, with every detected NP-DCV on them, the fusion
+#' Figure 3j (wider row-3 slot): the s-LNv neurons larger, with every detected NP-DCV on them, the fusion
 #' sites numbered and ringed; the three EM tiles in a 3-up column beside them, same size, one scale bar.
 #'   A  whole-neuron locator: both left s-LNv_b carrying a site (FlyWire v783, frontal view as S11), all their NP-DCVs (final
-#'      FAFB NP table, fig3final_fafbcellcore3 flags) as small magenta points, the sites ringed and numbered
+#'    FAFB NP table, fig3final_fafbcellcore3 flags) as small magenta points, the sites ringed and numbered
 #'   C-E the EM tiles of sites 1-3 (600 nm, 4 nm px; 200 nm bar on the first)
-#' ASB: "MOVE the zoom-in sub-panel to the membrane + fusion supplement ... KEEP in 3j
-#' the EM panels and the wider view of the neuron": the zoom is its own asset, cell_dcv_s11_omega_zoom_fafb
-#' (build_omega_zoom(), Figure S11 beside the five-site gallery); 3j is the locator (sites ringed and numbered here now) + EM.
+#' The zoom is its own asset, cell_dcv_s11_omega_zoom_fafb (build_omega_zoom(), on the membrane + fusion supplement
+#' beside the five-site gallery); 3j is the locator + EM.
 .omega_fig3_data <- function(sites = 1:3, zoom_um = 56, zoom_aspect = 1) {
   S <- lapply(sites, function(i) {
     g <- GAL[i, ]; pp <- .gpaths(g$state); inf <- jsonlite::fromJSON(pp$info)
@@ -282,7 +281,7 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
   # zoom window: zoom_um tall, zoom_aspect x as wide, centred on the sites
   zs <- zoom_um * 1000; zc <- c(mean(range(st$X)), mean(range(st$Y)))
   win <- list(x = zc[1] + c(-1, 1) * zs * zoom_aspect / 2, y = zc[2] + c(-1, 1) * zs / 2)
-  # ASB 2026-11-11: "use the CATMAID points to map into j as dark dots, the full complement of omega locations". Hofbauer et al. /
+  # The CATMAID points mapped into j as dark dots, the full complement of omega locations: Hofbauer et al. /
   # McKim CATMAID annotations, FAFB14 -> FlyWire, matched to v783 roots (python/presynapse/omega_slnv.py ->
   # data/derived/presynapse/omega_slnv_points.csv): omega profiles near-black dots on top; docked DCVs small open dark circles.
   CP0 <- utils::read.csv("data/derived/presynapse/omega_slnv_points.csv", colClasses = c(root_783 = "character"))
@@ -299,14 +298,14 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
             paste(sprintf("%s %d", names(table(O$OM$root_783)), as.integer(table(O$OM$root_783))), collapse = ", "), nrow(O$OM), O$n_omega_all,
             paste(sprintf("%s %d", names(table(O$DK$root_783)), as.integer(table(O$DK$root_783))), collapse = ", "), nrow(O$DK), O$n_docked_all)
 
-# 3j: the stack's ink spans the same 0.34-3.58 in (of 3.92 saved) as the 2026-11-19 tiles did, so the page's row-3 axis
-# alignment (ink top to plot bottom) is unchanged; white above and below the stack, none between the tiles
+# 3j: the stack's ink spans 0.34-3.58 in (of 3.92 saved), so the page's row-3 axis
+# alignment (ink top to plot bottom) holds; white above and below the stack, none between the tiles
 OMEGA_TOP_PAD_IN <- 0.34; OMEGA_BOTTOM_PAD_IN <- 0.34
 OMEGA_STACK_W_ADJ <- 1.0   # 3j: widen the tile column if the stack is width-limited at the saved size (checked in the PNG)
 build_omega_fig3 <- function(stem = "cell_dcv_v4_omega_em_fafb", sites = 1:3, slot_in = 8 / 28 * PAGE_W, h_print = 2.45) {
   O <- .omega_fig3_data(sites)
   h <- FIELD_PX / 2
-  # one tile as LAYERS shifted down by `yo` pixels, so the three share one coord_equal plot (exact, even gutters)
+  # one tile as layers shifted down by `yo` pixels, so the three share one coord_equal plot (exact, even gutters)
   tile <- function(x, bar = FALSE, yo = 0) {
     g <- x$g; rr <- (g$cen_row - h + 1):(g$cen_row + h); cc <- (g$cen_col - h + 1):(g$cen_col + h)
     a <- .png1(file.path(x$pp$em, sprintf("v14_dz%+d.png", x$dz)))[rr, cc]
@@ -325,11 +324,11 @@ build_omega_fig3 <- function(stem = "cell_dcv_v4_omega_em_fafb", sites = 1:3, sl
                label.r = unit(0, "pt"), label.padding = unit(1, "pt"), fill = "black", colour = "white", size = pt_size(HOUSE_PT$text), family = "Helvetica")))
     t
   }
-  # TILE STACK (ASB 2026-11-20: "The EM squares in j are too far apart from one another in Y"): the three square tiles in ONE
+  # Tile stack: the three square tiles in one
   # coord_equal plot, one even gutter between them (TILE_GAP_PT saved ~ 1.2 mm printed at 0.625, the EM-gallery gutter); the
   # stack's column is as wide as the stack needs to fill the panel height, the locator takes the rest.
   W <- house_w(slot_in); H <- h_print / 0.625; TILE_GAP_PT <- 5.5
-  # the stack ends where row 3's x axes sit (bottom pad), so the page's axis alignment does not drop i and k (2026-11-20)
+  # the stack ends where row 3's x axes sit (bottom pad), so the page's axis alignment does not drop i and k
   nT <- length(O$S); tile_in <- (H - OMEGA_TOP_PAD_IN - OMEGA_BOTTOM_PAD_IN - (nT - 1) * TILE_GAP_PT / 72) / nT   # saved inches per tile side
   GP <- FIELD_PX * (TILE_GAP_PT / 72) / tile_in                                   # the gutter in tile pixels
   stack <- ggplot()

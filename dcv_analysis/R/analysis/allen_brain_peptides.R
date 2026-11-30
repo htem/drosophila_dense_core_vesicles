@@ -35,7 +35,7 @@ percell_path <- file.path(out_dir, "allen_percell_brain.csv.gz")
 expr_path <- file.path(out_dir, "allen_percell_expr_brain.csv.gz")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
-# Neuropeptide panel: data/reference/np_gene_panel.csv (ASB, 2026-08-31), same as the Cachero script.
+# Neuropeptide panel: data/reference/np_gene_panel.csv, as in the Cachero script.
 # Request the panel `gene` names only; `alt` spellings are aliases (ALIASES below), not extra
 # genes, or one gene gets two columns. (Arc1, a capsid protein, is not in the panel.)
 .np_panel52 <- utils::read.csv("data/reference/np_gene_panel.csv", stringsAsFactors = FALSE)
@@ -76,7 +76,7 @@ if (!file.exists(percell_path) || !file.exists(expr_path)) {
   receptor_genes <- unique(stats::na.omit(peptide_receptor_pairs()$receptor))
   receptor_genes <- receptor_genes[nzchar(receptor_genes) & receptor_genes != "NA"]
 
-  # Other genes that may co-vary with peptidergic identity (ASB): gap junctions, fast-transmitter
+  # Other genes that may co-vary with peptidergic identity: gap junctions, fast-transmitter
   # genes and voltage-gated channels, kept as separate groups. Innexins are `Inx2` etc. (capital
   # I); `ogre` = Inx1, `shakB` = Inx8, `zpg` = Inx4.
   gap_junction_genes <- c("Inx2", "Inx3", "Inx5", "Inx6", "Inx7", "ogre", "shakB", "zpg")

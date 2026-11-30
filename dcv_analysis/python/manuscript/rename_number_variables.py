@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Rename figure-coded number variables (f3g_*, s12e_*, fig6_*) to descriptive names (ASB 2026-11-20: "best not to encode figure
-names in variables as those shift around ... move to something more descriptive in all cases").
+"""Rename figure-coded number variables (f3g_*, s12e_*, fig6_*) to descriptive names, because figure letters shift.
 
 The map is data/derived/manuscript/number_variable_renames.csv (old_name, new_name, rule). It is built from the names in
 manuscript/preprint/numbers.csv: the leading figure token (fig|f|s + digits + optional letters) is replaced by a topic word chosen
@@ -19,7 +18,7 @@ NUMBERS = os.path.join(REPO, "manuscript/preprint/numbers.csv")
 MAP = os.path.join(REPO, "data/derived/manuscript/number_variable_renames.csv")
 FIG = re.compile(r"^((?:fig|f|s|S)\d+[a-z]*)_(.+)$")
 
-# per figure token: the topic word that replaces it ("" drops it), read from each token's rows (2026-11-20)
+# per figure token: the topic word that replaces it ("" drops it), read from each token's rows
 TOPIC = {
     "f3glr": "glom_lr", "fig2": "", "f3alpn": "al_pn", "f3pn": "primary_neurite", "f3m": "dcv_mito", "f3c": "al",
     "f3g": "", "fig6": "influence_model", "s5i": "", "s15al": "dcv_presence", "f3h": "pn_packet", "s6": "", "fig7": "",
@@ -94,7 +93,7 @@ def load_map():
 def sub_words(text, M):
     if not M:
         return text
-    # whole names only, and never a file stem: not after a path separator or dot, not before '.<ext>' or '-' (2026-11-20:
+    # whole names only, and never a file stem: not after a path separator or dot, not before '.<ext>' or '-' (e.g.
     # fig2_dcv_poor_types_banc is both a variable and data/derived/dcv_appearance/fig2_dcv_poor_types_banc.csv)
     # ... but a Doc link written as var/<name> is a name, so 'var/' may precede it
     rx = re.compile(r"(?:(?<=var/)|(?<![A-Za-z0-9_/.\-]))(" + "|".join(sorted(map(re.escape, M), key=len, reverse=True)) + r")(?![A-Za-z0-9_\-])(?!\.[A-Za-z0-9])")

@@ -5,11 +5,9 @@
 # Per VNC hemilineage: DNc01/02 (SIFa) output synapses and partner counts in BANC, beside the
 # hemilineage's SIFaR expression (read by panels_sifar_vnc.R).
 #
-# It does NOT reproduce the committed values, and that is expected: the row set matches, but the
-# committed file comes from an older BANC annotation and today more post neurons lack a
-# hemilineage. So the default run only COMPARES and writes nothing. `--write`
-# regenerates on today's annotation and moves two numbers.R values quoted in the paper -- that is
-# ASB's decision, not a maintenance step.
+# The row set matches the committed file, but its values come from an earlier BANC annotation in which
+# fewer post neurons lacked a hemilineage. The default run only compares and writes nothing; `--write`
+# regenerates on the current annotation and changes two numbers.R values quoted in the paper.
 #
 #   Rscript R/analysis/sifa_dnc_vnc_connectivity.R            # compare, write nothing
 #   Rscript R/analysis/sifa_dnc_vnc_connectivity.R --write    # regenerate (moves paper numbers)
@@ -35,7 +33,7 @@ sifa_dnc_vnc_connectivity <- function(write = FALSE) {
 
   meta <- banc.dcv.all
   dnc  <- meta %>% filter(grepl("^DNc0[12]$", cell_type)) %>% pull(banc_root_id) %>% unique()
-  # found by cell_type, never hardcoded ids; stop loudly if the name no longer matches
+  # found by cell_type, never hardcoded ids; stop if the name does not match
   if (!length(dnc))
     stop("sifa_dnc_vnc_connectivity: no DNc01/02 found by cell_type. The name may have been ",
          "consolidated upstream, as the MANd -> EFFabg rename did; look it up before assuming ",

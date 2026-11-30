@@ -2,9 +2,8 @@
 ########################################################################
 #### Is PN receptor-synapse DCV enrichment selective for food odours? ####
 ########################################################################
-# ASB 2026-11-02 (review of Wei-Chung Lee's figure 3 mockup): "Pathway enrichment by odour valence channel could be
-# given in the legends. Looks like we need to change Wei's sentence." Wei's sentence: the enrichment is "selective for
-# certain sensory channels, mainly appetitive, food related pathways". Tested here PER GLOMERULUS, not per neuron.
+# Pathway enrichment by odour valence channel: is PN receptor-synapse DCV enrichment selective for appetitive,
+# food-related channels? Tested per glomerulus, not per neuron.
 #
 # UNIT. A glomerulus with >= 1 uniglomerular PN tested against the windowed null (al_pn_tests(), q_hi defined) is
 #   TESTED; it is ENRICHED if any of its tested uniglomerular PNs has BH q_hi < 0.05 (the count S14(e) and figure 3(j)
@@ -22,7 +21,7 @@
 # TESTS, per glomerulus: Fisher's exact (enriched x food, one-sided "greater" and two-sided) and a label permutation
 #   (100,000 shuffles of the class labels over the tested glomeruli; statistic = enriched glomeruli that are food;
 #   one-sided P = share of shuffles >= observed, with +1 correction).
-# BANC: the same on data/derived/al/al_pn_rn_dcv_synapse_banc.csv (O2 port, 10-27 pin) where it has enriched PNs.
+# BANC: the same on data/derived/al/al_pn_rn_dcv_synapse_banc.csv (O2, pinned export) where it has enriched PNs.
 #
 #   Rscript R/analysis/al_pn_valence.R
 # Writes data/derived/al/al_pn_valence_glomerulus.csv (one row per tested glomerulus x dataset) and

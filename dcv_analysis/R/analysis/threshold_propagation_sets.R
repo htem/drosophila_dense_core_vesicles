@@ -1,5 +1,5 @@
 #### Threshold propagation (c, d): efferent calls (Figure 5a) and the Figure 7h screen set ####
-# Review check (2026-10-19). Same four threshold scenarios as threshold_propagation_clusters.R: the paper's cuts, the
+# Robustness check. Same four threshold scenarios as threshold_propagation_clusters.R: the paper's cuts, the
 # 2.5% and 97.5% ends of the bootstrap interval of the REFITTED cut (data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv), and
 # BANC's own Youden cut (FAFB unchanged). DCV-rich = type MEDIAN soma NP-DCV density (scored neurons, density > 0)
 # above the cut, the paper's rule (R/text/numbers.R ct_rich_frac).
@@ -8,7 +8,7 @@
 #     efferent types (panels_efferent_identity_split.R .eis_fit_cut), not the DCV-rich threshold, so the call
 #     cannot move with the threshold. This is asserted, not assumed: the call is recomputed per scenario, and
 #     the share of efferent types that are DCV-rich at each cut is reported beside it.
-# (d) Figure 7h screens every FAFB DCV-rich type in the graph. Influence is NOT re-solved; only set
+# (d) Figure 7h screens every FAFB DCV-rich type in the graph. Influence is not re-solved; only set
 #     membership changes. Reported per scenario: how many of the top 50 (and top 300) stay DCV-rich, how many
 #     screened types drop out, and how many unscreened types would join.
 #

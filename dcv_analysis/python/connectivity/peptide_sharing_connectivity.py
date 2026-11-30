@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Do cell types that share a neuropeptide also share a circuit?
 
-Fills two placeholders in the figure 6 results: are cell types that share a neuropeptide
+Tests two statements in the figure 6 results: are cell types that share a neuropeptide
 more alike in direct connectivity than chance, and what % of same-peptide pairs fall in
 different network communities? Written so it can refute the sentence as easily as support it.
 

@@ -3,7 +3,7 @@
 
 `data/single_cell/fca_sensory_np_expression.csv` was produced outside the tree (its
 PROVENANCE row says so) and carries neuropeptide + machinery + identity-marker genes only.
-Figure S24(b) now also shows aminergic markers -- Vmat, Trh, Tbh, Tdc2, ple, SerT, DAT --
+Figure S24(b) also shows aminergic markers -- Vmat, Trh, Tbh, Tdc2, ple, SerT, DAT --
 so the same per-population quantities must exist for those genes. This computes them from
 the SAME atlas objects (GSE218661 "stringent" body and head), for the SAME populations
 (every annotation x tissue already in the cache), and appends/replaces their rows in:
@@ -19,10 +19,9 @@ the SAME atlas objects (GSE218661 "stringent" body and head), for the SAME popul
       fca_add_enrichment() has no denominator and the tiles draw grey.
 
 SAFETY: the population selection is verified against the cache's own n_cells -- every
-population must reproduce EXACTLY (a simple afca_annotation match does, checked
-2026-08-30 for all six head populations) or the script refuses to write. A near-miss
-would mean the original cache used a filter this script does not know about, and the new
-rows would be measured on different cells than the old ones.
+population must reproduce EXACTLY (a simple afca_annotation match does, for all six head
+populations) or the script refuses to write. A near-miss would mean the cache used a filter
+this script does not know about, and the added rows would be measured on different cells.
 
 The atlases are the gzipped GEO files (Aging Fly Cell Atlas, GSE218661). Decompress ONE
 AT A TIME to a scratch directory (they are ~1.7 GB each unpacked):

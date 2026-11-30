@@ -3,20 +3,18 @@
 #### Figure 4d companion: BANC meshes of pharyngeal, neck and wing  ####
 #### motor neurons, to set beside the Proctolin-T2A-LexA image      ####
 ########################################################################
-# Meet Zandawala, comment on Figure 4d (2026-11-03): "include EM meshes for these motor neurons next
-# to proctolin labelling to show the similarity".
+# EM meshes of these motor neurons, to set beside the proctolin labelling.
 #
-# WHICH TYPES, AND WHAT THAT CHOICE CAN CLAIM. No table in this repo says which BANC motor TYPES are
-# proctolin-positive (checked 2026-11-03: no `Proc` in `known_peptides` for any motor neuron; the
-# transcriptome gives a motor-neuron-wide enrichment, Figure 4c, not types). So the types drawn are the
-# DCV-RICH motor cell types (the paper's own cell-type median rule, via .mn_select()) whose
-# body_part_effector is pharynx, neck or wing -- the three the driver labels. The panel shows what
-# neurons of those body parts look like in EM; it does not assert that each drawn type expresses
-# proctolin. Types are CELL types, resolved from the meta, never typed here.
+# Which types, and what that choice can claim. No table in this repo says which BANC motor types are
+# proctolin-positive (no `Proc` in `known_peptides` for any motor neuron; the transcriptome gives a
+# motor-neuron-wide enrichment, Figure 4c, not types). So the types drawn are the DCV-rich motor cell types
+# (the paper's cell-type median rule, via .mn_select()) whose body_part_effector is pharynx, neck or wing,
+# the three the driver labels. The panel shows what neurons of those body parts look like in EM; it does not
+# assert that each drawn type expresses proctolin. Types are cell types, resolved from the meta, never typed here.
 #
 # Drawing reuses panels_motor_dcv_anatomy.R (meshes, mesh cache, rotations, stroked rasterised layers).
 # Pharynx and wing are cut at the decapitation plane as there; neck motor neurons straddle the neck
-# (brain and cord somata) so they are drawn UNCUT in the front view, with brain neuropils and the VNC
+# (brain and cord somata) so they are drawn uncut in the front view, with brain neuropils and the VNC
 # surface as grey context.
 #   source("R/startup/load_light.R"); source("R/figures/panels_proctolin_motor_meshes.R")
 #   build_proctolin_motor_meshes()
@@ -27,23 +25,21 @@ if (!exists("save_panel")) source("R/startup/load_light.R")
 sys.source("R/figures/panels_motor_dcv_anatomy.R", .PM)
 
 PM_PARTS <- c("pharynx", "neck", "wing")
-# ONE SCALE FOR THE THREE TILES (S16 review 2026-11-04): each tile was fitted to its own neurons plus its own context
-# surface, so pharynx was drawn ~2.8x larger than neck and the neck neurons were a small patch in a whole-brain outline.
-# Now every tile has the same window size in nm -- the largest neuron extent over the three in x, and in y as below --
-# on that tile's own neurons; the context surfaces are clipped to it. One 100 um bar, on the first tile.
+# One scale for the three tiles: every tile has the same window size in nm (the largest neuron extent over
+# the three in x, and in y as below) on that tile's own neurons; the context surfaces are clipped to it. One
+# 100 um bar, on the first tile.
 PM_BAR_NM <- 100000
 PM_PAD    <- 1.06      # window = neuron extent x this
-# THE WINDOW HEIGHT IS NOT SET BY THE WING TAIL (S16 review 2026-11-04). Thin wing processes run ~130 um further
-# LATERALLY than the wing arbour, out of the neuropil (bancr's "vnc" view lays the cord on its side: page y is about
-# -BANC x, the left-right axis; page x is about -BANC y, so posterior is LEFT, not down); sized to them, the window left the lower ~40% of the pharynx and neck tiles empty.
-# The height is now the tallest of the pharynx extent, the neck extent and the wing ARBOUR, where the arbour is
-# the wing vertices above their PM_WING_Q quantile in y (the tail is a small share of the vertices).
-# The wing window is top-aligned on its neurons, so the tail leaves the frame at the bottom; the lead says so.
+# The window height is not set by the wing tail. Thin wing processes run ~130 um further laterally than the
+# wing arbour, out of the neuropil (bancr's "vnc" view lays the cord on its side: page y is about -BANC x, the
+# left-right axis; page x is about -BANC y, so posterior is left, not down); sizing to them would leave the
+# lower ~40% of the pharynx and neck tiles empty. The height is the tallest of the pharynx extent, the neck
+# extent and the wing arbour, where the arbour is the wing vertices above their PM_WING_Q quantile in y (the
+# tail is a small share of the vertices). The wing window is top-aligned on its neurons, so the tail leaves the
+# frame at the bottom; the lead says so.
 PM_WING_Q <- 0.05
-# NEURONS DRAWN AS CABLE, NOT DOTS (S16 review 2026-11-04): at the sibling's 9,000 faces, lw 0.06 and 300 dpi, the
-# thin neurites broke into separate specks -- decimation leaves a long thin neurite a few far-apart triangles. A
-# stroke alone (lw 0.13 tried) still left them dotted, so these tiles decimate less (PM_FACES), stroke a little
-# heavier and rasterise at 600 dpi.
+# Neurons drawn as cable, not dots: decimation leaves a long thin neurite a few far-apart triangles, so
+# these tiles decimate less (PM_FACES), stroke a little heavier and rasterise at 600 dpi.
 PM_FACES <- 30000L
 PM_LW    <- 0.10
 PM_DPI   <- 600
@@ -85,7 +81,7 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
       inblk <- (d$banc_region[sel] %in% "ventral_nerve_cord") == (sp$cut == "cord")
       cm <- cm[inblk]; sel <- sel[inblk]
     }
-    # THE WINDOW: this tile's NEURONS only (the common size is set below, after all three are known)
+    # The window: this tile's neurons only (the common size is set below, after all three are known)
     w <- NULL; ys <- numeric(0)
     for (z in cm) { b <- bb(.PM$.mn_proj(z, sp$rot)); w <- un(w, b); ys <- c(ys, b$ys) }
     # the height this tile needs: its whole extent, except the wing, whose lateral tail is let out of frame
@@ -93,13 +89,13 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
     wins[[p]] <- w
     info[[p]] <- list(cm = cm, sel = sel)
   }
-  # one window SIZE (nm) for the three tiles: the largest neuron extent in x and in y, so one nm-per-inch scale
+  # one window size (nm) for the three tiles: the largest neuron extent in x and in y, so one nm-per-inch scale
   hx <- max(vapply(wins, function(v) diff(v$x), numeric(1))) * PM_PAD / 2
   hy <- max(vapply(wins, function(v) diff(v$need), numeric(1))) * PM_PAD / 2
   col_of <- function(p) paper_col(paste0(p, "_motor_neuron"), type = "cell_class")
   w_in    <- (slot_in - 8 / 72) / 0.625
-  # each tile's drawn width (saved inches): plot.margin 2 pt top/bottom, PM_SIDE_PT a side -- the context surfaces are
-  # clipped at the common window, so without a gutter the neck brain and the wing cord touched (review 2026-11-04)
+  # each tile's drawn width (saved inches): plot.margin 2 pt top/bottom, PM_SIDE_PT a side; the context
+  # surfaces are clipped at the common window, so the gutter keeps neighbouring tiles apart
   PM_SIDE_PT <- 9
   tile_w  <- (w_in - 3 * 2 * PM_SIDE_PT / 72) / 3
   nm_per_in <- 2 * hx / tile_w
@@ -116,11 +112,10 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
     surf0 <- spec[[p]]$surf[[1]]
     # bar: on the first tile only
     first <- p == PM_PARTS[1]
-    # BOTTOM RIGHT since the 2026-11-09 style pass (house scale-bar position; was bottom left)
+    # bottom right (house scale-bar position)
     bar <- list(x0 = win$x[2] - 0.04 * diff(win$x) - PM_BAR_NM, y = win$y[1] + 0.05 * diff(win$y), label = first, gap = 0.02 * diff(win$y))
-    # THE TILE IS DRAWN HERE, NOT BY .mn_tile (S16 review 2026-11-04): that helper takes one context surface and
-    # the neck's second (the VNC) was added after it returned, so it sat OVER the orange neurons and washed them
-    # out. Every context surface goes down first, then the neurons, then the bar.
+    # The tile is drawn here, not by .mn_tile: that helper takes one context surface, and a second one added
+    # afterwards would sit over the neurons. Every context surface goes down first, then the neurons, then the bar.
     t <- ggplot()
     for (s in spec[[p]]$surf)
       t <- t + ggrastr::rasterise(nat.ggplot::geom_neuron(x = s, cols = c("grey90", "grey78"),
@@ -138,9 +133,8 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
                  size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black", hjust = 0.5, vjust = 0)
     t <- t + coord_equal(clip = "on", xlim = win$x, ylim = c(win$y[1], win$y[2] + sy_lab), expand = FALSE) +
       theme_void() + theme(legend.position = "none")
-    # the two-line header: body part, then its types, all DCV-rich, so all in bold black (house marking). LEFT-ALIGNED at
-    # the tile's top-left and with no neuron count since the 2026-11-09 style pass (house tile titles; ASB panel rule:
-    # no n on panels -- the counts are in the stats sidecar)
+    # the two-line header: body part, then its types, all DCV-rich, so all in bold black (house marking).
+    # Left-aligned at the tile's top-left, with no neuron count (house tile titles; the counts are in the stats sidecar)
     y1 <- win$y[2] + sy_lab; xl <- win$x[1] + 0.02 * diff(win$x)
     t <- t + annotate("text", x = xl, y = y1 - 0.30 * sy_lab, label = p, hjust = 0,
                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "black") +

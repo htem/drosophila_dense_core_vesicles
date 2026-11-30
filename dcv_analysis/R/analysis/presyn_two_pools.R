@@ -30,8 +30,8 @@ set.seed(20261108)
 OUT <- "data/derived"
 B_BOOT <- 1000L
 MIN_PRE <- 20L      # a5 cohort floor (own presynapse rows)
-MIN_TYPE <- 1L       # no type-size floor (ASB 2026-11-11); was 3. Fits are weighted by n; CIs need >= 2 neurons
-MIN_TYPE_OLD <- 3L   # the old floor, sensitivity lines only
+MIN_TYPE <- 1L       # no type-size floor. Fits are weighted by n; CIs need >= 2 neurons
+MIN_TYPE_OLD <- 3L   # a >= 3 floor, sensitivity lines only
 wspear <- function(a, b, w) { ra <- rank(a); rb <- rank(b); stats::cov.wt(cbind(ra, rb), wt = w / sum(w), cor = TRUE)$cor[1, 2] }
      # neurons per type, as data/derived/presynapse/packet_shares_by_type.csv
 log_lines <- character(0)
@@ -113,7 +113,7 @@ for (ds in unique(nd$dataset)) {
 # membrane contact stats) keep efferents. Every analysis BELOW is presynapse-based, so efferents leave here.
 nd$efferent <- presyn_is_efferent(nd$id, nd$dataset)
 utils::write.csv(nd, gzfile(file.path(OUT, "presynapse/presyn_pools_per_neuron.csv.gz")), row.names = FALSE)
-# EFFERENT RULE (ASB 2026-11-19, R/startup/presyn_flow_rule.R): efferent neurons' axons leave the dataset, so their own
+# EFFERENT RULE (R/startup/presyn_flow_rule.R): efferent neurons' axons leave the dataset, so their own
 # presynapses are incomplete; they are dropped from every presynapse-based number below (presyn_pools_by_type.csv etc.).
 # In practice this removes the neurosecretory and motor groups entirely (all flow efferent in both datasets).
 .nd_arb <- nd[nd$comp == "arbour", ]
@@ -152,7 +152,7 @@ boot_resid <- function(a, xcol, f, types) {
     c(lo = unname(stats::quantile(r, 0.025, na.rm = TRUE)), hi = unname(stats::quantile(r, 0.975, na.rm = TRUE)))
   }, numeric(2)))
 }
-side_resid <- function(a, xcol, f, min_side = 1L) {   # >= 1 neuron a side (definitional); was 2
+side_resid <- function(a, xcol, f, min_side = 1L) {   # >= 1 neuron a side (definitional)
   co_ <- coef(f)
   a |> dplyr::filter(side %in% c("left", "right")) |> dplyr::group_by(cell_type, side) |>
     dplyr::summarise(n = dplyr::n(), ext = median(ext_um), x = median(.data[[xcol]], na.rm = TRUE), .groups = "drop") |>

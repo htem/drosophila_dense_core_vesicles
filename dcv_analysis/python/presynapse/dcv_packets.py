@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Packets of NP-DCVs along the cable: the figure 3 cluster call since 2026-11-08 (ASB: "Rebuild on packets"; prototype 2026-11-07).
+"""Packets of NP-DCVs along the cable: the figure 3 cluster call.
 
-ASB: "Some neurons have discrete packets down the primary neurite and linker, while others are sparse or more continuous."
+Some neurons have discrete packets down the primary neurite and linker, while others are sparse or more continuous.
 The a5 detector (python/presynapse/offsyn_cluster_detector.py, `detector()`) calls a DCV clustered when its 5 um voxel holds > 3x a
 cable-volume expectation. It has no minimum count, one voxel can span several branches, a packet is cut at voxel borders,
 and its volume weighting absorbs packets that sit in swellings. This script measures placement ALONG THE CABLE instead.
@@ -222,7 +222,7 @@ def one(rid, keep_detail=False):
     near_e = eidx[cKDTree(pcs["xyz"][eidx]).query(D)[1]] if len(eidx) else near_k
     arb = ~peri
     off = arb & (d2p > A.EXTRA_NM)
-    if SUBSAMPLE:                                   # fixed-N sensitivity (review of 2026-11-08): the scan is a significance
+    if SUBSAMPLE:                                   # fixed-N sensitivity: the scan is a significance
         oi = np.where(off)[0]                       # test, so its power grows with N; keep SUBSAMPLE random off-synapse DCVs
         if len(oi) < SUBSAMPLE:
             return [dict(base, status=f"fewer than {SUBSAMPLE} off-synapse DCVs")], [], None
@@ -496,7 +496,7 @@ def gmm_cut(x, seed=0):
 def call_patterns(R, d_cut, s_cut):
     """packets: share of the compartment's DCVs in packets >= s_cut. The rest: continuous when DCVs per um >= 10^d_cut,
     else sparse. Packets come first: a low-density compartment whose DCVs sit in packets is a packet pattern (the
-    figure 3(d) PN's dendrite, 49% in 13 packets at 0.35 per um, was called sparse when density was tested first)."""
+    figure 3(d) PN's dendrite, 49% in 13 packets at 0.35 per um, would be called sparse if density were tested first)."""
     dens = np.log10(R.density.clip(lower=1e-4))
     sh = R.uni_share.fillna(0)
     return np.where(sh >= s_cut, "packets", np.where(dens >= d_cut, "continuous", "sparse"))

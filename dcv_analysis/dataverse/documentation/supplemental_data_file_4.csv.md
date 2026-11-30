@@ -3,13 +3,13 @@ filename: supplemental_data_file_4.csv
 size_bytes: 361645
 size_human: 361.6 KB
 md5: 742b4ef2dc5bcb0e306872166a0b46b1
-nrows: null
-ncols: null
+nrows: 3138
+ncols: 11
 content_type: text/csv
 id_columns: dataset;cell_type
 description: 'Supplemental Data 4: membership of the DCV-rich connectivity clusters, one row per connectome
-  and cell type. Serves Figures 6c, 6d, S18 and S19g and Methods, "DCV-percentile wiring and connectivity clusters".
-  Producer: R/process/cluster_membership_table.R, copied by R/process/build_supplemental_data.R.'
+  and cell type. Serves Figures 6c, 6d, S18 and S19g and Methods, "DCV-percentile wiring and shared connectivity
+  groups". Producer: R/process/cluster_membership_table.R, copied by R/process/build_supplemental_data.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/supplemental_data

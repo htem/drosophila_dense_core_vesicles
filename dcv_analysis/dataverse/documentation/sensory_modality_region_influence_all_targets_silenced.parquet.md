@@ -3,8 +3,8 @@ filename: sensory_modality_region_influence_all_targets_silenced.parquet
 size_bytes: 145521432
 size_human: 145.5 MB
 md5: 430c965f851e31063658a77ebb6e53d6
-nrows: null
-ncols: null
+nrows: 4784885
+ncols: 6
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'Influence from each BANC sensory modality and body region onto every neuron, under the sensory-silencing

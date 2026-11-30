@@ -7,14 +7,13 @@ Raw EM only (no detection overlay), so the reader sees the tissue as it is. One 
   - row 2: the boxed region at 8 nm/px (ZOOM_UM across);
   - row 3 (TERMINALS, if set): a TERM_W_UM x TERM_H_UM field at 8 nm/px on a DCV-packed varicosity. Sites are DGI's
     densest off-cell-body clusters of whole-cell detections (3 um bins, > 20 um from the cell body), found on O2 by
-    O2 script s1_term_clusters.py (run 2026-11-10, O2 job 59260448, output in O2 scratch
-    dcv_ssl/s1_overview_em/term_clusters.csv); the centres below are those clusters' means in FlyWire nm, shifted by eye
+    O2 script s1_term_clusters.py (output dcv_ssl/s1_overview_em/term_clusters.csv); the centres below are those clusters' means in FlyWire nm, shifted by eye
     onto the varicosity in the FAFB14 EM. The same search found no clean varicosity for the other three types
-    (IPC and DMS clusters lie in axon tracts, from the search when DMS was the third cell; BANC EN27X010 sites in nerve-cord neuropil without packed terminals).
+    (IPC and DMS clusters lie in axon tracts; BANC EN27X010 sites in nerve-cord neuropil without packed terminals).
 Centres are cell-body positions: FAFB from data/derived/dcv_appearance/fafb_exemplar_em_coords.csv (FAFB14 nm) or, for m_NSC_DILP,
 data/derived/dcv_appearance/ssl_soma_positions_fafb.csv (FlyWire nm; the ~0.7 um FlyWire-to-FAFB14 offset only shifts the frame); BANC
 from data/derived/dcv_appearance/banc_exemplar_em_coords.csv. Sections were chosen by eye for a visible nucleus (contact sheets at
--3..+3 um). EM read over HTTPS with cloudvolume, so this runs on a laptop.
+-3..+3 um). EM read over HTTPS with cloudvolume, so this runs locally.
 
     python3 python/em_panels/build_overview_em_panel.py
 Output: figures/figure_1/links/soma_dcv_em_overview_combined{,_main}.{png,pdf} + .labs.tsv
@@ -26,7 +25,7 @@ matplotlib.use("Agg")
 import os as _os, sys as _sys  # noqa: E402
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
 from common.plot_style import use_house_style  # noqa: E402
-use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
+use_house_style()   # python/matplotlibrc, the house font
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 from matplotlib.patches import Rectangle
@@ -46,7 +45,7 @@ OUT = "figures/figure_1/links/soma_dcv_em_overview_combined"
 CELLS = [
     ("insulin-producing cell",  "fafb", "m_NSC_DILP", 526766, 99200, 67980, (0.63, 0.38)),
     ("DGI",                     "fafb", "DGI",        711095, 193240, 85360, (0.55, 0.70)),
-    # DH44 in place of DMS (ASB 2026-11-11: "they look more different"). FlyWire soma of 720575940635861146 (the
+    # DH44 rather than DMS, for a more distinct contrast. FlyWire soma of 720575940635861146 (the
     # right DH44 cell with the highest soma DCV density) recentred by eye; section with the nucleus in view.
     ("DH44 neurosecretory cell", "fafb", "m_NSC_DH44", 543260, 96668, 68680, (0.33, 0.42)),
     ("EN27X010",                "banc", "EN27X010",   502245, 707260, 120885, (0.48, 0.64)),

@@ -3,13 +3,13 @@
 #### DCV loading of synapses across the CNS?                          ####
 ########################################################################
 # Inputs  data/derived/cns_partner_load/cns_partner_load_{partner,class,status}_{fafb,banc}.csv.gz (R/process/cns_partner_load_measure.R, O2),
-#         data/derived/presynapse/presyn_pools_cohort.csv (cohort; dcv_rich_type TRUE), the old S12 table
-#         data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv (comparison only).
-# Run     Rscript R/analysis/cns_partner_load_partner_load.R            (laptop, a few minutes)
+#         data/derived/presynapse/presyn_pools_cohort.csv (cohort; dcv_rich_type TRUE), the earlier per-type
+#         targeting table data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv (comparison only).
+# Run     Rscript R/analysis/cns_partner_load_partner_load.R            (a few minutes)
 # Outputs data/derived/cns_partner_load/cns_partner_load_{neuron_dispersion,type_targeting,class_by_neuron,class_summary,class_by_type,
 #         polyady,cross_dataset,parity,old_vs_new}.csv and cns_partner_load_stats.txt (every number the report quotes).
 #
-# NO POSITIONAL NULL, NO NEUROPIL CONTROL (ASB: network-level question). Nothing positional is permuted or matched.
+# No positional null and no neuropil control (a network-level question): nothing positional is permuted or matched.
 # Measurement: band-1 (<= 200 nm, active zone) mean count of own NP-DCVs per T-bar site, by partner CELL TYPE
 #   (R/process/cns_partner_load_measure.R header). Band 2 (0.2-1 um, perisynaptic) analysed separately, never pooled.
 # A CONNECTION = presynaptic neuron x compartment (axon / dendrite) x identified partner cell type, >= 10 T-bar sites.
@@ -387,7 +387,7 @@ if (all(c("fafb", "banc") %in% DSETS)) {
   }
 }
 
-# ===================================================================================================== old S12 vs new
+# ======================================================================== per-type targeting table vs partner load
 old <- data.table::fread("data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv")
 old43 <- old[targeting_q_bh < 0.05 & n_neurons >= 5]
 nw <- TT[["fafb native b1"]]

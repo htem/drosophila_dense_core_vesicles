@@ -1,7 +1,6 @@
 # Does a channel's rho in Figure 6d / 6f simply follow the DCV density of its own seed neurons?
 #
-# ASB 2026-10-25: "I get the feeling that rho with network DCV density in d and f, would correlate with the DCV
-# density of the afferent/efferent groups used, themselves."
+# Tests whether rho with network DCV density in 6d and 6f tracks the DCV density of the afferent / efferent seed groups.
 #
 # Seeds are rebuilt exactly as the producers build them (R/process/sensory_modality_rank_influence.R, function_region
 # grouping; R/process/efferent_class_backward_influence.R efferent_groups()), restricted to neurons in the graph.

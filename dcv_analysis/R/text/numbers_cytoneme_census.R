@@ -1,4 +1,4 @@
-# --- Mesh-based soma-process census (Figure 3d, S11 rank panel; ASB 2026-11-13: describe, not test) ------------------------
+# --- Mesh-based soma-process census (Figure 3d, S11 rank panel; descriptive, not a test) -----------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).
 # Inputs: data/derived/cytoneme_census/census_summary.json, census_types_{fafb,banc}.csv (python/cytonemes/cytoneme_mesh_census.py on O2 ->
 # python/cytonemes/cytoneme_census_summary.py). Skips with a warning when absent.
@@ -9,7 +9,7 @@ local({
   dir <- "data/derived/cytoneme_census"; jf <- file.path(dir, "census_summary.json")
   if (!file.exists(jf)) { warning("numbers_cytoneme_census: ", jf, " ABSENT -- census rows SKIPPED", call. = FALSE); return(invisible(NULL)) }
   S <- jsonlite::fromJSON(jf)
-  # the cutoff itself (settings/cytoneme_definition.csv; ASB 2026-11-29); the summary JSON records the cut it was built at
+  # the cutoff itself (settings/cytoneme_definition.csv); the summary JSON records the cut it was built at
   cdef <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); kmin <- as.integer(cdef$value[cdef$key == "min_np"])
   krob <- as.integer(cdef$value[cdef$key == "robust_np"])
   if (!identical(as.integer(S$fafb$min_np), kmin)) warning("numbers_cytoneme_census: census_summary.json was built at min_np = ", S$fafb$min_np,

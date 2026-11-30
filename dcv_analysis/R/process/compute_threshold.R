@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Single source of truth for the DCV-rich ("peptidergic") threshold.
 # -----------------------------------------------------------------------------
-# CELL-TYPE-LEVEL calibration (ASB, 2026-07): the threshold is a property of cell
+# CELL-TYPE-LEVEL calibration: the threshold is a property of cell
 # types, not neurons. For each dataset we take the MEDIAN soma DCV density per
 # cell type and find the ROC/Youden threshold that best separates the cell types
 # that are KNOWN peptidergic at HIGH CONFIDENCE (protein/immuno-level evidence in
@@ -11,11 +11,10 @@
 # though the absolute soma-DCV scales differ ~4x between datasets (so a single
 # shared threshold is still not meaningful; we keep one per dataset).
 #
-# This replaces the previous per-NEURON ROC, which sat at very different
-# percentiles in each dataset (FAFB 80th vs BANC 90th) and inflated the FAFB
-# DCV-rich cell-type fraction to ~53%. The cell-type version puts both at ~13-15%.
+# A per-neuron ROC sits at very different percentiles in each dataset (FAFB 80th vs
+# BANC 90th); the cell-type version puts both at similar DCV-rich fractions.
 #
-# METRIC (ASB 2026-11-28): soma NP-DCV density (soma DCV density x triage NP share), not all-DCV density.
+# METRIC: soma NP-DCV density (soma DCV density x triage NP share), not all-DCV density.
 # The all-DCV fit of the same rule is kept in the RDS as `all_dcv` with stay/leave/join tables, for the Methods comparison.
 #
 # Run from repo root: Rscript R/process/compute_threshold.R
@@ -24,20 +23,12 @@ suppressMessages({ source("R/startup/load_light.R"); library(dplyr); library(pRO
 
 # High-confidence peptidergic = protein/immuno-level evidence, KCs excluded.
 .HIGH_CONF_EVIDENCE <- "protein_expression"
-
-# CALIBRATE ON THE BRAIN, APPLY CNS-WIDE (ASB, 2026-08-04)
+# BRAIN-ONLY CHECK
 # -----------------------------------------------------------------------------
-# FAFB is a brain volume, so its threshold is necessarily brain-calibrated. BANC covers
-# brain and nerve cord, so left alone its ROC trains on both -- and the two thresholds
-# are then not analogous, which is the comparison the paper makes. `calibrate_on`
-# restricts the ROC's TRAINING rows to brain neurons for BANC; the returned threshold is
-# still applied CNS-wide, unchanged, everywhere downstream.
-#
-# This also turns the nerve cord into a genuine HELD-OUT test. The VNC peptide ground
-# truth (reached via the MANC-nomenclature join in banc_load_meta.R) contributes 10
-# positive cell types; with them in the training set, "the brain-trained threshold also
-# separates nerve-cord positives" was circular. Calibrating on the brain alone makes it
-# an out-of-region validation we can actually report.
+# BANC's exported cut trains on brain and nerve cord. `calibrate_on` restricts the ROC's
+# training rows to brain neurons, for a check fit: the nerve-cord positives (reached via the
+# MANC-nomenclature join in banc_load_meta.R) are then held out, and their recall at the
+# brain-trained cut is an out-of-region validation.
 celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
   ct_all <- function(d) d %>%
     dplyr::filter(!is.na(.data[[density_col]]), .data[[density_col]] > 0,
@@ -49,8 +40,8 @@ celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
                                 !is.na(known_peptides) & known_peptides != "")),
       n = dplyr::n(), .groups = "drop")
 
-  ct <- ct_all(data)                     # every type, CNS-wide -- what the threshold is APPLIED to
-  train <- ct                            # the subset the ROC is FIT on
+  ct <- ct_all(data)                     # every type, CNS-wide: what the threshold is applied to
+  train <- ct                            # the subset the ROC is fitted on
   n_train_pos_heldout <- NA_integer_
   if (!is.null(calibrate_on)) {
     if (!calibrate_on %in% names(data)) {
@@ -78,7 +69,7 @@ celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
               label, n_pos, nrow(train), thr, pROC::auc(r), yt$sensitivity[1], yt$specificity[1]))
   cat(sprintf("   -> applied CNS-wide: %d of %d cell types DCV-rich (%.1f%%)\n",
               sum(ct$med > thr), nrow(ct), 100 * mean(ct$med > thr)))
-  # The out-of-region check, reported every run so it cannot quietly stop holding.
+  # The out-of-region check, reported on every run.
   heldout_recall <- NA_real_
   if (!is.na(n_train_pos_heldout) && n_train_pos_heldout > 0) {
     ho <- ct %>% dplyr::filter(is_pep == 1, !cell_type %in% train$cell_type[train$is_pep == 1])
@@ -86,14 +77,12 @@ celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
     cat(sprintf("   -> HELD-OUT nerve-cord positives above the brain-trained threshold: %d / %d (%.0f%%)\n",
                 sum(ho$med > thr), nrow(ho), 100 * heldout_recall))
   }
-  # CROSS-VALIDATED AUC AND SENSITIVITY. The numbers above are RESUBSTITUTION: Youden's J picks
-  # the cut that maximises sensitivity+specificity on this very set, and the AUC is then read off
-  # the same set, so both flatter the threshold. Every DCV-rich call in the paper rests on this
-  # cut, so an honest out-of-sample estimate belongs beside it.
+  # CROSS-VALIDATED AUC AND SENSITIVITY. The numbers above are resubstitution estimates: Youden's
+  # J picks the cut on this set and the AUC is read off the same set, so both are optimistic.
   #
   # Stratified 5-fold, repeated, refitting the Youden cut inside each training fold and scoring
   # the held-out fold with it. The AUC is computed per fold on held-out data only. Folds are
-  # drawn with a fixed seed so the number is reproducible run to run.
+  # drawn with a fixed seed so the number is reproducible.
   cv <- local({
     set.seed(42)
     K <- 5; R <- 20
@@ -140,23 +129,21 @@ celltype_threshold <- function(data, density_col, label, calibrate_on = NULL) {
        n_heldout_pos = n_train_pos_heldout, heldout_recall = heldout_recall)
 }
 
-# THE WHOLE RULE AS ONE FUNCTION OF THE DENSITY COLUMNS (ASB 2026-11-28). Since 2026-11-28 the exported
-# threshold is fitted on soma NP-DCV density (soma DCV density x the neuron's triage NP share; R/startup/np_dcv_density.R,
-# Option A: the contrastive and supervised networks are not retrained). The same rule -- positives, BANC plateau start, FAFB
-# kappa concordance, bootstrap seeds -- is also fitted on all-DCV soma density and kept as `all_dcv` for the Methods comparison.
+# THE WHOLE RULE AS ONE FUNCTION OF THE DENSITY COLUMNS. The exported threshold is fitted on soma NP-DCV density
+# (soma DCV density x the neuron's triage NP share; R/startup/np_dcv_density.R). The same rule -- positives, BANC plateau
+# start, FAFB kappa concordance, bootstrap seeds -- is also fitted on all-DCV soma density and kept as `all_dcv` for the
+# Methods comparison.
 fit_threshold_rule <- function(fcol, bcol, label) {
   sh <- NULL
   f <- celltype_threshold(fafb.meta, fcol, paste("FAFB", label))
-  # BANC TRAINS ON THE WHOLE CNS (ASB 2026-10-23: "If we have VNC GT to add to our calibration, we need to add it").
-  # The nerve-cord ground truth (MANC-nomenclature join in banc_load_meta.R) now trains the ROC with the brain types.
-  # The 2026-08 brain-only fit is kept as a CHECK (b_brain): fitted without any nerve-cord type, it gives the same Youden
-  # cut, and its held-out recall (banc_heldout_recall, banc_n_heldout_pos) is the out-of-region evidence the paper can
-  # still quote. On 2026-10-23 both fits gave Youden 7.7081e-03 and the same type-concordance cut, 8.0511e-03.
+  # BANC trains on the whole CNS: the nerve-cord ground truth (MANC-nomenclature join in banc_load_meta.R) trains the
+  # ROC with the brain types. The brain-only fit (b_brain) is a check: fitted without any nerve-cord type, its held-out
+  # recall (banc_heldout_recall, banc_n_heldout_pos) is the out-of-region evidence.
   b <- celltype_threshold(banc.dcv,  bcol, paste("BANC", label))
   b_brain <- celltype_threshold(banc.dcv, bcol, paste("BANC brain-only check", label), calibrate_on = "banc_region")
 
-  # Cross-dataset per-cell-type correlation (a sanity check the user asked for).
-  # BANC types are addressed by their FAFB name (`fafb_cell_type`, rule 19; release review 2026-11-27): BANC's own
+  # Cross-dataset per-cell-type correlation (a sanity check).
+  # BANC types are addressed by their FAFB name (`fafb_cell_type`): BANC's own
   # `cell_type` agrees with the per-neuron FAFB match only 91%. Same filters as the concordance block below.
   xcor_sp <- xcor_n <- NA_real_
   if (!is.null(f) && !is.null(b) && !"fafb_cell_type" %in% names(banc.dcv)) {
@@ -177,20 +164,15 @@ fit_threshold_rule <- function(fcol, bcol, label) {
   threshold.roc <- if (!is.null(f)) f$threshold else NA_real_
   banc.youden.threshold <- if (!is.null(b)) b$threshold else NA_real_
 
-  # SPECIFICITY-MATCHED BANC THRESHOLD (ASB, 2026-08-11, "option 2"). Each dataset's own
-  # Youden optimum lands at a different operating point, which made per-neuron prevalence
-  # incomparable: FAFB's cut kept the top 4.2% of its neurons, BANC's the top 7.4% -- a
-  # 1.7x gap on the same tissue that is calibration, not biology. The exported
-  # banc_threshold is now the cut whose SPECIFICITY on BANC's own ground-truth negatives
-  # equals FAFB's specificity at its Youden point, so a neuron called DCV-rich pays the
-  # same false-positive price in both connectomes. The Youden value is retained alongside
-  # for the audit trail.
+  # SPECIFICITY-MATCHED BANC THRESHOLD (audit only). Each dataset's own Youden optimum lands
+  # at a different operating point. This is the BANC cut whose specificity on BANC's own
+  # ground-truth negatives equals FAFB's specificity at its Youden point.
   banc.matched.threshold <- NA_real_
   banc.matched.sens <- NA_real_
   if (!is.null(f) && !is.null(b)) {
     target_spec <- f$spec
-    # is_pep is INTEGER 0/1 -- compare, never index with it (med[is_pep] silently returns
-    # the first row repeated, which is how a 0.86 sensitivity printed as 0.00 once)
+    # is_pep is integer 0/1: compare, never index with it (med[is_pep] silently returns
+    # the first row repeated)
     neg <- b$celltypes$med[b$celltypes$is_pep == 0]
     pos <- b$celltypes$med[b$celltypes$is_pep == 1]
     # specificity = fraction of negative types BELOW the cut; the matching cut is the
@@ -204,35 +186,28 @@ fit_threshold_rule <- function(fcol, bcol, label) {
                 banc.matched.threshold, target_spec, banc.matched.sens, banc.youden.threshold))
   }
 
-  # TYPE-CONCORDANCE BANC THRESHOLD (ASB, 2026-09-15). THIS IS THE EXPORTED ONE.
+  # TYPE-CONCORDANCE BANC THRESHOLD (audit only; the exported rule is below).
   # -----------------------------------------------------------------------------
-  # The specificity match above is RETAINED ONLY AS AN AUDIT NUMBER -- it is what the paper
-  # quoted until today and keeping it makes the move legible. It is no longer the rule.
+  # Matching specificity matches a rate, which couples the two DCV-rich fractions by
+  # construction. The aim is that the same cell types clear the bar in both datasets.
   #
-  # Why it was replaced. Matching specificity matches a RATE, and that is why "24.2% of cell
-  # types are DCV-rich in FAFB and 24.2% in BANC" was coupled by construction: fix the
-  # false-positive rate in both connectomes and the positive-call rates follow whatever the
-  # biology does. ASB, 2026-09-15: *"the same cell types should clear the bar in both
-  # datasets by design rather than trying to match proportions."*
-  #
-  # So the cut is now chosen to maximise agreement on WHICH TYPES clear it. FAFB's calls are
+  # This cut maximises agreement on which types clear it. FAFB's calls are
   # fixed by FAFB's Youden threshold; over the types present in both connectomes we sweep
   # every candidate BANC cut and keep the one with the highest Cohen's kappa against those
   # calls. Ties break toward BANC's own Youden value, so the cut stays anchored to BANC's own
   # ground truth instead of drifting to an extreme that happens to score equally.
   #
-  # JOINED ON `fafb_cell_type`, NOT `cell_type`, and here that is load-bearing rather than
-  # cosmetic: the shared-type set is now the CALIBRATION TARGET. BANC's own `cell_type`
+  # Joined on `fafb_cell_type`, not `cell_type`: the shared-type set is the calibration
+  # target. BANC's own `cell_type`
   # agrees with the FAFB-match ground truth 91.3% of the time and `fafb_cell_type` 100%
   # (n = 57,029), so the weaker key would calibrate against ~9% wrong pairings. Comma-valued
   # `fafb_cell_type` means BANC matched one neuron to several FAFB types; those are dropped
   # rather than guessed.
   #
-  # WHAT THIS COSTS THE PAPER, written here so nobody re-reports it as replication: under
-  # this rule NEITHER the rate agreement NOR the type-level concordance is independent
+  # Under this rule neither the rate agreement nor the type-level concordance is independent
   # evidence, because concordance is the objective being maximised. The independent
   # cross-dataset quantity is the Spearman correlation of the continuous per-type medians
-  # (printed above), which no thresholding touches. Quote that one.
+  # (printed above), which no thresholding touches.
   .kappa01 <- function(a, b) {
     po <- mean(a == b); pa <- mean(a); pb <- mean(b)
     pe <- pa * pb + (1 - pa) * (1 - pb)
@@ -286,8 +261,8 @@ fit_threshold_rule <- function(fcol, bcol, label) {
             banc.concord.kappa <- ks[pick]
             bc <- as.integer(sh$banc_med > banc.concord.threshold)
             banc.concord.agree <- mean(bc == fc)
-            # What the chosen cut does on BANC's OWN ground truth. Not an objective here --
-            # a check, and the only part of this block that is not circular.
+            # What the chosen cut does on BANC's own ground truth: a check, not an objective,
+            # and the only part of this block that is not circular.
             pos <- b$celltypes$med[b$celltypes$is_pep == 1]
             neg <- b$celltypes$med[b$celltypes$is_pep == 0]
             banc.concord.sens <- mean(pos > banc.concord.threshold, na.rm = TRUE)
@@ -311,28 +286,23 @@ fit_threshold_rule <- function(fcol, bcol, label) {
       }
     }
   }
-  # THE RATE AT THE EXPORTED CUT. The per-dataset DCV-rich percentages printed by
-  # celltype_threshold() are at each dataset's OWN Youden point, which is NOT what gets
-  # exported for BANC -- so the number the paper quotes (24.2% of cell types) appeared
-  # nowhere in this script's output and had to be recovered from a figure sidecar. Printed
-  # here at the cut actually saved, for both datasets, next to each other.
+  # THE RATE AT THE EXPORTED CUT. The percentages printed by celltype_threshold() are at each
+  # dataset's own Youden point; these are at the cuts actually saved, for both datasets.
   .rich_pct <- function(ct, cut) if (is.na(cut)) NA_real_ else 100 * mean(ct$med > cut, na.rm = TRUE)
 
-  # ==== THE RULE SINCE 2026-10-23: BANC IS THE REFERENCE, FAFB FOLLOWS ====================================================
-  # ASB: "fit should be made in BANC, based on brain AND nerve cord cells, then applied to FAFB: which is the opposite of
-  # what it was before. In FAFB, we can report whether or not we would get a similar threshold, but we want to make sure
-  # the same cell types clear the bar in both datasets. In the end, our DCV-rich categorisation applies to neurons
-  # cross-dataset."
-  #   BANC: its own cell-type Youden cut, trained on every protein-level positive in brain AND nerve cord (b, above).
+  # ==== THE EXPORTED RULE: BANC IS THE REFERENCE, FAFB FOLLOWS ============================================================
+  # The fit is made in BANC, on brain and nerve-cord cells, then transferred to FAFB so that the same cell types clear the
+  # bar in both datasets; FAFB's own fit is reported as a check.
+  #   BANC: its own cell-type Youden cut, trained on every protein-level positive in brain and nerve cord (b, above).
   #   FAFB: the cut maximising Cohen's kappa against BANC's calls over the types shared on fafb_cell_type (`sh`, built in
   #         the block above); ties break toward FAFB's own Youden value. FAFB's own Youden cut is kept as
   #         fafb_threshold_youden: the "would FAFB alone give a similar threshold?" check.
-  # The block above (BANC cut chosen to agree with FAFB's calls) is the 2026-09-15 rule; it still runs, and its cut is
-  # exported as banc_threshold_concordance_oldrule_audit only. As before, kappa is the OBJECTIVE and not evidence of
-  # replication; the independent cross-dataset number is the Spearman of per-type medians.
+  # The block above (BANC cut chosen to agree with FAFB's calls) is exported as banc_threshold_concordance_oldrule_audit
+  # only. Kappa is the objective, not evidence of replication; the independent cross-dataset number is the Spearman of
+  # per-type medians.
   fafb.youden.threshold <- threshold.roc
-  # ---- BANC cut = START OF THE PLATEAU (ASB 2026-10-23: "Let's go with Plateau start") ---------------------------------
-  # Youden's J is flat over a wide range of cuts (2026-10-23: within 0.02 of its maximum from 6% to 18% of BANC types), so
+  # ---- BANC cut = START OF THE PLATEAU -----------------------------------------------------------------------------------
+  # Youden's J is flat over a wide range of cuts (within 0.02 of its maximum from 6% to 18% of BANC types), so
   # the Youden point is one arbitrary spot on a plateau and moved ~3-fold under bootstrap. The rule: the MOST INCLUSIVE cut
   # whose J is within one bootstrap standard error of the maximum (a one-standard-error rule, Breiman et al. 1984, applied
   # toward sensitivity). Inclusive because the "negatives" are unlabelled types, not confirmed non-peptidergic ones, so
@@ -378,7 +348,7 @@ fit_threshold_rule <- function(fcol, bcol, label) {
       cuts <- c(cand[1] * 0.5, (utils::head(cand, -1) + utils::tail(cand, -1)) / 2, cand[length(cand)] * 2)
       # kappa at every cut by cumulative counts (one sort, not one pass per cut)
       o <- order(sh$fafb_med); fm <- sh$fafb_med[o]; bo <- bcall[o]; n <- length(fm)
-      k_below <- findInterval(cuts, fm)                       # types with fafb_med <= cut are called NOT rich
+      k_below <- findInterval(cuts, fm)                       # types with fafb_med <= cut are called not rich
       cum_b <- c(0, cumsum(bo)); n_rich_f <- n - k_below
       b1_and_f1 <- sum(bo) - cum_b[k_below + 1]; b0_and_f0 <- k_below - cum_b[k_below + 1]
       po <- (b1_and_f1 + b0_and_f0) / n; pa <- mean(bcall); pb <- n_rich_f / n
@@ -430,11 +400,11 @@ fit_threshold_rule <- function(fcol, bcol, label) {
     fafb_concordance_sens = fafb.concord.sens,
     fafb_concordance_spec = fafb.concord.spec,
     banc_threshold_concordance_oldrule_audit = banc.concord.threshold,
-    # Audit only -- the rule this replaced on 2026-09-15. Do NOT quote these as the threshold.
+    # Audit only: not the threshold.
     banc_threshold_specmatched_audit = banc.matched.threshold,
     banc_matched_sens = banc.matched.sens,
     banc_matched_target_spec = if (!is.null(f)) f$spec else NA_real_,
-    # The type-concordance calibration itself. `kappa` and `agree` are the OBJECTIVE, so they
+    # The type-concordance calibration itself. `kappa` and `agree` are the objective, so they
     # are diagnostics and not evidence of cross-dataset replication; `sens`/`spec` are what
     # the chosen cut then scores on BANC's own ground truth, which is a genuine check.
     banc_concordance_kappa = banc.concord.kappa,
@@ -445,7 +415,7 @@ fit_threshold_rule <- function(fcol, bcol, label) {
     banc_log2_threshold = if (!is.na(banc.export.threshold)) log2(banc.export.threshold) else NA_real_,
     fafb_auc = if (!is.null(f)) f$auc else NA_real_,
     banc_auc = if (!is.null(b)) b$auc else NA_real_,
-    # CROSS-VALIDATED counterparts. The AUCs above are resubstitution; quote these as performance.
+    # Cross-validated counterparts. The AUCs above are resubstitution; these are the performance estimates.
     fafb_cv_auc = if (!is.null(f)) f$cv_auc else NA_real_,
     banc_cv_auc = if (!is.null(b)) b$cv_auc else NA_real_,
     fafb_cv_auc_sd = if (!is.null(f)) f$cv_auc_sd else NA_real_,
@@ -456,7 +426,7 @@ fit_threshold_rule <- function(fcol, bcol, label) {
     banc_sens = if (!is.null(b)) b$sens else NA_real_,
     fafb_n_pos_types = if (!is.null(f)) f$n_pos else NA_integer_,
     banc_n_pos_types = if (!is.null(b)) b$n_pos else NA_integer_,
-    # BANC trains CNS-wide (2026-10-23). The held-out fields come from the BRAIN-ONLY CHECK fit, which never sees a
+    # BANC trains CNS-wide. The held-out fields come from the brain-only check fit, which never sees a
     # nerve-cord type: how many nerve-cord positives clear a cut fitted without them.
     banc_calibration = "CNS-wide",
     banc_n_pos_types_all = if (!is.null(b)) b$n_pos_all else NA_integer_,
@@ -533,7 +503,7 @@ for (.ds in c("banc", "fafb")) {
               toupper(.ds), .tab[["stay"]], .tab[["leave"]], .tab[["join"]], .jac, .near))
 }
 rm(.ds, .cc, .tab, .jac, .cut_all, .ch, .near)
-# the per-type table, for the rebuild lanes and the Methods comparison (types whose call differs are the ones to name)
+# the per-type table, for the downstream builds and the Methods comparison (types whose call differs are the ones to name)
 readr::write_csv(dplyr::bind_rows(dplyr::mutate(peptidergic.threshold$call_changes_banc, dataset = "banc"),
                                   dplyr::mutate(peptidergic.threshold$call_changes_fafb, dataset = "fafb")) %>%
                    dplyr::relocate(dataset) %>% dplyr::arrange(dataset, change, cell_type),
@@ -544,8 +514,9 @@ cat(sprintf(paste0("\nEXPORTED (NP-DCV): BANC %.4e (%.1f%% of types, AUC %.3f, r
             np_fit$threshold, np_fit$fafb_rich_pct_at_cut, np_fit$fafb_auc, np_fit$fafb_concordance_sens,
             all_fit$banc_threshold, all_fit$banc_rich_pct_at_cut, all_fit$threshold, all_fit$fafb_rich_pct_at_cut))
 
-# VINTAGE STAMP. The soma exports can be overwritten IN PLACE under one name, so the file NAME cannot say which export the cut was fitted on. Record each file's md5, the
-# resolved path and the carve-out state; panel_utils.dcv_rich_threshold() warns loudly when today's files differ.
+# VINTAGE STAMP. The soma exports can be overwritten in place under one name, so the file name cannot say which export the
+# cut was fitted on. Record each file's md5, the resolved path and the carve-out state; panel_utils.dcv_rich_threshold()
+# warns when the current files differ.
 .md5_of <- function(p) if (file.exists(p)) unname(tools::md5sum(normalizePath(p))) else NA_character_
 peptidergic.threshold$soma_md5 <- c(banc = .md5_of(banc.dcv.cache), fafb = .md5_of(.fafb_dcv_cache))
 peptidergic.threshold$soma_file <- c(banc = normalizePath(banc.dcv.cache, mustWork = FALSE),

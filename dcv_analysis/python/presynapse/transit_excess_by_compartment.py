@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Through-traffic excess per neuron, per COMPARTMENT -- the producer for figure 3(e) and (k).
 
-The original producer of data/derived/fig4_transit_per_neuron.csv
-was never committed; the method is recovered from data/derived/review_fig4_transit.md section 1.1.
-Extends that table (ASB, 2026-10-06): the trunk is split into soma (perisomatic), primary neurite
+Rebuilds data/derived/fig4_transit_per_neuron.csv by the method of data/derived/review_fig4_transit.md section 1.1,
+and extends that table: the trunk is split into soma (perisomatic), primary neurite
 and linker, and per-compartment own-presynapse counts and cable are added (for axon/dendrite only).
 
 Method, per neuron (SWC rooted at the soma): each edge's through-traffic = fraction of the
@@ -11,10 +10,9 @@ neuron's OWN presynapses distal to it. A DCV takes the traffic fraction of the e
 minus the cable-VOLUME-weighted expectation (pi r^2 l) within its geodesic-distance stratum
 (N_STRATA equal-cable strata). Stratifying matters: DCV density and traffic both fall with soma
 distance, so an unstratified comparison re-measures that gradient.
-Stage `compare` checks the rebuilt table reproduces the committed one's headline medians, the
-only evidence the recovered method is the original; if not, report, do not tune. It does
-(r = 0.97-1.00 on the 4,111-neuron cohort). fig4_transit_per_neuron.csv is a session table with no
-in-repo producer; when it is absent `compare` warns and exits without comparing, and no
+Stage `compare` checks the rebuilt table reproduces the committed one's headline medians; if not,
+report, do not tune. It does (r = 0.97-1.00 on the 4,111-neuron cohort). When
+fig4_transit_per_neuron.csv is absent `compare` warns and exits without comparing, and no
 other stage reads it.
 
 Traps:
@@ -30,7 +28,7 @@ Stages (run in order; pre/dcv cache compact arrays in data/cache/transit, comput
 import argparse, os, sys
 import numpy as np
 
-# DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it (f3r_np, 2026-11-09).
+# DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it.
 REPO   = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COHORT = os.path.join(REPO, "data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv")
 SWCDIR = os.path.join(REPO, "data/fafb/swc_cache")

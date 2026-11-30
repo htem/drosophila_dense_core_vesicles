@@ -2,12 +2,11 @@
 #### DCV-rich counts (binarised analysis)                           ####
 ########################################################################
 # Counts DCV-rich cell types per super class, cell class, sub-class and hemilineage, FAFB and BANC.
-# DCV-rich is a CELL-TYPE call: the type's median soma DCV density exceeds the dataset threshold
+# DCV-rich is a cell-type call: the type's median soma DCV density exceeds the dataset threshold
 # (median, not mean, because density is right-skewed). A "majority of neurons above threshold"
 # rule is reported alongside as a cross-check.
-# Provides dcv_rich_celltypes(), used by numbers.R and the cns_network scripts. The eight
-# soma_dcv_rich_fraction_by_* panels this file drew were on no page and were retired on 2026-10-24.
-#   source("R/figures/panels_dcv_rich_counts.R"); dcv_rich_celltypes(...)
+# Provides dcv_rich_celltypes(), used by numbers.R and the cns_network scripts.
+# source("R/figures/panels_dcv_rich_counts.R"); dcv_rich_celltypes(...)
 
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(scales) })
 

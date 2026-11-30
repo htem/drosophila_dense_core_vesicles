@@ -1,4 +1,4 @@
-# np_symbols.R -- write neuropeptide names as FlyBase does (ASB, 2026-10-16), for panel labels.
+# np_symbols.R -- write neuropeptide names as FlyBase does, for panel labels.
 #   np_symbol(c("snpf", "DH44", "orcokinin"))  ->  "sNPF" "Dh44" "Orcokinin"
 # Symbols come from data/external/Neuropeptide_meta.xlsx (column `Symbol`); NP_ALIAS lists only spellings that
 # are not a case variant of a Symbol. Matching is case-insensitive; an unknown name is returned as

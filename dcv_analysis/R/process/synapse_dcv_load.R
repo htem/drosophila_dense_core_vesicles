@@ -21,18 +21,18 @@
 # NP-DCVs: the call the figure-3 chain ACTUALLY uses (run_final_20261107, the run behind 3(j) and the packets),
 #   flags vintage cut033_20261105:
 #   $DCV_SSL_DATA1/fig2_step1/flags/detection_np_flag_fig3final_{fafbcellcore3,banccellcore3}.parquet
-#   (group_id, is_np; a detection absent from the flags is NOT NP), applied to the per-section SUB-PIXEL exports
+#   (group_id, is_np; a detection absent from the flags is not NP), applied to the per-section SUB-PIXEL exports
 #   $DCV_SSL_DATA1/pinned_exports_v2_20261027/{fafb_783_cell_dcv_reannot_v2,banc_888_cell_dcv_v2}_subpixel.parquet
-#   (same rows as the plain 10-27 exports; a file, a folder or the deposit's _partNN parts,
+#   (same rows as the plain exports; a file, a folder or the deposit's _partNN parts,
 #   R/startup/cell_dcv_source.R). One row per DCV is the is_rep_subpixel section (largest sub-pixel area).
-#   FAFB family: fafbcellcore3, NOT fafbcellv2 (150,785,873 NP): the run's NP table
+#   FAFB family: fafbcellcore3, not fafbcellv2 (150,785,873 NP): the run's NP table
 #   $DCV_SSL_DATA1/fig3_np_rebuild/run_final_20261107/np/fafb_783_cell_dcv_v2_detections.parquet has 161,219,790 rows,
 #   exactly n_is_np of the fafbcellcore3 flags (data/derived/dcv_appearance/detection_np_flag_fig3final_fafbcellcore3.json), and every
 #   one of its AL-PN group_ids is a detection of this reduction with the same root and position
 #   (R/analysis/synapse_load_fafb_np_check.R). With fafbcellcore3 the per-neuron counts here equal
 #   data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz, as they do for BANC.
-#   These live on O2 only. On the laptop the only FAFB per-detection table is
-#   data/fafb/fafb_783_cell_dcv_v2_detections.parquet, an OLDER NP carve-out (10-21; 149.7 M detections, 88-92% of the
+#   These live on O2 only. Locally the only FAFB per-detection table is
+#   data/fafb/fafb_783_cell_dcv_v2_detections.parquet, a different NP carve-out (149.7 M detections, 88-92% of the
 #   figure-3 count per AL class, per-neuron rho >= 0.99; data/derived/synapse_load/synapse_load_local_np_vintage.csv);
 #   f3r_read_detections(source = "local") reads it and WARNS.
 #
@@ -65,7 +65,7 @@ source("R/startup/cell_dcv_source.R")   # cell_dcv_export_files(), cell_dcv_rep_
 
 F3R_LAMBDA_NM <- 250
 F3R_RADIUS_NM <- 200
-# Positional bands relative to the neuron's own presynaptic (T-bar) points (ASB, binding, 2026-11-08):
+# Positional bands relative to the neuron's own presynaptic (T-bar) points:
 #   band 1 AT THE ACTIVE ZONE  d <= 200 nm      -> "a DCV loads this synapse"
 #   band 2 PERISYNAPTIC        200 < d <= 1000 nm -> outside the active zone, a separate measure
 #   band 3 EXTRASYNAPTIC       d > 1000 nm (figure 3's off-synapse pool; a property of DCVs, not of synapses)
@@ -73,7 +73,7 @@ F3R_AZ_NM <- 200; F3R_PERI_NM <- 1000
 F3R_COUNT_NM <- c(100, 200, 300, 1000)   # 100 and 300: active-zone cut sensitivity
 F3R_FLAGS_VINTAGE <- "cut033_20261105"
 # What FAFB's single synapse point is (set from the synapse_load_coords.R result).
-# Resolved 2026-11-08 (R/analysis/synapse_load_coords.R, R/analysis/synapse_load_audit.R): it is the PRESYNAPTIC point. In radius
+# From R/analysis/synapse_load_coords.R and R/analysis/synapse_load_audit.R: it is the PRESYNAPTIC point. In radius
 # units it lies nearer the pre skeleton for 73-75% of synapses (BANC presyn 67%, postsyn 45%), and its distance to the own
 # NP-DCVs and its spacing among one PN's presynapses match BANC presyn_xyz, not postsyn_xyz.
 F3R_FAFB_POINT <- "pre"
@@ -187,7 +187,7 @@ synapse_dcv_load <- function(syn, det, lambda_nm = F3R_LAMBDA_NM, radius_nm = F3
   }
   syn$d_nn_nm <- d_nn; syn$n_own_dcv <- nown; syn$trunc_nm <- tr
   for (r in seq_along(count_nm)) syn[[paste0("n_within_", count_nm[r])]] <- cn[, r]
-  # positional bands (ASB 2026-11-08): 1 active zone <= F3R_AZ_NM; 2 perisynaptic (F3R_AZ_NM, F3R_PERI_NM]
+  # positional bands: 1 active zone <= F3R_AZ_NM; 2 perisynaptic (F3R_AZ_NM, F3R_PERI_NM]
   if (all(c(F3R_AZ_NM, F3R_PERI_NM) %in% count_nm)) {
     syn$n_band1 <- syn[[paste0("n_within_", F3R_AZ_NM)]]
     syn$n_band2 <- syn[[paste0("n_within_", F3R_PERI_NM)]] - syn$n_band1

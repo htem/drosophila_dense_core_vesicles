@@ -1,8 +1,8 @@
 key,path
 # Copy to data/private/paths.csv (gitignored) and set to YOUR locations.
 # Resolution order per key: DCV_<KEY> env var, then this file, then an in-repo default.
-# dcv_path() warns loudly and names the missing key rather than failing silently.
-data_root,/Volumes/U34 Bolt/connectomes/processed_data
+# dcv_path() warns and names any missing key.
+data_root,/path/to/connectomes/processed_data
 # Published atlases and their derived tables. Too large to commit, so they live wherever you
 # put them; code reaches them with dcv_ext("cachero_et_al_2026", "file.csv").
 cachero_root,/Users/you/neuroanat/cachero_et_al_2026
@@ -25,5 +25,7 @@ nt_ground_truth,/Users/you/Papers/synister/drosophila_neurotransmitters
 # The drosophila_cell_functions vault (cell-type synonyms and LM evidence).
 cell_functions_root,/Users/you/projects/htem/drosophila_cell_functions
 # Per-cell GSE156455 counts of dimm/amon/Pal2/7B2/CrebA/svr (optic_dimm_genes.npz), read by python/single_cell/dimm_optic_test.py.
-# NOT PUBLIC: a session intermediate whose producer was not recovered; without it that script cannot run.
+# Not public and not produced by any script in this repository; without it that script cannot run.
 optic_dimm_genes_npz,/path/to/optic_dimm_genes.npz
+# Staging directory for the Dataverse deposit (dataverse/stage.py); must be outside the repo, on a disk with room.
+dataverse_stage,/path/to/big/disk/dcv_dataverse_stage

@@ -3,7 +3,7 @@
 
 Uses the detector of python/presynapse/offsyn_cluster_detector.py (imported, not restated) on:
   * the l-LNv neuron with the highest clustered share in data/derived/presynapse/offsyn_cluster_null_per_neuron.csv
-    (the Figure S11 example panel, Meet Zandawala's request), and
+    (the Figure S11 example panel), and
   * the four SIFa neurons DNc01/DNc02 (two of them are not in the 6,944-neuron cohort, so they are
     run here directly from their v2 detections; same rule, same thresholds).
 
@@ -37,7 +37,7 @@ OUT = os.path.join(A.REPO, "data/derived/presynapse")
 
 def prepare(rid):
     """Everything the detector and its null need for one neuron: the DCVs, presynapses, skeleton, the soma-excluded
-    cable pieces, the observed off-synapse pool and its cluster call. python/ipc_cluster_spacing.py (removed in dd1009f22d) reuses it."""
+    cable pieces, the observed off-synapse pool and its cluster call."""
     D = ds.dataset(A.DET).to_table(columns=["x", "y", "z"], filter=pc.field("root_783") == rid).to_pandas()
     D = D[["x", "y", "z"]].to_numpy(float)
     s = ds.dataset(A.SYN).to_table(columns=["pre", "post", "x", "y", "z"],
@@ -99,7 +99,7 @@ def run(rid, seed=1):
     hot_all = np.zeros(len(D), bool)
     hot_all[np.where(pool)[0][hot]] = True
     # soma_um: Euclidean distance from the skeleton root (soma centre), so a sidecar can count the clusters just past
-    # the soma exclusion (the S12(k) insulin-producing cell, review 2026-11-04)
+    # the soma exclusion (the S12(k) insulin-producing cell)
     pd.DataFrame(dict(x=D[:, 0], y=D[:, 1], z=D[:, 2], d2p=st["d2p"], peri=peri, comp=st["lab"][st["ni"]], pool=pool,
                       hot=hot_all, soma_um=np.linalg.norm(D - xyz[st["root"]], axis=1) / 1000.0)).to_csv(os.path.join(OUT, f"offsyn_cluster_example_{rid}_dcv.csv.gz"), index=False)
     # the neuron's own presynapses (FlyWire nm, the detections' frame), drawn as red dots on the figure 3d, e renders

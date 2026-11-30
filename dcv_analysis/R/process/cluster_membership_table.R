@@ -41,7 +41,7 @@ main <- function() {
     dplyr::group_by(dataset, cell_type) %>%
     dplyr::summarise(median_soma_np_dcv_density = stats::median(d), .groups = "drop")
 
-  # Add the approved cluster name beside the C-number (ASB 2026-08-25); `cluster` stays the key.
+  # Add the approved cluster name beside the C-number; `cluster` stays the key.
   ros <- u$df %>%
     dplyr::transmute(dataset, cell_type, cluster, n_neurons = n,
                      median_soma_dcv_density = dcv, top_nt = nt, flow = flw,

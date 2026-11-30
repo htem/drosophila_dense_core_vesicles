@@ -2,10 +2,9 @@
 ########################################################################
 #### Antennal lobe classes: DCV percentile and DCV-rich cell types   ####
 ########################################################################
-# ASB 2026-11-02 (review of Wei-Chung Lee's figure 3 mockup): "Perhaps give the median DCV percentile of the classes,
-# and say how many are DCV rich?" -- to replace the sentence that every antennal lobe cell type has DCVs.
+# Median DCV percentile of each antennal lobe class, and the number of DCV-rich cell types per class.
 #
-# PERCENTILE: WHOLE-CELL, not soma, because that is what S14(a) (cell_dcv_al_density_by_class_combined; S15 before the 2026-11-02 renumber) plots and the
+# PERCENTILE: WHOLE-CELL, not soma, because that is what S14(a) (cell_dcv_al_density_by_class_combined) plots and the
 #   only measure every class has -- receptor neurons have no soma in either volume (flow afferent, NA-out). The
 #   measure is S14(a)'s: whole-cell NP-DCVs per micrometre of cable, one rule in both datasets, from
 #   data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (O2 script np_count_cable_per_neuron.py, final call), and the reference is
@@ -62,9 +61,8 @@ for (ds in names(W)) {
   message(sprintf("%s: %d neurons in the reference; %d antennal lobe neurons, %d in the S14(a) table, %d joined, max |density diff| %.3g",
                   ds, nrow(w), nrow(al), nrow(s15), nrow(j), max(abs(j$density - j$d15))))
   # soma DCV-rich call on the whole dataset, cell types pooled and unpooled
-  # soma NP-DCV density from the loaders (fafb.meta / banc.dcv), the table the threshold is fitted on (
-  # R/process/compute_threshold.R reads the same frames, and thr$soma_md5 records their soma exports). The 10-27 pin bank
-  # (dcv_rich_bank_20261027) is the networks' population (Option A) and carries all-DCV density only, so it is no longer used here.
+  # soma NP-DCV density from the loaders (fafb.meta / banc.dcv), the table the threshold is fitted on
+  # (R/process/compute_threshold.R reads the same frames; thr$soma_md5 records their soma exports).
   rc <- dcv_rich_cut(tolower(ds), thr); col <- rc$col; cut <- rc$cut
   sd <- if (ds == "FAFB") fafb.meta else banc.dcv
   if (!col %in% names(sd)) stop(ds, ": no `", col, "` column (NP-DCV soma density) in the loader table.")

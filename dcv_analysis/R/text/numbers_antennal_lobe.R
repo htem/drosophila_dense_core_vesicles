@@ -1,4 +1,4 @@
-# --- DCVs in the antennal lobe: the numbers the Results paragraph quotes (ASB, 2026-10-24). Sourced by
+# --- DCVs in the antennal lobe: the numbers the Results paragraph quotes. Sourced by
 # R/text/numbers.R (local = TRUE). From data/derived/al/* (R/analysis/al_dcv_questions.R); supplement
 # figure_3_supplement_al() (provisional S26, cited in the Doc as "Figure S[AL]"). Receptor neurons are the
 # olfactory, hygrosensory and thermosensory receptor neurons, pooled. A missing table SKIPS the rows.

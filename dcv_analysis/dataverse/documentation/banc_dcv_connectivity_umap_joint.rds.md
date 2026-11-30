@@ -1,15 +1,15 @@
 ---
 filename: banc_dcv_connectivity_umap_joint.rds
-size_bytes: 225968
-size_human: 226.0 KB
-md5: f16bc596fef3b2c507e11f046e55657a
+size_bytes: 115123
+size_human: 115.1 KB
+md5: 5148c5e1afa29009d5f60a46662e4c08
 nrows: null
 ncols: null
 content_type: application/octet-stream
 id_columns: null
 description: 'Joint BANC and FAFB connectivity embedding of 3,531 DCV-rich cell types, with the 35 clusters
-  every panel names (R list). Serves Figure 6b, Figure S18 and Methods, "DCV-percentile wiring and connectivity
-  clusters". Producer: R/figures/panels_dcv_connectivity_umap.R.'
+  every panel names (R list). Serves Figure 6b, Figure S18 and Methods, "DCV-percentile wiring and shared
+  connectivity groups". Producer: R/figures/panels_dcv_connectivity_umap.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence

@@ -1,14 +1,14 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### al_tbar_load_load_tables.R -- figure 3 v3 row 4 (j, k), S14 and    ####
+#### al_tbar_load_load_tables.R -- figure 3 row 4 (j, k), S14 and   ####
 #### the 3d exemplar choice, on the CONTINUOUS synapse load          ####
 ########################################################################
-# Track al_tbar_load v3. Laptop, repo root:
+# Run from the repo root:
 #   /usr/local/bin/Rscript R/analysis/al_tbar_load_load_tables.R
-# INPUTS (O2, R/process/al_tbar_load_load_measure.R; jobs f182802a FAFB, d21211a4 BANC):
+# INPUTS (from R/process/al_tbar_load_load_measure.R, run on O2):
 #   data/cache/al_tbar_load/al_tbar_load_load_{sites,partners}_{fafb,banc}.csv.gz (gitignored), data/derived/al_tbar_load/o2_inputs/
 #   al_tbar_load_load_neurons_{fafb,banc}.csv; classes data/derived/al/al_dcv_neuron_density.csv (uniglomerular / multiglomerular).
-# DEFINITIONS (binding, ASB 2026-11-09)
+# DEFINITIONS
 #   load_s     sum_j exp(-d_sj / 250 nm) over the PN's own NP-DCVs at T-bar site s (medoid point, k = 256).
 #   compartment  split-SWC label of the site (axon / dendrite / pnl); where the PN has no labelled split SWC, the NEUROPIL
 #              stands in (AL = dendrite, any other neuropil = axon; comp_src = "neuropil"). Sites without either: dropped.
@@ -70,7 +70,7 @@ message("AL sites by compartment (swc-labelled PNs): ", paste(capture.output(pri
 dd <- st[included == TRUE & comp == "dendrite" & sc != "none"]
 set.seed(20261109)
 # The per-PN P is the share of label shuffles whose RN - OTHER difference in mean load is >= the observed one. Its null is
-# uniform whatever the load distribution. The raw ratio is NOT a fair per-PN readout: load is heavily right-skewed, and the
+# uniform whatever the load distribution. The raw ratio is not a fair per-PN readout: load is heavily right-skewed, and the
 # mean of a few RN sites usually falls below the population mean, so a PN's ratio sits below 1 under the null too.
 # ratio_null_med (the median ratio over the same shuffles) is kept so the panel can show where the null puts each PN.
 pp <- dd[, { lab <- sc == "RN"; v <- load_250; o <- mean(v[lab]) - mean(v[!lab])

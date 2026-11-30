@@ -9,26 +9,26 @@
 # connection normalised by synaptic count, only considering connections with >= 10 synapses to
 # the cell type, and what that distribution looks like.
 #
-# WHAT IS DRAWN. Two rows, because the question has two halves:
-#   (top)    the distribution he asked for -- one point per CONNECTION (a presynaptic
-#            neuron, a partner cell type, one compartment, >= 10 synapses), scored as the
-#            MEAN DCV load over that connection's synapses.
+# What is drawn. Two rows, because the question has two halves:
+#   (top)    the distribution -- one point per connection (a presynaptic
+#          neuron, a partner cell type, one compartment, >= 10 synapses), scored as the
+#          mean DCV load over that connection's synapses.
 #   (bottom) which partner types sit high or low, as each connection's log2 against its
-#            OWN presynaptic neuron's median partner. That within-neuron referencing is
-#            what makes the two rows different questions: the top row is absolute load,
-#            which a big DCV-rich neuron raises for all its partners at once; the bottom
-#            row asks whether a partner is loaded more than its neuron's other partners.
+#          own presynaptic neuron's median partner. That within-neuron referencing is
+#          what makes the two rows different questions: the top row is absolute load,
+#          which a big DCV-rich neuron raises for all its partners at once; the bottom
+#          row asks whether a partner is loaded more than its neuron's other partners.
 #
-# NO NULL IS DRAWN and none is needed: nothing here is permuted and no position enters the
-# statistic. The one comparison the producer makes -- between-partner variance against the
-# variance the connection's own synapse count would produce -- is a measurement-error
+# No null is drawn and none is needed: nothing here is permuted and no position enters the
+# statistic. The one comparison the producer makes (between-partner variance against the
+# variance the connection's own synapse count would produce) is a measurement-error
 # check, not a spatial control, and it belongs in the sidecar rather than on the page.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_partner_load.R")
 #   build_partner_load_panel()
 suppressMessages({ library(dplyr); library(ggplot2); library(patchwork) })
 
-# House colours and the no-gridlines theme (criterion 7). Defined here rather than
+# House colours and the no-gridlines theme. Defined here rather than
 # borrowed from panels_within_neuron_placement.R so this file can be sourced alone.
 CA <- paper_col("axon"); CD <- paper_col("dendrite")
 CV <- paper_col("dcv");  CM <- paper_col("mid_grey")
@@ -84,15 +84,11 @@ build_partner_load_panel <- function() {
     utils::tail(s$bytype_highest, 1), format(s$both_compartments_n_pairs, big.mark = ","),
     s$axon_over_dendrite_fold_median)
 
-  # ONE PLOT, NOT TWO. The first version stacked this distribution over a per-type
-  # ranking. It read acceptably as the draft asset and was UNREADABLE as `_main`:
-  # this slot gives h_main = 2.6 in, drawn at 1.625 in, and two rows of axes in that
-  # height overprinted every tick label and every type name. Opening the `_main` png
-  # is what caught it -- the draft looked fine. The per-type ranking is a supplement
-  # panel's worth of material, not half of this one; its numbers are in the sidecar
-  # and in fafb_783_partner_load_bytype.csv, and the extremes are named above.
+  # One plot, not two: at h_main = 2.6 in (1.625 in drawn) two rows of axes overprint every tick label and
+  # type name. The per-type ranking is in the sidecar and in fafb_783_partner_load_bytype.csv, and the extremes are
+  # named above.
   lab <- sprintf("%s (median %.1f)", levels(conn$compartment), med$m)
-  # HOUSE STYLE: each curve is named beside its own peak instead of in
+  # House style: each curve is named beside its own peak instead of in
   # a key under the panel -- axon just right of its median line, dendrite just left of its own, on
   # two lines so neither crosses a dashed median. The peak height is found on log10(load), the
   # scale the curve is drawn on, with the same `adjust`.
@@ -103,10 +99,9 @@ build_partner_load_panel <- function() {
   pk$x   <- med$m[match(pk$compartment, med$compartment)] *
             ifelse(pk$compartment == "axon", 1.45, 0.75)
   pk$hj  <- ifelse(pk$compartment == "axon", 0, 1)
-  pk$vj  <- ifelse(pk$compartment == "axon", -0.1, 0.5)   # axon sits ABOVE its peak, clear of the curve
+  pk$vj  <- ifelse(pk$compartment == "axon", -0.1, 0.5)   # axon sits above its peak, clear of the curve
   pk$lab <- sprintf("%s\nmedian %.1f", pk$compartment, med$m[match(pk$compartment, med$compartment)])
-  # HOUSE STYLE (2026-10-21): theme_house() and house_text(); the x axis starts where the densities do
-  # (aesthetic review S12b: ~40% of the width was empty below 0.3)
+  # House style: theme_house() and house_text(); the x axis starts where the densities do
   x_lo <- stats::quantile(conn$mean_load[conn$mean_load > 0 & is.finite(conn$mean_load)], 0.002, names = FALSE)
   p <- ggplot(conn, aes(.data$mean_load, colour = .data$compartment,
                         fill = .data$compartment)) + theme_house(legend = "none") +
@@ -121,27 +116,27 @@ build_partner_load_panel <- function() {
     scale_x_log10(labels = log_labels_house, expand = expansion(mult = c(0.02, 0.02))) +
     coord_cartesian(xlim = c(x_lo, max(conn$mean_load, na.rm = TRUE))) +
     scale_y_continuous(expand = expansion(mult = c(0.02, 0.26))) +   # head-room for the axon label
-    # black, 0.3 (design review 2026-10-07): in CM at 0.25 the ticks vanished at print size.
+    # black, 0.3: at 0.25 the ticks vanish at print size.
     annotation_logticks(sides = "b", colour = "black", short = unit(1, "pt"),
                         mid = unit(1.8, "pt"), long = unit(2.6, "pt"),
                         linewidth = 0.3) +
     labs(title = "A neuron loads some partner cell types more than others",
          subtitle = sub,
-         # S12 review 2026-11-04: "load" named with its unit -- exp(-d/250 nm)-weighted own DCVs, truncated at 3 um
-         # (python/presynapse/compute_presynapse_dcv_load.py); "one point per connection" is legend material (criterion 1)
+         # "load" named with its unit -- exp(-d/250 nm)-weighted own DCVs, truncated at 3 um
+         # (python/presynapse/compute_presynapse_dcv_load.py); "one point per connection" is legend material
          x = "weighted DCVs per synapse",   # 26 characters fit one line here; the 3 um / 250 nm weighting is in the legend
-         y = "density (KDE)") +   # a kernel density over log10 load, not a quantity (S12 review 2026-11-04)
+         y = "density (KDE)") +   # a kernel density over log10 load, not a quantity
     NOGRID
 
-  save_panel(p, "cell_dcv_partner_load_fafb", w = (PAGE_W / 3 - 8 / 72) / 0.625, h = 8.4,   # S12 row 1 in thirds, 2026-10-18 (ASB)
+  save_panel(p, "cell_dcv_partner_load_fafb", w = (PAGE_W / 3 - 8 / 72) / 0.625, h = 8.4,   # S12 row 1 in thirds
             
              fig = "figure_3", h_main = 3.30, axis_one_line = TRUE)   # 3.30: x axis level with (a) and (c) without growing S11 row 1
 
-  # THE SIDECAR. Two things live here rather than on the page: the measurement-error
+  # The sidecar. Two things live here rather than on the page: the measurement-error
   # check (between-partner variance against what the connection's own synapse count
   # would produce), which is a diagnostic and not a result, and the full per-type
-  # ranking, which the subtitle names only the ends of. The house rule is that the
-  # assembler and numbers.R PARSE these lines rather than carrying literals.
+  # ranking, which the subtitle names only the ends of. The assembler and numbers.R
+  # parse these lines rather than carrying literals.
   writeLines(c(
     "Does a neuron load some partner cell types more than others? (FAFB cell-DCV)",
     strrep("-", 74), "",

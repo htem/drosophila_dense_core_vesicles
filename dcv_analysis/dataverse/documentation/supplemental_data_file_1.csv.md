@@ -3,12 +3,12 @@ filename: supplemental_data_file_1.csv
 size_bytes: 41614646
 size_human: 41.6 MB
 md5: f72357484e1f14e25822cae2e603595d
-nrows: null
-ncols: null
+nrows: 188508
+ncols: 23
 content_type: text/csv
 id_columns: root_id;nucleus_id
 description: 'Supplemental Data 1: every BANC v888 neuron (188,508), with identity, whole-cell and soma
-  DCV counts and densities, and volumes. Start here for per-neuron numbers. Methods,
+  DCV counts and densities, the same for NP-DCVs, and volumes. Start here for per-neuron numbers. Methods,
   "DCV ground truth and detection". Producer: R/process/build_supplemental_data.R, with counts from O2 cluster script supplemental_data_np_counts.py.'
 categories:
 - Data
@@ -72,7 +72,7 @@ x = pd.read_csv("supplemental_data_file_1.csv", dtype={"root_id": str, "nucleus_
 - `banc_888_cell_dcv_v2.parquet`: every detection.
 - `banc_888_cell_dcv_np_class.parquet`: the class call per detection.
 - `supplemental_data_file_3.csv`: the same neurons summarized by cell type.
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation of neuropeptide expression. Not deposited here.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here.
 
 ## Notes
 

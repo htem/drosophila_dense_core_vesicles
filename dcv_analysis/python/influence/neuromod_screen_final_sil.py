@@ -3,9 +3,9 @@
   basis     unsigned |W|
   silenced  every sensory neuron outside channel k removed for that channel's solve; baseline re-solved on W_k
   pin       rho(|W|) = 0.851677 (the signed operator's radius), applied as one scalar: W = (pin / 0.99) |W_0.99|
-  gain      the convention's gain_top, x1.3416, as a ROW gain on the partners' inputs (D_g @ W_k; ASB D1)
+  gain      the convention's gain_top, x1.3416, as a ROW gain on the partners' inputs (D_g @ W_k)
   gate      rho(W_k') < 1 for every channel, measured BEFORE any solve (Arnoldi, checked against the Perron
-            bound); the older relative gate rho <= rho0 + 1e-3 is still recorded (status_relative_gate)
+            bound); the relative gate rho <= rho0 + 1e-3 is also recorded (status_relative_gate)
 Graph, channels, readout, DCV-rich list and partner rule come from neuromod_screen_unsigned.build().
 Efferent rule (an efferent neuron's axon leaves the volume): partners() takes no efferent neuron as a source, so a wholly
 efferent type has status 'efferent excluded' (not gated, solved or drawn); n_src_efferent_excluded counts them.
@@ -81,7 +81,7 @@ if __name__ == "__main__":
           f"rho0={rho0:.6f} rho0_k all pin ({time.time()-t0:.0f}s)", flush=True)
 
     def chan_gained(j, ps, g):
-        # ROW gain on the partners' INPUTS (D_g @ W_k; ASB decision D1). Radii are identical under a row
+        # ROW gain on the partners' INPUTS (D_g @ W_k). Radii are identical under a row
         # or column gain (D W ~ W D), so the Perron-bound inheritance and the rescale check against the
         # older column-gain pin-0.99 radii still hold; the solved states differ.
         return IC.scale_rows(Wk[j], ps, g)

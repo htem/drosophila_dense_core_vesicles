@@ -2,21 +2,21 @@
 #### Figure 5 -- DCV-rich cell types in cosine-connectivity space     ####
 ########################################################################
 #
-# ASB, 2026-08-05, after seeing the BANC-Project cell-type spectral UMAP: "Let's get those
+# The cell-type spectral UMAP of the BANC-Project, with DCV-rich cell types:
 # planned umaps analyses into figure 6. BANC-Project approach: cosine connectivity to build
 # UMAP, cluster in that space, interpret using influence."
 #
-# This is approach (B) of the two ASB asked to try. Approach (A) -- clustering DCV-rich neurons
-# directly in influence space (sensory influence in / effector influence out) -- is BLOCKED, and
+# Approach (B): connectivity builds the space. Approach (A) -- clustering DCV-rich neurons
+# directly in influence space (sensory influence in / effector influence out) -- is blocked, and
 # not for want of trying: the cached influence model was only ever run on DCV-rich targets, so
 # all 14,056 of its rows are DCV-rich and there is no contrast to cluster against. See
-# panels_influence_umap.R. ASB anticipated this ("Might be in the end better to go with the
+# panels_influence_umap.R, so connectivity is used here, as anticipated: connectivity
 # latter approach, and use influence to interpret"), and that is what happens here: connectivity
-# builds the space, influence is used to READ it.
+# builds the space, influence is used to read it.
 #
-# THE RECIPE, following BANC-Project/R/figures/panels_efferent_umap.R so the two papers'
+# The recipe, following BANC-Project/R/figures/panels_efferent_umap.R so the two papers'
 # embeddings are comparable rather than merely similar:
-#   1. features  -- for each DCV-rich cell type, its INPUT and OUTPUT connectivity vectors over
+#   1. features  -- for each DCV-rich cell type, its input and output connectivity vectors over
 #      all partner cell types, row-normalised and concatenated. Normalising first matters: raw
 #      counts would embed "how many synapses does this type make", which is size, and figure 4
 #      already shows size is what DCV density tracks.
@@ -28,12 +28,12 @@
 #   4. interpret -- clusters are annotated by peptidergic class, region and neurotransmitter,
 #      and (where the cache allows) by the sensory influence they receive.
 #
-# CLUSTERING IS NOT A RESULT UNTIL IT REPRODUCES. A UMAP will always produce blobs, and
+# Clustering is not a result until it reproduces. A UMAP will always produce blobs, and
 # dynamicTreeCut will always cut them into clusters -- neither is evidence that structure
 # exists. `.cluster_stability()` therefore re-embeds and re-clusters on bootstrap resamples of
-# the FEATURES and reports the adjusted Rand index against the full-data labels. A low ARI is
+# the features and reports the adjusted Rand index against the full-data labels. A low ARI is
 # reported, not hidden; it means the clusters are an artefact of the embedding and must not be
-# carried into other analyses (which is exactly what ASB wanted them for: "use these groupings
+# carried into other analyses ("use these groupings
 # in other analyses if they cluster well").
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_dcv_connectivity_umap.R")
@@ -72,7 +72,7 @@ UMAP_SEED    <- 42
                   .rich_den = suppressWarnings(as.numeric(.data[[rc$col]]))) %>%
     dplyr::filter(!is.na(id), id != "", !is.na(ct), ct != "")
 
-  # DCV-rich at CELL-TYPE level (median) -- never per neuron.
+  # DCV-rich at cell-type level (median) -- never per neuron.
   rich <- meta %>%
     dplyr::filter(!is.na(.rich_den), .rich_den > 0) %>%
     dplyr::group_by(ct) %>%
@@ -104,8 +104,8 @@ UMAP_SEED    <- 42
     Matrix::sparseMatrix(i = r[ok], j = c_[ok], x = rows$w[ok],
                          dims = c(length(types), length(partners)))
   }
-  out_m <- mk(agg, "pre_ct",  "post_ct")   # what each type TARGETS
-  in_m  <- mk(agg, "post_ct", "pre_ct")    # what each type RECEIVES FROM
+  out_m <- mk(agg, "pre_ct",  "post_ct")   # what each type targets
+  in_m  <- mk(agg, "post_ct", "pre_ct")    # what each type receives from
 
   # Row-normalise each half separately, so a type with many outputs and few inputs is not
   # represented almost entirely by its outputs.
@@ -120,22 +120,22 @@ UMAP_SEED    <- 42
   list(feat = as.matrix(feat), types = rownames(feat), rich = rich, meta = meta)
 }
 
-#' JOINT FAFB + BANC features in one shared space (ASB: "If FAFB and BANC cell types can be
+#' Joint FAFB + BANC features in one shared space, where cell types can be matched:
 #' shown in the same space, all the better").
 #'
 #' Two things make this a real joint embedding rather than two embeddings side by side.
 #'
-#' 1. ONE NOMENCLATURE. BANC types are relabelled through `fafb_cell_type`, which agrees with
+#' 1. One nomenclature. BANC types are relabelled through `fafb_cell_type`, which agrees with
 #'    the per-neuron `fafb_match` ground truth 100% of the time
 #'    (n = 57,029) -- BANC's own `cell_type` agrees only 91.3%, so joining on it would scatter
 #'    matched types. VNC types have no FAFB counterpart by construction (FAFB is a brain
 #'    volume); they keep their MANC name, enter the map as BANC-only, and are counted as such.
 #'
-#' 2. SHARED FEATURE COLUMNS ONLY. This is the part that decides whether the result means
+#' 2. Shared feature columns only. This is the part that decides whether the result means
 #'    anything. If each dataset keeps its own partner vocabulary, every FAFB type has non-zero
 #'    values exactly where every BANC type has zeros, and the UMAP separates the two datasets
 #'    perfectly -- for bookkeeping reasons, with no biology in it at all. Restricting the
-#'    columns to partner types seen in BOTH connectomes removes that, and makes "the same type
+#'    columns to partner types seen in both connectomes removes that, and makes "the same type
 #'    from the two datasets lands in the same place" a testable statement instead of a
 #'    foregone one. The cost is real and is reported: partner types unique to one dataset are
 #'    dropped from the feature space.
@@ -157,7 +157,7 @@ UMAP_SEED    <- 42
   if (banc_key != "fafb_cell_type")
     warning("banc.dcv has no `fafb_cell_type`; falling back to `cell_type`, which agrees with ",
             "the FAFB ground truth only 91.3% of the time -- matched types WILL be scattered.")
-  # THE DCV-RICH CALL READS THE DENSITY THE THRESHOLD WAS FITTED ON (ASB 2026-11-28: soma NP-DCV density,
+  # The DCV-rich call reads the density the threshold was fitted on (soma NP-DCV density,
   # named in the threshold file as density_col_banc / density_col_fafb). `dens` stays the soma DCV density, which the
   # annotation columns below report; only the call (`dens_call`) moved.
   if (is.null(th$density_col_banc) || is.null(th$density_col_fafb))
@@ -198,14 +198,14 @@ UMAP_SEED    <- 42
   ab <- tt(need[["banc"]], stats::setNames(bm$ct, bm$id))
   af <- tt(need[["fafb"]], stats::setNames(fm$ct, fm$id))
 
-  # VOCABULARY. The shared-only version starves the nerve cord. ASB: "the UMAP space should
+  # Vocabulary. The shared-only version starves the nerve cord: the UMAP space should
   # retain BANC cell types from the ventral nerve cord, these do not have a FAFB cell type match
-  # and that's fine" -- and they were retained, but in name only: restricting the columns to
+  # and that's fine". Restricting the columns to
   # partner types both connectomes annotate removes almost every VNC partner (FAFB is a brain
   # volume), so VNC rows carried a median of 7 non-zero features against 43 for central brain,
   # and 61 of them fewer than five. A row embedded on five numbers is placed by noise.
   #
-  # So the vocabulary is the UNION, and the dataset-separation risk it reintroduces is MEASURED
+  # So the vocabulary is the union, and the dataset-separation risk it reintroduces is measured
   # rather than assumed away: if FAFB and BANC were separating on bookkeeping, matched types
   # could not land on top of each other, and that statistic is computed on every run. Flip to
   # "shared" to reproduce the restricted version.
@@ -247,26 +247,26 @@ UMAP_SEED    <- 42
 #' Embed, cluster, and relabel clusters in centroid order.
 .dcv_umap_embed <- function(feat, seed = UMAP_SEED, n_neighbors = NULL) {
   set.seed(seed)
-  # PCA FIRST. BANC-Project's recipe reduces to the number of components explaining 95% of
-  # variance before embedding, and skipping it was a real omission: run straight on the raw
-  # 15,464-column sparse matrix, cosine UMAP returns ONE DIFFUSE CLOUD with no islands, and the
+  # PCA first. BANC-Project's recipe reduces to the number of components explaining 95% of
+  # variance before embedding; without it, run straight on the raw
+  # 15,464-column sparse matrix, cosine UMAP returns one diffuse cloud with no islands, and the
   # bootstrap ARI sits at 0.36. Almost all of those columns are near-empty, so the cosine
   # distances are dominated by sampling noise in the tail rather than by connectivity. PCA
   # denoises it and is what makes the map comparable to the BANC-Project one.
-  # TRUNCATED PCA, not full prcomp. stats::prcomp on a 2,182 x 24,174 matrix computes every
+  # Truncated PCA, not full prcomp. stats::prcomp on a 2,182 x 24,174 matrix computes every
   # component when at most 100 are used, and `.cluster_stability()` repeats the whole embedding
   # 12 times -- the bootstrap ran for 50 minutes and had not finished. irlba computes only the
   # components asked for, which is the same answer for our purposes at a fraction of the cost.
-  # The 95%-variance rule is kept but evaluated against the TOTAL variance of the centred matrix,
+  # The 95%-variance rule is kept but evaluated against the total variance of the centred matrix,
   # since a truncated decomposition does not know the tail it did not compute.
   npc_max <- min(100L, nrow(feat) - 2L, ncol(feat) - 2L)
   pca <- irlba::prcomp_irlba(feat, n = npc_max, center = TRUE, scale. = FALSE)
   tot <- sum(apply(feat, 2, stats::var))
   cum <- cumsum(pca$sdev^2) / tot
   npc <- if (any(cum >= 0.95)) max(10L, which(cum >= 0.95)[1]) else npc_max
-  # THE 95% RULE DOES NOT FIRE ON THIS MATRIX: on the 3,874 x 24,584 joint matrix the first 100
+  # The 95% rule does not fire on this matrix: on the 3,874 x 24,584 joint matrix the first 100
   # components hold 22.65% of the variance, so the branch falls through to npc_max. The retained
-  # fraction is MEASURED here, returned as `var_retained`, and the caption prints it. The
+  # fraction is measured here, returned as `var_retained`, and the caption prints it. The
   # fall-through warns: a silent substitution that reads as the intended branch is worse than
   # an error.
   var_retained <- cum[npc]
@@ -321,23 +321,22 @@ UMAP_SEED    <- 42
   }
   vapply(seq_len(B), function(b) {
     set.seed(1000 + b)
-    j <- sample.int(ncol(feat), ncol(feat), replace = TRUE)   # resample FEATURES, not types
+    j <- sample.int(ncol(feat), ncol(feat), replace = TRUE)   # resample features, not types
     e <- tryCatch(.dcv_umap_embed(feat[, j, drop = FALSE], seed = 1000 + b), error = function(z) NULL)
     if (is.null(e)) return(NA_real_)
     suppressWarnings(ari(ref$cluster, e$df$cluster[match(ref$cell_type, e$df$cell_type)]))
   }, numeric(1))
 }
 
-#' Cross-connectome reproducibility in the ORIGINAL feature space (external review C7,
-#' 2026-09-10).
+#' Cross-connectome reproducibility in the original feature space.
 #'
-#' The statistic figure 6(b) used to quote -- the UMAP distance between a type's FAFB and BANC
-#' points against randomly paired types, P = 0.005 -- was the 1/201 permutation floor, and it
+#' A UMAP distance between a type's FAFB and BANC points against randomly paired types (P = 0.005)
+#' is only the 1/201 permutation floor, and it
 #' measures the embedding rather than the data. This asks the data directly: for each cell type
-#' present in both connectomes, how close is its OTHER-connectome copy among ALL rows of that
+#' present in both connectomes, how close is its other-connectome copy among all rows of that
 #' connectome, by cosine distance over the full partner-type feature vector? Unit: cell type.
 #' Statistic: the rank of the true partner (1 = nearest). Null: under no reproducibility the
-#' rank is uniform, median ~ n/2. Computed in BOTH directions; the reverse is the check that the
+#' rank is uniform, median ~ n/2. Computed in both directions; the reverse is the check that the
 #' headline direction is not the lucky one.
 .cross_connectome_rank <- function(feat, info, from = "BANC", to = "FAFB") {
   a <- info$dataset == from; b <- info$dataset == to
@@ -351,7 +350,7 @@ UMAP_SEED    <- 42
   cs <- cs[keep, , drop = FALSE]; j <- j[keep]
   true_sim <- cs[cbind(seq_along(j), j)]
   # rank of the true partner among all `to` rows; ties count against us (min rank on similarity
-  # means: how many rows are at least as similar, so a tie ranks BELOW, not above)
+  # means: how many rows are at least as similar, so a tie ranks below, not above)
   rk <- vapply(seq_along(j), function(i) sum(cs[i, ] >= true_sim[i]), numeric(1))
   set.seed(11); rnd <- cs[cbind(seq_along(j), sample.int(ncol(cs), length(j), replace = TRUE))]
   list(from = from, to = to, n_matched = length(j), n_candidates = ncol(cs),
@@ -362,22 +361,22 @@ UMAP_SEED    <- 42
        ranks = stats::setNames(rk, ct_a[keep]))
 }
 
-#' Put the embedding's LONG axis on X, so a panel drawn from it is wider than tall.
+#' Put the embedding's long axis on X, so a panel drawn from it is wider than tall.
 #'
 #' With the long axis as width, the UMAPs can be drawn a bit larger while keeping one row.
 #'
-#' WHY IT IS A SEPARATE STEP AND NOT A CHANGE TO THE EMBEDDING. `.dcv_umap_embed()` CACHES its
+#' Why it is a separate step and not a change to the embedding. `.dcv_umap_embed()` caches its
 #' result (`:355` returns `readRDS(cache)` before any computation), and re-running UMAP would
-#' produce a DIFFERENT MAP -- different point positions, different cluster shapes, a figure whose
-#' content had changed when all that was asked for was its orientation. So this is applied to the
+#' produce a different map -- different point positions, different cluster shapes, a figure whose
+#' content would change when only its orientation is wanted. So this is applied to the
 #' cached object on the way out, and never near the `uwot` call.
 #'
-#' IT IS CLAIM-NEUTRAL. A UMAP's axes carry no meaning and no units; swapping them is a rigid
-#' motion. Everything computed from these coordinates in this file is a DISTANCE
+#' IT is claim-neutral. A UMAP's axes carry no meaning and no units; swapping them is a rigid
+#' motion. Everything computed from these coordinates in this file is a distance
 #' (`sqrt((UMAP1_FAFB - UMAP1_BANC)^2 + ...)` at `:393-399`) or a centroid mean, and both are
 #' invariant under the swap. Cluster identity is assigned before this and is untouched.
 #'
-#' IDEMPOTENT by construction: it swaps only when the y-extent exceeds the x-extent, so applying
+#' Idempotent by construction: it swaps only when the y-extent exceeds the x-extent, so applying
 #' it to an already-oriented embedding does nothing. That is what makes it safe to put on both
 #' the cached and the freshly-computed path.
 .umap_orient <- function(u) {
@@ -403,7 +402,7 @@ UMAP_SEED    <- 42
 
 #' Compute (and cache) the whole embedding.
 #'
-#' @param joint TRUE embeds FAFB and BANC together in one shared space (ASB's preference);
+#' @param joint TRUE embeds FAFB and BANC together in one shared space;
 #'   FALSE does BANC alone.
 dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") {
   cache <- if (joint) sub("\\.rds$", "_joint.rds", UMAP_CACHE) else UMAP_CACHE
@@ -430,7 +429,7 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
   matched_stat <- NULL
   rank_stat <- NULL
   if (joint) {
-    # THE ORIGINAL-SPACE STATISTIC (review C7) -- computed on the feature matrix, before any
+    # The original-space statistic, computed on the feature matrix, before any
     # embedding, and in both directions.
     rank_stat <- list(banc_to_fafb = .cross_connectome_rank(f$feat, f$info, "BANC", "FAFB"),
                       fafb_to_banc = .cross_connectome_rank(f$feat, f$info, "FAFB", "BANC"))
@@ -440,7 +439,7 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
                       100 * r$frac_top10, r$median_rank, r$med_cos_dist_true, r$med_cos_dist_random))
     df <- df %>% dplyr::rename(row = cell_type) %>%
       dplyr::left_join(f$info, by = "row")
-    # DOES THE SAME TYPE FROM THE TWO CONNECTOMES LAND IN THE SAME PLACE? This is the whole
+    # Does the same type from the two connectomes land in the same place? This is the whole
     # point of a joint space, so it is measured, not eyeballed: the embedded distance between
     # a type's FAFB and BANC points, against a null of randomly paired FAFB/BANC types.
     w <- df %>% dplyr::filter(matched) %>%
@@ -452,7 +451,7 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
       set.seed(7)
       nul <- replicate(200, { j <- sample.int(nrow(w))
         stats::median(sqrt((w$UMAP1_FAFB - w$UMAP1_BANC[j])^2 + (w$UMAP2_FAFB - w$UMAP2_BANC[j])^2)) })
-      # keep the RAW distances, not just the medians -- the panel draws the distributions.
+      # keep the raw distances, not just the medians -- the panel draws the distributions.
       set.seed(8); j2 <- sample.int(nrow(w))
       null_d <- sqrt((w$UMAP1_FAFB - w$UMAP1_BANC[j2])^2 + (w$UMAP2_FAFB - w$UMAP2_BANC[j2])^2)
       matched_stat <- list(n = nrow(w), med_obs = stats::median(obs), med_null = stats::median(nul),
@@ -464,7 +463,7 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
       warning("only ", nrow(w), " types present in BOTH datasets -- the co-location test is ",
               "SKIPPED rather than run on a sample too small to mean anything.")
     }
-    # Select the five columns needed BEFORE binding. Binding the whole frames fails on any
+    # Select the five columns needed before binding. Binding the whole frames fails on any
     # column whose type differs between the loaders -- it fell over on `neurotransmitter_score`,
     # <double> in one and <character> in the other, which this panel never uses.
     cols <- function(d, lab) d %>%
@@ -497,7 +496,7 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
               matched = matched_stat, n_clusters = e$n_clusters, n_neighbors = e$n_neighbors,
               n_pcs = e$n_pcs, var_retained = e$var_retained, rank_stat = rank_stat)
   dir.create(dirname(cache), showWarnings = FALSE, recursive = TRUE)
-  # CACHE THE RAW EMBEDDING, ORIENT ON THE WAY OUT. The cache keeps whatever `uwot` produced, so
+  # Cache the raw embedding, orient on the way out. The cache keeps whatever `uwot` produced, so
   # the stored object never depends on a display decision and an existing cache stays valid;
   # `.umap_orient()` is applied here and on the cached path at `:355`, and is idempotent.
   saveRDS(out, cache); message("wrote ", cache)
@@ -509,21 +508,21 @@ dcv_connectivity_umap <- function(force = FALSE, joint = TRUE, vocab = "union") 
 # ---------------------------------------------------------------------------------------
 
 
-# UMAP AXES: NONE AT ALL. UMAP units carry no meaning: there is nothing for a reader to read off
+# UMAP axes: none at all. UMAP units carry no meaning: there is nothing for a reader to read off
 # an axis line, and with several panels sharing one row the lines and titles are pure cost.
 # `coord_fixed` stays: it is what makes the panels overlayable.
 #
 # Every UMAP on the page goes through this one helper, so they cannot drift apart.
-# THE MAP SQUARE, IDENTICAL IN EVERY PANEL OF FIGURE 6's TOP ROW: the UMAP portion of the plot is
+# The map square, identical in every panel of figure 6's top row: the UMAP portion of the plot is
 # the same size between panels. `coord_fixed` and a shared `.umap_frame()` give the panels the
-# same SHAPE and the same limits, but not the same SIZE: the panel box is whatever is left once
+# same shape and the same limits, but not the same size: the panel box is whatever is left once
 # the legend has taken what it needs, so a panel with a stacked legend would draw a smaller map
 # than one without. ggplot2 4.0's
 # `panel.widths`/`panel.heights` set it absolutely, which is the instrument for "the same size on
 # the page" -- the same fix figure 1's bottom row needed (theme.R, FIG1_SCATTER_PANEL_IN).
-# WIDE, NOT SQUARE, AND SIZED FROM THE EMBEDDING: the long axis is drawn as width.
+# Wide, not square, and sized from the embedding: the long axis is drawn as width.
 # The joint embedding measures 22.27 x 28.66 in UMAP units, so its long axis is 1.287 times its
-# short one. A SQUARE map region would pad the short axis out to the long one and spend 22% of the
+# short one. A square map region would pad the short axis out to the long one and spend 22% of the
 # panel's width on empty space. With the long axis rotated onto x (`.umap_orient`) and the window
 # not squared (`.umap_frame`), the map region takes the embedding's own aspect: 2.43 / 1.89 = 1.286.
 # The two are kept as separate constants so the relationship is visible and a future change to
@@ -533,10 +532,10 @@ FIG6_UMAP_PANEL_H <- 1.89
 
 # The S21 maps (super class, datasets, ground truth) share one embedding and window, so the arrow pair
 # is placed once, where it covers no points or labels, and only (a) draws it. 6(b) keeps its own placement.
-S21_ARROWS_AT <- c(0.66, 0.10)   # bottom right since the quarter-page slot (2026-11-09): at (0.81, 0.76) "UMAP 1" clipped at the edge, and higher up the pair sat on the lone BANC point
+S21_ARROWS_AT <- c(0.66, 0.10)   # bottom right since the quarter-page slot: at "UMAP 1" clipped at the edge, and higher up the pair sat on the lone BANC point
 S21_ARROWS_LEN <- 0.06
 
-# THE THREE EMBEDDING MAPS OF FIGURE S20. One map box, one window, one background mark across (a), (b), (c):
+# The three embedding maps of figure S20. One map box, one window, one background mark across (a), (b), (c):
 # shape 16 (19 stacks stroke on fill under alpha and draws a dark rim), size S18_MAP_PT. (b)'s highlights stay 1.7.
 # a | b | c | d sit in one row at a quarter page each, ~1.2 in drawn. The map box keeps the page's drawn map size
 # near 0.9 in; keys go to two or three rows below it.
@@ -546,19 +545,19 @@ S18_D_H    <- 1.95                                 # (d) soma_dcv_matched_pair_d
 S18_MAP_W  <- S18_W - 0.04
 S18_MAP_H  <- 1.40                                 # the embedding is square, so its drawn size is set by this height
 S18_MAP_PT <- 0.6
-# THE MAP INK (aesthetic review, 2026-11-04). The data are 21.5 x 20.3 UMAP units in a 5.26 x 3.24 in box, so the
+# The map ink. The data are 21.5 x 20.3 UMAP units in a 5.26 x 3.24 in box, so the
 # height caps the map and the spare width is about 1.2 in drawn. The box took the page's 0.14 in of headroom. The spare
 # width is split 38% left, 62% right: the left needs only (b)'s s-LNv and NPFL1-I, the right holds (a)'s arrows and
 # "nerve cord" and most of (b)'s names. One window across (a), (b), (c).
-# REJECTED (same review): "let the maps use a non-equal aspect". These maps are captioned as the embedding of figure
+# A non-equal aspect is not used: these maps are captioned as the embedding of figure
 # 6(b), which is coord_fixed, and (d) reads distance in this space; stretching x would redraw that shape and that distance.
 S18_SPARE_LEFT <- 0.38
 .s20_map_frame <- function(u) .umap_frame(u, aspect = S18_MAP_W / S18_MAP_H, spare_left = S18_SPARE_LEFT)
 .s20_map_theme <- function() .umap_axes_theme() +
   theme(panel.widths = grid::unit(S18_MAP_W, "in"), panel.heights = grid::unit(S18_MAP_H, "in"))
-#' HOUSE STYLE: embeddings carry no ticks; a corner arrow pair names the axes. Positions are npc (AsIs), so the pair sits in the same corner of
+#' House style: embeddings carry no ticks; a corner arrow pair names the axes. Positions are npc (AsIs), so the pair sits in the same corner of
 #' every map whatever its window; `asp` = panel width / height keeps the two arrows equal in length.
-#' LOCAL helper, listed as a library request (house_umap_arrows).
+#' Local helper, listed as a library request (house_umap_arrows).
 .hx_umap_arrows <- function(asp = FIG6_UMAP_PANEL_W / FIG6_UMAP_PANEL_H, len = 0.09, at = c(0.01, 0.06)) {
   ar <- grid::arrow(length = grid::unit(.pu(2), "pt"), type = "closed")
   list(
@@ -580,9 +579,9 @@ S18_SPARE_LEFT <- 0.38
         axis.ticks = element_blank(),
         axis.line = element_blank(),
         axis.title.x = element_blank(), axis.title.y = element_blank(),
-        # DEAD SPACE RECLAIMED. With the axes gone, everything between the map and the panel edge
+        # Dead space reclaimed. With the axes gone, everything between the map and the panel edge
         # is margin -- and each panel is coord_fixed with a legend stacked underneath, so the map
-        # leaves strips above and below. Taken from the FURNITURE, not from the maps.
+        # leaves strips above and below. Taken from the furniture, not from the maps.
         plot.margin = ggplot2::margin(1, 1, 1, 1),
         legend.box.spacing = grid::unit(1, "pt"),
         legend.box.margin = ggplot2::margin(0, 0, 0, 0),
@@ -590,16 +589,16 @@ S18_SPARE_LEFT <- 0.38
 }
 
 # ---------------------------------------------------------------------------------------
-# TWO MORE VIEWS OF THE SAME EMBEDDING
+# Two more views of the same embedding
 # ---------------------------------------------------------------------------------------
-# Both join what they need at BUILD time rather than adding columns to `dcv_connectivity_umap()`,
+# Both join what they need at build time rather than adding columns to `dcv_connectivity_umap()`,
 # which is cached: changing that function's output would invalidate a cache the embedding takes
 # real time to rebuild, for two annotations that are a left_join away.
 #
 # They share `.umap_frame(u)` with (a)-(c), so all four panels land on the same square and a
 # reader can overlay them -- which is the whole reason those panels are worth putting in one row.
 
-#' The embedding coloured by SUPER CLASS.
+#' The embedding coloured by super class.
 panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   df <- u$df
   sc <- dplyr::bind_rows(
@@ -625,11 +624,11 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
     return(NULL)
   }
   df$super_class[is.na(df$super_class)] <- "unannotated"
-  # ONLY THE CLASSES BIG ENOUGH TO NAME. Eleven entries cannot be drawn in two rows under a
+  # Only the classes big enough to name. Eleven entries cannot be drawn in two rows under a
   # 1.37 in panel at a legible size (5 pt type would draw at 3.1 pt, under the 5 pt floor). The
   # six largest classes keep their colour and their name; the rest go grey as "other", the same
   # trade the super-class KDE makes. The count is in the subtitle, not hidden.
-  # FIVE plus "other" = six keys, which is what two rows hold at this width: the canvas is
+  # Five plus "other" = six keys, which is what two rows hold at this width: the canvas is
   # 2.19 in and an 8 pt key plus label needs ~0.7 in, so three per row is the honest capacity.
   N_KEEP <- 5
   big <- names(sort(table(df$super_class), decreasing = TRUE))[seq_len(min(N_KEEP, dplyr::n_distinct(df$super_class)))]
@@ -640,23 +639,22 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   cols <- vapply(lev, function(x) if (!is.na(paper.cols[x])) unname(paper.cols[x]) else unname(paper.cols[["mid_grey"]]),
                  character(1))
   cols[["other"]] <- unname(paper.cols[["structural_grey"]])
-  # SUPER-CLASS HUES FROM THE PALETTE, ALL OF THEM (ASB, 2026-10-16: "we do want to use color to
-  # denote things in the settings/ color specs, inc. region, super_class"). The morning's house
-  # pass greyed the two bulk classes; that was reverted the same day as too much colour removed.
+  # Super-class hues from the palette, all of them, including the two bulk classes.
+  # denote things in the settings/ colour specs, inc. region, super_class"). The morning's house
   cols[["other"]] <- house_col("context")
   df$super_class <- factor(df$super_class, levels = lev)
-  # DRAW ORDER (aesthetic review, 2026-11-04): "other" first, then named classes largest to smallest, so the
+  # Draw order: "other" first, then named classes largest to smallest, so the
   # thin classes ("ascending", "motor") are not buried under central brain. Motor's pale palette hue fades on
   # white at any alpha below 1, so it takes alpha 1 on its own top layer; the key colour is unchanged.
   .sc_n <- sort(table(df$super_class[df$super_class != "other"]), decreasing = TRUE)
   df <- df[order(match(as.character(df$super_class), c("other", names(.sc_n)))), , drop = FALSE]
   .is_motor <- df$super_class %in% "motor"
   ggplot(df, aes(UMAP1, UMAP2)) +
-    # The shared S20 background mark (S20_MAP_PT, shape 16), for ASB's 2026-09-01 "needs to decrease by ~50%".
+    # The shared S20 background mark (S20_MAP_PT, shape 16), at about half the default size.
     geom_point(data = df[!.is_motor, , drop = FALSE], aes(colour = super_class), size = S18_MAP_PT, alpha = 0.7, shape = 16) +
     geom_point(data = df[.is_motor, , drop = FALSE], aes(colour = super_class), size = S18_MAP_PT, alpha = 1, shape = 16) +
     scale_colour_manual(values = cols, name = NULL, limits = lev,   # limits: two layers would otherwise put motor after "other"
-                        # WRITTEN OUT since the half-page slot (2026-11-04): ggplot pads every key column to the
+                        # Written out since the half-page slot: ggplot pads every key column to the
                         # widest label, which is why this panel once needed "asc." / "desc." / "cen. brain" at
                         # 3/12; the paper's vocabulary is "central brain" and a 5.3 in canvas holds it on one row.
                         labels = function(x) {
@@ -664,10 +662,10 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
                           y <- sub("^central brain intrinsic$", "central brain", y)
                           y <- sub("^ventral nerve cord intrinsic$", "nerve cord", y)
                           y <- sub("^ventral nerve cord$", "nerve cord", y)
-                          y <- sub("^visceral circulatory$", "visceral / circulatory", y)   # never "visceral" alone (ASB 2026-10-30)
+                          y <- sub("^visceral circulatory$", "visceral / circulatory", y)   # never "visceral" alone
                           y <- sub("^unannotated$", "unann.", y)
-                          # A LOUD FLOOR, because this failed silently for weeks: the panel drew,
-                          # the legend was cut, and nothing said so. If a future super-class value
+                          # A loud floor, because this failed silently for weeks: the panel drew,
+                          # the legend would be cut, with no warning. If a future super-class value
                           # is too long for the two-row key, the build says which one.
                           if (any(nchar(y) > 22))
                             warning("panel_dcv_umap_superclass: legend label(s) longer than 22 ",
@@ -680,25 +678,25 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
     labs(title = "The connectivity embedding, by super class",
          subtitle = sprintf("The %d largest super classes are named; %d types in the remaining classes are gray.",
                             length(big), n_folded)) +
-    # LEGEND BELOW, not beside: a right-hand key would take map width.
-    # HOUSE STYLE (2026-10-21): theme_house() sets the ladder (6 pt key) and the one-line key geometry.
+    # Legend below, not beside: a right-hand key would take map width.
+    # House style: theme_house sets the ladder (6 pt key) and the one-line key geometry.
     theme_house(legend = "bottom") + .s20_map_theme() +
-    # three rows of two at the quarter-page slot (2026-11-09; one row at the half page)
+    # three rows of two at the quarter-page slot (one row at the half page)
     guides(colour = guide_house_keys(nrow = 3, override.aes = list(size = 1.6, alpha = 1)))
 }
 
 
 #' The map itself, coloured by cluster, labelled at cluster centroids.
-# ONE FIXED COORDINATE FRAME for every panel drawn on this embedding (ASB, 2026-08-19:
+# One fixed coordinate frame for every panel drawn on this embedding:
 # "figure_6 b and a should be the same coordinate frame (fixed), obviously"). (a) and (b) draw
-# the SAME points -- (b) is (a) greyed except the ground-truth types -- so letting each panel
+# the same points -- (b) is (a) greyed except the ground-truth types -- so letting each panel
 # auto-scale to its own drawn subset produced two maps a reader cannot overlay. The limits come
-# from the FULL embedding, once, so any panel built from `u` lands on the same square.
+# from the full embedding, once, so any panel built from `u` lands on the same square.
 .umap_frame <- function(u, pad = 0.04, aspect = NULL, spare_left = 0.5) {
-  # RESOLVE THE COLUMN NAMES. The cached frame's coordinate columns are UMAP1/UMAP2, not x/y. A
-  # missing column gives `range(NULL)` = c(Inf, -Inf), `half` comes out NaN, and ggplot DISCARDS
+  # Resolve the column names. The cached frame's coordinate columns are UMAP1/UMAP2, not x/y. A
+  # missing column gives `range(NULL)` = c(Inf, -Inf), `half` comes out NaN, and ggplot discards
   # the limits without warning, so every panel would auto-scale to its own drawn subset and the
-  # ONE FIXED COORDINATE FRAME this function provides would silently not be in force. Hence the
+  # one fixed COORDINATE frame this function provides would silently not be in force. Hence the
   # stop() below rather than a silent NaN.
   gx <- if (!is.null(u$df$UMAP1)) "UMAP1" else "x"
   gy <- if (!is.null(u$df$UMAP2)) "UMAP2" else "y"
@@ -709,15 +707,15 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   if (!all(is.finite(c(xr, yr))))
     stop(".umap_frame: coordinate range is not finite (", paste(signif(c(xr, yr), 3),
          collapse = ", "), ") -- refusing to build a NaN window.")
-  # THE WINDOW IS NOT SQUARED. The frame is computed ONCE from the full embedding, so every
-  # panel drawn from `u` lands on the SAME window and two maps overlay exactly (what ASB asked
+  # The window is not squared. The frame is computed once from the full embedding, so every
+  # panel drawn from `u` lands on the same window and two maps overlay exactly (the point
   # for, and what the comment above protects). Squaring would pad the short axis out to the long
-  # one, and with the long axis on x (`.umap_orient`) that padding is empty space on a panel ASB
+  # one, and with the long axis on x (`.umap_orient`) that padding would be empty space on a panel that
   # wants bigger. Each axis is padded on its own extent instead, so the panel is as wide as the
   # embedding is long and no taller than it needs to be.
   cx <- mean(xr); cy <- mean(yr)
   hx <- diff(xr) / 2 * (1 + pad); hy <- diff(yr) / 2 * (1 + pad)
-  # `aspect` (width / height) WIDENS the window on x only, centred, so a panel can carry labels in
+  # `aspect` (width / height) widens the window on x only, centred, so a panel can carry labels in
   # side margins without shrinking the map -- figure 4(b), whose known-peptide labels did not fit
   # inside the embedding's own extent at 1.65 in tall. Never narrower than the embedding.
   # `spare_left` is the share of that added width put on the left; 0.5 is centred.
@@ -729,7 +727,7 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   ggplot2::coord_fixed(xlim = c(cx - hx, cx + hx), ylim = c(cy - hy, cy + hy))
 }
 
-#' One sentence stating the original-space cross-connectome rank (review C7), or a visible
+#' One sentence stating the original-space cross-connectome rank, or a visible
 #' placeholder with a warning when the cache predates it -- never a silent omission.
 .rank_sentence <- function(rs) {
   r <- rs$banc_to_fafb; r2 <- rs$fafb_to_banc
@@ -748,7 +746,7 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
           if (is.null(r2)) "?" else format(r2$n_candidates, big.mark = ","))
 }
 
-#' Known-peptide cell types with EVERY peptide each carries (protein-level evidence, KCs out),
+#' Known-peptide cell types with every peptide each carries (protein-level evidence, KCs out),
 #' one row per (cell type, peptide), peptide in FlyBase case. Same evidence filter as
 #' .umap_gt_celltypes(), so the two cannot disagree about which types are "known".
 .umap_gt_peptides <- function() {
@@ -774,7 +772,7 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
 #' panel's inches, converted to data units). Candidates lie on rings round the anchor (the cluster
 #' centroid, or the centroid of the peptide's types); the chosen one overlaps no box already placed
 #' and minimises (points under the box, x 15 for a peptide and x 4 for a cluster id, + distance). Returns the label table and every leader
-#' segment, peptide labels to EACH member type, cluster ids to their centroid when moved off it.
+#' segment, peptide labels to each member type, cluster ids to their centroid when moved off it.
 .umap_place_labels <- function(df, cen, pep, u, panel_in, xin = NULL) {
   fr <- .umap_frame(u, aspect = if (is.null(panel_in)) NULL else panel_in[1] / panel_in[2])
   xl <- fr$limits$x; yl <- fr$limits$y
@@ -782,7 +780,7 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   pin <- if (is.null(panel_in)) c(FIG6_UMAP_PANEL_W, FIG6_UMAP_PANEL_H) else panel_in
   ux <- diff(xl) / pin[1]; uy <- diff(yl) / pin[2]          # data units per inch
   fs_in <- HOUSE_PT$dense / 0.625 / 72                      # dense-ladder text (5 pt printed), authored inches
-  # HOUSE STYLE (2026-10-21, aesthetic review: "FMRFa runs into AstA", "Proc abuts ITP"): each box carries
+  # House style: each box carries
   # a clear margin of about one character, so neighbouring labels never touch.
   box <- function(lbl, bold) cbind(w = (nchar(lbl) * 0.58 * (if (bold) 1.08 else 1) * fs_in + 0.06) * ux,
                                    h = (fs_in * 1.10 + 0.035) * uy)
@@ -790,18 +788,18 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
     dplyr::summarise(ax = mean(UMAP1), ay = mean(UMAP2), n = dplyr::n(), .groups = "drop") %>%
     dplyr::arrange(dplyr::desc(n))
   L <- dplyr::bind_rows(
-    # cluster ids PLAIN (aesthetic review 2026-11-04): bold is for panel letters and DCV-rich cell types only;
+    # cluster ids plain: bold is for panel letters and DCV-rich cell types only;
     # position and leader already tie each id to its cluster
-    # `kind`, not `face`, says which is a cluster id: the 2026-11-04 switch to plain ids made every id take the
-    # peptide weights below and no leader, so ids drifted from their points unmarked (found 2026-11-09).
+    # `kind`, not `face`, says which is a cluster id: with plain ids every id would take the
+    # peptide weights below and no leader, so ids would drift from their points unmarked.
     cen %>% dplyr::transmute(label = as.character(cluster), ax = x, ay = y, face = "plain", kind = "cluster", n = Inf),
     peps %>% dplyr::transmute(label = pep, ax, ay, face = "plain", kind = "peptide", n))
   px <- df$UMAP1; py <- df$UMAP2
   ang <- seq(0, 2 * pi, length.out = 25)[-25]
   step <- 0.5 * fs_in * uy
-  # ONE GREEDY PASS IN A GIVEN ORDER; the cost is the sum of the chosen scores (a dropped label costs 1e6). Greedy
+  # One greedy pass in a given order; the cost is the sum of the chosen scores (a dropped label costs 1e6). Greedy
   # placement in cluster-number order let early ids take the spots late ids needed (C30's leader ran the length of
-  # C29, 2026-11-09), so several orders are tried below and the cheapest kept.
+  # e.g. C29), so several orders are tried below and the cheapest kept.
   place_pass <- function(ord) {
   placed <- matrix(numeric(0), ncol = 4)                     # xmin xmax ymin ymax
   out <- vector("list", nrow(L)); cost <- 0
@@ -819,10 +817,10 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
     cx <- cx[ok]; cy <- cy[ok]
     if (!length(cx)) { cost <- cost + 1e6; next }
     if (isc) {
-      # A CLUSTER ID SITS BESIDE ITS OWN POINTS, NOT ITS CENTROID (review 2026-11-09: C15's leader ran through C13,
+      # A cluster ID sits beside its own points, not its centroid (centroid leaders run through other clusters or
       # C16's passed behind C11's text, C12's and C29's were long). A scattered cluster's centroid can lie off its
-      # points or inside a neighbour, so the score is the distance from the box to the NEAREST OWN POINT, points of
-      # OTHER clusters under the box weigh 3x own points, and the best candidates also pay for every other-cluster
+      # points or inside a neighbour, so the score is the distance from the box to the nearest own point, points of
+      # other clusters under the box weigh 3x own points, and the best candidates also pay for every other-cluster
       # point their leader would cross. The leader then runs to that nearest own point.
       own <- as.character(df$cluster) == L$label[k]
       ox <- px[own]; oy <- py[own]; qx <- px[!own]; qy <- py[!own]
@@ -858,7 +856,7 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   }
   list(out = out, cost = cost)
   }
-  # cluster ids are placed before peptides in every order; the first order is the old cluster-number order
+  # cluster ids are placed before peptides in every order; the first order is the cluster-number order
   ic <- which(L$kind == "cluster"); ip <- which(L$kind != "cluster")
   set.seed(1)
   orders <- c(list(seq_len(nrow(L))), lapply(1:15, function(i) c(ic[sample.int(length(ic))], ip)))
@@ -887,9 +885,9 @@ panel_dcv_umap_superclass <- function(u = dcv_connectivity_umap()) {
   list(lab = lab, seg = dplyr::bind_rows(segs))
 }
 
-#' Which known neuropeptides each connectivity cluster holds, by the rule figure 6b used for its markers until
-#' 2026-11-09 (the gallery now writes them out under each cluster's name): a
-#' protein-level known type (KCs out, connectivity-type suffix pooled) is placed ONCE, at its copy (FAFB or BANC)
+#' Which known neuropeptides each connectivity cluster holds (the gallery writes them out under each cluster's
+#' name): a
+#' protein-level known type (KCs out, connectivity-type suffix pooled) is placed once, at its copy (FAFB or BANC)
 #' nearest the pooled type's centroid in the joint embedding, and its peptides belong to that copy's cluster.
 #' Returns cluster, ct_pool, pep (one row per cluster x type x peptide).
 umap_cluster_peptides <- function(u = dcv_connectivity_umap()) {
@@ -905,8 +903,8 @@ umap_cluster_peptides <- function(u = dcv_connectivity_umap()) {
   pep %>% dplyr::select(cluster, ct_pool, pep)
 }
 
-#' Far islands as an INSET (ASB, 2026-10-24: "Draw it as an inset"). A cluster separated from the rest of the map
-#' by an empty gap wider than `gap_frac` of the x range (C18, the leg neuromere interneurons, in the 2026-10-24
+#' Far islands as an inset. A cluster separated from the rest of the map
+#' by an empty gap wider than `gap_frac` of the x range (e.g. C18, the leg neuromere interneurons) is
 #' embedding) stretches the window and leaves the map in half the panel. Its points are moved, at TRUE scale, into
 #' the emptiest box-sized spot inside the remaining map's window, and the box is drawn and labelled so the reader
 #' knows it was moved. Returns the edited table, the box (or NULL) and the clusters moved.
@@ -927,7 +925,7 @@ umap_cluster_peptides <- function(u = dcv_connectivity_umap()) {
   # emptiest spot: no point of the map inside the box, then the farthest from any point
   inside <- vapply(seq_len(nrow(cand)), function(k) sum(abs(b$UMAP1 - cand$cx[k]) < w / 2 & abs(b$UMAP2 - cand$cy[k]) < h / 2), 0)
   dmin <- vapply(seq_len(nrow(cand)), function(k) min((b$UMAP1 - cand$cx[k])^2 / diff(xr)^2 + (b$UMAP2 - cand$cy[k])^2 / diff(yr)^2), 0)
-  # KEEP OFF THE AXIS ARROWS (review 2026-11-09: "UMAP 1" ran into the box): no box centre in the bottom-left
+  # Keep off the axis arrows ("UMAP 1" must not run into the box): no box centre in the bottom-left
   # `avoid_bl` fraction (x, y) of the window, where .hx_umap_arrows() draws.
   corner <- cand$cx < xr[1] + avoid_bl[1] * diff(xr) & cand$cy < yr[1] + avoid_bl[2] * diff(yr)
   k <- which.min(inside * 1e3 - dmin + corner * 1e6)
@@ -948,7 +946,7 @@ panel_dcv_umap_clusters <- function(u = dcv_connectivity_umap(), panel_in = NULL
   cen <- df %>% dplyr::filter(cluster != "other") %>% dplyr::group_by(cluster) %>%
     dplyr::summarise(x = mean(UMAP1), y = mean(UMAP2), .groups = "drop")
   med_ari <- stats::median(u$stability, na.rm = TRUE)
-  # NO KNOWN-NEUROPEPTIDE MARKERS (ASB 2026-11-09: "In Figure 6 b, drop the known peptide markers, but add to c"):
+  # No known-neuropeptide markers on figure 6b (they are on c):
   # they are drawn per cluster in the gallery (panels_cluster_influence_gallery.R, from umap_cluster_peptides()).
   pin <- if (is.null(panel_in)) c(FIG6_UMAP_PANEL_W, FIG6_UMAP_PANEL_H) else panel_in
   fr <- .umap_frame(u, aspect = pin[1] / pin[2])
@@ -958,24 +956,24 @@ panel_dcv_umap_clusters <- function(u = dcv_connectivity_umap(), panel_in = NULL
     geom_point(aes(colour = cluster), size = 1.2, alpha = 0.75) +
     { if (!is.null(isl$box)) geom_rect(data = isl$box, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
                                        inherit.aes = FALSE, fill = NA, colour = house_col("ref"), linewidth = 0.3,
-                                       linetype = "22") else NULL } +   # grey reference line weight (review 2026-11-09)
-    # NO NOTE BESIDE THE BOX (aesthetic review 2026-11-04): "moved, true scale" was grey prose on the map. The dashed
+                                       linetype = "22") else NULL } +   # grey reference line weight
+    # No note beside the box ("moved, true scale" would be grey prose on the map). The dashed
     # box marks the move; the legend says "C18 is moved into the frame at true scale".
 
-    # REPELLED, not placed at the raw centroid. Thirty cluster centroids in one embedding put
+    # Repelled, not placed at the raw centroid. Thirty cluster centroids in one embedding put
     # several within a label's width of each other (C12/C13, C14/C26/C27), so at the raw centroid
     # the crowded clusters are the ones a reader could not name. Thinning would drop labels from
     # exactly the dense region that needs them, and a table breaks the link between a name and a
     # position, which is the whole job of this panel. ggrepel is already this file's practice for the ground-truth labels below.
     # A white halo keeps the text legible where it is pushed over the points, and
     # min.segment.length = 0 draws the leader so a moved label still names its own cluster.
-    # ONE label layer for the cluster ids AND the known-neuropeptide types, with small black dot
+    # One label layer for the cluster ids and the known-neuropeptide types, with small black dot
     # markers. Two layers would repel only within themselves and put type names on top of
     # cluster ids. Known = protein-level evidence, KCs out (.umap_gt_celltypes), named by
-    # CELL type with any connectivity-type `_[a-z]` suffix pooled. A type has a FAFB
-    # and a BANC copy in the joint space; it is marked ONCE, at the copy nearest the pooled type's
+    # cell type with any connectivity-type `_[a-z]` suffix pooled. A type has a FAFB
+    # and a BANC copy in the joint space; it is marked once, at the copy nearest the pooled type's
     # centroid, so each name has one dot. Cluster ids bold, type names plain; grey leaders.
-    # Labels are PLACED, not repelled by ggrepel: one label must own several leader lines, and
+    # Labels are placed, not repelled by ggrepel: one label must own several leader lines, and
     # ggrepel neither returns its positions nor draws more than one segment per label. The greedy
     # placer (.umap_place_labels) puts cluster ids first, then peptides, each at the free spot
     # nearest its anchor that overlaps no placed label and as few points as possible.
@@ -995,7 +993,7 @@ panel_dcv_umap_clusters <- function(u = dcv_connectivity_umap(), panel_in = NULL
                    if (isTRUE(u$joint)) "FAFB and BANC in one shared space" else "BANC",
                    format(nrow(df), big.mark = ","), format(u$feat_dim[2], big.mark = ","),
                    if (is.null(u$n_pcs)) "?" else u$n_pcs,
-                   # The MEASURED fraction (review C6): 100 PCs hold ~23%, not the 95% this
+                   # The measured fraction: 100 PCs hold ~23%, not 95%; this
                    # caption asserted as a literal. An embedding cache built before
                    # `var_retained` existed prints a visible placeholder rather than a number.
                    if (is.null(u$var_retained)) {
@@ -1004,8 +1002,8 @@ panel_dcv_umap_clusters <- function(u = dcv_connectivity_umap(), panel_in = NULL
                              call. = FALSE); "an unrecorded fraction"
                    } else sprintf("%.0f%%", 100 * u$var_retained),
                    u$n_neighbors),
-           # THE REPRODUCIBILITY STATISTIC THAT IS ACTUALLY STRONG (review C7). Measured in the
-           # ORIGINAL feature space, not the embedding, so it does not depend on UMAP at all.
+           # The reproducibility statistic that is strong. Measured in the
+           # original feature space, not the embedding, so it does not depend on UMAP at all.
            .rank_sentence(u$rank_stat),
            sprintf("Clusters are ward.D2 + dynamic tree cut on the embedding, relabeled in centroid order. Bootstrap stability: median adjusted Rand index %.2f%s",
                    med_ari,
@@ -1014,15 +1012,15 @@ panel_dcv_umap_clusters <- function(u = dcv_connectivity_umap(), panel_in = NULL
                    else " -- LOW, so the cluster BOUNDARIES are largely an artefact of the embedding and should not be treated as a fixed parcellation."),
            sep = " "),
          x = "UMAP 1", y = "UMAP 2") +
-    # UMAP convention (ASB, 2026-08-11): distances in the embedding are the datum, so the
-    # aspect ratio is FIXED and the grid (meaningless in UMAP units) is dropped. The LIMITS
+    # UMAP convention: distances in the embedding are the datum, so the
+    # aspect ratio is fixed and the grid (meaningless in UMAP units) is dropped. The limits
     # come from .umap_frame(), shared with every other panel on this embedding.
     ggplot2::coord_fixed(xlim = fr$limits$x, ylim = fr$limits$y, expand = FALSE) +
     .hx_umap_arrows(asp = if (is.null(panel_in)) FIG6_UMAP_PANEL_W / FIG6_UMAP_PANEL_H else panel_in[1] / panel_in[2],
                     len = 0.06) +
     theme_house(legend = "none") +
     # No axis labels, gridlines or axis numbers. theme_paper() sets axis.text.x and axis.text.y
-    # explicitly, so blanking the parent `axis.text` silently does nothing: blank the LEAVES, and
+    # explicitly, so blanking the parent `axis.text` silently does nothing: blank the leaves, and
     # drop the titles too — "UMAP 1" names an axis with no units.
     .umap_axes_theme()
 }
@@ -1035,48 +1033,48 @@ panel_dcv_umap_datasets <- function(u = dcv_connectivity_umap()) {
   if (is.null(u)) return(NULL)
   if (!isTRUE(u$joint)) { warning("panel_dcv_umap_datasets needs the JOINT embedding -- SKIPPED."); return(NULL) }
   df <- u$df; ms <- u$matched
-  # SEEDED RANDOM DRAW ORDER (aesthetic review, 2026-11-04). In data order FAFB buried every BANC copy in the
+  # Seeded random draw order. In data order FAFB buried every BANC copy in the
   # brain, so the map read as a FAFB territory plus a BANC arm -- the opposite of what it shows. No row moves.
   set.seed(UMAP_SEED)
   df <- df[sample(nrow(df)), , drop = FALSE]
 
-  # NO SPAGHETTI. Joining each matched pair with a segment was actively misleading: the median
+  # No spaghetti. Joining each matched pair with a segment would be misleading: the median
   # separation is 0.12, so almost every segment is shorter than a point and invisible, and the
-  # only ones the reader SEES are the long tail -- the picture argued against its own statistic.
-  # The honest visual of "matched types land together" is the distance DISTRIBUTION against the
+  # only ones the reader sees are the long tail -- the picture argued against its own statistic.
+  # The honest visual of "matched types land together" is the distance distribution against the
   # null, so that is what is drawn, as an inset.
   main <- ggplot(df, aes(UMAP1, UMAP2)) +
     geom_point(aes(colour = dataset), size = S18_MAP_PT, alpha = 0.65, shape = 16) +
-    # FAFB has no nerve cord, so the lower-right arm is BANC's alone by construction. The map said so in words until
-    # 2026-11-09; the S20 legend says it now (no explanatory text on panels; the quarter-page slot has no room).
+    # FAFB has no nerve cord, so the lower-right arm is BANC's alone by construction; the S20 legend says so (no
+    # explanatory text on panels; the quarter-page slot has no room).
     scale_colour_manual(values = c(FAFB = paper_col("fafb"), BANC = paper_col("banc")), name = NULL,
                         guide = guide_house_keys(nrow = 1, override.aes = list(size = 1.6, alpha = 1, shape = 16))) +
     labs(title = "The two connectomes agree on where a peptidergic type sits",
          subtitle = if (is.null(ms)) "Too few types are present in both connectomes to test co-location." else
            paste(sprintf("FAFB and BANC types intermix throughout the shared space rather than occupying separate territories. %s", .rank_sentence(u$rank_stat)),
                  # The embedding-internal statistic is kept as the description of panel (d), with
-                 # its P read for what it is: 1/(200 + 1) is the permutation FLOOR, not a measured
-                 # tail, so it says "none of 200 shuffles matched" and no more (review C7).
+                 # its P read for what it is: 1/(200 + 1) is the permutation floor, not a measured
+                 # tail, so it says "none of 200 shuffles matched" and no more.
                  sprintf("Within the embedding itself (panel d), the median distance between a type's two copies is %.2f against %.2f for randomly paired types (permutation P = %.3g, the floor of 200 shuffles).",
                          ms$med_obs, ms$med_null, ms$p)),
          x = "UMAP 1", y = "UMAP 2") +
     .s20_map_frame(u) + .hx_umap_arrows(asp = S18_MAP_W / S18_MAP_H, len = S21_ARROWS_LEN, at = S21_ARROWS_AT) +
     theme_house(legend = "bottom") +
-    # Every UMAP on the page is displayed the SAME way -- no grid, no axis lines, no
+    # Every UMAP on the page is displayed the same way -- no grid, no axis lines, no
     # axis labels -- matching panel_dcv_umap_clusters and panel_dcv_umap_groundtruth. Blank
-    # the LEAF elements, not `axis.text`: theme_paper() sets the leaves explicitly, so
+    # the leaf elements, not `axis.text`: theme_paper() sets the leaves explicitly, so
     # blanking the parent silently does nothing.
     .s20_map_theme()
 
-  # THE INSET IS NOW ITS OWN PANEL (ASB, 2026-08-25: "the inset in c should be its own panel,
-  # as 'd'"). A distribution that carries a permutation P value was being drawn at ~1.6 in wide
+  # The inset is its own panel ('d'): a distribution that carries a permutation P value would be drawn at ~1.6 in
+  # wide
   # inside a panel already at PANEL_SCALE, i.e. double-shrunk; as a panel it is legible and it
   # can say what it shows. `panel_dcv_matched_pair_distance()` below draws it, and this function
   # returns the map alone.
   main
 }
 
-#' The matched-pair distance distribution, as a panel in its own right (was (c)'s inset).
+#' The matched-pair distance distribution, as a panel in its own right.
 panel_dcv_matched_pair_distance <- function(u = dcv_connectivity_umap()) {
   if (is.null(u)) return(NULL)
   ms <- u$matched
@@ -1085,20 +1083,20 @@ panel_dcv_matched_pair_distance <- function(u = dcv_connectivity_umap()) {
             "panel SKIPPED rather than drawn empty.", call. = FALSE)
     return(NULL)
   }
-  # HOUSE STYLE (2026-10-21): house_density() -- two curves, each named at its peak (no key), the
+  # House style: house_density -- two curves, each named at its peak (no key), the
   # ladder from theme_house(). The distance is floored at 0.01 exactly as before, and the density is
-  # of log10 distance, as geom_density() on the log scale always was.
+  # of log10 distance, as geom_density() on the log scale is.
   pd <- data.frame(d = pmax(c(ms$obs, ms$null_d), 1e-2),
                    k = rep(c("matched", "random"), c(length(ms$obs), length(ms$null_d))))
   ins <- house_density(pd, d, group = k, log_x = TRUE,
                        # two greys: a red would read as FAFB
                        colours = c(matched = house_col("mark_dark"), random = house_col("mark"))) +
-    # DECADE TICKS, all of them (aesthetic review 2026-10-21: "only 0.01 and 1" was too sparse);
+    # Decade ticks, all of them;
     # the distributions are orders of magnitude apart, which is the whole point.
     scale_x_log10(breaks = c(0.01, 0.1, 1, 10), labels = log_labels_house) +
     annotation_logticks(sides = "b", outside = FALSE, colour = house_col("ref"), linewidth = 0.3,
                         short = unit(.pu(1), "pt"), mid = unit(.pu(1.5), "pt"), long = unit(.pu(2), "pt")) +
-    # NO STATISTICS ON THE PANEL (ASB 2026-11-09): the medians and the permutation P ("P <= 1/201", the permutation
+    # No statistics on the panel: the medians and the permutation P ("P <= 1/201", the permutation
     # floor) are in the subtitle, which the .labs.tsv carries to the legend and numbers.R.
     labs(x = "distance in UMAP space (a.u.)", y = NULL)
   ins +
@@ -1123,7 +1121,7 @@ panel_dcv_matched_pair_distance <- function(u = dcv_connectivity_umap()) {
   rbind(pk(ms$obs, "matched"), pk(ms$null_d, "random"))
 }
 
-# The per-cluster flow composition is a facet of the cluster characterisation panel (ASB):
+# The per-cluster flow composition is a facet of the cluster characterisation panel:
 # panels_cluster_characterisation.R computes it from this file's cached joint embedding.
 
 # Colours: the palette CSV is the only source. Clusters have no semantic colour, so
@@ -1144,30 +1142,30 @@ panel_dcv_matched_pair_distance <- function(u = dcv_connectivity_umap()) {
 build_dcv_connectivity_umap_panels <- function(force = FALSE, joint = TRUE) {
   u <- dcv_connectivity_umap(force = force, joint = joint)
   if (is.null(u)) { message("connectivity UMAP skipped."); return(invisible(NULL)) }
-  # SAVED WIDTH MATCHES THE SLOT: the page places these at `3 / 12 * PAGE_W`, and a panel saved
+  # Saved width matches the slot: the page places these at `3 / 12 * PAGE_W`, and a panel saved
   # wider or narrower than its slot draws its type proportionally smaller or larger.
   UMAP_W <- (3 / 12 * PAGE_W - 8 / 72) / 0.625   # (slot - 8 pt tag gutter) / PANEL_SCALE
   # UMAP_W now only sets 6(b)'s scale below; the S18 maps are saved at S18_W x S18_H (top of this file).
 
   # Figure 5 slots: 6 of 12 columns = 3.75 in -> save at 3.75 / 0.625 = 6.0 in.
   p1 <- NULL   # built below, once (b)'s panel size is known: its labels are placed in inches
-  # All four UMAPs are written at ONE size, above -- figure 6's top row is (a) plus four maps
+  # All four UMAPs are written at one size, above -- figure 6's top row is (a) plus four maps
   # across the page, and the row only reads as four views of one embedding if the maps are the
   # same size as well as the same frame.
-  # FIGURE 4(b) IS SAVED BIGGER THAN ITS THREE ANNOTATION VARIANTS (ASB, 2026-10-16: "a and b can
+  # Figure 4(b) is saved bigger than its three annotation variants:
   # be made larger"; (c) and (d) moved to S14 as one row of variants). It takes half the page,
   # 6/12, and has no legend -- the cluster ids are drawn on the map -- so its height is the map
   # alone, scaled from the variants' map height by the width ratio.
-  # 4/12, height cap 2.90 in authored (ASB 2026-11-09): row 1 is (a) the whole-CNS heatmap, (b) the
+  # 4/12, height cap 2.90 in authored: row 1 is (a) the whole-CNS heatmap, (b) the
   # same-neuropeptide cosine panel and (c) this map, at 4/12 each; the figure also carries a row of
   # three circuit vignettes, so the map is height-limited. The peptide markers are on the gallery.
-  B_W <- (4 / 12 * PAGE_W - 8 / 72) / 0.625   # (slot - 8 pt tag gutter) / PANEL_SCALE (lead, 2026-10-21)
+  B_W <- (4 / 12 * PAGE_W - 8 / 72) / 0.625   # (slot - 8 pt tag gutter) / PANEL_SCALE
   B_K <- min(B_W / UMAP_W, 2.90 / FIG6_UMAP_PANEL_H)
   B_H <- FIG6_UMAP_PANEL_H * B_K + 0.15
-  # The map box is FIXED in inches by .umap_axes_theme() (FIG6_UMAP_PANEL_W x _H), so a wider save
+  # The map box is fixed in inches by .umap_axes_theme() (FIG6_UMAP_PANEL_W x _H), so a wider save
   # alone only adds white margin round the same small map -- the first 6/12 build did exactly that.
   # Scale the box with the slot; text and points stay at house size.
-  # The map keeps its scale; the PANEL widens to the slot, with the window widened on x to match,
+  # The map keeps its scale; the panel widens to the slot, with the window widened on x to match,
   # so the repelled labels can use the side margins (they overprinted inside the map at this size).
   B_PW <- B_W - 0.1
   B_PH <- FIG6_UMAP_PANEL_H * B_K
@@ -1185,9 +1183,9 @@ build_dcv_connectivity_umap_panels <- function(force = FALSE, joint = TRUE) {
                S18_H + label_block_height(plot_label_text(p5), S18_W),
                fig = "figure_6", h_main = S18_H)
 
-  # FIGURE S20's maps: all at one slot, one size.
+  # Figure S20's maps: all at one slot, one size.
   # A panel saved wider than the slot it is placed in draws its type proportionally smaller, invisibly,
-  # so the slot here and in figure_6_supplement() must agree. COMPUTED draft height: the subtitles are long.
+  # so the slot here and in figure_6_supplement() must agree. Computed draft height: the subtitles are long.
   p2 <- panel_dcv_umap_datasets(u)
   if (!is.null(p2)) save_panel(p2, "soma_dcv_connectivity_umap_datasets_combined", S18_W,
                                S18_H + label_block_height(plot_label_text(p2), S18_W),
@@ -1204,25 +1202,25 @@ build_dcv_connectivity_umap_panels <- function(force = FALSE, joint = TRUE) {
   invisible(u)
 }
 
-#' The same embedding, GREY except the ground truth -- a reader's guide.
+#' The same embedding, grey except the ground truth -- a reader's guide.
 #'
-#' ASB (2026-08-12, batch 17): "A UMAP with grey points except our GT would be useful guide
+#' A UMAP with grey points except the ground truth, as a guide
 #' also." The cluster-coloured map (figure 6a) shows structure but gives the reader nothing to
 #' anchor it to; this one answers "where do the types we already KNOW are peptidergic sit?".
 #'
-#' GROUND TRUTH HERE MEANS PROTEIN-LEVEL EVIDENCE, not `known_peptides` at large. Item 72
+#' Ground truth here means protein-level evidence, not `known_peptides` at large. Item 72
 #' measured what that distinction costs: 76% of known-peptide neurons are RNA-level
-#' `gene_expression` that the DCV threshold was never fitted to, and pooling them is exactly
+#' `gene_expression` that the DCV threshold was never fitted to, and pooling them is
 #' what made supplement-6's threshold look broken. The same filter the threshold uses is
 #' applied here, so the panel and the threshold are anchored to one set.
-#' Cell types with PROTEIN-LEVEL neuropeptide evidence, KCs excluded -- the paper's "known
+#' Cell types with protein-level neuropeptide evidence, KCs excluded -- the paper's "known
 #' peptidergic" filter. One definition for the ground-truth view (S14) and the labels
 #' on figure 4(b), so the two cannot disagree about which types are "known".
 .umap_gt_celltypes <- function() {
   gt_ct <- character(0)
-  # A missing loader table SHRINKS the ground-truth set silently -- the panel then renders
+  # A missing loader table shrinks the ground-truth set silently -- the panel then renders
   # with fewer (or no) GT rings, which reads as "few known-neuropeptidergic types", not as a
-  # half-loaded environment. Same class as S14's vanished efferent tile (dcv-3b, 2026-08-31).
+  # half-loaded environment.
   for (.tb in c("fafb.meta", "banc.dcv")) if (!exists(.tb))
     warning("panel_dcv_umap_groundtruth: `", .tb, "` MISSING -- its ground-truth cell types ",
             "are DROPPED from the overlay. Source R/startup/load_meta.R for the full set.",
@@ -1235,7 +1233,7 @@ build_dcv_connectivity_umap_panels <- function(force = FALSE, joint = TRUE) {
     gt_ct <- c(gt_ct, unique(dplyr::coalesce(as.character(banc.dcv$fafb_cell_type),
                                              as.character(banc.dcv$cell_type))[
       banc.dcv$known_peptides_evidence %in% "protein_expression"]))
-  # KCs out on BOTH datasets: the BANC branch above had no KC filter (only FAFB's did).
+  # KCs out on both datasets: the BANC branch above had no KC filter (only FAFB's did).
   gt_ct <- unique(gt_ct[!is.na(gt_ct) & gt_ct != "" & !grepl("^KC", gt_ct)])
   gt_ct
 }
@@ -1253,7 +1251,7 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
   }
   message(sprintf("  GT UMAP: %d of %d embedded types carry protein-level evidence", n_gt, nrow(df)))
 
-  # Peptide identity per ground-truth type: FIRST listed peptide, lower-cased, from whichever
+  # Peptide identity per ground-truth type: first listed peptide, lower-cased, from whichever
   # loader names it. `clean_peptides()` is not in scope on the light path, so the split is done
   # here and kept deliberately simple -- this is a colour key, not an analysis.
   .first_pep <- function(x) {
@@ -1274,10 +1272,10 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
   df <- dplyr::left_join(df, pmap, by = "cell_type")
   # Colours from the CSV where the peptide has one, grey where it does not -- never an invented
   # hex (standing instruction).
-  # TOP N PEPTIDES ONLY, everything else pooled as "other". There are ~20 distinct first-peptides
+  # Top N peptides only, everything else pooled as "other". There are ~20 distinct first-peptides
   # among the ground-truth types, and a 20-key legend beside a 1.37 in panel is taller than the
-  # panel -- the first build clipped it mid-list. Eight named peptides carry most of the types and
-  # leave a legend that fits; the rest are still DRAWN, just not individually named.
+  # panel, so the list would clip mid-way. Eight named peptides carry most of the types and
+  # leave a legend that fits; the rest are still drawn, just not individually named.
   PEP_TOP_N <- 8
   cnt  <- sort(table(df$pep[df$gt & !is.na(df$pep) & nzchar(df$pep)]), decreasing = TRUE)
   keep <- names(cnt)[seq_len(min(PEP_TOP_N, length(cnt)))]
@@ -1285,18 +1283,18 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
   peps <- c(keep, "other")
   pep_cols <- vapply(peps, function(x) if (!is.na(paper.cols[x])) unname(paper.cols[x]) else unname(paper.cols[["mid_grey"]]),
                      character(1))
-  # HOUSE STYLE: the non-ground-truth mass is pale CONTEXT grey, not black, so the
+  # House style: the non-ground-truth mass is pale context grey, not black, so the
   # coloured types are the ink; the pooled "other neuropeptide" class is dark grey to stay visible
   # against it.
   pep_cols[["other"]] <- house_col("mark_dark")
-  # DISPLAY NAMES ONLY: legend text uses the Naessel & Zandawala nomenclature (the Symbol
+  # Display names only: legend text uses the Naessel & Zandawala nomenclature (the Symbol
   # column of drosophila_neuropeptides/gt_sources/zandawala_2024/neuropeptide_meta.csv,
-  # e.g. "asta" -> "AstA"), while the DATA values stay the loader's lowercase gene symbols
+  # e.g. "asta" -> "AstA"), while the data values stay the loader's lowercase gene symbols
   # so the paper.cols keys and every join are untouched.
-  # ONE DEFINITION: no hand-written name map here (a second definition drifts, like a call-site
+  # One definition: no hand-written name map here (a second definition drifts, like a call-site
   # hex beside the palette). It calls `np_display()` (R/startup/get_gene_panels.R), which reads all 49 published symbols
-  # from settings/peptide_display_names.csv. NB the lookup was deliberately put in
-  # get_gene_panels.R rather than functions.R because THIS panel runs on the light path, which
+  # from settings/peptide_display_names.csv. The lookup is deliberately in
+  # get_gene_panels.R rather than functions.R because this panel runs on the light path, which
   # does not source functions.R -- see the note above about clean_peptides().
   .np_show <- function(x) {
     out <- np_display(x)
@@ -1308,30 +1306,30 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
     out
   }
 
-  # ONE LABEL PER CELL TYPE. A matched type is embedded TWICE -- once per connectome -- and
+  # One label per cell type. A matched type is embedded twice -- once per connectome -- and
   # labelling every row would print most names twice, doubling ggrepel's load for no information
   # (the copies land a median 0.10 apart). The
-  # label anchors at the mean of the type's copies; both POINTS are still drawn.
-  # LABELS NAME CELL TYPES, NOT CONNECTIVITY TYPES (house rule, ASB 2026-09-28). FAFB embeds
+  # label anchors at the mean of the type's copies; both points are still drawn.
+  # Labels name cell types, not connectivity types. FAFB embeds
   # s-LNv_a and s-LNv_b as separate points; the label pools them to "s-LNv" at their mean position,
-  # so the points stay as embedded and only the name changes (2026-10-26, S20(d) read "s-LNv_b").
+  # so the points stay as embedded and only the name changes (e.g. S20(d)'s "s-LNv_b").
   gt_lab <- df[df$gt, , drop = FALSE] %>%
     dplyr::mutate(cell_type = sub("_[a-z]$", "", cell_type)) %>%
     dplyr::group_by(cell_type) %>%
     dplyr::summarise(UMAP1 = mean(UMAP1), UMAP2 = mean(UMAP2), .groups = "drop")
-  # THIN THE LABELS TO WHAT THE SLOT CAN HOLD. This panel moved to a third-page slot when
-  # ASB put (a), (b) and (c) on one row, and every ground-truth type labelled at that width
+  # Thin the labels to what the slot can hold. This panel moved to a third-page slot when
+  # (a), (b) and (c) share one row, and every ground-truth type labelled at that width
   # piled into an unreadable block -- the labels then hid the very points they name. The
-  # panel's message is that the known types are SCATTERED, which survives labelling a
+  # panel's message is that the known types are scattered, which survives labelling a
   # readable subset; the ones kept are the most peripheral (largest distance from the
   # embedding's centre), so the labels trace the spread rather than crowd the middle, and
   # the full list is in the panel's legend and sidecar.
   # 6 at the quarter-page slot: with more, "m_NSC_DH44" and "EFFabg49" overprint at the foot of the map.
-  # The claim is that the known types are SCATTERED, which does not need every one named.
+  # The claim is that the known types are scattered, which does not need every one named.
   .n_lab <- 6L
   if (nrow(gt_lab) > .n_lab) {
-    # PERIPHERAL *AND* SPREAD. Taking the N most peripheral types alone picked neighbours out of
-    # the same corner -- l_NSC_CRZ beside SMP540, l_NSC_DH31 beside SOL and DH44 -- and ggrepel
+    # Peripheral *and* spread. Taking the N most peripheral types alone picked neighbours out of
+    # the same corner -- l_NSC_CRZ beside SMP540, l_NSC_DH31 beside sol and DH44 -- and ggrepel
     # cannot separate labels whose anchors are on top of each other. Greedy selection with a
     # minimum anchor separation (14% of the embedding's diagonal -- 8% still let SMP540 and
     # m_NSC_DMS overlap, because the names are long) fixes the cause rather than
@@ -1365,26 +1363,26 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
     ggrastr::rasterise(
       geom_point(data = df[!df$gt, , drop = FALSE], aes(UMAP1, UMAP2),
                  colour = house_col("context"), size = S18_MAP_PT, alpha = 0.8, shape = 16), dpi = 300) +
-    # NOT `highlight` (2026-08-21). This panel is figure 6(c); supplement S11(c) draws THE
-    # SAME UMAP with FAFB points in `fafb` #FC1707, and `highlight` #EE4244 is visually the
+    # Not `highlight`. This panel is figure 6(c); supplement S11(c) draws the
+    # same UMAP with FAFB points in `fafb` #FC1707, and `highlight` #EE4244 is visually the
     # same red. A reader turning between main figure and supplement would read 6(c)'s
     # ground-truth types as "the FAFB ones". `known_peptidergic` is the semantically exact
     # key -- this panel's own title is "where the known peptidergic types sit" -- and it is
     # deliberately far from both dataset colours.
-    # COLOURED BY WHICH PEPTIDE, not by a single "is ground truth" flag. A binary flag answers
+    # Coloured by which peptide, not by a single "is ground truth" flag. A binary flag answers
     # "where are the known types"; naming the peptide answers "is the embedding
-    # organised by WHICH peptide a type carries", which is the question worth asking of a
-    # connectivity space. Types are coloured by their FIRST listed peptide -- `known_peptides` is
+    # organised by which peptide a type carries", which is the question worth asking of a
+    # connectivity space. Types are coloured by their first listed peptide -- `known_peptides` is
     # a multi-peptide list for co-transmitting types, and one colour cannot carry a set.
     geom_point(data = df[df$gt, , drop = FALSE], aes(UMAP1, UMAP2, colour = pep),
                size = 1.7, alpha = 0.9, shape = 16) +
-    # The pooled "other" class keeps its dark grey but leaves the KEY (the caption names it): nine
+    # The pooled "other" class keeps its dark grey but leaves the key (the caption names it): nine
     # entries do not fit two lines of a 3/12 slot at 6 pt, eight do (house style: legends one
     # line, two at most).
-    # REJECTED (aesthetic review, 2026-11-04): "use np_symbol() so the key reads DH44". np_symbol() and np_display() both give Dh44 and Eh, the FlyBase forms ASB set on 2026-10-16; m_NSC_DH44 is a cell-type name, not a peptide spelling.
+    # Not np_symbol: np_symbol and np_display both give Dh44 and Eh, the FlyBase forms; m_NSC_DH44 is a cell-type name, not a peptide spelling.
     scale_colour_manual(values = pep_cols, breaks = setdiff(peps, "other"), labels = .np_show, name = NULL,
                         na.value = "grey60") +
-    # NAMES ARE KEPT OFF ALL DOTS (aesthetic review, 2026-11-04). Every embedded row is an empty-label repel point, so a
+    # Names are kept off all dots. Every embedded row is an empty-label repel point, so a
     # name cannot land on a dot, and no halo is drawn because halos erased the points they sat on. force_pull = 0 lets
     # the names leave for the central hollow and the side margins. `max.overlaps = Inf` is right: this is a short,
     # chosen set every one of which the reader is meant to find. Bold black = DCV-rich (house rule), checked below.
@@ -1396,7 +1394,7 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
                              segment.size = 0.2, max.overlaps = Inf, max.iter = 200000, max.time = 5, seed = 1) +
     labs(title = "Where the known peptidergic types sit in the connectivity space",
          subtitle = sprintf(paste(
-           # SAYS WHAT IS DRAWN: types without evidence are pale gray, and dark grey is the pooled
+           # Says what is drawn: types without evidence are pale grey, and dark grey is the pooled
            # "other neuropeptide" class.
            "The same joint embedding as (a). Types without protein-level neuropeptide evidence are",
            "pale gray; the %d embedded cell types with PROTEIN-LEVEL evidence (immuno / protein",
@@ -1408,16 +1406,16 @@ panel_dcv_umap_groundtruth <- function(u = dcv_connectivity_umap()) {
            "confined to one region of the map, which is the honest picture and is why the clusters",
            "are read as a space rather than as neuropeptidergic-vs-not."), n_gt),
          x = "UMAP 1", y = "UMAP 2") +
-    # SAME FIXED FRAME as (a): this panel greys out (a)'s points, so the two must overlay
-    # exactly (ASB, 2026-08-19). Without the shared limits the greyed map auto-scaled to
+    # Same fixed frame as (a): this panel greys out (a)'s points, so the two must overlay
+    # exactly. Without the shared limits the greyed map auto-scaled to
     # its own drawn extent and the reader could not carry a position from one to the other.
     # The arrow pair is on (a) only (S21_ARROWS_AT).
     .s20_map_frame(u) +
     theme_house(legend = "bottom") +
     # Match every other UMAP -- no grid, no axis lines, no axis labels. "UMAP 1"
     # names an axis with no units and no reader ever needed it.
-    # Legend BELOW and two-column, like the other coloured UMAPs on this row. Beside a 1.71 in panel a vertical key of eight peptides is taller than the map.
+    # Legend below and two-column, like the other coloured UMAPs on this row. Beside a 1.71 in panel a vertical key of eight peptides is taller than the map.
     .s20_map_theme() +
-    # two rows of four at the quarter-page slot (2026-11-09; one row at the half page)
+    # two rows of four at the quarter-page slot (one row at the half page)
     guides(colour = guide_house_keys(nrow = 2, override.aes = list(size = 1.6, alpha = 1)))
 }

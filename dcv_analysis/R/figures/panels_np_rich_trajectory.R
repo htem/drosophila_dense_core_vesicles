@@ -1,7 +1,7 @@
 # =============================================================================
 # The NP-rich fraction across development: embryo -> pupa -> adult (figure S6h)
 # -----------------------------------------------------------------------------
-# One rule at one depth, the rule of S6e and S6i (ASB 2026-11-12): a cell is NP-rich when it has
+# One rule at one depth, the rule of S6e and S6i: a cell is NP-rich when it has
 # >= 1 Nplp1 read after binomial thinning to 2,817 UMI; cells below that depth are excluded.
 # Arms: whole embryos at stages 12/14/16 (Seroka et al. 2022, elav+ cells), the pupal nerve cord
 # (Cachero et al. 2026, 6/24/36/48 h APF), the optic lobe (Kurmangaliyev et al. 2020, W1118
@@ -38,7 +38,7 @@ build_np_rich_trajectory <- function(fig = "figure_1", name = "np_rich_stage_tra
     stop("np_rich trajectory: no colour key for region(s) ", paste(missing_regions, collapse = ", "))
   region_cols <- vapply(region_keys, function(k) unname(paper.cols[[k]]), "")
 
-  # x is an ORDERED CATEGORY, not a time axis. Stages shared by two regions share a position.
+  # x is an ordered category, not a time axis. Stages shared by two regions share a position.
   lev <- unique(traj$point[order(traj$order)])
   d <- traj %>% mutate(point = factor(point, levels = lev),
                        region = factor(region, levels = names(region_keys)))
@@ -47,7 +47,7 @@ build_np_rich_trajectory <- function(fig = "figure_1", name = "np_rich_stage_tra
     geom_point(size = 2.6) +
     # Embryo ticks read "stage 12" etc.; the colour key says embryo.
     scale_x_discrete(limits = lev, labels = function(x) sub("^embryo ", "", x)) +
-    # bare numbers on the ticks, "(%)" in the title (style spec 2026-11-09: not both)
+    # bare numbers on the ticks, "(%)" in the title (not both)
     scale_y_log10(labels = function(x) format(100 * x, trim = TRUE, drop0trailing = TRUE, scientific = FALSE),
                   limits = c(0.002, 0.3)) +
     # house rule: every log axis carries log tick marks
@@ -55,13 +55,13 @@ build_np_rich_trajectory <- function(fig = "figure_1", name = "np_rich_stage_tra
     scale_colour_manual(values = region_cols, breaks = names(region_keys), labels = region_labels,
                         name = NULL) +
     labs(title = "Cells with Nplp1 across development (2,817 UMI)", x = NULL,
-         y = expression("Cells with" ~ italic("Nplp1") ~ "(%)"),   # italic gene name (ASB 2026-11-28); was "NP-rich cells" (Meet 2026-11-23: the readout is Nplp1 detection)
+         y = expression("Cells with" ~ italic("Nplp1") ~ "(%)"),   # italic gene name: the readout is Nplp1 detection
          subtitle = paste("One rule at every stage: >= 1 Nplp1 read after thinning each cell to 2,817 UMI;",
                           "shallower cells excluded. Embryo: elav+ cells of whole embryos (Seroka et al. 2022).",
                           "Nerve cord: Cachero et al. 2026. Optic lobe: Kurmangaliyev et al. 2020 (W1118 and DGRP).",
                           "Adult central brain: Allen et al. 2026. Region changes with stage across datasets.")) +
     theme_house(legend = "bottom") +
-    # category labels at 90 degrees, never 45 (style spec 2026-11-09)
+    # category labels at 90 degrees, never 45
     theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
           legend.direction = "horizontal", legend.justification = "left", legend.location = "plot",
           legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(2, "pt")) +

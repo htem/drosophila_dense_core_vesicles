@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Align the VNC hemilineage CONNECTOME and TRANSCRIPTOME, then scan every gene against it (figure S3e).
 
-ASB, 2026-09-08: per hemilineage we know DCV density (BANC) and gene expression (Cachero et al. 2026), so
-find (1) an expression rule that agrees with the DCV-rich call, (2) the neuropeptide-processing genes that
+Per hemilineage we know DCV density (BANC) and gene expression (Cachero et al. 2026), so this finds (1) an expression rule that agrees with the DCV-rich call, (2) the neuropeptide-processing genes that
 best track DCV detection, (3) other genes that track the alignment. The unit is the hemilineage, the only
 key the two modalities share. Unlike cachero_metric_comparison_banc (16 predefined readouts) and
 R/process/np_gene_crosscorrelation.R (Allen subclusters, no connectome), this scans the whole transcriptome.
@@ -236,8 +235,8 @@ def load_pseudobulk(hemis, path=None):  # read the cached pseudobulk -> (mean cp
 
 
 def main() -> int:
-    # The loom is read only to build the pseudobulk cache, so it is required only when the cache is absent. O2 has
-    # the cache (tracked) and not the atlas (2026-11-02), and the join is the only other atlas-directory input.
+    # The loom is read only to build the pseudobulk cache, so it is required only when the cache is absent (the cache
+    # is tracked); the join is the only other atlas-directory input.
     for p in (JOIN,) + (() if os.path.exists(PSEUDO) else (LOOM,)):
         if not os.path.exists(p):
             sys.exit(f"{p} absent -- see the docstring for what it is")
@@ -307,9 +306,7 @@ def main() -> int:
         r_cnt = spearman(v, dcv_cnt)
         r_den = spearman(v, dcv_den)
         r_rich = spearman(v, dcv_rich)
-        # on the TARGET (density), not the count: this read dcv_cnt from before the 2026-09-10 move to density,
-        # so the Results' "held after controlling for ... sequencing depth" rested on the wrong measure (ASB Doc
-        # bracket 2026-11-02, "not sure this is what the callout figure shows?").
+        # partial correlation on the TARGET (density), not the count
         r_part = partial_spearman(v, TARGET_VEC, depth)
         recs.append({
             "gene": g,
@@ -329,7 +326,7 @@ def main() -> int:
 
     # analytic p for every gene, then BH over the whole family (see rho_p)
     n_h = len(hemis)
-    # THE TARGET IS DENSITY (external review M1, endorsed by ASB 2026-09-09). mean_cp10k is normalised by
+    # THE TARGET IS DENSITY. mean_cp10k is normalised by
     # library size, which tracks cell volume, so it is a CONCENTRATION; pairing it with a soma COUNT imports
     # soma size (count tracks soma volume far more closely than density does). The paper's DCV-rich call is
     # also defined on density. `rho_dcv_count` is kept as a sensitivity analysis.

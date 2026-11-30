@@ -20,8 +20,7 @@ need this stream re-run per draw; do not fake one from the aggregates.
 
     python3 python/connectivity/dcv_percentile_connectivity.py [--by-region] [--syn <local parquet>]
 
---syn reads a local copy of that same GCS parquet (on O2:
-/n/data1/hms/neurobio/wilson/dcv_ssl/review_2026_10_15/o9/banc_888_synapses_v2_enriched.parquet,
+--syn reads a local copy of that same GCS parquet (banc_888_synapses_v2_enriched.parquet,
 10,324,724,529 bytes) instead of streaming it; without it the GCS object is streamed. Either way
 the source is printed, so a log says which file a table came from.
 """

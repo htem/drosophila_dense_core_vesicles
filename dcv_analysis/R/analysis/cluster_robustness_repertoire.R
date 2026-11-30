@@ -1,4 +1,4 @@
-#### Robustness of Figure 2k's vesicle-repertoire communities to the clustering method (review 2026-10-19) ####
+#### Robustness of Figure 2k's vesicle-repertoire communities to the clustering method ####
 #
 # HOW THE PUBLISHED COMMUNITIES WERE MADE (O2 script figure5_celltype_embedding.py): Leiden (RBConfiguration,
 # resolution 1.0, seed 42) on a 15-NN COSINE graph over the FULL type-mean vectors -- not on the 2-D UMAP, which
@@ -25,7 +25,7 @@
 # mean-position blocks or the learned projection. Proxy numbers are PROVISIONAL.
 # Members, either way, as the producer (figure5_celltype_embedding.py --members rich): typed and sided neurons with
 # >= 10 kept detections whose own soma NP-DCV density (the R loader's banc_soma_np_dcv_density, on the soma
-# vintage the threshold was fitted on) exceeds the BANC NP-DCV cut (`banc`) in data/thresholds/peptidergic_threshold.json,
+# export the threshold was fitted on) exceeds the BANC NP-DCV cut (`banc`) in data/thresholds/peptidergic_threshold.json,
 # restricted to the drawn types; type vector = unweighted member mean.
 #
 # Out: data/derived/connectivity/clust_robust_repertoire{_proxy}.csv   one row per alternative partition

@@ -9,7 +9,7 @@ content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
 description: 'Compartments of the whole-cell DCV detections of 190 FAFB efferent neurons, whose split
   skeletons have no primary neurite or linker; read on top of the main compartment table. Serves Figure
-  S8c-f and Methods, "Contrastive CNN of NP-DCVs". Producer: O2 cluster script fig2_step2p/fafb_efferent_compartments.py.'
+  S8c-f and Methods, "Contrastive network of NP-DCVs". Producer: O2 cluster script fig2_step2p/fafb_efferent_compartments.py.'
 categories:
 - Data
 directoryLabel: dcv_detections/fafb

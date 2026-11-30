@@ -143,7 +143,7 @@ def frontmatter(row: dict, inv: dict | None, res: dvlib.Resolved | None,
         "ncols": ncols,
         "content_type": dvlib.content_type(row["deposit_name"]),
         "id_columns": row["id_columns"] or None,
-        # --- Fields posted to Dataverse (jsonData), as in the BANC docs ---
+        # --- Fields posted to Dataverse (jsonData) ---
         "description": row["description"],
         "categories": [c for c in row["categories"].split(";") if c] or ["Data"],
         "directoryLabel": row["deposit_dir"],
@@ -225,6 +225,9 @@ def dataset_json() -> dict:
             "publicationIDNumber": prim("publicationIDNumber", rp.get("doi", "")),
             "publicationURL": prim("publicationURL", rp.get("url", ""))}]},
     ]
+    if meta.get("related_material"):
+        fields.append({"typeName": "relatedMaterial", "multiple": True, "typeClass": "primitive",
+                       "value": list(meta["related_material"])})
     return {"datasetVersion": {"license": meta["license"],
                                "metadataBlocks": {"citation": {"fields": fields}}}}
 
@@ -240,7 +243,9 @@ def folder_readmes(stage: Path, rows: list[dict], inv_by_id: dict, docs: Path) -
            "## Folders", "", "| folder | files | what is in it |", "|---|---|---|"]
     for d in sorted(by_dir):
         top.append(f"| `{d}/` | {len(by_dir[d])} | {by_dir[d][0]['description'][:90]} |")
-        lines = [f"# {d}/", "", "| file | size | md5 | description |", "|---|---|---|---|"]
+        if d == "":
+            continue   # the root's own files (README.md, CHANGELOG.md): no folder listing, it would be <stage>/README.md
+        lines =[f"# {d}/", "", "| file | size | md5 | description |", "|---|---|---|---|"]
         for r in by_dir[d]:
             inv = inv_by_id.get(r["row_id"], {})
             lines.append(f"| `{r['deposit_name']}` | {human(inv.get('size_bytes')) if inv else r['size_noted']} "
@@ -251,9 +256,14 @@ def folder_readmes(stage: Path, rows: list[dict], inv_by_id: dict, docs: Path) -
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("\n".join(lines))
         out.append(p)
-    tp = stage / "README.md"
-    tp.write_text("\n".join(top) + "\n")
-    out.append(tp)
+    # A manifest row that deposits README.md at the root (A0a, the hand-written dataverse/deposit_root/README.md)
+    # owns that path; the generated overview would overwrite its staged bytes and duplicate its inventory path.
+    if any(r["deposit_dir"] == "" and r["deposit_name"] == "README.md" for r in rows):
+        log("[describe] root README.md comes from the manifest (A0a); generated overview not written")
+    else:
+        tp = stage / "README.md"
+        tp.write_text("\n".join(top) + "\n")
+        out.append(tp)
     docdir = stage / "documentation"
     docdir.mkdir(exist_ok=True)
     for r in rows:

@@ -77,7 +77,7 @@ def main():
         sys.exit("no nUMI col_attr for normalisation")
     lib = nUMI[mat_mask]; lib[lib <= 0] = np.nan
 
-    # The project gene-symbol rule (resolve_gene_symbols, ASB 2026-11-04): exact over each peptide's
+    # The project gene-symbol rule (resolve_gene_symbols): exact over each peptide's
     # aliases first (the atlas has case-distinct duplicates, a real `Phm` and an all-zero `phm`), then
     # a case-insensitive match only if it is unique. Missing and ambiguous peptides are named.
     first = {pep: al[0] for pep, al in NP_GENES.items()}

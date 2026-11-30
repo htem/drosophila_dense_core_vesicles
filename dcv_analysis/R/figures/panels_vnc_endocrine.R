@@ -1,8 +1,7 @@
-# VNC endocrine cells (BANC): neurons with HIGH soma DCV density and LOW synaptic output, i.e.
+# VNC endocrine cells (BANC): neurons with high soma DCV density and low synaptic output, i.e.
 # candidates for hormonal rather than synaptic release. Writes data/derived/vnc/vnc_endocrine_candidates.csv
-# (read by numbers.R) and returns the per-peptide count of DCV-rich VNC types. The three-panel
-# asset it used to draw (vnc_endocrine_landscape_banc) was on no page and was retired on 2026-10-24.
-#   source("R/startup/load_light.R"); source("R/figures/panels_vnc_endocrine.R"); build_vnc_endocrine()
+# (read by numbers.R) and returns the per-peptide count of DCV-rich VNC types. Draws no panel.
+# source("R/startup/load_light.R"); source("R/figures/panels_vnc_endocrine.R"); build_vnc_endocrine()
 source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(arrow); library(patchwork); library(forcats) })
 
@@ -37,7 +36,7 @@ build_vnc_endocrine <- function() {
     has_pep = !is.na(known_peptides) & known_peptides != "",
     peptide1 = ifelse(has_pep, toupper(trimws(sub(",.*$", "", known_peptides))), NA_character_))
 
-  # endocrine set: DCV-rich AND low output (bottom third of VNC output). Hormonal, not synaptic.
+  # endocrine set: DCV-rich and low output (bottom third of VNC output). Hormonal, not synaptic.
   out_cut <- quantile(vnc$total_out[vnc$total_out > 0], 0.33, na.rm = TRUE)
   vnc$endocrine <- vnc$dcv_rich & vnc$total_out <= out_cut
   rich <- vnc %>% filter(dcv_rich)
@@ -47,7 +46,7 @@ build_vnc_endocrine <- function() {
 
   # --- VNC neuropeptide landscape (DCV-rich types per known peptide) ---
   # Normalise full-name / abbreviation synonyms so a peptide is not split across rows
-  # (e.g. LEUCOKININ and LK are the same peptide).
+  # (e.g. leucokinin and LK are the same peptide).
   canon_peptide <- function(x) {
     x <- toupper(trimws(x))
     dplyr::recode(x,

@@ -21,9 +21,6 @@ data/derived/single_cell/trio_thinning_stability.csv
 data/derived/single_cell/expression_normalization_check.csv
 data/derived/single_cell/expression_normalization_housekeeping.csv
 data/derived/single_cell/expression_normalization_inputs.csv
-data/derived/serial_homology_genes_gng.csv
-data/derived/single_cell/serial_homology_genes_unit_pairs.csv
-data/derived/serial_homology_genes_units.csv
 data/derived/single_cell/np_rich_trajectory.csv
 data/derived/optic_lobe/kurmangaliyev_np_rich.csv
 data/derived/optic_lobe/kurmangaliyev_sifar.csv
@@ -120,8 +117,6 @@ data/derived/single_cell/hemilineage_gene_scan_go_rank_stats.txt
 # Third-party files: cited, not re-hosted (ASB 2026-11-07). Fetch or re-make them as below.
 # FlyWire Codex visual-column assignment (codex.flywire.ai, Downloads), saved as data/fafb/column_assignment.csv.gz.
 data/fafb/column_assignment.csv.gz
-# Marin et al. 2026, Table 1, transcribed into data/reference/literature/marin2026_table1_serial_homology.csv (columns in python/connectivity/serial_homology_dcv.py).
-data/reference/literature/marin2026_table1_serial_homology.csv
 # Deng et al. ColorMIP search table; read only by a check, not by a figure.
 data/derived/vignettes/deng_colormip_master_augmented_celltypes.csv
 # Files of retired vesicle-class families (banccelldark3, fafbcellv2, fafbsomav2, bancsomaruled) that no final page or number
@@ -174,7 +169,6 @@ data/derived/dcv_appearance/np_metric_classes_banccelldark3.csv
 data/derived/dcv_appearance/np_metric_classes_fafbcellv2.csv
 data/derived/dcv_appearance/kind_compartment_profile_banccelldark3.csv
 data/derived/dcv_appearance/kind_filtered_density_banccelldark3.csv.gz
-data/derived/dcv_appearance/kind_filtered_density_bancsomaruled.csv.gz
 data/derived/dcv_appearance/kind_filtered_density_fafbcellv2.csv.gz
 data/derived/dcv_appearance/kind_filtered_density_fafbsomav2.csv.gz
 data/derived/dcv_appearance/kind_np_voxel_share_banccelldark3.csv.gz

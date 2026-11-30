@@ -1,34 +1,22 @@
 ########################################################################
-#### Figure 5 -- sensory influence onto the DCV-rich connectivity clusters ####
+# #### Figure 5 -- sensory influence onto the DCV-rich connectivity clusters ####
 ########################################################################
 #
-# ASB, 2026-08-07: "Let's then see a heatmap of sensory influence onto these clusters, and one of
-# these clusters influence on effectors. Use the connectome_influence_maps repository to
-# inspire the influence analysis, and see filtering logic for the heatmap analyses requested."
+# Sensory influence onto the DCV-rich connectivity clusters, and the clusters' influence on effectors, with the
+# filtering logic of the connectome_influence_maps repository.
 #
-# THE FILTERING IS COPIED DELIBERATELY, from R/02_create_heatmaps.R (not in this repo) in that repo, so the two
+# The filtering follows R/02_create_heatmaps.R in that repository (not in this repo), so the two
 # papers' heatmaps mean the same thing:
-#   * influence is computed at cell_type x body_part_sensory, because one sensory cell type can
-#     span several body parts and collapsing it to a type would average across them;
-#   * min-max normalisation is applied BEFORE filtering, so the normalisation is relative to the
-#     full matrix rather than to whatever survives;
-#   * rows are dropped when their MAXIMUM falls below the 50th percentile of the whole matrix --
-#     a source that never reaches any cluster strongly is not evidence of anything;
-#   * columns are ordered by ward.D2, rows grouped by body part.
+# * influence is computed at cell_type x body_part_sensory, because one sensory cell type can
+#   span several body parts and collapsing it to a type would average across them;
+#     * min-max normalisation is applied before filtering, so the normalisation is relative to the
+#   full matrix rather than to whatever survives;
+#     * rows are dropped when their maximum falls below the 50th percentile of the whole matrix:
+#   a source that never reaches any cluster strongly is not evidence of anything;
+#     * columns are ordered by ward.D2, rows grouped by body part.
 #
-# HISTORY: this cache was unsilenced and has no producer; its reader was removed 2026-11-19 (see the note at
-# cluster_effector_matrix()). The paragraph is kept because it says why the redesign moved off it.
-# WHAT THE CACHE COULD AND COULD NOT SUPPORT. `banc_sensory_to_dcv_influence.rds` held influence from
-# sensory seeds onto 14,056 DCV-rich targets. Every target is DCV-rich -- the model was only ever
-# run on them -- so this heatmap describes how sensory drive is DISTRIBUTED ACROSS the clusters.
-# It cannot say DCV-rich neurons receive more sensory drive than other neurons; there is no
-# non-DCV-rich column, and the panel says so.
-#
-# The second heatmap ASB asked for, clusters -> effectors, needs an influence run in the OTHER
-# direction and no such cache exists. It is not faked from this one.
-#
-#   source("R/startup/load_light.R"); source("R/figures/panels_sensory_cluster_influence.R")
-#   build_effector_tiling_panel()   # the retired heatmap/Sankey builders left 2026-08-21
+# source("R/startup/load_light.R"); source("R/figures/panels_sensory_cluster_influence.R")
+# build_effector_tiling_panel()
 
 suppressMessages({ library(dplyr); library(ggplot2); library(tidyr) })
 
@@ -39,30 +27,25 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 #### Aggregation, matching connectome_influence_maps                  ####
 ########################################################################
 #
-# ASB: "The influence heatmaps should aggregate more like the ones in the connectome influence
-# maps repo." Three things there differ from what these panels did, and all three are adopted:
+# Aggregation as in the connectome influence maps repo:
 #
-# 1. THE ROW UNIT IS A FUNCTIONAL GROUP, NOT A CELL TYPE. That repo builds
+# 1. The row unit is a functional group, not a cell type. That repo builds
 #    `source_group = paste0(function_label, " [", body_part, "]")` with
 #    `function_label = coalesce(source_function_detailed, source_function)`
-#    (01_sensory_influence_analysis.R). Ours was `cell_type [body_part]` -- 464 rows, which is why
-#    the panel needed an arbitrary 30-row cap and still dropped 434 sources. BANC carries the same
+#    (01_sensory_influence_analysis.R). `cell_type [body_part]` would give 464 rows; BANC carries the same
 #    information as `cell_function_detailed` / `cell_function`, covering 322 of 336 source cell
 #    types (95.8%), and collapses them to 61 functional labels.
 #
-# 2. AGGREGATE THE RAW SCORE, THEN LOG IT. The repo takes
-#    `median_influence = median(influence)` and only then `adjusted = log(median) + 24`. These
-#    panels took the MEAN of values that were already logged, which is a different quantity: the
-#    mean of logs is the log of the GEOMETRIC mean, and it lets one weakly-influenced member drag
-#    a whole group down multiplicatively. Median-then-log is also robust to the long tail these
-#    distributions have.
+#    2. Aggregate the raw score, then log it. The repo takes
+#    `median_influence = median(influence)` and only then `adjusted = log(median) + 24`. The mean of
+#    already-logged values is a different quantity (the log of the geometric mean), and lets one
+#    weakly-influenced member drag a whole group down multiplicatively. Median-then-log is also robust
+#    to the long tail these distributions have.
 #
-# 3. SOURCES ARE ROWS, TARGETS ARE COLUMNS, AND THE RESCALE IS PER COLUMN -- always. That is both
-#    the repo's convention and ASB's "we always ask from the perspective of targets". The
-#    cluster->effector panel below previously had it transposed, which forced a caveat explaining
-#    that the rescale ran down columns in one panel and across rows in the other. It now matches.
+#    3. Sources are rows, targets are columns, and the rescale is per column, always: the repo's convention,
+#    asked from the perspective of targets, in both panels.
 
-#' Min-max rescale each column (i.e. each TARGET) to 0-1.
+#' Min-max rescale each column (i.e. each target) to 0-1.
 .minmax_normalize_columns <- function(m) {
   out <- apply(m, 2, function(z) {
     lo <- min(z, na.rm = TRUE); hi <- max(z, na.rm = TRUE)
@@ -73,22 +56,15 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
   out
 }
 
-#' Normalise, drop weak rows, then normalise AGAIN -- in that order, and the order is the
-#' whole point.
+#' Normalise, drop weak rows, then normalise again, in that order.
 #'
-#' THE BUG THIS FIXES (ASB, 2026-08-20: "your heatmaps are very evidently incorrect").
-#' Both influence heatmaps normalised per column and THEN dropped weak rows. Dropping rows
-#' removes whichever row carried each column's minimum, so the surviving matrix no longer
-#' spans 0-1: measured on the cluster-to-effector panel, every column still topped out at
-#' exactly 1.000 but the column MINIMA ran from 0.041 to 0.271. The legend said
-#' "per-target min-max" and showed a 0.00-1.00 bar, while the darkest blue meant 0.04 in one
-#' column and 0.27 in another -- so colours were NOT comparable across columns, which is the
-#' one thing a per-column min-max scale exists to promise.
+#' Dropping rows removes whichever row carried each column's minimum, so after the drop the matrix no longer
+#' spans 0-1 (column minima would run from 0.041 to 0.271) and colours would not be comparable across columns,
+#' the one thing a per-column min-max scale exists to promise.
 #'
-#' Filtering on the NORMALISED matrix is right -- "weak" should mean "never reaches any
+#' Filtering on the normalised matrix is right ("weak" should mean "never reaches any
 #' target strongly relative to other sources", not "small in raw units", which would just
-#' rank rows by the scale of the columns they happen to sit in. So the fix is not to reorder
-#' the two steps but to re-normalise after the drop.
+#' rank rows by the scale of the columns they happen to sit in), so the matrix is re-normalised after the drop.
 .minmax_filter_normalize <- function(m, percentile = 0.50, what = "sources") {
   mn <- .minmax_normalize_columns(m)
   keep <- .filter_weak_rows_keep(mn, percentile, what)
@@ -107,12 +83,12 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 
 #' Canonical `settings/paper_colours.csv` key for a raw body-part label.
 #'
-#' ASB: group with colour labels as connectome_influence_maps does -- that repo draws a
+#' Grouped with colour labels as connectome_influence_maps does: that repo draws a
 #' ComplexHeatmap `rowAnnotation` strip keyed on body part, coloured from its own colour CSV
-#' (07_publication_heatmaps.R, build_row_annotation). We do the same, and the colours come from
-#' OUR CSV, which already carries a `body_part` type. Only normalisation was needed: BANC writes
-#' compound and sub-part labels ("coxa,front_leg", "wing_margin", "retina") that the CSV holds
-#' under their parent ("front_leg", "wing", "eye"). Nothing is hardcoded and nothing new was added.
+#' (07_publication_heatmaps.R, build_row_annotation). Here the colours come from
+#' settings/paper_colours.csv's `body_part` type. BANC writes compound and sub-part labels ("coxa,front_leg",
+#' "wing_margin", "retina") that the CSV holds under their parent ("front_leg", "wing", "eye"), so they are
+#' normalised. Nothing is hardcoded.
 .body_part_key <- function(x) {
   x <- as.character(x)
   x <- sub("^.*,", "", x)                                  # "coxa,front_leg" -> "front_leg"
@@ -140,10 +116,10 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 
 #' A one-column colour strip that patchwork can align beside a heatmap.
 #'
-#' PRIMER STYLE (the design of
+#' Primer style (the design of
 #' 2026_connectome_primer images/figure_3.pdf, generator scripts/fig3a_influence_heatmap.py):
-#' the strip sits FLUSH against the matrix -- label | colour strip | matrix, no gap --
-#' so with `show_labels = TRUE` the heatmap's OWN row labels move onto the strip and the
+#' the strip sits flush against the matrix (label | colour strip | matrix, no gap),
+#' so with `show_labels = TRUE` the heatmap's own row labels move onto the strip and the
 #' heatmap blanks its y text. Leaving them on the heatmap would force a white channel
 #' between strip and matrix.
 .row_strip <- function(row_levels, keys, cols, name, show_labels = FALSE, show_legend = TRUE) {
@@ -156,8 +132,8 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
     scale_x_continuous(expand = c(0, 0)) +
     scale_y_discrete(expand = c(0, 0)) +
     labs(x = NULL, y = NULL) +
-    theme_house(dense = TRUE) +   # house ladder (2026-10-21)
-    # BLANK THE LEAF ELEMENTS. theme_paper() sets axis.text.x and axis.text.y explicitly, so
+    theme_house(dense = TRUE) +   # house ladder
+    # Blank the leaf elements. theme_paper() sets axis.text.x and axis.text.y explicitly, so
     # blanking their parent `axis.text` silently does nothing, and the strip would draw a full set
     # of overlapping row labels beside the real ones.
     # size 8 authored = 5 pt drawn at PANEL_SCALE, the print floor.
@@ -174,15 +150,14 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
 #' Effector class for a BANC `cell_sub_class` group, for the column colour strip.
 #'
 #' The counterpart of the sensory panel's body-part strip: the repo colours its rows by a
-#' grouping variable, and here the informative grouping of the TARGETS is what kind of effector
-#' they are. `neurosecretory` was not in settings/paper_colours.csv and has been ADDED there
-#' rather than hardcoded here.
+#' grouping variable, and here the informative grouping of the targets is what kind of effector
+#' they are. `neurosecretory` is a key in settings/paper_colours.csv, not hardcoded here.
 .effector_class <- function(x) {
   x <- as.character(x)
-  # MATCH BOTH THE FULL AND THE ABBREVIATED LABELS. The column labels are shortened for legibility
-  # ("digestive_tract_neurosecretory_cell" -> "digestive tract NS") BEFORE this is called, so
-  # matching only the long form silently classed almost every target as "other" and the colour
-  # strip went uniformly grey -- a grouping strip that groups nothing.
+  # Match both the full and the abbreviated labels. The column labels are shortened for legibility
+  # ("digestive_tract_neurosecretory_cell" -> "digestive tract NS") before this is called, so
+  # matching only the long form would class almost every target as "other" and the colour
+  # strip would go uniformly grey.
   ifelse(grepl("neurosecretory|\\bNS$", x), "neurosecretory",
   ifelse(grepl("motor|\\bMN$|steering", x), "motor",   # "haltere steering neuron" = 2 motor neurons
   ifelse(grepl("visceral|circulatory", x), "visceral_circulatory", "other")))
@@ -204,7 +179,7 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
     scale_x_discrete(expand = c(0, 0)) +
     scale_y_continuous(expand = c(0, 0)) +
     labs(x = NULL, y = strip_name) +
-    theme_house(dense = TRUE) +   # house ladder (2026-10-21)
+    theme_house(dense = TRUE) +   # house ladder
     theme(axis.text.x = element_blank(), axis.text.y = element_blank(),
           axis.title.y = element_text(angle = 0, size = pt_theme(HOUSE_PT$dense), hjust = 1, vjust = 0.5),
           axis.ticks = element_blank(), axis.ticks.length = unit(0, "pt"),
@@ -228,7 +203,7 @@ SCI_MIN_TARGETS <- 5   # a cluster needs this many measured targets to give a st
   stats::setNames(d$territory[match(clusters, d$cluster)], clusters)
 }
 
-#' Modal ANATOMICAL REGION per DCV-rich cluster, for a row side colour bar that reports each
+#' Modal anatomical region per DCV-rich cluster, for a row side colour bar that reports each
 #' cluster's modal `region` label.
 #'
 #' Distinct from `.cluster_dominant_network()`, which reports a finer CNS-network territory
@@ -285,7 +260,7 @@ cluster_effector_matrix <- function() {
   x <- readRDS(CEI_CACHE)
   raw <- "Influence_score_(unsigned)"
 
-  # Effector GROUPS, the counterpart of the sensory function labels. BANC's `cell_sub_class` is
+  # Effector groups, the counterpart of the sensory function labels. BANC's `cell_sub_class` is
   # already functional -- middle_leg_motor_neuron, wing_neurosecretory_cell,
   # retrocerebral_complex_neurosecretory_cell -- so it is the right unit, and it collapses 162
   # effector cell types to a few dozen readable groups.
@@ -322,7 +297,7 @@ cluster_effector_matrix <- function() {
             "Rscript R/process/cluster_effector_influence.R; drawing ALL clusters meanwhile.")
   }
 
-  # SOURCES AS ROWS, TARGETS AS COLUMNS, median of the raw score then log -- matching the repo
+  # Sources as rows, targets as columns, median of the raw score then log, matching the repo
   # and the sensory panel above. Sources here are the clusters; targets are the effector groups.
   agg <- inf %>%
     dplyr::group_by(src = cluster, tgt, cluster) %>%
@@ -331,9 +306,9 @@ cluster_effector_matrix <- function() {
   message(sprintf("effector targets aggregated to %d groups (from %d cell types)",
                   dplyr::n_distinct(agg$tgt), dplyr::n_distinct(inf$cell_type)))
 
-  # SHORTEN THE TARGET LABELS. "digestive_tract_neurosecretory_cell" and its siblings are ~34
-  # characters rotated vertically; at panel scale they measured ~1.6 pt and ate 0.9 in of page
-  # height. The information is in the body part plus the class, so the class is abbreviated.
+  # Shorten the target labels. "digestive_tract_neurosecretory_cell" and its siblings are ~34
+  # characters rotated vertically, too small at panel scale and too tall for the page.
+  # The information is in the body part plus the class, so the class is abbreviated.
   agg <- agg %>% dplyr::mutate(
     tgt = gsub("_", " ", tgt),
     tgt = sub(" neurosecretory cell$", " NS", tgt),
@@ -341,20 +316,19 @@ cluster_effector_matrix <- function() {
     tgt = sub(" intrinsic neuron$", " intrinsic", tgt),
     # the longest label sets the panel's label band; at the 8 pt floor the full phrase
     # costs ~2 in of height, so the two longest stems are abbreviated too
-    tgt = sub("^visceral circulatory", "visceral / circulatory", tgt),   # not "visc. circ." (ASB 2026-10-30)
+    tgt = sub("^visceral circulatory", "visceral / circulatory", tgt),   # not "visc. circ."
     tgt = sub("^retrocerebral complex", "retrocerebral cx", tgt))
   m <- agg %>% dplyr::select(src, tgt, v) %>%
     tidyr::pivot_wider(names_from = tgt, values_from = v, values_fill = 0)
   rn <- m$src; M <- as.matrix(m[, -1]); rownames(M) <- rn
 
   n_groups <- ncol(M)
-  # per TARGET, i.e. per effector group -- normalise, drop weak rows, re-normalise, so the
-  # drawn matrix actually spans the 0-1 its legend advertises (see .minmax_filter_normalize).
+  # per target, i.e. per effector group: normalise, drop weak rows, re-normalise, so the
+  # drawn matrix spans the 0-1 its legend advertises (see .minmax_filter_normalize).
   Mn <- .minmax_normalize_columns(M)
-  # TWO filters cut rows here and only the FIRST was counted. `n_dropped` holds the
-  # tiny-cluster guard's exclusions (1 cluster, C8); the weak-source filter below removes
-  # several more, and nothing recorded how many -- so the panel could not truthfully say how
-  # many of the companion panel's 28 clusters it shows. Counted before and after.
+  # Two filters cut rows here: `n_dropped` holds the tiny-cluster guard's exclusions (1 cluster, C8), and the
+  # weak-source filter below removes more. Both are counted, so the panel can say how many of the companion
+  # panel's 28 clusters it shows.
   n_before_weak <- nrow(Mn)
   .keep <- .filter_weak_rows_keep(Mn, 0.50, "clusters")
   Mn <- .minmax_normalize_columns(Mn[.keep, , drop = FALSE])
@@ -375,9 +349,9 @@ cluster_effector_matrix <- function() {
 # The two matrices above are read by figure 6d / Figure S15 and the tiling panel below.
 
 # ---------------------------------------------------------------------------
-# Tiling or convergence? (ASB, 2026-08-10: "ok, try") Do the DCV-rich clusters divide the
+# Tiling or convergence? Do the DCV-rich clusters divide the
 # effector field between them, or pile onto the same outputs? Pairwise cosine similarity
-# between clusters' LINEAR effector-influence profiles: near 1 everywhere = convergence,
+# between clusters' linear effector-influence profiles: near 1 everywhere = convergence,
 # near 0 off-diagonal = tiling.
 # ---------------------------------------------------------------------------
 build_effector_tiling_panel <- function() {
@@ -392,23 +366,23 @@ build_effector_tiling_panel <- function() {
   long <- as.data.frame(as.table(csx)) |> stats::setNames(c("a", "b", "sim"))
   long$a <- factor(long$a, rownames(csx)); long$b <- factor(long$b, colnames(csx))
 
-  # HOUSE STYLE (2026-10-21): house_heatmap() tiles, dense (5 pt) cluster tags, the one-line key.
-  # The DIAGONAL (self-similarity, 1 by definition) carries no information and on a black = 1 ramp it
-  # read as a feature, so it is drawn white with a thin outline and the key says so.
+  # House style: house_heatmap() tiles, dense (5 pt) cluster tags, the one-line key.
+  # The diagonal (self-similarity, 1 by definition) carries no information and on a black = 1 ramp it
+  # would read as a feature, so it is drawn white with a thin outline and the key says so.
   long$sim[as.character(long$a) == as.character(long$b)] <- NA
   p <- house_heatmap(long, b, a, sim, scale = "none", cells = FALSE, dense = TRUE, tile_border = NA) +
     geom_tile(data = long[is.na(long$sim), ], fill = "white", colour = house_col("mark"), linewidth = 0.15) +
-    # Three breaks; title beside the bar on one line. The ONE non-DCV sequential ramp: magma is the
+    # Three breaks; title beside the bar on one line. The one non-DCV sequential ramp: magma is the
     # DCV-percentile ramp paper-wide, so a cosine similarity drawn in it would read as DCV.
     scale_fill_paper_seq(name = "cosine similarity (diagonal blank)",
                                 limits = c(0, 1), breaks = c(0, 0.5, 1), labels = house_minus, na.value = "white",
                                 guide = guide_house_bar()) +
-    # TAGS, NOT NAMES, ON BOTH AXES -- and the reason is measured rather than aesthetic. This
+    # Tags, not names, on both axes, for space. This
     # panel is `coord_fixed`, so the matrix is square and its side is set by the width left after
     # the y labels: at a 5/12 slot the approved names take ~1.9 of the 4.57 in, leaving 27 rows in
-    # 2.6 in, i.e. 0.09 in per row against 0.11 in of 8 pt type. The names cannot be drawn here at
-    # any legible size. They are on the S10 characterisation strip, on the figure-6 heatmap and in
-    # the Methods; a similarity matrix is read by its blocks, and the tag is enough to index them.
+    # 2.6 in, i.e. 0.09 in per row against 0.11 in of 8 pt type. The names are on the S10 characterisation strip,
+    # on the figure-6 heatmap and in the Methods; a similarity matrix is read by its blocks, and the tag is enough
+    # to index them.
     scale_y_discrete(labels = function(x) x) +
     coord_fixed() +
     labs(title = "The DCV-rich groups converge on the effector field; they do not tile it",
@@ -423,9 +397,9 @@ build_effector_tiling_panel <- function() {
     theme(legend.justification = "left")
   house_check_pitch(nrow(csx), 2.4, pt = HOUSE_PT$dense, what = "cluster")
   # 5/12 of the page (S10 row 3 is 3/4/5): 5/12 * 6.85 / 0.625 = 4.567 in, and the named
-  # cluster labels need every bit of it. The WIDTH is the type-size contract and does not move.
+  # cluster labels need every bit of it. The width is the type-size contract and does not move.
   #
-  # HEIGHT 4.40: this panel alone decides its row's height (`row_h()` returns
+  # Height 4.40: this panel alone decides its row's height (`row_h()` returns
   # `max(frac / aspect)`), and below it the 28 tag rows overprint (5 pt type on a ~5 pt pitch).
   # The afferent scatter that shares the row is saved at the same h_main (APD_H).
   save_panel(p, "soma_dcv_effector_tiling_banc", w = (5 / 12 * PAGE_W - 8 / 72) / 0.625, h = 5.0, fig = "figure_6", h_main = 4.40)

@@ -2,7 +2,7 @@
 ########################################################################
 #### Producer: data/derived/sifa/sifa_axon_proximity_vnc_banc.csv           ####
 ########################################################################
-# Figure S13 distance analysis (ASB, 2026-10-07). For nerve-cord neurons with a hemilineage (all
+# Figure S13 distance analysis. For nerve-cord neurons with a hemilineage (all
 # 15B members plus a fixed sample of every other hemilineage): distance from each skeleton node to
 # the nearest node of the DNc01/02 (SIFa) AXON in the nerve cord, summarised per neuron as the
 # median nearest distance and the fraction of nodes within 2 um.

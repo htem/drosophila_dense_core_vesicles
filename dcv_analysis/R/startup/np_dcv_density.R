@@ -1,4 +1,4 @@
-# NP-DCV soma density (ASB 2026-11-28): the metric the DCV-rich threshold is fitted on.
+# NP-DCV soma density: the metric the DCV-rich threshold is fitted on.
 # soma NP-DCV density = the loader's soma DCV density x the neuron's NP share, the fraction of its sampled whole-cell DCVs
 # that the per-DCV triage network calls neuropeptidergic (soma-compartment share when >= 10 sampled soma DCVs, else the
 # whole-neuron share; triage training-type neurons scored out-of-fold). Shares come from

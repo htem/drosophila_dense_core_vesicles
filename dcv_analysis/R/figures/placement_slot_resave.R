@@ -1,10 +1,9 @@
 ########################################################################
 #### placement_slot_resave.R -- re-save the Figure 3 panels at their slots   ####
-#### (2026-11-11 layout, aesthetic pass)                               ####
+# #### (aesthetic layout)                                                 ####
 ########################################################################
-# Figure 3 aesthetic pass. Page letters below are those of the 2026-11-29 soma-to-synapse re-letter. Re-saves, through each
-# panel's own producer, ONLY the Figure 3 stems (a multi-page builder's other assets are not rewritten), in the order the
-# inputs need (c reads a's saved height):
+# Re-saves, through each panel's own producer, only the Figure 3 stems (a multi-page builder's other assets are
+# not rewritten), in the order the inputs need (c reads a's saved height). Page letters are given beside each stem:
 #   ab  cell_dcv_example_neuron_fafb, cell_dcv_example_neuron_density_fafb     panels_example_neuron_mesh.R (5.5/28 each)
 #   c   cell_dcv_v4_compartment_volume_banc (page letter g; the shares bar cell_dcv_v4_compartment_shares_combined is off
 #       the page)                                                              compartment_panels.R (5/28)
@@ -52,7 +51,7 @@ if (what == "fgj") {
 if (what == "i") {
   source("R/figures/panels_omega_flywire_profile.R")   # guarded runner
   build_omega_fig3(slot_in = 10 / 28 * PAGE_W)                                             # Figure 3l (10/28)
-  # S12 re-lettered 2026-11-28 (Results re-arrangement): a = the five-site gallery as one full-width row, b = the zoom, taller
+  # S12: a = the five-site gallery as one full-width row, b = the zoom, taller
   # (same 92 um width, so the same scale) so the SIFa omega panel (c) and the fusion bands (d, cytoneme_membrane_slot_resave.R "fusion") stack beside it
   build_omega_gallery(slot_in = PAGE_W, h_print = 1.33, design = "ABCDEF")                 # S12 (a), 28/28
   build_omega_zoom(slot_in = 14 / 28 * PAGE_W, h_print = 2.61, zoom_um = 74, zoom_aspect = 1.25)   # S12 (b)
@@ -60,7 +59,7 @@ if (what == "i") {
 if (what == "k") {
   source("R/figures/panels_arbor_placement_resave.R")
   pl <- .s13v3_capture("R/figures/panels_within_neuron_placement.R")
-  # 8/28 (row 2 = e strips 9 | f packets 6 | g volume 5 | h decay 8 since the 2026-11-29 re-letter), the captured width, re-set explicitly
+  # 8/28 (row 2 = e strips 9 | f packets 6 | g volume 5 | h decay 8), the captured width, re-set explicitly
   a <- attr(pl, "save_args"); a[["cell_dcv_enrichment_decay_fafb"]][[1]] <- house_w(8 / 28 * PAGE_W); attr(pl, "save_args") <- a
   .s13v3_replay(pl, "cell_dcv_enrichment_decay_fafb")
 }

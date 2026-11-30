@@ -6,17 +6,17 @@ invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
 #   heatmap  cell_dcv_glom_lr_heatmap_combined   (6/28, row-4 height)  S12, on the winsorised within-PN fold (the
 #            estimator with the best within-animal agreement that keeps the cargo meaning): PN type x copy (FAFB left, right; BANC
 #            right, left).
-#   rnload   cell_dcv_glom_lr_rnload_heatmap_combined (6/28, row-4 height)  candidate 3m: UNNORMALISED NP-DCV load at RN T-bars
-#            per type x copy, relative to the dataset median (ASB 2026-11-10).
-#   ladder   cell_dcv_glom_lr_ladder_combined    (FIGURE 3m: 6/28, row 2.2 in printed)  agreement of the RN preference between two estimates
+#   rnload   cell_dcv_glom_lr_rnload_heatmap_combined (6/28, row-4 height)  candidate 3m: unnormalised NP-DCV load at RN T-bars
+#            per type x copy, relative to the dataset median.
+#   ladder   cell_dcv_glom_lr_ladder_combined    (figure 3m: 6/28, row 2.2 in printed)  agreement of the RN preference between two estimates
 #            that share less and less: one PN's two halves, two PNs of a type on one side, on opposite sides, in the other
 #            animal; baseline load (other T-bars) beside it as the stereotyped reference. Proposed for S12 page B (or 3m).
 #   ceiling  cell_dcv_glom_lr_ceiling_combined   (14/28, S12 page B candidate)  per estimator, measured copy-vs-copy agreement against the
 #            site split-half ceiling.
-#   forest   cell_dcv_al_rn_az_robustness_combined (FIGURE 3p: 6/28 x 1.15 in; rows 1-9 of the pre-stated criterion) and
+#   forest   cell_dcv_al_rn_az_robustness_combined (figure 3p: 6/28 x 1.15 in; rows 1-9 of the pre-stated criterion) and
 #            cell_dcv_al_rn_az_robustness_full_combined (S12, 6/28 x 2.3 in; all variants + null). Robustness of the 3o active-zone result.
 #   loadglom cell_dcv_al_pn_rn_load_by_glom_combined (3p candidate 2, 6/28 x 1.15 in): load-weighted PN -> RN connection per glomerulus.
-#   glomenrich cell_dcv_al_glom_rn_enrich_combined (FIGURE 3p from 2026-11-11: 6/28 x 2.2 in; band GE_BAND, default az) and
+#   glomenrich cell_dcv_al_glom_rn_enrich_combined (FIGURE 3p: 6/28 x 2.2 in; band GE_BAND, default az) and
 #            cell_dcv_al_glom_rn_enrich_bands_combined (S12, 14/28, both bands, names on every row): PN -> RN enrichment by glomerulus.
 #   tdd      cell_dcv_al_tbar_dcv_distance_combined (S12, 20/28 x 1.35 in): own NP-DCVs around T-bar points, FAFB vs BANC.
 #   /Library/Frameworks/R.framework/Resources/bin/Rscript R/figures/al_glom_lr_panels.R [heatmap rnload ladder ceiling forest loadglom glomenrich tdd]
@@ -38,7 +38,7 @@ f2 <- function(v) ifelse(is.na(v), "NA", sprintf("%.2f", v))
 
 # ---- heatmap: figure 3m on the winsorised within-PN fold (wins) -------------------------------------------------------------
 # Rows: PN types with >= 10 RN T-bar sites in all four copies, ordered by the mean of their four copy values; columns FAFB left,
-# FAFB right, BANC right, BANC left (ASB's order, v9); fill = log2 within-PN O/E of NP-DCV load with every T-bar's load capped at
+# FAFB right, BANC right, BANC left; fill = log2 within-PN O/E of NP-DCV load with every T-bar's load capped at
 # its PN's other-site 95th percentile, so a handful of extreme T-bars cannot carry a copy.
 if ("heatmap" %in% want) {
   cp <- fread(file.path(D, "al_glom_lr_copy.csv"))[estimator == HM_EST & level == "copy"]
@@ -75,7 +75,7 @@ if ("heatmap" %in% want) {
       "Cell values (fold, not log):"), table = tb)
 }
 
-# ---- rnload: candidate 3m on the UNNORMALISED NP-DCV load at RN T-bars (ASB 2026-11-10) ---------------------------------------
+# ---- rnload: candidate 3m on the unnormalised NP-DCV load at RN T-bars -----------------------------------------------------
 # Same rows and columns as the heatmap. Fill = log2 of the copy's mean capped load_250 per RN T-bar over its dataset's median copy
 # (BANC loads run lower overall; the dataset median is the semantic 1). Source R/analysis/al_glom_lr_unnorm.R.
 if ("rnload" %in% want) {
@@ -113,7 +113,7 @@ if ("rnload" %in% want) {
       "Cell values (fold over the dataset median):"), table = tb)
 }
 
-# ---- loadglom: figure 3p candidate 2 (ASB 2026-11-10) "PN-RN synapses, weighted by DCV-load, by glomerulus" ------------------
+# ---- loadglom: figure 3p candidate 2: "PN-RN synapses, weighted by DCV-load, by glomerulus" ---------------------------------
 # Transposed heatmap: rows = FAFB left, FAFB right, BANC right, BANC left; columns = glomeruli (uPN types pooled) with >= 10 PN -> RN
 # T-bars in all four hemispheres, ordered by the FAFB mean (high to low). Fill = log2 of the summed load_250 over the copy's PN -> RN
 # T-bars, over its dataset's median copy. Source R/analysis/al_pn_load_pn_rn_load_by_glom.R.
@@ -149,7 +149,7 @@ if ("loadglom" %in% want) {
       "What explains it (lm on log2 values with dataset; residual agreement = Spearman of residuals):", el, "Cell values (fold over the dataset median):"), table = tb)
 }
 
-# ---- forest: figure 3p (ASB 2026-11-10) robustness of the AL active-zone result in 3o -------------------------------------------
+# ---- forest: figure 3p: robustness of the AL active-zone result in 3o ------------------------------------------------------
 # One row per variant; FAFB and BANC side by side (dodged); point = pooled within-PN O/E of NP-DCV occupancy within 0.2 um (row 2 =
 # median PN), bar = 95% CI over PNs; grey band = RN labels shuffled within PN (2.5-97.5% of 200 shuffles); filled point = CI excludes
 # 1; dashed line at 1. Two assets: the 3p panel (the nine rows of the pre-stated criterion, 6/28 x 1.15 in) and the full forest
@@ -179,8 +179,8 @@ if ("forest" %in% want) {
       labs(x = "RN \u00f7 other T-bars (fold)", y = NULL, title = title) +
       theme_house(legend = "bottom") + theme(panel.grid = element_blank())
     save_panel(p, name, w = slot_w(w_cols), h = h_print / S + 0.9, fig = FIG, h_main = h_print / S, axis_one_line = TRUE) }
-  MAIN <- 1:9   # pooled, median PN, drop 5%, capped, 0.15 and 0.3 um, partner count, caliber, ORN only
-  # titles (auto-collected legend; ASB 2026-11-13): the band by distance, never "active zone" (FAFB and BANC synapse points differ by ~0.1-0.2 um)
+  MAIN <- 1:9   # pooled, median PN, drop 5%, capped, 0.15 and 0.3 um, partner count, calibre, ORN only
+  # titles (auto-collected legend): the band by distance, never "active zone" (FAFB and BANC synapse points differ by ~0.1-0.2 um)
   draw(fo[order %in% MAIN], "cell_dcv_al_rn_az_robustness_combined", 1.40, "Robustness of the RN preference within 0.2 \u00b5m of the T-bar")
   draw(fo, "cell_dcv_al_rn_az_robustness_full_combined", 2.3, "Robustness of the RN preference within 0.2 \u00b5m of the T-bar, all variants", w_cols = 6)
   rl <- vapply(seq_len(nrow(fo)), function(i) with(fo[i], .ln("%2d %s, %s: %s [%s to %s]; shuffle null %s to %s; %d PNs, %d RN T-bars%s", order, toupper(dataset), label, f2(fold), f2(lo), f2(hi), f2(null_lo), f2(null_hi), as.integer(n_pn), as.integer(n_rn),
@@ -193,7 +193,7 @@ if ("forest" %in% want) {
         "Rows (order, dataset, variant: fold [95% CI]; null band; n):", rl), table = fo[, .(order, dataset, label, fold = f2(fold), lo = f2(lo), hi = f2(hi), null_lo = f2(null_lo), null_hi = f2(null_hi), n_pn, n_rn, robust_both)])
 }
 
-# ---- glomenrich: FIGURE 3p (ASB 2026-11-11) PN -> RN synapse NP-DCV enrichment, glomerulus by glomerulus -------------------------
+# ---- glomenrich: figure 3p: PN -> RN synapse NP-DCV enrichment, glomerulus by glomerulus ------------------------------------
 # Rows = glomeruli (uniglomerular PNs, sides pooled) qualifying in both datasets, ordered by the mean of the FAFB and BANC log2 folds;
 # point = pooled within-glomerulus fold (RN vs other T-bars of the same PNs), bar = 95% CI (PNs, then T-bars, resampled), FAFB / BANC
 # dodged, filled = CI excludes 1; left strip = odour scene of the glomerulus's receptor neurons (S14 key); asterisk = CI excludes 1
@@ -217,9 +217,9 @@ if ("glomenrich" %in% want) {
     both <- x[, .(both = all(lo > 1) || all(hi < 1)), by = .(glom, bandf)][both == TRUE]
     sc <- unique(x[, .(g, scene)]); sc[, hex := SCN(scene)]; sc <- sc[, .(bandf = factor(BANDN[bands], BANDN[bands])), by = .(g, scene, hex)]
     pd <- position_dodge(width = 0.6)
-    # S12 aesthetic review (ASB 2026-11-11): the odour-scene strip had no key on any built page (its S14 key is parked), so it
-    # gets one here, two lines at most; the dataset key gives way to it (a third key line would break the two-line rule; the
-    # FAFB / BANC hues are keyed in (d), (g), (h), (j) and (k) of the same page). House type ladder (was 5 pt throughout).
+    # The odour-scene strip gets its own key here, two lines at most; the dataset key gives way to it (a third key
+    # line would break the two-line rule; the FAFB / BANC hues are keyed in (d), (g), (h), (j) and (k) of the same page).
+    # House type ladder.
     SCL <- c(pheromone_volatile = "pheromone", fruity_volatile = "fruity", decaying_fruit_volatile = "decaying",
              yeasty_volatile = "yeasty", alcoholic_fermentation_volatile = "fermentation", aversive_volatile = "aversive",
              carbon_dioxide_volatile = "CO\u2082", none = "none")
@@ -246,8 +246,8 @@ if ("glomenrich" %in% want) {
     save_panel(p, name, w = slot_w(w_cols), h = h_print / S + 0.9, fig = FIG, h_main = h_print / S)
     list(x = x, both = both) }
   B3P <- Sys.getenv("GE_BAND", "az")
-  G30 <- fread(file.path(E, "al_pn_load_glom_rn_enrich30_set.csv"))$glom   # ASB 2026-11-11: >= 30 PN -> RN T-bars in both datasets
-  r3 <- draw_ge(B3P, "cell_dcv_al_glom_rn_enrich_combined", 9, as.numeric(Sys.getenv("GE_H", "1.90")), label_all = TRUE, gset = G30)   # S12 (2026-11-11 aesthetic review): 9/28 x 1.90 in
+  G30 <- fread(file.path(E, "al_pn_load_glom_rn_enrich30_set.csv"))$glom   # >= 30 PN -> RN T-bars in both datasets
+  r3 <- draw_ge(B3P, "cell_dcv_al_glom_rn_enrich_combined", 9, as.numeric(Sys.getenv("GE_H", "1.90")), label_all = TRUE, gset = G30)   # S12: 9/28 x 1.90 in
   r12 <- draw_ge(c("az", "peri", "peri_vol"), "cell_dcv_al_glom_rn_enrich_bands_combined", 20, 4.2, label_all = TRUE)
   rr <- fread(file.path(E, "al_pn_load_glom_rn_enrich_rho.csv")); cal <- fread(file.path(E, "al_pn_load_glom_rn_enrich_calib.csv")); scn <- fread(file.path(E, "al_pn_load_glom_rn_enrich_scene.csv"))
   CMPN <- c(lr_fafb = "FAFB left vs right", lr_banc = "BANC left vs right", fb_pooled = "FAFB vs BANC (sides pooled)")
@@ -274,22 +274,22 @@ if ("glomenrich" %in% want) {
         "Glomerulus folds:"), table = tb)
 }
 
-# ---- tdd: S12 / reviewer (ASB 2026-11-11, "active zone" check) own-DCV density around T-bar points, FAFB vs BANC ------------------
+# ---- tdd: S12: own-DCV density around T-bar points, FAFB vs BANC ("active zone" check) ---------------------------------------
 # a: AL synapse rows, NP-DCV g(r) (observed / uniform-in-cytoplasm expected) around each point definition: FAFB's single point; BANC
 #    presyn, row (X,Y,Z) and postsyn. b: the same for T-bar sites by class (RN, other, axon). c: RN / other within-PN fold by distance.
 # 50-nm bins to 1 um; bands = 95% CI over PNs. Source R/analysis/al_pn_load_tbar_dcv_distance.R.
 if ("tdd" %in% want) {
   T <- "data/derived/al_glom_lr/tbar_distance"; g <- fread(file.path(T, "al_tbar_distance_g.csv"))[set == "np" & b < 1000]; rf <- fread(file.path(T, "al_tbar_distance_rnfold.csv"))[set == "np" & b < 1000]
   g[, r := (b + 25) / 1000]; rf[, r := (b + 25) / 1000]
-  # tints of the dataset colours, mixed toward white from the palette (criterion 12: no hex at the call site; were #7FA7B8 /
-  # #B9CED7 / #F2B27E / #F7D6B9, the same lightness steps)
+  # tints of the dataset colours, mixed toward white from the palette (no hex at the call site; the same
+  # lightness steps as the dataset tints)
   tint <- function(col, f) grDevices::colorRampPalette(c(col, "white"))(101)[round(100 * f) + 1]
   PT <- c("FAFB point" = CF, "BANC presyn" = CB, "BANC row" = tint(CB, 0.45), "BANC postsyn" = tint(CB, 0.68))
   a <- g[cls == "al_row"][, lab := factor(fifelse(dataset == "fafb", "FAFB point", paste("BANC", point)), names(PT))]
-  # S12 (2026-11-11): 20/28. Aesthetic review (ASB 2026-11-11): house type ladder (was 5 pt throughout), one axis vocabulary
+  # S12: 20/28. House type ladder, one axis vocabulary
   # across the three plots (y: the same title for a and b, the page's RN / other wording for c; x: "distance from ..."), and
   # x titles as expressions so the wrapper keeps them on one line (they fit; the y titles wrap to two);
-  # every key at the bottom in at most two lines (were one-column stacks of four and six inside the plots); 1.60 in high.
+  # every key at the bottom in at most two lines; 1.60 in high.
   th <- theme_house(legend = "bottom") + theme(panel.grid = element_blank(), legend.key.spacing.x = grid::unit(3, "pt"))
   xs <- scale_x_continuous(breaks = c(0, 0.2, 0.5, 1), labels = c("0", "0.2", "0.5", "1"), limits = c(0, 1), expand = c(0, 0))
   YG <- "DCV density (\u00d7 uniform)"
@@ -348,7 +348,7 @@ if ("ladder" %in% want) {
     theme_house(legend = "bottom") + NOGRID +
     theme(legend.margin = margin(0, 0, 0, 0), legend.box.spacing = grid::unit(2, "pt"), legend.justification = "left",
           legend.location = "plot")
-  # figure 3m (ASB approved 2026-11-10, wording B): 6/28 of the page, row 2.2 in printed
+  # figure 3m: 6/28 of the page, row 2.2 in printed
   save_panel(p, "cell_dcv_glom_lr_ladder_combined", w = slot_w(6), h = 2.2 / S + 0.9, fig = FIG, h_main = 2.2 / S)
   tb <- pp[order(metric, rel, grp), .(readout = fifelse(metric == HM_EST, "RN fold (winsorised within-PN O/E, as 3m)", "other-T-bar load (log2 mean)"),
                                       relation = as.character(rel), dataset = grp, pairs, units, icc = f2(icc), lo = f2(lo), hi = f2(hi))]

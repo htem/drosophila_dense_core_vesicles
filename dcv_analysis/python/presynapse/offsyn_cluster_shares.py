@@ -6,18 +6,18 @@ The input of cell_dcv_cluster_share_by_type_fafb and cell_dcv_cargo_location_exe
 DCVs would then count as clustered arbour cargo, so the a5 detector also drops DCVs and cable within SOMA_EUC_UM of the
 soma centre.
 
-Rules, unchanged from the old tables (checked 2026-11-01: the old type table is exactly the per-neuron median over
-cell types with >= 3 neurons in the 4,111-neuron detector cohort, for n, hot_index and ext_frac):
+Rules (the type table is the per-neuron median over cell types with >= 3 neurons in the 4,111-neuron detector cohort,
+for n, hot_index and ext_frac):
   hot_index = clustered DCVs / arbour DCVs           (a5 `hot_index`)
   frac_extra = DCVs > 1 um from every own presynapse / arbour DCVs   (a5 n_pool / n_arbour)
   excess = hot_share - hot_share_cal_elig: the clustered share of the OFF-SYNAPSE pool minus the same share when that
     pool is re-placed on the neuron's own eligible cable at its observed calibre dependence (a5 `cal_elig` null);
-    the per-neuron effect size behind "clustered beyond chance" (ASB 2026-11-01: lead with excess over null).
+    the per-neuron effect size behind "clustered beyond chance" (excess over null leads).
   per type: median over neurons, types with >= 3 neurons; `pos` = share of the type's neurons with excess > 0.
 truncation_risk and known_peptidergic are TYPE annotations, independent of the soma rule.
 known_peptidergic = the type, or its cell type with a connectivity suffix `_x` stripped, carries any known_peptides in
 data/fafb/fafb_783_peptide_map.csv. It is read from that map for every type, so the panel follows the current ground
-truth (ASB 2026-11-05: cM09, Treese et al. 2026, is the only type that differs from fig4_type_phenotypes.csv).
+truth (cM09, Treese et al. 2026, is the only type that differs from fig4_type_phenotypes.csv).
 truncation_risk is DERIVED for every type from data/fafb/fafb_783_meta.feather: True when the type's majority FAFB
 super_class is one whose cable leaves the brain volume (AXON_LEAVES: motor, visceral_circulatory,
 endocrine; sensory, which is axon-only; and, because FAFB is brain-only, descending and ascending). 3 of 844 types
@@ -37,7 +37,7 @@ RV = os.path.join(REPO, "data/derived")
 MIN_N = 3
 META = os.path.join(REPO, "data", "fafb", "fafb_783_meta.feather")
 PEPMAP = os.path.join(REPO, "data", "fafb", "fafb_783_peptide_map.csv")
-# ASB 2026-11-19: cable leaves the volume for motor, visceral_circulatory and endocrine types in both datasets; sensory
+# Cable leaves the volume for motor, visceral_circulatory and endocrine types in both datasets; sensory
 # neurons are axon-only in both; descending and ascending leave only the FAFB brain volume. FAFB has no "endocrine"
 # super_class (kept for the rule's sake) but does have sensory_ascending / sensory_descending.
 AXON_LEAVES = {"motor", "visceral_circulatory", "endocrine", "sensory", "sensory_ascending", "sensory_descending",

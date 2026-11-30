@@ -1,10 +1,9 @@
 ## Are the FAFB whole-cell DCV classes enriched in particular compartments? (figure 2 / S8 panel)
 ## Heatmap of log2 observed/expected detections per DCV class x compartment feature (soma, primary
 ## neurite, linker, dendrite, axon, near own presynapse, far from own postsynapse), NP classes only, each
-## scored against NP-DCVs in the same neurons (ASB 2026-10-02, 2026-10-05; 2026-11-07: "Figure 3 analysis
-## should all be on NP-DCVs, inc. its supps"). The producer also writes the non-NP classes and two pooled
-## rows scored against EVERY detection; this panel drops them (a pooled NP row against an NP-only
-## baseline is 1x by construction). The expectation is class-blind and built WITHIN each neuron, so a
+## scored against NP-DCVs in the same neurons. The producer also writes the non-NP classes and two pooled
+## rows scored against every detection; this panel drops them (a pooled NP row against an NP-only
+## baseline is 1x by construction). The expectation is class-blind and built within each neuron, so a
 ## class common in axon-heavy neurons is not called axonal for that. Dot = same sign in >= CC_REPRO of neurons.
 ## Draws only; compute is O2 script figure5cell_class_compartments.py --score-by-group, which writes
 ## data/derived/dcv_appearance/cell_class_compartments_bygroup.{csv,json}.
@@ -49,7 +48,7 @@ build_figure6_cell_compartments <- function(slot_in = 3.3, h_main = 5.2,
   for (k in c("diverging_low", "diverging_high", "highlight"))
     if (!k %in% names(paper.cols)) stop("palette key '", k, "' missing from settings/paper_colours.csv")
 
-  # NP classes only, each against NP-DCVs in the same neurons (ASB 2026-11-07)
+  # NP classes only, each against NP-DCVs in the same neurons
   n_drop <- sum(t$level != "class" | t$group != "np")
   t <- t %>% filter(level == "class", group == "np")
   if (!nrow(t)) stop("no NP class rows in ", CC_BYGROUP)
@@ -95,7 +94,7 @@ build_figure6_cell_compartments <- function(slot_in = 3.3, h_main = 5.2,
            format(j$n_detections_np, big.mark = ","), j$n_classes_np, format(j$n_neurons, big.mark = ","),
            j$min_detections_per_neuron, format(er$n_neurons, big.mark = ","), 100 * CC_REPRO, lr_r)) +
     theme_paper() +
-    # text at the theme_paper() base, not 8.5 (S13 review 2026-11-04: ~5.3 pt on the page beside ~6.9 pt neighbors);
+    # text at the theme_paper() base, matching neighbouring panels;
     # strips plain like (a) and (e) on the same page
     theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5, lineheight = 0.85),
           axis.line = element_blank(), axis.ticks = element_blank(), panel.grid.major = element_blank(),

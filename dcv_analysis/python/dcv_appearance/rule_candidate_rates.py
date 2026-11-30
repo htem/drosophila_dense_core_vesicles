@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 2(a): per-region detection rates for every candidate transcriptomic rule.
 
-Rules (ASB, 2026-09-28): fate (dimm, CrebA), cargo (any neuropeptide, Nplp1), processing (amon, svr, Phm,
+Rules: fate (dimm, CrebA), cargo (any neuropeptide, Nplp1), processing (amon, svr, Phm,
 Pal1, Pal2, 7B2), vesicle (IA-2), release (Cadps). Every rate is computed here, from each region's own
 per-cell cache, thinned to one DEPTH_TARGET (2,817 UMI), with cell count and source file recorded per row,
 so the rules are one statistic at one depth.
@@ -41,7 +41,7 @@ if len(PANEL) < 40:
 print(f"canonical neuropeptide panel: {len(PANEL)} genes")
 
 # The single-gene rules, in ONE list so the three arms cannot diverge.
-# svr and Phm added (ASB, 2026-09-28): with amon they complete proPDF maturation (Lee et al. 2023,
+# svr and Phm: with amon they complete proPDF maturation (Lee et al. 2023,
 # PMID 37364299: Amon makes the dibasic cut, SVR trims the basic residues, PHM amidates), so the panel
 # reports whether a cell can FINISH processing a precursor, not just start.
 # Cadps, IA-2 and Pal1 are the only genes in all three caches that are neither a peptide nor already scored;

@@ -22,12 +22,12 @@
 #       DIR/synapse_load_audit_<ds>_pn_al_synapses.csv.gz one row per PN AL presynapse x point kind
 #       DIR/synapse_load_audit_<ds>_dnn_quantiles.csv     per class x point x detection set: d_nn quantiles, base rate
 #   --stage merge --in data/derived/synapse_load --out data/derived/synapse_load [--pn-dir data/cache/synapse_load]
-#       (laptop; the compute outputs are copied to --in, the per-synapse files (FAFB 18 MB, BANC 203 MB) to the
+#       (local; the compute outputs are copied to --in, the per-synapse files (FAFB 18 MB, BANC 203 MB) to the
 #       gitignored --pn-dir)
 #       synapse_load_parity.csv               the FAFB/BANC parity table
 #       synapse_load_al_fold_variants.csv     pooled PN->RN fold under each definition, 95% CI over PNs
 #       synapse_load_al_type_repro.csv        type-level connection fold: left-right and FAFB-BANC rho
-#   --stage local_vintage                   (laptop) data/derived/synapse_load/synapse_load_local_np_vintage.csv
+#   --stage local_vintage                   (local) data/derived/synapse_load/synapse_load_local_np_vintage.csv
 suppressMessages({ library(dplyr); library(arrow) })
 source("R/process/synapse_dcv_load.R")
 
@@ -191,7 +191,7 @@ if (STAGE == "merge") {
       dplyr::left_join(cn %>% dplyr::group_by(dataset) %>% dplyr::summarise(n_sites_300 = dplyr::n_distinct(tbar300), .groups = "drop"), by = "dataset"),
     file.path(OUT, "synapse_load_tbar_sites.csv"), row.names = FALSE)
 
-  # ---- definitions (pair unit). Bands: 1 active zone <= 200 nm; 2 perisynaptic 200-1000 nm (ASB 2026-11-08)
+  # ---- definitions (pair unit). Bands: 1 active zone <= 200 nm; 2 perisynaptic 200-1000 nm
   .v <- function(g, col) if (col %in% names(g)) g[[col]] else rep(NA_real_, nrow(g))
   defs <- list(
     b1_occupancy = function(g) .v(g, "b1_np") >= 1,            b1_mean = function(g) .v(g, "b1_np"),
@@ -273,7 +273,7 @@ if (STAGE == "merge") {
 }
 
 if (STAGE == "local_vintage") {
-  # Laptop only. Is the local FAFB per-detection table (data/fafb/fafb_783_cell_dcv_v2_detections.parquet, the
+  # Local only. Is the local FAFB per-detection table (data/fafb/fafb_783_cell_dcv_v2_detections.parquet, the
   # 10-21 NP carve-out) close enough to the figure-3 cut033 NP call to stand in for it? Compares per-neuron counts
   # with data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (O2 script np_count_cable_per_neuron.py, cut033).
   #   --stage local_vintage  -> data/derived/synapse_load/synapse_load_local_np_vintage.csv

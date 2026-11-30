@@ -1,45 +1,44 @@
 # DCV density along each sensory modality's influence axis (BANC) -- in support of Figure 4.
 #
-# ASB 2026-10-23: "Are particular sensory systems more or less DCV-dense? ... use adjusted influence to
-# rank-order all downstream non-afferent cells in the BANC, how does this correlate with DCV-density /
-# what is the shape of DCV-density along these axes? I expect vision for example to be DCV-poor early,
-# and get denser, whereas gustation will be dense early."
+# Are particular sensory systems more or less DCV-dense? Adjusted influence rank-orders all downstream
+# non-afferent BANC cells per modality; the panels show how DCV density varies along each axis (e.g. vision
+# DCV-poor early and denser later, gustation dense early).
 #
-# INPUT  data/banc/sensory_modality_influence_all_targets_silenced.parquet
+# Input  data/banc/sensory_modality_influence_all_targets_silenced.parquet
 #        (R/process/sensory_modality_rank_influence.R: one silenced channel per afferent cell_function)
 #        banc.dcv (R/startup/load_light.R): per-neuron soma DCV density, NP classes (banc_soma_dcv_density)
-#        data/thresholds/peptidergic_threshold.rds: the BANC DCV-rich cut (plateau start, 2026-10-23)
-# AXIS   For modality m, every non-afferent neuron with a DCV score is ranked by adjusted influence from m,
+#        data/thresholds/peptidergic_threshold.rds: the BANC DCV-rich cut (plateau start)
+# Axis   For modality m, every non-afferent neuron with a DCV score is ranked by adjusted influence from m,
 #        most influenced first, and binned into RANK_BINS equal-count bins. Neurons m cannot reach at all
 #        (influence 0) are reported, not binned.
-# READOUT per bin: the share of neurons belonging to DCV-rich cell types (type median > cut), and the median
+# Readout per bin: the share of neurons belonging to DCV-rich cell types (type median > cut), and the median
 #        soma density. Per modality: Spearman of adjusted influence with density over neurons, and over cell
 #        types (type medians of both).
-# BASELINES (so a modality's shape is not just "near sensory input"):
+# Baselines (so a modality's shape is not just "near sensory input"):
 #   all-modality  the same profile with neurons ranked by their mean adjusted influence over all modalities
 #                 (grey line in every facet);
-#   specificity   neurons ranked by adjusted influence from m MINUS their mean over the other modalities,
+#   specificity   neurons ranked by adjusted influence from m minus their mean over the other modalities,
 #                 so the axis is "nearer to m than to the rest" (review table + supplement panel).
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); build_sensory_rank_dcv()
 # Writes data/derived/influence/sensory_rank_dcv_{profile,summary}.csv and panels sensory_rank_dcv_{profile,rho,spec}_banc.
 #
-# INPUT SWITCH (2026-10-24; ASB: "where are the internal sensors, like ISN and the aorta sensory neurons? May be useful
-# to separate by body_part"). build_sensory_rank_dcv("region") reads the cell_function x body-region run
-# (DCV_MODALITY_GROUPING=function_region: 29 channels "function | region | internal/external", >= 4 seeds in the graph)
+# Input switch: build_sensory_rank_dcv("region") separates channels by body region, so internal sensors (ISN,
+# aorta sensory neurons) appear on their own. It reads the cell_function x body-region run
+# (DCV_MODALITY_GROUPING=function_region: channels "function | region | internal/external")
 # and writes everything with the suffix _region: data/derived/sensory_rank_dcv_region_{profile,summary}.csv, panels
 # sensory_rank_dcv_{rho,profile,spec}_banc_region (+ _all: every channel, review only) in figures/figure_6/links.
-# Differences from the 11-channel run that matter for reading it:
-#   * the baseline ("mean of all channels") and the specificity "others" now average 29 channels, so a modality split
-#     over many regions (tactile: 7) weighs more in the mean, and a region channel's specificity is measured against
-#     the same modality's other regions too;
+# Points that matter for reading it:
+#   * the baseline ("mean of all channels") and the specificity "others" average every channel, so a modality split
+#   over many regions (tactile: 7) weighs more in the mean, and a region channel's specificity is measured against
+#   the same modality's other regions too;
 #   * the summary carries the seed coverage: labelled neurons per channel, how many are in the influence graph, and
-#     the labelled groups that never became a channel (fewer than 4 seeds in the graph; CB0991 aorta is one).
-# 2026-10-24 (ASB: "We need to add in the aorta, and other small groups"): every labelled channel with >= 1 seed in the
-# graph is solved (35 channels; was 29 at >= 4 seeds). The six new ones are CB0991 aorta (2 seeds), AC thermosensory
-# hemolymph (3) and four external 2-seed channels; one of those, proprioception | abdomen (SNpp54), reaches no target
-# (no outgoing edge of >= 5 synapses; in the graph only as a postsynaptic partner), so 34 are ranked, 5 of them flagged in the rho panel (open point,
-# "n = k") and the sidecar. gustatory | hemolymph (1 labelled neuron, every edge < 5 synapses) is not in the graph.
+#   the labelled groups that never became a channel.
+# Every labelled channel with >= 1 seed in the graph is solved (35 channels), including CB0991 aorta (2 seeds), AC
+# thermosensory hemolymph (3) and four external 2-seed channels; one of those, proprioception | abdomen (SNpp54),
+# reaches no target (no outgoing edge of >= 5 synapses; in the graph only as a postsynaptic partner), so 34 are
+# ranked, 5 of them flagged in the rho panel (open point, "n = k") and the sidecar. gustatory | hemolymph (1
+# labelled neuron, every edge < 5 synapses) is not in the graph.
 # Supplement layout (29 facets do not read at page width): every internal-organ channel, plus each external modality's
 # largest body region (by seeds), in two blocks of five columns; the other external channels are in the table and in
 # the review-only _all panel.
@@ -48,16 +47,15 @@ SRD_INPUTS <- list(
   modality = list(path = "data/banc/sensory_modality_influence_all_targets_silenced.parquet", suffix = "", fig = "figure_6"),
   region   = list(path = "data/banc/sensory_modality_region_influence_all_targets_silenced.parquet", suffix = "_region",
                   fig = "figure_5"))
-SRD_IN <- SRD_INPUTS$modality$path   # the 2026-10-23 name, kept for callers
+SRD_IN <- SRD_INPUTS$modality$path   # alias kept for callers
 SRD_BINS <- 20L
-SRD_MIN_SEED <- 1L                   # sensory_modality_rank_influence.R, function_region grouping (4 -> 1, 2026-10-24)
+SRD_MIN_SEED <- 1L                   # sensory_modality_rank_influence.R, function_region grouping
 SRD_FLAG_SEED <- 4L                  # channels with fewer seeds are solved but flagged: open point (rho), dagger (profiles); counts in the sidecar
 # Shared rho axis for the twin lollipops of the afferent page, (d) here and (f) efferent_rank_dcv_rho_banc
 # (panels_efferent_rank_dcv.R): both read this so the two x ranges match. Set by srd_rho_limits().
 srd_rho_limits <- function(...) {
   v <- unlist(list(...)); v <- v[is.finite(v)]
-  # 0.17 / 0.12 of padding held the value-on-mark labels; those were dropped (aesthetic review 2026-11-04), so only
-  # the point needs room
+  # the point needs room (no value-on-mark labels)
   c(min(-0.05, min(v)) - 0.04, max(0.05, max(v)) + 0.04)
 }
 SRD_PAGE_W <- if (exists("PAGE_W")) PAGE_W else 6.85
@@ -66,10 +64,10 @@ SRD_RHO_SLOT_IN <- SRD_PAGE_W * 3.5 / 12
 # h_main, saved inches. Tall enough that the 35 / 30 row names print at 6 pt, not the 5 pt dense size, and
 # 8.6 so (d) and (e) span the height of (b) (5.4 in printed)
 SRD_RHO_H <- 8.6
-SRD_SUP_NCOL <- 6L                   # S17 (a) and (b): one tile width on the page (style review 2026-11-09)
+SRD_SUP_NCOL <- 6L                   # S17 (a) and (b): one tile width on the page
 SRD_SUP_ROW_H <- 1.25                # saved inches per facet row in S17 (a) and (b); 1.05 / 0.95 gave ~0.2 in plots
 SRD_SUP_FIXED_H <- 0.75              # block headings, x title and key
-SRD_STRIP_WRAP <- 18L                # strwrap width: strip lines of <= 17 characters (19 -> 18, 2026-11-11: "neurohemal complex" clipped at 18)
+SRD_STRIP_WRAP <- 18L                # strwrap width: strip lines of <= 17 characters ("neurohemal complex" clips at 18)
 SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the review-only _all panels)
 # > SRD_DENSE_ROWS rows: row names and values at the dense size (dense labels for long name lists)
 .srd_dense_rows <- function(g) {
@@ -81,9 +79,9 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
   path <- SRD_INPUTS[[input]]$path
   stopifnot(!is.null(path), file.exists(path))
   inf <- arrow::read_parquet(path) %>% dplyr::mutate(root_id = as.character(.data$root_id))
-  # A channel can be solved yet reach no target (2026-10-24: proprioception | abdomen, SNpp54, 2 seeds that are in the
-  # graph only as postsynaptic partners -- no outgoing edge of >= 5 synapses): no rank, no rho. Removed here, before the all-channel baseline
-  # and specificity means, and reported with the dropped groups.
+  # A channel can be solved yet reach no target (proprioception | abdomen, SNpp54: 2 seeds that are in the
+  # graph only as postsynaptic partners, with no outgoing edge of >= 5 synapses): no rank, no rho. Removed here,
+  # before the all-channel baseline and specificity means, and reported with the dropped groups.
   unreached <- inf %>% dplyr::group_by(.data$modality) %>% dplyr::summarise(r = any(.data$influence_raw > 0), .groups = "drop") %>%
     dplyr::filter(!.data$r) %>% dplyr::pull(.data$modality)
   inf <- inf %>% dplyr::filter(!(.data$modality %in% unreached))
@@ -132,7 +130,7 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
                      cell_types = paste(names(sort(table(.data$cell_type), decreasing = TRUE)), collapse = ";"), .groups = "drop")
 }
 
-# Does the internal / external split separate on rho? Permute the site LABELS over channels (not channel pairs);
+# Does the internal / external split separate on rho? Permute the site labels over channels (not channel pairs);
 # statistic = median rho of internal channels minus median of external. Two-sided.
 .srd_site_perm <- function(sm, col = "rho_type", n_perm = 10000L, seed = 1L) {
   v <- sm[[col]]; s <- sm$site == "internal"
@@ -145,7 +143,7 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
 }
 
 sensory_rank_dcv_tables <- function(input = "modality") {
-  # (2026-10-24) the < 4-seed channels are flagged downstream; nothing here filters on seed number
+  # the < 4-seed channels are flagged downstream; nothing here filters on seed number
   D <- .srd_data(input); x <- D$x; sfx <- SRD_INPUTS[[input]]$suffix
   base <- x %>% dplyr::distinct(.data$root_id, .keep_all = TRUE) %>% dplyr::select(-"modality") %>%
     tidyr::crossing(modality = unique(x$modality)) %>% dplyr::mutate(adjusted_influence = .data$all_mean)
@@ -208,8 +206,8 @@ sensory_rank_dcv_tables <- function(input = "modality") {
   named <- c(`interoceptive | hemolymph` = "ISN (hemolymph)", `aorta | aorta` = "aorta (CB0991)",
              `visceral_chemosensation | uterus` = "SPSN (uterus)", `thermosensory | hemolymph` = "AC neurons (hemolymph)")
   vapply(strsplit(m, " | ", fixed = TRUE), function(p) {
-    # the region VALUE in data/reference/sensory_body_region.csv is UK "haemolymph"; the display is US (Cell). Normalise
-    # before the lookup, or the US keys above miss and ISN drops out (2026-11-01: .srd_numbers_proposed died on it).
+    # the region value in data/reference/sensory_body_region.csv is UK "haemolymph"; the display is US. Normalise
+    # before the lookup, or the US keys above miss and ISN drops out.
     p[2] <- sub("haemolymph", "hemolymph", p[2], fixed = TRUE)
     key <- paste(p[1], p[2], sep = " | ")
     if (key %in% names(named)) return(unname(named[key]))
@@ -227,14 +225,11 @@ sensory_rank_dcv_tables <- function(input = "modality") {
 }
 
 SRD_SITE_LEVELS <- c(internal = "internal organ", external = "external surface")
-# Internal organ in the palette's VISCERAL key, not house accent (aesthetic review 2026-11-04): accent is the DCV
-# gold-brown, which marks DCV identity and the threshold, and on the afferent page it coloured both "internal organ" here
-# and "neurosecretory" in (f). Beige is what (a) and (d) give visceral afferents, and (f) gives neurosecretory cells
-# (super class visceral / circulatory): one hue, one meaning on the page -- the visceral side.
-# REJECTED (review 2026-11-04, second pass): a separate key for "internal organ". The beige IS the palette's
-# visceral_circulatory key, and the internal-organ channels are the visceral afferents (a, b, d) colour with it; the
-# (e) legend entry says so. The external-surface dark grey (house mark_dark, paper_colours dark_grey) is a neutral contrast class, not
-# proprioception's black.
+# Internal organ in the palette's visceral key, not the house accent (accent is the DCV gold-brown: DCV
+# identity and the threshold). Beige is what (a) and (d) give visceral afferents, and (f) gives neurosecretory
+# cells (super class visceral / circulatory): one hue, one meaning on the page, the visceral side; the (e) legend
+# entry says so. The external-surface dark grey (house mark_dark, paper_colours dark_grey) is a neutral contrast
+# class, not proprioception's black.
 .srd_site_cols <- function() c(`internal organ` = paper_col("visceral_circulatory"), `external surface` = house_col("mark_dark"))
 
 # One block of profile facets. `p` has columns modality (factor, display labels), rank_mid, rich_pct, line (factor).
@@ -244,17 +239,17 @@ SRD_SITE_LEVELS <- c(internal = "internal organ", external = "external surface")
     # show.legend = TRUE: every key is drawn even in a block without that level, so the blocks' keys are identical
     # and are collected into one
     ggplot2::geom_line(linewidth = 0.45, show.legend = TRUE) +
-    # strip_wrap: two-line strips for names longer than one 6-column tile (S19 a and b, 2026-11-09)
+    # strip_wrap: two-line strips for names longer than one 6-column tile (S19 a and b)
     { if (is.null(strip_wrap)) ggplot2::facet_wrap(~ modality, ncol = ncol) else
         ggplot2::facet_wrap(~ modality, ncol = ncol, labeller = ggplot2::label_wrap_gen(width = strip_wrap)) } +
     ggplot2::scale_colour_manual(values = values, limits = names(values), name = NULL, guide = guide_house_keys(), drop = FALSE) +
     # the end labels are centred on 0 and 100; 10 rank units of padding keep "least" inside its own facet
-    # (it was clipped on the right-hand facet and touched the next facet's "most")
+    # and clear of the next facet's "most"
     ggplot2::scale_x_continuous(breaks = c(0, 50, 100), labels = c("most", "50", "least"), expand = ggplot2::expansion(add = 10)) +
-    # breaks every 20 (0, 20, 40): breaks_pretty(n = 3) still returned five (0-40 by 10), which overprinted on the
-    # ~0.2 in facets of S19 (style review 2026-11-09)
+    # breaks every 20 (0, 20, 40): breaks_pretty(n = 3) returns five (0-40 by 10), which overprint on the
+    # ~0.2 in facets of S19
     ggplot2::scale_y_continuous(limits = c(0, NA), breaks = scales::breaks_width(20), expand = ggplot2::expansion(mult = c(0.02, 0.05))) +
-    # y: whose share it is ("downstream" in S19a, "upstream" in S19b; style review 2026-11-09, criterion 16)
+    # y: whose share it is ("downstream" in S19a, "upstream" in S19b)
     ggplot2::labs(x = xlab, y = ylab, title = title) +
     theme_house()
   if (!is.null(title)) attr(g, "dcv_keep_labels") <- TRUE   # the block heading is data, keep it in _main
@@ -273,7 +268,7 @@ panel_sensory_rank_profile <- function(t, axis = "modality", layout = "supplemen
     vals <- c(`this modality` = unname(paper.cols[["dcv_detection"]]), `all modalities` = house_col("context"))
     return(.srd_profile_facets(p, overall, vals, xlab, ncol = ceiling(length(ord) / 2)))
   }
-  # REGION: the channel's line takes its site colour (as in the rho panel); grey = mean of all channels.
+  # Region: the channel's line takes its site colour (as in the rho panel); grey = mean of all channels.
   site <- stats::setNames(SRD_SITE_LEVELS[t$sm$site], t$sm$modality)
   vals <- c(.srd_site_cols(), `mean of all channels` = house_col("context"))
   mk <- function(mods) t$prof %>% dplyr::filter(.data$modality %in% mods, .data$axis %in% c(!!axis, "all-modality baseline")) %>%
@@ -284,9 +279,9 @@ panel_sensory_rank_profile <- function(t, axis = "modality", layout = "supplemen
     return(.srd_profile_facets(mk(mods), overall, vals, xlab, ncol = 6) +
              ggplot2::facet_wrap(~ modality, ncol = 6, labeller = ggplot2::label_wrap_gen(width = 16)))
   }
-  # 6 columns, as S19b (style review 2026-11-09: one tile width on the page; the external block fills two rows of 6
-  # instead of leaving "visual, eye" alone on a third), names longer than a tile on two strip lines. The block heading
-  # is the block's name only; the selection rule (each modality's largest body region) is in the legend and sidecar.
+  # 6 columns, as S19b (one tile width on the page; the external block fills two rows of 6), names longer than a
+  # tile on two strip lines. The block heading is the block's name only; the selection rule (each modality's largest
+  # body region) is in the legend and sidecar.
   sel <- srd_supplement_channels(t$sm); nc <- SRD_SUP_NCOL
   yl <- "DCV-rich downstream neurons (%)"
   a <- .srd_profile_facets(mk(sel$internal), overall, vals, xlab, ncol = nc, title = "internal organs", ylab = yl,
@@ -310,13 +305,13 @@ srd_supplement_channels <- function(sm) {
 }
 
 # value-on-mark: two significant figures, true minus sign; flag "#" keeps a trailing zero ("0.20", not "0.2" beside
-# "0.22"; aesthetic review 2026-10-27)
-# (trimws: formatC and format() pad a vector to a common width, which pushed hjust-anchored labels off their dots)
+# "0.22")
+# (trimws: formatC and format() pad a vector to a common width, which pushes hjust-anchored labels off their dots)
 .srd_value_fmt <- function(v) trimws(house_minus(trimws(formatC(v, format = "fg", digits = 2, flag = "#"))))
 
 panel_sensory_rank_rho <- function(t, lim = NULL) {
   # channels with < SRD_FLAG_SEED seeds: open point (drawn over the filled one); their seed counts are in the stats
-  # sidecar, not the row name (ASB panel rule, no n on panels; style review 2026-11-09)
+  # sidecar, not the row name (no n on panels)
   t$sm$row_lab <- .srd_label(t$sm$modality)
   s <- t$sm %>% dplyr::arrange(.data$rho_type) %>% dplyr::mutate(modality = factor(.data$modality, .data$modality, .data$row_lab))
   # house_lollipop draws its own zero line and flips: x = category, y = value (shown horizontal). Ordered by rho;
@@ -327,14 +322,12 @@ panel_sensory_rank_rho <- function(t, lim = NULL) {
   if (!identical(t$input, "region"))
     return(house_lollipop(s, modality, rho_type, value_fmt = .srd_value_fmt) +
              ggplot2::labs(x = NULL, y = "Spearman \u03c1 (influence vs DCV density)") + y_scale)
-  # REGION: internal-organ channels in the visceral colour. NO value-on-mark labels (aesthetic review 2026-11-04): the
-  # axis reads them, the colored text repeated the point color, and the values are in the stats sidecar.
+  # Region: internal-organ channels in the visceral colour. No value-on-mark labels: the axis reads them and
+  # the values are in the stats sidecar.
   s$site_lab <- factor(SRD_SITE_LEVELS[s$site], SRD_SITE_LEVELS)
-  # Channels the Results text names (Theresa, Doc comment 2026-11-03: highlight what the text mentions): pharynx, gut,
-  # reproductive tract, uterus, aorta and hemolymph against vision, proprioception and hearing. Their row names are
-  # BOLD (style review 2026-11-09: the pale bands behind the rows were the paper's only background shading, and the
-  # style standard has none; bold is the house mark for focus types). The 2026-11-04 objection, that bold marks a
-  # DCV-rich type in (a), is accepted as the cost: the legend says what bold means here.
+  # Channels the Results text names: pharynx, gut, reproductive tract, uterus, aorta and hemolymph against
+  # vision, proprioception and hearing. Their row names are bold (bold is the house mark for focus types; no
+  # background shading). Bold marks a DCV-rich type in (a), so the legend says what bold means here.
   named <- "pharynx|gut|repro\\.|uterus|aorta|hemolymph|^visual|proprioception|auditory"
   g <- house_lollipop(s, modality, rho_type, colour = site_lab, values = FALSE, legend = "bottom")
   g <- g + ggplot2::scale_x_discrete(limits = levels(s$modality)) +
@@ -349,9 +342,8 @@ panel_sensory_rank_rho <- function(t, lim = NULL) {
   g <- g + ggplot2::theme(legend.location = "plot", legend.justification = "left")
   g +
     ggplot2::scale_colour_manual(values = .srd_site_cols(), name = NULL, guide = guide_house_keys()) +
-    # the two quantities rho relates, as the 11-channel branch says (aesthetic review 2026-11-04). Second pass: "Spearman
-    # rho (influence vs DCV density)", not the formula-like "rho, influence vs DCV density"; where it does not fit one line
-    # wrap_axis_titles breaks at the bracket, so each line reads on its own.
+    # the two quantities rho relates, as the 11-channel branch says: "Spearman rho (influence vs DCV density)";
+    # where it does not fit one line wrap_axis_titles breaks at the bracket, so each line reads on its own.
     ggplot2::labs(x = NULL, y = "Spearman \u03c1 (influence vs DCV density)") + y_scale +   # key: one line below the axis
     # right-aligned to the axis end, so its wider second line runs left under the row names instead of off the canvas
     ggplot2::theme(axis.title.x = ggplot2::element_text(hjust = 1))
@@ -374,14 +366,14 @@ build_sensory_rank_dcv <- function(input = "modality") {
   invisible(t)
 }
 
-# REGION BUILD (29 channels). Main: the rho lollipop at half page width (~3.4 in printed). Supplement: the influence
+# Region build (29 channels). Main: the rho lollipop at half page width (~3.4 in printed). Supplement: the influence
 # and specificity profiles in the internal / largest-external layout. Review only: the same profiles for all channels.
 .srd_build_region <- function(t = NULL, lim = NULL) {
   if (is.null(t)) t <- sensory_rank_dcv_tables("region"); fig <- SRD_INPUTS$region$fig; dir <- file.path("figures", fig, "links")
   sel <- srd_supplement_channels(t$sm); n_sup <- length(sel$internal) + length(sel$external)
-  # S19(a) and (b) share this height rule so their tiles match (style review 2026-11-09)
+  # S19(a) and (b) share this height rule so their tiles match
   h_sup <- SRD_SUP_ROW_H * (ceiling(length(sel$internal) / SRD_SUP_NCOL) + ceiling(length(sel$external) / SRD_SUP_NCOL)) + SRD_SUP_FIXED_H
-  # (2026-10-24) the twin of (f): shared rho axis when the efferent summary exists, saved at (d)'s page slot
+  # the twin of (f): shared rho axis when the efferent summary exists, saved at (d)'s page slot
   # build_rank_dcv_twins() (panels_efferent_rank_dcv.R) passes the shared limits; alone, (d) takes its own range
   save_panel(panel_sensory_rank_rho(t, lim = lim), "sensory_rank_dcv_rho_banc_region", house_w(SRD_RHO_SLOT_IN), SRD_RHO_H,
              fig = fig, h_main = SRD_RHO_H)
@@ -426,9 +418,9 @@ build_sensory_rank_dcv <- function(input = "modality") {
   invisible(t)
 }
 
-# PROPOSED numbers.csv rows (numbers.csv and R/text/numbers*.R are owned elsewhere; this file is for that owner).
+# numbers.csv rows for this panel, written for R/text/numbers*.R to merge.
 .srd_numbers_proposed <- function(t) {
-  sm <- t$sm; pt <- t$perm$type; ps <- t$perm$type_spec; f2 <- function(v) sprintf("%.2f", v)   # ASCII, as numbers.csv stores them
+  sm <- t$sm; pt <- t$perm$type; ps <- t$perm$type_spec; f2 <- function(v) sprintf("%.2f", v)   # Ascii, as numbers.csv stores them
   fp <- function(p) formatC(p, format = "g", digits = 2); r <- function(lab) sm$rho_type[sm$label == lab]
   ao <- sm[sm$modality == "aorta | aorta | internal", ]
   top <- sm[which.max(sm$rho_type), ]; bot <- sm[which.min(sm$rho_type), ]

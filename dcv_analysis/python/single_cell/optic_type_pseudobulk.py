@@ -3,7 +3,7 @@
 
 Kurmangaliyev GSE156455, streamed from the raw matrix. The unit is the cell type, renamed to
 connectome nomenclature via cell_types_V1.1a.tsv (Matsliah first, as percell_machinery_brain_optic.R
-does), so a per-type DCV column can join. Genes = np_gene_families.csv plus expression_added_genes.csv (2026-11-14).
+does), so a per-type DCV column can join. Genes = np_gene_families.csv plus expression_added_genes.csv.
 
 Inputs : <singlecell_root>/GSE156455_kurmangaliyev_2020_et_al/GSE156455_{matrix,features,barcodes,metadata}_main*
          data/derived/dcv_appearance/np_gene_families.csv
@@ -39,9 +39,7 @@ MIN_CELLS = 20
 
 def gene_set():
     """The genes the co-expression grid (S7b) draws: the family table, plus the genes added to it
-    (data/derived/single_cell/expression_added_genes.csv: the S4e volcano hits and the other added rows). Until 2026-11-14 this
-    was the family table AND the cord arm only, so the S4e block and CtsB1/Rab3 were never measured here and
-    drew as hatched 'not measured' cells in the optic-lobe facet (ASB 2026-11-14). A gene the atlas does not
+    (data/derived/single_cell/expression_added_genes.csv: the S4e volcano hits and the other added rows). A gene the atlas does not
     carry is named by the resolver and left out."""
     fam = {r["gene"] for r in csv.DictReader(open(FAM))}
     added = {r["gene"] for r in csv.DictReader(open(ADDED))}

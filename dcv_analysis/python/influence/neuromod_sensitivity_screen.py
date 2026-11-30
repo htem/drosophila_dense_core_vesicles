@@ -3,7 +3,7 @@ on the pin and the gain.
 
 Everything except PIN and GAIN is imported from the production screen (neuromod_screen_unsigned.build /
 partners, influence_common's silencing and row gain), not re-typed. Statistic: sum_abs_pp, summed |change|
-in the 13 modality shares of the readout's drive (panel h draws sum_abs_pp / 2). No matched null (not wanted).
+in the 13 modality shares of the readout's drive (panel h draws sum_abs_pp / 2). No matched null.
 Grid: pin {0.75, 0.851677, 0.95, 0.99} x gain {1.1583, 1.3416, 1.5540} (1.1583^k); the main setting is read
 from data/derived/influence/neuromod_screen_final_unsigned_sil.csv, not re-solved.
 Stability before any solve: radii scale linearly with the pin. Types BOUNDED in the production radius record

@@ -2,18 +2,18 @@
 # parallel to the soma of a neighbouring neuron without a synaptic connection.
 #
 # Panels
-#   cell_dcv_s11_cb2919_soma_contact_fafb      ~10/24 x 1.8 in. CB2919, right and left (ASB's FlyWire states 4576848520937472 /
+#   cell_dcv_s11_cb2919_soma_contact_fafb      ~10/24 x 1.8 in. CB2919, right and left (FlyWire states 4576848520937472 /
 #       5910288948264960 + 5528453084872704), same scale and projection rule: FlyWire v783 meshes within 9 um of the CB2919
-#       soma centre, CB2919 pink, the neuron(s) ASB highlighted in his states orange / teal, every other neuron whose SOMA lies
+#       soma centre, CB2919 pink, the highlighted neuron(s) orange / teal, every other neuron whose soma lies
 #       within 100 nm of a CB2919 process light grey; NP-DCVs of the mesh-confirmed processes gold; dashed circle = survey soma
 #       surface. View: the plane holding the CB2919 soma centre, the highlighted soma centre and z.
-#       Each neuron is a translucent silhouette with an opaque rim (CSC_ALPHA; ASB 2026-11-29), so processes over or behind a soma show.
+#       Each neuron is a translucent silhouette with an opaque rim (CSC_ALPHA), so processes over or behind a soma show.
 #   cell_dcv_s11_cytoneme_apposition_matrix_fafb   ~14/24 x 1.8 in. Source cell types with mesh-confirmed processes (top rows) x
 #       cell types whose soma lies within 100 nm of those processes; fill = apposition per source neuron (um, log); dot = the
 #       two types are synaptically connected (filled >= 5 synapses in some pair, open fewer); black frame = above the local-soma
 #       permutation null (BH q < 0.1); triangle = source neurons on both sides contribute. Full matrix:
 #       data/derived/cytoneme_contacts/apposition_matrix_fafb.csv and a standalone PDF there.
-# INPUTS  data/derived/cytoneme_contacts/{apposition_matrix_fafb.csv, cb2919_neighbourhood_fafb.csv, O2 file states_summary.json}
+# Inputs  data/derived/cytoneme_contacts/{apposition_matrix_fafb.csv, cb2919_neighbourhood_fafb.csv, O2 script states_summary.json}
 #         (python/cytonemes/cytoneme_soma_contact_analysis.py over the O2 run python/cytonemes/cytoneme_soma_contact.py, job 88be3190);
 #         meshes data/cache/cytoneme_contacts/mesh/ (gitignored; from that job's `vignette` stage);
 #         NP-DCVs + verdicts data/derived/cytoneme_survey/{cytoneme_survey_exemplar_points_fafb.csv.gz, cytoneme_mesh_check_fafb.csv}.
@@ -33,11 +33,11 @@ CSC_ALPHA <- c(other = 0.35, hl1 = 0.5, hl2 = 0.5, cb = 0.55)   # silhouette fil
   list(v = as.matrix(utils::read.csv(fv)), f = as.matrix(utils::read.csv(sub("_v.csv", "_f.csv", fv, fixed = TRUE))))
 }
 
-# Translucent silhouettes (ASB 2026-11-29 minor fixes: "the somas need a little translucency, it is unclear what is being shown").
-# Per-triangle alpha does not work: a projected mesh overlaps itself many times, so the triangles stack back to opaque. Each
-# neuron is instead drawn once as a flat silhouette (its triangles filled into a mask on an off-screen device), and the
-# silhouettes are composited back to front by the neuron's mean depth: fill at the role's alpha, rim (1 px edge) opaque in
-# the same colour, so a process that runs over or behind a soma stays visible and each outline stays legible.
+# Translucent silhouettes. Per-triangle alpha does not work: a projected mesh overlaps itself many times, so the
+# triangles stack back to opaque. Each neuron is instead drawn once as a flat silhouette (its triangles filled into a
+# mask on an off-screen device), and the silhouettes are composited back to front by the neuron's mean depth: fill at
+# the role's alpha, rim (1 px edge) opaque in the same colour, so a process that runs over or behind a soma stays
+# visible and each outline stays legible.
 .csc_silhouettes <- function(P, fills, alphas, xlim, ylim, ppu = 40) {
   nx <- round(diff(xlim) * ppu); ny <- round(diff(ylim) * ppu)
   P$nid <- sub(" .*", "", as.character(P$g))
@@ -66,14 +66,14 @@ CSC_ALPHA <- c(other = 0.35, hl1 = 0.5, hl2 = 0.5, cb = 0.55)   # silhouette fil
 }
 
 .csc_tile <- function(side, L = 9, labels_above = FALSE) {
-  # labels_above (S11 cytoneme page, 2026-11-12): the side and partner names in a band above the meshes, not over them
+  # labels_above: the side and partner names in a band above the meshes, not over them
   s <- CSC_SIDES[[side]]
   N <- utils::read.csv(gzfile(file.path(CSC_SV, "cytoneme_survey_neurons_fafb.csv.gz")), colClasses = c(id = "character"))
   sk <- jsonlite::fromJSON(file.path(CSC_SV, "cytoneme_survey_run_fafb.json"))$call$surf_k
   ctr <- as.numeric(N[N$id == s$cb, c("cx", "cy", "cz")]); R <- sk * N$R_um[N$id == s$cb]
   nb <- utils::read.csv(file.path(CSC_DIR, "cb2919_neighbourhood_fafb.csv"), colClasses = c(lab = "character", root = "character"))
   nb <- nb[nb$root == s$cb & nb$soma_um > 0, ]
-  # ASB's crosshair stretches (pass 2 'site' probes: own cable within 3 um of the crosshair, >= 0.25 um past the surface)
+  # crosshair stretches (pass 2 'site' probes: own cable within 3 um of the crosshair, >= 0.25 um past the surface)
   sp <- utils::read.csv(gzfile(file.path(CSC_DIR, "o2", "sites_fafb_pairs.csv.gz")), colClasses = c(pid = "character", lab = "character"))
   sp <- sp[startsWith(sp$pid, paste0(s$cb, "_s")) & sp$soma_um > 0, ]
   others <- setdiff(unique(c(nb$lab, sp$lab)), s$hl)
@@ -190,7 +190,7 @@ CSC_EM_TILES <- data.frame(
 
 panel_cytoneme_contact_em <- function(H = 100, ncol = 6) {   # H = half field in 8 nm px (1.6 um field)
   # ncol = 6: one strip (pairs separated by an extra gap); ncol = 2: one contact (its two tiles) per row, its label
-  # above the row (S11 cytoneme page, 2026-11-12: the strip is 3.9 in wide, the page's free column 2.3 in)
+  # above the row (the strip is 3.9 in wide, the page's free column 2.3 in)
   n <- 2 * H; gap <- 8; tiles <- list(); pts <- list(); arr <- list(); labs <- list(); bars <- list()
   LROW <- if (ncol == 6) 0 else 22   # label band above each grid row (8 nm px)
   for (k in seq_len(nrow(CSC_EM_TILES))) {

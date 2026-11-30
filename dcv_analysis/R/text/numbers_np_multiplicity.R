@@ -1,4 +1,4 @@
-# --- Neuropeptide precursor genes per neuropeptidergic neuron, Allen adult central brain (ASB 2026-11-22) ---------------------------
+# --- Neuropeptide precursor genes per neuropeptidergic neuron, Allen adult central brain ---------------------------
 # Backs the Figure 2 Results sentence "most neuropeptidergic neurons probably express several neuropeptides" and its Methods.
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row).
 # Isolated run (writes the rows it would append, touches nothing else):

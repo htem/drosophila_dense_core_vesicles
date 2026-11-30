@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-# Resolve FAFB's "SA_" sensory labels to BANC cell types (ASB 2026-08-11: match to BANC, else drop).
+# Resolve FAFB's "SA_" sensory labels to BANC cell types (match to BANC, else drop).
 # SA_ labels are nerve-bundle groupings, not cell types: an axon entering the brain through the
 # neck may be a sensory afferent or an ascending neuron with its soma in the cord, which only BANC
-# can tell apart. Mapping is per neuron, through BANC's per-neuron `fafb_match` (NOT
+# can tell apart. Mapping is per neuron, through BANC's per-neuron `fafb_match` (not
 # `fafb_cell_type`, which just returns the SA_ string). Unmatched or ambiguous neurons get NA and
 # are dropped downstream.
 # Run here rather than in fafb_load_meta.R, which would make the FAFB and BANC loaders circular.

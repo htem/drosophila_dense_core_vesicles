@@ -3,7 +3,7 @@
 #### Which genes actually predict EM-detected vesicle load?           ####
 ########################################################################
 # Which gene sets, or single genes, best predict EM-detected DCV load across cell types
-# (ASB, 2026-08-11)? A discovery search: every gene alone plus hand-built sets, Spearman rho with
+#? A discovery search: every gene alone plus hand-built sets, Spearman rho with
 # bootstrap 95% CIs (n is small, so near-ties are not separable), and candidates that replicate
 # across populations (same sign) ranked by the weaker |rho|.
 #
@@ -111,7 +111,7 @@ orn_em <- fafb.meta %>%
   dplyr::group_by(cell_type) %>%
   dplyr::summarise(dcv = stats::median(dcv_per_um_axon), .groups = "drop")
 
-# A plain abundance measure for ORN axons, DCV per um of cable (ASB, 2026-08-11), beside the
+# A plain abundance measure for ORN axons, DCV per um of cable, beside the
 # axonal one, so the bake-off shows whether the ORN result depends on the measure.
 agg <- readr::read_csv("data/fafb/fafb_783_cell_dcv_outside_soma.csv.gz", show_col_types = FALSE,
                        col_types = readr::cols(root_id = "c", .default = readr::col_guess()))

@@ -4,7 +4,6 @@ title: "drosophila_dense_core_vesicles: analysis code for \"Dense core vesicles 
 type: software
 license: MIT
 repository-code: "https://github.com/htem/drosophila_dense_core_vesicles"
-# doi: 10.5281/zenodo.XXXXXXX   <- concept DOI: add after the first Zenodo release
 authors:
   - family-names: "Azatian"
     given-names: "Yervand"
@@ -76,6 +75,8 @@ identifiers:
 references:
   - type: software
     title: "dcvdetect: dense core vesicle detection in fly electron microscopy"
+    version: "1.0.0"
+    doi: 10.5281/zenodo.24693671
     url: "https://github.com/htem/dcvdetect"
     authors:
       - family-names: Delgado
@@ -88,7 +89,8 @@ references:
         given-names: Wei-Chung Allen
   - type: data
     title: "drosophila_neuropeptides: A curated database of neuropeptide expression by Drosophila cell types"
-    doi: 10.5281/zenodo.20818143
+    version: "1.2.0"
+    doi: 10.5281/zenodo.24693672
     authors:
       - family-names: Bates
         given-names: Alexander Shakeel
@@ -97,7 +99,7 @@ preferred-citation:
   title: "Dense core vesicles map neuropeptide signaling across the fly brain-and-cord"
   journal: bioRxiv
   year: 2026
-  notes: "Preprint; add the bioRxiv DOI here when public"
+  notes: "Preprint"
   authors:
     - family-names: "Azatian"
       given-names: "Yervand"

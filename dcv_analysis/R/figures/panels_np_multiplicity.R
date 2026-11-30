@@ -2,7 +2,7 @@
 # Neuropeptide precursor genes per neuron, adult central brain (figure S5j)
 # -----------------------------------------------------------------------------
 # Of the adult central-brain neurons with a neuropeptide transcript, how many different neuropeptide
-# precursor genes each expresses (ASB 2026-11-22: "S5, bottom row, as a new panel j"). One series, the
+# precursor genes each expresses. One series, the
 # main arm of python/single_cell/np_multiplicity_allen.py: Allen et al. 2026 adult central brain, 52 precursor
 # genes, a gene counts in a neuron at >= 2 reads. The sensitivity arms of that producer are not drawn.
 # Bars: neurons with 1, 2, 3, 4 and 5 or more genes, as a share of the neurons with at least one.
@@ -61,13 +61,13 @@ build_np_multiplicity <- function(fig = "figure_1", name = "np_genes_per_neuron_
     stat_note("central brain", x = 0.98, y = 0.99, hjust = 1) +
     # bare numbers on the ticks, "(%)" in the title
     scale_y_continuous(limits = c(0, 60), breaks = seq(0, 60, 20), expand = expansion(mult = c(0, 0))) +
-    # short title and subtitle: the draft asset is 2.1 in wide, so each wraps at about 18 characters
+    # short title and subtitle: the asset is 2.1 in wide, so each wraps at about 18 characters
     labs(title = "Neuropeptide genes per neuron",
          subtitle = sprintf("Adult central brain (Allen et al. 2026): n = %s neurons with >= 1 of %d precursor genes; a gene counts at >= 2 reads.",
                             format(n_np, big.mark = ","), s$n_genes_panel),
          x = "neuropeptide genes per neuron", y = "neurons (%)")
   # h_main 2.297: the x axis sits on the S5 bottom row's common line, 1.58 in (saved) below the row's top
-  # (see panels_np_machinery_landscape.R; the key under panel (h) sets the row height). Read the page's ALIGN REPORT
+  # (see panels_np_machinery_landscape.R; the key under panel (h) sets the row height). Read the page's align report
   # after changing it: a pad on this panel means the axis is off the line.
   save_panel(p, name, w = house_w(slot_in), h = 5.0, fig = fig, h_main = 2.297, axis_one_line = TRUE)
 

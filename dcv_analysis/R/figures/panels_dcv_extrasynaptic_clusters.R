@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 # Axonal DCVs sit near presynapses; many DCVs sit far (> EXTRA_NM, 1 um) from any of the neuron's
 # own presynapses. Do those extrasynaptic DCVs form clusters (candidate volume-release hotspots)?
-# Per neuron of the DCV-rich FAFB types (NP-DCV type call; efferents excluded, rule 17b) (cell-level DCVs + own presynapses, Euclidean):
+# Per neuron of the DCV-rich FAFB types (NP-DCV type call; efferents excluded) (cell-level DCVs + own presynapses, Euclidean):
 #   - each DCV's distance to its nearest own presynapse;
 #   - clustering index of a DCV subset vs a random same-size subset of the neuron's (or
 #     compartment's) own DCVs; per compartment from split SWCs.
@@ -22,22 +22,22 @@ suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(arr
 # ratio is dominated by which few points happened to fall in the compartment.
 MIN_SUBSET <- 10
 
-# n_neurons = NULL (default) uses EVERY eligible DCV-rich neuron (ASB, 2026-08-23: full sample).
+# n_neurons = NULL (default) uses every eligible DCV-rich neuron.
 # Whole-cell measures need no skeleton; the compartment columns need a cached split SWC
 # (data/fafb/swc_cache/), so they cover a subset. Both counts are reported.
 .extrasyn_inputs <- function(n_neurons = NULL, min_dcv = 30, seed = 1) {
-  # cell-DCV detections resolved via R/startup/cell_dcv_source.R (v2 by default)
+  # cell-DCV detections resolved via R/startup/cell_dcv_source.R
   SYN <- "data/fafb/fafb_783_synapses.parquet"
   stopifnot(file.exists(cell_dcv_path()), file.exists(SYN))
 
-  # NP-DCV rule: DCV-rich is a CELL-TYPE call (rule 16), type median soma NP-DCV density above the NP cut, via the
+  # NP-DCV rule: DCV-rich is a cell-type call, type median soma NP-DCV density above the NP cut, via the
   # shared dcv_rich_call_types(); the cohort is every neuron of those types, not neurons individually above the cut.
   rich_types <- dcv_rich_call_types(fafb.meta, "fafb", pool_connectivity = FALSE)
   if (!length(rich_types)) stop("panels_dcv_extrasynaptic_clusters: no DCV-rich FAFB type -- check the NP-DCV threshold and loader.")
   rich <- fafb.meta %>% dplyr::filter(!is.na(root_783), as.character(cell_type) %in% rich_types) %>%
     dplyr::transmute(id = as.character(root_783), cell_type = as.character(cell_type)) %>% dplyr::distinct(id, .keep_all = TRUE)
   n_rich_neurons <- nrow(rich)
-  # rule 17b: distances to the neuron's OWN presynapses, so efferent neurons (axons leave the volume) are dropped
+  # distances to the neuron's own presynapses, so efferent neurons (axons leave the volume) are dropped
   source("R/startup/presyn_flow_rule.R")
   rich <- presyn_drop_efferent(rich, dataset = "fafb", what = "extrasynaptic DCVs")
   efferent_line <- presyn_rule_line(rich)
@@ -65,13 +65,13 @@ MIN_SUBSET <- 10
   keep <- intersect(unique(dcv$root_783), unique(pre$pre))
   message(sprintf("Phase 7.4: %d neurons with >=%d DCVs and presynapses.", length(keep), min_dcv))
   list(keep = keep, n_types = length(rich_types), efferent_line = efferent_line,
-       dsplit = split(as.data.frame(dcv[, c("x", "y", "z")]), dcv$root_783),   # split ONCE
+       dsplit = split(as.data.frame(dcv[, c("x", "y", "z")]), dcv$root_783),   # split once
        ssplit = split(as.data.frame(pre[, c("x", "y", "z")]), pre$pre))
 }
 
 # Each DCV's distance to its neuron's nearest own presynapse, and its compartment from the cached
 # split SWC (nearest labelled node; NA without one). NULL when the neuron has < 3 presynapses.
-# Four compartments (ASB 2026-08-11), incl. linker and primary neurite (the soma-to-arbour trunk).
+# Four compartments, incl. linker and primary neurite (the soma-to-arbour trunk).
 .extrasyn_d2p_comp <- function(id, D, S) {
   if (is.null(S) || nrow(S) < 3) return(NULL)
   d2p <- nabor::knn(S, D, k = 1)$nn.dists[, 1]
@@ -144,8 +144,8 @@ build_extrasynaptic_clusters <- function(n_neurons = NULL, EXTRA_NM = 1000, min_
     poolL[[k]] <<- d2p
     compL[[k]] <<- comp
     extra <- d2p > EXTRA_NM
-    # Clustering index per (synaptic state x compartment), six violins (ASB). Each compartment
-    # subset is scored against a null drawn from its OWN compartment; NA if too few DCVs.
+    # Clustering index per (synaptic state x compartment), six violins. Each compartment
+    # subset is scored against a null drawn from its own compartment; NA if too few DCVs.
     .ci <- function(mask, comp_name) {
       pool <- comp == comp_name
       if (sum(mask, na.rm = TRUE) >= MIN_SUBSET) clus_idx(D, mask, pool = pool) else NA_real_
@@ -210,13 +210,13 @@ build_extrasynaptic_clusters <- function(n_neurons = NULL, EXTRA_NM = 1000, min_
     # log tick marks on the log axis (house rule)
     annotation_logticks(sides = "b", outside = FALSE, colour = "grey55", linewidth = 0.3,
                         short = unit(1, "pt"), mid = unit(1.8, "pt"), long = unit(2.6, "pt")) +
-    # Headline numbers are in the legend and sidecar, not on the panel (ASB, 2026-08-25).
+    # Headline numbers are in the legend and sidecar, not on the panel.
     # No title/subtitle here: save_panel() strips only the top-level annotation (set below).
     labs(x = "distance to nearest own presynapse (um, log)",
          y = "cumulative fraction") + theme_paper()
 
   # All descriptive text goes in plot_annotation(), the only text save_panel() strips into the
-  # .labs.tsv legend. Two panels (ASB, 2026-08-13); each subtitle states the other's result,
+  # .labs.tsv legend. Two panels; each subtitle states the other's result,
   # since the extrasynaptic fraction matters only once the clustering index shows it is dispersed.
   .mar <- theme_paper() + theme(plot.margin = margin(14, 8, 6, 14))
   figA <- pA + patchwork::plot_annotation(
@@ -248,12 +248,12 @@ build_extrasynaptic_clusters <- function(n_neurons = NULL, EXTRA_NM = 1000, min_
   # (3.425 in) / PANEL_SCALE 0.625 = 5.48 in; height trimmed to the page budget.
   save_panel(figA, "cell_dcv_extrasynaptic_ecdf_fafb", w = 5.48, h = 3.4, fig = "figure_3",
              h_main = 2.3)
-  # Delete the superseded combined asset so no assembler can pick it up.
+  # Delete any combined asset so no assembler can pick it up.
   for (.e in c("png", "pdf", "labs.tsv", "_main.png", "_main.pdf"))
     unlink(file.path("figures/figure_3/links",
                      paste0("cell_dcv_extrasynaptic_clusters_fafb",
                             if (startsWith(.e, "_")) .e else paste0(".", .e))))
-  # Axon/dendrite sidecar for numbers.R. These are PER-DCV fractions from `cpool`; per-neuron
+  # Axon/dendrite sidecar for numbers.R. These are per-DCV fractions from `cpool`; per-neuron
   # means from ext_axon/syn_axon give a different quantity.
   if (nrow(cpool)) {
     write_stat_sidecar("figures/figure_3/links/cell_dcv_extrasynaptic_ecdf_fafb",

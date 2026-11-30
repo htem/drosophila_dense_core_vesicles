@@ -59,7 +59,7 @@ local({
     for (f in c("presyn", "mito", "mito_calibre_matched", "branch"))
       put(sprintf("f3pn_oe_%s_%s", f, ds), sub(" .*", "", trimws(s_(sprintf("%s_%s", ds, f)))), sprintf("%s packets at %s: observed share / share for the same spans shifted +-10 um (calibre-matched: shifts within the packet's radius tercile). pn_packet_stats.csv.", up, f))
     put(sprintf("f3pn_app_log_ratio_%s", ds), f2(s_(sprintf("%s_median_log_ratio", ds))), sprintf("%s median log(between / within adjacent-packet mean |dz| of size and darkness): ~0 = NP-DCVs in a packet look no more alike than those of the next packet. pn_packet_stats.csv. Results.", up)) }
-  # ---- mitochondria QC (FAFB Pettit table)
+  # ---- mitochondria QC (FAFB mitochondrion table)
   put("primary_neurite_mito_spot_fafb", s_("fafb_spot_mito_yes"), "FAFB: mitochondrion boxes on primary-neurite cable confirmed as mitochondria in a blind EM spot check of 40 boxes mixed with 20 decoys, given as count of 40. Methods.")
   put("primary_neurite_mito_shift_drop_fafb", f2(s_("fafb_flag_drop_2um")), "FAFB: ratio of the share of primary-neurite pieces flagged as holding a mitochondrion with the mitochondrion boxes in place to the share with the boxes shifted 2 um in x or y, a registration check. Methods.")
   put("primary_neurite_mito_rho_fafb_banc", f2(s_("fafb_banc_rho_mito_per_100um")), "Spearman rho, across cell types shared by FAFB and BANC, between the two datasets' medians of a neuron's own mitochondria per 100 um of cable (primary-neurite cohort). Methods.")

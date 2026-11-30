@@ -1,4 +1,4 @@
-# --- Numbers for the 2026-10-18 text: DCV size along the neuron (Figure 3f), where s-LNv DCVs sit (Figure S13j).
+# --- DCV size along the neuron (Figure 3f), where s-LNv DCVs sit (Figure S13j).
 # Sourced by R/text/numbers.R (local = TRUE; appends rows to `df`); linked in the Doc as var/<name>.
 # A missing table skips its rows with a warning; nothing defaults.
 

@@ -1,10 +1,9 @@
 """Figure 1(d)'s FAFB soma map bins, from the export on GCS, so the map can be redrawn off O2.
 
-Figure 1(c-e) must share one look and (d, e) one window (ASB 2026-11-04). (d) was drawn on O2 from
-data/fafb/fafb_783_soma_dcv_map_v2.parquet (O2 script build_soma_map_tables_v2.py), 507 MB and gitignored, and the
-asset clipped its bins to the neuropil surface's frame, which cut the optic lobes' soma rind. This applies that
-script's rule to the same file (data/sources/data_sources.csv carries the pin's md5, db624339...): KMD's
-(nucleus_id, z, label) dedup, then the largest-area section of each (nucleus_id, group_id) gives the vesicle's position.
+Figure 1(c-e) must share one look and (d, e) one window. The source, data/fafb/fafb_783_soma_dcv_map_v2.parquet
+(O2 script build_soma_map_tables_v2.py), is 507 MB and gitignored. This applies that script's rule to the same file
+(data/sources/data_sources.csv carries the pin's md5, db624339...), without clipping the bins to the neuropil surface's
+frame (which would cut the optic lobes' soma rind): the export's (nucleus_id, z, label) dedup, then the largest-area section of each (nucleus_id, group_id) gives the vesicle's position.
 It stops if the vesicle total differs from data/derived/dcv_appearance/soma_dcv_map.json. Bins are the map's own, 2 um columns
 through the brain, nothing clipped; only the 2D table is kept (the export is 6.4 GB).
 

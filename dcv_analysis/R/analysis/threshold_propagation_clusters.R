@@ -1,5 +1,5 @@
 #### Threshold propagation (b): do the connectivity clusters of DCV-rich types survive a threshold shift? ####
-# Review check (2026-10-19). Re-draws the DCV-rich set feeding Figure 4b at the 95% bootstrap interval ends
+# Robustness check. Re-draws the DCV-rich set feeding Figure 4b at the 95% bootstrap interval ends
 # of the threshold (data/derived/dcv_calls/dcv_rich_prevalence_bootstrap.csv; the cut is refitted per resample) and at BANC's own
 # Youden cut, then re-runs the paper's embedding + clustering (.dcv_umap_embed() on
 # .dcv_umap_features_joint(), with only its threshold line swapped -- asserted). A type's feature row does

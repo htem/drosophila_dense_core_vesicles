@@ -77,7 +77,7 @@ analyse_sifa_sweep <- function(xs = c(200, 500, 1000, 2000)) {
   m$near_dcv    <- if (length(near)) rowSums(m[near]) else m[[dcv_cols[1]]]
   m$max_sv      <- do.call(pmax, m[sv_cols])
   m$first_x     <- apply(m[dcv_cols], 1, function(r) { i <- which(r > 0)[1]; if (is.na(i)) NA else xs[i] })
-  # annotate: join cell type from fafb.meta (candidates are proofread v783 ids)
+  # annotate: join cell type from fafb.meta (candidates are proofread FAFB v783 ids)
   meta <- if (exists("fafb.meta")) fafb.meta %>% dplyr::mutate(root_783 = as.character(root_783)) %>%
             dplyr::select(root_783, dplyr::any_of(c("cell_type","super_class","flow"))) else NULL
   if (!is.null(meta)) m <- m %>% dplyr::left_join(meta, by = "root_783")
@@ -140,9 +140,8 @@ mark_dcv_release_sites <- function(radius = 200) {
   stopifnot(exists("fafb.meta"))
   si <- fafb.meta %>% dplyr::filter(grepl("^DNc0[12]$", cell_type)) %>%
     dplyr::mutate(id = as.character(root_783)) %>% dplyr::pull(id)
-  # Select the columns this DCV model has: `id`/`size` exist only in v1, `group_id`/`n_voxels_16nm`
-  # only in v2. Downstream reads only near_presyn and dist_to_presyn_nm, so do not rename one
-  # model's size column into the other's.
+  # Select the columns this DCV export has (`id`/`size` or `group_id`/`n_voxels_16nm`). Downstream reads
+  # only near_presyn and dist_to_presyn_nm, so one export's size column is not renamed into the other's.
   .have <- names(cell_dcv_open()$schema)
   .want <- c(intersect(c("id", "group_id"), .have), "x", "y", "z",
              intersect(c("size", "n_voxels_16nm"), .have), "root_783")
@@ -342,7 +341,7 @@ validate_manyweak_premise <- function(dataset = "banc") {
 # --- The "many weak partners" figure: honest population test + SIFa-vs-size-matched vignette --------
 # "DCV-rich neurons broadcast" is largely a NEURON-SIZE confound. It halves under a
 # partial correlation controlling total output, and REVERSES when measured with whole-neuron cell DCV
-# (the correct metric for output broadcasting). So we do NOT headline a population law. Instead:
+# (the correct metric for output broadcasting). So no population law is claimed. Instead:
 #   A - the confound: partner count is set by output size; DCV density adds little.
 #   B - scorecard: raw vs size-controlled (partial) Spearman, for soma AND cell DCV - the effect shrinks
 #       (soma) and reverses (cell). Shown, not hidden.

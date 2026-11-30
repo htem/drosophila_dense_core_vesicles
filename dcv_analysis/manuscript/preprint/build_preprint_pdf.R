@@ -3,7 +3,7 @@
 #   Rscript manuscript/preprint/build_preprint_pdf.R     # writes manuscript/preprint/dcv_biorxiv_<date>.pdf and a
 #                                                     # ghostscript-compressed _compressed.pdf, copied to the
 #                                                     # tracked dcv_preprint_compressed.pdf; pending Doc
-#                                                     # suggestions shown ACCEPTED, with a warning (ASB 2026-10-20)
+#                                                     # suggestions are shown accepted, with a warning
 #   ... --reject-suggestions   # pending suggestions shown rejected instead
 #   ... --no-compress          # skip the compressed copy
 #
@@ -23,7 +23,7 @@
 
 suppressPackageStartupMessages({ library(googledrive); library(pdftools); library(qpdf); library(xml2) })
 
-DOC_ID       <- "1rwJ60ou3S3331JJu9wW5-ETmH-MBMs2xAthzVkn-plc"   # live Doc since 2026-11-26 (v3 hit the comment limit)
+DOC_ID       <- "1rwJ60ou3S3331JJu9wW5-ETmH-MBMs2xAthzVkn-plc"   # the manuscript Google Doc
 TODO_HEADING <- "TODOS"   # the first line of the to-do page
 N_MAIN       <- 7
 OUT_DIR      <- "manuscript/preprint"
@@ -75,7 +75,7 @@ strip_links_part <- function(f) {
   }
   for (r in result) xml_remove(xml_find_all(r, "./w:rPr/w:u | ./w:rPr/w:color | ./w:rPr/w:rStyle[@w:val='Hyperlink']", ns))
   for (r in drop) xml_remove(r)
-  # All text black, nothing highlighted (ASB 2026-10-15): drop run colour, highlight and shading
+  # All text black, nothing highlighted: drop run colour, highlight and shading
   xml_remove(xml_find_all(x, "//w:rPr/w:color | //w:rPr/w:highlight | //w:rPr/w:shd | //w:pPr/w:shd", ns))
   # comment anchors: the PDF never shows comments, but the temporary Doc should not carry them either
   xml_remove(xml_find_all(x, "//w:commentRangeStart | //w:commentRangeEnd | //w:r[w:commentReference]", ns))
@@ -105,7 +105,7 @@ if (identical(trimws(xml_text(p1)), doc_name) && length(xml_find_all(p1, ".//w:s
   message(sprintf("dropped the tab-name page (\"%s\")", doc_name))
 } else warning("first paragraph is not the tab-name page (\"", substr(xml_text(p1), 1, 60),
                "\"); nothing dropped -- check page 1 of the output.", call. = FALSE)
-# Pending suggestions arrive as tracked changes (w:ins / w:del): accept them by default (ASB 2026-10-20), or
+# Pending suggestions arrive as tracked changes (w:ins / w:del): accept them by default, or
 # reject with --reject-suggestions. Either way their count is a warning.
 accept <- !"--reject-suggestions" %in% args
 ins <- xml_find_all(dx, "//w:ins", dns); del <- xml_find_all(dx, "//w:del", dns)
@@ -169,8 +169,7 @@ if (length(top) == 0 && length(any_hit) > 0)
   stop("the to-do heading \"", TODO_HEADING, "\" is on page ", any_hit[1], " but NOT at its top, so a page cut ",
        "would drop text above it. Insert a page break before it in the Doc and re-run.")
 if (length(top) == 0) {
-  # The to-do list is no longer in the Doc (checked 2026-11-04), so every page is kept. Say so loudly: a renamed heading
-  # would otherwise put planning pages into a PDF that goes to co-authors.
+  # No to-do heading, so every page is kept. Warn: a renamed heading would put planning pages into the PDF.
   warning("to-do heading \"", TODO_HEADING, "\" not found in the Doc, so no page is dropped; check the last pages of the ",
           "output.", call. = FALSE)
   keep <- seq_along(txt)
@@ -237,8 +236,8 @@ if (!"--no-compress" %in% args) {
                         "-dNOPAUSE", "-dQUIET", "-dBATCH", paste0("-sOutputFile=", small), out))
   if (st != 0 || !file.exists(small)) stop("ghostscript failed (exit ", st, ")")
   message(sprintf("wrote %s: %.1f MB", small, file.size(small) / 2^20))
-  # The tracked draft (ASB 2026-11-30: preprint/ contains the draft). Only the compressed copy fits under the 50 MB
-  # commit limit; the root .gitignore un-ignores this one exact path.
+  # The tracked draft. Only the compressed copy fits under the 50 MB commit limit; the root .gitignore
+  # un-ignores this one exact path.
   current <- file.path(OUT_DIR, "dcv_preprint_compressed.pdf")
   if (!file.copy(small, current, overwrite = TRUE)) stop("could not copy ", small, " to ", current)
   message("updated ", current, " (tracked; commit it with the release)")

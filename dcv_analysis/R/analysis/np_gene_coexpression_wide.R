@@ -2,7 +2,7 @@
 ########################################################################
 #### Gene x gene co-expression over THREE families, four atlases     ####
 ########################################################################
-# Gene x gene Spearman co-expression heatmap data (ASB, 2026-09-01) over neuropeptide, machinery
+# Gene x gene Spearman co-expression heatmap data over neuropeptide, machinery
 # and discovery genes, for four atlases: Allen brain (precomputed in np_gene_crosscorrelation.csv),
 # Cachero nerve cord (per-hemilineage pseudobulk), Kurmangaliyev pupal and Ozel adult optic lobe
 # (per cell type). Every arm is correlated over POPULATIONS, not cells: per-cell correlations are
@@ -10,8 +10,7 @@
 # A soma DCV DENSITY column is added where a connectome value per population exists (cord and
 # optic arms; Allen's subclusters have none).
 #
-# THE S4e VOLCANO HITS ARE A FIFTH GROUP, "S4e" (ASB 2026-11-10: "add the S4e hits to figure S7 ... as part of
-# 'discovery'"): the rows of data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e" (the genes S4e names,
+# The S4e volcano hits are a fifth group, "S4e", shown in figure S7 as part of 'discovery': the rows of data/derived/single_cell/expression_added_genes.csv whose `source` starts "S4e" (the genes S4e names,
 # panels_hemilineage_gene_scan.R). Measured per arm from: cord, cachero_hemilineage_gene_expression_s4e.csv (same
 # recipe, python/single_cell/cachero_hemilineage_gene_dcv.py --s4e); Allen, the per-cell companion cache
 # allen_percell_expr_brain_added.csv.gz, depth-matched here exactly as R/analysis/allen_brain_peptides.R does
@@ -35,7 +34,7 @@ ex <- readr::read_csv("data/single_cell/cachero_hemilineage_gene_expression.csv"
 .s4e_src <- readr::read_csv("data/derived/single_cell/expression_added_genes.csv", show_col_types = FALSE)
 S4E <- .s4e_src$gene[startsWith(as.character(.s4e_src$source), "S4e")]
 if (!length(S4E)) stop("np_gene_coexpression_wide: no S4e rows in data/derived/single_cell/expression_added_genes.csv")
-S4E <- setdiff(S4E, ex$gene)   # a gene already in a family keeps it (none on 2026-11-10)
+S4E <- setdiff(S4E, ex$gene)   # a gene already in a family keeps it
 .s4e_cord_f <- "data/single_cell/cachero_hemilineage_gene_expression_s4e.csv"
 if (!file.exists(.s4e_cord_f))
   stop("np_gene_coexpression_wide: ", .s4e_cord_f, " ABSENT -- run python3 python/single_cell/cachero_hemilineage_gene_dcv.py --s4e")
@@ -50,7 +49,7 @@ wd <- ex %>% dplyr::select(hemilineage, gene, pseudobulk) %>%
 if (nrow(wd) < MIN_HEMI)
   stop("cord arm has only ", nrow(wd), " hemilineages -- under the ", MIN_HEMI,
        " floor, so no correlation is written rather than a noisy one")
-# BANC soma DCV as an extra column in its own group (ASB, 2026-09-09), so each gene's correlation
+# BANC soma DCV as an extra column in its own group, so each gene's correlation
 # with vesicle load sits on the same heatmap. Not available for the Allen arm (no DCV per
 # subcluster), so it is blank there rather than borrowed from another unit.
 .dcv <- readr::read_csv("data/derived/dcv_appearance/banc_hemilineage_soma_dcv.csv", show_col_types = FALSE) %>%
@@ -101,7 +100,7 @@ cord <- as.data.frame(as.table(cc)) %>%
                 atlas = "Cachero et al. (nerve cord)")
 
 # ---- OPTIC LOBE ARMS: Kurmangaliyev (pupal) and Ozel (adult) ---------------------------------
-# Kurmangaliyev (pupal; ASB, 2026-09-09) and Ozel (adult, stage-matched; ASB, 2026-10-16). Both are
+# Kurmangaliyev (pupal) and Ozel (adult, stage-matched). Both are
 # kept: two optic atlases at two stages are a reproducibility check. The optic unit is a cell type,
 # which has a connectome soma DCV value, so these arms carry the DCV column. One function serves
 # both: read a long (population, gene, pseudobulk) table, join DCV on `population`, correlate.
@@ -160,12 +159,12 @@ optic <- .optic_arm("data/single_cell/optic_type_gene_pseudobulk.csv",
 ozel <- .optic_arm("data/single_cell/ozel_adult_type_gene_pseudobulk.csv",
                    "Özel et al. (adult optic lobe)", "R/process/ozel_adult_type_pseudobulk.R")
 
-#' Allen pairs involving an S4e hit. The committed Allen matrix (np_gene_crosscorrelation.csv) is over DEPTH-MATCHED
+#' Allen pairs involving an S4e hit. The committed Allen matrix (np_gene_crosscorrelation.csv) is over depth-matched
 #' expression (`dsexpr_`, binomial thinning to the 10th-centile library size; R/analysis/allen_brain_peptides.R),
 #' and the S4e companion cache holds only log1p cp10k (`expr_`). So the S4e counts are recovered from `expr_` and
 #' nUMI (checked integral), thinned to the SAME target depth with the same rule (seeded), and averaged over the
 #' same depth-matched cells and subclusters (>= 20 cells) as .npx_matrix(). Partners use the current cache's
-#' `dsexpr_` columns; the gap between that cache and the one the committed matrix was built from is MEASURED here.
+#' `dsexpr_` columns; the gap between that cache and the one the committed matrix was built from is measured here.
 .s4e_allen <- function(partners, min_cells = 20L, q = 0.10, seed = 1L) {
   pb <- dcv_ext("allen_et_al_2026", "allen_percell_expr_brain.csv.gz")
   pa <- sub("[.]csv[.]gz$", "_added.csv.gz", pb)
@@ -212,7 +211,7 @@ ozel <- .optic_arm("data/single_cell/ozel_adult_type_gene_pseudobulk.csv",
   m <- t(vapply(keep, function(p) colMeans(X[pop == p, , drop = FALSE]), numeric(ncol(X))))
   m <- m[, apply(m, 2, function(z) stats::sd(z) > 0), drop = FALSE]
   r <- suppressWarnings(stats::cor(m, method = "spearman", use = "pairwise.complete.obs"))
-  # vintage gap: partners x partners from this cache against the committed matrix
+  # cache gap: partners x partners from this cache against the committed matrix
   old <- allen %>% dplyr::filter(gene1 %in% partners, gene2 %in% partners, gene1 != gene2)
   new <- r[cbind(match(old$gene1, rownames(r)), match(old$gene2, colnames(r)))]
   message(sprintf(paste("Allen S4e: %d subclusters, %d S4e hits, target depth %.0f UMI; partner pairs from the",

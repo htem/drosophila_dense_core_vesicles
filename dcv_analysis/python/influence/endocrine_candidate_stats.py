@@ -3,9 +3,9 @@
 
 Writes the measurements only; the thresholds that call a candidate are not chosen here. Mean and median
 are both written for both axes because which one the cut uses is an open decision. The console prints
-spot-checks against values read off the collaborator's mock-up.
+spot-checks against values read off the mock-up.
 
-The DCV axis follows rules 14, 16 and 17 (release review 2026-11-27): afferent neurons (flow == "afferent",
+The DCV axis follows the paper's soma-density rules (log space, cell-type call, soma exclusions): afferent neurons (flow == "afferent",
 SLP444 excepted as in banc_load_meta.R) have their soma score set to NA before grouping, because their somata
 are outside the volume; the type value dcv_median is the median of the type's POSITIVE soma densities, the exact
 statistic R/process/compute_threshold.R fits banc_threshold on (`med`), so it can be compared with that cut;
@@ -21,8 +21,8 @@ import pyarrow.parquet as pq
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
 EL = "data/banc/banc_888_edgelist_simple_v3.feather"
-# THE PAPER'S SOMA SCORE: the v2 file, which on O2 links to the 10-27 pin and is what compute_threshold.R fits on,
-# so densities and cuts come from the same export.
+# THE PAPER'S SOMA SCORE: the v2 file, which is what compute_threshold.R fits on, so densities and cuts come from
+# the same export.
 PARQ = "data/banc/banc_888_soma_dcv_density_scores_v2.parquet"
 OUT = "data/derived/influence/endocrine_candidate_stats.csv"
 # NP share per neuron: the DCV-rich cut is on soma NP-DCV density = soma density x NP share
@@ -52,9 +52,9 @@ def main():
 
     el = fe.read_table(EL, columns=["pre", "post", "count"]).to_pandas()
     el["pre"] = el["pre"].astype(str)
-    # The output axis is the UNTHRESHOLDED edgelist partner count (ASB, 2026-09-21: the annotation's
-    # output_connections is wrong; e.g. cL21 has 0 there but 4,126 edgelist partners). It best matches the
-    # collaborator's scatter; the >= 5-synapse count is right only for the synapse-level tables, and at
+    # The output axis is the UNTHRESHOLDED edgelist partner count (the annotation's output_connections is
+    # wrong; e.g. cL21 has 0 there but 4,126 edgelist partners). It best matches the
+    # mock-up scatter; the >= 5-synapse count is right only for the synapse-level tables, and at
     # >= 5 the endocrine cells have ~0 partners.
     out_all = el.groupby("pre")["count"].agg(out_connections="size", out_synapses="sum")
     el5 = el[el["count"] >= MIN_SYN]
@@ -62,8 +62,8 @@ def main():
     out = out_all.join(out5, how="outer")
 
     d = ann.merge(dcv, on="nucleus_id", how="left").set_index("root_id").join(out)
-    # Rule 17: an afferent neuron's soma is outside the volume, so its soma score is NA-ed (as banc_load_meta.R
-    # does); SLP444 is a BANC annotation error (central-brain neuron with an in-volume soma; ASB 2026-11-06).
+    # An afferent neuron's soma is outside the volume, so its soma score is NA-ed (as banc_load_meta.R
+    # does); SLP444 is a BANC annotation error (central-brain neuron with an in-volume soma).
     aff = d["flow"].eq("afferent") & ~d["cell_type"].eq("SLP444")
     print(f"afferent neurons with a soma score NA-ed: {int((aff & d['dcv_density_score'].notna()).sum()):,}")
     d.loc[aff, "dcv_density_score"] = np.nan

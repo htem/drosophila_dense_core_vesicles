@@ -33,7 +33,7 @@ clean_peptides <- function(x) {
   words <- trimws(words)
   words <- words[!words %in% c("", " ", "NA")]
   words <- words[!words %in% fast_nts]
-  # Spab and Nplp1 are out of the ground truth (ASB, 2026-08-31). This is the ground-truth
+  # Spab and Nplp1 are out of the ground truth. This is the ground-truth
   # annotation only: Nplp1 stays in the scRNA-seq gene panel. (dcv-segmentation still uses them.)
   words <- words[!tolower(words) %in% c("spab", "nplp1")]
   paste(sort(unique(words)), collapse = ", ")
@@ -87,8 +87,8 @@ fca_add_enrichment <- function(d, atlas_col = "tissue") {
   list(brk = c(-e, 0, e), lab = paste0(c(signif(2^-e, 2), 1, signif(2^e, 2)), "x"))
 }
 
-#' Cell type from a connectivity type: strip a trailing `_` + ONE lower-case letter (ASB,
-#' 2026-09-28: vignettes use cell types). `ANXXX202_b` -> `ANXXX202`. Upper-case suffixes
+#' Cell type from a connectivity type: strip a trailing `_` + one lower-case letter (vignettes
+#' use cell types). `ANXXX202_b` -> `ANXXX202`. Upper-case suffixes
 #' (`EN00B008_T2`, `m_NSC_DMS`) and letters without an underscore (`SMP361b`) are kept.
 #' Pooling changes counts, so apply it before counting, not just for labels.
 dcv_cell_type <- function(x) sub("_[a-z]$", "", x)

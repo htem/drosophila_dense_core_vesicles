@@ -1,16 +1,16 @@
 ---
 filename: fafb_783_meta_np.csv
 size_bytes: 177645212
-size_human: 173.4 MB
+size_human: 177.6 MB
 md5: 5452f9f23acc74ef26ef790f2b460ad1
 nrows: 137670
 ncols: 224
 content_type: text/csv
 id_columns: root_783
 description: 'FAFB neuron table: root ids, annotation, soma position, morphology, synapse counts, transmitter
-  predictions and the paper''s DCV scores (soma and whole-cell DCV count and density, percentile brackets within
-  FAFB, and the DCV-rich cell-type call), as read by the FAFB loader R/startup/fafb_load_meta.R and the figure 7
-  model. Producer: R/process/refresh_fafb_meta_dcv.R.'
+  predictions and the paper''s DCV scores (soma and whole-cell DCV count and density, percentile brackets
+  within FAFB, and the DCV-rich cell-type call), as read by the FAFB loader R/startup/fafb_load_meta.R
+  and the figure 7 model. Producer: R/process/refresh_fafb_meta_dcv.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/annotations

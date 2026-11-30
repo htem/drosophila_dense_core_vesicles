@@ -1,11 +1,10 @@
 ###########################################################################
-####  Efferent neurons embedded by the SENSES that drive them          ####
+# ####  Efferent neurons embedded by the senses that drive them          ####
 ###########################################################################
-# COMPUTE HELPER ONLY, kept for R/text/numbers.R (efferent_efferent_umap_neurons), which sys.sources this
-# file and counts the rows .eiu_read() keeps. The UMAP panel it drew,
-# `soma_dcv_efferent_sensory_influence_umap_banc`, is on no page.
+# Compute helper only, for R/text/numbers.R (efferent_efferent_umap_neurons), which sys.sources this
+# file and counts the rows .eiu_read() keeps. It draws no panel.
 # Input: data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_silenced.csv (full-graph
-#   calculator, adjusted influence, other sensory channels silenced;
+# calculator, adjusted influence, other sensory channels silenced;
 #   R/process/efferent_sensory_influence_calculator.R). Root ids are read as character.
 suppressMessages({ library(dplyr) })
 

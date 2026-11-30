@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import os as _os, sys as _sys  # noqa: E402
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # python/
 from common.plot_style import use_house_style  # noqa: E402
-use_house_style()   # python/matplotlibrc, the house font (matplotlib no longer finds it in the working directory)
+use_house_style()   # python/matplotlibrc, the house font
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 from cloudvolume import CloudVolume
@@ -37,20 +37,19 @@ COORDS = "data/derived/dcv_appearance/fafb_em_panel_coords.csv"
 OUT = "figures/figure_1/links/soma_dcv_em_exemplars_fafb"
 # Saved for this panel's own slot: a 12/24-page cell beside the bouton strip.
 FIG_W = strip_fig_w(12 / 24 * PAGE_W)
-# 2.5 um cutouts (ASB, 2026-08-14). The soma, bouton and extrasynaptic EM grids share this
+# 2.5 um cutouts. The soma, bouton and extrasynaptic EM grids share this
 # magnification and one 1 um scale bar, so vesicles compare directly across them.
 HALF_UM = 1.25          # half-width of each cutout, micrometres
 SLAB_NM = 40           # one EM section
 DCV_COLOUR = mask_colour()   # dcv_masks: one overlay colour (`dcv_em`) for every EM panel
-# White band under the images for the section key (style review 2026-11-09: the key moved off the EM), saved inches
+# White band under the images for the section key (off the EM), saved inches
 KEY_BAND_IN = 0.2
 
 
 # (cell type, nucleus_id, peptides). One neuron per cell type, sampling the known-peptide
-# soma-DCV density distribution low / middle / high (ASB, 2026-08-12 and 2026-08-30); each is the
+# soma-DCV density distribution low / middle / high; each is the
 # neuron nearest its type's median density, so it represents the type. DNp29 (52nd percentile)
-# replaced DN1pA at the same position (ASB, 2026-09-22), chosen as the candidate with by far the
-# most detections, so one section shows vesicles. Columns are ordered by measured density at
+# is the middle candidate with by far the most detections, so one section shows vesicles. Columns are ordered by measured density at
 # build time. build_presyn_em_panel.py and export_em_coords_v6.py import this list.
 # Candidates near their type median in each band were rendered over FAFB14 and judged by eye, for the
 # soma AND an own presynaptic site (rejecting detections in mitochondria and missed vesicles). The low
@@ -62,7 +61,6 @@ EXEMPLARS = [
 ]
 
 
-# OPEN (review 2026-11-04, figure 1f): laptop (Helvetica) rebuild, captions as "<type> · <N>th pct · <n> DCVs", lower-case "soma" tag with a lighter halo -- NOT done: the v6 instance zarr is O2-only (no local crop cache) and O2 ssh needs interactive Duo.
 def main():
     """Draw the 1 x 3 soma strip and write PNG/PDF, _main copies and the .labs.tsv legend text."""
     # Detections are in FlyWire (FAFB14.1) space but the CLAHE EM is FAFB14 (offsets ~250 nm).
@@ -171,8 +169,7 @@ def main():
             pu = np.column_stack([(p[:, 0] + (r.x - r.xfw) + dx - cx) / 1000,
                                   (p[:, 1] + (r.y - r.yfw) + dy - cy) / 1000])
             n_drawn += draw_mask(ax, pu, DCV_COLOUR)
-        # The neuron's vesicles on the sections either side that this one does not cut (ASB 2026-11-09: "not all DCVs
-        # are detected. Include the seg masks of DCVs one plane above and one plane below"): dashed outlines, no fill.
+        # The neuron's vesicles on the sections either side that this one does not cut: dashed outlines, no fill.
         n_adj = draw_adjacent_masks(ax, "fafb", tile, HALF_UM * 1000, (cx, cy), (dx, dy), DCV_COLOUR)
         print(f"  {ct}: {n_adj} masks from the sections either side drawn dashed", flush=True)
         # Warn loudly if any detection has no instance mask (table/volume vintage mismatch).
@@ -185,7 +182,7 @@ def main():
         mask_report.append((ct, n_drawn, n_in, mstats))
         # Card text: line 1 cell type (peptides go in the legend), line 2 "<density> · <count>
         # DCVs". A white card on the image costs no page height (titles above did) and stays
-        # legible on mottled EM; drawn at the 6 pt floor. Density to two significant figures (style review 2026-11-09).
+        # legible on mottled EM; drawn at the 6 pt floor. Density to two significant figures.
         _d = dens_of.get(nid)
         _dtxt = f"{sig2(_d)} · " if _d is not None else ""
         # Pin the view to the EM: masks extend past the crop and add_patch would autoscale.
@@ -211,11 +208,11 @@ def main():
     # Site label inside the first image (counterpart of BOUTON/EXTRASYNAPTIC in
     # build_presyn_em_panel.py), in axes coordinates because the image y-axis is inverted.
     a0 = np.atleast_1d(axes)[0]
-    # lower case, 6 pt (style review 2026-11-09)
+    # lower case, 6 pt
     a0.text(0.02, 0.98, "soma", transform=a0.transAxes, color="w", ha="left", va="top",
             fontsize=TEXT_FONTSIZE, path_effects=_ink, zorder=6)
     # ONE key for both strips (figure 1 f and g): filled = this section, dashed = the sections either side. In the white
-    # band under the images, right-aligned to the last tile (style review 2026-11-09: off the EM; it sat on KCab's tile).
+    # band under the images, right-aligned to the last tile (off the EM).
     draw_plane_key(fig, a_bar, DCV_COLOUR, KEY_BAND_IN)
 
     # Density arrow above the row, in the strip em_strip_figure reserved (margins set there).

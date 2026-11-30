@@ -1,6 +1,6 @@
 # fafb_load_meta.R -- build fafb.meta (one row per FAFB v783 neuron, keyed root_783), fafb.ct.meta
 # (cell types with known peptides) and fafb.edgelist. Sourced by load_meta.R / load_light.R.
-# Sources: GCS meta feather (cached under local_data_root), verified-annotation CSV, KMD's soma DCV
+# Sources: GCS meta feather (cached under local_data_root), verified-annotation CSV, the soma DCV
 # export (reannot_v2), v2 whole-cell DCV aggregate, supplement CSV (morphology, synapses, NT
 # probabilities), peptide map (R/process/build_np_labels.R), SA_ label map, simple edgelist.
 # Root ids are always character: as doubles they lose precision and every join misses.
@@ -35,8 +35,8 @@ fafb.meta <- fafb.meta %>%
     root_783 = as.character(root_783)
   )
 
-# Verified transmitter/peptide annotations (literature curation). The GCS feather dropped these
-# columns on 2026-08-21, so they come from a CSV extracted from the last vintage that had them.
+# Verified transmitter/peptide annotations (literature curation). The GCS feather lacks these
+# columns, so they come from a CSV extracted from a feather vintage that has them.
 .va.path <- "data/fafb/fafb_783_verified_annotations.csv"
 if (file.exists(.va.path)) {
   .va <- readr::read_csv(.va.path, col_types = readr::cols(.default = readr::col_character()))
@@ -104,8 +104,8 @@ if (file.exists(volume.path)) {
   message("Neuron volumes available for ", sum(!is.na(fafb.meta$volume_nm3)), " neurons")
 }
 
-# ---- 4b. FAFB soma DCV scores -- KMD's export (dcv-segmentation DATA_CATALOG.md) ----
-# The reannot_v2 export (ASB, 2026-10-21); the only soma source. Columns used:
+# ---- 4b. FAFB soma DCV scores -- the v2 export (dcv-segmentation DATA_CATALOG.md) ----
+# The reannot_v2 export; the only soma source. Columns used:
 #   dcv_density_score = dcv_vol_nm3 / soma_vol_nm3 (a volume fraction; same definition as BANC)
 #   dcv_3d_count      = distinct 3D vesicles (dcv_2d_count counts one row per z-slice, ~1.2-1.4x more)
 # fafb_783_id is not unique (several nuclei can share a root): keep the LARGEST soma per root,
@@ -166,7 +166,7 @@ fafb.meta <- fafb.meta %>% dplyr::left_join(.new_dcv, by = "root_783")
 message("Joined FAFB soma DCV: ",
         sum(!is.na(fafb.meta$new_csv_soma_dcv_density)), " neurons matched")
 
-# ---- 5. Join supplement columns from old CSV ----
+# ---- 5. Join supplement columns from the supplement CSV ----
 
 # Resolved through data/sources/data_sources.csv (deposit_only: the local copy, else the Dataverse deposit).
 supplement.path <- tryCatch(dcv_source_file("fafb_783_meta_np.csv"), error = function(e) {
@@ -197,7 +197,7 @@ if (file.exists(supplement.path)) {
     "nucleus_id"
   )
 
-  # col_select: parse only the ~37 needed columns of the wide CSV (was the slowest step of the load)
+  # col_select: parse only the ~37 needed columns of the wide CSV (otherwise the slowest step of the load)
   fafb.supplement <- readr::read_csv(supplement.path,
                                    col_types = readr::cols(.default = "c"),
                                    col_select = dplyr::any_of(supplement.cols)) %>%
@@ -245,8 +245,8 @@ message("Soma DCV density = dcv_vol_nm3 / soma_vol_nm3 for ",
         sum(is.na(fafb.meta$soma_dcv_density)), " left NA (not measured)")
 
 # ---- Cell (whole-neuron) DCV ----
-# dcv_density is DCV COUNT PER MICRON OF CABLE: the v2 per-neuron count (reannot_v2, KMD;
-# python/process/build_fafb_cell_dcv_v2_agg.py) over cable_length. Only v2 is supported.
+# dcv_density is DCV COUNT PER MICRON OF CABLE: the v2 per-neuron count (reannot_v2;
+# python/process/build_fafb_cell_dcv_v2_agg.py) over cable_length.
 .v2_agg <- "data/fafb/fafb_783_cell_dcv_v2_agg.csv"
 if (!identical(Sys.getenv("DCV_CELL_MODEL", "v2"), "v2"))
   stop("DCV_CELL_MODEL=", Sys.getenv("DCV_CELL_MODEL"), " is not supported: only the v2 cell DCV ",
@@ -289,15 +289,15 @@ fafb.meta <- np_carveout(fafb.meta, "fafbcellv2", by = "root_783", key = "root_i
                          dens = "dcv_density", count = "dcv_count", mode = "cell")
 
 # ---- 7. NA-out soma DCV fields for neurons with no soma in the volume ----
-# FAFB labels ISN flow "intrinsic"; it is afferent (ASB, 2026-10-19), so relabel it here.
+# FAFB labels ISN flow "intrinsic"; it is afferent, so relabel it here.
 .isn <- fafb.meta$cell_type %in% "ISN" & !fafb.meta$flow %in% "afferent"
 if (any(.isn)) {
   message("fafb_load_meta: relabelled ", sum(.isn), " ISN neuron(s) flow -> afferent (FAFB annotation error)")
   fafb.meta$flow[.isn] <- "afferent"
 }
 rm(.isn)
-# No soma in volume = ascending super_class (soma in the VNC) or flow "afferent". NOT super_class
-# "sensory" (ASB, 2026-10-19): sensory neurons with a brain soma (ISNs, AC thermosensors) keep
+# No soma in volume = ascending super_class (soma in the VNC) or flow "afferent". Not super_class
+# "sensory": sensory neurons with a brain soma (ISNs, AC thermosensors) keep
 # their score. Columns that are not loaded (optional supplement CSV) are skipped with a warning.
 .no_soma_cols <- c("soma_dcv_density", "soma_dcv_count", "soma_volume")
 .have <- intersect(.no_soma_cols, names(fafb.meta))
@@ -314,13 +314,13 @@ fafb.meta <- fafb.meta %>%
   dplyr::select(-.no_soma)
 rm(.no_soma_cols, .have, .absent)
 
-# ---- 7a. NP-DCV soma density (ASB 2026-11-28): the metric the DCV-rich threshold is fitted on ----
+# ---- 7a. NP-DCV soma density: the metric the DCV-rich threshold is fitted on ----
 # soma_np_dcv_density = soma_dcv_density x NP share (R/startup/np_dcv_density.R); after the NA-out above, so the exclusions carry.
 if (!exists("attach_np_dcv_density")) source("R/startup/np_dcv_density.R")
 fafb.meta <- attach_np_dcv_density(fafb.meta, "fafb", id_col = "root_783", dens_col = "soma_dcv_density",
                                    out_col = "soma_np_dcv_density", share_col = "soma_np_share")
 
-# ---- 7b. Resolve FAFB's "SA_" labels against BANC, or drop them (ASB, 2026-08-11) ----
+# ---- 7b. Resolve FAFB's "SA_" labels against BANC, or drop them ----
 # "SA_<tract>_<nerve>_<n>" names a nerve bundle, not a cell type (it can pool sensory and
 # ascending neurons). Each neuron takes its BANC cell type via fafb_match, precomputed by
 # R/process/sa_celltype_resolution.R (BANC cannot be loaded here without a circular dependency);

@@ -1,17 +1,14 @@
 ########################################################################
-#### FIGURE 5: efferents, neuroendocrine versus motor                ####
+#### figure 5: efferents, neuroendocrine versus motor                ####
 ########################################################################
-# THIS PAGE IS FIGURE 5 (the quote below calls it "figure 6").
-# ASB: *"The theme of figure 6 will be efferent neurons, neuroendocrine versus motor.
-# The idea is that if we look at influence from sensory cell classes onto efferent neurons, we see
-# that influence onto visceral endocrine neurons is more similar, between brain and VNC, than
-# motor neurons ... draw out this clear 'neuroendocrine axis' that links brain and body via this
-# AN/DN group."*
+# This page is Figure 5. If we look at influence from sensory cell classes onto efferent neurons, influence
+# onto visceral endocrine neurons is more similar between brain and VNC than influence onto motor neurons,
+# drawing out a "neuroendocrine axis" that links brain and body via the AN/DN group.
 #
-# THE CLAIM IS TESTED (a real number is not automatically a finding). It holds:
+# The claim is tested. It holds:
 #   endocrine brain-vs-cord Spearman +0.600, motor +0.500, difference +0.100,
-#   region-shuffle P = 0.0005 (2000 shuffles), and with motor SUBSAMPLED to endocrine's n the
-#   motor value is +0.446 [+0.318, +0.544] -- endocrine sits at the 100th percentile of it.
+#   region-shuffle P = 0.0005 (2000 shuffles), and with motor subsampled to endocrine's n the
+#   motor value is +0.446 [+0.318, +0.544]; endocrine sits at the 100th percentile of it.
 # The n-matched result is the load-bearing one: endocrine is the smaller class (202 vs 783), and
 # a correlation of means is more stable with more neurons, so the raw contrast alone would be
 # confounded by n in the direction that flatters the claim.
@@ -21,30 +18,21 @@
 # BANC-project. `panel_en_nsc_andn_share()` reads the AN/DN conduit as a share of each endocrine
 # cell's input.
 #
-# numbers.R COMPUTES its efferent rows from `.en_efferent_rich_data()` and `EN_SUM` below, so
-# both must stay here.
+# numbers.R computes its efferent rows from `.en_efferent_rich_data()` and `EN_SUM` below, so
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_efferent_neuroendocrine.R")
 #   build_efferent_neuroendocrine_panels()
 suppressMessages({ library(dplyr); library(ggplot2); library(tidyr) })
 
 # The sub-class influence table (calculator, full graph) and the summary
-# json of its n-matched null. ONE choice: EN_SUM is computed from EN_SRC, so repoint them together.
+# json of its n-matched null. One choice: EN_SUM is computed from EN_SRC, so repoint them together.
 # numbers.R reads EN_SUM for efferent_nmatched_null_banc.
 EN_SRC  <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator.csv"
 EN_SUM  <- "data/derived/influence/efferent_sensory_influence_cell_sub_class_calculator_summary.json"
 EN_FIG  <- "figure_4"
 
-#' The share of each efferent group's cell types that is DCV-rich, computed ONCE. Its panel
-#' (`soma_dcv_efferent_rich_banc`) retired 2026-10-25; numbers.R calls this for the
-#' dcv_rich_share_* / dcv_rich_n_types_* rows, so it is pure (no I/O beyond the threshold).
-#'
-#' SPLIT OUT 2026-09-22 BECAUSE THE PANEL WAS THE ONLY RECORD OF ITS OWN NUMBERS. The body
-#' quotes all four ("86% of the 58 endocrine efferent types ... 15% of 993 ascending and
-#' descending ones"), and they existed nowhere but the rendered image: no sidecar, so
-#' `numbers.R` could not read them and no grep of the repo could find them. A session checking
-#' that sentence searched every `_stats.txt` and concluded the numbers were unsourced -- the
-#' absence was the SIDECAR, not the number.
+#' The share of each efferent group's cell types that is DCV-rich, computed once. numbers.R calls this
+#' for the dcv_rich_share_* / dcv_rich_n_types_* rows, so it is pure (no I/O beyond the threshold).
 .en_efferent_rich_data <- function() {
   rc <- dcv_rich_cut("banc"); th <- rc$cut   # soma NP-DCV density
   dc <- rc$col
@@ -58,8 +46,8 @@ EN_FIG  <- "figure_4"
       super_class %in% c("ascending", "descending") ~ "ascending / descending",
       TRUE ~ "other intrinsic")) %>%
     dplyr::filter(!is.na(grp))
-  # DCV-RICH IS A CELL-TYPE CALL, NEVER PER NEURON. Median density per type against
-  # the threshold, then the share of each group's TYPES that clear it.
+  # DCV-rich is a cell-type call, never per neuron. Median density per type against
+  # the threshold, then the share of each group's types that clear it.
   ct <- b %>% dplyr::group_by(grp, cell_type) %>%
     dplyr::summarise(med = median(.data[[dc]]), n = dplyr::n(), .groups = "drop") %>%
     dplyr::mutate(rich = med > th)
@@ -71,23 +59,20 @@ EN_FIG  <- "figure_4"
 
 
 # --------------------------------------------------------------------------------------------
-# ASCENDING/DESCENDING INPUT AS A SHARE OF EACH NEUROENDOCRINE TYPE'S TOTAL INPUT
+# Ascending/descending input as a share of each neuroendocrine type's total input
 #
-# The collaborator's page-1 and page-2 bar charts, which are the concrete form of the "shared
-# axis of neuroendocrine control" claim: a handful of ANs and DNs supply a real fraction of the
-# input to neurosecretory cells in BOTH ganglia.
+# The concrete form of the "shared axis of neuroendocrine control" claim: a handful of ANs and DNs supply a
+# real fraction of the input to neurosecretory cells in both ganglia.
 #
-# READS A COMMITTED TABLE, computes nothing here. `data/derived/connectivity/nsc_andn_connectivity.csv` carries
-# the raw synapse count and BOTH denominators, so this panel and its transpose (3.5) are one
-# `fill =` apart. Six of eight of the collaborator's own printed bar totals reproduce from it to
-# the synapse.
+# Reads a committed table, computes nothing here. `data/derived/connectivity/nsc_andn_connectivity.csv` carries
+# the raw synapse count and both denominators, so this panel and its transpose (3.5) are one
+# `fill =` apart.
 NSC_ANDN_SRC <- "data/derived/connectivity/nsc_andn_connectivity.csv"
 
-# `top_n` is per GANGLION and exists because the cord has far more neuroendocrine types than
+# `top_n` is per ganglion and exists because the cord has far more neuroendocrine types than
 # the brain: drawn unfiltered it is 28 bars against 12, and the cord's y labels collide into
-# an unreadable stack. The mock draws about a dozen a side. Capping by AN/DN share keeps the
-# types the panel is ABOUT and drops the tail; the number dropped is printed in the subtitle,
-# so the cap is never silent.
+# an unreadable stack. Capping by AN/DN share keeps the types the panel is about and drops the tail;
+# the number dropped is printed in the subtitle, so the cap is never silent.
 panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n = 12) {
   if (!file.exists(NSC_ANDN_SRC))
     stop("panel_en_nsc_andn_share(): ", NSC_ANDN_SRC, " ABSENT. Build it with\n",
@@ -96,8 +81,8 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
          "need every input the target has, not only its annotated input.", call. = FALSE)
   d <- readr::read_csv(NSC_ANDN_SRC, show_col_types = FALSE, progress = FALSE)
 
-  # KEEP ONLY TARGETS AN AN/DN ACTUALLY SUPPLIES. A type whose whole AN/DN input is a rounding
-  # error is a bar of white space, and the mock draws none of them.
+  # Keep only targets an AN/DN actually supplies. A type whose whole AN/DN input is a rounding
+  # error is a bar of white space.
   keep <- d |>
     dplyr::group_by(post_cell_type) |>
     dplyr::summarise(tot = sum(share_of_target_input), .groups = "drop") |>
@@ -127,16 +112,14 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
     dplyr::summarise(tot = sum(share_of_target_input),
                      n = dplyr::first(target_total_input_syn), .groups = "drop")
 
-  # ONE ROW PER TYPE AND SOURCE CLASS (aesthetic review 2026-11-04). d holds one row per PRESYNAPTIC TYPE, so geom_col stacked several
-  # rectangles of one color and their antialiased edges read as unexplained sub-segments. Totals do not change; `tot` is computed above.
+  # One row per type and source class. d holds one row per presynaptic type, so geom_col would stack several
+  # rectangles of one colour whose antialiased edges read as unexplained sub-segments. Totals do not change; `tot` is computed above.
   d <- d |> dplyr::group_by(post_cell_type, target_ganglion, src) |>
     dplyr::summarise(share_of_target_input = sum(share_of_target_input), .groups = "drop")
 
-  # HOUSE STYLE (2026-10-21): stacked horizontal bars from house_bar(); the total-input count is a right-hand
-  # COLUMN outside the 0-100% axis (clip off) at the 6 pt annotation size in dark grey -- it printed at ~3 pt
-  # in light grey before, and the axis ran to 120% to make room for it.
-  # "central brain", not "brain": no optic-lobe type is drawn (aesthetic review 2026-11-04)
-  gl <- c(brain = "central brain", cord = "nerve cord")      # the page's region pair (aesthetic review)
+  # House style: stacked horizontal bars from house_bar().
+  # "central brain", not "brain": no optic-lobe type is drawn
+  gl <- c(brain = "central brain", cord = "nerve cord")      # the page's region pair
   d$target_ganglion <- factor(gl[as.character(d$target_ganglion)], levels = unname(gl))
   tot$target_ganglion <- factor(gl[as.character(tot$target_ganglion)], levels = unname(gl))
   rows <- dplyr::distinct(d, post_cell_type, target_ganglion)
@@ -144,11 +127,10 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
   message("  nsc share: DCV-rich (bold) ", sum(rows$face == "bold"), " of ", nrow(rows), " drawn types")
   # printed width of the longest name at the 6 pt text step (Helvetica ~0.6 em a glyph), plus a 3 pt gap
   lab_w <- max(nchar(as.character(rows$post_cell_type))) * 0.6 * HOUSE_PT$text + 3
-  # THE INPUT-SYNAPSE COLUMN IS GONE (2026-11-09 style pass, ASB panel rule: no n on panels): each type's total input
+  # No input-synapse column (no n on panels): each type's total input
   # synapses is in the stats sidecar (build_efferent_neuroendocrine_panels), with the column's header.
   p <- house_bar(d, post_cell_type, share_of_target_input, fill = src, width = 0.78) +
-    # AN/DN HUES FROM THE PALETTE, as figure 5(j) draws the same split (ASB, 2026-10-16: restore
-    # category colours; the morning's two greys were reverted the same day).
+    # AN/DN hues from the palette, as figure 5(j) draws the same split.
     ggplot2::scale_fill_manual(values = c(ascending  = paper.cols[["ascending"]],
                                           descending = paper.cols[["descending"]]),
                                name = NULL, drop = FALSE, guide = guide_house_keys()) +
@@ -156,13 +138,13 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
     ggplot2::scale_y_continuous(labels = function(b) 100 * b, breaks = c(0, 0.5, 1),
                                 limits = c(0, 1), oob = scales::oob_keep, expand = ggplot2::expansion(mult = c(0, 0))) +
     ggplot2::facet_wrap(~ target_ganglion, scales = "free_y", nrow = 1) +
-    # THE TYPE NAMES ARE DRAWN AS TEXT, NOT AS AXIS LABELS, so a DCV-rich type can be BOLD (the paper-wide convention,
-    # face only, names stay black; aesthetic review 2026-11-04). A vectorised element_text face is applied from index 1
-    # in EACH free-scale facet, so it would bold the cord rows by the brain's pattern, and ggtext cannot render in this
+    # The type names are drawn as text, not as axis labels, so a DCV-rich type can be bold (the paper-wide convention,
+    # face only, names stay black). A vectorised element_text face is applied from index 1
+    # in each free-scale facet, so it would bold the cord rows by the brain's pattern, and ggtext cannot render in this
     # R (xfun mismatch). The axis labels are blanked and their room is given back as margin and facet spacing.
     house_text(data = rows, ggplot2::aes(x = post_cell_type, y = -0.015, label = post_cell_type, fontface = face),
                inherit.aes = FALSE, hjust = 1, colour = house_col("ink")) +
-    # facet gap holds the second facet's type names; with the count column gone the right margin is the house 4 pt
+    # facet gap holds the second facet's type names; the right margin is the house 4 pt
     # and the strips are the house ones (7 pt bold, left), unclipped so "central brain" may run past its bars
     ggplot2::theme(plot.margin = ggplot2::margin(4, 8, 4, 4 + .pu(lab_w)),
                    panel.spacing.x = grid::unit(.pu(8 + lab_w), "pt"),
@@ -178,24 +160,22 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
         sprintf("ganglion is capped at its top %d (%d further type%s dropped).",
                 top_n, n_dropped, if (n_dropped == 1) "" else "s"),
         "The denominator is every input the type has, not only its AN/DN input."),
-      x = NULL, y = "ascending + descending share of input synapses (%)")   # no AN/DN jargon (review 2026-11-04)
+      x = NULL, y = "ascending + descending share of input synapses (%)")   # no AN/DN jargon
   attr(p, "tot") <- tot
   p
 }
 
-# The sensory-to-efferent influence matrix is drawn per TARGET TYPE by
+# The sensory-to-efferent influence matrix is drawn per target type by
 # `panels_sensory_endocrine_influence.R`. `panel_en_nsc_andn_share()` below measures the AN/DN
-# conduit as a SHARE of each endocrine cell's input, not as a DCV comparison against the AN/DN
+# conduit as a share of each endocrine cell's input, not as a DCV comparison against the AN/DN
 # population, because the AN/DN population as a whole is the least DCV-rich group on the page.
 build_efferent_neuroendocrine_panels <- function() {
   # One panel (header). This call is the panel's only build entry point: without it nothing errors,
-  # the page simply keeps the old asset.
+  # the page simply keeps the existing asset.
   #
-  # ITS NAME IS WRONG. The asset is `..._nsc_ascending_input_share_banc`
-  # but the panel draws ASCENDING AND DESCENDING, split by target ganglion -- which is how its
-  # subject came to be mistaken for an ascending-only roster. Renaming it moves a placed asset and
-  # its legend, so it is a separate change.
-  # S19 d at the full-width slot LESS the 8 pt tag gutter
+  # The asset name `..._nsc_ascending_input_share_banc` understates its content: the panel draws ascending and
+  # descending, split by target ganglion.
+  # S19 d at the full-width slot less the 8 pt tag gutter
   p <- panel_en_nsc_andn_share()
   tot <- attr(p, "tot")
   write_stat_sidecar(file.path("figures", EN_FIG, "links", "soma_dcv_nsc_ascending_input_share_banc"),

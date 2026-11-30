@@ -2,12 +2,10 @@
 ###########################################################################
 ####  Monoamines and the DCV-rich call (Methods: "Monoamines")          ####
 ###########################################################################
-# A. Crown's comments on the 2026-11-05 draft: are the DCV-rich cell types monoaminergic rather than
-# neuropeptidergic (EL is octopaminergic), and should the two be analysed apart?
-# ASB 2026-11-22: "this can be a new methods section, as I do not wish to clutter the text with it.
-# Neurotransmitter predictions can be confused by seeing DCVs for neuropeptides, and so over-predict
-# serotonin and dopamine, etc." and "For monoamines, the main consideration is DCVs in the soma, as those
-# should not be monoamines."
+# Are the DCV-rich cell types monoaminergic rather than neuropeptidergic (EL is octopaminergic), and should the
+# two be analysed apart? Reported in the Methods. Neurotransmitter predictions may be confused by DCVs for
+# neuropeptides, and so over-predict serotonin and dopamine. For monoamines the main consideration is DCVs in
+# the soma, which should not hold monoamines.
 #
 # The DCV-rich call is made on SOMA DCV density, so the questions are asked of the soma:
 #  1. How many DCV-rich cell types have a literature-verified monoamine, and what share of verified
@@ -44,7 +42,7 @@ ver_amine <- function(x) vapply(strsplit(tolower(ifelse(is.na(x), "", x)), ","),
 has_ver <- function(x) !is.na(x) & nzchar(trimws(x))
 mode1 <- function(x) { x <- x[!is.na(x) & nzchar(x)]; if (!length(x)) NA_character_ else names(sort(table(x), decreasing = TRUE))[1] }
 
-# rich_all_dcv (Option A): the same type call on ALL-DCV soma density with the all-DCV cut
+# rich_all_dcv: the same type call on ALL-DCV soma density with the all-DCV cut
 # ($all_dcv_threshold_*). The triage network's 'ser' class (O2 script fig2_final/triage/triage_labels.py) is built from it and the
 # networks are not retrained, so it must not move with the NP switch; `rich` is the paper's NP-DCV call.
 THR_ALL_DCV <- local({

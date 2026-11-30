@@ -1,7 +1,7 @@
 ---
 filename: primary_neurite_skeletons.zip
 size_bytes: null
-size_human: 2.00 GB
+size_human: ''
 md5: null
 nrows: null
 ncols: null

@@ -7,8 +7,7 @@
 #   (d) by projection pattern (laterality x one vs several neuromeres)
 # Inputs: banc.dcv, data/thresholds/peptidergic_threshold.rds.
 # Outputs: data/derived/vnc/vnc_dcv_by_cell_class.csv (read by numbers.R),
-#          data/banc/vnc_dcv_by_projection_pattern.csv. The four-panel composite drawn from
-#          them (vnc_functional_organisation_banc) was on no page and was retired 2026-10-24.
+#          data/banc/vnc_dcv_by_projection_pattern.csv. Draws no panel.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_vnc_functional_organisation.R")
 #   build_vnc_functional_organisation()

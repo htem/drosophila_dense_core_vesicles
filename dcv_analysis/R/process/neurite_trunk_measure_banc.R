@@ -1,7 +1,6 @@
 ########################################################################
-#### neurite_trunk_measure_banc.R -- NP-DCVs along the TRUNK, BANC v888  ####
-#### (BANC entry of the neurite_trunk producer; figure 3 panel d,        ####
-#### ASB 2026-11-10)                                                  ####
+#### neurite_trunk_measure_banc.R -- NP-DCVs along the TRUNK, BANC v888 ####
+#### (BANC entry of the neurite_trunk producer; figure 3 panel d)   ####
 ########################################################################
 #
 # ONE CODE PATH for BANC and FAFB, so a dataset difference cannot come from the pipeline. The trunk definition, X scan, NP-DCV assignment, cable table and merge are those of
@@ -19,7 +18,7 @@
 #              if the counts json does not name banccellcore3 or the one-per-detection total differs from its detections_np.
 #   presynapses  banc_888_synapses_v3_enriched.parquet rows with the neuron as pre_root_id, presyn_x/y/z x (16, 16, 45) nm,
 #              ALL rows (FAFB counts presynapse rows; neurite_trunk.py dedups nothing).
-#   mitochondria  Pettit's banc_mito_hosts_v888.parquet, host_root_id (never the CAVE root), status ok, confidence
+#   mitochondria  banc_mito_hosts_v888.parquet, host_root_id (never the CAVE root), status ok, confidence
 #              high; bounding box lo = bbox_b x vox, hi = (bbox_e + 1) x vox at (16, 16, 45) nm, the FAFB convention
 #              (prep logs the bbox-centre vs centroid check for e inclusive and exclusive).
 #   soma       the nucleus point (data/banc/banc_888_nuclei.csv.gz); a root with several nuclei takes the one nearest its
@@ -27,7 +26,7 @@
 #              outside the volume; cohort column root_is_soma).
 #   SWC        banc_888/banc_banc_space_split_swc/<id>_split.swc (nm). Section thickness 45 nm (z_section).
 #   annotation data/banc/banc_888_annotations_cache.feather (root_id = v888): cell_type, super_class, side, flow.
-#   mesh radius NA: no BANC mesh-vertex cache exists ($DCV_SSL_DATA1/varicosity/ holds fafb_verts only, 2026-11-09).
+#   mesh radius NA: there is no BANC mesh-vertex cache ($DCV_SSL_DATA1/varicosity/ holds fafb_verts only).
 #
 # STAGES (O2; run from a directory holding R/process/, python/presynapse/neurite_trunk_banc.py and data/banc/{banc_888_nuclei.csv.gz,
 #         banc_888_annotations_cache.feather}; source run_final_20261107/wt/o2/r_env.sh; threads 1)
@@ -39,7 +38,7 @@
 #   xscan   banc <task>           neurite_trunk.xscan -> $F3R_TRUNK_OUT/xscan/xscan_<task>.csv
 #   choosex banc                  FAFB's choose_x() (copied verbatim below) -> trunk_xscan_summary_banc.csv, chosen_x.txt
 #   measure banc <task>           neurite_trunk.measure at X = F3R_TRUNK_X (else SHARED_X 0.17) -> parts/
-# PRIMARY NEURITE ONLY (ASB 2026-11-10): the same stages with the FAFB entry's settings, F3R_LAB_SET=7,
+# PRIMARY NEURITE ONLY: the same stages with the FAFB entry's settings, F3R_LAB_SET=7,
 # F3R_X_GRID=0.005,0.15,0.005, F3R_X_RANGE=0.005,0.15, F3R_LAB_MIN=2, F3R_COH_LEN=30, F3R_COH_N=30, F3R_TRUNK_X = X_pn and
 # F3R_TRUNK_OUT = $DCV_SSL_DATA1/f3r_trunk/banc_pn (its prep/ = a link to banc/prep). The env reaches python/presynapse/neurite_trunk.py.
 #   merge   banc                  neurite_trunk.merge -> trunk_neurons_banc.csv, trunk_neurons_all_banc.csv.gz,
@@ -74,7 +73,7 @@ CF <- list(det = file.path(RF, "np", "banc_888_cell_dcv_v2.parquet"),
 NS <- 64L; MIN_NP_PREP <- 50L
 X_RANGE <- as.numeric(strsplit(Sys.getenv("F3R_X_RANGE", "0.02,0.20"), ",")[[1]])   # as R/process/neurite_trunk_measure.R
 LAB_MIN_UM <- as.numeric(Sys.getenv("F3R_LAB_MIN", "10"))
-SHARED_X <- "0.17"                                   # coordinator 2026-11-10 (final): one trunk X in FAFB and BANC, the measured 0.17
+SHARED_X <- "0.17"                                   # one trunk X in FAFB and BANC, the measured 0.17
 shard_of <- function(id) as.integer(substring(id, nchar(id) - 2L)) %% NS + 1L
 SOMA <- file.path(OUT, "prep", "banc_soma_centre.csv.gz")
 
@@ -229,7 +228,7 @@ if (stage == "merge") { py("merge", ds, OUT); quit(save = "no") }
 
 # ------------------------------------------------------------------------------------------------------------- export
 # Same columns, compact types (zstd; float32 positions / distances / radii, int32 nm coordinates) so the BANC tables can
-# sit beside the FAFB ones on the laptop. The O2 files in $F3R_TRUNK_OUT are the canonical ones.
+# sit beside the FAFB ones locally. The O2 files in $F3R_TRUNK_OUT are the canonical ones.
 if (stage == "export") {
   dst <- args[3]; dir.create(dst, showWarnings = FALSE, recursive = TRUE)
   f32 <- function(v) arrow::Array$create(as.numeric(v), type = arrow::float32())
@@ -253,7 +252,7 @@ if (stage == "export") {
 }
 
 # ------------------------------------------------------------------------------------------------------------- dcvkey
-# Detection key for the per-DCV table (ASB addendum 2026-11-10: join to the kind_placement per-DCV appearance). The NP-DCV
+# Detection key for the per-DCV table (join to the kind_placement per-DCV appearance). The NP-DCV
 # x, y, z of trunk_dcv_banc.parquet ARE the NP table's global_*_nm of the rep row (is_rep_subpixel; is_rep for a table cut from the plain export), so the key is recovered by an exact
 # join on (root, x, y, z); group_id is carried as TEXT (uint64 > 2^53 would be corrupted as a double, rule 18). Adds
 # group_id to $F3R_TRUNK_OUT/trunk_dcv_banc.parquet in place and to the neuron tables n_np_soma = n_np - n_np_arbour and

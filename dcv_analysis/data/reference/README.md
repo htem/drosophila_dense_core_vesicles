@@ -15,7 +15,6 @@ read but no script in this repository produces. Each has a row in `data/PROVENAN
 | `al_modulator_classes.csv` | antennal-lobe modulator cell types and their classes | hand curation (the `source` column says how each was chosen) |
 | `np_negative_types.csv` | cell types shown not to express neuropeptides | literature (sources column) |
 | `sifar_known_types.csv` | central-brain cell types with measured SIFamide-receptor expression | hand curation from split-GAL4 and single-cell studies |
-| `literature/marin2026_table1_serial_homology.csv` | Table 1 of Marin et al. (2026), transcribed by hand | the paper |
 | `go/README` | how to fetch the Gene Ontology files the GO rank test reads | geneontology.org |
 
 ## Third-party files that are fetched, not shipped

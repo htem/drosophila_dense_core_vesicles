@@ -7,8 +7,8 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: root_id;cls
-description: 'BANC per-neuron and placement-class DCV counts, and counts near own presynaptic sites and mitochondria.
-  Serves Figure 2b and Methods, "Per-DCV measurements and metric classes". Producer: O2 cluster script fig2_step1/proximity.py.'
+description: 'BANC per-neuron and placement-class DCV counts, and counts near own presynaptic sites and
+  mitochondria. Serves Figure 2b and Methods, "Per-DCV measurements". Producer: O2 cluster script fig2_step1/proximity.py.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/dcv_appearance

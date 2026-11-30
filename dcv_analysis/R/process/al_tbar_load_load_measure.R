@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 ########################################################################
-#### al_tbar_load_load_measure.R -- figure 3 v3 row 4: the CONTINUOUS ####
+#### al_tbar_load_load_measure.R -- figure 3 row 4: the CONTINUOUS  ####
 #### synapse load at every T-bar site of every AL projection neuron ####
 #### (all neuropils), with compartment and partner cell types (O2)  ####
 ########################################################################

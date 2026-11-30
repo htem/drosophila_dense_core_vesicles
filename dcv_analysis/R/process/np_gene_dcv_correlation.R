@@ -14,7 +14,7 @@ suppressMessages({ library(dplyr) })
 
 NGD_OUT  <- "data/derived/dcv_appearance/np_gene_dcv_correlation.csv"
 # Per-type expression x DCV matrix the correlations are computed from, so the panel can draw
-# the cell types themselves (ASB, 2026-08-19).
+# the cell types themselves.
 NGD_TYPES <- "data/derived/dcv_appearance/np_gene_dcv_celltype_matrix.csv"
 NGD_NULL <- "data/derived/dcv_appearance/np_gene_dcv_correlation_null.csv"
 
@@ -123,7 +123,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
     vapply(types, function(t) {
       m <- fafb.meta %>% dplyr::filter(cell_type %in% members(t),
                                        is.finite(soma_dcv_density), soma_dcv_density > 0)
-      # `soma_dcv_count` is the canonical count (not the legacy `soma_dcv_n`).
+      # `soma_dcv_count` is the canonical count (not `soma_dcv_n`).
       # third value: median soma NP-DCV density, the metric of the DCV-rich call
       if (!nrow(m)) c(NA_real_, NA_real_, NA_real_) else
         c(stats::median(m$soma_dcv_density), stats::median(m$soma_dcv_count, na.rm = TRUE),
@@ -152,7 +152,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
                   y = data.frame(density = sp[1, okp], count = sp[2, okp], np_density = sp[3, okp]),
                   label = "projection neuron (soma)")
 
-  # ---- optic lobe (Kurmangaliyev atlas; ASB, 2026-08-28) -------------------------------------
+  # ---- optic lobe (Kurmangaliyev atlas) -------------------------------------------------------
   # Atlas `type` is already FAFB nomenclature, so it joins on `cell_type`. Soma measure (optic
   # somata are in-volume). Table from python/single_cell/optic_type_np_expression.py (raw counts); if absent
   # the arm is skipped with a warning. Names resolve through .optic_members() above.
@@ -196,7 +196,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
                       label = "mushroom body (soma, bulk RNA-seq)")
   }
 
-  # ---- neurosecretory cells (Allen et al. 2026 central brain; ASB, 2026-11-09) -----------------
+  # ---- neurosecretory cells (Allen et al. 2026 central brain) -----------------------------------
   # Four NSC classes selected per cell by marker level in python/single_cell/np_expression_vs_atlas.py (arm_pi);
   # the atlas labels ARE the connectome cell types (m_NSC_DILP, m_NSC_DMS, l_NSC_ITP, m_NSC_DH44), so
   # the soma measure joins on `cell_type`. Expression = the arm's pseudobulk cp10k from the fold table.
@@ -217,7 +217,7 @@ build_np_gene_dcv_correlation <- function(B = 2000) {
                       label = "neurosecretory cells (soma)")
   }
 
-  # DCV-rich restriction (ASB, 2026-08-19): repeat each arm on DCV-rich types only (type median
+  # DCV-rich restriction: repeat each arm on DCV-rich types only (type median
   # above the threshold read from the RDS). ORN uses the axonal threshold, the rest the soma one.
   th_soma <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds"), error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   th_axon <- tryCatch(readRDS("data/thresholds/cell_dcv_threshold.rds"),   error = function(e) { warning("np_gene_dcv_correlation.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })

@@ -1,11 +1,8 @@
-# --- Figure 3 on packets (ASB 2026-11-08, "Rebuild on packets") ----------------------------------
+# --- Figure 3 on packets --------------------------------------------------------------------------
 # Sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row). Computed from the tables, not the sidecars.
 # A packet: a stretch of cable (geodesic ball, 0.5-4 um path radius) holding >= 5 off-synapse NP-DCVs and significantly
-# more than uniform placement on the neuron's eligible cable predicts (python/presynapse/dcv_packets.py). Replaces the 5 um voxel
-# cluster rows (offsyn_cluster_share_*, f3f_cluster_share_types, f3f_excess_median_type, f3f_types_above_chance,
-# f3f_neurons_above_chance, offsyn_cluster_ratio, f3f_cluster_share_np_types, f3e_offsyn_*, f3e_above_null_*,
-# s12d_cluster_cargo_*, f3x_*_cluster_share/_null_share, s12k_*, s12l_*, s12b_cluster_cable_neurons, s13b_input_dist_*),
-# all retired the same day. Inputs: data/derived/presynapse/packet_shares_{per_neuron,by_type}.csv
+# more than uniform placement on the neuron's eligible cable predicts (python/presynapse/dcv_packets.py).
+# Inputs: data/derived/presynapse/packet_shares_{per_neuron,by_type}.csv
 # (R/process/build_packet_shares.R), data/derived/presynapse/dcv_packets_summary.csv, data/derived/dcv_packets_exemplar_*.
 local({
   put <- function(n, v, desc) df <<- add_row(df, n, v, "auto", desc)
@@ -27,7 +24,7 @@ local({
   put("packet_cohort_types", big(length(unique(N$cell_type[!is.na(N$super_class) & N$super_class != ""]))), "FAFB cell types (with a super class) with at least one neuron in the whole-cell NP-DCV packet analysis.")
   gs <- function(k) { v <- S$value[S$section == "packet_off" & S$key == k]; if (length(v) != 1) NA_real_ else as.numeric(v) }
 
-  # ---- count dependence and the fixed-N arm (scientific review 2026-11-08) ----
+  # ---- count dependence and the fixed-N arm ----
   n2 <- N[!is.na(N$share_n200), ]
   lr <- n2[n2$side %in% c("left", "right") & !is.na(n2$cell_type), ]
   lr <- stats::aggregate(share_n200 ~ cell_type + side, lr, median); lr <- reshape(lr, idvar = "cell_type", timevar = "side", direction = "wide")
@@ -37,7 +34,7 @@ local({
   R <- tab[!(tab$truncation_risk %in% c(TRUE, "TRUE", "True")), ]
   pep <- R$known_peptidergic %in% c(TRUE, "TRUE", "True")
   rk <- rank(-R$share, ties.method = "min")
-  # 3(g) ranks by PAIR CORRELATION g0 (ASB 2026-11-08 "Yes, fix"): the packet share rises with DCV count.
+  # 3(g) ranks by pair correlation g0, because the packet share rises with DCV count.
   G <- R[!is.na(R$g0), ]
   two <- function(x) trimws(formatC(x, format = "f", digits = 2))
      # 7.0 not 7; 14 not 14.
@@ -45,8 +42,7 @@ local({
   lrg <- merge(lrg[lrg$side == "left", c("cell_type", "g0")], lrg[lrg$side == "right", c("cell_type", "g0")], by = "cell_type", suffixes = c(".l", ".r"))
 
   # ---- figure 3(f): named cell types (connectivity types pooled) ----
-  # f3f_packet_llnv / _epg, f3g_packet_np_*, f3g_packet_types_above_chance, f3_packet_extent_um retired the same day after the
-  # scientific review: type shares rise with DCV count, so the type contrast and the neuropeptide test were count effects.
+  # No type contrast or neuropeptide test on packet shares: type shares rise with DCV count, so they would be count effects.
 
   # ---- figure 3(d, e) and S11(k): the exemplar neurons ----
   ex <- utils::read.csv("data/derived/presynapse/dcv_packets_exemplar_rows.csv", colClasses = c(root_783 = "character"))

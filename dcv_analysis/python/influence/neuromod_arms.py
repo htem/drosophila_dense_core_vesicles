@@ -110,7 +110,7 @@ def scale_cols(M, cols, factor):
 
 def scale_rows(M, rows, factor):
     """Multiply the INCOMING weights of `rows` by `factor` (a diagonal LEFT-multiply on W[post, pre]).
-    ASB decision D1: figure 7's gain acts on the modulated partners' inputs. D M and M D are similar,
+    Figure 7's gain acts on the modulated partners' inputs. D M and M D are similar,
     so every spectral radius is identical under either; only the solved state differs."""
     d = np.ones(M.shape[0])
     d[rows] = factor

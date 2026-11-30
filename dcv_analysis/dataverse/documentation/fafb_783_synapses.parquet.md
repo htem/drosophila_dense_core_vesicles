@@ -3,8 +3,8 @@ filename: fafb_783_synapses.parquet
 size_bytes: 2043922885
 size_human: 2.0 GB
 md5: a895309280f24192ada6ccaced0eff23
-nrows: null
-ncols: null
+nrows: 55595125
+ncols: 23
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'FAFB v783 synapses as this paper read them, with neuropil, compartment and transmitter probabilities.

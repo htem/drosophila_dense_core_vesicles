@@ -1,10 +1,10 @@
 ---
 filename: fafb_783_axonal_dcv_density.csv
-size_bytes: 3793972
+size_bytes: 3795619
 size_human: 3.8 MB
-md5: ea4f4f360e6da716da6df56199273fb5
-nrows: null
-ncols: null
+md5: bf37ea75f65ddcd9f8394766b6fa8e18
+nrows: 22850
+ncols: 13
 content_type: text/csv
 id_columns: id
 description: 'FAFB whole-cell DCV counts and densities in the axon, per neuron, for neurons of DCV-rich

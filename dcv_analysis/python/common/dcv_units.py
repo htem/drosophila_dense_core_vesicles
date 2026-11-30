@@ -5,8 +5,8 @@ DCV size columns (`equiv_diam`, `diameter`) are in INSTANCE-SEGMENTATION pixels,
 of the EM volume a figure is drawn on. Multiplying by the EM resolution gives a circle of
 plausible but wrong size, so always convert here, keyed on the dataset (and ideally the column).
 
-Pixel sizes (settled 2026-10-16 on O2, data/derived/O4_pixel_size.md, from the producer configs and
-coordinate slopes): both per-vesicle feature parquets (`equiv_diam`) are 16 nm px; FAFB's soma
+Pixel sizes (data/derived/O4_pixel_size.md, from the producer configs and coordinate slopes):
+both per-vesicle feature parquets (`equiv_diam`) are 16 nm px; FAFB's soma
 feather `diameter` (skimage feret_diameter_max) is 8 nm px.
 
     from common.dcv_units import radius_nm
@@ -23,8 +23,8 @@ SEG_RES_NM = {"banc": 16.0, "fafb": 16.0}
 #: Pixel size per (dataset, column), for when the size column is not the dataset's
 #: `equiv_diam` (e.g. FAFB soma `diameter`). Add a row only with a measurement that justifies it.
 TABLE_RES_NM = {
-    ("fafb", "diameter"): 8.0,      # data/fafb/fafb_783_soma_dcv_detection.feather (feret_diameter_max, 8 nm px; O4)
-    ("fafb", "equiv_diam"): 16.0,   # data/derived/dcv_appearance/fafb_dcv_vesicle_features.parquet (16 nm px; O4)
+    ("fafb", "diameter"): 8.0,      # data/fafb/fafb_783_soma_dcv_detection.feather (feret_diameter_max, 8 nm px)
+    ("fafb", "equiv_diam"): 16.0,   # data/derived/dcv_appearance/fafb_dcv_vesicle_features.parquet (16 nm px)
     ("banc", "equiv_diam"): 16.0,   # data/derived/dcv_appearance/banc_dcv_vesicle_features.parquet
 }
 

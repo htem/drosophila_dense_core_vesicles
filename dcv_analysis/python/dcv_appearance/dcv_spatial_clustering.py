@@ -35,9 +35,9 @@ import numpy as np
 import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# Resolved via python/common/cell_dcv_source.py (v2 only).
+# Resolved via python/common/cell_dcv_source.py (v2 export only).
 # Crowding columns are detection COUNTS, so they scale with detector sensitivity and are not
-# comparable between v1 and v2; distance ratios are.
+# comparable across detector models; distance ratios are.
 from common import cell_dcv_source as _cds
 DCV = _cds.path()
 SYN = os.path.join(REPO, "data", "fafb", "fafb_783_synapses.parquet")
@@ -94,7 +94,7 @@ def main(n_neurons: int) -> int:
     print("reading DCV detections (streaming) ...")
     # Stream record batches and filter IN ARROW (pc.is_in): the table has ~142M rows with x/y/z
     # stored as strings, so converting to pandas before filtering exhausts memory.
-    # v1 is a feather with string x/y/z; v2 a parquet with int32 x/y/z. Both key on string root_783.
+    # The v2 parquet has int32 x/y/z and keys on string root_783.
     import pyarrow as pa
     import pyarrow.compute as pc
     import pyarrow.dataset as ds

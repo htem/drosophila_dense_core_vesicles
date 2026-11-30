@@ -3,7 +3,7 @@
 Operator: the signed W of influence_common.build_al_network. The first channel's baseline is re-solved and
 must match the cached XB in handoff/f6_sweeps22_sil.npz before anything else runs. Each modulator is gained
 on its OWN axis from the setup cache (axis_<m>; "row" = gain on the set's inputs, D_g @ W), exactly as
-al_neuromod_sweeps_sil.op() does for the unsigned fields (ASB decision D1).
+al_neuromod_sweeps_sil.op() does for the unsigned fields.
 Writes handoff/f6_sweeps22_signed_gain134_sil.npz.
 """
 import os
@@ -32,7 +32,7 @@ for m in mods:
     cols = sidx
     axis = str(S["axis_%s" % m]); assert axis in ("row", "col"), (m, axis)
     d = np.ones(W.shape[0]); d[cols] = G
-    Wg = ((sp.diags(d) @ W) if axis == "row" else (W @ sp.diags(d))).tocsr()   # ASB D1: the sweeps' own axis
+    Wg = ((sp.diags(d) @ W) if axis == "row" else (W @ sp.diags(d))).tocsr()   # the sweeps' own axis
     if axis != "row": print("  WARNING: %s uses a COLUMN gain (axis_%s = %s)" % (m, m, axis), flush=True)
     A = np.zeros_like(C["XB"])
     for j in range(len(chans)): A[:, j] = solve_k(Wg, j)

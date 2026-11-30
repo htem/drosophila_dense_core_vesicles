@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Does a neuron load some partner cell types more heavily with DCVs than others? (FAFB)
 
-No spatial or positional null: ASB (2026-09-21) ruled position is not independent of partner
-identity, so nothing is permuted and no position enters any statistic.
+No spatial or positional null: position is not independent of partner identity, so nothing is
+permuted and no position enters any statistic.
 Unit = a CONNECTION: one presynaptic neuron, one partner cell type, one compartment, >= MIN_SYN
 synapses; its value is the MEAN DCV load over those synapses (load_250).
 
@@ -15,7 +15,7 @@ presynaptic cell type (type median soma NP-DCV density -- canonical soma DCV sco
 share -- above the FAFB NP cut, somata in the volume). Cell and partner names are pooled
 from connectivity types (`_` + lower-case letter).
 
-EFFERENT RULE (CLAUDE.md rule 17b, ASB 2026-11-19): both stages score a neuron's OWN presynapses, so
+EFFERENT RULE: both stages score a neuron's OWN presynapses, so
 flow == "efferent" presynaptic neurons are dropped before either stage (python/common/presyn_flow_rule.py);
 the count and types excluded are printed and written to the summary JSON (`efferent_excluded`).
   * value: log2(connection mean load / the neuron's own median connection load), so members of a
@@ -60,12 +60,11 @@ OUT_TYPE = "data/fafb/fafb_783_partner_load_bytype.csv"
 OUT_JSON = "data/fafb/fafb_783_partner_load_summary.json"
 OUT_CELLTYPE = "data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv"
 
-MIN_SYN = 10      # ASB's floor: connections with >= 10 synapses to the cell type
+MIN_SYN = 10      # floor: connections with >= 10 synapses to the cell type
 MIN_PARTNERS = 3  # a neuron needs >= 3 partner types before "spread" means anything
 MIN_CONN = 20     # a partner type needs >= 20 connections before it is named
-# type stage (S12f). ASB relaxed two floors on 2026-11-03 so more DCV-rich types are tested:
-# connection size 10 -> 5 synapses and partner types 3 -> 2. The copy floor stays (reproducibility).
-# Stage 1 (S11b, the summary JSON) keeps MIN_SYN = 10, ASB's original spec for that panel.
+# type stage (S12f): lower floors so more DCV-rich types are tested (connections >= 5 synapses, partner
+# types >= 2). The copy floor stays (reproducibility). Stage 1 (S11b, the summary JSON) uses MIN_SYN = 10.
 MIN_SYN_TYPE = 5              # a connection in the type stage needs >= 5 synapses
 MIN_NEURONS_PER_PARTNER = 2   # a partner type is tested only if >= 2 member neurons reach it
 MIN_PARTNER_TYPES = 2         # ... and a presynaptic type needs >= 2 such partner types
@@ -135,7 +134,7 @@ def type_targeting(ps, meta):
                  "density, so the cut must be fitted on it.")
     thr = float(tj["fafb"])   # the NP cut, compared with type medians of soma NP-DCV density
     meta = meta.copy()
-    # use the CANONICAL score the threshold was fitted on, NOT the meta feather's legacy
+    # use the CANONICAL score the threshold was fitted on, NOT the meta feather's
     # `soma_dcv_density` (different scale, -1 = missing), times the neuron's NP share
     sc = (pd.read_parquet(SOMA_SCORE, columns=["fafb_783_id", "dcv_density_score"])
           .groupby("fafb_783_id")["dcv_density_score"].max())
@@ -150,7 +149,7 @@ def type_targeting(ps, meta):
               f"{NP_SHARE}; their NP-DCV density is NA and they leave the type medians")
     meta["soma_np_dcv_density"] = dens * sh.where(dens.gt(0), 1.0)
     meta["pooled"] = pool_cell_type(meta["cell_type"].fillna(""))
-    # afferent or ascending = soma outside the brain; sensory alone is not (ASB 2026-10-19)
+    # afferent or ascending = soma outside the brain; sensory alone is not
     has_soma = ~((meta.super_class == "ascending") | (meta.flow == "afferent"))
     med = (meta[has_soma & (meta.pooled != "")]
            .groupby("pooled")["soma_np_dcv_density"].median())

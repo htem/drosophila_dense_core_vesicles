@@ -4,12 +4,11 @@
 #### (figure 3)                                                     ####
 ########################################################################
 #
-# ASB 2026-11-09: "a plot for DCV-rich cell types that assesses perisynaptic, extrasynaptic and active-zone enrichment in
-# NP-DCVs, e.g. 3 different lines in e, and then a plot looking at the correlations."
+# For DCV-rich cell types: active-zone, perisynaptic and extrasynaptic enrichment of NP-DCVs, and their correlations.
 #
 # MEASURE (per neuron x compartment; R/process/tbar_bands_measure.R, O2). Each NP-DCV is binned by its distance d to the
 # nearest own T-bar site (medoid): band 1 ACTIVE ZONE d <= 0.2 um, band 2 PERISYNAPTIC 0.2-1 um, band 3 EXTRASYNAPTIC
-# > 1 um (ASB 2026-11-08). The expected share of each band is that of points placed uniformly by VOLUME in the neuron's
+# > 1 um. The expected share of each band is that of points placed uniformly by VOLUME in the neuron's
 # own SWC cable (truncated cones), same compartment, same soma exclusion, same sites.
 #   O/E_b = (observed NP-DCVs in band b / observed in the compartment) / (expected share of band b).
 #   1 = the band holds the NP-DCVs that uniform filling of the cytoplasm would put there. Because the shares sum to 1,
@@ -26,10 +25,10 @@
 # REPRODUCIBILITY (as al_pn_load_ceiling.R): Spearman across types of type medians, left vs right (types with >= 2 scored
 #   neurons per side) and FAFB vs BANC (BANC pooled by fafb_cell_type; >= 3 neurons each), against the IDENTITY null
 #   (the reliability ceiling: side, or dataset, labels permuted among a type's neurons, so copies differ only by sampling;
-#   BANC values rescaled by the ratio of dataset medians first) and the NO-STRUCTURE null (type labels permuted within a
+#   BANC values rescaled by the ratio of dataset medians first) and the no-structure null (type labels permuted within a
 #   copy). 1,000 permutations.
 #
-# EFFERENT neurons are excluded (ASB 2026-11-19; R/startup/presyn_flow_rule.R): their own T-bars are incomplete.
+# Efferent neurons are excluded (R/startup/presyn_flow_rule.R): their own T-bars are incomplete.
 # INPUTS  data/derived/tbar_bands/tbar_bands_{counts,meta,status}_{fafb,banc}.csv.gz (O2 jobs; R/process/tbar_bands_measure.R)
 #         data/derived/presynapse/presyn_pools_per_neuron.csv.gz (R/analysis/presyn_two_pools.R): group, cell_type, fafb_cell_type, side
 #         data/derived/presynapse/presyn_pools_er_by_type.csv (R/analysis/presyn_pools_enhancement.R): ER_near, for the ranking check
@@ -41,7 +40,7 @@
 #         data/derived/tbar_bands/tbar_bands_repro.csv           L-R and FAFB-BANC rho per band with both nulls
 #         data/derived/tbar_bands/tbar_bands_stats.txt           every number of the report
 #
-#   Rscript R/analysis/tbar_bands_oe.R          (repo root, laptop; a few minutes)
+#   Rscript R/analysis/tbar_bands_oe.R          (repo root; a few minutes)
 
 suppressPackageStartupMessages({ library(data.table) })
 source("R/startup/presyn_flow_rule.R")
@@ -82,7 +81,7 @@ m <- merge(m, me[, .(dataset, id, comp, cable_um, vol_um3, n_sites, r_med_nm, im
 pn <- fread(cmd = "gzip -dc data/derived/presynapse/presyn_pools_per_neuron.csv.gz", colClasses = c(id = "character"))
 pn <- unique(pn[comp == "arbour", .(dataset, id, cell_type, fafb_cell_type, side, super_class, group, n_pre_rows)])
 m <- merge(m, pn, by = c("dataset", "id"), all.x = TRUE)
-# EFFERENT RULE (ASB 2026-11-19; R/startup/presyn_flow_rule.R): T-bar bands are measured from the neuron's OWN T-bars, and an
+# EFFERENT RULE (R/startup/presyn_flow_rule.R): T-bar bands are measured from the neuron's own T-bars, and an
 # efferent neuron's axon leaves the dataset, so its own presynapses are incomplete -> efferents leave every table below.
 .mx <- presyn_drop_efferent(as.data.frame(unique(m[, .(dataset, id, cell_type)])), what = "tbar_bands_oe")
 say("%s", presyn_rule_line(.mx))
@@ -180,8 +179,8 @@ for (ds in unique(m$dataset)) for (cp in c("axon", "arbour", "dendrite")) for (r
     }
   }
 bt <- rbindlist(BT, use.names = TRUE)
-bt[, core := group == "core" & n >= MIN_TYPE]          # no type-size floor (ASB 2026-11-11); n is carried for the size key
-bt[, core_ge3 := group == "core" & n >= MIN_TYPE_OLD]  # the old floor, for the sensitivity lines
+bt[, core := group == "core" & n >= MIN_TYPE]          # no type-size floor; n is carried for the size key
+bt[, core_ge3 := group == "core" & n >= MIN_TYPE_OLD]  # a >= 3 floor, for the sensitivity lines
 bt[, pct_core := { v <- oe[core]; vapply(oe, function(e) 100 * mean(v <= e), 0) }, by = .(dataset, comp, ref, null, band)]
 fwrite(sig(bt), file.path(DIR, "tbar_bands_by_type.csv"))
 P <- function(ds, cp, b, rf = "site", nl = "vol") bt[dataset == ds & comp == cp & band == b & ref == rf & null == nl]
@@ -280,7 +279,7 @@ fwrite(rbindlist(CR), file.path(DIR, "tbar_bands_correlations.csv"))
 # ---------------------------------------------------------------------------- reproducibility with reliability ceiling
 med_by <- function(v, ty, cp) { o <- tapply(v, list(ty, cp), stats::median); o }
 rho_lr <- function(v, ty, sd) {   # data.table GForce medians (fast inside the permutation loops)
-  d <- data.table(v = v, ty = ty, sd = sd)[, .(m = median(v)), keyby = .(sd, ty)]   # bare median(): data.table GForce (same values, ~15x faster; 2026-11-11, needed once every type entered)
+  d <- data.table(v = v, ty = ty, sd = sd)[, .(m = median(v)), keyby = .(sd, ty)]   # bare median(): data.table GForce (same values, ~15x faster)
   w <- merge(d[sd == "left", .(ty, L = m)], d[sd == "right", .(ty, R = m)], by = "ty"); sp(w$L, w$R)
 }
 perm_within <- function(lab, grp) {   # labels shuffled within each group (vectorised: random order inside sorted blocks)
@@ -295,7 +294,7 @@ for (cp in c("axon", "arbour")) for (b in c(MAIN, "near", "azconc")) {
     x <- m[dataset == ds & comp == cp & ref == "site" & null == "vol" & scored == TRUE & group == "core" &
              side %in% c("left", "right") & is.finite(get(v))]
     x0 <- x
-    for (ms in c(1L, 2L)) {      # >= 1 neuron a side (definitional; main) and the old >= 2 a side (sensitivity, "lr2_")
+    for (ms in c(1L, 2L)) {      # >= 1 neuron a side (definitional; main) and >= 2 a side (sensitivity, "lr2_")
     ok <- x0[, .(nl = sum(side == "left"), nr = sum(side == "right")), by = cell_type][nl >= ms & nr >= ms]$cell_type
     x <- x0[cell_type %in% ok]
     obs <- rho_lr(x[[v]], x$cell_type, x$side)
@@ -313,7 +312,7 @@ for (cp in c("axon", "arbour")) for (b in c(MAIN, "near", "azconc")) {
            !is.na(fafb_cell_type) & fafb_cell_type != "", .(key = fafb_cell_type, ds = "banc", val = get(v))]
   if (nrow(f) && nrow(g)) {
     sc <- median(f$val[f$val > 0]) / median(g$val[g$val > 0]); g[, val := val * sc]
-    for (mb in c(1L, MIN_TYPE_OLD)) {   # present in both (main) and the old >= 3 in both (sensitivity, "fafb_banc3")
+    for (mb in c(1L, MIN_TYPE_OLD)) {   # present in both (main) and >= 3 in both (sensitivity, "fafb_banc3")
     ok <- intersect(f[, .N, by = key][N >= mb]$key, g[, .N, by = key][N >= mb]$key)
     y <- rbind(f, g)[key %in% ok]
     rfb <- function(dsl, ky) rho_lr(y$val, ky, ifelse(dsl == "fafb", "left", "right"))   # same two-copy median machinery

@@ -1,10 +1,8 @@
 #### Are our DCV detections electron dense? ####
-# ASB, 2026-10-20: a figure-1 / S1 sanity check that the detections are "dense core" -- darker than
-# the surrounding cytoplasm. ASB's first definition of the cytoplasm was the brightest 5% of the
-# pixels just outside the boundary; the panels now use a rank AUC instead, and score the LUMEN
-# rather than the whole mask, because the whole mask's darkness is mostly the vesicle MEMBRANE
-# (darkest 4-12 nm inside the boundary), which a clear vesicle also has. Reasoning in the
-# producer's docstring.
+# Figure 1 / S1 check that the detections are "dense core", i.e. darker than the surrounding cytoplasm.
+# The panels use a rank AUC and score the lumen rather than the whole mask, because the whole mask's darkness is
+# mostly the vesicle membrane (darkest 4-12 nm inside the boundary), which a clear vesicle also has. Reasoning in
+# the producer's docstring.
 #
 # Producer: O2 script dense_core_check.py (O2; the crops and the GCS export are read there).
 #   soma_dcv_dense_core_banc               pixel mode, BANC crop store: per detection,
@@ -12,15 +10,15 @@
 #                                          ring pixel), lumen >= 12 nm inside the boundary; for the
 #                                          segmented object, a disc of its own diameter, and the
 #                                          same mask moved onto plain cytoplasm.
-#   soma_dcv_dense_core_by_percentile_combined   corpus mode, EVERY soma detection in both
-#       data/derived/dcv_appearance/dense_core_corpus_{fafb,banc}_hist.csv          datasets: KMD's core (mask
-#                                          eroded) / his ring mean, by soma DCV percentile bracket.
+#   soma_dcv_dense_core_by_percentile_combined   corpus mode, every soma detection in both
+#   data/derived/dcv_appearance/dense_core_corpus_{fafb,banc}_hist.csv          datasets: the core (mask
+#                                               eroded) / ring mean, by soma DCV percentile bracket.
 #
 #   source("R/startup/load_light.R"); source("R/figures/panels_dense_core.R")
 #   build_dense_core_banc(); build_dense_core_by_percentile()
 suppressMessages({ library(dplyr); library(ggplot2); library(tidyr) })
 
-if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # house migration local helpers (.hx_w: gutter-net saved width)
+if (!exists(".hx_w")) source("R/figures/house_soma_dcv_helpers.R")   # local house helpers (.hx_w: gutter-net saved width)
 build_dense_core_banc <- function(src = "data/derived/dcv_appearance/dense_core_check_banc_merged700vv.parquet") {
   d <- arrow::read_parquet(src)
   if (!"lumen_auc" %in% names(d))
@@ -35,43 +33,38 @@ build_dense_core_banc <- function(src = "data/derived/dcv_appearance/dense_core_
   cols <- setNames(unname(c(paper_col("banc"), paper_col("banc"), paper_col("matched_null"))), lv)
   ltys <- setNames(c("solid", "dashed", "solid"), lv)
   med <- long %>% group_by(set) %>% summarise(m = median(x), n = n(), .groups = "drop")
-  # CUMULATIVE, not a density: the detection curve piles up against the bound at 1, which a KDE
-  # draws as a spike that hides the shape (first render, 2026-10-20). Labels sit in the open space
-  # beside each curve; positions checked against the rendered PNG.
-  # The disc label is TWO lines at (0.03, 0.27): on one line it would run into the grey cytoplasm curve at x ~0.4;
-  # two lines end near x 0.23, above the dashed curve and clear of the grey one.
+  # Cumulative, not a density: the detection curve piles up against the bound at 1, which a KDE
+  # draws as a spike that hides the shape. Labels sit in the open space beside each curve; positions checked
+  # against the rendered PNG. The disc label is two lines at (0.03, 0.27): on one line it would run into the
+  # grey cytoplasm curve at x ~0.4; two lines end near x 0.23, above the dashed curve and clear of the grey one.
   pk <- tibble(set = factor(lv, lv), lx = c(0.93, 0.03, 0.44), ly = c(0.22, 0.27, 0.80),
                hjust = c(1, 0, 1), lab = c("DCV lumen", "disc of same\ndiameter", "matched cytoplasm"))
   p <- ggplot(long, aes(x, colour = set, linetype = set)) +
     geom_vline(xintercept = 0.5, linetype = "dotted", colour = "grey40", linewidth = 0.4) +
     stat_ecdf(linewidth = 0.6, pad = FALSE, show.legend = FALSE) +
-    # direct curve labels at the 7 pt series step; the 0.5-line note at the 6 pt annotation step (review must-fix
-    # S1 l: it printed at 4.6 pt, below the floor)
+    # direct curve labels at the 7 pt series step; any note at the 6 pt annotation step (above the 5 pt floor)
     house_text(data = pk, aes(lx, ly, label = lab, colour = set, hjust = hjust), lineheight = 0.9,
                pt = HOUSE_PT$title, inherit.aes = FALSE, show.legend = FALSE) +
-    # The "no darker than cytoplasm" note on the dotted 0.5 line is DROPPED (ASB 2026-11-09 panel rules: no explanatory
-    # text on panels); the legend says what the dotted line means.
+    # No explanatory text on the panel; the legend says what the dotted 0.5 line means.
     scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = c("0", "0.25", "0.5", "0.75", "1"),
                        expand = expansion(mult = c(0, 0.02))) +
     scale_colour_manual(values = cols) + scale_linetype_manual(values = ltys) +
-    # tick labels in x's format, "0" not "0.00" (aesthetic review 2026-11-04)
+    # tick labels in x's format, "0" not "0.00"
     scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = c("0", "0.25", "0.5", "0.75", "1"),
                        expand = expansion(mult = c(0, 0.02))) +
     labs(title = "The lumen of BANC somatic DCVs is darker than the cytoplasm around them",
          subtitle = paste("P(a lumen pixel, >= 12 nm inside the boundary so the membrane is excluded,",
                           "is darker than a pixel 8-32 nm outside it); dashed, a disc of the",
                           "detection's diameter; gray, the same mask moved onto vesicle-free cytoplasm"),
-         # words, not a formula; y says of what (aesthetic review 2026-11-04)
-         # ONE LINE EACH (aesthetic review 2026-11-04, second pass): wrap_axis_titles() budgets 0.127 in/char at 11 pt, ~1.7x
-         # the measured Helvetica width, so it broke both titles though each fits its run (x 42 chars ~3.1 of 5.3 in; y 27
-         # chars ~2.0 in). expression() is a non-character label, which the wrapper leaves as written.
+         # words, not a formula; y says of what.
+         # One line each: wrap_axis_titles() budgets 0.127 in/char at 11 pt, ~1.7x the measured Helvetica width, so it
+         # would break both titles though each fits its run (x 42 chars ~3.1 of 5.3 in; y 27 chars ~2.0 in). expression()
+         # is a non-character label, which the wrapper leaves as written.
          x = expression("probability lumen is darker than cytoplasm"),
          y = expression("cumulative fraction of DCVs")) +   # lower case, as every other panel
     theme_house(legend = "none")
-  # h_main 3.0 -> 2.97 and (k) 3.0 -> 2.8 (aesthetic review 2026-11-04): the worded x title takes two lines, so this
-  # panel is the taller of S1's last row by one title line; with (k) 0.17 in shorter the two x axes meet with no pad
-  # and S1 keeps inside 9.0 in.
-  # h_main 2.97 -> 2.833 (second pass): the x title is one line now; 2.833 puts this x axis at (k)'s, 2.278 in from the top (_main_geom.json).
+  # h_main 2.833 puts this x axis at (k)'s, 2.278 in from the top (_main_geom.json), with no pad, and keeps S1
+  # inside 9.0 in.
   save_panel(p, "soma_dcv_dense_core_banc", .hx_w(PAGE_W / 2), 3.6, fig = "figure_1", h_main = 2.833)
   nn <- d %>% filter(is.finite(null_lumen_auc), is.finite(lumen_auc))
   write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_dense_core_banc"),
@@ -125,24 +118,22 @@ build_dense_core_by_percentile <- function(dir = "data/derived/dcv_appearance") 
     geom_hline(yintercept = 1, linetype = "dotted", colour = "grey40", linewidth = 0.4) +
     geom_linerange(aes(ymin = q25, ymax = q75), position = pd, linewidth = 0.6) +
     geom_point(position = pd, size = 1.6) +
-    # ratio axis, log scale, plain ratio ticks; the log-tick barcode is dropped (house migration 2026-10-21)
-    # LOG TICKS REJECTED (aesthetic review 2026-11-04): the axis spans 0.55-1.2, under one doubling, so base-2 log ticks
-    # mark only y = 1 (already the dotted line) and base-10 ticks (logticks_paper) land at wrong values on a log2 axis;
-    # the unevenly spaced 0.1-step labels already show the scale is log.
+    # ratio axis, log scale, plain ratio ticks. No log ticks: the axis spans 0.55-1.2, under one doubling, so
+    # base-2 log ticks mark only y = 1 (already the dotted line) and base-10 ticks (logticks_paper) land at wrong
+    # values on a log2 axis; the unevenly spaced 0.1-step labels already show the scale is log.
     # finer ticks so the IQRs can be read
     scale_y_continuous(trans = "log2", breaks = c(0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25), labels = house_minus) +
     scale_colour_manual(values = c(FAFB = unname(paper_col("fafb")), BANC = unname(paper_col("banc"))),
                         name = NULL, guide = guide_house_keys(nrow = 1)) +
-    # BANC's two lowest brackets are 69% and 73% darker, and the weakest BANC bracket is the TOP one (>99th, 63%).
+    # BANC's two lowest brackets are 69% and 73% darker, and the weakest BANC bracket is the top one (>99th, 63%).
     # Every bracket median stays below parity in both connectomes.
     labs(title = "Detection cores are darker than their surround in every DCV percentile bracket of both connectomes",
          subtitle = paste("Every soma detection (best plane): core (the mask eroded, sparing most of",
                           "the membrane) / mean of the adjacent ring; median and IQR per",
                           "soma DCV percentile bracket"),
-         x = "soma DCV percentile", y = "core / ring intensity") +   # lower case (review polish S1 m)
-    # FAFB / BANC key INSIDE, top-right, where the plot is empty (review polish S1 m)
-    # key BOTTOM-left: the BANC >99th IQR reaches the top, so a top-right key would cross it; the bottom-left, below
-    # the <1 brackets' IQRs, is empty
+         x = "soma DCV percentile", y = "core / ring intensity") +   # lower case
+    # FAFB / BANC key bottom-left: the BANC >99th IQR reaches the top, so a top-right key would cross it; the
+    # bottom-left, below the <1 brackets' IQRs, is empty
     theme_house(legend = "inside") + house_legend("inside", pos = c(0.02, 0.02))
   save_panel(p, "soma_dcv_dense_core_by_percentile_combined", .hx_w(PAGE_W / 2), 3.6, fig = "figure_1", h_main = 2.8)
   write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_dense_core_by_percentile_combined"),

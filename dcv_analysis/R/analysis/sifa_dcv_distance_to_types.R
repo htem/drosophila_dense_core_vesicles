@@ -2,7 +2,7 @@
 ########################################################################
 #### Producer: data/derived/sifa/sifa_dcv_distance_to_types_fafb.csv        ####
 ########################################################################
-# Figure S13 distance analysis (ASB, 2026-10-07). For each neuron of a cell type whose SIFa-receptor
+# Figure S13 distance analysis. For each neuron of a cell type whose SIFa-receptor
 # (SIFaR) expression is known from RNA-seq: Euclidean distance from each arbour point to the nearest
 # DNc01/02 (SIFa) DCV (FAFB cell-DCV detections, data/derived/sifa/sifa_dcv_release_sites.csv.gz, FlyWire nm),
 # summarised as the median nearest distance and the fraction of points within 2 um. Arbour points

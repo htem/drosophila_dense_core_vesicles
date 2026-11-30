@@ -3,12 +3,12 @@ filename: np_negative_types.csv
 size_bytes: 162
 size_human: 162 B
 md5: 2f9f13e63e5240de776c9974e646c04e
-nrows: null
-ncols: null
+nrows: 2
+ncols: 4
 content_type: text/csv
 id_columns: cell_type
 description: 'Cell types with no expressed neuropeptide in type-level scRNA-seq (C3, Dm2), from the literature
-  annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; Zenodo doi:10.5281/zenodo.20818144).
+  annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; Zenodo doi:10.5281/zenodo.24693672).
   The negative control on the known-peptidergic plots of Figure 1. Producer: R/process/build_np_labels.R.'
 categories:
 - Data
@@ -49,7 +49,7 @@ x = pd.read_csv("np_negative_types.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.20818144): the literature annotation of neuropeptide expression. Not deposited here.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here.
 - `banc_888_peptide_map.csv`, `fafb_783_peptide_map.csv`: the positives.
 
 ## Notes

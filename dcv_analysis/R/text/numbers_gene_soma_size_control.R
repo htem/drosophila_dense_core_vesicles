@@ -1,4 +1,4 @@
-# --- Numbers for the 2026-10-19 review: do gene vs soma DCV density associations survive soma-size and depth control?
+# --- Do gene vs soma DCV density associations survive soma-size and depth control?
 # Sourced by R/text/numbers.R (local = TRUE; appends rows to `df`). Read from the tables python/single_cell/gene_dcv_size_control.py
 # writes (after R/analysis/hemilineage_soma_size_covariates.R). Unit: the 32 nerve-cord hemilineages of figure S3e/f.
 # A missing table skips its rows with a warning; nothing defaults.

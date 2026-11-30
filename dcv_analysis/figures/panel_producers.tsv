@@ -121,7 +121,8 @@ cell_dcv_vesicle_map_banc	figure_1	R/figures/panels_dcv_spatial_density.R	build_
 cell_dcv_vesicle_map_fafb	figure_1	R/figures/panels_dcv_spatial_density.R	build_figure1_maps(), ported from KMD, origin/kmd 4ba534000
 cell_dcv_vnc_endocrine_gallery_banc	figure_S13	R/figures/panels_vnc_endocrine_gallery.R	
 cell_rule_calibration_combined	figure_S6	R/figures/panels_rule_candidates.R	
-class_medoid_gallery_banccellsp_step1	figure_S9	O2 cluster script figure5_class_medoid_gallery.py	
+class_medoid_gallery_banccellcore3_step1	figure_S9	O2 cluster script figure5_class_medoid_gallery.py --suffix _banccellcore3_step1	[release audit 2026-11-14] python (live BANC EM crops); writes class_medoid_gallery{suffix} (:27); sidecar producer line agrees
+class_medoid_gallery_banccelldark3_step1	figure_S10;figure_S10;figure_S9	O2 cluster script fig2_step1/panels.py	
 crossspecies_rule_consistency	figure_S5	R/figures/panels_crossspecies_rule.R	
 dcv_metric_anatomy_banccelldark3	figure_S2	O2 cluster script figure5_metric_anatomy.py --suffix _banccelldark3	[release audit 2026-11-14] CORRECTED (was R/text/numbers.R, which reads the sidecar and draws nothing): A.out default :71 f"dcv_metric_anatomy{A.suffix}"; python (live EM section).; re-org (2026-11-28): triage supplement figure_S2 (figures/figure_1/), assembled by python/page_assembly/assemble_pages.py
 dcv_metric_vector_banccellsp	figure_S9	O2 cluster script figure5_metric_vector.py	
@@ -163,7 +164,7 @@ ok6_antiproc_merge_meet	figure_4	figures/figure_2/links/manual/	(wet-lab microsc
 pipeline_schematic	figure_1	R/figures/panels_pipeline_schematic.R	
 proctolin_reporter_cns_meet	figure_4	figures/figure_2/links/manual/	(wet-lab microscopy) [release audit 2026-11-14] MANUAL: wet-lab image from Meet Zandawala (figures/figure_2/links/manual/README.md; cut from the source document motor_neuron_update_04122026.svg, supplied 2026-08-12; checked against the legend 2026-09-03); no script produces it.
 rule_candidates_by_region	figure_S6	R/figures/panels_rule_candidates.R	
-s3f_pooled_pmf	figure_S5	R/figures/panels_pooled_pmf.R	
+pooled_pmf_singlecell	figure_S5	R/figures/panels_pooled_pmf.R	
 sensory_rank_dcv_rho_banc_region	figure_5	R/figures/panels_sensory_rank_dcv.R	
 sensory_rank_dcv_spec_banc_region	figure_S17	R/figures/panels_sensory_rank_dcv.R	
 soma_dcv_by_fb_layer_fafb	figure_S5	R/figures/panels_central_complex_dcv.R	
@@ -197,12 +198,12 @@ soma_dcv_nsc_cocontrol_influence_banc	figure_S16	R/figures/panels_neuroendocrine
 soma_dcv_percentile_connectivity_banc	figure_6	R/figures/panels_dcv_percentile_connectivity.R	
 soma_dcv_review_roc_fafb	figure_S1	R/figures/panels_manual_review.R	
 soma_dcv_rich_by_region_combined	figure_S6	R/figures/panels_peptidergic_classes.R	
-soma_dcv_same_peptide_anatomy_banc	figure_S22	R/figures/panels_same_peptide_anatomy.R	
+soma_dcv_same_peptide_anatomy_banc	figure_S18	R/figures/panels_same_peptide_anatomy.R	
 soma_dcv_same_peptide_cosine_banc	figure_6	R/figures/panels_same_peptide_connectivity.R	
-soma_dcv_same_peptide_heterogeneity_banc	figure_S22	R/figures/panels_same_peptide_connectivity.R	
-soma_dcv_same_peptide_influence_banc	figure_S22	R/figures/panels_same_peptide_connectivity.R	
-soma_dcv_split_pair_cosine_combined	figure_S6	R/figures/panels_dcv_typology_supplement.R	
-soma_dcv_split_separation_combined	figure_S6	R/figures/panels_dcv_typology_supplement.R	
+soma_dcv_same_peptide_heterogeneity_banc	figure_S18	R/figures/panels_same_peptide_connectivity.R	
+soma_dcv_same_peptide_influence_banc	figure_S18	R/figures/panels_same_peptide_connectivity.R	
+soma_dcv_split_pair_cosine_combined	figure_S6	R/figures/panels_celltype_split_candidates.R	
+soma_dcv_split_separation_combined	figure_S6	R/figures/panels_celltype_split_candidates.R	
 soma_dcv_threshold_separation	figure_2	R/figures/panels_soma_dcv_validation.R	saved 4.32 in wide (2.70 in slot), h_main FIG1_MN_HM, fig = 'figure_2' (re-org (2026-11-28): old 1m)
 soma_dcv_vc_andn_render_banc	figure_4	R/figures/panels_vc_andn_sharing.R	mesh render
 soma_dcv_vc_andn_sharing_banc	figure_4	R/figures/panels_vc_andn_sharing.R	
@@ -221,8 +222,8 @@ soma_dcv_vignette_circuit_OL3_cM08b_fafb_draw	figure_S19	R/figures/panels_vignet
 soma_dcv_vignette_circuit_VNC1_IN17A085_banc_draw	figure_S19	R/figures/panels_vignette_circuits.R	build via main()
 soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw	figure_6	R/figures/panels_vignette_circuits.R	build via main()
 soma_dcv_vignette_circuit_VNC3_INXXX390_banc_draw	figure_S19	R/figures/panels_vignette_circuits.R	build via main()
-soma_dcv_vignette_circuit_key_figure_4	figure_4	R/figures/panels_vignette_circuits.R	[release audit 2026-11-14] build_vignette_page_key(EN_VIDS, "soma_dcv_vignette_circuit_key_figure_4", ...) :1084
-soma_dcv_vignette_circuit_key_figure_6	figure_6	R/figures/panels_vignette_circuits.R	[release audit 2026-11-14] build_vignette_page_key(..., "soma_dcv_vignette_circuit_key_figure_6", FIG) :1086
+soma_dcv_vignette_circuit_key_efferent_banc	figure_4	R/figures/panels_vignette_circuits.R	[release audit 2026-11-14] build_vignette_page_key(EN_VIDS, "soma_dcv_vignette_circuit_key_efferent_banc", ...) :1084
+soma_dcv_vignette_circuit_key_cns_banc	figure_6	R/figures/panels_vignette_circuits.R	[release audit 2026-11-14] build_vignette_page_key(..., "soma_dcv_vignette_circuit_key_cns_banc", FIG) :1086
 soma_dcv_vignette_circuit_legend	figure_S19	R/figures/panels_vignette_circuits.R	
 soma_dcv_visceral_control_input_budget_banc	figure_S16	R/figures/panels_visceral_control_budget.R	
 soma_dcv_visceral_control_output_budget_banc	figure_S16	R/figures/panels_visceral_control_budget.R	

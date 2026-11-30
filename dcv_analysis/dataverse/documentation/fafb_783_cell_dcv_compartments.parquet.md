@@ -9,7 +9,7 @@ content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
 description: 'Compartment (axon, dendrite, linker, primary neurite, soma) of each FAFB whole-cell DCV
   detection, from the v783 compartment-split skeletons. Serves Figures 2 and 3 and Methods, "Compartments,
-  DCV placement and the extrasynaptic pool". Producer: O2 cluster script banc_cell_compartments.py. Ids are uint64:
+  DCV placement and extrasynaptic DCVs". Producer: O2 cluster script banc_cell_compartments.py. Ids are uint64:
   read them as text.'
 categories:
 - Data

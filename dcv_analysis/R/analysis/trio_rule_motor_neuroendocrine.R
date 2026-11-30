@@ -3,7 +3,7 @@
 ########################################################################
 # Percentage of motor and neuroendocrine neurons that are neuropeptidergic under the trio rule,
 # in the central brain (Allen et al. 2026) and nerve cord (Cachero et al. 2026), beside the BANC EM
-# measurement (ASB, 2026-09-21).
+# measurement.
 #
 # Trio rule: >= 2 of amon (PC2 convertase), Pal2 (amidating enzyme), 7B2 (amon's chaperone)
 # detected; derived in python/single_cell/three_region_rule_calibration.py. Quote the DEPTH-MATCHED (_ds) call:
@@ -35,7 +35,7 @@ CACHERO_MOTOR  <- dcv_ext("cachero_et_al_2026", "motor_neuron_percell_cachero.cs
 
 #' One output row: how often a rule fires inside a named group of cells.
 #'
-#' `deep` is the depth-matched subset; the _ds fractions are computed ON IT ONLY, because a
+#' `deep` is the depth-matched subset; the _ds fractions are computed on it only, because a
 #' thinned call on a cell too shallow to thin does not exist (thin() excludes, never zeroes).
 .grp <- function(atlas, region, group, sel, det, det_ds, deep, proxy = FALSE, note = "") {
   s <- sel & !is.na(sel)
@@ -188,7 +188,7 @@ if (file.exists(CACHERO_SCORES) && file.exists(CACHERO_MOTOR)) {
                     100 * mean(d_cd$trio[motor & keep_cd]),
                     100 * mean(d_cd$trio[hl == "27X" & keep_cd]), 100 * mean(keep_cd)))
   }
-  # The cord's target depth is the smallest nUMI with depth_ok == 1. It is NOT the 10th
+  # The cord's target depth is the smallest nUMI with depth_ok == 1. It is not the 10th
   # percentile of this table's nUMI: the producer took its quantile over a wider set of cells.
   message(sprintf(paste("DEPTHS: Cachero target %.0f UMI (%.0f%% of cells deep enough; the",
                         "10th pct of this table's nUMI is %.0f, a DIFFERENT quantity);",
@@ -220,7 +220,7 @@ if (file.exists(CACHERO_SCORES) && file.exists(CACHERO_MOTOR)) {
 }
 
 # ---- the EM measurement these estimates are compared against ---------------------------
-# The EM is the reference (ASB): BANC rows computed here, in the same table, atlas = "BANC (EM)".
+# The EM is the reference: BANC rows computed here, in the same table, atlas = "BANC (EM)".
 .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density
 bx <- banc.dcv %>%
   dplyr::filter(!is.na(banc_soma_dcv_density), banc_soma_dcv_density > 0,

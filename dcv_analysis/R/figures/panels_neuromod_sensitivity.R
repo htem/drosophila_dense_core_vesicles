@@ -1,12 +1,12 @@
 # ==== Figure S20 (g): how much Figure 7 depends on the pin and the gain step =============
 #
-# ASB 2026-10-19: "a sweep in supplement, and a rationalisation for why we use certain figures in main".
+# A sweep, and the rationale for the settings used in the main figure.
 # Figure 7 measures how network distances (influence) from sensory channels to readouts change when a
-# DCV-rich neuron's direct partners have their inputs scaled. Two numbers set the measurement: the PIN
-# (largest eigenvalue of the unsigned, input-normalised W; 0.852 in main) and the GAIN step (x1.34 in main).
+# DCV-rich neuron's direct partners have their inputs scaled. Two numbers set the measurement: the pin
+# (largest eigenvalue of the unsigned, input-normalised W; 0.852 in main) and the gain step (x1.34 in main).
 # This file re-reads three sweeps over pin {0.75, 0.852, 0.95, 0.99} x gain {1.16, 1.34, 1.55}
 # (1.1583^k, k = 1..3, the convention's log ladder plus one step) and asks whether what the main figure
-# claims survives. No null model (not wanted).
+# claims survives. No null model.
 #
 # Producers (python, influence solves only; each imports the production code and changes only pin and gain):
 #   python/influence/neuromod_sensitivity_screen.py  -> data/derived/influence/neuromod_sensitivity_screen_unsigned_sil.csv  (Figure 7h, all 1,084 types)
@@ -112,7 +112,8 @@ f7sens_banc_summary <- function(f = .f7sens_banc()) {
 
 # The cluster-target effects the text names (Results: the antennal lobe local group raises the antenna's share at the central complex and
 # the corpus allatum; Figure 7 legend: the abdominal groups move the reproductive tract's drive from the abdominal wall towards the abdomen):
-# each is a SHARE CHANGE (pp) of one sensory body part in one target's drive. Ids are those of the connectivity clustering in data/derived/clusters (C32 antennal lobe local, C4 abdominal motor, C5 abdominal neurosecretory); ids from any other clustering do not carry over.
+# each is a share change (pp) of one sensory body part in one target's drive. Ids are those of the current clustering
+# (C32 antennal lobe local, C4 abdominal motor, C5 abdominal neurosecretory); ids from any other clustering do not carry over.
 F6SENS_BANC_CLAIMS <- data.frame(
   claim = c("C32 CX input: antenna share up", "C32 CX output: antenna share up",
             "C32 corpus allatum: antenna share up",
@@ -124,7 +125,7 @@ F6SENS_BANC_CLAIMS <- data.frame(
   stringsAsFactors = FALSE)
 
 # The MIP example (Figure 7d): "at the lateral horn, lowering the gain of the MIP partners moves fruity and
-# decaying-fruit channels farther away" -- the median rank change of those categories with the gain LOWERED.
+# decaying-fruit channels farther away" -- the median rank change of those categories with the gain lowered.
 F6SENS_AL_CLAIMS <- data.frame(claim = c("MIP lowered, LH: fruity channels farther", "MIP lowered, LH: decaying-fruit channels farther"),
                                category = c("fruity_volatile", "decaying_fruit_volatile"), stringsAsFactors = FALSE)
 
@@ -198,16 +199,15 @@ f7sens_write_tables <- function() {
                                  `0.95` = house_col("mark_dark"), `0.99` = house_col("ink"))
 .f7sens_pin_lab <- function(p) ifelse(abs(p - F6SENS_PIN_MAIN) < 1e-6, "0.852", sub("0+$", "", sprintf("%.3f", p)))
 .f7sens_gain_lab <- function(g) sprintf("%.2f", g)
-# HOUSE STYLE (2026-10-21): theme_house() sets the ladder (7 pt strips / titles, 6 pt ticks and keys); the sweep
-# panels were 4.7-5.6 pt printed. `legend` lets (h) drop the eigenvalue key that (g) already draws.
+# House style: theme_house() sets the ladder (7 pt strips / titles, 6 pt ticks and keys).
+# `legend` lets (h) drop the eigenvalue key that (g) already draws.
 .f7sens_theme <- function(legend = "bottom")
   theme_house(legend = legend) +
   ggplot2::theme(strip.text = ggplot2::element_text(margin = ggplot2::margin(1, 1, 1, 1)),
                  panel.spacing = grid::unit(5, "pt"))
 
 
-# THE ONE SWEEP PANEL (ASB todo 2026-11-03: "g and h and i are quite complicated, can we have a simpler,
-# intuitive plot?"). It replaces the agreement lines, the screen-detail lines and the effect tiles. Each row is
+# The one sweep panel. Each row is
 # one effect the Results name; each dot is one of the other sweep settings (largest eigenvalue x gain step),
 # placed at that effect's size relative to its size at the main setting, so 1 means "unchanged". The grey bar
 # spans the settings' range. Settings past the stability limit are not solved and are counted in the label,
@@ -216,8 +216,7 @@ build_f7sens_effects <- function() {
   d <- utils::read.csv(F6SENS_CLAIMS, stringsAsFactors = FALSE)
   d <- d[!.f7sens_is_main(d$pin, d$gain), ]
   d$pin_f <- factor(.f7sens_pin_lab(d$pin), levels = names(.f7sens_pin_cols()))
-  # NO COUNTS ON THE PANEL (ASB 2026-11-09 panel rule): the settings solved per effect ("9/11") moved from the row
-  # labels to the stats sidecar and the S20 legend.
+  # No counts on the panel: the settings solved per effect ("9/11") are in the stats sidecar and the S20 legend.
   ord <- rev(c(F6SENS_BANC_CLAIMS$claim, F6SENS_AL_CLAIMS$claim))
   d$claim <- factor(d$claim, levels = ord)
   rng <- do.call(rbind, lapply(split(d, d$claim), function(x)
@@ -231,7 +230,7 @@ build_f7sens_effects <- function() {
     ggplot2::scale_colour_manual(values = .f7sens_pin_cols(), name = "largest eigenvalue", drop = FALSE,
                                  guide = guide_house_keys()) +
     ggplot2::scale_x_continuous(limits = c(0, 3), breaks = 0:3, expand = ggplot2::expansion(mult = c(0.01, 0.02))) +
-    # quantity and unit only; "1 = unchanged" is in the legend, and the vertical line marks it (review 2026-11-09)
+    # quantity and unit only; "1 = unchanged" is in the legend, and the vertical line marks it
     ggplot2::labs(x = "effect relative to main setting (ratio)", y = NULL) +
     theme_house(legend = "bottom")
 }

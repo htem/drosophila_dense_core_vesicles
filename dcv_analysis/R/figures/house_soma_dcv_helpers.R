@@ -3,7 +3,7 @@
 # theme_house() / house_text(); no literal sizes here.
 # Sourced on demand:  if (!exists(".hx_scatter_box")) source("R/figures/house_soma_dcv_helpers.R")
 
-#' Fixed square data box for the Figure 1 scatters; add AFTER theme_house(). `panel_in` is in saved inches.
+#' Fixed square data box for the Figure 1 scatters; add after theme_house(). `panel_in` is in saved inches.
 .hx_scatter_box <- function(panel_in = get0("FIG1_SCATTER_PANEL_IN", ifnotfound = 1.65)) {
   ggplot2::theme(panel.widths = grid::unit(panel_in, "in"), panel.heights = grid::unit(panel_in, "in"))
 }
@@ -16,7 +16,7 @@
 }
 
 #' Log-axis tick labels formatted per element (0.1, 1, 10, 100, 1k). house_plots.R's log_labels_house()
-#' formats the >= 1000 branch over the whole vector and can print "1e+00k"; use this until that is fixed.
+#' formats the >= 1000 branch over the whole vector and can print "1e+00k".
 .hx_log_labels <- function(x) vapply(x, function(v) {
   if (is.na(v)) return(NA_character_)
   if (v >= 1000) return(paste0(format(v / 1000, trim = TRUE, drop0trailing = TRUE, scientific = FALSE), "k"))
@@ -52,7 +52,7 @@
 #' Soma-DCV reference lines for a scatter axis: the dataset's DCV-rich threshold (dashed, gold-brown) and dotted
 #' percentile guides of its scored neurons (unlabelled -- the legend names them). `x`/`y`: "fafb", "banc" or NULL.
 #' Use with coord_cartesian(xlim, ylim) so a line outside the view does not stretch the scale.
-#' The cut and the guides are on SOMA NP-DCV DENSITY (thr$density_col_*): the axis they sit on must be too.
+#' The cut and the guides are on soma NP-DCV density (thr$density_col_*): the axis they sit on must be too.
 .hx_soma_refs <- function(x = NULL, y = NULL, pcts = c(50, 99)) {
   thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
   one <- function(w, axis) {
@@ -70,12 +70,19 @@
   c(one(x, "x"), one(y, "y"))
 }
 
-#' NOT MEASURED, drawn as a pale gray STRIPED tile and keyed "absent from atlas" (ASB 2026-11-14: "hatched" is jargon) (ASB 2026-11-10: "why so much grey in Figure S6?").
-#' A mid-grey NA cell on a diverging heatmap reads as data and dominates the matrix where whole atlases lack a
-#' gene; a pale tile with one diagonal per cell (the diagonals join across a block into a hatch) reads as
-#' absence, and cannot be taken for white (1x / rho 0). Fill `not_measured` (settings/paper_colours.csv), hatch
-#' the `context` grey. `na_df` is the plot data restricted to NA cells, `x` / `y` the DISCRETE column names; the
-#' fill scale should take `na.value = NA` so these layers are the only thing drawn in those cells.
+#' stat_note() on a white ground (no border), so the reference lines running under the note's
+#' top-left corner do not cross its text.
+.hx_stat_note <- function(label, x = 0.03, y = 0.97, colour = house_col("ink"), drawn_pt = 6, hjust = 0, vjust = 1, ...)
+  ggplot2::annotate("label", x = I(x), y = I(y), label = label, hjust = hjust, vjust = vjust,
+                    size = pt_size(drawn_pt), colour = colour, lineheight = 0.95, fill = "white",
+                    border.colour = NA, label.padding = grid::unit(0.6, "pt"), label.r = grid::unit(0, "pt"), ...)
+
+#' Not measured: drawn as a pale grey striped tile and keyed "absent from atlas".
+#' A mid-grey NA cell on a diverging heatmap reads as data; a pale tile with one diagonal per cell (the diagonals
+#' join across a block into a hatch) reads as absence and cannot be taken for white (1x / rho 0). Fill
+#' `not_measured` (settings/paper_colours.csv), hatch the `context` grey. `na_df` is the plot data restricted to NA
+#' cells, `x` / `y` the discrete column names; the fill scale should take `na.value = NA` so these layers are the
+#' only thing drawn in those cells.
 .hx_draw_key_hatch <- function(data, params, size)
   grid::grobTree(grid::rectGrob(gp = grid::gpar(fill = paper_col("not_measured"), col = NA)),
                  grid::segmentsGrob(x0 = c(0, 0, 0.5), y0 = c(0.5, 0, 0), x1 = c(0.5, 1, 1), y1 = c(1, 1, 0.5),

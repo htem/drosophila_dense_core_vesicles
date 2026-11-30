@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Figure 4 (efferent neurons): is sensory influence onto endocrine neurons more similar between brain and
-nerve cord than influence onto motor neurons? (ASB, 2026-09-15; BANC)
+nerve cord than influence onto motor neurons? (BANC)
 
 Headline: per class, Spearman rho between the mean BRAIN and mean CORD sensory-influence profiles; the
 claim is rho(endocrine) > rho(motor). Two nulls: region labels shuffled within class (add-one P), and motor

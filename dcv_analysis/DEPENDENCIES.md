@@ -81,7 +81,7 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install caveclient==8.0.1 cloud-volume==12.9.2 dynamicTreeCut==0.1.1 gcsfs==2025.12.0 h5py==3.12.1 \
   matplotlib==3.11.1 numpy==2.5.2 openpyxl==3.1.5 pandas==3.0.5 Pillow==12.1.0 pyarrow==22.0.0 PyMuPDF==1.26.6 \
   pypdf==6.4.0 pypdfium2==5.15.2 requests==2.32.3 scikit-image==0.26.0 scikit-learn==1.8.0 scipy==1.18.0 \
-  statsmodels==0.14.6 tensorstore trimesh==4.11.1 umap-learn==0.5.11 zarr==3.3.0
+  statsmodels==0.14.6 tensorstore trimesh==4.11.1 zarr==3.3.0 pyyaml
 ```
 
 | PyPI package | Import name | Version | Used for |
@@ -100,6 +100,7 @@ pip install caveclient==8.0.1 cloud-volume==12.9.2 dynamicTreeCut==0.1.1 gcsfs==
 | PyMuPDF | fitz | 1.26.6 | PDF pages |
 | pypdf | pypdf | 6.4.0 | PDF pages |
 | pypdfium2 | pypdfium2 | 5.15.2 | light-microscopy image extraction |
+| PyYAML | yaml | not pinned | Dataverse tooling (`dataverse/describe.py`, `validate.py`) |
 | requests | requests | 2.32.3 | web APIs |
 | scikit-image | skimage | 0.26.0 | DCV masks |
 | scikit-learn | sklearn | 1.8.0 | |
@@ -107,7 +108,6 @@ pip install caveclient==8.0.1 cloud-volume==12.9.2 dynamicTreeCut==0.1.1 gcsfs==
 | statsmodels | statsmodels | 0.14.6 | |
 | tensorstore | tensorstore | not pinned | EM reads in `python/em_panels/cytoneme_em_proof.py` |
 | trimesh | trimesh | 4.11.1 | meshes |
-| umap-learn | umap | 0.5.11 | trace embedding |
 | zarr | zarr | 3.3.0 | DCV masks |
 
 tensorstore is imported only inside the EM-reading functions and was not in the author's laptop environment, so no
@@ -120,19 +120,21 @@ environment for both.
 
 ## Sibling repositories (data and producers this repo reads)
 Each is pinned to the commit that produced, or was current for, the files used here. `data/PROVENANCE.tsv` rows carry
-the same pins, with one exception: the v2 DCV exports (`*_v2` / `*_reannot_v2` parquets) have no producer commit in
-`data/PROVENANCE.tsv` or `data/sources/data_sources.csv` (md5 only); 3c4fd0a is inferred from dates and is unconfirmed. Several of these repositories are PRIVATE until publication.
+the same pins. The v2 DCV exports (`*_v2` / `*_reannot_v2` parquets) have no producer commit recorded in
+`data/PROVENANCE.tsv` or `data/sources/data_sources.csv` (md5 only); 3c4fd0a is the dcv-segmentation commit current when
+they were made. The code of dcv-segmentation and dcv-gt that this paper uses is also published in
+htem/drosophila_dense_core_vesicles (`dcv_segmentation/`, `dcv_gt/`). Settings keys are those of `settings/paths.example.csv`.
 
-| Repository | Visibility (2026-11-19) | What this repo needs | Pin |
-|---|---|---|---|
-| htem/dcv-segmentation (KMD) | private | DCV detection pipeline; `eval/results/*` read by `R/text/numbers.R` | per-soma metrics 8f740c6 (v4/06082026, inferred; the per-rootid aggregation is in no repo), v2 exports 3c4fd0a (inferred, not in PROVENANCE), eval 9ff747b, finders 52c3c68, MVB tab 79ce019 |
-| htem/dcv-gt | private | manual review tables in `data/ground_truth/dcv_detection_manual_review/` | 80f8fd2 (BANC review), 886a53a (BANC sample, shortfall), 0fbc20c (FAFB sample, FAFB review) |
-| flyconnectome/fafbpipeline | private | FAFB volumes, visual columns, FAFB SWCs | 4a8d53b, 001fd72, a26226f |
-| wilson-lab/bancpipeline | private; public mirror htem/bancpipeline (stale at 5c333c1, needs a sync before release) | BANC compartment-split SWC export | a53552f |
-| wilson-lab/connectome-agents | private | CX annotations (`CONNECTOME_AGENTS`), data skills | 9e1c3fa |
-| wilson-lab/drosophila_cell_functions | private | cell-type vault (`cell_functions_root`) for `python/influence/efferent_lm_evidence.py` | 2c12aadbe |
-| flyconnectome/drosophila_neuropeptides | public | neuropeptide ground truth (`DROSOPHILA_NEUROPEPTIDES`) | 52dae5d |
-| flyconnectome/drosophila_neurotransmitters | public | `gt_data.csv` for `panels_dcv_vs_neurotransmitter.R` | a941741 |
+| Repository | What this repo needs | Pin |
+|---|---|---|
+| htem/dcv-segmentation (KMD) | DCV detection pipeline; `eval/results/*` read by `R/text/numbers.R` (key `dcv_segmentation`) | per-soma metrics 8f740c6 (v4/06082026; the per-rootid aggregation is in no repo), v2 exports 3c4fd0a, eval 9ff747b, finders 52c3c68, MVB tab 79ce019 |
+| htem/dcv-gt | manual review tables in `data/ground_truth/dcv_detection_manual_review/` | 80f8fd2 (BANC review), 886a53a (BANC sample, shortfall), 0fbc20c (FAFB sample, FAFB review) |
+| flyconnectome/fafbpipeline | FAFB volumes, visual columns, FAFB SWCs | 4a8d53b, 001fd72, a26226f |
+| wilson-lab/bancpipeline (mirror htem/bancpipeline) | BANC compartment-split SWC export | a53552f |
+| wilson-lab/connectome-agents | CX annotations (key `connectome_agents`), data skills | 9e1c3fa |
+| wilson-lab/drosophila_cell_functions | cell-type vault (key `cell_functions_root`) for `python/influence/efferent_lm_evidence.py` | 2c12aadbe |
+| flyconnectome/drosophila_neuropeptides | neuropeptide ground truth (`$DROSOPHILA_NEUROPEPTIDES` or key `np_ground_truth`) | 52dae5d |
+| flyconnectome/drosophila_neurotransmitters | `gt_data.csv` for `panels_dcv_vs_neurotransmitter.R` (key `nt_ground_truth`) | a941741 |
 
 ## How to run
 ```r

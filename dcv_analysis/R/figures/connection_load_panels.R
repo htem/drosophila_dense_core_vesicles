@@ -1,9 +1,8 @@
 # =============================================================================
 # Figure 3 panels. Row 3 g and h (9/28 each) and three S12 panels, written to figures/figure_3/links/.
-#   MAIN g (9/28)  cell_dcv_v3_partner_exemplar_combined   one presynaptic cell type chosen by the stated rule
+#   Main g (9/28)  cell_dcv_v3_partner_exemplar_combined   one presynaptic cell type chosen by the stated rule
 #                  (data/derived/connection_load/connection_load_exemplar.csv): its connection loads (load_250, mean over a
 #                  connection's T-bar sites) to each partner cell type, every neuron, left vs right, FAFB and BANC
-#   (h, removed 2026-11-10) cell_dcv_v3_partner_distribution_combined: superseded by cell_dcv_v4_partner_lr_pairs_combined
 #   (off page)     cell_dcv_v3_partner_summary_combined    share of testable DCV-rich cell types whose within-compartment
 #                  partner profile is reproducible (within type, + left-right, + FAFB-BANC), and the share of large
 #                  X->Y vs X->Z contrasts that are axon-dendrite splits
@@ -45,9 +44,9 @@ st <- readLines(file.path(D, "connection_load_stats.txt"))
 
 # ---- g: exemplar -------------------------------------------------------------------------------------------------------
 ex <- fread(file.path(D, "connection_load_exemplar.csv"))
-# The coordinator's rule (eligible in connection_load_exemplar.csv) ranks by de-noised fold and picks LHPV6q1, one neuron per side
-# in each dataset, so "left vs right copies" is one neuron against one. MIN_SIDE 1 (ASB: "i don't think we should use a threshold for
-# inclusion"; MIN_SIDE_OLD 3 would pick EPG): the literal rule's pick (FMRFa-expressing LHPV6q1), its n stated in the sidecar.
+# The exemplar rule (eligible in connection_load_exemplar.csv) ranks by de-noised fold and picks LHPV6q1, one neuron per side
+# in each dataset, so "left vs right copies" is one neuron against one. MIN_SIDE 1 (no inclusion threshold;
+# MIN_SIDE_OLD 3 would pick EPG): the literal rule's pick (FMRFa-expressing LHPV6q1), its n stated in the sidecar.
 MIN_SIDE <- 1L; MIN_SIDE_OLD <- 3L
 ex[, eligible_panel := eligible %in% TRUE & f_left >= MIN_SIDE & f_right >= MIN_SIDE & b_left >= MIN_SIDE & b_right >= MIN_SIDE]
 X_literal <- ex[eligible %in% TRUE][order(-f_fold)]$cell_type[1]
@@ -63,9 +62,9 @@ cn <- rbindlist(lapply(c("fafb", "banc"), function(ds) {
   x
 }))
 cn[, rel := l250 / mu]
-# levels drawn: chosen BLIND TO LOAD -- the 8 partner levels with the most T-bar sites summed over both datasets among those
-# reached by >= 2 neurons in each -- then ordered by the FAFB median. Selecting extremes by FAFB would make BANC look
-# like a failed replication by regression to the mean (it did, for LHPV6q1 over 208 levels).
+# levels drawn: chosen blind to load (the 8 partner levels with the most T-bar sites summed over both datasets among
+# those reached by >= 2 neurons in each), then ordered by the FAFB median. Selecting extremes by FAFB would make BANC
+# look like a failed replication through regression to the mean.
 lv <- cn[, .(n = uniqueN(pre), med = median(rel), sites = sum(n_sites)), by = .(dataset, level)]
 kw_ <- dcast(lv[n >= 2], level ~ dataset, value.var = c("med", "sites"))
 keep <- kw_[complete.cases(kw_)][, tot := sites_FAFB + sites_BANC][order(-tot)][seq_len(min(.N, 8))]
@@ -96,20 +95,19 @@ pg <- ggplot(g, aes(rel, partner)) + theme_house(legend = "bottom") +
        subtitle = if (X == "EPG") "EPG (compass neurons)" else X,
        x = "DCV load / neuron mean", y = NULL) + NOGRID +
   theme(strip.text.y = element_text(size = pt_theme(HOUSE_PT$title), face = "plain", angle = 0, hjust = 0, vjust = 0.5),
-        strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain"))   # plain strips (ASB 2026-11-12; final pass 2026-11-14)
-# S12 fix (coordinator 2026-11-12): with one compartment drawn (LHPV6q1: axon only) the lone row strip floated at the right
+        strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain"))   # plain strips
+# with one compartment drawn (LHPV6q1: axon only) a lone row strip floats at the right
 # edge; drop it and name the compartment in the heading instead.
 ONE_COMP <- nlevels(droplevels(g$compartment)) == 1L
 if (ONE_COMP) pg <- pg + theme(strip.text.y = element_blank(), strip.background.y = element_blank())
-# the page version keeps ONE heading line naming whose partners these are (coordinator, 2026-11-09); keep_plot_labels()
+# the page version keeps one heading line naming whose partners these are; keep_plot_labels()
 # stops save_panel() from stripping it. The method text lives in the legend and _stats.txt.
-# S12 aesthetic review (ASB 2026-11-11): the heading in words, no arrow, set in from the panel letter; 11/28 (was 9/28) to fill
-# the S12 cell that the empty quarter-column beside it used to waste.
+# The heading is in words, no arrow, set in from the panel letter; 11/28 fills the S12 cell.
 GHEAD <- if (X == "EPG") "Partner cell types of EPG (compass neurons)" else sprintf("Partner cell types of %s", X)
 if (ONE_COMP) GHEAD <- sprintf("%s, %s", GHEAD, levels(droplevels(g$compartment)))   # "Partner cell types of LHPV6q1, axon"
 pg_main <- keep_plot_labels(pg + labs(title = GHEAD, subtitle = NULL) +
-  theme(plot.title.position = "plot", plot.title = element_text(size = pt_theme(HOUSE_PT$text), face = "plain", hjust = 0, margin = margin(0, 0, 3, 10))))  # ASB 2026-11-09: no bold title
-save_panel(pg, "cell_dcv_v3_partner_exemplar_combined", slot_w(11), 1.90 / S, fig = FIG, h_main = 1.90 / S,   # 1.90 in on S12 (was ROW_H, 2.05)
+  theme(plot.title.position = "plot", plot.title = element_text(size = pt_theme(HOUSE_PT$text), face = "plain", hjust = 0, margin = margin(0, 0, 3, 10))))  # no bold title
+save_panel(pg, "cell_dcv_v3_partner_exemplar_combined", slot_w(11), 1.90 / S, fig = FIG, h_main = 1.90 / S,   # 1.90 in on S12
            p_main = pg_main, axis_one_line = TRUE)
 write_stat_sidecar(STUB("cell_dcv_v3_partner_exemplar_combined"), sprintf("Figure S11: partner-loading exemplar %s", X), c(
   "Rule: FAFB within-compartment load_250 profile with KW q < 0.05 across copies, left-right q < 0.05, FAFB-BANC profile q < 0.05,",
@@ -135,7 +133,7 @@ ph1 <- ggplot(h1, aes(share, stage, fill = dataset)) + theme_house(legend = "non
   geom_col(position = position_dodge(width = 0.8), width = 0.75, orientation = "y") +
   geom_text(aes(label = n), position = position_dodge(width = 0.8), hjust = -0.25, size = pt_size(5), family = "Helvetica", colour = CK) +
   scale_fill_manual(values = DSC) + scale_x_continuous(labels = function(x) formatC(100 * x, format = "f", digits = 1), expand = expansion(mult = c(0, 0.18))) +
-  # direct dataset labels inside the top pair of bars (coordinator 2026-11-09: h had no dataset key)
+  # direct dataset labels inside the top pair of bars (no separate dataset key)
   geom_text(data = h1[stage == "within type"], aes(x = 0, label = dataset), position = position_dodge(width = 0.8),
             hjust = -0.12, size = pt_size(5), family = "Helvetica", fontface = "bold", colour = "white") +
   labs(y = NULL, x = "reproducible types (%)") + NOGRID   # 27-char "reproducible cell types (%)" exceeds save_panel's hard run for this slot (wraps); 22 fits
@@ -178,7 +176,7 @@ ps <- ggplot(ss, aes(v, measure, colour = dataset)) + theme_house(legend = "bott
          "sites (999), BH. Type: Kruskal-Wallis over copies and left-right Spearman against a flat-profile null, BH. FAFB-BANC is one joint value per measure."),
        x = NULL, y = NULL) + NOGRID
 save_panel(ps, "cell_dcv_v3_partner_sensitivity_combined", house_w(PAGE_W), 2.4 / S, fig = FIG, h_main = 2.1 / S, axis_one_line = TRUE)
-# NOT ON A PAGE (coordinator, 2026-11-09): its numbers go to the legend as text. Legend-ready lines from the same tables.
+# Not on a page: its numbers go to the legend as text. Legend-ready lines from the same tables.
 .f <- function(ds, m, col) { r <- se[dataset == ds & measure == m & arm == "within"]; r[[col]] }
 .ns <- function(ds, m) 100 * nt[comp %in% c("axon", "dendrite") & dataset == ds & measure == m, mean(q < 0.05)]
 .cr <- function(m) fread(file.path(D, "connection_load_cross_dataset.csv"))[arm == "within" & measure == m, median(rho_fb)]
@@ -214,7 +212,7 @@ lo <- melt(tt[, .(dataset, arm, observed = rho_lr, `flat-profile null` = null_me
            id.vars = c("dataset", "arm"), variable.name = "what", value.name = "rho")[is.finite(rho)]
 lo[, dataset := factor(DSL[dataset], levels = DSL)][, arm := factor(c(within = "within", whole = "whole")[arm], c("within", "whole"))]
 lo[, what := factor(what, c("flat-profile null", "observed", "empirical-Bayes ceiling", "pooled-profile ceiling"))]
-# 2026-11-10 (S12 row 4 narrowed to 9/24): short tick labels; the legend spells them out (flat-profile null, empirical-Bayes
+# short tick labels for the 9/24 slot; the legend spells them out (flat-profile null, empirical-Bayes
 # ceiling, pooled-profile ceiling)
 levels(lo$what) <- c("null", "observed", "EB ceiling", "pooled ceiling")
 pl <- ggplot(lo, aes(what, rho, colour = what)) + theme_house(legend = "none") + geom_hline(yintercept = 0, colour = CL, linewidth = 0.3) +
@@ -226,7 +224,7 @@ pl <- ggplot(lo, aes(what, rho, colour = what)) + theme_house(legend = "none") +
          "given the type's pooled profile (upper) or its copy-reproducible part (empirical Bayes); 200 draws each. Rows: within compartment; whole neuron."),
        x = NULL, y = "left-right rho of DCV load") + NOGRID + theme(axis.text.x = element_text(angle = 25, hjust = 1))
 S11_H <- 2.4 / S   # one row height for the two S11 panels that share a row (lr 15/28 | band split 13/28)
-save_panel(pl, "cell_dcv_v3_partner_lr_combined", house_w(9 / 24 * PAGE_W),   # 2026-11-10: S11 row 4 now EPG exemplar | lr | band split (8/9/7 of 24)
+save_panel(pl, "cell_dcv_v3_partner_lr_combined", house_w(9 / 24 * PAGE_W),   # S11 row 4: EPG exemplar | lr | band split (8/9/7 of 24)
            3.0 / S, fig = FIG, h_main = S11_H, axis_one_line = TRUE)
 write_stat_sidecar(STUB("cell_dcv_v3_partner_lr_combined"), "S11: left-right agreement of partner profiles",
                    grep("^\\(2\\) (fafb|banc) l250 (within|whole):", st, value = TRUE))
