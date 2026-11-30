@@ -1,20 +1,21 @@
 Figure S11. Where DCVs sit along the arbor, at antennal-lobe synapses and by partner cell type. Related to Figure 3.
 
-(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each
-NP-DCV class sits. (d) DCV placement follows cable caliber. (e-g) The antennal lobe, a
-projection neuron, and NP-DCVs in every antennal-lobe class. (h-l) Projection-neuron T-bars
-onto receptor neurons: pooled fold, by distance band, robustness, distance profile around the
-T-bar point in each connectome, and by glomerulus. (m) Partner-type loading in LHPV6q1, the
-exemplar the selection rule picks. (h-m) Efferent neurons (motor, neurosecretory, other
-efferent) are excluded from presynapse analyses: their axons leave the dataset, so their own
-presynapses are incomplete (these cohorts, antennal-lobe neurons and LHPV6q1, contain none).
+(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each DCV
+class sits. (d) DCV placement follows cable caliber. (e-g) The antennal lobe, a projection
+neuron (excluded DCVs: those in the metric classes enriched in DCV-poor neurons), and DCVs in
+every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled fold,
+by distance band, robustness, distance profile around the T-bar point in each connectome, and
+by glomerulus. (m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.
+(h-m) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse
+analyses: their axons leave the dataset, so their own presynapses are incomplete (these
+cohorts, antennal-lobe neurons and LHPV6q1, contain none).
 
 (a) Primary-neurite load is a reproducible property of a cell type. Every cell type; geometric
 means; dashed: equal density; magenta: types of e (neurosecretory from BANC).
 
 (b)
 
-(c) Where in the neuron NP-DCV classes sit. FAFB whole-cell NP-DCVs (156,754,674 in the 11 NP
+(c) Where in the neuron DCV classes sit. FAFB whole-cell NP-DCVs (156,754,674 in the 11 NP
 classes, in 125,161 neurons with a compartment-labeled skeleton and >= 100 detections), each
 assigned to its neuron's soma box or nearest skeleton node, and scored for distance along the
 arbor to the neuron's own synapses. Color: log2 observed / expected, squished at 2-fold; each
@@ -24,8 +25,8 @@ presynapse, efferent neurons excluded (155; their axons leave the volume); far f
 postsynapse: further than that neuron's median. Dot: the same sign in >= 60% of neurons
 carrying the class. Left and right hemispheres agree, r = 0.997 over every class x compartment.
 
-(d) NP-DCV placement follows cable caliber, not branch order or distance from the soma. Rate of
-NP-DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:
+(d) DCV placement follows cable caliber, not branch order or distance from the soma. Rate of
+DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:
 equal-cable quintiles of the cohort; Strahler: orders 1 to 5+; normalized order: steps of 0.2),
 relative to each neuron's average. Numbers under the curves are each bin's median value, axon
 and dendrite. Caliber dominates: 53-fold across caliber bins in the axon and 62-fold in the
@@ -47,7 +48,7 @@ mean; cross, Somhegyi 2018 DM6 class mean.
 synapses do. Within each PN: load (λ 250 nm) at its T-bars onto the class ÷ at its other T-bars
 in that compartment; 95% CI over PNs.
 
-(i) In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their NP-DCV
+(i) In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their DCV
 excess within 0.2 µm of the T-bar. Class-level AL connections with a fold excluding 1 in both
 connectomes in at least one band; dot = 95% CI excludes 1 in that connectome; a. / d.,
 presynaptic axon / dendrite; †, fewer than 10 presynaptic neurons in at least one connectome
@@ -59,6 +60,6 @@ presynaptic axon / dendrite; †, fewer than 10 presynaptic neurons in at least 
 
 (l)
 
-(m) LHPV6q1 loads some partner types with NP-DCVs more than others. LHPV6q1.
+(m) LHPV6q1 loads some partner types with DCVs more than others. LHPV6q1.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -83,7 +83,7 @@ if ("j" %in% want) {
     stat_summary(fun = stats::median, geom = "crossbar", width = 0.6, linewidth = 0.3, colour = house_col("ink")) +
     house_text(data = tx, aes(grp, y, label = lab, vjust = vj), colour = house_col("ink"), lineheight = 0.9) +
     scale_y_continuous(trans = "log2", breaks = FOLD_BR, labels = .fold_lab(FOLD_BR), expand = expansion(mult = c(0.12, 0.16))) +
-    labs(x = NULL, y = "NP-DCV load: RN T-bars \u00f7 other T-bars", title = "Per PN, receptor-neuron T-bars are loaded more in some PNs and less in more",
+    labs(x = NULL, y = "DCV load: RN T-bars \u00f7 other T-bars", title = "Per PN, receptor-neuron T-bars are loaded more in some PNs and less in more",
          subtitle = "Dendrite, load (\u03bb 250 nm); filled, P < 0.05 by label shuffle; ringed, DM6; bar, median") +
     theme_house(legend = "none") + NOGRID
   save_panel(p, "cell_dcv_v3_al_pn_rn_ratio_combined", w = slot_w(14), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
@@ -146,7 +146,7 @@ if ("s" %in% want) {
   # band split
   bs <- fread(file.path(D, "f3r_alrow_v3_band_split.csv"))[side == "all"]
   bs[, ds := factor(DSN[dataset], c("BANC", "FAFB"))]
-  BL <- c(total = "total load", az = "NP-DCVs \u2264 0.2 \u00b5m", peri = "0.2\u20131 \u00b5m", far = "> 1 \u00b5m")
+  BL <- c(total = "total load", az = "DCVs \u2264 0.2 \u00b5m", peri = "0.2\u20131 \u00b5m", far = "> 1 \u00b5m")
   b1 <- bs[grepl("^fold_", quantity)][, part := sub("fold_", "", quantity)]
   b1[, row := factor(BL[part], rev(BL))]; b1[, facet := "fold, RN / other T-bars"]; setnames(b1, "value", "fold")
   # additive decomposition: each band's contribution to the RN - other difference in mean load (stable under resampling;
@@ -159,7 +159,7 @@ if ("s" %in% want) {
     geom_errorbar(aes(xmin = lo95, xmax = hi95), width = 0, linewidth = 0.4, orientation = "y", position = position_dodge(width = 0.6)) +
     geom_point(size = 1.2, position = position_dodge(width = 0.6)) +
     scale_x_continuous(labels = house_minus) + scale_colour_manual(values = DSC, guide = "none") +
-    labs(x = "RN \u2212 other NP-DCV load", y = NULL, title = "Most of the extra load is perisynaptic",
+    labs(x = "RN \u2212 other DCV load", y = NULL, title = "Most of the extra load is perisynaptic",
          subtitle = "Difference in mean load (\u03bb 250 nm), RN minus other dendritic T-bars, by the DCV's distance from the T-bar; 95% CI over PNs") +
     theme_house(legend = "none") + NOGRID
   save_panel(pb, "cell_dcv_v3_al_rn_band_split_combined", w = slot_w(14), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
@@ -202,7 +202,7 @@ if ("s" %in% want) {
   f <- .fo()[scope == "dendrite" & comparator == "identified non-RN" & readout == "load_250" & stratum == "poly_id" & level %in% c("1", "2", "3+")]
   f[, row := factor(paste0(level, ifelse(level == "1", " partner", " partners")), rev(c("1 partner", "2 partners", "3+ partners")))]
   # one-line x title at 9/28 (aesthetic review; the stats / legend give RN / other); no key: one per page, on S14a
-  p <- .fold_plot(f, "NP-DCV load fold", key = FALSE) + labs(title = "By identified partners at the T-bar", subtitle = "Dendrite, load (\u03bb 250 nm); 95% CI over PNs")
+  p <- .fold_plot(f, "DCV load fold", key = FALSE) + labs(title = "By identified partners at the T-bar", subtitle = "Dendrite, load (\u03bb 250 nm); 95% CI over PNs")
   save_panel(p, "cell_dcv_v3_al_rn_fold_partners_combined", w = slot_w(9), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
   write_stat_sidecar(STUB("cell_dcv_v3_al_rn_fold_partners_combined"), "S14 v3: PN -> RN fold by identified partners at the T-bar site",
     c("x axis (long form): fold of load (lambda 250 nm), receptor-neuron T-bars over other dendritic T-bars. No dataset key (drawn once, on S14a).",
@@ -226,7 +226,7 @@ if ("s" %in% want) {
     scale_fill_manual(values = DSC, breaks = c("FAFB", "BANC"), name = NULL, guide = guide_house_keys(order = 1)) +
     scale_shape_manual(values = c(`DM6 (hand)` = 4), name = NULL, guide = guide_house_keys(order = 2)) +
     scale_y_continuous(breaks = log10(BR), labels = format(BR, drop0trailing = TRUE, trim = TRUE)) + scale_x_discrete(labels = C5_LAB) +
-    labs(x = NULL, y = "NP-DCVs per \u00b5m", title = "Local neurons are the densest and most variable",
+    labs(x = NULL, y = "DCVs per \u00b5m", title = "Local neurons are the densest and most variable",
          subtitle = "Box, quartiles; whiskers 1.5 IQR; diamond, mean; cross, Somhegyi 2018 DM6 class mean") +
     house_legend("bottom") + NOGRID + theme(plot.margin = margin(4, 10, 4, 4), legend.location = "plot", legend.spacing.x = grid::unit(.pu(4), "pt")) +
     coord_flip(ylim = lim)
@@ -354,7 +354,7 @@ if ("d" %in% want) {
     azr <- sum(dr$l250_az) / sum(dr$load_250); azo <- sum(do$l250_az) / sum(do$load_250)
     f2 <- function(v) format(signif(v, 2), nsmall = if (v >= 1) 1 else 0)   # 3.0, 0.72
     rat <- mean(dr$load_250) / mean(do$load_250)
-    key <- .v2_key(data.frame(t = c("own NP-DCVs", "own non-NP DCVs", "own T-bars onto receptor neurons", "own T-bars onto other partners"),
+    key <- .v2_key(data.frame(t = c("own DCVs", "own excluded DCVs", "own T-bars onto receptor neurons", "own T-bars onto other partners"),
                               col = c(paper_col("dcv"), NNC, house_col("ink"), house_col("ink")), shape = c(16, 16, 21, 21),
                               fill = c(NA, NA, RNC, OTC)))
     body <- (whole + zoom + plot_layout(widths = c(1.0, 1.0))) / key + plot_layout(heights = c(v2_h() - V2_KEY_H, V2_KEY_H))
@@ -370,7 +370,7 @@ if ("d" %in% want) {
       ZC <- 8; KH <- 0.30
       ZH <- (1.55 - KH) * v2_w(ZC) / v2_w(7) + KH            # native height (1.55 at 7/28)
       # v2 (ASB 2026-11-10 "there is enough space"): whole-neuron thumbnail with the zoom box | zoom; key below, two per row
-      kc <- data.frame(t = c("NP-DCVs", "T-bars onto RNs", "non-NP DCVs", "T-bars onto others"),
+      kc <- data.frame(t = c("DCVs", "T-bars onto RNs", "excluded DCVs", "T-bars onto others"),
                        col = c(paper_col("dcv"), house_col("ink"), NNC, house_col("ink")), shape = c(16, 21, 16, 21),
                        fill = c(NA, RNC, NA, OTC), sz = c(1.1, 1.6, 1.1, 1.4),
                        x = c(0.02, 0.47, 0.02, 0.47), y = c(0.72, 0.72, 0.25, 0.25))

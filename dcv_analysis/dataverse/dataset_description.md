@@ -11,7 +11,7 @@ across the Dataverse UI, DataCite and aggregators; describe.py warns on any it f
 Data for Azatian, Delgado, et al. (2026), <i>Dense core vesicles map neuropeptide signaling across the fly brain-and-cord</i>: dense core vesicles (DCVs) detected in two electron microscopy (EM) connectomes of the adult female <i>Drosophila melanogaster</i> nervous system, FAFB (FlyWire v783, whole brain) and BANC (v888, brain and nerve cord). Start with README.md. documentation/ has one page per file.<br>
 <br>
 <b>Where things are</b><br>
-* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, soma and whole cell, with position, shape and intensity; each detection's compartment and neuropeptidergic class; per-neuron scores; the DCV-rich thresholds; the detector weights; and the probability, instance and soma-mask volumes (zarr).<br>
+* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, soma and whole cell, with position, shape and intensity; each detection's compartment and metric class; per-neuron scores; the DCV-rich thresholds; the detector weights; and the probability, instance and soma-mask volumes (zarr).<br>
 * <b>dcv_data/</b>: the annotated ground-truth EM cutouts (ground_truth/); the paper's tables, Supplemental Data and Information, figure inputs, figures and every number quoted (derived/); and the connectome tables as the paper read them (connectome_snapshots/).<br>
 * <b>drosophila_neuropeptides/</b>: the neuropeptide ground truth, github.com/flyconnectome/drosophila_neuropeptides at the commit used.<br>
 * <b>dcv_analysis/, dcv_gt/, dcv_segmentation/</b>: the code, as in github.com/htem/drosophila_dense_core_vesicles.<br>

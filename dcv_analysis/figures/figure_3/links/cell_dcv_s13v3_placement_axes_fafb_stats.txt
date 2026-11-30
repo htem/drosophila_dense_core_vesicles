@@ -2,7 +2,7 @@ NP-DCVs only (is_np, cut033) -- which axis predicts where a neuron puts its NP-D
 Re-save of cell_dcv_placement_axes_fafb at its figure S12 v3 slot (R/figures/panels_fig3_v3_s13.R); statistics unchanged.
 ---------------------------------------------------------------------------------------------
 
-Date: 2026-11-20 18:17:49
+Date: 2026-11-29 17:27:52
 Producer: R/figures/panels_within_neuron_placement.R
 
 local cable caliber        axon  53.2-fold   dendrite  62.1-fold

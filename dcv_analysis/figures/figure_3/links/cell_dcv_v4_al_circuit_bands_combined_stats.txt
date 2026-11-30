@@ -1,6 +1,6 @@
 S12 (was figure 3j): AL circuit class-level connections, NP-DCV load fold by distance band; group 'active zone' drawn as 'within 0.2 um of the T-bar' (2026-11-11)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-20 17:52:31
+Date: 2026-11-29 17:32:11
 
 Cohort: every AL-circuit neuron (cell_class / cell_sub_class): olfactory RNs, thermo-/hygrosensory RNs, uniglomerular PNs, multiglomerular PNs, AL local neurons, AL centrifugal neurons -- DCV-rich or not. Partner classes: the same set.
 Sites: T-bar sites (medoid) of these neurons whose majority synapse neuropil label is AL and that contact >= 1 partner of an AL-circuit class (any partner id, typed or not). NP-DCVs only (cut033 core3 flags).

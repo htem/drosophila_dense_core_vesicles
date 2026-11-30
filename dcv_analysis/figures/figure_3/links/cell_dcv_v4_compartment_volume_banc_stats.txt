@@ -1,4 +1,4 @@
-Date: 2026-11-28
+Date: 2026-11-29
 Producer: R/figures/f3r_comp_panels.R (panel_comp_volume); table R/analysis/f3r_comp_volume.R -> data/derived/f3r_comp/f3r_comp_volume.csv
 Volume: soma = soma_vol_nm3 of the soma export (cytoplasm mask, NUCLEUS EXCLUDED). Neurites, BANC (drawn): EXACT, the truncated-cone sum pi/3 L (r1^2 + r1 r2 + r2^2) over every 0.5 um piece of the split skeleton, same keep mask and labels as the cable (R/process/f3r_comp_cone_volume.R on O2 -> data/derived/f3r_comp/f3r_comp_cone_volume_banc.csv.gz). FAFB (not drawn) uses the estimate cable x pi x r_med^2 per compartment (r_med = median node radius, f3r_pools_measures). BANC radii are interpolated: the cable-length share (no radius) is the check.
 BANC estimate (cable x pi x r_med^2) it replaces, volume share: soma 35.7% -> 31.2%; primary_neurite 3.4% -> 2.7%; linker 9.0% -> 9.8%; dendrite 25.7% -> 31.2%; axon 26.1% -> 24.9%; undetermined 0.2% -> 0.1%.

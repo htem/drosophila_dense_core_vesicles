@@ -1,6 +1,6 @@
 Primary-neurite transit load (FAFB and BANC)
 --------------------------------------------
-Date: 2026-11-12 14:05:59
+Date: 2026-11-29 17:32:35
 
 Producer: R/figures/panels_fig3_v4_trunk.R; numbers R/analysis/f3r_trunk_pn_row2.R (data/derived/f3r_trunk/row2_stats.csv).
 turnover = primary-neurite NP-DCV density / arbor NP-DCV density (cable outside the primary neurite); a static count is

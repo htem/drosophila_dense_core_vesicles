@@ -41,9 +41,9 @@ figure_5 <- function() {
   A <- panel("cell_dcv_sensory_peptidergic_types_banc", dir = "figure_1", slot_in = 8 / 12 * PAGE_W,
              text = "Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical nerve.")
   B <- panel("cell_dcv_sensory_examples_banc", dir = "figure_1", slot_in = 5 / 12 * PAGE_W,
-             text = paste("Four DCV-rich afferent types: the neuron's mesh (gray), its NP-DCVs (gold) and its presynapses (red), with one",
+             text = paste("Four DCV-rich afferent types: the neuron's mesh (gray), its whole-cell DCVs (gold) and its presynapses (red), with one",
                           "marker size per view, not to scale; each view has its own scale bar. Right of each, EM of one axonal bouton:",
-                          "NP-DCV masks on the section (gold), and dashed, those on the sections immediately above and below; bar 500 nm."))
+                          "DCV masks on the section (gold), and dashed, those on the sections immediately above and below; bar 500 nm."))
   C <- panel("afferent_wiring_targets_banc", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
              text = "Afferent DCV density against that of its intrinsic targets.")
   D <- panel("sensory_rank_dcv_rho_banc_region", dir = "figure_5", slot_in = 3.5 / 12 * PAGE_W,

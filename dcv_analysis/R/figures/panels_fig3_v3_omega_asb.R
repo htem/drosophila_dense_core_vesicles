@@ -391,7 +391,7 @@ build_omega_zoom <- function(stem = "cell_dcv_s11_omega_zoom_fafb", sites = 1:3,
     geom_point(data = O$OM, aes(X, Y), shape = 16, size = 1.4, stroke = 0, colour = INK) +
     annotate("point", x = I(kx), y = I(c(0.20, 0.13, 0.06)), shape = c(16, 16, 21), size = c(0.9, 1.4, 0.8), stroke = c(0, 0, 0.3),
              colour = c(NPC, INK, INK), fill = NA) +
-    annotate("text", x = I(kx + 0.04 / zoom_aspect), y = I(c(0.20, 0.13, 0.06)), label = c("NP-DCV", "omega (fusion) profile", "docked DCV"), hjust = 0,
+    annotate("text", x = I(kx + 0.04 / zoom_aspect), y = I(c(0.20, 0.13, 0.06)), label = c("DCV", "omega (fusion) profile", "docked DCV"), hjust = 0,
              size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK) +
     geom_point(data = st, aes(X, Y), shape = 21, size = 3.0, stroke = 0.6, colour = INK, fill = NA) +
     geom_label(data = st, aes(lx, ly, label = site), size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK, fill = "white",

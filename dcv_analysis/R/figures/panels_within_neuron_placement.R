@@ -176,14 +176,14 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   geom_ribbon(aes(ymin = pmin(dcv, cable), ymax = dcv, fill = comp, group = comp),
               alpha = 0.16, colour = NA) +
   geom_line(aes(y = cable, colour = comp, group = comp, linetype = "cable"), linewidth = 0.35) +
-  geom_line(aes(y = dcv, colour = comp, group = comp, linetype = "NP-DCVs"), linewidth = 0.55) +
+  geom_line(aes(y = dcv, colour = comp, group = comp, linetype = "DCVs"), linewidth = 0.55) +
   geom_point(aes(y = dcv, colour = comp), size = 0.85) +
   house_text(data = dec |> filter(band == ">50"),
              aes(y = dcv, label = as.character(comp), colour = comp),
              hjust = -0.15, vjust = 0.5, pt = HOUSE_PT$title, show.legend = FALSE) +
   scale_colour_manual(values = c(axon = CA, dendrite = CD), guide = "none") +
   scale_fill_manual(values = c(axon = CA, dendrite = CD), guide = "none") +
-  scale_linetype_manual(values = c(`NP-DCVs` = "solid", cable = "22"), breaks = c("NP-DCVs", "cable"), name = NULL,
+  scale_linetype_manual(values = c(DCVs = "solid", cable = "22"), breaks = c("DCVs", "cable"), name = NULL,
                         guide = guide_house_keys(nrow = 1, override.aes = list(colour = CK))) +
   house_legend("inside", pos = c(0.98, 0.88)) +   # 0.98 -> 0.88: clear of the extrasynaptic bracket above
   # ranges with an en dash (house notation; aesthetic pass 2026-11-11: "0-1" etc. were hyphens)
@@ -191,11 +191,11 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   .dec_brackets() +
   coord_cartesian(ylim = c(0, 60), clip = "off") +
   labs(title = "Vesicles pile at a neuron's own release sites",
-       subtitle = sprintf(paste("Share of a compartment's own NP-DCVs (solid) and of its own cable (dashed)",
+       subtitle = sprintf(paste("Share of a compartment's own DCVs (solid) and of its own cable (dashed)",
          "against distance along the arbor from that neuron's nearest OWN presynapse, pooled over the FAFB v2",
-         "cohort. At a presynapse-bearing node the axon holds %.0f%% of its NP-DCVs on %.0f%% of its cable and",
+         "cohort. At a presynapse-bearing node the axon holds %.0f%% of its DCVs on %.0f%% of its cable and",
          "the dendrite %.0f%% on %.1f%% -- proportionally the sharper pile-up is dendritic. Past two micrometres",
-         "the compartments diverge: %.1f%% of axonal NP-DCVs lie beyond 50 um against %.1f%% of dendritic ones.",
+         "the compartments diverge: %.1f%% of axonal DCVs lie beyond 50 um against %.1f%% of dendritic ones.",
          "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own",
          "presynapses are incomplete (this cohort, central-brain intrinsic and descending types, contains none)."),
          d0$dcv[d0$comp=="axon"], d0$cable[d0$comp=="axon"],
@@ -207,7 +207,7 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
        # if possible, two at the most). "the compartment's" is dropped rather than the (solid)/
        # (dashed) cue: the inline axon/dendrite labels already say whose compartment it is, and
        # the cue is what makes the panel readable on its own.
-       y = "NP-DCVs or cable (%)") +   # solid/dashed is in the legend (criterion 1, 2026-10-07); NP-DCV in titles (ASB 2026-11-09)
+       y = "DCVs or cable (%)") +   # solid/dashed is in the legend (criterion 1, 2026-10-07); NP-DCV in titles (ASB 2026-11-09)
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         plot.margin = margin(DEC_BR_MARGIN_PT, 4, 4, 4)) + NOGRID   # top margin holds the band brackets
 # `sw()` is in twelfths, so 8/28 of the page is sw(8 * 12 / 28).
@@ -285,7 +285,7 @@ p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(leg
          g("axon","med"), g("axon","pos"),
          g("dendrite","med"), g("dendrite","pos"),
          format(min(sm$n), big.mark = ","), format(max(sm$n), big.mark = ",")),
-       x = "NP-DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles (ASB 2026-11-09); the unit is a fraction (sidecar)
+       x = "DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles (ASB 2026-11-09); the unit is a fraction (sidecar)
 # Half width (6 of 12): the panel fills its row, which also lets the x title sit on one line.
 save_panel(p_transit, "cell_dcv_transit_excess_fafb", axis_one_line = TRUE, sw(6), 5.0, fig = FIG, h_main = hm(2.05))
 
@@ -756,8 +756,8 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
   scale_y_log10(breaks = c(0.1,0.25,0.5,1,2,4), labels = c("0.1","0.25","0.5","1","2","4"),
                 expand = expansion(mult = c(0.04, 0.10))) +   # 0.30 -> 0.04 (S13 review 2026-11-04): a 0.3 in dead band sat under the bin numbers
   scale_x_continuous(breaks = NULL, expand = expansion(c(0.10, 0.45))) +
-  labs(title = "NP-DCV placement follows cable caliber, not branch order or distance from the soma",
-       subtitle = sprintf(paste("Rate of NP-DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:",
+  labs(title = "DCV placement follows cable caliber, not branch order or distance from the soma",
+       subtitle = sprintf(paste("Rate of DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:",
          "equal-cable quintiles of the cohort; Strahler: orders 1 to 5+; normalized order: steps of 0.2), relative to each",
          "neuron's average. Numbers under the curves are each bin's median value, axon and dendrite. Caliber dominates:",
          "%.0f-fold across caliber bins in the axon and %.0f-fold in the dendrite, against %.1f- and %.1f-fold for branch",
@@ -774,7 +774,7 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
        # already says "relative to that neuron's average" in full, so the axis loses no meaning,
        # and the alternative (36/21 x 2.75 = 4.7 in of run) would have nearly doubled a
        # four-facet strip's height to carry a label the subtitle already carries.
-       y = "relative NP-DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles (ASB 2026-11-09)
+       y = "relative DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles (ASB 2026-11-09)
   # facet titles plain, not bold (ASB 2026-11-03, S13a)
   theme(panel.spacing.x = unit(.pu(5), "pt"), strip.text = element_text(face = "plain")) + NOGRID
 save_panel(p_axes, "cell_dcv_placement_axes_fafb", axis_one_line = TRUE, sw(12), 4.6, fig = FIG, h_main = hm(1.60))   # 1.72 -> 1.60 with the smaller lower expansion (S13 review 2026-11-04)

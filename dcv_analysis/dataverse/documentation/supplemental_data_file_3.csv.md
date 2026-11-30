@@ -1,8 +1,8 @@
 ---
 filename: supplemental_data_file_3.csv
-size_bytes: 398192
-size_human: 398.2 KB
-md5: 2b44f52f6049a84e17073d288aa3ede9
+size_bytes: 471127
+size_human: 471.1 KB
+md5: eafbc0f0644d209d3a42626c3f0b8e62
 nrows: null
 ncols: null
 content_type: text/csv
@@ -72,7 +72,7 @@ x = pd.read_csv("supplemental_data_file_3.csv")
 ## Notes
 
 - 2,600 rows: types that are DCV-rich in either connectome or have a known neuropeptide. It is not every cell type.
-- `tier` counts: 150 `known`, 1,062 `high`, 486 `banc_vnc`, 1,067 `single`. `fafb_rich` is TRUE on 1,885 rows and `banc_rich` on 1,960.
+- `tier` counts: 151 `known`, 949 `high`, 456 `banc_vnc`, 1,044 `single`. `fafb_rich` is TRUE on 1,748 rows and `banc_rich` on 1,814.
 - A `known` type can fall below the cut. Check `fafb_rich` and `banc_rich`.
 - `fafb_rich` and `banc_rich` are soma calls. A type with no soma score reads FALSE, so sensory types are FALSE here. Their axonal calls are in `sensory_types` of `cell_dcv_threshold.rds` (FAFB) and `cell_dcv_threshold_banc.rds` (BANC).
 - Types absent from a connectome have empty columns for it, and `_rich` FALSE. FAFB has no nerve cord.

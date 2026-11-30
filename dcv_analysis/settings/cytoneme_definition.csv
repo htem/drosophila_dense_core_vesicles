@@ -1,3 +1,3 @@
 key,value,note
-min_np,5,"ASB 2026-11-29: a cytoneme is a soma process carrying at least this many NP-DCVs (was 1). A neuron is positive when >= 1 of its soma processes is a cytoneme. Read by python/cytonemes/cytoneme_census_summary.py, R/figures/panels_s11_cytoneme_survey.R and R/text/numbers_cytoneme_census.R; change it here only."
-robust_np,10,"ASB 2026-11-29: the stricter cut reported as a robustness line in the Methods (same rule, >= this many NP-DCVs on one soma process)."
+min_np,5,"ASB 2026-11-29: a cytoneme is a soma process carrying at least this many DCVs outside the metric classes enriched in DCV-poor neurons (core3 flags; was 1). A neuron is positive when >= 1 of its soma processes is a cytoneme. Read by python/cytonemes/cytoneme_census_summary.py, R/figures/panels_s11_cytoneme_survey.R and R/text/numbers_cytoneme_census.R; change it here only."
+robust_np,10,"ASB 2026-11-29: the stricter cut reported as a robustness line in the Methods (same rule, >= this many such DCVs on one soma process)."

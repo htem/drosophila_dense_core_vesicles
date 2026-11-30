@@ -10,7 +10,7 @@ Distance in the embedding between the FAFB and BANC copies of the same cell type
 randomly paired types (permutation test). (e) Per cluster: betweenness centrality, share of
 connections within the cluster, nerve-cord share, transmitter and CNS network. (f) The BANC
 cell types carrying each neuropeptide made by more than one type, one tile per neuropeptide:
-neurons in gray, their whole-cell NP-DCV detections in amber (a uniform sample of at most 2,500
+neurons in gray, their whole-cell DCV detections in amber (a uniform sample of at most 2,500
 per tile); scale bar 100 μm. (g) Rank similarity of sensory influence between pairs of
 neuropeptidergic cell types, for pairs that share a neuropeptide and pairs that do not; the
 dotted line is the pooled upper quartile. (h) Cosine similarity of input and output profiles

@@ -65,13 +65,13 @@ panel_dcv_size_distance <- function(a) {
                                    # display ids. The thin lines are not named one by one. O16 was re-run on the 2026-11-09 calls
                                    # (O2 job ba2af6fd, 2026-11-13: non-NP display ids 10, 11, 12, as in c), so the classes here
                                    # are c's.
-                                   labels = c("all NP classes", "each NP class"),
+                                   labels = c("all classes", "each class"),
                                    guide = guide_house_keys(nrow = 1, override.aes = list(
                                      colour = c(house_col("ink"), house_col("ink")),
                                      linewidth = c(0.8, 0.3), alpha = c(1, 0.35)))) +
     ggplot2::scale_y_continuous(breaks = c(50, 75, 100)) +
     ggplot2::scale_x_continuous(breaks = edge_x, labels = edge_lab, limits = c(0.5, 8.5), expand = ggplot2::expansion(0)) +
-    ggplot2::labs(x = "distance from soma (µm)", y = "NP-DCV diameter (nm)") +   # NP-DCV in titles (ASB 2026-11-09)
+    ggplot2::labs(x = "distance from soma (µm)", y = "DCV diameter (nm)") +   # NP-DCV in titles (ASB 2026-11-09)
     theme_house() + ggplot2::theme(legend.location = "plot") +   # key from the panel's left edge: one line at 8.75/28
     # facet titles plain, not bold (S12 review 2026-11-04; bold is for panel letters and DCV-rich names)
     ggplot2::theme(strip.text = ggplot2::element_text(face = "plain"),

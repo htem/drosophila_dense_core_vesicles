@@ -50,7 +50,7 @@ if ("heatmap" %in% want) {
   h[, lf := pmin(pmax(v, -2), 2)]
   p <- ggplot(h, aes(cpy, g, fill = lf)) + geom_tile(colour = "white", linewidth = 0.4) +
     facet_grid(~ds, scales = "free_x", space = "free_x") +
-    scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"), name = "NP-DCV load fold",
+    scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"), name = "DCV load fold",
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"),
                                                  barwidth = grid::unit(55, "pt"), order = 1)) +
     scale_x_discrete(expand = c(0, 0), labels = function(x) sub("^(FAFB|BANC) ", "", x)) + scale_y_discrete(expand = c(0, 0)) +
@@ -87,10 +87,10 @@ if ("rnload" %in% want) {
   h[, ds := factor(toupper(dataset), c("FAFB", "BANC"))]; CPY <- c("FAFB left", "FAFB right", "BANC right", "BANC left"); h[, cpy := factor(paste(ds, side), CPY)]
   h[, lf := pmin(pmax(v, -2), 2)]
   p <- ggplot(h, aes(cpy, g, fill = lf)) + geom_tile(colour = "white", linewidth = 0.4) + facet_grid(~ds, scales = "free_x", space = "free_x") +
-    scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"), name = "NP-DCV load at RN T-bars",
+    scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"), name = "DCV load at RN T-bars",
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"), barwidth = grid::unit(55, "pt"), order = 1)) +
     scale_x_discrete(expand = c(0, 0), labels = function(x) sub("^(FAFB|BANC) ", "", x)) + scale_y_discrete(expand = c(0, 0)) +
-    labs(x = NULL, y = NULL, title = "Per glomerulus, NP-DCV load at RN T-bars (not normalised)",
+    labs(x = NULL, y = NULL, title = "Per glomerulus, DCV load at RN T-bars (not normalised)",
          subtitle = "Relative to the dataset's median type; rows by mean") +
     theme_house(legend = "bottom") + NOGRID +
     theme(axis.text.y = element_text(size = pt_theme(HOUSE_PT$dense), face = ifelse(grepl("^DM6", levels(h$g)), "bold", "plain")),
@@ -128,7 +128,7 @@ if ("loadglom" %in% want) {
     scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"), name = "Summed load, PN \u2192 RN",
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"), barwidth = grid::unit(45, "pt"), order = 1)) +
     scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0), labels = function(x) sub(" (l|r)(eft|ight)$", " \\U\\1", x, perl = TRUE)) +
-    labs(x = NULL, y = NULL, title = "NP-DCV load summed over PN \u2192 RN T-bars, per glomerulus") +
+    labs(x = NULL, y = NULL, title = "DCV load summed over PN \u2192 RN T-bars, per glomerulus") +
     theme_house(legend = "bottom") + NOGRID +
     theme(axis.text.x = element_text(size = pt_theme(HOUSE_PT$dense), angle = 90, hjust = 1, vjust = 0.5),
           axis.text.y = element_text(size = pt_theme(HOUSE_PT$dense)), axis.ticks = element_blank(), axis.line = element_blank(),
@@ -292,7 +292,7 @@ if ("tdd" %in% want) {
   # every key at the bottom in at most two lines (were one-column stacks of four and six inside the plots); 1.60 in high.
   th <- theme_house(legend = "bottom") + theme(panel.grid = element_blank(), legend.key.spacing.x = grid::unit(3, "pt"))
   xs <- scale_x_continuous(breaks = c(0, 0.2, 0.5, 1), labels = c("0", "0.2", "0.5", "1"), limits = c(0, 1), expand = c(0, 0))
-  YG <- "NP-DCV density (\u00d7 uniform)"
+  YG <- "DCV density (\u00d7 uniform)"
   pa <- ggplot(a, aes(r, g, colour = lab, fill = lab)) + annotate("rect", xmin = 0, xmax = 0.2, ymin = -Inf, ymax = Inf, fill = "grey93") +
     geom_hline(yintercept = 1, linetype = "dashed", linewidth = 0.3, colour = INK) + geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.25, colour = NA) + geom_line(linewidth = 0.45) +
     scale_colour_manual(values = PT, name = NULL) + scale_fill_manual(values = PT, guide = "none") + xs + labs(x = expression("distance from synapse (\u00b5m)"), y = YG) + th +

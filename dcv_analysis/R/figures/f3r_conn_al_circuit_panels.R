@@ -89,13 +89,13 @@ pj <- ggplot(P, aes(bandl, row)) +
         panel.spacing.y = unit(2, "pt"), panel.spacing.x = unit(4, "pt"),
         # plain strips (ASB 2026-11-12: no bold plot titles or strips)
         strip.text.y = element_text(angle = 0, hjust = 0, size = pt_theme(5), face = "plain", lineheight = 0.8, margin = margin(0, 0, 0, 2)), strip.clip = "off", strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain")) +
-  labs(title = "In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their NP-DCV excess within 0.2 \u00b5m of the T-bar",
+  labs(title = "In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their DCV excess within 0.2 \u00b5m of the T-bar",
        # S12 fix (coordinator 2026-11-12): the dagger and the a. / d. abbreviations get their legend sentence here (auto-collected)
        subtitle = paste0("Class-level AL connections with a fold excluding 1 in both connectomes in at least one band; dot = 95% CI excludes 1 in that connectome; ",
                          "a. / d., presynaptic axon / dendrite; \u2020, fewer than 10 presynaptic neurons in at least one connectome",
                          if (any(pmin(shown$fafb, shown$banc) < 10L))
                            sprintf(" (%s)", paste(shown[pmin(fafb, banc) < 10L, sprintf("%s %s: %d FAFB, %d BANC", AB[pre_class], CP[comp], fafb, banc)], collapse = "; ")) else ""),
-       x = expression("NP-DCV distance from T-bar (\u00b5m)"), y = NULL)   # an expression: save_panel's wrapper leaves it on one line (it fits)
+       x = expression("DCV distance from T-bar (\u00b5m)"), y = NULL)   # an expression: save_panel's wrapper leaves it on one line (it fits)
 save_panel(pj, "cell_dcv_v4_al_circuit_bands_combined", slot_w(8), H_MAIN, fig = FIG, h_main = H_MAIN, axis_one_line = TRUE)
 st <- readLines(file.path(D, "f3r_conn_al_circuit_stats.txt"))
 full <- L[, .(dataset, pre = AB[pre_class], comp, partner = AB[class], band = BND[band], fold = round(fold, 3), lo = round(lo, 3), hi = round(hi, 3), n_neurons, n_sites)]

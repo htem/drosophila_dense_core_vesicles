@@ -180,7 +180,7 @@ panel_cytoneme_neuron_score <- function(dss = c("fafb", "banc"), compact = FALSE
     ggplot2::scale_y_log10("neurons", limits = c(0.2, ytop * 60), breaks = c(1, 10, 100, 1000, 10000),
                            labels = c("1", "10", "100", "1,000", "10,000")) +
     ggplot2::scale_x_continuous(if (compact) "soma-process score (log2 vs matched)" else
-                                  "soma-process score (log2 NP-DCVs in processes vs matched neurons)", breaks = seq(-8, 8, if (compact) 4 else 2)) +
+                                  "soma-process score (log2 DCVs in processes vs matched neurons)", breaks = seq(-8, 8, if (compact) 4 else 2)) +
     (if (length(dss) > 1) ggplot2::facet_grid(ds ~ .) else NULL) +
     theme_house() + ggplot2::theme(strip.text.y.right = ggplot2::element_text(angle = -90))
 }
@@ -665,14 +665,14 @@ CYT_NP_COL <- function() paper_col("dcv_detection")     # the NP-DCV colour of 3
     theme_house() + ggplot2::theme_void()
 }
 
-#' One-line key: "soma process" swatch, "NP-DCV" dot.
+#' One-line key: "soma process" swatch, "DCV" dot.
 .cyt_gal_key <- function(span = 7.6) {
   ggplot2::ggplot() +
     ggplot2::annotate("rect", xmin = 0, xmax = 0.5, ymin = -0.22, ymax = 0.22, fill = CYT_PROC_COL) +
     ggplot2::annotate("text", x = 0.65, y = 0, label = "soma process", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
                       colour = house_col("ink")) +
     ggplot2::annotate("point", x = 4.6, y = 0, colour = CYT_NP_COL(), size = 1.1, stroke = 0) +
-    ggplot2::annotate("text", x = 4.85, y = 0, label = "NP-DCV", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
+    ggplot2::annotate("text", x = 4.85, y = 0, label = "DCV", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
                       colour = house_col("ink")) +
     ggplot2::coord_cartesian(xlim = c(0, span), ylim = c(-0.5, 0.5), expand = FALSE, clip = "off") +
     ggplot2::theme_void()
@@ -753,7 +753,7 @@ CEN_NAMED <- local({ co <- utils::read.csv("settings/fig3_callout_types.csv", co
 #   expected_i = P(any | q_i) x P(positive | process, n_np_i, len_i)
 # Every rich-type and named neuron gets expected_i; a type's expectation is the mean over its measured neurons. Rich neurons
 # carry far more soma NP-DCVs (FAFB median ~300 vs ~20), so the logistic part extrapolates above most of the reference range.
-CEN_EXP_COL <- "grey45"; CEN_EXP_LAB <- "expected from soma NP-DCVs"
+CEN_EXP_COL <- "grey45"; CEN_EXP_LAB <- "expected from soma DCVs"
 CEN_EXP_KEY <- c(0.70, 0.33)   # npc of the 3c key (left end of its line sample): lower right, above the curve's flat tail (2026-11-29, >= 5 NP-DCV cut: the curve's left end rose through the old lower-left spot)
 .cen_expected <- function(ds, k = CYT_MIN_NP) {
   d <- .cen_neurons(ds, k)   # pos = >= 1 cytoneme at cut k; the model below is refitted on the reference neurons at that k
@@ -824,7 +824,7 @@ panel_census_rank_main <- function(ds = "fafb") {
     # it collided with the type names; the n key moved off the curve)
     ggplot2::annotate("segment", x = I(CEN_EXP_KEY[1]), xend = I(CEN_EXP_KEY[1] + 0.06), y = I(CEN_EXP_KEY[2]), yend = I(CEN_EXP_KEY[2]),
                       colour = CEN_EXP_COL, linewidth = 0.45) +
-    ggplot2::annotate("text", x = I(CEN_EXP_KEY[1] + 0.075), y = I(CEN_EXP_KEY[2]), label = "expected\nfrom soma\nNP-DCVs", hjust = 0, vjust = 0.5,
+    ggplot2::annotate("text", x = I(CEN_EXP_KEY[1] + 0.075), y = I(CEN_EXP_KEY[2]), label = "expected\nfrom soma\nDCVs", hjust = 0, vjust = 0.5,
                       lineheight = 0.9, size = pt_size(HOUSE_PT$text) * 0.85, family = "Helvetica", colour = CEN_EXP_COL) +
 
     ggplot2::geom_hline(yintercept = rf[1], linewidth = 0.3, linetype = "dashed", colour = house_col("ref")) +
@@ -852,7 +852,7 @@ panel_census_rank_main <- function(ds = "fafb") {
 }
 
 #' S11 rank panel on the census: the mesh-checked types (passed, SIFa, clock) per dataset, share of neurons with >= 1
-#' NP-DCV-carrying soma process (dot, 95% Wilson CI; size = neurons), the non-DCV-rich reference share per dataset (dashed).
+#' cytoneme (a soma process carrying at least CYT_MIN_NP DCVs) (dot, 95% Wilson CI; size = neurons), the non-DCV-rich reference share per dataset (dashed).
 panel_census_rank_s11 <- function() {
   x <- .cyt_rank_table()$x; x <- x[x$grp != "rejected", ]
   grp <- unique(x[, c("cell_type", "grp")])

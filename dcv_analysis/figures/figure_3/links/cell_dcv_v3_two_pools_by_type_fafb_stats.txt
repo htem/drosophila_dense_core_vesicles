@@ -1,6 +1,6 @@
 Figure 3 v3 (f): extrasynaptic vs presynaptic NP-DCV load by cell type, FAFB
 ----------------------------------------------------------------------------
-Date: 2026-11-29 02:24:25
+Date: 2026-11-29 17:33:23
 
 Source: data/derived/f3r_pools_by_type.csv (fafb, pre_um, core), data/derived/f3r_pools_cross_dataset.csv; check against data/derived/f3r_pools_stats.txt
 slot 10/28 of PAGE_W = 4.404 in; saved 6.868 x 3.360 in (h_main)

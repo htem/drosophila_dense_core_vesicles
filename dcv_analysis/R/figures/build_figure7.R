@@ -33,7 +33,9 @@ M <- "figure_7"; S <- "figure_7"   # S22's panels live in figure_7/links beside 
 # ---- main: Figure 7 ------------------------------------------------------------------------------
 # row 1: the model
 # (old b) f7al_schematic REMOVED 2026-11-12: Figure 7a is now the solved toy network (panels_f7_realloc.R)
-save_panel(build_f7al_connectivity(),   "f7al_connect",   (P*4/12 - GUT)/K, 2.5, fig = M, h_main = 1.55/K)  # (c)
+# S20b: as tall as its row-mates (a) and (c) since S20i moved to the end of the page (Wei comment B5Fw6wC4, 2026-11-29);
+# it was 1.55 when (i) sat in the cell under it.
+save_panel(build_f7al_connectivity(),   "f7al_connect",   (P*4/12 - GUT)/K, 5.0, fig = M, h_main = 2.85/K)
 # row 2: the MIP example (4/12) and the modulator flavours (8/12); no sNPF example (ASB)
 save_panel(build_f7al_flavour(knob = "tau"), "f7al_flavour", (P*8/12 - GUT)/K, 3.0, fig = M, h_main = 2.15/K)  # (e)
 # row 3: the two scatter panels: (f) knob agreement, (g) lateral horn vs Kenyon cells, three facets
@@ -83,7 +85,8 @@ save_panel(build_f7op_offpath(),        "f7op_offpath",   (P*4/12 - GUT)/K, 3.4,
 
 # (g) the sensitivity sweep (python/fig6_sensitivity_{screen,banc,al_mip}.py; ASB 2026-10-19 "a sweep in supplement").
 f7sens_write_tables()
-save_panel(build_f7sens_effects(), "f7sens_effects", (P*12/12 - GUT)/K, 3.0, fig = S, h_main = 1.95/K)   # 2.2 -> 1.95 (one-page S20)   # ONE panel replaces the old (g)-(i)
+# S20h at 8/12 so S20i sits beside it, last on the page (Wei comment B5Fw6wC4, 2026-11-29); was full width.
+save_panel(build_f7sens_effects(), "f7sens_effects", (P*8/12 - GUT)/K, 3.0, fig = S, h_main = 1.95/K)
 f7sens_sidecar()
 
 figure_7()

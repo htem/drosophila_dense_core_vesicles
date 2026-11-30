@@ -60,5 +60,5 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 ## Notes
 
 - The metric is per unit axonal volume, not per unit cable.
-- The detections are all classes, not only NP-DCVs.
+- The detections are all metric classes, with no class filter and no NP-DCV call.
 - `sensory_ids` are text.

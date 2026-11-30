@@ -1,8 +1,8 @@
 ---
 filename: supplemental_data_file_2.csv
-size_bytes: 33271720
-size_human: 33.3 MB
-md5: dc29de1d334f59028627b42e0fc805e6
+size_bytes: 31177287
+size_human: 31.2 MB
+md5: 77424dcf5385af947c968c357b14746c
 nrows: null
 ncols: null
 content_type: text/csv
@@ -79,5 +79,5 @@ x = pd.read_csv("supplemental_data_file_2.csv", dtype={"root_id": str, "nucleus_
 - `dcv_density` and `soma_dcv_density` are volume fractions, not counts per volume. The detector's `area` is in 8 nm-equivalent px and this connectome's sections are 40 nm.
 - The two detectors do not share a scale. Compare the connectomes by rank or percentile.
 - Neurons with detections but no row in the neuron table are left out.
-- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold.rds`. All others take the soma cut in Supplemental Data 3. Cell types are matched by name, so a few afferent neurons with a shared name can differ from the type's listed call. 302 afferent neurons in 37 cell-type names read TRUE.
+- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold.rds`. All others take the soma cut in Supplemental Data 3. Cell types are matched by name, so a few afferent neurons with a shared name can differ from the type's listed call. 204 afferent neurons in 30 cell-type names read TRUE.
 - Read ids as text (README, "Identifiers").

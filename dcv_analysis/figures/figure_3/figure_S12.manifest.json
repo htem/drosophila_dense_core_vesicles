@@ -1,14 +1,14 @@
 {
  "page": "figures/figure_3/figure_S12",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement_membrane()'",
- "builder_body_md5": "54a6a9a926438d7cbbae8fb510cd942b",
- "written": "2026-11-29T16:10:55",
+ "builder_body_md5": "51ea494262d4d213e471ffb5f4e45fad",
+ "written": "2026-11-29T17:36:49",
  "evidence": "assembled",
  "assets": {
   "figures/figure_3/links/cell_dcv_s12v3_omega_em_fafb_main.pdf": "4ef8f9d261539ec84e4b1e52b90fa657",
-  "figures/figure_3/links/cell_dcv_s11_omega_zoom_fafb_main.pdf": "a99a079c6e307670c3619f4cc17f144b",
+  "figures/figure_3/links/cell_dcv_s11_omega_zoom_fafb_main.pdf": "9cf7030abd1e845f5c7fb868442c514d",
   "figures/figure_3/links/cell_dcv_sifa_cytoneme_omega_fafb_main.pdf": "4e64b2582f529f2dd2a9319b2576f5d9",
-  "figures/figure_3/links/cell_dcv_s12v2_slnv_fusion_bands_fafb_main.pdf": "553ccec67d2d55a60547e9dddc1ba976",
+  "figures/figure_3/links/cell_dcv_s12v2_slnv_fusion_bands_fafb_main.pdf": "58fd6611ca13566de171f49689973abb",
   "figures/figure_3/links/cell_dcv_s11_mvb_candidate_banc_main.pdf": "9f225d55b6bdda95544bb73f529c5c81"
  }
 }

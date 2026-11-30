@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"The same neuron, as NP-DCV density along its cable"
+"title"	"The same neuron, as DCV density along its cable"
 "subtitle"	"The mesh of the same neuron as the compartment view, split by the local density of its 21,517 NP-DCVs: NP-DCVs within 2 um of each node ALONG THE TREE, divided by the cable length in that window, binned on a log scale over the 2nd-98th percentile and drawn in magma, bright = high. Same rotation and frame as the compartment view, which carries the compartments and synapses; this panel is where the vesicles themselves appear."
 "caption"	

@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"Cell volume and NP-DCVs by compartment (BANC)"
-"subtitle"	"volume (soma export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> NP-DCVs, the same neurons"
+"title"	"Cell volume and DCVs by compartment (BANC)"
+"subtitle"	"volume (soma export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> DCVs, the same neurons"
 "caption"	

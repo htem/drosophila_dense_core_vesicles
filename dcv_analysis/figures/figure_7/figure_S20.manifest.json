@@ -1,19 +1,19 @@
 {
  "page": "figures/figure_7/figure_S20",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_7_supplement()'",
- "builder_body_md5": "19c27f2c415cf562d7a51d4c4e614dc9",
- "written": "2026-11-29T16:45:55",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-11-29T17:47:32",
  "evidence": "assembled",
  "assets": {
   "figures/figure_7/links/f7sd_rejections_main.pdf": "e554ded1c1750dbfaf2da883ecbcc2d5",
-  "figures/figure_7/links/f7al_connect_main.pdf": "30dc03f03bf974457463f2b13424d5aa",
+  "figures/figure_7/links/f7al_connect_main.pdf": "00b6b44330fc57ec4c9146b39f698bff",
   "figures/figure_7/links/f7al_mip_realloc_main.pdf": "e464f4812aad65528ae079bc3d7f0233",
   "figures/figure_7/links/f7al_flavour_main.pdf": "b922ff177ba20f42ead64819c20def83",
   "figures/figure_7/links/f7al_knobs_main.pdf": "0b6c31c69405d9f9e6fbf6b449af4429",
   "figures/figure_7/links/f7al_departures_main.pdf": "1e8b5cf2a722d184ad3b58587466f294",
   "figures/figure_7/links/f7op_offpath_main.pdf": "c4dd26b3f55d9b55a31a78240d70d21c",
-  "figures/figure_7/links/f7sens_effects_main.pdf": "f4e2b498f009ef4cca6b45839be20eaf",
-  "figures/figure_7/links/f7scg_alignment_main.pdf": "384a72b9d1dbdf7ee3a5a41977c2dfa4"
+  "figures/figure_7/links/f7sens_effects_main.pdf": "7fedc3a8cc92f97e0c611f0a19707684",
+  "figures/figure_7/links/f7scg_alignment_main.pdf": "4a40edd27585cdf734f8bab80de13ab7"
  },
  "slot_check": {
   "f7al_connect": "declared 2.283 in, placed 2.283 in",
@@ -24,6 +24,6 @@
   "f7op_offpath": "declared 2.283 in, placed 2.283 in",
   "f7scg_alignment": "declared 2.283 in, placed 2.283 in",
   "f7sd_rejections": "declared 2.283 in, placed 2.283 in",
-  "f7sens_effects": "declared 6.850 in, placed 6.850 in"
+  "f7sens_effects": "declared 4.567 in, placed 4.567 in"
  }
 }

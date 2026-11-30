@@ -7,8 +7,8 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
-description: 'FAFB NP-DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
-  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure S8c-f and Methods, "4 nm mask
+description: 'FAFB DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
+  primary-neurite or linker DCV of a DCV-rich cell type, outside the metric classes enriched in DCV-poor neurons. Serves Figure S8c-f and Methods, "4 nm mask
   features" and "Contrastive CNN of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py, rows_2p.py.'
 categories:
 - Data
@@ -25,7 +25,7 @@ This table lists the FAFB DCVs in the primary neurite and linker that the appear
 
 ## Provenance
 
-Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row is an `is_rep` whole-cell detection in the primary neurite or linker, in an NP class, below the clear-core cut, in a DCV-rich cell type, passing the artifact filter, in a neuron with at least 20 such DCVs. Compartments come from `fafb_783_cell_dcv_compartments.parquet` with `fafb_783_cell_dcv_efferent_compartments.parquet` and `fafb_783_cell_dcv_primary_neurite.parquet` on top.
+Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row is an `is_rep` whole-cell detection in the primary neurite or linker, in a metric class not enriched in DCV-poor neurons, below the clear-core cut, in a DCV-rich cell type, passing the artifact filter, in a neuron with at least 20 such DCVs. Compartments come from `fafb_783_cell_dcv_compartments.parquet` with `fafb_783_cell_dcv_efferent_compartments.parquet` and `fafb_783_cell_dcv_primary_neurite.parquet` on top.
 
 ## Schema
 

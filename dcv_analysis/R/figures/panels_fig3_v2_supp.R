@@ -232,10 +232,10 @@ write_stat_sidecar_asc(stub(nm_d), "S11v2 d: axonal calibre-matched enhancement 
 # f: s-LNv_b fusion sites, docked DCVs and model NP-DCVs by band, against calibre-matched cable on the same neuron
 FLOOR <- 1 / 8
 BANDS_F <- c(az = "\u2264 0.2", peri = "0.2\u20131", extra = "> 1")
-ARMS <- c(omega = "fusion", docked = "docked", model_np_dcv = "NP-DCV")
+ARMS <- c(omega = "fusion", docked = "docked", model_np_dcv = "detected DCV")
 PRIMARY <- c(omega = "matched_omega", docked = "matched_docked", model_np_dcv = "matched_model_np_dcv")
-COLS_F <- c(fusion = INK, docked = CM, `NP-DCV` = unname(paper_col("dcv_em")))
-SHAPES_F <- c(fusion = 21, docked = 24, `NP-DCV` = 22)
+COLS_F <- c(fusion = INK, docked = CM, `detected DCV` = unname(paper_col("dcv_em")))
+SHAPES_F <- c(fusion = 21, docked = 24, `detected DCV` = 22)
 po_f <- readr::read_csv("data/derived/f3r_slnv_fusion_bands_pooled.csv", show_col_types = FALSE)
 pn_f <- readr::read_csv("data/derived/f3r_slnv_fusion_bands_per_neuron.csv", show_col_types = FALSE,
                         col_types = readr::cols(root_783 = "c"))
@@ -272,7 +272,7 @@ pf <- ggplot(P, aes(xpos, y, colour = armf, fill = armf, shape = armf)) + theme_
                 labels = c("\u2264 0.125", "0.25", "0.5", "1", "2", "4", "8"), limits = c(FLOOR, 10)) +
   logticks_paper(sides = "l") +
   labs(title = "s-LNv_b fusion sites by band, against calibre-matched cable (FAFB)",
-       subtitle = paste("7 neurons; 59 fusion sites, 89 docked DCVs, 14,543 NP-DCVs. Obs./exp. against positions on the same",
+       subtitle = paste("7 neurons; 59 fusion sites, 89 docked DCVs, 14,543 detected DCVs. Obs./exp. against positions on the same",
          "neuron in the same SWC-label x calibre-decile stratum with the arm's radial geometry; pooled sum O / sum E, 95%",
          "bootstrap over neurons; small points: neurons. Open: expectation < 2, count printed (fusion)."),
        x = "\u00b5m from presynapse", y = "observed / expected") + NOGRID

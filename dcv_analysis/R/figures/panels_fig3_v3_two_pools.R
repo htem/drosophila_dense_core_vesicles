@@ -68,8 +68,8 @@ nsc_above <- if (nrow(nsc)) sum(log10(nsc$ext) > predict(f, newdata = nsc)) else
 # brackets. x is a plain string that fits one line. y (49 characters) does not fit the 2.1 in plot height, and the wrapper's
 # bracket break leaves a 40-character first line that clips, so y is stacked by hand in plotmath (atop: two lines, which
 # the wrapper leaves alone; mu is plotmath's own, a U+00B5 inside plotmath prints as "<U+00B5>").
-X_TITLE <- "NP-DCVs per \u00b5m near own presynapses (\u2264 1 \u00b5m)"
-Y_TITLE <- quote(atop("NP-DCVs per " * mu * "m away from", "own presynapses (> 1 " * mu * "m)"))
+X_TITLE <- "DCVs per \u00b5m near own presynapses (\u2264 1 \u00b5m)"
+Y_TITLE <- quote(atop("DCVs per " * mu * "m away from", "own presynapses (> 1 " * mu * "m)"))
 p <- ggplot(t, aes(x, ext)) + theme_house() +
   geom_abline(intercept = coef(f)[1], slope = coef(f)[2], colour = INK, linewidth = 0.4) +
   geom_point(data = filter(t, grp == "other") |> arrange(n), aes(size = n, alpha = n), colour = CM, stroke = 0, shape = 16) +
@@ -85,9 +85,9 @@ p <- ggplot(t, aes(x, ext)) + theme_house() +
   scale_x_log10(labels = log_labels_house) + scale_y_log10(labels = log_labels_house) + logticks_paper() +
   scale_size_n() + scale_alpha_n() +
   # n and rho go to the legend (aesthetic review 2026-11-09)
-  labs(title = "Extrasynaptic against presynaptic NP-DCV load, by cell type (FAFB)",
-       subtitle = sprintf(paste("Type medians, %d soma DCV-rich brain-intrinsic types (every type; size = neurons). x: NP-DCVs <= 1 um from an own",
-         "presynapse per um of that cable; y: NP-DCVs > 1 um from every own presynapse per um of that cable; soma excluded.",
+  labs(title = "Extrasynaptic against presynaptic DCV load, by cell type (FAFB)",
+       subtitle = sprintf(paste("Type medians, %d soma DCV-rich brain-intrinsic types (every type; size = neurons). x: DCVs <= 1 um from an own",
+         "presynapse per um of that cable; y: DCVs > 1 um from every own presynapse per um of that cable; soma excluded.",
          "Line: robust MM fit weighted by neurons, slope %.2f. Gold: %d types above the line (residual CI > 0, top decile); solid: %d also in",
          "BANC's top quartile. Rings: the Figure 3 call-out list (SIFa not fitted). Efferent neurons excluded (own presynapses incomplete)."),
          nrow(t), coef(f)[2], ncand, nrep),

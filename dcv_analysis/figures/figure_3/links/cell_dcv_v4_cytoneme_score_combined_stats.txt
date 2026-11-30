@@ -1,6 +1,6 @@
 Soma processes carrying NP-DCVs, by cell type: mesh-based census (FAFB)
 -----------------------------------------------------------------------
-Date: 2026-11-29 16:38:58
+Date: 2026-11-29 17:28:42
 
 Producer: R/figures/panels_s11_cytoneme_survey.R panel_census_rank_main (Figure 3c, 11/28; the stem is the old score panel's).
 Panel: every measured FAFB type (DCV-rich types and the named ones), ranked by its share of neurons with >= 1 cytoneme (soma process carrying >= 5 NP-DCVs); size / opacity = neurons (types with >= 3 neurons); types with 1-2 neurons small and pale (they can only sit at 0, 50 or 100%; all drawn, no inclusion floor); band = non-DCV-rich reference (95% CI of its pooled share), dashed line = its share; named: positive controls (SIFa = DNc01 + DNc02, s-LNv = s-LNv_a + s-LNv_b, each one point at the pooled share of its members' neurons) and the 3d tiles (KCg-m, OCC02b, Dm20), IbSpsP with its dagger.

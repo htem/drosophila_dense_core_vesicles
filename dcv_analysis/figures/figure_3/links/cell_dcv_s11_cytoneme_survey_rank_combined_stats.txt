@@ -1,6 +1,6 @@
 Soma processes carrying NP-DCVs: mesh-confirmed types, SIFa and clock neurons, both connectomes (mesh-based census)
 -------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 16:39:02
+Date: 2026-11-29 17:28:46
 
 Producer: R/figures/panels_s11_cytoneme_survey.R panel_census_rank_s11 (ASB 2026-11-13: matches the new 3d; the matched-null diamonds are gone).
 Dot = share of the type's measured neurons with >= 1 cytoneme (soma process carrying >= 5 NP-DCVs; 95% Wilson CI; size = neurons) per dataset; dashed = the dataset's non-DCV-rich reference share. Groups as before (mesh-check verdicts of the DCV screen). Types with 1-2 neurons in a dataset drawn pale (as in 3d); none dropped. Dagger: failed the S11 EM-proof check (IbSpsP).

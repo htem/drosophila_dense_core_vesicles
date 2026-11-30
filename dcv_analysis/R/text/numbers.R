@@ -2069,7 +2069,7 @@ local({
     } else {
       df <<- df |>
         add_row("nonnp_floor", round(ct$nonnp_floor[1], 2), "auto",
-                "The review-calibrated effect-size floor of the non-NP rule: the largest bottom-decile enrichment among classes the independent human-review axis affirmatively clears. A class is called non-NP only when its bootstrap CI sits wholly above this line. Quote WITH nonnp_floor_loo -- the floor currently rests on one class's clearance. Methods.")
+                "The review-calibrated effect-size floor of the rule for classes enriched in DCV-poor neurons: the largest bottom-decile enrichment among classes the independent human-review axis affirmatively clears. A class is called enriched in DCV-poor neurons only when its bootstrap CI sits wholly above this line. Quote WITH nonnp_floor_loo -- the floor currently rests on one class's clearance. Methods.")
     }
   }
   # The leave-one-out floor, COMPUTED (2026-10-25) from class_nonnp_test.csv rather than parsed
@@ -2201,7 +2201,7 @@ local({
 # n_neurons counts the neurons with detections and cable in that compartment (python/fig3_enrichment_decay.py, merge).
 .decay <- .rd_csv("data/derived/fig4_arbour_enrichment_decay.csv", show_col_types = FALSE)
 df <- add_row(df, "presyn_distance_cohort_neurons", format(.decay$n_neurons[.decay$comp == "axon"][1], big.mark = ","), "auto",
-              "FAFB neurons with NP-DCVs and cable in the axon, in the distance-from-presynapse analysis. Methods. data/derived/fig4_arbour_enrichment_decay.csv.")
+              "FAFB neurons with DCVs and cable in the axon, in the distance-from-presynapse analysis. Methods. data/derived/fig4_arbour_enrichment_decay.csv.")
 
 
 # --- Supplemental Data 1: the DCV-rich census -------------------------------
@@ -2238,7 +2238,7 @@ rel  <- tryCatch(.rd_csv("data/derived/sifa/sifa_dcv_release_sites_np.csv.gz", s
 # so it cannot go stale again.
 if (!is.null(rel)) df <- df |>
   add_row("sifa_dcv_total", nrow(.rd_csv("data/derived/sifa/sifa_dcv_release_sites_np.csv.gz", show_col_types = FALSE)), "auto",
-          "Number of NP-DCVs detected in the FAFB SIFa neurons (DNc01 and DNc02), the source points of the release-reach analysis.")
+          "Number of DCVs detected in the FAFB SIFa neurons (DNc01 and DNc02), the source points of the release-reach analysis.")
 if (is.null(rel)) warning("numbers.R: data/derived/sifa/sifa_dcv_release_sites_np.csv.gz ABSENT -- ",
                           "sifa_dcv_total and sifa_dcv_near_presynapse_frac SKIPPED rather than ",
                           "falling back to the retired 200288 literal.")
@@ -4564,11 +4564,11 @@ local({
   ex <- utils::read.csv(gzfile("data/fafb/fig3_example_np_dcv.csv.gz"), colClasses = c(root_783 = "character"))
   nex <- function(id) format(sum(ex$root_783 == id), big.mark = ",")
   put("exemplar_detections_smp168", nex("720575940608029707"),
-      "Number of NP-DCVs detected over the whole cell in the FAFB SMP168 example neuron.")
+      "Number of DCVs detected over the whole cell in the FAFB SMP168 example neuron.")
   put("exemplar_detections_epg", nex("720575940642634532"),
-      "Number of NP-DCVs detected over the whole cell in the FAFB EPG example neuron.")
+      "Number of DCVs detected over the whole cell in the FAFB EPG example neuron.")
   put("exemplar_detections_llnv", nex("720575940622355894"),
-      "Number of NP-DCVs detected over the whole cell in the FAFB l-LNv example neuron.")
+      "Number of DCVs detected over the whole cell in the FAFB l-LNv example neuron.")
   # s12b_cluster_cable_neurons retired 2026-11-08: S13(b) cable context dropped with the packet rebuild
   ax <- rd(paste0(L3, "cell_dcv_placement_axes_fafb_stats.txt"))
   ca <- grab(ax, "local cable calib[er][er]\\s+axon\\s+([0-9.]+)-fold", 1, "calibre axon")
@@ -4590,10 +4590,10 @@ local({
 
   ef <- grab(ax, "Efferent rule[^:]*: ([0-9,]+) of the [0-9,]+ cohort neurons", 1, "placement-axes efferent excluded")
   if (!is.na(ef)) put("placement_axes_efferent_excluded", ef,
-      "Number of efferent neurons excluded from the placement-axes fit, among FAFB neurons with somatic DCV density above the FAFB DCV-rich threshold and at least 100 NP-DCVs, because their own presynapses lie outside the volume.")
+      "Number of efferent neurons excluded from the placement-axes fit, among FAFB neurons with somatic DCV density above the FAFB DCV-rich threshold and at least 100 DCVs, because their own presynapses lie outside the volume.")
   pn <- grab(ax, "Efferent rule[^\\n]*; ([0-9,]+) neurons with segments\\)", 1, "placement-axes neurons after the efferent rule")
   if (!is.na(pn)) put("placement_axes_neurons_fafb", pn,
-      "Number of neurons in the placement-axes fit: FAFB neurons with somatic DCV density above the FAFB DCV-rich threshold and at least 100 NP-DCVs, efferent neurons excluded. Methods.")
+      "Number of neurons in the placement-axes fit: FAFB neurons with somatic DCV density above the FAFB DCV-rich threshold and at least 100 DCVs, efferent neurons excluded. Methods.")
   # s12d_cluster_cargo_*, f3e_offsyn_*, f3e_above_null_* retired 2026-11-08 (voxel clusters); packets: numbers_figure3_packets.R
 
   mc <- rd(paste0(L3, "cell_dcv_partner_mechanism_counts_fafb_stats.txt"))
@@ -4618,9 +4618,9 @@ local({
   # ---------------- Figure S14 ----------------
   af <- rd(paste0(L4, "cell_dcv_afferent_partner_scatter_fafb_stats.txt"))
   put("afferent_partner_density_afferents_n", grab(af, "Afferents: ([0-9,]+) with a cell-DCV score", 1, "afferents n"),
-      "Number of FAFB afferent neurons with a whole-cell NP-DCV density score and at least 3 downstream partners connected by at least 5 synapses.")
+      "Number of FAFB afferent neurons with a whole-cell DCV density score and at least 3 downstream partners connected by at least 5 synapses.")
   put("afferent_partner_rho", grab(af, "Pooled Spearman rho \\(afferent vs partners' DCV density\\): ([+-][0-9.]+)", 1, "afferent rho"),
-      "Spearman rho, pooled over nerves, between a FAFB afferent neuron's whole-cell NP-DCV density and the synapse-weighted mean density of its downstream partners (at least 3 partners at 5 or more synapses).")
+      "Spearman rho, pooled over nerves, between a FAFB afferent neuron's whole-cell DCV density and the synapse-weighted mean density of its downstream partners (at least 3 partners at 5 or more synapses).")
   # ---------------- Figure S15 (vignette partner shares, from the vignette profile tables) ----------------
   # Construction: the per-HEMISPHERE same-side share, range over the two sides, in the dataset the
   # panel draws -- the construction the IN17A085 input range already uses.
@@ -5095,7 +5095,7 @@ local({
     r <- ex$ratio[ex$pre == "720575940624661552"]
     stopifnot(length(r) == 1, is.finite(r))
     df <<- add_row(df, "al_exemplar_pn_rn_load_ratio", format(signif(r, 2), nsmall = 1, trim = TRUE), "auto",
-      "FAFB VM5v_adPN exemplar (root 720575940624661552): mean NP-DCV load (sum exp(-d/250 nm) over own NP-DCVs) at its dendritic T-bars onto receptor neurons over that at its dendritic T-bars onto identified other partners. Figure S11f legend.")
+      "FAFB VM5v_adPN exemplar (root 720575940624661552): mean DCV load (sum exp(-d/250 nm) over own DCVs) at its dendritic T-bars onto receptor neurons over that at its dendritic T-bars onto identified other partners. Figure S11f legend.")
   }
   f_g <- "data/derived/f3r_glom_lr/tbar_distance/f3r_tdd_g.csv"
   if (!file.exists(f_g)) warning("numbers.R: missing ", f_g, " -- glom_lr_tdd_n_pn_* skipped", call. = FALSE) else {
@@ -5104,7 +5104,7 @@ local({
       n <- unique(g$n_pn[g$dataset == ds & g$cls == "al_row" & g$set == "np"])
       stopifnot(length(n) == 1, is.finite(n))
       df <<- add_row(df, sprintf("glom_lr_tdd_n_pn_%s", ds), format(n, big.mark = ","), "auto", sprintf(
-        "%s: antennal lobe projection neurons with a skeleton entering the NP-DCV distance-from-synapse analysis. Methods, Figure S11k.", toupper(ds)))
+        "%s: antennal lobe projection neurons with a skeleton entering the DCV distance-from-synapse analysis. Methods, Figure S11k.", toupper(ds)))
     }
   }
 })
@@ -5139,9 +5139,9 @@ local({
       put(paste0("packet_cohort_efferent_excluded_", ds), format(s$n_efferent_excluded, big.mark = ","),
           sprintf("%s efferent neurons (motor, neurosecretory, other efferent) excluded from the whole-cell packet analysis because their own presynapses are incomplete. Methods.", D))
       put(paste0("packet_share_cohort_", ds), pc(s$share_in_packets_pooled),
-          sprintf("%s: share of all NP-DCVs outside the soma zone that lie in whole-cell packets (<= 1 um of cable, >= 5 NP-DCVs), pooled over the cohort. Results; Methods.", D))
+          sprintf("%s: share of all DCVs outside the soma zone that lie in whole-cell packets (<= 1 um of cable, >= 5 DCVs), pooled over the cohort. Results; Methods.", D))
       put(paste0("packet_cable_median_um_", ds), s2(s$packet_cable_um_median),
-          sprintf("%s: median cable length (um) of a whole-cell NP-DCV packet (capped at 1 um). Methods.", D))
+          sprintf("%s: median cable length (um) of a whole-cell DCV packet (capped at 1 um). Methods.", D))
       put(paste0("packet_component_cable_median_um_", ds), s2(s$component_cable_um_median),
           sprintf("%s: median cable length (um) of the significant stretch a packet was split from, before the 1 um cap. Methods.", D))
     }
@@ -5150,9 +5150,9 @@ local({
       if (nrow(r) != 1) next
       nm <- c(uni = "uniform", vol = "caliber")[[nl]]
       if (nl == "uni") put(paste0("packet_share_obs_", ds), pc(r$obs_pooled_share),
-          sprintf("%s: share of NP-DCVs outside the soma zone in packets, pooled over the calibration sample (observed NP-DCVs). Results.", D))
+          sprintf("%s: share of DCVs outside the soma zone in packets, pooled over the calibration sample (observed DCVs). Results.", D))
       put(paste0("packet_share_shuffle_", nm, "_", ds), pc(r$null_pooled_share_mean),
-          sprintf("%s: the same share when each neuron's NP-DCVs are shuffled along its own cable %s (mean over shuffles). Results.", D,
+          sprintf("%s: the same share when each neuron's DCVs are shuffled along its own cable %s (mean over shuffles). Results.", D,
                   c(uni = "in proportion to cable length (uniform shuffle)", vol = "in proportion to cable volume (caliber-preserving shuffle)")[[nl]]))
     }
     put(paste0("packet_calibration_neurons_", ds), format(js[[ds]]$neurons_after_efferent_rule, big.mark = ","),
@@ -5165,7 +5165,7 @@ local({
         if (nrow(r) != 1) next
         nm <- c(uni = "uniform", vol = "caliber")[[nl]]
         put(sprintf("packet_calibrated_%s_%s_%s", key, nm, ds), ci(r$calibrated_ratio, r$calibrated_lo, r$calibrated_hi),
-            sprintf("%s: packets at %s relative to nearby cable, observed over packets of NP-DCVs shuffled %s, with 95%% CI from resampling cell types. Results.",
+            sprintf("%s: packets at %s relative to nearby cable, observed over packets of DCVs shuffled %s, with 95%% CI from resampling cell types. Results.",
                     D, ft, c(uni = "uniformly along the cable", vol = "with caliber preserved")[[nl]]))
         put(sprintf("packet_calibrated_%s_%s_%s_p", key, nm, ds), pv(r$p_perm),
             sprintf("%s: one-sided permutation P of that ratio (observed against the shuffles).", D))
@@ -5191,7 +5191,7 @@ local({
     df <<- add_row(df, sprintf("s11_slnv_share_n_%s", names(G)[i]), g(n, i + 1, 5), "auto",
       sprintf("BANC %s neurons in the thin-process share panel (cell_dcv_s12v3_slnv_soma_share_banc).", G[[i]]))
     df <<- add_row(df, sprintf("s11_slnv_share_median_%s", names(G)[i]), if (is.na(g(m, i + 1, 5))) NA else paste0(trimws(formatC(signif(as.numeric(g(m, i + 1, 5)), 2), format = "fg", digits = 2)), "%"), "auto",
-      sprintf("Median, over %s neurons, of the share of NP-DCVs 1-3 um outside the soma that lie in thin processes (BANC). Results.", G[[i]]))
+      sprintf("Median, over %s neurons, of the share of DCVs 1-3 um outside the soma that lie in thin processes (BANC). Results.", G[[i]]))
   }
 })
 # --- Figure 3h: left-right reproducible partner-specific NP-DCV load, per cell type x partner type pair ---------------------
@@ -5210,15 +5210,15 @@ local({
     t3 <- regmatches(s, regexec(sprintf("^%s: sign agreement .* both \\|log2\\| >= log2\\(1.5\\): ([0-9.]+)%% of ([0-9]+)", ds), s))
     t3 <- t3[lengths(t3) > 0][[1]]
     df <<- add_row(df, paste0("f3h_pairs_testable_", lo), format(as.integer(t1[2]), big.mark = ","), "auto",
-                   sprintf("%s cell type x compartment x partner cell type pairs testable for left-right reproducible NP-DCV load (DCV-rich types; >= 1 neuron per side, each >= 5 synapses onto the partner type; type-size floor removed 2026-11-11). Results; Methods.", ds))
+                   sprintf("%s cell type x compartment x partner cell type pairs testable for left-right reproducible DCV load (DCV-rich types; >= 1 neuron per side, each >= 5 synapses onto the partner type; type-size floor removed 2026-11-11). Results; Methods.", ds))
     df <<- add_row(df, paste0("f3h_pairs_sig_", lo), t2[2], "auto",
-                   sprintf("%s pairs whose NP-DCV load onto the partner type, relative to the neuron's other partners, is reproducible left and right (within-neuron partner-shuffle P, BH q < 0.05 over testable pairs). Results.", ds))
+                   sprintf("%s pairs whose DCV load onto the partner type, relative to the neuron's other partners, is reproducible left and right (within-neuron partner-shuffle P, BH q < 0.05 over testable pairs). Results.", ds))
     df <<- add_row(df, paste0("f3h_pairs_types_sig_", lo), t2[3], "auto",
                    sprintf("%s DCV-rich cell types with at least one left-right reproducible partner pair. Results.", ds))
     df <<- add_row(df, paste0("f3h_pairs_types_", lo), format(as.integer(t2[4]), big.mark = ","), "auto",
                    sprintf("%s DCV-rich cell types with at least one testable partner pair. Results.", ds))
     df <<- add_row(df, paste0("f3h_pairs_lr_rho_", lo), formatC(signif(as.numeric(t1[4]), 2), format = "fg", digits = 2), "auto",
-                   sprintf("%s Spearman correlation, over testable pairs, of the left and right mean log2 fold of NP-DCV load. Results.", ds))
+                   sprintf("%s Spearman correlation, over testable pairs, of the left and right mean log2 fold of DCV load. Results.", ds))
     t4 <- regmatches(s, regexec(sprintf("^%s: %d testable pairs .*shuffle null (-?[0-9]+\\.[0-9]+) \\+- ([0-9]+\\.[0-9]+); z = ([0-9]+\\.[0-9]+)", ds, as.integer(t1[2])), s))
     t4 <- t4[lengths(t4) > 0][[1]]
     t5 <- regmatches(s, regexec(sprintf("^%s: pairs with >= 5 neurons per side: ([0-9]+); Spearman left vs right (-?[0-9]+\\.[0-9]+)", ds), s))
@@ -5336,6 +5336,8 @@ local({
 # ---- Figure 2 metric classes: the step-1 NP call per class (O2 note fig2_step1/CALL_RULE.md, amendment 2) -----------
 # Counts quoted in the Methods "Metric classes of whole-cell detections". Input: the committed class tables.
 local({
+  # description words for the class verdicts (ASB 2026-11-29: never "NP classes"; the call_final labels stay as data)
+  .cls_word <- c(NP = "not enriched in DCV-poor neurons (other classes)", `non-NP` = "enriched in DCV-poor neurons", unresolved = "unresolved")
   for (fam in c(banc = "banccellcore3", fafb = "fafbcellcore3")) {
     ds <- names(which(c(banc = "banccellcore3", fafb = "fafbcellcore3") == fam))
     f <- sprintf("data/derived/dcv_appearance/fig2_step1_class_inclusion_%s.csv", fam)
@@ -5345,11 +5347,11 @@ local({
       nm <- names(which(c(np = "NP", nonnp = "non-NP", unresolved = "unresolved") == k))
       # fig2_classes_* carry the FINAL call, the one the text and the flags use; the vote alone is fig2_classes_vote_*.
       df <<- add_row(df, sprintf("fig2_classes_vote_%s_%s", nm, ds), as.character(sum(cl$call == k)), "auto", sprintf(
-        "%s whole-cell metric classes called %s by the step-1 two-axis vote alone, before rulings (of %d; O2 note fig2_step1/CALL_RULE.md amendment 2).",
-        toupper(ds), k, nrow(cl)))
+        "%s whole-cell metric classes called %s by the step-1 two-axis vote alone, before rulings (of %d; O2 script fig2_step1/CALL_RULE.md amendment 2).",
+        toupper(ds), .cls_word[[k]], nrow(cl)))
       df <<- add_row(df, sprintf("fig2_classes_%s_%s", nm, ds), as.character(sum(cl$call_final == k)), "auto", sprintf(
         "%s whole-cell metric classes %s in the final call (of %d; O2 script fig2_step1/inclusion.py). Results; Methods, Metric classes of whole-cell detections.",
-        toupper(ds), k, nrow(cl)))
+        toupper(ds), .cls_word[[k]], nrow(cl)))
     }
     # The FINAL calls (evidence call + ASB's rulings, inclusion.py RULE_BANC), which figure 2a/b draw and the
     # figure 3 NP flags use. FAFB has no ruling, so its final counts equal the evidence counts.
@@ -5358,14 +5360,14 @@ local({
         nm <- names(which(c(np = "NP", nonnp = "non-NP", unresolved = "unresolved") == k))
         df <<- add_row(df, sprintf("fig2_classes_final_%s_%s", nm, ds), as.character(sum(cl$call_final == k)), "auto", sprintf(
           "%s whole-cell metric classes %s in the FINAL call (evidence call plus expert rulings; O2 script fig2_step1/inclusion.py). Results; Methods.",
-          toupper(ds), k))
+          toupper(ds), .cls_word[[k]]))
       }
       df <<- add_row(df, sprintf("fig2_classes_ruled_nonnp_%s", ds),
         as.character(sum(cl$call_final == "non-NP" & cl$call != "non-NP")), "auto", sprintf(
-        "%s metric classes unresolved by the evidence call and ruled non-NP by an expert (incl. those flagged to revisit). Results; Methods.", toupper(ds)))
+        "%s metric classes unresolved by the evidence call and ruled enriched in DCV-poor neurons by an expert (incl. those flagged to revisit). Results; Methods.", toupper(ds)))
       df <<- add_row(df, sprintf("fig2_np_detection_share_%s", ds),
         sprintf("%.1f%%", 100 * sum(cl$share_of_corpus[cl$call_final == "NP"])), "auto", sprintf(
-        "Share of %s classed whole-cell detections in the NP classes (final call). Results.", toupper(ds)))
+        "Share of %s classed whole-cell detections in the other classes, those not enriched in DCV-poor neurons (final call). Results.", toupper(ds)))
     } else warning("numbers.R fig2 step 1: ", f, " has no call_final -- final-call rows skipped", call. = FALSE)
     # the total, so "Of the 21 classes" is linked too (ASB 2026-11-02, "should be dynamic number")
     df <<- add_row(df, sprintf("fig2_classes_n_%s", ds), as.character(nrow(cl)), "auto", sprintf(
@@ -5417,19 +5419,19 @@ local({
     tb <- rj(sprintf("data/derived/dcv_appearance/fig2_step2p_axes_%s_lr.json", ds))
     if (!is.null(tb)) {
       df <<- add_row(df, sprintf("fig2_axes_dcvs_%s", ds), big(tb$dcvs), "auto", sprintf(
-        "%s primary-neurite and linker NP-DCVs of DCV-rich neurons on the 13 mask features (O2 script fig2_step3/axes_2p.py).", DS))
+        "%s primary-neurite and linker DCVs of DCV-rich neurons on the 13 mask features (O2 script fig2_step3/axes_2p.py).", DS))
       df <<- add_row(df, sprintf("fig2_axes_artefact_share_%s", ds), sprintf("%.1f%%", 100 * tb$share_flagged), "auto", sprintf(
-        "%s: percentage of usable primary-neurite and linker NP-DCVs of DCV-rich neurons removed by the dataset's artifact rule before measuring the 4 nm mask features. Methods, 4 nm mask features.", DS))
+        "%s: percentage of usable primary-neurite and linker DCVs of DCV-rich neurons removed by the dataset's artifact rule before measuring the 4 nm mask features. Methods, 4 nm mask features.", DS))
     }
     lr <- tb
     if (!is.null(lr)) {
       df <<- add_row(df, sprintf("fig2_axes_neurons_%s", ds), big(lr$neurons), "auto", sprintf(
-        "%s neurons of DCV-rich types with >= %d primary-neurite and linker NP-DCVs, each the mean of its DCVs on each feature.", DS, lr$min_dcv_per_neuron))
+        "%s neurons of DCV-rich types with >= %d primary-neurite and linker DCVs, each the mean of its DCVs on each feature.", DS, lr$min_dcv_per_neuron))
       if (!is.null(lr$anchors_lr_spearman))
         df <<- add_row(df, sprintf("fig2_axes_anchor_lr_rho_%s", ds), f2(max(unlist(lr$anchors_lr_spearman))), "auto", sprintf(
           "%s: the highest left-right Spearman rho among the per-neuron CALIBRATION anchors (cytoplasm level, membrane level, their difference) over two-sided cell types -- the check that calibrated darkness (fig2_axes_lr_rho_darkness_%s) agrees left-right beyond what the calibration itself carries (review A3). Methods.", DS, ds))
       df <<- add_row(df, sprintf("fig2_axes_two_sided_types_%s", ds), big(lr$two_sided_types), "auto", sprintf(
-        "%s cell types with neurons of DCV-rich types with enough primary-neurite and linker NP-DCVs measured on the 4 nm mask features on both sides of the body, used for the left-right agreement of cell-type positions.", DS))
+        "%s cell types with neurons of DCV-rich types with enough primary-neurite and linker DCVs measured on the 4 nm mask features on both sides of the body, used for the left-right agreement of cell-type positions.", DS))
       for (ax in c("diameter", "darkness", "contrast", "edge_sharp", "centre_edge", "halo_frac", "axis_ratio"))
         df <<- add_row(df, sprintf("fig2_axes_lr_rho_%s_%s", ax, ds), f2(lr$axes[[ax]]$lr_spearman), "auto", sprintf(
           "%s: Spearman rho between the left and right medians of two-sided cell types on the %s axis (O2 script fig2_step3/axes_2p.py).", DS, ax))
@@ -5438,7 +5440,7 @@ local({
   cx <- rj("data/derived/dcv_appearance/fig2_step2p_axes_crossds.json")
   if (!is.null(cx)) {
     df <<- add_row(df, "axes_shared_types", big(cx$shared_types), "auto",
-      "Cell types present in both FAFB and BANC with neurons of DCV-rich types with enough primary-neurite and linker NP-DCVs measured on the 4 nm mask features (BANC grouped by FAFB cell type, connectivity types pooled).")
+      "Cell types present in both FAFB and BANC with neurons of DCV-rich types with enough primary-neurite and linker DCVs measured on the 4 nm mask features (BANC grouped by FAFB cell type, connectivity types pooled).")
     for (ax in c("diameter", "darkness", "contrast", "edge_sharp", "centre_edge", "halo_frac", "axis_ratio"))
       df <<- add_row(df, sprintf("fig2_axes_banc_fafb_rho_%s", ax), f2(cx$axes[[ax]]$spearman), "auto", sprintf(
         "Spearman rho between BANC and FAFB cell-type medians on the %s axis (shuffled 95th percentile %.2f).", ax, cx$axes[[ax]]$null_p95))
@@ -5531,7 +5533,7 @@ local({
   if (all(file.exists(q_files))) {
     q_64 <- jsonlite::fromJSON(q_files[1])
     add("sup_types_n", q_64$n_types, "Cell types of the supervised neuropeptide classifier: protein-level labels, Kenyon cells excluded, DCV-rich types with at least 2 neurons in the supervised population. Methods.")
-    add("sup_heads_n", q_64$n_heads, "BANC: outputs (one per neuropeptide) of the supervised neuropeptide classifier trained on primary-neurite and linker NP-DCV crops of DCV-rich neurons. Methods.")
+    add("sup_heads_n", q_64$n_heads, "BANC: outputs (one per neuropeptide) of the supervised neuropeptide classifier trained on primary-neurite and linker DCV crops of DCV-rich neurons. Methods.")
     q_cap <- read.csv(paste0(q_dir, "curve.csv"))
     q_cap <- q_cap[q_cap$model == "q64", ]
     # The pair test is drawn in the similarity panel (asset cell_dcv_peptide_cnn_s26_similarity_banc); its sidecar carries the
@@ -5563,7 +5565,7 @@ local({
   # Doc var/ links that had no row (checked 2026-11-05). Each read from its producer's output, none typed here.
   lb <- function(x) need(paste0(L, x))
   s <- lb("cell_dcv_cnn_dcv_umap_banc_stats.txt")
-  if (!is.null(s)) add("cnn_bag_size", got(s, "^bags [0-9,]+ of ([0-9]+) DCVs"), "BANC: number of DCVs in one bag, the unit embedded by the CNN map of primary-neurite and linker NP-DCVs.")
+  if (!is.null(s)) add("cnn_bag_size", got(s, "^bags [0-9,]+ of ([0-9]+) DCVs"), "BANC: number of DCVs in one bag, the unit embedded by the CNN map of primary-neurite and linker DCVs.")
   s <- lb("cell_dcv_cnn_celltype_umap_banc.labs.tsv")
   if (!is.null(s)) add("cnn_n_dcvs", got(s, "\\(([0-9]+) DCVs per neuron\\)"), "DCVs per neuron in each neuron's embedding on the cell-type map.")
   s <- lb("cell_dcv_setmodel_retrieval_combined_stats.txt")
@@ -5573,7 +5575,7 @@ local({
   s <- lb("cell_dcv_core_ring_ccv_cut_combined_stats.txt")
   if (!is.null(s)) add("ccv_cut_banc", got(s, "^BANC:.*cut core/ring >= ([0-9.]+)"), "BANC: cut on the ratio of core to ring mean intensity of a whole-cell detection; detections at or above it are removed as clear-core vesicles. Methods.")
   s <- lb("cell_dcv_class_inclusion_banc_core3.labs.tsv")
-  if (!is.null(s)) add("class_rule_log2", got(s, "log2 > ([0-9.]+), 95% CI above 0"), "Enrichment in DCV-poor neurons above which a class is called non-NP (log2). Methods.")
+  if (!is.null(s)) add("class_rule_log2", got(s, "log2 > ([0-9.]+), 95% CI above 0"), "Enrichment in DCV-poor neurons above which a metric class is called enriched in DCV-poor neurons (log2). Methods.")
   s <- lb("cell_dcv_celltype_profile_banc.labs.tsv")
   if (!is.null(s)) add("profile_metrics_n", got(s, "metrics of Figure 2a \\(([0-9]+) of [0-9]+;"), "Whole-cell metrics drawn in the cell-type matrix, after dropping duplicates.")
   s <- lb("cell_dcv_metric_class_umap_banc_core3_stats.txt")
@@ -6073,9 +6075,9 @@ if (anyNA(.np_prec)) {
     .np_pct <- function(ds, grp) np_any[[.np_col]][np_any$dataset == ds & np_any$group == grp]
     for (.ds in c("banc", "fafb")) {
       df <- add_row(df, sprintf("np_dcv_min_count_neurons_pct_%s", .ds), sprintf("%.0f", floor(.np_pct(.ds, "neurons"))), "auto",
-                    sprintf("Whole percent (rounded down) of %s neurons, glia excluded, with at least np_dcv_min_count NP-DCVs on the final whole-cell flags (exact %.2f%%); written 'over N%%'. Read beside np_dcv_min_count_glia_pct_%s: glia clear the same bar, so this count does not show that a neuron uses neuropeptides. data/derived/np_dcv_any_share.csv.", toupper(.ds), .np_pct(.ds, "neurons"), .ds))
+                    sprintf("Whole percent (rounded down) of %s neurons, glia excluded, with at least np_dcv_min_count DCVs on the final whole-cell flags (exact %.2f%%); written 'over N%%'. Read beside np_dcv_min_count_glia_pct_%s: glia clear the same bar, so this count does not show that a neuron uses neuropeptides. data/derived/np_dcv_any_share.csv.", toupper(.ds), .np_pct(.ds, "neurons"), .ds))
       df <- add_row(df, sprintf("np_dcv_min_count_glia_pct_%s", .ds), sprintf("%.0f%%", .np_pct(.ds, "glia")), "auto",
-                    sprintf("Percent of %s GLIA with at least np_dcv_min_count NP-DCVs on the same flags (exact %.2f%%) -- the reference for np_dcv_min_count_neurons_pct_%s. data/derived/np_dcv_any_share.csv.", toupper(.ds), .np_pct(.ds, "glia"), .ds))
+                    sprintf("Percent of %s GLIA with at least np_dcv_min_count DCVs on the same flags (exact %.2f%%) -- the reference for np_dcv_min_count_neurons_pct_%s. data/derived/np_dcv_any_share.csv.", toupper(.ds), .np_pct(.ds, "glia"), .ds))
     }
   }
 }
@@ -6282,6 +6284,106 @@ local({
   }
   tc <- read_csv_robust(fc, col_types = readr::cols(.default = "c"))
   df <<- add_row(df, "triage_training_types_np_orn_banc", sum(tc$triage_class == "np" & grepl("^ORN", tc$cell_type)), "auto", "Number of BANC olfactory receptor neuron (ORN) cell types in the neuropeptidergic training class of the triage network (a cell type joins that class when any typed neuron has protein-level neuropeptide evidence); as afferents they have no somatic DCV score and are not among the protein-level neuropeptide types used to set the DCV-rich threshold. Methods (Neuropeptide ground truth).")
+})
+# NP-DCV DEFINITION CHECKS AND THE NETWORK POPULATIONS (ASB 2026-11-29). Inputs in data/derived/np_definition_checks/, written by
+# python/checks_np_definition/ (O2 run 2026-11-29; see data/PROVENANCE.tsv), plus the DCV-poor metric-class calls and the DCV-rich
+# calls on NP-DCV vs all-DCV soma density (R/process/compute_threshold.R). One guarded part per input: a missing file warns and
+# leaves only its own rows out.
+local({
+  dd <- "data/derived/np_definition_checks"
+  nm <- c(banc = "BANC", fafb = "FAFB")
+  absent <- function(f, rows) { warning("numbers.R: ", f, " ABSENT -- ", rows, " NOT written", call. = FALSE); invisible() }
+  # (1) triage-NP share of the capped sample (up to 256 DCVs per neuron), pooled over every DCV-rich-type cohort neuron
+  f <- file.path(dd, "capped_sample_counts.csv.gz")
+  if (!file.exists(f)) absent(f, "dcv_rich_triage_np_share_*_pct") else {
+    cs <- read_csv_robust(f, col_types = readr::cols(id = "c", dataset = "c", .default = "d"))
+    for (ds in names(nm)) {
+      x <- cs[cs$dataset == ds, ]
+      if (!nrow(x)) { warning("numbers.R: ", f, " has no ", ds, " rows", call. = FALSE); next }
+      df <<- add_row(df, sprintf("dcv_rich_triage_np_share_%s_pct", ds), sprintf("%.0f%%", 100 * sum(x$n_tri_np) / sum(x$n_capped)), "auto",
+                     sprintf("Percentage of DCVs that the triage network calls neuropeptidergic, pooled over the capped whole-cell sample (up to 256 DCVs per neuron) of the %s neurons of DCV-rich cell types in the presynaptic-placement cohort (%s neurons, %s DCVs). Results; Methods.",
+                             nm[[ds]], format(nrow(x), big.mark = ","), format(sum(x$n_capped), big.mark = ",")))
+    }
+  }
+  # (2) metric classes of the whole-cell DCV set used for placement, and how many of them are enriched in DCV-poor neurons
+  fb <- "data/derived/dcv_appearance/fig2_step1_class_inclusion_banccellcore3.csv"
+  ff <- "data/derived/dcv_appearance/fig2_step1_np_classes_fafbcellcore3.csv"
+  if (!file.exists(fb)) absent(fb, "dcv_set_classes_*_banc") else {
+    cb <- read_csv_robust(fb, col_types = readr::cols(.default = "c"))
+    stopifnot(!anyNA(cb$call_final), all(cb$call_final %in% c("NP", "non-NP")))
+    df <<- df |>
+      add_row("dcv_set_classes_n_banc", nrow(cb), "auto",
+              "Number of metric classes fitted on BANC whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
+      add_row("dcv_set_classes_poor_n_banc", sum(cb$call_final == "non-NP"), "auto",
+              "Number of those BANC whole-cell metric classes enriched in DCV-poor neurons (called non-NP); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
+  }
+  if (!file.exists(ff)) absent(ff, "dcv_set_classes_*_fafb") else {
+    cf <- read_csv_robust(ff, col_types = readr::cols(.default = "c"))
+    cf$is_np_class <- toupper(cf$is_np_class)   # python writes True/False
+    stopifnot(!anyNA(cf$is_np_class), all(cf$is_np_class %in% c("TRUE", "FALSE")))
+    df <<- df |>
+      add_row("dcv_set_classes_n_fafb", nrow(cf), "auto",
+              "Number of metric classes fitted on FAFB whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
+      add_row("dcv_set_classes_poor_n_fafb", sum(cf$is_np_class == "FALSE"), "auto",
+              "Number of those FAFB whole-cell metric classes enriched in DCV-poor neurons (not NP classes); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
+  }
+  # (3) near-presynapse enrichment of that DCV set vs the triage-called NP-DCVs, per neuron, on the same capped sample: O/E = share of
+  # DCVs within 1 um of the neuron's own presynaptic sites over the share of cable volume within 1 um (whole arbor). Neurons scored for
+  # both sets; core group; efferent neurons left out (their axons leave the volume).
+  f <- file.path(dd, "check1_per_neuron.csv.gz")
+  if (!file.exists(f)) absent(f, "dcv_set_vs_np_presyn_oe_*") else {
+    pn <- read_csv_robust(f, col_types = readr::cols(id = "c", dataset = "c", cell_type = "c", group = "c", .default = "c"))
+    md <- c()
+    for (ds in names(nm)) {
+      x <- pn[pn$dataset == ds & pn$group %in% "core" & pn$efferent %in% c("False", "FALSE") &
+                pn$scored_tri_np %in% c("True", "TRUE") & pn$scored_core3_np %in% c("True", "TRUE"), ]
+      lt <- log2(as.numeric(x$oe_near_tri_np)); lc <- log2(as.numeric(x$oe_near_core3_np)); k <- is.finite(lt) & is.finite(lc)
+      if (sum(k) < 100) { warning("numbers.R: ", f, ": only ", sum(k), " paired ", ds, " neurons; rho row NOT written", call. = FALSE); next }
+      rho <- stats::cor(lt[k], lc[k], method = "spearman")
+      md[[ds]] <- abs(stats::median(lt[k]) - stats::median(lc[k]))
+      df <<- add_row(df, sprintf("dcv_set_vs_np_presyn_oe_rho_%s", ds), sprintf("%.2f", rho), "auto",
+                     sprintf("Spearman correlation across %s %s neurons (DCV-rich cell types, efferent neurons excluded) between near-presynapse enrichment (log2 of the share of DCVs within 1 um of the neuron's own presynaptic sites over the share of its cable volume within 1 um) computed on whole-cell DCVs outside the DCV-poor metric classes and on triage-called NP-DCVs, both from the same capped sample of up to 256 DCVs per neuron. Results; Methods.",
+                             format(sum(k), big.mark = ","), nm[[ds]]))
+    }
+    if (length(md) == 2)
+      df <<- add_row(df, "dcv_set_vs_np_presyn_oe_median_diff_log2", sprintf("%.2f", max(unlist(md))), "auto",
+                     "Largest difference, over BANC and FAFB, between the median per-neuron log2 near-presynapse enrichment computed on whole-cell DCVs outside the DCV-poor metric classes and on triage-called NP-DCVs (same neurons, same capped sample). Results; Methods.")
+  }
+  # (4) the two figure 2 network populations (contrastive, supervised) against the DCV-rich calls on NP-DCV and all-DCV soma density
+  f <- file.path(dd, "network_population_types.csv"); fc <- "data/derived/dcv_rich_call_changes_np_vs_all.csv"
+  if (!file.exists(f) || !file.exists(fc)) absent(if (!file.exists(f)) f else fc, "network_types_np_rich_* / np_only_rich_types_outside_network_*") else {
+    np <- read_csv_robust(f, col_types = readr::cols(.default = "c"))
+    cc <- read_csv_robust(fc, col_types = readr::cols(.default = "c"))
+    for (ds in names(nm)) {
+      p <- np[np$dataset == ds, ]; c1 <- cc[cc$dataset == ds, ]
+      con <- p$cell_type[p$in_contrastive %in% c("True", "TRUE")]; sup <- p$cell_type[p$in_supervised %in% c("True", "TRUE")]
+      rich_np <- c1$cell_type[c1$rich_np %in% "TRUE"]; np_only <- c1$cell_type[c1$change %in% "join"]
+      if (!length(con) || !length(rich_np)) { warning("numbers.R: network population or DCV-rich calls empty for ", ds, call. = FALSE); next }
+      both <- length(intersect(con, rich_np)); out <- length(setdiff(np_only, union(con, sup)))
+      df <<- df |>
+        add_row(sprintf("network_types_np_rich_%s", ds), format(both, big.mark = ","), "auto",
+                sprintf("Number of %s cell types in the contrastive network's population (%s cell types, DCV-rich on all-DCV soma density) that are also DCV-rich on soma NP-DCV density. Methods.", nm[[ds]], format(length(con), big.mark = ","))) |>
+        add_row(sprintf("network_types_np_rich_pct_%s", ds), sprintf("%.0f%%", 100 * both / length(con)), "auto",
+                sprintf("Percentage of the %s cell types in the contrastive network's population (DCV-rich on all-DCV soma density) that are also DCV-rich on soma NP-DCV density. Results; Methods.", nm[[ds]])) |>
+        add_row(sprintf("np_only_rich_types_outside_network_%s", ds), format(out, big.mark = ","), "auto",
+                sprintf("Number of %s cell types DCV-rich on soma NP-DCV density but not on all-DCV soma density that are in neither network population (contrastive or supervised). Methods.", nm[[ds]]))
+    }
+  }
+  # (5) held-out cell-type retrieval (top-1, label-free network) with all queries vs queries restricted to NP-DCV DCV-rich cell types
+  for (ds in names(nm)) {
+    f <- file.path(dd, sprintf("c2_%s.json", ds))
+    if (!file.exists(f)) { absent(f, sprintf("rd_top1_*_%s_pct", ds)); next }
+    j <- jsonlite::fromJSON(f)
+    if (abs(j$orig$top1 - j$summary_json_top1_all) > 1e-9)
+      warning("numbers.R: ", f, ": the re-implemented top-1 does not reproduce the run's summary.json", call. = FALSE)
+    df <<- df |>
+      add_row(sprintf("rd_top1_all_queries_%s_pct", ds), sprintf("%.1f%%", 100 * j$orig$top1), "auto",
+              sprintf("Top-1 retrieval of held-out %s cell types by the label-free network (nearest held-out neuron by cosine on its NP-DCV codebook profile is of the same type), over all %s query neurons of %s types. Methods.",
+                      nm[[ds]], format(j$orig$neurons, big.mark = ","), j$orig$types)) |>
+      add_row(sprintf("rd_top1_np_rich_queries_%s_pct", ds), sprintf("%.1f%%", 100 * j$A_queries_restricted$top1), "auto",
+              sprintf("The same top-1 retrieval with queries restricted to %s cell types that are DCV-rich on soma NP-DCV density (%s neurons of %s types; gallery unchanged). Methods.",
+                      nm[[ds]], format(j$A_queries_restricted$neurons, big.mark = ","), j$A_queries_restricted$types))
+  }
 })
 # A failed computation becomes NA here, which looks like a clean run unless it is named.
 .na_rows <- df$variable_name[df$type != "manual" & (is.na(df$value) | df$value %in% c("", "NA", "NaN"))]

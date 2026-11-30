@@ -1,6 +1,6 @@
 Figure S11: partner-loading exemplar LHPV6q1
 --------------------------------------------
-Date: 2026-11-29 15:13:33
+Date: 2026-11-29 17:32:22
 
 Rule: FAFB within-compartment load_250 profile with KW q < 0.05 across copies, left-right q < 0.05, FAFB-BANC profile q < 0.05,
 >= 3 partner levels, left and right copies in both datasets; ranked by de-noised p10-p90 fold. Source: data/derived/f3r_conn/f3r_conn_exemplar.csv.

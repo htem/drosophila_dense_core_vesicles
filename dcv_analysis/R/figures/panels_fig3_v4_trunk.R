@@ -136,7 +136,7 @@ panel_pn_strips <- function(stem = "cell_dcv_v4_pn_strips_fafb", w = house_w(SLO
     geom_point(data = PTS, aes(x, y), colour = paper_col("primary_neurite"), size = 0.35, stroke = 0, shape = 16, alpha = 0.5) +
     # key beside the last (shortest-reaching) strip
     annotate("point", x = 71, y = 1, colour = paper_col("primary_neurite"), size = 0.7, shape = 16) +
-    annotate("text", x = 73, y = 1, label = "NP-DCV", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica") +
+    annotate("text", x = 73, y = 1, label = "DCV", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     geom_segment(data = SB, aes(x = x, xend = xend, y = y, yend = y), colour = house_col("ink"), linewidth = 0.35) +
     geom_text(data = SB, aes(x = xend, y = y, label = lab), hjust = -0.15, vjust = 0.5, size = pt_size(HOUSE_PT$text),
               family = "Helvetica")
@@ -158,8 +158,8 @@ panel_pn_strips <- function(stem = "cell_dcv_v4_pn_strips_fafb", w = house_w(SLO
     scale_y_continuous(NULL, breaks = NULL, expand = expansion(add = c(0.45, 0.25))) +
     scale_x_continuous("distance from soma edge (\u00b5m)", breaks = seq(0, 75, 25), limits = XL, expand = expansion(0),
                        guide = guide_axis(cap = "both")) +
-    labs(title = "NP-DCVs along the primary neurite at four points of the continuum (FAFB)",
-         subtitle = "Left: soma and primary neurite (own scale bar), NP-DCVs magenta; right: ticks NP-DCVs, grey SWC radius") +
+    labs(title = "DCVs along the primary neurite at four points of the continuum (FAFB)",
+         subtitle = "Left: soma and primary neurite (own scale bar), DCVs magenta; right: ticks DCVs, grey SWC radius") +
     theme(axis.line.y = element_blank())
   save_panel(p, stem, w, ROW_H / 0.625 + 0.9, fig = FIG, h_main = ROW_H / 0.625)
   write_stat_sidecar(stub(stem), "Primary-neurite exemplar strips (FAFB)",
@@ -228,8 +228,8 @@ panel_pn_transit <- function(stem = "cell_dcv_v4_pn_transit_combined", w = house
                            legend.text = element_text(size = pt_theme(HOUSE_PT$text), margin = margin(0, 2.5, 0, 0.5))))), alpha = KG) +
     theme(legend.box = "vertical", legend.box.just = "left", legend.spacing.y = unit(0, "pt")) +
 scale_colour_manual(values = DSC, name = NULL) +
-    scale_x_log10("arbor NP-DCVs/\u00b5m", breaks = log_breaks(xl), labels = function(b) format(b, drop0trailing = TRUE)) +
-    scale_y_log10("neurite NP-DCVs/\u00b5m", breaks = log_breaks(yl), labels = function(b) format(b, drop0trailing = TRUE)) +
+    scale_x_log10("arbor DCVs/\u00b5m", breaks = log_breaks(xl), labels = function(b) format(b, drop0trailing = TRUE)) +
+    scale_y_log10("neurite DCVs/\u00b5m", breaks = log_breaks(yl), labels = function(b) format(b, drop0trailing = TRUE)) +
     annotation_logticks(sides = "bl", short = unit(0.03, "cm"), mid = unit(0.05, "cm"), long = unit(0.08, "cm"), linewidth = 0.2) +
     coord_cartesian(xlim = xl, ylim = yl, expand = FALSE, clip = "off") +
 labs(title = "Primary-neurite load is a reproducible property of a cell type",
@@ -457,9 +457,9 @@ survey2_raster <- function(ds = "fafb", ticks = TRUE, groups = FALSE) {
   # Repaired 3f (review 2026-11-11; python/presynapse/f3r_trunk_pn_survey2.py): rows ordered by the LEFT neurons' soma-pile score,
   # raster of the RIGHT neurons; left facet the data, right facet the same neurons with NP-DCVs shuffled by caliber.
   TY <- rd(sprintf("pn_survey2_types_%s.csv", ds))[order(order_left)][, row := rev(seq_len(.N))]
-  M <- rbind(rd(sprintf("pn_survey2_rel_%s.csv", ds))[, panel := "NP-DCVs"],
+  M <- rbind(rd(sprintf("pn_survey2_rel_%s.csv", ds))[, panel := "DCVs"],
              rd(sprintf("pn_survey2_null_%s.csv", ds))[, panel := "caliber shuffle"])
-  M[, panel := factor(panel, c("NP-DCVs", "caliber shuffle"))]
+  M[, panel := factor(panel, c("DCVs", "caliber shuffle"))]
   M <- merge(M, TY[, .(type, row)], by = "type")
   nr <- nrow(TY); lims <- c(0.1, 30)
   p <- ggplot(M, aes(b, row, fill = pmin(pmax(dens, lims[1]), lims[2]))) + theme_house(legend = "bottom") +
@@ -645,7 +645,7 @@ panel_wc_features <- function(stem = "cell_dcv_v4_pn_packet_features_combined", 
           legend.box = "vertical", legend.box.just = "left", legend.spacing.y = unit(0, "pt"), legend.margin = margin(0, 0, 0, 0),
           legend.box.spacing = unit(2, "pt"), legend.key.width = unit(8, "pt"), legend.key.spacing.y = unit(0, "pt"),
           legend.direction = "vertical", legend.justification = "left", legend.location = "plot") +
-    labs(title = "NP-DCV packets at cable features, against shuffled NP-DCVs",
+    labs(title = "DCV packets at cable features, against shuffled DCVs",
          subtitle = paste("BANC. Packets at each feature relative to nearby cable, observed over shuffled NP-DCVs (dashed line,",
                           "chance clustering). Gray, not significant. FAFB in source data.",
                           "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
@@ -696,7 +696,7 @@ panel_pn_pile_clump <- function(stem = "cell_dcv_v4_pn_pile_clump_fafb", w = hou
   ex <- rbind(T[type %in% E$cell_type, .(type, pile, yv)], X[type %in% E$cell_type & !type %in% T$type, .(type, pile, yv)])
   ex[, lab := gsub(",", "/", type)]
   NS <- T[type %in% nsc]
-  ylab <- if (y == "clump") "clumping (log2 VMR vs shuffle)" else "NP-DCVs per \u00b5m"
+  ylab <- if (y == "clump") "clumping (log2 VMR vs shuffle)" else "DCVs per \u00b5m"
   source("R/figures/helpers_n_key.R", local = TRUE)
   p <- ggplot(T, aes(pile, yv)) + theme_house() +
     geom_vline(xintercept = 0, linetype = "dashed", linewidth = 0.3, colour = house_col("ref")) +

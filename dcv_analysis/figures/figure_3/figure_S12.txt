@@ -9,19 +9,19 @@ the neuron and the five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, t
 FlyWire v783 outline; arrows, the pore. Sites 4 and 5: a vesicle at the membrane, the opening
 not resolved.
 
-(b) The terminal arbor around sites 1-3 of (a) (the two s-LNv_b neurons of Figure 3l): NP-DCVs
+(b) The terminal arbor around sites 1-3 of (a) (the two s-LNv_b neurons of Figure 3l): DCVs
 (magenta), omega (fusion) profiles (black dots) and docked DCVs (open circles) from CATMAID
 annotations; sites ringed and numbered as in (a); scale bar 5 µm.
 
 (c) An omega profile in a SIFa (DNc01) soma process, 5.4 µm past the soma surface (FAFB):
 locator and two consecutive sections.
 
-(d) s-LNv_b fusion sites, docked DCVs and NP-DCVs by distance from the presynapse, against
-caliber-matched cable (FAFB; 7 neurons, 59 fusion sites, 89 docked DCVs, 14,543 NP-DCVs).
-Observed / expected against positions on the same neuron in the same compartment x
-caliber-decile stratum; pooled, 95% bootstrap CI over neurons; small points, neurons. s-LNv_b
-neurons are not efferent, so the paper's efferent exclusion for presynapse analyses removes
-none here.
+(d) s-LNv_b fusion sites, docked DCVs and detected DCVs by distance from the presynapse,
+against caliber-matched cable (FAFB; 7 neurons, 59 fusion sites, 89 docked DCVs, 14,543
+detected DCVs). Observed / expected against positions on the same neuron in the same
+compartment x caliber-decile stratum; pooled, 95% bootstrap CI over neurons; small points,
+neurons. s-LNv_b neurons are not efferent, so the paper's efferent exclusion for presynapse
+analyses removes none here.
 
 (e) Candidate multivesicular bodies (MVBs) that the BANC mitochondria model labels as
 mitochondria. Top, a dense body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC

@@ -1,6 +1,6 @@
 S12 / reviewer (f3r_glom_lr): own NP-DCVs around AL PN T-bar points, FAFB vs BANC (the 'active zone' check)
 -----------------------------------------------------------------------------------------------------------
-Date: 2026-11-10 23:12:01
+Date: 2026-11-29 17:32:16
 
 g = observed own NP-DCVs at each distance / expected if the PN's DCVs filled its own cytoplasm uniformly, compartment by compartment (SWC cable volume; 10 simulated points per detection; expected scaled by the PN's NP fraction). 50-nm bins; CI over PNs (1,000). Grey = 0-0.2 um.
 a: up to 300 AL synapse rows per PN, every point the table holds (FAFB one point; BANC presyn_xyz, X,Y,Z, postsyn_xyz). b: T-bar sites (FAFB = the row point; BANC = presyn) by class; axon sites <= 400 per PN. c: within-PN O/E of the NP-DCV count in each bin, RN vs other dendritic T-bars.

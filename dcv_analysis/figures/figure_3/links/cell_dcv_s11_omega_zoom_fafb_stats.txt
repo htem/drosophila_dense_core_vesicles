@@ -1,4 +1,4 @@
-Date: 2026-11-28
+Date: 2026-11-29
 Producer: R/figures/panels_fig3_v3_omega_asb.R (build_omega_zoom; Figure S11, 3.425 in slot; Figure 3j's zoom until 2026-11-19)
 Neurons: 720575940642237344, 720575940631973089 (both left s-LNv_b carrying sites 1, 2, 3, FlyWire v783, frontal view as S11 / 3j).
 Window: 92 x 74 um around the sites (full-resolution mesh crop); NP-DCVs in the window: 2308 (final FAFB NP table); sites ringed and numbered as in the five-site gallery; scale bar 5 um.

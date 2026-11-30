@@ -20,9 +20,10 @@ NP-DCV density, one point per nerve-cord hemilineage. (g) Detection of each
 processing-machinery gene and Nplp1 in four other arthropods, beside the Drosophila range;
 n.o., no ortholog mapped; †, amidation enzyme. (h) Number of neuropeptide-precursor and
 machinery genes detected per cell, in each atlas, at a common sequencing depth; solid lines,
-Drosophila; dashed lines, other arthropods. Each atlas's gene pool caps its count. On the soma
-NP-DCV density axes of (a), (b), (d) and (f), dotted lines are percentiles of soma NP-DCV
-density and the gold-brown dashed line is the NP-DCV threshold.
+Drosophila; dashed lines, other arthropods. Each atlas's gene pool caps its count. Soma NP-DCV
+density, on the axes of (a), (b), (d) and (f), is soma DCV density × share of sampled DCVs
+called NP; dotted lines are its percentiles and the gold-brown dashed line is the NP-DCV
+threshold.
 
 (a) Central complex: soma NP-DCV density by fan-shaped body layer and by cell-type family
 (FAFB). TWO halves of one axis. LEFT, fan-shaped body tangential types (FB1x-FB9x) by LAYER

@@ -1,15 +1,15 @@
 FAFB whole-cell NP-DCV classes by compartment (NP classes only)
--------------------------------------------------------------------------------------------------------
-Date: 2026-11-23 18:31:48
+---------------------------------------------------------------
+Date: 2026-11-29 17:28:01
 
 neurons: 125,161; NP-DCVs: 156,754,674 in 11 NP classes (non-NP classes and the pooled rows of the producer table not drawn); min detections per neuron: 100
 expectation: each NP class against the class-blind share of NP-DCVs in the same neurons
 left vs right log2 O/E, Pearson over every drawn NP class x feature: 0.9968
-definitions and registration: see data/dcv_new/figure5cell_class_compartments.json (the all-vesicle scoring of the same parts)
+definitions and registration: see data/derived/dcv_appearance/figure5cell_class_compartments.json (the all-vesicle scoring of the same parts)
 cells reproduced within neurons (dot, >= 60% same sign): 48 of 77; L/R same sign: 74 of 77
 near own presynapse column only: 155 of the 117,919 neurons with an own presynapse are efferent and excluded (2,439,144 detections); every other column keeps them
 Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded FAFB 155 neurons, 52 types (CB0723, CB0750, CB0804, CB0810, CB0901, CB2748, CEM, CvN1,CvN2, CvN10, CvN11, CvN3, CvN4, CvN5, CvN6, CvN7, CvN9, DNg28, MN1, MN10, MN11D, MN11V, MN12D, MN13, MN2Da, MN2Db, MN2V, MN3L, MN3M, MN4a, MN4b, MN5, MN6, MN7, MN8, MN9, MNx01, MNx02, MNx03, MNx04, MNx05, +12 more). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
-producer: o2/scripts/figure5cell_class_compartments.py --score-by-group; classes as display ids, calls from data/dcv_new/fig2_step1_np_classes_fafbcellcore3.csv
+producer: o2/scripts/figure5cell_class_compartments.py --score-by-group; classes as display ids, calls from data/derived/dcv_appearance/fig2_step1_np_classes_fafbcellcore3.csv
 
 |class |internal |feature                  | observed|   expected| log2_oe| log2_oe_left| log2_oe_right| share_neurons_above_base| n_neurons_ge20|
 |:-----|:--------|:------------------------|--------:|----------:|-------:|------------:|-------------:|------------------------:|--------------:|

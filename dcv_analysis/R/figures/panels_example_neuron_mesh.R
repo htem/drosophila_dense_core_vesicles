@@ -765,7 +765,7 @@ panel_example_neuron_density <- function(ex = NULL, mesh_cache = EX_MESH, title 
                nudge_x = diff(xr) * 0.04, inherit.aes = FALSE) +
     house_text(data = data.frame(X = key$X[1], Y = yr[2] - diff(yr) * (KEY_DROP + 0.035)),
                # two lines since the 5.5/28 re-save (figure 3 aesthetic pass 2026-11-11): on one line it crossed the descending neurite
-               aes(X, Y), label = "NP-DCVs per \u00b5m\nof cable", colour = "black", hjust = 0, vjust = 0.25, lineheight = 0.85,   # NP-DCV in keys (ASB 2026-11-09)
+               aes(X, Y), label = "DCVs per \u00b5m\nof cable", colour = "black", hjust = 0, vjust = 0.25, lineheight = 0.85,   # NP-DCV in keys (ASB 2026-11-09)
                inherit.aes = FALSE)
 
   p <- p +
@@ -777,7 +777,7 @@ panel_example_neuron_density <- function(ex = NULL, mesh_cache = EX_MESH, title 
     .ex_coord(.ex_window(m)) +
     # The subtitle does not say "same neuron as (a)": the compartment view does not draw the
     # vesicles, so this panel is the ONLY place they appear, and panel letters move.
-    labs(title = if (is.null(title)) "The same neuron, as NP-DCV density along its cable" else title,
+    labs(title = if (is.null(title)) "The same neuron, as DCV density along its cable" else title,
          subtitle = sprintf(paste("The mesh of the same neuron as the compartment view, split by the local density",
                                   "of its %s NP-DCVs: NP-DCVs within %g um of each node ALONG THE TREE,",
                                   "divided by the cable length in that window, binned on a log scale over the",
@@ -1247,7 +1247,7 @@ EX_TRIO_BAR_Y   <- 0.06
                   lab = c("none or soma", formatC(signif(brk[-1], 2), format = "fg", big.mark = ",")),   # "140", not "1.4e+02"
                   col = c(unname(paper.cols[["structural_grey"]]), cols))
   ggplot(k, aes(x, y)) +
-    house_text(data = data.frame(x = -1.75, y = 0), aes(x, y), label = "NP-DCVs per µm of cable", hjust = 1,
+    house_text(data = data.frame(x = -1.75, y = 0), aes(x, y), label = "DCVs per µm of cable", hjust = 1,
                colour = "black", inherit.aes = FALSE) +
     geom_point(colour = k$col, size = 2.0) +
     house_text(aes(label = lab), hjust = 0, nudge_x = 0.12, colour = "black") +
@@ -1293,7 +1293,7 @@ panel_dcv_detection_scatter_trio <- function() {
   p <- patchwork::wrap_plots(patchwork::wrap_plots(ps, nrow = 1, widths = EX_TRIO_WIDTHS), .density_key(brk, cols),
                              ncol = 1, heights = EX_TRIO_HEIGHTS) +
     patchwork::plot_annotation(
-      title = "NP-DCV density along the cable of three neurons",
+      title = "DCV density along the cable of three neurons",
       subtitle = paste0("As Figure 3b, counting NP-DCVs only: the mesh of each neuron split by the NP-DCVs within ",
                         DENS_WIN_UM, " um of each skeleton node along the tree, over the cable in that window; one log ",
                         "scale for all three (bright = high), gray where the window holds none and on the soma, which is not ",

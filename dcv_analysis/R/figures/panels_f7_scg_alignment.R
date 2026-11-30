@@ -122,11 +122,10 @@ plot_f7scg_alignment <- function(d = f7scg_read()) {
 
 #' Build `f7scg_alignment` and its stats sidecar.
 #' @param fig output figure directory; where assemble_manuscript.R reads it (figure_7).
-#' @param slot_in width of the panel's cell on the page (S20: 4 of 12 columns, under panel b).
-#' @param h_main saved height of the page asset (in). The cell under S20b holds 1.33 in of drawn ink = 2.12 in saved (row 1
-#'   2.91 in, less b's 1.48 in and the 0.10 in row gap); figure_7_supplement() in assemble_manuscript.R stops if this
-#'   panel would make row 1 taller. At 2.1 the trimmed ink draws 1.27 in.
-build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", slot_in = 4 / 12 * PAGE_W, h_main = 2.1) {
+#' @param slot_in width of the panel's cell on the page (S20: 4 of 12 columns, the last row beside panel h).
+#' @param h_main saved height of the page asset (in). 1.95 / 0.625, the height S20h is saved at, so the last row's two
+#'   panels share one height (moved there from the cell under S20b, Wei comment B5Fw6wC4, 2026-11-29; was 2.1).
+build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", slot_in = 4 / 12 * PAGE_W, h_main = 1.95 / 0.625) {
   d <- f7scg_read(); m <- d$m; s <- d$s
   save_panel(plot_f7scg_alignment(d), name, w = house_w(slot_in), h = 4.6, fig = fig, h_main = h_main)
   write_stat_sidecar(

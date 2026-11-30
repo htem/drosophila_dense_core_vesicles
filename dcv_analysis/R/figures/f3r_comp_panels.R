@@ -86,8 +86,8 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
              colour = c(paper_col("fafb"), paper_col("banc")), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     scale_x_continuous(breaks = 1:2, labels = c("FAFB", "BANC"), limits = c(0.45, XMAX), expand = c(0, 0)) +   # tick text kept, invisible: it holds the room
     scale_y_continuous(breaks = seq(0, 100, 25), limits = c(-2, 102), expand = c(0, 0), oob = scales::oob_keep) +   # oob_keep: the dataset names sit below the limits
-    labs(x = NULL, y = "NP-DCVs (%)", title = "NP-DCVs by compartment",
-         subtitle = "all mapped NP-DCVs, every neuron with at least one") +
+    labs(x = NULL, y = "DCVs (%)", title = "DCVs by compartment",
+         subtitle = "all mapped DCVs, every neuron with at least one") +
     theme_house(legend = "none") + NOGRID +
     theme(axis.line.x = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, colour = NA),
           axis.title.y = element_text(margin = margin(r = 1)), plot.title.position = "plot", plot.margin = margin(2, 0, 2, 0))
@@ -170,12 +170,12 @@ panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = 
               lineheight = 0.85, size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     scale_colour_manual(values = TXT_COL, guide = "none") +
     annotate("segment", x = 0.5, xend = 2.5, y = -2, yend = -2, colour = AX$colour, linewidth = AX$linewidth) +
-    annotate("text", x = 1:2, y = -4.5, label = c("volume", "NP-DCVs"), angle = 90, hjust = 1, vjust = 0.5,
+    annotate("text", x = 1:2, y = -4.5, label = c("volume", "DCVs"), angle = 90, hjust = 1, vjust = 0.5,
              colour = house_col("ink"), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
-    scale_x_continuous(breaks = 1:2, labels = c("volume", "NP-DCVs"), limits = c(0.45, XMAX), expand = c(0, 0)) +
+    scale_x_continuous(breaks = 1:2, labels = c("volume", "DCVs"), limits = c(0.45, XMAX), expand = c(0, 0)) +
     scale_y_continuous(breaks = seq(0, 100, 25), limits = c(-2, 102), expand = c(0, 0), oob = scales::oob_keep) +
-    labs(x = NULL, y = "share by compartment (%)", title = "Cell volume and NP-DCVs by compartment (BANC)",
-         subtitle = "volume (soma export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> NP-DCVs, the same neurons") +
+    labs(x = NULL, y = "share by compartment (%)", title = "Cell volume and DCVs by compartment (BANC)",
+         subtitle = "volume (soma export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> DCVs, the same neurons") +
     theme_house(legend = "none") + NOGRID +
     theme(axis.line.x = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, colour = NA),
           axis.title.y = element_text(margin = margin(r = 1)), plot.title.position = "plot", plot.margin = margin(2, 0, 2, 0)) +

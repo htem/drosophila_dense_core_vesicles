@@ -1,15 +1,15 @@
 Figure S13. The nerve-cord efferent cells behind figure 4, and where their output goes. Related to Figure 4.
 
 (a) Every DCV-rich efferent neuron of the nerve cord, one tile per cell type, drawn on a shared
-window so the tiles can be compared directly; neurons gray, whole-cell neuropeptidergic DCVs
-amber. (b) Soma DCV density of the efferent cell types whose identity is attested by light
-microscopy, motor against visceral / circulatory, and the cut fitted on them applied to the
-other efferents; it flags types the nerve-cord datasets named as motor that hold
-endocrine-level loads. (c) Share of each class that is DCV-rich (EM) and that expresses
-neuropeptide machinery (RNA), central brain and nerve cord; VC*, BANC's neurosecretory cells on
-the EM side and dimm+ cells on the RNA side. (d) Efferent neurons per body part, motor and
-visceral circulatory diverging from a common axis. (e) Somatic DCV density (DCV volume / soma
-volume) against the number of output synapses a neuron makes inside the CNS, motor and visceral
+window so the tiles can be compared directly; neurons gray, whole-cell DCVs amber. (b) Soma DCV
+density of the efferent cell types whose identity is attested by light microscopy, motor
+against visceral / circulatory, and the cut fitted on them applied to the other efferents; it
+flags types the nerve-cord datasets named as motor that hold endocrine-level loads. (c) Share
+of each class that is DCV-rich (EM) and that expresses neuropeptide machinery (RNA), central
+brain and nerve cord; VC*, BANC's neurosecretory cells on the EM side and dimm+ cells on the
+RNA side. (d) Efferent neurons per body part, motor and visceral circulatory diverging from a
+common axis. (e) Soma NP-DCV density (soma DCV density × share of sampled DCVs called NP)
+against the number of output synapses a neuron makes inside the CNS, motor and visceral
 circulatory cells apart; dashed, the DCV-rich threshold; bold names are DCV-rich cell types.
 Only output synapses inside the CNS are counted, because efferent axons leave the dataset. (f)
 For central brain and cord separately, the share of each neurosecretory cell type's input

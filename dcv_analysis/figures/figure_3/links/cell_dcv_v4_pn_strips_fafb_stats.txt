@@ -1,6 +1,6 @@
 Primary-neurite exemplar strips (FAFB)
 --------------------------------------
-Date: 2026-11-29 01:47:06
+Date: 2026-11-29 17:23:39
 
 Rows are labelled by cell type only. The four original exemplars were picked at the ends and the middle of the old continuum
 (built partly on the withdrawn packet caller); their role words are no longer used. Coverage: of 6,953 FAFB DCV-rich neurons with a measured

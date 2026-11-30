@@ -365,6 +365,8 @@ if want 4; then
   # hours); their order is R/figures/FIGURE7_PRODUCERS.md. Before this stage, stage 5 reassembled the
   # pages from whatever panels were on disk and nothing rebuilt the panels.
   run "4z37 figure 7 + S26 panels"  Rscript R/figures/build_figure7.R
+  run "4z38 hemilineage gene scan + cell rule (S5)"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_hemilineage_gene_scan.R"); build_hemilineage_gene_scan_panels(); build_cell_rule_panels()'
+  run "4z39 soma vs presynaptic DCVs (Figure 1j)"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_soma_vs_presyn_dcv.R"); build_soma_vs_presyn_dcv_panel()'
   [ -n "$S4_QUEUE_DIR" ] && s4_flush   # every queued builder finishes before the 4R re-saves
   # 4R -- slot re-saves for Figure 3 and S10-S12: each driver re-runs a panel's own producer and saves it at
   # its page slot, so these run after every other stage-4 producer and before stage 5 assembles the pages.

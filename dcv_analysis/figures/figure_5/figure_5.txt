@@ -8,10 +8,10 @@ outputs (e), are DCV-rich too.
 (a) Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical
 nerve.
 
-(b) Four DCV-rich afferent types: the neuron's mesh (gray), its NP-DCVs (gold) and its
+(b) Four DCV-rich afferent types: the neuron's mesh (gray), its whole-cell DCVs (gold) and its
 presynapses (red), with one marker size per view, not to scale; each view has its own scale
-bar. Right of each, EM of one axonal bouton: NP-DCV masks on the section (gold), and dashed,
-those on the sections immediately above and below; bar 500 nm.
+bar. Right of each, EM of one axonal bouton: DCV masks on the section (gold), and dashed, those
+on the sections immediately above and below; bar 500 nm.
 
 (c) Afferent DCV density against that of its intrinsic targets.
 

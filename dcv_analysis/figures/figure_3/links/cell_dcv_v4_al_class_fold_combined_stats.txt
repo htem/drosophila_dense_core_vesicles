@@ -1,6 +1,6 @@
 Figure S11, Q1: class-level DCV load at PN synapses, dendrite and axon
 ----------------------------------------------------------------------
-Date: 2026-11-09 18:28:10
+Date: 2026-11-29 17:32:07
 
 x axis (one line): "NP-DCV load fold" = the within-PN fold below (class sites / the PN's other identified sites in the compartment). Row labels: RNs = receptor neurons (ORN + HRN/TRN), ORNs, hygro-/thermo-RNs, uPNs / mPNs = uni- / multiglomerular PNs, LNs = local neurons, centrifugal/other; axon: KCs = Kenyon cells, LH neurons = LH* types, PNs, APL, other; log scale, range 0.5-2.4 (shared with Q2). Carries the row's dataset key.
 Site = a T-bar site of an AL PN (>= 30 AL rows) with >= 1 identified partner, at its medoid presynaptic point; load = sum exp(-d / 250 nm) over the PN's 256 nearest own NP-DCVs.

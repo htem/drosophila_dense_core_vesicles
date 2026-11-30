@@ -1,11 +1,12 @@
-Figure S10. NP-DCV-filled processes leaving the soma. Related to Figure 3.
+Figure S10. DCV-filled processes leaving the soma. Related to Figure 3.
 
-(a) The share of neurons with a cytoneme, by cell type. (b) The somata the processes run
-against. (c) Each verified process in EM, continuous with its soma. (d, e) CB2919's processes
-against the somata of CB2280 and LHAV6a3, and SIFa against an IPC, in meshes and EM.
+(a) The share of neurons with a cytoneme (a soma process carrying at least five DCVs), by cell
+type. (b) The somata the processes run against. (c) Each verified process in EM, continuous
+with its soma. (d, e) CB2919's processes against the somata of CB2280 and LHAV6a3, and SIFa
+against an IPC, in meshes and EM.
 
 (a) Share of each cell type's neurons with at least one cytoneme (a soma process carrying at
-least five NP-DCVs), from the neuron mesh (the census of Figure 3c), in FAFB and BANC: the
+least five DCVs), from the neuron mesh (the census of Figure 3c), in FAFB and BANC: the
 mesh-confirmed types, the SIFa neurons (DNc01, DNc02) and clock neurons. Dot, share; line, 95%
 Wilson CI; size, neurons; types with 1-2 neurons in a connectome pale, as in Figure 3c. Dashed
 lines, each connectome's DCV-poor reference sample. BANC meshes yield more processes than FAFB
@@ -19,9 +20,9 @@ black frame, above a local-soma permutation null (BH q < 0.1); triangle, source 
 hemispheres contribute.
 
 (c) Each verified process in EM, continuous with its soma. Per row: locator (mesh on the EM
-section plane; gold-brown, the process's NP-DCVs; 1-4, tile centers) and 2.0 µm EM tiles: 1
-where the process leaves the soma, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part
-(arrowheads, NP-DCVs). Outline: the neuron's segment (FAFB vermilion, BANC blue); gray, other
+section plane; gold-brown, the process's DCVs; 1-4, tile centers) and 2.0 µm EM tiles: 1 where
+the process leaves the soma, 2 the next section, 3 mid-process, 4 the DCV-filled part
+(arrowheads, DCVs). Outline: the neuron's segment (FAFB vermilion, BANC blue); gray, other
 segments. FAFB rows: one segment over every tile in the 2020 automated segmentation; for
 OCC02b, a small neighboring profile beside the junction, not on the process, was joined by
 proofreading in 2021. s-LNv_b (BANC): merge history not checkable. IbSpsP (a) is not shown:
@@ -30,10 +31,10 @@ merge).
 
 (d) CB2919 soma processes (pink) and the somata they run against: CB2280 (right) and LHAV6a3
 and CB2532 (left; orange, teal). Gray, other neurons whose soma lies within 100 nm of a
-process; gold, NP-DCVs of the processes; dashed circle, the soma surface. FlyWire v783 meshes.
+process; gold, DCVs of the processes; dashed circle, the soma surface. FlyWire v783 meshes.
 
 (e) EM at the contacts, two sections each: CB2919 and CB2280 (right), CB2919 and LHAV6a3
-(left), SIFa and an IPC. Outlines: process pink, apposed neuron orange; arrows, NP-DCVs of the
+(left), SIFa and an IPC. Outlines: process pink, apposed neuron orange; arrows, DCVs of the
 process on the section; 1.6 µm fields; bar, 500 nm.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

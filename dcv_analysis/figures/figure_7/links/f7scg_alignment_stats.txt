@@ -1,6 +1,6 @@
 Alignment of each DCV-rich group's sensory input with the senses that gain drive when its partners' gain is raised
 ------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 16:41:10
+Date: 2026-11-29 17:47:13
 
 Model: BANC, gain x1.34 at the partners of each of 35 shared connectivity groups (SCGs; drawn as C1-C35) of DCV-rich cell types.
 Per SCG: Spearman rho over 24 sensory body parts between input specificity (a sense's share of the SCG's own sensory input minus its mean share over SCGs) and the mean shift in that sense's share of drive over 46 target groups (percentage points, centred per sense over SCGs).
@@ -17,7 +17,7 @@ Source: data/derived/fig7_scg_shift_alignment_null.csv, data/derived/fig7_scg_sh
 |----:|:-----|:-----------------------------------------|-------:|:-------------|
 |    1|C24   |superior lateral protocerebrum            | -0.3870|              |
 |    2|C20   |superior and inferior clamp               | -0.2852|              |
-|    3|C16   |superior medial protocerebrum projection  | -0.1913|              |
+|    3|C16   |superior medial protocerebrum output      | -0.1913|              |
 |    4|C25   |superior lateral and medial protocerebrum | -0.1165|              |
 |    5|C28   |fan-shaped body and round body            |  0.1096|              |
 |    6|C15   |superior medial protocerebrum local       |  0.1452|              |
@@ -27,7 +27,7 @@ Source: data/derived/fig7_scg_shift_alignment_null.csv, data/derived/fig7_scg_sh
 |   10|C27   |fan-shaped body columnar                  |  0.2200|              |
 |   11|C3    |pharyngeal motor                          |  0.2374|              |
 |   12|C30   |lateral horn local and output             |  0.2504|              |
-|   13|C18   |anterior ventrolateral protocerebrum      |  0.2930|              |
+|   13|C18   |anterior ventrolateral brain              |  0.2930|              |
 |   14|C12   |clock and insulin-producing               |  0.3139|              |
 |   15|C13   |pars lateralis neurosecretory             |  0.3148|              |
 |   16|C26   |lateral horn peptidergic output           |  0.3783|              |
@@ -45,7 +45,7 @@ Source: data/derived/fig7_scg_shift_alignment_null.csv, data/derived/fig7_scg_sh
 |   28|C34   |wedge projection                          |  0.6191|              |
 |   29|C22   |dopaminergic superior brain               |  0.6287|              |
 |   30|C10   |wing and haltere motor                    |  0.6843|              |
-|   31|C17   |ventrolateral protocerebrum to clamp      |  0.6870|              |
+|   31|C17   |ventrolateral brain to clamp              |  0.6870|              |
 |   32|C11   |leg motor neurons                         |  0.6878|              |
 |   33|C8    |proboscis motor and leg premotor          |  0.7261|yes           |
 |   34|C2    |pharyngeal and neurosecretory             |  0.7409|yes           |

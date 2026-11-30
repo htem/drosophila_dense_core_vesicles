@@ -628,7 +628,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
     # Say when the overlay is subsampled (uniformly), so the drawn count is not misread.
     n_shown <- if (is.null(dcv_pts)) 0L else nrow(dcv_pts)
     sprintf(paste("%s. %d of the %d soma-DCV-scored neurons of the type, drawn plainly from",
-                  "segmentation meshes, with their %s NP-DCV detections (%s model)",
+                  "segmentation meshes, with their %s DCV detections (%s model)",
                   "as dots%s. Type median soma DCV density %s (%s within %s)%s."),
             ifelse(is.na(group), "Exemplar cell type", group), drawn, n_type,
             format(n_dcv, big.mark = ","), ds$dcv_model,

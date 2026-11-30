@@ -1,16 +1,16 @@
 {
  "page": "figures/figure_6/figure_S19",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_6_supplement_cut()'",
- "builder_body_md5": "7ec7a1954426a13d791eafaa0ab330f2",
- "written": "2026-11-29T16:45:12",
+ "builder_body_md5": "1cb6023493ba91b5322e3ef31cdabc91",
+ "written": "2026-11-29T17:48:04",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_6/links/soma_dcv_vignette_circuit_OL1_aMe4_fafb_draw_main.pdf": "a1a76b87e7eb34d87bc4a3f3c59eb3af",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_OL3_cM08b_fafb_draw_main.pdf": "968d1921d61d8ed5edbae370afa776b3",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_CB2_CB2506_CB1022_banc_draw_main.pdf": "f62ab8985b006d72f354d5306621b936",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_CB3_DNg26_banc_draw_main.pdf": "4870a026c19aeb2a804fc392f1dd05d5",
   "figures/figure_6/links/soma_dcv_vignette_circuit_VNC1_IN17A085_banc_draw_main.pdf": "7a4fcd59b4596c7ad0bfb016df7db98a",
   "figures/figure_6/links/soma_dcv_vignette_circuit_VNC3_INXXX390_banc_draw_main.pdf": "dca7c50addd8701172eaa50940205fc3",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_CB2_CB2506_CB1022_banc_draw_main.pdf": "f62ab8985b006d72f354d5306621b936",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_CB3_DNg26_banc_draw_main.pdf": "4870a026c19aeb2a804fc392f1dd05d5",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_OL1_aMe4_fafb_draw_main.pdf": "a1a76b87e7eb34d87bc4a3f3c59eb3af",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_OL3_cM08b_fafb_draw_main.pdf": "968d1921d61d8ed5edbae370afa776b3",
   "figures/figure_6/links/soma_dcv_vignette_circuit_legend_main.pdf": "20d932849c749c7f3304cae617dead9e",
   "figures/figure_6/links/soma_dcv_influence_merged_banc_main.pdf": "b6575c02d18ac86433b941e305af5cd3"
  },

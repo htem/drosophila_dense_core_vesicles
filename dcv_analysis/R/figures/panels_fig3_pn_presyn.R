@@ -133,7 +133,7 @@ PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square (2026-11
     annotation_logticks(sides = "bl", linewidth = 0.2, short = unit(1, "pt"), mid = unit(1.5, "pt"), long = unit(2, "pt"), colour = "grey30") +
     # x title as plotmath on two lines (save_panel's wrapper re-flows character titles to the narrow canvas: 4 lines)
     # ASB / text pass 2026-11-20: y = near own PRESYNAPSES, x = primary neurite, worded as such
-    labs(x = quote("NP-DCVs per " * mu * "m of primary neurite"), y = "NP-DCVs per \u00b5m near own presynapses") +
+    labs(x = quote("DCVs per " * mu * "m of primary neurite"), y = "DCVs per \u00b5m near own presynapses") +
     n_key(where = "bottom", tight = TRUE) + theme(panel.grid = element_blank())
 }
 
@@ -141,8 +141,8 @@ build_pn_presyn_panel <- function(D = build_pn_presyn_types(write = TRUE)) {
   PNP_D <<- D
   b <- D |> filter(dataset == "banc", group %in% c("core", "neurosecretory") | sifa)
   stopifnot(all(b$x > PNP_XLIM[1] & b$x < PNP_XLIM[2]), all(b$y > PNP_YLIM[1] & b$y < PNP_YLIM[2]))
-  p <- .pnp_plot(b) + labs(title = "NP-DCVs near own presynapses against NP-DCVs on the primary neurite, by cell type (BANC)",
-    subtitle = paste("x: NP-DCVs per um of primary neurite (type sum / sum); y: Figure 3k's NP-DCVs per um <= 1 um from an own presynapse",
+  p <- .pnp_plot(b) + labs(title = "DCVs near own presynapses against DCVs on the primary neurite, by cell type (BANC)",
+    subtitle = paste("x: DCVs per um of primary neurite (type sum / sum); y: Figure 3k's DCVs per um <= 1 um from an own presynapse",
                      "(type median); line, robust fit over core types; rings, the Figure 3 call-out list; grey, the other most extreme types; efferent neurons excluded"))
   save_panel(p, PNP_STEM, house_w(PNP_SLOT), PNP_H / 0.625 + 1.2, fig = "figure_3", h_main = PNP_H / 0.625, p_main = p,
              axis_one_line = FALSE)

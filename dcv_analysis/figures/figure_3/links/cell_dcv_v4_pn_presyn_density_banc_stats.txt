@@ -1,6 +1,6 @@
 Primary-neurite against near-synapse NP-DCV density, by cell type
 -----------------------------------------------------------------
-Date: 2026-11-28 11:40:51
+Date: 2026-11-29 17:25:03
 
 Producer: R/figures/panels_fig3_pn_presyn.R -> data/derived/f3r_trunk/pn_presyn_density_types.csv
 Slot 2.202 in (9/28 of PAGE_W), printed 2.10 in. BANC drawn (ASB 2026-11-19); FAFB numbers below only.

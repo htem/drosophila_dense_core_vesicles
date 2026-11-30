@@ -44,7 +44,7 @@ Producer `O2 cluster script oneshots/v2_kinds_chain.sh`, steps `O2 cluster scrip
 | `pc4` | float | Principal component 4. | unitless |
 | `pc5` | float | Principal component 5. | unitless |
 | `pc6` | float | Principal component 6. | unitless |
-| `discovered_class` | int16 | Metric class id (`cls` in the NP class table), from Leiden on this layout. | integer |
+| `discovered_class` | int16 | Metric class id (`cls` in the class table, `fafb_783_cell_dcv_np_class.parquet`), from Leiden on this layout. | integer |
 
 ## Usage
 
