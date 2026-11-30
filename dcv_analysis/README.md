@@ -80,8 +80,9 @@ behind every panel.
 - **DCV predictions and connectome exports** on Google Cloud Storage (`gs://brain-and-nerve-cord_exports/dcv/`,
   `gs://brain-and-nerve-cord_exports/processed_data/`). `data/sources/data_sources.csv` gives each file's location,
   size and md5; `python3 python/fetch/fetch_data.py --for <script>` fetches what one script reads.
-- **The data deposit** on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ. Supplemental Information 2 (127 MB, over GitHub's
-  file limit) is there, not in this repository.
+- **The data deposit** on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ. Supplemental Information 2 at full resolution
+  (127 MB, over GitHub's file limit) is there; a compressed copy (9 MB, images at 150 dpi) is in
+  `manuscript/supplemental_information/supplemental_information_2_compressed.pdf`.
 - **BANC DCV detections as a Neuroglancer layer** (whole volume, 8 × 8 × 45 nm):
   `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1`.
 - **Published single-cell atlases**, fetched by `python3 python/fetch/fetch_single_cell_atlases.py --execute`
