@@ -1,11 +1,11 @@
 Figure S11. Where DCVs sit along the arbor, at antennal-lobe synapses and by partner cell type. Related to Figure 3.
 
-(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each DCV
-class sits. (d) DCV placement follows cable caliber. (e-g) The antennal lobe, a projection
-neuron (excluded DCVs: those in the metric classes enriched in DCV-poor neurons), and DCVs in
-every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled fold,
-by distance band, robustness, distance profile around the T-bar point in each connectome, and
-by glomerulus. (m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.
+(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each
+placement class sits. (d) DCV placement follows cable caliber. (e-g) The antennal lobe, a
+projection neuron (gray: its DCVs in placement classes enriched in DCV-poor neurons), and DCVs
+in every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled
+fold, by distance band, robustness, distance profile around the T-bar point in each connectome,
+and by glomerulus. (m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.
 (h-m) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse
 analyses: their axons leave the dataset, so their own presynapses are incomplete (these
 cohorts, antennal-lobe neurons and LHPV6q1, contain none).
@@ -15,8 +15,8 @@ means; dashed: equal density; magenta: types of e (neurosecretory from BANC).
 
 (b)
 
-(c) Where in the neuron DCV classes sit. FAFB whole-cell NP-DCVs (156,754,674 in the 11 NP
-classes, in 125,161 neurons with a compartment-labeled skeleton and >= 100 detections), each
+(c) Where in the neuron placement classes sit. FAFB whole-cell NP-DCVs (156,754,674 in the 11
+NP classes, in 125,161 neurons with a compartment-labeled skeleton and >= 100 detections), each
 assigned to its neuron's soma box or nearest skeleton node, and scored for distance along the
 arbor to the neuron's own synapses. Color: log2 observed / expected, squished at 2-fold; each
 class against the class-blind share of NP-DCVs in the same neurons, so the expectation is built

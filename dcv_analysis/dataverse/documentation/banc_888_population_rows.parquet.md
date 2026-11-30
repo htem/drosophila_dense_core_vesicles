@@ -8,7 +8,7 @@ ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'BANC DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
-  primary-neurite or linker DCV of a DCV-rich cell type, outside the metric classes enriched in DCV-poor neurons. Serves Figure 2e-h and Figures S9, S10 and
+  primary-neurite or linker DCV of a DCV-rich cell type, outside the placement classes enriched in DCV-poor neurons. Serves Figure 2e-h and Figures S9, S10 and
   Methods, "4 nm mask features" and "Contrastive CNN of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py,
   rows_2p.py.'
 categories:
@@ -26,7 +26,7 @@ This table lists the BANC DCVs in the primary neurite and linker that the appear
 
 ## Provenance
 
-Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row is an `is_rep` whole-cell detection in the primary neurite or linker, in a metric class not enriched in DCV-poor neurons, below the clear-core cut, in a DCV-rich cell type, passing the artifact filter, in a neuron with at least 20 such DCVs. Compartments come from `banc_888_cell_dcv_compartments.parquet`.
+Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row is an `is_rep` whole-cell detection in the primary neurite or linker, in a placement class not enriched in DCV-poor neurons, below the clear-core cut, in a DCV-rich cell type, passing the artifact filter, in a neuron with at least 20 such DCVs. Compartments come from `banc_888_cell_dcv_compartments.parquet`.
 
 ## Schema
 
@@ -39,7 +39,7 @@ Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row i
 | `in_2j` | bool | Bookkeeping for crop reuse. Do not use. | logical |
 | `root_id` | int64 | Neuron. | id |
 | `group_id` | int64 | Detection, as in the detection table. | id |
-| `class_id` | int16 | Metric class id (README, glossary). | integer |
+| `class_id` | int16 | Placement class id (README, glossary). | integer |
 | `core_ring` | float | Core mean over ring mean. Rows pass the clear-core cut, below 1.19. | ratio |
 | `compartment` | string | `primary_neurite` or `linker`. |  |
 | `trunk_source` | string | How this neuron's primary neurite and linker were defined: `split`, `nerve_exit`, `nerve_bundle` or `primary_neurite`. |  |
@@ -82,7 +82,7 @@ Producers `O2 cluster script fig2_step2p/select_2p.py` and `rows_2p.py`. A row i
 | `known_peptides` | string | Neuropeptides reported for the type. |  |
 | `evidence` | string | `protein_expression` or `gene_expression`. |  |
 | `ftype` | string | FAFB name of the type, connectivity types pooled. |  |
-| `display_class` | int16 | Metric class number as printed in the figures. | integer |
+| `display_class` | int16 | Placement class number as printed in the figures. | integer |
 | `tkey` | string | Key that assigns the type to a split. |  |
 | `split` | string | Split of the cell type: `train`, `val` or `test`. |  |
 | `guard` | bool | TRUE for a training-split type kept out of training because its FAFB match is held out.  | logical |

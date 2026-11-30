@@ -367,15 +367,18 @@ if ("d" %in% want) {
       # ---- compact variant (ASB 2026-11-10): the EM-scale zoom alone, under the AL schematic (7/28 wide, ~0.97 in printed) ----
       # S12 aesthetic review (ASB 2026-11-11, "a small exemplar"): 8/28 (was 7/28); the drawing grows with the width, the key row
       # (house-size text, KH) does not
-      ZC <- 8; KH <- 0.30
-      ZH <- (1.55 - KH) * v2_w(ZC) / v2_w(7) + KH            # native height (1.55 at 7/28)
-      # v2 (ASB 2026-11-10 "there is enough space"): whole-neuron thumbnail with the zoom box | zoom; key below, two per row
-      kc <- data.frame(t = c("DCVs", "T-bars onto RNs", "excluded DCVs", "T-bars onto others"),
-                       col = c(paper_col("dcv"), house_col("ink"), NNC, house_col("ink")), shape = c(16, 21, 16, 21),
-                       fill = c(NA, RNC, NA, OTC), sz = c(1.1, 1.6, 1.1, 1.4),
-                       x = c(0.02, 0.47, 0.02, 0.47), y = c(0.72, 0.72, 0.25, 0.25))
+      # placement classes (ASB 2026-11-30): the gray entry is named in full ("DCVs in placement classes enriched in DCV-poor
+      # neurons", the S11 lead's words), so it takes the right column in three lines beside the other three: key 0.50 (was
+      # 0.30). The drawing gives up 0.13 in so the panel fits the S11 cell under the schematic (beside g and h) as before
+      ZC <- 8; KH <- 0.50
+      ZH <- (1.55 - 0.30) * v2_w(ZC) / v2_w(7) - 0.13 + KH   # drawing as at 7/28 (1.55 tall with a 0.30 key), scaled, less 0.13, + the key
+      # v2 (ASB 2026-11-10 "there is enough space"): whole-neuron thumbnail with the zoom box | zoom; key below
+      kc <- data.frame(t = c("DCVs", "T-bars onto RNs", "T-bars onto others", "DCVs in placement\nclasses enriched in\nDCV-poor neurons"),
+                       col = c(paper_col("dcv"), house_col("ink"), house_col("ink"), NNC), shape = c(16, 21, 21, 16),
+                       fill = c(NA, RNC, OTC, NA), sz = c(1.1, 1.6, 1.4, 1.1),
+                       x = c(0.02, 0.02, 0.02, 0.47), y = c(0.83, 0.50, 0.17, 0.50))
       vkey <- ggplot(kc) + geom_point(aes(x, y), colour = kc$col, fill = kc$fill, shape = kc$shape, size = kc$sz, stroke = 0.3) +
-        geom_text(aes(x + 0.035, y, label = t), hjust = 0, vjust = 0.5, size = pt_size(HOUSE_PT$text),
+        geom_text(aes(x + 0.035, y, label = t), hjust = 0, vjust = 0.5, size = pt_size(HOUSE_PT$text), lineheight = 0.85,
                   family = "Helvetica", colour = "black") +
         scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) + scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
         theme_void(base_family = "Helvetica")

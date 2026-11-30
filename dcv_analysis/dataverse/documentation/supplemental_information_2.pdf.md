@@ -31,7 +31,7 @@ Tiles drawn by `R/figures/si_dcv_rich_gallery.R` and run by `O2 cluster script s
 
 A PDF of 1,985 tiles on 34 pages. Order: intrinsic (1,829), then efferent (119), then afferent (37) neurons, each by descending DCV density (soma median, or axonal median for types called on the axonal cut).
 
-Each tile has a subtitle (super class, percentile of the type's DCV density, median DCV count, known neuropeptides); a main view of the member neuron with the most whole-cell detections (gray) and its DCVs outside the metric classes enriched in DCV-poor neurons (amber); an inset of all neurons of the type, colored by depth; and 9 of those DCVs at 4 nm in a 256 nm field, with a 100 nm bar.
+Each tile has a subtitle (super class, percentile of the type's DCV density, median DCV count, known neuropeptides); a main view of the member neuron with the most whole-cell detections (gray) and its DCVs outside the placement classes enriched in DCV-poor neurons (amber); an inset of all neurons of the type, colored by depth; and 9 of those DCVs at 4 nm in a 256 nm field, with a 100 nm bar.
 
 ## Usage
 

@@ -1574,7 +1574,7 @@ figure_2_supplement_gallery <- function() {
                                 "type's member neurons as gray segmentation meshes behind that type's",
                                 "individual cell-model DCV detections (amber); the circular inset is",
                                 "real EM through one soma, each DCV a translucent mask of its own",
-                                "instance and detections in metric classes enriched in DCV-poor neurons left unmasked, so some dark",
+                                "instance and detections in placement classes enriched in DCV-poor neurons left unmasked, so some dark",
                                 "vesicles carry no mask (scale bar, 500 nm)."))
   B <- panel_group(vapply(three(cxf$unknown), exf, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_fafb_unknown", trim = FALSE,
@@ -1632,7 +1632,7 @@ FFFFFFFF
         lead = paste("What the DCV-rich threshold of Figure 1 picks out, shown as neurons: three",
                      "exemplar cell types per class in each connectome. Meshes are gray with the",
                      "type's median soma DCV percentile within its own dataset under the name",
-                     "(bold names: DCV-rich types); only DCVs outside the metric classes enriched in DCV-poor neurons are drawn (amber);",
+                     "(bold names: DCV-rich types); only DCVs outside the placement classes enriched in DCV-poor neurons are drawn (amber);",
                      "circular insets are real EM through one soma, those DCVs masked. Scale bars: 100 \u00b5m for the anatomy (first tile of",
                      "each connectome), 500 nm for the EM (every inset)."))
 }
@@ -1749,7 +1749,7 @@ FIG3_DS_POS <- list(cell_dcv_example_neuron_fafb = list(fy = 0.055), cell_dcv_ex
                     cell_dcv_v4_pn_packet_features_combined = list(corner = "tl"),
                     cell_dcv_v4_pn_strips_fafb = list(fx = 1, fy = 0.79, hjust = 1, vjust = 0.5),
                     cell_dcv_v4_omega_em_fafb = list(fx = 0.45, fy = 0.94, hjust = 0.5, vjust = 0.5))
-# the cytoneme cutoff for legend prose (ASB 2026-11-29: >= 5 DCVs, outside the classes enriched in DCV-poor neurons, on one
+# the cytoneme cutoff for legend prose (ASB 2026-11-29: >= 5 DCVs, outside the placement classes enriched in DCV-poor neurons, on one
 # soma process), read from its one home
 .cyt_min_np_word <- function() {
   x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); k <- as.integer(x$value[x$key == "min_np"])
@@ -2073,7 +2073,7 @@ EEEEEEFFFFFF
 #   cell_dcv_v4_al_class_band_combined -- figure 3l carries it.
 figure_3_supplement_placement <- function() {
   # The PN -> RN observation is on this page, with the transit panel, the AL schematic and the PN exemplar zoom. Letters:
-  #   a primary-neurite transit (cell_dcv_v4_pn_transit_combined) · b DCV size along the neuron · c metric class x compartment ·
+  #   a primary-neurite transit (cell_dcv_v4_pn_transit_combined) · b DCV size along the neuron · c placement class x compartment ·
   #   d placement axes (cell_dcv_s13v3_placement_axes_fafb; a and d swapped 2026-11-28, Results re-arrangement, ASB) ·
   #   e AL schematic · f PN exemplar zoom · g AL class densities · h PN dendrite RN vs other T-bar fold, pooled ·
   #   i the same by distance band (0.2 um / 0.2-1 um / > 1 um) · j robustness of the within-0.2-um result ·
@@ -2089,7 +2089,7 @@ figure_3_supplement_placement <- function() {
   #   d 1.30 in drawn, to keep the page inside PAGE_H_MAX.
   # No cell-type inclusion floors: d every type, size = neurons; i every class pair, < 3 neurons descriptive, daggered
   #   rows < 10 neurons; m = LHPV6q1, the literal rule's pick.
-  # (b) reads O16 (data/derived/presynapse/size_by_soma_distance.csv.gz) on the final class calls (display ids 10, 11, 12 are the classes enriched in DCV-poor neurons,
+  # (b) reads O16 (data/derived/presynapse/size_by_soma_distance.csv.gz) on the final class calls (display ids 10, 11, 12 are the placement classes enriched in DCV-poor neurons,
   #   as in c; 7,064 neurons).
   # i band labels vertical; i, m strips plain. m keeps its one-line heading "Partner cell types of LHPV6q1, axon": it is the
   #   only place the panel names whose partners these are and the compartment; a y title would cost the long partner names
@@ -2127,9 +2127,9 @@ figure_3_supplement_placement <- function() {
   .check_composition(fig, design, "figure_3_supplement_placement"); .check_tag_order(st, "figure_3_supplement_placement")
   .save(.tags(fig), "3_supplement_placement", PAGE_W, sum(hs), file = "supplement-11",   # S11, before the fusion page (citation order)
         title = "Where DCVs sit along the arbor, at antennal-lobe synapses and by partner cell type",
-        lead = paste("(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each DCV class sits.",
-                     "(d) DCV placement follows cable caliber. (e-g) The antennal lobe, a projection neuron (excluded DCVs: those in",
-                     "the metric classes enriched in DCV-poor neurons), and DCVs in every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled fold, by distance band, robustness,",
+        lead = paste("(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each placement class sits.",
+                     "(d) DCV placement follows cable caliber. (e-g) The antennal lobe, a projection neuron (gray: its DCVs in placement",
+                     "classes enriched in DCV-poor neurons), and DCVs in every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled fold, by distance band, robustness,",
                      "distance profile around the T-bar point in each connectome, and by glomerulus.",
                      "(m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.",
                      "(h-m) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse analyses: their axons",

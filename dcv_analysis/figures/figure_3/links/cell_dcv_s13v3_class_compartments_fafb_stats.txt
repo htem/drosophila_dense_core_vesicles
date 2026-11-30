@@ -1,6 +1,6 @@
 FAFB whole-cell NP-DCV classes by compartment (NP classes only)
 ---------------------------------------------------------------
-Date: 2026-11-29 17:28:01
+Date: 2026-11-30 12:12:09
 
 neurons: 125,161; NP-DCVs: 156,754,674 in 11 NP classes (non-NP classes and the pooled rows of the producer table not drawn); min detections per neuron: 100
 expectation: each NP class against the class-blind share of NP-DCVs in the same neurons

@@ -80,8 +80,8 @@ build_figure6_cell_compartments <- function(slot_in = 3.3, h_main = 5.2,
                          guide = guide_colourbar(title.position = "left", title.vjust = 0.8, barwidth = grid::unit(0.75 / 0.625, "in"),
                                                  barheight = grid::unit(4 / 0.625, "pt"))) +
     scale_x_discrete(position = "top") +
-    labs(x = NULL, y = "metric class",
-         title = "Where in the neuron DCV classes sit",
+    labs(x = NULL, y = "placement class",
+         title = "Where in the neuron placement classes sit",
          subtitle = sprintf(paste(
            "FAFB whole-cell NP-DCVs (%s in the %d NP classes, in %s neurons with a compartment-labeled skeleton",
            "and >= %d detections), each assigned to its neuron's soma box or nearest skeleton node, and scored",

@@ -7,7 +7,7 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
-description: 'BANC layout of the metric-class space: 894,501 detections from 848 neurons, with 6 principal
+description: 'BANC layout of the placement-class space: 894,501 detections from 848 neurons, with 6 principal
   components, UMAP positions and class. Serves Figure 2a and Methods, "Per-DCV measurements and metric
   classes". Producer: O2 cluster script oneshots/v2_kinds_chain.sh, step O2 cluster script figure5_d_layout.py.'
 categories:
@@ -21,7 +21,7 @@ tabIngest: false
 
 ## Purpose
 
-This table holds the sample on which the BANC metric classes were found. Terms are defined in the glossary in `README.md`.
+This table holds the sample on which the BANC placement classes were found. Terms are defined in the glossary in `README.md`.
 
 ## Provenance
 
@@ -44,7 +44,7 @@ Producer `O2 cluster script oneshots/v2_kinds_chain.sh`, steps `O2 cluster scrip
 | `pc4` | float | Principal component 4. | unitless |
 | `pc5` | float | Principal component 5. | unitless |
 | `pc6` | float | Principal component 6. | unitless |
-| `discovered_class` | int16 | Metric class id (`cls` in the class table, `banc_888_cell_dcv_np_class.parquet`), from Leiden on this layout. | integer |
+| `discovered_class` | int16 | Placement class id (`cls` in the class table, `banc_888_cell_dcv_np_class.parquet`), from Leiden on this layout. | integer |
 
 ## Usage
 

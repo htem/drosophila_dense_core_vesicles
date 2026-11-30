@@ -61,11 +61,11 @@ panel_dcv_size_distance <- function(a) {
     ggplot2::scale_colour_manual(values = cols, guide = "none") +
     ggplot2::scale_linetype_manual(values = c(`all NP kinds` = "solid", `each NP kind` = "solid"),
                                    breaks = c("all NP kinds", "each NP kind"), name = NULL,
-                                   # S12 aesthetic review (ASB 2026-11-11): the key says "class", the word (c) uses for the same
+                                   # S12 aesthetic review (ASB 2026-11-11): the key says "placement class" (ASB 2026-11-30), the words (c) uses for the same
                                    # display ids. The thin lines are not named one by one. O16 was re-run on the 2026-11-09 calls
                                    # (O2 job ba2af6fd, 2026-11-13: non-NP display ids 10, 11, 12, as in c), so the classes here
                                    # are c's.
-                                   labels = c("all classes", "each class"),
+                                   labels = c("all placement classes", "each placement class"),
                                    guide = guide_house_keys(nrow = 1, override.aes = list(
                                      colour = c(house_col("ink"), house_col("ink")),
                                      linewidth = c(0.8, 0.3), alpha = c(1, 0.35)))) +

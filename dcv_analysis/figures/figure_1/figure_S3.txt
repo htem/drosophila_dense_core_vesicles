@@ -2,7 +2,7 @@ Figure S3. Exemplar cell types across the DCV range, in both connectomes. Relate
 
 What the DCV-rich threshold of Figure 1 picks out, shown as neurons: three exemplar cell types
 per class in each connectome. Meshes are gray with the type's median soma DCV percentile within
-its own dataset under the name (bold names: DCV-rich types); only DCVs outside the metric
+its own dataset under the name (bold names: DCV-rich types); only DCVs outside the placement
 classes enriched in DCV-poor neurons are drawn (amber); circular insets are real EM through one
 soma, those DCVs masked. Scale bars: 100 µm for the anatomy (first tile of each connectome),
 500 nm for the EM (every inset).
@@ -11,8 +11,8 @@ soma, those DCVs masked. Scale bars: 100 µm for the anatomy (first tile of each
 Supplemental Data 3). Each rendering shows the type's member neurons as gray segmentation
 meshes behind that type's individual cell-model DCV detections (amber); the circular inset is
 real EM through one soma, each DCV a translucent mask of its own instance and detections in
-metric classes enriched in DCV-poor neurons left unmasked, so some dark vesicles carry no mask
-(scale bar, 500 nm). SEZ_NSC_Hugin (FAFB). known peptidergic. 3 of the 3 soma-DCV-scored
+placement classes enriched in DCV-poor neurons left unmasked, so some dark vesicles carry no
+mask (scale bar, 500 nm). SEZ_NSC_Hugin (FAFB). known peptidergic. 3 of the 3 soma-DCV-scored
 neurons of the type, drawn plainly from segmentation meshes, with their 57,444 NP-DCV
 detections (cell model) as dots (a uniform random 15,000 of them drawn, so the marks do not
 tile the arbor solid). Type median soma DCV density 0.0864 (>99th percentile within FAFB);

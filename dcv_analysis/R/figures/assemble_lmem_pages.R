@@ -30,7 +30,7 @@ figure_1_supplement_lmem <- function() {
                      "(driver lines, recorded as transgenic evidence, confidence 3, in the ground truth), except the BANC",
                      "CCHa1 row: a CCHa1-M nerve-cord image (Deng et al. 2019) that we match to AN05B100. Neurons are",
                      "drawn in gray from their meshes, with their whole-cell DCV detections on top (a uniform subsample,",
-                     "at most 7,551 per row). Only detections outside the metric classes enriched in DCV-poor neurons are drawn (Methods). Where a row has two types, the first is dark gray with amber DCVs and the second light",
+                     "at most 7,551 per row). Only detections outside the placement classes enriched in DCV-poor neurons are drawn (Methods). Where a row has two types, the first is dark gray with amber DCVs and the second light",
                      "gray with blue DCVs; a dot before each type name gives its DCV color. (a) FAFB, brain. (b) BANC: the nerve cord",
                      "alone, or brain and nerve cord where a neuron reaches the brain. One scale per column (scale bar, 100 \u00b5m).",
                      "DCV-rich cell types are named in bold. Circles: one EM section through the soma of one neuron of the",

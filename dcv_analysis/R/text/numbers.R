@@ -3752,8 +3752,8 @@ local({
   uq <- rd("figures/figure_2/links/cell_dcv_metric_class_umap_banc_core3_stats.txt")
   if (!is.null(uq)) {
     df <<- df |>
-      add_row("appearance_corpus_vesicles", cm(num(uq, "^crops: ")[1]), "auto", "DCV crops in the appearance corpus drawn on the metric-class map (BANC whole cell, asset cell_dcv_metric_class_umap_banc_core3). Results.") |>
-      add_row("appearance_corpus_neurons", cm(num(uq, "^neurons: ")[1]), "auto", "Number of BANC neurons that the whole-cell DCV image crops drawn on the metric-class map come from. Legends; Methods.")
+      add_row("appearance_corpus_vesicles", cm(num(uq, "^crops: ")[1]), "auto", "DCV crops in the appearance corpus drawn on the placement-class map (BANC whole cell, asset cell_dcv_metric_class_umap_banc_core3). Results.") |>
+      add_row("appearance_corpus_neurons", cm(num(uq, "^neurons: ")[1]), "auto", "Number of BANC neurons that the whole-cell DCV image crops drawn on the placement-class map come from. Legends; Methods.")
   }
   # RE-POINTED 2026-10-29: figure 2(i) now draws neuron_embedding_cosine_supcon_banc (the redesigned
   # vision NP-set repertoires; figure_2.manifest.json), so the count is that panel's sidecar "bank: ...; neurons N"
@@ -4393,10 +4393,10 @@ local({
 
   f <- "data/derived/dcv_appearance/appearance_space_fafbcellcore3_full.json"   # FAFB refit: the same 14 measurements as BANC's fit
   if (file.exists(f)) put("side_robust_metrics_n", length(jsonlite::fromJSON(f)$features),
-      "Hand metrics of the FAFB final metric-class fit (fafbcellcore3, 14 classes), the same measurements as BANC's (hand_metrics_n). Methods.") else warning("numbers.R: ", f, " ABSENT -- side_robust_metrics_n NOT written.", call. = FALSE)
+      "Hand metrics of the FAFB final placement-class fit (fafbcellcore3, 14 classes), the same measurements as BANC's (hand_metrics_n). Methods.") else warning("numbers.R: ", f, " ABSENT -- side_robust_metrics_n NOT written.", call. = FALSE)
   f <- "data/derived/dcv_appearance/appearance_space_banccellcore3_full.json"
   if (file.exists(f)) put("hand_metrics_n", length(jsonlite::fromJSON(f)$features),
-      "Hand metrics of the BANC final metric-class fit (banccellcore3, 20 classes). Methods.") else warning("numbers.R: ", f, " ABSENT -- hand_metrics_n NOT written.", call. = FALSE)
+      "Hand metrics of the BANC final placement-class fit (banccellcore3, 20 classes). Methods.") else warning("numbers.R: ", f, " ABSENT -- hand_metrics_n NOT written.", call. = FALSE)
 
   f <- paste0(L, "example_neuron", B3, "_stats.txt"); s <- rd(f)
   if (!is.null(s)) {
@@ -4888,8 +4888,8 @@ local({
 })
 
 # --- 2026-10-15 batch-2 text suggestions ----------------------------------------
-# Twenty suggestions inserted into the Doc on the evening of 2026-10-15 (llm/records/PLAN_2026-10-15.md,
-# "Text suggestions batch 2") typed their numbers as plain text. Each row below reads that number
+# Twenty suggestions inserted into the Doc on the evening of 2026-10-15
+# ("Text suggestions batch 2") typed their numbers as plain text. Each row below reads that number
 # from the artefact that produced it, so the typed value can become a var/ link once ASB accepts the
 # suggestion. Producers: R/analysis/dcv_rich_prevalence_uncertainty.R (data/derived/a3_*),
 # python/dcv_appearance/detection_units_cross_dataset.py (data/derived/detection_units_*), python/presynapse/offsyn_cluster_detector.py (data/derived/a5_*),
@@ -5333,7 +5333,7 @@ local({
   }
 })
 
-# ---- Figure 2 metric classes: the step-1 NP call per class (O2 note fig2_step1/CALL_RULE.md, amendment 2) -----------
+# ---- Placement classes (formerly the figure 2 metric classes): the step-1 NP call per class (O2 script fig2_step1/CALL_RULE.md, amendment 2) -----------
 # Counts quoted in the Methods "Metric classes of whole-cell detections". Input: the committed class tables.
 local({
   # description words for the class verdicts (ASB 2026-11-29: never "NP classes"; the call_final labels stay as data)
@@ -5347,10 +5347,10 @@ local({
       nm <- names(which(c(np = "NP", nonnp = "non-NP", unresolved = "unresolved") == k))
       # fig2_classes_* carry the FINAL call, the one the text and the flags use; the vote alone is fig2_classes_vote_*.
       df <<- add_row(df, sprintf("fig2_classes_vote_%s_%s", nm, ds), as.character(sum(cl$call == k)), "auto", sprintf(
-        "%s whole-cell metric classes called %s by the step-1 two-axis vote alone, before rulings (of %d; O2 script fig2_step1/CALL_RULE.md amendment 2).",
+        "%s whole-cell placement classes called %s by the step-1 two-axis vote alone, before rulings (of %d; O2 script fig2_step1/CALL_RULE.md amendment 2).",
         toupper(ds), .cls_word[[k]], nrow(cl)))
       df <<- add_row(df, sprintf("fig2_classes_%s_%s", nm, ds), as.character(sum(cl$call_final == k)), "auto", sprintf(
-        "%s whole-cell metric classes %s in the final call (of %d; O2 script fig2_step1/inclusion.py). Results; Methods, Metric classes of whole-cell detections.",
+        "%s whole-cell placement classes %s in the final call (of %d; O2 script fig2_step1/inclusion.py). Results; Methods, Metric classes of whole-cell detections.",
         toupper(ds), .cls_word[[k]], nrow(cl)))
     }
     # The FINAL calls (evidence call + ASB's rulings, inclusion.py RULE_BANC), which figure 2a/b draw and the
@@ -5359,19 +5359,19 @@ local({
       for (k in c(np = "NP", nonnp = "non-NP", unresolved = "unresolved")) {
         nm <- names(which(c(np = "NP", nonnp = "non-NP", unresolved = "unresolved") == k))
         df <<- add_row(df, sprintf("fig2_classes_final_%s_%s", nm, ds), as.character(sum(cl$call_final == k)), "auto", sprintf(
-          "%s whole-cell metric classes %s in the FINAL call (evidence call plus expert rulings; O2 script fig2_step1/inclusion.py). Results; Methods.",
+          "%s whole-cell placement classes %s in the FINAL call (evidence call plus expert rulings; O2 script fig2_step1/inclusion.py). Results; Methods.",
           toupper(ds), .cls_word[[k]]))
       }
       df <<- add_row(df, sprintf("fig2_classes_ruled_nonnp_%s", ds),
         as.character(sum(cl$call_final == "non-NP" & cl$call != "non-NP")), "auto", sprintf(
-        "%s metric classes unresolved by the evidence call and ruled enriched in DCV-poor neurons by an expert (incl. those flagged to revisit). Results; Methods.", toupper(ds)))
+        "%s placement classes unresolved by the evidence call and ruled enriched in DCV-poor neurons by an expert (incl. those flagged to revisit). Results; Methods.", toupper(ds)))
       df <<- add_row(df, sprintf("fig2_np_detection_share_%s", ds),
         sprintf("%.1f%%", 100 * sum(cl$share_of_corpus[cl$call_final == "NP"])), "auto", sprintf(
         "Share of %s classed whole-cell detections in the other classes, those not enriched in DCV-poor neurons (final call). Results.", toupper(ds)))
     } else warning("numbers.R fig2 step 1: ", f, " has no call_final -- final-call rows skipped", call. = FALSE)
     # the total, so "Of the 21 classes" is linked too (ASB 2026-11-02, "should be dynamic number")
     df <<- add_row(df, sprintf("fig2_classes_n_%s", ds), as.character(nrow(cl)), "auto", sprintf(
-      "%s whole-cell metric classes in the step-1 vote, the denominator of fig2_classes_*_%s. Results; Methods.",
+      "%s whole-cell placement classes in the step-1 vote, the denominator of fig2_classes_*_%s. Results; Methods.",
       toupper(ds), ds))
   }
 })
@@ -5480,7 +5480,7 @@ local({
   if (file.exists(g)) {
     cl <- utils::read.csv(g, stringsAsFactors = FALSE)
     if ("call_final" %in% names(cl)) add("classes_ruled_np_banc", as.character(sum(cl$call_final == "NP" & cl$call != "NP")),
-      "BANC metric classes of the final fit (banccellcore3) ruled NP by an expert where the evidence call was not NP. Results; Methods.")
+      "BANC placement classes of the final fit (banccellcore3) ruled NP by an expert where the evidence call was not NP. Results; Methods.")
     if (all(c("call_final", "presyn_log2e", "soma_log2e", "dense_share") %in% names(cl))) {
       non <- cl[cl$call_final != "NP", ]
       soma <- non[non$soma_log2e > 0, ]
@@ -5511,7 +5511,7 @@ local({
     j <- jsonlite::fromJSON(grep("^\\{", s, value = TRUE)[1])
   }
   f <- "data/derived/dcv_appearance/np_metric_classes_banccellcore3.csv"
-  if (file.exists(f)) add("vision_fit_classes", nrow(.rd_csv(f)), "Classes of the BANC metric fit the vision population is selected from (banccellcore3). Methods.")
+  if (file.exists(f)) add("vision_fit_classes", nrow(.rd_csv(f)), "Classes of the BANC placement-class fit the vision population is selected from (banccellcore3). Methods.")
   f <- "data/derived/dcv_appearance/appearance_axes_banc_lr.json"
   if (file.exists(f)) add("axes_rows_banc", big(jsonlite::fromJSON(f)$rows_usable), "Usable BANC DCVs of the final population before the artifact rule. Legend; Methods, 4 nm mask features.")
   s <- need(paste0(L, "cell_dcv_axes_types_banc_stats.txt"))
@@ -5575,14 +5575,14 @@ local({
   s <- lb("cell_dcv_core_ring_ccv_cut_combined_stats.txt")
   if (!is.null(s)) add("ccv_cut_banc", got(s, "^BANC:.*cut core/ring >= ([0-9.]+)"), "BANC: cut on the ratio of core to ring mean intensity of a whole-cell detection; detections at or above it are removed as clear-core vesicles. Methods.")
   s <- lb("cell_dcv_class_inclusion_banc_core3.labs.tsv")
-  if (!is.null(s)) add("class_rule_log2", got(s, "log2 > ([0-9.]+), 95% CI above 0"), "Enrichment in DCV-poor neurons above which a metric class is called enriched in DCV-poor neurons (log2). Methods.")
+  if (!is.null(s)) add("class_rule_log2", got(s, "log2 > ([0-9.]+), 95% CI above 0"), "Enrichment in DCV-poor neurons above which a placement class is called enriched in DCV-poor neurons (log2). Methods.")
   s <- lb("cell_dcv_celltype_profile_banc.labs.tsv")
   if (!is.null(s)) add("profile_metrics_n", got(s, "metrics of Figure 2a \\(([0-9]+) of [0-9]+;"), "Whole-cell metrics drawn in the cell-type matrix, after dropping duplicates.")
   s <- lb("cell_dcv_metric_class_umap_banc_core3_stats.txt")
   s <- lb("cell_dcv_metric_class_umap_fafb_stats.txt")
   if (!is.null(s)) {
     add("appearance_corpus_vesicles_fafb", big(got(s, "^crops: ([0-9]+)")), "FAFB DCV crops in the metric map layout. Methods.")
-    add("appearance_corpus_neurons_fafb", big(got(s, "^neurons: ([0-9]+)")), "Number of FAFB neurons that the whole-cell DCV image crops drawn on the metric-class map come from. Legends; Methods.")
+    add("appearance_corpus_neurons_fafb", big(got(s, "^neurons: ([0-9]+)")), "Number of FAFB neurons that the whole-cell DCV image crops drawn on the placement-class map come from. Legends; Methods.")
   }
   # The class size densities on figure 2 and S8 are the sub-pixel panels (python/page_assembly/assemble_pages.py: *_sp), so these rows read the _sp sidecars.
   s <- lb("cell_dcv_class_size_density_banc_sp_stats.txt")
@@ -6267,7 +6267,7 @@ local({
   df <<- add_row(df, "triage_training_types_np_orn_banc", sum(tc$triage_class == "np" & grepl("^ORN", tc$cell_type)), "auto", "Number of BANC olfactory receptor neuron (ORN) cell types in the neuropeptidergic training class of the triage network (a cell type joins that class when any typed neuron has protein-level neuropeptide evidence); as afferents they have no somatic DCV score and are not among the protein-level neuropeptide types used to set the DCV-rich threshold. Methods (Neuropeptide ground truth).")
 })
 # NP-DCV DEFINITION CHECKS AND THE NETWORK POPULATIONS (ASB 2026-11-29). Inputs in data/derived/np_definition_checks/, written by
-# O2 script np_definition_checks/ (O2 run 2026-11-29; see data/PROVENANCE.tsv), plus the DCV-poor metric-class calls and the DCV-rich
+# O2 script np_definition_checks/ (O2 run 2026-11-29; see data/PROVENANCE.tsv), plus the DCV-poor placement-class calls and the DCV-rich
 # calls on NP-DCV vs all-DCV soma density (R/process/compute_threshold.R). One guarded part per input: a missing file warns and
 # leaves only its own rows out.
 local({
@@ -6286,7 +6286,7 @@ local({
                              nm[[ds]], format(nrow(x), big.mark = ","), format(sum(x$n_capped), big.mark = ",")))
     }
   }
-  # (2) metric classes of the whole-cell DCV set used for placement, and how many of them are enriched in DCV-poor neurons
+  # (2) placement classes of the whole-cell DCV set used for placement, and how many of them are enriched in DCV-poor neurons
   fb <- "data/derived/dcv_appearance/class_inclusion_banccellcore3.csv"
   ff <- "data/derived/dcv_appearance/np_metric_classes_fafbcellcore3.csv"
   if (!file.exists(fb)) absent(fb, "dcv_set_classes_*_banc") else {
@@ -6294,9 +6294,9 @@ local({
     stopifnot(!anyNA(cb$call_final), all(cb$call_final %in% c("NP", "non-NP")))
     df <<- df |>
       add_row("dcv_set_classes_n_banc", nrow(cb), "auto",
-              "Number of metric classes fitted on BANC whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
+              "Number of placement classes fitted on BANC whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
       add_row("dcv_set_classes_poor_n_banc", sum(cb$call_final == "non-NP"), "auto",
-              "Number of those BANC whole-cell metric classes enriched in DCV-poor neurons (called non-NP); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
+              "Number of those BANC whole-cell placement classes enriched in DCV-poor neurons (called non-NP); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
   }
   if (!file.exists(ff)) absent(ff, "dcv_set_classes_*_fafb") else {
     cf <- read_csv_robust(ff, col_types = readr::cols(.default = "c"))
@@ -6304,9 +6304,9 @@ local({
     stopifnot(!anyNA(cf$is_np_class), all(cf$is_np_class %in% c("TRUE", "FALSE")))
     df <<- df |>
       add_row("dcv_set_classes_n_fafb", nrow(cf), "auto",
-              "Number of metric classes fitted on FAFB whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
+              "Number of placement classes fitted on FAFB whole-cell DCVs from 14 measurements of size, shape and intensity on the 16 nm instance segmentation (the class set that defines which whole-cell DCVs count in the presynaptic-placement analyses). Results; Methods.") |>
       add_row("dcv_set_classes_poor_n_fafb", sum(cf$is_np_class == "FALSE"), "auto",
-              "Number of those FAFB whole-cell metric classes enriched in DCV-poor neurons (not NP classes); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
+              "Number of those FAFB whole-cell placement classes enriched in DCV-poor neurons (not NP classes); their detections are left out of the DCV set used for presynaptic placement. Results; Methods.")
   }
   # (3) near-presynapse enrichment of that DCV set vs the triage-called NP-DCVs, per neuron, on the same capped sample: O/E = share of
   # DCVs within 1 um of the neuron's own presynaptic sites over the share of cable volume within 1 um (whole arbor). Neurons scored for
@@ -6323,12 +6323,12 @@ local({
       rho <- stats::cor(lt[k], lc[k], method = "spearman")
       md[[ds]] <- abs(stats::median(lt[k]) - stats::median(lc[k]))
       df <<- add_row(df, sprintf("dcv_set_vs_np_presyn_oe_rho_%s", ds), sprintf("%.2f", rho), "auto",
-                     sprintf("Spearman correlation across %s %s neurons (DCV-rich cell types, efferent neurons excluded) between near-presynapse enrichment (log2 of the share of DCVs within 1 um of the neuron's own presynaptic sites over the share of its cable volume within 1 um) computed on whole-cell DCVs outside the DCV-poor metric classes and on triage-called NP-DCVs, both from the same capped sample of up to 256 DCVs per neuron. Results; Methods.",
+                     sprintf("Spearman correlation across %s %s neurons (DCV-rich cell types, efferent neurons excluded) between near-presynapse enrichment (log2 of the share of DCVs within 1 um of the neuron's own presynaptic sites over the share of its cable volume within 1 um) computed on whole-cell DCVs outside the placement classes enriched in DCV-poor neurons and on triage-called NP-DCVs, both from the same capped sample of up to 256 DCVs per neuron. Results; Methods.",
                              format(sum(k), big.mark = ","), nm[[ds]]))
     }
     if (length(md) == 2)
       df <<- add_row(df, "dcv_set_vs_np_presyn_oe_median_diff_log2", sprintf("%.2f", max(unlist(md))), "auto",
-                     "Largest difference, over BANC and FAFB, between the median per-neuron log2 near-presynapse enrichment computed on whole-cell DCVs outside the DCV-poor metric classes and on triage-called NP-DCVs (same neurons, same capped sample). Results; Methods.")
+                     "Largest difference, over BANC and FAFB, between the median per-neuron log2 near-presynapse enrichment computed on whole-cell DCVs outside the placement classes enriched in DCV-poor neurons and on triage-called NP-DCVs (same neurons, same capped sample). Results; Methods.")
   }
   # (4) the two figure 2 network populations (contrastive, supervised) against the DCV-rich calls on NP-DCV and all-DCV soma density
   f <- file.path(dd, "network_population_types.csv"); fc <- "data/derived/dcv_calls/dcv_rich_call_changes_np_vs_all.csv"

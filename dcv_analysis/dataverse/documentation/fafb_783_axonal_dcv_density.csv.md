@@ -65,5 +65,5 @@ x = pd.read_csv("fafb_783_axonal_dcv_density.csv", dtype={"id": str})
 ## Notes
 
 - 22,844 neurons, not every neuron: 16,960 sensory, 2,940 `dcv_rich`, 2,944 `dcv_poor`.
-- `n_dcv_total` counts all metric classes, with no class filter.
+- `n_dcv_total` counts all placement classes, with no class filter.
 - Read ids as text (README, "Identifiers").

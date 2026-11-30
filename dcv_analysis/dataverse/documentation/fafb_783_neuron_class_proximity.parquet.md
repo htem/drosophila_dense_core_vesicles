@@ -7,7 +7,7 @@ nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: root_id;cls
-description: 'FAFB per-neuron and metric-class DCV counts, and counts near own presynaptic sites and mitochondria.
+description: 'FAFB per-neuron and placement-class DCV counts, and counts near own presynaptic sites and mitochondria.
   Serves Figure S8b and Methods, "Per-DCV measurements and metric classes". Producer: O2 cluster script fig2_step1/proximity.py.'
 categories:
 - Data
@@ -20,7 +20,7 @@ tabIngest: false
 
 ## Purpose
 
-This table says how each metric class sits near synapses and mitochondria, per FAFB neuron. Terms are defined in the glossary in `README.md`.
+This table says how each placement class sits near synapses and mitochondria, per FAFB neuron. Terms are defined in the glossary in `README.md`.
 
 ## Provenance
 
@@ -31,7 +31,7 @@ Producer `O2 cluster script fig2_step1/proximity.py`, stage `agg`. Distances are
 | column | type | meaning | units |
 |---|---|---|---|
 | `root_id` | int64 | Neuron. | id |
-| `cls` | int16 | Metric class id (README, glossary). | integer |
+| `cls` | int16 | Placement class id (README, glossary). | integer |
 | `n` | int64 | Detections of this neuron and class. | count |
 | `n_cr_def` | int64 | Those with a defined core/ring ratio. | count |
 | `n_dense` | int64 | Those with core/ring below 1. | count |
@@ -65,7 +65,7 @@ x = t.to_pandas()
 
 ## Notes
 
-- 1,966,933 rows, one per neuron and metric class.
+- 1,966,933 rows, one per neuron and placement class.
 - Compare classes within a connectome. Magnitudes are not compared between connectomes.
 - Every comparison of DCVs and mitochondria should control for neuron size.
 - Stored as int64. Read ids as text.
