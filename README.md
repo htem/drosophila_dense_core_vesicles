@@ -9,7 +9,7 @@
 **First authors:** Yervand Azatian, Kevin M. Delgado
 **Corresponding authors:** Meet Zandawala, [Alexander Shakeel Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en), [Wei-Chung Allen Lee](https://scholar.google.com/citations?user=y2s07ssAAAAJ&hl=en)
 
-[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.1101%2F2026.11.30.770294-b31b1b?style=flat)](https://doi.org/10.1101/2026.11.30.770294)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.11.30.770294-b31b1b?style=flat)](https://doi.org/10.64898/2026.11.30.770294)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696517.svg)](https://doi.org/10.5281/zenodo.24696517)
 [![Harvard Dataverse](https://img.shields.io/badge/Dataverse-10.7910%2FDVN%2FAJTJKJ-orange?style=flat)](https://doi.org/10.7910/DVN/AJTJKJ)
 [![dcvdetect](https://img.shields.io/badge/code-dcvdetect-1f6feb?style=flat)](https://github.com/htem/dcvdetect)
@@ -193,7 +193,7 @@ The EM itself is not re-hosted: BANC and FAFB images are on BossDB (links in the
 Please cite the paper and the Dataverse deposit:
 
 > Azatian Y, Delgado KM, Gerhard S, McKim TH, Salman F, Chang Z, Anastassatos D, Chen S, Shin J, Gauthey W, Yacharn E, Joroff J, Xue E, Maggio R, Jefferis GSXE, Zandawala M, Bates AS, Lee W-CA (2026).
-> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (2026). [doi:10.1101/2026.11.30.770294](https://doi.org/10.1101/2026.11.30.770294)
+> *Dense core vesicles map neuropeptide signaling across the fly brain-and-cord.* bioRxiv (2026). [doi:10.64898/2026.11.30.770294](https://doi.org/10.64898/2026.11.30.770294)
 
 ```bibtex
 @article{azatian2026dcv,
@@ -201,7 +201,7 @@ Please cite the paper and the Dataverse deposit:
   title   = {Dense core vesicles map neuropeptide signaling across the fly brain-and-cord},
   journal = {bioRxiv},
   year    = {2026},
-  doi     = {10.1101/2026.11.30.770294},
+  doi     = {10.64898/2026.11.30.770294},
   note    = {Preprint}
 }
 
