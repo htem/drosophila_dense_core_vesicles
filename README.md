@@ -54,7 +54,7 @@ drosophila_dense_core_vesicles/
 
 ## Related resources
 
-This repository is one of five resources from the paper.
+This repository is one of six resources from the paper.
 
 | Resource | What it holds | Where |
 |---|---|---|
@@ -62,6 +62,7 @@ This repository is one of five resources from the paper.
 | `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
 | DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes, the paper's tables and Supplemental Information 2 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
 | BANC DCV detections as a Neuroglancer layer | Whole volume, 8 × 8 × 45 nm | `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1` |
+| Per-neuron DCV scores in FlyWire Codex | Each FAFB and BANC neuron's DCV counts, density percentiles and whether its cell type is DCV-rich, on its Cell Info page | [Explainer](https://codex.flywire.ai/app/dense_core_vesicles) (summary by super class; sign-in required); [FAQ](https://codex.flywire.ai/faq); [data credits](https://codex.flywire.ai/about_flywire) |
 | `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) |
 
 ## Figure 1. Detecting dense core vesicles in two connectomes, and which of them are neuropeptidergic
