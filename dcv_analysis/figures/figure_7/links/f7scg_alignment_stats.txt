@@ -1,10 +1,10 @@
 Alignment of each DCV-rich group's sensory input with the senses that gain drive when its partners' gain is raised
 ------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 17:47:13
+Date: 2026-12-01 19:02:44
 
 Model: BANC, gain x1.34 at the partners of each of 35 shared connectivity groups (SCGs; drawn as C1-C35) of DCV-rich cell types.
 Per SCG: Spearman rho over 24 sensory body parts between input specificity (a sense's share of the SCG's own sensory input minus its mean share over SCGs) and the mean shift in that sense's share of drive over 46 target groups (percentage points, centred per sense over SCGs).
-Efferent rule (rule 17b): the flow table is Figure 7e's (fig6_cluster_sensory_effector_flow_unsigned_sil.csv), in which efferent member neurons are not sources; counts in the f7ce_realloc sidecar.
+Efferent rule (rule 17b): the flow table is that of f7ce_realloc (neuromod_cluster_sensory_effector_flow_unsigned_sil.csv), in which efferent member neurons are not sources; counts in the f7ce_realloc sidecar.
 Points (matched, an SCG's inputs against its own shifts): n = 35; median rho 0.3922; range -0.3870 to 0.7600; 31 of 35 positive.
 Band and dashed line (mismatched, one SCG's inputs against another's shifts): n = 1,190 ordered pairs; 5th percentile -0.4597, median 0.0283, 95th percentile 0.5341.
 Matched SCGs above the mismatched median: 31 of 35; above the mismatched 95th percentile: 12 of 35; below its 5th percentile: 0.

@@ -26,7 +26,7 @@ This table is the FAFB neuron table the paper's code reads: annotation, soma pos
 
 ## Provenance
 
-The 22 March 2026 FAFB annotation snapshot, with its DCV columns replaced by `R/process/refresh_fafb_meta_dcv.R`. DCV counts, densities, the per-neuron NP-DCV columns and the DCV-rich call are copied from Supplemental Data 2, which is built from the v2 detection tables. Percentile brackets are computed within FAFB over every neuron in Supplemental Data 2. DCV columns with no current equivalent were removed, as were two empty embargoed columns and the annotation database's own bookkeeping columns. Neurons absent from Supplemental Data 2 (1,304) have NA DCV values. Id columns hold whole numbers; read them as text.
+The 22 March 2026 FAFB annotation snapshot, with its DCV columns replaced by `R/process/refresh_fafb_meta_dcv.R`. DCV counts, densities, the per-neuron NP-DCV columns and the DCV-rich call are copied from Table S2, which is built from the v2 detection tables. Percentile brackets are computed within FAFB over every neuron in Table S2. DCV columns with no current equivalent were removed, as were two empty embargoed columns and the annotation database's own bookkeeping columns. Neurons absent from Table S2 (1,304) have NA DCV values. Id columns hold whole numbers; read them as text.
 
 ## Schema
 
@@ -50,7 +50,7 @@ The 22 March 2026 FAFB annotation snapshot, with its DCV columns replaced by `R/
 | `FAFB_top_nt` | text | Predicted transmitter in the FAFB source annotation. |  |
 | `neurotransmitter_verified` | text | Transmitter reported in the literature, where known. |  |
 | `soma_x`, `soma_y`, `soma_z` | double | Soma position, in voxels of 4 x 4 x 40 nm (inferred from the value range). | voxels |
-| `soma_volume` | double | Soma volume in source units. Use `soma_volume` in Supplemental Data 2 for calibrated values. | source units |
+| `soma_volume` | double | Soma volume in source units. Use `soma_volume` in Table S2 for calibrated values. | source units |
 | `cable_length` | double | Total cable length. | um |
 | `axon_length`, `dend_length`, `pd_length` | double | Cable in the axon, the dendrite and the primary dendrite. | um |
 | `segregation_index` | double | Separation of inputs and outputs between axon and dendrite, 0 to 1. |  |
@@ -62,7 +62,7 @@ The 22 March 2026 FAFB annotation snapshot, with its DCV columns replaced by `R/
 | `gaba`, `acetylcholine`, `glutamate`, `octopamine`, `serotonin`, `dopamine` | double | Predicted probability of each transmitter. | 0 to 1 |
 | `conf_nt_p` | double | Confidence of the transmitter prediction. | 0 to 1 |
 | `top_p` | double | Probability of the top prediction. | 0 to 1 |
-| `soma_dcv_density` | double | Soma DCV density: DCV volume / soma volume (soma model). NA for afferent and ascending neurons, whose somata lie outside the volume. | fraction |
+| `soma_dcv_density` | double | Soma DCV density: DCV volume / soma volume, over the cell-body subset of the whole-cell detections. NA for afferent and ascending neurons, whose somata lie outside the volume. | fraction |
 | `soma_np_share` | double | Share of the neuron's sampled whole-cell DCVs that the triage network calls neuropeptidergic. NA with no sampled DCVs. | fraction |
 | `soma_np_share_source` | text | `soma` if the share is taken over the neuron's soma DCVs (10 or more sampled), `whole` if over all its sampled DCVs. | |
 | `soma_np_dcv_density` | double | Soma NP-DCV density, `soma_dcv_density` x `soma_np_share`: the density the DCV-rich call is made on. | fraction |
@@ -99,9 +99,9 @@ x = pd.read_csv("fafb_783_meta_np.csv", dtype={"root_783": str, "fafb_id": str, 
 ## Related files
 
 - `fafb_783_meta.feather`: the published FAFB metadata.
-- `supplemental_data_file_2.csv`: the source of the DCV columns here.
+- `table_s2_fafb_783_neuron_dcv.csv`: the source of the DCV columns here.
 
 ## Notes
 
 - 137,670 rows, 224 columns.
-- The DCV columns equal Supplemental Data 2 for every neuron the two share.
+- The DCV columns equal Table S2 for every neuron the two share.

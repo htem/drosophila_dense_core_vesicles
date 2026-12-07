@@ -32,7 +32,7 @@ st[, comp := fifelse(labelled %in% TRUE & comp %in% c("axon", "dendrite", "pnl")
 s <- st[pn_sub %in% "uPN" & comp == "dendrite" & paste(dataset, pre) %in% inc[, paste(dataset, pre)] & (n_rn_rows + n_pn_rows + n_ln_rows + n_cn_rows + n_oth_rows) > 0]
 rm(st); s[, glom := sub("_[^_]*PN[0-9]*$", "", type)]
 r <- s[n_rn_rows > 0]
-dd <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/dend_density", sprintf("al_glom_lr_dend_density_%s.csv", d)), colClasses = list(character = "pre"))))
+dd <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/dend_density", sprintf("al_glom_lr_dend_density_%s.csv", d)), colClasses = list(character = "pre"))), fill = TRUE)
 agg <- function(x, by) {
   a <- x[, .(total = log2(sum(load_250)), per_syn = log2(sum(load_250 * n_rn_rows) / sum(n_rn_rows)), per_tbar = log2(mean(load_250)),
              n_syn = sum(n_rn_rows), n_tbar = .N), by = by]

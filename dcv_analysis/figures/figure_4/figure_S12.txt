@@ -1,0 +1,19 @@
+Figure S12. DCV-rich afferent neurons with EM at a bouton, and the DCV density of afferent partners. Related to Figure 4.
+
+(A) Four DCV-rich afferent types in BANC: the neuron's mesh (gray), its NP-DCVs (gold) and its
+presynapses (red), with EM at one axonal bouton each. (B-D) Afferent axonal DCV density against
+the cell body NP-DCV density of the afferent's partners, as Figure 4B: its presynaptic inputs
+in BANC (B), and its targets (C) and inputs (D) in FAFB.
+
+(A) Four DCV-rich afferent types: the neuron's mesh (gray), its NP-DCVs (gold) and its
+presynapses (red), with one marker size per view, not to scale; each view has its own scale
+bar. Under each, EM of one axonal bouton: NP-DCV masks on the section (gold), and dashed, those
+on the sections immediately above and below; bar 500 nm.
+
+(B) Afferent DCV density against that of its intrinsic presynaptic inputs (BANC).
+
+(C) Afferent DCV density against that of its intrinsic targets (FAFB; as Figure 4B).
+
+(D) Afferent DCV density against that of its intrinsic presynaptic inputs (FAFB; as B).
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -54,8 +54,7 @@ def main():
     for ds in ("banc", "fafb"):
         f = os.path.join(SRC, f"packet_calibration_rows_{ds}.parquet")
         if not os.path.exists(f):
-            print(f"WARNING: {f} absent, {ds} skipped", flush=True)
-            continue
+            raise SystemExit(f"FATAL: {f} absent; run packet_calibration.py merge {SRC} {ds} first")
         d = pd.read_parquet(f)
         d["id"] = d["id"].astype(str)
         tp = types(ds, d.id.unique())

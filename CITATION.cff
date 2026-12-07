@@ -5,6 +5,8 @@ type: software
 license: MIT
 repository-code: "https://github.com/htem/drosophila_dense_core_vesicles"
 doi: 10.5281/zenodo.24696517
+version: "2.0.0"
+date-released: "2026-12-07"
 authors:
   - family-names: "Azatian"
     given-names: "Yervand"

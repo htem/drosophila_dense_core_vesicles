@@ -17,9 +17,9 @@ suppressMessages({ library(dplyr); library(arrow); library(nat) })
 source("R/startup/load_light.R")
 
 IN_CACHE  <- "data/fafb/fafb_783_axonal_dcv_coverage.csv"   # supplies the neuron set + grp
-OUT       <- "data/fafb/fafb_783_axonal_dcv_density.csv"   # cell DCV
+OUT       <- Sys.getenv("DCV_AXONAL_OUT", "data/fafb/fafb_783_axonal_dcv_density.csv")   # cell DCV; env: a rerun beside it
 # DCV_FAFB_SWC_DIR points at an existing split-SWC set instead of the download cache (on O2:
-# /n/data1/hms/neurobio/wilson/connectomes/fafb/fafb_fafb_space_swc, the same GCS set already copied).
+# $DCV_CONNECTOMES/fafb/fafb_fafb_space_swc, the same GCS set already copied).
 SWC_DIR   <- Sys.getenv("DCV_FAFB_SWC_DIR", "data/fafb/swc_cache")
 SWC_GCS   <- "brain-and-nerve-cord_exports/processed_data/fafb/fafb_fafb_space_swc"
 # The threshold ROC uses only the dcv_rich/dcv_poor groups; `sensory` is carried alongside for
@@ -29,6 +29,7 @@ DCV_FEA   <- cell_dcv_path()
 AXON_LABEL <- 2
 
 if (!exists("fafb.meta")) source("R/startup/load_light.R")
+source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
 stopifnot(file.exists(IN_CACHE), file.exists(DCV_FEA))   # DCV_FEA = cell_dcv_path(), set above
 dir.create(SWC_DIR, showWarnings = FALSE, recursive = TRUE)
 
@@ -151,6 +152,7 @@ rows <- lapply(seq_along(ids), function(k) {
   if (!file.exists(f)) return(NULL)
   n <- tryCatch(nat::read.neuron(f), error = function(e) { warning("axonal_dcv_density.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
   if (is.null(n)) return(NULL)
+  if (swc_prune_um() > 0) n <- nat::as.neuron(swc_prune_table(n$d, c("PointNo", "X", "Y", "Z", "Parent")))
   ax_um <- .cable_um(n, AXON_LABEL)
   all_um <- .cable_um(n, unique(n$d$Label))
   D <- dsplit[[id]]

@@ -93,6 +93,13 @@ for (g in seq_len(KMAX)) put(sprintf("bic_best_k%d", g), max(bic[g, ], na.rm = T
 K <- fit$G; put("k_best", K, sprintf("model %s; BIC %.1f", fit$modelName, fit$bic))
 put("bic_gain_best_vs_k1", fit$bic - max(bic[1, ], na.rm = TRUE), "BIC(best) - BIC(k = 1)")
 pc <- stats::prcomp(Z)
+# A principal component's sign is arbitrary. PC1 is oriented so that clumping loads negatively and PC2 so that NP-DCV
+# density loads positively: the orientation the exemplar rule and the continuum panel read.
+PC_ANCHOR <- list(c("clump_u", -1), c("density", 1))
+for (j in 1:2) { a_ <- PC_ANCHOR[[j]][1]; s_ <- as.numeric(PC_ANCHOR[[j]][2])
+  if (!a_ %in% KEEP) { warning("primary_neurite_groups: ", a_, " is not a kept feature, so PC", j, " keeps prcomp's arbitrary sign", call. = FALSE, immediate. = TRUE); next }
+  if (sign(pc$rotation[a_, j]) == -s_) { pc$rotation[, j] <- -pc$rotation[, j]; pc$x[, j] <- -pc$x[, j]
+    message("PC", j, " sign flipped (", a_, " loading made ", if (s_ > 0) "positive" else "negative", ")") } }
 put("pc1_var_share", summary(pc)$importance[2, 1]); put("pc2_var_share", summary(pc)$importance[2, 2])
 for (f in KEEP) put(paste0("dip_p_", f), diptest::dip.test(Z[, f])$p.value, "Hartigan dip test across type profiles (small = multimodal)")
 put("dip_p_pc1", diptest::dip.test(pc$x[, 1])$p.value)

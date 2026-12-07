@@ -20,7 +20,7 @@ CONTACT  a boundary voxel of the probe (own voxel with a 6-neighbour that is not
          of a neuron in the meta table. A segment contacts L if any of its boundary voxels does; contact length with L =
          0.1 um x such segments. Glia and unproofread fragments are not neurons and are ignored (a glial sheath therefore
          cannot be seen here; that is checked by eye on EM).
-NP-DCVs  each NP-DCV of the neuron (final-chain NP table) is snapped to the nearest probe voxel (<= 0.3 um) and inherits
+NP-DCVs  each NP-DCV of the neuron (the triage NP-DCV call's NP-only table, np_dcv_table(ds), settings/np_dcv_source.csv) is snapped to the nearest probe voxel (<= 0.3 um) and inherits
          that segment's contact flags.
 
     python cytoneme_soma_contact.py states  <out>                         read the curated FlyWire states (CAVE token)
@@ -49,18 +49,19 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import cell_dcv_source as cds  # noqa: E402  rep_column(): is_rep_subpixel, is_rep only with a warning
 from fetch.fetch_data import o2_root, connectomes_root, o2_path   # O2 copy, else the public copy
+from common.np_dcv_source import np_dcv_table   # the triage NP-DCV call
 
 D1 = o2_root()
-RF = o2_path("fig3_np_rebuild", "run_final_20261107")
+RF = o2_path("fig3_np_rebuild", "run_final_20261107")   # wt/: meta only (no NP call)
 CN = connectomes_root()
 CFG = {
     "fafb": dict(seg="precomputed://gs://flywire_v141_m783", https=True,
                  meta=os.path.join(RF, "wt", "data", "fafb", "fafb_783_meta.feather"), meta_id="fafb_783_id",
-                 det=os.path.join(RF, "np", "fafb_783_cell_dcv_v2_detections.parquet"), root="root_783", xyz=("x", "y", "z"),
+                 det=np_dcv_table("fafb"), root="root_783", xyz=("x", "y", "z"),
                  rep=None, survey_cfg="fafb"),
-    "banc": dict(seg="file:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/BANC_888_segmentation", https=False,
+    "banc": dict(seg="file://" + os.environ.get("BANC_DATA_ROOT", "/path/to/BANC") + "/BANC_888_segmentation", https=False,
                  meta=os.path.join(RF, "wt", "data", "banc", "banc_888_meta.feather"), meta_id="banc_888_id",
-                 det=os.path.join(RF, "np", "banc_888_cell_dcv_v2.parquet"), root="root_id",
+                 det=np_dcv_table("banc"), root="root_id",
                  xyz=("global_x_nm", "global_y_nm", "global_z_nm"), rep=cds.REP_SUBPIXEL, survey_cfg="banc"),
 }
 D_LO_UM, D_HI_UM, PN_HI_UM = 1.0, 7.0, 10.0
@@ -350,7 +351,7 @@ def cmd_matched(ds, mfile, out, nproc):
 
 
 def find_points_cache(ds):
-    pats = [f"/n/data1/hms/neurobio/wilson/{'*/' * k}data/cache/cytoneme_survey/cytoneme_survey_points_{ds}.parquet" for k in range(0, 5)]
+    pats = [f"{os.path.dirname(os.environ.get('DCV_SSL_DATA1', '/path/to/dcv_ssl'))}/{'*/' * k}data/cache/cytoneme_survey/cytoneme_survey_points_{ds}.parquet" for k in range(0, 5)]
     pats += [os.path.join(RF, "wt", "data", "cache", "cytoneme_survey", f"cytoneme_survey_points_{ds}.parquet")]
     for pt in pats:
         h = sorted(glob.glob(pt), key=os.path.getmtime)
@@ -459,7 +460,8 @@ def cmd_states(out):
 
 def cmd_vignette(out, idsfile, centre_root, ds="fafb"):
     """Meshes (within 14 um of each CB2919 soma centre) of the listed ids, and EM tiles (8 nm, FlyWire-aligned FAFB v14)
-    at listed sites (sites.csv: site, x, y, z nm) with the flat-seg labels (16 nm) and the NP-DCVs on the section."""
+    at listed sites (sites.csv: site, x, y, z nm) with the flat-seg labels (16 nm), the NP-DCVs on the section and, for a
+    contact site, the outline masks of its two neurons (<site>_{src,part}_edge.png)."""
     from cloudvolume import CloudVolume
     from PIL import Image
     import pyarrow.parquet as pq
@@ -503,6 +505,15 @@ def cmd_vignette(out, idsfile, centre_root, ds="fafb"):
             dd = det[(abs(det.z - vz * 40) <= 60) & (abs(det.x / 8 - vx) < HALF) & (abs(det.y / 8 - vy) < HALF)].copy()
             dd["px"] = dd.x / 8 - (vx - HALF); dd["py"] = dd.y / 8 - (vy - HALF)
             dd.to_csv(os.path.join(out, "em", f"{s.site}_det.csv"), index=False)
+            # outlines of the two neurons of a contact site (<source root>_<probe>_<apposed root>_<k>) on the 8 nm tile:
+            # the 16 nm labels upsampled x2, a pixel of the neuron with a 4-neighbour that is not (the panel burns them in)
+            nm = str(s.site).split("_")
+            if len(nm) == 4 and nm[0].isdigit() and nm[2].isdigit():
+                up = np.kron(sg.astype(np.uint64), np.ones((2, 2), dtype=np.uint64))
+                for who, rid in (("src", nm[0]), ("part", nm[2])):
+                    m = up == np.uint64(int(rid))
+                    e = m & ~(np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1))
+                    Image.fromarray((e * 255).astype(np.uint8)).save(os.path.join(out, "em", f"{s.site}_{who}_edge.png"))
             json.dump(dict(site=s.site, vx8=vx, vy8=vy, z=vz, half=HALF, seg_origin16=[(vx - HALF) // 2, (vy - HALF) // 2], std=float(img.std())),
                       open(os.path.join(out, "em", f"{s.site}_info.json"), "w"))
             nt += 1

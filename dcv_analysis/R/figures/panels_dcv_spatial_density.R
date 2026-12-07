@@ -323,7 +323,7 @@ NP_CACHE <- "data/fafb/fafb_783_neuropil_direct_vs_inferred.csv"
 #'   bright end, so a raw-density bar spends half its length on a range containing no data and
 #'   every tile reads the same colour.
 #' @param begin,end magma window, so the bar stops where the renders it decodes stop (DCV_TILE_RAMP).
-.dcv_legend_plot <- function(limits, width_in = 4, title = "soma DCV density", text_scale = 1,
+.dcv_legend_plot <- function(limits, width_in = 4, title = "cell body DCV density", text_scale = 1,
                              pct_ref = NULL, begin = 0, end = 1) {
   lo <- log10(limits[[1]]); hi <- log10(limits[[2]])
   frac <- min(0.55, 2.4 / width_in)
@@ -742,8 +742,8 @@ build_banc_vesicle_maps <- function(bins = 320, w = 3.425 / 0.625, w_side = .hx_
                      legend.text = ggplot2::element_text(size = DCV_MAP_KEY_TXT)) +
       patchwork::plot_annotation(
         title = if (v %in% c("vnc", "vnc_side"))
-          "Where the BANC soma-model detector places dense core vesicles: the nerve cord"
-        else "Where the BANC soma-model detector places dense core vesicles",
+          "Where BANC cell body dense core vesicle detections lie: the nerve cord"
+        else "Where BANC cell body dense core vesicle detections lie",
         subtitle = paste(
           # State the orientation. It is not recoverable from the picture, and the panel
           # would otherwise be drawn ventral side up.
@@ -755,7 +755,7 @@ build_banc_vesicle_maps <- function(bins = 320, w = 3.425 / 0.625, w_side = .hx_
           else
             # Name the export. The per-neuron aggregate totals 61,808,406 against this 51,456,929, and the two do not reconcile
             # per neuron -- they are separate exports, exactly as in FAFB.
-            sprintf("All %s BANC soma detections (v2 export), binned at %.1f um and shown as a MAXIMAL projection:",
+            sprintf("All %s BANC cell body detections (v2 export), binned at %.1f um and shown as a MAXIMAL projection:",
                     format(n_total, big.mark = ","), bw_um),
           "each bin takes the densest slab along the viewing axis, not the total, so the map",
           # "Reversed magma" would contradict the
@@ -928,7 +928,7 @@ build_fafb_vesicle_maps <- function(bins = 320, w = .hx_w(4 / 24 * PAGE_W), w_si
                        "neuropil stays visible)"),
             sprintf("over the FAFB neuropil surface. Scale bar %d um.", bar_um),
             if (m == "cell") "The cell model detects across the whole arbor, so it fills the neuropil."
-            else "The soma model detects only within somata, so it draws the soma rind."))
+            else "Cell body detections lie inside cell bodies, so they draw the cell body rind."))
       h_main <- map_h + (if (leg_v) legend_in else 0)
       # figure 1's frontal FAFB maps are build_detection_map(), which shares one window; this view has no page.
       if (v == "front") next
@@ -985,7 +985,7 @@ build_detection_map <- function(dataset = c("fafb", "banc"), model = c("cell", "
   margin_in <- 22 / 72
   w <- .hx_w(slot_in) + margin_in
   h_main <- (w - margin_in) * diff(yr) / diff(xr) + margin_in + if (key) 0.5 else 0   # the key band sits below the frame
-  lab <- data.frame(x = xr[1], y = yr[2], label = paste(toupper(dataset), model))
+  lab <- data.frame(x = xr[1], y = yr[2], label = paste(toupper(dataset), if (model == "soma") "cell body" else model))
   # All three bars sit under the name band at the top right, where a frontal view is free: a brain's optic lobes reach the
   # bottom corners, and BANC's key takes the free corner beside the nerve cord's tip. 25 um in from the frame, clear of the
   # next panel's letter.
@@ -1023,7 +1023,7 @@ build_detection_map <- function(dataset = c("fafb", "banc"), model = c("cell", "
       else
         sprintf(paste("Frontal view. %s detections (v2 export), each counted once at its largest section, in %.1f um",
                       "columns through the whole brain. %s occupied bins, colored by their percentile among this map's own",
-                      "occupied bins. Scale bar %d um. The soma model detects only within somata, so it draws the soma rind."),
+                      "occupied bins. Scale bar %d um. Cell body detections lie inside cell bodies, so they draw the cell body rind."),
                 format(src$n_detections, big.mark = ","), b, format(src$n_bins, big.mark = ","), bar_um))
   save_panel(p, paste0(model, "_dcv_vesicle_map_", dataset), w = w, h = h_main + label_block_height(plot_label_text(p), w),
              fig = "figure_1", h_main = h_main)
@@ -1111,14 +1111,14 @@ compute_neuropil_direct_vs_inferred <- function(force = FALSE) {
   np
 }
 
-#' The BANC table (Figure 1k includes VNC neuropils, on BANC data). Built on O2 by
+#' The BANC table (Figure 1M includes VNC neuropils, on BANC data). Built on O2 by
 #' O2 script banc_neuropil_direct_vs_inferred.py, because both inputs live there (the pinned whole-cell export,
 #' the BANC synapse table). Same quantities as compute_neuropil_direct_vs_inferred(), same filter, plus `region`
 #' (the majority synapse region of each neuropil), which is how nerve-cord neuropils are picked out.
 NP_CACHE_BANC <- "data/banc/banc_888_neuropil_direct_vs_inferred.csv"
 load_neuropil_direct_vs_inferred_banc <- function() {
   if (!file.exists(NP_CACHE_BANC)) {
-    warning("load_neuropil_direct_vs_inferred_banc: ", NP_CACHE_BANC, " ABSENT -- the BANC figure 1(k) panel is ",
+    warning("load_neuropil_direct_vs_inferred_banc: ", NP_CACHE_BANC, " ABSENT -- the BANC Figure 1(M) panel is ",
             "NOT built. Run O2 script banc_neuropil_direct_vs_inferred.py on O2.", call. = FALSE)
     return(NULL)
   }
@@ -1299,14 +1299,14 @@ panel_neuropil_direct_vs_inferred <- function(np, dataset = c("fafb", "banc")) {
     scale_y_log10(labels = .hx_log_labels,
                                                               expand = ggplot2::expansion(mult = c(0.22, 0.45))) +   # inert under coord_cartesian(expand = FALSE); the view is .yl
     .hx_logticks() +
-    labs(title = paste("Per neuropil, measured whole-cell DCVs per presynapse track parent-soma", if (dataset == "banc") "NP-DCV density" else "DCV density"),
-         caption = sprintf("SEZ neuropils (GNG, SAD, PRW, AMMC, FLA, CAN), optic neuropils%s are drawn in their region colors, the rest in the %s color. R² = %.2f; Spearman ρ = %.2f; n = %d neuropils%s. Named: the six neuropils furthest from the fit, the optic and mushroom-body neuropils and the two x extremes; every other neuropil is an unlabeled point. Dashed: the %s; dotted: the 50th and 99th percentiles of scored neurons' soma %s density.",
+    labs(title = paste("Per neuropil, measured whole-cell DCVs per presynapse track parent cell body", if (dataset == "banc") "NP-DCV density" else "DCV density"),
+         caption = sprintf("SEZ neuropils (GNG, SAD, PRW, AMMC, FLA, CAN), optic neuropils%s are drawn in their region colors, the rest in the %s color. R² = %.2f; Spearman ρ = %.2f; n = %d neuropils%s. Named: the six neuropils furthest from the fit, the optic and mushroom-body neuropils and the two x extremes; every other neuropil is an unlabeled point. Dashed: the %s; dotted: the 50th and 99th percentiles of scored neurons' cell body %s density.",
                            if (dataset == "banc") " and nerve-cord neuropils" else " (ME, LO, LOP, AME)", DS, r2, rho, nrow(np),
                            if (dataset == "banc") sprintf(" (%d in the nerve cord), each with at least %s presynaptic sites", sum(np$np_grp == "nerve cord"),
                                                           format(NP_MIN_PRE_BANC, big.mark = ",")) else "",
                            if (dataset == "banc") "NP-DCV threshold" else "DCV-rich threshold", if (dataset == "banc") "NP-DCV" else "DCV"),
          subtitle = paste0("Each neuropil: MEASURED whole-cell DCVs per presynapse vs ",
-                           if (dataset == "banc") "PARENT-SOMA NP-DCV density\n(the presynapse-weighted mean soma NP-DCV density of the neurons " else "PARENT-SOMA DCV density\n(the presynapse-weighted mean soma DCV density of the neurons ",
+                           if (dataset == "banc") "PARENT CELL BODY NP-DCV density\n(the presynapse-weighted mean cell body NP-DCV density of the neurons " else "PARENT CELL BODY DCV density\n(the presynapse-weighted mean cell body DCV density of the neurons ",
                            "presynaptic there). ",
                            "log-log R² = ", sprintf("%.2f", r2), ", Spearman ρ = ", sprintf("%.2f", rho),
                            "; ", nrow(np), " neuropils. ", DS, "."),
@@ -1319,12 +1319,12 @@ panel_neuropil_direct_vs_inferred <- function(np, dataset = c("fafb", "banc")) {
          # "... DCV DENSITY": both axes are densities.
          # "estimated", not "imputed": the x value is an estimate of the
          # neuropil's DCV density from its parent somata, set against the measured value on y.
-         # "estimated" -> "parent-soma": beside the y title, "estimated" read as an estimate OF
+         # "estimated" -> "parent cell body": beside the y title, "estimated" read as an estimate OF
          # y, which it is not -- the two axes have different units. x is the presynapse-weighted mean of the parent
          # neurons' soma DCV density; the legend says so. (The asset stem keeps "imputed" as an identifier.)
          # the paper-wide unit on line 2 (the asset is 2.56 in wide); y one line, worded as j
          # BANC x is soma NP-DCV density; O2 script banc_neuropil_direct_vs_inferred.py): the threshold is fitted on it
-         x = if (dataset == "banc") axis_soma_np_dcv("parent-soma", soma = FALSE) else paste0("parent-soma DCV density\n", UNIT_SOMA_DCV),
+         x = if (dataset == "banc") axis_soma_np_dcv("parent", soma = FALSE) else paste0("parent cell body DCV density\n", UNIT_SOMA_DCV),
          y = "DCVs\u00a0per\u00a0presynapse") +   # no-break spaces: see panels_soma_vs_presyn_dcv.R
     # The shared figure-1 scatter BOX. This panel is the fourth of the
     # g-j row, so it takes this theme as the others do
@@ -1333,7 +1333,7 @@ panel_neuropil_direct_vs_inferred <- function(np, dataset = c("fafb", "banc")) {
     theme_house(legend = "none") + .hx_scatter_box() + .hx_unit_titles() +
     ggplot2::theme(axis.title.y = ggplot2::element_text(hjust = 0.5))
   attr(p, "stats") <- list(
-    title = sprintf("Neuropil direct (cell-DCV) vs inferred (soma-imputed) DCV density (%s)", DS),
+    title = sprintf("Neuropil direct (cell-DCV) vs inferred (cell-body-imputed) DCV density (%s)", DS),
     lines = c(sprintf("Neuropils: %d", nrow(np)),
               if (dataset == "banc") sprintf("Nerve-cord neuropils: %d", sum(np$np_grp == "nerve cord")),
               cor_ci_lines(log10(np$inferred_density), log10(np$direct_density), "pearson", "log10 direct vs inferred"),
@@ -1371,7 +1371,7 @@ build_dcv_spatial_density_panels <- function() {
   save(panel_neuropil_direct_vs_inferred(np, "fafb"), "cell_dcv_neuropil_direct_vs_soma_imputed_fafb",
        (6 / 24 * PAGE_W - 16 / 72) / 0.625, 8.0, "figure_1",
        h_main = 2.45)   # matches the other three of the g-j row
-  # BANC, brain and nerve cord: what figure 1(k) draws; the FAFB twin above is kept
+  # BANC, brain and nerve cord: what Figure 1(M) draws; the FAFB twin above is kept
   # Unplaced by decision: not an orphan, do not delete or place it.
   # Same slot and size as the FAFB panel it replaces.
   npb <- load_neuropil_direct_vs_inferred_banc()

@@ -1,10 +1,10 @@
 dataset,band,n,enriched,depleted,median_fold
-fafb,az,17,3,1,1.68781685505335
-fafb,peri,17,3,5,1.08829110142131
-banc,az,17,0,0,0.992451696511292
-banc,peri,17,0,4,0.899846118953391
-fafb,peri_vol,17,2,1,1.92923675975298
-banc,peri_vol,17,1,0,1.19580188223806
+fafb,az,17,2,1,1.43105522503667
+fafb,peri,17,2,4,0.950246432282919
+banc,az,17,0,0,1.04080974019339
+banc,peri,17,0,5,0.909188172392545
+fafb,peri_vol,17,3,0,1.68545492595989
+banc,peri_vol,17,0,1,1.12716438822912
 both,az,17,0,0,
 both,peri,17,0,2,
 both,peri_vol,17,0,0,

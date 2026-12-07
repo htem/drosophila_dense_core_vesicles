@@ -279,7 +279,7 @@ circle_at <- function(im, cx, cy, label) {
   lab(cx, cy - CIRC_D / 2 - 0.045, label)
 }
 # both circles sit in the panel's lower left, under the neuron and left of the diagram's labels.
-circle_at(zoom_circle(RING_SOMA_ZOOM), SOMA_C[1], SOMA_C[2], "soma")
+circle_at(zoom_circle(RING_SOMA_ZOOM), SOMA_C[1], SOMA_C[2], "cell body")
 circle_at(zoom_circle(RING_AXON_ZOOM), AXON_C[1], AXON_C[2], "axon")
 
 # 5c. the neuron, frontal view as rendered: drop the zoom band, trim to ink, paste. The band starts just above the

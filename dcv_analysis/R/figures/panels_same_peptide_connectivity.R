@@ -262,7 +262,7 @@ build_same_peptide_connectivity <- function(slot_in = 8 / 12 * PAGE_W, pair_in =
            subtitle = paste(
              "Cosine similarity between every pair of cell types making the SAME neuropeptide, one",
              "box per neuropeptide, ordered by median input similarity. A neuropeptide with fewer than three",
-             "pairs in a profile is not drawn in that profile. The dotted line is the 0.10 floor of Figure 6b.",
+             "pairs in a profile is not drawn in that profile. The dotted line is the 0.10 floor of Figure 5B.",
              "A tall box is a neuropeptide whose cell types wire differently from each other -- the",
              "within-group heterogeneity MZ's text describes for NPF, where hDeltaK is specific",
              "and DNp29 and CB2123 are not. In the output profiles, efferent neurons are excluded: their axons leave",

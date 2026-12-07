@@ -2,23 +2,26 @@
 
 Each inset: real EM through the exemplar soma's chosen section, every detection there drawn as a
 translucent mask of its own v6 16 nm instance, the crop clipped to a circle with a grey rim.
-Which detections are drawn is decided upstream in export_em_coords_v6.py, which draws EVERY kind by
-default. Figure S2 shows NP-DCVs only, so its coordinates MUST be exported with DCV_EM_NP_ONLY=1.
-Non-NP detections are then left unmasked, which the S2 legend says.
-R/figures/panels_chosen_cell_types.R composites each PNG top-right and warns if one is missing.
+Which detections are drawn is decided upstream in export_em_coords_v6.py, which draws EVERY detection by
+default. The insets show NP-DCVs only, so their coordinates MUST be exported with DCV_EM_NP_ONLY=1 (the triage network's
+per-DCV call). Other detections are then left unmasked, which the legend says.
+R/figures/panels_chosen_cell_types.R composites each PNG and STOPS if one on the page is missing.
+On O2 the whole set is O2 script npdcv/run_all.sh stage galinsets (DCV_EM_OUT = its run folder).
 Output: figures/figure_1/links/chosen_cts_<dataset>/em_inset_<cell type>.png
 
-THE SAME INSETS FOR FIGURE S3, in the style of S2. One inset
-per S3 row (lmem_np_gallery_<dataset>, R/figures/panels_lmem_galleries.R), of the row's first cell type in
+THE SAME INSETS FOR FIGURE S4, in the style of S3. One inset
+per S4 row (lmem_np_gallery_<dataset>, R/figures/panels_lmem_galleries.R), of the row's first cell type in
 LMEM_NP_TYPES: LMEM_TYPES below lists them. Sets `lmem_fafb` and `lmem_banc`, coordinates from the exporter's
 insets_lmem_<dataset> jobs, PNGs in figures/figure_1/links/lmem_insets_<dataset>/. Same neuron rule (the type's member
-with the most somatic detections), same NP-only call, same field, rim and bar as S2.
+with the most somatic detections), same NP-only call, same field, rim and bar as S3.
 
     DCV_EM_NP_ONLY=1 python3 O2 script export_em_coords_v6.py insets_fafb insets_banc   # selections + coords
-    python3 python/em_panels/build_exemplar_em_insets.py        # S2, both datasets
+    python3 python/em_panels/build_exemplar_em_insets.py banc fafb   # S3
     python3 python/em_panels/build_exemplar_em_insets.py fafb   # one dataset
     DCV_EM_NP_ONLY=1 python3 O2 script export_em_coords_v6.py insets_lmem_fafb insets_lmem_banc
-    python3 python/em_panels/build_exemplar_em_insets.py lmem_fafb lmem_banc                            # S3
+    python3 python/em_panels/build_exemplar_em_insets.py lmem_fafb lmem_banc                            # S4
+    DCV_EM_NP_ONLY=1 python3 O2 script export_em_coords_v6.py insets_fig2_banc
+    python3 python/em_panels/build_exemplar_em_insets.py fig2_banc                                      # Figure 2 (D-F)
 
 The tables carry both frames: xfw/yfw (the detector's, where the instance zarr is cut) and x/y
 (the EM's: FAFB14 via a per-detection flywire2fafb, BANC unchanged). A mask moves by its own
@@ -38,6 +41,7 @@ from matplotlib.patches import Circle
 from cloudvolume import CloudVolume
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # python/ (the shared packages)
+OUT = os.environ.get("DCV_EM_OUT") or "."     # stands in for the repo root: the exporter's tables and the PNGs
 from common.dcv_masks import instance_masks, draw_mask, mask_colour, em_view_centre
 
 # out_dir must match where panels_chosen_cell_types.R reads the insets (figure_1/links).
@@ -53,13 +57,17 @@ DATASETS = {
         out_dir="figures/figure_1/links/chosen_cts_fafb",
         slab_nm=40),          # one FAFB section
 }
-# Figure S3: one inset per row, of the row's FIRST type in panels_lmem_galleries.R LMEM_NP_TYPES (keep the two in step;
-# the R side warns when a row has no inset). The exporter's insets_lmem_<dataset> jobs read this list.
-LMEM_TYPES = {"fafb": ["ISN", "SEZ_NSC_CAPA", "DNp27", "Sm15", "Pm09", "MLt5", "Li03"],   # Pm09/MLt5/Li03: S3 optic-lobe rows
+# Figure S4: one inset per row, of the row's FIRST type in panels_lmem_galleries.R LMEM_NP_TYPES (keep the two in step;
+# the R side stops when a row has no inset). The exporter's insets_lmem_<dataset> jobs read this list.
+LMEM_TYPES = {"fafb": ["ISN", "SEZ_NSC_CAPA", "DNp27", "Sm15", "Pm09", "MLt5", "Li03"],   # Pm09/MLt5/Li03: S4 optic-lobe rows
               "banc": ["EN27X010", "ENXXX012", "AN27X013", "AN05B100"]}   # AN05B100: CCHa1 row
 for _d in ("fafb", "banc"):
     DATASETS[f"lmem_{_d}"] = dict(DATASETS[_d], dataset=_d, coords=f"data/derived/dcv_appearance/{_d}_lmem_em_coords.csv",
                                   out_dir=f"figures/figure_1/links/lmem_insets_{_d}", job=f"insets_lmem_{_d}")
+# Figure 2 (D-F): the nine BANC exemplars of panels_chosen_cell_types.R build_figure2_exemplars(), selection in
+# chosen_exemplars_fig2_banc.csv (exporter job insets_fig2_banc), PNGs beside the Figure 2 tiles.
+DATASETS["fig2_banc"] = dict(DATASETS["banc"], dataset="banc", coords="data/derived/dcv_appearance/banc_fig2_em_coords.csv",
+                             out_dir="figures/figure_2/links/exemplars_banc", job="insets_fig2_banc")
 HALF_UM = 1.5          # a 3 um field. Re-run on O2 with the EM volumes.
 BAR_UM = 0.5           # scale bar drawn in every inset; 500 nm
 SPAN_NM, STEP_NM = 96, 8   # residual rigid registration search (safety net)
@@ -89,6 +97,7 @@ def build(ds_name):
     """Write one inset PNG per cell type in this dataset's coordinate table."""
     ds = DATASETS[ds_name]
     em_ds = ds.get("dataset", ds_name)      # the EM / instance volume (lmem_fafb draws on FAFB)
+    ds = dict(ds, coords=os.path.join(OUT, ds["coords"]), out_dir=os.path.join(OUT, ds["out_dir"]))
     if not os.path.exists(ds["coords"]):
         raise SystemExit(f"{ds['coords']} missing -- run DCV_EM_NP_ONLY=1 "
                          f"O2 script export_em_coords_v6.py {ds.get('job', 'insets_' + ds_name)} first.")

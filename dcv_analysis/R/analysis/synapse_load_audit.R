@@ -11,7 +11,7 @@
 # POPULATION: every AL neuron of both datasets -- receptor neurons (RN = ORN + HRN + TRN), PNs, LNs (cell_class,
 # as R/analysis/al_dcv_questions.R). Synapse metrics on AL presynapses (neuropil == "AL").
 # DETECTIONS: the 10-27 per-section pins reduced to one row per group_id (root from is_rep, position from the
-# largest section; also the area-weighted centroid), NP = figure-3 flags cut033_20261105. O2 only.
+# largest section; also the area-weighted centroid), NP = the triage NP-DCV call (np_dcv_flags). O2 only.
 # PER SYNAPSE (AL presynapses of every AL neuron): for each point kind (FAFB: row; BANC: pre, post, row) and
 # each detection set (np = NP, largest section; npc = NP, centroid; all = every detection, largest section;
 # np_thin = NP thinned to 50% at random, seed 1): d_nn_nm, load_250, loaded_200.
@@ -336,7 +336,8 @@ if (STAGE == "geo") {
   for (id in keep) {
     f <- swc_of(id); s <- sa[sa$pre == id, ]
     if (is.na(f)) { log[[id]] <- data.frame(pre = id, swc = NA, n_syn = nrow(s)); next }
-    sk <- skel_graph(utils::read.table(f, comment.char = "#", col.names = c("n", "lab", "x", "y", "z", "r", "p")))
+    source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM
+    sk <- skel_graph(swc_prune_table(utils::read.table(f, comment.char = "#", col.names = c("n", "lab", "x", "y", "z", "r", "p")), cols = c("n", "x", "y", "z", "p")))
     S <- as.matrix(s[, c("x", "y", "z")])
     near <- nabor::knn(S, sk$xyz, k = 1)$nn.dists[, 1] <= GEO_CUT            # cable within GEO_CUT of an AL presynapse
     ids <- which(near); m <- match(seq_len(nrow(sk$xyz)), ids)

@@ -224,7 +224,7 @@ CELL_DCV_TABLE_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
 .cell_nonsoma_density_banc <- function(path = CELL_DCV_TABLE_BANC) {
   if (!file.exists(path)) {
     warning("concordant NT panel: ", path, " ABSENT -- the cell-DCV facet is NOT drawn and the ",
-            "panel falls back to the soma facet only.", call. = FALSE)
+            "panel falls back to the cell body facet only.", call. = FALSE)
     return(NULL)
   }
   a <- data.table::fread(path, select = c("id", "n_dcv_total", "n_dcv_soma", "volume_nm3", "cable_um"),
@@ -244,7 +244,7 @@ CELL_DCV_TABLE_BANC <- "data/banc/banc_888_axonal_dcv_density.csv"
                   frac_out = vol_out_um3 / (volume_nm3 / 1e9))
   ok <- is.finite(j$cell_nonsoma) & j$vol_out_um3 > 0 & j$n_out >= 0
   message(sprintf(paste("cell-DCV facet: %s of %s BANC soma-scored neurons have a non-soma density",
-                        "(%s no soma compartment, %s no positive non-soma volume)"),
+                        "(%s no cell body compartment, %s no positive non-soma volume)"),
                   format(sum(ok), big.mark = ","), format(nrow(j), big.mark = ","),
                   format(sum(is.na(j$n_dcv_soma)), big.mark = ","),
                   format(sum(!is.na(j$n_dcv_soma) & !(j$vol_out_um3 > 0), na.rm = TRUE), big.mark = ",")))
@@ -319,18 +319,18 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     "and has NOT passed the BANC-FAFB concordance filter that the other classes' predicted groups have.",
     "ORDER_SENTENCE Box = median and IQR; dotted lines are the",
     "50th, 95th and 99th percentiles of each facet's predicted neurons; the dashed line is the NP-DCV threshold.",
-    "TWO FACETS, the same neurons, in DIFFERENT UNITS (each strip names its own): top, soma NP-DCV density, NP-DCV",
-    "volume / soma volume, a dimensionless volume fraction; bottom, cell DCV density with the soma excluded --",
-    "whole-cell detections outside the 5 um soma zone per cubic micrometer of neuron volume outside the segmented",
-    "soma. The cell facet has no threshold line: the cell-DCV threshold is fitted on axonal density, a different",
-    "measurement. The two soma terms are not the same object, so the lower ratio inflates where little volume lies",
-    "outside the soma; the sidecar re-ranks it per um of cable and on neurons with >= half their volume outside.",
+    "TWO FACETS, the same neurons, in DIFFERENT UNITS (each strip names its own): top, cell body NP-DCV density, NP-DCV",
+    "volume / cell body volume, a dimensionless volume fraction; bottom, cell DCV density with the cell body excluded --",
+    "whole-cell detections outside the 5 um cell body zone per cubic micrometer of neuron volume outside the segmented",
+    "cell body. The cell facet has no threshold line: the cell-DCV threshold is fitted on axonal density, a different",
+    "measurement. The two cell body terms are not the same object, so the lower ratio inflates where little volume lies",
+    "outside the cell body; the sidecar re-ranks it per um of cable and on neurons with >= half their volume outside.",
     "The predicted DA and 5-HT classes are over-called ~28x and ~65x against the aminergic census, so neither",
     "is a population claim.",
     # The serotonin signal carries a double caveat, stated where the class is drawn: monoamines are themselves
     # DCV cargo, and the predictor over-calls the class, so a high serotonergic score is not clean evidence of
     # peptidergic identity.
-    "Serotonergic somata may also score DCV-rich partly because monoamines are themselves packaged in",
+    "Serotonergic cell bodies may also score DCV-rich partly because monoamines are themselves packaged in",
     "dense-core vesicles, and EM transmitter prediction is known to over-call serotonergic neurons",
     "(Eckstein et al. 2024).", region_sentence)
 
@@ -371,7 +371,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   # The order sentence is written from the drawn levels, so it matches the classes drawn.
   no_known <- setdiff(ord_pred, unique(as.character(known$nt)))
   order_sentence <- paste0(
-    sprintf("Classes are ordered by the median of the PREDICTED soma group, which all %d drawn classes have",
+    sprintf("Classes are ordered by the median of the PREDICTED cell body group, which all %d drawn classes have",
             length(ord_pred) + length(ord_only)),
     if (length(no_known)) sprintf(" (%s has no known group)", paste(no_known, collapse = ", ")) else "",
     if (length(ord_only)) sprintf("; the known-only classes (%s) follow.", paste(ord_only, collapse = ", ")) else ".")
@@ -383,8 +383,8 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   # The quantity is printed bold above each facet (full names do not fit as rotated per-facet titles) and the unit
   # is that facet's y title, as a left strip.
   # The data keep the one-line names (they key the group_n.csv sidecar).
-  FACET_SOMA <- "soma DCV density (volume fraction)"
-  FACET_CELL <- "cell DCV density, soma excluded (DCVs per µm³)"
+  FACET_SOMA <- "cell body DCV density (volume fraction)"
+  FACET_CELL <- "cell DCV density, cell body excluded (DCVs per µm³)"
   .facet_unit <- c("volume\nfraction", "DCVs\nper µm³")
   names(.facet_unit) <- c(FACET_SOMA, FACET_CELL)
   # One wording per quantity: the bold heading above each facet carries the quantity and its
@@ -392,7 +392,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
   # Upright mu (\u03bc; Helvetica slants the micro sign).
   .facet_head <- data.frame(metric = c(FACET_SOMA, FACET_CELL),
                             head = c(sub("\n", " ", AXIS_SOMA_NP_DCV, fixed = TRUE),
-                                     "cell DCV density, soma excluded (DCVs per \u03bcm\u00b3)"))
+                                     "cell DCV density, cell body excluded (DCVs per \u03bcm\u00b3)"))
   cn <- .cell_nonsoma_density_banc()
   dd$metric <- FACET_SOMA
   if (!is.null(cn)) {
@@ -469,7 +469,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     ggplot2::facet_grid(metric ~ ., scales = "free_y", switch = "y",
                         labeller = ggplot2::as_labeller(.facet_unit)) +
     ggplot2::labs(x = NULL, y = NULL,   # One line: AXIS_SOMA_DCV, and a 19-character bracket after it, both ran off the top of this ~1 in tall axis; units in the legend
-                  title = "Soma and cell DCV density by transmitter, predicted beside known",
+                  title = "Cell body and cell DCV density by transmitter, predicted beside known",
                   subtitle = sub) +
     ggplot2::coord_cartesian(clip = "off") +
     # Horizontal: eight categories fit across PAGE_W, and the vertical
@@ -526,10 +526,10 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
     rh <- stats::cor.test(m0$vol, m0$vol_half, method = "spearman", exact = FALSE)
     po <- function(col) m0 %>% dplyr::filter(grp == "predicted") %>% dplyr::arrange(.data[[col]]) %>%
       dplyr::pull(nt) %>% as.character() %>% paste(collapse = " < ")
-    c(paste("ROBUSTNESS OF THE LOWER FACET: the drawn ratio subtracts a 5 um soma ZONE from the",
-            "numerator and the SEGMENTED soma from the denominator. Medians per class x group under",
+    c(paste("ROBUSTNESS OF THE LOWER FACET: the drawn ratio subtracts a 5 um cell body ZONE from the",
+            "numerator and the SEGMENTED cell body from the denominator. Medians per class x group under",
             "(vol) the drawn ratio, (cable) the same detections per um of cable, (vol_half) the drawn",
-            "ratio on neurons with >= 50% of their volume outside the soma:"),
+            "ratio on neurons with >= 50% of their volume outside the cell body:"),
       utils::capture.output(print(as.data.frame(m0 %>% dplyr::mutate(dplyr::across(where(is.numeric), ~ signif(.x, 3)))))),
       sprintf("Spearman, class x group medians, vol vs cable: rho = %.2f (P = %.2g, n = %d)",
               rc$estimate, rc$p.value, nrow(m0)),
@@ -540,7 +540,7 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
       sprintf("predicted order, vol_half: %s", po("vol_half")))
   } else "ROBUSTNESS OF THE LOWER FACET: not computed (no cell-DCV table)."
   writeLines(c(
-    "BANC soma NP-DCV density by predicted transmitter, restricted to cross-dataset CONCORDANT cell types.",
+    "BANC cell body NP-DCV density by predicted transmitter, restricted to cross-dataset CONCORDANT cell types.",
     sprintf("cell types in both connectomes: %d", s$n_types_mapped),
     sprintf("cell types whose transmitter call agrees: %d (%.1f%%)", s$n_types_agree, 100 * s$frac_agree),
     sprintf("BANC neurons kept: %d of %d scored", s$n_neurons_kept, s$n_neurons_all),
@@ -571,8 +571,8 @@ build_dcv_nt_concordant_panel <- function(slot_in = PAGE_W) {
           "are built the same way and share the bias."),
     utils::capture.output(print(as.data.frame(tab))),
     "",
-    paste("CELL DCV DENSITY, SOMA EXCLUDED (lower facet): (whole-cell detections - soma-zone detections) /",
-          "(neuron volume - soma volume), detections per um^3; medians by class and group:"),
+    paste("CELL DCV DENSITY, CELL BODY EXCLUDED (lower facet): (whole-cell detections - cell-body-zone detections) /",
+          "(neuron volume - cell body volume), detections per um^3; medians by class and group:"),
     utils::capture.output(print(as.data.frame(
       dd %>% dplyr::filter(metric == FACET_CELL) %>% dplyr::group_by(nt, grp) %>%
         dplyr::summarise(n_neurons = dplyr::n(), median_density = signif(stats::median(y), 3),

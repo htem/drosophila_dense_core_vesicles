@@ -26,6 +26,7 @@
 
 suppressPackageStartupMessages({ library(dplyr); library(robustbase) })
 source("R/startup/presyn_flow_rule.R")
+source("R/startup/o2_paths.R")   # np_dcv_source(): the NP-DCV call (settings/np_dcv_source.csv)
 set.seed(20261108)
 OUT <- "data/derived"
 B_BOOT <- 1000L
@@ -112,6 +113,11 @@ for (ds in unique(nd$dataset)) {
 # per_neuron keeps every neuron (with an `efferent` flag): its readers outside the presynapse analyses (compartment shares,
 # membrane contact stats) keep efferents. Every analysis BELOW is presynapse-based, so efferents leave here.
 nd$efferent <- presyn_is_efferent(nd$id, nd$dataset)
+# SKELETON USE RULE (R/startup/skeleton_source.R): pools are per-cable measures, so BANC neurons whose skeleton is for cell-body /
+# whole-cell measures only leave before per_neuron is written (its readers -- compartment shares, bands, window -- inherit this)
+source("R/startup/skeleton_source.R")
+nd <- skeleton_use_drop(nd, "per_cable", what = "presyn_two_pools")
+say("%s", skeleton_use_line(nd))
 utils::write.csv(nd, gzfile(file.path(OUT, "presynapse/presyn_pools_per_neuron.csv.gz")), row.names = FALSE)
 # EFFERENT RULE (R/startup/presyn_flow_rule.R): efferent neurons' axons leave the dataset, so their own
 # presynapses are incomplete; they are dropped from every presynapse-based number below (presyn_pools_by_type.csv etc.).
@@ -119,6 +125,7 @@ utils::write.csv(nd, gzfile(file.path(OUT, "presynapse/presyn_pools_per_neuron.c
 .nd_arb <- nd[nd$comp == "arbour", ]
 .ex <- attr(presyn_drop_efferent(.nd_arb, what = "presyn_two_pools"), "presyn_excluded")
 say("%s", presyn_rule_line(.ex))
+say("%s", skeleton_source_line(nd$id[nd$dataset == "banc" & nd$comp == "arbour" & !nd$efferent], "BANC neurons after the efferent rule"))
 nd <- nd[!nd$efferent, ]
 for (ds in unique(nd$dataset)) {
   g <- nd[nd$dataset == ds & nd$comp == "arbour", ]
@@ -334,13 +341,13 @@ if (all(c("fafb", "banc") %in% bt$dataset)) {
                              "presynapse rows per um (core, median)", "skeleton", "soma exclusion", "1 um rule", "fit set",
                              "type join"),
     fafb = c("DCV-rich pooled cell type (fafb threshold), >= 100 NP-DCVs, >= 20 presynapse rows",
-             "fig3final_fafbcellcore3 is_np", "fafb_783_cell_dcv_v2_detections (10-27 pin)", "one row per detection already",
+             paste0("is_np, NP-DCV source ", np_dcv_source()), "fafb_783_cell_dcv_v2_detections (pinned export)", "one row per detection already",
              "fafb_783_synapses.parquet pre rows (x,y,z), confidence >= 51, PARTIAL pre coverage (852 cohort neurons have none)",
              sprintf("%.3f", pa$median_presyn_rows_per_um[pa$dataset == "fafb"]), "swc_cache split SWC (nm)",
              "5 um geodesic or 10 um Euclidean from SWC root", "Euclidean, 0.5 um pieces", "brain-intrinsic types >= 3 neurons",
              "cell_type (pooled)"),
     banc = c("DCV-rich pooled cell type (banc threshold), >= 100 NP-DCVs, >= 20 presynapse rows",
-             "fig3final_banccellcore3 is_np", "run_final_20261107/np/banc_888_cell_dcv_v2 (per section)",
+             paste0("is_np, NP-DCV source ", np_dcv_source()), "NP-only table cut from the flags (per section)",
              "is_rep section (root, position)", "banc_888_synapses_v3_enriched presyn_x/y/z x (16,16,45) nm, no score filter",
              sprintf("%.3f", pa$median_presyn_rows_per_um[pa$dataset == "banc"]), "banc_banc_space_split_swc (nm)",
              "same", "same", "same", "fafb_cell_type (pooled)"),

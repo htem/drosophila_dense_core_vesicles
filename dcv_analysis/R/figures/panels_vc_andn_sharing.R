@@ -10,7 +10,7 @@
 # total AN/DN share, ascending and descending stacked (S17(d)'s quantity). Row labels carry the number of VC
 # types the row supplies. Connectivity types (`_` + one lower-case letter) are pooled into their cell type,
 # so ANXXX202_b reads ANXXX202. Row names in bold are DCV-rich types (median soma DCV density above
-# the BANC threshold), the paper-wide meaning of bold; the vignette types of figure 4h-j are named in the legend.
+# the BANC threshold), the paper-wide meaning of bold; the types of the main figure's circuit vignettes are named in the legend.
 #
 #   source("R/startup/startup.R"); source("R/figures/panels_vc_andn_sharing.R"); build_vc_andn_sharing()
 
@@ -20,6 +20,8 @@ VC_MIN_VC     <- 3                                       # ... of >= 3 VC types 
                                                          # 90% of a VC type's AN/DN input; >= 2 gave 29 rows,
                                                          # 95%, and did not fit figure 5's page budget)
 VC_VIGNETTES  <- c("AN05B096", "ANXXX202", "DNp58")      # figure 5l-n
+VC_H          <- 4.2                                     # saved height of matrix and render (Figure 4 C, D; ~2.5 in drawn);
+                                                         # 5 pt row names hold 20 rows down to ~3.9
 VC_SLOT_IN    <- 64 / 96 * 6.85 - 8 / 72                 # 64/96 less the 8 pt letter gutter, to economise on space
                                                          # a bit"; the AN/DN/VC render beside it takes 32/96 so it fills the taller row)
 
@@ -147,7 +149,8 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
     # "(%)" in the title and bare ticks (not both)
     ggplot2::scale_y_continuous(labels = function(b) 100 * b, breaks = c(0, 0.5, 1), limits = c(0, 1),
                                 expand = ggplot2::expansion(mult = c(0, 0.02))) +
-    ggplot2::labs(x = NULL, y = "AN + DN share of input (%)") +   # units in brackets
+    # one short line: at Figure 4's 2.5 in row the strip is ~0.4 in tall, and "AN + DN share of input (%)" overran it
+    ggplot2::labs(x = NULL, y = "AN + DN (%)") +   # units in brackets
     theme_house(legend = "inside") + blank_x +
     ggplot2::theme(legend.position.inside = c(0.995, 1.0), legend.justification = c(1, 0),
                    # house strips (7 pt bold, left): bold type names are
@@ -174,15 +177,18 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
     # Column names on, at 5.5 pt printed: the 52-column pitch at full width is ~8 pt, so they clear, and at 6 pt
     # the 20 row names overprint; the panel's height holds the 5.5 pt rows.
     ggplot2::theme(plot.margin = ggplot2::margin(4, 2, 7, 2),
-                   # 6 pt rows (5.5 pt is off the 5/6/7 ladder): h 5.7 takes the height from figure 4's unused space
-                   axis.text.y = suppressWarnings(ggplot2::element_text(face = face, size = pt_theme(HOUSE_PT$text))),
+                   # 5 pt rows (the dense size): Figure 4 gives the matrix a 2.5 in row (h 4.2); 6 pt rows need h >= 4.7
+                   axis.text.y = suppressWarnings(ggplot2::element_text(face = face, size = pt_theme(HOUSE_PT$dense))),
                    # 5 pt columns: at 34/48 of the page the 52-column pitch is ~5.4 pt
                    axis.text.x = ggplot2::element_text(size = pt_theme(5), angle = 90, hjust = 1, vjust = 0.5),
                    strip.text = ggplot2::element_blank(),
                    panel.spacing.x = grid::unit(.pu(4), "pt"),
-                   # The colour bar sits below the plot, left, title left (house colour bar).
-                   legend.position = "bottom", legend.justification = "left", legend.direction = "horizontal",
-                   legend.title.position = "left")   # bottom margin 7 pt keeps the key's tick labels inside the canvas edge
+                   # The colour bar sits inside the matrix, lower right, in the block the cord's rows leave empty (no tile
+                   # of rows 14-18 between EFFabg48 and EN00B010): a row of its own below the plot cost the 2.5 in matrix (Figure 4C)
+                   # the row pitch its 5 pt names need. Title above the bar.
+                   legend.position = "inside", legend.position.inside = c(0.945, 0.14), legend.justification = c(1, 0),
+                   legend.direction = "horizontal", legend.title.position = "top",
+                   legend.background = ggplot2::element_blank())   # bottom margin 7 pt keeps the key's tick labels inside the canvas edge
 
   # bars 0.8: the 20 rows need the pitch
   p <- patchwork::wrap_plots(top, heat, ncol = 1, heights = c(0.75, 4.85)) +
@@ -192,13 +198,13 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
         "Rows: the %d AN/DN cell types supplying at least %.0f%% of the input of %d or more of the %d VC types",
         "together they carry a median %.0f%% of a VC type's AN/DN input.",
         "Columns: every VC type, by total AN/DN share. Fill, share of the column's input synapses (connections",
-        ">= 5 synapses). Bold, DCV-rich types. The types drawn in (h-j) are %s."),
+        ">= 5 synapses). Bold, DCV-rich types. The types drawn in the circuit vignettes of Figure 4 are %s."),
         nrow(x$rows), 100 * x$min_share, x$min_vc, x$n_vc, 100 * x$carried_median,
         paste(intersect(VC_VIGNETTES, x$rows$pre), collapse = ", ")))
   p
 }
 
-build_vc_andn_sharing <- function(w = VC_SLOT_IN / 0.625, h = 5.7) {   # 5.7: 6 pt row names; below 4.7 the 20 row labels overprint
+build_vc_andn_sharing <- function(w = VC_SLOT_IN / 0.625, h = VC_H) {
   x <- vc_andn_sharing_data()
   message(sprintf("  vc_andn_sharing: %d VC types; %d AN/DN types supply >= %.0f%% of some VC type, %d of them %d or more (median %.0f%% of a VC type's AN/DN input); top: %s",
                   x$n_vc, x$n_andn, 100 * x$min_share, nrow(x$rows), x$min_vc, 100 * x$carried_median,
@@ -212,11 +218,11 @@ build_vc_andn_sharing <- function(w = VC_SLOT_IN / 0.625, h = 5.7) {   # 5.7: 6 
     sprintf("AN/DN rows: %d cell types supplying >= %.0f%% of the input of >= %d VC types; median %.0f%% of a VC type's AN/DN input carried.",
             nrow(x$rows), 100 * x$min_share, x$min_vc, 100 * x$carried_median),
     paste0("VC types supplied per row: ", paste(sprintf("%s %d", x$rows$pre, x$rows$n_vc), collapse = ", "), "."),
-    "Bold names: DCV-rich cell types (median soma NP-DCV density above the BANC threshold, data/thresholds/peptidergic_threshold.rds)."))
+    "Bold names: DCV-rich cell types (median cell body NP-DCV density above the BANC threshold, data/thresholds/peptidergic_threshold.rds)."))
   invisible(x)
 }
 
-# ---- figure 4(f): the same AN/DN rows and VC columns as anatomy ---------------------------------------------------
+# ---- the same AN/DN rows and VC columns as anatomy ---------------------------------------------------
 # A BANC main-view rendering of the selected ANs and DNs (in their green and purple colours) and VCs (in
 # brain and VNC, in black), in the same row as g, to show the "axis". The neurons are exactly
 # the matrix's: every BANC neuron of the 20 AN/DN row types (connectivity types pooled, as the rows are) and of the
@@ -254,7 +260,9 @@ vc_andn_render_members <- function(x = vc_andn_sharing_data()) {
                      dpi = VC_RENDER_DPI)
 }
 
-build_vc_andn_render <- function(slot_in = 32 / 96 * PAGE_W, h_max = 5.7) {   # 14/48
+# The render's trimmed ink is taller than its h_main (title-free canvas, scale bar), so it is saved 0.25 in shorter than
+# the matrix to draw at the matrix's ink height (2.43 in on Figure 4).
+build_vc_andn_render <- function(slot_in = 32 / 96 * PAGE_W, h_max = VC_H - 0.25) {   # height-limited at the matrix's height
   if (!exists(".cag_cache_read_small")) source("R/figures/panels_cluster_anatomy_gallery.R")
   x <- vc_andn_sharing_data()
   mem <- vc_andn_render_members(x)
@@ -289,11 +297,12 @@ build_vc_andn_render <- function(slot_in = 32 / 96 * PAGE_W, h_max = 5.7) {   # 
     sel <- ok & mem$group == k
     if (any(sel)) g <- g + .vc_render_layer(meshes[sel], rot, cols[[k]])
   }
-  # key in the empty band beside the cord (lower left), coloured words; scale bar lower right (house: bottom right)
+  # key in the empty band beside the neck (left), coloured words; scale bar lower right (house: bottom right)
   dx <- diff(xr); dy <- diff(yr)
   key <- data.frame(lab = c("ascending", "descending", "visceral / circulatory"),
                     col = unname(cols[c("ascending", "descending", "visceral_circulatory")]),
-                    x = xr[1] + 0.01 * dx, y = yr[1] + dy * c(0.36, 0.31, 0.26))   # 0.30-0.20 touched the abdominal VC fibres
+                    x = xr[1] + 0.01 * dx, y = yr[1] + dy * c(0.71, 0.66, 0.61))   # beside the neck: at Figure 4's narrower render
+                                                                         # 0.36-0.26 ran into the thoracic cord
   bar_nm <- 1e5   # 100 um
   g <- g +
     ggplot2::geom_text(data = key, ggplot2::aes(x = .data$x, y = .data$y, label = .data$lab), colour = key$col,
@@ -305,17 +314,17 @@ build_vc_andn_render <- function(slot_in = 32 / 96 * PAGE_W, h_max = 5.7) {   # 
                       size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     ggplot2::coord_fixed(xlim = xr, ylim = yr, expand = FALSE, clip = "off") + ggplot2::theme_void() +
     ggplot2::theme(legend.position = "none", plot.margin = ggplot2::margin(2, 2, 2, 2)) +
-    ggplot2::labs(title = "The AN/DN rows and visceral / circulatory columns of (e), in BANC",
+    ggplot2::labs(title = "The AN/DN rows and visceral / circulatory columns of the sharing matrix, in BANC",
                   subtitle = sprintf(paste("Frontal view of brain and nerve cord. Every BANC neuron of the %d AN/DN cell types",
                                            "(ascending %d neurons, descending %d) and the %d visceral / circulatory cell types",
-                                           "(%d neurons) of (e); neuropil gray."),
+                                           "(%d neurons) of the matrix; neuropil gray."),
                                      nrow(x$rows), as.integer(n_drawn[["ascending"]]), as.integer(n_drawn[["descending"]]),
                                      nrow(x$vc_tot), as.integer(n_drawn[["visceral_circulatory"]])))
   w <- (slot_in - 8 / 72) / 0.625
   h_main <- min(h_max, w * dy / dx)
   save_panel(g, VC_RENDER_NAME, w, h_main + 0.8, fig = "figure_4", h_main = h_main)
   write_stat_sidecar(file.path("figures", "figure_4", "links", VC_RENDER_NAME),
-    "AN/DN rows and VC columns of figure 4(e), rendered (BANC, frontal view)", c(
+    "AN/DN rows and VC columns of the sharing matrix, rendered (BANC, frontal view)", c(
     "Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_render); members from vc_andn_sharing_data() joined to banc.dcv.all.",
     sprintf("AN/DN cell types: %d (connectivity types pooled); VC cell types: %d.", nrow(x$rows), nrow(x$vc_tot)),
     sprintf("Neurons: %s.", paste(sprintf("%s %d drawn of %d", names(n_all), as.integer(n_drawn), as.integer(n_all)), collapse = "; ")),

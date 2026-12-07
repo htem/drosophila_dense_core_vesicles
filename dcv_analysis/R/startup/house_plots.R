@@ -101,6 +101,70 @@ house_labels <- function(..., dense = FALSE, family = "Helvetica") {
                                  point.padding = 0.15, max.overlaps = Inf, seed = 1), named)
   do.call(ggrepel::geom_text_repel, c(pos, args, list(size = pt_size(if (dense) HOUSE_PT$dense else HOUSE_PT$text), family = family)))
 }
+#' Width and height (saved inches) of the panel area of a single-panel plot saved at w x h.
+house_panel_inches <- function(p, w, h) {
+  grDevices::pdf(NULL, width = w, height = h); on.exit(grDevices::dev.off())
+  g <- ggplot2::ggplotGrob(p)   # the panel row and column are null units, which convert to 0: what is left is the panel
+  c(w - sum(grid::convertWidth(g$widths, "in", valueOnly = TRUE)), h - sum(grid::convertHeight(g$heights, "in", valueOnly = TRUE)))
+}
+#' Anchors for the names of a few marked points on a scatter, so a changed set of points needs no hand-set position.
+#' Each label takes, of 8 directions x 4 distances, the place that stays inside the panel, touches no other label or
+#' marked point, and covers the fewest plotted points (nearer wins a tie). Deterministic; labels placed in the order given.
+#' @param x,y,lab    the marked points (data units) and their labels
+#' @param px,py      every plotted point: the cloud a label should keep off
+#' @param xlim,ylim  panel limits (data units); `log` = c(x, y), TRUE for a log axis
+#' @param panel_in   c(width, height) of the panel area in saved inches (house_panel_inches())
+#' @param fixed      overrides, a list named by label: c(x, y, hjust, vjust) in data units; placed first and kept as given,
+#'                   unless the label would leave the panel (then it is placed by rule, with a warning)
+#' @return data.frame lab, x, y, lx, ly, hj, vj, ex, ey (leader end at the label box), leader (label stands off its point)
+house_label_anchors <- function(x, y, lab, px, py, xlim, ylim, panel_in, log = c(FALSE, FALSE), pt = HOUSE_PT$text, fixed = list()) {
+  tx <- function(v) if (log[1]) log10(v) else v; ty <- function(v) if (log[2]) log10(v) else v
+  ux <- function(v) (tx(v) - tx(xlim[1])) / diff(tx(xlim)) * panel_in[1]; uy <- function(v) (ty(v) - ty(ylim[1])) / diff(ty(ylim)) * panel_in[2]
+  bx <- function(u) { v <- tx(xlim[1]) + u / panel_in[1] * diff(tx(xlim)); if (log[1]) 10^v else v }
+  by <- function(u) { v <- ty(ylim[1]) + u / panel_in[2] * diff(ty(ylim)); if (log[2]) 10^v else v }
+  em <- pt / 0.625 / 72                                   # saved type height, inches
+  tw <- nchar(lab) * 0.56 * em; th <- 1.05 * em; pad <- 0.25 * em   # Helvetica averages ~0.56 em a character
+  U <- ux(x); V <- uy(y); PU <- ux(px); PV <- uy(py)
+  box <- function(a, b, hj, vj, i) c(a - hj * tw[i], a + (1 - hj) * tw[i], b - vj * th, b + (1 - vj) * th)
+  hit <- function(b1, b2) b1[1] < b2[2] + pad && b2[1] < b1[2] + pad && b1[3] < b2[4] + pad && b2[3] < b1[4] + pad
+  dirs <- list(c(1, 0, 0, 0.5), c(-1, 0, 1, 0.5), c(0, 1, 0.5, 0), c(0, -1, 0.5, 1),
+               c(0.7, 0.7, 0, 0), c(-0.7, 0.7, 1, 0), c(0.7, -0.7, 0, 1), c(-0.7, -0.7, 1, 1))   # dx, dy, hjust, vjust
+  gap <- 0.6 * em; rs <- c(0, 0.25, 0.5, 0.8)             # inches from the point, beyond a small gap
+  placed <- list(); out <- vector("list", length(lab))
+  ord <- c(which(lab %in% names(fixed)), which(!lab %in% names(fixed)))
+  for (i in ord) {
+    best <- NULL
+    if (lab[i] %in% names(fixed)) {
+      f <- fixed[[lab[i]]]; best <- list(a = ux(f[1]), b = uy(f[2]), hj = f[3], vj = f[4])
+      b0 <- box(best$a, best$b, best$hj, best$vj, i)
+      if (b0[1] < 0 || b0[2] > panel_in[1] || b0[3] < 0 || b0[4] > panel_in[2]) {
+        warning("house_label_anchors: the hand-set anchor of '", lab[i], "' leaves the panel with these data -- placed by rule instead; ",
+                "move or drop the override", call. = FALSE, immediate. = TRUE)
+        best <- NULL
+      }
+    }
+    if (is.null(best)) {
+      cost <- Inf
+      for (r in rs) for (d in dirs) {
+        a <- U[i] + d[1] * (gap + r); b <- V[i] + d[2] * (gap + r); b0 <- box(a, b, d[3], d[4], i)
+        if (b0[1] < 0 || b0[2] > panel_in[1] || b0[3] < 0 || b0[4] > panel_in[2]) next
+        if (any(vapply(placed, hit, TRUE, b2 = b0))) next
+        if (any(U[-i] > b0[1] - pad & U[-i] < b0[2] + pad & V[-i] > b0[3] - pad & V[-i] < b0[4] + pad)) next
+        k <- sum(PU > b0[1] & PU < b0[2] & PV > b0[3] & PV < b0[4]) + 4 * r
+        if (k < cost) { cost <- k; best <- list(a = a, b = b, hj = d[3], vj = d[4]) }
+      }
+      if (is.null(best)) {
+        warning("house_label_anchors: no free place for '", lab[i], "' -- drawn right of its point; set a `fixed` anchor and open the panel", call. = FALSE)
+        best <- list(a = U[i] + gap, b = V[i], hj = 0, vj = 0.5)
+      }
+    }
+    b0 <- box(best$a, best$b, best$hj, best$vj, i); placed[[length(placed) + 1]] <- b0
+    e <- c(min(max(U[i], b0[1]), b0[2]), min(max(V[i], b0[3]), b0[4]))   # the box point nearest the marked point
+    out[[i]] <- data.frame(lab = lab[i], x = x[i], y = y[i], lx = bx(best$a), ly = by(best$b), hj = best$hj, vj = best$vj,
+                           ex = bx(e[1]), ey = by(e[2]), leader = sqrt((e[1] - U[i])^2 + (e[2] - V[i])^2) > 1.5 * gap)
+  }
+  do.call(rbind, out)
+}
 #' Reference lines: dashed for thresholds / chance, dotted for percentile guides.
 ref_hline <- function(yintercept, kind = c("threshold", "guide"), ...) {
   kind <- match.arg(kind)

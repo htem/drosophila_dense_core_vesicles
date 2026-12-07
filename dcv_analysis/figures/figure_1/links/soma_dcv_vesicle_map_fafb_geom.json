@@ -1,10 +1,10 @@
 {
   "w_in": 2.4111,
-  "h_in": 5.3486,
+  "h_in": 5.5136,
   "left": 0.1522,
   "right": 2.2589,
-  "top": 3.7211,
-  "bottom": 4.9953,
+  "top": 3.8778,
+  "bottom": 5.1521,
   "n_panels": 1,
   "x_axis": false,
   "asset": "soma_dcv_vesicle_map_fafb",

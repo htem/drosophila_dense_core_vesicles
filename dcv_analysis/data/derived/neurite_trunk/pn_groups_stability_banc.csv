@@ -1,54 +1,50 @@
 metric,value,note
-icc_density,0.593664140680129,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_clump_u,0.456348625890182,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_clump_cal,0.448510371577548,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_packet,0.391661768414456,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_cv2_z,0.0707282520144398,one-way ICC over 1030 types with >= 3 neurons (2510 neurons with the feature)
-icc_period,0.136140094514955,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_grad_z,0.493657867056739,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_cal_rho,0.308819710972964,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
-icc_beaded,-0.00947358604008185,one-way ICC over 1030 types with >= 3 neurons (6738 neurons with the feature)
+icc_density,0.708279957198614,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
+icc_clump_u,0.459887971242973,one-way ICC over 606 types with >= 3 neurons (2905 neurons with the feature)
+icc_clump_cal,0.497297823643528,one-way ICC over 606 types with >= 3 neurons (2905 neurons with the feature)
+icc_packet,0.407494355251344,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
+icc_cv2_z,-0.00170278882824091,one-way ICC over 606 types with >= 3 neurons (767 neurons with the feature)
+icc_period,0.175842479838819,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
+icc_grad_z,0.538806752552629,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
+icc_cal_rho,0.357620786833322,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
+icc_beaded,-0.000435656843162363,one-way ICC over 606 types with >= 3 neurons (2906 neurons with the feature)
 features_kept,6,"density, clump_u, clump_cal, packet, grad_z, cal_rho"
-bic_best_k1,-12856.1287715279,max BIC over covariance models (mclust: larger is better)
-bic_best_k2,-11731.9994017945,max BIC over covariance models (mclust: larger is better)
-bic_best_k3,-11511.0758899892,max BIC over covariance models (mclust: larger is better)
-bic_best_k4,-11387.855655212,max BIC over covariance models (mclust: larger is better)
-bic_best_k5,-11432.4866633964,max BIC over covariance models (mclust: larger is better)
-bic_best_k6,-11402.0776967117,max BIC over covariance models (mclust: larger is better)
-bic_best_k7,-11374.2681188999,max BIC over covariance models (mclust: larger is better)
-bic_best_k8,-11401.7091229608,max BIC over covariance models (mclust: larger is better)
-k_best,7,model VVE; BIC -11374.3
-bic_gain_best_vs_k1,1481.860652628,BIC(best) - BIC(k = 1)
-pc1_var_share,0.49843,""
-pc2_var_share,0.22759,""
-dip_p_density,0.892272680980629,Hartigan dip test across type profiles (small = multimodal)
-dip_p_clump_u,0.963421929515455,Hartigan dip test across type profiles (small = multimodal)
-dip_p_clump_cal,0.98470907336588,Hartigan dip test across type profiles (small = multimodal)
-dip_p_packet,0.38426303446803,Hartigan dip test across type profiles (small = multimodal)
-dip_p_grad_z,0.804082364610183,Hartigan dip test across type profiles (small = multimodal)
-dip_p_cal_rho,0.994094500761231,Hartigan dip test across type profiles (small = multimodal)
-dip_p_pc1,0.93791571246907,""
-silhouette_mean,0.0296484189964575,Euclidean on standardised profiles
-boot_ari_median,0.161995880286536,200 bootstraps of neurons within types; IQR 0.141-0.185
-lr_rho_density,0.819541046345336,"type medians L vs R, 530 types"
-lr_rho_clump_u,0.573082542862549,"type medians L vs R, 530 types"
-lr_rho_clump_cal,0.593629564161482,"type medians L vs R, 530 types"
-lr_rho_packet,0.527734113807965,"type medians L vs R, 530 types"
-lr_rho_grad_z,0.618236837560697,"type medians L vs R, 530 types"
-lr_rho_cal_rho,0.447943546753896,"type medians L vs R, 530 types"
-lr_ari,0.211223683143001,"full-data model assigns L and R profiles, 530 types"
-lr_same_group,0.518867924528302,""
+bic_best_k1,-7005.28809999455,max BIC over covariance models (mclust: larger is better)
+bic_best_k2,-6435.43947017614,max BIC over covariance models (mclust: larger is better)
+bic_best_k3,-6265.40119063485,max BIC over covariance models (mclust: larger is better)
+bic_best_k4,-6300.90285103445,max BIC over covariance models (mclust: larger is better)
+bic_best_k5,-6288.01374194056,max BIC over covariance models (mclust: larger is better)
+bic_best_k6,-6335.40894486439,max BIC over covariance models (mclust: larger is better)
+bic_best_k7,-6293.63962222634,max BIC over covariance models (mclust: larger is better)
+bic_best_k8,-6323.07646915245,max BIC over covariance models (mclust: larger is better)
+k_best,3,model VVE; BIC -6265.4
+bic_gain_best_vs_k1,739.886909359698,BIC(best) - BIC(k = 1)
+pc1_var_share,0.54049,""
+pc2_var_share,0.22014,""
+dip_p_density,0.925577272732004,Hartigan dip test across type profiles (small = multimodal)
+dip_p_clump_u,0.889661486861291,Hartigan dip test across type profiles (small = multimodal)
+dip_p_clump_cal,0.959052248549342,Hartigan dip test across type profiles (small = multimodal)
+dip_p_packet,0.0194681356916158,Hartigan dip test across type profiles (small = multimodal)
+dip_p_grad_z,0.996712401845995,Hartigan dip test across type profiles (small = multimodal)
+dip_p_cal_rho,0.997310015745452,Hartigan dip test across type profiles (small = multimodal)
+dip_p_pc1,0.589273286258411,""
+silhouette_mean,0.0519285141520991,Euclidean on standardised profiles
+boot_ari_median,0.180089053609499,200 bootstraps of neurons within types; IQR 0.139-0.375
+lr_rho_density,0.868250021034525,"type medians L vs R, 295 types"
+lr_rho_clump_u,0.693117036095244,"type medians L vs R, 295 types"
+lr_rho_clump_cal,0.724250469771051,"type medians L vs R, 295 types"
+lr_rho_packet,0.533687656708648,"type medians L vs R, 295 types"
+lr_rho_grad_z,0.709570708723251,"type medians L vs R, 295 types"
+lr_rho_cal_rho,0.556057008236185,"type medians L vs R, 295 types"
+lr_ari,0.373141113032154,"full-data model assigns L and R profiles, 295 types"
+lr_same_group,0.752542372881356,""
 fafb_banc,,BANC primary-neurite tables not given: replication pending (BANC track)
-group1_n_types,472,density -0.10; clump_u -0.34; clump_cal -0.22; packet -0.26; grad_z -0.22; cal_rho -0.03
-group2_n_types,56,density -0.49; clump_u +2.35; clump_cal +2.06; packet +1.94; grad_z +1.69; cal_rho +1.07
-group3_n_types,134,density -0.30; clump_u -0.51; clump_cal -0.68; packet -0.75; grad_z +0.17; cal_rho -0.56
-group4_n_types,187,density -0.43; clump_u +0.93; clump_cal +0.97; packet +0.59; grad_z +0.43; cal_rho +0.50
-group5_n_types,78,density -0.15; clump_u -0.38; clump_cal -0.71; packet +0.04; grad_z -0.08; cal_rho -0.51
-group6_n_types,34,density +2.01; clump_u +0.51; clump_cal +0.55; packet +1.10; grad_z -2.75; cal_rho +0.03
-group7_n_types,69,density +2.01; clump_u -0.92; clump_cal -0.95; packet -0.53; grad_z +0.09; cal_rho -0.37
-pc1_loadings,,density -0.13; clump_u +0.56; clump_cal +0.55; packet +0.49; grad_z +0.09; cal_rho +0.36
-pc2_loadings,,density +0.71; clump_u -0.04; clump_cal -0.02; packet +0.32; grad_z -0.62; cal_rho +0.08
-pc1_low_types,,"Pm08, EFFabg17, lLN2X11, ER4m, VM3_adPN, lLN2X07, DN1a, IN14A001"
-pc1_high_types,,"WED145, Li06, IN12B074, FC2C, IN11B014, CB4244, LPi09, T3"
-pc2_low_types,,"INXXX321, T3, CB4244, IN01A007, DNge061, ANXXX120, LPi09, AN19B036"
-pc2_high_types,,"SEZ_NSC_Hugin, DSKMP3, IN09B006, AN27X009, SMP482, SMP589, CB1775, DNg26"
+group1_n_types,74,density +0.70; clump_u -0.89; clump_cal -1.15; packet -0.73; grad_z +0.76; cal_rho -0.38
+group2_n_types,424,density -0.16; clump_u -0.15; clump_cal -0.09; packet -0.09; grad_z +0.04; cal_rho +0.01
+group3_n_types,108,density +0.16; clump_u +1.18; clump_cal +1.12; packet +0.85; grad_z -0.67; cal_rho +0.23
+pc1_loadings,,density +0.05; clump_u -0.52; clump_cal -0.52; packet -0.49; grad_z +0.39; cal_rho -0.26
+pc2_loadings,,density +0.83; clump_u -0.22; clump_cal -0.23; packet +0.26; grad_z -0.39; cal_rho +0.00
+pc1_low_types,,"SMP591, CB1775, CB2399, SMP589, LC28a, AVLP045, AN07B082, SMP555,SMP556"
+pc1_high_types,,"AN06B002, tibia_extensor_SETi, lLN2X12, IN13A001, IN19A002, cL10, cL21, DVM1a-c"
+pc2_low_types,,"DNge061, CB1056, ANXXX470, IN12B025, IN01A012, IN01A005, FC2B, IN12B049"
+pc2_high_types,,"SMP482, IN05B020, DNg26, SMP589, SMP591, DSKMP3, AN27X009, CB1775"

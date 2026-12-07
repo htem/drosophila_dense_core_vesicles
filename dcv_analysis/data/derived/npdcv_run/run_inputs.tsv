@@ -1,0 +1,16 @@
+path	from	by	read_by
+data/derived/presynapse/placement_axes_numeric.csv	fetch	O2 stage axes (O2 cluster script placement_axes_numeric.py)	S11d; NP placement re-save; within-neuron placement
+data/derived/presynapse/axis_rel_rate.csv	fetch	O2 stage axes (O2 cluster script placement_axes_numeric.py)	S11d; NP placement re-save; within-neuron placement
+data/derived/presynapse/cell_dcv_extrasynaptic_pooled.csv	fetch	O2 stage extrasyn (R/figures/panels_dcv_extrasynaptic_clusters.R)	NP placement re-save; figure 3 slot k; within-neuron placement; numbers.R
+data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv	fetch	O2 stage extrasyn (R/figures/panels_dcv_extrasynaptic_clusters.R)	numbers.R
+data/derived/presynapse/dcv_packets_n200_per_compartment.csv.gz	fetch	O2 stage packets, fixed-N arm (python/presynapse/dcv_packets.py --stage export_n200)	packet shares
+data/cache/lnv_cytoneme_shell/banc_888_perisomatic_dcv_points_np.csv.gz	fetch	O2 stage lnvshell (O2 cluster script perisomatic_dcv_shell.py)	LNv soma processes
+data/cache/lnv_cytoneme_shell/banc_888_perisomatic_dcv_bands.csv.gz	fetch	O2 stage lnvshell (O2 cluster script perisomatic_dcv_shell.py)	LNv soma processes
+data/derived/compartment/compartment_measure_banc.csv.gz	fetch	O2 stage comp_banc	compartment shares; arbor rule (R/startup/arbor_cable.R)
+data/derived/compartment/compartment_measure_fafb.csv.gz	fetch	O2 stage comp_fafb	compartment shares; arbor rule (R/startup/arbor_cable.R)
+data/derived/presynapse/lnv_cytoneme_processes.csv	laptop	step: LNv soma processes (R/analysis/lnv_cytoneme_shell.R)	S10c marks; cell_dcv_s12v3_slnv_soma_share_banc; numbers.R
+data/derived/presynapse/lnv_cytoneme_points_exemplar.csv.gz	laptop	step: LNv soma processes (R/analysis/lnv_cytoneme_shell.R)	S10c marks
+data/derived/al/al_dcv_neuron_density.csv	laptop	step: AL class table (R/analysis/al_dcv_questions.R density)	the S11 antennal-lobe analyses (class, PN kind, side, glomerulus)
+data/derived/al_pn_load/al_pn_load_rn_per_glomerulus.csv	laptop	step: AL glomerulus L-R (R/analysis/al_glom_lr.R)	al_glom_lr_asym.csv
+data/derived/compartment/compartment_volume.csv	laptop	step: compartment volume (3g) (R/analysis/compartment_volume.R)	figure 3 slot c
+data/derived/kind_placement/placement_callout_types.csv	laptop	step: figure 3 call-out types (R/analysis/placement_callout_types.R)	every Figure 3 / S11 / S12 panel that names types

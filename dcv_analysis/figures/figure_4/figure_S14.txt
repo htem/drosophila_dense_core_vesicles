@@ -1,19 +1,19 @@
-Figure S14. Abdominal motor neuron types matched to light microscopy. Related to Figure 4.
+Figure S14. Putative abdominal leucokinin (ABLK) neuroendocrine neurons matched to light microscopy, and DCV-rich motor neuron types. Related to Figure 4.
 
-(a) The 11 MNad types matched by M. Zandawala's lab. Left of each tile, the BANC neurons given
+(A) The 11 MNad types matched by M. Zandawala's lab. Left of each tile, the BANC neurons given
 that type name by MANC or the male CNS (BANC meshes in dark gray on the posterior nerve-cord
 neuropil, metathoracic and abdominal neuromeres; processes that run further anterior leave the
 frame; scale bar, 100 um; n, BANC neurons; types with no BANC counterpart are marked). Right, a
-circular MANC EM field 10 um across through one soma (scale bar, 2 um). Bottom right: the
-abdominal neuromeres in Lk > GFP flies (green), neuropil (blue); scale bar, 50 um. (b) BANC
+circular MANC EM field 10 um across through one cell body (scale bar, 2 um). Bottom right: the
+abdominal neuromeres in Lk > GFP flies (green), neuropil (blue); scale bar, 50 um. (B) BANC
 meshes of DCV-rich motor cell types whose effector is the pharynx, neck or wing, the body parts
 labeled by the Proctolin-T2A-LexA driver (n, neurons per tile; types named in bold; one color
 per body part). The three tiles share one scale (scale bar, 100 um), each centered on its
 neurons; pharynx and neck, front view; wing, nerve-cord view, where processes that run further
 laterally leave the frame. These types are DCV-rich; they are not shown to express proctolin.
 
-(a) MNad types: BANC meshes on the nerve cord and one MANC soma EM field.
+(A) MNad types: BANC meshes on the nerve cord and one MANC soma EM field.
 
-(b) BANC meshes of DCV-rich motor types of the pharynx, neck and wing.
+(B) BANC meshes of DCV-rich motor types of the pharynx, neck and wing.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

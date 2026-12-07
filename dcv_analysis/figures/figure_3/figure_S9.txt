@@ -1,0 +1,53 @@
+Figure S9. NP-DCV-filled processes leaving the cell body, and neurons over the surface of the nerve cord. Related to Figure 3.
+
+(A) The share of neurons with a cytoneme (a cell body process carrying at least five NP-DCVs)
+against cell body NP-DCV density, FAFB. (B) The cell bodies the processes run against. (C)
+Verified processes of four cell types in EM, continuous with the cell body. (D, E) Processes of
+CB2919 against the cell bodies of LHAV6a3 and CB2532, and of a SIFa neuron (DNc01) against the
+cell body of another (DNc02), in meshes and in EM. The processes in (B-E) meet the length and
+radius cuts of Figure 3C. (F, G) DNg28, CAPA and FMRFa neurons over the nerve cord, in meshes
+and EM.
+
+(A) As Figure 3C, for FAFB: share of neurons with a cytoneme (a cell body process carrying at
+least five NP-DCVs) against cell body NP-DCV density, in bins of 5 percentiles weighted to the
+typed, non-afferent neurons with a primary neurite; bars, 95% CI; dashed line, all neurons.
+
+(B) Which cell bodies the processes run against (FAFB; processes that meet the length and
+radius cuts of Figure 3C): source types with the most apposition (rows) and each row's two
+most-apposed cell body types (columns); fill, µm of process within 100 nm of that cell body per
+source neuron; dot, the two types share synapses (filled, ≥ 5 in some neuron pair); black
+frame, above a local cell body permutation null (BH q < 0.1); triangle, source neurons of both
+hemispheres contribute.
+
+(C) Verified processes of four cell types in EM, continuous with the cell body; each meets the
+length and radius cuts of Figure 3C. Per row: locator (mesh on the EM section plane;
+gold-brown, the process's NP-DCVs; 1-4, tile centers) and 2.0 µm EM tiles: 1 where the process
+leaves the cell body, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads,
+NP-DCVs). Outline: the neuron's segment (FAFB vermilion, BANC blue); gray, other segments. FAFB
+rows: one segment over every tile in the 2020 automated segmentation; for OCC02b, a small
+neighboring profile beside the junction, not on the process, was joined by proofreading in
+2021. s-LNv (BANC): merge history not checkable. IbSpsP (A) is not shown: where its process
+leaves the cell body, the segment crosses a membrane in EM (a possible false merge).
+
+(D) Cell body processes (pink) of CB2919 (left) and of a SIFamide (SIFa) neuron (DNc01; right),
+and the cell bodies they run against: LHAV6a3 and CB2532 (orange, teal), and a second SIFa
+neuron (DNc02; orange). The processes meet the length and radius cuts of Figure 3C. Gray, other
+neurons whose cell body lies within 100 nm of a process; gold, NP-DCVs of the processes; dashed
+circle, the cell body surface. FlyWire v783 meshes; bars, 2 µm.
+
+(E) EM at two contacts of (D), two sections each: CB2919 with LHAV6a3, and the SIFa neuron
+DNc01 with DNc02. Outlines: process pink, apposed neuron orange; arrows, NP-DCVs of the process
+on the section; 1.6 µm fields; bar, 500 nm.
+
+(F) DNg28, CAPA (ENXXX012) and FMRFa (EN27X010) neurons over the nerve cord (BANC), each in
+dorsal (left) and side (right) view. Black, neuron meshes; amber, NP-DCVs; blue, DCVs called
+5-HT; gray, the neuropil (dark) and the tissue outline (light). DNg28, an efferent serotonergic
+type, n = 2 neurons; the right one is two segments, pooled. It is not DCV-rich; of its DCVs in
+the neck connective and nerve cord, 58% (left) and 59% (right) are called NP and 15% (left) and
+17% (right) 5-HT.
+
+(G) EM at boutons of these neurons, 5 µm fields. Blue-gray outline, the neuron's segment;
+amber, NP-DCVs; blue, DCVs called 5-HT; outside, the exterior of the tissue. CAPA boutons abut
+the sheath; the FMRFa fields do not include the exterior. Bar, 1 µm.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

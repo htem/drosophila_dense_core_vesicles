@@ -762,7 +762,7 @@ panel_example_neuron_density <- function(ex = NULL, mesh_cache = EX_MESH, title 
                nudge_x = diff(xr) * 0.04, inherit.aes = FALSE) +
     house_text(data = data.frame(X = key$X[1], Y = yr[2] - diff(yr) * (KEY_DROP + 0.035)),
                # two lines since the 5.5/28 re-save: on one line it crossed the descending neurite
-               aes(X, Y), label = "DCVs per \u00b5m\nof cable", colour = "black", hjust = 0, vjust = 0.25, lineheight = 0.85,   # NP-DCV in keys
+               aes(X, Y), label = "NP-DCVs per \u00b5m\nof cable", colour = "black", hjust = 0, vjust = 0.25, lineheight = 0.85,   # NP-DCV in keys
                inherit.aes = FALSE)
 
   p <- p +
@@ -774,7 +774,7 @@ panel_example_neuron_density <- function(ex = NULL, mesh_cache = EX_MESH, title 
     .ex_coord(.ex_window(m)) +
     # The subtitle does not say "same neuron as (a)": the compartment view does not draw the
     # vesicles, so this panel is the only place they appear, and panel letters move.
-    labs(title = if (is.null(title)) "The same neuron, as DCV density along its cable" else title,
+    labs(title = if (is.null(title)) "The same neuron, as NP-DCV density along its cable" else title,
          subtitle = sprintf(paste("The mesh of the same neuron as the compartment view, split by the local density",
                                   "of its %s NP-DCVs: NP-DCVs within %g um of each node ALONG THE TREE,",
                                   "divided by the cable length in that window, binned on a log scale over the",
@@ -839,7 +839,23 @@ build_example_neuron_mesh_panel <- function() {
   # apparent text size is set by the saved width against the slot (PANEL_SCALE), so cutting `h`
   # at fixed `w` shrinks the plotting area and leaves every label at its pt size. Scaling the
   # assembled page, or narrowing `w`, would shrink the type.
-  save_panel(p, "cell_dcv_example_neuron_fafb", ROW1_W_IN, 4.131, fig = "figure_3", h_main = 3.4)
+  # The draft's height is the panel plus its own title block: at this width the title and subtitle wrap to more than a
+  # fixed height holds, and a label block taller than the canvas leaves nothing for the panel (a blank draft).
+  save_panel(p, "cell_dcv_example_neuron_fafb", ROW1_W_IN, 3.4 + label_block_height(plot_label_text(p), ROW1_W_IN),
+             fig = "figure_3", h_main = 3.4)
+  # what the panel draws, and that it draws no NP-DCV (the density panel beside it does): read from the same caches
+  ex <- readRDS(EX_CACHE)$example; tgt <- as.character(ex$id); syn <- .example_synapses(tgt, cache = EX_SYN)
+  swc <- file.path("data/fafb/swc_cache", paste0(tgt, ".swc"))
+  write_stat_sidecar(file.path("figures", "figure_3", "links", "cell_dcv_example_neuron_fafb"),
+    "One neuron as a mesh split by compartment, with its synapses (FAFB)",
+    c(sprintf("Neuron %s: FlyWire v783 mesh decimated to about %s faces; compartment of each face from the nearest node of the split skeleton (%s; axon, dendrite, linker, primary neurite; faces on a boundary gray); nucleus from the FAFB nucleus segmentation.",
+              tgt, format(MESH_FACES, big.mark = ","), if (file.exists(swc)) swc else paste(EX_CACHE, "(no split SWC: axon and dendrite only)")),
+      sprintf("Synapses drawn: %s presynapses and %s postsynapses of this neuron (%s).",
+              format(if (is.null(syn)) 0L else nrow(syn$pre), big.mark = ","), format(if (is.null(syn)) 0L else nrow(syn$post), big.mark = ","), EX_SYN_SRC),
+      sprintf("No DCV is drawn on this panel. The neuron's %s NP-DCVs (the active NP-DCV call, settings/np_dcv_source.csv; data/derived/presynapse/example_np_dcv.csv.gz via %s) are drawn on the companion panel cell_dcv_example_neuron_density_fafb.",
+              format(nrow(ex$dcv), big.mark = ","), EX_CACHE),
+      sprintf("View: anterior, dorsal up, turned %g deg counter-clockwise in the image plane; the same window as the density panel.", EX_AB_DEG),
+      "producer: R/figures/panels_example_neuron_mesh.R build_example_neuron_mesh_panel()"))
 
   # The companion view: the same neuron as DCV density along its cable. Saved at
   # the same width and height as (a), because the two are the same view of the same neuron and
@@ -858,14 +874,14 @@ build_example_neuron_density_panel <- function() {
   ex <- readRDS(EX_CACHE)$example
   k <- get("key", envir = .EX_DENSITY_KEY)
   write_stat_sidecar(file.path("figures", "figure_3", "links", "cell_dcv_example_neuron_density_fafb"),
-    "NP-DCVs only (is_np, cut033) -- one neuron as NP-DCV density along its cable (FAFB)",
+    "NP-DCVs only -- one neuron as NP-DCV density along its cable (FAFB)",
     c(sprintf("Neuron %s (SMP168): %s NP-DCVs, %d SWC nodes; density = NP-DCVs within %g um of a node along the tree / cable in that window.",
               ex$id, format(nrow(ex$dcv), big.mark = ","), nrow(ex$n$d), DENS_WIN_UM),
       sprintf("Colour bins (log, 2nd-98th percentile of positive node densities; upper edges, NP-DCVs per um): %s.",
               paste(k$lab, collapse = ", ")),
       sprintf("Node density: median %.3g, 2nd percentile %.3g, 98th %.3g NP-DCVs per um.", k$med, k$lim[1], k$lim[2]),
-      paste("NP-DCVs: data/derived/presynapse/example_np_dcv.csv.gz (O2 script fig3_example_np_tables.py, flags",
-            "detection_np_flag_fig3final_fafbcellcore3.parquet), via build_example_cache_swc() ->", paste0(EX_CACHE, "."))))
+      paste("NP-DCVs: data/derived/presynapse/example_np_dcv.csv.gz (O2 script fig3_example_np_tables.py, on",
+            "the active NP-DCV call, settings/np_dcv_source.csv), via build_example_cache_swc() ->", paste0(EX_CACHE, "."))))
   invisible(pd)
 }
 
@@ -1241,10 +1257,10 @@ EX_TRIO_BAR_Y   <- 0.06
 .density_key <- function(brk, cols) {
   # The grey class leads the key, so a reader can tell "none" from the low end.
   k <- data.frame(x = c(-1.5, seq_along(cols)), y = 0,
-                  lab = c("none or soma", formatC(signif(brk[-1], 2), format = "fg", big.mark = ",")),   # "140", not "1.4e+02"
+                  lab = c("none or cell body", formatC(signif(brk[-1], 2), format = "fg", big.mark = ",")),   # "140", not "1.4e+02"
                   col = c(unname(paper.cols[["structural_grey"]]), cols))
   ggplot(k, aes(x, y)) +
-    house_text(data = data.frame(x = -1.75, y = 0), aes(x, y), label = "DCVs per µm of cable", hjust = 1,
+    house_text(data = data.frame(x = -1.75, y = 0), aes(x, y), label = "NP-DCVs per µm of cable", hjust = 1,
                colour = "black", inherit.aes = FALSE) +
     geom_point(colour = k$col, size = 2.0) +
     house_text(aes(label = lab), hjust = 0, nudge_x = 0.12, colour = "black") +
@@ -1290,10 +1306,10 @@ panel_dcv_detection_scatter_trio <- function() {
   p <- patchwork::wrap_plots(patchwork::wrap_plots(ps, nrow = 1, widths = EX_TRIO_WIDTHS), .density_key(brk, cols),
                              ncol = 1, heights = EX_TRIO_HEIGHTS) +
     patchwork::plot_annotation(
-      title = "DCV density along the cable of three neurons",
+      title = "NP-DCV density along the cable of three neurons",
       subtitle = paste0("As Figure 3b, counting NP-DCVs only: the mesh of each neuron split by the NP-DCVs within ",
                         DENS_WIN_UM, " um of each skeleton node along the tree, over the cable in that window; one log ",
-                        "scale for all three (bright = high), gray where the window holds none and on the soma, which is not ",
+                        "scale for all three (bright = high), gray where the window holds none and on the cell body, which is not ",
                         "cable and is left unscored. SMP168 (",
                         format(nrow(np[[ids[1]]]), big.mark = ","), " NP-DCVs), an EPG ellipsoid-body neuron (",
                         format(nrow(np[[ids[2]]]), big.mark = ","), ") and an l-LNv clock neuron (",

@@ -1,6 +1,6 @@
-Neuropil direct (cell-DCV) vs inferred (soma-imputed) DCV density (FAFB)
-------------------------------------------------------------------------
-Date: 2026-11-02 00:13:01
+Neuropil direct (cell-DCV) vs inferred (cell-body-imputed) DCV density (FAFB)
+-----------------------------------------------------------------------------
+Date: 2026-12-06 20:37:16
 
 Neuropils: 41
 log10 direct vs inferred (pearson): estimate = 0.7381, 95% CI [0.5570, 0.8523], P = 3.64e-08, n = 41

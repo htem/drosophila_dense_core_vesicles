@@ -13,9 +13,9 @@ local({
   if (!is.null(g)) {
     v <- function(cl, m) { x <- g$median_pct[g$cls == cl & g$metric == m]; stopifnot(length(x) == 1); x }
     put("axon_dcv_smaller_by_pct", sprintf("%.0f%%", 100 - v("axon", "DCV diameter")),
-        "Median shortfall of a neuron's axonal DCV diameter against its perisomatic DCVs (FAFB-CELL, per-neuron medians). Results.")
+        "Median percentage by which a FAFB neuron's axonal whole-cell NP-DCV diameter falls short of its perisomatic NP-DCVs, from per-neuron medians. Results.")
     put("axon_dcv_core_smaller_by_pct", sprintf("%.0f%%", 100 - v("axon", "core fraction")),
-        "Median percentage by which a FAFB neuron's axonal whole-cell DCV core fraction falls short of its perisomatic DCVs, from per-neuron medians. Results; Methods.")
+        "Median percentage by which a FAFB neuron's axonal whole-cell NP-DCV core fraction falls short of its perisomatic NP-DCVs, from per-neuron medians. Results; Methods.")
     nd <- g$n[g$metric == "DCV diameter"]; stopifnot(length(nd) == 3)
   }
 

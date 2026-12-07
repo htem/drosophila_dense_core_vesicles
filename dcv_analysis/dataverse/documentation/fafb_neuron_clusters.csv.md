@@ -51,7 +51,7 @@ x = pd.read_csv("fafb_neuron_clusters.csv", dtype={"root_id": str})
 
 ## Related files
 
-- `supplemental_data_file_4.csv`: the same clusters per cell type.
+- `table_s5_shared_connectivity_groups.csv`: the same clusters per cell type.
 - `cluster_names.csv`: names with evidence.
 - `banc_dcv_connectivity_umap_joint.rds`: the embedding.
 

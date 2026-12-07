@@ -208,7 +208,7 @@ panel_cluster_exemplar_mesh <- function(id, label, rot = CXM_ROT, pt_whole = 0.2
   tab <- table(d$where)
   sh <- .cxm_shares(id, n_drawn = sum(d$where != "at its own presynapses"))
   attr(whole, "cxm_stats") <- c(
-    sprintf("Root %s (%s), FAFB whole-cell NP-DCVs of the figure 3 run; those within 5 um (geodesic) or 10 um (Euclidean) of the soma left out.",
+    sprintf("Root %s (%s), FAFB whole-cell NP-DCVs of the figure 3 run; those within 5 um (geodesic) or 10 um (Euclidean) of the cell body left out.",
             id, label),
     sprintf("%s: %d (%.1f%%)", names(tab), as.integer(tab), 100 * as.integer(tab) / sum(tab)),
     sprintf("own presynapses (red): %d", nrow(pre)),
@@ -286,10 +286,10 @@ build_ipc_cluster_panels <- function() {
   if (anyNA(d$soma_um)) warning("build_ipc_cluster_panels: ", sum(is.na(d$soma_um)), " DCVs not matched to the voxel table", call. = FALSE)
   o <- d[as.logical(d$off), ]; far <- o[o$soma_um > 25, ]
   writeLines(c(paste("Date:", Sys.Date()), attr(k, "cxm_stats"),
-               sprintf("Soma edge: %d of %d off-synapse NP-DCVs in packets lie within 25 um (Euclidean) of the soma centre; beyond 25 um, %.1f%% of %d are in packets.",
+               sprintf("Cell body edge: %d of %d off-synapse NP-DCVs in packets lie within 25 um (Euclidean) of the cell body centre; beyond 25 um, %.1f%% of %d are in packets.",
                        sum(o$where == "away, in packets" & o$soma_um <= 25), sum(o$where == "away, in packets"),
                        100 * mean(far$where == "away, in packets"), nrow(far)),
-               "Chosen post hoc, for the picture, under the voxel cluster call (no cluster within 25 um of the soma centre); kept on packets."),
+               "Chosen post hoc, for the picture, under the voxel cluster call (no cluster within 25 um of the cell body centre); kept on packets."),
              file.path("figures/figure_3/links", "cell_dcv_cluster_exemplar_ipc_fafb_stats.txt"))
   invisible(TRUE)
 }

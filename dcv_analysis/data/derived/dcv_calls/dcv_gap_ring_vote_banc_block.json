@@ -1,0 +1,53 @@
+{
+ "dataset": "banc",
+ "block": {
+  "x0": 28672,
+  "y0": 4096,
+  "z0": 3529,
+  "xy": 2048,
+  "z": 40
+ },
+ "rule": {
+  "ring_px": 2,
+  "speck_px": 4,
+  "speck_inside": 0.9,
+  "min_ring_cover": 0.5,
+  "dominance": 0.7
+ },
+ "detections": 56739,
+ "label_ids_found_in_export": 0.9574,
+ "export_root_matches_recomputed_winner": 0.9999,
+ "winner_kind": {
+  "neuron": 20908,
+  "zero": 100,
+  "orphan_load_1": 1750,
+  "orphan_load_2_5": 2043,
+  "orphan_load_6plus": 31938
+ },
+ "reassigned": {
+  "total": 202,
+  "of_zero": [
+   30,
+   100
+  ],
+  "of_load_1": [
+   171,
+   1750
+  ],
+  "of_load_2_5": [
+   1,
+   2043
+  ],
+  "of_load_6plus": [
+   0,
+   31938
+  ]
+ },
+ "control_on_neuron_purity_0.9": {
+  "n": 1946,
+  "confident_ring": 1927,
+  "confident_ring_names_other_neuron": 0,
+  "rate": 0.0
+ },
+ "seconds": 3209
+}

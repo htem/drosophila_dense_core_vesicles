@@ -1,16 +1,16 @@
 ---
 filename: banc_888_cell_dcv_compartments.parquet
-size_bytes: null
-size_human: 2.13 GB
-md5: null
-nrows: null
-ncols: null
+size_bytes: 2126047329
+size_human: 2.1 GB
+md5: c559d0b62bd6ec2dc2055b88a761b1b2
+nrows: 225168143
+ncols: 5
 content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
-description: 'Compartment (axon, dendrite, linker, primary neurite, soma) of each BANC whole-cell DCV
-  detection, from the v888 compartment-split skeletons. Serves Figures 2b and 5a and Methods, "Compartments,
-  DCV placement and extrasynaptic DCVs". Producer: O2 cluster script banc_cell_compartments.py. Ids are uint64:
-  read them as text.'
+description: 'Compartment (axon, dendrite, linker, primary neurite, cell body) of each BANC whole-cell
+  DCV detection (225,168,143 rows), from the split skeletons the paper''s placement analyses use (banc_888_skeleton_source.csv.gz).
+  Source of the cell body counts in banc_888_np_dcv_per_neuron.csv.gz. Methods, "Compartments and DCV
+  placement". Producer: O2 cluster script banc_cell_compartments.py. Ids are uint64: read them as text.'
 categories:
 - Data
 directoryLabel: dcv_detections/banc
@@ -26,7 +26,7 @@ This table says where in the neuron each BANC DCV lies. Terms are defined in the
 
 ## Provenance
 
-Producer `O2 cluster script banc_cell_compartments.py`. Each detection takes the label of its nearest node on the neuron's compartment-split skeleton. Input: `banc_888_cell_dcv_v2.parquet` and the v888 split skeletons (labeled by flow centrality). Efferent neurons in BANC are re-rooted at their nerve exit.
+Producer `O2 cluster script banc_cell_compartments.py`. Each detection takes the label of its nearest node on the neuron's compartment-split skeleton. Input: the BANC whole-cell detections and the split skeletons the paper's placement analyses use (skeletor skeletons of each neuron's mesh, split by flow centrality; `banc_888_skeleton_source.csv.gz` lists them). Efferent neurons whose skeleton is not split are labeled from the nucleus to their nerve exit.
 
 ## Schema
 
@@ -63,9 +63,11 @@ x = t.to_pandas()
 
 ## Notes
 
-- 225,168,143 rows, the `is_rep` detections: `axon` 101,545,833, `dendrite` 72,702,018, `soma` 33,289,987, `linker` 7,827,698, `no_skeleton` 5,233,328, `primary_neurite` 4,157,881, `other` 411,398.
+- 225,168,143 rows, one per detection. Neurons by skeleton: 152,688 with a split skeleton, 36,028 with none (`no_skeleton`), 891 efferents split at the nerve exit, 92 efferents split by a fallback rule, 24 unsplit, and 17 from `primary_neurite_skeletons.zip`.
+- `banc_888_np_dcv_per_neuron.csv.gz` counts cell body DCVs as the rows with `compartment` = `soma`.
 - Join on both ids.
 - Efferent neurons and neurons in `primary_neurite_skeletons.zip` are labeled inside this table, so BANC has no overlay files.
 - A read of `compartment` returns a dictionary (factor) column.
 - Over 2 GB.
 - Read ids as text (README, "Identifiers").
+- `soma` here is a label on the skeleton (nodes within 5 um of the root, along the skeleton). The paper's cell body counts for Figure 3 also take DCVs within 10 um of the root in a straight line; they are per neuron in `banc_888_compartment_measures.csv.gz`. Cell body DCV counts and densities of Tables S1 and S2 come from the cell body mask.

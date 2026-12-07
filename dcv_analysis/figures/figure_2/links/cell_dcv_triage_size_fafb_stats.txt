@@ -2,7 +2,7 @@ Date: 2026-11-26
 producer: o2/fig2_step3/class_size_density.py --dataset fafb --by-call --slot-in 1.45 --height-in 1.3
 family: fafbcellsp (diameter source: the step-1 shards, the fit outline)
 counts: data/dcv_new/fig2_triage_diam_counts_fafb.csv
-label tables: ["/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models/fafb/np_calls_merged.parquet"]; scorer all; labelled DCVs 5338716; found in the shards 5338716
+label tables: ["$DCV_SSL_DATA1/fig2_final3/triage_models/fafb/np_calls_merged.parquet"]; scorer all; labelled DCVs 5338716; found in the shards 5338716
 detections drawn: 5338716
 bandwidth_log10: 0.00371 (Silverman per dataset: {'banc': 0.0031300377972797513, 'fafb': 0.0037070014609058345}; datasets used: ['banc', 'fafb'])
 x range nm: 45.2 to 138.8

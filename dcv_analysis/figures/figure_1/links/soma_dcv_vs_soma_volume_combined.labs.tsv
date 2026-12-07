@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"Soma NP-DCV density tracks soma size in both connectomes"
-"subtitle"	"The size control for the metric survey below it (c): a metric that correlates with DCV density must beat this baseline before it is read as biology. Both volumes are in cubic micrometers, from each connectome's soma segmentation. Hexagon shade: number of neurons (darker = more), log scale. Black line: least-squares fit on log axes; dashed gold-brown: that connectome's NP-DCV threshold; dotted: its 1st-99th percentiles of soma NP-DCV density (NP-DCV volume / soma volume). FAFB BANC"
+"title"	"Cell body NP-DCV density tracks cell body size in both connectomes"
+"subtitle"	"The size control for the metric survey below it (c): a metric that correlates with DCV density must beat this baseline before it is read as biology. Both volumes are in cubic micrometers, from each connectome's cell body segmentation. Hexagon shade: number of neurons (darker = more), log scale. Black line: least-squares fit on log axes; dashed gold-brown: that connectome's NP-DCV threshold; dotted: its 1st-99th percentiles of cell body NP-DCV density (NP-DCV volume / cell body volume). FAFB BANC"
 "caption"	

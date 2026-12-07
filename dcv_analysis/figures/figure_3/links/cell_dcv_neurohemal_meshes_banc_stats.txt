@@ -1,0 +1,7 @@
+BANC v888 meshes of the neurohemal cohort over the cord
+-------------------------------------------------------
+Date: 2026-12-05 19:50:10
+
+Two tiles per type. Grey, the cord's tissue outline (bancr::banc.surf) and neuropil (banc_vnc_neuropil.surf); black, neuron meshes; amber, NP-DCVs; blue, DCVs called 5-HT (triage calls).
+Neurons (segments): DNg28 2 (3), EN27X010 5 (5), ENXXX012 4 (4); the right DNg28 neuron is two segments, pooled. DCVs drawn: DNg28 21316, EN27X010 116323, ENXXX012 25154.
+Views: dorsal (fly's left on the left, anterior up) and side (dorsal right, anterior up).

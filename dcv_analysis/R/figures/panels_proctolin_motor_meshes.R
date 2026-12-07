@@ -152,7 +152,7 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
     subtitle = paste("DCV-rich BANC motor cell types whose effector is the pharynx, neck or wing",
                      "(meshes; neurons colored by body part; types named in bold). One scale for the three tiles",
                      "(scale bar, 100 um), each centered on its neurons; in the wing tile, processes that run further laterally leave the frame. Pharynx and wing are cut at y = 325,000 nm so each",
-                     "neuron is drawn in the block of its soma; pharynx and neck, front view; wing, nerve-cord view; neck motor neurons",
+                     "neuron is drawn in the block of its cell body; pharynx and neck, front view; wing, nerve-cord view; neck motor neurons",
                      "are uncut, with brain and nerve-cord neuropils in grey. Types are DCV-rich, not shown to express proctolin."),
     theme = theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold"),
                   plot.subtitle = element_text(size = pt_theme(HOUSE_PT$text))))

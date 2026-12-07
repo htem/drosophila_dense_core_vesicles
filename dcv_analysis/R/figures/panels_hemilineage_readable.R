@@ -405,18 +405,18 @@ build_hemilineage_combined <- function() {
       patchwork::plot_layout(widths = c(3, 1), guides = "collect")
   p <- p + patchwork::plot_annotation(
       theme = theme_house(legend = "bottom"),
-      title = "Soma NP-DCV density by hemilineage, both connectomes",
+      title = "Cell body NP-DCV density by hemilineage, both connectomes",
       subtitle = paste0("Top ", N_TOP, " and bottom ", N_BOT, " hemilineages per panel by ",
-                        "median soma NP-DCV density (n ≥ ", N_MIN, "), FAFB central brain | BANC ",
+                        "median cell body NP-DCV density (n ≥ ", N_MIN, "), FAFB central brain | BANC ",
                         "central brain | BANC nerve cord | BANC nerves; fill = region (central brain, gnathal ganglion, nerve cord). ",
-                        "Dashed gold-brown: NP-DCV threshold for that facet's measurement; no threshold on the nerve facet. Dotted: that connectome's 1st-99th percentiles of soma NP-DCV density (soma facets only). Densities are NOT comparable between ",
+                        "Dashed gold-brown: NP-DCV threshold for that facet's measurement; no threshold on the nerve facet. Dotted: that connectome's 1st-99th percentiles of cell body NP-DCV density (cell body facets only). Densities are NOT comparable between ",
                         "datasets in absolute terms (~4x scale difference), which is why the ",
                         "x scales are free and no hemilineage is compared across panels. Axis ",
                         "clipped at the 0.2nd percentile; ", n_below, " neurons fall below ",
                         "the view but are included in every violin and box. Black dots: neurons ",
                         "with protein-level peptide evidence. ",
                         "THE FOURTH PANEL IS A DIFFERENT MEASUREMENT: nerve neurons are afferent or ",
-                        "efferent and have no soma in the volume, so soma DCV is undefined for all of ",
+                        "efferent and have no cell body in the volume, so cell body DCV is undefined for all of ",
                         "them; BANC nerves are shown on neuropeptidergic whole-cell DCVs per micrometer of cable ",
                         "instead, with no DCV-rich cut (none is fitted on that measure). Left and right copies of a nerve are pooled. ",
                         "Nerves with n ≥ ", NERVE_N_MIN, " are drawn, colored by region: gnathal ganglion for the ",
@@ -454,7 +454,7 @@ main <- function() {
   # the per-row neuron counts that the labels no longer carry
   .k <- res_c$keep %>% arrange(panel, desc(md))
   writeLines(c(paste("Date:", Sys.Date()), "Producer: R/figures/panels_hemilineage_readable.R",
-               "soma_dcv_hemilineage_top_combined: neurons per row (n) and median density (md; soma facets DCV volume / soma volume, nerve facet DCVs per um cable).",
+               "soma_dcv_hemilineage_top_combined: neurons per row (n) and median density (md; cell body facets DCV volume / cell body volume, nerve facet DCVs per um cable).",
                sprintf("%s\t%s\tn = %d\tmd = %s", .k$panel, .k$hemilineage, .k$n, signif(.k$md, 2))),
              "figures/figure_1/links/soma_dcv_hemilineage_top_combined_stats.txt")
   message("combined: ", res_c$n_avail, " hemilineages with n >= ", N_MIN)

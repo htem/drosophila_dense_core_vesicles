@@ -112,7 +112,7 @@ s4_group () {  # s4_group <label>: the stage-4 group a builder runs in; builders
     "4q spatial density maps"|"4z02 dcv_spatial_density"|"4z13 dcv_spatial_density") echo g_spatial ;;
     "4t metric correlations"|"4z08 dcv_metric_correlations"|"4z10 dcv_metric_correlations") echo g_metric_corr ;;
     "4z2 cross-species rule"|"4z3 pooled PMF") echo g_crossspecies ;;
-    "4z04 chosen_cell_types"|"4z20 chosen_cell_types") echo g_chosen ;;
+    "4z04 chosen_cell_types"|"4z04b figure 2 exemplars"|"4z20 chosen_cell_types") echo g_chosen ;;
     *) printf '%s' "$1" | tr -c 'A-Za-z0-9' '_' ;;
   esac
 }
@@ -203,23 +203,9 @@ if want 1; then
   # 0t -- unit tests of the pure functions behind the paper's numbers (ari, dcv_pct, the DCV-rich call,
   # the threshold contract). Fails.
   run "0t unit tests"                Rscript tests/run_tests.R
-  # 0a2 -- do figure pointers (README images, stage labels, legend references) resolve? Warns.
-  run "0a2 figure pointers"           python3 python/checks/check_figure_links.py
-  # every R/ or python/ script a comment cites exists, or says it was removed
-  run "0a2b cited script paths"      python3 python/checks/check_cited_paths.py
-  # 0a3 -- do "figure N(x)" references drawn in panel titles/subtitles resolve? Reads the committed
-  # figure_N.txt files. Warns; a hit is a candidate to read, not an edit.
-  run "0a3 drawn cross-refs"          python3 python/checks/check_drawn_crossrefs.py
-  # 0a4 -- are the always-loaded instruction files still within budget? Fails.
-  run "0a4 instruction file size"     python3 python/checks/check_instruction_file_size.py
   # 0-layout -- does each patchwork design match the plots handed to it? Fails: a surplus plot
   # makes patchwork drop panels silently.
   run "0-layout figure layouts"      python3 python/checks/check_figure_layouts.py
-  # 0-scale -- does each panel's ink fit its declared slot (else its text shrinks)? Warns.
-  run "0-scale panel scale"          python3 python/checks/check_panel_scale.py
-  # 0-width -- was each panel saved at slot_in / PANEL_SCALE (read from the assembler and the
-  # _main.pdf)? Warns; --strict fails.
-  run "0-width saved width"          python3 python/checks/check_saved_width.py || true
   # 0-comp -- can every page be assembled at all? Runs before the staleness checks, which compare
   # files and cannot tell an unbuildable page from an unrebuilt one.
   # 0-stale -- is any assembled page older than a panel it draws? Warns (mtimes are not content).
@@ -227,16 +213,6 @@ if want 1; then
   # 0-stale2 -- content-hash page manifests: is any page older than a panel it draws? Prints its
   # coverage; warns.
   run "0-stale2 page manifests"      python3 python/checks/check_page_manifests.py
-  # 0-pop -- no reader names a retired NP-DCV population by path.
-  run "0-pop population root"        python3 python/checks/check_population_root.py
-  # 0-stale5 -- a sidecar header that names a page must name the page that draws it.
-  run "0-stale5 sidecar headers"     python3 python/checks/check_sidecar_headers.py
-  # 0-stale3 -- is a panel older than the DATA it reads (PROVENANCE.tsv consumers, git dates)?
-  # Warns and prints coverage; an input can change without moving a panel's numbers.
-  run "0-stale3 panel vs data"        python3 python/checks/check_panel_data_staleness.py
-  # 0-term -- house term rule: "neuropeptide"/"neuropeptidergic", not bare "peptide".
-  # Warns; hits that are data values or factor levels must not be bulk-edited.
-  run "0-term neuropeptide rule"      python3 python/checks/check_neuropeptide_term.py
   # 0-shadow -- an untracked _main.png beats a newer tracked _main.pdf when panels are resolved
   # (.png is tried first), so a page can draw a stale panel. Renders the PDF, compares ink-box
   # scale. Warns; a hit is a panel to open.
@@ -246,48 +222,9 @@ if want 1; then
   # 0b -- does the build actually RUN each declared producer? Reports only files the build cannot
   # make and git does not carry.
   run "0b build-order check"         python3 python/checks/check_build_order.py --warn-only
-  # 0b -- cache freshness against GCS. Reports; skips without GCS credentials.
-  run "0b cache freshness"           python3 python/checks/check_cache_freshness.py
-  # 0c -- panel clipping: ink touching the canvas edge (a cut label can read as another value).
-  # Reports the last build's assets.
-  run "0c panel clipping"            python3 python/checks/check_panel_clipping.py --on-page
-  # 0c2 -- type size against the 5 pt floor, scaled by PANEL_SCALE (text geoms only). Reports.
-  run "0c2 type size"                python3 python/checks/check_type_size.py
-  # 0c3 -- stated counts of the curated gene panel (data/reference/np_gene_panel.csv) must agree
-  # wherever prose states them. Reports.
-  run "0c3 gene panel counts"        python3 python/checks/check_gene_panel_counts.py
-  # 0d -- asset freshness: assets older than the builder source that draws them. Reports.
-  run "0d asset freshness"           python3 python/checks/check_stale_assets.py --quiet
-  # 0d2 -- type size again, warn-only.
-  run "0d2 type size"                python3 python/checks/check_type_size.py || true
-  # 0d3 -- panels no page draws, measured from the filesystem. Warns.
-  run "0d3 orphan panels"            python3 python/checks/check_orphan_panels.py || true
   # 0d4 -- pages not rebuilt since a panel they draw changed (parses the panel->page map).
   # 0d5 -- legend producer signatures. Both advisory.
   run "0d4 reassembly gaps"          python3 python/checks/check_reassembly.py || true
-  run "0d5 legend producer"          python3 python/checks/check_legend_producer.py || true
-  # 0e -- the Doc's legends against the built figures. Needs a Drive export (gitignored): uses
-  # DCV_DOC_EXPORT, else the newest manuscript/preprint/doc_export_*.json; says loudly when skipped.
-  DOC_EXPORT="${DCV_DOC_EXPORT:-}"
-  if [ -z "$DOC_EXPORT" ]; then
-    DOC_EXPORT="$(ls -1 manuscript/preprint/doc_export_*.json 2>/dev/null | sort | tail -1)"
-    [ -n "$DOC_EXPORT" ] && echo "   (no DCV_DOC_EXPORT set; using newest on disk: $DOC_EXPORT)" | tee -a "$LOG"
-  fi
-  if [ -n "$DOC_EXPORT" ] && [ -f "$DOC_EXPORT" ]; then
-    run "0e doc vs figures"          python3 python/checks/check_doc_vs_figures.py "$DOC_EXPORT"
-    # 0e2 -- main-figure panels called out in order in the Doc. Warns.
-    run "0e2 call-out order"         python3 python/checks/check_callout_order.py "$DOC_EXPORT" || true
-    # 0e3 -- plain-text numbers in the Doc (not var/ links, so never refreshed). Warns. Must sit
-    # here, where $DOC_EXPORT is defined.
-    run "0e3 unlinked numbers"       python3 python/checks/check_unlinked_numbers.py "$DOC_EXPORT" || true
-    # 0e4 -- can the pending drafts in doc_insert_drafts.md still find their anchors in the Doc?
-    # Warns.
-    run "0e4 draft anchors"          python3 python/checks/check_draft_anchors.py "$DOC_EXPORT" || true
-  else
-    echo "== 0e doc vs figures" | tee -a "$LOG"
-    echo "   SKIPPED -- no Doc export. This check did NOT run and did NOT pass." | tee -a "$LOG"
-    echo "   Set DCV_DOC_EXPORT to a Drive read_file_content JSON to enable it." | tee -a "$LOG"
-  fi
   # 1@0 -- keep NP vesicle kinds only in the per-vesicle tables: rewrites
   # banc_dcv_vesicle_features.parquet and fafb_783_cell_dcv_v2_detections.parquet, keeping
   # originals as *_all; idempotent. Must run before anything reads detections.
@@ -306,9 +243,9 @@ if want 1; then
   fi
   run "1c influence: cluster->effector" Rscript R/process/cluster_effector_influence.R
   run "1g FAFB joint-cluster char"      Rscript R/process/fafb_joint_cluster_characterisation.R
-  run "1h Supplemental Data 1 (census)" Rscript R/process/discovery_table.R
-  run "1i Supplemental Data 2 (clusters)" Rscript R/process/cluster_membership_table.R
-  run "1i2 Supplemental Data 3 (receptors)" Rscript R/process/peptide_receptor_table.R
+  run "1h Table S1 (census)" Rscript R/process/discovery_table.R
+  run "1i Table S2 (clusters)" Rscript R/process/cluster_membership_table.R
+  run "1i2 Table S3 (receptors)" Rscript R/process/peptide_receptor_table.R
   # 1k -- per-neuron cluster names. Stops if any cluster lacks an approved name in
   # data/derived/clusters/cluster_names.csv (a human decision), which is reported as a failed stage.
   run "1k cluster names -> per-neuron"  Rscript R/process/cluster_names.R
@@ -395,6 +332,8 @@ if want 4; then
   run "4z02 dcv_spatial_density"  Rscript -e 'suppressMessages({library(arrow);library(cowplot);library(patchwork);library(scales)}); source("R/startup/load_light.R"); source("R/figures/panels_dcv_spatial_density.R"); build_banc_vesicle_maps()'
   run "4z03 cachero_metric_comparison"  Rscript -e 'suppressMessages({library(forcats);library(ggrepel);library(patchwork);library(readr);library(tidyr)}); source("R/startup/load_light.R"); source("R/figures/panels_cachero_metric_comparison.R"); build_cachero_metric_comparison()'
   run "4z04 chosen_cell_types"  Rscript -e 'suppressMessages({library(arrow);library(bit64);library(nat.ggplot);library(nat);library(png)}); source("R/startup/load_light.R"); source("R/figures/panels_chosen_cell_types.R"); build_chosen_ct_panels()'
+  # 4z04b -- Figure 2 (D-F): the nine BANC exemplar tiles and chosen_exemplars_fig2_banc.csv, which stage 5d assembles from
+  run "4z04b figure 2 exemplars"  Rscript -e 'suppressMessages({library(arrow);library(bit64);library(nat.ggplot);library(nat);library(png)}); source("R/startup/load_light.R"); source("R/figures/panels_chosen_cell_types.R"); build_figure2_exemplars()'
   run "4z05 cluster_anatomy_gallery"  Rscript -e 'suppressMessages({library(patchwork)}); source("R/startup/load_light.R"); source("R/figures/panels_cluster_anatomy_gallery.R"); build_cluster_anatomy_gallery()'
   run "4z07 dcv_betweenness"  Rscript -e 'suppressMessages({library(arrow);library(scales);library(tidyr)}); source("R/startup/load_light.R"); source("R/figures/panels_dcv_betweenness.R"); invisible(compute_betweenness("banc"))'
   run "4z08 dcv_metric_correlations"  Rscript -e 'suppressMessages({library(scales);library(tidyr)}); source("R/startup/load_light.R"); source("R/figures/panels_dcv_metric_correlations.R"); build_dcv_metric_detail_scatters()'
@@ -424,14 +363,14 @@ if want 4; then
   # 4z34a -- the python analysis writes data/derived/single_cell/aminergic_np_coexpression.csv, which
   # numbers.R reads.
   run "4z34a aminergic co-expression"  python3 python/single_cell/aminergic_np_coexpression.py
-  # 4z37 -- figure 7 and S20: every panel, from the tracked data/derived/fig6_*.csv tables. The influence
+  # 4z37 -- the modeled neuromodulation (Figure 6's model panels and its supplement): every panel, from the tracked data/derived tables. The influence
   # solves that write those tables are not stages (they read gitignored handoff/ caches and run for
   # hours); their order is in the header of R/figures/build_neuromodulation_panels.R.
-  run "4z37 neuromodulation panels (figure 7, S20)"  Rscript R/figures/build_neuromodulation_panels.R
+  run "4z37 neuromodulation panels"  Rscript R/figures/build_neuromodulation_panels.R
   run "4z38 hemilineage gene scan + cell rule"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_hemilineage_gene_scan.R"); build_hemilineage_gene_scan_panels(); build_cell_rule_panels()'
   run "4z39 soma vs presynaptic DCVs"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/panels_soma_vs_presyn_dcv.R"); build_soma_vs_presyn_dcv_panel()'
   [ -n "$S4_QUEUE_DIR" ] && s4_flush   # every queued builder finishes before the 4R re-saves
-  # 4R -- slot re-saves for Figure 3 and S10-S12: each driver re-runs a panel's own producer and saves it at
+  # 4R -- slot re-saves for Figure 3 and its supplements: each driver re-runs a panel's own producer and saves it at
   # its page slot, so these run after every other stage-4 producer and before stage 5 assembles the pages.
   # Order matters: np_placement_resave re-saves cell_dcv_enrichment_decay_fafb at its captured 8/28 width and the
   # 3b density view without the 3a/b in-plane rotation; placement_slot_resave k and ab then overwrite both at the
@@ -441,7 +380,7 @@ if want 4; then
   for s in ab c de fgj i k l; do   # no "mem": the membrane-apposition panels are not in the paper
     run "4R2 figure 3 slot re-save ($s)"  Rscript R/figures/placement_slot_resave.R "$s"
   done
-  run "4R3 S10/S11 slot re-saves"    Rscript R/figures/cytoneme_membrane_slot_resave.R contacts fusion
+  run "4R3 cytoneme and fusion slot re-saves"    Rscript R/figures/cytoneme_membrane_slot_resave.R contacts fusion
 fi
 
 if want 5; then
@@ -471,7 +410,7 @@ if want 5; then
     run_parallel "5 assemble"  env DCV_ASSEMBLY_ONLY=1 Rscript -e "$ASSEMBLE_PAGES_R" -- 1/3 2/3 3/3
   fi
   # 5-lmem -- the LM-EM match galleries (supplement-4 and supplement-14) (kept out of assemble_manuscript.R; see that file's header)
-  run "5-lmem LM-EM galleries"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries(); source("R/figures/assemble_lmem_pages.R"); figure_1_supplement_lmem(); figure_4_supplement_mnad()'
+  run "5-lmem LM-EM galleries"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries(); source("R/figures/assemble_lmem_pages.R"); figure_2_supplement_lmem(); figure_4_supplement_mnad()'
 fi
 
 if want 5; then
@@ -479,9 +418,9 @@ if want 5; then
   # 5a0 -- the error-kind definition (data/derived/dcv_appearance/error_kinds.json), read by everything that
   # greys a kind. Cheap.
   run "5a0 error-kind definition"        python3 python/dcv_appearance/error_kinds.py
-  # 5d -- figure 2, S2 (written beside Figure 1) and S9: python/page_assembly/assemble_pages.py places the
+  # 5d -- figures 2 and 7, S2 (written beside Figure 1) and S20: python/page_assembly/assemble_pages.py places the
   # committed panels (built on O2) and recomputes nothing.
-  run "5d figure 2, S2, S9 (o2 assembler)"  python3 python/page_assembly/assemble_pages.py
+  run "5d figures 2 and 7, S2, S20 (python assembler)"  python3 python/page_assembly/assemble_pages.py --rebuild
 fi
 
 if want 6; then

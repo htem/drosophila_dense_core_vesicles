@@ -104,8 +104,8 @@ pa <- ggplot(t, aes(x, ext)) + theme_house(legend = "none") +
   stat_note(.pm(sprintf("%d types", nrow(t)), rho_a$estimate, rho_a$p.value), parse = TRUE, x = 0.97, y = 0.03,
             hjust = 1, vjust = 0, drawn_pt = HOUSE_PT$text) +
   labs(title = "Extrasynaptic against presynaptic NP-DCV load, by cell type (FAFB)",
-       subtitle = sprintf(paste("Type medians (soma DCV-rich brain-intrinsic types, >= 3 neurons, %d types). y: NP-DCVs > 1 um",
-         "from every own presynapse per um of that cable; x: NP-DCVs <= 1 um per um of presynaptic cable; soma excluded.",
+       subtitle = sprintf(paste("Type medians (cell body DCV-rich brain-intrinsic types, >= 3 neurons, %d types). y: NP-DCVs > 1 um",
+         "from every own presynapse per um of that cable; x: NP-DCVs <= 1 um per um of presynaptic cable; cell body excluded.",
          "Line: robust MM fit, slope %.2f. Gold: residual CI above 0, top decile (%d types), solid if also in BANC's top",
          "quartile (%d). Diamonds, not fitted: neurosecretory types and SIFa (DNc01, DNc02). Circles: clock types, EL."),
          nrow(t), coef(f)[2], ncand, nrep),
@@ -230,10 +230,10 @@ write_stat_sidecar_asc(stub(nm_d), "S11v2 d: axonal calibre-matched enhancement 
 # f: s-LNv_b fusion sites, docked DCVs and model NP-DCVs by band, against calibre-matched cable on the same neuron
 FLOOR <- 1 / 8
 BANDS_F <- c(az = "\u2264 0.2", peri = "0.2\u20131", extra = "> 1")
-ARMS <- c(omega = "fusion", docked = "docked", model_np_dcv = "detected DCV")
+ARMS <- c(omega = "fusion", docked = "docked", model_np_dcv = "NP-DCV")
 PRIMARY <- c(omega = "matched_omega", docked = "matched_docked", model_np_dcv = "matched_model_np_dcv")
-COLS_F <- c(fusion = INK, docked = CM, `detected DCV` = unname(paper_col("dcv_em")))
-SHAPES_F <- c(fusion = 21, docked = 24, `detected DCV` = 22)
+COLS_F <- c(fusion = INK, docked = CM, `NP-DCV` = unname(paper_col("dcv_em")))
+SHAPES_F <- c(fusion = 21, docked = 24, `NP-DCV` = 22)
 po_f <- readr::read_csv("data/derived/presynapse/slnv_fusion_bands_pooled.csv", show_col_types = FALSE)
 pn_f <- readr::read_csv("data/derived/presynapse/slnv_fusion_bands_per_neuron.csv", show_col_types = FALSE,
                         col_types = readr::cols(root_783 = "c"))
@@ -242,6 +242,7 @@ pick_f <- function(d) {
   d$armf <- factor(ARMS[d$arm], levels = ARMS); d$bandf <- factor(BANDS_F[d$band], levels = BANDS_F); d
 }
 P <- pick_f(po_f); N <- pick_f(pn_f); P0 <- P
+NF <- vapply(names(ARMS), function(a) format(max(P0$n_points[P0$arm == a]), big.mark = ","), "")   # points per arm, for the subtitle
 # Omega and docked tags are CATMAID skeleton-node tags (~0.3 um from the vesicle), so the
 # <= 0.2 um band cannot be resolved for them; drop those two points (NP-DCV kept). P0 keeps them for the stats.
 P <- P[!(P$arm %in% c("omega", "docked") & P$band == "az"), ]
@@ -269,15 +270,16 @@ pf <- ggplot(P, aes(xpos, y, colour = armf, fill = armf, shape = armf)) + theme_
   scale_y_log10(breaks = c(0.125, 0.25, 0.5, 1, 2, 4, 8),
                 labels = c("\u2264 0.125", "0.25", "0.5", "1", "2", "4", "8"), limits = c(FLOOR, 10)) +
   logticks_paper(sides = "l") +
-  labs(title = "s-LNv_b fusion sites by band, against calibre-matched cable (FAFB)",
-       subtitle = paste("7 neurons; 59 fusion sites, 89 docked DCVs, 14,543 detected DCVs. Obs./exp. against positions on the same",
+  labs(title = "s-LNv fusion sites by band, against calibre-matched cable (FAFB)",
+       subtitle = paste(sprintf("%d neurons; %s fusion sites, %s docked DCVs, %s NP-DCVs.", max(P0$n_neurons), NF[["omega"]], NF[["docked"]], NF[["model_np_dcv"]]),
+         "Obs./exp. against positions on the same",
          "neuron in the same SWC-label x calibre-decile stratum with the arm's radial geometry; pooled sum O / sum E, 95%",
          "bootstrap over neurons; small points: neurons. Open: expectation < 2, count printed (fusion)."),
        x = "\u00b5m from presynapse", y = "observed / expected") + NOGRID
 nm_f <- "cell_dcv_s12v2_slnv_fusion_bands_fafb"
 save_panel(pf, nm_f, sw(3), hm(ROW_IN[["r2"]]) + 1.3, fig = FIG, h_main = hm(ROW_IN[["r2"]]))
 fl <- P0 |> mutate(lowE = E < 2) |> arrange(armf, bandf)
-write_stat_sidecar_asc(stub(nm_f), "S11v2 f: s-LNv_b fusion sites, docked DCVs and NP-DCVs by band vs calibre-matched cable", c(
+write_stat_sidecar_asc(stub(nm_f), "S11v2 f: s-LNv fusion sites, docked DCVs and NP-DCVs by band vs calibre-matched cable", c(
   "Source: data/derived/presynapse/slnv_fusion_bands_pooled.csv, _per_neuron.csv (az_cut_um 0.2; null_geom matched_<arm>)",
   sprintf("%s, %s um: n points %d, O %d, E %.2f, O/E %.2f [%.2f, %.2f], P(enrich) %.3f, P(deplete) %.3f, neurons O/E > 1: %s of %s%s",
           fl$armf, fl$bandf, fl$n_points, as.integer(fl$O), fl$E, fl$OE, fl$lo, fl$hi, fl$p_enrich, fl$p_deplete,

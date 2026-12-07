@@ -71,16 +71,22 @@ AXIS_TITLE_MAX_LINES <- 2
 # where one line is too short.
 # The unit string alone, for axes whose quantity words differ (left-/right-hemisphere, FAFB/BANC, parent-soma):
 # one spelling of the unit on every page.
-UNIT_SOMA_DCV <- "(DCV volume / soma volume)"
-AXIS_SOMA_DCV <- paste("soma DCV density", UNIT_SOMA_DCV)
+UNIT_SOMA_DCV <- "(DCV volume / cell body volume)"
+AXIS_SOMA_DCV <- paste("cell body DCV density", UNIT_SOMA_DCV)
 # The DCV-rich threshold is fitted on soma NP-DCV density: every axis that draws the cut
 # carries this metric and these titles, so the line and the axis are one metric.
 # One title, two lines, everywhere: line 1 the quantity, line 2 the unit.
 # axis_soma_np_dcv("left") / ("FAFB") / ("parent-soma", soma = FALSE) keep a side, dataset or parent prefix on line 1.
 # wrap_axis_titles() keeps a title whose second line is exactly this unit as written (see rewrap()).
-UNIT_SOMA_NP_DCV <- "(NP-DCV / soma volume)"
-axis_soma_np_dcv <- function(prefix = NULL, soma = TRUE)
-  paste0(paste(c(prefix, if (soma) "soma", "NP-DCV density"), collapse = " "), "\n", UNIT_SOMA_NP_DCV)
+UNIT_SOMA_NP_DCV <- "(NP-DCV / cell body volume)"
+# unit_stack = TRUE breaks the unit line after the slash (three lines, against the two-line rule): only for a y axis that is
+# shorter than the 27-character unit line and cannot be made taller (the afferent wiring panels).
+# one_line = TRUE puts the unit on the quantity's line, joined by a no-break space so that wrap_axis_titles() keeps it whole
+# (its character estimate would split a 52-character title that the drawn text fits): only for an x axis wide enough
+# to hold it, checked on the PNG (Figure 2 C, the BANC super-class densities).
+axis_soma_np_dcv <- function(prefix = NULL, soma = TRUE, unit_stack = FALSE, one_line = FALSE)
+  paste0(paste(c(prefix, if (soma) "cell body", "NP-DCV density"), collapse = " "), if (one_line) "\u00a0" else "\n",
+         if (unit_stack) sub(" / ", " /\n", UNIT_SOMA_NP_DCV, fixed = TRUE) else UNIT_SOMA_NP_DCV)
 AXIS_SOMA_NP_DCV <- axis_soma_np_dcv()
 
 wrap_axis_titles <- function(p, width_in, height_in, base_size = 11, one_line = TRUE) {
@@ -177,7 +183,12 @@ wrap_axis_titles <- function(p, width_in, height_in, base_size = 11, one_line = 
     if (is.null(s) || !is.character(s) || length(s) != 1 || is.na(s) || !nzchar(s)) return(s)
     flat <- gsub("\n", " ", s)
     # The shared soma NP-DCV title (axis_soma_np_dcv()) is already in its two-line form: keep it as written.
-    if (identical(strsplit(s, "\n", fixed = TRUE)[[1]][-1], UNIT_SOMA_NP_DCV)) return(s)
+    # (and its three-line unit_stack form: the last two lines joined are the unit)
+    .ln <- strsplit(s, "\n", fixed = TRUE)[[1]]
+    if (length(.ln) >= 2 && (identical(.ln[length(.ln)], UNIT_SOMA_NP_DCV) ||
+                             identical(paste(utils::tail(.ln, 2), collapse = " "), UNIT_SOMA_NP_DCV))) return(s)
+    # Its one-line form (axis_soma_np_dcv(one_line = TRUE)) is kept as written too: the builder checked that it fits.
+    if (length(.ln) == 1 && endsWith(s, paste0("\u00a0", UNIT_SOMA_NP_DCV))) return(s)
     # A title stacked by hand on three or more lines is kept as written (the NP-DCV unit line is longer than
     # some short panels). The builder owns it: open the PNG.
     if (.one_line && length(strsplit(s, "\n", fixed = TRUE)[[1]]) >= 3) return(s)
@@ -237,7 +248,9 @@ wrap_axis_titles <- function(p, width_in, height_in, base_size = 11, one_line = 
       if (length(lines) == 2 && all(nchar(lines) <= chars(run * 0.98)))
         message(sprintf("wrap_axis_titles: the %s title takes two lines (allowed) -- \"%s\"", ax,
                         paste(lines, collapse = " / ")))
+      # (not for axis_soma_np_dcv(one_line = TRUE): its builder read the PNG, and this estimate is ~20% short at house text size)
       if (length(lines) && length(lines) < 3 && nzchar(lab) &&
+          !endsWith(lab, paste0("\u00a0", UNIT_SOMA_NP_DCV)) &&
           any(nchar(lines) > chars(run * 0.98)))
         warning(sprintf(paste0("wrap_axis_titles: axis_one_line = TRUE but the %s title is %d ",
                                "characters and only about %d fit the %.2f in run -- \"%s\" will ",

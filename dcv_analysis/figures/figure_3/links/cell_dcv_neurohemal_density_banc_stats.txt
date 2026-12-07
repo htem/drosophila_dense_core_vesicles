@@ -1,0 +1,248 @@
+Neurohemal cohort (BANC v888): NP-DCVs in the neuropil, cell body rind and at the tissue surface
+------------------------------------------------------------------------------------------------
+Date: 2026-12-05 19:50:13
+
+Cable split: skeleton cable outside the soma (12 um); surface = outside the neuropil and within 3 um of the tissue surface; rind = outside
+the neuropil and deeper. NP-DCV = triage call. Values: median over neurons (range). Calibre-matched = observed / expected NP-DCVs on surface
+cable against the same neuron's neuropil cable of the same radius decile.
+
+DNg28: n = 2 neurons (left 1, right 1)
+  cable um: arbor 6180 (5500 to 6860), neuropil 1290 (995 to 1580), rind 1040 (975 to 1110), surface 2760 (2690 to 2840); surface share of arbor 0.45 (0.41 to 0.49)
+  surface cable in the cord um 1800 (1710 to 1880), of it on the dorsal side 1790 (1710 to 1870); in the brain 969 (959 to 978)
+  surface cable with no cell body between it and the exterior (5 um): share 0.83 (0.82 to 0.84); with cell bodies beneath (10 um): share 0.87 (0.87 to 0.88)
+  cord cable outside the neuropil: median depth under the tissue surface um 0.87 (0.83 to 0.9); share within 3 um 0.99 (0.99 to 0.99)
+  NP-DCVs: neuropil 268 (197 to 340), rind 1240 (1010 to 1460), surface 6120 (4400 to 7830); share of arbor NP-DCVs on surface 0.55 (0.54 to 0.57)
+  NP-DCVs per um: neuropil 0.21 (0.2 to 0.21), rind 1.2 (1 to 1.3), surface 2.2 (1.6 to 2.8); per um3 neuropil 0.26 (0.24 to 0.28), surface 1.3 (0.96 to 1.7)
+  calibre-matched surface / neuropil 5.1 (4.7 to 5.6); above 1 in 2 of 2 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 5.3 (5 to 5.7), 5 um 4.9 (4.5 to 5.4); median-radius calibre 4.8 (3.9 to 5.7)
+  boutons per 100 um: neuropil 8.8 (8.4 to 9.1), surface 5.2 (4.8 to 5.6); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 0), surface 2.5 (2 to 3)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.24 (0.041 to 0.43), surface 0.38 (0.3 to 0.46); packets per 100 um neuropil 0.21 (0.1 to 0.32), surface 1.8 (1.6 to 2)
+  detected presynaptic sites: neuropil 94.5 (54 to 135), surface 47.5 (45 to 50); per um neuropil 0.07 (0.054 to 0.085), surface 0.017 (0.017 to 0.018)
+
+EN27X010: n = 5 neurons (left 3, right 2)
+  cable um: arbor 2820 (2620 to 3470), neuropil 1970 (1610 to 2440), rind 749 (528 to 815), surface 214 (116 to 330); surface share of arbor 0.062 (0.044 to 0.12)
+  surface cable in the cord um 214 (116 to 330), of it on the dorsal side 214 (116 to 330); in the brain 0 (0 to 0)
+  surface cable with no cell body between it and the exterior (5 um): share 0.7 (0.64 to 0.81); with cell bodies beneath (10 um): share 0.63 (0.56 to 0.96)
+  cord cable outside the neuropil: median depth under the tissue surface um 6.4 (5.2 to 8.6); share within 3 um 0.21 (0.18 to 0.29)
+  NP-DCVs: neuropil 2260 (1660 to 3530), rind 1190 (232 to 1790), surface 598 (196 to 713); share of arbor NP-DCVs on surface 0.11 (0.05 to 0.24)
+  NP-DCVs per um: neuropil 1 (0.93 to 1.8), rind 1.5 (0.29 to 3.4), surface 1.8 (0.91 to 5.8); per um3 neuropil 1.4 (1.3 to 2.1), surface 1.6 (0.91 to 4.4)
+  calibre-matched surface / neuropil 0.9 (0.67 to 1.9); above 1 in 2 of 5 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 1 (0.8 to 1.5), 5 um 0.79 (0.59 to 1.5); median-radius calibre 0.83 (0.65 to 1.9)
+  boutons per 100 um: neuropil 6.9 (6.6 to 7.5), surface 5.1 (4.8 to 8.9); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 1), surface 1 (1 to 8)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.37 (0.29 to 0.43), surface 0.3 (0.24 to 0.43); packets per 100 um neuropil 0.95 (0.86 to 1.9), surface 1.5 (0.73 to 3.4)
+  detected presynaptic sites: neuropil 68 (45 to 84), surface 1 (0 to 3); per um neuropil 0.034 (0.028 to 0.04), surface 0.0047 (0 to 0.022)
+
+ENXXX012: n = 4 neurons (left 1, right 2, unassigned 1)
+  cable um: arbor 1160 (535 to 1750), neuropil 257 (189 to 362), rind 105 (77.2 to 207), surface 759 (104 to 1430); surface share of arbor 0.53 (0.15 to 0.84)
+  surface cable in the cord um 759 (104 to 1430), of it on the dorsal side 758 (104 to 1420); in the brain 0 (0 to 0)
+  surface cable with no cell body between it and the exterior (5 um): share 0.86 (0.81 to 0.88); with cell bodies beneath (10 um): share 1 (0.99 to 1)
+  cord cable outside the neuropil: median depth under the tissue surface um 1.9 (1.3 to 4.4); share within 3 um 0.75 (0.33 to 0.95)
+  NP-DCVs: neuropil 494 (226 to 563), rind 259 (38 to 414), surface 2100 (81 to 4750); share of arbor NP-DCVs on surface 0.54 (0.081 to 0.88)
+  NP-DCVs per um: neuropil 1.7 (1.1 to 2.3), rind 1.9 (0.38 to 3.8), surface 2 (0.78 to 3.3); per um3 neuropil 1 (0.69 to 1.4), surface 1.4 (0.58 to 2.1)
+  calibre-matched surface / neuropil 1.1 (0.46 to 2.6); above 1 in 2 of 4 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 1 (0.5 to 2.7), 5 um 0.98 (0.43 to 2.6); median-radius calibre 1 (0.45 to 2.6)
+  boutons per 100 um: neuropil 6.6 (5.5 to 7), surface 7.5 (4.8 to 9.6); NP-DCVs per bouton (neuron medians): neuropil 2 (1 to 3), surface 3 (1 to 5)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.35 (0.34 to 0.47), surface 0.23 (0 to 0.29); packets per 100 um neuropil 1.8 (0.94 to 2.1), surface 1.2 (0 to 2)
+  detected presynaptic sites: neuropil 17.5 (11 to 30), surface 40.5 (2 to 82); per um neuropil 0.061 (0.044 to 0.14), surface 0.042 (0.019 to 0.059)
+
+SEZ_NSC_CAPA: n = 2 neurons (left 1, right 1)
+  cable um: arbor 1660 (896 to 2420), neuropil 1040 (502 to 1590), rind 336 (197 to 475), surface 266 (189 to 343); surface share of arbor 0.18 (0.14 to 0.21)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 266 (189 to 343)
+  surface cable with no cell body between it and the exterior (5 um): share 0.78 (0.77 to 0.79); with cell bodies beneath (10 um): share 0.7 (0.67 to 0.72)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 1580 (716 to 2440), rind 1170 (313 to 2020), surface 712 (313 to 1110); share of arbor NP-DCVs on surface 0.21 (0.2 to 0.23)
+  NP-DCVs per um: neuropil 1.5 (1.4 to 1.5), rind 2.9 (1.6 to 4.3), surface 2.4 (1.7 to 3.2); per um3 neuropil 1.3 (1 to 1.6), surface 1.2 (0.86 to 1.6)
+  calibre-matched surface / neuropil 0.97 (0.82 to 1.1); above 1 in 1 of 2 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 0.99 (0.91 to 1.1), 5 um 1.1 (0.82 to 1.3); median-radius calibre 0.92 (0.78 to 1.1)
+  boutons per 100 um: neuropil 8.2 (8 to 8.5), surface 2.4 (1.1 to 3.8); NP-DCVs per bouton (neuron medians): neuropil 1.8 (1.5 to 2), surface 3.8 (2.5 to 5)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.24 (0.18 to 0.31), surface 0.21 (0.089 to 0.33); packets per 100 um neuropil 1.2 (1 to 1.4), surface 1.4 (0.53 to 2.3)
+  detected presynaptic sites: neuropil 39.5 (26 to 53), surface 2.5 (2 to 3); per um neuropil 0.043 (0.033 to 0.052), surface 0.0097 (0.0088 to 0.011)
+
+SEZ_NSC_Hugin: n = 4 neurons (left 2, right 2)
+  cable um: arbor 756 (589 to 888), neuropil 331 (207 to 411), rind 162 (149 to 224), surface 226 (205 to 272); surface share of arbor 0.32 (0.26 to 0.36)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 226 (205 to 272)
+  surface cable with no cell body between it and the exterior (5 um): share 0.76 (0.71 to 0.85); with cell bodies beneath (10 um): share 0.79 (0.71 to 0.82)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 208 (166 to 270), rind 476 (335 to 878), surface 263 (248 to 314); share of arbor NP-DCVs on surface 0.26 (0.21 to 0.35)
+  NP-DCVs per um: neuropil 0.76 (0.4 to 0.91), rind 2.9 (1.5 to 5.9), surface 1.2 (1.1 to 1.2); per um3 neuropil 0.72 (0.5 to 0.86), surface 1 (0.8 to 1.2)
+  calibre-matched surface / neuropil 1.3 (1.1 to 1.7); above 1 in 4 of 4 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 1.1 (0.99 to 1.4), 5 um 1.6 (1.3 to 1.9); median-radius calibre 1.2 (1.1 to 1.5)
+  boutons per 100 um: neuropil 8.4 (6.8 to 8.6), surface 3.4 (0.91 to 6.4); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 1), surface 1.8 (0 to 2.5)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.15 (0.048 to 0.16), surface 0.11 (0.073 to 0.33); packets per 100 um neuropil 0.4 (0.29 to 0.97), surface 0.96 (0.37 to 1.7)
+  detected presynaptic sites: neuropil 8 (6 to 17), surface 1 (0 to 4); per um neuropil 0.027 (0.023 to 0.041), surface 0.0037 (0 to 0.017)
+
+l_NSC: n = 9 neurons (left 5, right 4)
+  cable um: arbor 492 (370 to 625), neuropil 248 (135 to 435), rind 124 (112 to 222), surface 60.5 (57.7 to 112); surface share of arbor 0.15 (0.093 to 0.29)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 60.5 (57.7 to 112)
+  surface cable with no cell body between it and the exterior (5 um): share 0.68 (0.64 to 0.76); with cell bodies beneath (10 um): share 0.75 (0.7 to 0.83)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 106 (32 to 384), rind 41 (28 to 84), surface 25 (10 to 51); share of arbor NP-DCVs on surface 0.1 (0.062 to 0.26)
+  NP-DCVs per um: neuropil 0.37 (0.24 to 1.8), rind 0.27 (0.23 to 0.67), surface 0.37 (0.16 to 0.59); per um3 neuropil 0.83 (0.45 to 3), surface 0.71 (0.39 to 0.9)
+  calibre-matched surface / neuropil 0.78 (0.19 to 1.4); above 1 in 2 of 9 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 0.76 (0.15 to 1.6), 5 um 0.75 (0.19 to 1.4); median-radius calibre 0.64 (0.22 to 1.2)
+  boutons per 100 um: neuropil 5.5 (3 to 10), surface 0 (0 to 3.3); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 4.5), surface 0 (0 to 0.5)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.075 (0 to 0.6), surface 0 (0 to 0); packets per 100 um neuropil 0.25 (0 to 3.3), surface 0 (0 to 0)
+  detected presynaptic sites: neuropil 6 (1 to 16), surface 0 (0 to 1); per um neuropil 0.024 (0.0061 to 0.045), surface 0 (0 to 0.017)
+
+l_NSC_CRZ: n = 6 neurons (left 3, right 3)
+  cable um: arbor 1340 (1140 to 3320), neuropil 745 (516 to 2170), rind 456 (331 to 936), surface 188 (156 to 242); surface share of arbor 0.12 (0.055 to 0.21)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 188 (156 to 242)
+  surface cable with no cell body between it and the exterior (5 um): share 0.82 (0.74 to 0.89); with cell bodies beneath (10 um): share 0.51 (0.31 to 0.69)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 1660 (1110 to 2830), rind 526 (381 to 4170), surface 232 (181 to 539); share of arbor NP-DCVs on surface 0.11 (0.033 to 0.19)
+  NP-DCVs per um: neuropil 2.7 (0.51 to 3.6), rind 1.1 (0.88 to 4.5), surface 1.3 (0.98 to 2.7); per um3 neuropil 2.5 (0.59 to 3.7), surface 0.85 (0.59 to 1.8)
+  calibre-matched surface / neuropil 0.48 (0.31 to 0.98); above 1 in 0 of 6 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 0.32 (0.2 to 0.94), 5 um 0.47 (0.26 to 0.88); median-radius calibre 0.47 (0.3 to 0.88)
+  boutons per 100 um: neuropil 8.1 (6.4 to 9.5), surface 4.2 (2.1 to 4.5); NP-DCVs per bouton (neuron medians): neuropil 2 (0 to 9), surface 2.5 (0.5 to 5)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.58 (0.19 to 0.63), surface 0.32 (0.19 to 0.56); packets per 100 um neuropil 2.8 (0.28 to 4.5), surface 2.1 (0.59 to 3.1)
+  detected presynaptic sites: neuropil 107 (59 to 127), surface 3.5 (1 to 7); per um neuropil 0.11 (0.047 to 0.17), surface 0.021 (0.0041 to 0.036)
+
+l_NSC_DH31: n = 6 neurons (left 3, right 3)
+  cable um: arbor 1120 (1010 to 1240), neuropil 363 (261 to 397), rind 675 (592 to 815), surface 78.2 (56.6 to 141); surface share of arbor 0.071 (0.05 to 0.12)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 78.2 (56.6 to 141)
+  surface cable with no cell body between it and the exterior (5 um): share 0.77 (0.6 to 0.78); with cell bodies beneath (10 um): share 0.72 (0.61 to 0.86)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 170 (127 to 235), rind 616 (453 to 824), surface 105 (60 to 160); share of arbor NP-DCVs on surface 0.11 (0.062 to 0.17)
+  NP-DCVs per um: neuropil 0.51 (0.33 to 0.7), rind 0.9 (0.74 to 1.2), surface 1.2 (1 to 1.6); per um3 neuropil 0.61 (0.46 to 0.89), surface 0.76 (0.68 to 0.85)
+  calibre-matched surface / neuropil 1.2 (0.89 to 1.8); above 1 in 5 of 6 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 1.2 (0.94 to 2), 5 um 1.1 (0.77 to 1.6); median-radius calibre 1 (0.69 to 1.6)
+  boutons per 100 um: neuropil 8.1 (3.8 to 9.1), surface 0.86 (0 to 5.7); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 0), surface 1.5 (1 to 2)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.19 (0.13 to 0.37), surface 0 (0 to 0.24); packets per 100 um neuropil 0.78 (0.26 to 0.89), surface 0 (0 to 2.1)
+  detected presynaptic sites: neuropil 10.5 (3 to 32), surface 1 (1 to 1); per um neuropil 0.031 (0.011 to 0.085), surface 0.013 (0.0071 to 0.018)
+
+l_NSC_ITP: n = 9 neurons (left 4, right 5)
+  cable um: arbor 166 (120 to 542), neuropil 0 (0 to 306), rind 55.2 (31.4 to 127), surface 100 (64.8 to 105); surface share of arbor 0.59 (0.19 to 0.76)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 100 (64.8 to 105)
+  surface cable with no cell body between it and the exterior (5 um): share 0.77 (0.67 to 0.84); with cell bodies beneath (10 um): share 0.7 (0.64 to 0.81)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 104 (104 to 104), rind 516 (54 to 843), surface 544 (32 to 826); share of arbor NP-DCVs on surface 0.48 (0.17 to 0.54)
+  NP-DCVs per um: neuropil 0.34 (0.34 to 0.34), rind 12 (0.42 to 16), surface 6.2 (0.31 to 8.1); per um3 neuropil 0.49 (0.49 to 0.49), surface 4.3 (0.55 to 5.9)
+  calibre-matched surface / neuropil 0.85 (0.85 to 0.85); above 1 in 0 of 1 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 0.47 (0.47 to 0.47), 5 um 0.87 (0.87 to 0.87); median-radius calibre 0.84 (0.84 to 0.84)
+  boutons per 100 um: neuropil 4.9 (4.9 to 4.9), surface 0.96 (0 to 6.6); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 0), surface 9 (0 to 12)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0 (0 to 0), surface 0.23 (0 to 0.36); packets per 100 um neuropil 0 (0 to 0), surface 3 (0 to 4.8)
+  detected presynaptic sites: neuropil 14 (14 to 14), surface 0 (0 to 3); per um neuropil 0.046 (0.046 to 0.046), surface 0 (0 to 0.029)
+
+m-NSC: n = 9 neurons (left 3, right 6)
+  cable um: arbor 747 (621 to 970), neuropil 275 (177 to 432), rind 257 (171 to 321), surface 209 (196 to 272); surface share of arbor 0.31 (0.21 to 0.37)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 209 (196 to 272)
+  surface cable with no cell body between it and the exterior (5 um): share 0.85 (0.81 to 0.88); with cell bodies beneath (10 um): share 0.7 (0.54 to 0.75)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 372 (152 to 560), rind 374 (301 to 592), surface 368 (292 to 651); share of arbor NP-DCVs on surface 0.33 (0.28 to 0.43)
+  NP-DCVs per um: neuropil 1.2 (0.82 to 2.8), rind 1.5 (1.2 to 2.2), surface 1.8 (1.3 to 2.4); per um3 neuropil 2 (1.3 to 4.9), surface 2.8 (2.2 to 4.6)
+  calibre-matched surface / neuropil 1.2 (0.42 to 1.9); above 1 in 7 of 9 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 1.2 (0.28 to 1.6), 5 um 1.1 (0.41 to 1.8); median-radius calibre 1.2 (0.44 to 2)
+  boutons per 100 um: neuropil 7.2 (4.5 to 11), surface 2 (0.44 to 4.8); NP-DCVs per bouton (neuron medians): neuropil 1 (0 to 3), surface 2 (0 to 13)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.3 (0.18 to 0.57), surface 0.096 (0.026 to 0.24); packets per 100 um neuropil 1.4 (0.46 to 2.8), surface 1.4 (0.46 to 2.5)
+  detected presynaptic sites: neuropil 5 (0 to 8), surface 0 (0 to 2); per um neuropil 0.015 (0 to 0.029), surface 0 (0 to 0.01)
+
+m_NSC_DILP: n = 16 neurons (left 4, right 12)
+  cable um: arbor 1640 (775 to 2180), neuropil 868 (196 to 1160), rind 491 (317 to 573), surface 281 (185 to 423); surface share of arbor 0.17 (0.14 to 0.31)
+  surface cable in the cord um 0 (0 to 0), of it on the dorsal side 0 (0 to 0); in the brain 281 (185 to 423)
+  surface cable with no cell body between it and the exterior (5 um): share 0.84 (0.72 to 0.92); with cell bodies beneath (10 um): share 0.71 (0.55 to 0.82)
+  cord cable outside the neuropil: median depth under the tissue surface um NA; share within 3 um NA
+  NP-DCVs: neuropil 478 (221 to 674), rind 362 (262 to 702), surface 268 (161 to 1580); share of arbor NP-DCVs on surface 0.23 (0.14 to 0.64)
+  NP-DCVs per um: neuropil 0.63 (0.42 to 1.1), rind 0.78 (0.51 to 1.6), surface 0.91 (0.57 to 5.9); per um3 neuropil 0.65 (0.42 to 0.91), surface 0.45 (0.29 to 2.5)
+  calibre-matched surface / neuropil 0.76 (0.36 to 6.4); above 1 in 4 of 16 neurons (surface cable used 1 (1 to 1))
+    sensitivity, surface cut 2 um 0.78 (0.4 to 4.3), 5 um 0.75 (0.38 to 4.9); median-radius calibre 0.67 (0.32 to 5.5)
+  boutons per 100 um: neuropil 11 (4.6 to 12), surface 3.1 (1.3 to 6.2); NP-DCVs per bouton (neuron medians): neuropil 0 (0 to 1), surface 0 (0 to 7)
+  packets (calibre null): share of NP-DCVs in packets neuropil 0.21 (0.1 to 0.43), surface 0.15 (0 to 0.77); packets per 100 um neuropil 0.66 (0.28 to 1.5), surface 0.47 (0 to 1.5)
+  detected presynaptic sites: neuropil 18.5 (3 to 42), surface 2.5 (0 to 13); per um neuropil 0.019 (0.0049 to 0.058), surface 0.0095 (0 to 0.049)
+
+Triage calls per neuron and zone (neck = neck connective, cord and brain = region); distance to the neuron's nearest detected presynaptic site:
+  DNg28 720575941482057414+720575941442683050 right neck neck: cable 1328 um; DCVs 7369 (NP 4192, non-NP 1145, 5-HT 1547, OA 485; 5-HT share 0.21); NP per um 3.2, 5-HT per um 1.2; presynaptic sites 13; DCV to presynapse um 24, within 1 um 0.044; NP-DCV 26, within 1 um 0.044
+  DNg28 720575941482057414+720575941442683050 right neuropil: cable 1584 um; DCVs 800 (NP 340, non-NP 210, 5-HT 152, OA 98; 5-HT share 0.19); NP per um 0.21, 5-HT per um 0.096; presynaptic sites 135; DCV to presynapse um 1.4, within 1 um 0.47; NP-DCV 2.4, within 1 um 0.39
+  DNg28 720575941482057414+720575941442683050 right rind: cable 1115 um; DCVs 3028 (NP 1461, non-NP 586, 5-HT 479, OA 502; 5-HT share 0.16); NP per um 1.3, 5-HT per um 0.43; presynaptic sites 56; DCV to presynapse um 2.6, within 1 um 0.12; NP-DCV 2.8, within 1 um 0.14
+  DNg28 720575941482057414+720575941442683050 right surface brain: cable 959 um; DCVs 2533 (NP 1645, non-NP 477, 5-HT 276, OA 135; 5-HT share 0.11); NP per um 1.7, 5-HT per um 0.29; presynaptic sites 13; DCV to presynapse um 5.2, within 1 um 0.073; NP-DCV 3.7, within 1 um 0.097
+  DNg28 720575941482057414+720575941442683050 right surface cord: cable 1879 um; DCVs 10209 (NP 6188, non-NP 2009, 5-HT 1527, OA 485; 5-HT share 0.15); NP per um 3.3, 5-HT per um 0.81; presynaptic sites 37; DCV to presynapse um 15, within 1 um 0.06; NP-DCV 15, within 1 um 0.058
+  DNg28 720575941535103978 left neck neck: cable 841 um; DCVs 4107 (NP 2491, non-NP 706, 5-HT 673, OA 237; 5-HT share 0.16); NP per um 3, 5-HT per um 0.8; presynaptic sites 9; DCV to presynapse um 30, within 1 um 0.04; NP-DCV 23, within 1 um 0.046
+  DNg28 720575941535103978 left neuropil: cable 995 um; DCVs 354 (NP 197, non-NP 61, 5-HT 46, OA 50; 5-HT share 0.13); NP per um 0.2, 5-HT per um 0.046; presynaptic sites 54; DCV to presynapse um 4, within 1 um 0.2; NP-DCV 4.2, within 1 um 0.14
+  DNg28 720575941535103978 left rind: cable 975 um; DCVs 1655 (NP 1012, non-NP 298, 5-HT 212, OA 133; 5-HT share 0.13); NP per um 1, 5-HT per um 0.22; presynaptic sites 17; DCV to presynapse um 5.5, within 1 um 0.042; NP-DCV 4.7, within 1 um 0.055
+  DNg28 720575941535103978 left surface brain: cable 978 um; DCVs 1528 (NP 961, non-NP 355, 5-HT 133, OA 79; 5-HT share 0.087); NP per um 0.98, 5-HT per um 0.14; presynaptic sites 8; DCV to presynapse um 11, within 1 um 0.024; NP-DCV 12, within 1 um 0.019
+  DNg28 720575941535103978 left surface cord: cable 1713 um; DCVs 6047 (NP 3438, non-NP 1506, 5-HT 831, OA 272; 5-HT share 0.14); NP per um 2, 5-HT per um 0.49; presynaptic sites 37; DCV to presynapse um 12, within 1 um 0.087; NP-DCV 12, within 1 um 0.078
+  EN27X010 720575941394653590 right neuropil: cable 1607 um; DCVs 2066 (NP 1662, non-NP 174, 5-HT 70, OA 160; 5-HT share 0.034); NP per um 1, 5-HT per um 0.044; presynaptic sites 45; DCV to presynapse um 4.6, within 1 um 0.11; NP-DCV 4.5, within 1 um 0.11
+  EN27X010 720575941394653590 right rind: cable 749 um; DCVs 754 (NP 536, non-NP 141, 5-HT 36, OA 41; 5-HT share 0.048); NP per um 0.72, 5-HT per um 0.048; presynaptic sites 39; DCV to presynapse um 4.3, within 1 um 0.16; NP-DCV 4.1, within 1 um 0.12
+  EN27X010 720575941394653590 right surface cord: cable 291 um; DCVs 884 (NP 713, non-NP 117, 5-HT 15, OA 39; 5-HT share 0.017); NP per um 2.4, 5-HT per um 0.052; presynaptic sites 2; DCV to presynapse um 24, within 1 um 0.0011; NP-DCV 24, within 1 um 0
+  EN27X010 720575941458778182 left neuropil: cable 1974 um; DCVs 4730 (NP 3534, non-NP 591, 5-HT 195, OA 410; 5-HT share 0.041); NP per um 1.8, 5-HT per um 0.099; presynaptic sites 66; DCV to presynapse um 5.5, within 1 um 0.095; NP-DCV 5.5, within 1 um 0.092
+  EN27X010 720575941458778182 left rind: cable 528 um; DCVs 2319 (NP 1788, non-NP 243, 5-HT 78, OA 210; 5-HT share 0.034); NP per um 3.4, 5-HT per um 0.15; presynaptic sites 12; DCV to presynapse um 3.1, within 1 um 0.11; NP-DCV 3, within 1 um 0.11
+  EN27X010 720575941458778182 left surface cord: cable 116 um; DCVs 854 (NP 678, non-NP 127, 5-HT 13, OA 36; 5-HT share 0.015); NP per um 5.8, 5-HT per um 0.11; presynaptic sites 0; DCV to presynapse um 22, within 1 um 0; NP-DCV 22, within 1 um 0
+  EN27X010 720575941495677383 left neuropil: cable 2441 um; DCVs 3503 (NP 2521, non-NP 551, 5-HT 174, OA 257; 5-HT share 0.05); NP per um 1, 5-HT per um 0.071; presynaptic sites 84; DCV to presynapse um 6.2, within 1 um 0.092; NP-DCV 6.1, within 1 um 0.088
+  EN27X010 720575941495677383 left rind: cable 815 um; DCVs 1693 (NP 1188, non-NP 324, 5-HT 75, OA 106; 5-HT share 0.044); NP per um 1.5, 5-HT per um 0.092; presynaptic sites 24; DCV to presynapse um 4.9, within 1 um 0.13; NP-DCV 4.1, within 1 um 0.14
+  EN27X010 720575941495677383 left surface cord: cable 214 um; DCVs 303 (NP 196, non-NP 90, 5-HT 7, OA 10; 5-HT share 0.023); NP per um 0.91, 5-HT per um 0.033; presynaptic sites 1; DCV to presynapse um 7.7, within 1 um 0.033; NP-DCV 7.9, within 1 um 0.01
+  EN27X010 720575941541136077 left neuropil: cable 1691 um; DCVs 2971 (NP 2245, non-NP 339, 5-HT 147, OA 240; 5-HT share 0.049); NP per um 1.3, 5-HT per um 0.087; presynaptic sites 68; DCV to presynapse um 6.2, within 1 um 0.14; NP-DCV 6.4, within 1 um 0.13
+  EN27X010 720575941541136077 left rind: cable 798 um; DCVs 428 (NP 232, non-NP 140, 5-HT 20, OA 36; 5-HT share 0.047); NP per um 0.29, 5-HT per um 0.025; presynaptic sites 22; DCV to presynapse um 11, within 1 um 0.072; NP-DCV 12, within 1 um 0.065
+  EN27X010 720575941541136077 left surface cord: cable 330 um; DCVs 754 (NP 598, non-NP 108, 5-HT 20, OA 28; 5-HT share 0.027); NP per um 1.8, 5-HT per um 0.061; presynaptic sites 1; DCV to presynapse um 25, within 1 um 0.0013; NP-DCV 25, within 1 um 0
+  EN27X010 720575941593921576 right neuropil: cable 2420 um; DCVs 2979 (NP 2255, non-NP 347, 5-HT 146, OA 231; 5-HT share 0.049); NP per um 0.93, 5-HT per um 0.06; presynaptic sites 82; DCV to presynapse um 8.3, within 1 um 0.056; NP-DCV 8.3, within 1 um 0.053
+  EN27X010 720575941593921576 right rind: cable 557 um; DCVs 1818 (NP 1218, non-NP 342, 5-HT 99, OA 159; 5-HT share 0.054); NP per um 2.2, 5-HT per um 0.18; presynaptic sites 12; DCV to presynapse um 7.6, within 1 um 0.079; NP-DCV 7.4, within 1 um 0.088
+  EN27X010 720575941593921576 right surface cord: cable 136 um; DCVs 332 (NP 244, non-NP 71, 5-HT 5, OA 12; 5-HT share 0.015); NP per um 1.8, 5-HT per um 0.037; presynaptic sites 3; DCV to presynapse um 12, within 1 um 0; NP-DCV 12, within 1 um 0
+  ENXXX012 720575941550577780 left neuropil: cable 213 um; DCVs 274 (NP 226, non-NP 13, 5-HT 13, OA 22; 5-HT share 0.047); NP per um 1.1, 5-HT per um 0.061; presynaptic sites 30; DCV to presynapse um 9.2, within 1 um 0.08; NP-DCV 9.2, within 1 um 0.08
+  ENXXX012 720575941550577780 left rind: cable 110 um; DCVs 502 (NP 414, non-NP 68, 5-HT 11, OA 9; 5-HT share 0.022); NP per um 3.8, 5-HT per um 0.1; presynaptic sites 8; DCV to presynapse um 2.1, within 1 um 0.21; NP-DCV 2.1, within 1 um 0.21
+  ENXXX012 720575941550577780 left surface cord: cable 1427 um; DCVs 5566 (NP 4752, non-NP 599, 5-HT 103, OA 112; 5-HT share 0.019); NP per um 3.3, 5-HT per um 0.072; presynaptic sites 77; DCV to presynapse um 2.9, within 1 um 0.21; NP-DCV 2.8, within 1 um 0.22
+  ENXXX012 720575941553286628 NA neuropil: cable 362 um; DCVs 727 (NP 563, non-NP 60, 5-HT 48, OA 56; 5-HT share 0.066); NP per um 1.6, 5-HT per um 0.13; presynaptic sites 16; DCV to presynapse um 2.9, within 1 um 0.15; NP-DCV 2.8, within 1 um 0.14
+  ENXXX012 720575941553286628 NA rind: cable 207 um; DCVs 457 (NP 357, non-NP 37, 5-HT 26, OA 37; 5-HT share 0.057); NP per um 1.7, 5-HT per um 0.13; presynaptic sites 9; DCV to presynapse um 2.4, within 1 um 0.088; NP-DCV 2.2, within 1 um 0.1
+  ENXXX012 720575941553286628 NA surface cord: cable 104 um; DCVs 146 (NP 81, non-NP 58, 5-HT 2, OA 5; 5-HT share 0.014); NP per um 0.78, 5-HT per um 0.019; presynaptic sites 2; DCV to presynapse um 4.3, within 1 um 0.027; NP-DCV 5.6, within 1 um 0.025
+  ENXXX012 720575941573201821 right neuropil: cable 300 um; DCVs 766 (NP 549, non-NP 107, 5-HT 43, OA 67; 5-HT share 0.056); NP per um 1.8, 5-HT per um 0.14; presynaptic sites 19; DCV to presynapse um 5.9, within 1 um 0.065; NP-DCV 5.4, within 1 um 0.067
+  ENXXX012 720575941573201821 right rind: cable 99 um; DCVs 90 (NP 38, non-NP 49, 5-HT 1, OA 2; 5-HT share 0.011); NP per um 0.38, 5-HT per um 0.01; presynaptic sites 1; DCV to presynapse um 6, within 1 um 0.033; NP-DCV 5.1, within 1 um 0.026
+  ENXXX012 720575941573201821 right surface cord: cable 135 um; DCVs 257 (NP 158, non-NP 90, 5-HT 7, OA 2; 5-HT share 0.027); NP per um 1.2, 5-HT per um 0.052; presynaptic sites 4; DCV to presynapse um 3.6, within 1 um 0.11; NP-DCV 3.3, within 1 um 0.13
+  ENXXX012 720575941598676416 right neuropil: cable 189 um; DCVs 555 (NP 440, non-NP 18, 5-HT 34, OA 63; 5-HT share 0.061); NP per um 2.3, 5-HT per um 0.18; presynaptic sites 11; DCV to presynapse um 3.2, within 1 um 0.21; NP-DCV 3.2, within 1 um 0.22
+  ENXXX012 720575941598676416 right rind: cable 77 um; DCVs 222 (NP 161, non-NP 56, 5-HT 2, OA 3; 5-HT share 0.009); NP per um 2.1, 5-HT per um 0.026; presynaptic sites 1; DCV to presynapse um 7.1, within 1 um 0.05; NP-DCV 7.1, within 1 um 0.025
+  ENXXX012 720575941598676416 right surface cord: cable 1383 um; DCVs 4954 (NP 4034, non-NP 735, 5-HT 83, OA 102; 5-HT share 0.017); NP per um 2.9, 5-HT per um 0.06; presynaptic sites 82; DCV to presynapse um 2.3, within 1 um 0.21; NP-DCV 2.1, within 1 um 0.22
+
+DNg28 neck cable 720575941482057414: median depth under the tissue surface 0.69 um, share within 3 um 1
+DNg28 neck cable 720575941535103978: median depth under the tissue surface 0.97 um, share within 3 um 0.99
+DNg28 right is two segments (720575941482057414 sheath axon, 720575941442683050 soma and brain arbor), closest mesh points 7.3 um apart; pooled as one neuron. n = 2 neurons, no test.
+
+EM fields: detector instances inside the host profile (holes closed), how many are assigned to the neuron, and the NP and 5-HT calls among those:
+  FMRFa_1 (720575941593921576, section 5887): 42 instances, 29 assigned, 28 NP, 0 5-HT
+  FMRFa_2 (720575941458778182, section 5887): 171 instances, 54 assigned, 46 NP, 0 5-HT
+  FMRFa_3 (720575941394653590, section 5875): 36 instances, 13 assigned, 12 NP, 0 5-HT
+  FMRFa_4 (720575941541136077, section 5889): 20 instances, 10 assigned, 9 NP, 0 5-HT
+  CAPA_1 (720575941550577780, section 6356): 51 instances, 17 assigned, 17 NP, 0 5-HT
+  CAPA_2 (720575941598676416, section 6287): 31 instances, 10 assigned, 10 NP, 0 5-HT
+  CAPA_3 (720575941550577780, section 6437): 15 instances, 11 assigned, 11 NP, 0 5-HT
+  CAPA_4 (720575941598676416, section 6446): 17 instances, 9 assigned, 8 NP, 1 5-HT
+  CAPA_5 (720575941550577780, section 6402): 33 instances, 16 assigned, 14 NP, 0 5-HT
+  DNg28_L1 (720575941535103978, section 5809): 7 instances, 6 assigned, 2 NP, 4 5-HT
+  DNg28_L2 (720575941535103978, section 5735): 8 instances, 8 assigned, 5 NP, 3 5-HT
+  DNg28_L3 (720575941535103978, section 5810): 7 instances, 7 assigned, 7 NP, 0 5-HT
+  DNg28_R1 (720575941482057414, section 6190): 19 instances, 19 assigned, 10 NP, 3 5-HT
+  DNg28_R2 (720575941482057414, section 6207): 50 instances, 49 assigned, 22 NP, 14 5-HT
+  DNg28_R3 (720575941482057414, section 3657): 6 instances, 5 assigned, 2 NP, 0 5-HT
+  DNg28_L4 (720575941535103978, section 5815): 10 instances, 10 assigned, 3 NP, 2 5-HT
+  DNg28_R4 (720575941482057414, section 5889): 29 instances, 20 assigned, 18 NP, 1 5-HT
+
+|cell_type |root_id                               |side  |compartment | cable_um| n_np| np_per_um| matched| n_boutons| np_per_bouton| packet_share_cal| n_presyn|
+|:---------|:-------------------------------------|:-----|:-----------|--------:|----:|---------:|-------:|---------:|-------------:|----------------:|--------:|
+|DNg28     |720575941482057414+720575941442683050 |right |neuropil    | 1584.000|  340|    0.2146|      NA|       133|           0.0|           0.4324|      135|
+|DNg28     |720575941482057414+720575941442683050 |right |rind        | 1114.700| 1461|    1.3107|      NA|        96|           1.0|           0.5332|       56|
+|DNg28     |720575941482057414+720575941442683050 |right |surface     | 2838.000| 7833|    2.7601|  5.6243|       160|           3.0|           0.4605|       50|
+|DNg28     |720575941535103978                    |left  |neuropil    |  994.930|  197|    0.1980|      NA|        91|           0.0|           0.0406|       54|
+|DNg28     |720575941535103978                    |left  |rind        |  974.620| 1012|    1.0383|      NA|        79|           1.0|           0.1917|       17|
+|DNg28     |720575941535103978                    |left  |surface     | 2690.900| 4399|    1.6348|  4.6580|       130|           2.0|           0.2978|       45|
+|EN27X010  |720575941458778182                    |left  |neuropil    | 1973.500| 3534|    1.7907|      NA|       141|           1.0|           0.4029|       66|
+|EN27X010  |720575941458778182                    |left  |rind        |  527.610| 1788|    3.3889|      NA|        29|           1.0|           0.6974|       12|
+|EN27X010  |720575941458778182                    |left  |surface     |  116.260|  678|    5.8316|  1.9180|        10|           8.0|           0.4277|        0|
+|EN27X010  |720575941495677383                    |left  |neuropil    | 2440.900| 2521|    1.0328|      NA|       182|           0.0|           0.3689|       84|
+|EN27X010  |720575941495677383                    |left  |rind        |  815.130| 1188|    1.4574|      NA|        52|           0.0|           0.4352|       24|
+|EN27X010  |720575941495677383                    |left  |surface     |  214.300|  196|    0.9146|  0.6674|        19|           1.0|           0.2449|        1|
+|EN27X010  |720575941541136077                    |left  |neuropil    | 1691.500| 2245|    1.3272|      NA|       112|           1.0|           0.4307|       68|
+|EN27X010  |720575941541136077                    |left  |rind        |  797.700|  232|    0.2908|      NA|        53|           0.0|           0.2112|       22|
+|EN27X010  |720575941541136077                    |left  |surface     |  330.240|  598|    1.8108|  0.8176|        16|           2.5|           0.2809|        1|
+|EN27X010  |720575941394653590                    |right |neuropil    | 1606.900| 1662|    1.0343|      NA|       111|           0.0|           0.3682|       45|
+|EN27X010  |720575941394653590                    |right |rind        |  748.530|  536|    0.7161|      NA|        37|           0.0|           0.5392|       39|
+|EN27X010  |720575941394653590                    |right |surface     |  291.050|  713|    2.4498|  0.9044|        14|           1.0|           0.2987|        2|
+|EN27X010  |720575941593921576                    |right |neuropil    | 2419.900| 2255|    0.9319|      NA|       166|           0.0|           0.2874|       82|
+|EN27X010  |720575941593921576                    |right |rind        |  557.120| 1218|    2.1862|      NA|        42|           0.0|           0.5353|       12|
+|EN27X010  |720575941593921576                    |right |surface     |  136.260|  244|    1.7906|  1.1542|         7|           1.0|           0.3893|        3|
+|ENXXX012  |720575941550577780                    |left  |neuropil    |  213.090|  226|    1.0606|      NA|        15|           1.0|           0.4734|       30|
+|ENXXX012  |720575941550577780                    |left  |rind        |  110.340|  414|    3.7521|      NA|         9|           6.0|           0.1836|        8|
+|ENXXX012  |720575941550577780                    |left  |surface     | 1427.200| 4752|    3.3296|  2.6321|       104|           5.0|           0.2925|       77|
+|ENXXX012  |720575941598676416                    |right |neuropil    |  188.660|  440|    2.3323|      NA|        13|           3.0|           0.3409|       11|
+|ENXXX012  |720575941598676416                    |right |rind        |   77.185|  161|    2.0859|      NA|         2|           5.0|           0.1429|        1|
+|ENXXX012  |720575941598676416                    |right |surface     | 1383.000| 4034|    2.9168|  1.2975|       107|           5.0|           0.2043|       82|
+|ENXXX012  |720575941553286628                    |NA    |neuropil    |  362.060|  563|    1.5550|      NA|        20|           2.0|           0.3535|       16|
+|ENXXX012  |720575941553286628                    |NA    |rind        |  206.890|  357|    1.7256|      NA|        17|           2.0|           0.3137|        9|
+|ENXXX012  |720575941553286628                    |NA    |surface     |  103.700|   81|    0.7811|  0.4593|         5|           1.0|           0.0000|        2|
+|ENXXX012  |720575941573201821                    |right |neuropil    |  300.420|  549|    1.8275|      NA|        19|           2.0|           0.3370|       19|
+|ENXXX012  |720575941573201821                    |right |rind        |   99.482|   38|    0.3820|      NA|         7|           0.0|           0.0000|        1|
+|ENXXX012  |720575941573201821                    |right |surface     |  135.470|  158|    1.1663|  0.8358|        13|           1.0|           0.2468|        4|

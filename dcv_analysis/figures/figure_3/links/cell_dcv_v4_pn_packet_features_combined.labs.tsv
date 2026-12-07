@@ -1,4 +1,4 @@
 "field"	"text"
 "title"	"NP-DCV packets at cable features, against shuffled NP-DCVs"
-"subtitle"	"BANC. Packets at each feature relative to nearby cable, observed over shuffled NP-DCVs (dashed line, chance clustering). Gray, not significant. FAFB in source data. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
+"subtitle"	"BANC. Packets at each feature relative to nearby cable, observed over shuffled NP-DCVs (dashed line, chance clustering). Gray, not significant. FAFB in source data. BANC branch point, bouton row not drawn (source data). Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
 "caption"	

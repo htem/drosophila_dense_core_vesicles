@@ -1,0 +1,10 @@
+{
+ "dataset": "banc",
+ "neurons": 40,
+ "rho_trifull_vs_core3full": 0.9911819887429645,
+ "rho_trifull_vs_check1_tri_capped": 0.9690431519699813,
+ "rho_check1_tri_vs_core3_capped": 0.9696060037523453,
+ "median_log2_oe_tri_full": 1.2444323275902798,
+ "median_log2_oe_core3_full": 1.2438822594306433,
+ "median_paired_diff_tri_minus_core3": -0.002558778641228998
+}

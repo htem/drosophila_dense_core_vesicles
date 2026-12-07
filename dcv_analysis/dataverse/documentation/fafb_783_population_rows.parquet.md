@@ -1,15 +1,16 @@
 ---
 filename: fafb_783_population_rows.parquet
-size_bytes: null
-size_human: 33.8 MB
-md5: null
+size_bytes: 460872781
+size_human: 460.9 MB
+md5: 793fa90816d31579e961c7e7cb25f2ae
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'FAFB NP-DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
-  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure S8c-f and Methods, "4 nm mask
-  features" and "Contrastive network of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py, rows_2p.py.'
+  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure 7 and Figure S20 and Methods,
+  "4 nm mask features" and "Contrastive network of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py,
+  rows_2p.py.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/dcv_appearance
@@ -107,7 +108,7 @@ x = t.to_pandas()
 ## Related files
 
 - `fafb_783_cell_dcv_reannot_v2.parquet`: the detections.
-- `fafb_783_cell_dcv_np_class.parquet`: the final class call.
+- `fafb_783_cell_dcv_triage_call.parquet`: the NP-DCV call per DCV.
 - `peptidergic_threshold.json`: the DCV-rich cuts.
 
 ## Notes

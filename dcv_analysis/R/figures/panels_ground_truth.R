@@ -51,7 +51,7 @@ gt_tables <- function() {
   .has_ann <- nzchar(trimws(ifelse(is.na(b$webknossos_link), "", b$webknossos_link)))
   if (any(!.has_ann)) {
     warning("panels_ground_truth: ", sum(!.has_ann), " of ", nrow(b), " BANC ground-truth ",
-            "somata were ASSIGNED but never annotated (",
+            "cell bodies were ASSIGNED but never annotated (",
             paste(trimws(b$neuron[!.has_ann]), collapse = ", "),
             ") and are dropped from every BANC ground-truth panel.", call. = FALSE)
     b <- b[.has_ann, , drop = FALSE]
@@ -133,7 +133,7 @@ panel_gt_soma_locations <- function(gt = gt_tables()) {
   cx <- mean(bg$sx); cy <- mean(bg$sy)
   d  <- dplyr::mutate(d,  sx = sx - cx, sy = sy - cy)
   bg <- dplyr::mutate(bg, sx = sx - cx, sy = sy - cy)
-  .gt_clip_warn(bg$sx, -bg$sy, "FAFB soma map")
+  .gt_clip_warn(bg$sx, -bg$sy, "FAFB cell body map")
   # brain silhouette under the dots; same transform as the somata:
   # nm -> um, centre on the soma centroid, y negated
   brain_poly <- tryCatch(.surf_poly(elmr::FAFB14.surf, function(v)
@@ -148,12 +148,12 @@ panel_gt_soma_locations <- function(gt = gt_tables()) {
                shape = 21, stroke = 0.2, size = 1.6, alpha = 0.95) +
     .gt_scale_bar() +
     coord_equal(xlim = c(-GT_HALF_X_UM, GT_HALF_X_UM), ylim = c(-GT_HALF_Y_UM, GT_HALF_Y_UM)) +
-    labs(title = "Ground-truth somata span the FAFB brain",
+    labs(title = "Ground-truth cell bodies span the FAFB brain",
          # Report the set size and, separately, how much of it can be drawn (some somata have no coordinate in the meta).
          subtitle = paste0("Red: the ", nrow(gt$fafb), " cell bodies whose DCVs were manually annotated to train ",
-                           "and evaluate the somatic detector",
+                           "and evaluate the cell body detector",
                            if (nrow(d) < nrow(gt$fafb)) paste0(" (", nrow(d), " drawn; ",
-                             nrow(gt$fafb) - nrow(d), " have no soma coordinate in the meta)") else "",
+                             nrow(gt$fafb) - nrow(d), " have no cell body coordinate in the meta)") else "",
                            ". Gray: the brain neuropil mesh. Frontal view."),
          x = NULL, y = NULL) +
     theme_house(legend = "none") +
@@ -245,7 +245,7 @@ panel_gt_class_breakdown <- function(gt = gt_tables()) {
                       paste(sens$cell_class, sens$cell_type), ignore.case = TRUE)
     optic_txt <- if (!any(is_optic)) "none optic" else
       paste0(sum(is_optic), " of them optic")
-    paste0(" The ", nrow(sens), " FAFB sensory ground-truth somata -- ", optic_txt, ": ",
+    paste0(" The ", nrow(sens), " FAFB sensory ground-truth cell bodies -- ", optic_txt, ": ",
            paste(what, collapse = " and "), ".")
   } else ""
 
@@ -272,7 +272,7 @@ panel_gt_class_breakdown <- function(gt = gt_tables()) {
                            "extends left, BANC right, class names shared in the center. FAFB n = ",
                            tot$n[tot$dataset == "FAFB"], ", BANC n = ", tot$n[tot$dataset == "BANC"],
                            "; in each dataset, the cutouts of the five cross-validation test folds. ",
-                           "'unannotated' are ground-truth somata with no super class in the meta. ",
+                           "'unannotated' are ground-truth cell bodies with no super class in the meta. ",
                            "Bars are the PERCENTAGE of that dataset's ground truth, mirrored about ",
                            "zero so the two sides are directly comparable.", sens_line),
          # The denominator is the ground-truth set, not the dataset, and the axis title says so.
@@ -391,7 +391,7 @@ panel_gt_soma_locations_banc <- function(gt = gt_tables()) {
   # nm -> um, matching the FAFB panel's units so the shared window means the same thing
   bg2 <- dplyr::mutate(bg2, X = X / 1000, Y = Y / 1000)
   d2  <- dplyr::mutate(d2,  X = X / 1000, Y = Y / 1000)
-  .gt_clip_warn(bg2$X, bg2$Y, "BANC soma map")
+  .gt_clip_warn(bg2$X, bg2$Y, "BANC cell body map")
   # brain and nerve-cord silhouettes, one per facet, through the same per-region rotation,
   # centring and nm->um as the dots (a geom_neuron surf would draw in both facets)
   .banc_surf_poly <- function(surf, vnc) {
@@ -425,7 +425,7 @@ panel_gt_soma_locations_banc <- function(gt = gt_tables()) {
     # at the same physical size.
     facet_wrap(~ region, nrow = 1) +
     coord_equal(xlim = c(-GT_HALF_X_UM, GT_HALF_X_UM), ylim = c(-GT_HALF_Y_UM, GT_HALF_Y_UM)) +
-    labs(title = "Ground-truth somata across the BANC brain AND nerve cord",
+    labs(title = "Ground-truth cell bodies across the BANC brain AND nerve cord",
          subtitle = paste0("Drawn on the SAME physical window as (a) -- both panels span 1,000 um with coord_equal, and this panel gets twice the page width because it carries two facets, so one facet is the same size as (a). Any remaining size difference is projection, not scale: BANC is shown in its own rotation. Blue: the ", n_gt_banc, " BANC cell bodies annotated to train and evaluate the detector",
                            if (n_placed < n_gt_banc) paste0(" (", n_placed, " drawn; ", n_gt_banc - n_placed,
                                                              " has no position in the annotation)") else "",

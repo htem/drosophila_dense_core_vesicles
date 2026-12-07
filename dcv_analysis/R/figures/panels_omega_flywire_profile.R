@@ -88,7 +88,7 @@ build_omega_asb <- function(stem = "cell_dcv_s12v3_omega_em_site1_fafb") {
     theme_void(base_family = "Helvetica") + theme(legend.position = "none")
   p <- loc + em + plot_layout(widths = c(0.62, 1))
   p_draft <- p + plot_annotation(title = "An omega profile on an s-LNv bouton",
-    subtitle = paste("FAFB, s-LNv_b", root, "; omega profile identified by ASB in FlyWire (Neuroglancer state", OA_STATE, ").",
+    subtitle = paste("FAFB, s-LNv", root, "; omega profile identified by ASB in FlyWire (Neuroglancer state", OA_STATE, ").",
       "EM: FAFB v14 4 nm, section", SEC, "(FlyWire's own image read blank; the FlyWire point mapped to FAFB14). Faint orange: the",
       "s-LNv's FlyWire v783 outline, warped. Arrow: the pore, where the vesicle opens to the plasma membrane. Left: locator, site ringed."),
     theme = theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold", family = "Helvetica"),
@@ -225,7 +225,7 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
   nc <- nchar(strsplit(design, "\n")[[1]][1]); nr <- length(strsplit(design, "\n")[[1]])
   p <- wrap_plots(c(list(loc + gap), lapply(tiles, `+`, gap)), design = design) + plot_layout(widths = rep(1, nc), heights = rep(1, nr))
   p_draft <- p + plot_annotation(title = "Omega profiles on s-LNv boutons, located by ASB in FlyWire",
-    subtitle = paste(length(S), "omega profiles (ASB, FlyWire states in the stats file) on", length(roots), "left s-LNv_b neurons. EM: FAFB v14 4 nm at each",
+    subtitle = paste(length(S), "omega profiles (ASB, FlyWire states in the stats file) on", length(roots), "left s-LNv neurons. EM: FAFB v14 4 nm at each",
       "FlyWire crosshair mapped to FAFB14 (FlyWire's own image reads blank), crosshair section, 600 nm. Faint orange: the s-LNv's",
       "FlyWire v783 outline, warped. Arrows: the pore. Sites 4 and 5: vesicle at the membrane, opening not resolved by us (for ASB)."),
     theme = theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold", family = "Helvetica"),
@@ -235,7 +235,7 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
   lines <- c(paste("Date:", Sys.Date()), "Producer: R/figures/panels_omega_flywire_profile.R (build_omega_gallery)",
     sprintf("Omega profiles identified by ASB in FlyWire (one Neuroglancer state per site; crosshair = the profile). Order = ASB's. Drawn: site(s) %s of %d.",
             paste(sites, collapse = ", "), nrow(GAL)),
-    sprintf("Neurons: %d s-LNv_b, all left: %s. Locator draws all of them faintly (frontal view as the S11 exemplar).", length(roots),
+    sprintf("Neurons: %d s-LNv, all left: %s. Locator draws all of them faintly (frontal view as the S11 exemplar).", length(roots),
             paste(vapply(roots, function(r) sprintf("%s (CATMAID %s)", r, catm$neuron[match(r, catm$root_783)]), ""), collapse = ", ")),
     "EM (all sites): precomputed://gs://neuroglancer-fafb-data/fafb_v14/fafb_v14_orig, 4 nm, the crosshair section, 600 nm field, contrast 0.5-99.5th percentile; each FlyWire crosshair mapped to FAFB14 by services.itanna.io flywire_v1 mip 4. FlyWire-frame images (the states' bossdb fafbv14 layer, microns-seunglab image_rechunked) read blank on O2.",
     "Outline: FlyWire v783 flat segmentation (16 nm) of the root under the crosshair, warped onto the v14 pixels (flywire_v1_inverse offset field, 5 x 5 grid per 2 um field).",
@@ -260,8 +260,8 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
 
 #' Figure 3j (wider row-3 slot): the s-LNv neurons larger, with every detected NP-DCV on them, the fusion
 #' sites numbered and ringed; the three EM tiles in a 3-up column beside them, same size, one scale bar.
-#'   A  whole-neuron locator: both left s-LNv_b carrying a site (FlyWire v783, frontal view as S11), all their NP-DCVs (final
-#'    FAFB NP table, fig3final_fafbcellcore3 flags) as small magenta points, the sites ringed and numbered
+#'   A  whole-neuron locator: both left s-LNv_b carrying a site (FlyWire v783, frontal view as S11), all their NP-DCVs (the
+#'    active NP-DCV call, settings/np_dcv_source.csv) as small magenta points, the sites ringed and numbered
 #'   C-E the EM tiles of sites 1-3 (600 nm, 4 nm px; 200 nm bar on the first)
 #' The zoom is its own asset, cell_dcv_s11_omega_zoom_fafb (build_omega_zoom(), on the membrane + fusion supplement
 #' beside the five-site gallery); 3j is the locator + EM.
@@ -272,7 +272,9 @@ build_omega_gallery <- function(stem = "cell_dcv_s12v3_omega_em_fafb", sites = s
     sec <- floor(inf$position_info$raw_position[3]); list(g = g, pp = pp, inf = inf, sec = sec, dz = sec - inf$section, root = inf$root_783_at_crosshair)
   })
   roots <- unique(vapply(S, `[[`, "", "root"))
-  D <- utils::read.csv("data/derived/presyn_exemplars/omega_asb/slnv_np_dcv_fafb_final.csv.gz", colClasses = c(root_783 = "character"))
+  # the NP-DCVs of the annotated s-LNvs, as the fusion-band analysis reads them (python/presynapse/omega_slnv.py, O2)
+  D <- utils::read.csv("data/derived/presynapse/omega_slnv_model_dcv.csv", colClasses = c(root_783 = "character"))
+  if (length(miss <- setdiff(roots, D$root_783))) stop(".omega_fig3_data: no NP-DCVs in omega_slnv_model_dcv.csv for ", paste(miss, collapse = ", "))
   D <- D[D$root_783 %in% roots, ]; DV <- .v2_rot(D$x, D$y, D$z)
   st <- do.call(rbind, lapply(S, function(x) cbind(.v2_rot(x$inf$position_nm[1], x$inf$position_nm[2], x$inf$position_nm[3]), site = x$g$site)))
   ms <- lapply(roots, .v2_mesh_dec)
@@ -360,7 +362,7 @@ build_omega_fig3 <- function(stem = "cell_dcv_v4_omega_em_fafb", sites = 1:3, sl
     plot_annotation(theme = theme(plot.margin = margin(OMEGA_TOP_PAD_IN * 72, 0, OMEGA_BOTTOM_PAD_IN * 72, 0, "pt")))
   save_panel(p, stem, W, H + 0.8, fig = "figure_3", h_main = H, p_main = p)
   lines <- c(paste("Date:", Sys.Date()), sprintf("Producer: R/figures/panels_omega_flywire_profile.R (build_omega_fig3; Figure 3j, %.3f in slot)", slot_in),
-    sprintf("Neurons: %s (both left s-LNv_b, FlyWire v783, frontal view as S11). NP-DCVs: every detection on them in the final FAFB NP table (run_final_20261107/np, flags fig3final_fafbcellcore3; O2 job 74ee74a4): %s.",
+    sprintf("Neurons: %s (both left s-LNv, FlyWire v783, frontal view as S11). NP-DCVs: every NP-DCV on them (data/derived/presynapse/omega_slnv_model_dcv.csv; the active NP-DCV call, settings/np_dcv_source.csv): %s.",
             paste(O$roots, collapse = ", "), paste(sprintf("%s %d", names(table(O$D$root_783)), as.integer(table(O$D$root_783))), collapse = ", ")),
     sprintf("Left: whole neurons, NP-DCVs magenta, sites %s ringed and numbered. Right: EM of sites %s (FAFB v14 4 nm, crosshair section, 600 nm; arrow = pore; faint orange = the warped v783 outline); one 200 nm bar on tile 1. Scale bar 20 um (left). The zoom on the sites is Figure S11 (cell_dcv_s11_omega_zoom_fafb, 2026-11-19).",
             paste(sites, collapse = ", "), paste(sites, collapse = ", ")),
@@ -390,7 +392,7 @@ build_omega_zoom <- function(stem = "cell_dcv_s11_omega_zoom_fafb", sites = 1:3,
     geom_point(data = O$OM, aes(X, Y), shape = 16, size = 1.4, stroke = 0, colour = INK) +
     annotate("point", x = I(kx), y = I(c(0.20, 0.13, 0.06)), shape = c(16, 16, 21), size = c(0.9, 1.4, 0.8), stroke = c(0, 0, 0.3),
              colour = c(NPC, INK, INK), fill = NA) +
-    annotate("text", x = I(kx + 0.04 / zoom_aspect), y = I(c(0.20, 0.13, 0.06)), label = c("DCV", "omega (fusion) profile", "docked DCV"), hjust = 0,
+    annotate("text", x = I(kx + 0.04 / zoom_aspect), y = I(c(0.20, 0.13, 0.06)), label = c("NP-DCV", "omega (fusion) profile", "docked DCV"), hjust = 0,
              size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK) +
     geom_point(data = st, aes(X, Y), shape = 21, size = 3.0, stroke = 0.6, colour = INK, fill = NA) +
     geom_label(data = st, aes(lx, ly, label = site), size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = INK, fill = "white",
@@ -401,7 +403,7 @@ build_omega_zoom <- function(stem = "cell_dcv_s11_omega_zoom_fafb", sites = 1:3,
           plot.margin = margin(1.5, 1.5, 1.5, 1.5, "pt"))
   save_panel(zm, stem, house_w(slot_in), h_print / 0.625 + 0.8, fig = "figure_3", h_main = h_print / 0.625, p_main = zm)
   lines <- c(paste("Date:", Sys.Date()), sprintf("Producer: R/figures/panels_omega_flywire_profile.R (build_omega_zoom; Figure S11, %.3f in slot; Figure 3j's zoom until 2026-11-19)", slot_in),
-    sprintf("Neurons: %s (both left s-LNv_b carrying sites %s, FlyWire v783, frontal view as S11 / 3j).", paste(O$roots, collapse = ", "), paste(sites, collapse = ", ")),
+    sprintf("Neurons: %s (both left s-LNv carrying sites %s, FlyWire v783, frontal view as S11 / 3j).", paste(O$roots, collapse = ", "), paste(sites, collapse = ", ")),
     sprintf("Window: %.0f x %.0f um around the sites (full-resolution mesh crop); NP-DCVs in the window: %d (final FAFB NP table); sites ringed and numbered as in the five-site gallery; scale bar 5 um.",
             zoom_um * zoom_aspect, zoom_um, sum(inz)),
     .omega_catmaid_line(O))

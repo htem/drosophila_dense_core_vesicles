@@ -1,23 +1,24 @@
-Figure S13. The nerve-cord efferent cells behind figure 4, and where their output goes. Related to Figure 4.
+Figure S13. Nerve-cord neuroendocrine neurons, the neuroendocrine–motor cut, efferent CNS output, and MN-named types above the cut. Related to Figure 4.
 
-(a) Every DCV-rich efferent neuron of the nerve cord, one tile per cell type, drawn on a shared
-window so the tiles can be compared directly; neurons gray, whole-cell DCVs amber. (b) Soma DCV
-density of the efferent cell types whose identity is attested by light microscopy, motor
-against visceral / circulatory, and the cut fitted on them applied to the other efferents; it
-flags types the nerve-cord datasets named as motor that hold endocrine-level loads. (c) Share
-of each class that is DCV-rich (EM) and that expresses neuropeptide machinery (RNA), central
-brain and nerve cord; VC*, BANC's neurosecretory cells on the EM side and dimm+ cells on the
-RNA side. (d) Efferent neurons per body part, motor and visceral circulatory diverging from a
-common axis. (e) Soma NP-DCV density (soma DCV density × share of sampled DCVs called NP)
-against the number of output synapses a neuron makes inside the CNS, motor and visceral
-circulatory cells apart; dashed, the DCV-rich threshold; bold names are DCV-rich cell types.
-Only output synapses inside the CNS are counted, because efferent axons leave the dataset. (f)
-For central brain and cord separately, the share of each neurosecretory cell type's input
-synapses arriving from ascending against descending neurons; bold names are DCV-rich cell
-types. (g) The cell types MANC named as motor neurons that BANC still classes as motor and
-whose soma DCV density lies above the endocrine cut of (b), every member drawn as in (a).
+(A) Every DCV-rich efferent neuron of the nerve cord, one tile per cell type, drawn on a shared
+window so the tiles can be compared directly; neurons gray, whole-cell NP-DCVs amber. (B) Cell
+body DCV density of the efferent cell types whose identity is attested by light microscopy,
+motor against visceral / circulatory, and the cut fitted on them applied to the other
+efferents; it flags types the nerve-cord datasets named as motor that hold endocrine-level
+loads. (C) Share of each class that is DCV-rich (EM) and that expresses neuropeptide machinery
+(RNA), central brain and nerve cord; VC*, BANC's neurosecretory cells on the EM side and dimm+
+cells on the RNA side. (D) Efferent neurons per body part, motor and visceral circulatory
+diverging from a common axis. (E) Cell body NP-DCV density (cell body DCV density × share of
+sampled DCVs called NP) against the number of output synapses a neuron makes inside the CNS,
+motor and visceral circulatory cells apart; dashed, the DCV-rich threshold; bold names are
+DCV-rich cell types. Only output synapses inside the CNS are counted, because efferent axons
+leave the dataset. (F) For central brain and cord separately, the share of each neurosecretory
+cell type's input synapses arriving from ascending against descending neurons; bold names are
+DCV-rich cell types. (G) The cell types MANC named as motor neurons that BANC still classes as
+motor and whose cell body DCV density lies above the endocrine cut of (B), every member drawn
+as in (A).
 
-(a) The nerve-cord endocrine cell types, in their 4 endocrine classes. One tile per cell type,
+(A) The nerve-cord endocrine cell types, in their 4 endocrine classes. One tile per cell type,
 16 of them, grouped into the classes the collaborators assigned by light microscopy --
 octopaminergic (8), leucokinin (ABLK) (6), CAPA (1), FMRFa (1) -- and ordered by class, not
 alphabetically. The class is written on each tile and expanded on the class key; it comes from
@@ -29,19 +30,19 @@ scaled to its own contents. DCV-rich is the cell-type median call against the BA
 never a per-neuron one. Neurons are gray and their neuropeptidergic DCVs amber (whole-cell
 detections; at most 800 drawn per tile). The window is recorded in the panel's stats sidecar.
 
-(b) Somatic DCV density separates known endocrine from known motor efferents, and the fitted
-cut flags the rest. One point per efferent CELL TYPE, at the median somatic DCV density (all
+(B) Cell body DCV density separates known endocrine from known motor efferents, and the fitted
+cut flags the rest. One point per efferent CELL TYPE, at the median cell body DCV density (all
 DCVs) of its neurons. Known: 40 motor and 17 visceral or circulatory types with retained
 LIGHT-MICROSCOPY evidence; medians 0.0079 and 0.0267, Mann-Whitney p = 8.6e-07, AUC = 0.884.
-The dashed line is a cut FITTED on the known types on all-DCV soma density (0.0131, Youden J),
-not the paper's NP-DCV threshold. Other: 205 efferent types with no such evidence, colored by
-the side of the cut they fall on; of the 81 whose MANC name begins MN, 15 lie above it, 5 of
+The dashed line is a cut FITTED on the known types on all-DCV cell body density (0.0131, Youden
+J), not the paper's NP-DCV threshold. Other: 205 efferent types with no such evidence, colored
+by the side of the cut they fall on; of the 81 whose MANC name begins MN, 15 lie above it, 5 of
 them types BANC still calls motor. Above the line is a flag for review, not a re-labeling: 6 of
 40 known motor types also lie above it. Named: the types above the cut that BANC still calls
-motor (bold, DCV-rich: type median soma NP-DCV density above the NP-DCV threshold). Dotted
-lines, percentiles of all-DCV soma density over every scored BANC neuron.
+motor (bold, DCV-rich: type median cell body NP-DCV density above the NP-DCV threshold). Dotted
+lines, percentiles of all-DCV cell body density over every scored BANC neuron.
 
-(c) Motor and neuroendocrine neurons by processing capacity. Per class, the share of neurons
+(C) Motor and neuroendocrine neurons by processing capacity. Per class, the share of neurons
 the connectome calls DCV-rich and the share of cells the trio rule calls positive. Gray lines
 mark each modality's all-neuron rate in that region, dashed EM and dotted RNA. *Neuroendocrine
 is BANC's neurosecretory cells on the EM side and dimm+ cells on the RNA side -- neither
@@ -49,34 +50,35 @@ transcriptome names neuroendocrine cells, so the RNA row is a fate-marker proxy.
 detection after thinning each atlas to its own target depth, which differs between them, so
 they are comparable within an atlas and not between.
 
-(d) Body part separates motor from visceral efferents, except where it does not. BANC efferent
+(D) Body part separates motor from visceral efferents, except where it does not. BANC efferent
 neurons by the body part they innervate, motor to the left and visceral or circulatory to the
 right; the 18 best-sampled parts are drawn. 11 of the 18 parts here are reached by ONE class
 only, so the label is genuinely informative. The panel exists for the exceptions: the parts
 both classes reach are abdomen, front leg, hind leg, middle leg, wing, neck, pharynx. This is
 not a claim that the two classes separate, it is a map of where they do.
 
-(e) A minority of efferent neurons synapse back into the CNS. One point per BANC efferent
-neuron with at least one CNS output synapse on a connection of >= 5 synapses and soma NP-DCVs:
-211 of 1,031 efferents (0 more make CNS output but have no soma NP-DCV). The other 820 make no
-CNS output and cannot be drawn on a log axis, which is why they are counted here rather than
-placed at a pseudo-zero. Thresholds: 211 reach >= 1 synapse, 117 >= 10, 25 >= 50 and 16 >= 100.
-The named types are the legible top of the list; PSI is the peripherally synapsing interneuron,
-the cell this measurement should rediscover and does. y: soma NP-DCV density, NP-DCV volume
-over soma volume. Dashed, the NP-DCV threshold. Bold names, DCV-rich cell types.
+(E) A minority of efferent neurons synapse back into the CNS. One point per BANC efferent
+neuron with at least one CNS output synapse on a connection of >= 5 synapses and cell body
+NP-DCVs: 211 of 1,031 efferents (0 more make CNS output but have no cell body NP-DCV). The
+other 820 make no CNS output and cannot be drawn on a log axis, which is why they are counted
+here rather than placed at a pseudo-zero. Thresholds: 211 reach >= 1 synapse, 117 >= 10, 25 >=
+50 and 16 >= 100. The named types are the legible top of the list; PSI is the peripherally
+synapsing interneuron, the cell this measurement should rediscover and does. y: cell body
+NP-DCV density, NP-DCV volume over cell body volume. Dashed, the NP-DCV threshold. Bold names,
+DCV-rich cell types.
 
-(f) A few ascending and descending neurons supply neuroendocrine cells in both ganglia. Per
+(F) A few ascending and descending neurons supply neuroendocrine cells in both ganglia. Per
 neuroendocrine (visceral/circulatory) cell type, the share of its TOTAL input synapses coming
 from ascending and descending neurons, on connections of five synapses or more. Types taking
 under 2% of their input from AN/DN are not drawn, and each ganglion is capped at its top 12 (27
 further types dropped). The denominator is every input the type has, not only its AN/DN input.
 
-(g) MANC-named motor types that BANC still calls motor, above the endocrine cut. Every member
+(G) MANC-named motor types that BANC still calls motor, above the endocrine cut. Every member
 of the 5 cell types whose MANC name begins MN, that carry no light-microscopy evidence, that
 BANC classes as motor, and whose median soma DCV density lies above the cut fitted on the
-light-microscopy-known types (0.01314; (b)): 5 of the 15 MN*-named types above that cut, out of
+light-microscopy-known types (0.01314; (B)): 5 of the 15 MN*-named types above that cut, out of
 81 MN*-named types. Ordered by median density, highest first. Neurons are gray and their
-neuropeptidergic DCVs amber (soma model, so the dots sit in the somata), drawn as in the
-endocrine gallery of (a). Above the cut is a flag for review, not a re-labeling.
+neuropeptidergic DCVs amber (soma detections, so the dots sit in the somata), drawn as in the
+endocrine gallery of (A). Above the cut is a flag for review, not a re-labeling.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

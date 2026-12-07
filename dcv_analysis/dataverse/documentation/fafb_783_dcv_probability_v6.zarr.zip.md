@@ -24,7 +24,7 @@ The FAFB DCV probability volume from the v6 detector: for each voxel, the detect
 
 ## Provenance
 
-The v6 whole-cell detector (github.com/htem/dcv-segmentation, inference pipeline) run over the FAFB EM at 8 nm in xy. Packaged for the deposit by `dataverse/stage.py` (`zip_split`): the zarr store is zipped, uncompressed, into
+The v6 whole-cell detector (github.com/htem/drosophila_dense_core_vesicles (dcv_segmentation/), inference pipeline) run over the FAFB EM at 8 nm in xy. Packaged for the deposit by `dataverse/stage.py` (`zip_split`): the zarr store is zipped, uncompressed, into
 13 numbered parts (`fafb_783_dcv_probability_v6.zarr.part01.zip` ... `.part13.zip`), each under the 46.6 GB per-file
 limit. The chunks inside are already blosc-compressed.
 

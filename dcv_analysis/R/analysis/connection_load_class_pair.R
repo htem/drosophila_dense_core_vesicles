@@ -13,7 +13,7 @@
 #
 # DEFINITIONS (alanalyse)
 #   site      an axon or dendrite T-bar site (medoid presynaptic point) of a cohort neuron with >= 1 identified partner (a
-#             post neuron with a lookup type key, as the connection_load connection tables). NP-DCVs only (cut033 core3 flags).
+#             post neuron with a lookup type key, as the connection_load connection tables). NP-DCVs only (triage NP-DCV call).
 #   readouts  load_250 split by NP-DCV distance from the site medoid: b1 <= 0.2 um, b2 0.2-1 um, b3 > 1 um (they sum to
 #             load_250); total load_250.
 #   fold      per pre neuron x compartment x partner class C: mean readout at the neuron's sites that contact C / mean at its

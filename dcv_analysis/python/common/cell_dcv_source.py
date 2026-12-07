@@ -10,7 +10,9 @@ Caller cautions:
 import os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V2 = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_detections.parquet")
+# env DCV_CELL_DCV_V2 points the readers at another table of the same schema: O2 script npdcv/run_all.sh passes the NP-only table of
+# the triage NP-DCV call (np_dcv_table("fafb")) so the presynapse-load chain reads NP-DCVs with no worktree link trick
+V2 = os.environ.get("DCV_CELL_DCV_V2") or os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_detections.parquet")
 V2_NEUROPIL = os.path.join(REPO, "data", "fafb", "fafb_783_cell_dcv_v2_neuropil.parquet")
 
 

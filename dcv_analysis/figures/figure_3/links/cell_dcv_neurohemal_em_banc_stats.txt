@@ -1,0 +1,11 @@
+EM fields at boutons of DNg28, CAPA and FMRFa neurons (BANC)
+------------------------------------------------------------
+Date: 2026-12-05 19:50:16
+
+5 um fields, 4 nm EM; outline, the neuron's v888 segment with vesicle holes closed; amber, NP-DCVs; blue, DCVs called 5-HT (triage calls); white bar, 1 um. No fusion profile is marked.
+FMRFa_1: root 720575941593921576, section 5887, bouton at x 456909 y 740198 z 264915 nm; detector instances in the host profile 42, assigned to the neuron 29, called NP 28, called 5-HT 0
+FMRFa_2: root 720575941458778182, section 5887, bouton at x 447746 y 756151 z 265050 nm; detector instances in the host profile 171, assigned to the neuron 54, called NP 46, called 5-HT 0
+CAPA_1: root 720575941550577780, section 6356, bouton at x 414972 y 912506 z 286245 nm; detector instances in the host profile 51, assigned to the neuron 17, called NP 17, called 5-HT 0
+CAPA_2: root 720575941598676416, section 6287, bouton at x 409320 y 915111 z 283095 nm; detector instances in the host profile 31, assigned to the neuron 10, called NP 10, called 5-HT 0
+DNg28_L1: root 720575941535103978, section 5809, bouton at x 444241 y 808598 z 261405 nm; detector instances in the host profile 7, assigned to the neuron 6, called NP 2, called 5-HT 4
+DNg28_R2: root 720575941482057414, section 6207, bouton at x 542140 y 731380 z 279180 nm; detector instances in the host profile 50, assigned to the neuron 49, called NP 22, called 5-HT 14

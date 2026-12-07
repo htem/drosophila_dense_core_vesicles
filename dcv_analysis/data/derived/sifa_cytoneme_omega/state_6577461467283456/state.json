@@ -1,0 +1,91 @@
+{
+ "layers": [
+  {
+   "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14",
+   "type": "image",
+   "blend": "default",
+   "shaderControls": {},
+   "name": "Maryland (USA)-image"
+  },
+  {
+   "source": "graphene://https://prodv1.flywire-daf.com/segmentation/1.0/flywire_public",
+   "type": "segmentation_with_graph",
+   "selectedAlpha": 0.13,
+   "segments": [
+    "720575940615607207",
+    "720575940632991815"
+   ],
+   "skeletonRendering": {
+    "mode2d": "lines_and_points",
+    "mode3d": "lines"
+   },
+   "timestamp": "1696075801",
+   "graphOperationMarker": [
+    {
+     "annotations": [],
+     "tags": []
+    },
+    {
+     "annotations": [],
+     "tags": []
+    }
+   ],
+   "pathFinder": {
+    "color": "#ffff00",
+    "pathObject": {
+     "annotationPath": {
+      "annotations": [],
+      "tags": []
+     },
+     "hasPath": false
+    }
+   },
+   "name": "Public Release 783-segmentation_with_graph"
+  },
+  {
+   "source": "precomputed://gs://flywire_neuropil_meshes/whole_neuropil/brain_mesh_v141.surf",
+   "type": "segmentation",
+   "objectAlpha": 0.2,
+   "segmentColors": {
+    "1": "#808080"
+   },
+   "skeletonRendering": {
+    "mode2d": "lines_and_points",
+    "mode3d": "lines"
+   },
+   "name": "brain_mesh_v141.surf"
+  }
+ ],
+ "navigation": {
+  "pose": {
+   "position": {
+    "voxelSize": [
+     4,
+     4,
+     40
+    ],
+    "voxelCoordinates": [
+     131426.859375,
+     27529.146484375,
+     3164.71337890625
+    ]
+   }
+  },
+  "zoomFactor": 3.852690167320227
+ },
+ "showDefaultAnnotations": false,
+ "perspectiveOrientation": [
+  0.2201673835515976,
+  0.3399723768234253,
+  0.020904826000332832,
+  0.9140613079071045
+ ],
+ "perspectiveZoom": 303.183564113997,
+ "showSlices": false,
+ "jsonStateServer": "https://globalv1.flywire-daf.com/nglstate/post",
+ "selectedLayer": {
+  "layer": "Public Release 783-segmentation_with_graph",
+  "visible": true
+ },
+ "layout": "xy"
+}

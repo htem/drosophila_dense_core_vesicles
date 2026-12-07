@@ -39,8 +39,13 @@ st[, comp := fifelse(labelled %in% TRUE & comp %in% c("axon", "dendrite", "pnl")
 s <- st[pn_sub %in% "uPN" & comp == "dendrite" & paste(dataset, pre) %in% inc[, paste(dataset, pre)] & (n_rn_rows + n_pn_rows + n_ln_rows + n_cn_rows + n_oth_rows) > 0]
 rm(st); s[, rn := n_rn_rows > 0]; s[, glom := type]
 s[, load_w := pmin(load_250, stats::quantile(load_250[!rn], 0.95)), by = .(dataset, pre)]
-dd <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/dend_density", sprintf("al_glom_lr_dend_density_%s.csv", d)), colClasses = list(character = "pre"))))
+dd <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/dend_density", sprintf("al_glom_lr_dend_density_%s.csv", d)), colClasses = list(character = "pre"))), fill = TRUE)
+# the density table may cover more PNs than the analysis uses; every PN used here needs a measured density
+dd <- dd[paste(dataset, pre) %in% s[, paste(dataset, pre)]]
 stopifnot(all(dd$status == "ok"), all(unique(s[, paste(dataset, pre)]) %in% dd[, paste(dataset, pre)]))
+# n_np_dend_vol: the count beside a volume from another split, where a table has one (else n_np_dend)
+if (!"n_np_dend_vol" %in% names(dd)) dd[, n_np_dend_vol := n_np_dend]
+dd[is.na(n_np_dend_vol) & is.finite(dend_vol_um3), n_np_dend_vol := n_np_dend]   # a PN without a published volume stays NA
 CP <- c("dataset", "side", "glom")
 qual <- s[, .(n_rn = sum(rn), n_pn = uniqueN(pre)), by = CP][n_rn >= MIN_RN]
 L2 <- function(x) log2(x + 0.01)
@@ -49,7 +54,7 @@ copy_q <- function(x, dens = dd) {   # every quantity per copy (x = sites, possi
              oth_load = log2(mean(load_250[!rn])), oth_load_w = log2(mean(load_w[!rn]))), by = CP]
   a[, ratio_w := rn_load_w - oth_load_w]
   pnl <- unique(x[, c(CP, "pre"), with = FALSE]); dz <- merge(pnl, dens, by = c("dataset", "pre"))
-  b <- dz[, .(dens_um = log2(sum(n_np_dend) / sum(dend_cable_um)), dens_um3 = log2(sum(n_np_dend) / sum(dend_vol_um3))), by = CP]
+  b <- dz[, .(dens_um = log2(sum(n_np_dend) / sum(dend_cable_um)), dens_um3 = log2(sum(n_np_dend_vol, na.rm = TRUE) / sum(dend_vol_um3, na.rm = TRUE))), by = CP]
   merge(merge(a, b, by = CP), qual[, ..CP], by = CP) }
 Q <- c("rn_load", "rn_load_w", "rn_n200", "oth_load", "oth_load_w", "dens_um", "dens_um3", "ratio_w")
 cpv <- copy_q(s); fwrite(cpv, file.path(OUT, "al_glom_lr_unnorm_copy.csv"))
@@ -69,9 +74,9 @@ RHO <- rbindlist(lapply(Q, function(q) rho3(cpv, gpv, q)))
 # ceilings: T-bar quantities by site split; densities by binomial split of each PN's dendritic NP-DCVs
 ceil <- rbindlist(lapply(seq_len(N_SPLIT), function(i) { set.seed(100 + i)
   x <- copy(s); x[, half := sample(rep(1:2, length.out = .N)), by = .(dataset, pre, rn)]
-  d1 <- copy(dd)[, n_np_dend := stats::rbinom(.N, n_np_dend, 0.5)][, dend_cable_um := dend_cable_um / 2][, dend_vol_um3 := dend_vol_um3 / 2]
-  d2 <- merge(dd[, .(dataset, pre, n0 = n_np_dend)], d1[, .(dataset, pre, n1 = n_np_dend)], by = c("dataset", "pre"))[
-    , .(dataset, pre, n_np_dend = n0 - n1)][dd[, .(dataset, pre, dend_cable_um = dend_cable_um / 2, dend_vol_um3 = dend_vol_um3 / 2)], on = c("dataset", "pre")]
+  d1 <- copy(dd)[, n_np_dend := stats::rbinom(.N, n_np_dend, 0.5)][, n_np_dend_vol := suppressWarnings(stats::rbinom(.N, n_np_dend_vol, 0.5))][, dend_cable_um := dend_cable_um / 2][, dend_vol_um3 := dend_vol_um3 / 2]
+  d2 <- merge(dd[, .(dataset, pre, n0 = n_np_dend, v0 = n_np_dend_vol)], d1[, .(dataset, pre, n1 = n_np_dend, v1 = n_np_dend_vol)], by = c("dataset", "pre"))[
+    , .(dataset, pre, n_np_dend = n0 - n1, n_np_dend_vol = v0 - v1)][dd[, .(dataset, pre, dend_cable_um = dend_cable_um / 2, dend_vol_um3 = dend_vol_um3 / 2)], on = c("dataset", "pre")]
   h1 <- copy_q(x[half == 1], d1); h2 <- copy_q(x[half == 2], d2); m <- merge(h1, h2, by = CP)
   rbindlist(lapply(Q, function(q) m[, .(quantity = q, r = sp(get(paste0(q, ".x")), get(paste0(q, ".y")))), by = dataset])) }))
 ceil <- ceil[, .(r_half = mean(r, na.rm = TRUE)), by = .(quantity, dataset)][, ceiling := 2 * pmax(r_half, 0) / (1 + pmax(r_half, 0))]
@@ -87,7 +92,7 @@ pn <- merge(pn, dd[, .(dataset, pre, dens_um = log2(dens_um), dens_um3 = log2(de
 P <- merge(pn, pn, by = "glom", allow.cartesian = TRUE)[pre.x < pre.y]
 P[, cls := fifelse(dataset.x != dataset.y, "FAFB vs BANC", fifelse(side.x == side.y, "same side", "opposite side"))]
 P[, ds := fifelse(dataset.x == dataset.y, dataset.x, "fafb-banc")]
-pic <- function(a, b) { stats::cor(c(a, b), c(b, a)) }
+pic <- function(a, b) { stats::cor(c(a, b), c(b, a), use = "complete.obs") }
 PAIRS <- rbindlist(lapply(Q, function(q) P[, .(quantity = q, pairs = .N, r = pic(get(paste0(q, ".x")), get(paste0(q, ".y")))), by = .(ds, cls)]))
 fwrite(PAIRS, file.path(OUT, "al_glom_lr_unnorm_pairs.csv"))
 VC <- rbindlist(lapply(setdiff(Q, "dens_um3"), function(q) {

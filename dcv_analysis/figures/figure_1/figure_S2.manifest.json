@@ -1,19 +1,18 @@
 {
  "page": "figures/figure_1/figure_S2",
- "assembler": "assemble.py figure_2 figure_S2",
+ "assembler": "assemble_pages.py figure_7 figure_S2 figure_S20",
  "assembler_src": "python/page_assembly/assemble_pages.py",
- "assembler_src_note": "page written by o2/fig2_step3/assemble.py (md5 below), moved to python/page_assembly/assemble_pages.py in the 2026-11-30 layout reorganisation; re-run it on O2 (dcvssl) to refresh",
- "assembler_md5": "0eab2ffeccdf276642b54cb88690c5cf",
- "written": "2026-11-29T16:55:43",
+ "assembler_md5": "71c9f8765a520db1e7e6e749c67387ce",
+ "written": "2026-12-07T02:34:48",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_2/links/cell_dcv_triage_class_agreement_combined_main.png": "1d5ab2064e26cb78f5e0d5b4c0696373",
-  "figures/figure_2/links/cell_dcv_triage_decile_test_banc_main.png": "8a2c75b57ae3099b97c24dbbd47ff7b8",
-  "figures/figure_2/links/cell_dcv_triage_map_fafb_main.png": "88b934421e7fbeeb97b8bf2c704a588d",
-  "figures/figure_2/links/cell_dcv_triage_separation_combined_main.png": "c91c4819795b431d9b9de663f088dbc9",
-  "figures/figure_2/links/cell_dcv_triage_test_fafb_main.png": "26529576f3e0a06394f0ac6e95ff4e30",
-  "figures/figure_2/links/cell_dcv_triage_test_full_banc_main.png": "5e19b686ccce187d4592f0c6880fec76",
-  "figures/figure_2/links/dcv_metric_anatomy_banccelldark3_main.png": "d3db4d68229097721f559665bb03ab66",
-  "figures/figure_2/links/dcv_plane_choice_banccelldark3_main.png": "763fd198a8588d1b17aeff73e7000f7d"
+  "figures/figure_2/links/cell_dcv_triage_class_agreement_combined_main.pdf": "cb4eacf7e5731f21a4c0895ce047ec9a",
+  "figures/figure_2/links/cell_dcv_triage_decile_test_banc_main.png": "4371b786417e1fd9b741a3bf540de86f",
+  "figures/figure_2/links/cell_dcv_triage_map_fafb_main.pdf": "0f98e9c490cf67316265fa7b201d4514",
+  "figures/figure_2/links/cell_dcv_triage_separation_combined_main.pdf": "ec40613e547aa2d628316a6854a7d972",
+  "figures/figure_2/links/cell_dcv_triage_test_fafb_main.png": "d316d0476163e5f5a026e0af9b78f052",
+  "figures/figure_2/links/cell_dcv_triage_test_full_banc_main.png": "be4d315203b012f8ce70ebf9a6a2da04",
+  "figures/figure_2/links/dcv_metric_anatomy_banccelldark3_main.pdf": "348f6e7e6dc44e9fb713249055dd7a19",
+  "figures/figure_2/links/dcv_plane_choice_banccelldark3_main.pdf": "e325f96d9ee5e31ac1313107ceae535f"
  }
 }

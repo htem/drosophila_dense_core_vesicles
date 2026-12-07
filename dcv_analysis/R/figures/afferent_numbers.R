@@ -50,7 +50,7 @@ main <- function() {
   add("srd_region_rho_top_channel", top$label, "Channel with the highest rho in d."); add("srd_region_rho_top", f2(top$rho_type), "Its rho.")
   add("srd_region_rho_bottom_channel", bot$label, "Channel with the lowest rho in d."); add("srd_region_rho_bottom", f2(bot$rho_type), "Its rho.")
   ao <- so %>% filter(modality == "aorta | aorta | internal")
-  add("srd_region_rho_aorta", f2(ao$rho_type), "Type-level rho for the CB0991 aorta channel (2 seeds; flagged).")
+  add("srd_region_rho_aorta", f2(ao$rho_type), "Type-level rho for the aorta sensory neuron channel (CB0991; 2 seeds; flagged).")
   add("srd_region_rho_spec_aorta", f2(ao$rho_type_spec), "Its specificity rho.")
   add("srd_region_rho_isn", f2(so$rho_type[so$label == "ISN (hemolymph)"]), "Type-level rho for the ISN channel (4 seeds).")
 
@@ -60,7 +60,7 @@ main <- function() {
   fl <- grep("^Neurosecretory vs motor classes", est, value = TRUE); fs <- grep("^Same on specificity", est, value = TRUE)
   main_f <- ef %>% filter(n_seed >= 4)
   add("erd_classes", nrow(ef), "BANC efferent classes (cell_sub_class, cell_class where NA) solved for backward influence (>= 1 neuron in the graph).")
-  add("erd_classes_shown", nrow(main_f), "BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 5f.")
+  add("erd_classes_shown", nrow(main_f), "BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 6B.")
   add("erd_neurons_seeded", sum(ef$n_seed), "Efferent neurons seeding those classes.")
   add("erd_targets", sub("^Targets: ([0-9,]+) .*", "\\1", grep("^Targets:", est, value = TRUE)),
       "Intrinsic BANC neurons (not afferent, efferent or sensory) with a soma DCV score: the targets ranked in f.")
@@ -84,19 +84,19 @@ main <- function() {
 
   # ---- aorta, seed coverage ----
   a <- read.csv("data/derived/influence/aorta_seed_audit.csv", colClasses = c(root_id = "character"))
-  add("aorta_cb0991_labelled", nrow(a), "CB0991 aorta sensory neurons labeled in BANC.")
-  add("aorta_cb0991_in_graph", sum(a$in_graph), "BANC: number of the CB0991 aorta sensory neurons present in the influence graph, that is with at least one edge in the BANC connectivity edgelist. Legend;")
-  add("aorta_cb0991_type_median_axonal_dcv", f2(a$type_median_axonal[1]), "CB0991 type median axonal DCV density (whole-cell detections per um^3 of axon).")
+  add("aorta_cb0991_labelled", nrow(a), "Aorta sensory neurons (CB0991) labeled in BANC.")
+  add("aorta_cb0991_in_graph", sum(a$in_graph), "BANC: number of the aorta sensory neurons (CB0991) present in the influence graph, that is with at least one edge in the BANC connectivity edgelist. Legend;")
+  add("aorta_cb0991_type_median_axonal_dcv", f2(a$type_median_axonal[1]), "Aorta sensory neurons (CB0991): type median axonal DCV density (whole-cell detections per um^3 of axon).")
   add("aorta_cb0991_axonal_cut", f2(a$axonal_cut[1]), "BANC afferent DCV-rich cut on that measure.")
-  add("aorta_cb0991_type_rank", sprintf("%d of %d", a$type_rank_of_sensory_types[1], a$n_sensory_types[1]), "CB0991's rank among BANC sensory types on that measure.")
-  add("aorta_cb0991_axonal_range", sprintf("%s-%s", f2(min(a$dcv_per_um3_axon)), f2(max(a$dcv_per_um3_axon))), "Per-neuron axonal DCV density range over the five CB0991 neurons.")
-  add("aorta_cb0991_axonal_rich_n", sum(a$axonal_rich), "CB0991 neurons above the afferent cut individually.")
+  add("aorta_cb0991_type_rank", sprintf("%d of %d", a$type_rank_of_sensory_types[1], a$n_sensory_types[1]), "Rank of the aorta sensory neurons (CB0991) among BANC sensory types on that measure.")
+  add("aorta_cb0991_axonal_range", sprintf("%s-%s", f2(min(a$dcv_per_um3_axon)), f2(max(a$dcv_per_um3_axon))), "Per-neuron axonal DCV density range over the five aorta sensory neurons (CB0991).")
+  add("aorta_cb0991_axonal_rich_n", sum(a$axonal_rich), "Aorta sensory neurons (CB0991) above the afferent cut individually.")
   add("aorta_cb0991_dcv_count_range", sprintf("%s-%s", format(min(a$n_dcv_total), big.mark = ","), format(max(a$n_dcv_total), big.mark = ",")),
-      "Whole-cell NP DCV detections per CB0991 neuron.")
+      "Whole-cell NP DCV detections per aorta sensory neuron (CB0991).")
   add("aorta_cb0991_dcv_count_pct_min", sprintf("%.0f", min(a$n_dcv_total_pct_of_sensory_neurons)), "Lowest percentile of those counts among BANC sensory neurons (all five are at or above it).")
   add("aorta_cb0991_soma_density_range", sprintf("%s-%s", formatC(min(a$soma_dcv_density_score, na.rm = TRUE), format = "f", digits = 4),
                                                  formatC(max(a$soma_dcv_density_score, na.rm = TRUE), format = "f", digits = 4)),
-      sprintf("Soma DCV density score (all DCV kinds; NP carve-out unavailable) of the %d CB0991 neurons with a scored soma, against the BANC soma cut.", sum(!is.na(a$soma_dcv_density_score))))
+      sprintf("Soma DCV density score (all DCV kinds; NP carve-out unavailable) of the %d aorta sensory neurons (CB0991) with a scored soma, against the BANC soma cut.", sum(!is.na(a$soma_dcv_density_score))))
   add("aorta_cb0991_soma_cut", formatC(a$soma_cut[1], format = "f", digits = 4), "BANC soma DCV-rich cut (NP-class density).")
   cov <- read.csv("data/derived/influence/sensory_seed_coverage_audit.csv", stringsAsFactors = FALSE)
   add("sensory_labelled_not_in_graph", format(nrow(cov), big.mark = ","), "Labelled BANC sensory neurons (cell_function x body region) absent from the influence graph.")

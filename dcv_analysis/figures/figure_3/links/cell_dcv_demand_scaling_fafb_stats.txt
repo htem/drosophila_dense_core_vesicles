@@ -1,7 +1,7 @@
 Does the off-presynapse pool scale with the demand it would be serving? (FAFB v2, by compartment)
 -------------------------------------------------------------------------------------------------
 
-Date: 2026-11-08 13:27:41
+Date: 2026-12-06 00:58:02
 Producer: R/figures/panels_within_neuron_placement.R
 
 SPLIT INTO AXON AND DENDRITE 2026-10-06 (ASB); trunk and soma omitted, because they carry
@@ -11,27 +11,27 @@ match the pre-split panel's and are not meant to.
 
 THE STATISTIC: Spearman rho between the off-presynapse DCV count and the presynapse count,
 with log10(cable length) partialled out of BOTH by residualising each on it separately.
-  axon      rho -0.243  P = 1.4e-92  (n = 6,831 neurons)
-  dendrite  rho +0.044  P = 0.00031  (n = 6,584 neurons)
+  axon      rho -0.277  P = 1.9e-114  (n = 6,490 neurons)
+  dendrite  rho +0.073  P = 9.8e-09  (n = 6,190 neurons)
 
 BETWEEN HEMISPHERES, within each compartment:
-  axon      left   rho -0.258  (n = 3,383)
-  axon      right  rho -0.225  (n = 3,433)
-  dendrite  left   rho +0.028  (n = 3,273)
-  dendrite  right  rho +0.068  (n = 3,291)
+  axon      left   rho -0.296  (n = 3,227)
+  axon      right  rho -0.255  (n = 3,249)
+  dendrite  left   rho +0.059  (n = 3,098)
+  dendrite  right  rho +0.093  (n = 3,073)
 
 TRANSIT PREDICTS A POSITIVE SIGN -- more release sites to supply, more cargo in the supply
 line.
 
-The plotted RATIO rho (per um against per um) is -0.242 for axon.
-The plotted RATIO rho (per um against per um) is +0.063 for dendrite.
+The plotted RATIO rho (per um against per um) is -0.272 for axon.
+The plotted RATIO rho (per um against per um) is +0.101 for dendrite.
 It is NOT the headline, because cable length sits in both denominators. Permuting the two
 counts against paired cable gives rho = +0.323 from the shared denominator ALONE -- positive,
 so the artefact works against a negative result rather than producing it.
 
 WITHIN-CELL-TYPE REPRODUCIBILITY (cell types with >= 8 scored neurons in that compartment):
-  axon      68 of 105 give rho < 0 (sign test P = 0.0032)
-  dendrite  37 of 92 give rho < 0 (sign test P = 0.076)
+  axon      77 of 125 give rho < 0 (sign test P = 0.012)
+  dendrite  41 of 112 give rho < 0 (sign test P = 0.0059)
   Likely power -- about 8 neurons per type, and presynaptic density barely varies within a
   type -- but the honest statement is that this is a BETWEEN-type effect and is undetectable
   within a type.

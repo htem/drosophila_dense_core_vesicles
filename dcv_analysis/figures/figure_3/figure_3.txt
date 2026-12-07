@@ -1,84 +1,86 @@
-Figure 3. Where neurons keep neuropeptide vesicles: soma, primary neurite, at synapses and away from synapses.
+Figure 3. Where DCV-rich neurons keep their DCVs: cell body, primary neurite, at synapses and away from synapses.
 
-Some neurons carry DCVs out of the soma in cytonemes, thin soma processes; nearly every
-DCV-rich neuron carries DCVs along its primary neurite, where they cluster in packets; DCVs are
-concentrated within 1 µm of a neuron's own presynaptic sites, and the axon holds more of them
-than its share of cell volume; and clock and SIFa neurons are among the types that keep the
-most DCVs away from synapses for their near-presynapse density, with DCV fusion visible as
-omega profiles on s-LNv boutons.
+Some neurons carry NP-DCVs out of the cell body in cytonemes, thin cell body processes; nearly
+every DCV-rich neuron carries NP-DCVs along its primary neurite, where they cluster in packets;
+NP-DCVs are concentrated within 1 µm of a neuron's own presynaptic sites, and the axon holds
+more of them than its share of cell volume; and clock and SIFa neurons are among the types that
+keep the most NP-DCVs away from synapses for their near-presynapse density, with DCV fusion
+visible as omega profiles on s-LNv boutons.
 
-(a) One DCV-rich neuron with its axon and dendrite split and its presynapses and postsynapses
+(A) One DCV-rich neuron with its axon and dendrite split and its presynapses and postsynapses
 drawn on the arbor. Presynapses fill the axon; the dendrite takes the input. The neuron's
 cell-DCV detections are not overlaid here -- the companion density panel shows them.
 
-(b) The same neuron colored by local DCV density -- detections per micrometre of cable in a 2
+(B) The same neuron colored by local DCV density -- detections per micrometre of cable in a 2
 micrometre geodesic window, so the denominator is cable rather than node count.
 
-(c) Share of each cell type's neurons with a cytoneme, types ranked (FAFB), against the share
-expected from the type's soma DCVs (gray curve). A cytoneme is a thin soma process, other than
-the primary neurite, that carries at least five DCVs (Methods). Dashed line, non-DCV-rich
-reference types; gray band, 95% CI of the non-DCV-rich share. Dagger, possible segmentation
-merge error. Brown, clock neurons. Gold, SIFa.
+(C) Share of neurons with a cytoneme, a cell body process other than the primary neurite (at
+least 1.75 µm long, Methods) that carries at least five NP-DCVs, against cell body NP-DCV
+density (BANC). Dots, bins of 5 percentiles of the typed, non-afferent neurons with a primary
+neurite, weighted to that population; bars, 95% CI; color, the bin's density percentile; dotted
+lines, percentiles; gold-brown dashed line, the DCV-rich threshold. Dashed gray line, all
+neurons. FAFB in Figure S9A.
 
-(d) Examples from six cell types: s-LNv_b in BANC and DNc02, KCg-m (γ Kenyon cell), OCC02b,
-Dm20 and DNc01 in FAFB. Processes sky blue, DCVs gold-brown; scale bar 2 µm per tile.
+(D) Examples from six cell types: s-LNv in BANC and DNc02, KCg-m (γ Kenyon cell), OCC02b, Dm20
+and DNc01 in FAFB. Processes sky blue, NP-DCVs gold-brown; scale bar 2 µm per tile.
 
-(e) DCVs along the primary neurite at four points of the continuum (FAFB). Left: soma and
-primary neurite (own scale bar), DCVs magenta; right: ticks DCVs, grey SWC radius.
+(E) NP-DCVs along the primary neurite at four points of the continuum (FAFB). Left: soma and
+primary neurite (own scale bar), NP-DCVs magenta; right: ticks NP-DCVs, grey SWC radius.
 
-(f) NP-DCV packets at cable features, against shuffled NP-DCVs. BANC. Packets at each feature
+(F) NP-DCV packets at cable features, against shuffled NP-DCVs. BANC. Packets at each feature
 relative to nearby cable, observed over shuffled NP-DCVs (dashed line, chance clustering).
-Gray, not significant. FAFB in source data. Efferent neurons (motor, neurosecretory, other
-efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
-
-(g) How BANC cell volume (left) and DCVs (right) divide among compartments; ribbons join each
-compartment's shares. Volume: soma, the soma export's cytoplasm (nucleus excluded); neurites,
-the sum of truncated cones along every skeleton edge between its node radii (a skeleton volume,
-not a mesh volume). The same neurons in both bars (the two-pools cohort with radii);
-undetermined (< 1%) is unlabelled. FAFB is in source data.
-
-(h) Vesicles pile at a neuron's own release sites. Share of a compartment's own DCVs (solid)
-and of its own cable (dashed) against distance along the arbor from that neuron's nearest OWN
-presynapse, pooled over the FAFB v2 cohort. At a presynapse-bearing node the axon holds 53% of
-its DCVs on 11% of its cable and the dendrite 31% on 2.6% -- proportionally the sharper pile-up
-is dendritic. Past two micrometres the compartments diverge: 0.1% of axonal DCVs lie beyond 50
-um against 12.3% of dendritic ones. Efferent neurons (motor, neurosecretory, other efferent)
-are excluded: their axons leave the dataset, so their own presynapses are incomplete (this
-cohort, central-brain intrinsic and descending types, contains none).
-
-(i) DCVs per µm near the neuron's own presynapses (≤ 1 µm; as in k; y) against DCVs per µm of
-primary neurite (x), one dot per cell type (BANC; point size, neurons). Line, robust fit across
-brain-intrinsic cell types (MM regression on log-log axes, weighted by neurons, as in k); FAFB
-gives a similar line and is in source data. Rings in i and k, labeled lines in j: the call-out
-types (clock neurons: s-LNv and l-LNv, small and large ventrolateral neurons; DN1a and DN1pA,
-dorsal neuron 1 subgroups; EL, ellipsoid body ring neurons; EPG, ellipsoid body-protocerebral
-bridge-gall neurons; SIFa, the two SIFamide neuron types DNc01 and DNc02; and CB1026 and Lat,
-the types that stand out in at least two of these analyses; Lat and CB1026 are the largest
-departures below and above the line); grey names, the five most extreme other types on each
-side (cell types of >= 3 neurons; open squares, BANC types with no FAFB type of the same name).
-Above the line, DCVs pooled at presynapses relative to primary-neurite transit; below,
-transit-rich and presynapse-poor. A static count is traffic times residence time (Little's
-law), so a type's distance above or below the line is a relative pooling index, not a release
-rate. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave
+Gray, not significant. FAFB in source data. BANC branch point, bouton row not drawn (source
+data). Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave
 the dataset, so their own presynapses are incomplete.
 
-(j) Share of a neuron's DCVs in each band around its own T-bars over the band's share of the
-neuron's cable volume (O/E), median over the type's neurons (FAFB, whole arbor, soma excluded).
-Bands: within 0.2 µm of a T-bar (black), 0.2–1 µm (perisynaptic, olive) and beyond 1 µm
-(extrasynaptic, gold). Types ranked by the perisynaptic value; lines, running medians. Right,
-the SIFa neurons, not ranked. Efferent neurons (motor, neurosecretory, other efferent) are
+(G) How BANC cell volume (left) and NP-DCVs (right) divide among compartments; ribbons join
+each compartment's shares. Volume: cell body, the cytoplasm of the cell body export (nucleus
+excluded); neurites, the sum of truncated cones along every skeleton edge between its node
+radii (a skeleton volume, not a mesh volume). The same neurons in both bars (the two-pools
+cohort with radii); undetermined (< 1%) is unlabelled. FAFB is in source data.
+
+(H) Vesicles pile at a neuron's own release sites. Share of a compartment's own NP-DCVs (solid)
+and of its own cable (dashed) against distance along the arbor from that neuron's nearest OWN
+presynapse, pooled over the FAFB v2 cohort. At a presynapse-bearing node the axon holds 55% of
+its NP-DCVs on 11% of its cable and the dendrite 33% on 2.4% -- proportionally the sharper
+pile-up is dendritic. Past two micrometres the compartments diverge: 0.1% of axonal NP-DCVs lie
+beyond 50 um against 11.3% of dendritic ones. Efferent neurons (motor, neurosecretory, other
+efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete
+(this cohort, central-brain intrinsic and descending types, contains none).
+
+(I) NP-DCVs per µm near the neuron's own presynapses (≤ 1 µm; as in k; y) against NP-DCVs per
+µm of primary neurite (x), one dot per cell type (BANC; point size, neurons). Line, robust fit
+across brain-intrinsic cell types (MM regression on log-log axes, weighted by neurons, as in
+k); FAFB gives a similar line and is in source data. Rings in i and k, labeled lines in j: the
+call-out types (clock neurons: s-LNv and l-LNv, small and large ventrolateral neurons; DN1a and
+DN1pA, dorsal neuron 1 subgroups; EL, ellipsoid body ring neurons; EPG, ellipsoid
+body-protocerebral bridge-gall neurons; SIFa, the two SIFamide neuron types DNc01 and DNc02;
+and CB1037, CB1026, Lat and CB1537, the types that stand out in at least two of these analyses
+(CB1037, CB1026 and CB1537 above the line, Lat below it)); grey names, the five most extreme
+other types on each side (cell types of >= 3 neurons; open squares, BANC types with no FAFB
+type of the same name). Above the line, NP-DCVs pooled at presynapses relative to
+primary-neurite transit; below, transit-rich and presynapse-poor. A static count is traffic
+times residence time (Little's law), so a type's distance above or below the line is a relative
+pooling index, not a release rate. Efferent neurons (motor, neurosecretory, other efferent) are
 excluded: their axons leave the dataset, so their own presynapses are incomplete.
 
-(k) DCVs per µm away from the neuron's own presynapses (> 1 µm; y) against DCVs per µm near
-them (≤ 1 µm; x), one dot per cell type (FAFB; soma excluded). Clock and SIFa neurons are among
-the types with the most extrasynaptic DCVs for their near-presynapse density. Line, robust fit
-(MM regression on log-log axes, weighted by neurons). Gold, types above the line (residual CI
-above 0, top decile); solid, also in BANC's top quartile. SIFa, not fitted.
+(J) Share of a neuron's NP-DCVs in each band around its own T-bars over the band's share of the
+neuron's cable volume (O/E), median over the type's neurons (FAFB, whole arbor, cell body
+excluded). Bands: within 0.2 µm of a T-bar (black), 0.2–1 µm (perisynaptic, olive) and beyond 1
+µm (extrasynaptic, gold). Types ranked by the perisynaptic value; lines, running medians.
+Right, the SIFa neurons, not ranked. Efferent neurons (motor, neurosecretory, other efferent)
+are excluded: their axons leave the dataset, so their own presynapses are incomplete.
 
-(l) Omega (fusion) profiles on s-LNv (small ventrolateral clock neuron) boutons, FAFB. Left,
-the two left s-LNv_b neurons carrying sites 1–3: DCVs magenta, omega profiles black dots and
+(K) NP-DCVs per µm away from the neuron's own presynapses (> 1 µm; y) against NP-DCVs per µm
+near them (≤ 1 µm; x), one dot per cell type (FAFB; cell body excluded). Clock and SIFa neurons
+are among the types with the most extrasynaptic NP-DCVs for their near-presynapse density.
+Line, robust fit (MM regression on log-log axes, weighted by neurons). Gold, types above the
+line (residual CI above 0, top decile); solid, also in BANC's top quartile. SIFa, not fitted.
+
+(L) Omega (fusion) profiles on s-LNv (small ventrolateral clock neuron) boutons, FAFB. Left,
+the two left s-LNv neurons carrying sites 1–3: NP-DCVs magenta, omega profiles black dots and
 docked DCVs small open circles (CATMAID annotations); rings, sites 1–3; scale bar 20 µm. Right,
 EM of sites 1-3 (FAFB v14, 4 nm; arrows, the pore; orange, the neuron's outline; scale bar 200
-nm). The terminal arbor around the sites is enlarged in Figure S12b.
+nm). The terminal arbor around the sites is enlarged in Figure S11B.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

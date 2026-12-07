@@ -7,8 +7,8 @@ nrows: null
 ncols: null
 content_type: application/octet-stream
 id_columns: null
-description: 'Soma DCV-rich cut per connectome, with its derivation (R list). A cell type is DCV-rich
-  if its median soma NP-DCV density exceeds the cut. Serves Figure 1l, n and Methods, "The DCV-rich threshold".
+description: 'Cell body DCV-rich cut per connectome, with its derivation (R list). A cell type is DCV-rich
+  if its median cell body NP-DCV density exceeds the cut. Serves Figure 2 and Methods, "The DCV-rich threshold".
   Producer: R/process/compute_threshold.R.'
 categories:
 - Data
@@ -68,7 +68,7 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 ## Related files
 
 - `peptidergic_threshold.json`: the same cuts, readable without R.
-- `supplemental_data_file_3.csv`: the calls per cell type.
+- `table_s3_cell_type_census.csv`: the calls per cell type.
 - `cell_dcv_threshold.rds`, `cell_dcv_threshold_banc.rds`: the axonal cuts for sensory types.
 - `drosophila_neuropeptides` (github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation behind the positive set. Not deposited here.
 

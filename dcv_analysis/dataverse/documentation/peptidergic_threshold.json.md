@@ -1,15 +1,15 @@
 ---
 filename: peptidergic_threshold.json
-size_bytes: 1023
-size_human: 1.0 KB
-md5: 9d5e07ee5d9e7a832bdd2bcfc90b7e86
+size_bytes: 971
+size_human: 971 B
+md5: 7da05976f8b7baf476f5055a6540ba2a
 nrows: null
 ncols: null
 content_type: application/json
 id_columns: null
-description: 'The soma DCV-rich cuts as JSON, readable without R (FAFB 0.006439 on soma_np_dcv_density,
-  BANC 0.007137 on banc_soma_np_dcv_density). Serves Figure 1l, n and Methods, "The DCV-rich threshold".
-  Producer: R/process/compute_threshold.R.'
+description: 'The cell body DCV-rich cuts as JSON, readable without R (FAFB 0.006439 on soma_np_dcv_density,
+  BANC 0.007137 on banc_soma_np_dcv_density). Serves Figure 2 and Methods, "The DCV-rich threshold". Producer:
+  R/process/compute_threshold.R.'
 categories:
 - Data
 directoryLabel: dcv_detections/thresholds
@@ -64,7 +64,7 @@ json.load(open("peptidergic_threshold.json"))["banc"]
 ## Related files
 
 - `peptidergic_threshold.rds`: the full derivation.
-- `supplemental_data_file_3.csv`: the calls per cell type.
+- `table_s3_cell_type_census.csv`: the calls per cell type.
 
 ## Notes
 

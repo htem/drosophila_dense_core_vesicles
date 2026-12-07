@@ -7,9 +7,9 @@ nrows: null
 ncols: null
 content_type: application/octet-stream
 id_columns: null
-description: 'Joint BANC and FAFB connectivity embedding of 3,531 DCV-rich cell types, with the 35 clusters
-  every panel names (R list). Serves Figure 6b, Figure S18 and Methods, "DCV-percentile wiring and shared
-  connectivity groups". Producer: R/figures/panels_dcv_connectivity_umap.R.'
+description: 'Joint BANC and FAFB connectivity embedding of 3,531 DCV-rich cell types, with the 35 shared
+  connectivity groups (SCGs) every panel names (R list). Serves Figure 5, Figure S17 and Methods, "DCV-percentile
+  wiring and connectivity groups". Producer: R/figures/panels_dcv_connectivity_umap.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence
@@ -52,7 +52,7 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 
 ## Related files
 
-- `supplemental_data_file_4.csv`: the same clusters as a table.
+- `table_s5_shared_connectivity_groups.csv`: the same clusters as a table.
 - `cluster_names.csv`: names.
 
 ## Notes

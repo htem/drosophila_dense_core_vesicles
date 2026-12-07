@@ -41,7 +41,7 @@ F6SENS_GAINS <- c(1.1583, 1.3416, 1.554)
   nt <- length(unique(d$cell_type))
   stopifnot(nrow(d) == nt * length(F6SENS_PINS) * length(F6SENS_GAINS), !anyDuplicated(d[, c("cell_type", "pin", "gain_used")]))
   bad <- d$status == "residual"; if (any(bad)) stop("screen sweep: ", sum(bad), " solves with residual > 1e-6")
-  d$realloc <- d$sum_abs_pp / 2                                       # Figure 7h's "drive reallocated", %
+  d$realloc <- d$sum_abs_pp / 2                                       # "drive reallocated", %, as f7sd_distribution
   d
 }
 
@@ -222,7 +222,8 @@ build_f7sens_effects <- function() {
   rng <- do.call(rbind, lapply(split(d, d$claim), function(x)
     data.frame(claim = x$claim[1], lo = min(x$ratio_to_main, na.rm = TRUE), hi = max(x$ratio_to_main, na.rm = TRUE))))
   ggplot2::ggplot(d, ggplot2::aes(ratio_to_main, claim)) +
-    ggplot2::geom_vline(xintercept = 1, colour = house_col("ink"), linewidth = 0.4) +
+    # reference: 1 = the size at the main setting
+    ggplot2::geom_vline(xintercept = 1, colour = house_col("ink"), linewidth = 0.4, linetype = "22") +
     ggplot2::geom_segment(data = rng, ggplot2::aes(x = lo, xend = hi, y = claim, yend = claim),
                           colour = house_col("context"), linewidth = 1.4, lineend = "round", inherit.aes = FALSE) +
     ggplot2::geom_point(ggplot2::aes(colour = pin_f), size = 1.5, na.rm = TRUE,
@@ -230,8 +231,10 @@ build_f7sens_effects <- function() {
     ggplot2::scale_colour_manual(values = .f7sens_pin_cols(), name = "largest eigenvalue", drop = FALSE,
                                  guide = guide_house_keys()) +
     ggplot2::scale_x_continuous(limits = c(0, 3), breaks = 0:3, expand = ggplot2::expansion(mult = c(0.01, 0.02))) +
-    # quantity and unit only; "1 = unchanged" is in the legend, and the vertical line marks it
-    ggplot2::labs(x = "effect relative to main setting (ratio)", y = NULL) +
+    # the title states the finding (kept in the labs sidecar and the legend; the page asset carries no title)
+    ggplot2::labs(x = "effect relative to the main setting", y = NULL,
+                  title = sprintf("Named effects keep their direction at %d of %d other settings solved",
+                                  sum(d$same_sign %in% TRUE & !is.na(d$ratio_to_main)), sum(!is.na(d$ratio_to_main)))) +
     theme_house(legend = "bottom")
 }
 
@@ -272,5 +275,5 @@ f7sens_sidecar <- function() {
     "", "(g) named effects, settings solved / other settings (the rest are past the stability limit):",
     sprintf("  %-50s %d / %d", names(n_solved), n_solved, n_other[names(n_solved)]))
   write_stat_sidecar(file.path("figures", "figure_7", "links", "f7sens_effects"),
-                     "Sensitivity of Figure 7 to the largest eigenvalue and the gain step", lines)
+                     "Sensitivity of the modeled neuromodulation to the largest eigenvalue and the gain step", lines)
 }

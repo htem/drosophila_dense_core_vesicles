@@ -1,10 +1,10 @@
 {
   "w_in": 7.1289,
-  "h_in": 4.9,
+  "h_in": 2.7,
   "left": 0.0277,
   "right": 7.0093,
   "top": 0.0277,
-  "bottom": 4.2286,
+  "bottom": 2.0286,
   "n_panels": 1,
   "x_axis": true,
   "asset": "cell_dcv_sensory_peptidergic_types_banc_main",

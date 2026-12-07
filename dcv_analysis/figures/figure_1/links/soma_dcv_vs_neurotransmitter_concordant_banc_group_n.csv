@@ -1,17 +1,17 @@
 metric,nt,predicted,known
-soma DCV density (volume fraction),acetylcholine,24648,24266
-soma DCV density (volume fraction),histamine,841,0
-soma DCV density (volume fraction),dopamine,1405,429
-soma DCV density (volume fraction),gaba,6713,6750
-soma DCV density (volume fraction),serotonin,324,240
-soma DCV density (volume fraction),octopamine,214,84
-soma DCV density (volume fraction),glutamate,7369,3707
-soma DCV density (volume fraction),tyramine,210,112
-"cell DCV density, soma excluded (DCVs per µm³)",acetylcholine,24625,24150
-"cell DCV density, soma excluded (DCVs per µm³)",histamine,839,0
-"cell DCV density, soma excluded (DCVs per µm³)",dopamine,1400,423
-"cell DCV density, soma excluded (DCVs per µm³)",gaba,6699,6726
-"cell DCV density, soma excluded (DCVs per µm³)",serotonin,324,238
-"cell DCV density, soma excluded (DCVs per µm³)",octopamine,214,77
-"cell DCV density, soma excluded (DCVs per µm³)",glutamate,7356,3681
-"cell DCV density, soma excluded (DCVs per µm³)",tyramine,210,112
+cell body DCV density (volume fraction),acetylcholine,24648,24266
+cell body DCV density (volume fraction),histamine,841,0
+cell body DCV density (volume fraction),dopamine,1405,429
+cell body DCV density (volume fraction),gaba,6713,6750
+cell body DCV density (volume fraction),serotonin,324,240
+cell body DCV density (volume fraction),octopamine,214,84
+cell body DCV density (volume fraction),glutamate,7369,3707
+cell body DCV density (volume fraction),tyramine,210,112
+"cell DCV density, cell body excluded (DCVs per µm³)",acetylcholine,24625,24150
+"cell DCV density, cell body excluded (DCVs per µm³)",histamine,839,0
+"cell DCV density, cell body excluded (DCVs per µm³)",dopamine,1400,423
+"cell DCV density, cell body excluded (DCVs per µm³)",gaba,6699,6726
+"cell DCV density, cell body excluded (DCVs per µm³)",serotonin,324,238
+"cell DCV density, cell body excluded (DCVs per µm³)",octopamine,214,77
+"cell DCV density, cell body excluded (DCVs per µm³)",glutamate,7356,3681
+"cell DCV density, cell body excluded (DCVs per µm³)",tyramine,210,112

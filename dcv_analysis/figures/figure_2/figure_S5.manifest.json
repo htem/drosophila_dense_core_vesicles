@@ -1,0 +1,27 @@
+{
+ "page": "figures/figure_2/figure_S5",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T20:50:10",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/soma_dcv_by_fb_layer_fafb_main.pdf": "9d542855396d8c2eb7946a64fd2b6c35",
+  "figures/figure_1/links/soma_dcv_vs_soma_volume_combined_main.pdf": "43492fe456300696d49d2de6fe39486b",
+  "figures/figure_1/links/soma_dcv_metric_correlation_heatmap_main.pdf": "44325d9d6a3d6d5cc1ad94aaa70734f3",
+  "figures/figure_1/links/soma_dcv_hemilineage_top_combined_main.pdf": "19eddc2a01ed412a0719e1b818bc1351",
+  "figures/figure_1/links/hemilineage_gene_scan_volcano_singlecell_main.pdf": "1b7619c9975328ccec17da5c7437412a",
+  "figures/figure_1/links/cachero_dcv_vs_np_hemilineage_banc_main.pdf": "6690a77ca3ae6e3a16497bf7b253e9b5",
+  "figures/figure_1/links/crossspecies_rule_consistency_main.pdf": "7451d3aeb39f8c17a7978d4ba630fe8a",
+  "figures/figure_1/links/pooled_pmf_singlecell_main.pdf": "baf3b45b7478b9f0909424be596080d1"
+ },
+ "slot_check": {
+  "cachero_dcv_vs_np_hemilineage_banc": "declared 3.425 in, placed 3.425 in",
+  "crossspecies_rule_consistency": "declared 3.425 in, placed 3.425 in",
+  "hemilineage_gene_scan_volcano_singlecell": "declared 3.425 in, placed 3.425 in",
+  "pooled_pmf_singlecell": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_by_fb_layer_fafb": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_hemilineage_top_combined": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_metric_correlation_heatmap": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_vs_soma_volume_combined": "declared 3.425 in, placed 3.425 in"
+ }
+}

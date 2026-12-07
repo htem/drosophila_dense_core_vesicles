@@ -15,7 +15,7 @@ INPUTS (O2):
   v2 detections  $DCV_SSL_DATA1/appearance_fafbcell_full/appearance_space_fafbcell_full_detections.parquet
                  (199,990,360 rows, one per 3D detection; `nucleus_id` holds root_783 --
                  appearance_space_fafbcell_full.json records id_col = root_id)
-  SWC            /n/data1/hms/neurobio/wilson/connectomes/fafb/fafb_fafb_space_swc/<id>.swc
+  SWC            $DCV_CONNECTOMES/fafb/fafb_fafb_space_swc/<id>.swc
   presynapses    data/fafb/fafb_783_synapses.parquet
 All three share the FlyWire nm frame (checked on 3 neurons: DCV->node median ~300 nm).
 
@@ -59,6 +59,8 @@ _G = {}
 def _read_swc(path):
     """SWC file -> (node labels, node xyz in nm, geodesic distance from the root in um)."""
     w = np.loadtxt(path, comments="#", ndmin=2)
+    from common.swc_prune import prune_table                # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+    w = prune_table(w)
     node, lab, xyz, par = w[:, 0].astype(np.int64), w[:, 1].astype(int), w[:, 2:5], w[:, 6].astype(np.int64)
     idx = {n: i for i, n in enumerate(node)}
     roots = np.where(par < 0)[0]

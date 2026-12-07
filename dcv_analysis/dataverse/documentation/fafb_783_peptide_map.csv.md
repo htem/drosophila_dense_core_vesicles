@@ -9,7 +9,7 @@ content_type: text/csv
 id_columns: cell_type
 description: 'Neuropeptide ground truth as applied to FAFB cell types, 169 types, from the literature
   annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; Zenodo doi:10.5281/zenodo.24693672).
-  Serves Figure 1l, n and Methods, "Neuropeptide ground truth". The same bytes are deposited as banc_888_peptide_map.csv
+  Serves Figure 2 and Methods, "Neuropeptide ground truth". The same bytes are deposited as banc_888_peptide_map.csv
   for the BANC loader. Producer: R/process/build_np_labels.R.'
 categories:
 - Data
@@ -59,7 +59,7 @@ x = pd.read_csv("fafb_783_peptide_map.csv")
 - `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. Edit or cite that, not this copy.
 - `banc_888_peptide_map.csv`, `fafb_783_peptide_map.csv`: identical files.
 - `np_negative_types.csv`: cell types with no neuropeptide.
-- `supplemental_data_file_3.csv`: this annotation beside the DCV calls.
+- `table_s3_cell_type_census.csv`: this annotation beside the DCV calls.
 
 ## Notes
 

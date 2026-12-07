@@ -1,10 +1,10 @@
 {
   "w_in": 4.6172,
-  "h_in": 7.0978,
+  "h_in": 7.2628,
   "left": 0.5876,
   "right": 4.4789,
-  "top": 4.4699,
-  "bottom": 6.3601,
+  "top": 4.6184,
+  "bottom": 6.5251,
   "n_panels": 1,
   "x_axis": false,
   "asset": "cell_dcv_s13v3_class_compartments_fafb",

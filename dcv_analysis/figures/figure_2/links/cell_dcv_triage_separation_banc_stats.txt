@@ -1,5 +1,5 @@
 Date: 2026-11-26
-producer: o2/fig2_final/triage/panels_triage.py --dataset banc (root /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models/banc) --slot-in 1.2 --height-in 1.25
+producer: o2/fig2_final/triage/panels_triage.py --dataset banc (root $DCV_SSL_DATA1/fig2_final3/triage_models/banc) --slot-in 1.2 --height-in 1.25
 rows: network 158,212, baseline 158,212, scored together 158,212; cell types 703
 AUC per class (DCV-level, and type-balanced: each cell type weighted equally):
    cls  n_dcv  n_types  auc_network  auc_network_type_balanced  auc_baseline  auc_baseline_type_balanced

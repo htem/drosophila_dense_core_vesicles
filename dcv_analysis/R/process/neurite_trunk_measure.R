@@ -26,12 +26,13 @@
 #             outside the 10-um soma cut onto s = 0).
 #   cohort    also requires a soma root: neurons whose soma lies outside the volume (flow afferent, ascending,
 #             sensory classes) are measured but left out (root_is_soma column).
-#   NP-DCVs   FAFB: the final-chain NP table (fafbcellcore3 cut033 is_np, run_final_20261107/np/); `prep` STOPS if its
-#             counts json does not name the fafbcellcore3 flags or the row count differs. Never all detections.
+#   NP-DCVs   FAFB: the NP-only table of the triage NP-DCV call (np_dcv_table, settings/np_dcv_source.csv; read by
+#             python/presynapse/neurite_trunk.py); `prep` STOPS if its counts json does not name the active NP flags or the row count
+#             differs. Never all detections.
 # COHORT  trunk >= 50 um and >= 50 NP-DCVs on the trunk (no presynapse or DCV-rich-type requirement). Every neuron with
 #         >= 50 NP-DCVs in total and an SWC is measured; the all-neuron table keeps the status of each.
 #
-# STAGES (heavy ones on O2; F3R_TRUNK_OUT = output dir, default $DCV_SSL_DATA1/f3r_trunk/<ds>)
+# STAGES (heavy ones on O2; F3R_TRUNK_OUT = output dir, set on the cluster/f3r_trunk/<ds>)
 #   soma    <ds>                       local, FAFB: soma centres from the soma-model detections (positions only)
 #   prep    <ds> <ntask>               NP-DCVs, presynapse rows and mito boxes of the candidates, split by task
 #   xscan   <ds> <task> <ntask>        per candidate and X: skeleton end and label end
@@ -59,7 +60,7 @@ ds <- if (length(args) > 1) args[2] else "fafb"
 D1 <- dcv_o2_root()
 OUT <- Sys.getenv("F3R_TRUNK_OUT", file.path(D1, "f3r_trunk", ds))
 CODE <- Sys.getenv("F3R_TRUNK_CODE", ".")                       # checkout holding python/
-PY <- Sys.getenv("F3R_PY", "/home/ab714/.conda/envs/dcvssl/bin/python")
+PY <- Sys.getenv("F3R_PY", "python3")
 SOMA <- Sys.getenv("F3R_SOMA", file.path(CODE, "data", "derived", "neurite_trunk", sprintf("%s_soma_centre.csv.gz", ds)))
 X_RANGE <- as.numeric(strsplit(Sys.getenv("F3R_X_RANGE", "0.02,0.20"), ",")[[1]])
 SHARED_X <- "0.17"

@@ -18,23 +18,17 @@
 #   mean amount, as Robinson et al. 2016 Biophys J 111:852 do). Also returned: d_nn_nm, load_<lambda> (sum exp(-d/lambda))
 #   and n_within_<r> for r in F3R_COUNT_NM (100 and 300 nm: active-zone cut sensitivity).
 #
-# NP-DCVs: the call the figure-3 chain ACTUALLY uses (run_final_20261107, the run behind 3(j) and the packets),
-#   flags vintage cut033_20261105:
-#   $DCV_SSL_DATA1/fig2_step1/flags/detection_np_flag_fig3final_{fafbcellcore3,banccellcore3}.parquet
-#   (group_id, is_np; a detection absent from the flags is not NP), applied to the per-section SUB-PIXEL exports
+# NP-DCVs: the triage NP-DCV call (settings/np_dcv_source.csv; np_dcv_flags(dataset) in R/startup/o2_paths.R):
+#   per-DCV flags (root_id, group_id, call, p_np, is_np; a detection absent from the flags is not NP), applied to the
+#   per-section SUB-PIXEL exports
 #   $DCV_SSL_DATA1/pinned_exports_v2_20261027/{fafb_783_cell_dcv_reannot_v2,banc_888_cell_dcv_v2}_subpixel.parquet
 #   (same rows as the plain exports; a file, a folder or the deposit's _partNN parts,
 #   R/startup/cell_dcv_source.R). One row per DCV is the is_rep_subpixel section (largest sub-pixel area).
-#   FAFB family: fafbcellcore3, not fafbcellv2 (150,785,873 NP): the run's NP table
-#   $DCV_SSL_DATA1/fig3_np_rebuild/run_final_20261107/np/fafb_783_cell_dcv_v2_detections.parquet has 161,219,790 rows,
-#   exactly n_is_np of the fafbcellcore3 flags (data/derived/dcv_appearance/detection_np_flag_fig3final_fafbcellcore3.json), and every
-#   one of its AL-PN group_ids is a detection of this reduction with the same root and position
-#   (R/analysis/synapse_load_fafb_np_check.R). With fafbcellcore3 the per-neuron counts here equal
-#   data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz, as they do for BANC.
+#   Under a partial source (triage_t1) only neurons whose every DCV is called (np_dcv_complete_roots()) are returned;
+#   the others are dropped with a warning.
 #   These live on O2 only. Locally the only FAFB per-detection table is
-#   data/fafb/fafb_783_cell_dcv_v2_detections.parquet, a different NP carve-out (149.7 M detections, 88-92% of the
-#   figure-3 count per AL class, per-neuron rho >= 0.99; data/derived/synapse_load/synapse_load_local_np_vintage.csv);
-#   f3r_read_detections(source = "local") reads it and WARNS.
+#   data/fafb/fafb_783_cell_dcv_v2_detections.parquet, a different NP carve-out (placement classes, not the triage
+#   call); f3r_read_detections(source = "local") reads it and WARNS.
 #
 # SYNAPSE POINTS:
 #   BANC banc_888_synapses_v3_enriched.parquet: presyn_x/y/z (point = "pre"), postsyn_x/y/z ("post"), X/Y/Z
@@ -71,7 +65,7 @@ F3R_RADIUS_NM <- 200
 #   band 3 EXTRASYNAPTIC       d > 1000 nm (figure 3's off-synapse pool; a property of DCVs, not of synapses)
 F3R_AZ_NM <- 200; F3R_PERI_NM <- 1000
 F3R_COUNT_NM <- c(100, 200, 300, 1000)   # 100 and 300: active-zone cut sensitivity
-F3R_FLAGS_VINTAGE <- "cut033_20261105"
+F3R_FLAGS_VINTAGE <- np_dcv_vintage()   # the NP-DCV source (settings/np_dcv_source.csv)
 # What FAFB's single synapse point is (set from the synapse_load_coords.R result).
 # From R/analysis/synapse_load_coords.R and R/analysis/synapse_load_audit.R: it is the PRESYNAPTIC point. In radius
 # units it lies nearer the pre skeleton for 73-75% of synapses (BANC presyn 67%, postsyn 45%), and its distance to the own
@@ -85,14 +79,14 @@ f3r_paths <- function(dataset = c("fafb", "banc")) {
   .first <- function(...) { f <- c(...); f[file.exists(f)][1] }
   if (dataset == "fafb") list(
     pin   = dcv_o2_path("pinned_exports_v2_20261027", CELL_DCV_EXPORT[["fafb"]]),
-    flags = file.path(d1, "fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet"),
+    flags = np_dcv_flags("fafb"),
     local = "data/fafb/fafb_783_cell_dcv_v2_detections.parquet",
     syn   = .first("data/fafb/fafb_783_synapses.parquet", file.path(cn, "fafb/fafb_783_synapses.parquet")),
     meta  = .first("data/fafb/fafb_783_meta.feather", file.path(cn, "fafb/fafb_783_meta.feather")),
     meta_id = "fafb_783_id")
   else list(
     pin   = dcv_o2_path("pinned_exports_v2_20261027", CELL_DCV_EXPORT[["banc"]]),
-    flags = file.path(d1, "fig2_step1/flags/detection_np_flag_fig3final_banccellcore3.parquet"),
+    flags = np_dcv_flags("banc"),
     local = NA_character_,
     syn   = file.path(cn, "banc/banc_888/banc_888_synapses_v3_enriched.parquet"),
     meta  = "data/banc/banc_888_annotations_cache.feather",
@@ -112,7 +106,7 @@ f3r_read_detections <- function(dataset = c("fafb", "banc"), ids, np = TRUE, sou
     if (dataset == "banc") stop("BANC per-detection DCVs exist only on O2 (", p$pin, "); run there.")
     if (!np) stop("the local FAFB table is NP-only (10-21 carve-out); all-detection reads need the O2 pin")
     warning("f3r_read_detections: reading the LOCAL FAFB table ", p$local, " -- the 10-21 NP carve-out ",
-            "(fafbcellcore3 kinds), NOT the figure-3 cut033 call. Numbers from it are a sensitivity, not the ",
+            "(placement classes), NOT the triage NP-DCV call. Numbers from it are a sensitivity, not the ",
             "canonical NP population; run on O2 for that.", call. = FALSE)
     d <- arrow::open_dataset(p$local) %>% dplyr::filter(root_783 %in% ids) %>%
       dplyr::transmute(root = root_783, group_id = as.character(group_id), x = as.numeric(x), y = as.numeric(y),
@@ -137,6 +131,14 @@ f3r_read_detections <- function(dataset = c("fafb", "banc"), ids, np = TRUE, sou
   d$root <- big$root
   d <- d[!is.na(d$root) & d$root %in% ids, ]
   n_all <- nrow(d)
+  cr <- np_dcv_complete_roots(dataset)
+  if (!is.null(cr) && any(!d$root %in% cr)) {
+    drop <- unique(d$root[!d$root %in% cr])
+    warning(sprintf("f3r_read_detections(%s): %d of %d neurons have only a sampled triage call under NP-DCV source %s; DROPPED ",
+                    dataset, length(drop), length(unique(d$root)), np_dcv_source()), "(", np_dcv_coverage(dataset), ")",
+            call. = FALSE, immediate. = TRUE)
+    d <- d[d$root %in% cr, , drop = FALSE]; n_all <- nrow(d)
+  }
   fl <- arrow::open_dataset(p$flags) %>% dplyr::mutate(group_id = as.character(group_id)) %>%
     dplyr::filter(group_id %in% d$group_id) %>% dplyr::select(group_id, is_np) %>% dplyr::collect()
   d$is_np <- d$group_id %in% fl$group_id[fl$is_np %in% TRUE]     # absent from the flags = not NP

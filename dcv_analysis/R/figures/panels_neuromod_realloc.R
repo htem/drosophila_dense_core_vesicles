@@ -1,18 +1,19 @@
 # =============================================================================
-# Figure 7, reallocation version
+# Drive reallocated: the toy network and the FAFB olfactory modulators
 # -----------------------------------------------------------------------------
-# One measure throughout the main figure: how a readout's sensory drive is reallocated among the sensory channels
-# when a DCV-rich modulator raises the gain of its direct partners (the measure Figure 7 f-h already use for BANC).
+# One measure: how a readout's sensory drive is reallocated among the sensory channels when a DCV-rich modulator
+# raises the gain of its direct partners (the measure the BANC panels of the same figure use).
 # For readout neuron n and channel k, p_nk = x_nk / sum_j x_nj (x = |steady-state influence|), and
 #   drive reallocated R_n = 1/2 sum_k |p'_nk - p_nk| x 100%;  a channel's share change = mean_n(p'_nk - p_nk) x 100.
 # Tables: python/influence/al_neuromod_reallocation.py (from the cached solves; checked against the independent share-moved table).
 #
 # Builders:
-#   build_f7_schematic()        (a) toy: two feedforward channels onto a readout, modulator off / on;
-#                                   shares solved on the toy graph with the same model
-#   build_f7al_mip_realloc()    (c) MIP (lLN2P_b partners): share change of DM1, DM4, DM2, DM5 at KC and LH
-#   build_f7al_cat_realloc()    (d) 20 AL modulators x odour category: share change at LH, gain raised
-#   build_f7al_realloc_bars()   (e) drive reallocated per modulator, LH and KC, rows as (d)
+#   build_f7_schematic()        toy: two feedforward channels onto a readout, modulator off (above) and on (below);
+#                               shares solved on the toy graph with the same model
+#   build_f7al_realloc_pair()   FAFB olfactory modulators: the glomerulus heatmap (build_f7al_glom_realloc(), the MIP
+#                               row and its four glomeruli marked), drive reallocated (build_f7al_realloc_bars()) and
+#                               rank departure (build_f7al_rank_bars()), one asset with shared rows
+#   build_f7al_cat_realloc()    the same modulators by odour category (no page draws it)
 #   source("R/figures/panels_neuromod_realloc.R")  (after load_light.R and panels_al_neuromodulation.R)
 # =============================================================================
 suppressMessages({ library(ggplot2); library(dplyr) })
@@ -57,12 +58,14 @@ F7RA_READ_COLS <- function() c(`Kenyon cells` = paper_col("KCab"), `lateral horn
 }
 
 build_f7_schematic <- function() {
+  # The two states are stacked, modulator off above modulator on, so the panel fills a tall column beside the two
+  # rank panels of the same row.
   toy <- .f7_toy()
   ch_cols <- c(green = paper_col("gustatory"), blue = paper_col("visual_projection"))
   node_fill <- c(ch_cols, inter = "grey80", dcv = paper_col("dcv"), readout = "grey35")
-  DX <- 3.2
-  one <- function(state, dx) {
-    nd <- toy$nodes; nd$x <- nd$x + dx
+  DY <- 3.25
+  one <- function(state, dy) {
+    nd <- toy$nodes; nd$y <- nd$y + dy; nd$state <- state
     f <- toy$edges; f$x <- nd$x[match(f$pre, nd$id)]; f$y <- nd$y[match(f$pre, nd$id)]
     f$xend <- nd$x[match(f$post, nd$id)]; f$yend <- nd$y[match(f$post, nd$id)]
     L <- sqrt((f$xend - f$x)^2 + (f$yend - f$y)^2); sh <- 0.12 / L        # stop arrows short of the discs
@@ -71,18 +74,18 @@ build_f7_schematic <- function() {
     f$xend <- f$xend - (f$xend - x0) * sh; f$yend <- f$yend - (f$yend - y0) * sh
     f$col <- ifelse(f$pre == "M", "dcv", ifelse(f$pre %in% c("G", "Ig"), "green", "blue"))
     f$on <- state == "on"
-    s <- toy$share[[state]]; cum <- c(0, cumsum(s)); bx <- 2.3 + dx
+    s <- toy$share[[state]]; cum <- c(0, cumsum(s)); bx <- 2.3
     list(nd = nd, f = f,
-         bar = data.frame(xmin = bx, xmax = bx + 0.16, ymin = 0.3 + 1.4 * cum[-3], ymax = 0.3 + 1.4 * cum[-1],
+         bar = data.frame(xmin = bx, xmax = bx + 0.16, ymin = dy + 0.3 + 1.4 * cum[-3], ymax = dy + 0.3 + 1.4 * cum[-1],
                           ch = names(s), pct = sprintf("%.0f%%", 100 * s)))
   }
-  A <- one("off", 0); B <- one("on", DX)
+  A <- one("off", DY); B <- one("on", 0)
   nodes <- rbind(A$nd, B$nd); edges <- rbind(A$f, B$f); bars <- rbind(A$bar, B$bar)
   edges$lw <- 0.3 + 0.22 * edges$syn
   syn_e <- edges[edges$col != "dcv", ]
   mod_e <- edges[edges$col == "dcv", ]
   txt <- pt_size(HOUSE_PT$text); dense <- pt_size(HOUSE_PT$dense)
-  gained <- nodes[nodes$id == "Ig" & nodes$x > DX - 0.5, ]
+  gained <- nodes[nodes$id == "Ig" & nodes$state == "on", ]
   arrow <- grid::arrow(length = grid::unit(0.045, "in"), type = "closed")
   ggplot() +
     geom_segment(data = syn_e, aes(x, y, xend = xend, yend = yend, linewidth = lw, colour = col),
@@ -94,11 +97,11 @@ build_f7_schematic <- function() {
     scale_colour_manual(values = c(ch_cols, dcv = paper_col("dcv")), guide = "none") +
     geom_point(data = gained, aes(x, y), shape = 21, size = 5.8, stroke = 0.8, colour = paper_col("dcv"), fill = NA) +
     geom_point(data = nodes, aes(x, y, fill = role), shape = 21, size = 3.8, stroke = 0.3, colour = "black") +
-    geom_point(data = nodes[nodes$role == "dcv" & nodes$x < DX - 0.5, ], aes(x, y), shape = 21, size = 3.8,
+    geom_point(data = nodes[nodes$role == "dcv" & nodes$state == "off", ], aes(x, y), shape = 21, size = 3.8,
                stroke = 0.3, colour = "black", fill = "white") +                   # modulator off: hollow
     scale_fill_manual(values = node_fill, guide = "none") +
-    geom_text(data = nodes[nodes$role %in% c("green", "blue") & nodes$x < DX - 1, ],
-              aes(x - 0.14, y, label = paste(role, "channel")), hjust = 1, size = dense, family = "Helvetica") +
+    geom_text(data = nodes[nodes$role %in% c("green", "blue"), ],
+              aes(x - 0.14, y, label = paste0(role, "\nchannel")), hjust = 1, lineheight = 0.85, size = dense, family = "Helvetica") +
     geom_text(data = nodes[nodes$role == "dcv", ], aes(x - 0.14, y, label = "DCV-rich\nmodulator"), hjust = 1,
               lineheight = 0.85, size = dense, family = "Helvetica") +
     geom_text(data = nodes[nodes$role == "readout", ], aes(x, y - 0.27, label = "readout"), size = dense,
@@ -108,11 +111,11 @@ build_f7_schematic <- function() {
     geom_rect(data = bars, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = ch), colour = "white",
               linewidth = 0.2) +
     geom_text(data = bars, aes(xmax + 0.05, (ymin + ymax) / 2, label = pct), hjust = 0, size = dense, family = "Helvetica") +
-    annotate("text", x = c(1, 1 + DX), y = 2.8, label = c("modulator off", "modulator on"),
+    annotate("text", x = 1, y = c(2.8 + DY, 2.8), label = c("modulator off", "modulator on"),
              size = pt_size(HOUSE_PT$title), family = "Helvetica") +
-    annotate("text", x = c(2.38, 2.38 + DX), y = 1.95, label = "readout's\ndrive", size = dense, lineheight = 0.85,
+    annotate("text", x = 2.38, y = c(1.95 + DY, 1.95), label = "readout's\ndrive", size = dense, lineheight = 0.85,
              family = "Helvetica") +
-    coord_cartesian(xlim = c(-0.95, 2.8 + DX), ylim = c(0.1, 2.95), expand = FALSE, clip = "off") +
+    coord_cartesian(xlim = c(-0.85, 2.85), ylim = c(0.1, 2.95 + DY), expand = FALSE, clip = "off") +
     theme_void()
 }
 
@@ -120,7 +123,7 @@ f7_schematic_sidecar <- function() {
   toy <- .f7_toy()
   s <- toy$share
   write_stat_sidecar(file.path("figures", "figure_7", "links", "f7_schematic"),
-    "Figure 7a: toy network, drive reallocated when a DCV-rich modulator raises its partner's gain", c(
+    "Toy network: drive reallocated when a DCV-rich modulator raises its partner's gain", c(
     "Same model as the figure (input-normalized W, one channel driven at a time, the other silenced), on a 6-node",
     "feedforward graph (R/figures/panels_neuromod_realloc.R .f7_toy): green -> Ig -> readout, blue -> Ib -> readout; the",
     "modulator synapses onto Ig only; gain x1.34 on Ig's row of W. Line width, synapse count. A feedforward W has no",
@@ -130,50 +133,13 @@ f7_schematic_sidecar <- function() {
     sprintf("Drive reallocated: %.1f%%", toy$realloc)))
 }
 
-# ---- (c) the MIP example ----------------------------------------------------------------------------------------
+# ---- the MIP example, marked on the heatmap -------------------------------------------------------------------------
+# Sizemore et al. 2023: MIP raises input to DM1 and DM4 and lowers it to DM2 and DM5 (the 'sated' state).
+F7RA_MIP_MODULATOR <- "lLN2P_b"
 F7RA_MIP_GLOM <- data.frame(channel = c("ORN_DM1", "ORN_DM4", "ORN_DM2", "ORN_DM5"),
                             glom = c("DM1", "DM4", "DM2", "DM5"),
                             mip = c("input raised by MIP", "input raised by MIP", "input lowered by MIP", "input lowered by MIP"),
                             stringsAsFactors = FALSE)
-
-build_f7al_mip_realloc <- function() {
-  d <- .f7ra_read(F7RA_MIP)
-  d <- merge(d, F7RA_MIP_GLOM, by = "channel")
-  d$readout <- factor(d$readout, levels = c("Kenyon cells", "lateral horn"))
-  d$direction <- factor(ifelse(d$direction == "raised", "gain increase", "gain decrease"),
-                        levels = c("gain increase", "gain decrease"))
-  d$mip <- factor(ifelse(grepl("raised", d$mip), "MIP raises", "MIP lowers"), levels = c("MIP raises", "MIP lowers"))
-  d$glom <- factor(d$glom, levels = rev(F7RA_MIP_GLOM$glom))
-  d$yy <- as.numeric(d$glom) + ifelse(d$direction == "gain increase", 0.17, -0.17)
-  brk <- seq_along(levels(d$glom))
-  ggplot(d, aes(share_change_pts, yy, colour = direction)) +
-    geom_vline(xintercept = 0, colour = house_col("ref"), linewidth = 0.3) +
-    geom_segment(aes(x = 0, xend = share_change_pts, yend = yy), linewidth = 0.5) +
-    geom_point(size = 1.5) +
-    facet_grid(mip ~ readout, scales = "free_y", space = "free_y") +
-    scale_y_continuous(breaks = brk, labels = levels(d$glom), expand = expansion(add = 0.45)) +
-    scale_colour_manual(values = c(`gain increase` = paper_col("dcv"), `gain decrease` = "grey65"), name = NULL) +
-    scale_x_continuous(labels = house_minus, breaks = c(-0.2, 0, 0.2, 0.4)) +
-    labs(x = "change in share of drive (points)", y = NULL) +
-    theme_house(legend = "bottom") +
-    theme(strip.text = element_text(face = "plain"), strip.text.y = element_text(angle = 270, face = "plain"),
-          panel.spacing = grid::unit(0.08, "in"),   # plain strips: no bold titles on plots
-          legend.direction = "vertical")
-}
-
-f7al_mip_realloc_sidecar <- function() {
-  d <- .f7ra_read(F7RA_MIP)
-  s <- d[d$channel %in% F7RA_MIP_GLOM$channel, ]
-  R <- unique(d[, c("direction", "readout", "drive_reallocated_pct", "n_readout")])
-  write_stat_sidecar(file.path("figures", "figure_7", "links", "f7al_mip_realloc"),
-    "Figure S20: MIP (lLN2P_b partners' gain raised or lowered 1.34-fold), share of drive of four glomeruli", c(
-    "Share of a readout neuron's drive from each channel (of 61), mean over readout neurons; change in percentage points.",
-    "Sizemore et al. 2023: MIP raises input to DM1 and DM4 and lowers it to DM2 and DM5 (the 'sated' state).",
-    sprintf("  %-7s %-8s %-13s %+0.3f points", s$channel, s$direction, s$readout, s$share_change_pts),
-    "Drive reallocated over all 61 channels:",
-    sprintf("  %-8s %-13s %.2f%% (n = %d readout neurons)", R$direction, R$readout, R$drive_reallocated_pct, R$n_readout)),
-    table = s)
-}
 
 # ---- (d), (e) the 20 modulators -------------------------------------------------------------------------------
 # Row order of Figure 7c: Ward's clustering (ward.D2, Euclidean) of the modulators' glomerulus share-change profiles at LH;
@@ -251,14 +217,27 @@ f7al_realloc_sidecar <- function() {
   # The header counts are read from the table (an "LH_Cn" row is a lateral-horn SCG pooled into one modulator), never typed.
   n_lh <- sum(grepl("^LH_C[0-9]+$", w$modulator)); n_al <- nrow(w) - n_lh
   write_stat_sidecar(file.path("figures", "figure_7", "links", "f7al_realloc"),
-    sprintf("Figure 7c: %d antennal-lobe modulators and %d pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure",
+    sprintf("FAFB olfactory subnetwork: %d antennal-lobe modulators and %d pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure",
             n_al, n_lh), c(
     "Drive reallocated R = 1/2 sum_k |p'_k - p_k| x 100%, per readout neuron over 61 channels, mean over readout neurons.",
     sprintf("KC > LH in %d of %d modulators; paired Wilcoxon V = %.0f, p = %s.", sum(w$`Kenyon cells` > w$`lateral horn`), nrow(w),
             wt$statistic, format.pval(wt$p.value, digits = 2)),
     sprintf("Spearman rho(partners, LH R) = %.2f, p = %s.", ct$estimate, format.pval(ct$p.value, digits = 2)),
-    sprintf("  %-12s partners %5d  LH %5.2f%%  KC %5.2f%%", w$modulator, w$n_partners, w$`lateral horn`, w$`Kenyon cells`)),
+    sprintf("  %-12s partners %5d  LH %5.2f%%  KC %5.2f%%", w$modulator, w$n_partners, w$`lateral horn`, w$`Kenyon cells`),
+    f7al_mip_lines()),
     table = w)
+}
+
+# The marked MIP cells in numbers: share change of the four glomeruli with lLN2P's partners' gain raised or lowered.
+f7al_mip_lines <- function() {
+  d <- .f7ra_read(F7RA_MIP)
+  s <- d[d$channel %in% F7RA_MIP_GLOM$channel, ]
+  R <- unique(d[, c("direction", "readout", "drive_reallocated_pct", "n_readout")])
+  c(sprintf("MIP (outlined cells): %s partners' gain raised or lowered 1.34-fold; share of drive of four glomeruli, change in percentage points.", F7RA_MIP_MODULATOR),
+    "Sizemore et al. 2023: MIP raises input to DM1 and DM4 and lowers it to DM2 and DM5 (the 'sated' state).",
+    sprintf("  %-7s %-8s %-13s %+0.3f points", s$channel, s$direction, s$readout, s$share_change_pts),
+    "Drive reallocated over all 61 channels:",
+    sprintf("  %-8s %-13s %.2f%% (n = %d readout neurons)", R$direction, R$readout, R$drive_reallocated_pct, R$n_readout))
 }
 
 # ---- (c) glomerulus level, with odour category in brackets ---------------------------------------------------------
@@ -298,8 +277,16 @@ build_f7al_glom_realloc <- function() {
   cats$modulator <- factor("odor", levels = ylev)
   cat_cols <- vapply(F7RA_CAT_KEY, function(k) unname(paper_col(k)), "")
   cat_cols <- cat_cols[names(cat_cols) %in% cats$grp]
+  # The MIP example is marked on the heatmap: the lLN2P row (MIP-releasing local neurons) and the four glomeruli
+  # whose input MIP changes (F7RA_MIP_GLOM) take bold names, and their four cells an outline.
+  mip_row <- .f7ra_label(F7RA_MIP_MODULATOR)
+  if (!mip_row %in% ylev || !all(F7RA_MIP_GLOM$glom %in% levels(d$glom)))
+    stop("build_f7al_glom_realloc: the MIP row or one of its glomeruli is not on the heatmap")
+  mip_cells <- data.frame(glom = factor(F7RA_MIP_GLOM$glom, levels = levels(d$glom)), modulator = factor(mip_row, levels = ylev))
+  bold_if <- function(lv, hit) ifelse(lv %in% hit, "bold", "plain")
   ggplot(d, aes(glom, modulator, fill = share_change_pts)) +
     geom_tile(colour = "white", linewidth = 0.1) +
+    geom_tile(data = mip_cells, aes(glom, modulator), inherit.aes = FALSE, fill = NA, colour = house_col("ink"), linewidth = 0.35) +
     scale_fill_paper_div(limits = c(-lim, lim), name = "change in share of lateral-horn\ndrive (percentage points)",
                          breaks = c(-1, 0, 1), labels = house_minus, guide = guide_house_bar(order = 2)) +
     ggnewscale::new_scale_fill() +
@@ -315,10 +302,13 @@ build_f7al_glom_realloc <- function() {
     scale_fill_manual(values = cat_cols, breaks = names(cat_cols), name = NULL,
                       guide = guide_legend(nrow = 2, override.aes = list(colour = NA), order = 3)) +
     scale_x_discrete(position = "top", expand = expansion(add = c(1.4, 0))) +
-    scale_y_discrete(limits = ylev, labels = function(x) ifelse(x == "odor", "odor category", x)) +
+    scale_y_discrete(limits = ylev, labels = function(x) ifelse(x == "odor", "odor category", ifelse(x == mip_row, paste(x, "(MIP)"), x))) +
     labs(x = NULL, y = NULL) +
     theme_house(legend = "bottom") +
-    theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5, size = HOUSE_PT$dense / 0.625),
+    # a vector of faces is what marks single names; ggplot2 warns that vectorised element_text is unofficial
+    theme(axis.text.x.top = suppressWarnings(element_text(angle = 90, hjust = 0, vjust = 0.5, size = HOUSE_PT$dense / 0.625,
+                                                           face = bold_if(levels(d$glom), F7RA_MIP_GLOM$glom))),
+          axis.text.y = suppressWarnings(element_text(face = bold_if(ylev, mip_row))),
           axis.ticks.x = element_blank(), panel.grid = element_blank(),
           legend.box = "vertical", legend.box.just = "left", legend.spacing.y = grid::unit(2, "pt"))
 }

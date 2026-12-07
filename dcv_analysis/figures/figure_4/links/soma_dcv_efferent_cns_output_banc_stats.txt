@@ -1,12 +1,12 @@
 Efferent neurons that synapse back into the CNS (BANC)
 ------------------------------------------------------
 
-Date: 2026-11-29 01:41:32
+Date: 2026-12-06 20:23:35
 Producer: R/figures/panels_efferent_cns_output.R
 Source: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py)
-y: soma NP-DCV density = soma DCV density from manuscript/supplemental_data/supplemental_data_file_1.csv (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)
+y: cell body NP-DCV density = cell body DCV density from manuscript/supplemental_data/supplemental_data_file_1.csv (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)
 NP-DCV threshold drawn (BANC, data/thresholds/peptidergic_threshold.rds): 0.007137
-Drawn (CNS output >= 1 and soma NP-DCV density > 0): 211; CNS output but no soma NP-DCV or no score: 0
+Drawn (CNS output >= 1 and cell body NP-DCV density > 0): 211; CNS output but no cell body NP-DCV or no score: 0
 
 Efferent neurons total: 1,031
   by class: motor 805, visceral_circulatory 226, ascending_visceral_circulatory   0

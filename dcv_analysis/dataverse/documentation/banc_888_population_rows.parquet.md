@@ -1,15 +1,15 @@
 ---
 filename: banc_888_population_rows.parquet
-size_bytes: null
-size_human: 33.8 MB
-md5: null
+size_bytes: 223700412
+size_human: 223.7 MB
+md5: af2497e43ee06b482ed3a30f5ee6d829
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'BANC NP-DCVs behind the contrastive CNN and the 4 nm mask features: one row per selected
-  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure 2e-h and Figures S9, S10 and
-  Methods, "4 nm mask features" and "Contrastive network of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py,
+  primary-neurite or linker NP-DCV of a DCV-rich cell type. Serves Figure 7 and Figure S20 and Methods,
+  "4 nm mask features" and "Contrastive network of NP-DCVs". Producers: O2 cluster script fig2_step2p/select_2p.py,
   rows_2p.py.'
 categories:
 - Data
@@ -109,7 +109,7 @@ x = t.to_pandas()
 ## Related files
 
 - `banc_888_cell_dcv_v2.parquet`: the detections.
-- `banc_888_cell_dcv_np_class.parquet`: the final class call.
+- `banc_888_cell_dcv_triage_call.parquet`: the NP-DCV call per DCV.
 - `peptidergic_threshold.json`: the DCV-rich cuts.
 
 ## Notes

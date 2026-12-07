@@ -1,6 +1,6 @@
-Neuropil direct (cell-DCV) vs inferred (soma-imputed) DCV density (BANC)
-------------------------------------------------------------------------
-Date: 2026-11-29 01:37:46
+Neuropil direct (cell-DCV) vs inferred (cell-body-imputed) DCV density (BANC)
+-----------------------------------------------------------------------------
+Date: 2026-12-06 20:37:48
 
 Neuropils: 54
 Nerve-cord neuropils: 13

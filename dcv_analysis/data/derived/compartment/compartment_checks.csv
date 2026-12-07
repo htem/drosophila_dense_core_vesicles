@@ -1,23 +1,24 @@
 dataset,check,value,note
-fafb,"NP-DCV soma share, pooled, this rule (all roots)",0.223762250279572,""
-fafb,"NP-DCV soma share, pooled, this rule (skeletonised roots)",0.228597933782158,""
+fafb,"NP-DCV soma share, pooled, this rule (all roots)",0.233283553372048,""
+fafb,"NP-DCV soma share, pooled, this rule (skeletonised roots)",0.238320010569253,""
 fafb,"all-detection share NOT in a neuropil, outside-soma table (all its roots)",0.318223464213843,""
-fafb,"all-detection share NOT in a neuropil, outside-soma table (roots shared with this table)",0.318223061803405,""
-fafb,"NP-DCV soma share, this rule (roots shared with the outside-soma table)",0.223762250279572,""
-fafb,roots shared / this table / outside-soma table,,144520 / 144520 / 144646
-banc,"NP-DCV soma share, pooled, this rule (all roots)",0.26035620615108,""
-banc,"NP-DCV soma share, pooled, this rule (skeletonised roots)",0.269105535386886,""
+fafb,"all-detection share NOT in a neuropil, outside-soma table (roots shared with this table)",0.318223334377812,""
+fafb,"NP-DCV soma share, this rule (roots shared with the outside-soma table)",0.233283553372048,""
+fafb,roots shared / this table / outside-soma table,,144608 / 144608 / 144646
+banc,"NP-DCV soma share, pooled, this rule (all roots)",0.302778491705387,""
+banc,"NP-DCV soma share, pooled, this rule (skeletonised roots)",0.314601534535748,""
 banc,"all-detection share NOT in a neuropil, outside-soma table (all its roots)",0.297769360640389,""
-banc,"all-detection share NOT in a neuropil, outside-soma table (roots shared with this table)",0.297761309344928,""
-banc,"NP-DCV soma share, this rule (roots shared with the outside-soma table)",0.26035620615108,""
-banc,roots shared / this table / outside-soma table,,186735 / 186735 / 189739
-fafb,"f3r_pools neuron x comp rows (status ok; axon, dendrite, pnl)",21372,""
-fafb,  of which found here,21372,""
-fafb,  of which n_all identical,21372,""
+banc,"all-detection share NOT in a neuropil, outside-soma table (roots shared with this table)",0.297589761660429,""
+banc,"NP-DCV soma share, this rule (roots shared with the outside-soma table)",0.302778491705387,""
+banc,roots shared / this table / outside-soma table,,188995 / 188995 / 189739
+fafb,"presyn_pools neuron x comp rows (status ok; axon, dendrite, pnl)",20067,""
+fafb,  of which found here,20067,""
+fafb,  of which n_all identical,20067,""
 fafb,  max |difference|,0,""
-fafb,"  NP-DCVs in those rows, f3r_pools / here",,32965409 / 32965409
-banc,"f3r_pools neuron x comp rows (status ok; axon, dendrite, pnl)",21789,""
-banc,  of which found here,21789,""
-banc,  of which n_all identical,21789,""
+fafb,"  NP-DCVs in those rows, presyn_pools / here",,30223616 / 30223616
+banc,"presyn_pools neuron x comp rows (status ok; axon, dendrite, pnl)",20370,""
+banc,  of which found here,20370,""
+banc,  of which n_all identical,20370,""
 banc,  max |difference|,0,""
-banc,"  NP-DCVs in those rows, f3r_pools / here",,34745519 / 34745519
+banc,"  NP-DCVs in those rows, presyn_pools / here",,26392537 / 26392537
+banc,skeleton use rule: BANC neurons dropped,2,"Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 2 BANC neurons dropped (l_NSC_ITP); counts and cell-body densities keep them."

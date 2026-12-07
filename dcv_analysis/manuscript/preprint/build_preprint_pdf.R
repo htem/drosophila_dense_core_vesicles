@@ -1,21 +1,24 @@
 # build_preprint_pdf.R -- one bioRxiv-ready PDF: the manuscript text, then every figure followed by its legend.
 #
-#   Rscript manuscript/preprint/build_preprint_pdf.R     # writes manuscript/preprint/dcv_biorxiv_<date>.pdf and a
+#   Rscript manuscript/preprint/build_preprint_pdf.R     # writes manuscript/preprint/dcv_biorxiv_v2_<date>.pdf and a
 #                                                     # ghostscript-compressed _compressed.pdf, copied to the
 #                                                     # tracked dcv_preprint_compressed.pdf; pending Doc
 #                                                     # suggestions are shown accepted, with a warning
 #   ... --reject-suggestions   # pending suggestions shown rejected instead
-#   ... --no-compress          # skip the compressed copy
+#   ... --no-compress          # skip the compressed copy (and leave the tracked draft alone)
+#   env: DCV_MANUSCRIPT_DOC_ID (or a manuscript_doc_id row in data/private/keys.csv), the manuscript Google Doc;
+#        BX_VERSION (default "v2"), the bioRxiv version in the file name; BX_SUFFIX, appended after the date
 #
 # 1. Doc -> .docx -> strip hyperlinks, colour, highlights and comment anchors, drop the tab-name page ->
 #    upload as a temporary Google Doc -> export PDF -> delete the temporary Doc. (Drive cannot export a
 #    PDF without links.) A link left in the text stops the build.
 # 2. Drop the to-do pages: from the first page whose first line is TODO_HEADING to the end. Stops if the
 #    heading is not at the top of a page (add a page break before it in the Doc).
-# 3. Figures: figures/figure_*/figure_1..6.pdf and figure_S1..SN.pdf (_fafbcell variants skipped). A missing or
+# 3. Figures: figures/figure_*/figure_1..N_MAIN.pdf and figure_S1..SN.pdf (_fafbcell variants skipped). A missing or
 #    duplicated page stops the build.
-# 4. Layout: text without the legend section, then each figure followed by its legend on the next page,
-#    in the Doc's legend order. Unmatched legends or pages stop the build.
+# 4. Layout: the Doc holds two legend blocks, in the order main legends, a section (STAR Methods), supplemental
+#    legends, a section (references). The PDF is the text without either block, then each figure followed by its
+#    legend on the next page, in the Doc's legend order. Unmatched legends or pages, or another order, stop the build.
 #
 # Output PDFs are gitignored (root .gitignore, manuscript/preprint/*.pdf): they are about 85 MB and regenerable.
 # The one exception is dcv_preprint_compressed.pdf (~21 MB), the tracked current draft.
@@ -23,7 +26,13 @@
 
 suppressPackageStartupMessages({ library(googledrive); library(pdftools); library(qpdf); library(xml2) })
 
-DOC_ID       <- "1rwJ60ou3S3331JJu9wW5-ETmH-MBMs2xAthzVkn-plc"   # the manuscript Google Doc
+# the manuscript Google Doc: $DCV_MANUSCRIPT_DOC_ID, else the manuscript_doc_id row of data/private/keys.csv (name,value)
+DOC_ID <- Sys.getenv("DCV_MANUSCRIPT_DOC_ID", "")
+if (!nzchar(DOC_ID) && file.exists("data/private/keys.csv")) {
+  keys <- utils::read.csv("data/private/keys.csv", colClasses = "character")
+  DOC_ID <- c(keys$value[keys$name == "manuscript_doc_id"], "")[1]
+}
+if (!nzchar(DOC_ID)) stop("no manuscript Doc id: set DCV_MANUSCRIPT_DOC_ID or add a manuscript_doc_id row to data/private/keys.csv")
 TODO_HEADING <- "TODOS"   # the first line of the to-do page
 N_MAIN       <- 7
 OUT_DIR      <- "manuscript/preprint"
@@ -83,7 +92,7 @@ strip_links_part <- function(f) {
     stop("links survive in ", basename(f), " after stripping")
   write_xml(x, f, options = "no_declaration"); length(hl)
 }
-drive_auth(email = Sys.getenv("DCV_GSHEET_EMAIL", "alexander.shakeel.bates@gmail.com"))
+drive_auth(email = Sys.getenv("DCV_GSHEET_EMAIL"))
 work <- tempfile("biorxiv_"); dir.create(work)
 docx <- file.path(work, "doc.docx")
 drive_download(as_id(DOC_ID), path = docx, type = "docx", overwrite = TRUE)
@@ -123,16 +132,21 @@ if (length(ins) + length(del)) {
   write_xml(dx, dx_f, options = "no_declaration")
 }
 # Put every legend on its own page so the PDF can be cut into [figure, legend] pairs (done here because
-# legend pushes rewrite the Doc's legend paragraphs). The block runs from the "Figure Legends" heading to
-# the next heading after the last legend; the legend-section headings are dropped.
+# legend pushes rewrite the Doc's legend paragraphs). Two blocks: the main legends run from the "Figure Legends"
+# heading to the next heading after the last main legend, the supplemental legends from their heading to the next
+# heading after the last one; the two legend-section headings are dropped.
 paras <- xml_find_all(dx, "//w:body/w:p", dns); ptxt <- trimws(xml_text(paras))
 pstyle <- xml_attr(xml_find_first(paras, "./w:pPr/w:pStyle", dns), "val")
 leg <- which(grepl("^Figure S?[0-9]+\\. ", ptxt) & is.na(pstyle))
 blk <- which(ptxt %in% c("Figure Legends", "Supplemental Figure Legends") & grepl("^Heading", pstyle))
 if (length(leg) == 0 || length(blk) != 2 || blk[1] > min(leg))
   stop("legend section not found as expected: ", length(leg), " legend heading(s), ", length(blk), " section heading(s)")
-after <- which(seq_along(paras) > max(leg) & grepl("^Heading", pstyle))[1]
-if (is.na(after)) stop("no heading after the last legend (expected Methods)")
+is_main <- !grepl("^Figure S", ptxt[leg])
+if (!any(is_main) || all(is_main)) stop("expected main and supplemental legends: ", sum(is_main), " main, ", sum(!is_main), " supplemental")
+after_of <- function(k) which(seq_along(paras) > k & grepl("^Heading", pstyle))[1]
+after_main <- after_of(max(leg[is_main])); after <- after_of(max(leg))
+if (is.na(after) || is.na(after_main)) stop("no heading after the last main or supplemental legend")
+if (any(leg[!is_main] < after_main) || after_main == after) stop("legend blocks not in the order main, section, supplemental, section")
 page_break_before <- function(p) {
   ppr <- xml_find_first(p, "./w:pPr", dns)
   if (inherits(ppr, "xml_missing")) { xml_add_child(p, "w:pPr", .where = 0); ppr <- xml_find_first(p, "./w:pPr", dns) }
@@ -141,19 +155,19 @@ page_break_before <- function(p) {
   if (length(anchor)) xml_add_sibling(anchor[[length(anchor)]], "w:pageBreakBefore", .where = "after")
   else xml_add_child(ppr, "w:pageBreakBefore", .where = 0)
 }
-for (k in c(leg, after)) page_break_before(paras[[k]])
+for (k in c(leg, after_main, after)) page_break_before(paras[[k]])
 xml_remove(paras[blk])
 write_xml(dx, dx_f, options = "no_declaration")
 leg_ids <- sub("^Figure (S?[0-9]+)\\. .*", "\\1", ptxt[leg])
-message(sprintf("legends: %d, each on its own page; next section \"%s\" starts a page", length(leg),
-                substr(ptxt[after], 1, 40)))
+message(sprintf("legends: %d main, %d supplemental, each on its own page; \"%s\" and \"%s\" start a page", sum(is_main),
+                sum(!is_main), substr(ptxt[after_main], 1, 40), substr(ptxt[after], 1, 40)))
 # styles carry colour too (headings, the Hyperlink character style): black them at the source
 sty <- file.path(unz, "word", "styles.xml"); sx <- read_xml(sty)
 xml_remove(xml_find_all(sx, "//w:rPr/w:color | //w:rPr/w:highlight | //w:rPr/w:shd", xml_ns(sx)))
 write_xml(sx, sty, options = "no_declaration")
 clean <- file.path(work, "clean.docx")
 old_wd <- setwd(unz); utils::zip(clean, list.files(".", recursive = TRUE, all.files = TRUE), flags = "-qX"); setwd(old_wd)
-tmp_doc <- drive_upload(clean, name = sprintf("dcv_biorxiv_tmp_%s", format(Sys.time(), "%Y%m%d%H%M%S")),
+tmp_doc <- drive_upload(clean, name = sprintf("dcv_biorxiv_build_TEMP_%s", format(Sys.time(), "%Y%m%d%H%M%S")),
                         type = "document", overwrite = FALSE)
 doc_pdf <- file.path(work, "doc.pdf")
 tryCatch(drive_download(tmp_doc, path = doc_pdf, type = "pdf", overwrite = TRUE),
@@ -199,7 +213,8 @@ message(sprintf("figures: %d main, %d supplementary (S1-S%d)", N_MAIN, length(su
 
 # ---- 4. cut the Doc PDF: body, legends, back matter ---------------------------------------------
 # A legend starts a page whose first line is "Figure N." / "Figure SN.", in the Doc's order; it runs to the
-# page before the next legend, and the last one to the page before the next section (Methods).
+# page before the next legend; the last main legend runs to the page before the section between the two blocks, and
+# the last supplemental legend to the page before the section after them.
 fl_keep <- first_line[keep]
 lstart <- vapply(leg_ids, function(id) {
   h <- which(startsWith(fl_keep, paste0("Figure ", id, ". "))); if (length(h) != 1) NA_integer_ else h }, 0L)
@@ -207,8 +222,10 @@ if (anyNA(lstart) || is.unsorted(lstart))
   stop("legend pages not found once each, in order: ", paste(leg_ids[is.na(lstart)], collapse = ", "))
 next_sec <- which(seq_along(fl_keep) > max(lstart) & endsWith(fl_keep, sub(".*?([A-Za-z ]+)$", "\\1", ptxt[after])))[1]
 if (is.na(next_sec)) stop("the section after the legends (\"", ptxt[after], "\") does not start a page")
-lend <- c(lstart[-1] - 1L, next_sec - 1L)
-body_pages <- c(seq_len(lstart[1] - 1L), next_sec:length(keep))
+mid_sec <- which(seq_along(fl_keep) > max(lstart[is_main]) & fl_keep == ptxt[after_main])[1]
+if (is.na(mid_sec) || mid_sec > min(lstart[!is_main])) stop("the section after the main legends (\"", ptxt[after_main], "\") does not start a page")
+lend <- c(lstart[-1] - 1L, next_sec - 1L); lend[sum(is_main)] <- mid_sec - 1L
+body_pages <- c(seq_len(lstart[1] - 1L), mid_sec:(min(lstart[!is_main]) - 1L), next_sec:length(keep))
 
 fig_pdf <- setNames(c(main, supp), c(as.character(seq_len(N_MAIN)), paste0("S", sort(sn))))
 if (!setequal(names(fig_pdf), leg_ids))
@@ -223,10 +240,10 @@ for (k in seq_along(leg_ids)) {
   if (pdf_info(fp)$pages != 1) stop(fp, " is not one page")
   pieces <- c(pieces, fp, part(lstart[k]:lend[k]))
 }
-out <- file.path(OUT_DIR, sprintf("dcv_biorxiv_%s.pdf", format(Sys.Date(), "%Y-%m-%d")))
+out <- file.path(OUT_DIR, sprintf("dcv_biorxiv_%s_%s%s.pdf", Sys.getenv("BX_VERSION", "v2"), format(Sys.Date(), "%Y-%m-%d"), Sys.getenv("BX_SUFFIX")))
 invisible(pdf_combine(pieces, output = out))
 n_out <- pdf_info(out)$pages
-stopifnot(n_out == length(keep) + length(fig_pdf))
+stopifnot(n_out == length(keep) + length(fig_pdf), length(body_pages) + sum(lend - lstart + 1L) == length(keep))
 message(sprintf("wrote %s: %d pages (%d text, %d figures, %d legend), %.1f MB", out, n_out, length(body_pages),
                 length(fig_pdf), sum(lend - lstart + 1L), file.size(out) / 2^20))
 

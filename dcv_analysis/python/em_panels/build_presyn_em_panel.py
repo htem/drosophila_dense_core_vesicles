@@ -230,8 +230,8 @@ def main():
                "(chosen by the data from its own presynapses), with the cell model's own "
                "detection masks outlined. The cell model detects vesicles along "
                "the arbor, and the boutons are where they mass. ")
-            + "Columns are ordered by somatic DCV density, highest on the left, matching "
-            "the somatic grid, as the arrow indicates. Detections are from the CURRENT "
+            + "Columns are ordered by cell body DCV density, highest on the left, matching "
+            "the cell body grid, as the arrow indicates. Detections are from the CURRENT "
             "whole-cell model (v6, the 2026-10-27 FAFB reannot_v2 export), each drawn as a translucent mask: "
             "its OWN instance in the model's 16 nm instance segmentation, filled lightly so "
             "the dense core stays visible, never idealised to a circle. The 16 nm masks are "
@@ -239,7 +239,7 @@ def main():
             "appearance kind included: the export lists each 2D profile of a vesicle as its own "
             "row, and the masks are exactly the neuron's rows on the section. Dashed outlines: the neuron's detections on "
             "the sections immediately above and below that the drawn section does not cut (ASB 2026-11-09). Same per-vesicle FlyWire-to-FAFB14 transform and single rigid per-panel "
-            "registration as the somatic EM panel. Scale bar 1 um.") + "\n")
+            "registration as the cell body EM panel. Scale bar 1 um.") + "\n")
     print(f"wrote {OUT}.png / .pdf (+ _main + .labs.tsv)", flush=True)
 
 

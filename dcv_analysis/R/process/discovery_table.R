@@ -1,4 +1,4 @@
-# Supplemental Data 3: the DCV-rich cell-type census, one row per cell type, in four tiers:
+# Table S3: the DCV-rich cell-type census, one row per cell type, in four tiers:
 #   known     carries a literature peptide annotation (with citation / evidence / confidence from
 #             drosophila_neuropeptides gt_np_data.csv), whether or not it is DCV-rich
 #   high      no literature peptide, DCV-rich in BOTH connectomes (joined on fafb_cell_type)
@@ -107,7 +107,7 @@ main <- function() {
   dir.create(dirname(OUT), showWarnings = FALSE, recursive = TRUE)
   readr::write_csv(census, OUT)
   tb <- table(census$tier)
-  message(sprintf(paste0("Supplemental Data 3: %d cell types -- %d known peptidergic (cited), ",
+  message(sprintf(paste0("Table S3: %d cell types -- %d known peptidergic (cited), ",
                          "%d high-confidence discoveries (DCV-rich in both connectomes), ",
                          "%d nerve-cord BANC-only, %d single-dataset candidates"),
                   nrow(census), tb[["known"]] %||% 0, tb[["high"]] %||% 0,

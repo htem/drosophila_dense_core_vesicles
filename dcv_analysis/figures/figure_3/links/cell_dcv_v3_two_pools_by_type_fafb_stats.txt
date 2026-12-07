@@ -1,20 +1,20 @@
 Figure 3 v3 (f): extrasynaptic vs presynaptic NP-DCV load by cell type, FAFB
 ----------------------------------------------------------------------------
-Date: 2026-11-29 17:33:23
+Date: 2026-12-05 22:40:00
 
 Source: data/derived/presynapse/presyn_pools_by_type.csv (fafb, pre_um, core), data/derived/presynapse/presyn_pools_cross_dataset.csv; check against data/derived/presynapse/presyn_pools_stats.txt
 slot 10/28 of PAGE_W = 4.404 in; saved 6.868 x 3.360 in (h_main)
-core types plotted: 1624; Spearman rho (log x, log y) = +0.767, P = 2.4e-314
-robust MM fit (lmrob KS2014, weights = neurons per type): intercept -1.109, slope 0.758
+core types plotted: 1624; Spearman rho (log x, log y) = +0.754, P = 9.6e-299
+robust MM fit (lmrob KS2014, weights = neurons per type): intercept -1.131, slope 0.754
 Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).
 types by n: 158 with 1 neuron, 653 with 2, 813 with >= 3 (the old floor drew only these)
-candidates above the line (residual bootstrap CI > 0, top decile, >= 2/3 neurons above where n >= 3; n = 2 called on the CI alone; n = 1 not called): 135 (75 with n = 2); also in BANC top quartile of residuals: 74
+candidates above the line (residual bootstrap CI > 0, top decile, >= 2/3 neurons above where n >= 3; n = 2 called on the CI alone; n = 1 not called): 133 (69 with n = 2); also in BANC top quartile of residuals: 75
 not fitted: 0 neurosecretory types (0 above the line; 0 since the efferent rule); SIFa DNc01, DNc02
-Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 412 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 100 neurons, 27 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, m_NSC_unknown, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
-residual percentile among core types: DN1pA 98.0; l-LNv 97.9; EL 99.9; s-LNv 98.9; DN1a 99.0; EPG 94.4; Lat 98.3; CB1026 90.6
-not fitted, residual percentile placed against the line: DNc01 99.8; DNc02 99.9
-residual left vs right (types >= 1 neuron per side): Spearman rho = +0.822, P = < 1e-300, 1440 types (S11 b); old floor >= 2 per side: see f3r_pools_stats.txt
-residual FAFB vs BANC (types DCV-rich, present in both, any n): Spearman rho = +0.618, P = 4.8e-98, 922 types (S11 c); old floor >= 3 in both: see f3r_pools_stats.txt
-newly drawn peptidergic types (below the old n >= 3 floor): residual percentile (n): AVLP594 96 (2); CB0060 52 (2); CB0108 87 (2); CB0153 96 (2); CB0602 94 (2); CB2123 8 (2); CB2993 4 (1); CRZ01,CRZ02 90 (2); DN1-l 90 (2); FB6D 99 (2); LHPV6q1 60 (2); LTe71 61 (2); NPFL1-I 100 (1); PV7c11 84 (2); SLP304b 98 (1); SLP374 100 (1); SMP001 62 (2); SMP202 34 (2); aMe13 95 (2); cLM01 99 (2); cM08b 98 (2)
-Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
+Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 415 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 100 neurons, 27 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, m_NSC_unknown, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+residual percentile among core types: DN1pA 98.0; l-LNv 97.9; EL 99.7; s-LNv 99.0; DN1a 98.9; EPG 94.3; CB1037 31.5; CB1026 92.2; Lat 98.4; CB1537 96.9
+not fitted, residual percentile placed against the line: DNc01 99.9; DNc02 99.9
+residual left vs right (types >= 1 neuron per side): Spearman rho = +0.822, P = < 1e-300, 1440 types (S11 b); old floor >= 2 per side: see presyn_pools_stats.txt
+residual FAFB vs BANC (types DCV-rich, present in both, any n): Spearman rho = +0.604, P = 3.6e-93, 925 types (S11 c); old floor >= 3 in both: see presyn_pools_stats.txt
+newly drawn peptidergic types (below the old n >= 3 floor): residual percentile (n): AVLP594 96 (2); CB0060 48 (2); CB0108 87 (2); CB0153 96 (2); CB0602 94 (2); CB2123 10 (2); CB2993 5 (1); CRZ01,CRZ02 93 (2); DN1-l 90 (2); FB6D 99 (2); LHPV6q1 63 (2); LTe71 62 (2); NPFL1-I 100 (1); PV7c11 86 (2); SLP304b 97 (1); SLP374 100 (1); SMP001 69 (2); SMP202 36 (2); aMe13 95 (2); cLM01 99 (2); cM08b 98 (2)
+Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, CB1037, CB1026, Lat, CB1537, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
 Labels: the Figure 3 call-out list present (data/derived/kind_placement/placement_callout_types.csv; SIFa one label for DNc01/DNc02); robust fit (the line). No neurosecretory group label: efferent rule.

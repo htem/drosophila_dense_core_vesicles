@@ -1,7 +1,7 @@
 {
  "tag": "fafbcell_full",
  "dataset": "fafb",
- "source": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata/fafbcell_thr0.5/shipping/fafb_783_cell_dcv_thr0.5_all.parquet",
+ "source": "$DCV_DETECTOR_ROOT/outputs/metadata/fafbcell_thr0.5/shipping/fafb_783_cell_dcv_thr0.5_all.parquet",
  "id_col": "root_id",
  "core_features": "drop",
  "features": [

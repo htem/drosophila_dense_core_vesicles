@@ -37,15 +37,15 @@ derived are built by the script named in `location`. Single-cell atlases are not
 lists the data/sources/single_cell_sources.csv rows a script reads, and --get fetches them from GEO or Zenodo
 through python/fetch/fetch_single_cell_atlases.py, or stops on a file that is not public.
 O2 paths. Scripts that run on O2 name their inputs relative to the lab's O2 folders, through
-o2_path() ($DCV_SSL_DATA1, default /n/data1/hms/neurobio/wilson/dcv_ssl) and connectome_path()
-($DCV_CONNECTOMES, default /n/data1/hms/neurobio/wilson/connectomes). On O2 the file is used where it is.
+o2_path() ($DCV_SSL_DATA1, set on the cluster) and connectome_path()
+($DCV_CONNECTOMES, set on the cluster). On O2 the file is used where it is.
 Elsewhere a file with a row here (matched on `location` for O2 files, on file name for connectome files)
 resolves to that row's local copy, with a WARNING giving the command that fetches it from the deposit;
 nothing is downloaded until asked, because the O2 steps name tables of up to 110 GB at start-up. Any other
 file is an O2 working file: the path is returned with a WARNING that the step runs on O2 only. R reaches
 these through dcv_o2_path() and dcv_connectome_path() (R/startup/o2_paths.R).
 
-    python3 python/fetch/fetch_data.py --o2 fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet
+    python3 python/fetch/fetch_data.py --o2 fig2_step1/flags/detection_np_flag_triage_fafb.parquet
 
 Needs only the standard library and curl, except the GCS route, which needs gcsfs.
 """
@@ -142,8 +142,8 @@ def part_pattern(deposit_path):
 
 # ---- O2 paths --------------------------------------------------------------------------------------
 
-O2_DATA_DEFAULT = "/n/data1/hms/neurobio/wilson/dcv_ssl"
-O2_CONNECTOMES_DEFAULT = "/n/data1/hms/neurobio/wilson/connectomes"
+O2_DATA_DEFAULT = "/path/to/dcv_ssl"
+O2_CONNECTOMES_DEFAULT = "/path/to/connectomes"
 
 
 def o2_root():

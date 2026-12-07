@@ -7,7 +7,7 @@
 # the SIFa outline (FlyWire v783, warped onto the v14 pixels with the flywire_v1_inverse offset grid, as S11a), arrowhead on the
 # omega profile, 200 nm bar. No text beyond the tile labels; provenance and coordinates in the _stats.txt sidecar.
 #
-# Inputs (O2, o2jump): O2 script f3r_main_omega_asb.py --state <id> --field 2.0 --dz 1 (job 84f747f0; states read with
+# Inputs (O2): O2 script f3r_main_omega_asb.py --state <id> --field 2.0 --dz 1 (job 84f747f0; states read with
 #   caveclient flywire_fafb_production) -> data/derived/sifa_cytoneme_omega/state_<id>/{state,info}.json, offset_grid.csv;
 #   EM data/cache/sifa_cytoneme_omega/v14_dz{-1,+0,+1}.png (state 6577461467283456; gitignored); python/cytonemes/sifa_cytoneme_extra.py
 #   (job 807eaa1d) -> masks seg_<root>_dz<k>.png and mesh crops
@@ -101,6 +101,22 @@ panel_sifa_cytoneme_omega <- function() {
   list(p = patchwork::wrap_plots(loc, em, widths = c(0.8, 1.6)), info = info, site_um = site, surf = surf, root = r)
 }
 
+#' The survey's NP-DCV group that lies in the site's direction from the soma centre (python/cytonemes/cytoneme_survey.py, the
+#' processes table of the active NP-DCV call): the candidate process of this neuron whose centroid makes the smallest angle
+#' with the site. Words for the sidecar; the numbers move with the call, so they are read, never typed.
+.sco_survey_group <- function(site_um) {
+  f <- "data/derived/cytoneme_survey/cytoneme_survey_processes_fafb.csv.gz"
+  if (!file.exists(f)) { warning(".sco_survey_group: ", f, " ABSENT -- the sidecar says so in place of the survey's group", call. = FALSE)
+    return("no group that could be read (the survey's process table is absent)") }
+  P <- utils::read.csv(gzfile(f), colClasses = c(id = "character")); P <- P[P$id == SCO_SIFA, ]
+  if (!nrow(P)) return("no candidate NP-DCV group of this neuron")
+  C <- as.matrix(P[, c("cx_um", "cy_um", "cz_um")]); u <- site_um / sqrt(sum(site_um^2))
+  ang <- acos(pmin(1, as.vector(C %*% u) / sqrt(rowSums(C^2)))) * 180 / pi; k <- which.min(ang); g <- P[k, ]
+  thin <- as.logical(g$cyt_k2)
+  sprintf("the NP-DCV group proc %d (%d NP-DCVs, %.1f um wide, %.0f deg from the site's direction; %s)", g$proc, g$n_dcv, g$width_um, ang[k],
+          if (thin) "called as a thin process" else "broad, not called as thin, probably because the screen merged this process's NP-DCVs with neighbouring ones")
+}
+
 build_sifa_cytoneme_omega <- function() {
   stem <- "cell_dcv_sifa_cytoneme_omega_fafb"
   x <- panel_sifa_cytoneme_omega()
@@ -110,14 +126,14 @@ build_sifa_cytoneme_omega <- function() {
                              ii$position_vx_4_4_40[1], ii$position_vx_4_4_40[2], ii$position_vx_4_4_40[3], ii$position_nm[1], ii$position_nm[2],
                              ii$position_nm[3], floor(ii$position_vx_4_4_40[3]))
   write_stat_sidecar(file.path("figures", "figure_3", "links", stem),
-    "An omega profile in a SIFa soma process (FAFB)",
+    "An omega profile in a SIFa cell body process (FAFB)",
     c(sprintf("States (ASB, two consecutive sections): https://ngl.flywire.ai/?json_url=https://globalv1.flywire-daf.com/nglstate/%s and .../%s; read on O2 with %s (job 84f747f0); layout xy, crossSectionScale 3.85.", SCO_STATES[1], SCO_STATES[2], i$read_via),
       paste("State 1:", pv(i)), paste("State 2:", pv(i2)),
       sprintf("Selected segments (layer 'Public Release 783-segmentation_with_graph'): %s (both DNc01 = SIFa, right and left). The omega's membrane belongs to %s (DNc01, left; nearest mesh vertex 37 nm from the crosshair); the v783 root under the crosshair is %s, a 27-vertex sliver of the same profile not merged into the SIFa root (no meta row), outlined with it.",
               paste(unlist(i$segmentation_layers$segments), collapse = ", "), SCO_SIFA, SCO_FRAG),
-      sprintf("Soma process: the site is %.1f um past the calibrated soma surface (centre = SWC root, R_surf %.2f um); FlyWire mesh within 5.8 um of the surface is one connected piece containing the site; the skeleton path from the site to the soma is 11.2 um of cable and never more than 5.1 um past the surface; the primary-neurite path is 10.7 um away; mesh cross-section on that path ~0.5-0.8 um (2 SD) at 2.9 and 4.1 um past the surface. In the survey's 2-3 um shell this direction holds one broad NP-DCV group (proc 0, 241 NP-DCVs, 5 um wide; not called as thin), probably because the screen merged this process's NP-DCVs with neighbouring ones; the mesh shows a thin soma process.", sqrt(sum(x$site_um^2)) - x$surf, x$surf),
+      sprintf("Cell body process: the site is %.1f um past the calibrated cell body surface (centre = SWC root, R_surf %.2f um); FlyWire mesh within 5.8 um of the surface is one connected piece containing the site; the skeleton path from the site to the cell body is 11.2 um of cable and never more than 5.1 um past the surface; the primary-neurite path is 10.7 um away; mesh cross-section on that path ~0.5-0.8 um (2 SD) at 2.9 and 4.1 um past the surface. In the survey's 2-3 um shell this direction holds %s; the mesh shows a thin cell body process.", sqrt(sum(x$site_um^2)) - x$surf, x$surf, .sco_survey_group(x$site_um)),
       sprintf("EM: %s at the FlyWire crosshair mapped to FAFB14 (services.itanna.io flywire_v1; offset %.0f, %.0f nm; round trip %.1f nm); sections %d and %d, 1.2 um field, shown at 8 nm (2 x 2 mean), contrast 0.5-99.5th percentile; outline warped with the flywire_v1_inverse offset grid (5 x 5 per 2 um field); arrowhead at the crosshair (the omega, checked by eye in both sections); bar 200 nm.",
               i$em_used$source, i$v14$offset_fw_to_14_nm[1], i$v14$offset_fw_to_14_nm[2], i$v14$roundtrip_err_nm, floor(i$position_vx_4_4_40[3]), floor(i2$position_vx_4_4_40[3])),
-      "Locator: FlyWire v783 mesh of the same root within 14 um of the soma centre, projected onto the plane of the site direction and z; dashed circle = calibrated soma surface; ring = the site; bar 5 um. NP-DCVs are not drawn (the final-chain per-DCV table is on O2)."))
+      "Locator: FlyWire v783 mesh of the same root within 14 um of the cell body centre, projected onto the plane of the site direction and z; dashed circle = calibrated cell body surface; ring = the site; bar 5 um. NP-DCVs are not drawn."))
   invisible(stem)
 }

@@ -1,29 +1,22 @@
 {
  "page": "figures/figure_7/figure_S20",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-11-29T17:47:32",
+ "assembler": "assemble_pages.py figure_7 figure_S2 figure_S20",
+ "assembler_src": "python/page_assembly/assemble_pages.py",
+ "assembler_md5": "71c9f8765a520db1e7e6e749c67387ce",
+ "written": "2026-12-07T02:35:02",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_7/links/f7sd_rejections_main.pdf": "e554ded1c1750dbfaf2da883ecbcc2d5",
-  "figures/figure_7/links/f7al_connect_main.pdf": "00b6b44330fc57ec4c9146b39f698bff",
-  "figures/figure_7/links/f7al_mip_realloc_main.pdf": "e464f4812aad65528ae079bc3d7f0233",
-  "figures/figure_7/links/f7al_flavour_main.pdf": "b922ff177ba20f42ead64819c20def83",
-  "figures/figure_7/links/f7al_knobs_main.pdf": "0b6c31c69405d9f9e6fbf6b449af4429",
-  "figures/figure_7/links/f7al_departures_main.pdf": "1e8b5cf2a722d184ad3b58587466f294",
-  "figures/figure_7/links/f7op_offpath_main.pdf": "c4dd26b3f55d9b55a31a78240d70d21c",
-  "figures/figure_7/links/f7sens_effects_main.pdf": "7fedc3a8cc92f97e0c611f0a19707684",
-  "figures/figure_7/links/f7scg_alignment_main.pdf": "4a40edd27585cdf734f8bab80de13ab7"
- },
- "slot_check": {
-  "f7al_connect": "declared 2.283 in, placed 2.283 in",
-  "f7al_departures": "declared 4.567 in, placed 4.567 in",
-  "f7al_flavour": "declared 4.567 in, placed 4.567 in",
-  "f7al_knobs": "declared 2.283 in, placed 2.283 in",
-  "f7al_mip_realloc": "declared 2.283 in, placed 2.283 in",
-  "f7op_offpath": "declared 2.283 in, placed 2.283 in",
-  "f7scg_alignment": "declared 2.283 in, placed 2.283 in",
-  "f7sd_rejections": "declared 2.283 in, placed 2.283 in",
-  "f7sens_effects": "declared 4.567 in, placed 4.567 in"
+  "figures/figure_2/links/cell_dcv_axes_reproducibility_combined_main.pdf": "00f487f28739c664e8eb017fb800c1c4",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_breadth_banc_main.pdf": "43313a009fc7b95ecb4d34ffdc2131cc",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_coexpression_banc_main.png": "c77a00417c28eb913e20b4c66177f9f3",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_fafb_main.pdf": "cffbd44974996bca00c80c4f48ec2c75",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_rna_banc_main.pdf": "3b1da648e6c3afded1814166784e9256",
+  "figures/figure_2/links/cell_dcv_rd_compare_combined_main.png": "2cf285e2252c27edc6b92b5709edb666",
+  "figures/figure_2/links/cell_dcv_rd_distance_combined_main.pdf": "b1702f87fe3146aebd3d241cee69e98d",
+  "figures/figure_2/links/cell_dcv_rd_mixedness_lr_combined_main.pdf": "44c37aca2825fee413e49cea9f687689",
+  "figures/figure_2/links/cell_dcv_rd_npshare_type_map_peptides_banc_main.pdf": "eff81ab81b514d4440dfbe0ff053ae08",
+  "figures/figure_2/links/cell_dcv_rd_type_map_density_banc_main.png": "d85846aee1aeb19fb0ff54df2b24737f",
+  "figures/figure_2/links/cell_dcv_rd_type_map_fafb_main.pdf": "e83e58747e653d6cb399f562335aafeb",
+  "figures/figure_2/links/cell_dcv_rd_type_map_region_banc_main.pdf": "ced6fffb678112b1c50fc75f4f8101ee"
  }
 }

@@ -32,7 +32,7 @@
 #   prep    (O2)  F3R_WORK=./work Rscript cns_partner_load_measure.R prep <ds>  -> $F3R_WORK/<ds>_syn.parquet (cohort pre rows:
 #           pre, post, x, y, z nm, pre_label). The NP-DCV positions come from the presyn_pools prep stage, run unchanged
 #           before it (Rscript presyn_pools_measure.R prep <ds> -> $F3R_WORK/<ds>_det.parquet), so the NP population is
-#           byte-for-byte that of presyn_pools (final cut033 fafbcellcore3 / banccellcore3 call). Local smoke test only:
+#           byte-for-byte that of presyn_pools (the triage NP-DCV call, settings/np_dcv_source.csv). Local smoke test only:
 #           F3R_CNS_DET_LOCAL=1 writes <ds>_det.parquet from a local FAFB NP table (a sensitivity, warned).
 #   measure (O2)  Rscript cns_partner_load_measure.R measure <ds> <task> <ntask> -> $F3R_WORK/<ds>_{partner,class,status}_<task>.csv.gz
 #   merge   (O2)  Rscript cns_partner_load_measure.R merge <ds> -> $F3R_WORK/cns_partner_load_{partner,class,status}_<ds>.csv.gz
@@ -138,6 +138,9 @@ if (stage == "prep") {
                z = as.numeric(presyn_z) * BANC_SYN_VOX[3], pre_label = pre_label), if (NEUROPIL) list(neuropil = neuropil))]
   }
   s <- s[pre != post]
+  source("R/startup/syn_label_swc.R")   # DCV_SYN_LABEL=swc: BANC labels from the split skeletons in use, not the published table's
+  if (syn_label_swc_on(ds)) s[, pre_label := syn_label_from_swc(s, file.path(CN, "banc", "banc_888", "banc_banc_space_split_swc"),
+                                                                log = file.path(WORK, sprintf("%s_syn_label_agreement.csv", ds)))]
   data.table::setkey(s, pre)
   arrow::write_parquet(s, file.path(WORK, sprintf("%s_syn.parquet", ds)))
   message(sprintf("prep %s: %s pre-post rows on %d neurons; pre_label shares: %s", ds, format(nrow(s), big.mark = ","),

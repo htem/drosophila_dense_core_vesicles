@@ -1,26 +1,26 @@
 LM-EM matches, BANC: neuropeptide cell types (M. Zandawala)
 -----------------------------------------------------------
-Date: 2026-11-29 02:26:13
+Date: 2026-12-06 00:24:18
 
 Rows: 4 peptides; mesh scale 0.60 of Meet's render (one scale per column; mesh scale bar 100 um under the last row)
 Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()): EN27X010, ENXXX012, SNpp54, AN27X013, AN05B100
-Row FMRFa: EN27X010; LM image(s): data/derived/lm_images/banc_FMRFa.png (field width 475 um); scale bars 50 um
-Row CAPA: ENXXX012; SNpp54; LM image(s): data/derived/lm_images/banc_CAPA.png (field width 428 um); scale bars 50 um
-Row ITP: AN27X013; LM image(s): data/derived/lm_images/banc_ITP_1.png; data/derived/lm_images/banc_ITP_2.png (field width 417; 417 um); scale bars 50 um
-Row CCHa1: AN05B100; LM image(s): data/derived/lm_images/banc_CCHa1.png (field width 295 um); scale bars 50 um
+Row FMRFa: EN27X010; LM image(s): data/derived/lm_images/banc_FMRFa.png (field width as drawn 281 um; turned 90 degrees counter-clockwise); scale bars 50 um
+Row CAPA: ENXXX012; SNpp54; LM image(s): data/derived/lm_images/banc_CAPA.png (field width as drawn 206 um; turned 90 degrees counter-clockwise); scale bars 50 um
+Row ITP: AN27X013; LM image(s): data/derived/lm_images/banc_ITP_1.png; data/derived/lm_images/banc_ITP_2.png (field width as drawn 417; 417 um; turned 0; 0 degrees counter-clockwise); scale bars 50 um
+Row CCHa1: AN05B100; LM image(s): data/derived/lm_images/banc_CCHa1.png (field width as drawn 295 um; turned 0 degrees counter-clockwise); scale bars 50 um
 Row FMRFa neurons per type: EN27X010 n = 5
 Row CAPA neurons per type: ENXXX012 n = 4; SNpp54 n = 2
 Row ITP neurons per type: AN27X013 n = 4
 Row CCHa1 neurons per type: AN05B100 n = 6
-Row FMRFa EM inset: EN27X010, soma 73114568980694468 (the type's neuron with the most somatic detections), section 2653, 183 NP-DCV masks; 0.64 in on the page, br
-Row CAPA EM inset: ENXXX012, soma 72974313468199763 (the type's neuron with the most somatic detections), section 6335, 11 NP-DCV masks; 0.64 in on the page, br
-Row ITP EM inset: AN27X013, soma 73044750462091637 (the type's neuron with the most somatic detections), section 4449, 41 NP-DCV masks; 0.64 in on the page, br
-Row CCHa1 EM inset: AN05B100, soma 72904081693212674 (the type's neuron with the most somatic detections), section 4342, 35 NP-DCV masks; 0.64 in on the page, tr
+Row FMRFa EM inset: EN27X010, soma 73114568980694468 (the type's neuron with the most somatic detections), section 2648, 185 NP-DCV masks; 0.64 in on the page, br
+Row CAPA EM inset: ENXXX012, soma 72974313468199763 (the type's neuron with the most somatic detections), section 6258, 31 NP-DCV masks; 0.64 in on the page, br
+Row ITP EM inset: AN27X013, soma 73044750462091637 (the type's neuron with the most somatic detections), section 4439, 71 NP-DCV masks; 0.64 in on the page, br
+Row CCHa1 EM inset: AN05B100, soma 72904081693212674 (the type's neuron with the most somatic detections), section 4391, 32 NP-DCV masks; 0.64 in on the page, tr
 EM insets: python/em_panels/build_exemplar_em_insets.py lmem_banc (S2's builder and style: 3 um field, one section, NP-DCV masks of the v6 instance volume in dcv_em amber, white 500 nm bar) from data/derived/dcv_appearance/banc_lmem_em_coords.csv (o2/scripts/export_em_coords_v6.py insets_lmem_banc, DCV_EM_NP_ONLY=1); S2's size and overlap rule (0.64 to 0.46 in, clear of the neuron's ink)
-Row FMRFa NP-DCVs (whole-cell v2, is_np of fig3final_banccellcore3; np_dcv_final_banc.parquet): EN27X010 106,534 of 130,342 detections NP, 7,551 drawn
-Row CAPA NP-DCVs (whole-cell v2, is_np of fig3final_banccellcore3; np_dcv_final_banc.parquet): ENXXX012 23,830 of 28,981 detections NP, 5,735 drawn; SNpp54  7,162 of  9,046 detections NP, 1,816 drawn
-Row ITP NP-DCVs (whole-cell v2, is_np of fig3final_banccellcore3; np_dcv_final_banc.parquet): AN27X013 156,643 of 175,811 detections NP, 7,551 drawn
-Row CCHa1 NP-DCVs (whole-cell v2, is_np of fig3final_banccellcore3; np_dcv_final_banc.parquet): AN05B100 196,653 of 256,626 detections NP, 7,551 drawn
+Row FMRFa NP-DCVs (whole-cell v2, is_np of the triage NP-DCV call (triage); np_dcv_final_banc.parquet): EN27X010 112,148 of 130,510 detections NP, 7,551 drawn
+Row CAPA NP-DCVs (whole-cell v2, is_np of the triage NP-DCV call (triage); np_dcv_final_banc.parquet): ENXXX012 23,986 of 28,983 detections NP, 5,765 drawn; SNpp54  7,634 of  9,046 detections NP, 1,786 drawn
+Row ITP NP-DCVs (whole-cell v2, is_np of the triage NP-DCV call (triage); np_dcv_final_banc.parquet): AN27X013 162,836 of 175,830 detections NP, 7,551 drawn
+Row CCHa1 NP-DCVs (whole-cell v2, is_np of the triage NP-DCV call (triage); np_dcv_final_banc.parquet): AN05B100 153,372 of 256,628 detections NP, 7,551 drawn
 Row FMRFa view: nerve cord
 Row CAPA view: nerve cord
 Row ITP view: brain + nerve cord

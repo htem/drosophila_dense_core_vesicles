@@ -1,8 +1,8 @@
 ---
 filename: fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet
-size_bytes: null
-size_human: 6.44 GB
-md5: null
+size_bytes: 6440967300
+size_human: 6.4 GB
+md5: db624339128fd4ce4e757d8e2ee816f9
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet

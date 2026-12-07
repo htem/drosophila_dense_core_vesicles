@@ -17,8 +17,9 @@ TRUNK (skeleton only, the same rule in FAFB and BANC). The FAFB split gives neur
   X        chosen by xscan: the X in 2-20% that minimises the median |skeleton end - label end| over neurons whose main
            path carries >= LAB_MIN_UM of labels 4/7 beyond the soma edge. Label end = path distance of the last node of
            the initial run of labels 4/7 on the main path (the root is not tested; its label is the soma's).
-NP-DCVs (FAFB: fafbcellcore3 cut033 is_np, the final-chain NP table; prep reads ONLY that table and stops if the counts
-json does not say so). Soma exclusion as a5 (nearest SWC node within 5 um geodesic, or within 10 um Euclidean of the
+NP-DCVs (the triage NP-DCV call, settings/np_dcv_source.csv: the NP-only table np_dcv_table(ds); prep reads ONLY that
+table and stops if its counts json does not name the active source's flags; under a partial (tier-1) source prep keeps only
+neurons whose every DCV is called, with a WARNING, so a sample-only neuron cannot enter the cohort undercounted). Soma exclusion as a5 (nearest SWC node within 5 um geodesic, or within 10 um Euclidean of the
 root); each remaining DCV takes its nearest 0.5 um piece (whole neuron, ALL pieces: a5 / dcv_packets take the nearest
 KEPT piece, which piles DCVs just outside the soma cut onto the first trunk piece) and is kept when that piece is a
 (kept) trunk piece. s_um = path position of the DCV's projection onto the piece's SWC edge; axis_dist_um = distance
@@ -53,19 +54,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # python/ (the shared packages)
 from presynapse import dcv_packets as DP          # noqa: E402  pieces() = a5 densify at 0.5 um + soma rule; DP.A = a5, DP.CV = varicosity
 from fetch.fetch_data import o2_root, o2_path   # O2 copy, else the public copy
+from common.np_dcv_source import np_dcv_table, np_dcv_flags, np_dcv_complete_roots, np_dcv_vintage   # the triage NP-DCV call
 
 A, CV = DP.A, DP.CV
 D1 = o2_root()
-RF = o2_path("fig3_np_rebuild", "run_final_20261107")
+RF = o2_path("fig3_np_rebuild", "run_final_20261107")   # wt/: SWC cache, synapses, meta (no NP call)
 DS = {
     "fafb": dict(
-        det=os.path.join(RF, "np", "fafb_783_cell_dcv_v2_detections.parquet"),   # NP-only (fafbcellcore3 cut033 is_np)
-        det_counts=os.path.join(RF, "np", "fafb_783_cell_dcv_v2_detections.parquet.counts.json"),
+        det=np_dcv_table("fafb"),   # NP-only, cut from np_dcv_flags("fafb")
+        det_counts=np_dcv_table("fafb") + ".counts.json",
         det_id="group_id",        # detection key: joins the NP table's per-DCV appearance (size, darkness; kind_placement)
-        np_flag="fafbcellcore3", root_col="root_783",
-        swc=os.environ.get("F3R_TRUNK_SWC", os.path.join(RF, "wt", "data", "fafb", "swc_cache")), swc_fmt="{}.swc",
+        np_flag=os.path.basename(np_dcv_flags("fafb")), np_ds="fafb", root_col="root_783",
+        swc=os.environ.get("F3R_TRUNK_SWC", os.environ.get("F3R_FAFB_SWC", os.path.join(RF, "wt", "data", "fafb", "swc_cache"))), swc_fmt="{}.swc",
         syn=os.path.join(RF, "wt", "data", "fafb", "fafb_783_synapses.parquet"),
-        mito="/n/groups/wilson/npettit/mito_demix_archive/fafb_mito_v783/mito_table_all.parquet",
+        mito=os.path.join(os.environ.get("DCV_MITO", "/path/to/mitochondria"), "fafb_783_mito_table_all.parquet"),
         mito_vox=(16.0, 16.0, 40.0), section_nm=40.0,
         verts=os.environ.get("DCV_PACKETS_VERTS", os.path.join(D1, "varicosity", "fafb_verts")),
         meta=os.path.join(RF, "wt", "data", "fafb", "fafb_783_meta.feather"), meta_id="fafb_783_id"),
@@ -398,7 +400,12 @@ def prep(ds_, out, ntask):
     cnt.columns = ["root", "n_np"]
     swc_ok = cnt.root.astype(str).map(lambda r: os.path.exists(os.path.join(cfg["swc"], cfg["swc_fmt"].format(r))))
     cnt["has_swc"] = swc_ok
-    cand = cnt[(cnt.n_np >= MIN_NP_PREP) & cnt.has_swc].sort_values("root").reset_index(drop=True)
+    done = np_dcv_complete_roots(cfg.get("np_ds", ds_))
+    cnt["call_complete"] = True if done is None else cnt.root.astype(str).isin(done)
+    if done is not None:
+        print(f"WARNING: PARTIAL NP source ({np_dcv_vintage()}): {int((~cnt.call_complete).sum()):,} of {len(cnt):,} neurons "
+              f"have only a sample of their DCVs called and cannot be trunk candidates", flush=True)
+    cand = cnt[(cnt.n_np >= MIN_NP_PREP) & cnt.has_swc & cnt.call_complete].sort_values("root").reset_index(drop=True)
     cand["task"] = np.arange(len(cand)) % ntask
     cnt.to_csv(os.path.join(out, "prep", "np_counts.csv.gz"), index=False)
     cand.to_csv(os.path.join(out, "prep", "candidates.csv"), index=False)

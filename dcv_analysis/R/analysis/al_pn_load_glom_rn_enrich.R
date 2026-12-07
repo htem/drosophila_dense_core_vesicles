@@ -96,6 +96,11 @@ cal <- rbind(cal[band != "az"], cal_az)
 # peri_vol = shell count against the SWC cable volume within 1 um of each site (vol1, um^3; R/process/al_glom_lr_calibre.R on all 3k sites,
 # O2 job b501306f; sites without calibre or > 1.5 um from the cable dropped). Fold and 500-resample CI as above (sides pooled only).
 kv <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/az_robust", sprintf("al_glom_lr_calibre_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
+# T-bar ids are assigned per O2 run, so a calibre table from another run joins to the wrong sites: within a PN it covers,
+# every site must have a row
+orphan <- s[paste(dataset, pre) %in% kv[, paste(dataset, pre)] & !paste(dataset, tbar_id) %in% kv[, paste(dataset, tbar_id)], .N]
+if (orphan > 0) stop("al_pn_load_glom_rn_enrich: ", orphan, " sites of PNs in al_glom_lr_calibre_<ds>.csv.gz have no row there -- the calibre table was not made ",
+                     "from these site tables; re-run R/process/al_glom_lr_calibre.R on O2 on the current sites")
 sv <- merge(s, kv[, .(dataset, tbar_id, vol1, d_node)], by = c("dataset", "tbar_id"))[is.finite(vol1) & vol1 > 0 & d_node <= 1500]
 sv[, `:=`(n_rn = sum(rn), n_oth = sum(!rn)), by = .(dataset, pre)]; sv <- sv[n_rn >= 1 & n_oth >= MIN_REST]
 # volume-expected: O = sum of shell counts at RN T-bars; E = their summed cable volume x the PN's count per um^3 at its other T-bars

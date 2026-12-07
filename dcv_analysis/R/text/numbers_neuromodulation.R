@@ -120,9 +120,9 @@ local({
   message("Figure 7d labelled known-peptide types: ", paste0(lab$cell_type, " [", lab$super_class, "]", collapse = "; "))
   df <<- df |>
     add_row("reallocation_screen_dn_labelled", sprintf("%d of %d", n_dn, nrow(lab)), "auto",
-            sprintf("Descending neuron types (modal BANC super_class of the cell type's neurons) among the known-neuropeptide (protein-level) cell types labeled in Figure 7d (BANC sensory-influence screen; labeled = ranked %d or better on drive reallocated, plus the top seven), written 'N of M'. Results.", pe$F6SD_KNOWN_RANK)) |>
+            sprintf("Descending neuron types (modal BANC super_class of the cell type's neurons) among the known-neuropeptide (protein-level) cell types labeled in Figure 6D (BANC sensory-influence screen; labeled = ranked %d or better on drive reallocated, plus the top seven), written 'N of M'. Results.", pe$F6SD_KNOWN_RANK)) |>
     add_row("reallocation_screen_labelled_types", nrow(lab), "auto",
-            "Known-neuropeptide (protein-level) cell types labeled in Figure 7d (BANC sensory-influence screen). Results.") |>
+            "Known-neuropeptide (protein-level) cell types labeled in Figure 6D (BANC sensory-influence screen). Results.") |>
     # the plain count alone, so a legend can link "[8] of the [11] labelled cell types" without the 'N of M' text repeating
     add_row("reallocation_screen_dn_labelled_n", n_dn, "auto",
             sprintf("Number of descending neuron types (modal BANC super_class of the cell type's neurons) among the known-neuropeptide (protein-level) cell types labeled on the BANC sensory-influence screen's distribution of drive reallocated (labeled: ranked %d or better on drive reallocated, or among the top seven types, or m_NSC_DILP); the plain count, read against reallocation_screen_labelled_types. Legend.", pe$F6SD_KNOWN_RANK))

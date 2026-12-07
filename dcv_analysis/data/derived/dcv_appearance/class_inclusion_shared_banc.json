@@ -64,11 +64,11 @@
   "family": "shared_banc",
   "population": "matched",
   "inputs": {
-   "classes": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/appearance_discovered_classes_banccelldark3.parquet",
-   "flags": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/detection_np_flag_banccelldark3_current.parquet",
-   "space": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/banccelldark3/appearance_space_banccelldark3_full_detections.parquet",
-   "comps": "/n/data1/hms/neurobio/wilson/dcv_ssl/cell_dcv/banccell_compartments_20261027/banc_cell_dcv_compartments.parquet",
-   "scores": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/banc_888_soma_dcv_density_scores_v2.parquet",
+   "classes": "$DCV_SSL_DATA1/kinds_v2/banccelldark3/appearance_discovered_classes_banccelldark3.parquet",
+   "flags": "$DCV_SSL_DATA1/kinds_v2/banccelldark3/detection_np_flag_banccelldark3_current.parquet",
+   "space": "$DCV_SSL_DATA1/kinds_v2/banccelldark3/appearance_space_banccelldark3_full_detections.parquet",
+   "comps": "$DCV_SSL_DATA1/cell_dcv/banccell_compartments_20261027/banc_cell_dcv_compartments.parquet",
+   "scores": "$DCV_SSL_DATA1/pinned_exports_v2_20261027/banc_888_soma_dcv_density_scores_v2.parquet",
    "score_key": "banc_888_id"
   },
   "n_rows": 225168143,

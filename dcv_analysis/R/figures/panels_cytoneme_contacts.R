@@ -1,29 +1,37 @@
-# S11: what NP-DCV-filled soma processes ('cytonemes') run against. CB2919's cytoneme runs
-# parallel to the soma of a neighbouring neuron without a synaptic connection.
+# Cytoneme page (S9): what NP-DCV-filled cell body processes ('cytonemes') run against.
+#
+# Every process these panels draw or count passes the paper's process rule (settings/cytoneme_definition.csv: >= min_length_um
+# long, >= min_radius_um equivalent radius, on the census's mesh process; python/cytonemes/cytoneme_soma_contact_analysis.py writes
+# the status of each called process to probes_fafb.csv, group "cyt") and is a cytoneme (>= min_np NP-DCVs on that mesh process,
+# data/derived/cytoneme_census/census_processes_fafb.csv.gz). .csc_passing() stops the build if a drawn process does not.
 #
 # Panels
-#   cell_dcv_s11_cb2919_soma_contact_fafb      ~10/24 x 1.8 in. CB2919, right and left (FlyWire states 4576848520937472 /
-#       5910288948264960 + 5528453084872704), same scale and projection rule: FlyWire v783 meshes within 9 um of the CB2919
-#       soma centre, CB2919 pink, the highlighted neuron(s) orange / teal, every other neuron whose soma lies
-#       within 100 nm of a CB2919 process light grey; NP-DCVs of the mesh-confirmed processes gold; dashed circle = survey soma
-#       surface. View: the plane holding the CB2919 soma centre, the highlighted soma centre and z.
-#       Each neuron is a translucent silhouette with an opaque rim (CSC_ALPHA), so processes over or behind a soma show.
+#   cell_dcv_s11_cb2919_soma_contact_fafb      10/24 x 2.0 in. Two neighbourhoods (CSC_TILES), same projection rule, each with its own
+#       scale bar: FlyWire v783 meshes about the source cell body centre; source pink, the highlighted neuron(s) orange / teal,
+#       every other neuron whose cell body lies within 100 nm of a passing process of the source light grey; NP-DCVs of the passing
+#       processes gold; dashed circle = survey cell body surface. View: the plane holding the source cell body centre, the first
+#       highlighted cell body centre and z. Each neuron is a translucent silhouette with an opaque rim (CSC_ALPHA), so processes
+#       over or behind a cell body show. (The stem keeps "cb2919": stems are not renamed; until 2026-12-06 both tiles were CB2919.)
 #   cell_dcv_s11_cytoneme_apposition_matrix_fafb   ~14/24 x 1.8 in. Source cell types with mesh-confirmed processes (top rows) x
 #       cell types whose soma lies within 100 nm of those processes; fill = apposition per source neuron (um, log); dot = the
 #       two types are synaptically connected (filled >= 5 synapses in some pair, open fewer); black frame = above the local-soma
 #       permutation null (BH q < 0.1); triangle = source neurons on both sides contribute. Full matrix:
 #       data/derived/cytoneme_contacts/apposition_matrix_fafb.csv and a standalone PDF there.
-# Inputs  data/derived/cytoneme_contacts/{apposition_matrix_fafb.csv, cb2919_neighbourhood_fafb.csv, O2 script states_summary.json}
-#         (python/cytonemes/cytoneme_soma_contact_analysis.py over the O2 run python/cytonemes/cytoneme_soma_contact.py, job 88be3190);
-#         meshes data/cache/cytoneme_contacts/mesh/ (gitignored; from that job's `vignette` stage);
-#         NP-DCVs + verdicts data/derived/cytoneme_survey/{cytoneme_survey_exemplar_points_fafb.csv.gz, cytoneme_mesh_check_fafb.csv}.
+#   cell_dcv_s11_cytoneme_contact_em_fafb      EM at the contacts of the mesh panel (CSC_EM_PAIRS), two sections each.
+# Inputs  data/derived/cytoneme_contacts/{apposition_matrix_fafb.csv, probes_fafb.csv, apposed_pairs_fafb.csv.gz, tests_fafb.json}
+#         (python/cytonemes/cytoneme_soma_contact_analysis.py over the O2 run python/cytonemes/cytoneme_soma_contact.py, stage cytcontact);
+#         meshes data/cache/cytoneme_contacts/mesh/ and EM tiles data/cache/cytoneme_contacts/em/ (gitignored; that stage's `vignette`);
+#         NP-DCVs data/derived/cytoneme_survey/{cytoneme_survey,dnc}_exemplar_points_fafb.csv.gz.
 # Run: source("R/startup/load_light.R"); source("R/figures/panels_cytoneme_contacts.R"); build_cytoneme_contact_panels()
 
 CSC_DIR <- "data/derived/cytoneme_contacts"; CSC_MESH <- "data/cache/cytoneme_contacts/mesh"; CSC_SV <- "data/derived/cytoneme_survey"
-CSC_SIDES <- list(
-  right = list(cb = "720575940643031240", hl = c("720575940630442783"), hl_type = c("CB2280"), state = "4576848520937472"),
-  left  = list(cb = "720575940623486090", hl = c("720575940617498324", "720575940612631445"), hl_type = c("LHAV6a3", "CB2532"),
-               state = "5910288948264960; 5528453084872704"))
+# The two neighbourhoods of the mesh panel: source neuron, its drawn name, the highlighted neurons (cell bodies within 100 nm of a
+# passing process of the source; .csc_tile() stops if one is not), their drawn names, the half-window L (um) and `shift` (um; the
+# window centre moved from the source cell body centre towards the first highlighted cell body, for a large cell body).
+CSC_TILES <- list(
+  cb2919 = list(src = "720575940623486090", name = "CB2919", hl = c("720575940617498324", "720575940620450694"),
+                hl_type = c("LHAV6a3", "CB2532"), L = 9, shift = 0),
+  sifa   = list(src = "720575940615607207", name = "SIFa (DNc01)", hl = c("720575940625733351"), hl_type = c("SIFa (DNc02)"), L = 10.5, shift = 3.5))
 
 CSC_ALPHA <- c(other = 0.35, hl1 = 0.5, hl2 = 0.5, cb = 0.55)   # silhouette fill alpha by role (rims opaque)
 
@@ -65,80 +73,95 @@ CSC_ALPHA <- c(other = 0.35, hl1 = 0.5, hl2 = 0.5, cb = 0.55)   # silhouette fil
   grDevices::as.raster(ras)
 }
 
-.csc_tile <- function(side, L = 9, labels_above = FALSE) {
-  # labels_above: the side and partner names in a band above the meshes, not over them
-  s <- CSC_SIDES[[side]]
+#' The called processes of a source neuron that pass the paper's process rule and are cytonemes (>= min_np NP-DCVs on the census
+#' mesh process); `pids` (optional) = processes that must be among them (stop if not). One row per process.
+.csc_passing <- function(src, pids = NULL) {
+  P <- utils::read.csv(file.path(CSC_DIR, "probes_fafb.csv"), colClasses = c(pid = "character", root = "character"))
+  d <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE)
+  min_np <- as.numeric(d$value[d$key == "min_np"]); if (length(min_np) != 1) stop(".csc_passing: settings/cytoneme_definition.csv lacks min_np")
+  C <- utils::read.csv(gzfile("data/derived/cytoneme_census/census_processes_fafb.csv.gz"), colClasses = c(id = "character"))
+  C <- C[!duplicated(C[, c("id", "proc")]), ]
+  x <- P[P$root == src & P$kind == "proc" & P$group == "cyt", c("pid", "rule_mesh_proc", "rule_length_um", "rule_r_eq_um")]
+  x$n_np <- C$n_np[match(paste(src, x$rule_mesh_proc), paste(C$id, C$proc))]
+  if (anyNA(x$n_np)) stop(".csc_passing: ", src, " has a passing process with no census row (mesh process ", paste(x$rule_mesh_proc[is.na(x$n_np)], collapse = ", "), ")")
+  x <- x[x$n_np >= min_np, ]
+  bad <- setdiff(pids, x$pid)
+  if (length(bad)) stop(".csc_passing: drawn process(es) ", paste(bad, collapse = ", "), " do not pass the process rule with >= ", min_np,
+                        " NP-DCVs (settings/cytoneme_definition.csv; status in ", file.path(CSC_DIR, "probes_fafb.csv"), "). Choose another example.")
+  x$proc <- as.integer(sub("^.*_p", "", x$pid))
+  x
+}
+
+.csc_tile <- function(key, labels_above = FALSE) {
+  # labels_above: the source and partner names in a band above the meshes, not over them
+  s <- CSC_TILES[[key]]; L <- s$L
   N <- utils::read.csv(gzfile(file.path(CSC_SV, "cytoneme_survey_neurons_fafb.csv.gz")), colClasses = c(id = "character"))
   sk <- jsonlite::fromJSON(file.path(CSC_SV, "cytoneme_survey_run_fafb.json"))$call$surf_k
-  ctr <- as.numeric(N[N$id == s$cb, c("cx", "cy", "cz")]); R <- sk * N$R_um[N$id == s$cb]
-  nb <- utils::read.csv(file.path(CSC_DIR, "cb2919_neighbourhood_fafb.csv"), colClasses = c(lab = "character", root = "character"))
-  nb <- nb[nb$root == s$cb & nb$soma_um > 0, ]
-  # crosshair stretches (pass 2 'site' probes: own cable within 3 um of the crosshair, >= 0.25 um past the surface)
-  sp <- utils::read.csv(gzfile(file.path(CSC_DIR, "o2", "sites_fafb_pairs.csv.gz")), colClasses = c(pid = "character", lab = "character"))
-  sp <- sp[startsWith(sp$pid, paste0(s$cb, "_s")) & sp$soma_um > 0, ]
-  others <- setdiff(unique(c(nb$lab, sp$lab)), s$hl)
-  ss <- utils::read.csv(gzfile(file.path(CSC_DIR, "o2", "sites_fafb_segments.csv.gz")), colClasses = c(pid = "character"))
-  ss <- ss[startsWith(ss$pid, paste0(s$cb, "_s")), ]
+  if (!all(c(s$src, s$hl) %in% N$id)) stop(".csc_tile(", key, "): a drawn neuron is not in the survey neuron table")
+  ctr <- as.numeric(N[N$id == s$src, c("cx", "cy", "cz")]); R <- sk * N$R_um[N$id == s$src]
+  pass <- .csc_passing(s$src)
+  if (!nrow(pass)) stop(".csc_tile(", key, "): ", s$src, " has no process that passes the process rule")
+  ap <- utils::read.csv(gzfile(file.path(CSC_DIR, "apposed_pairs_fafb.csv.gz")), colClasses = c(pid = "character", lab = "character"))
+  ap <- ap[ap$pid %in% pass$pid & ap$soma_um > 0, ]
+  far <- setdiff(s$hl, ap$lab)
+  if (length(far)) stop(".csc_tile(", key, "): highlighted neuron(s) ", paste(far, collapse = ", "), " have no cell body within 100 nm of a passing process of ", s$src)
+  others <- setdiff(unique(ap$lab), s$hl)
   # projection: e1 = towards the first highlighted soma, e2 = z orthogonalised, e3 = depth
   hc <- as.numeric(N[N$id == s$hl[1], c("cx", "cy", "cz")])
   u <- (hc - ctr) / 1000; e1 <- u / sqrt(sum(u^2)); t0 <- c(0, 0, 1) - sum(c(0, 0, 1) * e1) * e1; e2 <- t0 / sqrt(sum(t0^2))
   e3 <- c(e1[2] * e2[3] - e1[3] * e2[2], e1[3] * e2[1] - e1[1] * e2[3], e1[1] * e2[2] - e1[2] * e2[1])
-  ids <- c(others, s$hl, s$cb)
+  ids <- c(others, s$hl, s$src)
   role <- c(rep("other", length(others)), c("hl1", "hl2")[seq_along(s$hl)], "cb")
   P <- list(); miss <- character()
   for (k in seq_along(ids)) {
-    m <- .csc_mesh(s$cb, ids[k]); if (is.null(m)) { miss <- c(miss, ids[k]); next }
+    m <- .csc_mesh(s$src, ids[k]); if (is.null(m)) { miss <- c(miss, ids[k]); next }
     v <- m$v; f <- m$f
-    inwin <- abs(v %*% e1) <= L & abs(v %*% e2) <= L
+    inwin <- abs(v %*% e1 - s$shift) <= L & v %*% e2 >= -L & v %*% e2 <= L - L / 9   # the top ninth is left clear under the names
     keep <- which(rowSums(matrix(inwin[f], ncol = 3)) == 3)
     if (!length(keep)) next
-    P[[k]] <- data.frame(g = paste(k, rep(keep, each = 3)), x = as.vector(v %*% e1)[t(f[keep, ])], y = as.vector(v %*% e2)[t(f[keep, ])],
+    P[[k]] <- data.frame(g = paste(k, rep(keep, each = 3)), x = as.vector(v %*% e1 - s$shift)[t(f[keep, ])], y = as.vector(v %*% e2)[t(f[keep, ])],
                          dep = rep(rowMeans(matrix((v %*% e3)[f[keep, ]], ncol = 3)), each = 3), role = role[k])
   }
+  if (any(c(s$src, s$hl) %in% miss)) stop(".csc_tile(", key, "): no mesh in ", CSC_MESH, " for ", paste(intersect(c(s$src, s$hl), miss), collapse = ", "),
+                                          " -- fetch the meshes of O2 stage cytcontact")
+  if (length(miss)) warning(".csc_tile(", key, "): ", length(miss), " apposed neuron(s) have no mesh in ", CSC_MESH, " and are not drawn: ", paste(miss, collapse = ", "), call. = FALSE)
   P <- do.call(rbind, P); og <- stats::aggregate(dep ~ g, P, mean); P$g <- factor(P$g, levels = og$g[order(og$dep)])
   P <- P[order(P$g), ]
-  E <- utils::read.csv(gzfile(file.path(CSC_SV, "cytoneme_survey_exemplar_points_fafb.csv.gz")), colClasses = c(id = "character"))
-  chk <- utils::read.csv(file.path(CSC_SV, "cytoneme_mesh_check_fafb.csv"), colClasses = c(id = "character"))
-  conf <- chk$proc[chk$id == s$cb & chk$verdict == "confirmed"]
-  e_all <- E[E$id == s$cb & E$proc != -2, ]; P_all <- as.matrix(e_all[, c("x_um", "y_um", "z_um")])
-  in_site <- if (nrow(ss)) { S3 <- sweep(as.matrix(ss[, c("x", "y", "z")]), 2, ctr) / 1000
-    apply(P_all, 1, function(p) min(sqrt(colSums((t(S3) - p)^2))) <= 0.35) } else rep(FALSE, nrow(P_all))
-  q <- e_all[e_all$proc %in% conf | in_site, ]; Q <- as.matrix(q[, c("x_um", "y_um", "z_um")])
-  pts <- data.frame(x = as.vector(Q %*% e1), y = as.vector(Q %*% e2))
+  E <- rbind(utils::read.csv(gzfile(file.path(CSC_SV, "cytoneme_survey_exemplar_points_fafb.csv.gz")), colClasses = c(id = "character", cyt = "character")),
+             utils::read.csv(gzfile(file.path(CSC_SV, "dnc_exemplar_points_fafb.csv.gz")), colClasses = c(id = "character", cyt = "character")))
+  q <- E[E$id == s$src & E$proc %in% pass$proc, ]; q <- q[!duplicated(q[, c("x_um", "y_um", "z_um")]), ]
+  Q <- as.matrix(q[, c("x_um", "y_um", "z_um")])
+  pts <- data.frame(x = as.vector(Q %*% e1) - s$shift, y = as.vector(Q %*% e2))
   fills <- c(other = house_col("context"), hl1 = paper_col("cyt_partner"), hl2 = paper_col("cyt_partner_b"), cb = paper_col("cyt_source"))
-  tt <- seq(0, 2 * pi, length.out = 200); circ <- data.frame(x = R * cos(tt), y = R * sin(tt))
-  lab <- data.frame(x = -L + 0.3, y = L + 0.2, t = sprintf("%s CB2919", side))
-  hlab <- data.frame(x = -L + 0.3, y = L - 1.5 - 1.5 * (seq_along(s$hl) - 1), t = s$hl_type, role = c("hl1", "hl2")[seq_along(s$hl)])
-  YTOP <- L + 1.8
-  if (labels_above) {               # one line each, top down: "<side> CB2919", then the partners; same band height on both sides
-    nh <- length(s$hl); lab$y <- L + 0.3 + 1.6 * nh; hlab$y <- L + 0.3 + 1.6 * (nh - seq_along(s$hl)); YTOP <- L + 0.3 + 1.6 * 2 + 1.5
+  tt <- seq(0, 2 * pi, length.out = 200); circ <- data.frame(x = R * cos(tt) - s$shift, y = R * sin(tt))
+  lab <- data.frame(x = -L + 0.03 * L, y = L + 0.02 * L, t = s$name)
+  hlab <- data.frame(x = -L + 0.03 * L, y = L - (1.5 + 1.5 * (seq_along(s$hl) - 1)) * L / 9, t = s$hl_type, role = c("hl1", "hl2")[seq_along(s$hl)])
+  YTOP <- L + 0.2 * L
+  if (labels_above) {               # one line each, top down: the source, then the partners; same band height in both tiles
+    u1 <- L / 9   # the band holds three lines (source and up to two partners), whatever the window
+    lab$y <- L + (0.3 + 1.6 * 2) * u1; hlab$y <- L + (0.3 + 1.6 * (2 - seq_along(s$hl))) * u1; YTOP <- L + (0.3 + 1.6 * 2 + 1.5) * u1
   }
-  # a highlighted neuron with no mesh in the run: its survey soma sphere as an outline (no fill), in its colour
-  mc <- do.call(rbind, lapply(which(s$hl %in% miss), function(k) {
-    c2 <- (as.numeric(N[N$id == s$hl[k], c("cx", "cy", "cz")]) - ctr) / 1000; r2 <- sk * N$R_um[N$id == s$hl[k]]
-    data.frame(x = sum(c2 * e1) + r2 * cos(tt), y = sum(c2 * e2) + r2 * sin(tt), role = c("hl1", "hl2")[k])
-  }))
-  if (is.null(mc)) mc <- data.frame(x = numeric(), y = numeric(), role = character())
+  bar <- 2   # um
   p <- ggplot2::ggplot() +
-    ggplot2::annotation_raster(.csc_silhouettes(P, fills, CSC_ALPHA, c(-L, L), c(-L, YTOP)), -L, L, -L, YTOP, interpolate = TRUE) +
+    ggplot2::annotation_raster(.csc_silhouettes(P, fills, CSC_ALPHA, c(-L, L), c(-L, YTOP), ppu = 40 * 9 / L), -L, L, -L, YTOP, interpolate = TRUE) +
     ggplot2::geom_path(data = circ, ggplot2::aes(x, y), linetype = "dashed", linewidth = 0.25, colour = house_col("ref")) +
-    ggplot2::geom_path(data = mc, ggplot2::aes(x, y, colour = role), linewidth = 0.5) +
     ggplot2::geom_point(data = pts, ggplot2::aes(x, y), colour = paper_col("dcv_em"), size = 0.55, stroke = 0) +
-    ggplot2::scale_fill_manual(values = fills, guide = "none") + ggplot2::scale_colour_manual(values = fills, guide = "none") +
+    ggplot2::scale_colour_manual(values = fills, guide = "none") +
     ggplot2::geom_text(data = lab, ggplot2::aes(x, y, label = t), hjust = 0, vjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
                        colour = paper_col("cyt_source")) +
     ggplot2::geom_text(data = hlab, ggplot2::aes(x, y, label = t, colour = role), hjust = 0, vjust = 0, size = pt_size(HOUSE_PT$text),
                        family = "Helvetica") +
-    ggplot2::annotate("segment", x = L - 2.4, xend = L - 0.4, y = -L + 0.6, yend = -L + 0.6, linewidth = 0.5, colour = house_col("ink")) +
-    ggplot2::annotate("text", x = L - 1.4, y = -L + 0.6, label = "2 \u00b5m", vjust = -0.5, size = pt_size(HOUSE_PT$text), family = "Helvetica",
+    ggplot2::annotate("segment", x = L - 0.045 * L - bar, xend = L - 0.045 * L, y = -L + 0.067 * L, yend = -L + 0.067 * L, linewidth = 0.5, colour = house_col("ink")) +
+    ggplot2::annotate("text", x = L - 0.045 * L - bar / 2, y = -L + 0.067 * L, label = "2 \u00b5m", vjust = -0.5, size = pt_size(HOUSE_PT$text), family = "Helvetica",
                       colour = house_col("ink")) +
     ggplot2::coord_equal(xlim = c(-L, L), ylim = c(-L, YTOP), expand = FALSE, clip = "on") + ggplot2::theme_void()
-  list(p = p, missing = miss, n_other = length(others), conf = conf, n_site_dcv = sum(in_site))
+  list(p = p, missing = miss, n_other = length(others), pass = pass, n_dcv = nrow(pts), ap = ap)
 }
 
-panel_cb2919_soma_contact <- function(labels_above = FALSE) {
-  r <- .csc_tile("right", labels_above = labels_above); l <- .csc_tile("left", labels_above = labels_above)
-  list(p = patchwork::wrap_plots(r$p, l$p, nrow = 1), r = r, l = l)
+panel_cytoneme_soma_contact_meshes <- function(labels_above = FALSE) {
+  t <- lapply(stats::setNames(names(CSC_TILES), names(CSC_TILES)), .csc_tile, labels_above = labels_above)
+  # a narrow gap between the tiles, so a cell body cut by one window does not read as touching the other tile
+  list(p = patchwork::wrap_plots(t[[1]]$p, patchwork::plot_spacer(), t[[2]]$p, nrow = 1, widths = c(1, 0.05, 1)), tiles = t)
 }
 
 .csc_matrix <- function() {           # pandas writes True/False; as.logical() reads them
@@ -170,7 +193,7 @@ panel_cytoneme_apposition_matrix <- function(n_rows = 8, per_row = 2, max_cols =
     ggplot2::scale_fill_gradient(low = paper_col("not_measured"), high = paper_col("cyt_source"), trans = "log10",
                                  name = "\u00b5m per neuron", breaks = c(0.1, 1, 10), labels = c("0.1", "1", "10")) +
     ggplot2::scale_x_discrete(expand = c(0, 0)) + ggplot2::scale_y_discrete(expand = c(0, 0)) +
-    ggplot2::labs(x = "apposed soma (cell type)", y = NULL) +
+    ggplot2::labs(x = "apposed cell body (cell type)", y = NULL) +
     theme_paper() +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = 0.5), panel.grid.major = ggplot2::element_blank(),
                    axis.line = ggplot2::element_blank(), legend.position = "right", legend.title = ggplot2::element_text(angle = 90),
@@ -178,25 +201,53 @@ panel_cytoneme_apposition_matrix <- function(n_rows = 8, per_row = 2, max_cols =
 }
 
 CSC_EM <- "data/cache/cytoneme_contacts/em"
-CSC_EM_TILES <- data.frame(
-  site = c("720575940643031240_s4576848520937472_720575940630442783_1", "720575940643031240_s4576848520937472_720575940630442783_2",
-           "720575940623486090_p2_720575940617498324_0", "720575940623486090_p2_720575940617498324_1",
-           "720575940625733351_p0_720575940618694827_0", "720575940625733351_p6_720575940618694827_1"),
-  src = c("720575940643031240", "720575940643031240", "720575940623486090", "720575940623486090", "720575940625733351", "720575940625733351"),
-  label = c("CB2919 | CB2280 (right)", "", "CB2919 | LHAV6a3 (left)", "", "SIFa | IPC", ""),
-  part_col = c("cyt_partner", "cyt_partner", "cyt_partner", "cyt_partner", "cyt_partner", "cyt_partner"))
+# The contacts of the EM panel (those of the mesh panel): source neuron, apposed neuron, and the two tiles drawn for each. A tile
+# is a site of data/derived/cytoneme_contacts/o2/sites.csv, <source root>_p<j>_<apposed root>_<k> (p<j> = called process j of THIS
+# run's survey; k = 20/50/80% along the contact). Process numbers belong to the NP-DCV call the survey ran on, so the tiles are
+# checked against sites.csv at every build (.csc_em_tiles), and each source process against the process rule (.csc_passing).
+CSC_EM_PAIRS <- list(
+  "CB2919 | LHAV6a3" = c("720575940623486090_p2_720575940617498324_0", "720575940623486090_p2_720575940617498324_1"),
+  "SIFa (DNc01) | SIFa (DNc02)" = c("720575940615607207_p7_720575940625733351_0", "720575940615607207_p7_720575940625733351_2"))
+
+# What one reader saw at each contact (membranes and glia in the EM; not a measurement, and not a function of the NP-DCV call).
+# Re-read the tiles whenever CSC_EM_PAIRS changes.
+CSC_EM_BY_EYE <- list(
+  "CB2919 | LHAV6a3" = "membranes directly apposed along part of the upper edge, a dark sheath on the other side",
+  "SIFa (DNc01) | SIFa (DNc02)" = "the process runs along the DNc02 cell body, the two membranes directly apposed over most of its length in both sections, dark glial lamellae on its other side")
+
+.csc_em_tiles <- function(pairs = names(CSC_EM_PAIRS)) {
+  bad <- setdiff(pairs, names(CSC_EM_PAIRS)); if (length(bad)) stop(".csc_em_tiles: unknown contact(s) ", paste(bad, collapse = ", "), "; known: ", paste(names(CSC_EM_PAIRS), collapse = ", "))
+  # sites.csv is the run's; sites_extra.csv holds the sites tiled after it (same code, the SIFa pair added to the highlighted
+  # neurons: O2 jobs 62038709 and 62039748, 6 December 2026). O2 script npdcv/cyt_contact.sh now tiles that pair, so the next full run
+  # places every site in sites.csv and sites_extra.csv is then deleted.
+  fs <- file.path(CSC_DIR, "o2", "sites.csv"); fx <- file.path(CSC_DIR, "o2", "sites_extra.csv")
+  S <- utils::read.csv(fs, stringsAsFactors = FALSE)$site
+  if (file.exists(fx)) S <- union(S, utils::read.csv(fx, stringsAsFactors = FALSE)$site)
+  t <- do.call(rbind, lapply(pairs, function(k) data.frame(site = CSC_EM_PAIRS[[k]], src = sub("_.*", "", CSC_EM_PAIRS[[k]]), label = c(k, ""))))
+  miss <- setdiff(t$site, S)
+  if (length(miss)) stop(".csc_em_tiles: ", length(miss), " tile site(s) are not in ", fs, " (the run's process numbers differ): ", paste(miss, collapse = ", "),
+                         ". Sites of the same source and apposed neuron: ",
+                         paste(S[sub("^([0-9]+)_[^_]+_([0-9]+)_[0-9]+$", "\\1 \\2", S) %in% sub("^([0-9]+)_[^_]+_([0-9]+)_[0-9]+$", "\\1 \\2", miss)], collapse = ", "),
+                         ". Choose the tiles in CSC_EM_PAIRS by eye (Read the *_em.png in ", CSC_EM, ").")
+  t$pid <- sub("^([0-9]+_[^_]+)_.*$", "\\1", t$site)
+  for (sr in unique(t$src)) .csc_passing(sr, unique(t$pid[t$src == sr]))   # every drawn process passes the process rule, else stop
+  for (f in file.path(CSC_EM, paste0(rep(t$site, each = 4), c("_em.png", "_det.csv", "_src_edge.png", "_part_edge.png"))))
+    if (!file.exists(f)) stop(".csc_em_tiles: ", f, " ABSENT -- fetch the EM tiles of O2 stage cytcontact (O2 script npdcv/laptop_fetch.py)")
+  t
+}
 
 .csc_png <- function(f) { m <- png::readPNG(f); if (length(dim(m)) == 3) m <- m[, , 1]; m }
 
-panel_cytoneme_contact_em <- function(H = 100, ncol = 6) {   # H = half field in 8 nm px (1.6 um field)
-  # ncol = 6: one strip (pairs separated by an extra gap); ncol = 2: one contact (its two tiles) per row, its label
-  # above the row (the strip is 3.9 in wide, the page's free column 2.3 in)
+panel_cytoneme_contact_em <- function(H = 100, ncol = NULL, pairs = names(CSC_EM_PAIRS)) {   # H = half field in 8 nm px (1.6 um field)
+  # ncol = NULL: one strip of every tile (contacts separated by an extra gap); ncol = 2: one contact (its two tiles) per
+  # row, its label above the row (the strip is 3.9 in wide, the page's free column 2.3 in). pairs: the contacts drawn.
+  TL <- .csc_em_tiles(pairs); strip <- is.null(ncol); if (strip) ncol <- nrow(TL)
   n <- 2 * H; gap <- 8; tiles <- list(); pts <- list(); arr <- list(); labs <- list(); bars <- list()
-  LROW <- if (ncol == 6) 0 else 22   # label band above each grid row (8 nm px)
-  for (k in seq_len(nrow(CSC_EM_TILES))) {
-    t <- CSC_EM_TILES[k, ]
-    x0 <- if (ncol == 6) (k - 1) * (n + gap) + (k > 2) * gap + (k > 4) * gap else ((k - 1) %% ncol) * (n + gap)
-    y0 <- if (ncol == 6) 0 else -((k - 1) %/% ncol) * (n + gap + LROW)
+  LROW <- if (strip) 0 else 22   # label band above each grid row (8 nm px)
+  for (k in seq_len(nrow(TL))) {
+    t <- TL[k, ]
+    x0 <- if (strip) (k - 1) * (n + gap) + ((k - 1) %/% 2) * gap else ((k - 1) %% ncol) * (n + gap)
+    y0 <- if (strip) 0 else -((k - 1) %/% ncol) * (n + gap + LROW)
     em <- .csc_png(file.path(CSC_EM, paste0(t$site, "_em.png"))); c0 <- nrow(em) / 2
     rr <- (c0 - H + 1):(c0 + H); em <- em[rr, rr]
     q <- stats::quantile(em, c(0.005, 0.995)); em[] <- pmin(1, pmax(0, (em - q[1]) / (q[2] - q[1])))
@@ -227,28 +278,58 @@ panel_cytoneme_contact_em <- function(H = 100, ncol = 6) {   # H = half field in
     ggplot2::coord_equal(xlim = c(0.5, xr + 6.5), ylim = c(yb - n - 0.5, 22), expand = FALSE, clip = "off") + ggplot2::theme_void()
 }
 
-build_cytoneme_contact_panels <- function() {
-  pe <- panel_cytoneme_contact_em()
+#' The paper's process rule as python/cytonemes/cytoneme_soma_contact_analysis.py applied it (tests_fafb.json process_rule), and
+#' the rule status of named processes (probes_fafb.csv group: cyt = passes; below_rule = mesh-confirmed, fails), for the sidecars.
+.csc_rule <- function() {
+  ft <- file.path(CSC_DIR, "tests_fafb.json")
+  r <- jsonlite::fromJSON(gsub("\\bNaN\\b|-?Infinity", "null", paste(readLines(ft, warn = FALSE), collapse = "\n")))$process_rule
+  if (is.null(r) || !identical(r$mode, "census")) stop(".csc_rule: ", ft, " has no process_rule of mode census -- rerun python/cytonemes/cytoneme_soma_contact_analysis.py")
+  r$line <- sprintf(paste0("Process rule (settings/cytoneme_definition.csv, applied in python/cytonemes/cytoneme_soma_contact_analysis.py): a mesh-confirmed process counts when the mesh process ",
+                           "holding most of its NP-DCVs (census geometry, python/cytonemes/cytoneme_contact_process_geometry.py) is >= %s um long with equivalent radius >= %s um: %d of %d ",
+                           "mesh-confirmed processes pass (%d lie on no mesh process, %d are shorter, %d thinner)."),
+                    format(r$min_length_um), format(r$min_radius_um), r$n_pass, r$n_confirmed, r$n_on_no_mesh_process, r$n_below_length, r$n_below_radius)
+  r
+}
+#' One sidecar line per drawn process: its census geometry and NP-DCV count (rows of .csc_passing()).
+.csc_proc_line <- function(x) paste(sprintf("%s (mesh process %s: %.2f um long, equivalent radius %.2f um, %d NP-DCVs)", x$pid, x$rule_mesh_proc,
+                                            x$rule_length_um, x$rule_r_eq_um, as.integer(x$n_np)), collapse = "; ")
+
+build_cytoneme_contact_panels <- function(pairs = names(CSC_EM_PAIRS)) {
+  rule <- .csc_rule()
+  src_line <- paste0("Tables: O2 stage cytcontact of O2 script npdcv/run_all.sh (O2 script npdcv/cyt_contact.sh: exemplar points and mesh check of the roster neurons, ",
+                     "python/cytonemes/cytoneme_soma_contact.py) and python/cytonemes/cytoneme_soma_contact_analysis.py, on the active NP-DCV call (settings/np_dcv_source.csv).")
+  drawn_line <- "Every drawn process passes the process rule and carries at least the NP-DCVs of a cytoneme (settings/cytoneme_definition.csv min_np); the build stops otherwise."
+  pe <- panel_cytoneme_contact_em(pairs = pairs)
   stem_e <- "cell_dcv_s11_cytoneme_contact_em_fafb"
   save_panel(pe, stem_e, house_w(14 / 24 * PAGE_W), 1.0 / 0.625, fig = "figure_3", h_main = 1.0 / 0.625)
-  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_e), "EM of NP-DCV-filled soma processes against neighbouring somata (FAFB)",
-    c(sprintf("Tiles (left to right): %s.", paste(CSC_EM_TILES$site, collapse = "; ")),
-      "Site names: <source root>_<probe>_<apposed root>_<k>; probe s<state> = cable at ASB's crosshair, p<j> = mesh-confirmed process j; k = 20/50/80% along the contact's geodesic span; centre = that soma-contact segment's centroid (FlyWire nm in data/derived/cytoneme_contacts/o2/sites.csv).",
-      "EM: FlyWire-aligned FAFB v14 (bossdb flywire/fafbv14, mip 1 = 8 nm), one section (z = round(z_nm / 40)), central 1.6 um of a 2 um crop, contrast 0.5-99.5th percentile. Outlines: FlyWire v783 flat segmentation (16 nm, upsampled x2): source pink, apposed neuron orange. Arrows: NP-DCVs of the source on that section (|z - section| <= 60 nm; final-chain NP table). Bar 500 nm. O2 job f0a6422b.",
-      "By eye (report section 2b): right CB2919 | CB2280, the process sits in dark multilamellar glial sheaths and is separated from the CB2280 soma by them over most of its outline; left CB2919 | LHAV6a3, membranes directly apposed along part of the upper edge, a dark sheath on the other side; SIFa | IPC, direct membrane apposition along parts of the contact, thick glial lamellae alongside."))
-  v <- panel_cb2919_soma_contact()
+  TL <- .csc_em_tiles(pairs)
+  AP <- utils::read.csv(gzfile(file.path(CSC_DIR, "apposed_pairs_fafb.csv.gz")), colClasses = c(pid = "character", lab = "character"))
+  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_e), "EM of NP-DCV-filled cell body processes against neighbouring cell bodies (FAFB)",
+    c(sprintf("Tiles (left to right): %s.", paste(TL$site, collapse = "; ")),
+      "Site names: <source root>_p<j>_<apposed root>_<k>; p<j> = called process j; k = 20/50/80% along the contact's geodesic span; centre = that cell-body-contact segment's centroid (FlyWire nm in data/derived/cytoneme_contacts/o2/sites.csv; the SIFa sites, tiled after the run by O2 jobs 62038709 and 62039748, in sites_extra.csv).",
+      "EM: FlyWire-aligned FAFB v14 (bossdb flywire/fafbv14, mip 1 = 8 nm), one section (z = round(z_nm / 40)), central 1.6 um of a 2 um crop, contrast 0.5-99.5th percentile. Outlines: FlyWire v783 flat segmentation (16 nm, upsampled x2): source pink, apposed neuron orange. Arrows: NP-DCVs of the source on that section (|z - section| <= 60 nm; the active NP-DCV call). Bar 500 nm.", src_line,
+      paste0("Drawn processes: ", paste(vapply(unique(TL$src), function(sr) .csc_proc_line(.csc_passing(sr, unique(TL$pid[TL$src == sr]))[match(unique(TL$pid[TL$src == sr]), .csc_passing(sr)$pid), ]), ""), collapse = "; "), ". ", drawn_line),
+      paste0("Contacts (apposed_pairs_fafb.csv.gz): ", paste(vapply(pairs, function(k) { st <- CSC_EM_PAIRS[[k]][1]; pid <- sub("^([0-9]+_[^_]+)_.*$", "\\1", st); lab <- sub("^[0-9]+_[^_]+_([0-9]+)_[0-9]+$", "\\1", st)
+        a <- AP[AP$pid == pid & AP$lab == lab, ]; if (nrow(a) != 1) stop("build_cytoneme_contact_panels: ", nrow(a), " rows for ", pid, " x ", lab, " in apposed_pairs_fafb.csv.gz")
+        sprintf("%s, %.1f um of the process within 100 nm of the %s cell body (%s), %d of the process's %d apposed NP-DCVs there; synapses between the two neurons %d / %d (source to apposed, apposed to source)", k, a$soma_um, a$lab_type, lab, a$n_dcv_soma, max(AP$n_dcv_any[AP$pid == pid]), a$syn_s2t, a$syn_t2s) }, ""), collapse = "; "), "."),
+      rule$line,
+      paste0("By eye (one reader, on these tiles): ", paste(sprintf("%s, %s", pairs, unlist(CSC_EM_BY_EYE[pairs])), collapse = "; "), ".")))
+  v <- panel_cytoneme_soma_contact_meshes()
   stem_v <- "cell_dcv_s11_cb2919_soma_contact_fafb"
   save_panel(v$p, stem_v, house_w(10 / 24 * PAGE_W), 1.8 / 0.625, fig = "figure_3", h_main = 1.8 / 0.625)
-  nb <- utils::read.csv(file.path(CSC_DIR, "cb2919_neighbourhood_fafb.csv"), colClasses = c(lab = "character", root = "character"))
-  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_v), "CB2919 soma processes and the somata they run against (FAFB)",
-    c("States (ASB 2026-11-11), read on O2 by authenticated GET (o2jump login node): right 4576848520937472 (CB2919 720575940643031240 + CB2280 720575940630442783, which ASB called CB2880; FlyWire 783 meta types it CB2280, SLPal5); left 5910288948264960 and 5528453084872704 (CB2919 720575940623486090 + LHAV6a3 720575940617498324; the third state adds CB2532 720575940612631445; both left states also select KCg-m 720575940603882720, ~160 um away, not drawn). The states carry no segment colours, so the hues are ours.",
-      "Meshes: FlyWire v783 (flywire_v141_m783) within 14 um of the CB2919 soma centre (O2 job 88be3190), drawn within a 9 um half-window in the plane of the CB2919 centre, the first highlighted soma centre and z; back to front.",
-      sprintf("Grey: every neuron whose soma (survey soma, 1.25 R of its centre) lies within 100 nm of a CB2919 mesh-confirmed process or of the cable at ASB's crosshairs: right %d, left %d. Gold: NP-DCVs of the confirmed processes (right procs %s, left procs %s) and of the crosshair cable (NP-DCVs within 0.35 um of its segments; right %d, left %d).",
-              v$r$n_other, v$l$n_other, paste(v$r$conf, collapse = ","), paste(v$l$conf, collapse = ","), v$r$n_site_dcv, v$l$n_site_dcv),
-      "Crosshair cable (O2 job 3654b8fb, 'site' probes): own segment within 3 um of each state's crosshair, >= 0.25 um past the survey soma surface; right: 3.4 um long, 0.25-2.1 um past the surface, 2.9-4.6 um from the primary-neurite path, ~0.35 um wide; 2.1 um of it within 100 nm of the CB2280 soma, 31 NP-DCVs there.",
-      sprintf("Missing meshes (not fetched in the run: no called process of this CB2919 apposes them): right %s; left %s.",
-              paste(v$r$missing, collapse = ",") %||% "none", paste(v$l$missing, collapse = ",") %||% "none"),
-      "Per-process contacts, NP-DCVs and synapses: data/derived/cytoneme_contacts/cb2919_neighbourhood_fafb.csv."))
+  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_v), "Cell body processes and the cell bodies they run against (FAFB)",
+    c(paste0("Tiles: ", paste(vapply(names(CSC_TILES), function(k) { s <- CSC_TILES[[k]]; sprintf("%s %s (pink) with %s; half-window %s um", s$name, s$src,
+        paste(sprintf("%s %s", s$hl_type, s$hl), collapse = " and "), format(s$L)) }, ""), collapse = ". "), ". Orange, the first highlighted neuron; teal, the second."),
+      "CB2919 720575940623486090 and LHAV6a3 720575940617498324 are the neurons of the FlyWire states 5910288948264960 and 5528453084872704 (ASB, 11 November 2026). The CB2532 drawn is 720575940620450694, whose cell body lies within 100 nm of the process; the CB2532 of the second state (720575940612631445) has no cell body within 100 nm of a process.",
+      "Meshes: FlyWire v783 (flywire_v141_m783) within 14 um of the source cell body centre, drawn within the half-window in the plane of the source centre, the first highlighted cell body centre and z; back to front. Each tile has its own 2 um bar.",
+      paste0("Grey: every other neuron whose cell body (survey cell body, 1.25 R of its centre) lies within 100 nm of a drawn process: ",
+             paste(vapply(names(v$tiles), function(k) sprintf("%s %d", CSC_TILES[[k]]$name, v$tiles[[k]]$n_other), ""), collapse = ", "),
+             ". Gold: NP-DCVs of the drawn processes (", paste(vapply(names(v$tiles), function(k) sprintf("%s %d", CSC_TILES[[k]]$name, v$tiles[[k]]$n_dcv), ""), collapse = ", "), ")."),
+      paste0("Drawn processes: ", paste(vapply(names(v$tiles), function(k) paste0(CSC_TILES[[k]]$name, ": ", .csc_proc_line(v$tiles[[k]]$pass)), ""), collapse = ". "), ". ", drawn_line),
+      src_line, rule$line,
+      paste0("Apposed neurons with no mesh in the cache (not drawn): ", paste(vapply(names(v$tiles), function(k) sprintf("%s %s", CSC_TILES[[k]]$name,
+             if (length(v$tiles[[k]]$missing)) paste(v$tiles[[k]]$missing, collapse = ",") else "none"), ""), collapse = "; "), "."),
+      "Per-process contacts, NP-DCVs and synapses: data/derived/cytoneme_contacts/apposed_pairs_fafb.csv.gz."))
   M <- .csc_matrix()
   stem_m <- "cell_dcv_s11_cytoneme_apposition_matrix_fafb"
   pm <- panel_cytoneme_apposition_matrix(M = M)
@@ -256,11 +337,12 @@ build_cytoneme_contact_panels <- function() {
   full <- panel_cytoneme_apposition_matrix(n_rows = Inf, M = M)
   ggplot2::ggsave(file.path(CSC_DIR, "apposition_matrix_fafb_full.pdf"), full, width = 0.12 * length(unique(M$T)) + 3,
                   height = 0.13 * length(unique(M$S)) + 2.5, limitsize = FALSE)
-  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_m), "Which somata NP-DCV-filled soma processes run against (FAFB)",
-    c(sprintf("Rows: the %d source types with the most apposition (of %d with a mesh-confirmed process); columns: each row's top 2 apposed-soma types (union, %d). Full matrix (%d cells): data/derived/cytoneme_contacts/apposition_matrix_fafb.csv and apposition_matrix_fafb_full.pdf.",
+  write_stat_sidecar(file.path("figures", "figure_3", "links", stem_m), "Which cell bodies NP-DCV-filled cell body processes run against (FAFB)",
+    c(sprintf("Rows: the %d source types with the most apposition (of %d with a mesh-confirmed process that passes the process rule); columns: each row's top 2 apposed cell body types (union, %d). Full matrix (%d cells): data/derived/cytoneme_contacts/apposition_matrix_fafb.csv and apposition_matrix_fafb_full.pdf.",
               8, length(unique(M$S)), length(levels(pm$data$T)), nrow(M)),
-      "Fill: soma apposition (process boundary within 100 nm of the other neuron's soma, 0.1 um geodesic segments) summed over the type's cytoneme-bearing neurons / their number, log scale.",
-      "Dot: the two types share synapses in FAFB 783 (either direction; filled if some neuron pair has >= 5). Black frame: apposition above a null that replaces each apposed soma by a random soma whose centre lies within 10 um of the source soma surface (2,000 permutations, BH q < 0.1 over all cells). Triangle: source neurons of both hemispheres contribute to the cell.",
+      "Fill: cell body apposition (process boundary within 100 nm of the other neuron's cell body, 0.1 um geodesic segments) summed over the type's cytoneme-bearing neurons / their number, log scale.",
+      "Dot: the two types share synapses in FAFB 783 (either direction; filled if some neuron pair has >= 5). Black frame: apposition above a null that replaces each apposed cell body by a random cell body whose centre lies within 10 um of the source cell body surface (2,000 permutations, BH q < 0.1 over all cells). Triangle: source neurons of both hemispheres contribute to the cell.",
+      rule$line,
       sprintf("Cells above the null: %d of %d; with synapses: %d; both hemispheres: %d.", sum(M$above_null_q10), nrow(M), sum(M$synapse_class != "none"), sum(M$lr_reproduced))))
   invisible(c(stem_e, stem_v, stem_m))
 }

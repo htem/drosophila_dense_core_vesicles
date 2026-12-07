@@ -2,7 +2,7 @@
 """How many central-brain neurons carry the receptor for a peptide they themselves express?
 
 Allen et al. 2026 per-cell cache (GSE296540, KCs excluded; written by R/analysis/allen_brain_peptides.R),
-under the curated pairs in data/reference/peptide_receptor_pairs.csv (published as Supplemental Data 3).
+under the curated pairs in data/reference/peptide_receptor_pairs.csv (published as Table S3).
 Per scorable (peptide, receptor) pair: n_pep, n_rec, n_both, fraction of peptide cells with the
 receptor, expected n_both under independence, obs/exp and a hypergeometric P, both raw (>= 1 read)
 and depth-matched (`ds_`, binomial thinning to the 10th-percentile library, 1,071 UMI), since

@@ -1,41 +1,41 @@
 ds,cls,quantity,pairs,r
-banc,opposite side,rn_load,170,0.334690230701494
-banc,same side,rn_load,122,0.228778403646221
-fafb-banc,FAFB vs BANC,rn_load,419,-0.00993309360577547
-fafb,same side,rn_load,48,0.0303633402128493
-fafb,opposite side,rn_load,65,0.146935860163371
-banc,opposite side,rn_load_w,170,0.348610741117296
-banc,same side,rn_load_w,122,0.253033369615682
-fafb-banc,FAFB vs BANC,rn_load_w,419,-0.0334528150784134
-fafb,same side,rn_load_w,48,0.0146219578259738
-fafb,opposite side,rn_load_w,65,0.232544043785466
-banc,opposite side,rn_n200,170,0.26403931848732
-banc,same side,rn_n200,122,0.105734681777035
-fafb-banc,FAFB vs BANC,rn_n200,419,-0.0513807237700683
-fafb,same side,rn_n200,48,-0.121862209118097
-fafb,opposite side,rn_n200,65,0.0437004775646007
-banc,opposite side,oth_load,170,0.491135290478928
-banc,same side,oth_load,122,0.486328557274743
-fafb-banc,FAFB vs BANC,oth_load,419,0.0560596729029453
-fafb,same side,oth_load,48,0.760209997480093
-fafb,opposite side,oth_load,65,0.631341342167344
-banc,opposite side,oth_load_w,170,0.531396481945936
-banc,same side,oth_load_w,122,0.548687889337787
-fafb-banc,FAFB vs BANC,oth_load_w,419,0.103856308734237
-fafb,same side,oth_load_w,48,0.79446520124343
-fafb,opposite side,oth_load_w,65,0.68561511065745
-banc,opposite side,dens_um,170,0.137646703433261
-banc,same side,dens_um,122,0.19943375854535
-fafb-banc,FAFB vs BANC,dens_um,419,0.020844751630689
-fafb,same side,dens_um,48,0.633756412692748
-fafb,opposite side,dens_um,65,0.584941274317183
-banc,opposite side,dens_um3,170,0.109406720751621
-banc,same side,dens_um3,122,0.0600836174109851
-fafb-banc,FAFB vs BANC,dens_um3,419,-0.733051236187579
-fafb,same side,dens_um3,48,0.488050597227282
-fafb,opposite side,dens_um3,65,0.345027902507425
-banc,opposite side,ratio_w,170,0.0317705058154902
-banc,same side,ratio_w,122,0.0250572878154639
-fafb-banc,FAFB vs BANC,ratio_w,419,-0.075960315169623
-fafb,same side,ratio_w,48,0.00309104711976357
-fafb,opposite side,ratio_w,65,0.280550142719774
+banc,opposite side,rn_load,184,0.344650639455254
+banc,same side,rn_load,130,0.279489510729226
+fafb-banc,FAFB vs BANC,rn_load,433,-0.0916180359397307
+fafb,same side,rn_load,48,0.0251730561692222
+fafb,opposite side,rn_load,65,0.192121370210101
+banc,opposite side,rn_load_w,184,0.372697250655039
+banc,same side,rn_load_w,130,0.28047967076411
+fafb-banc,FAFB vs BANC,rn_load_w,433,-0.11766562426029
+fafb,same side,rn_load_w,48,0.0299684967015618
+fafb,opposite side,rn_load_w,65,0.278457266835769
+banc,opposite side,rn_n200,184,0.140813447293213
+banc,same side,rn_n200,130,-0.0069489461957904
+fafb-banc,FAFB vs BANC,rn_n200,433,-0.130080965138843
+fafb,same side,rn_n200,48,0.0214186582692435
+fafb,opposite side,rn_n200,65,-0.0978962949005106
+banc,opposite side,oth_load,184,0.477212814388532
+banc,same side,oth_load,130,0.517336973757511
+fafb-banc,FAFB vs BANC,oth_load,433,-0.529535478609571
+fafb,same side,oth_load,48,0.767794635479566
+fafb,opposite side,oth_load,65,0.732263126694096
+banc,opposite side,oth_load_w,184,0.53360112509964
+banc,same side,oth_load_w,130,0.57434374149937
+fafb-banc,FAFB vs BANC,oth_load_w,433,-0.508892259278554
+fafb,same side,oth_load_w,48,0.813474941208342
+fafb,opposite side,oth_load_w,65,0.757471050131501
+banc,opposite side,dens_um,184,0.56272659619075
+banc,same side,dens_um,130,0.604490868125958
+fafb-banc,FAFB vs BANC,dens_um,433,-0.78064541321288
+fafb,same side,dens_um,48,0.629637711797238
+fafb,opposite side,dens_um,65,0.675975022060244
+banc,opposite side,dens_um3,184,0.173170797257755
+banc,same side,dens_um3,130,0.190207015189677
+fafb-banc,FAFB vs BANC,dens_um3,433,-0.22332022516525
+fafb,same side,dens_um3,48,0.467836218858047
+fafb,opposite side,dens_um3,65,0.395874510365802
+banc,opposite side,ratio_w,184,0.0536151391045861
+banc,same side,ratio_w,130,0.0353203431645867
+fafb-banc,FAFB vs BANC,ratio_w,433,-0.0912361672929757
+fafb,same side,ratio_w,48,-0.0337258696603019
+fafb,opposite side,ratio_w,65,0.286806960665373

@@ -152,8 +152,8 @@ EN1_AN05B096,banc,banc,"EN27X010
 (cord)",EN27X010,1,5,effector,True,5,efferent,visceral_circulatory,ventral_nerve_cord,acetylcholine,predicted,99.844,True,99.861
 EN2_ANXXX202,banc,banc,"sensory
 (enteric)",ENS5;ENS4;ENS3,3,0,sensor,True,49,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
-EN2_ANXXX202,banc,banc,"sensory
-(aorta)",CB0991,1,0,sensor,True,5,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
+EN2_ANXXX202,banc,banc,"aorta sensory
+neurons",CB0991,1,0,sensor,True,5,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
 EN2_ANXXX202,banc,banc,ANXXX202,ANXXX202;ANXXX202_a;ANXXX202_b;ANXXX202_c,4,2,focus,True,10,intrinsic,ascending,ventral_nerve_cord,glutamate,predicted,68.036,False,
 EN2_ANXXX202,banc,banc,"m_NSC_DMS
 (brain)",m_NSC_DMS,1,4,effector,True,6,efferent,visceral_circulatory,central_brain,,literature: no fast transmitter named,99.979,True,99.983
@@ -163,8 +163,8 @@ EN2_ANXXX202,banc,banc,"motor neurons
 (cord)",ENXXX226;MN13;MNxm03;EFFabg11;EFFabg12;EFFabg27;EFFabg33;EFFabg34;MNad53;hi1 MN,10,4,effector,True,54,efferent,motor,ventral_nerve_cord,glutamate,class rule: motor neurons are glutamatergic,83.292,True,87.621
 EN3_DNp58,banc,banc,"sensory
 (enteric)",ENS4;ENS5,2,0,sensor,True,24,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
-EN3_DNp58,banc,banc,"sensory
-(aorta)",CB0991,1,0,sensor,True,5,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
+EN3_DNp58,banc,banc,"aorta sensory
+neurons",CB0991,1,0,sensor,True,5,afferent,sensory,central_brain,acetylcholine,class rule: sensory afferents are cholinergic,,False,
 EN3_DNp58,banc,banc,DNp58,DNp58,1,2,focus,True,2,intrinsic,descending,central_brain,,predicted: connectomes disagree,81.529,False,
 EN3_DNp58,banc,banc,"m_NSC_DMS
 (brain)",m_NSC_DMS,1,4,effector,True,6,efferent,visceral_circulatory,central_brain,,literature: no fast transmitter named,99.979,True,99.983

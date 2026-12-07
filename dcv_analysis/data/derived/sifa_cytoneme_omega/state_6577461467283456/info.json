@@ -1,0 +1,103 @@
+{
+ "state_id": 6577461467283456,
+ "read_via": "caveclient flywire_fafb_production state.get_state_json",
+ "position_nm": [
+  525707.4375,
+  110116.5859375,
+  126588.53515625
+ ],
+ "position_vx_4_4_40": [
+  131426.859375,
+  27529.146484375,
+  3164.71337890625
+ ],
+ "section": 3165,
+ "position_info": {
+  "raw_position": [
+   131426.859375,
+   27529.146484375,
+   3164.71337890625
+  ],
+  "voxelSize": [
+   4,
+   4,
+   40
+  ],
+  "convention": "voxelCoordinates x voxelSize"
+ },
+ "segmentation_layers": [
+  {
+   "name": "Public Release 783-segmentation_with_graph",
+   "source": "graphene://https://prodv1.flywire-daf.com/segmentation/1.0/flywire_public",
+   "segments": [
+    "720575940615607207",
+    "720575940632991815"
+   ]
+  },
+  {
+   "name": "brain_mesh_v141.surf",
+   "source": "precomputed://gs://flywire_neuropil_meshes/whole_neuropil/brain_mesh_v141.surf",
+   "segments": []
+  }
+ ],
+ "image_layers": [
+  {
+   "name": "Maryland (USA)-image",
+   "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14"
+  }
+ ],
+ "root_783_at_crosshair": "720575940543456632",
+ "root_783_meta": null,
+ "field_um": 2.0,
+ "dz": 1,
+ "attempts": [
+  {
+   "label": "state:Maryland (USA)-image",
+   "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14",
+   "res": [
+    4.0,
+    4.0,
+    40.0
+   ],
+   "std": 0.0,
+   "ok": false
+  },
+  {
+   "label": "flywire_image",
+   "source": "precomputed://gs://microns-seunglab/drosophila_v0/alignment/image_rechunked",
+   "res": [
+    4.0,
+    4.0,
+    40.0
+   ],
+   "std": 0.0,
+   "ok": false
+  },
+  {
+   "label": "flywire_image",
+   "source": "precomputed://https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14.1",
+   "error": "InfoUnavailableError: \u001b[1;91mNo info file was found: https://bossdb-open-data.s3.amazonaws.com/flywire/fafbv14.1/info\u001b[m"
+  }
+ ],
+ "v14": {
+  "p14_nm": [
+   525501.4375,
+   110036.5859375,
+   126588.53515625
+  ],
+  "offset_fw_to_14_nm": [
+   -206.0,
+   -80.0
+  ],
+  "roundtrip_err_nm": 2.8284271247461903
+ },
+ "em_used": {
+  "label": "fafb_v14_orig warped",
+  "source": "precomputed://gs://neuroglancer-fafb-data/fafb_v14/fafb_v14_orig",
+  "frame": "FAFB14 (warped to FlyWire via flywire_v1 / flywire_v1_inverse)"
+ },
+ "seg_crop_origin_vx16": [
+  32795,
+  6820
+ ]
+}

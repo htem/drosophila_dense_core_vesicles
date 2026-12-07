@@ -1,6 +1,6 @@
 Neuropeptide breadth across VNC hemilineages (Cachero et al. 2026)
 ------------------------------------------------------------------
-Date: 2026-11-28 10:29:12
+Date: 2026-12-06 20:48:12
 
 34 hemilineages with >= 20 mature cells; 12 curated neuropeptides detected above the 20% cutoff in at least one.
 22 of the 34 curated neuropeptides never reach the cutoff in ANY hemilineage, so the 'combinatorial' code is drawn from a small subset.

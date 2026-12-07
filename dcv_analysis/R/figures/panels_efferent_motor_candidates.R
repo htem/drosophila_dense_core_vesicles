@@ -143,14 +143,14 @@ build_efferent_motor_candidates <- function() {
       title = "MANC-named motor types that BANC still calls motor, above the endocrine cut",
       subtitle = trimws(gsub("[[:space:]]+", " ", sprintf(paste(
         "Every member of the %d cell types whose MANC name begins MN, that carry no",
-        "light-microscopy evidence, that BANC classes as motor, and whose median soma DCV density",
+        "light-microscopy evidence, that BANC classes as motor, and whose median cell body DCV density",
         "lies above the cut fitted on the light-microscopy-known types (%.4g; (b)): %d of",
         "the %d MN*-named types above that cut, out of %d MN*-named types. Ordered by median",
-        "density, highest first. Neurons are gray and their neuropeptidergic DCVs amber (soma model, so the",
-        "dots sit in the somata), drawn as in the endocrine gallery of (a). %s Above the cut is a",
+        "density, highest first. Neurons are gray and their neuropeptidergic DCVs amber (cell body detections, so the",
+        "dots sit in the cell bodies), drawn as in the endocrine gallery of (a). %s Above the cut is a",
         "flag for review, not a re-labeling."),
         length(preps), x$cut, nrow(cand), x$n_above, x$n_mn,
-        if (length(no_dcv)) sprintf("%s carr%s a soma DCV score but no rows in the NP table, so no DCV is drawn there.",
+        if (length(no_dcv)) sprintf("%s carr%s a cell body DCV score but no rows in the NP table, so no DCV is drawn there.",
                                     paste(no_dcv, collapse = ", "), if (length(no_dcv) == 1L) "ies" else "y") else ""))))
   nrow_grid <- 1L
   # Row height from the shared window, as the S18(a) gallery derives it (see VEG_NCOL's note).
@@ -165,7 +165,7 @@ build_efferent_motor_candidates <- function() {
     file.path("figures", EMC_FIG, "links", EMC_ASSET),
     "MANC MN*-named efferent types BANC still calls motor, above the fitted endocrine cut (rendered meshes)",
     c("Producer: R/figures/panels_efferent_motor_candidates.R; selection from panels_efferent_identity_split.R (.eis_types, .eis_fit_cut).",
-      sprintf("Fitted cut (Youden J on light-microscopy-known types): %.6g soma DCV density.", x$cut),
+      sprintf("Fitted cut (Youden J on light-microscopy-known types): %.6g cell body DCV density.", x$cut),
       sprintf("MN*-named types with no LM evidence: %d; above the cut: %d; of those BANC calls motor: %d.",
               x$n_mn, x$n_above, nrow(cand)),
       sprintf("Types drawn (median density, neurons): %s.",

@@ -4,7 +4,8 @@ R/process/neurite_trunk_measure_banc.R; do not run by hand.
 
 ONE CODE PATH (FAFB and BANC share the pipeline, so a dataset difference is not a code difference). The trunk geometry, X scan, NP-DCV assignment, cable table and merge are
 python/presynapse/neurite_trunk.py's functions, imported unchanged. This file only
-  1. registers DS["banc"] (BANC v888 paths; NP-DCVs = the final run's banccellcore3 NP table, prepped by the R producer),
+  1. registers DS["banc"] (BANC v888 paths; NP-DCVs = the triage NP-DCV call's NP-only table, np_dcv_table("banc"),
+     settings/np_dcv_source.csv, prepped by the R producer),
   2. points dcv_packets.pieces at BANC's `<id>_split.swc` names (neurite_trunk.pieces_from, which is dcv_packets.pieces for an
      in-memory tree, on the same a5 reader), and
   3. RE-BINS the cable table onto a regular 0.5-um grid in s. BANC SWC nodes are ~0.1 um apart, so a5's <= 0.5-um pieces
@@ -29,6 +30,7 @@ CODE = os.environ.get("F3R_TRUNK_CODE", os.path.dirname(os.path.dirname(os.path.
 sys.path.insert(0, os.path.join(CODE, "python"))
 from presynapse import neurite_trunk as F          # noqa: E402
 from fetch.fetch_data import o2_root, connectomes_root   # O2 copy, else the public copy
+from common.np_dcv_source import np_dcv_table, np_dcv_flags   # noqa: E402  the triage NP-DCV call
 
 D1 = o2_root()
 CN = connectomes_root()
@@ -36,13 +38,13 @@ BIN_UM = 0.5
 F.DS["banc"] = dict(
     # NP-only per-section table. Not read here: xscan / measure / merge take the R producer's prepped shards, whose
     # stage prep picks one row per DCV by is_rep_subpixel (is_rep, with a warning, for a table cut from the plain export).
-    det=os.path.join(F.RF, "np", "banc_888_cell_dcv_v2.parquet"),
-    det_counts=os.path.join(F.RF, "np", "banc_888_cell_dcv_v2.parquet.counts.json"),
-    np_flag="banccellcore3", root_col="root_id",
+    det=np_dcv_table("banc"),
+    det_counts=np_dcv_table("banc") + ".counts.json",
+    np_flag=os.path.basename(np_dcv_flags("banc")), np_ds="banc", root_col="root_id",
     swc=os.environ.get("F3R_BANC_SWC", os.path.join(CN, "banc", "banc_888", "banc_banc_space_split_swc")),
     swc_fmt="{}_split.swc",
     syn=os.path.join(CN, "banc", "banc_888", "banc_888_synapses_v3_enriched.parquet"),
-    mito="/n/groups/wilson/npettit/mito_demix_archive/banc_mito_hosts_v888/banc_mito_hosts_v888.parquet",
+    mito=os.path.join(os.environ.get("DCV_MITO", "/path/to/mitochondria"), "banc_mito_hosts_v888.parquet"),
     mito_vox=(16.0, 16.0, 45.0), section_nm=45.0,
     verts=None,                                                             # no BANC mesh-vertex cache: radius_mesh NA
     meta=os.environ.get("F3R_BANC_ANN", "data/banc/banc_888_annotations_cache.feather"), meta_id="root_id")

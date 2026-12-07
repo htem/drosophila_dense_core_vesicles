@@ -175,14 +175,14 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   geom_ribbon(aes(ymin = pmin(dcv, cable), ymax = dcv, fill = comp, group = comp),
               alpha = 0.16, colour = NA) +
   geom_line(aes(y = cable, colour = comp, group = comp, linetype = "cable"), linewidth = 0.35) +
-  geom_line(aes(y = dcv, colour = comp, group = comp, linetype = "DCVs"), linewidth = 0.55) +
+  geom_line(aes(y = dcv, colour = comp, group = comp, linetype = "NP-DCVs"), linewidth = 0.55) +
   geom_point(aes(y = dcv, colour = comp), size = 0.85) +
   house_text(data = dec |> filter(band == ">50"),
              aes(y = dcv, label = as.character(comp), colour = comp),
              hjust = -0.15, vjust = 0.5, pt = HOUSE_PT$title, show.legend = FALSE) +
   scale_colour_manual(values = c(axon = CA, dendrite = CD), guide = "none") +
   scale_fill_manual(values = c(axon = CA, dendrite = CD), guide = "none") +
-  scale_linetype_manual(values = c(DCVs = "solid", cable = "22"), breaks = c("DCVs", "cable"), name = NULL,
+  scale_linetype_manual(values = c(`NP-DCVs` = "solid", cable = "22"), breaks = c("NP-DCVs", "cable"), name = NULL,
                         guide = guide_house_keys(nrow = 1, override.aes = list(colour = CK))) +
   house_legend("inside", pos = c(0.98, 0.88)) +   # 0.98 -> 0.88: clear of the extrasynaptic bracket above
   # ranges with an en dash (house notation)
@@ -190,11 +190,11 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
   .dec_brackets() +
   coord_cartesian(ylim = c(0, 60), clip = "off") +
   labs(title = "Vesicles pile at a neuron's own release sites",
-       subtitle = sprintf(paste("Share of a compartment's own DCVs (solid) and of its own cable (dashed)",
+       subtitle = sprintf(paste("Share of a compartment's own NP-DCVs (solid) and of its own cable (dashed)",
          "against distance along the arbor from that neuron's nearest OWN presynapse, pooled over the FAFB v2",
-         "cohort. At a presynapse-bearing node the axon holds %.0f%% of its DCVs on %.0f%% of its cable and",
+         "cohort. At a presynapse-bearing node the axon holds %.0f%% of its NP-DCVs on %.0f%% of its cable and",
          "the dendrite %.0f%% on %.1f%% -- proportionally the sharper pile-up is dendritic. Past two micrometres",
-         "the compartments diverge: %.1f%% of axonal DCVs lie beyond 50 um against %.1f%% of dendritic ones.",
+         "the compartments diverge: %.1f%% of axonal NP-DCVs lie beyond 50 um against %.1f%% of dendritic ones.",
          "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own",
          "presynapses are incomplete (this cohort, central-brain intrinsic and descending types, contains none)."),
          d0$dcv[d0$comp=="axon"], d0$cable[d0$comp=="axon"],
@@ -206,7 +206,7 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
        # if possible, two at the most). "the compartment's" is dropped rather than the (solid)/
        # (dashed) cue: the inline axon/dendrite labels already say whose compartment it is, and
        # the cue is what makes the panel readable on its own.
-       y = "DCVs or cable (%)") +   # solid/dashed is in the legend; NP-DCV in titles
+       y = "NP-DCVs or cable (%)") +   # solid/dashed is in the legend; NP-DCV in titles
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         plot.margin = margin(DEC_BR_MARGIN_PT, 4, 4, 4)) + NOGRID   # top margin holds the band brackets
 # `sw()` is in twelfths, so 8/28 of the page is sw(8 * 12 / 28).
@@ -271,10 +271,10 @@ p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(leg
   labs(title = "Where the away-from-presynapse pool sits on traffic-bearing cable",
        subtitle = sprintf(paste(
          "Per neuron, whether the NP-DCVs sitting AWAY from that neuron's own presynapses lie on cable carrying traffic",
-         "from the soma out to the release sites, as an excess over what the cable's own volume and its distance from",
-         "the soma predict. Points are neurons, violins their distribution, boxes the interquartile range; arms are ordered",
-         "from the soma outwards. `Perisomatic` is cable within 5 \u00b5m of the skeleton root, not an SWC soma label --",
-         "the soma blob is not skeletonized. Median excess, with the percentage of neurons above zero: perisomatic",
+         "from the cell body out to the release sites, as an excess over what the cable's own volume and its distance from",
+         "the cell body predict. Points are neurons, violins their distribution, boxes the interquartile range; arms are ordered",
+         "from the cell body outwards. `Perisomatic` is cable within 5 \u00b5m of the skeleton root, not an SWC cell body label --",
+         "the cell body blob is not skeletonized. Median excess, with the percentage of neurons above zero: perisomatic",
          "%+.3f (%.1f%%), primary neurite %+.3f (%.1f%%), linker %+.3f (%.1f%%), axon %+.3f (%.1f%%), dendrite %+.3f",
          "(%.1f%%). Arms have different cohorts, between %s and %s neurons; missing values are dropped, not counted",
          "as negatives."),
@@ -284,7 +284,7 @@ p_transit <- ggplot(tr, aes(v, arm, fill = arm, colour = arm)) + theme_house(leg
          g("axon","med"), g("axon","pos"),
          g("dendrite","med"), g("dendrite","pos"),
          format(min(sm$n), big.mark = ","), format(max(sm$n), big.mark = ",")),
-       x = "DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles; the unit is a fraction (sidecar)
+       x = "NP-DCV excess on traffic cable", y = NULL) + NOGRID   # NP-DCV in titles; the unit is a fraction (sidecar)
 # Half width (6 of 12): the panel fills its row, which also lets the x title sit on one line.
 save_panel(p_transit, "cell_dcv_transit_excess_fafb", axis_one_line = TRUE, sw(6), 5.0, fig = FIG, h_main = hm(2.05))
 
@@ -438,7 +438,7 @@ p_demand <- ggplot(kk, aes(pre_per_um, off_per_um, colour = comp)) + theme_house
   labs(title = "Extrasynaptic DCV load against presynaptic density, by compartment",
        subtitle = sprintf(paste("One point per FAFB neuron per compartment (axon %s, dendrite %s), both measured per",
          "micrometre of that compartment's own cable, so neuron size is divided out; lines join the median of each",
-         "decile of presynaptic density. Trunk and soma are omitted -- they carry almost no presynapses, so their",
+         "decile of presynaptic density. Trunk and cell body are omitted -- they carry almost no presynapses, so their",
          "ratio is a near-zero numerator over cable. The quoted rho partials log10(cable) out of BOTH counts",
          "separately, because plotting per um against per um shares a denominator and induces a correlation of its",
          "own. Axon %+.3f, dendrite %+.3f."),
@@ -719,7 +719,7 @@ RRt <- read.csv(file.path(RV, "presynapse/axis_rel_rate.csv"), stringsAsFactors 
 # normalised order is fixed 0.2 steps of (S-1)/(S_max-1). Radius is the SWC node radius; its absolute
 # calibration is unverified (O12 caveat 3), so the facet says so.
 nm_ax <- c(log_r = "cable radius (nm, uncalibrated)", strahler = "branch order (Strahler)",
-           norm_str = "branch order, normalized", geo_um = "distance from the soma (\u00b5m)")
+           norm_str = "branch order, normalized", geo_um = "distance from the cell body (\u00b5m)")
 O12N <- read.csv(file.path(RV, "presynapse/placement_axes_numeric.csv"), stringsAsFactors = FALSE)
 ends_lab <- c(log_r = "thinnest|thickest", strahler = "lowest|highest",
               norm_str = "lowest|highest", geo_um = "nearest|furthest")
@@ -751,12 +751,12 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
   scale_y_log10(breaks = c(0.1,0.25,0.5,1,2,4), labels = c("0.1","0.25","0.5","1","2","4"),
                 expand = expansion(mult = c(0.04, 0.10))) +   # 0.30 -> 0.04: a 0.3 in dead band sat under the bin numbers
   scale_x_continuous(breaks = NULL, expand = expansion(c(0.10, 0.45))) +
-  labs(title = "DCV placement follows cable caliber, not branch order or distance from the soma",
-       subtitle = sprintf(paste("Rate of DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:",
+  labs(title = "NP-DCV placement follows cable caliber, not branch order or distance from the cell body",
+       subtitle = sprintf(paste("Rate of NP-DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:",
          "equal-cable quintiles of the cohort; Strahler: orders 1 to 5+; normalized order: steps of 0.2), relative to each",
          "neuron's average. Numbers under the curves are each bin's median value, axon and dendrite. Caliber dominates:",
          "%.0f-fold across caliber bins in the axon and %.0f-fold in the dendrite, against %.1f- and %.1f-fold for branch",
-         "order and %.1f- and %.1f-fold for distance from the soma. Normalizing branch order per neuron changes nothing",
+         "order and %.1f- and %.1f-fold for distance from the cell body. Normalizing branch order per neuron changes nothing",
          "(%.1f- and %.1f-fold) because WITHIN a neuron the normalized and raw orders are a monotone transform of each",
          "other. Only the pool at the neuron's own presynapses is drawn; the leftover pool behaves the same on this axis.",
          "Trunk cable is excluded. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave",
@@ -769,7 +769,7 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
        # already says "relative to that neuron's average" in full, so the axis loses no meaning,
        # and the alternative (36/21 x 2.75 = 4.7 in of run) would have nearly doubled a
        # four-facet strip's height to carry a label the subtitle already carries.
-       y = "relative DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles
+       y = "relative NP-DCV rate (\u00d7 neuron mean)") +   # NP-DCV in titles
   # facet titles plain, not bold
   theme(panel.spacing.x = unit(.pu(5), "pt"), strip.text = element_text(face = "plain")) + NOGRID
 save_panel(p_axes, "cell_dcv_placement_axes_fafb", axis_one_line = TRUE, sw(12), 4.6, fig = FIG, h_main = hm(1.60))   # 1.72 -> 1.60 with the smaller lower expansion
@@ -815,13 +815,11 @@ save_panel(p_mech, "cell_dcv_partner_mechanism_counts_fafb", axis_one_line = TRU
 # legend text and the checkable numbers come from one run over the same tables, so they cannot
 # drift apart the way a hand-maintained legend does.
 # =============================================================================
-# NP-DCVs only (every figure 3 analysis is on NP-DCVs). The three tables these sidecars describe
-# (decay, transit, axes) come from O2 run fig3_np_rebuild/run_final_20261107, whose detection table is the NP-only
-# table, reproduced with an explicit is_np filter.
-NP_LINE <- "NP-DCVs only (is_np, cut033)"
-NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin under the final call (flags",
-                "detection_np_flag_fig3final_fafbcellcore3.parquet, log2 cut 0.33); O2 run fig3_np_rebuild/run_final_20261107;",
-                "reproduced with an explicit is_np filter.")
+# NP-DCVs only (every figure 3 analysis is on NP-DCVs). The tables these sidecars describe (decay, transit, axes) are made
+# on O2 from the NP-only detection table of the active source.
+NP_LINE <- "NP-DCVs only"
+NP_SRC <- paste("NP-DCVs: the FAFB whole-cell detections marked is_np by the active NP-DCV call (settings/np_dcv_source.csv);",
+                "the tables read here are made on that source by O2 script npdcv/run_all.sh (stages decay, transit, load).")
 .stats <- function(stem, header, lines, table = NULL) {
   p <- file.path("figures", FIG, "links", paste0(stem, "_stats.txt"))
   # `table` appends a full ranking beneath the prose. A panel that draws a subset and says so in
@@ -867,7 +865,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     "Source: data/derived/presynapse/arbour_enrichment_decay.csv (columns obs_pooled, cab_pooled)."))
 
 .stats("cell_dcv_transit_excess_fafb",
-  paste(NP_LINE, "-- is the away-from-presynapse NP-DCV pool on soma-to-presynapse transit cable? (FAFB v2)"),
+  paste(NP_LINE, "-- is the away-from-presynapse NP-DCV pool on cell-body-to-presynapse transit cable? (FAFB v2)"),
   # No padding in these lines, deliberately. figure_3()'s `lead` parses this sidecar with
   # `^dendrite median [+-][0-9.]+, ([0-9.]+)% of .*$` rather than carrying a typed literal, so a
   # cosmetic "%-16s" column alignment here makes the whole page refuse to assemble. The parse is
@@ -876,14 +874,14 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
                   as.character(sm$arm), sm$med, sm$pos, format(sm$n, big.mark = ",")),
           collapse = "\n"),
     "",
-    "FIVE ARMS SINCE 2026-10-06 (ASB asked for the trunk split into soma, primary neurite and",
+    "FIVE ARMS SINCE 2026-10-06 (ASB asked for the trunk split into cell body, primary neurite and",
     "linker). The pooled trunk arm this replaces read +0.3336 / 93.3%, which averaged the LINKER",
     "(+0.399, 94.4% above zero) with the weaker PRIMARY NEURITE (+0.214, 85.7%). The away-pool",
-    "gathers on the cable BETWEEN compartments, not on the soma -- perisomatic cable is near-null.",
+    "gathers on the cable BETWEEN compartments, not on the cell body -- perisomatic cable is near-null.",
     "",
-    "Excess (a fraction: the NP-DCV's edge traffic share minus the volume-weighted expectation) is over a per-neuron model in cable volume and geodesic distance from the soma",
+    "Excess (a fraction: the NP-DCV's edge traffic share minus the volume-weighted expectation) is over a per-neuron model in cable volume and geodesic distance from the cell body",
     "(8 equal-cable strata). `perisomatic` = within 5 um geodesic of the SWC root, which OVERRIDES",
-    "the compartment label because the soma blob is not skeletonised.",
+    "the compartment label because the cell body blob is not skeletonised.",
     "Missing values are DROPPED per arm, not counted as negatives -- the arms have different cohorts.",
     "Source: data/derived/presynapse/fafb_783_transit_excess_by_compartment.csv",
     "  (df_ext_peri, df_ext_pn, df_ext_li, df_ext_ax, df_ext_de), produced by",
@@ -895,7 +893,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
 # the drawn subtitle. Everything below is computed.
 .stats("cell_dcv_demand_scaling_fafb",
   "Does the off-presynapse pool scale with the demand it would be serving? (FAFB v2, by compartment)",
-  c("SPLIT INTO AXON AND DENDRITE 2026-10-06 (ASB); trunk and soma omitted, because they carry",
+  c("SPLIT INTO AXON AND DENDRITE 2026-10-06 (ASB); trunk and cell body omitted, because they carry",
     "almost no presynapses and their per-um ratio is a near-zero numerator over cable.",
     "The cohort also grew from 2,251 to the transit table's neurons, so these numbers do not",
     "match the pre-split panel's and are not meant to.",
@@ -988,7 +986,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
     sprintf("Largest population: %s at %d DCV-rich neurons, %.2f-fold.",
             pcf$cell_type[which.max(pcf$n_neurons)], max(pcf$n_neurons),
             pcf$fold_p10_p90[which.max(pcf$n_neurons)]),
-    "DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/thresholds/peptidergic_threshold.json).",
+    "DCV-rich presynaptic type: type median cell body NP-DCV density above the FAFB NP cut (data/thresholds/peptidergic_threshold.json).",
     PL_EFF_LINE,
     paste("Source:", TT_FILE, "(python/presynapse/partner_load_contrast.py, type stage).")),
   table = pcf)
@@ -996,7 +994,7 @@ NP_SRC <- paste("NP-DCVs: the 161,219,790 is_np detections of the FAFB 10-27 pin
 .stats("cell_dcv_placement_axes_fafb",
   paste(NP_LINE, "-- which axis predicts where a neuron puts its NP-DCVs (FAFB v2)"),
   c(sprintf("%-26s axon %5.1f-fold   dendrite %5.1f-fold",
-            c("local cable caliber","branch order (Strahler)","branch order, normalized","distance from the soma"),
+            c("local cable caliber","branch order (Strahler)","branch order, normalized","distance from the cell body"),
             c(sg("log_r","axon"), sg("strahler","axon"), sg("norm_str","axon"), sg("geo_um","axon")),
             c(sg("log_r","dendrite"), sg("strahler","dendrite"), sg("norm_str","dendrite"), sg("geo_um","dendrite"))),
     "",

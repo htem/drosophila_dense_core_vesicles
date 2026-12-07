@@ -32,7 +32,7 @@
  },
  "composition_minus_count": 0.029546042945089,
  "spearman_ndet_density": 0.7386753404677299,
- "label_caveat": "y is a PER-NEURON application of banc_threshold, matching the original claim and M6's recomputation. The paper's DCV-rich is a CELL-TYPE-level call on the type median (CLAUDE.md); a type-level rerun is still owed.",
+ "label_caveat": "y is a PER-NEURON application of banc_threshold, matching the original claim and M6's recomputation. The paper's DCV-rich is a CELL-TYPE-level call on the type median; a type-level rerun is still owed.",
  "inputs": [
   "data/dcv_new/appearance_class_neuron_shares.parquet",
   "data/banc/banc_888_soma_dcv_density_scores.parquet",

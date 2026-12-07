@@ -1,15 +1,16 @@
 ---
 filename: banc_888_class_layout.parquet
-size_bytes: null
+size_bytes: 33783973
 size_human: 33.8 MB
-md5: null
+md5: e2519fa7bb967a97160e35d6ca1cb061
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'BANC layout of the placement-class space: 894,501 detections from 848 neurons, with 6 principal
-  components, UMAP positions and class. Serves Figure 2a and Methods, "Per-DCV measurements". Producer:
-  O2 cluster script oneshots/v2_kinds_chain.sh, step O2 cluster script figure5_d_layout.py.'
+  components, UMAP positions and class. The sample on which the BANC placement classes were found (Figure
+  S10; Methods, "Compartments and DCV placement"). Producer: O2 cluster script oneshots/v2_kinds_chain.sh,
+  step O2 cluster script figure5_d_layout.py.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/dcv_appearance
@@ -44,7 +45,7 @@ Producer `O2 cluster script oneshots/v2_kinds_chain.sh`, steps `O2 cluster scrip
 | `pc4` | float | Principal component 4. | unitless |
 | `pc5` | float | Principal component 5. | unitless |
 | `pc6` | float | Principal component 6. | unitless |
-| `discovered_class` | int16 | Placement class id (`cls` in the class table, `banc_888_cell_dcv_np_class.parquet`), from Leiden on this layout. | integer |
+| `discovered_class` | int16 | Placement class id, from Leiden on this layout. | integer |
 
 ## Usage
 
@@ -66,7 +67,6 @@ x = t.to_pandas()
 
 ## Related files
 
-- `banc_888_cell_dcv_np_class.parquet`: the class of every detection.
 - `fafb_783_class_layout.parquet`: the FAFB layout. Class numbers do not correspond between connectomes.
 
 ## Notes

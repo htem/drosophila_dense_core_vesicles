@@ -149,10 +149,10 @@ panel_hgs_volcano <- function() {
     guides(colour = guide_house_keys(nrow = 1, override.aes = list(size = 1.4, alpha = 1))) +
     labs(title = "Every gene against vesicle load, across nerve-cord hemilineages",
          subtitle = paste0(
-           "Spearman rho of each gene's per-hemilineage expression against BANC median soma DCV ",
+           "Spearman rho of each gene's per-hemilineage expression against BANC median cell body DCV ",
            "DENSITY, 32 hemilineages, over the genes detected in >= 5% of cells in at least half ",
            "of them. Density not count: x is counts per 10,000 UMI, a concentration, and a DCV ",
-           "count is a total (count vs soma volume rho +0.92; density +0.56). Dashed is BH ",
+           "count is a total (count vs cell body volume rho +0.92; density +0.56). Dashed is BH ",
            "q = 0.05. At n = 32 the hits are not independent, so read ",
            "them as one axis. DOTTED VERTICAL is the family-wise permutation bar (|rho| >= ",
            ifelse(is.finite(.fw), sprintf("%.2f", .fw), "NA"), ", 2,000 max-statistic draws): ",
@@ -168,7 +168,7 @@ panel_hgs_volcano <- function() {
          # carried by the legend, where the house style puts the detail anyway.
          # no plotmath subscript: it printed the '10' at 4.9 pt, under the floor
          # names what is correlated: 46 characters fit one line at the 6/12 slot (5.3 in saved)
-         x = "correlation with soma DCV density (Spearman \u03c1)", y = expression(plain("\u2212log10")~italic(q))) +
+         x = "correlation with cell body DCV density (Spearman \u03c1)", y = expression(plain("\u2212log10")~italic(q))) +
     # Room for the two label clusters: the hits sit at both ends of the curve, and the default
     # 5% expansion pushes the right-hand names off the canvas and onto each other. The curve's
     # empty middle pays for it; 0.32/0.32 leaves label bands outside both permutation lines
@@ -193,9 +193,9 @@ build_hemilineage_gene_scan_panels <- function() {
       # Density, not count: mean_cp10k is already library-size normalised, so pairing it with a
       # total imports soma size -- measured over 43 cord hemilineages, rho(count, soma volume) =
       # +0.921 against +0.556 for density. The family is the 7,290 genes clearing the detection floor.
-      c("7,290 genes x 32 VNC hemilineages. Spearman rho vs BANC median soma DCV DENSITY",
+      c("7,290 genes x 32 VNC hemilineages. Spearman rho vs BANC median cell body DCV DENSITY",
         "(density, not count: mean_cp10k is already normalised by library size, which tracks",
-        "cell volume, so pairing it with a count imports soma size.",
+        "cell volume, so pairing it with a count imports cell body size.",
         "The gene family is the 7,290 clearing the",
         "detection floor of >=5% of cells in >=half the hemilineages, not all 19,310.)",
         "p is analytic (t-approximation on n-2 df) so that BH runs over the WHOLE family; a",

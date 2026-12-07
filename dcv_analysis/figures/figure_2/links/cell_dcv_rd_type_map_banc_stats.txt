@@ -12,4 +12,4 @@ resolution sweep (Leiden (RB configuration, cosine 15-NN graph) at each resoluti
         0.7     20              8.0             7             9                     8.0             0.611252          0.527932            1         0.664329    True
         0.9     20              9.5             9            12                     9.5             0.574174          0.475175            8         0.617025   False
 production types' clusters vs the DCV-rich map's: ARI 0.338
-written /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/redirect/banc/levels_rd_set_k64_type_q64b/type_clusters.parquet
+written $DCV_SSL_DATA1/fig2_final3/redirect/banc/levels_rd_set_k64_type_q64b/type_clusters.parquet

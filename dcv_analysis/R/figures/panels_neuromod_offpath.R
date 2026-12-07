@@ -16,7 +16,8 @@ F6OP_SUMMARY <- "data/derived/influence/neuromod_offpath_summary.csv"
 F6OP_EXAMPLES <- "data/derived/influence/neuromod_offpath_examples.csv"
 F6OP_CLASSES <- c("ON-PATH-MODULATOR", "ON-PATH-PARTNER", "OFF-PATH")
 F6OP_LABELS <- c("modulator on path", "partner on path", "off path")
-F6OP_ARMS <- c(AL = "AL", `FAFB screen` = "FAFB", `BANC clusters` = "BANC")   # strips; the legend names the experiments
+F6OP_ARMS <- c(AL = "AL modulators\n(FAFB)", `FAFB screen` = "DCV-rich types\n(FAFB)",
+               `BANC clusters` = "connectivity\ngroups (BANC)")   # strips: what was modulated, and in which dataset
 
 # Read the summary table, gain knob only, top-10% vs rest rows; warns if an experiment is missing.
 f7op_read <- function() {

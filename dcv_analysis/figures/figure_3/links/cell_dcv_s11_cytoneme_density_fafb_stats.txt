@@ -1,0 +1,51 @@
+Neurons with a cytoneme against cell body NP-DCV density (FAFB)
+---------------------------------------------------------------
+Date: 2026-12-06 23:21:08
+
+Producer: R/figures/panels_cytoneme_survey.R panel_cytoneme_density / build_census_panels (Figure S9A, 12/24; FAFB twin of Figure 3C).
+Census: python/cytonemes/cytoneme_mesh_census.py on O2 (meshes FAFB FlyWire v783 / BANC v888); cohort R/analysis/cytoneme_census_cohort.R. Analysis: R/analysis/cytoneme_density.R.
+Mesh rule (python/cytonemes/cytoneme_mesh_processes.py): Cell body processes from the MESH, not from NP-DCVs: the cell-body-connected mesh is voxelised (0.08 um) and opened with a 0.5-um-radius ball (what remains is cell-body-scale tissue); a cell body process is a removed (thin) piece that touches the cell body (or the primary neurite within 1 um of the surface), stands >= 0.5 um off the cell body tissue (nat::prune_twigs, 0.5 um), has an equivalent cross-section radius < 0.5 um, is not a flat lamella (local planarity < 2.5), leaves through a NECK (widest cell body contact <= 1.2 um) and is ELONGATED (length >= 2 x its diameter): tubes, not the broad lobes and ruffles of large cell bodies (ASB 2026-11-13); a tube that leaves a lobe is cut from it at 0.5-2 um off the cell body and kept if it runs >= 1 um past the cut with its own neck. The primary neurite (mesh within its radius + 0.4 um of the survey's skeleton main path) is excluded.
+A cytoneme is a cell body process carrying >= 5 NP-DCVs (settings/cytoneme_definition.csv); a neuron has one when >= 1 of its processes is a cytoneme. Process rows de-duplicated on (id, proc).
+Density: cell body NP-DCV density (survey cell body DCV density x the neuron's NP share, R/startup/np_dcv_density.R); bins = 20 equal-percentile bins of the dataset's population; point x = the population's density at the bin's middle percentile; interval = 95% linearised (ratio estimator over the strata weights).
+BANC meshes yield more processes than FAFB meshes, so shares compare within a connectome; the two connectomes agree in direction.
+BANC population: 116,395 neurons of the cytoneme survey (primary neurite found, typed, not afferent). Census measured 14,402 (no_swc 290, ok 14402); 1,055 named-type neurons carry weight 0 (chosen, not sampled).
+BANC weights: all-of-rich-types stratum 6,777 neurons in the cohort, weight 1.01 per measured neuron; random stratum 109,618 neurons in the population, weight 16.53. 13,347 neurons in the share; 13,238 with a positive cell body NP-DCV density in the bins and the fit (109 without one).
+BANC share of all neurons with a cytoneme (>= 5 NP-DCVs on one cell body process): 5.4% (95% CI 4.9%-5.9%).
+BANC lowest tenth of cell body NP-DCV density 0.3% (0.0%-0.7%); lower half 1.5% (1.1%-1.9%); highest tenth 15.6% (13.8%-17.4%).
+BANC the cytoneme call counts NP-DCVs, so a denser cell body passes it more easily. Any cell body process (no NP-DCV condition): 12.5% of neurons (weighted; 95% CI 11.8%-13.3%), Spearman with the density percentile 0.16 (sampled neurons). Among 2,319 neurons with a process, NP-DCVs per um of process against cell body NP-DCV density, Spearman 0.59. (Any-process shares are not compared across connectomes: mesh and segmentation differ.)
+BANC weighted logistic fit, cytoneme ~ log10(cell body NP-DCV density): odds ratio per 10-fold density 10.1 (95% CI 8.5-12.1; sandwich SE), P = 1.1e-142, n = 13,238 neurons.
+BANC cell types with >= 5 measured neurons (pooled to cell types): Spearman rho of the share with a cytoneme against the type's median cell body NP-DCV density 0.17 (P = 4.3e-05, n = 584 types). Types sampled in depth are DCV-rich or named, so this range is narrower than the neuron-level one.
+Top types (>= 5 measured neurons and >= 60% with a cytoneme in BOTH connectomes): DN1pA BANC 6/9, FAFB 7/8; cM09 BANC 3/5, FAFB 4/5.
+FAFB population: 109,406 neurons of the cytoneme survey (primary neurite found, typed, not afferent). Census measured 15,765 (failed 5, ok 15765); 1,544 named-type neurons carry weight 0 (chosen, not sampled).
+FAFB weights: all-of-rich-types stratum 7,113 neurons in the cohort, weight 1.00 per measured neuron; random stratum 102,293 neurons in the population, weight 14.39. 14,221 neurons in the share; 14,219 with a positive cell body NP-DCV density in the bins and the fit (2 without one).
+FAFB share of all neurons with a cytoneme (>= 5 NP-DCVs on one cell body process): 3.8% (95% CI 3.4%-4.2%).
+FAFB lowest tenth of cell body NP-DCV density 0.9% (0.2%-1.6%); lower half 1.7% (1.3%-2.1%); highest tenth 10.6% (9.2%-11.9%).
+FAFB the cytoneme call counts NP-DCVs, so a denser cell body passes it more easily. Any cell body process (no NP-DCV condition): 9.2% of neurons (weighted; 95% CI 8.6%-9.8%), Spearman with the density percentile 0.08 (sampled neurons). Among 1,626 neurons with a process, NP-DCVs per um of process against cell body NP-DCV density, Spearman 0.56. (Any-process shares are not compared across connectomes: mesh and segmentation differ.)
+FAFB weighted logistic fit, cytoneme ~ log10(cell body NP-DCV density): odds ratio per 10-fold density 6.1 (95% CI 5.1-7.3; sandwich SE), P = 5.7e-84, n = 14,219 neurons.
+FAFB cell types with >= 5 measured neurons (pooled to cell types): Spearman rho of the share with a cytoneme against the type's median cell body NP-DCV density 0.14 (P = 0.00073, n = 562 types). Types sampled in depth are DCV-rich or named, so this range is narrower than the neuron-level one.
+Top types (>= 5 measured neurons and >= 60% with a cytoneme in BOTH connectomes): DN1pA BANC 6/9, FAFB 7/8; cM09 BANC 3/5, FAFB 4/5.
+BANC threshold robustness (lower half / highest tenth / all neurons): >= 1 NP-DCV 5.9% / 19.0% / 10.4%; >= 5 (definition) 1.5% / 15.6% / 5.4%; >= 10 0.3% / 12.0% / 2.7%; odds ratio per 10-fold density 4.3 / 10.1 / 19.5.
+FAFB threshold robustness (lower half / highest tenth / all neurons): >= 1 NP-DCV 5.4% / 12.4% / 7.4%; >= 5 (definition) 1.7% / 10.6% / 3.8%; >= 10 0.5% / 8.7% / 2.1%; odds ratio per 10-fold density 2.7 / 6.1 / 11.9.
+
+| bin| pct_lo| pct_hi| pct_mid| dens_mid|    n| n_pos|  share|     lo|     hi|
+|---:|------:|------:|-------:|--------:|----:|-----:|------:|------:|------:|
+|   1|      0|      5|     2.5|   0.0004|  378|     2| 0.0053| 0.0000| 0.0127|
+|   2|      5|     10|     7.5|   0.0007|  387|     5| 0.0130| 0.0017| 0.0243|
+|   3|     10|     15|    12.5|   0.0009|  401|     4| 0.0101| 0.0003| 0.0199|
+|   4|     15|     20|    17.5|   0.0010|  424|     8| 0.0169| 0.0046| 0.0293|
+|   5|     20|     25|    22.5|   0.0011|  366|     8| 0.0219| 0.0069| 0.0369|
+|   6|     25|     30|    27.5|   0.0012|  382|     5| 0.0132| 0.0017| 0.0247|
+|   7|     30|     35|    32.5|   0.0013|  360|     4| 0.0086| 0.0000| 0.0180|
+|   8|     35|     40|    37.5|   0.0014|  372|    10| 0.0271| 0.0105| 0.0436|
+|   9|     40|     45|    42.5|   0.0015|  364|     5| 0.0139| 0.0018| 0.0260|
+|  10|     45|     50|    47.5|   0.0016|  376|    16| 0.0428| 0.0223| 0.0633|
+|  11|     50|     55|    52.5|   0.0017|  390|    10| 0.0260| 0.0101| 0.0418|
+|  12|     55|     60|    57.5|   0.0018|  379|    13| 0.0348| 0.0162| 0.0534|
+|  13|     60|     65|    62.5|   0.0019|  411|    18| 0.0448| 0.0246| 0.0650|
+|  14|     65|     70|    67.5|   0.0021|  388|    18| 0.0472| 0.0259| 0.0685|
+|  15|     70|     75|    72.5|   0.0023|  378|    11| 0.0270| 0.0106| 0.0434|
+|  16|     75|     80|    77.5|   0.0026|  435|    26| 0.0607| 0.0377| 0.0838|
+|  17|     80|     85|    82.5|   0.0030|  413|    24| 0.0636| 0.0390| 0.0882|
+|  18|     85|     90|    87.5|   0.0040|  503|    33| 0.0669| 0.0412| 0.0926|
+|  19|     90|     95|    92.5|   0.0060| 2035|   243| 0.1018| 0.0776| 0.1259|
+|  20|     95|    100|    97.5|   0.0114| 5077|   568| 0.1096| 0.0998| 0.1194|

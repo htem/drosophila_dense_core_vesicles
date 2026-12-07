@@ -215,7 +215,7 @@ build_np_gene_coexpression <- function(slot_in = PAGE_W) {
                           "top: processing machinery, neuropeptide precursors and discovery genes (receptors,",
                           "monoamine, gap junctions), the discovery block followed by the genes Figure S5e names",
                           "as tracking vesicle load across nerve-cord hemilineages (S5e hits). The DCV row and",
-                          "column is the connectome measure, median soma DCV density per population, where the",
+                          "column is the connectome measure, median cell body DCV density per population, where the",
                           "atlas's populations have one. Gray striped cells, genes absent from that atlas. Genes are",
                           "named on the outer edges only, and only where the pitch allows; the full order is in",
                           "the stats sidecar."),

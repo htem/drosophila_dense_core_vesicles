@@ -1,4 +1,4 @@
 "field"	"text"
 "title"	"Visceral / circulatory cell types embed by which senses drive them, not by their DCV density"
-"subtitle"	"UMAP of the cosine similarity of VC cell types' sensory-influence profiles (57 types x 92 sensory source groups, adjusted influence, min-max within each type, then ranked within type). One embedding, five colorings: median soma DCV density of the type as a BANC percentile, and the four most influential channels by cell_function_detailed (adjusted influence of the type's strongest source group in the channel). UMAP seed 42, 10 neighbors, min_dist 0.25."
+"subtitle"	"UMAP of the cosine similarity of VC cell types' sensory-influence profiles (57 types x 92 sensory source groups, adjusted influence, min-max within each type, then ranked within type). One embedding, five colorings: median cell body DCV density of the type as a BANC percentile, and the four most influential channels by cell_function_detailed (adjusted influence of the type's strongest source group in the channel). UMAP seed 42, 10 neighbors, min_dist 0.25."
 "caption"	

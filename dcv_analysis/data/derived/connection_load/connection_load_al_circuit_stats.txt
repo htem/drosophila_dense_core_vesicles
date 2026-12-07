@@ -1,4 +1,4 @@
 FAFB: 959,083 sites of 3049 AL-circuit neurons; 511,645 (53.3%) in the AL; 504,805 AL sites with >= 1 AL-circuit partner (used). Top neuropils: AL 511,645, LH 216,769, MB_CA 130,234, PLP  19,326, SLP  18,067, SCL  12,008.
-BANC: 2,703,716 sites of 4170 AL-circuit neurons; 1,565,139 (57.9%) in the AL; 1,040,078 AL sites with >= 1 AL-circuit partner (used). Top neuropils: AL 1,565,139, LH   644,805, MB_CA   262,444, PLP    52,387, outside    29,972, SLP    24,869.
+BANC: 2,936,463 sites of 4204 AL-circuit neurons; 1,653,466 (56.3%) in the AL; 1,097,525 AL sites with >= 1 AL-circuit partner (used). Top neuropils: AL 1,653,466, LH   722,435, MB_CA   310,505, PLP    58,337, outside    31,730, SLP    26,423.
 Thresholds: >= 5 sites onto the partner class and >= 5 other AL sites per neuron x compartment; no neuron floor per pair (was >= 10); pairs with < 3 neurons descriptive (no CI).
-Pairs: FAFB 52 (36 with >= 10 neurons, the old floor; 5 descriptive), BANC 51 (37; 5).
+Pairs: FAFB 52 (36 with >= 10 neurons, the old floor; 5 descriptive), BANC 51 (38; 4).

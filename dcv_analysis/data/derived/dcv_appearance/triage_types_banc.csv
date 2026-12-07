@@ -1,0 +1,705 @@
+cell_type,triage_class,class_code,split,fold,n_neurons,source
+APDN3,np,0,train,1,7,banc_888_peptide_map.csv: protein_expression in any neuron
+AVLP594,np,0,train,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+AstA1,np,0,train,3,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB0060,np,0,val,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB0108,np,0,train,1,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB0602,np,0,train,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB0878,np,0,train,3,8,banc_888_peptide_map.csv: protein_expression in any neuron
+CB1215,np,0,val,3,5,banc_888_peptide_map.csv: protein_expression in any neuron
+CB2123,np,0,train,1,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB2748,np,0,test,1,4,banc_888_peptide_map.csv: protein_expression in any neuron
+CB2993,np,0,train,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+CB3017,np,0,test,2,8,banc_888_peptide_map.csv: protein_expression in any neuron
+"CRZ01,CRZ02",np,0,train,3,4,banc_888_peptide_map.csv: protein_expression in any neuron
+DN1pA,np,0,train,1,9,banc_888_peptide_map.csv: protein_expression in any neuron
+DN1pB,np,0,val,2,4,banc_888_peptide_map.csv: protein_expression in any neuron
+DNc01,np,0,train,1,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNc02,np,0,train,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNg22,np,0,train,0,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNg30,np,0,test,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNg68,np,0,val,0,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNg80,np,0,val,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNp27,np,0,test,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNp29,np,0,train,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNp30,np,0,train,1,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNp32,np,0,train,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DNp62,np,0,test,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+DSKMP3,np,0,train,3,4,banc_888_peptide_map.csv: protein_expression in any neuron
+EAXXX079,np,0,train,3,2,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg36,np,0,test,0,8,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg37,np,0,train,0,4,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg38,np,0,train,2,7,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg44,np,0,val,4,7,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg47,np,0,train,2,4,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg48,np,0,val,2,8,banc_888_peptide_map.csv: protein_expression in any neuron
+EFFabg49,np,0,train,0,5,banc_888_peptide_map.csv: protein_expression in any neuron
+EN27X010,np,0,train,4,5,banc_888_peptide_map.csv: protein_expression in any neuron
+ENXXX012,np,0,train,0,4,banc_888_peptide_map.csv: protein_expression in any neuron
+LHPV6q1,np,0,test,3,2,banc_888_peptide_map.csv: protein_expression in any neuron
+LMTe01,np,0,test,3,4,banc_888_peptide_map.csv: protein_expression in any neuron
+LNd,np,0,val,1,12,banc_888_peptide_map.csv: protein_expression in any neuron
+LTe71,np,0,test,1,1,banc_888_peptide_map.csv: protein_expression in any neuron
+MNad07,np,0,test,0,1,banc_888_peptide_map.csv: protein_expression in any neuron
+NPFL1-I,np,0,train,0,2,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN,np,0,train,1,36,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_D,np,0,test,3,29,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DA1,np,0,train,2,224,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DA2,np,0,train,1,37,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DA3,np,0,train,3,22,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DA4l,np,0,train,2,28,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DA4m,np,0,train,4,63,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DC1,np,0,train,4,52,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DC2,np,0,train,1,26,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DC3,np,0,train,4,61,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DL1,np,0,val,3,42,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DL2d,np,0,val,4,30,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DL3,np,0,val,4,32,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DL4,np,0,val,0,41,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DL5,np,0,val,2,38,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DM1,np,0,train,3,90,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DM2,np,0,train,0,60,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DM3,np,0,train,4,45,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DM5,np,0,train,2,61,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_DM6,np,0,train,0,55,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA1d,np,0,train,3,141,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA1v,np,0,train,4,171,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA2,np,0,train,1,85,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA3,np,0,train,0,63,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA4,np,0,train,1,46,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA5,np,0,train,0,24,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA6,np,0,train,2,90,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA7l,np,0,train,1,2,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VA7m,np,0,test,1,44,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VC1,np,0,test,3,36,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VC2,np,0,val,0,29,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VC3,np,0,val,3,42,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VL2a,np,0,val,0,104,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VM7d,np,0,val,3,33,banc_888_peptide_map.csv: protein_expression in any neuron
+ORN_VM7v,np,0,val,2,49,banc_888_peptide_map.csv: protein_expression in any neuron
+PV7c11,np,0,test,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+Pm09,np,0,test,1,15,banc_888_peptide_map.csv: protein_expression in any neuron
+SEZ_NSC_CAPA,np,0,test,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+SEZ_NSC_Hugin,np,0,train,4,4,banc_888_peptide_map.csv: protein_expression in any neuron
+SLP304b,np,0,train,0,1,banc_888_peptide_map.csv: protein_expression in any neuron
+SLP438,np,0,test,4,4,banc_888_peptide_map.csv: protein_expression in any neuron
+SLP444,np,0,train,3,1,banc_888_peptide_map.csv: protein_expression in any neuron
+SLP463,np,0,train,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+SMP001,np,0,train,0,2,banc_888_peptide_map.csv: protein_expression in any neuron
+SMP202,np,0,test,2,2,banc_888_peptide_map.csv: protein_expression in any neuron
+SMP540,np,0,val,3,5,banc_888_peptide_map.csv: protein_expression in any neuron
+SMP588,np,0,train,0,4,banc_888_peptide_map.csv: protein_expression in any neuron
+aMe13,np,0,train,0,2,banc_888_peptide_map.csv: protein_expression in any neuron
+cLM01,np,0,val,4,2,banc_888_peptide_map.csv: protein_expression in any neuron
+cM03,np,0,val,3,6,banc_888_peptide_map.csv: protein_expression in any neuron
+cM08b,np,0,train,0,7,banc_888_peptide_map.csv: protein_expression in any neuron
+hDeltaK,np,0,val,0,32,banc_888_peptide_map.csv: protein_expression in any neuron
+l-LNv,np,0,train,2,6,banc_888_peptide_map.csv: protein_expression in any neuron
+lLN2P,np,0,test,0,25,banc_888_peptide_map.csv: protein_expression in any neuron
+l_NSC_CRZ,np,0,train,1,6,banc_888_peptide_map.csv: protein_expression in any neuron
+l_NSC_DH31,np,0,train,1,6,banc_888_peptide_map.csv: protein_expression in any neuron
+l_NSC_ITP,np,0,test,4,9,banc_888_peptide_map.csv: protein_expression in any neuron
+m_NSC_DH44,np,0,test,2,6,banc_888_peptide_map.csv: protein_expression in any neuron
+m_NSC_DILP,np,0,test,1,16,banc_888_peptide_map.csv: protein_expression in any neuron
+m_NSC_DMS,np,0,test,1,6,banc_888_peptide_map.csv: protein_expression in any neuron
+pC1b,np,0,train,3,2,banc_888_peptide_map.csv: protein_expression in any neuron
+pC1c,np,0,test,3,2,banc_888_peptide_map.csv: protein_expression in any neuron
+s-LNv,np,0,train,4,10,banc_888_peptide_map.csv: protein_expression in any neuron
+"(PLP191,PLP192)b",nonnp,1,val,4,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"(PS023,PS024)a",nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"(PS023,PS024)b",nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN03B039,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN05B048,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN06A080,nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN06A092,nonnp,1,train,1,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN06A112,nonnp,1,test,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN06B042,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN06B051,nonnp,1,train,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B041,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B046,nonnp,1,train,0,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B060,nonnp,1,val,1,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B063,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B070,nonnp,1,train,2,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN07B085,nonnp,1,val,1,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN08B012,nonnp,1,test,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN08B071,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN08B110,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN09B014,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B017,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B021,nonnp,1,val,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B045,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B049,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B051,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN10B060,nonnp,1,train,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN17A013,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN18B025,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN18B032,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN18B999,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN19B025,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN19B032,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN19B065,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN19B104,nonnp,1,train,2,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN19B106,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AN_GNG_69,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU008a,nonnp,1,test,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU008c,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU008d,nonnp,1,test,3,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU021,nonnp,1,val,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU022,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU026,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AOTU050,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+ATL009,nonnp,1,train,2,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP010,nonnp,1,train,3,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP025,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP093,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP160,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP222,nonnp,1,val,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP234,nonnp,1,val,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP292,nonnp,1,val,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP330,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP363,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP519a,nonnp,1,val,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+AVLP519b,nonnp,1,val,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0064,nonnp,1,test,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0131,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0179,nonnp,1,test,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0230,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0280,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0303,nonnp,1,val,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0306,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0318,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0356,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0499,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0616,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0652,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0659,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0738,nonnp,1,train,3,18,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0739,nonnp,1,test,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0759,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0945,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0957,nonnp,1,test,2,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0981,nonnp,1,train,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB0983,nonnp,1,test,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1002,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1021,nonnp,1,train,3,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1028,nonnp,1,test,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1030,nonnp,1,train,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1039,nonnp,1,test,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1042,nonnp,1,train,0,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1044,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1068,nonnp,1,test,1,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1090,nonnp,1,val,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1094,nonnp,1,train,3,15,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1099,nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1110,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1129,nonnp,1,test,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1131,nonnp,1,val,4,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1144,nonnp,1,test,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1192,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1193,nonnp,1,test,0,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1229,nonnp,1,test,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1308,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1339,nonnp,1,test,0,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1382,nonnp,1,test,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1428,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1450,nonnp,1,train,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1458,nonnp,1,train,3,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1460,nonnp,1,val,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1464,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1468,nonnp,1,test,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1469,nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1474,nonnp,1,val,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1487,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1498,nonnp,1,val,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1548,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1550,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1635,nonnp,1,test,1,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1647,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1649,nonnp,1,val,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1654,nonnp,1,test,3,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1656,nonnp,1,train,3,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1703,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1772,nonnp,1,val,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1774,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1849,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1854,nonnp,1,train,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1872,nonnp,1,test,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1890,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1894,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1906,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1916,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1924,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1937,nonnp,1,test,4,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1955,nonnp,1,val,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1996,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB1999,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2037,nonnp,1,test,2,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2071,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2103,nonnp,1,test,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2117,nonnp,1,val,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2120,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2127,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2144,nonnp,1,val,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2169,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2178,nonnp,1,train,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2192,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2195,nonnp,1,train,3,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2209,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2218,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2227,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2235,nonnp,1,val,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2241,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2246,nonnp,1,val,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2261,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2295,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2300,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2313,nonnp,1,test,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2334,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2350,nonnp,1,test,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2365,nonnp,1,val,3,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2368,nonnp,1,val,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2376,nonnp,1,train,4,15,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2397,nonnp,1,train,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2398,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2407,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2415,nonnp,1,train,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2416,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2469,nonnp,1,val,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2497,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2498,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2518,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2521,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2544,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2553,nonnp,1,val,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2576,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2591,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2604,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2638,nonnp,1,train,4,16,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2642,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2697,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2737,nonnp,1,train,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2781,nonnp,1,test,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2796,nonnp,1,train,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2831,nonnp,1,test,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2841,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2865,nonnp,1,test,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2870,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2877,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2896,nonnp,1,test,3,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2903,nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2912,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2913,nonnp,1,test,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2924,nonnp,1,val,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2933,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2956,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2975,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2977,nonnp,1,test,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB2997,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3014,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3015,nonnp,1,train,2,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3042,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3092,nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3102,nonnp,1,test,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3127,nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3150,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3158,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3198,nonnp,1,train,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3220,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3305,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3313,nonnp,1,test,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3327,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3329,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3337,nonnp,1,train,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3379,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3390,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3391,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3435,nonnp,1,test,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3456,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3476,nonnp,1,test,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3513b,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3581,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3588,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3631,nonnp,1,test,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3774,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3793,nonnp,1,test,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3805,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3879,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3936,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3952,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB3953,nonnp,1,val,0,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB4068,nonnp,1,train,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB4237,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB4241,nonnp,1,train,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CB4245,nonnp,1,train,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL075b,nonnp,1,val,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL092,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL100,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL169,nonnp,1,train,3,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL323b,nonnp,1,val,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL335,nonnp,1,val,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CL355,nonnp,1,test,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CRE015,nonnp,1,test,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CRE018,nonnp,1,train,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CRE020,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+CRE035,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"CRE045,CRE046",nonnp,1,train,0,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DC4_vPN,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DM4_vPN,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNa05,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNa07,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNae004,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNg09,nonnp,1,train,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNg10,nonnp,1,val,1,15,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNg110,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNg82,nonnp,1,test,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge015,nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge016,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge020,nonnp,1,val,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge028,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge087,nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge089,nonnp,1,test,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge092,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge111,nonnp,1,train,2,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge112,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge116,nonnp,1,test,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNge174,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNnt008,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+DNp46,nonnp,1,val,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Dm10,nonnp,1,test,4,347,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Dm16,nonnp,1,train,0,82,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Dm2,nonnp,1,train,3,758,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Dm3p,nonnp,1,val,2,719,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IB069,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A035,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A038,nonnp,1,train,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A040,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A043,nonnp,1,train,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A050,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A053,nonnp,1,val,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A054,nonnp,1,val,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A056,nonnp,1,val,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN00A057,nonnp,1,train,3,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN01B083,nonnp,1,test,1,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN01B084,nonnp,1,train,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN01B101,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A026,nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A036,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A040,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A042,nonnp,1,train,1,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A043,nonnp,1,val,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A049,nonnp,1,test,1,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A061,nonnp,1,val,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN02A063,nonnp,1,train,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03A018,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03A028,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03A049,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03A090,nonnp,1,test,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B005,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B012,nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B057,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B064,nonnp,1,test,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B076,nonnp,1,val,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN03B080,nonnp,1,test,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B020,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B055,nonnp,1,val,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B058,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B102,nonnp,1,test,2,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B112,nonnp,1,test,0,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN04B115,nonnp,1,train,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A057,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A067,nonnp,1,train,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A069,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A076,nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A081,nonnp,1,train,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A084,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A085,nonnp,1,train,2,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A086,nonnp,1,val,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A087,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A088,nonnp,1,train,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A096,nonnp,1,test,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A116,nonnp,1,train,0,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06A127,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06B086,nonnp,1,val,3,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN06B087,nonnp,1,val,2,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B027,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B028,nonnp,1,test,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B033,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B044,nonnp,1,val,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B047,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B054,nonnp,1,train,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B055,nonnp,1,train,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B058,nonnp,1,val,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B063,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B066,nonnp,1,train,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B073,nonnp,1,test,3,21,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B076,nonnp,1,train,3,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B077,nonnp,1,test,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B080,nonnp,1,test,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B081,nonnp,1,train,0,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B084,nonnp,1,test,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B093,nonnp,1,val,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B098,nonnp,1,test,4,18,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN07B103,nonnp,1,val,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B051,nonnp,1,train,4,13,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B068,nonnp,1,val,0,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B073,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B078,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B083,nonnp,1,train,0,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B085,nonnp,1,test,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B087,nonnp,1,test,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B088,nonnp,1,val,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B093,nonnp,1,train,2,15,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B104,nonnp,1,train,3,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B105,nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN08B108,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN10B031,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN10B055,nonnp,1,train,4,16,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN10B057,nonnp,1,train,2,32,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN10B058,nonnp,1,test,3,18,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN10B059,nonnp,1,train,3,14,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A011,nonnp,1,train,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A012,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A015,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A016,nonnp,1,train,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A024,nonnp,1,train,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A026,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A032,nonnp,1,train,0,13,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A039,nonnp,1,val,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A040,nonnp,1,test,2,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A041,nonnp,1,val,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A043,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11A044,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11B018,nonnp,1,train,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11B019,nonnp,1,val,0,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN11B022,nonnp,1,test,4,19,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A008,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A035,nonnp,1,val,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A053,nonnp,1,val,4,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A058,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A060,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A061,nonnp,1,test,2,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12A063,nonnp,1,train,3,18,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN12B004,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN13A017,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN13A030,nonnp,1,train,1,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN13B067,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN14A053,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN14A070,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN14A099,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN16B120,nonnp,1,test,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN16B125,nonnp,1,train,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN17A033,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN17A034,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN17A065,nonnp,1,val,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN17A120,nonnp,1,val,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN18B006,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN19A034,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN19B002,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN19B033,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN19B048,nonnp,1,train,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN19B071,nonnp,1,train,0,12,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A011,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A016,nonnp,1,val,1,14,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A032,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A051,nonnp,1,train,3,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A053,nonnp,1,train,2,16,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A054,nonnp,1,val,4,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A056,nonnp,1,train,4,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A064,nonnp,1,train,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A072,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A078,nonnp,1,train,2,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A085,nonnp,1,train,4,18,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A086,nonnp,1,train,3,13,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A089,nonnp,1,test,4,15,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN20A.22A091,nonnp,1,train,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN23B043,nonnp,1,test,0,8,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN23B048,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN23B071,nonnp,1,train,4,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN23B088,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+IN23B091,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX407,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX819,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX826,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX834,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX850,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX864,nonnp,1,test,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX883,nonnp,1,test,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX976,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+INXXX999,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+KCab,nonnp,1,train,4,1336,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+KCab-c,nonnp,1,train,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+KCab-m,nonnp,1,test,2,28,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+L1,nonnp,1,test,3,1665,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+L2,nonnp,1,train,1,1680,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+L5,nonnp,1,test,4,1683,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LAL017,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"LAL028, LAL029",nonnp,1,test,2,14,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LAL030b,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LAL030d,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LAL187,nonnp,1,train,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LC10a,nonnp,1,val,2,224,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LC18,nonnp,1,train,1,187,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LC21,nonnp,1,train,4,120,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAD1a1,nonnp,1,train,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAD1c2b,nonnp,1,val,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAD1c2c,nonnp,1,train,4,11,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAV1b1,nonnp,1,val,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAV2b1,nonnp,1,test,4,27,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAV2b10,nonnp,1,test,4,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAV2b6,nonnp,1,val,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHAV4c1,nonnp,1,train,3,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHPV3b1,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LHPV5e3,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LLPC1,nonnp,1,test,0,237,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LLPC2,nonnp,1,train,4,243,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LLPC2c,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LLPC3,nonnp,1,val,1,112,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LLPC4,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPC1,nonnp,1,train,1,226,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPC2,nonnp,1,train,4,93,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPLC1,nonnp,1,train,4,124,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPT21,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPTe01,nonnp,1,train,0,22,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LPi13,nonnp,1,val,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LT66,nonnp,1,val,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LT75,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LT81,nonnp,1,test,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LTe10,nonnp,1,test,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LTe49b,nonnp,1,train,4,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LTe49d,nonnp,1,train,1,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+LoVP76,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+MBON32,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+MLt2,nonnp,1,val,0,26,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+MLt6,nonnp,1,test,3,28,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+M_VPNml66,nonnp,1,train,0,6,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+M_adPNm6,nonnp,1,train,3,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+M_adPNm7,nonnp,1,val,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+M_lvPNm48,nonnp,1,test,2,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+OA-ASM2,nonnp,1,val,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM03,nonnp,1,train,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM04,nonnp,1,val,1,31,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM05,nonnp,1,test,3,25,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM06,nonnp,1,train,2,27,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM14,nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PAM15,nonnp,1,train,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP054,nonnp,1,val,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP067a,nonnp,1,test,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP067b,nonnp,1,val,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP103c,nonnp,1,train,4,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP115,nonnp,1,train,0,31,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP164,nonnp,1,train,2,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP165,nonnp,1,test,2,10,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP166,nonnp,1,val,1,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP222,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PLP243,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS018b,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS020,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS021,nonnp,1,val,0,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS029,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS030,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS037,nonnp,1,train,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS038b,nonnp,1,train,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS053,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS054,nonnp,1,test,4,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS224,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"PS230,PLP242",nonnp,1,test,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+"PS240,PS264",nonnp,1,train,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS241b,nonnp,1,test,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS252,nonnp,1,val,4,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PS270,nonnp,1,val,1,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PVLP024,nonnp,1,train,3,5,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PVLP067,nonnp,1,val,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PVLP128,nonnp,1,train,0,7,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+PVLP133,nonnp,1,test,0,23,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+R7y,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SIP003,nonnp,1,train,2,17,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SIP022,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SMP109,nonnp,1,test,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SMP166,nonnp,1,val,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SMP177,nonnp,1,test,2,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+SMP369,nonnp,1,train,2,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Sm43,nonnp,1,test,2,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T1,nonnp,1,test,0,1656,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T2,nonnp,1,train,3,849,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T4a,nonnp,1,test,0,1093,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T4b,nonnp,1,test,3,1035,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T4c,nonnp,1,train,3,1113,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T4d,nonnp,1,train,1,952,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T5a,nonnp,1,val,0,1091,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T5b,nonnp,1,train,0,1159,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T5c,nonnp,1,test,0,1224,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+T5d,nonnp,1,val,0,1206,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Tm21,nonnp,1,test,3,495,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Tm27,nonnp,1,train,4,257,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+Tm37,nonnp,1,train,4,40,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+TmY9q__perp,nonnp,1,val,2,56,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+TuBu01a,nonnp,1,val,1,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+TuBu01b,nonnp,1,test,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+TuBu06a,nonnp,1,train,0,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+VES071,nonnp,1,train,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED002d,nonnp,1,train,3,3,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED002e,nonnp,1,test,0,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED041b,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED049,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED107,nonnp,1,train,0,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED114,nonnp,1,train,3,4,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED155a,nonnp,1,train,4,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED162,nonnp,1,train,1,9,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+WED163b,nonnp,1,train,3,1,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+vMS13,nonnp,1,test,1,2,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+yDm8,nonnp,1,train,0,64,fig2_dcv_poor_types_banc_sp.csv: dcv_poor
+5-HTPMPD01,ser,2,train,4,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+5-HTPMPV01,ser,2,train,4,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+5-HTPMPV03,ser,2,test,0,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+AVLP538,ser,2,test,0,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+AVLP544,ser,2,train,1,3,"monoamine_types.csv: verified serotonin, not DCV-rich"
+CB0212,ser,2,train,3,3,"monoamine_types.csv: verified serotonin, not DCV-rich"
+CB0262,ser,2,train,2,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+CL344,ser,2,test,1,4,"monoamine_types.csv: verified serotonin, not DCV-rich"
+CL360,ser,2,train,2,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+DNg28,ser,2,train,1,3,"monoamine_types.csv: verified serotonin, not DCV-rich"
+FB1H,ser,2,train,0,3,"monoamine_types.csv: verified serotonin, not DCV-rich"
+FB2B,ser,2,train,4,8,"monoamine_types.csv: verified serotonin+tyramine, not DCV-rich"
+FB4M,ser,2,train,2,4,"monoamine_types.csv: verified dopamine+serotonin, not DCV-rich"
+FB4Y,ser,2,train,0,3,"monoamine_types.csv: verified serotonin, not DCV-rich"
+FB6H,ser,2,train,0,2,"monoamine_types.csv: verified dopamine+serotonin, not DCV-rich"
+FC3,ser,2,train,1,51,"monoamine_types.csv: verified serotonin, not DCV-rich"
+"LAL125,LAL108",ser,2,test,3,4,"monoamine_types.csv: verified serotonin, not DCV-rich"
+LPsP,ser,2,train,3,2,"monoamine_types.csv: verified dopamine+serotonin, not DCV-rich"
+P1-9,ser,2,test,4,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+PDt1,ser,2,test,1,1,"monoamine_types.csv: verified serotonin, not DCV-rich"
+SMP039,ser,2,test,2,4,"monoamine_types.csv: verified serotonin, not DCV-rich"
+SMP384,ser,2,train,2,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+SMP503,ser,2,val,3,1,"monoamine_types.csv: verified serotonin, not DCV-rich"
+SMP505,ser,2,train,3,2,"monoamine_types.csv: verified serotonin, not DCV-rich"
+DNg34,oa,3,train,0,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+EA00B006,oa,3,train,0,1,"monoamine_types.csv: verified octopamine, not DCV-rich"
+EA00B022,oa,3,train,4,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EL,oa,3,train,4,18,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B001,oa,3,val,1,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B003,oa,3,val,2,1,"monoamine_types.csv: verified octopamine, not DCV-rich"
+EN00B007,oa,3,test,3,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B010,oa,3,val,2,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B011,oa,3,train,1,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B013,oa,3,test,3,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B015,oa,3,val,1,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B019,oa,3,val,3,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B024,oa,3,test,2,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B025,oa,3,test,1,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+EN00B026,oa,3,train,4,13,"monoamine_types.csv: verified octopamine, not DCV-rich"
+OA-AL2b1,oa,3,train,4,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-AL2i1,oa,3,train,3,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-AL2i2,oa,3,train,0,4,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-AL2i3,oa,3,train,0,4,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-AL2i4,oa,3,train,2,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-ASM1,oa,3,train,4,4,"monoamine_types.csv: verified octopamine, not DCV-rich"
+OA-VPM3,oa,3,train,1,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VPM4,oa,3,test,4,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa1,oa,3,train,0,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa2,oa,3,train,3,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa3,oa,3,test,1,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa4,oa,3,train,3,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa5,oa,3,train,0,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa6,oa,3,test,2,2,"monoamine_types.csv: verified octopamine, DCV-rich"
+OA-VUMa8,oa,3,train,2,1,"monoamine_types.csv: verified octopamine, DCV-rich"
+mesVUM-MJ,oa,3,test,0,1,"monoamine_types.csv: verified octopamine, DCV-rich"

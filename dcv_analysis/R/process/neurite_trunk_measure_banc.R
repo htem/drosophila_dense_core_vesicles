@@ -12,10 +12,12 @@
 # child holds >= X of total cable, s from the soma exclusion edge, NP-DCVs on their nearest piece of the whole neuron.
 #
 # BANC LOADERS
-#   NP-DCVs    the final run's banccellcore3 NP-only per-SECTION table
-#              ($DCV_SSL_DATA1/fig3_np_rebuild/run_final_20261107/np/banc_888_cell_dcv_v2.parquet), is_rep_subpixel rows = one per
-#              detection, global_*_nm (as presyn_pools_measure.R prep). EVERY root (no DCV-rich-type filter). layout STOPS
-#              if the counts json does not name banccellcore3 or the one-per-detection total differs from its detections_np.
+#   NP-DCVs    the NP-only per-SECTION table of the triage NP-DCV call (np_dcv_table("banc"), settings/np_dcv_source.csv),
+#              is_rep_subpixel rows = one per detection, global_*_nm (as presyn_pools_measure.R prep). EVERY root (no
+#              DCV-rich-type filter). layout STOPS if the counts json does not name the active NP flags
+#              (np_dcv_check_table) or the one-per-detection total differs from its detections_np. Under a partial NP
+#              source (triage_t1) candidates are restricted to neurons whose every DCV is called (warned): the trunk
+#              cohort is then the tier-1 neurons only.
 #   presynapses  banc_888_synapses_v3_enriched.parquet rows with the neuron as pre_root_id, presyn_x/y/z x (16, 16, 45) nm,
 #              ALL rows (FAFB counts presynapse rows; neurite_trunk.py dedups nothing).
 #   mitochondria  banc_mito_hosts_v888.parquet, host_root_id (never the CAVE root), status ok, confidence
@@ -57,17 +59,16 @@ suppressPackageStartupMessages({ library(data.table); library(arrow) })
 source("R/startup/cell_dcv_source.R")   # cell_dcv_rep_column(): is_rep_subpixel, is_rep only with a warning
 
 D1   <- dcv_o2_root()
-RF   <- dcv_o2_path("fig3_np_rebuild", "run_final_20261107")
 CN   <- dcv_connectomes_root()
 OUT  <- Sys.getenv("F3R_TRUNK_OUT", file.path(D1, "f3r_trunk", "banc"))
 WORK <- Sys.getenv("F3R_TRUNK_WORK", file.path(OUT, "work"))
 CODE <- Sys.getenv("F3R_TRUNK_CODE", ".")                              # checkout holding python/presynapse/neurite_trunk.py
-PY   <- Sys.getenv("F3R_PY", "/home/ab714/.conda/envs/dcvssl/bin/python")
+PY   <- Sys.getenv("F3R_PY", "python3")
 ADAPTER <- Sys.getenv("F3R_BANC_ADAPTER", "python/presynapse/neurite_trunk_banc.py")
-CF <- list(det = file.path(RF, "np", "banc_888_cell_dcv_v2.parquet"),
-           counts = file.path(RF, "np", "banc_888_cell_dcv_v2.parquet.counts.json"),
+CF <- list(det = np_dcv_table("banc"),
+           counts = paste0(np_dcv_table("banc"), ".counts.json"),
            syn = file.path(CN, "banc", "banc_888", "banc_888_synapses_v3_enriched.parquet"),
-           mito = "/n/groups/wilson/npettit/mito_demix_archive/banc_mito_hosts_v888/banc_mito_hosts_v888.parquet",
+           mito = file.path(Sys.getenv("DCV_MITO", "/path/to/mitochondria"), "banc_mito_hosts_v888.parquet"),
            swc = file.path(CN, "banc", "banc_888", "banc_banc_space_split_swc"), swc_fmt = "%s_split.swc",
            nuc = "data/banc/banc_888_nuclei.csv.gz", vox = c(16, 16, 45))
 NS <- 64L; MIN_NP_PREP <- 50L
@@ -137,7 +138,8 @@ if (stage == "layout") {
   js <- paste(readLines(CF$counts, warn = FALSE), collapse = " ")          # flat json: two fields read by regex
   cj <- list(flags = sub('.*"flags"\\s*:\\s*"([^"]*)".*', "\\1", js),
              detections_np = as.numeric(sub('.*"detections_np"\\s*:\\s*([0-9]+).*', "\\1", js)))
-  if (!grepl("banccellcore3", cj$flags)) stop("STOP: ", CF$counts, " does not name the banccellcore3 NP flags: ", cj$flags)
+  np_dcv_check_table("banc", CF$det)
+  CR <- np_dcv_complete_roots("banc")
   P <- file.path(OUT, "prep"); dir.create(P, showWarnings = FALSE, recursive = TRUE)
   rd <- function(kind, s) data.table::rbindlist(lapply(Sys.glob(file.path(WORK, kind, sprintf("s%02d_t*.parquet", s))),
                                                        function(f) data.table::as.data.table(arrow::read_parquet(f))))
@@ -148,6 +150,12 @@ if (stage == "layout") {
     cnt <- det[, .(n_np = .N), by = root]
     cnt[, has_swc := file.exists(file.path(CF$swc, sprintf(CF$swc_fmt, root)))]
     cand <- cnt[n_np >= MIN_NP_PREP & has_swc == TRUE][order(root)][, task := s - 1L]
+    if (!is.null(CR)) {
+      nd <- sum(!cand$root %chin% CR)
+      if (nd) warning(sprintf("layout shard %d: %d candidates have only a sampled triage call (NP-DCV source %s): DROPPED", s, nd,
+                              np_dcv_source()), call. = FALSE, immediate. = TRUE)
+      cand <- cand[root %chin% CR]
+    }
     k <- sprintf("%03d", s - 1L)
     arrow::write_parquet(det[root %chin% cand$root], file.path(P, sprintf("det_%s.parquet", k)))
     arrow::write_parquet(rd("pre", s)[root %chin% cand$root], file.path(P, sprintf("syn_%s.parquet", k)))

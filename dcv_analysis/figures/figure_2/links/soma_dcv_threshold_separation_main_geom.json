@@ -1,10 +1,10 @@
 {
   "w_in": 4.32,
-  "h_in": 2.2,
+  "h_in": 2.35,
   "left": 0.8795,
   "right": 4.0211,
   "top": 0.2263,
-  "bottom": 1.663,
+  "bottom": 1.813,
   "n_panels": 3,
   "x_axis": true,
   "asset": "soma_dcv_threshold_separation_main",

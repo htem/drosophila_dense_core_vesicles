@@ -1,0 +1,143 @@
+vignette,dataset,draw,cell_type,members,role,flow,nt,nt_source,dcv_pct,dcv_rich,axon_rich,present
+OL1_aMe4,fafb,fafb,R8,R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,HBeyelet,HBeyelet,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,Mi15,Mi15,relay,intrinsic,acetylcholine,literature,36.198925402973885,FALSE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,aMe10,aMe10,relay,intrinsic,acetylcholine,predicted,79.60764713232538,TRUE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,aMe4,aMe4,focus,intrinsic,acetylcholine,predicted,87.7545920279895,TRUE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,l-LNv,l-LNv,relay,intrinsic,,literature: no fast transmitter named,99.50018742971386,TRUE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,s-LNv / LNd,s-LNv_a;s-LNv_b;LNd_a;LNd_b;LNd_c,relay,intrinsic,acetylcholine,literature,83.081344495814065,TRUE,FALSE,TRUE
+OL1_aMe4,fafb,fafb,l_NSC_DH31,l_NSC_DH31,effector,efferent,,literature: no fast transmitter named,97.98825440459828,TRUE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,R8,R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,ocellar_retinula_cell,ocellar_retinula_cell,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,BM_InOm,BM_InOm,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,Dm2,Dm2,relay,intrinsic,acetylcholine,predicted,0.24990628514307134,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,CB0619,CB0619,relay,intrinsic,gaba,predicted,47.60714731975509,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,MTe10,MTe10,focus,intrinsic,glutamate,predicted,89.80382356616269,TRUE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,CB0962,CB0962,relay,intrinsic,glutamate,predicted,31.98800449831313,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,CB0213,CB0213,relay,intrinsic,glutamate,predicted,87.17980757216044,TRUE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,CB0901,CB0901,relay,efferent,glutamate,class rule: motor neurons are glutamatergic,46.9324003498688,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,DNb06,DNb06,relay,intrinsic,acetylcholine,predicted,49.14407097338498,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,DNge070,DNge070,relay,intrinsic,,predicted: connectomes disagree,31.3507434711983,FALSE,FALSE,TRUE
+OL2_MTe10,fafb,fafb,neck MNs,CvN4;CvN6;CvN7,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,77.35849056603773,TRUE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,thermosensory\nafferents,TRN_VP3a;TRN_VP3b,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+OL3_cM08b,fafb,fafb,photoreceptors\nR7 / R8,R7;R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,VP3+_vPN,VP3+_vPN,relay,intrinsic,gaba,literature,42.996376358865426,FALSE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,Dm11,Dm11,relay,intrinsic,glutamate,literature,8.284393352492815,FALSE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,Tm5c,Tm5c,relay,intrinsic,,predicted: connectomes disagree,45.17056103961015,FALSE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,DN1a,DN1a,relay,intrinsic,glutamate,literature,96.8511808071973,TRUE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,cM08b,cM08b,focus,intrinsic,glutamate,literature,99.72510308634263,TRUE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,cM08c,cM08c,relay,intrinsic,glutamate,predicted,73.49743846057729,FALSE,FALSE,TRUE
+OL3_cM08b,fafb,fafb,medulla columnar\ncells,Sm20;Sm26;Sm19;Sm21;pDm8;Dm2,relay,intrinsic,glutamate,literature,63.27002374109709,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,pharyngeal\nmechanosensors,aPhM4;aPhM5,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,ENS1/2\nafferents,ENS1;ENS2,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,CB0823,CB0823,focus,intrinsic,acetylcholine,predicted,99.12532800199925,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,CB0809,CB0809,focus,intrinsic,,predicted: connectomes disagree,93.95226789953767,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,DNg28,DNg28,relay,efferent,serotonin,literature,48.58178183181307,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,MN12D,MN12D,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,94.30213669873797,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,pump MNs,MN11V;MNx03,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,36.667499687617145,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,fafb,banc,proboscis /\nsalivary MNs,MN4a;MN4b;MN13,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,71.94801949269024,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,fafb,banc,ENS3/4\nafferents,ENS3;ENS4,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+CB2_CB2506_CB1022,fafb,banc,SAabg01,,sensor,,,,,FALSE,FALSE,FALSE
+CB2_CB2506_CB1022,fafb,banc,CB2506,CB2506,focus,intrinsic,acetylcholine,predicted,85.89279020367363,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,fafb,banc,CB1022,CB1022,focus,intrinsic,acetylcholine,predicted,78.70798450581032,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,fafb,banc,other C1\ntypes,CB3658;CB1096;CB1814;CB2573,relay,intrinsic,,predicted: connectomes disagree,92.55904035986505,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,fafb,banc,m_NSC_DH44,m_NSC_DH44,effector,efferent,,literature: no fast transmitter named,99.6501312007997,TRUE,FALSE,TRUE
+CB3_DNg26,fafb,banc,abdominal\nafferents,,sensor,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,SAabg01,,sensor,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,ANXXX169,,relay,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,CB4210,CB4210,relay,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+CB3_DNg26,fafb,banc,DNg26,DNg26,focus,intrinsic,serotonin,literature,99.88754217168562,TRUE,FALSE,TRUE
+CB3_DNg26,fafb,banc,hugin NSCs,SEZ_NSC_Hugin;CB2748,effector,efferent,,literature: no fast transmitter named,99.90003748594276,TRUE,FALSE,TRUE
+CB3_DNg26,fafb,banc,IN07B090,,relay,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,AN06A030,,relay,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,wing steering\nMNs,,effector,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,EFFabg10,,effector,,,,,FALSE,FALSE,FALSE
+CB3_DNg26,fafb,banc,haltere MNs,,effector,,,,,FALSE,FALSE,FALSE
+OL1_aMe4,banc,fafb,R8,R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL1_aMe4,banc,fafb,HBeyelet,,sensor,,,,,FALSE,FALSE,FALSE
+OL1_aMe4,banc,fafb,Mi15,Mi15,relay,intrinsic,acetylcholine,literature,59.961735803113314,FALSE,FALSE,TRUE
+OL1_aMe4,banc,fafb,aMe10,aMe10,relay,intrinsic,acetylcholine,predicted,68.91903643795112,FALSE,FALSE,TRUE
+OL1_aMe4,banc,fafb,aMe4,aMe4,focus,intrinsic,acetylcholine,predicted,93.61683624663014,TRUE,FALSE,TRUE
+OL1_aMe4,banc,fafb,l-LNv,l-LNv,relay,intrinsic,,literature: no fast transmitter named,99.81737542394991,TRUE,FALSE,TRUE
+OL1_aMe4,banc,fafb,s-LNv / LNd,s-LNv_a;s-LNv_b;LNd_a;LNd_b;LNd_c,relay,intrinsic,acetylcholine,literature,96.16488390294808,TRUE,FALSE,TRUE
+OL1_aMe4,banc,fafb,l_NSC_DH31,l_NSC_DH31,effector,efferent,,literature: no fast transmitter named,98.24332550656578,TRUE,FALSE,TRUE
+OL2_MTe10,banc,fafb,R8,R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,ocellar_retinula_cell,,sensor,,,,,FALSE,FALSE,FALSE
+OL2_MTe10,banc,fafb,BM_InOm,BM_InOm,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,Dm2,Dm2,relay,intrinsic,acetylcholine,predicted,17.601530567875468,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,CB0619,CB0619,relay,intrinsic,gaba,predicted,40.725280459170364,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,MTe10,MTe10,focus,intrinsic,glutamate,predicted,88.24245586572745,TRUE,FALSE,TRUE
+OL2_MTe10,banc,fafb,CB0962,CB0962,relay,intrinsic,glutamate,predicted,19.210366118792937,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,CB0213,CB0213,relay,intrinsic,glutamate,predicted,92.57326724062962,TRUE,FALSE,TRUE
+OL2_MTe10,banc,fafb,CB0901,CB0901,relay,efferent,glutamate,class rule: motor neurons are glutamatergic,76.33707278893817,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,DNb06,DNb06,relay,intrinsic,acetylcholine,predicted,18.462474997825897,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,DNge070,DNge070,relay,intrinsic,,predicted: connectomes disagree,34.38559874771719,FALSE,FALSE,TRUE
+OL2_MTe10,banc,fafb,neck MNs,CvN4;CvN6;CvN7,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,70.14523002000173,TRUE,FALSE,TRUE
+OL3_cM08b,banc,fafb,thermosensory\nafferents,TRN_VP3,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+OL3_cM08b,banc,fafb,photoreceptors\nR7 / R8,R7;R8,sensor,afferent,histamine,literature,,FALSE,FALSE,TRUE
+OL3_cM08b,banc,fafb,VP3+_vPN,VP3+_vPN,relay,intrinsic,gaba,literature,29.78519871293156,FALSE,FALSE,TRUE
+OL3_cM08b,banc,fafb,Dm11,Dm11,relay,intrinsic,glutamate,literature,24.767371075745718,FALSE,FALSE,TRUE
+OL3_cM08b,banc,fafb,Tm5c,Tm5c,relay,intrinsic,,predicted: connectomes disagree,41.87320636577093,FALSE,FALSE,TRUE
+OL3_cM08b,banc,fafb,DN1a,DN1a,relay,intrinsic,glutamate,literature,99.12166275328289,TRUE,FALSE,TRUE
+OL3_cM08b,banc,fafb,cM08b,cM08b,focus,intrinsic,glutamate,literature,99.79998260718324,TRUE,FALSE,TRUE
+OL3_cM08b,banc,fafb,cM08c,cM08c,relay,intrinsic,glutamate,predicted,89.1555787459779,TRUE,FALSE,TRUE
+OL3_cM08b,banc,fafb,medulla columnar\ncells,Sm20;Sm26;Sm19;Sm21;pDm8;Dm2,relay,intrinsic,glutamate,literature,53.08287677189321,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,pharyngeal\nmechanosensors,aPhM4;aPhM5,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,ENS1/2\nafferents,ENS1;ENS2,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,CB0823,CB0823,focus,intrinsic,acetylcholine,predicted,93.98208539873032,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,CB0809,CB0809,focus,intrinsic,,predicted: connectomes disagree,95.49526045743109,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,DNg28,DNg28,relay,efferent,serotonin,literature,43.5255239586051,FALSE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,MN12D,MN12D,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,97.29541699278198,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,pump MNs,MN11V;MNx03,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,52.48717279763458,TRUE,FALSE,TRUE
+CB1_CB0823_CB0809,banc,banc,proboscis /\nsalivary MNs,MN4a;MN4b;MN13,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,66.5362205409166,FALSE,FALSE,TRUE
+CB2_CB2506_CB1022,banc,banc,ENS3/4\nafferents,ENS3;ENS4,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+CB2_CB2506_CB1022,banc,banc,SAabg01,SAabg01,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB2_CB2506_CB1022,banc,banc,CB2506,CB2506,focus,intrinsic,acetylcholine,predicted,87.8598138968606,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,banc,banc,CB1022,CB1022,focus,intrinsic,acetylcholine,predicted,97.81720149578224,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,banc,banc,other C1\ntypes,CB3658;CB1096;CB1814;CB2573,relay,intrinsic,,predicted: members disagree,95.80398295503957,TRUE,FALSE,TRUE
+CB2_CB2506_CB1022,banc,banc,m_NSC_DH44,m_NSC_DH44,effector,efferent,,literature: no fast transmitter named,99.61735803113314,TRUE,FALSE,TRUE
+CB3_DNg26,banc,banc,abdominal\nafferents,SNabg21;SNabg24;SNabg22,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB3_DNg26,banc,banc,SAabg01,SAabg01,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+CB3_DNg26,banc,banc,ANXXX169,ANXXX169,relay,intrinsic,glutamate,predicted,,FALSE,FALSE,TRUE
+CB3_DNg26,banc,banc,CB4210,CB4210,relay,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+CB3_DNg26,banc,banc,DNg26,DNg26,focus,intrinsic,serotonin,literature,99.90433950778329,TRUE,FALSE,TRUE
+CB3_DNg26,banc,banc,hugin NSCs,SEZ_NSC_Hugin;CB2748,effector,efferent,,literature: no fast transmitter named,99.97825897904166,TRUE,FALSE,TRUE
+CB3_DNg26,banc,banc,IN07B090,IN07B090,relay,intrinsic,acetylcholine,predicted,34.25515262196713,FALSE,FALSE,TRUE
+CB3_DNg26,banc,banc,AN06A030,AN06A030,relay,intrinsic,glutamate,predicted,,FALSE,FALSE,TRUE
+CB3_DNg26,banc,banc,wing steering\nMNs,PS1;tp2,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,80.72006261414036,TRUE,FALSE,TRUE
+CB3_DNg26,banc,banc,EFFabg10,EFFabg10,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,84.58996434472563,TRUE,FALSE,TRUE
+CB3_DNg26,banc,banc,haltere MNs,MNhl87;MNhl88,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,89.56865814418646,TRUE,FALSE,TRUE
+VNC1_IN17A085,banc,banc,SNpp16,SNpp16,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+VNC1_IN17A085,banc,banc,IN17A085,IN17A085,focus,intrinsic,acetylcholine,predicted,97.96504043829898,TRUE,FALSE,TRUE
+VNC1_IN17A085,banc,banc,IN17A063,IN17A063,relay,intrinsic,acetylcholine,predicted,92.3384642142795,TRUE,FALSE,TRUE
+VNC1_IN17A085,banc,banc,IN17A097,IN17A097,relay,intrinsic,acetylcholine,predicted,90.08609444299505,TRUE,FALSE,TRUE
+VNC1_IN17A085,banc,banc,tpn,tpn,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,85.21610574832594,TRUE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,leg\nproprioceptors,SNpp48;SNta44;SNpp49;SNpp50;SNta28;SNta45,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,IN09A092,IN09A092,focus,intrinsic,gaba,predicted,96.4692581963649,TRUE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,IN09A057,IN09A057,focus,intrinsic,gaba,predicted,98.64336029219932,TRUE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,IN09A079,IN09A079,relay,intrinsic,gaba,predicted,96.08661622749804,TRUE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,IN19A005,IN19A005,relay,intrinsic,gaba,predicted,83.52900252195843,FALSE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,IN21A022,IN21A022,relay,intrinsic,acetylcholine,predicted,47.647621532307156,FALSE,FALSE,TRUE
+VNC2_IN09A092_IN09A057,banc,banc,tibia flexor\nMNs,tibia_flexor;accessory_tibia_flexor_A,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,68.62770675710931,FALSE,FALSE,TRUE
+EN1_AN05B096,banc,banc,afferents\n(leg),SNta18;SNta14;SNta04;SNta11;SNpp32,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+EN1_AN05B096,banc,banc,AN05B096,AN05B096,focus,intrinsic,acetylcholine,predicted,,FALSE,FALSE,TRUE
+EN1_AN05B096,banc,banc,AN05B097,AN05B097,focus,intrinsic,acetylcholine,predicted,,FALSE,FALSE,TRUE
+EN1_AN05B096,banc,banc,DNg22,DNg22,relay,intrinsic,,literature: no fast transmitter named,99.6521436646665,TRUE,FALSE,TRUE
+EN1_AN05B096,banc,banc,l_NSC_CRZ\n(brain),l_NSC_CRZ,effector,efferent,,literature: no fast transmitter named,99.86955387424993,TRUE,FALSE,TRUE
+EN1_AN05B096,banc,banc,EN27X010\n(cord),EN27X010,effector,efferent,acetylcholine,predicted,99.8608574658666,TRUE,FALSE,TRUE
+EN2_ANXXX202,banc,banc,sensory\n(enteric),ENS5;ENS4;ENS3,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+EN2_ANXXX202,banc,banc,aorta sensory\nneurons,CB0991,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+EN2_ANXXX202,banc,banc,ANXXX202,ANXXX202;ANXXX202_a;ANXXX202_b;ANXXX202_c,focus,intrinsic,glutamate,predicted,,FALSE,FALSE,TRUE
+EN2_ANXXX202,banc,banc,m_NSC_DMS\n(brain),m_NSC_DMS,effector,efferent,,literature: no fast transmitter named,99.98260718323333,TRUE,FALSE,TRUE
+EN2_ANXXX202,banc,banc,ABLK\n(cord),EFFabg36;EFFabg37;EFFabg38,effector,efferent,,predicted: members disagree,98.31289677363249,TRUE,FALSE,TRUE
+EN2_ANXXX202,banc,banc,motor neurons\n(cord),ENXXX226;MN13;MNxm03;EFFabg11;EFFabg12;EFFabg27;EFFabg33;EFFabg34;MNad53;hi1 MN,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,86.27271936690147,TRUE,FALSE,TRUE
+EN3_DNp58,banc,banc,sensory\n(enteric),ENS4;ENS5,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+EN3_DNp58,banc,banc,aorta sensory\nneurons,CB0991,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,TRUE,TRUE
+EN3_DNp58,banc,banc,DNp58,DNp58,focus,intrinsic,,predicted: connectomes disagree,76.97191060092182,FALSE,FALSE,TRUE
+EN3_DNp58,banc,banc,m_NSC_DMS\n(brain),m_NSC_DMS,effector,efferent,,literature: no fast transmitter named,99.98260718323333,TRUE,FALSE,TRUE
+EN3_DNp58,banc,banc,ABLK\n(cord),EFFabg44;EFFabg49;EFFabg48;EFFabg45;EFFabg36,effector,efferent,,predicted: members disagree,98.31289677363249,TRUE,FALSE,TRUE
+EN3_DNp58,banc,banc,motor neurons\n(cord),EFFabg11;MNad53,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,83.13766414470822,TRUE,FALSE,TRUE
+VNC3_INXXX390,banc,banc,abdominal\nafferents,SNabg30;SNabg24;SNabg22,sensor,afferent,acetylcholine,class rule: sensory afferents are cholinergic,,FALSE,FALSE,TRUE
+VNC3_INXXX390,banc,banc,IN02A054,IN02A054,relay,intrinsic,glutamate,predicted,61.09226889294721,FALSE,FALSE,TRUE
+VNC3_INXXX390,banc,banc,INXXX390,INXXX390,focus,intrinsic,gaba,predicted,87.09452995912687,TRUE,FALSE,TRUE
+VNC3_INXXX390,banc,banc,abdominal MNs,EFFabg29;EFFabg30;EFFabg31,effector,efferent,glutamate,class rule: motor neurons are glutamatergic,91.30359161666232,TRUE,FALSE,TRUE

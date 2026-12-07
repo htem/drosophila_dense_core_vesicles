@@ -4,7 +4,7 @@
 ########################################################################
 #
 # INPUT   data/derived/compartment/compartment_measure_{fafb,banc}.csv.gz  (R/process/compartment_shares_measure.R on O2:
-#         one row per root with >= 1 NP-DCV on the final call -- FAFB fafbcellcore3 cut033 is_np, BANC banccellcore3)
+#         one row per root with >= 1 NP-DCV on the triage NP-DCV call, settings/np_dcv_source.csv)
 #         Super class / cell type / flow from the UNFILTERED meta feathers (never look annotation up in
 #         a table already filtered on annotation): FAFB fafb.meta.cache (fafb_783_meta.feather, 144,837 roots), BANC
 #         banc.cache.path (banc_888_annotations_cache.feather, 188,508 roots). A root absent from the feather is `not in meta`; one with no super class `unannotated`.
@@ -49,6 +49,10 @@ if (nrow(err)) warning(nrow(err), " roots ended in an R error on O2 and are coun
                        paste(head(unique(err$status), 3), collapse = " | "))
 meta[, in_meta := TRUE]
 m <- merge(m, meta, by = c("dataset", "id"), all.x = TRUE)
+# SKELETON USE RULE (R/startup/skeleton_source.R), per-cable scope: compartments are skeleton labels, so BANC neurons whose skeleton
+# is for cell-body / whole-cell measures only leave every arm (the line goes into compartment_checks.csv)
+source("R/startup/skeleton_source.R")
+m <- skeleton_use_drop(m, "per_cable", what = "compartment_shares"); SKEL_USE_LINE <- skeleton_use_line(m); SKEL_USE_N <- attr(m, "skeleton_excluded")$n_neurons
 m[is.na(super_class) | super_class == "", super_class := ifelse(is.na(in_meta), "not in meta", "unannotated")]
 m[, skel := status == "ok"]
 for (v in grep("^n_|^pools_|^cable_", names(m), value = TRUE)) m[is.na(get(v)), (v) := 0]
@@ -147,6 +151,8 @@ for (ds in c("fafb", "banc")) {
               suppressWarnings(max(abs(r$n_all - r$n_comp), na.rm = TRUE)), NA),
     note = c("", "", "", "", sprintf("%s / %s", sum(r$n_all), sum(r$n_comp, na.rm = TRUE))))
 }
+chk[[length(chk) + 1]] <- data.table(dataset = "banc", check = "skeleton use rule: BANC neurons dropped",
+                                     value = SKEL_USE_N, note = SKEL_USE_LINE)
 chk <- rbindlist(chk)
 
 dir.create(DIR, showWarnings = FALSE)

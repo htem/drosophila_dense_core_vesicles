@@ -181,7 +181,7 @@ EIS_MIN_N <- 1L   # every type with at least one scored neuron is drawn; see .ei
   nodcv <- sum(is.na(n$banc_soma_dcv_density))
   if (nodcv)
     message("  ", nodcv, " of ", nrow(n), " efferent neurons carry NO soma DCV score and are ",
-            "dropped (no in-volume soma / not scored); they are counted in the sidecar.")
+            "dropped (no in-volume cell body / not scored); they are counted in the sidecar.")
   attr(n, "n_no_dcv") <- nodcv
   n
 }
@@ -439,17 +439,17 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
           legend.location = "plot", legend.justification = "left",
           legend.position.inside = c(0.01, 0.99), legend.justification.inside = c(0, 1),
           legend.key.width = grid::unit(.pu(10), "pt")) +
-    labs(title = "Somatic DCV density separates known endocrine from known motor efferents, and the fitted cut flags the rest",
+    labs(title = "Cell body DCV density separates known endocrine from known motor efferents, and the fitted cut flags the rest",
          subtitle = sprintf(paste(
-           "One point per efferent CELL TYPE, at the median somatic DCV density (all DCVs) of its neurons.",
+           "One point per efferent CELL TYPE, at the median cell body DCV density (all DCVs) of its neurons.",
            "Known: %d motor and %d visceral or circulatory types with retained LIGHT-MICROSCOPY evidence;",
            "medians %.4f and %.4f, Mann-Whitney p = %.2g, AUC = %.3f. The dashed line is a cut FITTED on",
-           "the known types on all-DCV soma density (%.4f, Youden J), not the paper's NP-DCV threshold. Other: %d efferent types",
+           "the known types on all-DCV cell body density (%.4f, Youden J), not the paper's NP-DCV threshold. Other: %d efferent types",
            "with no such evidence, colored by the side of the cut they fall on; of the %d whose MANC name",
            "begins MN, %d lie above it, %d of them types BANC still calls motor. Above the line is a flag",
            "for review, not a re-labeling: %d of %d known motor types also lie above it. Named: the types",
-           "above the cut that BANC still calls motor (bold, DCV-rich: type median soma NP-DCV density above the",
-           "NP-DCV threshold). Dotted lines, percentiles of all-DCV soma density over every scored BANC neuron."),
+           "above the cut that BANC still calls motor (bold, DCV-rich: type median cell body NP-DCV density above the",
+           "NP-DCV threshold). Dotted lines, percentiles of all-DCV cell body density over every scored BANC neuron."),
            sk$n_motor_ct, sk$n_vc_ct, sk$med_motor, sk$med_vc, sk$p, sk$auc, thr,
            su$n_ct, su$mn_ct, su$mn_above_ct, su$mn_above_motorclass_ct,
            sk$motor_above, sk$n_motor_ct),
@@ -511,7 +511,7 @@ build_efferent_identity_split_panels <- function() {
 
   write_stat_sidecar(
     link("soma_dcv_efferent_known_split_banc"),
-    "Somatic DCV density: light-microscopy-known motor against known visceral efferents (BANC)",
+    "Cell body DCV density: light-microscopy-known motor against known visceral efferents (BANC)",
     c("Producer: R/figures/panels_efferent_identity_split.R",
       paste0("Evidence: ", EIS_LM, " (python/influence/efferent_lm_evidence.py), column evidence_class"),
       paste0("Roster:   ", EIS_EFF, " (python/influence/efferent_cns_output.py), PSn_u pooled onto PSn"),
@@ -563,7 +563,7 @@ build_efferent_identity_split_panels <- function() {
       sprintf("  %d of %d known motor types (%.0f%%) are above it, and %d of %d known visceral types",
               pm_above, sb$n_motor_ct, 100 * pm_above / sb$n_motor_ct, pv_above, sb$n_vc_ct),
       # both on soma NP-DCV density, the threshold's own metric
-      sprintf("  are above it -- it lands at %s; the known-motor MEDIAN soma NP-DCV density is %.5f.",
+      sprintf("  are above it -- it lands at %s; the known-motor MEDIAN cell body NP-DCV density is %.5f.",
               if (is.na(paper_thr)) "NA" else sprintf("%.5f", paper_thr),
               stats::median(b$dcv_np[b$evidence_class == "lm_motor"], na.rm = TRUE)),
       "Against the FITTED cut:",
@@ -607,7 +607,7 @@ build_efferent_identity_split_panels <- function() {
 
   write_stat_sidecar(
     link("soma_dcv_efferent_unknown_split_banc"),
-    "Somatic DCV density of efferents with NO light-microscopy evidence, MANC MN* names marked (BANC)",
+    "Cell body DCV density of efferents with NO light-microscopy evidence, MANC MN* names marked (BANC)",
     c("Producer: R/figures/panels_efferent_identity_split.R",
       "Same axis, same unit and the SAME FITTED CUT as soma_dcv_efferent_known_split_banc",
       "(fitted there on the light-microscopy-known types, applied here unchanged, so these",

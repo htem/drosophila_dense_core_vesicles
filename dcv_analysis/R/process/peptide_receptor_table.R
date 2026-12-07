@@ -1,9 +1,9 @@
 ########################################################################
-#### Supplemental Data 5: neuropeptide -> receptor pairs, cited     ####
+#### Table S4: neuropeptide -> receptor pairs, cited     ####
 ########################################################################
 #
-# Supplemental Data 5: cited neuropeptide -> receptor pairs (the receptor counterpart of the
-# neuropeptide sheet, Supplemental Data 3; also scored by python/single_cell/autocrine_peptide_receptor.py, S6b).
+# Table S4: cited neuropeptide -> receptor pairs (the receptor counterpart of the
+# neuropeptide sheet, Table S3; also scored by python/single_cell/autocrine_peptide_receptor.py, S6b).
 # Edit the source, data/reference/peptide_receptor_pairs.csv, not this script: it only selects, renames
 # and orders, and strips project-internal sentences from `note` to make the public `comment`.
 # Output: data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pairs.csv
@@ -28,8 +28,8 @@ OUT <- "data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pair
   }, character(1), USE.NAMES = FALSE)
 }
 
-main <- function() {
-  d <- peptide_receptor_pairs()
+main <- function {
+  d <- peptide_receptor_pairs
   need <- c("evidence", "citation", "pmid", "doi", "reference")
   miss <- setdiff(need, names(d))
   if (length(miss)) stop("peptide_receptor_table: settings table lacks ", paste(miss, collapse = ", "))
@@ -50,4 +50,4 @@ main <- function() {
   invisible(out)
 }
 
-if (sys.nframe() == 0L) main()
+if (sys.nframe == 0L) main

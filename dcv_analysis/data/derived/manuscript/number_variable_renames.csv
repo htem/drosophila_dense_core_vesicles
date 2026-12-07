@@ -114,7 +114,7 @@ f3alpn_xie_snpf_pct,al_pn_xie_snpf_pct,token f3alpn -> al_pn
 f3alpn_xie_tk_pct,al_pn_xie_tk_pct,token f3alpn -> al_pn
 f3bands_types_fafb,band_oe_core_types_fafb,override
 f3c_enr_axon_banc,al_enr_axon_banc,token f3c -> al
-f3c_enr_axon_fafb,al_enr_axon_fafb,token f3c -> al
+f3c_enr_axon_fafb,compartment_np_enrichment_axon_fafb,override
 f3c_enr_dendrite_banc,al_enr_dendrite_banc,token f3c -> al
 f3c_enr_dendrite_fafb,al_enr_dendrite_fafb,token f3c -> al
 f3c_enr_linker_banc,al_enr_linker_banc,token f3c -> al
@@ -122,7 +122,7 @@ f3c_enr_linker_fafb,al_enr_linker_fafb,token f3c -> al
 f3c_enr_primary_neurite_banc,al_enr_primary_neurite_banc,token f3c -> al
 f3c_enr_primary_neurite_fafb,al_enr_primary_neurite_fafb,token f3c -> al
 f3c_enr_soma_banc,al_enr_soma_banc,token f3c -> al
-f3c_enr_soma_fafb,al_enr_soma_fafb,token f3c -> al
+f3c_enr_soma_fafb,compartment_np_enrichment_cell_body_fafb,override
 f3c_np_axon_banc,al_np_axon_banc,token f3c -> al
 f3c_np_axon_fafb,al_np_axon_fafb,token f3c -> al
 f3c_np_dendrite_banc,al_np_dendrite_banc,token f3c -> al
@@ -169,7 +169,7 @@ f3c_vol_dendrite_banc,al_vol_dendrite_banc,token f3c -> al
 f3c_vol_dendrite_fafb,al_vol_dendrite_fafb,token f3c -> al
 f3c_vol_linker_banc,al_vol_linker_banc,token f3c -> al
 f3c_vol_linker_fafb,al_vol_linker_fafb,token f3c -> al
-f3c_vol_neurons_banc,al_vol_neurons_banc,token f3c -> al
+f3c_vol_neurons_banc,compartment_volume_neurons_banc,override
 f3c_vol_neurons_fafb,al_vol_neurons_fafb,token f3c -> al
 f3c_vol_primary_neurite_banc,al_vol_primary_neurite_banc,token f3c -> al
 f3c_vol_primary_neurite_fafb,al_vol_primary_neurite_fafb,token f3c -> al

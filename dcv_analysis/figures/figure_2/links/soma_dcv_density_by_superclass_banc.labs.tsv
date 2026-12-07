@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"BANC: visceral / circulatory and motor neurons carry the most somatic DCV"
-"subtitle"	"Kernel density estimate per super class, over soma NP-DCV density (NP-DCV volume per soma volume: soma DCV density times the neuron's triage NP share), one curve per super class. Dotted lines mark the 1st, 50th, 95th and 99th percentiles of the whole distribution. Colour encodes super class (settings/paper_colours.csv; key on the panel). The colored tag top right names the dataset. Dashed: the NP-DCV threshold (the DCV-rich cut)."
+"title"	"BANC: visceral / circulatory and motor neurons carry the most cell body DCV"
+"subtitle"	"Kernel density estimate per super class, over cell body NP-DCV density (NP-DCV volume per cell body volume: cell body DCV density times the neuron's triage NP share), one curve per super class. Dotted lines mark the 1st, 50th, 95th and 99th percentiles of the whole distribution. Colour encodes super class (settings/paper_colours.csv; key on the panel). The colored tag top right names the dataset. Dashed: the NP-DCV threshold (the DCV-rich cut)."
 "caption"	

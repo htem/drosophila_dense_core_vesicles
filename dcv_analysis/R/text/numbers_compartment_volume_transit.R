@@ -12,6 +12,13 @@ if (.fcg_isolated) {
 local({
   put <- function(n, v, desc) df <<- add_row(df, n, v, "auto", desc)
   pc <- function(v) sprintf("%.1f%%", 100 * v); f2 <- function(v) sprintf("%.2f", v); big <- function(v) format(v, big.mark = ",", trim = TRUE)
+  sg <- function(v, d) sub("\\.$", "", trimws(formatC(signif(v, d), format = "fg", digits = d, flag = "#")))   # d significant figures, trailing zero kept
+  interval <- function(lo, hi) {   # "lo-hi" with an en dash at two significant figures; three when two would print both ends
+    # alike, or would print an end as 1.0 (no enrichment) although the interval excludes 1
+    d <- if (sg(lo, 2) == sg(hi, 2) || ((lo > 1 || hi < 1) && "1.0" %in% c(sg(lo, 2), sg(hi, 2)))) 3 else 2
+    list(text = paste0(sg(lo, d), "\u2013", sg(hi, d)),
+         digits_words = if (d == 2) "two significant figures" else "three significant figures, because at two the two ends are the same or an end of an interval that excludes 1 is printed as 1.0")
+  }
   fv <- "data/derived/compartment/compartment_volume.csv"
   if (file.exists(fv)) {
     V <- utils::read.csv(fv, stringsAsFactors = FALSE); src <- sprintf("%s (R/analysis/compartment_volume.R).", fv)
@@ -22,8 +29,14 @@ local({
         r <- v[v$category == cg, ]
         put(sprintf("f3c_vol_%s_%s", cg, ds), pc(r$volume_share), paste0(D, ": ", cg, " share of cell volume (soma = soma-export cytoplasm; neurites = ", if (!is.null(r$volume_method) && grepl("^exact", r$volume_method)) "truncated-cone sum over the skeleton" else "cable x pi r_med^2, an estimate", "). Results. ", src))
         put(sprintf("f3c_np_%s_%s", cg, ds), pc(r$np_share), paste0(D, ": ", cg, " share of NP-DCVs, same neurons. Results.", src))
-        put(sprintf("f3c_enr_%s_%s", cg, ds), sprintf("%s [%s, %s]", f2(r$enrichment), f2(r$enrichment_lo), f2(r$enrichment_hi)),
-            paste0(D, ": ", gsub("_", " ", cg), " enrichment of NP-DCVs, the ", gsub("_", " ", cg), "'s share of whole-cell NP-DCVs divided by its share of cell volume, pooled over neurons with skeleton radii and a soma volume, with 95% bootstrap interval over neurons in brackets. Results."))
+        enr_name <- sprintf("f3c_enr_%s_%s", cg, ds)
+        enr_what <- paste0(D, ": ", gsub("_", " ", cg), " enrichment of NP-DCVs, the ", gsub("_", " ", cg), "'s share of whole-cell NP-DCVs divided by its share of cell volume, pooled over neurons with skeleton radii and a soma volume")
+        put(enr_name, sg(r$enrichment, 2), paste0(enr_what, ", to two significant figures; its 95% bootstrap interval is in the row of the same name ending _ci (soma and axon). Results."))
+        if (cg %in% c("soma", "axon")) {   # the two compartments the text reports; the interval goes in the legend, never in Results
+          iv <- interval(r$enrichment_lo, r$enrichment_hi)
+          put(paste0(if (exists(".rename_map") && !is.na(.rename_map[enr_name])) .rename_map[[enr_name]] else enr_name, "_ci"), iv$text,
+              paste0(enr_what, ": 95% bootstrap interval over neurons (1,000 resamples of neurons, R/analysis/compartment_volume.R), as low\u2013high, to ", iv$digits_words, ". Figure legend."))
+        }
       }
     }
   } else warning("numbers_compartment_volume_transit: ", fv, " ABSENT -- 3c rows SKIPPED", call. = FALSE)

@@ -1,6 +1,6 @@
-Figure 7a: toy network, drive reallocated when a DCV-rich modulator raises its partner's gain
----------------------------------------------------------------------------------------------
-Date: 2026-11-14 11:26:55
+Toy network: drive reallocated when a DCV-rich modulator raises its partner's gain
+----------------------------------------------------------------------------------
+Date: 2026-12-01 19:02:39
 
 Same model as the figure (input-normalized W, one channel driven at a time, the other silenced), on a 6-node
 feedforward graph (R/figures/panels_neuromod_realloc.R .f7_toy): green -> Ig -> readout, blue -> Ib -> readout; the

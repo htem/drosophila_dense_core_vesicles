@@ -1,65 +1,37 @@
-Figure S11. Where DCVs sit along the arbor, at antennal-lobe synapses and by partner cell type. Related to Figure 3.
+Figure S11. DCV fusion and probable multivesicular bodies. Related to Figure 3.
 
-(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each
-placement class sits. (d) DCV placement follows cable caliber. (e-g) The antennal lobe, a
-projection neuron (gray: its DCVs in placement classes enriched in DCV-poor neurons), and DCVs
-in every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled
-fold, by distance band, robustness, distance profile around the T-bar point in each connectome,
-and by glomerulus. (m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.
-(h-m) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse
-analyses: their axons leave the dataset, so their own presynapses are incomplete (these
-cohorts, antennal-lobe neurons and LHPV6q1, contain none).
+(A-D) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a
+SIFa cell body process, and s-LNv fusion sites by distance from the presynapse. (E) Candidate
+multivesicular bodies.
 
-(a) Primary-neurite load is a reproducible property of a cell type. Every cell type; geometric
-means; dashed: equal density; magenta: types of e (neurosecretory from BANC).
+(A) Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv neurons. Locator,
+the neuron and the five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, the neuron's
+FlyWire v783 outline; arrows, the pore. Sites 4 and 5: a vesicle at the membrane, the opening
+not resolved.
 
-(b)
+(B) The terminal arbor around sites 1-3 of (A) (the two s-LNv neurons of Figure 3L): NP-DCVs
+(magenta), omega (fusion) profiles (black dots) and docked DCVs (open circles) from CATMAID
+annotations; sites ringed and numbered as in (A); scale bar 5 µm.
 
-(c) Where in the neuron placement classes sit. FAFB whole-cell NP-DCVs (156,754,674 in the 11
-NP classes, in 125,161 neurons with a compartment-labeled skeleton and >= 100 detections), each
-assigned to its neuron's soma box or nearest skeleton node, and scored for distance along the
-arbor to the neuron's own synapses. Color: log2 observed / expected, squished at 2-fold; each
-class against the class-blind share of NP-DCVs in the same neurons, so the expectation is built
-WITHIN neurons and non-NP detections do not enter it. Near presynapse: within 1 µm of an own
-presynapse, efferent neurons excluded (155; their axons leave the volume); far from
-postsynapse: further than that neuron's median. Dot: the same sign in >= 60% of neurons
-carrying the class. Left and right hemispheres agree, r = 0.997 over every class x compartment.
+(C) An omega profile in a SIFa (DNc01) cell body process, 5.4 µm past the cell body surface
+(FAFB): locator and two consecutive sections.
 
-(d) DCV placement follows cable caliber, not branch order or distance from the soma. Rate of
-DCVs AT the neuron's own presynapses in five bins of each axis (radius and distance:
-equal-cable quintiles of the cohort; Strahler: orders 1 to 5+; normalized order: steps of 0.2),
-relative to each neuron's average. Numbers under the curves are each bin's median value, axon
-and dendrite. Caliber dominates: 53-fold across caliber bins in the axon and 62-fold in the
-dendrite, against 2.8- and 2.4-fold for branch order and 2.3- and 2.4-fold for distance from
-the soma. Normalizing branch order per neuron changes nothing (2.6- and 2.1-fold) because
-WITHIN a neuron the normalized and raw orders are a monotone transform of each other. Only the
-pool at the neuron's own presynapses is drawn; the leftover pool behaves the same on this axis.
-Trunk cable is excluded. Efferent neurons (motor, neurosecretory, other efferent) are excluded:
-their axons leave the dataset, so their own presynapses are incomplete.
+(D) s-LNv fusion sites, docked DCVs and NP-DCVs by distance from the presynapse, against
+caliber-matched cable (FAFB; 7 neurons, 59 fusion sites, 89 docked DCVs, 13,422 NP-DCVs).
+Observed / expected against positions on the same neuron in the same compartment x
+caliber-decile stratum; pooled, 95% bootstrap CI over neurons; small points, neurons. s-LNv
+neurons are not efferent, so the paper's efferent exclusion for presynapse analyses removes
+none here.
 
-(e)
-
-(f)
-
-(g) Local neurons are the densest and most variable. Box, quartiles; whiskers 1.5 IQR; diamond,
-mean; cross, Somhegyi 2018 DM6 class mean.
-
-(h) At the PN dendrite, receptor-neuron synapses carry more DCV load; at the axon, Kenyon-cell
-synapses do. Within each PN: load (λ 250 nm) at its T-bars onto the class ÷ at its other T-bars
-in that compartment; 95% CI over PNs.
-
-(i) In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their DCV
-excess within 0.2 µm of the T-bar. Class-level AL connections with a fold excluding 1 in both
-connectomes in at least one band; dot = 95% CI excludes 1 in that connectome; a. / d.,
-presynaptic axon / dendrite; †, fewer than 10 presynaptic neurons in at least one connectome
-(mPN d.: 11 FAFB, 9 BANC).
-
-(j) Robustness of the RN preference within 0.2 µm of the T-bar.
-
-(k)
-
-(l)
-
-(m) LHPV6q1 loads some partner types with DCVs more than others. LHPV6q1.
+(E) Candidate multivesicular bodies (MVBs) that the BANC mitochondria model labels as
+mitochondria. Top, a dense body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC
+720575941470714891; voxel 122894, 18141, 3840 at 4 x 4 x 45 nm), in six consecutive 45 nm
+sections. It has dense, untextured content and no cristae, small clear vesicles lie beside it,
+and the mitochondria model labels its interior in the first four of these sections; the label
+ends before the body does. Arrows from the upper right mark the body; arrows from the lower
+left, a mitochondrion with cristae, for comparison. Bottom, six further candidates in two
+insulin-producing cells (m_NSC_DILP), one section each; the model labels five of them. Electron
+microscopy at 8 nm per pixel; amber, host cell outline; scale bar, 200 nm. We suspect these
+bodies are MVBs or lysosomes; their identity is not confirmed.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

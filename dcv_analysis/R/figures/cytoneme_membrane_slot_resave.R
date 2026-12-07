@@ -3,8 +3,8 @@
 # figure_3_supplement_membrane() (membrane apposition and fusion) in R/figures/assemble_manuscript.R.
 # Each producer keeps its own default save; this script only re-saves the panels whose page slot differs from it, at the
 # 0.625 house scale, so the page draws them at full size (no PANEL SHRUNK). Sidecars (_stats.txt) are the producers'.
-#   cytoneme page (24-col grid): a score at its producer slot, shorter x title; b apposition matrix 12/24 x 2.2 in (producer 14/24 x 1.8); d CB2919 soma contact 9/24 (10/24);
-#                                e contact EM as a 2-column grid, one contact per row, 9/24 (a 14/24 strip)
+#   cytoneme page (24-col grid): a score at its producer slot, shorter x title; b apposition matrix 12/24 x 2.2 in (producer 14/24 x 1.8); d cell body contact meshes 10/24 x 2.0 in (producer 1.8);
+#                                e contact EM as a 2-column grid, one contact per row, 10/24 x 3.1 in (a 14/24 strip)
 #   fusion page (S12, 28-col grid): d s-LNv_b fusion bands 14/28 x 1.37 in,
 #   under c (the SIFa omega panel, 1.11 in) so the pair is as tall as b (the omega zoom, 2.58 in, re-saved by placement_slot_resave.R "i").
 #   The membrane-apposition producers are kept for the ground-truth work; their panels are on no page.
@@ -16,12 +16,15 @@ S11P <- 0.625
 
 if ("contacts" %in% args) {
   source("R/figures/panels_cytoneme_contacts.R")
-  save_panel(panel_cytoneme_contact_em(ncol = 2), "cell_dcv_s11_cytoneme_contact_em_fafb", house_w(9 / 24 * PAGE_W), 4.2 / S11P,
-             fig = "figure_3", h_main = 4.2 / S11P)
-  v <- panel_cb2919_soma_contact(labels_above = TRUE)   # names above the meshes (they sat on them at 9/24)
-  save_panel(v$p, "cell_dcv_s11_cb2919_soma_contact_fafb", house_w(9 / 24 * PAGE_W), 1.8 / S11P, fig = "figure_3", h_main = 1.8 / S11P)
+  build_cytoneme_contact_panels()   # the producer first: it writes the three sidecars (a re-save alone left the old ones beside new panels)
+  # the matrix right after its producer (whose last save it is): re-saved after the EM and mesh slots, its panel was more than
+  # 10 min newer than its sidecar and check_npdcv_sidecars.py read the sidecar as stale
   save_panel(panel_cytoneme_apposition_matrix(M = .csc_matrix()), "cell_dcv_s11_cytoneme_apposition_matrix_fafb",
              house_w(12 / 24 * PAGE_W), 2.2 / S11P, fig = "figure_3", h_main = 2.2 / S11P)   # 2.2 in: its x axis meets a's
+  save_panel(panel_cytoneme_contact_em(ncol = 2), "cell_dcv_s11_cytoneme_contact_em_fafb", house_w(10 / 24 * PAGE_W), 3.1 / S11P,
+             fig = "figure_3", h_main = 3.1 / S11P)
+  v <- panel_cytoneme_soma_contact_meshes(labels_above = TRUE)   # names above the meshes (they sat on them at this width)
+  save_panel(v$p, "cell_dcv_s11_cb2919_soma_contact_fafb", house_w(10 / 24 * PAGE_W), 2.0 / S11P, fig = "figure_3", h_main = 2.0 / S11P)
 }
 
 if ("score" %in% args) {   # a: the producer's x title ran past the 12/24 cell; same panel, shorter one-line title
@@ -30,7 +33,7 @@ if ("score" %in% args) {   # a: the producer's x title ran past the 12/24 cell; 
   # the named-type ticks: names in two rows (DNc above, clock neurons below), DNc in ink, clock neurons in the
   # clock colour, so the BANC names do not crowd.
   k <- which(vapply(p$layers, function(l) inherits(l$geom, "GeomTextRepel") && "cell_type" %in% names(l$data) &&
-                      any(c("DNc01", "s-LNv_b") %in% l$data$cell_type), FALSE))
+                      any(c("DNc01", "s-LNv") %in% l$data$cell_type), FALSE))
   stopifnot(length(k) == 1)
   RL <- p$layers[[k]]$data
   RL$row <- ifelse(grepl("^DNc", RL$cell_type), "dnc", "clock"); RL$y_lab <- ifelse(RL$row == "dnc", 0.30, 0.11)
@@ -44,15 +47,15 @@ if ("score" %in% args) {   # a: the producer's x title ran past the 12/24 cell; 
   for (j in k2) p$layers[[j]]$geom_params$max.overlaps <- Inf
   ylim <- 10^p$scales$get_scales("y")$limits
   p <- suppressMessages(p +
-    ggplot2::scale_x_continuous("soma-process score (log2, vs matched neurons)", breaks = seq(-8, 8, 2), labels = house_minus) +   # true minus
+    ggplot2::scale_x_continuous("cell-body-process score (log2, vs matched neurons)", breaks = seq(-8, 8, 2), labels = house_minus) +   # true minus
     ggplot2::scale_y_log10("neurons", limits = c(0.07, ylim[2]), breaks = c(1, 10, 100, 1000, 10000),
                            labels = c("1", "10", "100", "1,000", "10,000")) +
     ggplot2::scale_colour_manual(values = c(DNc01 = house_col("ink"), DNc02 = house_col("ink"),
-                                            `s-LNv_b` = paper_col("clock"), `l-LNv` = paper_col("clock")), guide = "none"))
+                                            `s-LNv` = paper_col("clock"), `l-LNv` = paper_col("clock")), guide = "none"))
   save_panel(p, "cell_dcv_s11_cytoneme_neuron_score_combined", house_w(12 / 24 * PAGE_W), 2.1 / S11P, fig = "figure_3", h_main = 2.1 / S11P)
 }
 
-if ("fusion" %in% args) {   # S12d: the s-LNv_b fusion bands at 14/28 x 1.37 in (b's height less c's and one row gap)
+if ("fusion" %in% args) {   # S12d: the s-LNv fusion bands at 14/28 x 1.37 in (b's height less c's and one row gap)
   # The producer (R/figures/panels_presyn_loading.R) writes ten panels and saves this one at 3/12. Only its setup (the lines
   # before the r1 header) and its self-contained fusion block (from "FLOOR <- 1 / 8" to this stem's sidecar) are replayed,
   # with saves limited to this stem: its other assets are on no page and are not rewritten. The wrappers are closures, so

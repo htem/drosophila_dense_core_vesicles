@@ -1,0 +1,12 @@
+{
+  "w_in": 6.2156,
+  "h_in": 3.3,
+  "left": 0.166,
+  "right": 6.0495,
+  "top": 0.2169,
+  "bottom": 3.0831,
+  "n_panels": 6,
+  "x_axis": false,
+  "asset": "cell_dcv_neurohemal_meshes_banc",
+  "units": "inches; left/right from the left edge, top/bottom from the top edge, at the saved w x h"
+}

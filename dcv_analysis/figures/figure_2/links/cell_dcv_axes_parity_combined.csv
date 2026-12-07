@@ -1,12 +1,12 @@
 setting,banc,fafb,same,reason
 population,"primary neurite + linker, NP classes, below CCV cut, DCV-rich neurons, >= 20 DCVs",same,True,
-store,/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/banc,/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/fafb,False,each dataset's own step-2p store; FAFB is the rebuild with its efferents split (§717)
-metric-class fit,banccellcore3,fafbcellcore3,False,"separate fits (ASB, §713); only the NP call uses them, under one rule"
+store,$DCV_SSL_DATA1/fig2_final/pop/banc,$DCV_SSL_DATA1/fig2_final/pop/fafb,False,each dataset's own step-2p store; FAFB is the rebuild with its efferents split
+metric-class fit,banccellcore3,fafbcellcore3,False,"separate fits (ASB); only the NP call uses them, under one rule"
 DCVs drawn,2143679,4537500,False,measured
 neurons,7264,7815,False,measured
 cell types,1951,1843,False,measured
 "DCVs per type, median",562.0,874.0,False,measured
-midline neurons' rows removed,0,101172,False,"side center, no homolog; none in BANC (§725b)"
+midline neurons' rows removed,0,101172,False,"side center, no homolog; none in BANC"
 two-sided cell types,1420,1814,False,measured
 BANC-FAFB shared types,1105,1105,True,BANC on pooled fafb_cell_type
 two-sided in both and shared,791,791,True,

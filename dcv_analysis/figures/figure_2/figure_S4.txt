@@ -1,0 +1,22 @@
+Figure S4. Neuropeptidergic cell types matched between light microscopy and the connectomes. Related to Figure 2.
+
+Each row is one neuropeptide: the cell types matched to it, drawn on the neuropil, and the
+light-microscopy image they were matched to. Matches by M. Zandawala's lab (driver lines,
+recorded as transgenic evidence, confidence 3, in the ground truth), except the BANC CCHa1 row:
+a CCHa1-M nerve-cord image (Deng et al. 2019) that we match to AN05B100. Neurons are drawn in
+gray from their meshes, with their whole-cell DCV detections on top (a uniform subsample, at
+most 7,551 per row). Only NP-DCVs, the DCVs the triage network calls neuropeptidergic, are
+drawn (Methods). Where a row has two types, the first is dark gray with amber DCVs and the
+second light gray with blue DCVs; a dot before each type name gives its DCV color. (A) FAFB,
+brain. (B) BANC: the nerve cord alone, or brain and nerve cord where a neuron reaches the
+brain. One scale per column (scale bar, 100 µm). DCV-rich cell types are named in bold.
+Circles: one EM section through the cell body of one neuron of the row's first cell type, with
+that neuron's neuropeptidergic DCVs in amber (scale bar, 500 nm). Light-microscopy images: GFP
+(green) driven in each peptide's cells, neuropil (blue) where shown; scale bars, 50 µm.
+
+(A) FAFB: neuropeptidergic cell types matched to light microscopy, with their neuropeptidergic
+DCVs.
+
+(B) BANC: the same, for cell types in the nerve cord.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

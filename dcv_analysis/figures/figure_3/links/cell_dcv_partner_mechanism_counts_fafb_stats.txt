@@ -1,14 +1,14 @@
 How each DCV-rich presynaptic type separates its partners (FAFB v2)
 -------------------------------------------------------------------
 
-Date: 2026-11-29 12:18:34
+Date: 2026-12-06 00:58:02
 Producer: R/figures/panels_within_neuron_placement.R
 
 722 testable types.
 
 partner identity only        permissive   13   (one criterion; the word is kept for numbers.R's parser)
-both routes                  permissive    5   (one criterion; the word is kept for numbers.R's parser)
-axon/dendrite split only     permissive  148   (one criterion; the word is kept for numbers.R's parser)
+both routes                  permissive    7   (one criterion; the word is kept for numbers.R's parser)
+axon/dendrite split only     permissive  146   (one criterion; the word is kept for numbers.R's parser)
 no detectable preference     permissive  556   (one criterion; the word is kept for numbers.R's parser)
 
 Compartment route available in 201 types (>= 50 synapses in each compartment and >= half the

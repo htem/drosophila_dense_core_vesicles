@@ -1,4 +1,4 @@
-#' Somatic DCV density against DCV load at the presynapse -- figure 1 (j)
+#' Somatic DCV density against DCV load at the presynapse -- Figure 1(L)
 #'
 #' Correlation between soma DCV density and DCVs at the presynapse, on the idea of figure 3 (DCV density
 #' relative to presynapses) but not on the same neurons; the recipe is the one that gives the highest correlation.
@@ -124,15 +124,15 @@ panel_soma_vs_presyn_dcv <- function(st) {
     ggplot2::scale_y_log10(labels = .hx_log_labels) +
     .hx_logticks() +
     ggplot2::labs(
-      title = "Somatic vesicle load predicts how much cargo reaches the release sites",
+      title = "Cell body vesicle load predicts how much cargo reaches the release sites",
       subtitle = sprintf(paste(
         "One point per FAFB cell type with %d or more scored neurons (%s types). x, the type's",
-        "median soma NP-DCV density; y, its median number of whole-cell DCV detections per",
+        "median cell body NP-DCV density; y, its median number of whole-cell DCV detections per",
         "presynapse. Black, the log-log fit (slope %.2f); gold-brown dashed, the NP-DCV threshold.",
         "Spearman %.2f across types and %.2f per neuron. Kenyon cells (%s types, %s neurons) are",
         "dark gray: they sit %s the fit (median residual %+.2f against %+.2f for every other",
-        "type), i.e. they carry more cargo at their presynapses than their somatic load predicts,",
-        "which is the axonal-loading exception the somatic model cannot see. A distance-weighted",
+        "type), i.e. they carry more cargo at their presynapses than their cell body load predicts,",
+        "which is the axonal-loading exception the cell body model cannot see. A distance-weighted",
         "score was tested against this one and correlates less well; see the builder's header.",
         "Efferent neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete."),
         SPD_MIN_N, format(nrow(ct), big.mark = ","), st$slope, st$rho_type, st$rho_neuron,
@@ -160,8 +160,8 @@ build_soma_vs_presyn_dcv_panel <- function(w = SPD_W, h = SPD_H, h_main = SPD_HM
              w = w, h = h, fig = FIG_SPD, h_main = h_main)
   write_stat_sidecar(
     file.path("figures", FIG_SPD, "links", "soma_dcv_vs_presyn_dcv_fafb"),
-    "FAFB soma NP-DCV density against whole-cell DCV detections per presynapse",
-    c(sprintf("Neurons: %s with a soma DCV score and >= %d presynapses",
+    "FAFB cell body NP-DCV density against whole-cell DCV detections per presynapse",
+    c(sprintf("Neurons: %s with a cell body DCV score and >= %d presynapses",
               format(nrow(st$neurons), big.mark = ","), SPD_MIN_PRE),
       sprintf("Cell types: %s with >= %d such neurons",
               format(nrow(st$types), big.mark = ","), SPD_MIN_N),
@@ -179,7 +179,7 @@ build_soma_vs_presyn_dcv_panel <- function(w = SPD_W, h = SPD_H, h_main = SPD_HM
       "presynapses: mean distance rho +0.067, median distance -0.062, fraction within 1 um",
       "+0.113, within-500 nm per presynapse +0.652, within-1 um per presynapse +0.675, and this",
       "score (no distance term) +0.716. The radius series is monotone, so no cut-off can beat",
-      "the unrestricted count. Somatic DCV density tracks ABUNDANCE and a distance discards it."))
+      "the unrestricted count. Cell body DCV density tracks ABUNDANCE and a distance discards it."))
 
   invisible(st)
 }

@@ -1,6 +1,6 @@
-Soma DCV density per shared cell type, FAFB against BANC (figure 1 i)
----------------------------------------------------------------------
-Date: 2026-11-29 01:36:59
+Cell body DCV density per shared cell type, FAFB against BANC
+-------------------------------------------------------------
+Date: 2026-12-06 20:45:40
 
 Shared cell types: 7,382
 Spearman rho over cell types: 0.78

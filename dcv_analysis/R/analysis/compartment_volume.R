@@ -29,12 +29,32 @@
 suppressPackageStartupMessages(library(data.table))
 CV_DIR <- "data/derived/compartment"
 CV_OUT <- file.path(CV_DIR, "compartment_volume.csv")
+# DCV_VOLUME_PUBLISHED_SPLIT=banc (the default, data/derived/npdcv_run/run_settings.sh): BANC volumes from compartment_volume_inputs_banc.csv.gz
+# (O2 script npdcv/laptop_split_decisions.py --write-3g; a held input) instead of the rerun's tables; empty = one skeleton set for every
+# panel. The choice is written to the table
+# (radius_split: published / rerun) and R/startup/skeleton_source.R banc_volume_line() states it in the sidecar.
+source("R/startup/skeleton_source.R")
+CV_PUBLISHED_SPLIT <- volume_published_split()   # env, else the default of data/derived/npdcv_run/run_settings.sh
+message("compartment_volume: published split skeletons for ", if (length(CV_PUBLISHED_SPLIT)) paste(CV_PUBLISHED_SPLIT, collapse = ", ") else "no dataset")
+# the tables a dataset's volumes are made from (R/figures/compartment_panels.R refuses a compartment_volume.csv older than any of them)
+cv_inputs <- function(ds) c(
+  if (ds %in% CV_PUBLISHED_SPLIT) file.path(CV_DIR, sprintf("compartment_volume_inputs_%s.csv.gz", ds)) else
+    c(sprintf("data/derived/presynapse/presyn_pools_measures_%s.csv.gz", ds), file.path(CV_DIR, sprintf("compartment_measure_%s.csv.gz", ds))),
+  file.path(CV_DIR, "compartment_pooled.csv"))
 CV_CATS <- c("soma", "primary_neurite", "linker", "dendrite", "axon", "undetermined")
 
 .cv_one <- function(ds) {
-  pm <- fread(sprintf("data/derived/presynapse/presyn_pools_measures_%s.csv.gz", ds), colClasses = c(id = "character"))
-  r <- dcast(pm, id ~ comp, value.var = "r_med_nm")
-  cm <- fread(file.path(CV_DIR, sprintf("compartment_measure_%s.csv.gz", ds)), colClasses = c(id = "character"))
+  if (ds %in% CV_PUBLISHED_SPLIT) {
+    cm <- fread(file.path(CV_DIR, sprintf("compartment_volume_inputs_%s.csv.gz", ds)), colClasses = c(id = "character"))
+    r <- cm[, c("id", grep("^r_med_nm_", names(cm), value = TRUE)), with = FALSE]; setnames(r, sub("^r_med_nm_", "", names(r)))
+    cm <- cm[, grep("^r_med_nm_", names(cm), invert = TRUE), with = FALSE]
+  } else {
+    pm <- fread(sprintf("data/derived/presynapse/presyn_pools_measures_%s.csv.gz", ds), colClasses = c(id = "character"))
+    r <- dcast(pm, id ~ comp, value.var = "r_med_nm")
+    cm <- fread(file.path(CV_DIR, sprintf("compartment_measure_%s.csv.gz", ds)), colClasses = c(id = "character"))
+    # skeleton use rule, per-cable scope: volumes along the run's skeletons (the published-split branch above has no such flag)
+    cm <- skeleton_use_drop(cm, "per_cable", dataset = ds, what = paste("compartment_volume", ds))
+  }
   # ids cast to text inside arrow (uint64 through double loses digits)
   f <- if (ds == "banc") c("data/banc/banc_888_soma_dcv_density_scores_v2.parquet", "banc_888_id") else
     c("data/fafb/fafb_783_soma_dcv_density_scores_reannot_v2.parquet", "fafb_783_id")
@@ -73,7 +93,8 @@ CV_CATS <- c("soma", "primary_neurite", "linker", "dendrite", "axon", "undetermi
   pl <- fread(file.path(CV_DIR, "compartment_pooled.csv"))[arm == "main" & dataset == ds]
   pl[category %in% c("unsplit", "no_skeleton"), category := "undetermined"]
   pl <- pl[, .(share = sum(share)), by = category]
-  out <- data.table(dataset = ds, category = CV_CATS, volume_method = method, volume_um3 = colSums(V)[CV_CATS],
+  out <- data.table(dataset = ds, category = CV_CATS, radius_split = if (ds %in% CV_PUBLISHED_SPLIT) "published" else "rerun",
+                    volume_method = method, volume_um3 = colSums(V)[CV_CATS],
                     volume_est_um3 = colSums(V_est)[CV_CATS], cable_um = colSums(C)[CV_CATS],
                     n_np = colSums(N)[CV_CATS], n_neurons = nrow(m))
   out[, `:=`(volume_share = volume_um3 / sum(volume_um3), volume_est_share = volume_est_um3 / sum(volume_est_um3),

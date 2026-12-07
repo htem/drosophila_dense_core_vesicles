@@ -175,7 +175,7 @@ dcv_fill_scale <- function(thr, ...) {
   # scale to start at white")
   f <- c(0.10, 0.18, 0.32, 0.62, 0.82, 1.0)
   v <- c(0, thr / 2, thr - 1.5, thr + 1.5, (thr + 100) / 2, 100)
-  scale_fill_gradientn(name = "soma NP-DCV percentile",   # shortened so the key's second line fits the slot
+  scale_fill_gradientn(name = "cell-body NP-DCV percentile",   # shortened so the key's second line fits the slot
                        colours = mag[pmax(1, round(256 * f))], values = scales::rescale(v, from = c(0, 100)),
                        limits = c(0, 100), na.value = NA_FILL,
                        # Label the cut with its value. The bar
@@ -741,8 +741,8 @@ draw_vignette <- function(vid, neck_y = NA, datasets = NULL, strip = TRUE, k = 1
     coord_cartesian(xlim = c(xr[1] - xpad - 0.1 - max((.side == "left") * DIV_PAD, .ovl),
                              xr[2] + xpad + 0.1 + max((.side == "right") * DIV_PAD, .ovr)), ylim = c(.ylo, 5.4 + 1.6 * (k - 1)), clip = "off") +
     labs(title = spec_title,
-         subtitle = paste0("Nodes are cell types, rows run from sensor (top) to effector (bottom); fill is the type's soma NP-DCV density ",
-                           "percentile (bright = high, with a sharp step at the NP-DCV threshold; afferents have no soma in the volume and are gray); the focus type is ringed in black; ",
+         subtitle = paste0("Nodes are cell types, rows run from sensor (top) to effector (bottom); fill is the type's cell-body NP-DCV density ",
+                           "percentile (bright = high, with a sharp step at the NP-DCV threshold; afferents have no cell body in the volume and are gray); the focus type is ringed in black; ",
                            "shape is flow (triangle afferent, circle intrinsic, diamond efferent). Edges are summed synapses between the two types, ",
                            "both hemispheres, colored by the presynaptic type's predicted transmitter and sized by the share of the target type's ",
                            "total input; edges under 5 synapses and afferent-to-afferent contacts are not drawn, and a type left with no edge at all is not drawn either; hollow gray nodes are types absent from that connectome. ",
@@ -805,7 +805,7 @@ for (vid in if (length(.only)) intersect(names(VTITLES), .only) else names(VTITL
   # identical"). The reading key is the page's shared legend; h_main is pinned explicitly.
   q <- draw_vignette(vid, neck_y = neck, datasets = ds1, strip = FALSE, k = 1.6) +
     labs(title = sprintf("%s (%s)", VTITLES[[vid]], ds_label[[ds1]]),
-         subtitle = "Fill = soma NP-DCV percentile of the cell type (bright = high); see the shared key.") +
+         subtitle = "Fill = cell-body NP-DCV percentile of the cell type (bright = high); see the shared key.") +
     theme(legend.position = "none")
   save_panel(q, sprintf("soma_dcv_vignette_circuit_%s_%s_draw", vid, ds1), w = W_OF(vid),
              h = if (vid %in% EN_VIDS) 4.8 else 3.3, fig = FIG_OF(vid),
@@ -989,12 +989,12 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
   # The grey fill is keyed (figure 4: grey nodes -- unscored types and every
   # afferent triangle -- would otherwise be explained nowhere on the page). It rides first in the ring guide, beside the DCV bar
   # it qualifies, drawn as a plain node: grey fill, the thin dark rim, no ring.
-  rings <- c(if (na_swatch) "no soma score", if (any(.drawn$axon_rich)) "DCV-rich afferent axon", "focus type")
-  rs <- c(`no soma score` = 21, `DCV-rich afferent axon` = 24, `focus type` = 21)[rings]
-  rf <- c(`no soma score` = NA_FILL, `DCV-rich afferent axon` = NA_FILL, `focus type` = "white")[rings]
-  rz <- c(`no soma score` = NODE_SIZE, `DCV-rich afferent axon` = NODE_SIZE, `focus type` = FOCUS_SIZE)[rings] * 1.1
-  rc <- c(`no soma score` = house_col("mark_dark"), `DCV-rich afferent axon` = "black", `focus type` = "black")[rings]
-  rk <- c(`no soma score` = 0.4, `DCV-rich afferent axon` = RING_STROKE * 1.6, `focus type` = RING_STROKE * 1.6)[rings]
+  rings <- c(if (na_swatch) "no cell-body score", if (any(.drawn$axon_rich)) "DCV-rich afferent axon", "focus type")
+  rs <- c(`no cell-body score` = 21, `DCV-rich afferent axon` = 24, `focus type` = 21)[rings]
+  rf <- c(`no cell-body score` = NA_FILL, `DCV-rich afferent axon` = NA_FILL, `focus type` = "white")[rings]
+  rz <- c(`no cell-body score` = NODE_SIZE, `DCV-rich afferent axon` = NODE_SIZE, `focus type` = FOCUS_SIZE)[rings] * 1.1
+  rc <- c(`no cell-body score` = house_col("mark_dark"), `DCV-rich afferent axon` = "black", `focus type` = "black")[rings]
+  rk <- c(`no cell-body score` = 0.4, `DCV-rich afferent axon` = RING_STROKE * 1.6, `focus type` = RING_STROKE * 1.6)[rings]
   # the DCV cut on the bar is the drawn connectome's; a page drawing both uses FAFB's, as the S23 key does
   # (they agree to within a percentile point -- see the note on the full key above)
   ds_pg <- unique(unname(DRAW[vids]))
@@ -1058,7 +1058,7 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
     labs(title = "Key to the circuit diagrams",
          subtitle = paste("Edge color and dash: the presynaptic type's transmitter. Edge width: the share of the",
                           "target's input, log scale. Node shape: afferent, intrinsic or efferent. Node fill: the",
-                          paste0("type's soma NP-DCV percentile, stepping at the NP-DCV threshold", if (na_swatch) " (gray: no soma score)",
+                          paste0("type's cell-body NP-DCV percentile, stepping at the NP-DCV threshold", if (na_swatch) " (gray: no cell-body score)",
                                  ". Black rings: the focus type,"),
                           "and a sensory type whose axon is DCV-rich in the FAFB cell model."))
   save_panel(out, name, w = KEY_W, h = kh + label_block_height(plot_label_text(out), KEY_W), fig = fig, h_main = kh)
@@ -1073,7 +1073,7 @@ build_vignette_page_key(FIG6_VIDS,
 # (skipped on a DCV_VIGNETTE_ONLY run, which would otherwise overwrite the sheet with a subset)
 if (!length(.only)) {
 sheet <- wrap_plots(drawn, ncol = 3) +
-  plot_annotation(title = "Figure-7 vignette circuits as drawn (FAFB for the optic lobe, BANC elsewhere); fill = soma NP-DCV percentile, bright = high",
+  plot_annotation(title = "Figure-7 vignette circuits as drawn (FAFB for the optic lobe, BANC elsewhere); fill = cell-body NP-DCV percentile, bright = high",
                   theme = theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold")))   # contact sheet only
 ggsave(file.path("figures", FIG, "links", "soma_dcv_vignette_circuits_contact_sheet.pdf"), sheet,
        width = 12, height = 11, device = cairo_pdf, bg = "white")

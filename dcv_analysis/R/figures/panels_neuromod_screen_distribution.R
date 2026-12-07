@@ -299,6 +299,8 @@ build_f7sd_rejections <- function(slot_in = 6.85 * 5 / 12) {
   r$class <- ifelse(f7sd_is_alln(r$cell_type), "antennal lobe local neuron", "other DCV-rich type")
   lab <- r[r$rejected_x18, ]
   lab$txt <- sprintf("%s (\u00d7%.2f)", lab$cell_type, lab$critical_gain_abs)   # true x sign (house notation)
+  # three columns of names, cycling by rank: the panel is wide and short, and one column overprints
+  lab$nx <- c(12, 55, 98)[(seq_len(nrow(lab)) - 1) %% 3 + 1]
   ggplot2::ggplot(r, ggplot2::aes(rank, rho_max_x18)) +
     ggplot2::geom_hline(yintercept = 1, linetype = "dashed", linewidth = 0.3, colour = paper_col("ink")) +
     ggplot2::geom_hline(yintercept = pin, linetype = "dotted", linewidth = 0.3, colour = paper_col("mid_grey")) +
@@ -311,7 +313,7 @@ build_f7sd_rejections <- function(slot_in = 6.85 * 5 / 12) {
     ggplot2::geom_point(ggplot2::aes(colour = class, size = class), stroke = 0) +
     house_labels(data = lab, ggplot2::aes(label = txt), segment.size = 0.2,
                              segment.colour = paper_col("mid_grey"), min.segment.length = 0,
-                             box.padding = 0.2, nudge_x = 18, direction = "y", hjust = 0,
+                             box.padding = 0.2, nudge_x = lab$nx, direction = "y", hjust = 0,
                              # kept above the gate line (every labelled type is above it); the last label sat on the dashes
                              ylim = c(1.012, NA), colour = paper_col("ink"), seed = 1) +
     ggplot2::scale_colour_manual(values = c(`antennal lobe local neuron` = paper_col("alln"),

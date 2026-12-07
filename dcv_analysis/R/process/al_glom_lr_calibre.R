@@ -23,11 +23,12 @@
 #   sites: dataset, pre, tbar_id, x, y, z (nm), from data/cache/al_tbar_load/al_tbar_load_load_sites_<ds>.csv.gz (uPN dendrite)
 #   -> DIR/al_glom_lr_calibre_<ds>.csv.gz, DIR/al_glom_lr_calibre_<ds>_status.csv
 source("R/startup/o2_paths.R")   # dcv_o2_path(): O2 copy, else the public copy
+source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
 suppressPackageStartupMessages({ library(data.table); library(nabor); library(igraph) })
 args <- commandArgs(TRUE); .arg <- function(k, d = NULL) { i <- match(paste0("--", k), args); if (is.na(i)) d else args[i + 1] }
 DS <- .arg("dataset"); OUT <- .arg("out", "."); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 D1 <- dcv_o2_root()
-SWC_DIR <- list(fafb = file.path(D1, "fig3_np_rebuild", "run_final_20261107", "wt", "data", "fafb", "swc_cache"),
+SWC_DIR <- list(fafb = Sys.getenv("F3R_FAFB_SWC", file.path(D1, "fig3_np_rebuild", "run_final_20261107", "wt", "data", "fafb", "swc_cache")),
                 banc = dcv_connectome_path("banc/banc_888/banc_banc_space_split_swc"))
 SWC_FMT <- c(fafb = "%s.swc", banc = "%s_split.swc")
 PIECE_NM <- 100; LAMBDA <- 250; R_K <- 2000; K_MAX <- 6000L
@@ -36,7 +37,7 @@ stopifnot(nrow(s) > 0)
 
 read_swc <- function(path) {
   l <- readLines(path, warn = FALSE); l <- l[!grepl("^\\s*#", l) & nzchar(trimws(l))]
-  w <- fread(text = l, header = FALSE)[, 1:7]; setnames(w, c("node", "lab", "x", "y", "z", "r", "par"))
+  w <- fread(text = l, header = FALSE)[, 1:7]; setnames(w, c("node", "lab", "x", "y", "z", "r", "par")); w <- swc_prune_table(w)
   pi_ <- match(w$par, w$node); root <- which(is.na(pi_))
   if (length(root) != 1) stop(length(root), " roots")
   xyz <- as.matrix(w[, .(x, y, z)]); rad <- as.numeric(w$r); miss <- !is.finite(rad) | rad <= 1

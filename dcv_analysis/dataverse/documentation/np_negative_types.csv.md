@@ -9,7 +9,7 @@ content_type: text/csv
 id_columns: cell_type
 description: 'Cell types with no expressed neuropeptide in type-level scRNA-seq (C3, Dm2), from the literature
   annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; Zenodo doi:10.5281/zenodo.24693672).
-  The negative control on the known-peptidergic plots of Figure 1. Producer: R/process/build_np_labels.R.'
+  The negative control on the known-neuropeptide plots of Figure 2. Producer: R/process/build_np_labels.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/neuropeptide_ground_truth

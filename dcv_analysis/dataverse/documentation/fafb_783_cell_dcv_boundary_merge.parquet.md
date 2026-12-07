@@ -1,15 +1,15 @@
 ---
 filename: fafb_783_cell_dcv_boundary_merge.parquet
-size_bytes: null
+size_bytes: 7587019
 size_human: 7.6 MB
-md5: null
+md5: 00ad5872685921628e4d221e6701bf40
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: from_group_id;to_group_id
 description: 'FAFB whole-cell detections merged at processing-block borders: from_group_id to to_group_id.
-  Serves Methods, "DCV ground truth and detection". Producer: github.com/htem/dcv-segmentation. Ids are
-  uint64: read them as text.'
+  Serves Methods, "DCV ground truth and detection". Producer: github.com/htem/drosophila_dense_core_vesicles
+  (dcv_segmentation/). Ids are uint64: read them as text.'
 categories:
 - Data
 directoryLabel: dcv_detections/fafb

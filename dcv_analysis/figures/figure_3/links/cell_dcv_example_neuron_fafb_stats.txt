@@ -1,0 +1,9 @@
+One neuron as a mesh split by compartment, with its synapses (FAFB)
+-------------------------------------------------------------------
+Date: 2026-12-06 00:57:28
+
+Neuron 720575940608029707: FlyWire v783 mesh decimated to about 30,000 faces; compartment of each face from the nearest node of the split skeleton (data/fafb/swc_cache/720575940608029707.swc; axon, dendrite, linker, primary neurite; faces on a boundary gray); nucleus from the FAFB nucleus segmentation.
+Synapses drawn: 1,280 presynapses and 535 postsynapses of this neuron (data/fafb/fafb_783_synapses.parquet).
+No DCV is drawn on this panel. The neuron's 22,851 NP-DCVs (the active NP-DCV call, settings/np_dcv_source.csv; data/derived/presynapse/example_np_dcv.csv.gz via data/cache/within_neuron_results_v2.rds) are drawn on the companion panel cell_dcv_example_neuron_density_fafb.
+View: anterior, dorsal up, turned 8 deg counter-clockwise in the image plane; the same window as the density panel.
+producer: R/figures/panels_example_neuron_mesh.R build_example_neuron_mesh_panel()

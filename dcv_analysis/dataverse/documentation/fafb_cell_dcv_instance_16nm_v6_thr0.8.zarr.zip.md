@@ -23,7 +23,7 @@ The FAFB whole-cell DCV instance segmentation: the v6 probability volume thresho
 
 ## Provenance
 
-Thresholded and labelled from `fafb_783_dcv_probability_v6.zarr.zip` by the dcv-segmentation inference pipeline (github.com/htem/dcv-segmentation). Packaged for the deposit by `dataverse/stage.py` (`zip_split`): the zarr store is zipped, uncompressed, into
+Thresholded and labelled from `fafb_783_dcv_probability_v6.zarr.zip` by the dcv-segmentation inference pipeline (github.com/htem/drosophila_dense_core_vesicles (dcv_segmentation/)). Packaged for the deposit by `dataverse/stage.py` (`zip_split`): the zarr store is zipped, uncompressed, into
 5 numbered parts (`fafb_cell_dcv_instance_16nm_v6_thr0.8.zarr.part01.zip` ... `.part05.zip`), each under the 46.6 GB per-file
 limit. The chunks inside are already blosc-compressed.
 

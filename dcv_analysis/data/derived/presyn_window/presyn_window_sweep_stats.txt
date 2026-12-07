@@ -1,0 +1,85 @@
+presyn_window_sweep  Date: 2026-12-05 22:10:00
+
+==== 1 um and 5 um windows from the committed strata tables (final NP call, every neuron)
+BANC  CHECK: strata sums equal the committed 1 um measurement (near cable, NP-DCVs near and away) for all 6792 neurons
+  1.00 um: axon 91.0% of NP-DCVs on 55.6% of cable (pooled, 4778 neurons; DCV share above cable share in 99.7%) | 1261 types: near/away median 10.0, above 1 in 99.9%; near/PN median 7.7, above 1 in 98.7% (1251 types) | two pools rho +0.74, slope 0.70, 98 candidates
+           residual percentile: s-LNv 98, l-LNv 98, DN1a 99, DN1pA 100, EL 99, EPG 77, DNc01 99, DNc02 99 | near/PN: s-LNv 2.2, l-LNv 3.3, DN1a 1.3, DN1pA 1.4, EL 2.5, EPG 2.7, DNc01 3.5, DNc02 3.5
+  5.00 um: axon 98.7% of NP-DCVs on 92.8% of cable (pooled, 4778 neurons; DCV share above cable share in 81.7%) | 1260 types: near/away median 5.7, above 1 in 99.0%; near/PN median 3.9, above 1 in 95.6% (1250 types) | two pools rho +0.62, slope 0.67, 98 candidates (62 of the 98 at 1 um)
+           residual percentile: s-LNv 96, l-LNv 97, DN1a 100, DN1pA 99, EL 94, EPG 83, DNc01 99, DNc02 99 | near/PN: s-LNv 1.5, l-LNv 1.7, DN1a 0.9, DN1pA 0.9, EL 1.7, EPG 1.9, DNc01 1.6, DNc02 1.6
+FAFB  CHECK: strata sums equal the committed 1 um measurement (near cable, NP-DCVs near and away) for all 8120 neurons
+  1.00 um: axon 84.4% of NP-DCVs on 30.6% of cable (pooled, 6486 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 23.3, above 1 in 99.9%; near/PN median 18.2, above 1 in 98.8% (1623 types) | two pools rho +0.75, slope 0.75, 133 candidates
+           residual percentile: s-LNv 99, l-LNv 98, DN1a 99, DN1pA 98, EL 100, EPG 94, DNc01 100, DNc02 100 | near/PN: s-LNv 2.5, l-LNv 4.2, DN1a 1.9, DN1pA 2.4, EL 2.6, EPG 2.3, DNc01 2.4, DNc02 1.8
+  5.00 um: axon 97.3% of NP-DCVs on 85.4% of cable (pooled, 6486 neurons; DCV share above cable share in 92.3%) | 1624 types: near/away median 10.6, above 1 in 99.6%; near/PN median 6.0, above 1 in 94.9% (1623 types) | two pools rho +0.52, slope 0.51, 132 candidates (91 of the 133 at 1 um)
+           residual percentile: s-LNv 97, l-LNv 99, DN1a 100, DN1pA 97, EL 97, EPG 95, DNc01 100, DNc02 100 | near/PN: s-LNv 1.2, l-LNv 1.3, DN1a 0.7, DN1pA 1.0, EL 1.5, EPG 1.1, DNc01 1.0, DNc02 0.8
+
+==== WINDOW SWEEP BANC  presyn_window_sweep_measures_banc.csv.gz (np_call final -> FINAL)
+  neurons measured ok: 6792 here, 6792 in the committed 1 um table, 6792 in both (100.0% of the committed table)
+  CHECK: the 1,000 nm rows equal the committed table (n_all, n_syn, n_off, eligible cable) for all 27168 neuron x compartment rows
+  1.00 um: axon 91.0% of NP-DCVs on 55.6% of cable (pooled, 4778 neurons; DCV share above cable share in 99.7%) | 1261 types: near/away median 10.0, above 1 in 99.9%; near/PN median 7.7, above 1 in 98.7% (1251 types) | two pools rho +0.74, slope 0.70, 98 candidates
+           residual percentile: s-LNv 98, l-LNv 98, DN1a 99, DN1pA 100, EL 99, EPG 77, DNc01 99, DNc02 99 | near/PN: s-LNv 2.2, l-LNv 3.3, DN1a 1.3, DN1pA 1.4, EL 2.5, EPG 2.7, DNc01 3.5, DNc02 3.5
+  0.30 um (narrow): axon 51.7% of NP-DCVs on 22.6% of cable (pooled, 4779 neurons; DCV share above cable share in 99.9%) | 1261 types: near/away median 6.8, above 1 in 100.0%; near/PN median 12.1, above 1 in 99.7% (1251 types) | two pools rho +0.84, slope 0.81, 96 candidates (62 of the 98 at 1 um)
+           residual percentile: s-LNv 99, l-LNv 97, DN1a 100, DN1pA 100, EL 97, EPG 75, DNc01 95, DNc02 95 | near/PN: s-LNv 2.9, l-LNv 5.2, DN1a 1.8, DN1pA 1.7, EL 4.4, EPG 4.7, DNc01 4.9, DNc02 4.8
+  0.40 um (narrow): axon 66.9% of NP-DCVs on 31.8% of cable (pooled, 4778 neurons; DCV share above cable share in 99.9%) | 1261 types: near/away median 7.9, above 1 in 100.0%; near/PN median 11.1, above 1 in 99.5% (1251 types) | two pools rho +0.81, slope 0.76, 96 candidates (71 of the 98 at 1 um)
+           residual percentile: s-LNv 99, l-LNv 98, DN1a 100, DN1pA 100, EL 98, EPG 76, DNc01 96, DNc02 97 | near/PN: s-LNv 2.7, l-LNv 4.6, DN1a 1.7, DN1pA 1.7, EL 3.8, EPG 4.1, DNc01 4.9, DNc02 4.8
+  0.50 um: axon 76.5% of NP-DCVs on 38.2% of cable (pooled, 4778 neurons; DCV share above cable share in 99.9%) | 1261 types: near/away median 9.1, above 1 in 99.9%; near/PN median 10.4, above 1 in 99.3% (1251 types) | two pools rho +0.79, slope 0.73, 98 candidates (78 of the 98 at 1 um)
+           residual percentile: s-LNv 99, l-LNv 99, DN1a 100, DN1pA 100, EL 99, EPG 76, DNc01 97, DNc02 97 | near/PN: s-LNv 2.6, l-LNv 4.2, DN1a 1.7, DN1pA 1.7, EL 3.5, EPG 3.6, DNc01 4.8, DNc02 4.7
+  0.75 um: axon 87.4% of NP-DCVs on 48.4% of cable (pooled, 4778 neurons; DCV share above cable share in 99.8%) | 1261 types: near/away median 10.5, above 1 in 99.9%; near/PN median 8.9, above 1 in 99.2% (1251 types) | two pools rho +0.75, slope 0.71, 98 candidates (92 of the 98 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 99, DN1a 99, DN1pA 100, EL 99, EPG 76, DNc01 98, DNc02 98 | near/PN: s-LNv 2.4, l-LNv 3.6, DN1a 1.5, DN1pA 1.5, EL 3.0, EPG 3.0, DNc01 4.1, DNc02 4.0
+  1.50 um: axon 93.8% of NP-DCVs on 66.5% of cable (pooled, 4778 neurons; DCV share above cable share in 99.4%) | 1261 types: near/away median 8.7, above 1 in 99.9%; near/PN median 6.3, above 1 in 98.2% (1251 types) | two pools rho +0.73, slope 0.70, 91 candidates (86 of the 98 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 97, DN1a 99, DN1pA 100, EL 99, EPG 82, DNc01 99, DNc02 99 | near/PN: s-LNv 2.0, l-LNv 2.8, DN1a 1.1, DN1pA 1.2, EL 2.1, EPG 2.3, DNc01 2.7, DNc02 2.7
+  2.00 um: axon 95.4% of NP-DCVs on 74.5% of cable (pooled, 4778 neurons; DCV share above cable share in 98.7%) | 1261 types: near/away median 7.7, above 1 in 99.9%; near/PN median 5.5, above 1 in 97.8% (1251 types) | two pools rho +0.72, slope 0.69, 93 candidates (82 of the 98 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 97, DN1a 99, DN1pA 100, EL 98, EPG 83, DNc01 99, DNc02 99 | near/PN: s-LNv 1.8, l-LNv 2.4, DN1a 1.0, DN1pA 1.1, EL 1.9, EPG 2.2, DNc01 2.3, DNc02 2.3
+  3.00 um: axon 97.2% of NP-DCVs on 84.5% of cable (pooled, 4778 neurons; DCV share above cable share in 96.4%) | 1261 types: near/away median 6.6, above 1 in 99.7%; near/PN median 4.6, above 1 in 96.8% (1251 types) | two pools rho +0.69, slope 0.68, 95 candidates (73 of the 98 at 1 um)
+           residual percentile: s-LNv 97, l-LNv 98, DN1a 99, DN1pA 100, EL 97, EPG 87, DNc01 99, DNc02 99 | near/PN: s-LNv 1.7, l-LNv 2.0, DN1a 0.9, DN1pA 1.0, EL 1.7, EPG 2.0, DNc01 1.9, DNc02 2.0
+
+==== WINDOW SWEEP FAFB  presyn_window_sweep_measures_fafb.csv.gz (np_call final -> FINAL)
+  neurons measured ok: 8120 here, 8120 in the committed 1 um table, 8120 in both (100.0% of the committed table)
+  CHECK: the 1,000 nm rows equal the committed table (n_all, n_syn, n_off, eligible cable) for all 32480 neuron x compartment rows
+  1.00 um: axon 84.4% of NP-DCVs on 30.6% of cable (pooled, 6486 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 23.3, above 1 in 99.9%; near/PN median 18.2, above 1 in 98.8% (1623 types) | two pools rho +0.75, slope 0.75, 133 candidates
+           residual percentile: s-LNv 99, l-LNv 98, DN1a 99, DN1pA 98, EL 100, EPG 94, DNc01 100, DNc02 100 | near/PN: s-LNv 2.5, l-LNv 4.2, DN1a 1.9, DN1pA 2.4, EL 2.6, EPG 2.3, DNc01 2.4, DNc02 1.8
+  0.30 um (narrow): axon 22.1% of NP-DCVs on  4.9% of cable (pooled, 6485 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 13.2, above 1 in 100.0%; near/PN median 36.8, above 1 in 99.7% (1623 types) | two pools rho +0.83, slope 0.91, 136 candidates (78 of the 133 at 1 um)
+           residual percentile: s-LNv 81, l-LNv 88, DN1a 98, DN1pA 97, EL 99, EPG 90, DNc01 100, DNc02 100 | near/PN: s-LNv 6.8, l-LNv 7.6, DN1a 3.4, DN1pA 3.5, EL 4.9, EPG 5.6, DNc01 2.3, DNc02 2.2
+  0.40 um (narrow): axon 38.2% of NP-DCVs on  9.5% of cable (pooled, 6485 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 13.7, above 1 in 100.0%; near/PN median 30.6, above 1 in 99.6% (1623 types) | two pools rho +0.87, slope 0.92, 132 candidates (93 of the 133 at 1 um)
+           residual percentile: s-LNv 97, l-LNv 93, DN1a 99, DN1pA 97, EL 99, EPG 94, DNc01 100, DNc02 100 | near/PN: s-LNv 4.4, l-LNv 6.1, DN1a 2.6, DN1pA 3.4, EL 4.2, EPG 4.4, DNc01 2.5, DNc02 2.1
+  0.50 um: axon 52.7% of NP-DCVs on 14.3% of cable (pooled, 6486 neurons; DCV share above cable share in 100.0%) | 1624 types: near/away median 15.2, above 1 in 100.0%; near/PN median 26.7, above 1 in 99.3% (1623 types) | two pools rho +0.86, slope 0.90, 137 candidates (99 of the 133 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 96, DN1a 99, DN1pA 97, EL 100, EPG 96, DNc01 100, DNc02 100 | near/PN: s-LNv 4.0, l-LNv 5.3, DN1a 2.4, DN1pA 3.0, EL 3.5, EPG 3.7, DNc01 2.5, DNc02 2.2
+  0.75 um: axon 75.1% of NP-DCVs on 23.6% of cable (pooled, 6486 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 20.4, above 1 in 99.9%; near/PN median 21.7, above 1 in 99.0% (1623 types) | two pools rho +0.80, slope 0.81, 137 candidates (120 of the 133 at 1 um)
+           residual percentile: s-LNv 99, l-LNv 98, DN1a 99, DN1pA 97, EL 100, EPG 95, DNc01 100, DNc02 100 | near/PN: s-LNv 2.7, l-LNv 4.4, DN1a 2.1, DN1pA 2.7, EL 3.0, EPG 2.8, DNc01 2.6, DNc02 2.1
+  1.50 um: axon 90.1% of NP-DCVs on 42.6% of cable (pooled, 6486 neurons; DCV share above cable share in 99.9%) | 1624 types: near/away median 21.8, above 1 in 99.9%; near/PN median 13.5, above 1 in 98.5% (1623 types) | two pools rho +0.71, slope 0.70, 136 candidates (114 of the 133 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 97, DN1a 99, DN1pA 98, EL 100, EPG 93, DNc01 100, DNc02 100 | near/PN: s-LNv 2.2, l-LNv 3.3, DN1a 1.4, DN1pA 2.0, EL 2.1, EPG 1.8, DNc01 1.9, DNc02 1.4
+  2.00 um: axon 92.1% of NP-DCVs on 52.8% of cable (pooled, 6486 neurons; DCV share above cable share in 99.8%) | 1624 types: near/away median 18.6, above 1 in 99.9%; near/PN median 10.9, above 1 in 97.7% (1623 types) | two pools rho +0.69, slope 0.68, 134 candidates (106 of the 133 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 97, DN1a 99, DN1pA 98, EL 100, EPG 93, DNc01 100, DNc02 100 | near/PN: s-LNv 1.9, l-LNv 2.6, DN1a 1.2, DN1pA 1.6, EL 1.8, EPG 1.5, DNc01 1.6, DNc02 1.1
+  3.00 um: axon 94.5% of NP-DCVs on 68.6% of cable (pooled, 6486 neurons; DCV share above cable share in 99.1%) | 1624 types: near/away median 14.5, above 1 in 99.9%; near/PN median 8.0, above 1 in 96.4% (1623 types) | two pools rho +0.64, slope 0.62, 135 candidates (99 of the 133 at 1 um)
+           residual percentile: s-LNv 98, l-LNv 98, DN1a 99, DN1pA 98, EL 99, EPG 93, DNc01 100, DNc02 100 | near/PN: s-LNv 1.5, l-LNv 1.8, DN1a 0.9, DN1pA 1.2, EL 1.6, EPG 1.3, DNc01 1.3, DNc02 0.9
+
+==== Committed tables that already hold other cut-offs (final NP call; no new measurement)
+  BANC arbour <= 0.1 um of an own presynaptic point:  6.3% of NP-DCVs against  1.7% of cable volume ( 1.5% of cable length), 4168 neurons; 1216 types, observed / volume-expected median 3.90, above 1 in 100.0%
+  BANC arbour <= 0.2 um of an own presynaptic point: 26.7% of NP-DCVs against  7.7% of cable volume ( 6.7% of cable length), 4715 neurons; 1254 types, observed / volume-expected median 3.73, above 1 in 100.0%
+  BANC arbour <= 0.3 um of an own presynaptic point: 46.0% of NP-DCVs against 15.1% of cable volume (13.4% of cable length), 4778 neurons; 1257 types, observed / volume-expected median 3.31, above 1 in 100.0%
+  BANC arbour <= 1 um of an own presynaptic point: 82.9% of NP-DCVs against 38.6% of cable volume (37.5% of cable length), 4831 neurons; 1261 types, observed / volume-expected median 2.36, above 1 in 100.0%
+  BANC axon   <= 0.1 um of an own presynaptic point:  7.0% of NP-DCVs against  3.0% of cable volume ( 2.5% of cable length), 4148 neurons; 1220 types, observed / volume-expected median 2.33, above 1 in 98.5%
+  BANC axon   <= 0.2 um of an own presynaptic point: 30.0% of NP-DCVs against 13.3% of cable volume (11.4% of cable length), 4677 neurons; 1249 types, observed / volume-expected median 2.26, above 1 in 99.7%
+  BANC axon   <= 0.3 um of an own presynaptic point: 51.7% of NP-DCVs against 25.6% of cable volume (22.8% of cable length), 4739 neurons; 1252 types, observed / volume-expected median 2.02, above 1 in 99.9%
+  BANC axon   <= 1 um of an own presynaptic point: 91.0% of NP-DCVs against 58.0% of cable volume (56.7% of cable length), 4748 neurons; 1252 types, observed / volume-expected median 1.56, above 1 in 100.0%
+  FAFB arbour <= 0.1 um of an own presynaptic point:  0.9% of NP-DCVs against  0.5% of cable volume ( 0.1% of cable length), 4758 neurons; 1483 types, observed / volume-expected median 1.88, above 1 in 84.3%
+  FAFB arbour <= 0.2 um of an own presynaptic point:  7.6% of NP-DCVs against  2.6% of cable volume ( 0.8% of cable length), 6387 neurons; 1619 types, observed / volume-expected median 3.17, above 1 in 100.0%
+  FAFB arbour <= 0.3 um of an own presynaptic point: 20.4% of NP-DCVs against  6.6% of cable volume ( 2.4% of cable length), 6476 neurons; 1622 types, observed / volume-expected median 3.34, above 1 in 100.0%
+  FAFB arbour <= 1 um of an own presynaptic point: 77.3% of NP-DCVs against 37.4% of cable volume (16.5% of cable length), 6510 neurons; 1624 types, observed / volume-expected median 2.14, above 1 in 99.8%
+  FAFB axon   <= 0.1 um of an own presynaptic point:  0.9% of NP-DCVs against  0.8% of cable volume ( 0.2% of cable length), 4845 neurons; 1520 types, observed / volume-expected median 1.11, above 1 in 54.5%
+  FAFB axon   <= 0.2 um of an own presynaptic point:  8.0% of NP-DCVs against  4.4% of cable volume ( 1.6% of cable length), 6266 neurons; 1616 types, observed / volume-expected median 1.92, above 1 in 98.8%
+  FAFB axon   <= 0.3 um of an own presynaptic point: 22.1% of NP-DCVs against 11.1% of cable volume ( 5.0% of cable length), 6428 neurons; 1620 types, observed / volume-expected median 2.09, above 1 in 100.0%
+  FAFB axon   <= 1 um of an own presynaptic point: 84.4% of NP-DCVs against 59.4% of cable volume (31.9% of cable length), 6476 neurons; 1623 types, observed / volume-expected median 1.40, above 1 in 99.9%
+  FAFB axon, geodesic <= 0 um: 54.5% of NP-DCVs on 10.6% of cable (6511 neurons); density within / beyond 10.2
+  FAFB axon, geodesic <= 1 um: 83.8% of NP-DCVs on 27.3% of cable (6511 neurons); density within / beyond 13.8
+  FAFB axon, geodesic <= 2 um: 90.8% of NP-DCVs on 47.4% of cable (6511 neurons); density within / beyond 11.0
+  FAFB axon, geodesic <= 5 um: 95.6% of NP-DCVs on 77.7% of cable (6511 neurons); density within / beyond 6.3
+  FAFB axon, Euclidean <= 0.5 um: 52.6% of NP-DCVs pooled, 56.9% in the median neuron (6507 neurons; no cable share in this table)
+  FAFB axon, Euclidean <= 1 um: 84.2% of NP-DCVs pooled, 87.6% in the median neuron (6507 neurons; no cable share in this table)
+  FAFB axon, Euclidean <= 2 um: 92.0% of NP-DCVs pooled, 94.7% in the median neuron (6507 neurons; no cable share in this table)
+
+COVERAGE of the per-DCV window sweep (R/process/presyn_window_sweep_measure.R); the 1 um and 5 um windows above are final for both datasets:
+  BANC final       0.3, 0.4, 0.5, 0.75, 1, 1.5, 2, 3
+  BANC provisional NOT MEASURED
+  FAFB final       0.3, 0.4, 0.5, 0.75, 1, 1.5, 2, 3
+  FAFB provisional NOT MEASURED
+Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 0 BANC neurons dropped; counts and cell-body densities keep them.

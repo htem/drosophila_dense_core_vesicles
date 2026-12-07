@@ -1,4 +1,4 @@
-BANC soma NP-DCV density by predicted transmitter, restricted to cross-dataset CONCORDANT cell types.
+BANC cell body NP-DCV density by predicted transmitter, restricted to cross-dataset CONCORDANT cell types.
 cell types in both connectomes: 7766
 cell types whose transmitter call agrees: 5442 (70.1%)
 BANC neurons kept: 42142 of 89839 scored
@@ -25,7 +25,7 @@ PREDICTED groups -- DIAGNOSTIC ONLY. The aminergic classes are over-called again
 5      dopamine      1405        0.00300
 6 acetylcholine     24648        0.00166
 
-CELL DCV DENSITY, SOMA EXCLUDED (lower facet): (whole-cell detections - soma-zone detections) / (neuron volume - soma volume), detections per um^3; medians by class and group:
+CELL DCV DENSITY, CELL BODY EXCLUDED (lower facet): (whole-cell detections - cell-body-zone detections) / (neuron volume - cell body volume), detections per um^3; medians by class and group:
               nt       grp n_neurons median_density
 1  acetylcholine predicted     24625           5.36
 2  acetylcholine     known     24150           5.50
@@ -43,7 +43,7 @@ CELL DCV DENSITY, SOMA EXCLUDED (lower facet): (whole-cell detections - soma-zon
 14      tyramine predicted       210          27.20
 15      tyramine     known       112          25.50
 
-ROBUSTNESS OF THE LOWER FACET: the drawn ratio subtracts a 5 um soma ZONE from the numerator and the SEGMENTED soma from the denominator. Medians per class x group under (vol) the drawn ratio, (cable) the same detections per um of cable, (vol_half) the drawn ratio on neurons with >= 50% of their volume outside the soma:
+ROBUSTNESS OF THE LOWER FACET: the drawn ratio subtracts a 5 um cell body ZONE from the numerator and the SEGMENTED cell body from the denominator. Medians per class x group under (vol) the drawn ratio, (cable) the same detections per um of cable, (vol_half) the drawn ratio on neurons with >= 50% of their volume outside the cell body:
               nt       grp   vol cable vol_half n_half max_vol max_vol_half
 1  acetylcholine predicted  5.36 0.522     5.35  24600   116.0        116.0
 2  acetylcholine     known  5.50 0.545     5.49  24100   218.0        218.0

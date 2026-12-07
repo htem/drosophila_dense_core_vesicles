@@ -17,11 +17,14 @@ neurons where the first class is higher. Reproducibility: within type (types wit
 median share agreeing in sign) and between hemispheres (share of types whose L and R differences
 agree in sign). FAFB only.
 
-Writes data/fafb/fafb_783_appearance_by_compartment_{per_neuron,summary}.csv.
+Writes data/fafb/fafb_783_appearance_by_compartment_{per_neuron,summary}.csv (DCV_APPEAR_OUT_DIR: another folder).
 Run on O2 (~2 min; needs 64 GB, 25 GB is killed):
     ~/.conda/envs/dcvssl/bin/python python/presynapse/appearance_by_compartment.py
 DCV_ISOLATED_NM=250  isolated detections only (segmentation check) -> *_isolated250nm_*.
-DCV_NP_ONLY=1        NP classes only -> *_nponly_*; non-NP verdicts are call_final in np_metric_classes_fafbcellcore3.csv, never re-derived here.
+DCV_NP_ONLY=1        NP-DCVs only -> *_nponly_*: the per-DCV NP-DCV call of settings/np_dcv_source.csv, joined on
+                     (root_id, group_id) (python/common/np_dcv_source.py np_dcv_join); a DCV with no call is not NP. Under a
+                     partial source only neurons whose every DCV carries a call are kept, with a WARNING. The _nponly_
+                     per-neuron table is what R/figures/panels_dcv_size_gradient.R reads (data/derived/presynapse/).
 """
 import os
 import sys
@@ -42,14 +45,13 @@ from offsynapse_pool_by_compartment import _read_swc, SWC, REF  # noqa: E402  (D
 DET = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_space_fafbcellcore3_full_detections.parquet")   # the 30-class fit
 FEAT = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_features_fafbcellcore3_full.parquet")
 META = os.path.join(REPO, "data", "fafb", "fafb_783_meta.feather")
-OUT = os.path.join(REPO, "data", "fafb", "fafb_783_appearance_by_compartment_per_neuron.csv")
+OUT = os.path.join(os.environ.get("DCV_APPEAR_OUT_DIR") or os.path.join(REPO, "data", "fafb"),
+                   "fafb_783_appearance_by_compartment_per_neuron.csv")
 if float(os.environ.get("DCV_ISOLATED_NM", 0)):
     OUT = OUT.replace("_per_neuron.csv", f"_isolated{int(float(os.environ['DCV_ISOLATED_NM']))}nm_per_neuron.csv")
 NP_ONLY = os.environ.get("DCV_NP_ONLY", "0") == "1"
 if NP_ONLY:
     OUT = OUT.replace("_per_neuron.csv", "_nponly_per_neuron.csv")
-KINDS = os.path.join(REPO, "data", "derived", "dcv_appearance", "appearance_discovered_classes_fafbcellcore3.parquet")
-VERDICTS = os.path.join(REPO, "data", "derived", "dcv_appearance", "np_metric_classes_fafbcellcore3.csv")
 OUT_SUM = OUT.replace("_per_neuron.csv", "_summary.csv")
 METRICS = ["equiv_diam", "cal_p50", "cal_contrast", "contrast_cnr", "cal_spread", "shell_mean",
            "core_frac", "eccentricity", "axis_ratio", "circularity"]
@@ -89,8 +91,20 @@ def _one(rid):
 def main():
     t0 = time.time()
     ids = pd.read_csv(REF, dtype={"root_783": str}).root_783.tolist()
+    if NP_ONLY:
+        from common.np_dcv_source import np_dcv_complete_roots, np_dcv_join, np_dcv_vintage
+        done = np_dcv_complete_roots("fafb")
+        if done is not None:
+            n0 = len(ids); ids = [i for i in ids if i in done]
+            print(f"WARNING: PARTIAL NP source ({np_dcv_vintage()}): {n0 - len(ids):,} of {n0:,} cohort neurons have only a sample "
+                  f"of their DCVs called and are LEFT OUT; the output covers the other {len(ids):,}", flush=True)
+            if not ids:
+                sys.exit("FATAL: no cohort neuron has every DCV called under this source")
+        if "group_id" not in ds.dataset(DET).schema.names:
+            sys.exit(f"FATAL: {DET} carries no group_id, so the per-DCV NP-DCV call cannot be joined to its rows")
     flt = pc.field("nucleus_id").isin([int(i) for i in ids])
-    a = ds.dataset(DET).to_table(columns=["nucleus_id", "global_x_nm", "global_y_nm", "global_z_nm"], filter=flt)
+    a = ds.dataset(DET).to_table(columns=["nucleus_id", "global_x_nm", "global_y_nm", "global_z_nm"] + (["group_id"] if NP_ONLY else []),
+                                 filter=flt)
     b = ds.dataset(FEAT).to_table(columns=["nucleus_id"] + METRICS, filter=flt)
     if not np.array_equal(a.column(0).to_numpy(), b.column(0).to_numpy()):
         sys.exit("FATAL: coordinates and features are not row-aligned after filtering")
@@ -98,19 +112,13 @@ def main():
     xyz = np.column_stack([a.column(c).to_numpy() for c in ("global_x_nm", "global_y_nm", "global_z_nm")]).astype(np.float64)
     F = np.column_stack([b.column(m).to_numpy() for m in METRICS]).astype(np.float32)
     if NP_ONLY:
-        k = ds.dataset(KINDS).to_table(columns=["nucleus_id", "discovered_class"], filter=flt)
-        if not np.array_equal(a.column(0).to_numpy(), k.column(0).to_numpy()):
-            sys.exit("FATAL: kinds and coordinates are not row-aligned after filtering -- different vintages")
-        V = pd.read_csv(VERDICTS)
-        K = int(k.column(1).to_numpy().max()) + 1
-        if len(V) != K:
-            sys.exit(f"FATAL: {VERDICTS} describes {len(V)} kinds, the parquet has {K} -- different runs")
-        nonnp = V.loc[V.call_final == "non-NP", "class_id"].astype(int).to_numpy()
-        keep = ~np.isin(k.column(1).to_numpy(), nonnp)
-        print(f"NP ONLY: non-NP kinds {sorted(nonnp.tolist())}; keeping {keep.sum():,} of {len(keep):,} "
-              f"cohort detections ({keep.mean():.3f})", flush=True)
+        gid = a.column("group_id").to_numpy()
+        if gid.dtype.kind == "i" and (gid < 0).any():
+            sys.exit(f"FATAL: {DET} has negative group_ids; they cannot be read as uint64")
+        keep, _ = np_dcv_join("fafb", a.column(0).to_numpy(), gid)
+        print(f"NP ONLY ({np_dcv_vintage()}): keeping the {keep.sum():,} NP-DCVs of {len(keep):,} cohort detections "
+              f"({keep.mean():.3f}) in {len(np.unique(ida[keep])):,} of {len(np.unique(ida)):,} neurons", flush=True)
         ida, xyz, F = ida[keep], xyz[keep], F[keep]
-        del k
     del a, b   # the Arrow tables are ~4 GB; the job has 25 GB and the fork below must fit too
     order = np.argsort(ida, kind="stable")
     ida, xyz, F = ida[order], xyz[order], F[order]

@@ -1,16 +1,16 @@
 Partner contrasts by presynaptic cell type (FAFB v2)
 ----------------------------------------------------
 
-Date: 2026-11-29 12:18:34
+Date: 2026-12-06 00:58:02
 Producer: R/figures/panels_within_neuron_placement.R
 
-47 cell types qualify: >= 5 DCV-rich neurons and partner targeting clearing BH q < 0.05.
-14 of them ALSO clear FDR within a single compartment (axon or dendrite alone), so the effect
+36 cell types qualify: >= 5 DCV-rich neurons and partner targeting clearing BH q < 0.05.
+15 of them ALSO clear FDR within a single compartment (axon or dendrite alone), so the effect
 is not the axon/dendrite split relabelled. The panel draws the 14 with the largest fold; the
 FULL ranking of all qualifying types is the table below.
 
 Testable types: 722 (>= 2 member neurons, >= 3 partner types each reached by >= 2 of them).
-Clearing BH q < 0.05 at any size: 94.
+Clearing BH q < 0.05 at any size: 84.
 
 TEST (rebuilt 2026-10-15, ASB decision D3 -- the spatial-null version is retired): per connection
 (one presynaptic neuron, one partner CELL type, one compartment, >= 10 synapses), log2 of its mean
@@ -23,157 +23,124 @@ The fold is the p10-p90 range of each partner's median centred load, NOT max/min
 top-versus-bottom span is an extreme order statistic and would be selected upward by the number
 of partners tested. It is still a SELECTED quantity; the test is the per-type statistic.
 
-Largest fold: CB2914 at 7.08-fold (CB1240 vs CB1570) over 25 partner types.
-Median fold across the 47 qualifying types: 1.89-fold.
-Largest population: Sm15 at 111 DCV-rich neurons, 1.49-fold.
+Largest fold: CB2914 at 7.07-fold (CB1240 vs LHAD1b2_a,LHAD1b2) over 25 partner types.
+Median fold across the 36 qualifying types: 1.98-fold.
+Largest population: Sm15 at 111 DCV-rich neurons, 1.68-fold.
 DCV-rich presynaptic type: type median soma NP-DCV density above the FAFB NP cut (data/thresholds/peptidergic_threshold.json).
 Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB 19 neurons, 8 types (MN10, MN11D, MN12D, MN6, MN7, MN8, MN9, l_NSC_CRZ) before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
 Source: data/derived/presynapse/fafb_783_partner_targeting_by_celltype.csv (python/presynapse/partner_load_contrast.py, type stage).
 
 ------------------------------------------------------------
-FULL RANKING (47 rows)
+FULL RANKING (36 rows)
 
     cell_type n_neurons n_partner_types_tested fold_p10_p90 top_partner_type
-       CB2914         5                     25        7.076           CB1240
-       CB1735         6                     18        5.935           SMP426
-           EL        11                     16        5.640             ER3w
-      AVLP584         5                     32        3.844          AVLP420
-       CB1096         6                     25        2.914           CB0074
-       SLP421         6                     19        2.633           SMP471
-       SMP427         9                     38        2.381           CB2708
-       CB1567         5                     12        2.357           CB1153
-      AVLP045         6                     41        2.336           SMP386
-        lLN2P         6                    130        2.303        M_vPNml52
-       CB1648        13                     19        2.199          DNpe001
-    FC1C,FC1E        34                     49        2.177           CB2841
-       PLP180         8                     91        2.172            LC28b
- CL123,CRE061        10                     33        2.158    LAL176,LAL177
-       CB1948         6                     47        2.148           CB3207
-          EPG        42                     42        2.122             ER3p
-      LHPV6d1         8                     21        2.053           CB3094
-       CB1049         6                     32        2.038           CB0950
-       aSP-f4         9                     19        1.974           CB1153
-       CB1071         5                     17        1.974           SLP396
-        MTe09         8                     31        1.957           PLP079
-         Li03        81                     93        1.921             Li20
-       SLP223         9                     50        1.894            CL069
-       CB3024         5                     46        1.889           CB0090
-         FS4C        25                     22        1.822            IB010
-         MLt5        59                     69        1.713           MeTu4c
-      AVLP461         5                     58        1.693          AVLP080
-          SA3         5                      7        1.678          vDeltaK
-       CB2573         5                     29        1.651           SMP545
-         Sm22        43                     20        1.637             Tm20
-       CB1097         5                     17        1.630           CB0217
-         FC1D        29                     24        1.619           SMP376
-         Pm09        48                     61        1.616             LMa3
-         Li11        57                     69        1.615              LC4
-         FB7A         5                     45        1.596          vDeltaD
-       CB3272         8                     33        1.573           SLP396
-       CB3290         6                     62        1.531           CB2111
-       SLP405        26                     76        1.525             FB6I
-         FB6C         9                     63        1.519             FB5L
-      hDeltaD         8                     39        1.507             FB6K
-         Sm15       111                     57        1.491             Sm16
-      hDeltaK        27                     12        1.489             FB6M
-      lLN2X03         5                    129        1.455        M_lvPNm42
-     AVLP219c         6                     42        1.418          AVLP369
-       CB1095         6                     35        1.370           SMP383
-      hDeltaL        12                     36        1.330             FS4A
-       CB1586         8                     22        1.300           CB0019
+       CB2914         5                     25        7.067           CB1240
+           EL        11                     16        6.990             ER3p
+       CB1735         6                     18        6.843           SMP426
+       CB1948         6                     47        3.134           CB3875
+       CB1096         6                     25        2.904           CB1295
+          EPG        42                     42        2.504             ER3p
+       CB1648        13                     19        2.408            IB032
+       CB1567         5                     12        2.368           CB1153
+ CL123,CRE061        10                     33        2.362    LAL176,LAL177
+        lLN2P         6                    130        2.291        M_vPNml52
+        MTe09         8                     31        2.230           PLP079
+       SMP427         9                     38        2.226           SMP253
+    FC1C,FC1E        34                     49        2.225           CB2841
+       PLP180         8                     91        2.170            LC28b
+       CB3024         5                     46        2.123           CB0090
+       CB1049         6                     32        2.078           CB0950
+       aSP-f4         9                     19        2.076           CB1153
+         MLt5        59                     69        1.985            MTe38
+      LHPV6d1         8                     21        1.972           CB3094
+         Li03        81                     93        1.926             Li20
+         Pm09        48                     61        1.923              Y12
+       CB3272         8                     33        1.890           SLP396
+         FC1D        29                     24        1.777           SMP376
+      AVLP461         5                     58        1.753          AVLP080
+       CB2573         5                     29        1.734           SMP545
+         FS4C        25                     22        1.722            IB010
+         Sm15       111                     57        1.679            MTe03
+         FB7A         5                     45        1.613             FB6Z
+       CB3290         6                     62        1.558           CB2111
+      hDeltaK        27                     12        1.555             FB6M
+         Sm22        43                     20        1.536             Tm25
+      lLN2X03         5                    129        1.531         VM2_adPN
+      hDeltaD         8                     39        1.462             ExR1
+     AVLP219c         6                     42        1.459          AVLP369
+         FB6C         9                     63        1.446             FB5L
+       CB1095         6                     35        1.384           SMP383
  bottom_partner_type targeting_kw_H targeting_epsilon2 targeting_q_bh axon_q_bh
-              CB1570          49.51            0.42522      2.067e-02 4.233e-01
-              CB2733          41.22            0.60559      1.332e-02 5.224e-01
-                ExR6         118.04            0.63998      6.565e-16 3.869e-06
-              PLP005          58.98            0.45863      2.170e-02 2.168e-01
-                ENS3          52.31            0.28891      1.175e-02 1.860e-01
-          SLPpm3_P04          36.70            0.42495      4.459e-02 8.252e-01
-              CB1781          87.39            0.51950      2.487e-04 3.596e-01
-              SLP388          27.21            0.54017      3.752e-02 4.974e-01
-             AVLP595          67.62            0.29073      3.752e-02 4.971e-01
-             ORN_DA3         222.76            0.26337      3.173e-05 1.860e-01
-              PLP208          48.07            0.31323      3.424e-03 9.202e-01
-                FB2I         207.86            0.34528      1.582e-19 1.065e-01
-               CL250         156.65            0.23803      6.203e-04 4.370e-01
-               DNp45          83.87            0.63262      7.516e-05 6.272e-01
-              CB1110          90.82            0.25466      2.521e-03 5.066e-01
-                 ER5         455.33            0.40580      0.000e+00 2.984e-10
-             LHAV4a2          55.03            0.52280      1.335e-03 1.684e-01
-              CB2573          67.18            0.51685      3.935e-03 3.382e-01
-              SLP321          48.41            0.46074      3.149e-03 4.531e-01
-              CB1009          33.74            0.59133      4.523e-02 1.597e-01
-                Sm04          59.89            0.27676      1.401e-02 6.088e-01
-               LPLC4         177.97            0.05561      1.181e-05 1.014e-05
-                cL05          78.24            0.26108      4.093e-02 6.617e-01
-              CB1484          85.31            0.31995      5.387e-03 4.678e-01
-       SMP060,SMP374          55.34            0.21875      1.895e-03 2.097e-03
-                 Mi9         186.72            0.13983      5.376e-11 1.933e-03
-             DNpe042          93.60            0.27727      2.067e-02 3.596e-01
-                 SA2          18.98            0.43272      3.752e-02 3.375e-01
-              CB0895          64.19            0.44131      2.984e-03 9.576e-03
-                 Mi4          48.68            0.08409      4.336e-03 3.626e-01
-              CB0219          34.43            0.30210      4.003e-02 4.700e-01
-                FB2L          51.78            0.06541      9.753e-03 3.596e-01
-                 Mi4         236.38            0.07590      2.144e-20 2.081e-09
-                Tm5e         111.36            0.02297      1.175e-02 2.622e-01
-                ExR7          94.89            0.38262      5.116e-04 2.713e-02
-              CB1178          68.57            0.42527      3.935e-03 1.199e-01
-              PLP161          99.72            0.18888      1.757e-02 4.396e-01
-                 LNd         109.61            0.11692      4.459e-02 1.199e-01
-           FB5R,FB5U         153.22            0.30611      8.872e-08 1.424e-03
-           FB1I,FB1J          93.63            0.27404      6.980e-05 2.472e-02
-                MLt5          87.87            0.01633      3.752e-02 9.247e-02
-             hDeltaK          29.63            0.11944      2.170e-02 4.742e-04
-            ORN_VM7d         291.25            0.32262      1.163e-12 3.435e-04
-               DNp71          68.82            0.22991      3.752e-02 1.284e-01
-              CB1049          60.40            0.24445      3.524e-02 9.247e-02
-             hDeltaE          60.88            0.09586      3.752e-02 2.349e-01
-              SMP545          42.71            0.30155      3.524e-02 1.928e-01
- dend_q_bh within_one_compartment  rho_xhemi
- 5.765e-01                  FALSE  0.5470588
- 5.947e-01                  FALSE  0.5824176
- 7.083e-06                   TRUE  0.8406593
- 8.657e-01                  FALSE  0.6166008
- 5.184e-01                  FALSE  0.7594579
- 5.184e-01                  FALSE  0.2097902
- 8.293e-01                  FALSE  0.6279326
- 7.378e-01                  FALSE  0.6500000
- 5.590e-01                  FALSE  0.3302808
- 5.184e-01                  FALSE  0.4546792
- 8.160e-01                  FALSE  0.4150749
- 4.001e-03                   TRUE  0.5299720
- 5.184e-01                  FALSE  0.3125714
- 5.265e-01                  FALSE  0.7446154
- 1.508e-01                  FALSE  0.3806762
- 6.955e-40                   TRUE  0.7172557
- 5.184e-01                  FALSE  0.7475490
- 5.564e-01                  FALSE  0.6349754
- 5.184e-01                  FALSE  0.5516484
-        NA                  FALSE  0.5757576
- 7.309e-01                  FALSE  0.2269231
- 5.184e-01                   TRUE  0.0238124
- 6.288e-01                  FALSE  0.3655761
- 4.059e-01                  FALSE  0.4682540
-        NA                   TRUE  0.4676692
- 1.162e-01                   TRUE  0.3307083
- 6.288e-01                  FALSE  0.4276680
-        NA                  FALSE  0.7142857
-        NA                   TRUE  0.5849573
- 1.579e-01                  FALSE -0.0753354
- 6.993e-01                  FALSE  0.6710819
- 7.342e-01                  FALSE  0.5740260
- 3.764e-14                   TRUE  0.3494949
- 2.654e-02                   TRUE  0.4560573
- 6.562e-01                   TRUE  0.4349139
- 8.861e-01                  FALSE  0.5234331
- 5.352e-01                  FALSE  0.1482734
- 5.184e-01                  FALSE  0.2335625
- 6.288e-01                   TRUE  0.4509828
-        NA                   TRUE  0.3528832
- 5.498e-01                  FALSE  0.1284764
- 5.352e-01                   TRUE -0.3096261
- 2.136e-02                   TRUE  0.4080177
-        NA                  FALSE  0.3579874
-        NA                  FALSE  0.2229278
-        NA                  FALSE -0.0001833
-        NA                  FALSE  0.1274510
+   LHAD1b2_a,LHAD1b2          48.80            0.41332      2.588e-02 4.674e-01
+         PEN_a(PEN1)         116.88            0.63277      9.174e-16 4.690e-06
+              CB2733          41.21            0.60517      1.369e-02 5.776e-01
+              CB1110         106.55            0.34405      5.373e-05 3.436e-01
+                ENS3          50.76            0.27308      1.638e-02 2.568e-01
+                 ER5         436.60            0.38746      0.000e+00 2.523e-10
+              PLP208          46.71            0.29905      4.686e-03 9.619e-01
+              SLP388          27.77            0.55897      3.777e-02 4.832e-01
+               DNp45          85.12            0.64783      5.373e-05 5.518e-01
+            VP2_adPN         217.26            0.24791      8.509e-05 3.157e-01
+                Sm09          58.57            0.26450      1.864e-02 7.887e-01
+             LHPV6m1          82.07            0.46461      1.104e-03 4.832e-01
+                FB2I         209.34            0.34846      7.119e-20 8.637e-02
+               CL250         149.29            0.21173      2.414e-03 4.832e-01
+              CB1484          76.53            0.25024      2.949e-02 4.832e-01
+              CB0071          67.58            0.52262      3.662e-03 3.190e-01
+              SLP321          49.73            0.48072      2.396e-03 4.156e-01
+              MTe01a         264.17            0.23106      2.328e-22 2.630e-04
+             LHAV4a2          46.79            0.39981      1.133e-02 4.156e-01
+               LPLC4         162.01            0.04528      3.910e-04 1.068e-04
+                 Mi4         241.64            0.07816      2.908e-21 3.858e-11
+              CB1178          65.69            0.39172      7.777e-03 1.183e-01
+                FB2L          56.28            0.07563      3.324e-03 4.021e-01
+             DNpe042          95.11            0.28869      1.638e-02 4.156e-01
+              CB0895          63.61            0.43426      3.324e-03 1.040e-02
+       SMP060,SMP374          51.40            0.19360      4.686e-03 8.367e-03
+                MLt5          89.99            0.01741      3.213e-02 1.199e-01
+                ExR7          89.98            0.34569      1.754e-03 2.299e-02
+              PLP161          94.65            0.16414      3.777e-02 4.832e-01
+             hDeltaH          27.71            0.10712      3.777e-02 6.958e-04
+                 Mi4          51.61            0.09237      2.379e-03 4.156e-01
+            ORN_VM7d         303.32            0.34648      2.990e-14 5.937e-04
+           FB1I,FB1J          94.24            0.27704      5.379e-05 1.518e-02
+               DNp71          79.11            0.31499      6.328e-03 1.518e-02
+           FB5R,FB5U         147.81            0.28796      4.612e-07 4.112e-04
+              CB1049          61.02            0.25018      3.551e-02 8.687e-02
+ dend_q_bh within_one_compartment rho_xhemi
+ 5.512e-01                  FALSE   0.57941
+ 3.927e-06                   TRUE   0.90110
+ 5.512e-01                  FALSE   0.55165
+ 1.248e-01                  FALSE   0.54199
+ 4.978e-01                  FALSE   0.74591
+ 1.222e-39                   TRUE   0.65664
+ 6.706e-01                  FALSE   0.47909
+ 8.917e-01                  FALSE   0.56667
+ 4.978e-01                  FALSE   0.79846
+ 4.978e-01                  FALSE   0.40475
+ 6.706e-01                  FALSE   0.19119
+ 8.862e-01                  FALSE   0.59384
+ 3.151e-02                   TRUE   0.54034
+ 4.978e-01                  FALSE   0.26083
+ 3.324e-01                  FALSE   0.37546
+ 5.478e-01                  FALSE   0.63793
+ 4.978e-01                  FALSE   0.76703
+ 1.011e-01                   TRUE   0.39540
+ 4.978e-01                  FALSE   0.57843
+ 4.978e-01                   TRUE   0.01682
+ 2.214e-15                   TRUE   0.28980
+ 7.304e-01                  FALSE   0.48955
+ 5.512e-01                  FALSE   0.56364
+ 5.669e-01                  FALSE   0.41449
+        NA                   TRUE   0.55829
+        NA                   TRUE   0.48872
+ 4.978e-01                  FALSE   0.19917
+ 4.978e-01                   TRUE   0.45455
+ 4.978e-01                  FALSE   0.11078
+ 6.492e-01                   TRUE  -0.20084
+ 3.711e-02                   TRUE   0.10010
+ 1.493e-02                   TRUE   0.48085
+        NA                   TRUE   0.30342
+        NA                   TRUE   0.35212
+ 6.863e-01                   TRUE   0.38946
+        NA                  FALSE   0.25668

@@ -1,7 +1,7 @@
 ###########################################################################
-####  Do DCV-rich afferents wire differently? (Figure 6, afferents)    ####
+####  Do DCV-rich afferents wire differently?                          ####
 ###########################################################################
-# Three half-width panels, one per question:
+# Third-width panels, one per question:
 #   afferent_wiring_targets_{banc,fafb}  afferent-type DCV vs the synapse-weighted soma DCV density of its
 #                                        intrinsic postsynaptic partners (type medians)
 #   afferent_wiring_inputs_{banc,fafb}   the same for its intrinsic presynaptic partners (axo-axonic input)
@@ -14,20 +14,17 @@
 #
 #   Rscript R/process/afferent_wiring_export.R && python3 python/connectivity/afferent_connectivity.py
 #   source("R/startup/load_light.R"); source("R/figures/panels_afferent_wiring.R"); build_afferent_wiring_panels()
-# The Figure 6 version of the question; cell_dcv_afferent_partner_scatter_* (S13a) is per neuron, over all
-# partners (other afferents included), with no null.
+# cell_dcv_afferent_partner_scatter_* asks the same per neuron, over all partners (other afferents included), with no null.
 suppressMessages({ library(dplyr); library(ggplot2) })
 
-AW_FIG <- "figure_5"   # the afferent figure
-# 4/12 slot: the afferent page is three columns below (a|b) -- (c) over (e) | (d) | (f) -- and the
-# FAFB / inputs scatters sit three to a row in the supplement
+AW_FIG <- "figure_5"   # storage folder of the afferent wiring assets
+# 4/12 slot: BANC targets sits beside the afferent type distribution in the main figure, and the inputs / FAFB
+# scatters three to a row in the supplement
 AW_W   <- house_w(6.85 * 4 / 12)
-AW_H   <- 2.60                  # h_main (saved inches); 3.30 -> 2.60 so (c) and (e) stack beside (d)
-# Saved heights: figure 5(d) is saved taller so its two-line y title is not clipped, and the S19 scatters
-# take 3.30 for the same reason. targets_banc is 4.87, so the house two-line y title "(DCV volume / soma volume)"
-# fits and its plot top meets (a)'s (SENSORY_TYPES_BANC_H).
-AW_H_MAIN <- c(afferent_wiring_targets_banc = 4.87, afferent_wiring_inputs_banc = 3.30,
-               afferent_wiring_targets_fafb = 3.30, afferent_wiring_inputs_fafb = 3.30)
+# h_main (saved inches): 2.70 fits the three-line y title (quantity, then the unit "(NP-DCV / cell body volume)" over two
+# lines) and draws at ~1.7 in. The afferent type distribution beside BANC targets takes this height too
+# (SENSORY_TYPES_BANC_H <- AW_H, R/figures/panels_peptidergic_classes.R): change the row's height here only.
+AW_H   <- 2.70
 AW_SRC <- c(targets = "data/derived/connectivity/afferent_connectivity_targets.csv",
             inputs  = "data/derived/connectivity/afferent_connectivity_inputs.csv",
             wiring  = "data/derived/connectivity/afferent_connectivity_wiring.csv",
@@ -111,20 +108,20 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
     theme(legend.location = "plot", legend.justification = "left") +
     logticks_paper() +
     labs(title = sprintf("Afferent DCV vs %s' DCV (%s)", if (side == "targets") "targets" else "inputs", toupper(ds)),
-         subtitle = paste0("One point per afferent cell type. y: synapse-weighted mean soma NP-DCV density of its intrinsic ",
-                           who, " (type medians; edges \u2265 3 synapses). Dashed: afferent DCV-rich cut (vertical) and soma NP-DCV threshold (horizontal)."),
+         subtitle = paste0("One point per afferent cell type. y: synapse-weighted mean cell body NP-DCV density of its intrinsic ",
+                           who, " (type medians; edges \u2265 3 synapses). Dashed: afferent DCV-rich cut (vertical) and cell body NP-DCV threshold (horizontal)."),
          # x: the axonal measure in the one form (a) and (b) use; Greek mu (U+03BC), upright in
          # Helvetica, not the micro sign (U+00B5), which Helvetica draws slanted
-         # y: soma DCV density is a volume ratio (DCV voxels / soma voxels, dimensionless), so the axis gives the quantity
-         # and the ratio: the house soma unit "(DCV volume / soma volume)" (UNIT_SOMA_DCV, as figure 1, S4, S13, S15), one
-         # wording per quantity across the paper. Two lines (wrap_axis_titles breaks at the bracket); one line does not fit
-         # the 4/12 panel's height. x names the quantity before the unit, in the same words as (a) with "afferent" in front.
+         # y: cell body NP-DCV density is a ratio, so the axis gives the quantity and the house unit (UNIT_SOMA_NP_DCV),
+         # one wording per quantity across the paper. x names the quantity before the unit, in the same words as the
+         # afferent type distribution with "afferent" in front.
          x = "afferent axonal DCV density (DCVs per \u03bcm\u00b3)",
-         y = axis_soma_np_dcv(if (side == "targets") "target" else "input"))
+         # "cell body" is left to the unit: with it the first line overran the 1.7 in row's plot height
+         y = axis_soma_np_dcv(if (side == "targets") "target" else "input", soma = FALSE, unit_stack = TRUE))   # THREE lines, against the two-line rule, on purpose: "(NP-DCV / cell body volume)" on one line is cut at the canvas top, and the row cannot grow (Figure 4 is 0.11 in under the page budget)
   # no headroom band (no stats note on the panel)
   ysc <- p$scales$get_scales("y"); ysc$expand <- ggplot2::expansion(mult = c(0.04, 0.04))   # ggproto: set in place
   nm <- sprintf("afferent_wiring_%s_%s", side, ds)
-  h <- if (nm %in% names(AW_H_MAIN)) AW_H_MAIN[[nm]] else AW_H
+  h <- AW_H
   save_panel(p, nm, AW_W, h + label_block_height(plot_label_text(p), AW_W), fig = AW_FIG, h_main = h)
   rows <- S %>% dplyr::filter(.data$dataset == .env$ds, .data$side == .env$side, !grepl("^within", .data$control))
   within <- S %>% dplyr::filter(.data$dataset == .env$ds, .data$side == .env$side, grepl("^within", .data$control))
@@ -133,10 +130,10 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
       lab,
       sprintf("Afferent cell types plotted: %d (>= 30 synapses with measured intrinsic partners); DCV-rich: %d (cut %.2f DCV per um^3 of axon)",
               nrow(d), sum(d$dcv_rich), thr),
-      sprintf("Intrinsic synapses with a partner soma DCV value: median coverage %.3f", stats::median(d$coverage)),
+      sprintf("Intrinsic synapses with a partner cell body DCV value: median coverage %.3f", stats::median(d$coverage)),
       "Statistic: Spearman rho at type level; null = afferent DCV permuted across types (10,000). Stratified: within-stratum",
       "percentile ranks, centerd, permuted within stratum (strata with < 4 types dropped).",
-      "measure: partner_dcv_wmean = synapse-weighted mean partner soma density; _pct_ = partner percentile;",
+      "measure: partner_dcv_wmean = synapse-weighted mean partner cell body density; _pct_ = partner percentile;",
       "partner_rich_share = share of synapses onto DCV-rich partner types; _localonly = ascending/descending partners removed.",
       "Source: data/derived/connectivity/afferent_connectivity_stats.csv"),
     table = as.data.frame(rbind(rows, within) %>% dplyr::mutate(dplyr::across(c(rho, p_perm), ~ signif(.x, 3)))))

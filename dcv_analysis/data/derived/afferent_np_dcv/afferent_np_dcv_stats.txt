@@ -1,0 +1,85 @@
+Afferent axonal DCV density on NP-DCVs only, beside all detections
+Date: 2026-11-30
+Producer: R/analysis/afferent_np_dcv_density.R (threshold code: R/process/cell_dcv_threshold.R, one path for every variant)
+NP-DCV density = the axonal table's density x the neuron's NP share. np_class: class call of Figure 3, every detection
+(sensory neurons: all detections; calibration neurons: outside the soma compartment). np_triage: triage call on the capped sample.
+Efferent neurons: the afferent measure is taken on afferent axons only; efferents with no axon in the split skeleton leave the
+calibration positives inside the production fit, which warns with their count.
+
+Threshold fits (DCVs per um^3 of axon; DCV-rich sensory types of types with >= 2 measured neurons):
+  BANC all             cut 29.11  AUC 0.875  positives 1423 / negatives 5525 types  DCV-rich 34 of 337 (10.1%)
+  BANC np_class        cut 19.95  AUC 0.909  positives 1423 / negatives 5525 types  DCV-rich 42 of 337 (12.5%)
+  BANC np_class_whole  cut 20.04  AUC 0.911  positives 1423 / negatives 5525 types  DCV-rich 42 of 337 (12.5%)
+  FAFB all             cut 19.51  AUC 0.963  positives 714 / negatives 201 types  DCV-rich 30 of 177 (16.9%)
+  FAFB np_class        cut 12.44  AUC 0.969  positives 714 / negatives 201 types  DCV-rich 34 of 177 (19.2%)
+  FAFB np_class_whole  cut 15.67  AUC 0.972  positives 714 / negatives 201 types  DCV-rich 27 of 177 (15.3%)
+  FAFB np_triage       cut 15.89  AUC 0.968  positives 714 / negatives 201 types  DCV-rich 30 of 177 (16.9%)
+
+NP share of axonal detections, pooled over sensory neurons (class call / triage call):
+  BANC dataset   all sensory neurons    neurons  16145  detections 7,612,607  class 0.754  triage 0.749 (n 39)
+  BANC modality  auditory               neurons   1111  detections   179,198  class 0.674  triage 0.664 (n 1)
+  BANC modality  gustatory              neurons   1492  detections   955,641  class 0.792  triage NA (n 0)
+  BANC modality  nociception            neurons    174  detections 1,259,308  class 0.816  triage 0.743 (n 2)
+  BANC modality  olfactory              neurons   2954  detections 1,417,964  class 0.748  triage NA (n 0)
+  BANC modality  other                  neurons   1993  detections   483,265  class 0.747  triage 0.807 (n 6)
+  BANC modality  proprioception         neurons   1915  detections 1,064,656  class 0.702  triage 0.727 (n 23)
+  BANC modality  tactile                neurons   6371  detections 1,736,572  class 0.732  triage 0.702 (n 2)
+  BANC modality  visceral               neurons     87  detections   430,432  class 0.754  triage 0.786 (n 4)
+  BANC site      external               neurons  15893  detections 7,066,450  class 0.753  triage 0.731 (n 30)
+  BANC site      internal               neurons    198  detections   445,521  class 0.754  triage 0.801 (n 6)
+  BANC site      (no body part)         neurons      6  detections    15,065  class 0.848  triage 0.428 (n 2)
+  FAFB dataset   all sensory neurons    neurons  16724  detections 6,326,708  class 0.614  triage 0.787 (n 16724)
+  FAFB modality  auditory               neurons    961  detections   246,120  class 0.498  triage 0.602 (n 961)
+  FAFB modality  gustatory              neurons    450  detections   671,396  class 0.727  triage 0.805 (n 450)
+  FAFB modality  olfactory              neurons   2276  detections 1,340,196  class 0.645  triage 0.822 (n 2276)
+  FAFB modality  other                  neurons  11278  detections 3,183,428  class 0.552  triage 0.784 (n 11278)
+  FAFB modality  proprioception         neurons      6  detections     1,876  class 0.710  triage 0.739 (n 6)
+  FAFB modality  tactile                neurons   1700  detections   533,505  class 0.636  triage 0.738 (n 1700)
+  FAFB modality  visceral               neurons     38  detections   277,579  class 0.870  triage 0.851 (n 38)
+  FAFB site      external               neurons  16539  detections 5,684,065  class 0.595  triage 0.781 (n 16539)
+  FAFB site      internal               neurons    170  detections   570,035  class 0.757  triage 0.834 (n 170)
+
+Types whose DCV-rich call changes (variant: type, density / cut):
+  BANC np_class        enters DCV-rich  LB1a                         all 24.6 / 29.1 -> NP 20.4 / 19.9  (modality gustatory, NP share 0.82, n 25)
+  BANC np_class        enters DCV-rich  LB1d                         all 26.3 / 29.1 -> NP 20.9 / 19.9  (modality gustatory, NP share 0.81, n 11)
+  BANC np_class        enters DCV-rich  LB2a                         all 28.7 / 29.1 -> NP 25.2 / 19.9  (modality gustatory, NP share 0.89, n 4)
+  BANC np_class        enters DCV-rich  LB3a                         all   27 / 29.1 -> NP 21.9 / 19.9  (modality gustatory, NP share 0.80, n 16)
+  BANC np_class        enters DCV-rich  PhG14                        all 26.6 / 29.1 -> NP 23.3 / 19.9  (modality gustatory, NP share 0.88, n 2)
+  BANC np_class        enters DCV-rich  PhG1a                        all 26.3 / 29.1 -> NP 20.7 / 19.9  (modality gustatory, NP share 0.78, n 3)
+  BANC np_class        enters DCV-rich  PhG6                         all 23.9 / 29.1 -> NP   21 / 19.9  (modality gustatory, NP share 0.88, n 2)
+  BANC np_class        enters DCV-rich  SAabg01                      all 26.9 / 29.1 -> NP 21.9 / 19.9  (modality visceral, NP share 0.82, n 13)
+  BANC np_class_whole  enters DCV-rich  LB1a                         all 24.6 / 29.1 -> NP 20.4 /   20  (modality gustatory, NP share 0.82, n 25)
+  BANC np_class_whole  enters DCV-rich  LB1d                         all 26.3 / 29.1 -> NP 20.9 /   20  (modality gustatory, NP share 0.81, n 11)
+  BANC np_class_whole  enters DCV-rich  LB2a                         all 28.7 / 29.1 -> NP 25.2 /   20  (modality gustatory, NP share 0.89, n 4)
+  BANC np_class_whole  enters DCV-rich  LB3a                         all   27 / 29.1 -> NP 21.9 /   20  (modality gustatory, NP share 0.80, n 16)
+  BANC np_class_whole  enters DCV-rich  PhG14                        all 26.6 / 29.1 -> NP 23.3 /   20  (modality gustatory, NP share 0.88, n 2)
+  BANC np_class_whole  enters DCV-rich  PhG1a                        all 26.3 / 29.1 -> NP 20.7 /   20  (modality gustatory, NP share 0.78, n 3)
+  BANC np_class_whole  enters DCV-rich  PhG6                         all 23.9 / 29.1 -> NP   21 /   20  (modality gustatory, NP share 0.88, n 2)
+  BANC np_class_whole  enters DCV-rich  SAabg01                      all 26.9 / 29.1 -> NP 21.9 /   20  (modality visceral, NP share 0.82, n 13)
+  FAFB np_class        leaves DCV-rich  CB4211                       all 22.6 / 19.5 -> NP 9.98 / 12.4  (modality other, NP share 0.44, n 2)
+  FAFB np_class        enters DCV-rich  LgAG3                        all 18.8 / 19.5 -> NP 16.6 / 12.4  (modality gustatory, NP share 0.86, n 6)
+  FAFB np_class        enters DCV-rich  LgAG4                        all 18.1 / 19.5 -> NP 15.7 / 12.4  (modality gustatory, NP share 0.85, n 8)
+  FAFB np_class        enters DCV-rich  LgAG7                        all 18.4 / 19.5 -> NP 13.9 / 12.4  (modality gustatory, NP share 0.75, n 6)
+  FAFB np_class        enters DCV-rich  ORN_DM5                      all 17.1 / 19.5 -> NP 12.5 / 12.4  (modality olfactory, NP share 0.74, n 42)
+  FAFB np_class        enters DCV-rich  PhG16                        all 18.6 / 19.5 -> NP 14.7 / 12.4  (modality gustatory, NP share 0.80, n 2)
+  FAFB np_class        enters DCV-rich  PhG7                         all 19.2 / 19.5 -> NP 15.1 / 12.4  (modality gustatory, NP share 0.79, n 5)
+  FAFB np_class        leaves DCV-rich  TRN_VP3b                     all 22.3 / 19.5 -> NP 12.3 / 12.4  (modality other, NP share 0.55, n 2)
+  FAFB np_class_whole  leaves DCV-rich  BM_dOcci                     all 20.9 / 19.5 -> NP 13.8 / 15.7  (modality tactile, NP share 0.65, n 6)
+  FAFB np_class_whole  leaves DCV-rich  CB4146                       all 21.8 / 19.5 -> NP 13.6 / 15.7  (modality tactile, NP share 0.63, n 2)
+  FAFB np_class_whole  leaves DCV-rich  CB4211                       all 22.6 / 19.5 -> NP 9.98 / 15.7  (modality other, NP share 0.44, n 2)
+  FAFB np_class_whole  enters DCV-rich  LgAG3                        all 18.8 / 19.5 -> NP 16.6 / 15.7  (modality gustatory, NP share 0.86, n 6)
+  FAFB np_class_whole  enters DCV-rich  LgAG4                        all 18.1 / 19.5 -> NP 15.7 / 15.7  (modality gustatory, NP share 0.85, n 8)
+  FAFB np_class_whole  leaves DCV-rich  PhG6                         all 19.7 / 19.5 -> NP   15 / 15.7  (modality gustatory, NP share 0.76, n 2)
+  FAFB np_class_whole  leaves DCV-rich  TRN_VP3b                     all 22.3 / 19.5 -> NP 12.3 / 15.7  (modality other, NP share 0.55, n 2)
+  FAFB np_triage       leaves DCV-rich  BM_dOcci                     all 20.9 / 19.5 -> NP 13.6 / 15.9  (modality tactile, NP share 0.64, n 6)
+  FAFB np_triage       leaves DCV-rich  LgAG1                        all   20 / 19.5 -> NP 12.9 / 15.9  (modality gustatory, NP share 0.63, n 23)
+  FAFB np_triage       enters DCV-rich  PhG16                        all 18.6 / 19.5 -> NP 16.1 / 15.9  (modality gustatory, NP share 0.87, n 2)
+  FAFB np_triage       enters DCV-rich  PhG7                         all 19.2 / 19.5 -> NP 17.4 / 15.9  (modality gustatory, NP share 0.89, n 5)
+
+Seed-channel check (BANC; rho between a channel's influence rho and its seeds' median axonal density):
+  all        rho_type       rho 0.663 (P 0.000019; n 34 channels)  internal-vs-external adjusted for seed density: P 0.0031
+  all        rho_type_spec  rho 0.681 (P 0.0000093; n 34 channels)  internal-vs-external adjusted for seed density: P 0.0003
+  np_class   rho_type       rho 0.683 (P 0.0000085; n 34 channels)  internal-vs-external adjusted for seed density: P 0.0029
+  np_class   rho_type_spec  rho 0.696 (P 0.0000049; n 34 channels)  internal-vs-external adjusted for seed density: P 0.0003
+
+Key / value summary: data/derived/afferent_np_dcv/afferent_np_dcv_summary.csv

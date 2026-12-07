@@ -1,68 +1,112 @@
 section,item,value,note
-geometry,fafb_rho_extent_median,-0.2,"within-neuron Spearman vs distance, 2988 neurons with >= 4 packets"
-geometry,fafb_rho_extent_share_pos,0.372,sign test p 1.04e-32
-geometry,fafb_rho_ndcv_median,-0.205,"within-neuron Spearman vs distance, 2974 neurons with >= 4 packets"
-geometry,fafb_rho_ndcv_share_pos,0.363,sign test p 1.02e-42
-geometry,fafb_rho_spacing_median,0.5,"within-neuron Spearman vs distance, 2988 neurons with >= 4 packets"
-geometry,fafb_rho_spacing_share_pos,0.654,sign test p 3.38e-74
-geometry,fafb_share_packets_first10um,0.409,of 31106 packets
+transit,banc_skeleton_use_excluded,84,"Skeleton use rule (whole-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only', or cable more than 5x the L2 cable (cable_gt5x_l2)): 84 BANC neurons dropped (ab-PDF, accessory_tibia_flexor_C, AN_multi_124, AN27X013, auto:L5, b3, CB0991, CB1078, CB1624, CB1838, CB2748, CB3697, DLM1-4, DNp20, DProN2, DProN3b, DProN5, DVM1a-c, DVM2a-b, DVM3a-b, +34 more types); counts and cell-body densities keep them."
+transit,fafb_n_neurons,11934,cohort neurons with arbour NP-DCVs
+transit,fafb_n_types,4230,"all types (no floor); 837 with >= 3 neurons (the old floor), 1310 singletons"
+transit,fafb_median_pn_density,0.687,"NP-DCVs per um, neurons"
+transit,fafb_median_arbor_density,1.24,"NP-DCVs per um, neurons"
+transit,fafb_median_turnover,0.644,neurons
+transit,fafb_median_turnover_whole,0.675,"neurons; arbour density over whole-skeleton cable, for reference"
+transit,fafb_n_no_arbor_cable,1,"cohort neurons with no cable outside the cell-body zone beyond the trunk, or no compartment row: no turnover"
+transit,fafb_share_turnover_gt1,0.34,neurons with denser primary neurite than arbour
+transit,fafb_rho_types_pn_arbor,0.226,Spearman across types
+transit,fafb_rho_types_turnover_npre,0.348,Spearman across types
+transit,fafb_rho_types_turnover_predensity,0.105,Spearman across types
+transit,fafb_rho_types_pn_predensity,0.0147,Spearman across types
+transit,fafb_rho_types_turnover_cable,0.521,Spearman across types; cable outside the cell-body zone
+transit,fafb_pcor_types_turnover_npre_given_cable,-0.104,rank partial on log cable outside the cell-body zone
+transit,fafb_rho_lr_turnover,0.882,types with >= 1 neuron a side: 2736
+transit,fafb_rho_lr_turnover_weighted,0.901,"weighted by min(n left, n right)"
+transit,fafb_rho_lr_turnover_ge2,0.915,"sensitivity, the old floor (>= 2 a side): 486 types"
+transit,banc_n_neurons,6920,cohort neurons with arbour NP-DCVs
+transit,banc_n_types,3456,"all types (no floor); 609 with >= 3 neurons (the old floor), 1725 singletons"
+transit,banc_median_pn_density,0.52,"NP-DCVs per um, neurons"
+transit,banc_median_arbor_density,0.823,"NP-DCVs per um, neurons"
+transit,banc_median_turnover,0.711,neurons
+transit,banc_median_turnover_whole,0.841,"neurons; arbour density over whole-skeleton cable, for reference"
+transit,banc_n_no_arbor_cable,0,"cohort neurons with no cable outside the cell-body zone beyond the trunk, or no compartment row: no turnover"
+transit,banc_share_turnover_gt1,0.368,neurons with denser primary neurite than arbour
+transit,banc_rho_types_pn_arbor,0.418,Spearman across types
+transit,banc_rho_types_turnover_npre,0.171,Spearman across types
+transit,banc_rho_types_turnover_predensity,-0.14,Spearman across types
+transit,banc_rho_types_pn_predensity,-0.106,Spearman across types
+transit,banc_rho_types_turnover_cable,0.435,Spearman across types; cable outside the cell-body zone
+transit,banc_pcor_types_turnover_npre_given_cable,-0.329,rank partial on log cable outside the cell-body zone
+transit,banc_rho_lr_turnover,0.862,types with >= 1 neuron a side: 1449
+transit,banc_rho_lr_turnover_weighted,0.883,"weighted by min(n left, n right)"
+transit,banc_rho_lr_turnover_ge2,0.927,"sensitivity, the old floor (>= 2 a side): 289 types"
+transit,fafb_banc_n_types,1923,types in both (BANC on fafb_cell_type)
+transit,fafb_banc_rho_turnover,0.701,Spearman of type turnover
+transit,fafb_banc_rho_pn_density,0.625,Spearman of type primary-neurite density
+transit,fafb_banc_rho_turnover_weighted,0.73,weighted by min(n)
+transit,fafb_banc_rho_turnover_ge3,0.792,"sensitivity, >= 3 in both (old floor): 243 types"
+packets,fafb_skeleton_use_excluded,0,"Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 0 BANC neurons dropped; counts and cell-body densities keep them."
+geometry,fafb_rho_extent_median,-0.1,"within-neuron Spearman vs distance, 3152 neurons with >= 4 packets"
+geometry,fafb_rho_extent_share_pos,0.419,sign test p 2.72e-11
+geometry,fafb_rho_ndcv_median,-0.169,"within-neuron Spearman vs distance, 3144 neurons with >= 4 packets"
+geometry,fafb_rho_ndcv_share_pos,0.412,sign test p 4.81e-17
+geometry,fafb_rho_spacing_median, 0.4,"within-neuron Spearman vs distance, 3152 neurons with >= 4 packets"
+geometry,fafb_rho_spacing_share_pos,0.627,sign test p 4.3e-55
+geometry,fafb_share_packets_first10um,0.395,of 32225 packets
 geometry,fafb_share_pn_first10um,0.106,median share of primary-neurite length in the first 10 um
-geometry,banc_rho_extent_median,-0.167,"within-neuron Spearman vs distance, 2441 neurons with >= 4 packets"
-geometry,banc_rho_extent_share_pos,0.401,sign test p 2.1e-15
-geometry,banc_rho_ndcv_median,-0.2,"within-neuron Spearman vs distance, 2434 neurons with >= 4 packets"
-geometry,banc_rho_ndcv_share_pos,0.388,sign test p 8.6e-22
-geometry,banc_rho_spacing_median,0.4,"within-neuron Spearman vs distance, 2441 neurons with >= 4 packets"
-geometry,banc_rho_spacing_share_pos,0.603,sign test p 1.09e-29
-geometry,banc_share_packets_first10um,0.352,of 31368 packets
+packets,banc_skeleton_use_excluded,0,"Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 0 BANC neurons dropped; counts and cell-body densities keep them."
+geometry,banc_rho_extent_median,-0.228,"within-neuron Spearman vs distance, 900 neurons with >= 4 packets"
+geometry,banc_rho_extent_share_pos,0.318,sign test p 1.2e-21
+geometry,banc_rho_ndcv_median,-0.324,"within-neuron Spearman vs distance, 895 neurons with >= 4 packets"
+geometry,banc_rho_ndcv_share_pos,0.274,sign test p 3.55e-39
+geometry,banc_rho_spacing_median, 0.5,"within-neuron Spearman vs distance, 900 neurons with >= 4 packets"
+geometry,banc_rho_spacing_share_pos,0.742,sign test p 1.78e-53
+geometry,banc_share_packets_first10um,0.537,of 13128 packets
 geometry,banc_share_pn_first10um,0.102,median share of primary-neurite length in the first 10 um
-appearance,fafb_n_pairs,20126,adjacent packet pairs (>= 3 NP-DCVs each) in 8344 neurons
-appearance,fafb_median_log_ratio,0.0107,"log(between / within mean |dz|), size + darkness"
-appearance,fafb_share_ratio_gt1,0.547,sign test p 7.74e-41
-appearance,fafb_share_perm_p05,0.108,pairs with permutation p < 0.05 (5% by chance)
-appearance,fafb_median_log_ratio_size,-0.00808,size only
-appearance,fafb_median_log_ratio_dark,0.000401,darkness only
-appearance,fafb_section_0_median_log_ratio,0.0304,pairs 3003 units with both kinds at |d section| 0; share > 0 0.539
-appearance,fafb_section_1-2_median_log_ratio,-0.00018,pairs 4271 units with both kinds at |d section| 1-2; share > 0 0.499
-appearance,fafb_section_>=3_median_log_ratio,0.00907,pairs 20120 units with both kinds at |d section| >=3; share > 0 0.534
-appearance,fafb_within_vs_local_median_log,0.000791,"log(unpacketed pairs <= 1.2 um / within-packet pairs), 8331 neurons; share > 0 0.501"
-appearance,banc_n_pairs,18922,adjacent packet pairs (>= 3 NP-DCVs each) in 8562 neurons
-appearance,banc_median_log_ratio,-0.00155,"log(between / within mean |dz|), size + darkness"
-appearance,banc_share_ratio_gt1,0.493,sign test p 0.0597
-appearance,banc_share_perm_p05,0.0748,pairs with permutation p < 0.05 (5% by chance)
-appearance,banc_median_log_ratio_size,-0.0194,size only
-appearance,banc_median_log_ratio_dark,-0.00598,darkness only
-appearance,banc_section_0_median_log_ratio,-0.00616,pairs 3341 units with both kinds at |d section| 0; share > 0 0.494
-appearance,banc_section_1-2_median_log_ratio,-0.00406,pairs 4560 units with both kinds at |d section| 1-2; share > 0 0.493
-appearance,banc_section_>=3_median_log_ratio,0.000396,pairs 18914 units with both kinds at |d section| >=3; share > 0 0.502
-appearance,banc_within_vs_local_median_log,0.0244,"log(unpacketed pairs <= 1.2 um / within-packet pairs), 8483 neurons; share > 0 0.547"
-features,fafb_branch,"1.04 [1.02, 1.07]","O/E (calibre: median ratio observed / shifted); observed 0.178, expected 0.171; 31106 packets"
-features,fafb_presyn,"1.62 [1.58, 1.66]","O/E (calibre: median ratio observed / shifted); observed 0.0985, expected 0.0608; 31106 packets"
-features,fafb_calibre,"1.14 [1.14, 1.14]","O/E (calibre: median ratio observed / shifted); observed 1.14, expected    1; 31106 packets"
-features,fafb_mito," 1.4 [1.39, 1.42]","O/E (calibre: median ratio observed / shifted); observed 0.365, expected 0.26; 31106 packets"
-features,fafb_mito_calibre_matched,"1.12 [1.11, 1.13]","O/E (calibre: median ratio observed / shifted); observed 0.362, expected 0.323; 31106 packets"
-features,banc_branch,"1.19 [1.17,  1.2]","O/E (calibre: median ratio observed / shifted); observed 0.305, expected 0.257; 31368 packets"
-features,banc_presyn,"1.57 [1.56, 1.59]","O/E (calibre: median ratio observed / shifted); observed 0.387, expected 0.245; 31368 packets"
-features,banc_calibre,"1.02 [1.02, 1.02]","O/E (calibre: median ratio observed / shifted); observed 1.02, expected    1; 31368 packets"
-features,banc_mito,"1.36 [1.35, 1.38]","O/E (calibre: median ratio observed / shifted); observed 0.563, expected 0.413; 31368 packets"
-features,banc_mito_calibre_matched,"1.28 [1.27, 1.29]","O/E (calibre: median ratio observed / shifted); observed 0.562, expected 0.439; 31368 packets"
-continuum,fafb_banc_n_types,355,types with >= 3 neurons in both
-continuum,fafb_banc_rho_pc1,0.427,BANC projected on the FAFB PCA
-continuum,fafb_banc_rho_pc2,0.217,BANC projected on the FAFB PCA
-continuum,fafb_lr_rho_pc1,0.542,489 types with >= 2 neurons a side
-continuum,fafb_lr_rho_pc2,0.642,489 types with >= 2 neurons a side
-continuum,banc_lr_rho_pc1,0.628,342 types with >= 2 neurons a side
-continuum,banc_lr_rho_pc2,0.489,342 types with >= 2 neurons a side
-continuum,fafb_banc_placement_agree,0.6,355 types; kappa 0.184
-continuum,fafb_banc_gradient_agree,0.656,355 types; kappa 0.242
-continuum_named,DN1a,"PC1 1.66 / 12.1, PC2  3.6 / -6.99","FAFB / BANC; FAFB label 'packets; distal-heavy' (L-R FALSE); placement packets / continuous, gradient distal-heavy / soma-heavy"
-continuum_named,Dm3q,"PC1 0.731 / -0.538, PC2 -0.634 / 0.946","FAFB / BANC; FAFB label 'packets; periodic minority (17/99, 8 beaded); distal-heavy' (L-R TRUE); placement packets / packets, gradient distal-heavy / mixed"
-continuum_named,EPG,"PC1 2.38 / 0.855, PC2 -0.453 / -5.14","FAFB / BANC; FAFB label 'mixed' (L-R TRUE); placement mixed / packets, gradient flat / soma-heavy"
-continuum_named,l-LNv,"PC1 -1.34 /   NA, PC2 5.96 /   NA","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R FALSE); placement NA / NA, gradient NA / NA"
-continuum_named,lLN1_bc,"PC1 3.72 / 9.34, PC2 1.77 / -3.33","FAFB / BANC; FAFB label 'continuous; periodic (25/30, 5 beaded)' (L-R TRUE); placement continuous / mixed, gradient flat / flat"
-continuum_named,lLN2X12,"PC1 3.75 / 9.78, PC2 1.44 / 0.287","FAFB / BANC; FAFB label 'continuous; periodic (11/13, 4 beaded)' (L-R TRUE); placement continuous / continuous, gradient flat / mixed"
-continuum_named,l_NSC_CRZ,"PC1 1.79 / 3.67, PC2    2 / 8.82","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R FALSE); placement packets / packets, gradient soma-heavy / mixed"
-continuum_named,m_NSC_DH44,"PC1 -0.564 / 5.58, PC2 5.76 / -7.92","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R FALSE); placement packets / packets, gradient soma-heavy / distal-heavy"
-continuum_named,m_NSC_DILP,"PC1 -1.73 / 6.13, PC2 4.24 / 2.19","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R TRUE); placement packets / mixed, gradient soma-heavy / flat"
+appearance,fafb_n_pairs,21102,adjacent packet pairs (>= 3 NP-DCVs each) in 8558 neurons
+appearance,fafb_median_log_ratio,0.0106,"log(between / within mean |dz|), size + darkness"
+appearance,fafb_share_ratio_gt1,0.546,sign test p 2.7e-40
+appearance,fafb_share_perm_p05,0.109,pairs with permutation p < 0.05 (5% by chance)
+appearance,fafb_median_log_ratio_size,-0.0086,size only
+appearance,fafb_median_log_ratio_dark,0.000852,darkness only
+appearance,fafb_section_0_median_log_ratio,0.0391,pairs 3441 units with both kinds at |d section| 0; share > 0 0.55
+appearance,fafb_section_1-2_median_log_ratio,-0.00404,pairs 4800 units with both kinds at |d section| 1-2; share > 0 0.496
+appearance,fafb_section_>=3_median_log_ratio,0.00855,pairs 21096 units with both kinds at |d section| >=3; share > 0 0.533
+appearance,fafb_within_vs_local_median_log,0.0105,"log(unpacketed pairs <= 1.2 um / within-packet pairs), 8541 neurons; share > 0 0.521"
+appearance,banc_n_pairs,7311,adjacent packet pairs (>= 3 NP-DCVs each) in 3611 neurons
+appearance,banc_median_log_ratio,-0.000179,"log(between / within mean |dz|), size + darkness"
+appearance,banc_share_ratio_gt1,0.499,sign test p 0.907
+appearance,banc_share_perm_p05,0.0739,pairs with permutation p < 0.05 (5% by chance)
+appearance,banc_median_log_ratio_size,-0.0188,size only
+appearance,banc_median_log_ratio_dark,-0.00579,darkness only
+appearance,banc_section_0_median_log_ratio,-0.0011,pairs 1312 units with both kinds at |d section| 0; share > 0 0.499
+appearance,banc_section_1-2_median_log_ratio,-0.00638,pairs 1821 units with both kinds at |d section| 1-2; share > 0 0.487
+appearance,banc_section_>=3_median_log_ratio,0.00253,pairs 7302 units with both kinds at |d section| >=3; share > 0 0.511
+appearance,banc_within_vs_local_median_log,0.0313,"log(unpacketed pairs <= 1.2 um / within-packet pairs), 3605 neurons; share > 0 0.558"
+features,fafb_branch," 1.1 [1.08, 1.12]","O/E (calibre: median ratio observed / shifted); observed 0.167, expected 0.153; 32225 packets"
+features,fafb_presyn,"1.56 [1.53,  1.6]","O/E (calibre: median ratio observed / shifted); observed 0.113, expected 0.0725; 32225 packets"
+features,fafb_calibre,"1.14 [1.14, 1.14]","O/E (calibre: median ratio observed / shifted); observed 1.14, expected    1; 32225 packets"
+features,fafb_mito,"1.37 [1.36, 1.39]","O/E (calibre: median ratio observed / shifted); observed 0.389, expected 0.283; 32225 packets"
+features,fafb_mito_calibre_matched,"1.11 [ 1.1, 1.12]","O/E (calibre: median ratio observed / shifted); observed 0.387, expected 0.347; 32225 packets"
+features,fafb_presyn_calibre_matched,"1.16 [1.14, 1.18]","O/E (calibre: median ratio observed / shifted); observed 0.113, expected 0.0971; 32225 packets"
+features,banc_branch," 1.1 [1.07, 1.12]","O/E (calibre: median ratio observed / shifted); observed 0.374, expected 0.341; 13128 packets"
+features,banc_presyn,"1.43 [1.39, 1.48]","O/E (calibre: median ratio observed / shifted); observed 0.118, expected 0.0822; 13128 packets"
+features,banc_calibre,"1.01 [1.01, 1.02]","O/E (calibre: median ratio observed / shifted); observed 1.01, expected    1; 13128 packets"
+features,banc_mito,"1.19 [1.17, 1.21]","O/E (calibre: median ratio observed / shifted); observed 0.452, expected 0.38; 13128 packets"
+features,banc_mito_calibre_matched,"1.16 [1.14, 1.17]","O/E (calibre: median ratio observed / shifted); observed 0.45, expected 0.39; 13128 packets"
+features,banc_presyn_calibre_matched,"1.32 [1.27, 1.36]","O/E (calibre: median ratio observed / shifted); observed 0.118, expected 0.0896; 13128 packets"
+continuum,fafb_banc_n_types,241,types with >= 3 neurons in both
+continuum,fafb_banc_rho_pc1,0.507,BANC projected on the FAFB PCA
+continuum,fafb_banc_rho_pc2,0.302,BANC projected on the FAFB PCA
+continuum,fafb_lr_rho_pc1,0.534,487 types with >= 2 neurons a side
+continuum,fafb_lr_rho_pc2,0.639,487 types with >= 2 neurons a side
+continuum,banc_lr_rho_pc1,0.646,187 types with >= 2 neurons a side
+continuum,banc_lr_rho_pc2,0.615,187 types with >= 2 neurons a side
+continuum,fafb_banc_placement_agree,0.506,241 types; kappa 0.158
+continuum,fafb_banc_gradient_agree,0.68,241 types; kappa 0.187
+continuum_named,DN1a,"PC1 2.02 /   11, PC2  3.2 / -1.61","FAFB / BANC; FAFB label 'packets; distal-heavy' (L-R FALSE); placement packets / continuous, gradient distal-heavy / mixed"
+continuum_named,Dm3q,"PC1 0.849 /   NA, PC2 -0.919 /   NA","FAFB / BANC; FAFB label 'packets; periodic minority (19/92, 9 beaded); distal-heavy' (L-R TRUE); placement NA / NA, gradient NA / NA"
+continuum_named,EPG,"PC1 1.28 / 1.31, PC2 -0.229 / -4.64","FAFB / BANC; FAFB label 'packets' (L-R FALSE); placement packets / mixed, gradient flat / soma-heavy"
+continuum_named,l-LNv,"PC1 -1.59 /   NA, PC2 6.36 /   NA","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R FALSE); placement NA / NA, gradient NA / NA"
+continuum_named,lLN1_bc,"PC1 3.66 / 7.08, PC2 1.65 / 2.63","FAFB / BANC; FAFB label 'continuous; periodic (24/30, 4 beaded)' (L-R TRUE); placement continuous / continuous, gradient flat / flat"
+continuum_named,lLN2X12,"PC1 3.65 / 11.2, PC2 1.36 / 0.984","FAFB / BANC; FAFB label 'continuous; periodic (7/13, 3 beaded)' (L-R TRUE); placement continuous / continuous, gradient flat / flat"
+continuum_named,l_NSC_CRZ,"PC1 1.67 / 8.11, PC2 2.02 / 1.32","FAFB / BANC; FAFB label 'mixed; soma-heavy' (L-R FALSE); placement mixed / speckled, gradient soma-heavy / mixed"
+continuum_named,m_NSC_DH44,"PC1 -0.56 /   NA, PC2  5.6 /   NA","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R FALSE); placement NA / NA, gradient NA / NA"
+continuum_named,m_NSC_DILP,"PC1 -1.67 / 4.84, PC2 4.13 / 3.04","FAFB / BANC; FAFB label 'packets; soma-heavy' (L-R TRUE); placement packets / mixed, gradient soma-heavy / flat"
 mito_qc,fafb_share_flagged_none,0.148,"mean over 11922 cohort neurons of the share of primary-neurite pieces within 0.5 um of an own box, boxes shifted none"
 mito_qc,fafb_share_flagged_xp1,0.084,"mean over 11922 cohort neurons of the share of primary-neurite pieces within 0.5 um of an own box, boxes shifted xp1"
 mito_qc,fafb_share_flagged_xp2,0.0336,"mean over 11922 cohort neurons of the share of primary-neurite pieces within 0.5 um of an own box, boxes shifted xp2"
@@ -83,38 +127,3 @@ mito_qc,fafb_banc_rho_mito_per_100um,0.539,Spearman across 3235 shared types (>=
 mito_qc,fafb_over_banc_mito_per_100um,0.919,median over shared types of the FAFB / BANC ratio (FAFB recall ~0.7-0.8 expected)
 mito_qc,fafb_spot_mito_yes,38 of 40,"table boxes judged mitochondria by eye (blind; 2 unsure, 0 no); decoys called mitochondria 0 of 20 (3 unsure)"
 mito_qc,fafb_spot_pass,TRUE,pass rule: >= 70% of the 40 table boxes are mitochondria
-transit,fafb_n_neurons,11882,cohort neurons with arbour NP-DCVs
-transit,fafb_n_types,4210,"all types (no floor); 849 with >= 3 neurons (the old floor), 1309 singletons"
-transit,fafb_median_pn_density,0.656,"NP-DCVs per um, neurons"
-transit,fafb_median_arbor_density,1.08,"NP-DCVs per um, neurons"
-transit,fafb_median_turnover,0.693,neurons
-transit,fafb_share_turnover_gt1,0.372,neurons with denser primary neurite than arbour
-transit,fafb_rho_types_pn_arbor,0.229,Spearman across types
-transit,fafb_rho_types_turnover_npre,0.334,Spearman across types
-transit,fafb_rho_types_turnover_predensity,0.0979,Spearman across types
-transit,fafb_rho_types_pn_predensity,0.000194,Spearman across types
-transit,fafb_rho_types_turnover_cable,0.506,Spearman across types
-transit,fafb_pcor_types_turnover_npre_given_cable,-0.107,rank partial on log total cable
-transit,fafb_rho_lr_turnover,0.891,types with >= 1 neuron a side: 2710
-transit,fafb_rho_lr_turnover_weighted,0.91,"weighted by min(n left, n right)"
-transit,fafb_rho_lr_turnover_ge2,0.926,"sensitivity, the old floor (>= 2 a side): 488 types"
-transit,banc_n_neurons,13378,cohort neurons with arbour NP-DCVs
-transit,banc_n_types,5156,"all types (no floor); 1107 with >= 3 neurons (the old floor), 2407 singletons"
-transit,banc_median_pn_density,0.542,"NP-DCVs per um, neurons"
-transit,banc_median_arbor_density,0.856,"NP-DCVs per um, neurons"
-transit,banc_median_turnover,0.651,neurons
-transit,banc_share_turnover_gt1,0.312,neurons with denser primary neurite than arbour
-transit,banc_rho_types_pn_arbor,0.382,Spearman across types
-transit,banc_rho_types_turnover_npre,0.0307,Spearman across types
-transit,banc_rho_types_turnover_predensity,-0.22,Spearman across types
-transit,banc_rho_types_pn_predensity,-0.0324,Spearman across types
-transit,banc_rho_types_turnover_cable,0.322,Spearman across types
-transit,banc_pcor_types_turnover_npre_given_cable,-0.349,rank partial on log total cable
-transit,banc_rho_lr_turnover,0.775,types with >= 1 neuron a side: 2271
-transit,banc_rho_lr_turnover_weighted,0.826,"weighted by min(n left, n right)"
-transit,banc_rho_lr_turnover_ge2,0.876,"sensitivity, the old floor (>= 2 a side): 544 types"
-transit,fafb_banc_n_types,2593,types in both (BANC on fafb_cell_type)
-transit,fafb_banc_rho_turnover,0.639,Spearman of type turnover
-transit,fafb_banc_rho_pn_density,0.624,Spearman of type primary-neurite density
-transit,fafb_banc_rho_turnover_weighted,0.698,weighted by min(n)
-transit,fafb_banc_rho_turnover_ge3,0.771,"sensitivity, >= 3 in both (old floor): 357 types"

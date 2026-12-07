@@ -1,4 +1,4 @@
 "field"	"text"
 "title"	"Afferent DCV vs inputs' DCV (BANC)"
-"subtitle"	"One point per afferent cell type. y: synapse-weighted mean soma NP-DCV density of its intrinsic presynaptic inputs (type medians; edges ≥ 3 synapses). Dashed: afferent DCV-rich cut (vertical) and soma NP-DCV threshold (horizontal)."
+"subtitle"	"One point per afferent cell type. y: synapse-weighted mean cell body NP-DCV density of its intrinsic presynaptic inputs (type medians; edges ≥ 3 synapses). Dashed: afferent DCV-rich cut (vertical) and cell body NP-DCV threshold (horizontal)."
 "caption"	

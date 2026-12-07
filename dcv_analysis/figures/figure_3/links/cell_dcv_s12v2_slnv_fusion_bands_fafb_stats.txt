@@ -1,15 +1,15 @@
-S11v2 f: s-LNv_b fusion sites, docked DCVs and NP-DCVs by band vs calibre-matched cable
----------------------------------------------------------------------------------------
-Date: 2026-11-29 17:31:41
+S11v2 f: s-LNv fusion sites, docked DCVs and NP-DCVs by band vs calibre-matched cable
+-------------------------------------------------------------------------------------
+Date: 2026-12-05 23:08:55
 
 Source: data/derived/presynapse/slnv_fusion_bands_pooled.csv, _per_neuron.csv (az_cut_um 0.2; null_geom matched_<arm>)
-fusion, <= 0.2 um: n points 59, O 0, E 0.50, O/E 0.00 [0.00, 0.00], P(enrich) 1.000, P(deplete) 0.604, neurons O/E > 1: 0 of 7 (E < 2: not testable, drawn open)
-fusion, 0.2-1 um: n points 59, O 33, E 21.42, O/E 1.54 [1.41, 1.63], P(enrich) 0.001, P(deplete) 1.000, neurons O/E > 1: 7 of 7
-fusion, > 1 um: n points 59, O 26, E 37.07, O/E 0.70 [0.64, 0.78], P(enrich) 1.000, P(deplete) 0.001, neurons O/E > 1: 0 of 7
-docked, <= 0.2 um: n points 89, O 1, E 0.52, O/E 1.92 [0.00, 7.47], P(enrich) 0.400, P(deplete) 0.903, neurons O/E > 1: 1 of 7 (E < 2: not testable, drawn open)
-docked, 0.2-1 um: n points 89, O 34, E 22.08, O/E 1.54 [1.31, 1.91], P(enrich) 0.001, P(deplete) 1.000, neurons O/E > 1: 7 of 7
-docked, > 1 um: n points 89, O 54, E 66.40, O/E 0.81 [0.66, 0.89], P(enrich) 1.000, P(deplete) 0.001, neurons O/E > 1: 0 of 7
-detected DCV, <= 0.2 um: n points 14543, O 708, E 117.78, O/E 6.01 [5.22, 7.09], P(enrich) 0.000, P(deplete) 1.000, neurons O/E > 1: 7 of 7
-detected DCV, 0.2-1 um: n points 14543, O 6026, E 4767.54, O/E 1.26 [1.21, 1.32], P(enrich) 0.000, P(deplete) 1.000, neurons O/E > 1: 7 of 7
-detected DCV, > 1 um: n points 14543, O 7809, E 9657.67, O/E 0.81 [0.79, 0.83], P(enrich) 1.000, P(deplete) 0.000, neurons O/E > 1: 0 of 7
+fusion, <= 0.2 um: n points 59, O 0, E 0.42, O/E 0.00 [0.00, 0.00], P(enrich) 1.000, P(deplete) 0.659, neurons O/E > 1: 0 of 7 (E < 2: not testable, drawn open)
+fusion, 0.2-1 um: n points 59, O 33, E 21.93, O/E 1.50 [1.39, 1.61], P(enrich) 0.002, P(deplete) 1.000, neurons O/E > 1: 7 of 7
+fusion, > 1 um: n points 59, O 26, E 36.66, O/E 0.71 [0.64, 0.78], P(enrich) 0.998, P(deplete) 0.003, neurons O/E > 1: 0 of 7
+docked, <= 0.2 um: n points 89, O 1, E 0.53, O/E 1.88 [0.00, 7.19], P(enrich) 0.414, P(deplete) 0.902, neurons O/E > 1: 1 of 7 (E < 2: not testable, drawn open)
+docked, 0.2-1 um: n points 89, O 34, E 21.61, O/E 1.57 [1.34, 2.01], P(enrich) 0.001, P(deplete) 1.000, neurons O/E > 1: 7 of 7
+docked, > 1 um: n points 89, O 54, E 66.86, O/E 0.81 [0.66, 0.89], P(enrich) 1.000, P(deplete) 0.000, neurons O/E > 1: 0 of 7
+NP-DCV, <= 0.2 um: n points 13422, O 615, E 124.58, O/E 4.94 [4.06, 5.71], P(enrich) 0.000, P(deplete) 1.000, neurons O/E > 1: 7 of 7
+NP-DCV, 0.2-1 um: n points 13422, O 5659, E 4591.74, O/E 1.23 [1.20, 1.27], P(enrich) 0.000, P(deplete) 1.000, neurons O/E > 1: 7 of 7
+NP-DCV, > 1 um: n points 13422, O 7148, E 8705.68, O/E 0.82 [0.79, 0.84], P(enrich) 1.000, P(deplete) 0.000, neurons O/E > 1: 0 of 7
 neurons drawn (E > 0.5): 48 points over 7 neurons

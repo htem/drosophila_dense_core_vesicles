@@ -1,0 +1,17 @@
+{
+ "page": "figures/figure_2/figure_S7",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T12:54:15",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/exosome_gene_dcv_correlation_singlecell_main.pdf": "20701c4ca5e0407a7bc7c4755a36d5d1",
+  "figures/figure_1/links/np_autocrine_pairs_singlecell_main.pdf": "88c5b4e71dde7fd55729532f062dbb68",
+  "figures/figure_1/links/np_gene_coexpression_combined_main.pdf": "31ddbe6d2867e05f82a7a07f196811a4"
+ },
+ "slot_check": {
+  "exosome_gene_dcv_correlation_singlecell": "declared 6.850 in, placed 6.850 in",
+  "np_autocrine_pairs_singlecell": "declared 6.850 in, placed 6.850 in",
+  "np_gene_coexpression_combined": "declared 6.850 in, placed 6.850 in"
+ }
+}

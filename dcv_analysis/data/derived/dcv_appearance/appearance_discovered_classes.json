@@ -5,7 +5,7 @@
  "n_detections": 61057041,
  "suffix": "",
  "pcs": 6,
- "method": "leiden-2D ADOPTED (ROADMAP 470c, ASB: 'Go with Leiden in 2D'): leiden (RBConfiguration) res 0.06 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive, ROADMAP 470b; propagated to the corpus by 1-NN in 6-PC space via the layout crops",
+ "method": "leiden-2D ADOPTED (ASB: 'Go with Leiden in 2D'): leiden (RBConfiguration) res 0.06 (swept to the lobe scale) on a 30-NN graph over the FIXED layout's (ux, uy) -- ASB's cluster-in-the-2D directive; propagated to the corpus by 1-NN in 6-PC space via the layout crops",
  "shares": [
   0.1247,
   0.11566,
@@ -25,7 +25,7 @@
  ],
  "ari_vs_pc_graph_on_layout": 0.6141,
  "K_discovered": true,
- "K_source": "discovered: Leiden res swept on the 30-NN graph over the FIXED 2D layout, largest res with K(>=1%) in the 9-14 band -> res 0.06 (ROADMAP 470b.1/470c)",
+ "K_source": "discovered: Leiden res swept on the 30-NN graph over the FIXED 2D layout, largest res with K(>=1%) in the 9-14 band -> res 0.06 (.1/470c)",
  "lineage": "supersedes the PC-graph Leiden K=11 vocabulary (git history)",
  "seed": 42
 }

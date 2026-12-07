@@ -15,8 +15,7 @@ Per-machine paths are NEVER hard-coded here. A `local_key` source is written
 `<key>:<relative path>` and resolved the same way R's dcv_path() resolves a key:
 the DCV_<KEY> environment variable first, then data/private/paths.csv.
 
-Modelled on the BANC deposit scripts and the wilson-lab-skills `data-deposit-docs`
-and `harvard-dataverse` skills.
+Modelled on the BANC deposit scripts.
 """
 from __future__ import annotations
 
@@ -37,7 +36,7 @@ DOCS = HERE / "documentation"
 PATHS_CSV = REPO / "data" / "private" / "paths.csv"
 
 # The O2 data root: a cluster address shared by all lab members, not a laptop path.
-O2_DEFAULTS = {"DCV_SSL_DATA1": "/n/data1/hms/neurobio/wilson/dcv_ssl"}
+O2_DEFAULTS = {"DCV_SSL_DATA1": "/path/to/dcv_ssl"}
 
 MANIFEST_FIELDS = [
     "row_id", "tier", "action", "deposit_dir", "deposit_name", "source_type", "source",
@@ -174,8 +173,9 @@ def git_differs_from_tag(rel: str, tag: str) -> bool:
     return _git("diff", "--quiet", tag, "--", rel).returncode != 0
 
 
-def git_tag_exists(tag: str) -> bool:
-    return _git("rev-parse", "-q", "--verify", f"refs/tags/{tag}").returncode == 0
+def git_ref_exists(ref: str) -> bool:
+    """A tag, a branch or a commit: anything that names one commit."""
+    return _git("rev-parse", "-q", "--verify", f"{ref}^{{commit}}").returncode == 0
 
 
 # --- checksums -------------------------------------------------------------------

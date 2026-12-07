@@ -1,0 +1,27 @@
+{
+ "page": "figures/figure_2/figure_S3",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T12:53:14",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_SEZ_NSC_Hugin_fafb_main.pdf": "4cc40f2eea129f19783b0ee2a7a40a9e",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_DNc01_fafb_main.pdf": "801570a08abef97674a20a5cb0f51873",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_AstA1_fafb_main.pdf": "146327e6074cc368c65e7b34fb70dab3",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_DGI_fafb_main.pdf": "7a8a38bb03366dff2a428357327b678f",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_cM08a_fafb_main.pdf": "289d2915ed0b5f738ac99b6e54c495b6",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_SLP363_fafb_main.pdf": "bab4ce7d864a3c3755270eb7410dae3c",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_CB1725_fafb_main.pdf": "ce1c9cc42d17aee59d4c55ed2a508122",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_CB2712_fafb_main.pdf": "824425bff0b3c5de1c07c2d4c72c84f9",
+  "figures/figure_1/links/chosen_cts_fafb/cell_dcv_TuBu01a_fafb_main.pdf": "c03ea384d21d6b0d3f77b8093f0276b8",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_EN27X010_banc_main.pdf": "7f5f14e5c7c1824245a3befe4413d841",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_AN27X013_banc_main.pdf": "75481f4c3a95fe8499547357f676057b",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_EFFabg47_banc_main.pdf": "06e7b30b48d53d9269c4870c3af3049c",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_IN13B029_banc_main.pdf": "b586b8833d023ff2c59ddf567ceb84b5",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_IN13B017_banc_main.pdf": "a4957fd0458bf5e5931aad3630c6d4f2",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_IN12B032_banc_main.pdf": "86c2e971bfa7b1b79fae46d6af97deb7",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_AN07B060_banc_main.pdf": "efbc8d5a36bebfd086d4246c5da89fa7",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_AN08B071_banc_main.pdf": "9ca06cb4dc20cf2ac61c02f882eba2a9",
+  "figures/figure_1/links/chosen_cts_banc/cell_dcv_IN07B080_banc_main.pdf": "530c3eb68d32c598b98065e755b128fe"
+ }
+}

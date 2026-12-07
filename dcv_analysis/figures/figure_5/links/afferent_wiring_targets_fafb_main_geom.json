@@ -1,10 +1,10 @@
 {
   "w_in": 3.4756,
-  "h_in": 3.3,
-  "left": 0.9072,
+  "h_in": 2.7,
+  "left": 1.0752,
   "right": 3.4202,
   "top": 0.0553,
-  "bottom": 2.3001,
+  "bottom": 1.7001,
   "n_panels": 1,
   "x_axis": true,
   "asset": "afferent_wiring_targets_fafb_main",

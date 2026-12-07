@@ -1,9 +1,10 @@
 #!/usr/bin/env Rscript
 # Per-neuron DCV scores for FlyWire Codex: one file per dataset, keyed on the snapshot root id
 # (FAFB v783 `root_783`, BANC v888 `root_888`), with whole-cell and soma DCV count, density and the
-# within-dataset density percentile. Copied from Supplemental Data 1 (BANC) and 2 (FAFB), so the
+# within-dataset density percentile. Copied from Table S1 (BANC) and 2 (FAFB), so the
 # values match the paper exactly; built by R/process/build_supplemental_data.R.
-#   cell_dcv_density = DCV volume / cell volume; soma_dcv_density = DCV volume / soma volume (soma model).
+#   cell_dcv_density = DCV volume / cell volume; soma_dcv_density = DCV volume / soma volume, over
+#   the cell-body subset of the whole-cell detections (one detector, one run).
 #   soma_np_share = share of the neuron's sampled DCVs the triage network calls neuropeptidergic;
 #   soma_np_dcv_density = soma_dcv_density x soma_np_share, the density the DCV-rich threshold is set on;
 #   axon_dcv_density = axonal DCVs per cubic micrometre of axon (the basis of the afferent DCV-rich call, as afferent somata

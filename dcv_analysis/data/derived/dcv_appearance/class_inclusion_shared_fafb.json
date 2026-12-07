@@ -50,11 +50,11 @@
   "family": "shared_fafb",
   "population": "matched",
   "inputs": {
-   "classes": "/home/ab714/dcv/data/dcv_new/appearance_discovered_classes_fafbcellv2.parquet",
-   "flags": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/fafbcellv2/detection_np_flag_fafbcellv2_current.parquet",
-   "space": "/n/data1/hms/neurobio/wilson/dcv_ssl/kinds_v2/fafbcellv2/appearance_space_fafbcellv2_full_detections.parquet",
-   "comps": "/n/data1/hms/neurobio/wilson/dcv_ssl/cell_dcv/fafbcell_compartments/fafb_cell_dcv_compartments.parquet",
-   "scores": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/fafb_783_soma_dcv_density_scores_reannot_v2.parquet",
+   "classes": "data/dcv_new/appearance_discovered_classes_fafbcellv2.parquet",
+   "flags": "$DCV_SSL_DATA1/kinds_v2/fafbcellv2/detection_np_flag_fafbcellv2_current.parquet",
+   "space": "$DCV_SSL_DATA1/kinds_v2/fafbcellv2/appearance_space_fafbcellv2_full_detections.parquet",
+   "comps": "$DCV_SSL_DATA1/cell_dcv/fafbcell_compartments/fafb_cell_dcv_compartments.parquet",
+   "scores": "$DCV_SSL_DATA1/pinned_exports_v2_20261027/fafb_783_soma_dcv_density_scores_reannot_v2.parquet",
    "score_key": "fafb_783_id"
   },
   "n_rows": 211439033,

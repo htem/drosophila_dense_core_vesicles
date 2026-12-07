@@ -128,7 +128,7 @@ x = feather.read_feather("banc_888_meta.feather")   # id columns are strings
 
 - BANC connectome deposit: doi:10.7910/DVN/7WTH1N, whose documentation describes each column in full.
 - `banc_888_metrics.feather`: corrected volumes.
-- `supplemental_data_file_1.csv`: these neurons with DCV values.
+- `table_s1_banc_888_neuron_dcv.csv`: these neurons with DCV values.
 
 ## Notes
 

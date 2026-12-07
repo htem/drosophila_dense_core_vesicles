@@ -1,6 +1,6 @@
-Date: 2026-11-29
+Date: 2026-12-06
 Producer: R/figures/panels_hemilineage_readable.R
-soma_dcv_hemilineage_top_combined: neurons per row (n) and median density (md; soma facets DCV volume / soma volume, nerve facet DCVs per um cable).
+soma_dcv_hemilineage_top_combined: neurons per row (n) and median density (md; cell body facets DCV volume / cell body volume, nerve facet DCVs per um cable).
 FAFB central brain	SMPp&v1_ventral	n = 44	md = 0.023
 FAFB central brain	LB5	n = 142	md = 0.013
 FAFB central brain	SLPpm1	n = 173	md = 0.012

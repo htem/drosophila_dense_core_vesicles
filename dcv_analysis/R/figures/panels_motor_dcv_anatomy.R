@@ -436,7 +436,7 @@ build_motor_dcv_anatomy <- function(slot_in = PAGE_W) {
                        "part the cell moves, in a fixed grid (brain, then cord from the legs backwards). Color is",
                        "the BANC cell class (key). The brain frame is the SEZ (GNG, PRW, SAD,",
                        "AMMC), not the whole brain; geometry is cut at y = %s nm, so a neuron",
-                       "appears only in the block its soma is in. %s Scale bar 100 um.%s"),
+                       "appears only in the block its cell body is in. %s Scale bar 100 um.%s"),
                  nrow(d), attr(d, "n_types"), sum(drawn), format(ycut, big.mark = ","),
                  if (MN_SCALE_MATCHED)
                    "All tiles are drawn at one scale."

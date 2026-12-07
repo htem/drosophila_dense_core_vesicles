@@ -10,7 +10,7 @@
 #        the specificity variant ranks on influence onto E minus the mean onto the other classes; profiles of the
 #        DCV-rich-type share along the rank (20 equal-count bins).
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); source("R/figures/panels_efferent_rank_dcv.R")
-#   build_efferent_rank_dcv()
+#   t <- build_efferent_rank_dcv(); efferent_rank_dcv_sidecars(t)
 # Writes data/derived/efferent_rank_dcv_{summary,profile}.csv, panels efferent_rank_dcv_rho_banc (main, beside (d)) and
 # efferent_rank_dcv_spec_banc (+ efferent_rank_dcv_profile_banc, review) in figures/figure_6/links.
 
@@ -185,30 +185,37 @@ panel_efferent_rank_profile <- function(t, axis = "modality", layout = "suppleme
 build_efferent_rank_dcv <- function(t = NULL, lim = NULL, slot_in = SRD_RHO_SLOT_IN, h = SRD_RHO_H) {
   if (is.null(t)) t <- efferent_rank_dcv_tables(); dir <- file.path("figures", ERD_FIG, "links")
   sel <- erd_supplement_classes(t$sm); ncol <- SRD_SUP_NCOL
-  # the same height rule as S19(a), so the two panels' tiles match
+  # the same height rule as the sensory profile panel, so the tiles match
   h_sup <- SRD_SUP_ROW_H * (ceiling(length(sel$nsc) / ncol) + ceiling(length(sel$motor) / ncol)) + SRD_SUP_FIXED_H
   save_panel(panel_efferent_rank_rho(t, lim = lim), "efferent_rank_dcv_rho_banc", house_w(slot_in), h, fig = ERD_FIG, h_main = h)
   h_rv <- 0.13 * nrow(t$sm) + 1.2    # review only: every class, flagged (0.13 saved in per row clears the 5 pt names)
   save_panel(panel_efferent_rank_rho(t, lim = lim, min_seed = 1), "efferent_rank_dcv_rho_banc_all", house_w(slot_in), h_rv, fig = ERD_FIG, h_main = h_rv)
-  save_panel(panel_efferent_rank_profile(t, "specificity"), "efferent_rank_dcv_spec_banc", house_w(SRD_PAGE_W), h_sup, fig = ERD_FIG, h_main = h_sup)
   save_panel(panel_efferent_rank_profile(t), "efferent_rank_dcv_profile_banc", house_w(SRD_PAGE_W), h_sup, fig = ERD_FIG, h_main = h_sup)
-  h_all <- 1.25 * ceiling(nrow(t$sm) / 6) + 0.6
-  save_panel(panel_efferent_rank_profile(t, "specificity", layout = "all"), "efferent_rank_dcv_spec_banc_all",
-             house_w(SRD_PAGE_W), h_all, fig = ERD_FIG, h_main = h_all)
-  s <- t$sm; pt <- t$perm$type; ps <- t$perm$type_spec; run <- utils::read.csv(sub("\\.parquet$", "_run.csv", ERD_IN))
+  invisible(t)
+}
+
+# The stats sidecars of the efferent panels. They quote the solve's run record (alpha, iterations, residual), written
+# beside the influence table by R/process/efferent_class_backward_influence.R; without it they are not rewritten.
+efferent_rank_dcv_sidecars <- function(t) {
+  dir <- file.path("figures", ERD_FIG, "links"); sel <- erd_supplement_classes(t$sm)
+  run_f <- sub("\\.parquet$", "_run.csv", ERD_IN)
+  if (!file.exists(run_f))
+    stop("efferent_rank_dcv_sidecars: ", run_f, " is absent, so the efferent stats sidecars were NOT rewritten and still ",
+         "describe the previous build -- re-run R/process/efferent_class_backward_influence.R to write it")
+  s <- t$sm; pt <- t$perm$type; ps <- t$perm$type_spec; run <- utils::read.csv(run_f)
   common <- c(
     sprintf("Classes: %d BANC efferent classes (cell_sub_class; cell_class where sub_class is NA; unknown_* dropped), >= 1 neuron in the influence graph; %d neurosecretory, %d visceral motor, %d skeletal motor, %d other",
             nrow(s), sum(s$family == "neurosecretory"), sum(s$family == "visceral motor"), sum(s$family == "skeletal motor"), sum(s$family == "other")),
     sprintf("BACKWARD influence: (I - aW^T)^-1 on the class's indicator, W[post, pre], every other efferent neuron silenced; alpha %.4g (max real eigenvalue %.4g), %d iterations, residual %.2g; adjusted = log(raw / n_seed) + 24",
             run$alpha, run$max_eigenvalue, run$iters, run$residual),
-    sprintf("Targets: %s intrinsic BANC neurons (not afferent, not efferent, not sensory) with a soma DCV score", format(t$n_neurons, big.mark = ",")),
-    sprintf("DCV-rich: cell type median soma NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, s$overall_rich_pct[1]),
+    sprintf("Targets: %s intrinsic BANC neurons (not afferent, not efferent, not sensory) with a cell body DCV score", format(t$n_neurons, big.mark = ",")),
+    sprintf("DCV-rich: cell type median cell body NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, s$overall_rich_pct[1]),
     sprintf("NOT IN THE MAIN PANEL (< %d seeds; solved, in this table and in the review panel efferent_rank_dcv_rho_banc_all, open points): %s",
             SRD_FLAG_SEED, paste(sprintf("%s (n = %d, rho %s)", s$label[s$n_seed < SRD_FLAG_SEED], s$n_seed[s$n_seed < SRD_FLAG_SEED],
                                          .srd_value_fmt(s$rho_type[s$n_seed < SRD_FLAG_SEED])), collapse = "; ")))
   write_stat_sidecar(file.path(dir, "efferent_rank_dcv_rho_banc"),
     "Spearman rho, backward adjusted influence onto each efferent class vs DCV density over cell types (BANC, silenced)", c(common,
-      "rho: over cell types, type median adjusted influence onto the class vs type median soma DCV density (NP classes)",
+      "rho: over cell types, type median adjusted influence onto the class vs type median cell body DCV density (NP classes)",
       sprintf("Neurosecretory vs motor classes, rho (types): median %.3f (n = %d) vs %.3f (n = %d); family-label permutation p = %.3g (%d perms), Wilcoxon p = %.3g",
               pt$med_nsc, pt$n_nsc, pt$med_motor, pt$n_motor, pt$p, pt$n_perm, pt$wilcox_p),
       sprintf("Same on specificity: median %.3f vs %.3f; permutation p = %.3g, Wilcoxon p = %.3g", ps$med_nsc, ps$med_motor, ps$p, ps$wilcox_p),
@@ -217,36 +224,36 @@ build_efferent_rank_dcv <- function(t = NULL, lim = NULL, slot_in = SRD_RHO_SLOT
               s$label, s$family, s$n_seed, s$n_labelled, s$n_types, .srd_value_fmt(s$rho_type), .srd_value_fmt(s$rho_type_spec),
               .srd_value_fmt(s$rho_neuron), s$rich_pct_top5),
       "producer: R/process/efferent_class_backward_influence.R; R/figures/panels_efferent_rank_dcv.R"))
-  for (ax in c("profile", "spec")) write_stat_sidecar(file.path(dir, sprintf("efferent_rank_dcv_%s_banc", ax)),
-    sprintf("DCV-rich share along each efferent class's backward %s rank (BANC, silenced)", if (ax == "profile") "influence" else "specificity"), c(common,
+  write_stat_sidecar(file.path(dir, "efferent_rank_dcv_profile_banc"),
+    "DCV-rich share along each efferent class's backward influence rank (BANC, silenced)", c(common,
       sprintf("Shown (%d of %d): neurosecretory and visceral-motor classes with >= %d seeds, skeletal-motor classes with >= 20", length(sel$nsc) + length(sel$motor),
               nrow(s), SRD_FLAG_SEED),
       sprintf("Omitted (in data/derived/influence/efferent_rank_dcv_summary.csv and the _all panel): %s", paste(.erd_label(sel$omitted), collapse = "; ")),
-      sprintf("Gray line: neurons ranked by mean adjusted influence onto all %d classes; specificity = influence onto the class minus the mean onto the other %d",
-              nrow(s), nrow(s) - 1L),
+      sprintf("Gray line: neurons ranked by mean adjusted influence onto all %d classes", nrow(s)),
       sprintf("%s: seeds %d; top 5%% %.1f%% rich, top 25%% %.1f%%, bottom 25%% %.1f%%", s$label, s$n_seed, s$rich_pct_top5, s$rich_pct_top25, s$rich_pct_bottom25),
       "producer: R/process/efferent_class_backward_influence.R; R/figures/panels_efferent_rank_dcv.R"))
   invisible(t)
 }
 
-# The afferent page's twin lollipops: (d) sensory channels and (f) efferent classes on one rho axis.
+# The twin lollipops: sensory channels and efferent classes on one rho axis, side by side on one row.
 #   source("R/startup/load_light.R"); source("R/figures/panels_sensory_rank_dcv.R"); source("R/figures/panels_efferent_rank_dcv.R")
 #   build_rank_dcv_twins()
 build_rank_dcv_twins <- function() {
   td <- sensory_rank_dcv_tables("region"); te <- efferent_rank_dcv_tables()
   lim <- srd_rho_limits(td$sm$rho_type, te$sm$rho_type)
   .srd_build_region(td, lim = lim); build_efferent_rank_dcv(te, lim = lim)
-  # One axis line across figure 5 (d | e): (e)'s three-line key sits under a shorter plot area than (d)'s
-  # one-line key, so (d) is saved shorter by the difference of the plot-area bottoms read from the two
-  # _main_geom.json sidecars; both axes end level and the row's height is (e)'s.
+  # One axis line across the pair: the efferent panel's three-line key sits under a shorter plot area than the sensory
+  # panel's one-line key, so the sensory panel is saved shorter by the difference of the plot-area bottoms read from
+  # the two _main_geom.json sidecars; both axes end level and the row's height is the efferent panel's.
   geo <- function(nm, fig) jsonlite::read_json(file.path("figures", fig, "links", paste0(nm, "_main_geom.json")))
   gd <- geo("sensory_rank_dcv_rho_banc_region", SRD_INPUTS$region$fig); ge <- geo("efferent_rank_dcv_rho_banc", ERD_FIG)
   delta <- gd$bottom - ge$bottom
   if (abs(delta) > 0.01) {
     h_d <- SRD_RHO_H - delta
-    message("build_rank_dcv_twins: (d) re-saved at h_main ", round(h_d, 3), " (plot bottoms differed by ", round(delta, 3), " saved in)")
+    message("build_rank_dcv_twins: the sensory panel re-saved at h_main ", round(h_d, 3), " (plot bottoms differed by ", round(delta, 3), " saved in)")
     save_panel(panel_sensory_rank_rho(td, lim = lim), "sensory_rank_dcv_rho_banc_region", house_w(SRD_RHO_SLOT_IN), h_d,
                fig = SRD_INPUTS$region$fig, h_main = h_d)
   }
+  efferent_rank_dcv_sidecars(te)   # last: it stops when the solve's run record is absent, after the panels are saved
   invisible(list(d = td, f = te, lim = lim))
 }

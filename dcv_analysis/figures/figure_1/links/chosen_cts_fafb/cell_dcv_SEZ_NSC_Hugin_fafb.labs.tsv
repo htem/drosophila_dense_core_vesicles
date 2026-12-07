@@ -1,4 +1,4 @@
 "field"	"text"
 "title"	"SEZ_NSC_Hugin (FAFB)"
-"subtitle"	"known peptidergic. 3 of the 3 soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their 57,444 NP-DCV detections (cell model) as dots (a uniform random 15,000 of them drawn, so the marks do not tile the arbor solid). Type median soma DCV density 0.0864 (>99th percentile within FAFB); known peptide(s): hug."
+"subtitle"	"known peptidergic. 3 of the 3 soma-DCV-scored neurons of the type, drawn plainly from segmentation meshes, with their 49,204 whole-cell NP-DCV detections as dots (a uniform random 15,000 of them drawn, so the marks do not tile the arbor solid). Type median soma DCV density 0.0864 (>99th percentile within FAFB); known peptide(s): hug."
 "caption"	

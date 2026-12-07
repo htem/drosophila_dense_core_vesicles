@@ -1,0 +1,130 @@
+dataset,variant,key,value
+banc,np_class,sensory_neurons_with_np_share_frac,1
+banc,np_class_whole,sensory_neurons_with_np_share_frac,1
+banc,np_triage,sensory_neurons_with_np_share_frac,0.002539
+banc,np_triage,triage_share_source,data/derived/dcv_calls/np_dcv_soma_density_banc.csv.gz
+banc,all,reproduces_committed_threshold_rds,TRUE
+banc,np_class,types_entering,8
+banc,np_class,types_leaving,0
+banc,np_class,types_rich_both,34
+banc,np_class,type_density_spearman_all_vs_np,0.9975
+banc,np_class,top_n_rank_overlap,32 of 34
+banc,np_class,rich_types_internal,13 of 31
+banc,np_class,rich_pct_internal,41.94
+banc,np_class,median_type_density_internal,13.84
+banc,np_class,rich_types_external,28 of 303
+banc,np_class,rich_pct_external,9.241
+banc,np_class,median_type_density_external,4.328
+banc,np_class,rich_types_modality_auditory,0 of 13
+banc,np_class,rich_types_modality_gustatory,18 of 57
+banc,np_class,rich_types_modality_nociception,6 of 10
+banc,np_class,rich_types_modality_olfactory,0 of 54
+banc,np_class,rich_types_modality_other,3 of 19
+banc,np_class,rich_types_modality_proprioception,1 of 86
+banc,np_class,rich_types_modality_tactile,6 of 88
+banc,np_class,rich_types_modality_visceral,8 of 10
+banc,np_class_whole,types_entering,8
+banc,np_class_whole,types_leaving,0
+banc,np_class_whole,types_rich_both,34
+banc,np_class_whole,type_density_spearman_all_vs_np,0.9975
+banc,np_class_whole,top_n_rank_overlap,32 of 34
+banc,np_class_whole,rich_types_internal,13 of 31
+banc,np_class_whole,rich_pct_internal,41.94
+banc,np_class_whole,median_type_density_internal,13.84
+banc,np_class_whole,rich_types_external,28 of 303
+banc,np_class_whole,rich_pct_external,9.241
+banc,np_class_whole,median_type_density_external,4.328
+banc,np_class_whole,rich_types_modality_auditory,0 of 13
+banc,np_class_whole,rich_types_modality_gustatory,18 of 57
+banc,np_class_whole,rich_types_modality_nociception,6 of 10
+banc,np_class_whole,rich_types_modality_olfactory,0 of 54
+banc,np_class_whole,rich_types_modality_other,3 of 19
+banc,np_class_whole,rich_types_modality_proprioception,1 of 86
+banc,np_class_whole,rich_types_modality_tactile,6 of 88
+banc,np_class_whole,rich_types_modality_visceral,8 of 10
+banc,all,rich_types_internal,10 of 31
+banc,all,rich_pct_internal,32.26
+banc,all,median_type_density_internal,17.91
+banc,all,rich_types_external,23 of 303
+banc,all,rich_pct_external,7.591
+banc,all,median_type_density_external,6.141
+banc,all,rich_types_modality_auditory,0 of 13
+banc,all,rich_types_modality_gustatory,11 of 57
+banc,all,rich_types_modality_nociception,6 of 10
+banc,all,rich_types_modality_olfactory,0 of 54
+banc,all,rich_types_modality_other,3 of 19
+banc,all,rich_types_modality_proprioception,1 of 86
+banc,all,rich_types_modality_tactile,6 of 88
+banc,all,rich_types_modality_visceral,7 of 10
+fafb,np_class,sensory_neurons_with_np_share_frac,1
+fafb,np_class_whole,sensory_neurons_with_np_share_frac,1
+fafb,np_triage,sensory_neurons_with_np_share_frac,1
+fafb,np_triage,triage_share_source,data/derived/dcv_calls/np_dcv_soma_density_fafb.csv.gz
+fafb,all,reproduces_committed_threshold_rds,TRUE
+fafb,np_class,types_entering,6
+fafb,np_class,types_leaving,2
+fafb,np_class,types_rich_both,28
+fafb,np_class,type_density_spearman_all_vs_np,0.9843
+fafb,np_class,top_n_rank_overlap,26 of 30
+fafb,np_class,rich_types_internal,11 of 27
+fafb,np_class,rich_pct_internal,40.74
+fafb,np_class,median_type_density_internal,8.917
+fafb,np_class,rich_types_external,23 of 150
+fafb,np_class,rich_pct_external,15.33
+fafb,np_class,median_type_density_external,4.031
+fafb,np_class,rich_types_modality_auditory,0 of 13
+fafb,np_class,rich_types_modality_gustatory,19 of 45
+fafb,np_class,rich_types_modality_olfactory,1 of 53
+fafb,np_class,rich_types_modality_other,4 of 18
+fafb,np_class,rich_types_modality_proprioception,0 of 3
+fafb,np_class,rich_types_modality_tactile,6 of 41
+fafb,np_class,rich_types_modality_visceral,4 of 4
+fafb,np_class_whole,types_entering,2
+fafb,np_class_whole,types_leaving,5
+fafb,np_class_whole,types_rich_both,25
+fafb,np_class_whole,type_density_spearman_all_vs_np,0.9843
+fafb,np_class_whole,top_n_rank_overlap,26 of 30
+fafb,np_class_whole,rich_types_internal,8 of 27
+fafb,np_class_whole,rich_pct_internal,29.63
+fafb,np_class_whole,median_type_density_internal,8.917
+fafb,np_class_whole,rich_types_external,19 of 150
+fafb,np_class_whole,rich_pct_external,12.67
+fafb,np_class_whole,median_type_density_external,4.031
+fafb,np_class_whole,rich_types_modality_auditory,0 of 13
+fafb,np_class_whole,rich_types_modality_gustatory,15 of 45
+fafb,np_class_whole,rich_types_modality_olfactory,0 of 53
+fafb,np_class_whole,rich_types_modality_other,4 of 18
+fafb,np_class_whole,rich_types_modality_proprioception,0 of 3
+fafb,np_class_whole,rich_types_modality_tactile,4 of 41
+fafb,np_class_whole,rich_types_modality_visceral,4 of 4
+fafb,np_triage,types_entering,2
+fafb,np_triage,types_leaving,2
+fafb,np_triage,types_rich_both,28
+fafb,np_triage,type_density_spearman_all_vs_np,0.9903
+fafb,np_triage,top_n_rank_overlap,28 of 30
+fafb,np_triage,rich_types_internal,11 of 27
+fafb,np_triage,rich_pct_internal,40.74
+fafb,np_triage,median_type_density_internal,9.271
+fafb,np_triage,rich_types_external,19 of 150
+fafb,np_triage,rich_pct_external,12.67
+fafb,np_triage,median_type_density_external,5.619
+fafb,np_triage,rich_types_modality_auditory,0 of 13
+fafb,np_triage,rich_types_modality_gustatory,15 of 45
+fafb,np_triage,rich_types_modality_olfactory,0 of 53
+fafb,np_triage,rich_types_modality_other,6 of 18
+fafb,np_triage,rich_types_modality_proprioception,0 of 3
+fafb,np_triage,rich_types_modality_tactile,5 of 41
+fafb,np_triage,rich_types_modality_visceral,4 of 4
+fafb,all,rich_types_internal,9 of 27
+fafb,all,rich_pct_internal,33.33
+fafb,all,median_type_density_internal,13.22
+fafb,all,rich_types_external,21 of 150
+fafb,all,rich_pct_external,14
+fafb,all,median_type_density_external,7.2
+fafb,all,rich_types_modality_auditory,0 of 13
+fafb,all,rich_types_modality_gustatory,14 of 45
+fafb,all,rich_types_modality_olfactory,0 of 53
+fafb,all,rich_types_modality_other,6 of 18
+fafb,all,rich_types_modality_proprioception,0 of 3
+fafb,all,rich_types_modality_tactile,6 of 41
+fafb,all,rich_types_modality_visceral,4 of 4

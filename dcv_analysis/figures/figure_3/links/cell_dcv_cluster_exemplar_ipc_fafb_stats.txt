@@ -1,10 +1,10 @@
-Date: 2026-11-09
+Date: 2026-12-05
 Root 720575940628199802 (m_NSC_DILP), FAFB whole-cell NP-DCVs of the figure 3 run; those within 5 um (geodesic) or 10 um (Euclidean) of the soma left out.
 at its own presynapses: 3 (0.1%)
-away, in packets: 1491 (69.4%)
-away, scattered: 653 (30.4%)
+away, in packets: 1416 (68.0%)
+away, scattered: 663 (31.8%)
 own presynapses (red): 4
-drawn share of the off-synapse pool in packets: 69.5%
-packets (not in the cohort; data/derived/presynapse/dcv_packets_exemplar_rows.csv): 69.5% of 2144 off-synapse NP-DCVs in 31 packets; chance (same rule, uniform placements) 0.0%; with the calibre-dependent expectation 33.9%
-Soma edge: 285 of 1491 off-synapse NP-DCVs in packets lie within 25 um (Euclidean) of the soma centre; beyond 25 um, 67.1% of 1798 are in packets.
+drawn share of the off-synapse pool in packets: 68.1%
+packets (not in the cohort; data/derived/presynapse/dcv_packets_exemplar_rows.csv): 68.1% of 2079 off-synapse NP-DCVs in 30 packets; chance (same rule, uniform placements) 0.0%; with the calibre-dependent expectation 32.2%
+Soma edge: NA of 1416 off-synapse NP-DCVs in packets lie within 25 um (Euclidean) of the soma centre; beyond 25 um, NA% of 1752 are in packets.
 Chosen post hoc, for the picture, under the voxel cluster call (no cluster within 25 um of the soma centre); kept on packets.

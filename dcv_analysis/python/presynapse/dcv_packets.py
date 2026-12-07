@@ -6,7 +6,8 @@ The a5 detector (python/presynapse/offsyn_cluster_detector.py, `detector()`) cal
 cable-volume expectation. It has no minimum count, one voxel can span several branches, a packet is cut at voxel borders,
 and its volume weighting absorbs packets that sit in swellings. This script measures placement ALONG THE CABLE instead.
 
-Population, identical to the figure-3 chain (run_final_20261107): NP-DCVs from A5_CACHE (the a5 cache of that run), the
+Population, identical to the figure-3 chain: NP-DCVs (the triage NP-DCV call, settings/np_dcv_source.csv) from A5_CACHE
+(default python/common/np_dcv_source.py np_dcv_a5_cache(), the a5 cache built on the active source's NP-only table), the
 a5 cohort (data/derived/presynapse/offsyn_cluster_null_per_neuron_somafix.csv: >= 20 own presynapses, >= 100 NP-DCVs), the FAFB split
 SWC, a5's soma exclusion (geodesic PERI_UM = 5 um from the SWC root, or Euclidean SOMA_EUC_UM = 10 um from it, for both
 DCVs and cable) and a5's assignment of a DCV to its nearest cable piece (here 0.5 um pieces, not 0.25, to keep the
@@ -60,7 +61,8 @@ each against labels shuffled 1,000 times.
     python3 python/presynapse/dcv_packets.py --stage export --out OUT                       # small tables for data/derived
 Run record: O2 script dcv_packets.sh.
 
-Paths: DCV_PACKETS_DATA (the checkout holding data/, default this repo; on O2 the run's worktree), A5_CACHE.
+Paths: DCV_PACKETS_DATA (the checkout holding data/, default this repo; on O2 the run's worktree), A5_CACHE,
+DCV_PACKETS_COHORT (the a5 cohort table, when DATA holds it under another name).
 """
 import argparse
 import glob
@@ -71,6 +73,7 @@ import time
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 import pyarrow.dataset as ds
 import pyarrow.compute as pc
 from scipy.sparse import csr_matrix
@@ -91,9 +94,9 @@ from fetch.fetch_data import o2_path   # O2 copy, else the public copy
 
 DATA = os.environ.get("DCV_PACKETS_DATA", REPO)
 SYN = os.path.join(DATA, "data/fafb/fafb_783_synapses.parquet")
-SWC = os.path.join(DATA, "data/fafb/swc_cache")
+SWC = os.environ.get("F3R_FAFB_SWC", os.path.join(DATA, "data/fafb/swc_cache"))   # F3R_FAFB_SWC: the FAFB skeleton folder of the run
 META = os.path.join(DATA, "data/fafb/fafb_783_meta.feather")
-COHORT = os.path.join(DATA, "data/derived/presynapse/offsyn_cluster_null_per_neuron_somafix.csv")
+COHORT = os.environ.get("DCV_PACKETS_COHORT") or os.path.join(DATA, "data/derived/presynapse/offsyn_cluster_null_per_neuron_somafix.csv")
 VERTS = os.environ.get("DCV_PACKETS_VERTS", o2_path("varicosity/fafb_verts"))
 
 H_UM = (0.5, 1.0, 2.0, 4.0)
@@ -425,10 +428,30 @@ def one(rid, keep_detail=False):
 # ------------------------------------------------------------------------------------------------------------- load
 def load(ids):
     t0 = time.time()
-    cache = os.environ["A5_CACHE"]
+    cache = os.environ.get("A5_CACHE")
+    if not cache:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from common.np_dcv_source import np_dcv_a5_cache, np_dcv_vintage
+        cache = np_dcv_a5_cache()
+        print(f"A5_CACHE unset: {np_dcv_vintage()} a5 cache {cache}", flush=True)
     t = ds.dataset(cache).to_table(columns=["root_783", "x", "y", "z"]).to_pandas()
     t["root_783"] = t.root_783.astype(str)
     t = t[t.root_783.isin(set(ids))]
+    absent = [i for i in ids if i not in set(t.root_783)]
+    if absent:   # the cache holds the cohort only; an exemplar outside it is read from the NP-only table the cache is built on
+        det = os.environ.get("A5_DET")
+        if not det:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+            from common.np_dcv_source import np_dcv_table
+            det = np_dcv_table("fafb")
+        d = ds.dataset(det); typ = d.schema.field("root_783").type
+        text = pa.types.is_string(typ) or pa.types.is_large_string(typ) or pa.types.is_dictionary(typ)
+        vals = pa.array(absent) if text else pa.array([int(i) for i in absent], type=typ)
+        x = d.to_table(columns=["root_783", "x", "y", "z"], filter=pc.field("root_783").isin(vals)).to_pandas()
+        x["root_783"] = x.root_783.astype(str)
+        print(f"WARNING: {len(absent)} neuron(s) absent from the cache {cache}; {len(x):,} NP-DCVs read from {det} "
+              f"for {x.root_783.nunique()} of them: {absent}", flush=True)
+        t = pd.concat([t, x], ignore_index=True)
     _G["dcv"] = {k: g[["x", "y", "z"]].to_numpy(np.float64) for k, g in t.groupby("root_783", sort=False)}
     s = ds.dataset(SYN).to_table(columns=["pre", "x", "y", "z"], filter=pc.field("pre").isin(ids)).to_pandas()
     s["pre"] = s.pre.astype(str)
@@ -681,13 +704,38 @@ def export(out):
     print(f"export: {E}")
 
 
+N200_COLS = ["root_783", "status", "comp", "n", "uni_n_packets", "uni_share", "uni_null_share", "cal_share", "cal_null_share"]
+
+
+def export_n200(out):
+    """Fixed-N sensitivity table (the scan on SUBSAMPLE random off-synapse NP-DCVs per neuron; R/process/build_packet_shares.R
+    share_n200 columns): the off-pool rows of OUT/fixn200/rows_task*.csv, and one status row for each neuron the fixed-N scan
+    did not score (fewer than N off-synapse NP-DCVs, or an error). Written to OUT/export_n200/, with the count of every status."""
+    fs = sorted(glob.glob(os.path.join(out, "fixn200", "rows_task*.csv")))
+    if not fs:
+        sys.exit(f"export_n200: no rows_task*.csv in {out}/fixn200 (run --subsample 200 --task K --of N first)")
+    R = pd.concat([pd.read_csv(f, dtype={"root_783": str}) for f in fs])
+    ok = R[(R.status == "ok") & (R.pool == "off")]
+    bad = R[R.status != "ok"].drop_duplicates("root_783")
+    both = set(ok.root_783) & set(bad.root_783)
+    if both:
+        sys.exit(f"export_n200: {len(both)} neurons carry both scored rows and a status row")
+    T = pd.concat([ok, bad]).reindex(columns=N200_COLS)
+    E = os.path.join(out, "export_n200")
+    os.makedirs(E, exist_ok=True)
+    f = os.path.join(E, "dcv_packets_n200_per_compartment.csv.gz")
+    T.to_csv(f, index=False, float_format="%.4g")
+    print(f"export_n200: {len(fs)} task files, {R.root_783.nunique()} neurons ({ok.root_783.nunique()} scored), {len(T)} rows -> {f}")
+    print("status:", R.drop_duplicates("root_783").status.value_counts().to_dict())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--task", type=int)
     ap.add_argument("--of", type=int)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--stage", default="score", choices=["score", "merge", "export"])
+    ap.add_argument("--stage", default="score", choices=["score", "merge", "export", "export_n200"])
     ap.add_argument("--subsample", type=int, default=0, help="score each neuron on this many random off-synapse DCVs (0: all)")
     a = ap.parse_args()
     global SUBSAMPLE
@@ -697,6 +745,9 @@ def main():
         return
     if a.stage == "export":
         export(a.out)
+        return
+    if a.stage == "export_n200":
+        export_n200(a.out)
         return
     if a.ids:
         run(a.ids, a.out, "exemplars", detail_ids=set(a.ids))

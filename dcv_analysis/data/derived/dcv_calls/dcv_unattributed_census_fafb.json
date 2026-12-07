@@ -1,0 +1,48 @@
+{
+ "dataset": "fafb",
+ "file": "fafb_783_cell_dcv_reannot_v2_keepunattr.parquet",
+ "detections": 252023679,
+ "by_kind": {
+  "neuron": {
+   "n": 211439001,
+   "share": 0.83896,
+   "voxel_share": 0.81479,
+   "median_purity": 1.0
+  },
+  "other_segment": {
+   "n": 25884833,
+   "share": 0.10271,
+   "voxel_share": 0.11076,
+   "median_purity": 1.0
+  },
+  "background": {
+   "n": 14699845,
+   "share": 0.05833,
+   "voxel_share": 0.07444,
+   "median_purity": 1.0
+  }
+ },
+ "neuron_detections_vs_pinned_export": {
+  "here": 211439001,
+  "pinned": 211439033
+ },
+ "orphan_segments": 3897342,
+ "orphan_detections_by_segment_load": {
+  "1-1": {
+   "segments": 2573946,
+   "detections": 2573946
+  },
+  "2-5": {
+   "segments": 883995,
+   "detections": 2402068
+  },
+  "6-50": {
+   "segments": 365640,
+   "detections": 5670780
+  },
+  "51-max": {
+   "segments": 73761,
+   "detections": 15238039
+  }
+ }
+}

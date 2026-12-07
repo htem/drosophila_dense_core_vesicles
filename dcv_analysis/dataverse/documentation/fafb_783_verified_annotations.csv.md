@@ -8,8 +8,8 @@ ncols: 4
 content_type: text/csv
 id_columns: fafb_783_id
 description: 'FAFB literature annotations of transmitters and neuropeptides with citations: 88,496 neurons
-  carry a transmitter, 7,849 a neuropeptide. Read by the FAFB loader for Figure S5e and the circuit vignettes.
-  Extracted by R/startup/fafb_load_meta.R; no script re-creates it.'
+  carry a transmitter, 7,849 a neuropeptide. Read by the FAFB loader for every panel that shows a known
+  transmitter or neuropeptide. Extracted by R/startup/fafb_load_meta.R; no script re-creates it.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/annotations

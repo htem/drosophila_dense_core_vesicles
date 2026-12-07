@@ -34,6 +34,7 @@ MESH_PTS   <- 20000   # mesh vertices kept per neuron (cache + plot)
 DCV_PTS    <- DCV_MARKER_MAX_POINTS
 DCV_MIN_SZ <- 200     # cell-model detection size floor (only where a `size` column exists)
 PRUNE_OBJ_MB <- 25    # delete a downloaded .obj above this size once its point cloud is cached
+INSET_FRAC_SEARCH <- 0.28   # EM inset: the first diameter render_chosen_ct()'s search tries, as a share of the tile width
 # ---------------------------------------------------------------------------
 # Exemplars
 # ---------------------------------------------------------------------------
@@ -123,6 +124,132 @@ chosen_exemplar_table <- function(ds, n_known = 6, n_unknown = 6, n_bottom = 3) 
                cell_type = bottom))
 }
 
+# ---------------------------------------------------------------------------
+# Figure 2 (D-F): BANC exemplars, one row per class, two brain cell types and one nerve-cord cell type each
+# ---------------------------------------------------------------------------
+# Rows (the S3 rows, all in BANC): known = DCV-rich with a published neuropeptide (protein-level evidence); undescribed =
+# DCV-rich with no published neuropeptide; poor = type median at or below the 5th percentile of the cell-type medians of
+# its region (S3's rule; n >= 4 scored neurons, one region). Brain candidates are S3's FAFB brain exemplars in S3's order,
+# found in BANC by fafb_cell_type (rule 19); each must meet its row's definition in BANC, else the next by
+# chosen_exemplar_table()'s ranking is taken (with a message). Nerve-cord candidates are S3's BANC rows (D-F).
+# Every exemplar is bilateral in BANC (ASB 2026-12-06): at least one scored neuron on each side (meta `side`, left and right),
+# so the tile shows both hemispheres. The rule holds for nerve-cord types too: BANC's `side` has no midline value, and every
+# scored neuron is left or right.
+FIG2_EXEMPLAR_CANDIDATES <- list(
+  known       = list(brain = c("SEZ_NSC_Hugin", "DNc01", "AstA1"), vnc = c("EN27X010", "AN27X013", "EFFabg47")),
+  undescribed = list(brain = c("DGI", "cM08a", "SLP363"),          vnc = c("IN13B029", "IN13B017", "IN12B032")),
+  poor        = list(brain = c("CB1725", "CB2712", "TuBu01a"),     vnc = c("AN07B060", "AN08B071", "IN07B080")))
+FIG2_EXEMPLAR_DIR <- "exemplars_banc"   # figures/figure_2/links/exemplars_banc/
+# Tile width: a third of the python assembler's usable width (6.85 x 0.955 in) less its row gap (assemble_pages.py build()).
+FIG2_TILE_SLOT_IN <- 6.85 * 0.955 / 3 - 0.055 * 6.85 * 0.955 * 2 / 3
+# The EM inset of a Figure 2 tile (the defaults of build_figure2_exemplars()): one diameter and one corner for all nine tiles,
+# so the insets, the templates and the labels sit on a grid. S3 keeps render_chosen_ct()'s search for a clear position.
+FIG2_INSET_FRAC <- 2 * INSET_FRAC_SEARCH   # diameter as a share of the tile width: twice the searched insets' (ASB 2026-12-06)
+# The side of the tile the inset is flush with, and the share of the template's width it may lie over. The window is widened on
+# that side until the inset covers no more than this, which draws the template smaller, at one scale per view.
+# Left in both views: of the two sides it hides the least arbour (the cord's anterior end, on the right, carries the ascending
+# axons and the T1 arbours; in the brain only DNc01's brain-wide arbour reaches under it, over one optic lobe). The label starts
+# at the inset's right edge. At these covers no ink of the other eight types lies under an inset (the "inset ..." build lines).
+FIG2_INSET_SIDE  <- c(brain = "left", vnc = "left")
+FIG2_INSET_COVER <- c(brain = 0.20, vnc = 0.10)
+
+#' The Figure 2 exemplar table: row, scope (brain / vnc), cell_type (BANC), fafb_cell_type, n scored neurons (n_left, n_right by side), med, how it was chosen.
+figure2_exemplar_table <- function(ds) {
+  stopifnot(ds$name == "banc")
+  rich <- ds$rich_types
+  excl <- EXEMPLAR_EXCLUDE$cell_type[EXEMPLAR_EXCLUDE$dataset == "banc"]
+  tm <- ds$meta %>%
+    dplyr::filter(is.finite(density), density > 0, !is.na(cell_type), cell_type != "", !grepl("^KC", cell_type)) %>%
+    dplyr::group_by(cell_type, region) %>%
+    dplyr::summarise(n = dplyr::n(), med = stats::median(density),
+                     fafb = paste(sort(unique(stats::na.omit(fafb_cell_type))), collapse = ";"),
+                     fafb_clean = dplyr::n_distinct(fafb_cell_type) == 1 && all(fafb_cell_type %in% cell_type),
+                     known = any(!is.na(known_peptides) & known_peptides != ""),
+                     protein = any(known_evidence %in% "protein_expression"),
+                     n_region = dplyr::n_distinct(region_fine),
+                     n_left = sum(side %in% "left"), n_right = sum(side %in% "right"), .groups = "drop") %>%
+    dplyr::mutate(rich = cell_type %in% rich, bilateral = n_left >= 1 & n_right >= 1)
+  p5 <- tm %>% dplyr::group_by(region) %>% dplyr::summarise(p5 = stats::quantile(med, 0.05), .groups = "drop")
+  tm <- dplyr::left_join(tm, p5, by = "region")
+  meets <- function(row, x) x$bilateral & switch(row,
+    known       = x$protein & x$rich,
+    undescribed = !x$known & x$rich & x$n >= 2 & !grepl("XXX|NSC", x$cell_type),
+    poor        = !x$known & x$med <= x$p5 & x$n >= 4 & x$n_region == 1)
+  # BANC type of an S3 exemplar: brain by its FAFB name, nerve cord by its own name
+  banc_type <- function(nm, scope) {
+    if (scope == "vnc") return(nm)
+    hit <- unique(ds$meta$cell_type[ds$meta$fafb_cell_type %in% nm & ds$meta$region == "brain"])
+    if (length(hit) == 1) hit else NA_character_
+  }
+  out <- list()
+  for (row in names(FIG2_EXEMPLAR_CANDIDATES)) for (scope in c("brain", "vnc")) {
+    k <- if (scope == "brain") 2 else 1
+    picked <- character()
+    for (nm in FIG2_EXEMPLAR_CANDIDATES[[row]][[scope]]) {
+      if (length(picked) == k) break
+      ct <- banc_type(nm, scope)
+      x <- tm[tm$cell_type %in% ct & tm$region == scope, ]
+      if (is.na(ct) || !nrow(x)) { message(sprintf("[figure 2 exemplars] %s %s: S3's %s has no scored BANC type -- skipped", row, scope, nm)); next }
+      if (!isTRUE(meets(row, x))) {
+        message(sprintf("[figure 2 exemplars] %s %s: %s (BANC %s) does not meet the row in BANC (median %.3g, p5 %.3g, rich %s, known %s; scored neurons %d left, %d right, both sides needed) -- skipped",
+                        row, scope, nm, ct, x$med, x$p5, x$rich, x$known, x$n_left, x$n_right)); next }
+      picked <- c(picked, ct)
+      out[[length(out) + 1]] <- data.frame(row = row, scope = scope, cell_type = ct, fafb_cell_type = x$fafb, n = x$n,
+                                           n_left = x$n_left, n_right = x$n_right, med = x$med, chosen = paste("S3 exemplar", nm))
+    }
+    if (length(picked) < k) {
+      # chosen_exemplar_table()'s ranking for the row: protein types and the undescribed by descending median, the poor by
+      # ascending median. Brain types must carry one clean FAFB name (the join of rule 19), and are not descending neurons,
+      # whose axons the brain frame would clip.
+      pool <- tm[tm$region == scope & !tm$cell_type %in% c(picked, excl), ]
+      pool <- pool[meets(row, pool), ]
+      if (scope == "brain") pool <- pool[pool$fafb_clean & !grepl("^DN", pool$cell_type), ]
+      pool <- if (row == "poor") pool[order(pool$med), ] else pool[order(-pool$med), ]
+      if (nrow(pool) < k - length(picked))
+        stop(sprintf("figure2_exemplar_table: row %s, scope %s needs %d more cell type(s) and %d meet the row with scored neurons on both sides", row, scope, k - length(picked), nrow(pool)))
+      for (j in seq_len(k - length(picked))) {
+        x <- pool[j, ]
+        message(sprintf("[figure 2 exemplars] %s %s: substituted %s (median %.3g), next by the builder's ranking", row, scope, x$cell_type, x$med))
+        out[[length(out) + 1]] <- data.frame(row = row, scope = scope, cell_type = x$cell_type, fafb_cell_type = x$fafb, n = x$n,
+                                             n_left = x$n_left, n_right = x$n_right, med = x$med, chosen = "next by ranking")
+      }
+    }
+  }
+  dplyr::bind_rows(out)
+}
+
+#' Render Figure 2's nine BANC exemplar tiles (cell_dcv_exemplar_<type>_banc) into figures/figure_2/links/exemplars_banc/ and write the selection to
+#' data/derived/dcv_appearance/chosen_exemplars_fig2_banc.csv (read by the EM-inset exporter, job insets_fig2_banc).
+#' select_only = TRUE writes the selection and stops (the insets are made on O2 from it).
+#' @param inset_frac diameter of every EM inset, as a share of the tile width.
+#' @param inset_side named by view (brain, vnc): the side of the tile ("left" or "right") the inset is flush with.
+#' @param inset_cover named by view: the share of the template's width the inset may lie over.
+build_figure2_exemplars <- function(select_only = FALSE, inset_frac = FIG2_INSET_FRAC, inset_side = FIG2_INSET_SIDE,
+                                    inset_cover = FIG2_INSET_COVER) {
+  ds <- chosen_ct_dataset("banc", out_dir = FIG2_EXEMPLAR_DIR, save_fig = "figure_2", tile_slot_in = FIG2_TILE_SLOT_IN)
+  ds$inset_fixed <- list(frac = inset_frac, side = inset_side, cover = inset_cover)   # read by render_chosen_ct()
+  ds$em_coords <- "data/derived/dcv_appearance/banc_fig2_em_coords.csv"   # written on O2 (insets_fig2_banc)
+  ds$stub_tag <- "exemplar_"   # cell_dcv_exemplar_<type>_banc: S3 draws some of the same types as cell_dcv_<type>_banc
+  todo <- figure2_exemplar_table(ds)
+  readr::write_csv(todo, "data/derived/dcv_appearance/chosen_exemplars_fig2_banc.csv")
+  print(todo)
+  if (select_only) return(invisible(todo))
+  if (ds$mode != "dots") stop("build_figure2_exemplars: no BANC NP-DCV extract (", NP_FINAL_EXTRACT[["banc"]], ") -- the tiles need it")
+  # one 100 um bar per view: the first brain tile and the first nerve-cord tile (the two views have different scales)
+  first_of_view <- !duplicated(todo$scope)
+  res <- lapply(seq_len(nrow(todo)), function(i) {
+    drawn_sides <- type_members(todo$cell_type[i], ds)$side
+    if (!all(c("left", "right") %in% drawn_sides))
+      stop("figure 2 exemplar ", todo$cell_type[i], ": the tile would draw neurons of ", paste(unique(drawn_sides), collapse = "/"),
+           " only; every Figure 2 exemplar shows both sides (figure2_exemplar_table())")
+    r <- render_chosen_ct(todo$cell_type[i], ds, group = todo$row[i], legend = FALSE, scale_bars = first_of_view[i],
+                          need_inset = TRUE)
+    if (!isTRUE(r$ok)) stop("figure 2 exemplar ", todo$cell_type[i], " FAILED: ", r$reason)
+    r$plot <- NULL; r
+  })
+  invisible(res)
+}
+
 # NP-DCVs per detection: the final class call (O2 script fig3_write_flags.py). Both datasets read one per-neuron
 # extract of their whole-cell detections, written on O2 because the flag files stay there
 # (O2 script gallery_np_final_extract.py). Gitignored; a neuron outside the extract warns
@@ -174,7 +301,10 @@ banc_dcv_coordinates <- function(ids, model) {
 # Dataset handle: meta (id, cell_type, side, density, peptides, region), surfaces, camera
 # rotations, mesh reader, mesh cache, DCV coordinate reader and render mode. Also writes the
 # shared colour-scale TSV in density mode (and deletes it in dots mode).
-chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, out_dir = NULL) {
+# save_fig: the figure folder the tiles (and their EM insets) live in; tile_slot_in: the drawn tile width on the page
+# (the S3 galleries use a third of the page; Figure 2's exemplar rows a third of the python assembler's usable width).
+chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, out_dir = NULL,
+                              save_fig = SAVE_FIG, tile_slot_in = PAGE_W / 3) {
   dataset <- match.arg(dataset)
   if (dataset == "fafb") {
     meta <- fafb.meta %>%
@@ -204,7 +334,9 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
                        known_peptides = known_peptides,
                        known_evidence = known_peptides_evidence,
                        region = ifelse(banc_region %in% "ventral_nerve_cord", "vnc", "brain"),
-                       region_fine = banc_region)
+                       region_fine = banc_region,
+                       # the FAFB name, for brain types chosen by their FAFB exemplar (rule 19: never BANC cell_type alone)
+                       fafb_cell_type = fafb_cell_type)
     ds <- list(
       name = "banc", label = "BANC",
       meta = meta,
@@ -250,9 +382,11 @@ chosen_ct_dataset <- function(dataset = c("fafb", "banc"), force_mode = NULL, ou
   # out_dir also names the colour-scale sidecar, so a caller drawing elsewhere (S16) must pass it
   # here, or this call rewrites the S2 gallery's scale file.
   ds$out_dir <- if (is.null(out_dir)) paste0("chosen_cts_", ds$name) else out_dir
-  out <- file.path("figures", SAVE_FIG, "links", ds$out_dir)
+  ds$save_fig <- save_fig
+  ds$tile_slot_in <- tile_slot_in
+  out <- file.path("figures", ds$save_fig, "links", ds$out_dir)
   dir.create(out, showWarnings = FALSE, recursive = TRUE)
-  scale_tsv <- file.path("figures", SAVE_FIG, "links", paste0(ds$out_dir, "_scale.tsv"))
+  scale_tsv <- file.path("figures", ds$save_fig, "links", paste0(ds$out_dir, "_scale.tsv"))
 
   if (ds$mode == "density") {
     # The message must not assume why density mode was reached.
@@ -368,16 +502,21 @@ mirror_pts_ <- function(v, ds, id) {
   v
 }
 
+# A handle built by another caller (S16, the vignettes) may lack the two fields: S3's defaults then apply.
+.ds_fig  <- function(ds) if (is.null(ds$save_fig)) SAVE_FIG else ds$save_fig
+.ds_slot <- function(ds) if (is.null(ds$tile_slot_in)) PAGE_W / 3 else ds$tile_slot_in
+
 #' Render one cell type and (if save) write it with save_panel(). Returns a summary list.
 #' @param legend keep the colour bar on the `_main` asset (density mode only). Default
 #'   callers group panels and draw one shared bar; the draft asset always keeps its bar.
 #' @param scale_bars draw the 100 um anatomy scale bar. One tile per dataset carries it (the
 #'   first; every tile shares one window), so the page is not repeating the same bar eighteen
 #'   times. The EM inset's "500 nm" label is drawn on every inset.
+#' @param need_inset TRUE for a panel placed on Figure S3: a missing or stale EM inset stops the build instead of warning.
 #' @param neuron_colour hex for the member meshes in dots mode; NULL keeps the house grey. Set
 #'   only for the tiles a page must tell apart by colour (CHOSEN_CT_COLOUR_KEYS).
 render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend = TRUE,
-                             scale_bars = FALSE, neuron_colour = NULL) {
+                             scale_bars = FALSE, neuron_colour = NULL, need_inset = FALSE) {
   members <- type_members(ct, ds)
   if (!nrow(members)) {
     return(list(ok = FALSE, cell_type = ct, dataset = ds$name,
@@ -414,7 +553,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   dcv_pts <- NULL; n_dcv <- 0L
   if (ds$mode == "dots") {
     raw <- tryCatch(ds$dcv_coordinates(names(pts), ds$dcv_model),
-                    error = function(e) { message("  DCV read failed: ", conditionMessage(e)); NULL })
+                    error = function(e) { warning("DCV read failed, tile drawn WITHOUT its NP-DCVs: ", conditionMessage(e), call. = FALSE, immediate. = TRUE); NULL })
     if (!is.null(raw) && nrow(raw)) {
       n_dcv <- nrow(raw)
       if (n_dcv > DCV_PTS) { set.seed(42); raw <- raw[sample.int(n_dcv, DCV_PTS), , drop = FALSE] }
@@ -477,6 +616,22 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   # figure_S14 inside the page budget, 0.12 for compact tiles.
   .LAB_LINES <- 3L
   band <- diff(ylim) * (if (isTRUE(ds$compact_label)) 0.12 else 0.086) * .LAB_LINES
+  # A fixed inset (ds$inset_fixed, Figure 2 only): the window is widened on the inset's side to tile width `tw`, of which the
+  # inset takes `frac` and lies over `cover` of the template's width; the tile is exactly one inset tall, with the template
+  # centred in the height under the label band. Every tile of a view then has one window, template scale and inset position.
+  fx <- ds$inset_fixed
+  if (!is.null(fx)) {
+    fx$side <- fx$side[[region]]; fx$cover <- fx$cover[[region]]
+    stopifnot(fx$side %in% c("left", "right"), fx$frac > 0, fx$frac < 1, fx$cover >= 0)
+    tw <- (diff(xlim) - xpad - fx$cover * (diff(xlim) - 2 * xpad)) / (1 - fx$frac)
+    if (fx$side == "right") xlim[2] <- xlim[1] + tw else xlim[1] <- xlim[2] - tw
+    fx$w <- fx$frac * tw
+    band <- (.LAB_LINES + 0.4) * 1.1 * HOUSE_PT$text * tw / (.ds_slot(ds) * 72)   # the label's lines at their drawn size
+    spare <- fx$w - band - diff(ylim)
+    if (spare < 0) stop(sprintf("render_chosen_ct(%s): an inset of %.2f of the tile width is shorter than the label band plus the %s template; raise inset_cover or inset_frac",
+                                ct, fx$frac, region))
+    ylim <- ylim + c(-spare / 2, spare / 2)
+  }
   ylim[2] <- ylim[2] + band
   # Tiles are always saved for a third of the page (row alignment depends on it); a caller
   # placing them in a narrower slot (ds$slot_in) gets the label scaled up to compensate.
@@ -486,6 +641,8 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   .lab_size <- (if (isTRUE(ds$compact_label)) 3 else pt_size(HOUSE_PT$text)) * .lab_scale
 
   inset_corner <- NA_character_   # set where an EM inset is placed; the scale bar avoids it
+  # the label starts at the window's left edge, or right of a fixed inset that holds that edge
+  lab_x <- xlim[1] + if (!is.null(fx) && fx$side == "left") fx$w + 3 * diff(xlim) / (.ds_slot(ds) * 72) else 0
   g <- ggplot2::ggplot() +
     # show.legend = FALSE: otherwise geom_neuron adds a meaningless depth colour bar.
     nat.ggplot::geom_neuron(x = surf, cols = "grey78", rotation_matrix = rot, alpha = 0.3,
@@ -499,23 +656,23 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
     g <- g + anatomy_points(mesh_pts, anat_size,
                             colour = if (is.null(neuron_colour)) house_col("mark") else neuron_colour)
     if (!is.null(dcv_pts)) g <- g + dcv_points(dcv_pts, anat_size, colour = paper_col("dcv_em"))
-    # Circular EM inset at one soma, made by python/em_panels/build_exemplar_em_insets.py. Warn
-    # (not message) when it is missing: the supplement legend says every tile has one.
-    inset_png <- file.path("figures", SAVE_FIG, "links", ds$out_dir,
+    # Circular EM inset at one soma, made by python/em_panels/build_exemplar_em_insets.py. A panel on the page stops when
+    # its inset is missing (the supplement legend says every tile has one); an off-page panel warns.
+    inset_png <- file.path("figures", .ds_fig(ds), "links", ds$out_dir,
                            paste0("em_inset_", gsub("[^0-9A-Za-z_.-]", "_", ct), ".png"))
     # An inset is current only if its type is in the coordinate export the inset builder
-    # reads. The PNGs are gitignored and never deleted, so a type that drops out of the
+    # reads. The page's PNGs are tracked and the rest are never deleted, so a type that drops out of the
     # export and comes back finds an inset from an older export, which would otherwise be composited silently.
-    em_coords <- sprintf("data/derived/dcv_appearance/%s_exemplar_em_coords.csv", ds$name)
+    em_coords <- if (!is.null(ds$em_coords)) ds$em_coords else sprintf("data/derived/dcv_appearance/%s_exemplar_em_coords.csv", ds$name)
     in_export <- file.exists(em_coords) &&
       ct %in% utils::read.csv(em_coords, stringsAsFactors = FALSE)$cell_type
-    redo <- paste0("re-run on O2: DCV_EM_NP_ONLY=1 O2 script export_em_coords_v6.py insets_",
+    absent <- if (need_inset) stop else function(...) warning(..., immediate. = TRUE)
+    redo <- paste0("re-run on O2: DCV_EM_NP_ONLY=1 python3 O2 script export_em_coords_v6.py insets_",
                    ds$name, " (the flag keeps the NP-only draw; the exporter draws every kind by ",
                    "default since 2026-10-28), then python3 python/em_panels/build_exemplar_em_insets.py ", ds$name, ".")
     if (file.exists(inset_png) && !in_export) {
-      warning("EM inset for ", ct, " is STALE: ", inset_png, " exists but ", ct, " is not in ",
-              em_coords, ", so it came from an older export. Panel built WITHOUT it; ", redo,
-              call. = FALSE, immediate. = TRUE)
+      absent("EM inset for ", ct, " is STALE: ", inset_png, " exists but ", ct, " is not in ",
+              em_coords, ", so it came from an older export. Not drawn; ", redo, call. = FALSE)
     } else if (file.exists(inset_png)) {
       rast <- png::readPNG(inset_png, native = TRUE)
       # Position and size chosen by an overlap test against the neuron's own ink (mesh points and
@@ -533,7 +690,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
       ink <- rbind(mesh_pts[, c("X", "Y")], if (!is.null(dcv_pts)) dcv_pts[, c("X", "Y")])
       clear_max <- 10L   # points under the disc (plus a 6% rim) still counted as clear
       y_top <- ylim[2] - band
-      pt <- diff(xlim) / (PAGE_W / 3 * 72)            # one drawn point in data units
+      pt <- diff(xlim) / (.ds_slot(ds) * 72)            # one drawn point in data units
       # label text box (left-aligned from the top-left): longest line at ~0.55 em, 3 lines
       lab_box <- c(xlim[1], xlim[1] + max(nchar(strsplit(lab, "\n")[[1]])) * 0.55 * HOUSE_PT$text * pt +
                      4 * pt, ylim[2] - 3.4 * 1.1 * HOUSE_PT$text * pt)
@@ -543,7 +700,7 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
       }
       .on_label <- function(o, w_in) o[1] < lab_box[2] && o[2] + w_in > lab_box[3]
       pick <- NULL
-      for (frac in seq(0.28, 0.20, by = -0.01)) {
+      for (frac in if (is.null(fx)) seq(INSET_FRAC_SEARCH, 0.20, by = -0.01)) {
         w_in <- diff(xlim) * frac
         corners <- list(br = c(xlim[2] - w_in, ylim[1]),
                         tr = c(xlim[2] - w_in, y_top - w_in),
@@ -569,7 +726,11 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
           break
         }
       }
-      if (is.null(pick)) {
+      if (!is.null(fx)) {
+        # fixed: flush with the side and the bottom of the window ("br"/"bl", which also sends the scale bar to the other side)
+        o <- c(if (fx$side == "right") xlim[2] - fx$w else xlim[1], ylim[1])
+        pick <- list(o = o, w = fx$w, corner = if (fx$side == "right") "br" else "bl", hidden = .hidden(o, fx$w))
+      } else if (is.null(pick)) {
         j <- which.min(gh)
         pick <- list(o = c(grid$x[j], grid$y[j]), w = w_in, corner = "free", hidden = gh[j])
         warning(sprintf("EM inset for %s: NO clear position even at 20%% of the width; drawn over %d ink points.",
@@ -596,10 +757,8 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
                             vjust = 0.5, size = .lab_size, colour = "black")
       }
     } else {
-      warning("EM inset ABSENT for ", ct, " (", inset_png, ") -- panel built WITHOUT it, ",
-              "and the supplement legend claims every rendering carries one. Usually the ",
-              "exemplar selection has changed since the coordinates were exported: ", redo,
-              call. = FALSE, immediate. = TRUE)
+      absent("EM inset ABSENT for ", ct, " (", inset_png, "); the supplement legend claims every rendering carries one. ",
+             "Usually the exemplar selection has changed since the coordinates were exported: ", redo, call. = FALSE)
     }
   } else {
     g <- g +
@@ -619,11 +778,11 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   sub <- if (ds$mode == "dots") {
     # Say when the overlay is subsampled (uniformly), so the drawn count is not misread.
     n_shown <- if (is.null(dcv_pts)) 0L else nrow(dcv_pts)
-    sprintf(paste("%s. %d of the %d soma-DCV-scored neurons of the type, drawn plainly from",
-                  "segmentation meshes, with their %s DCV detections (%s model)",
-                  "as dots%s. Type median soma DCV density %s (%s within %s)%s."),
+    sprintf(paste("%s. %d of the %d cell body-DCV-scored neurons of the type, drawn plainly from",
+                  "segmentation meshes, with their %s %s NP-DCV detections",
+                  "as dots%s. Type median cell body DCV density %s (%s within %s)%s."),
             ifelse(is.na(group), "Exemplar cell type", group), drawn, n_type,
-            format(n_dcv, big.mark = ","), ds$dcv_model,
+            format(n_dcv, big.mark = ","), c(cell = "whole-cell", soma = "cell body")[[ds$dcv_model]],
             if (n_shown < n_dcv)
               sprintf(" (a uniform random %s of them drawn, so the marks do not tile the arbor solid)",
                       format(n_shown, big.mark = ","))
@@ -633,9 +792,9 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
             signif(med, 3), pct_lab, ds$label,
             if (length(peps)) paste0("; known peptide(s): ", paste(peps, collapse = ", ")) else "")
   } else {
-    sprintf(paste("%s. %d of the %d soma-DCV-scored neurons of the type, drawn from",
-                  "segmentation meshes and colored by their own soma DCV density (bright = high)%s",
-                  "Type median soma DCV density %s%s."),
+    sprintf(paste("%s. %d of the %d cell body-DCV-scored neurons of the type, drawn from",
+                  "segmentation meshes and colored by their own cell body DCV density (bright = high)%s",
+                  "Type median cell body DCV density %s%s."),
             ifelse(is.na(group), "Exemplar cell type", group), drawn, n_type,
             # Density mode is reached two ways (no per-vesicle coordinate file, or a page that
             # forces density, e.g. the vignettes); say which.
@@ -650,15 +809,15 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   # dcv_rich_label_style()'s colour; the percentile and peptide lines stay plain. Two layers at one anchor: the
   # plain one starts with an empty line, so its lines fall exactly under the name.
   if (isTRUE(ds$compact_label)) {
-    g <- g + ggplot2::annotate("text", x = xlim[1], y = ylim[2], label = lab,
+    g <- g + ggplot2::annotate("text", x = lab_x, y = ylim[2], label = lab,
                                hjust = 0, vjust = 1, size = .lab_size, colour = "black", lineheight = 1.1)
   } else {
     lab_lines <- strsplit(lab, "\n", fixed = TRUE)[[1]]
     g <- g +
-      ggplot2::annotate("text", x = xlim[1], y = ylim[2], label = lab_lines[1],
+      ggplot2::annotate("text", x = lab_x, y = ylim[2], label = lab_lines[1],
                         fontface = if (is_rich) "bold" else "plain",
                         hjust = 0, vjust = 1, size = .lab_size, colour = "black", lineheight = 1.1) +
-      ggplot2::annotate("text", x = xlim[1], y = ylim[2],
+      ggplot2::annotate("text", x = lab_x, y = ylim[2],
                         label = paste(c(" ", lab_lines[-1]), collapse = "\n"),
                         hjust = 0, vjust = 1, size = .lab_size, colour = "black", lineheight = 1.1)
   }
@@ -671,6 +830,11 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
     if (identical(inset_corner, "free") && inset_box[3] > xlim[2] - diff(xlim) * 0.03 - um * 1000 &&
         inset_box[2] < ylim[1] + diff(ylim) * 0.12) bar_right <- FALSE
     x1 <- if (bar_right) xlim[2] - diff(xlim) * 0.03 else xlim[1] + diff(xlim) * 0.03 + um * 1000
+    # at a fixed inset's smaller template scale the bar is shorter than its label: keep the label inside the window
+    if (!is.null(fx)) {
+      lab_half <- 12 * diff(xlim) / (.ds_slot(ds) * 72)
+      x1 <- if (bar_right) min(x1, xlim[2] - lab_half + um * 500) else max(x1, xlim[1] + lab_half + um * 500)
+    }
     y0 <- ylim[1] + diff(ylim) * 0.05
     g <- g +
       ggplot2::annotate("segment", x = x1 - um * 1000, xend = x1, y = y0, yend = y0,
@@ -695,16 +859,18 @@ render_chosen_ct <- function(ct, ds, group = NA_character_, save = TRUE, legend 
   # Saved at 1.6x the slot (PANEL_SCALE 0.625). The slot is PAGE_W / 3 because the
   # supplement composites three per row across the page; height follows the view's aspect
   # plus room for the label block (and the colour bar in density mode).
-  SLOT_IN <- PAGE_W / 3
+  SLOT_IN <- .ds_slot(ds)
   w <- SLOT_IN / 0.625
   h <- w * diff(ylim) / diff(xlim) + if (ds$mode == "dots") 1.2 else 1.5
 
   if (save) {
-    stub <- sprintf("%s_dcv_%s_%s", ds$stub_model, gsub("[^A-Za-z0-9]+", "_", ct), ds$name)
+    # ds$stub_tag ("exemplar_" for Figure 2's tiles) keeps a type drawn on two pages from sharing one asset stem
+    stub <- sprintf("%s_dcv_%s%s_%s", ds$stub_model, if (is.null(ds$stub_tag)) "" else ds$stub_tag,
+                    gsub("[^A-Za-z0-9]+", "_", ct), ds$name)
     # h_main identical for every panel in the grid, so drawn text size does not depend on
     # subtitle length.
     hm <- w * diff(ylim) / diff(xlim)
-    save_panel(g, file.path(ds$out_dir, stub), w = w, h = h, fig = SAVE_FIG, h_main = hm,
+    save_panel(g, file.path(ds$out_dir, stub), w = w, h = h, fig = .ds_fig(ds), h_main = hm,
                p_main = if (ds$mode == "density" && !legend)
                  g + ggplot2::theme(legend.position = "none") else NULL)
   }
@@ -736,12 +902,14 @@ build_chosen_ct_panels <- function(datasets = c("fafb", "banc"), legend = FALSE)
     message("[", dn, "] exemplar sections: ",
             paste(sprintf("%s (%d)", unique(todo$group),
                           tabulate(factor(todo$group, unique(todo$group)))), collapse = "; "))
+    # the panels figure_2_supplement_gallery() places: the first three of each section
+    on_page <- stats::ave(seq_len(nrow(todo)), todo$group, FUN = seq_along) <= 3
     for (i in seq_len(nrow(todo))) {
       ct <- todo$cell_type[i]
       t0 <- Sys.time()
       message("[", dn, "] ", ct)
       r <- render_chosen_ct(ct, ds, group = todo$group[i], legend = legend, scale_bars = i == 1,
-                            neuron_colour = chosen_ct_colour(ct, dn))
+                            neuron_colour = chosen_ct_colour(ct, dn), need_inset = on_page[i])
       r$group <- todo$group[i]
       r$secs <- round(as.numeric(difftime(Sys.time(), t0, units = "secs")), 1)
       if (!isTRUE(r$ok)) warning("FAILED ", dn, " ", ct, ": ", r$reason, call. = FALSE, immediate. = TRUE)

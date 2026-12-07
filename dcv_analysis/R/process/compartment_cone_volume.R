@@ -13,6 +13,7 @@
 #
 #   O2:  Rscript R/process/compartment_cone_volume.R <ids.txt> <out.csv> [ncores]     (BANC split SWCs, nm)
 source("R/startup/o2_paths.R")   # dcv_o2_path(): O2 copy, else the public copy
+source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
 suppressPackageStartupMessages(library(data.table))
 args <- commandArgs(TRUE)
 IDS <- readLines(args[1]); OUT <- args[2]; NC <- if (length(args) > 2) as.integer(args[3]) else 1L
@@ -24,7 +25,7 @@ read_swc <- function(path) {
   l <- readLines(path, warn = FALSE)
   l <- l[!grepl("^\\s*#", l) & nzchar(trimws(l))]
   w <- data.table::fread(text = l, header = FALSE)
-  w <- w[, 1:7]; data.table::setnames(w, c("node", "lab", "x", "y", "z", "r", "par"))
+  w <- w[, 1:7]; data.table::setnames(w, c("node", "lab", "x", "y", "z", "r", "par")); w <- swc_prune_table(w)
   pi <- match(w$par, w$node)
   root <- which(is.na(pi))
   if (length(root) != 1) stop(length(root), " roots")

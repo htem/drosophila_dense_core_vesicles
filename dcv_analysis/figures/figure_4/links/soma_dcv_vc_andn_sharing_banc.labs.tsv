@@ -1,4 +1,4 @@
 "field"	"text"
 "title"	"Visceral/circulatory cell types share their ascending and descending inputs"
-"subtitle"	"Rows: the 20 AN/DN cell types supplying at least 2% of the input of 3 or more of the 51 VC types together they carry a median 90% of a VC type's AN/DN input. Columns: every VC type, by total AN/DN share. Fill, share of the column's input synapses (connections >= 5 synapses). Bold, DCV-rich types. The types drawn in (h-j) are ANXXX202, DNp58."
+"subtitle"	"Rows: the 20 AN/DN cell types supplying at least 2% of the input of 3 or more of the 51 VC types together they carry a median 90% of a VC type's AN/DN input. Columns: every VC type, by total AN/DN share. Fill, share of the column's input synapses (connections >= 5 synapses). Bold, DCV-rich types. The types drawn in the circuit vignettes of Figure 4 are ANXXX202, DNp58."
 "caption"	

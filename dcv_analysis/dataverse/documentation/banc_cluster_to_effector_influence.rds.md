@@ -7,8 +7,8 @@ nrows: null
 ncols: null
 content_type: application/octet-stream
 id_columns: null
-description: 'Influence of each BANC DCV-rich connectivity cluster onto effector neurons (R list). Serves
-  Figure 6c and Methods, "DCV-percentile wiring and shared connectivity groups". Producer: R/process/cluster_effector_influence.R.'
+description: 'Influence of each BANC shared connectivity group (SCG) onto effector neurons (R list). Serves
+  Figure S18 and Methods, "DCV-percentile wiring and connectivity groups". Producer: R/process/cluster_effector_influence.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence

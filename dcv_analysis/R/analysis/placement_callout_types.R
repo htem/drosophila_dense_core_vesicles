@@ -3,8 +3,8 @@
 #### (a shared pool of outlier types over the main analyses)        ####
 ########################################################################
 # Every Figure 3 main type panel (d, g, i, k, m) and S11 / S12 where they name types read data/derived/kind_placement/placement_callout_types.csv
-# and name exactly the listed types present in their data (rings, ink); outliers not in the list are not named -- except 3k and
-# 3g, which also name their own extreme types in dark grey (rules in the csv header and in their producers).
+# and name exactly the listed types present in their data (rings, ink); outliers not in the list are not named -- except 3g,
+# which also names its own extreme types in dark grey (rule in the csv header and in its producer).
 #
 # PER-ANALYSIS OUTLIERS (each by its panel's own rule; "reproduced" = same direction in the other connectome)
 #   3d  cytoneme census (FAFB; census_types_fafb.csv): types with >= 3 neurons whose Wilson lower bound of the share with an
@@ -16,12 +16,11 @@
 #       extreme standardised residuals from the robust fit on each side. Reproduced: FAFB residual of the same sign.
 #   3i  extrasynaptic vs near-synapse load (FAFB; presyn_pools_by_type.csv pre_um core, column candidate); above only.
 #       Reproduced: presyn_pools_cross_dataset.csv reproducible_candidate.
-#   3k  membrane apposition (BANC; membrane_density_types.csv): q < 0.05 against the density trend (either side).
-#       Reproduced: FAFB log2 observed / trend of the same sign.
 #   3m  band O/E (FAFB; tbar_bands_by_type.csv arbour, site, vol, perisynaptic): core types with >= 3 neurons at the top or
 #       bottom 2.5% of perisynaptic O/E. Reproduced: BANC perisynaptic O/E on the same side of the BANC median.
 # FAMILIES (independent): placement = 3i + 3m (one family: both measure where NP-DCVs sit
-#   relative to the neuron's own synapses), transit = 3g, membrane = 3k, cytoneme = 3d.
+#   relative to the neuron's own synapses), transit = 3g, cytoneme = 3d. (Membrane apposition is not a family: lead's decision,
+#   5 December 2026. Its table was a 19 November sample the run cannot remake, and the list was the same with and without it.)
 # ANCHORS (independent evidence): s-LNv (s-LNv_a + s-LNv_b ringed under one label where types are split), l-LNv, DN1a, DN1pA
 #   (clock), EL, EPG, SIFa (DNc01 + DNc02, one label); neurosecretory types as one group label (never named one by one).
 # INCLUSION (scope "all", every Figure 3 main type panel and S11 / S12 where they name types): the anchors + every
@@ -36,7 +35,7 @@ suppressPackageStartupMessages(library(dplyr))
 CO_OUT <- "data/derived/kind_placement/placement_callout_types.csv"; CO_LONG <- "data/derived/placement_callout_outliers.csv"
 CO_CAP <- 15                                         # a guard: over it the build warns (the list is not trimmed)
 CO_FAMILY <- c("3d census" = "cytoneme", "3g PN vs presynapse" = "transit", "3i extrasynaptic pool" = "placement",
-               "3m band O/E" = "placement", "3k membrane apposition" = "membrane")
+               "3m band O/E" = "placement")
 CO_TILES <- c("OCC02b", "Dm20", "KCg-m", "DNc01", "IbSpsP")
 CO_ANCHOR <- c("s-LNv", "l-LNv", "DN1a", "DN1pA", "EL", "EPG", "DNc01", "DNc02")
 CO_SIFA <- c("DNc01", "DNc02")
@@ -51,7 +50,9 @@ CO_SIFA <- c("DNc01", "DNc02")
   # mesh / EM verified: the survey's mesh check passed (>= half of a type's checked positive neurons have a process the mesh
   # confirms, either dataset; panels_cytoneme_survey.R .cyt_rank_table rule) or the S11 EM proof shows the junction
   ver <- unlist(lapply(c("fafb", "banc"), function(ds) {
-    fm <- sprintf("data/derived/cytoneme_survey/cytoneme_mesh_check_%s.csv", ds); if (!file.exists(fm)) return(character())
+    fm <- sprintf("data/derived/cytoneme_survey/cytoneme_mesh_check_%s.csv", ds)
+    # FAFB only by design (stage cytcontact checks FlyWire meshes); a missing FAFB table is an undelivered stage, not "no verified type"
+    if (!file.exists(fm)) { if (ds == "fafb") stop(".co_census: ", fm, " ABSENT (O2 stage cytcontact)"); return(character()) }
     m <- utils::read.csv(fm, colClasses = c(id = "character")); m <- m[m$group != "random", ]
     per <- stats::aggregate(verdict ~ group + id, m, function(v) any(v == "confirmed"))
     a <- stats::aggregate(verdict ~ group, per, function(v) sum(v) >= length(v) / 2); a$group[a$verdict] }))
@@ -78,13 +79,6 @@ CO_SIFA <- c("DNc01", "DNc02")
   data.frame(analysis = "3i extrasynaptic pool", cell_type = o$cell_type, dataset = "fafb", direction = "+", measure = o$resid,
              extremity = .ext(o$resid_pct / 100), reproduced = o$cell_type %in% X$cell_type[X$reproducible_candidate %in% TRUE])
 }
-.co_membrane <- function() {
-  T <- utils::read.csv("data/derived/dcv_membrane/membrane_density_types.csv", stringsAsFactors = FALSE)
-  b <- T[T$dataset == "banc", ]; f <- T[T$dataset == "fafb", ]; b$p <- .pct(b$z_od)
-  o <- b[b$q < 0.05, ]; ff <- f[match(o$cell_type, f$cell_type), ]
-  data.frame(analysis = "3k membrane apposition", cell_type = o$cell_type, dataset = "banc", direction = ifelse(o$z_od > 0, "+", "-"),
-             measure = o$z_od, extremity = .ext(o$p), reproduced = !is.na(ff$log2_oe) & sign(ff$log2_oe) == sign(o$z_od))
-}
 .co_bands <- function() {
   B <- utils::read.csv("data/derived/tbar_bands/tbar_bands_by_type.csv", stringsAsFactors = FALSE) |>
     filter(comp == "arbour", ref == "site", null == "vol", band == "peri")
@@ -95,13 +89,8 @@ CO_SIFA <- c("DNc01", "DNc02")
              measure = o$oe, extremity = .ext(o$p), reproduced = !is.na(bb$oe) & sign(bb$oe - mb) == ifelse(o$p > 0.5, 1, -1))
 }
 
-build_placement_callouts <- function(write = TRUE) {
-  L <- bind_rows(.co_census(), .co_pnp(), .co_pools(), .co_membrane(), .co_bands()) |> mutate(family = unname(CO_FAMILY[analysis]))
-  stopifnot(!anyNA(L$family))
-  nsc <- unique(c(utils::read.csv("data/derived/presynapse/presyn_pools_by_type.csv", stringsAsFactors = FALSE) |> filter(group == "neurosecretory") |> pull(cell_type),
-                  utils::read.csv("data/derived/dcv_membrane/membrane_density_types.csv", stringsAsFactors = FALSE) |> filter(nsc %in% TRUE) |> pull(cell_type)))
-  em <- utils::read.csv("data/derived/cytoneme_em_proof/em_proof_scores.csv", stringsAsFactors = FALSE)
-  em_fail <- unique(em$row[grepl("STOPPED", em$junction)])
+# The list from the outliers L: one row per type considered, with include and scope (rules in the header)
+.co_table <- function(L, nsc, em_fail) {
   A <- L |> group_by(cell_type) |>
     summarise(n_flagged = n_distinct(analysis), n_families = n_distinct(family), n_reproduced = n_distinct(analysis[reproduced]),
               extremity = max(extremity),
@@ -128,20 +117,28 @@ build_placement_callouts <- function(write = TRUE) {
     arrange(desc(include), desc(anchor), desc(n_families), desc(n_reproduced), desc(extremity), cell_type) |>
     select(cell_type, label, reason, analyses_flagged, families_flagged, datasets, include, scope, anchor, tile, n_families, n_flagged,
            n_reproduced, extremity, nsc, em_fail)
+  A
+}
+
+build_placement_callouts <- function(write = TRUE) {
+  L <- bind_rows(.co_census(), .co_pnp(), .co_pools(), .co_bands()) |> mutate(family = unname(CO_FAMILY[analysis]))
+  stopifnot(!anyNA(L$family))
+  nsc <- unique(utils::read.csv("data/derived/presynapse/presyn_pools_by_type.csv", stringsAsFactors = FALSE) |> filter(group == "neurosecretory") |> pull(cell_type))
+  em <- utils::read.csv("data/derived/cytoneme_em_proof/em_proof_scores.csv", stringsAsFactors = FALSE)
+  em_fail <- unique(em$row[grepl("STOPPED", em$junction)])
+  A <- .co_table(L, nsc, em_fail)
   n_all <- length(unique(A$label[A$include & A$scope == "all"]))
   if (n_all > CO_CAP) warning(sprintf("placement_callout_types: %d labels in scope 'all', above the %d cap -- check the page for crowding", n_all, CO_CAP), call. = FALSE)
   if (write) {
     hdr <- c("# data/derived/kind_placement/placement_callout_types.csv -- the ONE Figure 3 call-out list (R/analysis/placement_callout_types.R; ASB 2026-11-19, 'independent families').",
-             "# Families: placement = 3i + 3m (one family), transit = 3g, membrane = 3k, cytoneme = 3d; each analysis' outliers by its own panel rule.",
+             "# Families: placement = 3i + 3m (one family), transit = 3g, cytoneme = 3d; each analysis' outliers by its own panel rule.",
              "# scope 'all' (every Figure 3 main type panel, S11 / S12 where they name types): the anchors (s-LNv [s-LNv_a + s-LNv_b, one label],",
              "# l-LNv, DN1a, DN1pA, EL, EPG, SIFa = DNc01 + DNc02 one label) + non-neurosecretory types that are outliers in >= 2 FAMILIES.",
              "# scope '3d,3e': the mesh / EM-verified cytoneme tiles OCC02b, Dm20, KCg-m, DNc01, IbSpsP (dagger: S11 EM-proof check failed).",
              "# Neurosecretory types: one group label, never named. include = TRUE rows are the names; panels read include + scope.",
-             "# EXCEPTIONS (ASB 2026-11-20: 'Outliers in k need to be identified'; 'Same with some of the more extreme outliers in g'): 3k and 3g ALSO",
-             "# name their own extreme types in neutral dark grey beside the list (list types keep the call-out style). 3k: every BANC type above the",
-             "# trend at BH q < 0.05, every other type with >= 3 neurons above 22% apposed, and the 2 lowest by z (>= 3 neurons); dagger = split",
-             "# soma (SEZ_NSC_CAPA named without it, dagger beside its point). 3g: the 5 largest standardised residuals on each side, core types",
-             "# with >= 3 neurons. Producers: R/figures/panels_membrane_density.R (.mdp_extra), R/figures/panels_primary_neurite_vs_presyn.R (.pnp_extra).")
+             "# EXCEPTION (ASB 2026-11-20: 'Same with some of the more extreme outliers in g'): 3g ALSO names its own extreme types in neutral",
+             "# dark grey beside the list (list types keep the call-out style): the 5 largest standardised residuals on each side, core types",
+             "# with >= 3 neurons. Producer: R/figures/panels_primary_neurite_vs_presyn.R (.pnp_extra).")
     con <- file(CO_OUT, "w"); writeLines(hdr, con); utils::write.csv(A |> mutate(extremity = round(extremity, 3)), con, row.names = FALSE); close(con)
     utils::write.csv(L |> mutate(across(where(is.double), ~ signif(.x, 5))), CO_LONG, row.names = FALSE)
     message("placement_callout_types: ", sum(A$include), " included of ", nrow(A), " considered (", n_all, " labels in scope all) -> ", CO_OUT)

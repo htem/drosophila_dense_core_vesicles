@@ -1,6 +1,6 @@
-Somatic DCV density: light-microscopy-known motor against known visceral efferents (BANC)
------------------------------------------------------------------------------------------
-Date: 2026-11-28 10:30:20
+Cell body DCV density: light-microscopy-known motor against known visceral efferents (BANC)
+-------------------------------------------------------------------------------------------
+Date: 2026-12-06 20:25:02
 
 Producer: R/figures/panels_efferent_identity_split.R
 Evidence: data/derived/influence/efferent_lm_evidence.csv (python/influence/efferent_lm_evidence.py), column evidence_class
@@ -36,7 +36,7 @@ The two units agree, so the separation is not carried by a handful of types.
 --- WHY THE PAPER'S DCV-RICH THRESHOLD IS NOT THE LINE (ASB, 2026-09-28) ---
 Measured, not asserted. Against the PAPER'S threshold:
   12 of 40 known motor types (30%) are above it, and 15 of 17 known visceral types
-  are above it -- it lands at 0.00714; the known-motor MEDIAN soma NP-DCV density is 0.00533.
+  are above it -- it lands at 0.00714; the known-motor MEDIAN cell body NP-DCV density is 0.00533.
 Against the FITTED cut:
   6 of 40 known motor types (15%) and 15 of 17 known visceral types are above it.
 The paper's threshold is a brain-wide peptidergic-vs-not calibration; it was never fitted

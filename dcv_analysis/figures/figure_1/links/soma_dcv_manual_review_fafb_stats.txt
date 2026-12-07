@@ -1,6 +1,6 @@
-Sparse manual review of the somatic DCV detector, FAFB and BANC. Date: 2026-11-25
+Sparse manual review of the cell body DCV detector, FAFB and BANC. Date: 2026-12-06
 
-One reviewer, one image per neuron, one question: does this soma contain dense core vesicles?
+One reviewer, one image per neuron, one question: does this cell body contain dense core vesicles?
 Bars on the panel are SHARES within each 5-percentile bin (each bin runs to 100%), because the
 two samples differ in size and a shared count axis would read as 'BANC has fewer neurons'.
 
@@ -11,7 +11,7 @@ two samples differ in size and a shared count axis would read as 'BANC has fewer
     first 5-percentile bin where 'yes' exceeds 'no': 75-79 (65% yes).
     top bin (95-99): 100% yes; bottom bin (0-4): 0% yes.
 
-Both facets are binned on percentiles RE-DERIVED against the live soma density (all detections, 10-27 export) (FAFB: fafb.meta; BANC: banc.dcv.all, since 2026-10-23), not on the percentiles frozen into the sample CSVs when they were drawn.
+Both facets are binned on percentiles RE-DERIVED against the live cell body density (all detections, 10-27 export) (FAFB: fafb.meta; BANC: banc.dcv.all, since 2026-10-23), not on the percentiles frozen into the sample CSVs when they were drawn.
 BANC percentile moved from as-drawn by a median of 5.0 points (n = 914 with a live density).
 FAFB sample: 1,000 targeted, 999 carry a score and a call after matching on all three ids.
 BANC sample: 914 targeted and 914 reviewed; the sample fell short of 1,000 because BANC does not name and score a counterpart for every FAFB (cell type, side) -- see 1000_sample_meta_banc_shortfall.csv.

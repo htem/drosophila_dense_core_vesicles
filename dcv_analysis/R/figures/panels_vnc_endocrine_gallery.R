@@ -718,7 +718,7 @@ build_vnc_endocrine_gallery <- function() {
         # the manuscript's claim, measured here rather than typed: EN27X010 against the other nerve-cord visceral/circulatory types
         .d <- banc.dcv[banc.dcv$super_class %in% "visceral_circulatory" & banc.dcv$banc_region %in% "ventral_nerve_cord", ]
         .m <- sort(tapply(.d$banc_soma_dcv_density, .d$cell_type, stats::median, na.rm = TRUE), decreasing = TRUE)
-        sprintf("Highest-DCV nerve-cord visceral/circulatory types of %d, median soma DCV density: %s %.4f, %s %.4f.", length(.m), names(.m)[1], .m[[1]], names(.m)[2], .m[[2]])
+        sprintf("Highest-DCV nerve-cord visceral/circulatory types of %d, median cell body DCV density: %s %.4f, %s %.4f.", length(.m), names(.m)[1], .m[[1]], names(.m)[2], .m[[2]])
       },
       "SHARED DRAWING WINDOW. All tiles share one surface and one rotation, so they are one block and are drawn with the same coord_equal(xlim, ylim, expand = FALSE); until 2026-09-22 each ended in a bare coord_equal() and framed itself, so the cord silhouette drew at a different size in every tile.",
       .cag_window_line(win),

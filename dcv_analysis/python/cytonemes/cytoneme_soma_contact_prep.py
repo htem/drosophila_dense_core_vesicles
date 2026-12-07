@@ -7,6 +7,7 @@ probes_fafb.json   one 'proc' probe per process the FAFB mesh check judged (cyto
 matched_fafb.csv   per neuron with >= 1 confirmed process, up to 2 neurons with no candidate process (n_cand == 0, pn_ok), of
                    another type, soma volume within x1.25, nearest soma centres first; not themselves checked neurons.
     python python/cytonemes/cytoneme_soma_contact_prep.py <out_dir>
+Run by O2 script npdcv/cyt_contact.sh (stage cytcontact of O2 script npdcv/run_all.sh) with CYT_SV set to the run's exemplar points and mesh check.
 """
 import json
 import os
@@ -16,7 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
-SV = "data/derived/cytoneme_survey"
+SV = os.environ.get("CYT_SV", "data/derived/cytoneme_survey")   # CYT_SV: the O2 run folder (O2 script npdcv/cyt_contact.sh)
 
 
 def main(out):

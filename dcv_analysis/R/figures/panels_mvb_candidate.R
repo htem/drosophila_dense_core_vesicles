@@ -7,7 +7,7 @@
 #                                     field; host outline faint (amber); no mitochondria-model outline; arrow from the upper right = the
 #                                     candidate MVB, arrow from the lower left = a model-labelled mitochondrion beside the seed.
 #
-# Inputs: data/derived/mvb_candidate/seed_tiles/ (python/presynapse/mvb_seed_tiles.py, from O2 O2 script mvb_mito_pool.py seed_crop.npz)
+# Inputs: data/derived/mvb_candidate/seed_tiles/ (python/presynapse/mvb_seed_tiles.py, from O2 script mvb_mito_pool.py seed_crop.npz)
 #   Rscript R/figures/panels_mvb_candidate.R
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr) })

@@ -8,8 +8,8 @@
 #   SITE   a presynaptic T-bar site = al_tbar_sites() (complete-linkage 200 nm cluster of the neuron's presynapse rows),
 #          scored at its MEDOID row point (the row minimizing summed distance to the site's other rows; 1- and 2-row sites
 #          take their first row). Compartment = the synapse-table pre_label (axon / dendrite) held by >= half its rows.
-#   LOAD   load_s = sum_j exp(-d_sj / 250 nm) over the neuron's OWN NP-DCVs j (final cut033 fafbcellcore3 / banccellcore3
-#          call), the k = 256 nearest: synapse_dcv_load() (R/process/synapse_dcv_load.R, unchanged), column
+#   LOAD   load_s = sum_j exp(-d_sj / 250 nm) over the neuron's OWN NP-DCVs j (the triage NP-DCV call,
+#          settings/np_dcv_source.csv), the k = 256 nearest: synapse_dcv_load() (R/process/synapse_dcv_load.R, unchanged), column
 #          load_250. Sensitivities: load_500, load_1000 and the count within 1 um (n1um). Also kept, for the restricted
 #          active-zone / perisynaptic follow-up: n200 (count <= 0.2 um) and load_250 split by distance band,
 #          l250_b1 (d <= 200 nm), l250_b2 (200 < d <= 1000 nm), l250_b3 (> 1000 nm) -- these three sum to load_250.

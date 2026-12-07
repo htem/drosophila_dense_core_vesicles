@@ -1,0 +1,16 @@
+Re-save of cell_dcv_size_distance_fafb at its figure S12 v3 slot (R/figures/panels_arbor_placement_resave.R); statistics unchanged.
+NP-DCV diameter against geodesic distance from the cell body, by compartment (FAFB whole-cell cohort)
+-----------------------------------------------------------------------------------------------------
+Date: 2026-12-05 22:37:35
+
+all NP-DCVs   trunk    cell body 84.8 nm -> 75.4 nm at >400 um (117 neurons)
+non-NP        trunk    cell body 80.0 nm -> 70.8 nm at >400 um (108 neurons)
+all NP-DCVs   dendrite cell body 84.8 nm -> 74.6 nm at >400 um (143 neurons)
+non-NP        dendrite cell body 80.0 nm -> 68.8 nm at >400 um (131 neurons)
+all NP-DCVs   axon     cell body 84.8 nm -> 70.5 nm at >400 um (834 neurons)
+non-NP        axon     cell body 80.0 nm -> 63.3 nm at >400 um (821 neurons)
+Points: mean over neurons of each neuron's median diameter in that compartment x bin x class (>= 3 detections); drawn where >= 20 neurons.
+Medians are quantised (pixel areas), hence means of medians. Diameter = 8 x equiv_diam (8 nm px). Trunk = primary neurite + linker.
+NP-DCV = a DCV the triage network calls NP (per-DCV call, settings/np_dcv_source.csv). A placement class is an appearance grouping and holds NP-DCVs and other DCVs.
+Bold, all NP-DCVs pooled; thin, faint, the NP-DCVs of each placement class in its compartment color (14 drawn). Other DCVs (non-NP rows above) are not drawn.
+producer: R/figures/panels_dcv_size_distance.R; data: data/derived/presynapse/size_by_soma_distance.csv.gz (o2/scripts/o16_size_by_soma_distance.py)

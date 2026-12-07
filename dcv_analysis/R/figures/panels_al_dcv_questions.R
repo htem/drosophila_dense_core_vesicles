@@ -191,7 +191,7 @@ panel_al_density <- function(d = .al_read("al_dcv_neuron_density.csv"), ref = al
     coord_cartesian(xlim = xl, clip = "off") +
     facet_wrap(~ dataset) +
     labs(title = "How DCV-rich is each antennal lobe class?",
-         subtitle = sprintf("Every neuron has whole-cell detections, as do neurons whose somata were judged DCV-free (dashed; median %.2f BANC, %.2f FAFB per \u00b5m). Dotted, 1st-99th percentiles of all neurons in the dataset. Receptor %.2f / %.2f, uniglomerular %.2f / %.2f, multiglomerular %.2f / %.2f, local %.2f / %.2f, centrifugal %.2f / %.2f (BANC / FAFB).",
+         subtitle = sprintf("Every neuron has whole-cell detections, as do neurons whose cell bodies were judged DCV-free (dashed; median %.2f BANC, %.2f FAFB per \u00b5m). Dotted, 1st-99th percentiles of all neurons in the dataset. Receptor %.2f / %.2f, uniglomerular %.2f / %.2f, multiglomerular %.2f / %.2f, local %.2f / %.2f, centrifugal %.2f / %.2f (BANC / FAFB).",
                             ref$ref[ref$dataset == "BANC"], ref$ref[ref$dataset == "FAFB"], mm("BANC", "RN"), mm("FAFB", "RN"), mm("BANC", "uPN"), mm("FAFB", "uPN"),
                             mm("BANC", "mPN"), mm("FAFB", "mPN"), mm("BANC", "LN"), mm("FAFB", "LN"), mm("BANC", "CN"), mm("FAFB", "CN")),
          x = "DCV density (per \u00b5m of cable)", y = NULL) +

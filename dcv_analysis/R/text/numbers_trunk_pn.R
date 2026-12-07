@@ -50,7 +50,8 @@ local({
     put(sprintf("f3pn_rho_pn_arbor_%s", ds), f2(s_(sprintf("%s_rho_types_pn_arbor", ds))), sprintf("%s Spearman across cell types (>= 3 neurons) of primary-neurite vs arbour NP-DCV density. pn_packet_stats.csv.", up))
     put(sprintf("f3pn_rho_turnover_npre_%s", ds), f2(s_(sprintf("%s_rho_types_turnover_npre", ds))), sprintf("%s Spearman across cell types of turnover vs own presynapse count (synapse demand). pn_packet_stats.csv.", up))
     put(sprintf("f3pn_rho_lr_turnover_%s", ds), f2(s_(sprintf("%s_rho_lr_turnover", ds))), sprintf("%s: Spearman rho, across cell types with neurons in both hemispheres, between left and right medians of turnover (primary-neurite NP-DCV density divided by arbor NP-DCV density).", up)) }
-  put("primary_neurite_rho_fafb_banc_turnover", f2(s_("fafb_banc_rho_turnover")), "Spearman rho, across cell types present in both FAFB and BANC (BANC matched by FAFB cell type), between the two datasets' median turnover (primary-neurite NP-DCV density divided by arbor NP-DCV density).")
+  # two significant figures with the trailing zero kept (0.70, beside the left-right 0.88 and 0.86 in the same sentence)
+  put("primary_neurite_rho_fafb_banc_turnover", sub("\\.$", "", formatC(signif(as.numeric(s_("fafb_banc_rho_turnover")), 2), format = "fg", digits = 2, flag = "#")), "Spearman rho, to two significant figures, across cell types present in both FAFB and BANC (BANC matched by FAFB cell type), between the two datasets' median turnover (primary-neurite NP-DCV density divided by arbor NP-DCV density).")
   # ---- organisation: continuum
   # ---- packet origin
   for (ds in c("fafb", "banc")) { up <- toupper(ds)

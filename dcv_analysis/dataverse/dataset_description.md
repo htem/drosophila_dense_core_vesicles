@@ -11,8 +11,8 @@ across the Dataverse UI, DataCite and aggregators; describe.py warns on any it f
 Data for Azatian, Delgado, et al. (2026), <i>Dense core vesicles map neuropeptide signaling across the fly brain-and-cord</i>: dense core vesicles (DCVs) detected in two electron microscopy (EM) connectomes of the adult female <i>Drosophila melanogaster</i> nervous system, FAFB (FlyWire v783, whole brain) and BANC (v888, brain and nerve cord). Start with README.md. documentation/ has one page per file.<br>
 <br>
 <b>Where things are</b><br>
-* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, soma and whole cell, with position, shape and intensity; each detection's compartment and placement class; per-neuron scores; the DCV-rich thresholds; the detector weights; and the probability and instance volumes (zarr).<br>
-* <b>dcv_data/</b>: the annotated ground-truth EM cutouts (ground_truth/); the paper's tables, Supplemental Data and Information, figure inputs, figures and every number quoted (derived/); and the connectome tables as the paper read them (connectome_snapshots/).<br>
+* <b>dcv_detections/</b> (fafb/, banc/): every detected DCV, cell body and whole cell, with position, shape and intensity; the call on each whole-cell DCV as neuropeptidergic (NP-DCV) or not, and its compartment; per-neuron scores and NP-DCV counts; the DCV-rich thresholds; the detector weights; and the probability and instance volumes (zarr).<br>
+* <b>dcv_data/</b>: the annotated ground-truth EM cutouts (ground_truth/); Tables S1 to S5, Methods S1 and Data S1 of the paper, figure inputs, figures and every number quoted, NP-DCVs by compartment, the cytoneme census, the source of each BANC skeleton, and mitochondrion to neuron tables for both connectomes, created by Noah Pettit (derived/); and the connectome tables as the paper read them (connectome_snapshots/).<br>
 * <b>drosophila_neuropeptides/</b>: the neuropeptide ground truth, github.com/flyconnectome/drosophila_neuropeptides at the commit used.<br>
 Files over the 46.6 GB per-file limit are split into numbered parts (_part01, ...); README.md says how to rejoin them.<br>
 <br>

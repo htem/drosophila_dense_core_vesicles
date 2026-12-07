@@ -221,8 +221,8 @@ def main():
     tier_a = [r for r in dep if r["tier"] == "A" and r["source_type"] == "repo"]
     tracked_a = [r for r in tier_a if res_by_id[r["row_id"]].git.startswith("tracked")]
     if args.release_tag:
-        if not dvlib.git_tag_exists(args.release_tag):
-            fail(f"release tag {args.release_tag!r} does not exist")
+        if not dvlib.git_ref_exists(args.release_tag):
+            fail(f"release ref {args.release_tag!r} does not exist")
         else:
             for r in tracked_a:
                 if not dvlib.git_at_tag(r["source"], args.release_tag):

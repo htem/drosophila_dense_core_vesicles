@@ -7,8 +7,8 @@
 #   ab  cell_dcv_example_neuron_fafb, cell_dcv_example_neuron_density_fafb     panels_example_neuron_mesh.R (5.5/28 each)
 #   c   cell_dcv_v4_compartment_volume_banc (page letter g; the shares bar cell_dcv_v4_compartment_shares_combined is off
 #       the page)                                                              compartment_panels.R (5/28)
-#   de  cell_dcv_v4_cytoneme_score_combined (page letter c, 11/28; the census rank, build_census_panels(), which also writes the
-#       S10(a) stem cell_dcv_s11_cytoneme_survey_rank_combined), cell_dcv_v4_cytoneme_gallery_alt (page letter d, 6/28)
+#   de  cell_dcv_v4_cytoneme_density_banc (page letter c, 11/28; cytoneme share against cell body NP-DCV density,
+#       build_census_panels(), which also writes the S9(a) FAFB twin cell_dcv_s11_cytoneme_density_fafb), cell_dcv_v4_cytoneme_gallery_alt (page letter d, 6/28)
 #                                                                              panels_cytoneme_survey.R
 #   fgj cell_dcv_v4_pn_strips_fafb (page letter e, 9/28), cell_dcv_v4_pn_packet_features_combined (page letter f, 6/28 and BANC
 #       only)                                                                  panels_primary_neurite.R; and page letter i,
@@ -31,7 +31,11 @@ suppressMessages(library(patchwork))
 if (what %in% c("ab", "de", "k")) source("R/startup/load_light.R")
 if (what == "ab") {
   source("R/figures/panels_example_neuron_mesh.R")
-  build_example_neuron_mesh_panel()
+  # The cache holds the NP-DCVs both panels draw. It is written here from data/derived/presynapse/example_np_dcv.csv.gz
+  # (the active NP-DCV call) on every run: left to a cache of an earlier call, 3b drew that call's NP-DCVs under a
+  # sidecar naming this one (found 4 December 2026: 21,517 drawn, 22,851 in the table).
+  build_example_cache_swc()
+  if (is.null(build_example_neuron_mesh_panel())) stop("placement_slot_resave ab: the example-neuron panels were SKIPPED (see the warning above)")
 }
 if (what == "c") {
   source("R/figures/compartment_panels.R")      # guarded runner; panel_comp_shares() reads a's saved height
@@ -39,7 +43,7 @@ if (what == "c") {
 }
 if (what == "de") {
   source("R/figures/panels_cytoneme_survey.R")
-  build_census_panels()          # 3c (cell_dcv_v4_cytoneme_score_combined) and S10(a)
+  build_census_panels()          # 3c (cell_dcv_v4_cytoneme_density_banc) and S9(a) (cell_dcv_s11_cytoneme_density_fafb)
   build_cytoneme_gallery_alt()   # 3d
 }
 if (what == "fgj") {

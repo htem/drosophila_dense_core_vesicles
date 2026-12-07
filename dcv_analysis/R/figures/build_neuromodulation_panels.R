@@ -1,7 +1,8 @@
-# ==== Figure 7 and Figure S20: the single production script ====================================
+# ==== The modeled neuromodulation: the single production script ================================
 #
-# Builds every panel of the neuromodulation figure and its supplement (S20) from the tracked tables in data/derived/,
-# then assembles both pages (figures/figure_7/figure_7 and figure_S20). Every panel is drawn by an R / ggplot2 builder;
+# Builds every model panel of the neuromodulation figure (Figure 6) and its supplement from the tracked tables in
+# data/derived/, then assembles both pages (figure_6() and the "6_supplement" page). The panels are stored in
+# figures/figure_7/links. Every panel is drawn by an R / ggplot2 builder;
 # python is used only upstream, for the influence solves listed below.
 #
 #   Rscript R/figures/build_neuromodulation_panels.R
@@ -23,8 +24,7 @@
 #   7  python/influence/al_neuromod_rerank_unsigned_sil.py    data/derived/influence/al_neuromod_rerank_unsigned_sil.csv
 #   8  python/influence/al_neuromod_example_gain.py           data/derived/influence/al_neuromod_example_gain_unsigned_sil.csv
 #   9  python/influence/al_neuromod_within_neuron_sil.py      data/derived/influence/al_neuromod_lhon_vs_kc_within_neuron_sil.csv
-#   10 (not in this repository; output tracked)               data/derived/influence/al_neuromod_connectivity_segmented.csv,
-#                                                             data/reference/al_modulator_classes.csv
+#   10 (not in this repository; output tracked)               data/reference/al_modulator_classes.csv
 #   11 python/influence/neuromod_screen_sil.py                data/derived/influence/neuromod_screen_celltypes_sil.csv + handoff/screen_*_sil
 #   12 python/influence/neuromod_screen_final_sil.py          data/derived/influence/neuromod_screen_final_unsigned_sil.csv, _rejections_
 #      (11-12 need data/fafb/fafb_783_meta_np_screen.csv.gz, which carries FAFB_top_nt and neurotransmitter_verified)
@@ -43,72 +43,47 @@ if (!file.exists("R/startup/load_light.R")) stop("build_neuromodulation_panels.R
 suppressMessages(suppressWarnings(source("R/startup/load_light.R")))
 suppressMessages(suppressWarnings(source("R/figures/assemble_manuscript.R")))
 for (f in c("panels_al_neuromodulation", "panels_al_modulator_flavour", "panels_neuromod_screen_distribution",
-            "panels_neuromod_cluster_effector", "panels_neuromod_streams", "panels_neuromod_offpath", "panels_neuromod_sensitivity"))
+            "panels_neuromod_cluster_effector", "panels_neuromod_streams", "panels_neuromod_offpath", "panels_neuromod_sensitivity",
+            "panels_neuromod_realloc"))
   source(file.path("R", "figures", paste0(f, ".R")))
 
 P <- PAGE_W; K <- 0.625
 GUT <- 8 / 72   # save width: (slot - 8 pt tag gutter) / 0.625, so no panel is shrunk at placement
-M <- "figure_7"; S <- "figure_7"   # S22's panels live in figure_7/links beside the page
+M <- "figure_7"   # every panel of the two pages lives in figures/figure_7/links
 
-# House type ladder: every builder draws through
-# theme_house() / house_text() -- 7 pt titles and strips, 6 pt ticks, keys and annotations, 5 pt only for dense
-# name lists -- and nothing prints below 5 pt. Panels are saved at slot / 0.625 as below.
-# ---- main: Figure 7 ------------------------------------------------------------------------------
-# row 1: the model (Figure 7a is the solved toy network, panels_neuromod_realloc.R)
-# S20b: as tall as its row-mates (a) and (c).
-save_panel(build_f7al_connectivity(),   "f7al_connect",   (P*4/12 - GUT)/K, 5.0, fig = M, h_main = 2.85/K)
-# row 2: the MIP example (4/12) and the modulator flavours (8/12); no sNPF example
-save_panel(build_f7al_flavour(knob = "tau"), "f7al_flavour", (P*8/12 - GUT)/K, 3.0, fig = M, h_main = 2.15/K)  # (e)
-# row 3: the two scatter panels: (f) knob agreement, (g) lateral horn vs Kenyon cells, three facets
-# (f) 1.72 and (g) 1.40: row 3 x-axis aligned (f carries its keys below the axis, so at equal heights its
-# plot bottom sits 0.27 in above g's); the two meet at one axis line
-save_panel(build_f7al_knobs(),          "f7al_knobs",     (P*4/12 - GUT)/K, 2.4, fig = M, h_main = 1.72/K); f7al_knobs_sidecar()  # (f)
-# (g) at its slot width: the facets' fixed aspect is freed (panels_al_neuromodulation.R), so width does not
-# wait on height.
-save_panel(build_f7al_departure_grid(), "f7al_departures", (P*8/12 - GUT)/K, 2.4, fig = M, h_main = 1.40/K); f7al_departure_grid_sidecar()  # (g)
-# row 4: brain-wide screen, clusters x readouts, share margin
-# (i) carries both keys below the plot, so row 4 is tall; (h) 3.36, (i) 3.26 and (g) 1.40 keep the page under the cap
-save_panel(build_f7sd_distribution(),   "f7sd_distribution", (P*3/12 - GUT)/K, 4.4, fig = M, h_main = 3.36/K); f7sd_sidecar()  # (h), BANC
-# the FAFB screen as a variant asset (no page draws it): BANC in main, FAFB beside it as its supplement twin
+# House type ladder: every builder draws through theme_house() / house_text() -- 7 pt titles and strips, 6 pt ticks,
+# keys and annotations, 5 pt only for dense name lists -- and nothing prints below 5 pt. Panels are saved at
+# slot / 0.625 as below.
+# ---- main figure: the model -----------------------------------------------------------------------------
+# Row 1 holds the two measured rank panels (R/figures/panels_efferent_rank_dcv.R build_rank_dcv_twins(), 3.5/12 each)
+# and the toy network, its two states stacked in the remaining 5/12 at the rank panels' height.
+save_panel(build_f7_schematic(), "f7_schematic", (P*5/12 - GUT)/K, 7.6, fig = M, h_main = 7.3); f7_schematic_sidecar()
+# Row 2: the BANC screen, groups x readouts, share margin. The reallocation panel carries both keys below the plot, so
+# the row is tall; 3.36, 3.26 and 3.28 put the three x axes on one line.
+save_panel(build_f7sd_distribution(),   "f7sd_distribution", (P*3/12 - GUT)/K, 4.4, fig = M, h_main = 3.36/K); f7sd_sidecar()
+# the FAFB screen as a variant asset (no page draws it): BANC in main, FAFB beside it as its twin
 local({ Sys.setenv(F6_SCREEN_DATASET = "fafb"); on.exit(Sys.unsetenv("F6_SCREEN_DATASET"))
   save_panel(build_f7sd_distribution(), "f7sd_distribution_fafb", (P*3/12 - GUT)/K, 4.4, fig = M, h_main = 3.55/K); f7sd_sidecar() })
-# (j) 3.28: row 4 x-axis aligned at no page cost, (j)'s axis level with (h)'s; (i) joins the alignment (its number
-# rows' bottom meets (h)/(j)'s axis), the height stretching its tiles instead of padding white above it
-save_panel(build_f7ce_realloc(),        "f7ce_realloc",   (P*4.5/12 - GUT)/K, 4.4, fig = M, h_main = 3.26/K); f7ce_realloc_sidecar()  # (i)
-save_panel(build_f7st_margin(),         "f7st_margin",    (P*4.5/12 - GUT)/K, 4.4, fig = M, h_main = 3.28/K); f7st_margin_sidecar()  # (j)
+save_panel(build_f7ce_realloc(),        "f7ce_realloc",   (P*4.5/12 - GUT)/K, 4.4, fig = M, h_main = 3.26/K); f7ce_realloc_sidecar()
+save_panel(build_f7st_margin(),         "f7st_margin",    (P*4.5/12 - GUT)/K, 4.4, fig = M, h_main = 3.28/K); f7st_margin_sidecar()
 
-# ---- main, reallocation version ------------------------------------------------------------------------------
-# a toy schematic, b the olfactory system (reused from S12, cell_dcv_al_schematic, saved by panels_al_dcv_questions.R),
-# c 21 modulators (glomerulus heatmap + drive reallocated + rank departure, one asset); MIP example and the other panels in S20.
-source(file.path("R", "figures", "panels_neuromod_realloc.R"))
-save_panel(build_f7_schematic(), "f7_schematic", (P*20/28 - GUT)/K, 3.0, fig = M, h_main = 1.75/K); f7_schematic_sidecar()
-save_panel(build_f7al_mip_realloc(), "f7al_mip_realloc", (P*4/12 - GUT)/K, 4.4, fig = M, h_main = 3.0/K); f7al_mip_realloc_sidecar()
-save_panel(build_f7al_realloc_pair(), "f7al_realloc", (P - GUT)/K, 6.0, fig = M, h_main = 3.72/K); f7al_realloc_sidecar()   # full width, glomerulus level
-
-# Not saved (one supplement): f7al_equations (in the Methods), f7al_example (MIP rank; f7al_mip_realloc covers it),
-# f7al_flavour_gain (7c covers it), f7al_matrices / f7al_matgain (similarity matrices), f7al_example_snpf (sNPF rank
-# example). The builders of the others stay in panels_al_neuromodulation.R; the two examples have none.
-
-# ---- supplement: Figure S22 ----------------------------------------------------------------------
-# row 1: (a) the gain-knob version of main (e); (b) modulator similarity, tau, both readouts
-# (b), (c) lateral horn only, to make room for the sensitivity sweep: the Kenyon-cell
-# halves are proportional to the lateral horn (Figure 7g), and the legend says so. 4/12 each, so (a)-(c) share row 1.
-# row 2: (c) modulator similarity, gain, both readouts; (d) types rejected by the stability gate at x1.8
-save_panel(build_f7sd_rejections(),     "f7sd_rejections", (P*4/12 - GUT)/K, 3.2, fig = S, h_main = 2.5/K)
-# row 3: (e) main (i) as z within row, spanning; right half: (f) the sNPF example above (g) the flow streams behind
-# main (j), the two saved to share (e)'s height
-# (f) is saved at main (d)'s width, 4/12, so the two examples are drawn at one size
-# h_main 2.45: its row-mates draw 2.41-2.44 in, so the row's plots align
-# (h): are the large effects on the shortest sensory -> readout path? Sits in the 2/12
-# beside (f), which is saved at 4/12 and drawn there, so the page does not grow. python/influence/neuromod_offpath.py.
-# (f) at 4/12 and as tall as (d)
-save_panel(build_f7op_offpath(),        "f7op_offpath",   (P*4/12 - GUT)/K, 3.4, fig = S, h_main = 1.9/K); f7op_sidecar()   # 1.9: S20 fits one page
-
-# (g) the sensitivity sweep (python/neuromod_sensitivity_{screen,banc,al_mip}.py).
+# ---- supplement: one page ---------------------------------------------------------------------------------------
+# Row 1: the stability gate at x1.8 (5/7 of the page) beside the olfactory schematic (cell_dcv_al_schematic, saved by
+# panels_al_dcv_questions.R at 2/7). Row 2: the FAFB olfactory modulators (glomerulus heatmap + drive reallocated +
+# rank departure, one asset, full width), the MIP row and glomeruli marked on it. Row 3: the time constant (7/12) and
+# the on-path shares (5/12). Row 4: the other settings (8/12) and the input specificity of the BANC groups (4/12).
+save_panel(build_f7sd_rejections(),     "f7sd_rejections", (P*5/7 - GUT)/K, 3.2, fig = M, h_main = 1.5/K)
+save_panel(build_f7al_realloc_pair(),   "f7al_realloc",    (P - GUT)/K, 6.0, fig = M, h_main = 3.5/K); f7al_realloc_sidecar()
+# the class side bar takes its key from the heatmap above it (bar_bottom: no class key, a short colour bar)
+save_panel(build_f7al_flavour(knob = "tau", bar_bottom = TRUE), "f7al_flavour", (P*7/12 - GUT)/K, 3.3, fig = M, h_main = 1.95/K)
+save_panel(build_f7op_offpath(),        "f7op_offpath",    (P*5/12 - GUT)/K, 3.4, fig = M, h_main = 1.95/K); f7op_sidecar()
+# the sensitivity sweep (python/neuromod_sensitivity_{screen,banc,al_mip}.py)
 f7sens_write_tables()
-# S20h at 8/12 so S20i sits beside it, last on the page.
-save_panel(build_f7sens_effects(), "f7sens_effects", (P*8/12 - GUT)/K, 3.0, fig = S, h_main = 1.95/K)
-f7sens_sidecar()
+save_panel(build_f7sens_effects(),      "f7sens_effects",  (P*8/12 - GUT)/K, 3.0, fig = M, h_main = 1.6/K); f7sens_sidecar()
+source(file.path("R", "figures", "panels_scg_alignment.R"))   # builds f7scg_alignment on source, at f7sens_effects' height
 
-figure_7()
-build_one("7_supplement")     # its number is in FIGURE_ARGS, which changes when supplements are renumbered
+# Not saved: f7al_equations (in the Methods), f7al_flavour_gain, f7al_matrices / f7al_matgain (similarity matrices);
+# their builders stay in panels_al_neuromodulation.R.
+
+figure_6()
+build_one("6_supplement")     # its number is in FIGURE_ARGS, which changes when supplements are renumbered

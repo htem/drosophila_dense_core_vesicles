@@ -1,6 +1,6 @@
-AN/DN rows and VC columns of figure 4(e), rendered (BANC, frontal view)
------------------------------------------------------------------------
-Date: 2026-11-09 22:17:06
+AN/DN rows and VC columns of the sharing matrix, rendered (BANC, frontal view)
+------------------------------------------------------------------------------
+Date: 2026-12-06 13:27:41
 
 Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_render); members from vc_andn_sharing_data() joined to banc.dcv.all.
 AN/DN cell types: 20 (connectivity types pooled); VC cell types: 51.

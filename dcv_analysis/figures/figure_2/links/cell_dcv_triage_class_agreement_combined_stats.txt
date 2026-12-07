@@ -1,5 +1,5 @@
 Date: 2026-11-28
-producer: o2/fig2_final/triage/class_agreement.py --panel --triage-root /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/triage_models --slot-in 1.85 --height-in 1.95
+producer: o2/fig2_final/triage/class_agreement.py --panel --triage-root $DCV_SSL_DATA1/fig2_final3/triage_models --slot-in 1.85 --height-in 1.95
 banc: family banccellsp; t_np 0.1919; held-out DCVs 151,842 (without a class 6,370); NP-called in NP classes 0.6013, in non-NP classes 0.5654; non-NP-called in NP classes 0.1749, in non-NP classes 0.3030
 fafb: family fafbcellsp; t_np 0.1667; held-out DCVs 100,843 (without a class 437); NP-called in NP classes 0.5436, in non-NP classes 0.7021; non-NP-called in NP classes 0.0818, in non-NP classes 0.2462
 per class:

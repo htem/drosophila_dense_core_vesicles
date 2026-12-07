@@ -26,7 +26,7 @@ This table lists every DCV the detector found in BANC neurons, wherever it lies 
 
 ## Provenance
 
-Detection pipeline, github.com/htem/dcv-segmentation, `inference/pipeline/`. `generate_instance_seg_cell_level.py` segments the probability maps, attributes each 3D instance to a neuron by majority vote over its voxels, and measures shape and intensity per section. Probabilities were thresholded at 0.8, instances were separated by seeded watershed at 16 nm, and detections below 50 nm in diameter were removed. Input: BANC EM and the BANC detector (`models/detector/dcv_unet_checkpoints.zip`). Neuron identity comes from the v888 segmentation.
+Detection pipeline, github.com/htem/drosophila_dense_core_vesicles (dcv_segmentation/), `inference/pipeline/`. `generate_instance_seg_cell_level.py` segments the probability maps, attributes each 3D instance to a neuron by majority vote over its voxels, and measures shape and intensity per section. Probabilities were thresholded at 0.8, instances were separated by seeded watershed at 16 nm, and detections below 50 nm in diameter were removed. Input: BANC EM and the BANC detector (`models/detector/dcv_unet_checkpoints.zip`). Neuron identity comes from the v888 segmentation.
 
 ## Schema
 
@@ -93,11 +93,11 @@ A full scan: this takes minutes, because rows are in section order.
 
 ## Related files
 
-- `banc_888_cell_dcv_np_class.parquet`: the final class and NP call per detection. Join on `root_id` and `group_id`.
+- `banc_888_cell_dcv_triage_call.parquet`: the NP-DCV call per DCV. Join on `root_id` and `group_id`.
 - `banc_888_cell_dcv_boundary_merge.parquet`: which detections were merged at slab borders.
 - `banc_888_cell_dcv_compartments.parquet`: compartment per detection.
 - `banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet`: the soma table, a subset by position.
-- `supplemental_data_file_1.csv`: per-neuron counts and densities from this file.
+- `table_s1_banc_888_neuron_dcv.csv`: per-neuron counts and densities from this file.
 
 ## Notes
 

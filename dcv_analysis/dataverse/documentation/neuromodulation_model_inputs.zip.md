@@ -21,7 +21,7 @@ tabIngest: false
 
 ## Purpose
 
-These arrays and tables let a reader redraw Figure 7 without rerunning the solves. The model asks how modulating the partners of DCV-rich neurons changes the sensory drive that reaches downstream neurons. Terms are defined in the glossary in `README.md`.
+These arrays and tables let a reader redraw Figure 6 and Figure S19 without rerunning the solves. The model asks how modulating the partners of DCV-rich neurons changes the sensory drive that reaches downstream neurons. Terms are defined in the glossary in `README.md`.
 
 ## Provenance
 

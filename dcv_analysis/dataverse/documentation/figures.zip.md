@@ -1,14 +1,15 @@
 ---
 filename: figures.zip
-size_bytes: 307626138
-size_human: 307.6 MB
-md5: null
+size_bytes: 341527037
+size_human: 341.5 MB
+md5: ce946e5ca27a9b06a04868c6afd7fced
 nrows: null
 ncols: null
 content_type: application/zip
 id_columns: null
-description: 'Assembled figure pages, their panels and sidecars, and the hand microscopy under figures/figure_2/links/manual/.
-  Producer: build_paper.sh in the code repository.'
+description: 'Assembled figure pages, their panels and sidecars, and the light microscopy images under
+  figures/figure_1/links/manual/ and figures/figure_2/links/manual/. Producer: build_paper.sh in the code
+  repository.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/figures

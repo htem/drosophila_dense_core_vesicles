@@ -1,4 +1,4 @@
-Date: 2026-11-26
+Date: 2026-12-06
 producer: o2/fig2_redirect/compare_rd.py
 dataset               run                             label  neurons  types  top1_all  top10_all  top1_64   top1_1  null_top1  N1_share_K256  N1_null  type_lr_top1_K256  type_lr_mean_rank_K256  mix_lr_rho_K16
    banc             handz                     hand features     1492    399  0.177614   0.476542 0.048727 0.004357   0.002621       0.042493 0.002639           0.118694                0.152784        0.579956

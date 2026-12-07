@@ -1,10 +1,10 @@
 {
   "w_in": 10.7822,
-  "h_in": 7.6511,
+  "h_in": 7.8161,
   "left": 0.6489,
   "right": 10.2287,
-  "top": 4.405,
-  "bottom": 7.3347,
+  "top": 4.549,
+  "bottom": 7.4997,
   "n_panels": 2,
   "x_axis": true,
   "asset": "soma_dcv_vs_neurotransmitter_concordant_banc",

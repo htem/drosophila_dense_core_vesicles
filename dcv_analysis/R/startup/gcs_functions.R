@@ -152,7 +152,7 @@ dcv_single_cell_file <- function(dataset, file) {
 
 # Local data cache: external drive (mirrors GCS processed_data/), else repo-local data/
 local_data_root <- dcv_path("data_root",
-                            default  = "/Volumes/U34 Bolt/connectomes/processed_data",
+                            default  = "/path/to/connectomes/processed_data",
                             fallback = file.path(getwd(), "data"))
 message("Local data root: ", local_data_root)
 

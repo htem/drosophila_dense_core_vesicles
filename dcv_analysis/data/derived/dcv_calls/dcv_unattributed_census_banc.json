@@ -1,0 +1,48 @@
+{
+ "dataset": "banc",
+ "file": "banc_888_cell_dcv_v2_keepunattr.parquet",
+ "detections": 336665647,
+ "by_kind": {
+  "neuron": {
+   "n": 225166622,
+   "share": 0.66881,
+   "voxel_share": 0.61754,
+   "median_purity": 1.0
+  },
+  "other_segment": {
+   "n": 109694564,
+   "share": 0.32583,
+   "voxel_share": 0.37684,
+   "median_purity": 1.0
+  },
+  "background": {
+   "n": 1804461,
+   "share": 0.00536,
+   "voxel_share": 0.00562,
+   "median_purity": 0.938
+  }
+ },
+ "neuron_detections_vs_pinned_export": {
+  "here": 225166622,
+  "pinned": 225168143
+ },
+ "orphan_segments": 31266023,
+ "orphan_detections_by_segment_load": {
+  "1-1": {
+   "segments": 23657196,
+   "detections": 23657196
+  },
+  "2-5": {
+   "segments": 5260334,
+   "detections": 13768248
+  },
+  "6-50": {
+   "segments": 2037512,
+   "detections": 32175745
+  },
+  "51-max": {
+   "segments": 310981,
+   "detections": 40093375
+  }
+ }
+}

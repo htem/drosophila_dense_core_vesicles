@@ -1,6 +1,6 @@
 DCV-rich sensory cell types (BANC): full ranked list behind cell_dcv_sensory_peptidergic_types_banc
 ---------------------------------------------------------------------------------------------------
-Date: 2026-11-28 10:25:22
+Date: 2026-12-06 23:21:12
 
 Sensory neurons measured: 16145; cell types with >= 2 neurons: 337
 Threshold: 29.113 DCV per µm³ (Youden's J, AUC 0.875)

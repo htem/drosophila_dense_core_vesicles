@@ -29,7 +29,7 @@ build_pipeline_schematic <- function() {
              "instance\nsegmentation", "vesicle metrics"),
     x = c(1, 2, 3, 1, 2), y = c(3, 3, 3, 2, 2))
   models <- data.frame(name = c("FAFB model", "BANC model"), dataset = c("fafb", "banc"), x = c(1.28, 2.72), y = 1,
-                       detail = "soma + whole-cell DCVs")
+                       detail = "cell body + whole-cell DCVs")
   box_w <- 0.90; model_w <- 1.36
   # half-heights in data units; one unit is one row pitch. Every box holds two lines of type.
   half_h <- c(`3` = 0.355, `2` = 0.355, `1` = 0.355)
@@ -71,7 +71,7 @@ build_pipeline_schematic <- function() {
     scale_x_continuous(limits = c(0.53, 3.47), expand = c(0, 0)) +
     scale_y_continuous(limits = c(1 - half_h[["1"]] - 0.02, 3 + half_h[["3"]] + 0.02), expand = c(0, 0)) +
     labs(title = "The detection pipeline",
-         subtitle = paste("One vesicle pipeline, one model per connectome: each yields soma and whole-cell DCV density",
+         subtitle = paste("One vesicle pipeline, one model per connectome: each yields cell body and whole-cell DCV density",
                           "(github.com/htem/dcv-segmentation). The U-Net is trained on human-annotated vesicles in EM",
                           "sub-volumes (ground truth in Figure S1).")) +
     theme_void() +

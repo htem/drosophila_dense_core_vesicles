@@ -18,7 +18,7 @@
 
 </div>
 
-Neuropeptides are the largest class of neuromodulators, but which neurons use them has never been mapped across a whole nervous system. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, maps where DCVs lie within each neuron, and relates DCV-rich neurons to the synaptic wiring diagram. The analysis code in `dcv_analysis/` is the version released with the preprint.
+Neuropeptides are the largest class of neuromodulators, but which neurons use them has never been mapped across a whole nervous system. Neuropeptides are packaged into dense core vesicles (DCVs), which are visible in electron microscopy (EM). This paper detects DCVs automatically in two *Drosophila* connectomes: FAFB, a whole adult brain, and BANC, an adult brain and nerve cord. It uses DCV density to find the neurons that are likely to be neuropeptidergic, maps where DCVs lie within each neuron, and relates DCV-rich neurons to the synaptic wiring diagram. The analysis code in `dcv_analysis/` is the version behind the revised manuscript (bioRxiv version 2).
 
 ## What is in this repository
 
@@ -40,7 +40,8 @@ drosophila_dense_core_vesicles/
 │   │                        #   every external file lives); PROVENANCE.tsv names the producer of each file
 │   ├── settings/            # Colors, display labels, analysis parameters and the *.example.csv templates
 │   ├── figures/             # figure_N/: the assembled pages, and links/ with every panel and its legend text
-│   ├── manuscript/          # preprint/ (numbers.csv, the Doc number-link script, the PDF builder), Supplemental Data, Supplemental Information 1
+│   ├── manuscript/          # preprint/ (the manuscript PDF, numbers.csv, the Doc number-link script, the PDF builder), Tables S1 to S5,
+│   │                        #   Methods S1 and a compressed copy of Data S1
 │   ├── README.md            # How to set up and run the analysis code
 │   ├── DEPENDENCIES.md      # R and Python packages and their versions
 │   ├── dataverse/           # Manifest, per-file documentation and upload scripts for the deposit
@@ -60,10 +61,14 @@ This repository is one of six resources from the paper.
 |---|---|---|
 | `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo [doi:10.5281/zenodo.24696517](https://doi.org/10.5281/zenodo.24696517) |
 | `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
-| DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes, the paper's tables and Supplemental Information 2 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
+| DCV data deposit | Every detection and its neuropeptidergic call, per-neuron scores, ground truth, the weights of the detector, triage and appearance networks, volumes, Tables S1 to S5, Methods S1 and Data S1 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
 | BANC DCV detections as a Neuroglancer layer | Whole volume, 8 × 8 × 45 nm | `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1` |
 | Per-neuron DCV scores in FlyWire Codex | Each FAFB and BANC neuron's DCV counts, density percentiles and whether its cell type is DCV-rich, on its Cell Info page | [Explainer](https://codex.flywire.ai/app/dense_core_vesicles) (summary by super class; sign-in required); [FAQ](https://codex.flywire.ai/faq); [data credits](https://codex.flywire.ai/about_flywire) |
 | `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) |
+
+## Findings, figure by figure
+
+The summaries below keep the figure numbers and values of the first preprint version. The revised manuscript regroups the panels into seven figures: Figure 1, DCVs across two connectomes; Figure 2, DCV-rich cell types; Figure 3, where DCV-rich neurons keep their DCVs; Figure 4, DCV-rich afferent and efferent neurons; Figure 5, wiring of DCV-rich neurons; Figure 6, internal-state pathways; Figure 7, DCV appearance and neuropeptide identity. The current pages, legends and numbers are in `dcv_analysis/figures/` and `dcv_analysis/manuscript/preprint/`.
 
 ## Figure 1. Detecting dense core vesicles in two connectomes, and which of them are neuropeptidergic
 
@@ -174,15 +179,16 @@ AJTJKJ/
 ├── documentation/                   # One page per file
 ├── dcv_detections/
 │   ├── banc/, fafb/                 # Every detection: soma scores, whole-cell detections (one row per
-│   │                                #   2D section), NP-DCV class calls, compartments, axonal density
+│   │                                #   2D section), the NP-DCV call on each, compartments, axonal density
 │   ├── banc/volumes/, fafb/volumes/ # Detector probability and instance volumes (zarr, zipped in parts)
 │   ├── thresholds/                  # DCV-rich cuts: cell body (both connectomes) and axonal (sensory)
-│   └── models/                      # Trained detector weights
+│   └── models/                      # Weights of the detector, the triage network and the appearance networks
 ├── dcv_data/
 │   ├── ground_truth/                # Hand-annotated soma and whole-cell DCVs, both connectomes
 │   ├── connectome_snapshots/        # The FAFB v783 and BANC v888 tables the analysis read
-│   └── derived/                     # Supplemental Data and Information, annotations, neuropeptide
-│                                    #   ground truth, clusters, influence, figure inputs, numbers.csv
+│   └── derived/                     # Tables S1 to S5, Methods S1, Data S1, annotations, neuropeptide ground truth,
+│                                    #   clusters, influence, compartments, the cytoneme census, mitochondrion
+│                                    #   tables, figure inputs, numbers.csv
 ├── drosophila_neuropeptides/        # Snapshot of the neuropeptide ground truth used
 └── dcv_analysis/, dcv_gt/, dcv_segmentation/   # Snapshots of this repository's code
 ```
@@ -232,4 +238,4 @@ The work rests on the FAFB/FlyWire and BANC connectomes, their proofreading and 
 
 The code in this repository is released under the MIT License ([LICENSE](LICENSE)). The data in the Dataverse deposit are released under CC BY 4.0. FAFB electron microscopy, including the EM in the images in this README, is CC BY-NC 4.0.
 
-<p align="center"><img src="docs/images/banner.png" width="640" alt="DNp27: a DCV-rich descending neuron with its dense core vesicles, from Supplemental Information 2"></p>
+<p align="center"><img src="docs/images/banner.png" width="640" alt="DNp27: a DCV-rich descending neuron with its dense core vesicles, from Data S1"></p>

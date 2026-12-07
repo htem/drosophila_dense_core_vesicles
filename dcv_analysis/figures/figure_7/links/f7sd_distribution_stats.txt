@@ -1,6 +1,6 @@
 Every DCV-rich cell type, perturbed on its own (unsigned influence)
 -------------------------------------------------------------------
-Date: 2026-11-29 12:16:41
+Date: 2026-12-01 18:41:56
 
 1793 DCV-rich cell types in the BANC graph, each perturbed alone at gain x1.3416 on the unsigned operator.
 1650 stable, 0 rejected by the per-channel gate (a channel operator's spectral radius

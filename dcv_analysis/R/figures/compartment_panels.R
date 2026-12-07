@@ -2,8 +2,7 @@
 # #### compartment_panels.R -- figure 3 row 1: share of all mapped        ####
 # #### NP-DCVs by compartment, one thin stacked bar per dataset          ####
 ########################################################################
-# NP-DCVs only (FAFB fafbcellcore3 cut033 is_np,
-# BANC banccellcore3), every neuron with >= 1 NP-DCV (roots annotated glia / trachea / not_a_neuron left out).
+# NP-DCVs only (the active NP-DCV call, settings/np_dcv_source.csv), every neuron with >= 1 NP-DCV (roots annotated glia / trachea / not_a_neuron left out).
 #
 #   cell_dcv_v4_compartment_shares_combined   4/28 of PAGE_W (3/28 cannot hold the names; see panel_comp_shares), h_main = figure 3a's _main height (row 1). Two vertical
 #                                             stacked bars (FAFB, BANC); segment colours = figure 3a's compartment keys
@@ -18,10 +17,11 @@
 
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(data.table) })
 source("R/figures/panels_presyn_exemplars.R")        # v2_w, v2_h, colours, save_panel, house text
+source("R/startup/skeleton_source.R")                # volume_published_split(), stop_if_stale(), the sidecar lines
 DIR <- "data/derived/compartment"
 STEM <- "cell_dcv_v4_compartment_shares_combined"
 CATS <- c("soma", "primary_neurite", "linker", "dendrite", "axon", "unsplit", "no_skeleton")   # bottom to top
-CAT_LAB <- c(soma = "soma", primary_neurite = "primary\nneurite", linker = "linker", dendrite = "dendrite", axon = "axon",
+CAT_LAB <- c(soma = "cell body", primary_neurite = "primary\nneurite", linker = "linker", dendrite = "dendrite", axon = "axon",
              unsplit = "unsplit", no_skeleton = "no\nskeleton")
 CAT_COL <- c(soma = paper_col("nucleus"), primary_neurite = paper_col("primary_neurite"), linker = paper_col("linker"),
              dendrite = paper_col("dendrite"), axon = paper_col("axon"), unsplit = paper_col("comp_unsplit"),
@@ -86,8 +86,8 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
              colour = c(paper_col("fafb"), paper_col("banc")), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     scale_x_continuous(breaks = 1:2, labels = c("FAFB", "BANC"), limits = c(0.45, XMAX), expand = c(0, 0)) +   # tick text kept, invisible: it holds the room
     scale_y_continuous(breaks = seq(0, 100, 25), limits = c(-2, 102), expand = c(0, 0), oob = scales::oob_keep) +   # oob_keep: the dataset names sit below the limits
-    labs(x = NULL, y = "DCVs (%)", title = "DCVs by compartment",
-         subtitle = "all mapped DCVs, every neuron with at least one") +
+    labs(x = NULL, y = "NP-DCVs (%)", title = "NP-DCVs by compartment",
+         subtitle = "all mapped NP-DCVs, every neuron with at least one") +
     theme_house(legend = "none") + NOGRID +
     theme(axis.line.x = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, colour = NA),
           axis.title.y = element_text(margin = margin(r = 1)), plot.title.position = "plot", plot.margin = margin(2, 0, 2, 0))
@@ -105,12 +105,14 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
     paste0(toupper(ds), ": ", paste(sprintf("%s %s", gsub("_", " ", x$category), f(x$median_share)), collapse = "; ")) }
   .st <- c(paste("Date:", Sys.Date()), "Producer: R/figures/compartment_panels.R",
     sprintf("Arm drawn: %s. Input data/derived/compartment/compartment_pooled.csv (R/analysis/compartment_shares.R).", arm_drawn),
-    paste("Legend: Share of all mapped NP-DCVs by compartment, FAFB and BANC. Every neuron with at least one NP-DCV on the",
-          "final call; roots annotated glia, trachea or not a neuron are left out. Each NP-DCV takes the compartment of the",
-          "nearest 0.5 um piece of its neuron's split skeleton; soma = within 5 um geodesic (via the nearest skeleton node) or",
+    paste("Legend: Share of all mapped NP-DCVs by compartment, FAFB and BANC. Every neuron with at least one NP-DCV;",
+          "roots annotated glia, trachea or not a neuron are left out. Each NP-DCV takes the compartment of the",
+          "nearest 0.5 um piece of its neuron's split skeleton; cell body = within 5 um geodesic (via the nearest skeleton node) or",
           "10 um Euclidean of the skeleton root. Unsplit: neurons whose skeleton carries neither an axon nor a dendrite label,",
           "and unlabelled nodes. No skeleton: neurons with NP-DCVs but no skeleton. Drawn as one segment, undetermined",
           "= unsplit + no skeleton (ASB 2026-11-10)."),
+    { source("R/startup/skeleton_source.R"); skeleton_source_line(file.path(DIR, "compartment_per_neuron.csv.gz"), "BANC roots with an NP-DCV") },
+    { source("R/startup/held_inputs.R"); held_input_line(sprintf("data/derived/dcv_calls/np_dcv_soma_density_%s.csv.gz", c("fafb", "banc")), "soma NP-DCV density per neuron, behind the DCV-rich type call and the cohorts") },
     "POOLED SHARES (drawn)", line_ds(arm_drawn, "fafb"), line_ds(arm_drawn, "banc"),
     "PER-NEURON MEDIAN SHARE (neurons with a skeleton; arm main)", med_ds("fafb"), med_ds("banc"),
     "SENSITIVITY ARMS (pooled)",
@@ -131,9 +133,17 @@ panel_comp_shares <- function(arm_drawn = "main", stem = STEM, w = v2_w(5), h_ma
 #' axis stay as in panel_comp_shares(). FAFB's bars go to the sidecar only. The two-dataset NP-DCV asset
 #' (cell_dcv_v4_compartment_shares_combined) stays built, off the page.
 panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = v2_w(5), h_main = H_MAIN) {
+  # the table must be the one R/analysis/compartment_volume.R made from the inputs as they stand: when that analysis failed, the
+  # table of the run before used to be drawn without a word
+  local({ e <- new.env(); sys.source("R/analysis/compartment_volume.R", envir = e)     # sys.nframe() > 0: defines, does not run
+    stop_if_stale(file.path(DIR, "compartment_volume.csv"), unique(unlist(lapply(c("banc", "fafb"), e$cv_inputs))), "panel_comp_volume") })
   vt <- fread(file.path(DIR, "compartment_volume.csv"))
   b <- vt[dataset == "banc"][match(CATS_DRAW, category)]
   stopifnot(nrow(b) == length(CATS_DRAW), !anyNA(b$category))
+  want_split <- if ("banc" %in% volume_published_split()) "published" else "rerun"
+  if (!("radius_split" %in% names(b)) || !all(b$radius_split == want_split))
+    stop("panel_comp_volume: compartment_volume.csv holds BANC volumes of the '", paste(unique(b$radius_split), collapse = ", "),
+         "' split, the setting (DCV_VOLUME_PUBLISHED_SPLIT, data/derived/npdcv_run/run_settings.sh) asks for '", want_split, "'; rerun R/analysis/compartment_volume.R")
   # the drawn text says "truncated-cone sum": refuse a table whose BANC volume fell back to the r_med^2 estimate
   if (!("volume_method" %in% names(b)) || !all(grepl("^exact", b$volume_method)))
     stop("panel_comp_volume: BANC volume in compartment_volume.csv is not the exact truncated-cone sum (volume_method = ",
@@ -169,12 +179,12 @@ panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = 
               lineheight = 0.85, size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     scale_colour_manual(values = TXT_COL, guide = "none") +
     annotate("segment", x = 0.5, xend = 2.5, y = -2, yend = -2, colour = AX$colour, linewidth = AX$linewidth) +
-    annotate("text", x = 1:2, y = -4.5, label = c("volume", "DCVs"), angle = 90, hjust = 1, vjust = 0.5,
+    annotate("text", x = 1:2, y = -4.5, label = c("volume", "NP-DCVs"), angle = 90, hjust = 1, vjust = 0.5,
              colour = house_col("ink"), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
-    scale_x_continuous(breaks = 1:2, labels = c("volume", "DCVs"), limits = c(0.45, XMAX), expand = c(0, 0)) +
+    scale_x_continuous(breaks = 1:2, labels = c("volume", "NP-DCVs"), limits = c(0.45, XMAX), expand = c(0, 0)) +
     scale_y_continuous(breaks = seq(0, 100, 25), limits = c(-2, 102), expand = c(0, 0), oob = scales::oob_keep) +
-    labs(x = NULL, y = "share by compartment (%)", title = "Cell volume and DCVs by compartment (BANC)",
-         subtitle = "volume (soma export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> DCVs, the same neurons") +
+    labs(x = NULL, y = "share by compartment (%)", title = "Cell volume and NP-DCVs by compartment (BANC)",
+         subtitle = "volume (cell body export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> NP-DCVs, the same neurons") +
     theme_house(legend = "none") + NOGRID +
     theme(axis.line.x = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, colour = NA),
           axis.title.y = element_text(margin = margin(r = 1)), plot.title.position = "plot", plot.margin = margin(2, 0, 2, 0)) +
@@ -182,13 +192,13 @@ panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = 
   save_panel(p, stem, w, h_main + 0.9, fig = V2_FIG, h_main = h_main, axis_one_line = TRUE)
   f <- function(v) sprintf("%.1f%%", 100 * v)
   row <- function(ds) { x <- vt[dataset == ds][match(CATS_DRAW, category)]
-    c(sprintf("%s (%s neurons with a soma volume and skeleton radii; 3c's all-neuron NP-DCV cohort %s neurons):", toupper(ds),
+    c(sprintf("%s (%s neurons with a cell body volume and skeleton radii; 3c's all-neuron NP-DCV cohort %s neurons):", toupper(ds),
               format(x$n_neurons[1], big.mark = ","), format(x$n_neurons_all[1], big.mark = ",")),
       sprintf("  %-15s volume %s [%s, %s] | cable %s | NP-DCVs %s [%s, %s] | NP-DCVs, all-neuron 3c bar %s | enrichment %s [%s, %s]",
               x$category, f(x$volume_share), f(x$volume_share_lo), f(x$volume_share_hi), f(x$cable_share), f(x$np_share), f(x$np_share_lo),
               f(x$np_share_hi), f(x$np_share_all_neurons), sprintf("%.2f", x$enrichment), sprintf("%.2f", x$enrichment_lo), sprintf("%.2f", x$enrichment_hi))) }
   .st <- c(paste("Date:", Sys.Date()), "Producer: R/figures/compartment_panels.R (panel_comp_volume); table R/analysis/compartment_volume.R -> data/derived/compartment/compartment_volume.csv",
-    paste("Volume: soma = soma_vol_nm3 of the soma export (cytoplasm mask, NUCLEUS EXCLUDED). Neurites, BANC (drawn):",
+    paste("Volume: cell body = soma_vol_nm3 of the cell body export (cytoplasm mask, NUCLEUS EXCLUDED). Neurites, BANC (drawn):",
           "EXACT, the truncated-cone sum pi/3 L (r1^2 + r1 r2 + r2^2) over every 0.5 um piece of the split skeleton, same keep mask and",
           "labels as the cable (R/process/compartment_cone_volume.R on O2 -> data/derived/compartment/compartment_cone_volume_banc.csv.gz).",
           "FAFB (not drawn) uses the estimate cable x pi x r_med^2 per compartment (r_med = median node radius, presyn_pools_measures).",
@@ -196,7 +206,9 @@ panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = 
     { b <- vt[dataset == "banc"][match(CATS_DRAW, category)]
       if ("volume_est_share" %in% names(b)) paste0("BANC estimate (cable x pi x r_med^2) it replaces, volume share: ",
         paste(sprintf("%s %s -> %s", b$category, f(b$volume_est_share), f(b$volume_share)), collapse = "; "), ".") else NULL },
-    "Cohort: the presyn_pools (two-pools) neurons with radii and a soma volume; NP-DCV shares on the SAME neurons (drawn) and 3c's every-neuron shares (for comparison). Enrichment = NP-DCV share / volume share; 95% CIs from 1,000 bootstrap resamples of neurons (seed 20261119).",
+    { source("R/startup/skeleton_source.R"); banc_volume_line("compartment_volume") },
+    { source("R/startup/held_inputs.R"); held_input_line(sprintf("data/derived/dcv_calls/np_dcv_soma_density_%s.csv.gz", c("fafb", "banc")), "soma NP-DCV density per neuron, behind the DCV-rich type call and the cohorts") },
+    "Cohort: the presyn_pools (two-pools) neurons with radii and a cell body volume; NP-DCV shares on the SAME neurons (drawn) and 3c's every-neuron shares (for comparison). Enrichment = NP-DCV share / volume share; 95% CIs from 1,000 bootstrap resamples of neurons (seed 20261119).",
     "Drawn: BANC. FAFB (bars only, not drawn):", row("banc"), row("fafb"))
   writeLines(.st, file.path("figures", V2_FIG, "links", paste0(stem, "_stats.txt")))
   invisible(p)

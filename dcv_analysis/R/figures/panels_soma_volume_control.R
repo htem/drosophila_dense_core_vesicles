@@ -48,7 +48,7 @@ suppressMessages({ library(ggplot2); library(dplyr); library(patchwork) })
     # No rho on the panel: rho and n go to the stats sidecar (build_soma_volume_control()).
     # x titles name which volume; no '(log)', the tick spacing says it. The units are each connectome's native measure.
     # μ, not µ: Helvetica draws the micro sign slanted and the Greek mu upright.
-    labs(title = label, x = "soma volume (\u03bcm\u00b3)", y = if (label == "BANC") NULL else AXIS_SOMA_NP_DCV) +
+    labs(title = label, x = "cell body volume (\u03bcm\u00b3)", y = if (label == "BANC") NULL else AXIS_SOMA_NP_DCV) +
     theme_house(legend = "none")
 }
 
@@ -67,14 +67,14 @@ build_soma_volume_control <- function() {
   fig <- (pA | pB) +
     patchwork::plot_layout(guides = "collect") +
     patchwork::plot_annotation(
-      title = "Soma NP-DCV density tracks soma size in both connectomes",
+      title = "Cell body NP-DCV density tracks cell body size in both connectomes",
       subtitle = paste("The size control for the metric survey below it (c): a metric that",
                        "correlates with DCV density must beat this baseline before it is",
                        "read as biology. Both volumes are in cubic micrometers, from each",
-                       "connectome's soma segmentation. Hexagon shade: number of neurons",
+                       "connectome's cell body segmentation. Hexagon shade: number of neurons",
                        "(darker = more), log scale. Black line: least-squares fit on log axes;",
                        "dashed gold-brown: that connectome's NP-DCV threshold; dotted:",
-                       "its 1st-99th percentiles of soma NP-DCV density (NP-DCV volume / soma volume)."),
+                       "its 1st-99th percentiles of cell body NP-DCV density (NP-DCV volume / cell body volume)."),
       theme = theme_house(legend = "none"))
   # w 6/12: this pair shares an S3 row with the fan-shaped-body panel. Each scatter gets
   # 2.74 in of saved width (a full-width save only padded it).
@@ -82,7 +82,7 @@ build_soma_volume_control <- function() {
              fig = "figure_1", h_main = 3.025)   # its x axis meets S4a's, whose
                                                  # rotated family labels and two-line key sit under its plot
   writeLines(c(paste("Date:", Sys.Date()), "Producer: R/figures/panels_soma_volume_control.R",
-               "soma_dcv_vs_soma_volume_combined: Spearman rho, soma NP-DCV density against soma volume (um^3), per neuron.",
+               "soma_dcv_vs_soma_volume_combined: Spearman rho, cell body NP-DCV density against cell body volume (um^3), per neuron.",
                unlist(.vol_stats[c("FAFB", "BANC")])),
              "figures/figure_1/links/soma_dcv_vs_soma_volume_combined_stats.txt")
   invisible(fig)

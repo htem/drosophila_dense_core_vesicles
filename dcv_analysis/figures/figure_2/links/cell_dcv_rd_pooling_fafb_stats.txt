@@ -2,7 +2,7 @@ Date: 2026-11-26
 producer: o2/fig2_redirect/pool_rd.py --dataset fafb
 {
  "dataset": "fafb",
- "rows_mask": "/n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final3/redirect/fafb/runs/sup_q64b_heldout_mask.parquet",
+ "rows_mask": "$DCV_SSL_DATA1/fig2_final3/redirect/fafb/runs/sup_q64b_heldout_mask.parquet",
  "neurons": 1643,
  "types": 448,
  "n_max": 64,

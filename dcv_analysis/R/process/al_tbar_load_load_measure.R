@@ -8,7 +8,7 @@
 # connection loads, each load the sum of exp(-d/250 nm), used for connectivity questions including within the AL:
 #   site  = T-bar site, al_tbar_sites() (complete linkage 200 nm) over ALL of the PN's presynapse rows (every neuropil),
 #           scored at its MEDOID pair point (the pair point nearest the site centroid), as al_pn_load_tables.R / al_tbar_load.
-#   load  = sum_j exp(-d_sj / 250 nm) over the PN's OWN NP-DCVs j (final cut033 call; f3r_read_detections), the k = 256
+#   load  = sum_j exp(-d_sj / 250 nm) over the PN's OWN NP-DCVs j (triage NP-DCV call; f3r_read_detections), the k = 256
 #           nearest (synapse_dcv_load convention; trunc_nm = distance of the 256th). Sensitivities: lambda 500 and
 #           1000 nm, and the count within 1 um. load_250 is also split by band: DCVs <= 200 nm (active zone, l250_az),
 #           200-1000 nm (perisynaptic, l250_peri), > 1000 nm within the 256 (l250_far); l250_az + l250_peri + l250_far = load_250.
@@ -24,6 +24,7 @@
 #      DIR/al_tbar_load_load_neurons_<ds>.csv       per PN: NP-DCVs, rows, sites, SWC found / labelled
 #      DIR/al_tbar_load_load_exemplar_dcv_<ds>.csv.gz  own NP-DCV positions of the --exemplar roots (for the 3d render)
 source("R/startup/o2_paths.R")   # dcv_o2_path(): O2 copy, else the public copy
+source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
 suppressMessages({ library(dplyr); library(arrow); library(data.table) })
 source("R/process/synapse_dcv_load.R")
 args <- commandArgs(trailingOnly = TRUE)
@@ -96,6 +97,7 @@ ns <- rbindlist(lapply(names(ix_by), function(id) {
   if (is.na(f)) return(data.table(id = id, swc = NA_character_, labelled = FALSE))
   sw <- tryCatch(as.data.table(utils::read.table(f, comment.char = "#", col.names = c("n", "lab", "x", "y", "z", "r", "p"))), error = function(e) NULL)
   if (is.null(sw) || !nrow(sw)) return(data.table(id = id, swc = f, labelled = FALSE))
+  sw <- swc_prune_table(sw, c("n", "x", "y", "z", "p"))
   nn <- nabor::knn(as.matrix(sw[, .(x, y, z)]), as.matrix(st[i, .(x, y, z)]), k = 1)
   set(st, i, "comp_lab", as.integer(sw$lab[nn$nn.idx[, 1]])); set(st, i, "comp_offset_nm", nn$nn.dists[, 1])
   data.table(id = id, swc = f, labelled = any(sw$lab %in% c(2L, 3L)))

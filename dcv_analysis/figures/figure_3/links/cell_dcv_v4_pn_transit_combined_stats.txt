@@ -1,50 +1,57 @@
 Primary-neurite transit load (FAFB and BANC)
 --------------------------------------------
-Date: 2026-11-29 17:32:35
+Date: 2026-12-05 23:08:48
 
 Producer: R/figures/panels_primary_neurite.R; numbers R/analysis/primary_neurite_stats.R (data/derived/neurite_trunk/pn_packet_stats.csv).
-turnover = primary-neurite NP-DCV density / arbor NP-DCV density (cable outside the primary neurite); a static count is
+turnover = primary-neurite NP-DCV density / arbor NP-DCV density (cable outside the primary neurite and the cell-body zone); a static count is
 flux x residence time, so turnover is a RELATIVE transit load across types, not a rate.
+Cable and NP-DCVs are counted outside the cell-body zone (within 5 um along the skeleton or 10 um straight-line of the root), in both datasets; the whole-skeleton values are kept beside them in the table.
 Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).
-Reproducibility first (every type, >= 1 neuron a side / present in both; weighted by min n in brackets; the old n >= 2 a side / >= 3 in both floor as sensitivity): turnover L-R 0.891 [0.91] (FAFB, sensitivity, the old floor (>= 2 a side): 488 types) / 0.775 [0.826] (BANC, sensitivity, the old floor (>= 2 a side): 544 types); FAFB-BANC 0.639 [0.698] over 2593 types (old floor 0.771, sensitivity, >= 3 in both (old floor): 357 types).
+Skeleton source, BANC neurons with a transit load (n = 6,920): skeletor 6,920.
+Skeleton use rule (whole-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only', or cable more than 5x the L2 cable (cable_gt5x_l2)): 84 BANC neurons dropped (ab-PDF, accessory_tibia_flexor_C, AN_multi_124, AN27X013, auto:L5, b3, CB0991, CB1078, CB1624, CB1838, CB2748, CB3697, DLM1-4, DNp20, DProN2, DProN3b, DProN5, DVM1a-c, DVM2a-b, DVM3a-b, +34 more types); counts and cell-body densities keep them.
+Reproducibility first (every type, >= 1 neuron a side / present in both; weighted by min n in brackets; the old n >= 2 a side / >= 3 in both floor as sensitivity): turnover L-R 0.882 [0.901] (FAFB, sensitivity, the old floor (>= 2 a side): 486 types) / 0.862 [0.883] (BANC, sensitivity, the old floor (>= 2 a side): 289 types); FAFB-BANC 0.701 [0.73] over 1923 types (old floor 0.792, sensitivity, >= 3 in both (old floor): 243 types).
 Coupling of the two densities is weak and shares a neuron-level detection factor.
-Neurosecretory types (outputs largely outside FAFB): the magenta m_NSC_DILP point is its BANC value. Matched types present in both
-datasets with no type floor (9: SEZ_NSC_CAPA, SEZ_NSC_Hugin, l_NSC_CRZ, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS,
-m_NSC_unknown; SEZ_NSC_CAPA and l_NSC_ITP were below the old n >= 3 floor): FAFB higher in 9 of 9 (m_NSC_DILP 21.2 vs 4.6; l_NSC_ITP 55.6 vs
-20.2, the highest type in both). The 7 previously matched types: median turnover 9.8 (FAFB) vs 3.2 (BANC), at the 98.1st (FAFB) / 95.1st
-(BANC) percentile of all type turnovers. State the rank (among the highest in both), not the two magnitudes.
-fafb_n_neurons = 11882 (cohort neurons with arbor NP-DCVs)
-fafb_n_types = 4210 (all types (no floor); 849 with >= 3 neurons (the old floor), 1309 singletons)
-fafb_median_pn_density = 0.656 (NP-DCVs per um, neurons)
-fafb_median_arbor_density = 1.08 (NP-DCVs per um, neurons)
-fafb_median_turnover = 0.693 (neurons)
-fafb_share_turnover_gt1 = 0.372 (neurons with denser primary neurite than arbor)
-fafb_rho_types_pn_arbor = 0.229 (Spearman across types)
-fafb_rho_types_turnover_npre = 0.334 (Spearman across types)
-fafb_rho_types_turnover_predensity = 0.0979 (Spearman across types)
-fafb_rho_types_pn_predensity = 0.000194 (Spearman across types)
-fafb_rho_types_turnover_cable = 0.506 (Spearman across types)
-fafb_pcor_types_turnover_npre_given_cable = -0.107 (rank partial on log total cable)
-fafb_rho_lr_turnover = 0.891 (types with >= 1 neuron a side: 2710)
-fafb_rho_lr_turnover_weighted = 0.91 (weighted by min(n left, n right))
-fafb_rho_lr_turnover_ge2 = 0.926 (sensitivity, the old floor (>= 2 a side): 488 types)
-banc_n_neurons = 13378 (cohort neurons with arbor NP-DCVs)
-banc_n_types = 5156 (all types (no floor); 1107 with >= 3 neurons (the old floor), 2407 singletons)
-banc_median_pn_density = 0.542 (NP-DCVs per um, neurons)
-banc_median_arbor_density = 0.856 (NP-DCVs per um, neurons)
-banc_median_turnover = 0.651 (neurons)
-banc_share_turnover_gt1 = 0.312 (neurons with denser primary neurite than arbor)
-banc_rho_types_pn_arbor = 0.382 (Spearman across types)
-banc_rho_types_turnover_npre = 0.0307 (Spearman across types)
-banc_rho_types_turnover_predensity = -0.22 (Spearman across types)
-banc_rho_types_pn_predensity = -0.0324 (Spearman across types)
-banc_rho_types_turnover_cable = 0.322 (Spearman across types)
-banc_pcor_types_turnover_npre_given_cable = -0.349 (rank partial on log total cable)
-banc_rho_lr_turnover = 0.775 (types with >= 1 neuron a side: 2271)
-banc_rho_lr_turnover_weighted = 0.826 (weighted by min(n left, n right))
-banc_rho_lr_turnover_ge2 = 0.876 (sensitivity, the old floor (>= 2 a side): 544 types)
-fafb_banc_n_types = 2593 (types in both (BANC on fafb_cell_type))
-fafb_banc_rho_turnover = 0.639 (Spearman of type turnover)
-fafb_banc_rho_pn_density = 0.624 (Spearman of type primary-neurite density)
-fafb_banc_rho_turnover_weighted = 0.698 (weighted by min(n))
-fafb_banc_rho_turnover_ge3 = 0.771 (sensitivity, >= 3 in both (old floor): 357 types)
+Neurosecretory types (outputs largely outside FAFB): the magenta m_NSC_DILP point is its BANC value.
+Neurosecretory types (name holds _NSC_) present in both datasets, no type floor (4): turnover FAFB vs BANC l_NSC_CRZ 2.3 vs 0.7; l_NSC_unknown 2.8 vs 1.8; m_NSC_DILP 10.7 vs 2.2; m_NSC_unknown 3.0 vs 1.7. FAFB higher in 4 of 4;
+highest of them m_NSC_DILP (FAFB), m_NSC_DILP (BANC). Median turnover 2.9 (FAFB) vs 1.8 (BANC), at the 90.2 (FAFB) / 81.8 (BANC) percentile of all type
+turnovers. State the rank, not the two magnitudes.
+banc_skeleton_use_excluded = 84 (Skeleton use rule (whole-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only', or cable more than 5x the L2 cable (cable_gt5x_l2)): 84 BANC neurons dropped (ab-PDF, accessory_tibia_flexor_C, AN_multi_124, AN27X013, auto:L5, b3, CB0991, CB1078, CB1624, CB1838, CB2748, CB3697, DLM1-4, DNp20, DProN2, DProN3b, DProN5, DVM1a-c, DVM2a-b, DVM3a-b, +34 more types); counts and cell-body densities keep them.)
+fafb_n_neurons = 11934 (cohort neurons with arbor NP-DCVs)
+fafb_n_types = 4230 (all types (no floor); 837 with >= 3 neurons (the old floor), 1310 singletons)
+fafb_median_pn_density = 0.687 (NP-DCVs per um, neurons)
+fafb_median_arbor_density = 1.24 (NP-DCVs per um, neurons)
+fafb_median_turnover = 0.644 (neurons)
+fafb_median_turnover_whole = 0.675 (neurons; arbor density over whole-skeleton cable, for reference)
+fafb_n_no_arbor_cable = 1 (cohort neurons with no cable outside the cell-body zone beyond the trunk, or no compartment row: no turnover)
+fafb_share_turnover_gt1 = 0.34 (neurons with denser primary neurite than arbor)
+fafb_rho_types_pn_arbor = 0.226 (Spearman across types)
+fafb_rho_types_turnover_npre = 0.348 (Spearman across types)
+fafb_rho_types_turnover_predensity = 0.105 (Spearman across types)
+fafb_rho_types_pn_predensity = 0.0147 (Spearman across types)
+fafb_rho_types_turnover_cable = 0.521 (Spearman across types; cable outside the cell-body zone)
+fafb_pcor_types_turnover_npre_given_cable = -0.104 (rank partial on log cable outside the cell-body zone)
+fafb_rho_lr_turnover = 0.882 (types with >= 1 neuron a side: 2736)
+fafb_rho_lr_turnover_weighted = 0.901 (weighted by min(n left, n right))
+fafb_rho_lr_turnover_ge2 = 0.915 (sensitivity, the old floor (>= 2 a side): 486 types)
+banc_n_neurons = 6920 (cohort neurons with arbor NP-DCVs)
+banc_n_types = 3456 (all types (no floor); 609 with >= 3 neurons (the old floor), 1725 singletons)
+banc_median_pn_density = 0.52 (NP-DCVs per um, neurons)
+banc_median_arbor_density = 0.823 (NP-DCVs per um, neurons)
+banc_median_turnover = 0.711 (neurons)
+banc_median_turnover_whole = 0.841 (neurons; arbor density over whole-skeleton cable, for reference)
+banc_n_no_arbor_cable = 0 (cohort neurons with no cable outside the cell-body zone beyond the trunk, or no compartment row: no turnover)
+banc_share_turnover_gt1 = 0.368 (neurons with denser primary neurite than arbor)
+banc_rho_types_pn_arbor = 0.418 (Spearman across types)
+banc_rho_types_turnover_npre = 0.171 (Spearman across types)
+banc_rho_types_turnover_predensity = -0.14 (Spearman across types)
+banc_rho_types_pn_predensity = -0.106 (Spearman across types)
+banc_rho_types_turnover_cable = 0.435 (Spearman across types; cable outside the cell-body zone)
+banc_pcor_types_turnover_npre_given_cable = -0.329 (rank partial on log cable outside the cell-body zone)
+banc_rho_lr_turnover = 0.862 (types with >= 1 neuron a side: 1449)
+banc_rho_lr_turnover_weighted = 0.883 (weighted by min(n left, n right))
+banc_rho_lr_turnover_ge2 = 0.927 (sensitivity, the old floor (>= 2 a side): 289 types)
+fafb_banc_n_types = 1923 (types in both (BANC on fafb_cell_type))
+fafb_banc_rho_turnover = 0.701 (Spearman of type turnover)
+fafb_banc_rho_pn_density = 0.625 (Spearman of type primary-neurite density)
+fafb_banc_rho_turnover_weighted = 0.73 (weighted by min(n))
+fafb_banc_rho_turnover_ge3 = 0.792 (sensitivity, >= 3 in both (old floor): 243 types)

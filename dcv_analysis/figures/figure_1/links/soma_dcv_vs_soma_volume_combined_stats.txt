@@ -1,5 +1,5 @@
-Date: 2026-11-29
+Date: 2026-12-06
 Producer: R/figures/panels_soma_volume_control.R
-soma_dcv_vs_soma_volume_combined: Spearman rho, soma NP-DCV density against soma volume (um^3), per neuron.
+soma_dcv_vs_soma_volume_combined: Spearman rho, cell body NP-DCV density against cell body volume (um^3), per neuron.
 FAFB rho = +0.28, n = 109523 neurons
 BANC rho = +0.37, n = 90861 neurons

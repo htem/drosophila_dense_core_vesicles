@@ -28,5 +28,5 @@ Efferent rule: 368 efferent member neurons in 12 of 35 clusters are not sources 
   wing (motor)            up: antenna                  C34   +3.3 pp   down: haltere                  C8    -3.3 pp
   wing (visceral)         up: antenna                  C34   +3.6 pp   down: thorax                   C8    -3.5 pp
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 12:28:22
+Date: 2026-12-01 18:42:16
 

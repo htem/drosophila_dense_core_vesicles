@@ -1,8 +1,8 @@
 row,root,junction,note
-s-LNv_b,720575941505232578,not resolved,"tiles 1-3 are neuropil with thin host profiles (BANC v888 outline); the soma-process neck is not in any tile, so continuity is not shown; tile 4 thin host profile with 2 NP-DCVs"
-DNc02,720575940625733351,continuous,"junction tiles: the soma edge, host cytoplasm continuous with no internal membrane; tiles 3-4 a single process profile filled with NP-DCVs"
-DNc01,720575940632991815,continuous,"junction tiles: soma edge and the base of the process in one host profile, no internal membrane; tile 4 a process profile packed with NP-DCVs"
-KCg-m,720575940606967730,neck out of plane,"junction tiles show small host profiles at the soma edge; no membrane inside the host; the neck itself runs out of the section plane"
-OCC02b,720575940632231193,continuous,"neck in plane: cytoplasm runs from the soma into the process without a membrane in both sections; the minority early-root piece (11%) is a separate profile beside it"
-Dm20,720575940618322833,neck out of plane,"junction tiles: a host profile beside a neighbouring (dark) soma; Dm20's own soma is out of these sections; tiles 3-4 single process profiles with NP-DCVs"
+s-LNv_b,720575941505232578,neck out of plane,"tiles 1-2: one host profile about 1 um across at the base of the process, no membrane inside it; the cell body itself is outside these sections; tile 3 a small host profile; tile 4 the thin process in the plane with 2 NP-DCVs on the section (BANC v888 outline)"
+DNc02,720575940625733351,continuous,junction tiles: host cytoplasm at the cell body edge runs into the base of the process with no membrane across it; tile 3 the process profile with dense-core vesicles; tile 4 the process packed with NP-DCVs
+DNc01,720575940632991815,neck out of plane,"junction tiles: one host profile about 0.6 um across with no membrane inside it; the cell body is outside these sections; tiles 3-4 a single process profile, one NP-DCV on the section of tile 4"
+KCg-m,720575940606967730,neck out of plane,junction tiles show small host profiles at the soma edge; no membrane inside the host; the neck itself runs out of the section plane
+OCC02b,720575940632231193,continuous,neck in plane: cytoplasm runs from the soma into the process without a membrane in both sections; the minority early-root piece (11%) is a separate profile beside it
+Dm20,720575940618322833,neck out of plane,junction tiles: a host profile beside a neighbouring (dark) soma; Dm20's own soma is out of these sections; tiles 3-4 single process profiles with NP-DCVs
 IbSpsP,720575940625213898,STOPPED,"junction segment is a straight-edged block crossing a plasma membrane visible in EM; two automated-segmentation roots (55/45%) joined after 2022; possible false merge, reported to the coordinator; row not drawn"

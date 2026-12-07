@@ -35,6 +35,10 @@ LMEM_LM_INDEX <- "data/derived/lm_images/lm_images_index.csv"
 LMEM_BAR_UM <- 50     # LM scale bar, as on the curated pages
 LMEM_LM_MIN_H <- 1.00  # a portrait LM image gets at least this x the LM column width of height (see the row-height rule)
 LMEM_LM_DIR <- "data/derived/lm_images"
+# LM images turned as drawn here (degrees counter-clockwise; quarter turns). The curated BANC page shows these two cords
+# lying on their side, abdomen to the left, beside a cord drawn the same way; .lmem_view() turns the drawn cord a quarter
+# counter-clockwise so the neck is up, and the image takes the same turn. The files and the index stay as extracted.
+LMEM_LM_ROTATE <- list(banc = c(FMRFa = 90, CAPA = 90))
 # Label colours for rows still cut from the curated renders (BANC): their type colours.
 # Palette keys only. Amber vs blue for two-type rows overrides the one-amber-per-render rule here.
 LMEM_TYPE_COLS <- function() c(paper_col("dcv_em"), paper_col("dcv_em_second"))
@@ -62,7 +66,9 @@ LMEM_NP_TYPES <- list(
               CCHa1 = "AN05B100"))
 LMEM_NP_EXTRACT <- c(fafb = "data/si_gallery/np_dcv_final_fafb.parquet",   # gitignored; written on O2, the flag files stay there
                      banc = "data/si_gallery/np_dcv_final_banc.parquet")
-LMEM_NP_RULE <- c(fafb = "fig3final_fafbcellcore3", banc = "fig3final_banccellcore3")
+source("R/startup/o2_paths.R")   # np_dcv_source(): the NP-DCV call the O2 extract was cut with (settings/np_dcv_source.csv)
+LMEM_NP_RULE <- c(fafb = paste0("the triage NP-DCV call (", np_dcv_source(), ")"),
+                  banc = paste0("the triage NP-DCV call (", np_dcv_source(), ")"))
 LMEM_MESH_CACHE <- c(fafb = "data/cache/fafb_np_gallery",   # curated 20,000-vertex point clouds, <root>_pts.rds (gitignored)
                      banc = "data/cache/banc_np_gallery")
 LMEM_MESH_PTS <- 20000          # the point clouds now only set each row's view and window; the drawing is the mesh
@@ -193,6 +199,10 @@ LMEM_MESH_LWD <- 0.12
   miss <- setdiff(ids, d$root_id)
   if (length(miss)) warning(".lmem_np_dcvs(", ds, "): ", length(miss), " of ", length(ids), " neurons have NO whole-cell detections in ", f,
                             ": ", paste(head(miss, 5), collapse = ", "), call. = FALSE)
+  mem <- .lmem_members(ds)                        # a type with no detection at all is a gap in the extract's roster, not a result
+  none <- setdiff(mem$cell_type[mem$id %in% ids], mem$cell_type[mem$id %in% d$root_id])
+  if (length(none)) stop(".lmem_np_dcvs(", ds, "): no neuron of ", paste(none, collapse = ", "), " is in ", f,
+                         " -- add them to O2 script npdcv/gallery_roster_extra.csv and re-run the extract.", call. = FALSE)
   d
 }
 
@@ -347,13 +357,28 @@ LMEM_MESH_LWD <- 0.12
                          y = by + 0.015, label = sprintf("%g \u03bcm", um), vjust = 0,
                          size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = colour))
 }
-# all LM images for one row, stacked top to bottom, fitted to width w and total height h, centred in the box
+# the row's index rows with each image's turn (LMEM_LM_ROTATE): `rot`, and px_w, px_h and width_um as drawn
+.lmem_lm_oriented <- function(imgs) {
+  imgs$rot <- vapply(seq_len(nrow(imgs)), function(i) {
+    r <- LMEM_LM_ROTATE[[imgs$dataset[i]]][imgs$peptide[i]]
+    if (is.null(r) || is.na(r)) 0 else unname(r) }, 0)
+  stopifnot(all(imgs$rot %in% c(0, 90, 180, 270)))
+  q <- imgs$rot %in% c(90, 270); w <- imgs$px_w
+  imgs$px_w[q] <- imgs$px_h[q]; imgs$px_h[q] <- w[q]
+  imgs$width_um[q] <- imgs$px_w[q] * imgs$um_per_px[q]
+  imgs
+}
+# all LM images for one row, stacked top to bottom, fitted to width w and total height h, centred in the box. The scale
+# bar is drawn after any turn, so it stays horizontal.
 .lmem_lm_stack <- function(p, imgs, x0, x1, y_top, y_bot, gap = 0.02) {
   a <- imgs$px_h / imgs$px_w; bw <- x1 - x0; bh <- y_top - y_bot
   wd <- min(bw, (bh - gap * (nrow(imgs) - 1)) / sum(a)); hts <- wd * a
   y <- y_top - (bh - sum(hts) - gap * (nrow(imgs) - 1)) / 2; cx <- (x0 + x1) / 2
   for (j in seq_len(nrow(imgs))) {
-    im <- .lmem_fit(magick::image_read(imgs$file[j]), wd)
+    im <- magick::image_read(imgs$file[j])
+    rot <- if ("rot" %in% names(imgs)) imgs$rot[j] else 0
+    if (rot != 0) im <- magick::image_rotate(im, 360 - rot)   # image_rotate() turns clockwise
+    im <- .lmem_fit(im, wd)
     p <- p + ggplot2::annotation_raster(grDevices::as.raster(im), xmin = cx - wd / 2, xmax = cx + wd / 2, ymin = y - hts[j], ymax = y)
     p <- p + .lmem_bar(cx + wd / 2, y - hts[j], wd, imgs$width_um[j])
     y <- y - hts[j] - gap
@@ -374,7 +399,7 @@ LMEM_INSET_W_IN <- seq(0.28, 0.20, by = -0.01) * PAGE_W / 3
 LMEM_INSET_CLEAR_MAX <- 10L    # ink pixels (of the 240 px wide tile) under the disc plus a 6% rim still counted as clear
 
 # The inset of the first of `types` that has a current one (its type in the coordinate export, as S2 checks: the PNGs are
-# never deleted, so a type that left the export would otherwise composite an older inset). NULL, with a warning, if none.
+# never deleted, so a type that left the export would otherwise composite an older inset). Stops if none.
 .lmem_em_inset <- function(ds, types) {
   co <- if (file.exists(LMEM_INSET_COORDS[[ds]]))
     utils::read.csv(LMEM_INSET_COORDS[[ds]], colClasses = "character") else NULL
@@ -384,16 +409,14 @@ LMEM_INSET_CLEAR_MAX <- 10L    # ink pixels (of the 240 px wide tile) under the 
     f <- file.path(LMEM_INSET_DIR[[ds]], paste0("em_inset_", gsub("[^0-9A-Za-z_.-]", "_", ct), ".png"))
     if (!file.exists(f)) next
     if (is.null(co) || !ct %in% co$cell_type) {
-      warning("S3 EM inset for ", ct, " is STALE: ", f, " exists but ", ct, " is not in ", LMEM_INSET_COORDS[[ds]],
+      warning("S4 EM inset for ", ct, " is STALE: ", f, " exists but ", ct, " is not in ", LMEM_INSET_COORDS[[ds]],
               "; not drawn. ", redo, call. = FALSE, immediate. = TRUE)
       next
     }
     r <- co[co$cell_type == ct, ]
     return(list(file = f, cell_type = ct, soma_id = r$soma_id[1], z_index = r$z_index[1], n_masks = nrow(r)))
   }
-  warning("S3 EM inset ABSENT for row (", paste(types, collapse = ", "), ") -- row drawn WITHOUT one. ", redo,
-          call. = FALSE, immediate. = TRUE)
-  NULL
+  stop("S4 EM inset ABSENT for row (", paste(types, collapse = ", "), "): ", redo, call. = FALSE)
 }
 
 # Where the inset goes, by S2's rule (render_chosen_ct): the largest size with a clear position, trying the corners of
@@ -477,7 +500,7 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
     r <- rows[[ri]]; last <- ri == length(rows)
     lab_h <- lh_t + lh * length(r$types)
     mh <- r$h_in * s; mw <- r$w_in * s
-    im_r <- ix[ix$peptide == r$peptide, ]; im_r <- im_r[order(im_r$k), ]
+    im_r <- ix[ix$peptide == r$peptide, ]; im_r <- .lmem_lm_oriented(im_r[order(im_r$k), ])
     # the row is as tall as its meshes or its LM images at the LM column's width, whichever is taller -- but a portrait
     # image may not stretch the row past its meshes (e.g. Pm09's AstA image at full column
     # width would make a 2.6 in row and a 9.24 in page). It is capped at the mesh height, or LMEM_LM_MIN_H of the column width
@@ -520,7 +543,7 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
                                 box = c(0, Wm, if (last) -(y + lab_h + mh) else -(y + rh), -y),
                                 lab_box = c(0, lab_w, -(y + lab_h), -y), what = paste(ds, r$peptide, inset$cell_type))
       p <- p + .lmem_inset_layers(inset, pick)
-      inset_txt <- sprintf("%s, soma %s (the type's neuron with the most somatic detections), section %s, %s NP-DCV masks; %.2f in on the page, %s",
+      inset_txt <- sprintf("%s, cell body %s (the type's neuron with the most cell body detections), section %s, %s NP-DCV masks; %.2f in on the page, %s",
                            inset$cell_type, inset$soma_id, inset$z_index, inset$n_masks, pick$w, pick$where)
     }
     # one mesh scale bar per column (one scale per column), under the last row's tile at its right edge, its label
@@ -538,6 +561,7 @@ lmem_np_gallery <- function(ds, slot_in = PAGE_W / 2, gap = 0.08, row_gap = 0.10
                                      type_n = if (is.null(r$type_n)) NA_character_ else
                                        paste(sprintf("%s n = %d", r$type_names, r$type_n), collapse = "; "),
                                      lm_image = f, lm_width_um = paste(round(im_r$width_um), collapse = "; "),
+                                     lm_rot = paste(im_r$rot, collapse = "; "),
                                      view = if (is.null(r$redraw)) NA_character_ else r$redraw$view,
                                      np_dcv = if (is.null(r$redraw)) NA_character_ else
                                        paste(sprintf("%s %s of %s detections NP, %s drawn", r$redraw$types,
@@ -791,9 +815,10 @@ build_lmem_galleries <- function(datasets = c("fafb", "banc"), manc = TRUE) {
       sprintf("LM-EM matches, %s: neuropeptide cell types (M. Zandawala)", toupper(ds)), c(
         sprintf("Rows: %d peptides; mesh scale %.2f of Meet's render (one scale per column; mesh scale bar %g um under the last row)",
                 nrow(a$rows), a$scale, LMEM_MESH_BAR_UM),
-        sprintf("Type names in bold: DCV-rich (cell type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()): %s",
+        sprintf("Type names in bold: DCV-rich (cell type median cell body NP-DCV density above data/thresholds/peptidergic_threshold.rds, dcv_rich_types()): %s",
                 if (length(a$rich)) paste(a$rich, collapse = ", ") else "none"),
-        sprintf("Row %s: %s; LM image(s): %s (field width %s um); scale bars 50 um", a$rows$peptide, a$rows$types, a$rows$lm_image, a$rows$lm_width_um),
+        sprintf("Row %s: %s; LM image(s): %s (field width as drawn %s um; turned %s degrees counter-clockwise); scale bars 50 um",
+                a$rows$peptide, a$rows$types, a$rows$lm_image, a$rows$lm_width_um, a$rows$lm_rot),
         # neurons per type, which the tile titles no longer print
         sprintf("Row %s neurons per type: %s", a$rows$peptide, a$rows$type_n),
         sprintf("Row %s EM inset: %s", a$rows$peptide, a$rows$em_inset),
@@ -821,7 +846,7 @@ lmem_save_manc_gallery <- function() {
   p <- lmem_manc_gallery(); a <- attr(p, "lmem")
   save_panel(p, "lmem_mnad_gallery_manc", a$W / 0.625, a$H / 0.625, fig = "figure_4", h_main = a$H / 0.625)
   write_stat_sidecar(file.path("figures", "figure_4", "links", "lmem_mnad_gallery_manc"),
-    "MNad types matched to light microscopy (M. Zandawala): BANC meshes and one MANC soma EM field", c(
+    "MNad types matched to light microscopy (M. Zandawala): BANC meshes and one MANC cell body EM field", c(
       sprintf("Types: %d (%s); EM tile scale %.2f of Meet's render", a$n_tiles, paste(a$types, collapse = ", "), a$scale),
       sprintf("BANC neurons drawn per type (manc_cell_type, malecns_cell_type or cell_type == the MNad name, ASB 2026-11-09; NBLAST-only and 'auto:' calls left out; banc_888): %s",
               paste(sprintf("%s %d", names(a$banc$n_drawn), a$banc$n_drawn), collapse = ", ")),
@@ -836,7 +861,7 @@ lmem_save_manc_gallery <- function() {
       sprintf("BANC meshes: opaque dark grey %s; window cut to %s plus the drawn neurons (x [%.0f, %.0f], y [%.0f, %.0f] rotated nm, %.0f nm wide); mesh scale bar %g um on the first tile",
               paper_col("np_gallery_mesh_first"), paste(LMEM_MNAD_CROP_REGIONS, collapse = " + "),
               a$banc$win$x[1], a$banc$win$x[2], a$banc$win$y[1], a$banc$win$y[2], a$banc$win_w_nm, LMEM_MNAD_BAR_UM),
-      sprintf("EM fields %d um across (MANC, one soma per type); scale bar 2 um", LMEM_EM_FIELD_UM),
+      sprintf("EM fields %d um across (MANC, one cell body per type); scale bar 2 um", LMEM_EM_FIELD_UM),
       sprintf("EM circles cut from Meet's page by their own fitted ring, transparent outside it; ring diameters on his 300 dpi page, %.1f-%.1f px",
               min(2 * a$rings[, "r"]), max(2 * a$rings[, "r"])),
       sprintf("LM image: %s, '%s', field %.0f um wide; scale bar 50 um", a$lm$file, a$lm$label, a$lm$width_um),

@@ -5,20 +5,19 @@
 # NP tables, run_final_20261107/np), python/cytonemes/cytoneme_mesh_check.py puts the calls of the top types on the neurons' meshes.
 #
 # Stems:
-#   cell_dcv_s11_cytoneme_survey_rank_combined    12/24 x 2.1 in (S11a). Mesh-checked types: share of neurons with >= 1 soma
-#                                                 process per dataset (dot, 95% Wilson CI; filled = above the matched null
-#                                                 at q < 0.05), matched-null share (open diamond); groups: passed the mesh
-#                                                 check / rejected by it / clock neurons
-#   cell_dcv_s11_cytoneme_survey_gallery_fafb     8/24 x 2.1 in. FlyWire meshes within 6 um of the soma surface, NP-DCVs,
-#                                                 the checked process amber; five passing types and one rejected (T1)
+#   cell_dcv_v4_cytoneme_density_banc   11/28 x 2.2 in (Figure 3C). Share of neurons with a cytoneme against cell body NP-DCV
+#                                       density, 5-percentile bins, weighted to the whole survey population (build_census_panels)
+#   cell_dcv_s11_cytoneme_density_fafb  12/24 x 2.1 in (Figure S9A), its FAFB twin
+#   cell_dcv_v4_cytoneme_gallery_alt    6/28 (Figure 3D), mesh tiles of cytonemes (build_cytoneme_gallery_alt)
 # Statistics (O/E, P, q, L-R, FAFB-BANC, sensitivity, mesh counts) go in the sidecars, never on the panels.
 # Inputs: data/derived/cytoneme_survey/cytoneme_survey_{types,run}_{fafb,banc}.*, cytoneme_mesh_check_<ds>.csv,
 #         cytoneme_survey_exemplar_points_<ds>.csv.gz; mesh crops data/cache/cytoneme_survey/mesh_<ds>/ (gitignored;
 #         python/cytonemes/cytoneme_mesh_check.py writes them on O2).
 #
-# Run: source("R/startup/load_light.R"); source("R/figures/panels_cytoneme_survey.R"); build_cytoneme_survey_panels()
+# Run: source("R/startup/load_light.R"); source("R/figures/panels_cytoneme_survey.R"); build_census_panels()
 
 CYT_DIR <- "data/derived/cytoneme_survey"
+source("R/analysis/cytoneme_density.R")   # cyt_census_processes(): the one process rule, used by the gallery and the census panels
 source("R/figures/helpers_n_key.R")   # shared reliability key (size = neurons per type; no type floor)
 CYT_REF <- c("s-LNv_b", "s-LNv_a", "l-LNv", "DN1pA")       # clock neurons, the s-LNv precedent (Klose et al. 2026)
 
@@ -32,7 +31,12 @@ CYT_REF <- c("s-LNv_b", "s-LNv_a", "l-LNv", "DN1pA")       # clock neurons, the 
 CYT_DNC <- c("720575940615607207" = "DNc01", "720575940632991815" = "DNc01", "720575940625733351" = "DNc02", "720575940618203707" = "DNc02")
 .cyt_mesh <- function(ds) {
   f <- file.path(CYT_DIR, sprintf("cytoneme_mesh_check_%s.csv", ds))
-  if (!file.exists(f)) { warning(".cyt_mesh: ", f, " ABSENT -- no mesh check for ", ds); return(NULL) }
+  # The mesh check is FAFB only by design: stage cytcontact (O2 script npdcv/cyt_contact.sh) checks the called processes of its roster on
+  # FlyWire v783 meshes, and in BANC it writes exemplar points only. The one BANC check that exists is the audit of 12 November
+  # (data/derived/cytoneme_survey/audit/audit_mesh_check_banc.csv, an earlier call), read by the 3d gallery step alone and never here.
+  if (ds == "banc" && !file.exists(f)) { message(".cyt_mesh: no BANC mesh check in this run (FAFB only by design, stage cytcontact); BANC types take their verdict from FAFB"); return(NULL) }
+  if (!file.exists(f)) stop(".cyt_mesh: ", f, " ABSENT -- O2 stage cytcontact did not deliver the FAFB mesh check (O2 script npdcv/collect.sh lists it in MISSING.txt); ",
+                            "the mesh-checked types cannot be ranked without it")
   m <- read.csv(f, colClasses = c(id = "character"))
   # the SIFa (DNc01, DNc02) check, same rule; with no type floor DNc01/DNc02 are in the
   # survey's type table like every other type, and enter the rank panel as a named peptidergic reference block
@@ -64,7 +68,8 @@ CYT_DNC <- c("720575940615607207" = "DNc01", "720575940632991815" = "DNc01", "72
 #' (bars; counts on a log axis), the matched-neighbour null (line), the cut-off (99th percentile of the null, dashed),
 #' and the neurons of the named small types as labelled rug ticks; mesh-confirmed types as their median score (open
 #' triangles, named).
-panel_cytoneme_neuron_score <- function(dss = c("fafb", "banc"), compact = FALSE, named = c("DNc01", "DNc02", "s-LNv_b", "l-LNv")) {
+panel_cytoneme_neuron_score <- function(dss = c("fafb", "banc"), compact = FALSE, named = c("DNc01", "DNc02", "s-LNv", "l-LNv")) {
+  # named ticks are per CELL type: the score table holds connectivity types, so s-LNv = every s-LNv_a and s-LNv_b neuron
   # compact = the Figure 3c version (one dataset, no null line, shorter labels); the S11 version carries both datasets + null.
   S <- do.call(rbind, lapply(dss, function(d) {
     z <- read.csv(file.path(CYT_DIR, sprintf("cytoneme_neuron_score_%s.csv.gz", d)), colClasses = c(id = "character"))
@@ -78,12 +83,12 @@ panel_cytoneme_neuron_score <- function(dss = c("fafb", "banc"), compact = FALSE
   C <- do.call(rbind, lapply(split(S, S$ds), function(z) data.frame(ds = z$ds[1], cut = stats::quantile(z$score_null, 0.99),
                                                                      share = mean(z$score_dcv > stats::quantile(z$score_null, 0.99)))))
   C$ds <- factor(C$ds, levels(S$ds))
-  R <- S[S$cell_type %in% named, ]; R$cell_type <- factor(R$cell_type, named)
+  R <- S; R$cell_type <- sub("_[a-z]$", "", R$cell_type); R <- R[R$cell_type %in% named, ]; R$cell_type <- factor(R$cell_type, named)
   RL <- stats::aggregate(score_dcv ~ cell_type + ds, R, stats::median)
   rk <- .cyt_rank_table()$x; conf <- setdiff(unique(rk$cell_type[rk$grp == "passed"]), named)
   M <- stats::aggregate(score_dcv ~ cell_type + ds, S[S$cell_type %in% conf, ], stats::median)
   ytop <- max(H$n) * 3
-  rc <- c(DNc01 = paper_col("dcv_em"), DNc02 = paper_col("dcv_em"), `s-LNv_b` = paper_col("clock"), `l-LNv` = paper_col("clock"))
+  rc <- c(DNc01 = paper_col("dcv_em"), DNc02 = paper_col("dcv_em"), `s-LNv` = paper_col("clock"), `l-LNv` = paper_col("clock"))
   ggplot2::ggplot() +
     ggplot2::geom_col(data = H[H$what == "neurons" & H$n > 0, ], ggplot2::aes(x, n), width = 0.25, fill = house_col("context")) +
     ggplot2::geom_step(data = H[H$what == "null" & !compact, ], ggplot2::aes(x - 0.125, pmax(n, 0.8)), linewidth = 0.3, colour = house_col("mark_dark")) +
@@ -103,14 +108,14 @@ panel_cytoneme_neuron_score <- function(dss = c("fafb", "banc"), compact = FALSE
     ggplot2::scale_colour_manual(values = rc, guide = "none") +
     ggplot2::scale_y_log10("neurons", limits = c(0.2, ytop * 60), breaks = c(1, 10, 100, 1000, 10000),
                            labels = c("1", "10", "100", "1,000", "10,000")) +
-    ggplot2::scale_x_continuous(if (compact) "soma-process score (log2 vs matched)" else
-                                  "soma-process score (log2 DCVs in processes vs matched neurons)", breaks = seq(-8, 8, if (compact) 4 else 2)) +
+    ggplot2::scale_x_continuous(if (compact) "cell-body-process score (log2 vs matched)" else
+                                  "cell-body-process score (log2 NP-DCVs in processes vs matched neurons)", breaks = seq(-8, 8, if (compact) 4 else 2)) +
     (if (length(dss) > 1) ggplot2::facet_grid(ds ~ .) else NULL) +
     theme_house() + ggplot2::theme(strip.text.y.right = ggplot2::element_text(angle = -90))
 }
 
 #' Figure 3c (compact, FAFB): distribution of the per-neuron score (log counts) with the cut-off, and below it one row of
-#' ticks per named type (every neuron of the type): DNc01, DNc02, the clock neurons s-LNv_b and l-LNv, and the three
+#' ticks per named type (every neuron of the type): DNc01, DNc02, the clock neurons s-LNv and l-LNv, and the three
 #' mesh-confirmed types with the highest median score.
 #' Types that failed the S11 EM-proof check (data/derived/cytoneme_em_proof/em_proof_scores.csv, junction == "STOPPED":
 #' the EM shows a membrane across the soma-process junction, a possible false merge). Marked with a dagger in 3d's named
@@ -223,7 +228,10 @@ build_cytoneme_gallery_alt <- function() {
   write_stat_sidecar(file.path(L, "cell_dcv_v4_cytoneme_gallery_alt"), "Soma processes segmented from the mesh, with every NP-DCV (Figure 3d)",
     c("Producer: R/figures/panels_cytoneme_survey.R build_cytoneme_gallery_alt (Figure 3d, 6/28); processes python/cytonemes/cytoneme_mesh_processes.py.",
       .cyt_gal_rule_txt(),
-      "Tiles: s-LNv_b (BANC 720575941505232578; CAVE mesh and exemplar points of the recall-audit O2 job 9b007358), DNc02 720575940625733351,",
+      local({ x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE)
+        sprintf("Process rule (2026-12-06): a mesh process is coloured only if it is >= %s um long and >= %s um in equivalent radius (census length_um, r_eq_um; settings/cytoneme_definition.csv, set on s-LNv, DNc01 and DNc02); shorter or thinner processes are grey.",
+                x$value[x$key == "min_length_um"], x$value[x$key == "min_radius_um"]) }),
+      "Tiles: s-LNv (BANC 720575941505232578; CAVE mesh and exemplar points of the recall-audit O2 job 9b007358), DNc02 720575940625733351,",
       "KCg-m 720575940606967730, OCC02b 720575940632231193, Dm20 720575940618322833, DNc01 720575940632991815 (FAFB v783). IbSpsP is not",
       "drawn: it failed the S11 EM merge check (two automated roots, a junction block across a membrane; possible false merge).",
       "FAFB nucleus = CAVE nuclei_v1 (783) bounding-box ellipsoid; BANC nucleus = the nucleus segmentation mesh. Scale bar 2 um per tile.",
@@ -232,15 +240,15 @@ build_cytoneme_gallery_alt <- function() {
 }
 
 .cyt_gal_rule_txt <- function() c(
-  "Rule (one for every tile, ASB 2026-11-12 'colour the processes themselves'): mesh = the neuron's mesh within R_surf + 6 um of the soma centre",
-  "(survey centre and calibrated surface R_surf, as the NP-DCV screen), light grey, faces back to front. Soma processes from the MESH, not from",
-  "NP-DCVs: the soma-connected mesh is voxelised (0.08 um) and opened with a 0.5-um-radius ball (what remains is soma-scale tissue); a",
-  "soma process is a removed (thin) piece that touches the soma (or the primary neurite within 1 um of the surface), stands >= 0.5 um off",
-  "the soma tissue (nat::prune_twigs, 0.5 um), has an equivalent cross-section radius < 0.5 um, is not a flat lamella (local planarity",
-  "< 2.5), leaves through a NECK (widest soma contact <= 1.2 um) and is ELONGATED (length >= 2 x its diameter): tubes, not the broad lobes",
-  "and ruffles of large somata (ASB 2026-11-13); a tube that leaves a lobe is cut from it at 0.5-2 um off the soma and kept if it runs",
+  "Rule (one for every tile, ASB 2026-11-12 'colour the processes themselves'): mesh = the neuron's mesh within R_surf + 6 um of the cell body centre",
+  "(survey centre and calibrated surface R_surf, as the NP-DCV screen), light grey, faces back to front. Cell body processes from the MESH, not from",
+  "NP-DCVs: the cell-body-connected mesh is voxelised (0.08 um) and opened with a 0.5-um-radius ball (what remains is cell-body-scale tissue); a",
+  "cell body process is a removed (thin) piece that touches the cell body (or the primary neurite within 1 um of the surface), stands >= 0.5 um off",
+  "the cell body tissue (nat::prune_twigs, 0.5 um), has an equivalent cross-section radius < 0.5 um, is not a flat lamella (local planarity",
+  "< 2.5), leaves through a NECK (widest cell body contact <= 1.2 um) and is ELONGATED (length >= 2 x its diameter): tubes, not the broad lobes",
+  "and ruffles of large cell bodies (ASB 2026-11-13); a tube that leaves a lobe is cut from it at 0.5-2 um off the cell body and kept if it runs",
   ">= 1 um past the cut with its own neck. The primary neurite (mesh within its radius + 0.4 um of the survey's skeleton main path) is excluded. Processes sky blue (Okabe-Ito",
-  "#56B4E9); every NP-DCV within 6 um of the surface in the NP-DCV colour of 3a, on top (those inside the soma surface beneath the nucleus).",
+  "#56B4E9); every NP-DCV within 6 um of the surface in the NP-DCV colour of 3a, on top (those inside the cell body surface beneath the nucleus).",
   "Plane: up = the mesh process with the most NP-DCVs, right = the primary neurite.")
 
 .cyt_gal_recall_txt <- function(gal) {
@@ -248,7 +256,7 @@ build_cytoneme_gallery_alt <- function() {
   r <- read.csv(f, colClasses = c(id = "character")); r <- r[r$gallery == gal, ]
   c("Screen recall on these tiles (mesh-rule processes reaching the 2-3 um shell that the NP-DCV screen called; gallery_mesh_recall.csv):",
     paste(sprintf("%s %d of %d (processes found by the mesh rule %d; called by the screen %d, mesh-confirmed %d; without NP-DCVs: %s)",
-                  r$label, r$n_mesh_found, r$n_mesh_reach2, r$n_mesh, r$n_called, r$n_confirmed,
+                  sub("_[a-z]$", "", r$label), r$n_mesh_found, r$n_mesh_reach2, r$n_mesh, r$n_called, r$n_confirmed,
                   ifelse(is.na(r$no_np) | r$no_np == "", "none", r$no_np)), collapse = "; "))
 }
 
@@ -290,6 +298,12 @@ CYT_NP_COL <- function() paper_col("dcv_detection")     # the NP-DCV colour of 3
   f <- as.matrix(read.csv(file.path(mesh_dir, sprintf("mesh_%s_f.csv.gz", id))))
   vl <- read.csv(file.path("data/cache/cytoneme_survey/mesh_gallery_labels", sprintf("%s_vlab.csv.gz", id)))$lab
   stopifnot(length(vl) == nrow(v))
+  # the paper's process rule (R/analysis/cytoneme_density.R cyt_census_processes: length and equivalent radius cuts of
+  # settings/cytoneme_definition.csv): mesh processes the rule drops are drawn grey with the rest of the neuron. The vertex labels
+  # number processes as the census does (proc), so the census row of each label decides.
+  cp <- cyt_census_processes(ds); okp <- cp$proc[cp$id == id]
+  if (!any(cyt_census_processes(ds, strict = FALSE)$id == id)) warning(".cyt_gal_tile: ", label, " (", id, ") is not in the census process table -- no process passes the rule, so none is coloured")
+  vl[vl >= 0 & !(vl %in% okp)] <- -1
   fl <- matrix(vl[f], ncol = 3); rr <- sqrt(rowSums(v^2))
   # every face inside the window is drawn (own neurites that join the soma only outside the window too, grey); processes
   # are segmented on the soma-connected piece only
@@ -335,14 +349,14 @@ CYT_NP_COL <- function() paper_col("dcv_detection")     # the NP-DCV colour of 3
     theme_house() + ggplot2::theme_void()
 }
 
-#' One-line key: "soma process" swatch, "DCV" dot.
+#' One-line key: "cell body process" swatch, "NP-DCV" dot.
 .cyt_gal_key <- function(span = 7.6) {
   ggplot2::ggplot() +
     ggplot2::annotate("rect", xmin = 0, xmax = 0.5, ymin = -0.22, ymax = 0.22, fill = CYT_PROC_COL) +
-    ggplot2::annotate("text", x = 0.65, y = 0, label = "soma process", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
+    ggplot2::annotate("text", x = 0.65, y = 0, label = "cell body process", hjust = 0, size = pt_size(HOUSE_PT$dense), family = "Helvetica",   # dense size: at the text size the two entries are wider than the 6/28 panel
                       colour = house_col("ink")) +
-    ggplot2::annotate("point", x = 4.6, y = 0, colour = CYT_NP_COL(), size = 1.1, stroke = 0) +
-    ggplot2::annotate("text", x = 4.85, y = 0, label = "DCV", hjust = 0, size = pt_size(HOUSE_PT$text), family = "Helvetica",
+    ggplot2::annotate("point", x = 4.95, y = 0, colour = CYT_NP_COL(), size = 1.1, stroke = 0) +
+    ggplot2::annotate("text", x = 5.2, y = 0, label = "NP-DCV", hjust = 0, size = pt_size(HOUSE_PT$dense), family = "Helvetica",
                       colour = house_col("ink")) +
     ggplot2::coord_cartesian(xlim = c(0, span), ylim = c(-0.5, 0.5), expand = FALSE, clip = "off") +
     ggplot2::theme_void()
@@ -358,9 +372,10 @@ panel_cytoneme_gallery_proc <- function(tiles, gallery = "fig3e", ncol = 2, key_
 }
 
 # tile names in house ink (the dataset colours would clash with 3c's clock / SIFa class colours;
-# the page's dataset tag carries 'FAFB; s-LNv_b BANC')
+# the page's dataset tag carries 'FAFB; s-LNv BANC'). A tile is one neuron, named by its CELL type (the s-LNv tiles are
+# s-LNv_b neurons in the meta, a connectivity type)
 CYT_GAL_3E <- list(
-  list(ds = "banc", id = "720575941505232578", label = "s-LNv_b", mesh_dir = "data/cache/cytoneme_survey/audit/mesh_banc", lab_col = house_col("ink")),
+  list(ds = "banc", id = "720575941505232578", label = "s-LNv", mesh_dir = "data/cache/cytoneme_survey/audit/mesh_banc", lab_col = house_col("ink")),
   list(ds = "fafb", id = "720575940625733351", label = "DNc02", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb_dnc", lab_col = house_col("ink")),
   list(ds = "fafb", id = "720575940606967730", label = "KCg-m", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb", lab_col = house_col("ink")),
   list(ds = "fafb", id = "720575940632231193", label = "OCC02b", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb", lab_col = house_col("ink")),
@@ -371,7 +386,7 @@ CYT_GAL_S11 <- list(
   list(ds = "fafb", id = "720575940606967730", label = "KCg-m", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"),
   list(ds = "fafb", id = "720575940632231193", label = "OCC02b", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"),
   list(ds = "fafb", id = "720575940618322833", label = "Dm20", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"),
-  list(ds = "fafb", id = "720575940631973089", label = "s-LNv_b", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"),
+  list(ds = "fafb", id = "720575940631973089", label = "s-LNv", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"),
   list(ds = "fafb", id = "720575940627669912", label = "T1 (rejected)", mesh_dir = "data/cache/cytoneme_survey/mesh_fafb"))
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -384,250 +399,99 @@ CEN_DIR <- "data/derived/cytoneme_census"
 # python/cytonemes/cytoneme_census_summary.py, which writes census_types / census_summary.json at the same cut).
 CYT_DEF <- local({ x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); stats::setNames(as.integer(x$value), x$key) })
 CYT_MIN_NP <- CYT_DEF[["min_np"]]; CYT_ROBUST_NP <- CYT_DEF[["robust_np"]]
-#' Census neurons (status ok) with the cytoneme flag at cut k: pos = >= 1 soma process carrying >= k NP-DCVs, from the process
-#' table de-duplicated on (id, proc) (neurons measured in two parts appear twice there; FAFB 1,035, BANC 1,103 rows).
-.cen_neurons <- function(ds, k = CYT_MIN_NP) {
-  d <- utils::read.csv(file.path(CEN_DIR, sprintf("census_neurons_%s.csv.gz", ds)), colClasses = c(id = "character"))
-  p <- utils::read.csv(file.path(CEN_DIR, sprintf("census_processes_%s.csv.gz", ds)), colClasses = c(id = "character"))
-  p <- p[!duplicated(p[, c("id", "proc")]), ]
-  mx <- tapply(p$n_np, p$id, max)
-  d <- d[d$status == "ok", ]; d$max_np <- as.numeric(mx[d$id]); d$max_np[is.na(d$max_np)] <- 0
-  agree <- mean((d$max_np >= 1) == (d$n_proc_np >= 1))
-  if (agree < 0.99) warning(".cen_neurons(", ds, "): process and neuron tables disagree on the >= 1 NP-DCV flag for ",
-                            sprintf("%.1f%%", 100 * (1 - agree)), " of neurons -- check the census inputs")
-  d$pos <- d$max_np >= k; d$any <- d$n_proc >= 1
-  d
-}
-# Named on 3d: the one Figure 3 call-out list (data/derived/kind_placement/placement_callout_types.csv) with
-# its 3d / 3e cytoneme tiles; the census holds connectivity types, so s-LNv = s-LNv_a + s-LNv_b and SIFa = DNc01 + DNc02 each
-# take one point and label (at the members' pooled share, .cen_named_pooled). The census does not use presynapses: efferents are kept.
-source("R/figures/helpers_placement_callouts.R")
-CEN_NAMED <- local({ co <- utils::read.csv("data/derived/kind_placement/placement_callout_types.csv", comment.char = "#", stringsAsFactors = FALSE)
-  co <- co$cell_type[co$include %in% TRUE & (co$scope == "all" | grepl("3d", co$scope))]
-  unique(c(setdiff(co, "s-LNv"), if ("s-LNv" %in% co) c("s-LNv_a", "s-LNv_b"))) })
-.cen_types <- function(ds) {
-  f <- file.path(CEN_DIR, sprintf("census_types_%s.csv", ds))
-  if (!file.exists(f)) stop(".cen_types: ", f, " ABSENT -- run python/cytonemes/cytoneme_mesh_census.py on O2, then python/cytonemes/cytoneme_census_summary.py")
-  read.csv(f)
-}
-.cen_summary <- function() jsonlite::fromJSON(file.path(CEN_DIR, "census_summary.json"))
-.cen_lab <- function(x) ifelse(x %in% .cyt_em_failed(), paste0(x, "\u2020"), x)
+# ---------------------------------------------------------------------------------------------------------------------
+# How common cytonemes are, and how that rises with cell body NP-DCV density (ASB 2026-12-06: describe prevalence and its
+# relationship with density; no DCV-rich vs non-DCV-rich comparison, no matched expectation). The computation is
+# R/analysis/cytoneme_density.R (population weights, bins, weighted logistic fit [sidecar and numbers only, not drawn], top types), shared with
+# R/text/numbers_cytoneme_census.R.
+#   cell_dcv_v4_cytoneme_density_banc   Figure 3C, 11/28 x 2.2 in (BANC)
+#   cell_dcv_s11_cytoneme_density_fafb  Figure S9A, 12/24 x 2.1 in (FAFB twin)
+source("R/analysis/cytoneme_density.R")
+if (!exists(".hx_logticks")) source("R/figures/house_soma_dcv_helpers.R")
 
-# Cargo-matched expectation line on 3d: the share
-# of a type's neurons expected positive if each behaved like a non-DCV-rich reference neuron with the same soma-window NP-DCV
-# count (n_np_window) and process length. Fitted on reference neurons only (status ok):
-#   P(any process)       = reference share with >= 1 soma process in the neuron's n_np_window quintile (quintile breaks from
-#                          the reference; counts above the reference maximum fall in the top quintile)
-#   P(positive | process) = logistic fit on reference neurons with >= 1 process, logit ~ log1p(n_np_window) + log(len_total_um);
-#                          a neuron with no process is given the reference median process length of its quintile
-#   expected_i = P(any | q_i) x P(positive | process, n_np_i, len_i)
-# Every rich-type and named neuron gets expected_i; a type's expectation is the mean over its measured neurons. Rich neurons
-# carry far more soma NP-DCVs (FAFB median ~300 vs ~20), so the logistic part extrapolates above most of the reference range.
-CEN_EXP_COL <- "grey45"; CEN_EXP_LAB <- "expected from soma DCVs"
-CEN_EXP_KEY <- c(0.70, 0.33)   # npc of the 3c key (left end of its line sample): lower right, above the curve's flat tail
-.cen_expected <- function(ds, k = CYT_MIN_NP) {
-  d <- .cen_neurons(ds, k)   # pos = >= 1 cytoneme at cut k; the model below is refitted on the reference neurons at that k
-  R <- d[d$group == "reference", ]
-  br <- unique(stats::quantile(R$n_np_window, seq(0, 1, 0.2))); br[1] <- -Inf; br[length(br)] <- Inf
-  qf <- function(v) cut(v, br, labels = FALSE, include.lowest = TRUE)
-  R$q <- qf(R$n_np_window)
-  p_any <- tapply(R$any, R$q, mean); len_q <- tapply(R$len_total_um[R$any], R$q[R$any], stats::median)
-  m <- stats::glm(pos ~ log1p(n_np_window) + log(len_total_um), stats::binomial, R[R$any, ])
-  X <- d[d$group != "reference", ]; X$q <- qf(X$n_np_window)
-  len <- ifelse(X$any, X$len_total_um, len_q[as.character(X$q)])
-  X$exp <- as.numeric(p_any[as.character(X$q)]) * stats::predict(m, data.frame(n_np_window = X$n_np_window, len_total_um = len), type = "response")
-  if (anyNA(X$exp)) warning(".cen_expected(", ds, "): ", sum(is.na(X$exp)), " neurons have NO expectation (a soma-window quintile ",
-                            "with no reference neuron carrying a process, or a missing process length); their types drop out of the 3d curve and S10a ticks")
-  # check: the same expectation applied back to the reference reproduces its observed share
-  R$exp <- as.numeric(p_any[as.character(R$q)]) * stats::predict(m, data.frame(n_np_window = R$n_np_window,
-                                                   len_total_um = ifelse(R$any, R$len_total_um, len_q[as.character(R$q)])), type = "response")
-  ty <- stats::aggregate(cbind(exp = exp, obs = pos) ~ cell_type, X, mean); ty$n_exp <- as.vector(table(X$cell_type)[ty$cell_type])
-  list(neurons = X, types = ty, model = m, p_any = p_any, len_q = len_q, breaks = br, ref_obs = mean(R$pos), ref_exp = mean(R$exp))
-}
-# pooled observed vs expected for the sidecars (rich types; each named label)
-.cen_expected_lines <- function(ds, k = CYT_MIN_NP) {
-  E <- .cen_expected(ds, k); X <- E$neurons; f1 <- function(v) sprintf("%.0f%%", 100 * v)
-  rich <- X[X$group == "rich", ]
-  nm <- X[X$cell_type %in% CEN_NAMED, ]; nm$g <- fig3_label(nm$cell_type)
-  g <- do.call(rbind, lapply(split(nm, nm$g), function(z) data.frame(g = z$g[1], n = nrow(z), obs = mean(z$pos), exp = mean(z$exp))))
-  co <- stats::coef(E$model)
-  c(sprintf("%s%s cargo-matched expectation: rich-type neurons observed %s positive vs expected %s (%s neurons); reference check: observed %s, model %s. Reference fit: P(any process) by soma-window NP-DCV quintile %s; logit P(positive | process) = %.2f + %.2f log1p(n_np_window) + %.2f log(process length, um).",
-            toupper(ds), if (k == CYT_MIN_NP) "" else sprintf(" [robustness, >= %d NP-DCVs]", k), f1(mean(rich$pos)), f1(mean(rich$exp)), format(nrow(rich), big.mark = ","), f1(E$ref_obs), f1(E$ref_exp),
-            paste(f1(E$p_any), collapse = " / "), co[1], co[2], co[3]),
-    sprintf("  %s%s named (observed vs expected, n): %s.", toupper(ds), if (k == CYT_MIN_NP) "" else sprintf(" [robustness, >= %d NP-DCVs]", k), paste(sprintf("%s %s vs %s (%d)", g$g, f1(g$obs), f1(g$exp), g$n), collapse = "; ")))
-}
-
-#' Pool the named types of each call-out label: share = sum(n_pos) / sum(n) over the members' neurons; rank = where that
-#' share falls in the type ranking T (ties share the middle rank). A single type keeps its own share and rank.
-.cen_named_pooled <- function(nm, T) {
-  do.call(rbind, lapply(split(nm, nm$g), function(d) {
-    p <- sum(d$n_pos) / sum(d$n)
-    data.frame(g = d$g[1], members = paste(d$cell_type, collapse = " + "), n_pos = sum(d$n_pos), n = sum(d$n),
-               rank = if (nrow(d) == 1) d$rank else sum(T$share > p) + (sum(T$share == p) + 1) / 2, share = p, col = d$col[1],
-               lab = ifelse(any(d$cell_type %in% .cyt_em_failed()) & !grepl("\u2020", d$g[1]), paste0(d$g[1], "\u2020"), d$g[1]))
-  }))
-}
-#' 3c (11/28): every measured type (DCV-rich types and the named ones), ranked by the share of its neurons with >= 1 cytoneme
-#' (soma process carrying >= CYT_MIN_NP NP-DCVs); size / opacity = neurons (shared key); the non-DCV-rich reference sample as a band (95% Wilson
-#' CI of its pooled share) and a line; positive controls and the 3d tiles named.
-panel_census_rank_main <- function(ds = "fafb") {
-  T <- .cen_types(ds); S <- .cen_summary()[[ds]]
-  T <- T[order(-T$share, -T$n), ]; T$rank <- seq_len(nrow(T))
-  rf <- 100 * unlist(S$ref_share)
-  nm <- T[T$cell_type %in% CEN_NAMED, ]; nm$g <- fig3_label(nm$cell_type)
-  nm$col <- ifelse(nm$cell_type %in% c("DNc01", "DNc02"), "dnc", ifelse(nm$g %in% FIG3_CALLOUT_CLOCK, "clock", "mesh"))
-  # one point and label per call-out label: a joined label (s-LNv = s-LNv_a + s-LNv_b, SIFa = DNc01 + DNc02) sits at the pooled
-  # share of its members' neurons (sum positive / sum measured, the share the text cites),
-  # placed in the ranking where that share falls; single types unchanged. Dagger from the EM proof.
-  nl <- .cen_named_pooled(nm, T)
-  # cargo-matched expectation along the rank: per-type expectations, a running mean (below), drawn as one grey curve (~1,900 per-type ticks at 6/28 would print as a grey band).
-  E <- .cen_expected(ds)$types; T$exp <- E$exp[match(T$cell_type, E$cell_type)]
-  # the curve runs over the types of >= 3 neurons only (the dark points; neuron-weighting let KCg-m, 150 neurons, kink it, and
-  # windows of mostly 1-2-neuron types spiked), a centred running mean over 10% of them (half windows at the ends)
-  D3 <- T[T$n >= 3 & !is.na(T$exp), ]; k <- max(9, 2 * (round(0.10 * nrow(D3)) %/% 2) + 1)
-  ii <- seq_len(nrow(D3)); lo <- pmax(1, ii - k %/% 2); hi <- pmin(nrow(D3), ii + k %/% 2); cs <- c(0, cumsum(D3$exp))
-  EC <- data.frame(rank = D3$rank, e = (cs[hi + 1] - cs[lo]) / (hi - lo + 1))   # windows shrink to half width at the ends
-  ggplot2::ggplot(T, ggplot2::aes(rank, 100 * share)) +
-    ggplot2::annotate("rect", xmin = -Inf, xmax = Inf, ymin = rf[2], ymax = rf[3], fill = house_col("context"), alpha = 0.5) +
-    ggplot2::geom_line(data = EC, ggplot2::aes(rank, 100 * e), colour = CEN_EXP_COL, linewidth = 0.45, inherit.aes = FALSE) +
-    # key in the empty lower left, between the non-DCV-rich band and the curve, clear of the type names
-    ggplot2::annotate("segment", x = I(CEN_EXP_KEY[1]), xend = I(CEN_EXP_KEY[1] + 0.06), y = I(CEN_EXP_KEY[2]), yend = I(CEN_EXP_KEY[2]),
-                      colour = CEN_EXP_COL, linewidth = 0.45) +
-    ggplot2::annotate("text", x = I(CEN_EXP_KEY[1] + 0.075), y = I(CEN_EXP_KEY[2]), label = "expected\nfrom soma\nDCVs", hjust = 0, vjust = 0.5,
-                      lineheight = 0.9, size = pt_size(HOUSE_PT$text) * 0.85, family = "Helvetica", colour = CEN_EXP_COL) +
-
-    ggplot2::geom_hline(yintercept = rf[1], linewidth = 0.3, linetype = "dashed", colour = house_col("ref")) +
-    ggplot2::annotate("text", x = 1, y = rf[3], label = "non-DCV-rich", hjust = 0, vjust = -0.4, size = pt_size(HOUSE_PT$text) * 0.85,
-                      family = "Helvetica", colour = house_col("ref")) +
-    # Types of 1-2 neurons can only score 0, 50 or 100%, and ~960 of the ~1,900 FAFB
-    # types do, so at full ink they draw three flat stair-steps that read as data. Every type is still drawn (no
-    # inclusion threshold), but types with < 3 neurons go pale and small underneath, and types with >= 3 neurons carry the
-    # curve with the shared size / opacity key.
-    ggplot2::geom_point(data = T[T$n < 3, ], size = 0.35, shape = 16, stroke = 0, colour = house_col("context"), alpha = 0.6) +
-    ggplot2::geom_point(data = T[T$n >= 3, ], ggplot2::aes(size = n, alpha = n), shape = 16, stroke = 0, colour = house_col("mark_dark")) +
-    scale_size_n() + scale_alpha_n() +
-    ggplot2::geom_point(data = nl, ggplot2::aes(colour = col), size = 1.1, shape = 16) +
-    ggrepel::geom_text_repel(data = nl, ggplot2::aes(label = lab, colour = col), size = pt_size(HOUSE_PT$text) * 0.85, family = "Helvetica",
-                             segment.size = 0.15, box.padding = 0.15, point.padding = 0.05, min.segment.length = 0, max.overlaps = Inf,
-                             nudge_x = nrow(T) * ifelse(nl$lab %in% c("OCC02b", "EL"), 0.34, 0.12), direction = "y", hjust = 0, seed = 1,   # OCC02b, EL set further right, clear of DN1a's leader
-                             nudge_y = ifelse(nl$lab %in% "EPG", 8.5, 0),   # EPG (0%) lifted off the row of 0% types
-                             ylim = c(-Inf, 107)) +   # labels may rise just above 100%, so DN1pA and OCC02b do not stack on the 100% row
-    ggplot2::scale_colour_manual(values = c(dnc = paper_col("dcv_em"), clock = paper_col("clock"), mesh = house_col("mark_dark")), guide = "none") +
-    ggplot2::scale_x_continuous("cell types, ranked", breaks = NULL, expand = ggplot2::expansion(mult = c(0.02, 0.02))) +
-    ggplot2::scale_y_continuous("neurons with cytoneme (%)", limits = c(0, 100), breaks = c(0, 50, 100)) +
+#' Share of neurons with a cytoneme against cell body NP-DCV density: one point per 5-percentile bin of the dataset's
+#' population (x at the bin's middle density, colour its percentile on the paper's magma scale), 95% interval, and the share
+#' over all neurons (dashed). The weighted logistic fit is not drawn (its curve runs above the top bin); its odds ratio is in
+#' the sidecar, the legend and numbers.csv.
+panel_cytoneme_density <- function(A) {
+  B <- A$bins
+  # percentile marks along the top: dotted lines at the population's 5th-99th percentiles (labels grey: the ramp's top end is
+  # too pale for type on white); the points take the ramp colour of their bin's percentile, so the marks read as the key
+  pm <- data.frame(pct = as.numeric(names(A$pop_pct_dens)), dens = unname(A$pop_pct_dens))
+  pm$lab <- paste0(pm$pct, "th")
+  ytop <- 1.04 * max(100 * B$hi)   # the highest interval, with room for its cap only (the percentile labels sit above the panel)
+  lab_all <- sprintf("all neurons %s%%", formatC(100 * A$all[["share"]], digits = 2, format = "fg"))
+  # the DCV-rich threshold (a cut on type medians of the same density; criterion 14: drawn wherever the axis is cell body density)
+  thr <- readRDS("data/thresholds/peptidergic_threshold.rds"); th <- if (A$ds == "fafb") thr$threshold else thr$banc_threshold
+  ggplot2::ggplot(B, ggplot2::aes(dens_mid, 100 * share)) +
+    ggplot2::geom_vline(data = pm, ggplot2::aes(xintercept = dens), linetype = "dotted", linewidth = 0.25, colour = "grey70") +
+    ggplot2::geom_text(data = pm, ggplot2::aes(x = dens, label = lab), y = ytop, colour = house_col("ref"), vjust = 0, size = pt_size(HOUSE_PT$text) * 0.85,
+                       family = "Helvetica", inherit.aes = FALSE) +
+    threshold_vline(th) +
+    ggplot2::geom_hline(yintercept = 100 * A$all[["share"]], linetype = "dashed", linewidth = 0.3, colour = house_col("ref")) +
+    ggplot2::annotate("text", x = min(B$dens_mid), y = 100 * A$all[["share"]], label = lab_all, hjust = 0, vjust = -0.5,
+                      size = pt_size(HOUSE_PT$text) * 0.85, family = "Helvetica", colour = house_col("ref")) +
+    ggplot2::geom_linerange(ggplot2::aes(ymin = 100 * lo, ymax = 100 * hi, colour = pct_mid), linewidth = 0.4) +
+    ggplot2::geom_point(ggplot2::aes(colour = pct_mid), size = 1.6, shape = 16) +
+    dcv_pct_colour(guide = "none") +
+    ggplot2::scale_x_log10("cell body NP-DCV density\n(NP-DCV / cell body volume)", labels = .hx_log_labels) +
+    .hx_logticks("b") +
+    ggplot2::scale_y_continuous("neurons with a cytoneme (%)", limits = c(0, ytop), breaks = seq(0, 100, 5), expand = ggplot2::expansion(mult = c(0, 0))) +
     ggplot2::coord_cartesian(clip = "off") +
-    theme_house() + n_key(pos = c(0.98, 0.64), compact = TRUE, tight = TRUE) +     # above the expectation curve (at 0.42 the curve runs through it)
-    ggplot2::theme(legend.justification.inside = c(1, 1), plot.margin = ggplot2::margin(6, 4, 2, 2))
-}
-
-#' S11 rank panel on the census: the mesh-checked types (passed, SIFa, clock) per dataset, share of neurons with >= 1
-#' cytoneme (a soma process carrying at least CYT_MIN_NP DCVs) (dot, 95% Wilson CI; size = neurons), the non-DCV-rich reference share per dataset (dashed).
-panel_census_rank_s11 <- function() {
-  x <- .cyt_rank_table()$x; x <- x[x$grp != "rejected", ]
-  grp <- unique(x[, c("cell_type", "grp")])
-  C <- do.call(rbind, lapply(c("fafb", "banc"), function(d) { t <- .cen_types(d); t$dataset <- d; t }))
-  y <- merge(grp, C, by = "cell_type")
-  ordr <- aggregate(share ~ cell_type + grp, y, max); ordr <- ordr[order(match(ordr$grp, c("passed", "SIFa", "clock")), -ordr$share), ]
-  y$cell_type <- factor(y$cell_type, levels = rev(ordr$cell_type))
-  y$grp <- factor(y$grp, levels = c("passed", "SIFa", "clock"), labels = c("mesh-confirmed", "SIFa", "clock"))
-  y$yy <- as.numeric(y$cell_type) + ifelse(y$dataset == "fafb", 0.17, -0.17)
-  y$ds <- factor(toupper(y$dataset), levels = c("FAFB", "BANC"))
-  S <- .cen_summary(); ref <- data.frame(ds = factor(c("FAFB", "BANC"), levels = c("FAFB", "BANC")),
-                                         r = 100 * c(S$fafb$ref_share[1], S$banc$ref_share[1]))
-  cols <- c(FAFB = paper_col("fafb"), BANC = paper_col("banc"))
-  # types with 1-2 neurons in a dataset drawn pale, as in 3d (S11a matches 3d); none dropped
-  y$a <- ifelse(y$n < 3, 0.35, 1)
-  # cargo-matched expectation per type and dataset (.cen_expected): a short grey tick on each row
-  EX <- do.call(rbind, lapply(c("fafb", "banc"), function(d) { e <- .cen_expected(d)$types; e$dataset <- d; e }))
-  y$exp <- EX$exp[match(paste(y$cell_type, y$dataset), paste(EX$cell_type, EX$dataset))]
-  ggplot2::ggplot(y) +
-    ggplot2::geom_segment(data = y[!is.na(y$exp), ], ggplot2::aes(x = 100 * exp, xend = 100 * exp, y = yy - 0.2, yend = yy + 0.2, linetype = CEN_EXP_LAB),
-                          colour = CEN_EXP_COL, linewidth = 0.5, key_glyph = "vline") +
-    ggplot2::scale_linetype_manual(values = stats::setNames("solid", CEN_EXP_LAB), name = NULL) +
-    ggplot2::geom_vline(data = ref, ggplot2::aes(xintercept = r, colour = ds), linetype = "dashed", linewidth = 0.3, show.legend = FALSE) +
-    ggplot2::geom_segment(ggplot2::aes(x = 100 * lo, xend = 100 * hi, y = yy, yend = yy, colour = ds, alpha = a), linewidth = 0.3) +
-    ggplot2::geom_point(ggplot2::aes(100 * share, yy, colour = ds, size = n, alpha = a), shape = 16) +
-    ggplot2::scale_alpha_identity() +
-    scale_size_n(range = c(0.6, 1.9)) +
-    ggplot2::scale_colour_manual(values = cols, name = NULL) +
-    ggplot2::scale_y_continuous(breaks = seq_along(levels(y$cell_type)), labels = .cen_lab(levels(y$cell_type)), expand = ggplot2::expansion(add = 0.5)) +
-    ggplot2::scale_x_continuous(limits = c(0, 100), breaks = c(0, 50, 100), expand = ggplot2::expansion(add = c(2, 6))) +
-    ggplot2::facet_grid(grp ~ ., scales = "free_y", space = "free_y") +
-    ggplot2::guides(colour = ggplot2::guide_legend(order = 1, override.aes = list(shape = 16, linewidth = 0, size = 1.3)),
-                    size = ggplot2::guide_legend(order = 2, override.aes = list(colour = house_col("mark_dark"), shape = 16)),
-                    linetype = ggplot2::guide_legend(order = 3)) +
-    ggplot2::labs(x = "neurons with cytoneme (%)", y = NULL) +
     theme_house() +
-    ggplot2::theme(legend.position = "bottom", legend.box = "vertical", legend.spacing.y = grid::unit(0, "pt"), legend.margin = ggplot2::margin(0, 0, 0, 0), panel.spacing.y = grid::unit(5, "pt"), strip.text.y.right = ggplot2::element_text(angle = -90, face = "plain"))
+    ggplot2::theme(plot.margin = ggplot2::margin(14, 6, 2, 2))
 }
 
-
-#' Build the census panels: 3d (same stem and slot as the score panel it replaces, cell_dcv_v4_cytoneme_score_combined, 6/28)
-#' and the S11 rank panel (cell_dcv_s11_cytoneme_survey_rank_combined, 13/24), with sidecars.
-# cargo-matched comparison: among neurons with >= 1 soma process,
-# DCV-rich-type vs non-DCV-rich reference (named types out), logistic pos ~ rich + log1p(soma-window NP-DCVs) + log(process length)
-.cen_cargo_or <- function(ds) {
-  d <- .cen_neurons(ds)
-  d <- d[d$n_proc >= 1 & d$group %in% c("rich", "reference"), ]
-  d$rich <- d$group == "rich"
-  m0 <- stats::glm(pos ~ rich, stats::binomial, d)
-  m <- stats::glm(pos ~ rich + log1p(n_np_window) + log(len_total_um), stats::binomial, d)
-  ci <- exp(stats::confint.default(m)["richTRUE", ])
-  sprintf("%s %s neurons (%s rich, %s reference): raw OR %.2f; adjusted OR %.2f [%.2f, %.2f], P = %.2g", toupper(ds),
-          format(nrow(d), big.mark = ","), format(sum(d$rich), big.mark = ","), format(sum(!d$rich), big.mark = ","),
-          exp(stats::coef(m0)[["richTRUE"]]), exp(stats::coef(m)[["richTRUE"]]), ci[1], ci[2], summary(m)$coefficients["richTRUE", 4])
+.cyt_density_lines <- function(A, top) {
+  f1 <- function(x) sprintf("%.1f%%", 100 * x); big <- function(v) format(v, big.mark = ",", trim = TRUE); I <- A$info; D <- toupper(A$ds)
+  c(sprintf("%s population: %s neurons of the cytoneme survey (primary neurite found, typed, not afferent). Census measured %s (%s); %s named-type neurons carry weight 0 (chosen, not sampled).",
+            D, big(I$population), big(sum(I$status[names(I$status) == "ok"])), paste(names(I$status), I$status, collapse = ", "), big(I$n_named)),
+    sprintf("%s weights: all-of-rich-types stratum %s neurons in the cohort, weight %.2f per measured neuron; random stratum %s neurons in the population, weight %.2f. %s neurons in the share; %s with a positive cell body NP-DCV density in the bins and the fit (%s without one).",
+            D, big(I$n_rich_pop), I$w_rich, big(I$n_pool), I$w_ref, big(A$n_used), big(A$n_used_dens), big(A$n_no_dens)),
+    sprintf("%s share of all neurons with a cytoneme (>= %d NP-DCVs on one cell body process): %s (95%% CI %s-%s).", D, A$k, f1(A$all[["share"]]), f1(A$all[["lo"]]), f1(A$all[["hi"]])),
+    sprintf("%s lowest tenth of cell body NP-DCV density %s (%s-%s); lower half %s (%s-%s); highest tenth %s (%s-%s).", D, f1(A$low[["share"]]), f1(A$low[["lo"]]), f1(A$low[["hi"]]),
+            f1(A$half[["share"]]), f1(A$half[["lo"]]), f1(A$half[["hi"]]), f1(A$high[["share"]]), f1(A$high[["lo"]]), f1(A$high[["hi"]])),
+    sprintf("%s the cytoneme call counts NP-DCVs, so a denser cell body passes it more easily. Any cell body process (no NP-DCV condition): %s of neurons (weighted; 95%% CI %s-%s), Spearman with the density percentile %.2f (sampled neurons). Among %s neurons with a process, NP-DCVs per um of process against cell body NP-DCV density, Spearman %.2f. (Any-process shares are not compared across connectomes: mesh and segmentation differ.)",
+            D, f1(A$any_proc[["share"]]), f1(A$any_proc[["lo"]]), f1(A$any_proc[["hi"]]), A$any_proc_rho, big(A$load_n), A$load_rho),
+    sprintf("%s weighted logistic fit, cytoneme ~ log10(cell body NP-DCV density): odds ratio per 10-fold density %.1f (95%% CI %.1f-%.1f; sandwich SE), P = %.2g, n = %s neurons.",
+            D, A$or, A$or_lo, A$or_hi, A$or_p, big(A$n_used_dens)),
+    sprintf("%s cell types with >= %d measured neurons (pooled to cell types): Spearman rho of the share with a cytoneme against the type's median cell body NP-DCV density %.2f (P = %.2g, n = %d types). Types sampled in depth are DCV-rich or named, so this range is narrower than the neuron-level one.",
+            D, CYT_TOP_MIN_N, A$type_rho, A$type_rho_p, A$type_rho_n),
+    sprintf("Top types (>= %d measured neurons and >= %.0f%% with a cytoneme in BOTH connectomes): %s.", CYT_TOP_MIN_N, 100 * CYT_TOP_MIN_SHARE,
+            paste(sprintf("%s BANC %d/%d, FAFB %d/%d", top$cell_type, top$n_pos_banc, top$n_banc, top$n_pos_fafb, top$n_fafb), collapse = "; ")))
 }
+
+#' Build Figure 3C (BANC) and its FAFB twin on S9A, with sidecars. Old stems retired 2026-12-06:
+#' the type rankings against an expectation from cell body NP-DCVs (Figure 3C and S9A until then).
 build_census_panels <- function() {
-  L <- file.path("figures", "figure_3", "links"); H_SC <- 2.2 / 0.625
-  S <- .cen_summary(); TF <- .cen_types("fafb"); TB <- .cen_types("banc")
-  f1 <- function(x) sprintf("%.0f%%", 100 * x)
-  ci <- function(v) sprintf("%s (95%% CI %s-%s)", f1(v[1]), f1(v[2]), f1(v[3]))
+  L <- file.path("figures", "figure_3", "links")
+  A <- list(banc = cyt_density_analysis("banc"), fafb = cyt_density_analysis("fafb"))
+  # threshold robustness: the same trend at >= 1 and at the stricter cut (settings/cytoneme_definition.csv robust_np)
+  K <- lapply(c(banc = "banc", fafb = "fafb"), function(d) lapply(c(k1 = 1, kr = CYT_ROBUST_NP), function(k) cyt_density_analysis(d, k)))
+  f1 <- function(x) sprintf("%.1f%%", 100 * x)
+  krob <- unlist(lapply(names(K), function(d) sprintf("%s threshold robustness (lower half / highest tenth / all neurons): >= 1 NP-DCV %s / %s / %s; >= %d (definition) %s / %s / %s; >= %d %s / %s / %s; odds ratio per 10-fold density %.1f / %.1f / %.1f.",
+    toupper(d), f1(K[[d]]$k1$half[["share"]]), f1(K[[d]]$k1$high[["share"]]), f1(K[[d]]$k1$all[["share"]]), CYT_MIN_NP,
+    f1(A[[d]]$half[["share"]]), f1(A[[d]]$high[["share"]]), f1(A[[d]]$all[["share"]]), CYT_ROBUST_NP,
+    f1(K[[d]]$kr$half[["share"]]), f1(K[[d]]$kr$high[["share"]]), f1(K[[d]]$kr$all[["share"]]), K[[d]]$k1$or, A[[d]]$or, K[[d]]$kr$or)))
+  top <- cyt_top_types(A$banc, A$fafb)
   rule <- paste(.cyt_gal_rule_txt()[2:8], collapse = " ")
-  rule <- sub("^.*Soma processes from the MESH", "Soma processes from the MESH", rule)
-  rule <- sub("(is excluded\\.).*$", "\\1", rule)
-  nm <- function(T, ds) { x <- T[T$cell_type %in% CEN_NAMED, ]; x <- x[order(-x$share), ]
-    paste(sprintf("%s %s %d/%d (%s-%s; median processes %g)", toupper(ds), .cen_lab(x$cell_type), x$n_pos, x$n, f1(x$lo), f1(x$hi), x$med_proc), collapse = "; ") }
-  ab <- S$fafb_banc
+  if (!grepl("Cell body processes from the MESH", rule, fixed = TRUE)) stop("build_census_panels: .cyt_gal_rule_txt() no longer says 'Cell body processes from the MESH'")
+  rule <- sub("^.*Cell body processes from the MESH", "Cell body processes from the MESH", rule); rule <- sub("(is excluded\\.).*$", "\\1", rule)
   common <- c(
-    "Census (ASB 2026-11-13: describe, not test; replaces the matched-neighbour score): python/cytonemes/cytoneme_mesh_census.py on O2 (16 parts, short; neurons new to the cohort after the NP-DCV threshold switch measured 2026-11-28, SLURM 61073648 / 61073650 / 61075273), meshes FAFB FlyWire v783 precomputed / BANC graphene (CAVE token); cohort R/analysis/cytoneme_census_cohort.R: every neuron of the DCV-rich types the survey scored (paper rule: type median soma NP-DCV density > the dataset threshold), a non-DCV-rich reference sample of the same size (random neurons of the other types, seed 20261113), and up to 150 neurons of each named non-rich type.",
-    paste("Mesh rule (python/cytonemes/cytoneme_mesh_processes.py):", paste(rule, collapse = " ")),
-    sprintf("NP-DCVs: the survey's final-chain NP table (d <= 6 um past R_surf), each on the nearest neuron mesh vertex (<= 1 um). A cytoneme is a soma process carrying >= %d NP-DCVs (ASB 2026-11-29; settings/cytoneme_definition.csv; was >= 1); a neuron is positive when >= 1 of its soma processes is a cytoneme. Process rows de-duplicated on (id, proc) (neurons measured in two parts; FAFB %s, BANC %s duplicate rows). Share per type with 95%% Wilson CI.",
-            CYT_MIN_NP, format(S$fafb$n_proc_dup_dropped, big.mark = ","), format(S$banc$n_proc_dup_dropped, big.mark = ",")),
-    sprintf("Robustness (>= %d NP-DCVs on one soma process): DCV-rich-type neurons %s positive, non-DCV-rich reference %s (FAFB); %s vs %s (BANC).",
-            CYT_ROBUST_NP, ci(unlist(S$fafb$rich_share_robust)), ci(unlist(S$fafb$ref_share_robust)), ci(unlist(S$banc$rich_share_robust)), ci(unlist(S$banc$ref_share_robust))),
-    sprintf("FAFB: %s neurons measured (%s); DCV-rich-type neurons %s positive; non-DCV-rich reference %s positive (%s neurons); median soma processes per neuron %g (rich) vs %g (reference); median process length %.2f um.",
-            format(S$fafb$n_ok, big.mark = ","), paste(names(S$fafb$status), unlist(S$fafb$status), collapse = ", "), ci(unlist(S$fafb$rich_share)),
-            ci(unlist(S$fafb$ref_share)), format(S$fafb$ref_neurons, big.mark = ","), S$fafb$rich_med_proc, S$fafb$ref_med_proc, S$fafb$proc_len_median_um),
-    sprintf("BANC: %s neurons measured (%s); DCV-rich-type neurons %s positive; non-DCV-rich reference %s positive (%s neurons); median soma processes per neuron %g (rich) vs %g (reference); median process length %.2f um.",
-            format(S$banc$n_ok, big.mark = ","), paste(names(S$banc$status), unlist(S$banc$status), collapse = ", "), ci(unlist(S$banc$rich_share)),
-            ci(unlist(S$banc$ref_share)), format(S$banc$ref_neurons, big.mark = ","), S$banc$rich_med_proc, S$banc$ref_med_proc, S$banc$proc_len_median_um),
-    if (!is.null(ab)) sprintf("FAFB-BANC: %d types measured in both; Spearman rho of the positive share %.2f (P = %.2g), weighted by min(n) %.2f; types with >= 4 neurons in both: %d, rho %.2f.",
-                              ab$n_types, ab$rho, ab$p, ab$rho_w, ab$n_types_ge4, ab$rho_ge4) else "FAFB-BANC: not available.",
-    paste("Named types:", nm(TF, "fafb"), "|", nm(TB, "banc")),
-    paste("Joined labels on 3c (FAFB) drawn at the pooled share of the members' neurons (sum positive / sum measured), placed in the ranking where that share falls; the expected share of a label pools the same way (neuron-weighted mean of the members' neuron expectations, lines below):",
-          local({ x <- TF[TF$cell_type %in% CEN_NAMED, ]; x$g <- fig3_label(x$cell_type); x <- x[order(-x$share, -x$n), ]; x$rank <- NA; x$col <- NA
-            P <- .cen_named_pooled(x, TF[order(-TF$share, -TF$n), ]); P <- P[grepl("\\+", P$members), ]
-            paste(sprintf("%s (%s) %d/%d = %s", P$g, P$members, P$n_pos, P$n, f1(P$share)), collapse = "; ") })),
-    paste0("Cargo-matched expectation (review 2026-11-20, 2.1): among neurons with >= 1 soma process, odds of a cytoneme (>= ", CYT_MIN_NP, " NP-DCVs), DCV-rich-type vs non-DCV-rich reference, ",
-           "logistic pos ~ rich + log1p(soma-window NP-DCVs, n_np_window) + log(total process length): ", .cen_cargo_or("fafb"), "; ", .cen_cargo_or("banc"),
-           ". Most of the raw rich-vs-reference difference is the soma-window NP-DCV count."),
-    "Cargo-matched expectation (drawn: 3c grey curve = centred running mean of the per-type expectation over the types of >= 3 neurons, window 10% of those types (half windows at the two ends); S10a grey tick per type and dataset): each rich-type / named neuron's chance of a positive soma process if it behaved like a non-DCV-rich reference neuron with the same soma-window NP-DCV count and process length (R/figures/panels_cytoneme_survey.R .cen_expected).",
-    .cen_expected_lines("fafb"), .cen_expected_lines("banc"),
-    .cen_expected_lines("fafb", CYT_ROBUST_NP), .cen_expected_lines("banc", CYT_ROBUST_NP),
-    sprintf("EM-proof rule: a named type whose S11 EM-proof check failed (data/derived/cytoneme_em_proof/em_proof_scores.csv, junction STOPPED) keeps its row, marked with a dagger; legend \"dagger, unresolved at EM; possible merge (Figure S11)\". Marked: %s.", paste(.cyt_em_failed(), collapse = ", ")),
-    N_KEY_TXT)
-  save_panel(panel_census_rank_main("fafb"), "cell_dcv_v4_cytoneme_score_combined", house_w(11 / 28 * PAGE_W), H_SC + 0.9, fig = "figure_3", h_main = H_SC)   # 11/28 (Figure 3c, row 1 = a 5.5 | b 5.5 | c 11 | d 6)
-  write_stat_sidecar(file.path(L, "cell_dcv_v4_cytoneme_score_combined"),
-    "Soma processes carrying NP-DCVs, by cell type: mesh-based census (FAFB)",
-    c("Producer: R/figures/panels_cytoneme_survey.R panel_census_rank_main (Figure 3c, 11/28; the stem is the old score panel's).",
-      sprintf("Panel: every measured FAFB type (DCV-rich types and the named ones), ranked by its share of neurons with >= 1 cytoneme (soma process carrying >= %d NP-DCVs); size / opacity = neurons (types with >= 3 neurons); types with 1-2 neurons small and pale (they can only sit at 0, 50 or 100%%; all drawn, no inclusion floor); band = non-DCV-rich reference (95%% CI of its pooled share), dashed line = its share; named: positive controls (SIFa = DNc01 + DNc02, s-LNv = s-LNv_a + s-LNv_b, each one point at the pooled share of its members' neurons) and the 3d tiles (KCg-m, OCC02b, Dm20), IbSpsP with its dagger.", CYT_MIN_NP),
-      common), table = TF[order(-TF$share), ])
-  # S11(a), 12/24 x 2.1 in slot
-  save_panel(panel_census_rank_s11(), "cell_dcv_s11_cytoneme_survey_rank_combined", house_w(12 / 24 * PAGE_W), 2.1 / 0.625, fig = "figure_3", h_main = 2.1 / 0.625)
-  write_stat_sidecar(file.path(L, "cell_dcv_s11_cytoneme_survey_rank_combined"),
-    "Soma processes carrying NP-DCVs: mesh-confirmed types, SIFa and clock neurons, both connectomes (mesh-based census)",
-    c("Producer: R/figures/panels_cytoneme_survey.R panel_census_rank_s11 (ASB 2026-11-13: matches the new 3d; the matched-null diamonds are gone).",
-      sprintf("Dot = share of the type's measured neurons with >= 1 cytoneme (soma process carrying >= %d NP-DCVs; 95%% Wilson CI; size = neurons) per dataset; dashed = the dataset's non-DCV-rich reference share. Groups as before (mesh-check verdicts of the DCV screen). Types with 1-2 neurons in a dataset drawn pale (as in 3d); none dropped. Dagger: failed the S11 EM-proof check (IbSpsP).", CYT_MIN_NP),
-      common), table = rbind(transform(TF, dataset = "fafb"), transform(TB, dataset = "banc")))
-  invisible(TRUE)
+    "Census: python/cytonemes/cytoneme_mesh_census.py on O2 (meshes FAFB FlyWire v783 / BANC v888); cohort R/analysis/cytoneme_census_cohort.R. Analysis: R/analysis/cytoneme_density.R.",
+    paste("Mesh rule (python/cytonemes/cytoneme_mesh_processes.py):", rule),
+    sprintf("A cytoneme is a cell body process carrying >= %d NP-DCVs (settings/cytoneme_definition.csv); a neuron has one when >= 1 of its processes is a cytoneme. Process rows de-duplicated on (id, proc).", CYT_MIN_NP),
+    "Density: cell body NP-DCV density (survey cell body DCV density x the neuron's NP share, R/startup/np_dcv_density.R); bins = 20 equal-percentile bins of the dataset's population; point x = the population's density at the bin's middle percentile; interval = 95% linearised (ratio estimator over the strata weights).",
+    "BANC meshes yield more processes than FAFB meshes, so shares compare within a connectome; the two connectomes agree in direction.",
+    .cyt_density_lines(A$banc, top), .cyt_density_lines(A$fafb, top), krob)
+  H3 <- 2.2 / 0.625; HS <- 2.1 / 0.625
+  save_panel(panel_cytoneme_density(A$banc), "cell_dcv_v4_cytoneme_density_banc", house_w(11 / 28 * PAGE_W), H3 + 0.9, fig = "figure_3", h_main = H3)
+  write_stat_sidecar(file.path(L, "cell_dcv_v4_cytoneme_density_banc"),
+    "Neurons with a cytoneme against cell body NP-DCV density (BANC)",
+    c("Producer: R/figures/panels_cytoneme_survey.R panel_cytoneme_density / build_census_panels (Figure 3C, 11/28).", common), table = A$banc$bins)
+  save_panel(panel_cytoneme_density(A$fafb), "cell_dcv_s11_cytoneme_density_fafb", house_w(12 / 24 * PAGE_W), HS + 0.9, fig = "figure_3", h_main = HS)
+  write_stat_sidecar(file.path(L, "cell_dcv_s11_cytoneme_density_fafb"),
+    "Neurons with a cytoneme against cell body NP-DCV density (FAFB)",
+    c("Producer: R/figures/panels_cytoneme_survey.R panel_cytoneme_density / build_census_panels (Figure S9A, 12/24; FAFB twin of Figure 3C).", common), table = A$fafb$bins)
+  invisible(A)
 }

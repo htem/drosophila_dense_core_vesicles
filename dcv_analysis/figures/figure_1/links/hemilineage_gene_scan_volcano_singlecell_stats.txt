@@ -1,10 +1,10 @@
 Whole-transcriptome scan against per-hemilineage DCV density
 ------------------------------------------------------------
-Date: 2026-11-09 22:04:07
+Date: 2026-12-06 20:24:31
 
-7,290 genes x 32 VNC hemilineages. Spearman rho vs BANC median soma DCV DENSITY
+7,290 genes x 32 VNC hemilineages. Spearman rho vs BANC median cell body DCV DENSITY
 (density, not count: mean_cp10k is already normalised by library size, which tracks
-cell volume, so pairing it with a count imports soma size.
+cell volume, so pairing it with a count imports cell body size.
 The gene family is the 7,290 clearing the
 detection floor of >=5% of cells in >=half the hemilineages, not all 19,310.)
 p is analytic (t-approximation on n-2 df) so that BH runs over the WHOLE family; a

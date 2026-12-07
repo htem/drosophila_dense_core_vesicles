@@ -32,16 +32,17 @@ def wspearman(x, y, w):
 
 
 def cutoffs(repo_root):
-    """min_np and robust_np from settings/cytoneme_definition.csv (the one place the cytoneme cutoff is set)."""
+    """min_np, robust_np and the process rule (min_length_um, min_radius_um) from settings/cytoneme_definition.csv, the one place
+    they are set (R/analysis/cytoneme_density.R cyt_census_processes() applies the same process rule)."""
     c = pd.read_csv(os.path.join(repo_root, "settings", "cytoneme_definition.csv")).set_index("key")["value"]
-    return int(c["min_np"]), int(c["robust_np"])
+    return int(c["min_np"]), int(c["robust_np"]), float(c["min_length_um"]), float(c["min_radius_um"])
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--parts"); ap.add_argument("--merged", action="store_true")
     ap.add_argument("--out", required=True); a = ap.parse_args()
     if not a.merged and not a.parts: ap.error("give --parts <dir> or --merged")
-    min_np, robust_np = cutoffs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    min_np, robust_np, min_len, min_r = cutoffs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
     print(f"cytoneme = soma process with >= {min_np} NP-DCVs (robustness line at >= {robust_np})")
     os.makedirs(a.out, exist_ok=True); summ = {}; T = {}
     for ds in ("fafb", "banc"):
@@ -61,15 +62,22 @@ def main():
             if len(P): P.to_csv(os.path.join(a.out, f"census_processes_{ds}.csv.gz"), index=False)
         n_dup = int(P.duplicated(["id", "proc"]).sum()); P = P.drop_duplicates(["id", "proc"])
         print(f"{ds}: {n_dup:,} duplicate (id, proc) process rows dropped (neurons measured in two parts); {len(P):,} processes")
-        ok = N[N.status == "ok"].copy(); ok["anyp"] = ok.n_proc > 0
+        # check: the neuron table's process columns are sums over the process table (before the rule below)
+        ok = N[N.status == "ok"].copy()
+        agree = float(((ok.id.map(P.groupby("id").n_np.max()).fillna(0) >= 1) == (ok.n_proc_np > 0)).mean())
+        print(f"{ds}: process-table >= 1 NP-DCV flag agrees with census_neurons n_proc_np for {agree:.4%} of neurons")
+        if agree < 0.99: print(f"WARNING: {ds} process / neuron tables disagree for {1 - agree:.2%} of neurons -- check the inputs")
+        # the paper's process rule: length_um >= min_length_um and r_eq_um >= min_radius_um; per-neuron process columns recomputed from
+        # the filtered table (census_neurons_* holds them under the census's own rule)
+        n_all = len(P); P = P[(P.length_um >= min_len) & (P.r_eq_um >= min_r)]
+        print(f"{ds}: process rule length >= {min_len} um, r_eq >= {min_r} um keeps {len(P):,} of {n_all:,} processes")
+        ok["n_proc"] = ok.id.map(P.groupby("id").size()).fillna(0).astype(int)
+        ok["n_np_on_proc"] = ok.id.map(P.groupby("id").n_np.sum()).fillna(0)
+        ok["anyp"] = ok.n_proc > 0
         # per neuron: processes that are cytonemes (>= min_np NP-DCVs) and the most NP-DCVs on any one process
         ok["n_cyt"] = ok.id.map(P[P.n_np >= min_np].groupby("id").size()).fillna(0).astype(int)
         ok["max_np"] = ok.id.map(P.groupby("id").n_np.max()).fillna(0)
         ok["pos"] = ok.n_cyt > 0; ok["pos_robust"] = ok.max_np >= robust_np
-        # check: the process table reproduces the neuron table's >= 1 flag (it should, up to a neuron or two)
-        agree = float(((ok.max_np >= 1) == (ok.n_proc_np > 0)).mean())
-        print(f"{ds}: process-table >= 1 NP-DCV flag agrees with census_neurons n_proc_np for {agree:.4%} of neurons")
-        if agree < 0.99: print(f"WARNING: {ds} process / neuron tables disagree for {1 - agree:.2%} of neurons -- check the inputs")
         g = ok[ok.group != "reference"].groupby("cell_type")
         t = pd.DataFrame({"n": g.size(), "n_pos": g.pos.sum(), "n_any": g.anyp.sum(), "med_proc": g.n_proc.median(),
                           "med_proc_np": g.n_cyt.median(), "med_np_on_proc": g.n_np_on_proc.median(),
@@ -81,7 +89,7 @@ def main():
         rrp, rrl, rrh = wilson(ref.pos_robust.sum(), len(ref)); qrp, qrl, qrh = wilson(rich.pos_robust.sum(), len(rich))
         # reference by type: the share's spread across DCV-poor types (types with >= 5 measured neurons) for the band
         rt = ref.groupby("cell_type").pos.agg(["size", "mean"]); rt5 = rt[rt["size"] >= 5]
-        summ[ds] = dict(min_np=min_np, robust_np=robust_np, n_proc_dup_dropped=n_dup,
+        summ[ds] = dict(min_np=min_np, robust_np=robust_np, min_length_um=min_len, min_radius_um=min_r, n_proc_dup_dropped=n_dup,
                         status=N.status.value_counts().to_dict(), n_ok=int(len(ok)), n_types_measured=int(len(t)),
                         rich_neurons=int(len(rich)), rich_share=[float(qp), float(ql), float(qh)],
                         ref_neurons=int(len(ref)), ref_share=[float(rp), float(rl), float(rh)],

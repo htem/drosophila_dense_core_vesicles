@@ -8,7 +8,7 @@ ncols: 24
 content_type: text/csv
 id_columns: id
 description: 'BANC whole-cell DCV counts and densities by compartment, per neuron, all DCV classes. Input
-  to the BANC axonal cut for sensory cell types. Serves Figure 5a and Methods, "The DCV-rich threshold".
+  to the BANC axonal cut for sensory cell types. Serves Figure 4 and Methods, "The DCV-rich threshold".
   Producer: O2 cluster script banc_cell_compartments.py.'
 categories:
 - Data

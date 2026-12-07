@@ -1,6 +1,6 @@
 DCV-rich rate by region: two connectomes, the afferent cell model, and the dimm-switch rule
 -------------------------------------------------------------------------------------------
-Date: 2026-11-28 11:59:04
+Date: 2026-12-06 20:18:19
 
 THE RULE is the SWITCH TERM (amon alone and the processing trio are the alternatives)
 -- Nplp1 detected after thinning every atlas
@@ -37,7 +37,7 @@ EM measure and a transcriptome its rank agreement with DCV density is Z +0.22, p
 REGIONAL rate from a switch reporter; the cell-type question is a different one and this
 panel does not answer it.
 
-region           FAFB soma   FAFB aff.   BANC soma transcriptome      rho
+region         FAFB cell body   FAFB aff. BANC cell body transcriptome      rho
 optic lobe           1.3%       0.0%       2.7%         5.2%    +0.21
 central brain       20.1%      16.8%      17.9%        21.8%    +0.39
 nerve cord             --         --      12.9%        19.2%    +0.67
@@ -69,7 +69,7 @@ ONE OPTIC RATE (ASB, 2026-09-21). The optic DCV-rich rate existed in this pipeli
 four numbers -- 0.8% (FAFB census rule), 5.1% (BANC census rule), 6.1% (neuron-weighted
 over 525 named BANC types) and 9.2% (unweighted over the 40 types the transcriptome
 covers). The bar drawn and the rho printed under it were computed against different
-observed sets. Both soma bars are now the PER-NEURON rate on each connectome's own
+observed sets. Both cell body bars are now the PER-NEURON rate on each connectome's own
 threshold, from data/derived/single_cell/dcv_rich_region_rates.csv, which is the same quantity
 the rho's target uses. BANC is the reference connectome because it is the only one
 carrying all three regions, so brain, cord and optic share one threshold.
@@ -82,9 +82,9 @@ carrying all three regions, so brain, cord and optic share one threshold.
   set rather than a subset -- BANC's annotated counts sit below the scored-soma counts
   and FAFB's sit above them -- which is why it is not the bar here.
 
-DENOMINATORS. Soma bars: neurons with a scored somatic DCV density in that region
+DENOMINATORS. Cell body bars: neurons with a scored cell body DCV density in that region
   (BANC central_brain n=32,154; BANC optic_lobe n=74,968; BANC ventral_nerve_cord n=15,540; FAFB central_brain n=31,283; FAFB optic_lobe n=76,977).
-  Afferent bar: an UNWEIGHTED rate over sensory cell types -- an afferent soma is
+  Afferent bar: an UNWEIGHTED rate over sensory cell types -- an afferent cell body is
   peripheral, so the cell model calls a type rich, never an individual neuron.
   Transcriptome bar: cell-weighted over the cells deep enough to thin.
 

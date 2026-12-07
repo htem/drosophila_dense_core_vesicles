@@ -2,7 +2,11 @@
 """cytoneme_soma_contact_analysis.py -- tests, neighbourhoods and the type x type apposition matrix from the contact run
 (python/cytonemes/cytoneme_soma_contact.py). Runs locally; FAFB primary, BANC where run.
 
-PROBE GROUPS  cyt       mesh-confirmed soma processes (FAFB mesh check, incl. DNc01/DNc02)
+PROBE GROUPS  cyt       mesh-confirmed soma processes (FAFB mesh check, incl. DNc01/DNc02) that pass the paper's process rule:
+                        the mesh process holding most of their NP-DCVs is >= min_length_um long with equivalent radius
+                        >= min_radius_um (settings/cytoneme_definition.csv, read here at run time; geometry as the census
+                        measures it, O2 script process_geometry_fafb.csv from python/cytonemes/cytoneme_contact_process_geometry.py)
+              below_rule  mesh-confirmed processes that fail that rule (kept in probes_fafb.csv, in no test and no matrix)
               rejected  processes the mesh check called broad / primary / not_attached (same neurons)
               pn_own    proximal primary neurite (1-10 um past the surface) of the same mesh-checked neurons
               pn_match  the same cable of 1-2 neurons per source with no called process, other type, soma volume within
@@ -32,9 +36,19 @@ from scipy.sparse.csgraph import shortest_path
 from scipy.spatial import cKDTree
 
 OUT = "data/derived/cytoneme_contacts"
+IN = OUT                                       # the collected O2 tables and the matched list are always read from here
+# Sensitivity runs only (never the paper's tables): CYT_CONTACT_RULE=measured keeps a mesh-confirmed process unless its mesh
+# process was measured and fails a cut (processes on no mesh process stay in); =none applies no rule (the analysis as it was
+# before the rule). Such a run must write elsewhere: set CYT_CONTACT_OUT.
+RULE_MODE = os.environ.get("CYT_CONTACT_RULE", "census")
+if RULE_MODE not in ("census", "measured", "none"):
+    raise SystemExit(f"FATAL: CYT_CONTACT_RULE={RULE_MODE!r}; use census, measured or none")
+if RULE_MODE != "census":
+    OUT = os.environ.get("CYT_CONTACT_OUT") or sys.exit("FATAL: a sensitivity run (CYT_CONTACT_RULE) needs CYT_CONTACT_OUT")
 SV = "data/derived/cytoneme_survey"
 SEED = 20261111
 LOCAL_UM = 10.0
+RULE = {}   # the process rule as applied (cuts and counts), written into tests_fafb.json
 VIGNETTE = {"720575940643031240": "right", "720575940623486090": "left"}   # CB2919 roots of curated states 1 and 2
 
 
@@ -68,16 +82,44 @@ def main(dirs):
     mc["pid"] = mc.id + "_p" + mc.proc.astype(str)
     verdict = mc.set_index("pid").verdict
     matched = pd.read_csv("o2in/matched_fafb.csv", dtype={"id": str, "src": str}) if os.path.exists("o2in/matched_fafb.csv") else \
-        pd.read_csv(f"{OUT}/matched_fafb.csv", dtype={"id": str, "src": str})
+        pd.read_csv(f"{IN}/matched_fafb.csv", dtype={"id": str, "src": str})
     pr = read_runs(dirs, "probes_fafb"); mt = read_runs(dirs, "matched_fafb"); ca = read_runs(dirs, "called_fafb")
     S = pd.concat([pr["summary"], mt["summary"]], ignore_index=True)
     Q = pd.concat([pr["pairs"], mt["pairs"]], ignore_index=True)
+
+    # the paper's process rule on the mesh-confirmed processes: length and equivalent radius of the mesh process that holds most
+    # of the process's NP-DCVs (census geometry, measured on O2), against the two cuts of settings/cytoneme_definition.csv
+    cdef = pd.read_csv("settings/cytoneme_definition.csv").set_index("key").value
+    min_len, min_rad = float(cdef["min_length_um"]), float(cdef["min_radius_um"])
+    fgeo = f"{IN}/o2/process_geometry_fafb.csv"
+    if not os.path.exists(fgeo):
+        raise SystemExit(f"FATAL: {fgeo} absent (python/cytonemes/cytoneme_contact_process_geometry.py on O2): the process rule cannot be applied")
+    geo = pd.read_csv(fgeo, dtype={"pid": str, "id": str}).set_index("pid")
+    conf = verdict.index[verdict.eq("confirmed")]
+    lost = [p for p in conf if p not in geo.index or geo.status[p] != "ok"]
+    if lost:
+        raise SystemExit(f"FATAL: {len(lost)} mesh-confirmed processes have no measured geometry in {fgeo}: {lost[:5]}")
+    rule_ok = (geo.mesh_proc >= 0) & (geo.length_um >= min_len) & (geo.r_eq_um >= min_rad)
+    if RULE_MODE == "measured":
+        rule_ok = rule_ok | (geo.mesh_proc < 0)
+    elif RULE_MODE == "none":
+        rule_ok = rule_ok | True
+    if RULE_MODE != "census":
+        print(f"WARNING: SENSITIVITY RUN, CYT_CONTACT_RULE={RULE_MODE}: not the paper's process rule; writing to {OUT}", flush=True)
+    gc = geo.loc[conf]
+    RULE.update(mode=RULE_MODE, min_length_um=min_len, min_radius_um=min_rad, n_confirmed=int(len(gc)), n_on_no_mesh_process=int((gc.mesh_proc < 0).sum()),
+                n_below_length=int(((gc.mesh_proc >= 0) & (gc.length_um < min_len)).sum()),
+                n_below_radius=int(((gc.mesh_proc >= 0) & (gc.length_um >= min_len) & (gc.r_eq_um < min_rad)).sum()),
+                n_pass=int(rule_ok[conf].sum()))
+    print("process rule on mesh-confirmed processes:", RULE, flush=True)
 
     def group(row):
         if row.pid.endswith("_pn"):
             return "pn_match" if row.pid in mpn else "pn_own"
         v = verdict.get(row.pid, "")
-        return "cyt" if v == "confirmed" else ("rejected" if v in ("broad", "primary", "not_attached") else "other")
+        if v == "confirmed":
+            return "cyt" if bool(rule_ok.get(row.pid, False)) else "below_rule"
+        return "rejected" if v in ("broad", "primary", "not_attached") else "other"
     mpn = set(matched.id + "_pn")
     S["group"] = S.apply(group, axis=1)
     src_of = dict(zip(matched.id, matched.src))
@@ -85,6 +127,8 @@ def main(dirs):
     S["source_type"] = S.source.map(meta.cell_type)
     S["cell_type"] = S.root.map(meta.cell_type); S["side"] = S.root.map(meta.side)
     S["verdict"] = S.pid.map(verdict)
+    for c in ("mesh_proc", "length_um", "r_eq_um"):
+        S["rule_" + c] = S.pid.map(geo[c])
     ok = S.status.eq("ok") & (S.length_um > 0)
     S["frac_soma"] = np.where(ok, S.contact_soma_um / S.length_um, np.nan)
     S["frac_any"] = np.where(ok, S.contact_any_um / S.length_um, np.nan)
@@ -193,7 +237,8 @@ def paired(a, b, f):
 def tests(R):
     S, Q, L, meta = R["S"], R["Q"], R["L"], R["meta"]
     G = S[S.status.eq("ok") & (S.length_um > 0)]
-    T = {"coverage": {g: int(n) for g, n in G.group.value_counts().items()},
+    T = {"process_rule": dict(RULE),
+         "coverage": {g: int(n) for g, n in G.group.value_counts().items()},
          "status": {k: int(v) for k, v in S.status.value_counts().items()}}
     T["by_group_median"] = G.groupby("group")[["length_um", "frac_soma", "n_soma_nbrs", "nbrs_per_um"]].median().round(4).to_dict()
     # 1. apposition: cytoneme vs own primary neurite (paired by neuron), vs matched neurons' neurite, vs rejected processes

@@ -54,7 +54,9 @@ from scipy.spatial import cKDTree
 from scipy.stats import wilcoxon
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DET = os.path.join(REPO, "data/fafb/fafb_783_cell_dcv_v2_detections.parquet")
+# the NP-only FAFB table: env A5_DET (O2 script npdcv/run_all.sh passes np_dcv_table("fafb"), the triage NP-DCV call), else the
+# checkout's table, which is NP-only only inside a run worktree that links it (O2 script fig3_np_rebuild.sh)
+DET = os.environ.get("A5_DET") or os.path.join(REPO, "data/fafb/fafb_783_cell_dcv_v2_detections.parquet")
 SYN = os.path.join(REPO, "data/fafb/fafb_783_synapses.parquet")
 REF = os.path.join(REPO, "data/derived/presynapse/cell_dcv_extrasynaptic_per_neuron.csv")
 SWC = os.path.join(REPO, "data/fafb/swc_cache")
@@ -84,6 +86,8 @@ _G = {}
 
 def read_swc(path):
     w = np.loadtxt(path, comments="#", ndmin=2)
+    from common.swc_prune import prune_table                # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+    w = prune_table(w)
     node, lab, xyz, rad, par = (w[:, 0].astype(np.int64), w[:, 1].astype(int), w[:, 2:5],
                                 w[:, 5].astype(float), w[:, 6].astype(np.int64))
     idx = {n: i for i, n in enumerate(node)}
@@ -465,7 +469,11 @@ def main():
     print(f"pooled euclidean 1um share {pooled:.4f} vs reference {pooled_ref:.4f}; "
           f"detections {chk.n_dcv.sum():,} vs {chk.n_dcv_ref.sum():,}", flush=True)
     if abs(pooled - pooled_ref) > 2e-3:
-        sys.exit("FATAL: not the manuscript's pool")
+        if os.environ.get("A5_DET"):   # another detection table (the NP-DCV call): the reference pool does not apply
+            print(f"WARNING: the pooled share differs from the reference table's ({pooled:.4f} vs {pooled_ref:.4f}); "
+                  f"expected, because A5_DET names another detection table", flush=True)
+        else:
+            sys.exit("FATAL: not the manuscript's pool")
     rows = rows.merge(meta.rename(columns={"fafb_783_id": "root_783"}), on="root_783", how="left")
     sfx = a.suffix
     rows.to_csv(os.path.join(RV, f"presynapse/offsyn_cutoff_per_neuron{sfx}.csv"), index=False)

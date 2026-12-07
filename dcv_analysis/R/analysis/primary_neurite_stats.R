@@ -12,11 +12,12 @@
 #
 # 1 TRANSIT LOAD (per neuron, then per cell type, >= 3 neurons; geometric means)
 #     pn_density     NP-DCVs per um of primary neurite
-#     arbor_density  NP-DCVs outside soma zone and primary neurite / cable outside the primary neurite (total - PN)
+#     arbor_density  NP-DCVs outside the cell-body zone and primary neurite / cable outside both (cable_um_arbor - PN;
+#                    R/startup/arbor_cable.R). arbor_density_whole and turnover_whole use the whole-skeleton cable instead.
 #     turnover       pn_density / arbor_density (relative transit load per unit of arbour stock; a static count is
 #                    flux x residence time, so this is RELATIVE across types, not a rate)
-#     demand         own presynapse rows (n_pre) and n_pre per um of total cable; neurons with 0 rows dropped (FAFB gap)
-#   Spearman across types: pn vs arbor density; turnover vs demand (count, density); partial on log10 total cable.
+#     demand         own presynapse rows (n_pre) and n_pre per um of cable outside the cell-body zone; neurons with 0 rows dropped (FAFB gap)
+#   Spearman across types: pn vs arbor density; turnover vs demand (count, density); partial on log10 of that cable.
 #   Reproducibility: FAFB vs BANC type medians matched on fafb_cell_type; left vs right within each dataset.
 # 2 PACKET GEOMETRY ALONG THE NEURITE (packets of trunk_pn_packets_<ds>.csv.gz)
 #   Within neuron (>= 4 packets): Spearman of extent, NP-DCVs per packet and successive spacing with distance from the
@@ -46,15 +47,18 @@
 #   value if >= 60% of neurons, else mixed) FAFB vs BANC: share agreeing and Cohen's kappa; the named types listed.
 #
 #   Rscript R/analysis/primary_neurite_stats.R
-# Inputs (data/derived/neurite_trunk/): trunk_neurons_pn_<ds>.csv, trunk_waves_pn_<ds>.csv, trunk_pn_packets_<ds>.csv.gz,
+# Inputs: data/derived/compartment/compartment_measure_<ds>.csv.gz (cable outside the cell-body zone); (data/derived/neurite_trunk/): trunk_neurons_pn_<ds>.csv, trunk_waves_pn_<ds>.csv, trunk_pn_packets_<ds>.csv.gz,
 #   trunk_waves_packets_pn_<ds>.csv.gz; data/cache/primary_neurite/<ds>/trunk_cable_<ds>.parquet and pn_appearance_<ds>.csv.gz
 #   (O2 copies; regenerate from $DCV_SSL_DATA1/f3r_trunk/<ds>_pn); data/banc/banc_888_annotations_cache.feather.
 # Writes data/derived/neurite_trunk/pn_*.csv and pn_packet_stats.txt.
 
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
+source("R/startup/arbor_cable.R")
+source("R/startup/skeleton_source.R")
 set.seed(20261110)
 DER <- "data/derived/neurite_trunk"; CACHE <- "data/cache/primary_neurite"
-DSS <- c("fafb", "banc"); MIN_TYPE <- 3L; MIN_TYPE_TRANSIT <- 1L;   # transit: no type floor; SHIFT_UM <- 10; N_SHIFT <- 50L; N_BOOT <- 200L; N_PERM <- 99L; CAP_N <- 60L
+DSS <- c("fafb", "banc"); MIN_TYPE <- 3L; MIN_TYPE_TRANSIT <- 1L   # transit: no type floor
+SHIFT_UM <- 10; N_SHIFT <- 50L; N_BOOT <- 200L; N_PERM <- 99L; CAP_N <- 60L
 SEC_NM <- c(fafb = 40, banc = 45)
 NAMED <- c("m_NSC_DILP", "m_NSC_DH44", "l_NSC_CRZ", "l_NSC_DH31", "DNc01", "DNc02", "s-LNv_b", "l-LNv", "DN1a", "EPG",
            "lLN1_bc", "lLN2X12", "Dm3q")
@@ -81,18 +85,28 @@ type_key <- function(N, ds) {
 # ============================================================================================ 1. transit load
 NEU <- rbindlist(lapply(DSS, function(ds) {
   N <- fread(file.path(DER, sprintf("trunk_neurons_pn_%s.csv", ds)), colClasses = c(id = "character"))[cohort == TRUE]
+  # arbour density over cable outside the cell-body zone (R/startup/arbor_cable.R); n_np_arbour and the trunk already are outside it.
+  # The whole-skeleton versions stay beside them (arbor_density_whole, turnover_whole).
+  N <- arbor_join(N, ds, "primary-neurite cohort neurons")
   N[, `:=`(dataset = ds, pn_density = density_per_um,
-           arbor_density = (n_np_arbour - n_np_trunk) / (total_cable_um - trunk_len_um),
-           pre_density = n_pre / total_cable_um)]
-  N[, turnover := pn_density / arbor_density]
+           arbor_density = (n_np_arbour - n_np_trunk) / (cable_um_arbor - trunk_len_um),
+           arbor_density_whole = (n_np_arbour - n_np_trunk) / (total_cable_um - trunk_len_um),
+           pre_density = n_pre / cable_um_arbor)]
+  N[!(cable_um_arbor - trunk_len_um > 0), arbor_density := NA_real_]
+  N[, `:=`(turnover = pn_density / arbor_density, turnover_whole = pn_density / arbor_density_whole)]
   N <- type_key(N, ds)
-  N[, .(dataset, id, type, super_class, side, trunk_len_um, total_cable_um, n_np_trunk, n_np_arbour, n_pre, pn_density,
-        arbor_density, turnover, pre_density)]
+  N[, .(dataset, id, type, super_class, side, trunk_len_um, cable_um_arbor, total_cable_um, n_np_trunk, n_np_arbour, n_pre, pn_density,
+        arbor_density, turnover, pre_density, arbor_density_whole, turnover_whole)]
 }), fill = TRUE)
+# SKELETON USE RULE (R/startup/skeleton_source.R): turnover and arbour density are whole-cable measures, so BANC neurons whose
+# skeleton is for cell-body / whole-cell measures only, or whose cable is more than 5x the L2 cable (comb fill), leave here.
+NEU <- skeleton_use_drop(NEU, "whole_cable", type_col = "type", what = "primary-neurite transit")
+put("transit", "banc_skeleton_use_excluded", attr(NEU, "skeleton_excluded")$n_neurons, skeleton_use_line(NEU))
 fwrite(NEU, outp("pn_transit_per_neuron.csv"))
 TT <- NEU[is.finite(turnover) & turnover > 0, .(n = .N, n_left = sum(side == "left", na.rm = TRUE), n_right = sum(side == "right", na.rm = TRUE),
   pn_density = gm(pn_density), arbor_density = gm(arbor_density), turnover = gm(turnover),
-  n_pre = as.numeric(stats::median(n_pre[n_pre > 0])), pre_density = gm(pre_density[n_pre > 0]), total_cable_um = as.numeric(stats::median(total_cable_um)),
+  n_pre = as.numeric(stats::median(n_pre[n_pre > 0])), pre_density = gm(pre_density[n_pre > 0]), cable_um_arbor = as.numeric(stats::median(cable_um_arbor)),
+  total_cable_um = as.numeric(stats::median(total_cable_um)), turnover_whole = gm(turnover_whole),
   turnover_left = gm(turnover[side == "left"]), turnover_right = gm(turnover[side == "right"])), by = .(dataset, type, super_class)]
 TT <- TT[n >= MIN_TYPE_TRANSIT]
 wrho <- function(a, b, w) { ok <- is.finite(a) & is.finite(b) & is.finite(w); a <- rank(a[ok]); b <- rank(b[ok]); w <- w[ok]
@@ -106,13 +120,15 @@ for (ds in DSS) {
   put("transit", sprintf("%s_median_pn_density", ds), fmt(stats::median(N$pn_density)), "NP-DCVs per um, neurons")
   put("transit", sprintf("%s_median_arbor_density", ds), fmt(stats::median(N$arbor_density)), "NP-DCVs per um, neurons")
   put("transit", sprintf("%s_median_turnover", ds), fmt(stats::median(N$turnover)), "neurons")
+  put("transit", sprintf("%s_median_turnover_whole", ds), fmt(stats::median(N$turnover_whole, na.rm = TRUE)), "neurons; arbour density over whole-skeleton cable, for reference")
+  put("transit", sprintf("%s_n_no_arbor_cable", ds), sum(NEU$dataset == ds & !is.finite(NEU$arbor_density)), "cohort neurons with no cable outside the cell-body zone beyond the trunk, or no compartment row: no turnover")
   put("transit", sprintf("%s_share_turnover_gt1", ds), fmt(mean(N$turnover > 1)), "neurons with denser primary neurite than arbour")
   put("transit", sprintf("%s_rho_types_pn_arbor", ds), fmt(rho(log(T$pn_density), log(T$arbor_density))), "Spearman across types")
   put("transit", sprintf("%s_rho_types_turnover_npre", ds), fmt(rho(T$turnover, T$n_pre)), "Spearman across types")
   put("transit", sprintf("%s_rho_types_turnover_predensity", ds), fmt(rho(T$turnover, T$pre_density)), "Spearman across types")
   put("transit", sprintf("%s_rho_types_pn_predensity", ds), fmt(rho(T$pn_density, T$pre_density)), "Spearman across types")
-  put("transit", sprintf("%s_rho_types_turnover_cable", ds), fmt(rho(T$turnover, T$total_cable_um)), "Spearman across types")
-  put("transit", sprintf("%s_pcor_types_turnover_npre_given_cable", ds), fmt(pcor(T$turnover, T$n_pre, log(T$total_cable_um))), "rank partial on log total cable")
+  put("transit", sprintf("%s_rho_types_turnover_cable", ds), fmt(rho(T$turnover, T$cable_um_arbor)), "Spearman across types; cable outside the cell-body zone")
+  put("transit", sprintf("%s_pcor_types_turnover_npre_given_cable", ds), fmt(pcor(T$turnover, T$n_pre, log(T$cable_um_arbor))), "rank partial on log cable outside the cell-body zone")
   lr <- T[is.finite(turnover_left) & is.finite(turnover_right) & n_left >= 1 & n_right >= 1]
   put("transit", sprintf("%s_rho_lr_turnover", ds), fmt(rho(lr$turnover_left, lr$turnover_right)), sprintf("types with >= 1 neuron a side: %d", nrow(lr)))
   put("transit", sprintf("%s_rho_lr_turnover_weighted", ds), fmt(wrho(lr$turnover_left, lr$turnover_right, pmin(lr$n_left, lr$n_right))), "weighted by min(n left, n right)")
@@ -135,8 +151,11 @@ if (Sys.getenv("F3R_ROW2_ONLY") == "transit") {   # rerun section 1 only: replac
 # ============================================================================================ 2-4 per dataset
 GEO <- list(); FEAT <- list(); FEATN <- list(); APP <- list(); APPB <- list(); APPL <- list(); BINS <- list()
 for (ds in DSS) {
-  W <- fread(file.path(DER, sprintf("trunk_waves_pn_%s.csv", ds)), colClasses = c(id = "character"))
-  PK <- fread(file.path(DER, pk_file(ds, "trunk_pn_packets_%s.csv.gz")), colClasses = c(id = "character"))
+  # skeleton use rule, per-cable scope: packets are positions along the skeleton (BANC cell-body-only skeletons leave)
+  W <- skeleton_use_drop(fread(file.path(DER, sprintf("trunk_waves_pn_%s.csv", ds)), colClasses = c(id = "character")), "per_cable",
+                         dataset = ds, what = paste("primary-neurite packets", ds))
+  put("packets", sprintf("%s_skeleton_use_excluded", ds), attr(W, "skeleton_excluded")$n_neurons, skeleton_use_line(W))
+  PK <- fread(file.path(DER, pk_file(ds, "trunk_pn_packets_%s.csv.gz")), colClasses = c(id = "character"))[id %in% W$id]
   if ("member_keys" %in% names(PK)) PK[, member_keys := NULL]
   PK <- merge(PK, W[, .(id, L)], by = "id")
   # ---- 2. geometry vs distance
@@ -358,6 +377,18 @@ for (k in seq_len(nrow(NM))) put("continuum_named", NM$type[k],
 
 
 # ============================================================================================ 6. mitochondria QC
+# The shift-control tables are written on O2 from the mitochondrion tables and do not depend on the NP-DCV call. Where
+# they are absent (a laptop run) the section's rows are carried over from the existing stats table.
+MQ <- file.path(DER, sprintf("pn_mito_qc_%s%s.csv", rep(DSS, 2), rep(c("", "_counts"), each = 2)))
+if (!all(file.exists(MQ))) {
+  S0 <- if (file.exists(outp("pn_packet_stats.csv"))) fread(outp("pn_packet_stats.csv"), colClasses = "character")[section == "mito_qc"] else NULL
+  if (is.null(S0) || !nrow(S0)) stop("primary_neurite_stats: ", paste(MQ[!file.exists(MQ)], collapse = ", "), " absent and ",
+                                     outp("pn_packet_stats.csv"), " has no mito_qc rows to carry over; run R/analysis/primary_neurite_mito_qc.R on O2")
+  warning("primary_neurite_stats: section 6 (mitochondria QC) NOT recomputed -- ", paste(basename(MQ[!file.exists(MQ)]), collapse = ", "),
+          " absent (O2 outputs of R/analysis/primary_neurite_mito_qc.R); its ", nrow(S0), " rows are carried over from ",
+          outp("pn_packet_stats.csv"), " and pn_mito_per_100um_types.csv is left as it was", call. = FALSE, immediate. = TRUE)
+  ST[[length(ST) + 1L]] <- S0
+} else {
 for (ds in DSS) {
   Q <- fread(file.path(DER, sprintf("pn_mito_qc_%s.csv", ds)), colClasses = c(id = "character"))[n_boxes > 0]
   for (sh in c("none", "xp1", "xp2", "xp4", "yp2", "zp1"))
@@ -384,6 +415,7 @@ km <- K[kind == "mito"]; kd <- K[kind == "decoy"]
 put("mito_qc", "fafb_spot_mito_yes", sprintf("%d of %d", sum(km$call == "Y"), nrow(km)), sprintf("table boxes judged mitochondria by eye (blind; %d unsure, %d no); decoys called mitochondria %d of %d (%d unsure)",
     sum(km$call == "U"), sum(km$call == "N"), sum(kd$call == "Y"), nrow(kd), sum(kd$call == "U")))
 put("mito_qc", "fafb_spot_pass", as.character(mean(km$call == "Y") >= 0.7), "pass rule: >= 70% of the 40 table boxes are mitochondria")
+}
 
 S <- rbindlist(ST); fwrite(S, outp("pn_packet_stats.csv"))
 writeLines(c(sprintf("primary_neurite_stats, %s", format(Sys.time(), "%Y-%m-%d %H:%M")), sprintf("%s | %s | %s | %s", S$section, S$item, S$value, S$note)),

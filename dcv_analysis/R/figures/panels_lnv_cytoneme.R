@@ -96,7 +96,7 @@ panel_lnv_cytoneme_share <- function() {
     ggplot2::geom_errorbar(data = med, ggplot2::aes(grp, ymin = pct, ymax = pct), width = 0.5, linewidth = 0.6,
                            colour = house_col("ink")) +
     ggplot2::scale_colour_manual(values = stats::setNames(cols, lab), guide = "none") +
-    ggplot2::labs(x = NULL, y = "NP-DCVs 1-3 µm outside the soma\nin thin processes (%)") +
+    ggplot2::labs(x = NULL, y = "NP-DCVs 1-3 µm outside the cell body\nin thin processes (%)") +
     theme_house()   # statistics in the legend and the sidecar, not on the panel
 }
 
@@ -140,7 +140,7 @@ build_lnv_cytoneme_panels <- function() {
              h_main = 1.80 / 0.625)
   dets <- do.call(rbind, lapply(c("right", "left"), function(sd) cbind(side = sd, read.csv(file.path("data/cache/slnv_em", paste0(sd, "_det.csv"))))))
   write_stat_sidecar(file.path("figures", "figure_3", "links", em),
-    "FAFB EM of s-LNv processes leaving the soma, with the NP-DCVs inside them",
+    "FAFB EM of s-LNv processes leaving the cell body, with the NP-DCVs inside them",
     c("Views: chosen by Meet Zandawala in FlyWire (2026-11-09); right nglstate/6362173345890304 (voxel 177724, 64678, 2608), left nglstate/5328779182866432 (82391, 60023, 3451).",
       "EM: public FlyWire-aligned FAFB image at 8 nm/px, one section, 1.6 um square; white outline: s-LNv in the v783 segmentation; scale bar 500 nm.",
       sprintf("Circled: our FAFB whole-cell detections on these s-LNv on the section, %d (right %d, left %d), diameters %s nm; all %d flagged NP in fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet (checked on O2, 2026-11-09).",
@@ -160,10 +160,10 @@ build_lnv_cytoneme_panels <- function() {
   mw <- function(a, b, col) stats::wilcox.test(pr[[col]][pr$group == a], pr[[col]][pr$group == b])$p.value
   ex <- pr[pr$root_id == CYT_EXEMPLAR, ]
   write_stat_sidecar(file.path("figures", "figure_3", "links", stem),
-    "Thin processes leaving the soma and the NP-DCVs in them: s-LNv against LNv-sized controls (BANC v888)",
-    c(sprintf("Exemplar: %s (%s, %s), soma R %.2f um, %d thin processes (%d with DCVs), %.1f%% of %d shell DCVs in them",
+    "Thin processes leaving the cell body and the NP-DCVs in them: s-LNv against LNv-sized controls (BANC v888)",
+    c(sprintf("Exemplar: %s (%s, %s), cell body R %.2f um, %d thin processes (%d with DCVs), %.1f%% of %d shell DCVs in them",
               ex$root_id, ex$cell_type, ex$side, ex$soma_r_um, ex$n_thin, ex$n_thin_dcv, 100 * ex$thin_share, ex$dcv_shell),
-      "Method: R/analysis/lnv_cytoneme_shell.R (mesh components crossing a shell R+1..R+3 um of the soma-connected mesh; thin < 1 um).",
+      "Method: R/analysis/lnv_cytoneme_shell.R (mesh components crossing a shell R+1..R+3 um of the cell-body-connected mesh; thin < 1 um).",
       with(.cyt_nucleus(CYT_EXEMPLAR), sprintf("Nucleus (near-black): nucleus %s (data/banc/banc_888_nuclei.csv.gz, v888, one nucleus on the root), mesh from the BANC nucleus segmentation %s (%d vertices, %d faces; python/em_panels/fetch_banc_nucleus_mesh.py on O2, cached %s); projected like the cell mesh.",
               nucleus_id, CYT_NUC_SEG, nrow(vb), nrow(it), file)),
       sprintf("Mann-Whitney, DCV share in thin processes: s-LNv vs DCV-rich P = %.2g; s-LNv vs DCV-poor P = %.2g; l-LNv vs DCV-rich P = %.2g; l-LNv vs DCV-poor P = %.2g",
@@ -176,7 +176,7 @@ build_lnv_cytoneme_panels <- function() {
     table = tab)
   pct <- function(g) 100 * pr$thin_share[pr$group == g]
   write_stat_sidecar(file.path("figures", "figure_3", "links", share),
-    "Share of NP-DCVs 1-3 um outside the soma that sit in thin processes, per neuron (BANC v888)",
+    "Share of NP-DCVs 1-3 um outside the cell body that sit in thin processes, per neuron (BANC v888)",
     c(sprintf("n: s-LNv %d, l-LNv %d, DCV-rich controls %d, DCV-poor controls %d neurons", sum(pr$group == "s-LNv"),
               sum(pr$group == "l-LNv"), sum(pr$group == "dcv_rich"), sum(pr$group == "dcv_poor")),
       sprintf("medians (%%): s-LNv %.1f, l-LNv %.1f, DCV-rich %.1f, DCV-poor %.1f", median(pct("s-LNv")), median(pct("l-LNv")),

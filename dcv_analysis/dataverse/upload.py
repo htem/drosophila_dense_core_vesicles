@@ -4,7 +4,7 @@
 Last step of the workflow in dataverse/README.md. Reads <stage>/inventory.csv (written by
 stage.py and describe.py), compares it with the live draft, and uploads what is missing.
 Nothing is sent to Dataverse without --execute; nothing is PUBLISHED by this script at all
-(publish from the web UI, after reading the draft back: harvard-dataverse skill, step 6).
+(publish from the web UI, after reading the draft back).
 
   python3 dataverse/upload.py --stage-dir DIR                        # dry run (no token needed)
   python3 dataverse/upload.py --stage-dir DIR --check-live           # dry run + read the live draft
@@ -21,7 +21,7 @@ Environment (never put the token in the repo or on a command line):
 
 Behaviour:
   * The header is `X-Dataverse-key:`. A wrong header is ignored without an error and the draft
-    looks empty (harvard-dataverse skill). Here it is written to a 0600 temp file and passed
+    looks empty. Here it is written to a 0600 temp file and passed
     as `curl -H @file`, so the token never appears in `ps` output.
   * Python's default urllib User-Agent gets HTTP 403 from the Harvard WAF; curl's does not.
     Dataverse API calls go through curl; the S3 part PUTs set a browser-like User-Agent.
@@ -139,8 +139,9 @@ def upload_add(cl: Client, pid: str, path: Path, item: dict) -> str:
     return str(js["data"]["files"][0]["dataFile"]["id"])
 
 
-def upload_direct_s3(cl: Client, pid: str, path: Path, item: dict) -> str:
-    """Direct-to-S3: GET uploadurls, PUT bytes (single or multipart), register with addFiles.
+def s3_put(cl: Client, pid: str, path: Path) -> str:
+    """Direct-to-S3, first half: GET uploadurls, PUT the bytes (single or multipart). Returns the
+    storageIdentifier, which addFiles or /replace then registers.
     https://guides.dataverse.org/en/latest/developers/s3-direct-upload-api.html"""
     size = path.stat().st_size
     js = cl.curl("GET", f"/api/datasets/:persistentId/uploadurls?persistentId={cl.pid_q(pid)}&size={size}")
@@ -182,9 +183,19 @@ def upload_direct_s3(cl: Client, pid: str, path: Path, item: dict) -> str:
                 except Exception:
                     pass
             raise
-    desc = {**json_data(item), "storageIdentifier": sid, "fileName": item["deposit_name"],
+    return sid
+
+
+def s3_json(item: dict, sid: str) -> dict:
+    """jsonData that registers bytes already in S3 under `sid`."""
+    return {**json_data(item), "storageIdentifier": sid, "fileName": item["deposit_name"],
             "mimeType": item.get("content_type") or "application/octet-stream",
             "checksum": {"@type": "MD5", "@value": item["md5"]}}
+
+
+def upload_direct_s3(cl: Client, pid: str, path: Path, item: dict) -> str:
+    """Direct-to-S3: PUT the bytes (s3_put), then register them as a new file with addFiles."""
+    desc = s3_json(item, s3_put(cl, pid, path))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
         json.dump([desc], tf)
         jp = tf.name

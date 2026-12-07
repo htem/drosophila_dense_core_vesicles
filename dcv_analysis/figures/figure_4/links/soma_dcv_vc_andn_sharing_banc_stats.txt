@@ -1,6 +1,6 @@
 Visceral / circulatory cell types share their AN/DN inputs (BANC)
 -----------------------------------------------------------------
-Date: 2026-11-28 10:36:33
+Date: 2026-12-06 12:45:26
 
 Producer: R/figures/panels_vc_andn_sharing.R (build_vc_andn_sharing); input data/derived/connectivity/nsc_andn_connectivity.csv.
 VC columns: brain 12, nerve cord 39 (total 51).

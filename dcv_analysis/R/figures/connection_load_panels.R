@@ -91,9 +91,9 @@ pg <- ggplot(g, aes(rel, partner)) + theme_house(legend = "bottom") +
   scale_colour_manual(values = DSC, guide = "none") +
   scale_shape_manual(values = c(left = 16, right = 1), name = NULL, drop = FALSE) +
   scale_x_log10(limits = XL, breaks = c(0.5, 1, 2), labels = c("0.5", "1", "2"), oob = scales::squish) + LT_G +
-  labs(title = sprintf("%s loads some partner types with DCVs more than others", X),
+  labs(title = sprintf("%s loads some partner types with NP-DCVs more than others", X),
        subtitle = if (X == "EPG") "EPG (compass neurons)" else X,
-       x = "DCV load / neuron mean", y = NULL) + NOGRID +
+       x = "NP-DCV load / neuron mean", y = NULL) + NOGRID +
   theme(strip.text.y = element_text(size = pt_theme(HOUSE_PT$title), face = "plain", angle = 0, hjust = 0, vjust = 0.5),
         strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain"))   # plain strips
 # with one compartment drawn (LHPV6q1: axon only) a lone row strip floats at the right
@@ -109,7 +109,8 @@ pg_main <- keep_plot_labels(pg + labs(title = GHEAD, subtitle = NULL) +
   theme(plot.title.position = "plot", plot.title = element_text(size = pt_theme(HOUSE_PT$text), face = "plain", hjust = 0, margin = margin(0, 0, 3, 10))))  # no bold title
 save_panel(pg, "cell_dcv_v3_partner_exemplar_combined", slot_w(11), 1.90 / S, fig = FIG, h_main = 1.90 / S,   # 1.90 in on S12
            p_main = pg_main, axis_one_line = TRUE)
-write_stat_sidecar(STUB("cell_dcv_v3_partner_exemplar_combined"), sprintf("Figure S11: partner-loading exemplar %s", X), c(
+write_stat_sidecar(STUB("cell_dcv_v3_partner_exemplar_combined"), sprintf("Partner-loading exemplar %s", X), c(
+  { source("R/startup/skeleton_source.R"); banc_label_line() },
   "Rule: FAFB within-compartment load_250 profile with KW q < 0.05 across copies, left-right q < 0.05, FAFB-BANC profile q < 0.05,",
   ">= 3 partner levels, left and right copies in both datasets; ranked by de-noised p10-p90 fold. Source: data/derived/connection_load/connection_load_exemplar.csv.",
   sprintf("%s: FAFB %d neurons (L %d, R %d), de-noised fold %.2f, KW q %s, L-R rho %.2f (q %s); BANC %s neurons, L-R rho %s; FAFB-BANC profile rho %.2f over %d levels (q %s).",
@@ -218,11 +219,11 @@ levels(lo$what) <- c("null", "observed", "EB ceiling", "pooled ceiling")
 pl <- ggplot(lo, aes(what, rho, colour = what)) + theme_house(legend = "none") + geom_hline(yintercept = 0, colour = CL, linewidth = 0.3) +
   geom_boxplot(outlier.shape = NA, width = 0.6, linewidth = 0.3) + facet_grid(arm ~ dataset) +
   scale_colour_manual(values = c(CMARK, CINK, CMARKD, CMARKD)) + coord_cartesian(ylim = c(-1, 1)) +
-  labs(title = "Copies of a cell type agree on which partners carry more DCVs, as far as the effect size allows",
+  labs(title = "Copies of a cell type agree on which partners carry more NP-DCVs, as far as the effect size allows",
        subtitle = paste("Per DCV-rich cell type with >= 5 partner levels reached from both sides: Spearman rho of left vs right profiles of",
          "connection load (load_250, over the neuron's own mean). Null: the same site counts with a flat profile; ceilings: every copy",
          "given the type's pooled profile (upper) or its copy-reproducible part (empirical Bayes); 200 draws each. Rows: within compartment; whole neuron."),
-       x = NULL, y = "left-right rho of DCV load") + NOGRID + theme(axis.text.x = element_text(angle = 25, hjust = 1))
+       x = NULL, y = "left-right rho of NP-DCV load") + NOGRID + theme(axis.text.x = element_text(angle = 25, hjust = 1))
 S11_H <- 2.4 / S   # one row height for the two S11 panels that share a row (lr 15/28 | band split 13/28)
 save_panel(pl, "cell_dcv_v3_partner_lr_combined", house_w(9 / 24 * PAGE_W),   # S11 row 4: EPG exemplar | lr | band split (8/9/7 of 24)
            3.0 / S, fig = FIG, h_main = S11_H, axis_one_line = TRUE)
@@ -238,11 +239,11 @@ nb <- bs[, .(n = .N, types = uniqueN(X)), by = dataset][, dataset := factor(DSL[
 pb <- ggplot(bl, aes(band, share, colour = dataset)) + theme_house(legend = "bottom") + geom_hline(yintercept = c(0, 1), colour = CL, linewidth = 0.3) +
   geom_boxplot(outlier.shape = NA, width = 0.6, linewidth = 0.3, position = position_dodge(width = 0.75)) +
   scale_colour_manual(values = DSC, name = NULL) + coord_cartesian(ylim = c(-0.5, 1.5)) +
-  labs(title = "The load differences of reproducible partner preferences come from perisynaptic DCVs",
+  labs(title = "The load differences of reproducible partner preferences come from perisynaptic NP-DCVs",
        subtitle = paste0("Reproducible within-compartment profiles (load_250; KW and left-right q < 0.05): every pair of partner levels ",
          "differing >= 1.5-fold (FAFB ", nb[dataset == "FAFB"]$n, " contrasts in ", nb[dataset == "FAFB"]$types, " types; BANC ",
          nb[dataset == "BANC"]$n, " in ", nb[dataset == "BANC"]$types, "). Share of the load difference contributed by own NP-DCVs at each distance from the T-bar ",
-         "medoid; the three sum to 1."), x = "DCV distance from the T-bar", y = "share of the DCV load difference") + NOGRID
+         "medoid; the three sum to 1."), x = "NP-DCV distance from the T-bar", y = "share of the NP-DCV load difference") + NOGRID
 save_panel(pb, "cell_dcv_v3_partner_band_split_combined", house_w(7 / 24 * PAGE_W), 2.6 / S, fig = FIG, h_main = S11_H, axis_one_line = TRUE)
 write_stat_sidecar(STUB("cell_dcv_v3_partner_band_split_combined"), "S11: band split of reproducible partner-load differences",
                    grep("^\\(5\\)", st, value = TRUE))

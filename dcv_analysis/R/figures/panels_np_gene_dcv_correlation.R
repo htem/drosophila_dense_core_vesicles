@@ -53,13 +53,13 @@ NGD_CLIP <- 4
 # on `arm` so a new arm fails loudly rather than drawing blank.
 .NGD_DATASET_LABEL <- c(
   ORN   = "ORN atlas, GSE162121 (axonal density)",
-  CX    = "central-complex atlas, Allen type II (soma density)",
-  PN    = "PN atlas, GSE161228 (soma density)",
-  OPTIC = "optic-lobe atlas, GSE156455 Kurmangaliyev (soma density)",
-  MB    = "mushroom-body panel, Aso et al. 2019 bulk RNA-seq (soma density)",
+  CX    = "central-complex atlas, Allen type II (cell body density)",
+  PN    = "PN atlas, GSE161228 (cell body density)",
+  OPTIC = "optic-lobe atlas, GSE156455 Kurmangaliyev (cell body density)",
+  MB    = "mushroom-body panel, Aso et al. 2019 bulk RNA-seq (cell body density)",
   # neurosecretory classes = clusters of the atlas's neuroendocrine object, as McKim et al. 2025
   # (R/process/allen_endo_nsc_clusters.R, python/single_cell/np_expression_vs_atlas.py arm_pi)
-  PI    = "neurosecretory cells, Allen et al. 2026 central brain, neuroendocrine clusters c03, c08, c06, c19 (soma density)")
+  PI    = "neurosecretory cells, Allen et al. 2026 central brain, neuroendocrine clusters c03, c08, c06, c19 (cell body density)")
 
 #' DCV-rich call per (arm, cell type): the type-median measure against the fitted threshold,
 #' read from the RDS and never typed. ORN rows are axonal (per-um threshold), CX/PN somatic.
@@ -223,7 +223,7 @@ ngd_load <- function() {
          paste(setdiff(fold$arm, names(.NGD_DATASET_LABEL)), collapse = ", "))
   dcv <- readr::read_csv(NGD_TYPES, show_col_types = FALSE) %>%
     { if (!"dcv_np_density" %in% names(.)) stop("panels_np_gene_dcv_correlation: ", NGD_TYPES, " has no dcv_np_density ",
-                                                "(NP-DCV soma density) -- rerun R/process/np_gene_dcv_correlation.R.") ; . } %>%
+                                                "(NP-DCV cell body density) -- rerun R/process/np_gene_dcv_correlation.R.") ; . } %>%
     dplyr::distinct(arm, cell_type, dcv_count, dcv_density, dcv_np_density)
 
   # Types with an EM measure only: the fold table carries every atlas type, the panel is about
@@ -524,11 +524,11 @@ build_np_gene_dcv_correlation_panel <- function() {
     labs(title = "The vesicle-rich cell types are not the ones expressing more neuropeptide genes",
          subtitle = paste(
            # Counted, not typed, so the sentence matches the number of row blocks drawn.
-           sprintf("ONE ROW PER CELL TYPE in %d blocks named at the right edge (top to bottom: %s), ordered within each by the type's own DCV density (soma NP-DCV density in the soma blocks)",
+           sprintf("ONE ROW PER CELL TYPE in %d blocks named at the right edge (top to bottom: %s), ordered within each by the type's own DCV density (cell body NP-DCV density in the cell body blocks)",
                    length(.bn), paste(.NGD_DATASET_LABEL[rev(names(.bn))], collapse = "; ")),
            "(its DCV percentile within its dataset is in brackets after its name; bold = DCV-rich; * = a label",
            "the atlas marks uncertain). The gold-brown DASHED LINE in a block is the DCV-rich",
-           "divide: types above it pass the fitted threshold (soma blocks: the NP-DCV threshold), types below do not, and a block",
+           "divide: types above it pass the fitted threshold (cell body blocks: the NP-DCV threshold), types below do not, and a block",
            "with no line has all or none of its types passing",
            paste0("(", paste(sprintf("%s %d of %d", n_rich$arm, n_rich$k, n_rich$n), collapse = ", "), ")."),
            "Color is each gene's expression in the type as a FOLD CHANGE over the mean of",
@@ -588,14 +588,14 @@ build_np_gene_dcv_correlation_panel <- function() {
     "Per-gene expression (fold over whole atlas) vs cell-type DCV density, five atlases",
     c("Fill = log2((type mean cp10k + 1) / (whole-atlas mean cp10k + 1)), python/single_cell/np_expression_vs_atlas.py.",
       "Rows = cell types with an EM measure, labels in ink; the dashed gold-brown rule marks DCV-rich (type median >= threshold:",
-      sprintf("  soma NP-DCV density %.3g [data/thresholds/peptidergic_threshold.rds], axonal per-um %.3g [data/thresholds/cell_dcv_threshold.rds]).",
+      sprintf("  cell body NP-DCV density %.3g [data/thresholds/peptidergic_threshold.rds], axonal per-um %.3g [data/thresholds/cell_dcv_threshold.rds]).",
               readRDS("data/thresholds/peptidergic_threshold.rds")$threshold,
               readRDS("data/thresholds/cell_dcv_threshold.rds")$threshold),
       "Columns = curated neuropeptides | known machinery | 15 held-out machinery-tracking genes | Arc capsids.",
       sprintf("Coverage rule: a gene is drawn only if measured in >= %d of the %d row blocks; dropped: %s.",
               .min_arms, length(.row_arms), if (length(cov_dropped)) paste(cov_dropped, collapse = ", ") else "none"),
       sprintf("Absent from atlas (gray striped): %d of %d cells.", n_absent, nrow(tm_rows)),
-      "Per arm: Spearman rho of each gene's type-mean expression (cp10k) vs DCV density (soma arms: soma NP-DCV density; ORN: axonal), and the",
+      "Per arm: Spearman rho of each gene's type-mean expression (cp10k) vs DCV density (cell body arms: cell body NP-DCV density; ORN: axonal), and the",
       "permutation family-wise 95% chance |rho| over the displayed genes (2,000 shuffles):",
       sprintf("  %-4s n = %2d types; strongest |rho| %.2f; chance %.2f; %d gene(s) clear it",
               lab$arm, lab$n_types, lab$top, lab$fwer_threshold, lab$n_clear),

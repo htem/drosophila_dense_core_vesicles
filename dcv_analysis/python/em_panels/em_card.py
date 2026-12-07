@@ -86,7 +86,7 @@ def em_strip_figure(n: int, fig_w: float = STRIP_FIG_W, strip_in: float = STRIP_
     return fig, np.atleast_1d(axes).ravel()
 
 
-def draw_density_arrow(fig, axes, label: str = "somatic DCV density",
+def draw_density_arrow(fig, axes, label: str = "cell body DCV density",
                        fontsize: float = TEXT_FONTSIZE) -> None:
     """Thin left-to-right arrow (high -> low) in the strip above the images, spanning first to last image.
 

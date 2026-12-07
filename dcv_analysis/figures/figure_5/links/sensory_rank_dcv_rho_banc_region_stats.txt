@@ -1,9 +1,9 @@
 Spearman rho, adjusted influence vs DCV density over cell types, per sensory channel (BANC, silenced)
 -----------------------------------------------------------------------------------------------------
-Date: 2026-11-28 10:33:33
+Date: 2026-12-01 18:35:36
 
 Channels: 34 silenced cell_function x body-region channels (9 internal organ, 25 external surface), >= 1 seed in the influence graph
-FLAGGED (< 4 seeds; open point in the rho panel, dagger in the profile strips): aorta (CB0991) (2 seeds of 5 labeled); nociception, neck & thorax (2 seeds of 2 labeled); AC neurons (hemolymph) (3 seeds of 3 labeled); gustatory tactile, legs (2 seeds of 2 labeled); proprioception, head (2 seeds of 2 labeled)
+FLAGGED (< 4 seeds; open point in the rho panel, dagger in the profile strips): aorta sensory neurons (2 seeds of 5 labeled); nociception, neck & thorax (2 seeds of 2 labeled); AC neurons (hemolymph) (3 seeds of 3 labeled); gustatory tactile, legs (2 seeds of 2 labeled); proprioception, head (2 seeds of 2 labeled)
 Neurons: 88,121 non-afferent BANC neurons with a soma DCV score; 20 equal-count rank bins per channel
 DCV-rich: cell type median soma NP-DCV density > 0.007137 (BANC NP-DCV threshold); overall 7.4% of these neurons
 Not a channel: gustatory, hemolymph (0 of 1 labeled neurons in the influence graph (< 1 seed); SLP444)
@@ -13,7 +13,7 @@ Internal vs external, rho (types): median 0.182 vs 0.035, difference 0.147; site
 Internal vs external, rho on specificity (types): median 0.227 vs -0.129, difference 0.355; permutation p = 0.0024, Wilcoxon p = 0.00011
 Caveat: channels share targets and some share modality, so the 34 rho values are not independent observations
 gustatory, pharynx [internal]: seeds 46 (of 47 labeled); types 10955; rho (types) 0.24; rho specificity 0.31; rho (neurons) 0.35
-aorta (CB0991) [internal]: seeds 2 (of 5 labeled); types 10955; rho (types) 0.22; rho specificity 0.28; rho (neurons) 0.34
+aorta sensory neurons [internal]: seeds 2 (of 5 labeled); types 10955; rho (types) 0.22; rho specificity 0.28; rho (neurons) 0.34
 hygrosensory, head [external]: seeds 90 (of 90 labeled); types 10955; rho (types) 0.22; rho specificity 0.15; rho (neurons) 0.30
 mechano., gut [internal]: seeds 23 (of 24 labeled); types 10955; rho (types) 0.21; rho specificity 0.31; rho (neurons) 0.34
 gustatory, head [external]: seeds 261 (of 293 labeled); types 10955; rho (types) 0.21; rho specificity 0.24; rho (neurons) 0.34

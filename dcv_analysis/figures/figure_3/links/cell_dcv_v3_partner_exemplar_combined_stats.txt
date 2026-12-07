@@ -1,29 +1,30 @@
-Figure S11: partner-loading exemplar LHPV6q1
---------------------------------------------
-Date: 2026-11-29 17:32:22
+Partner-loading exemplar LHPV6q1
+--------------------------------
+Date: 2026-12-05 23:07:07
 
+Compartments of BANC connections are the label of the nearest node of the neuron's split skeleton, the skeleton its DCV labels use (twigs shorter than 0.5 um pruned).
 Rule: FAFB within-compartment load_250 profile with KW q < 0.05 across copies, left-right q < 0.05, FAFB-BANC profile q < 0.05,
 >= 3 partner levels, left and right copies in both datasets; ranked by de-noised p10-p90 fold. Source: data/derived/connection_load/connection_load_exemplar.csv.
-LHPV6q1: FAFB 2 neurons (L 1, R 1), de-noised fold 4.14, KW q 2.2e-07, L-R rho 0.81 (q 6.2e-20); BANC 2 neurons, L-R rho 0.53; FAFB-BANC profile rho 0.52 over 208 levels (q 4.1e-13).
+LHPV6q1: FAFB 2 neurons (L 1, R 1), de-noised fold 3.75, KW q 3.8e-07, L-R rho 0.80 (q 2.8e-24); BANC 2 neurons, L-R rho 0.12; FAFB-BANC profile rho 0.37 over 253 levels (q 3.9e-07).
 No neuron floor (ASB 2026-11-11): the panel shows the literal rule's pick, LHPV6q1 (FAFB L 1 / R 1, BANC L 1 / R 1 neurons). With the old >= 3 neurons per side in both datasets the pick was EPG.
 Levels drawn: 8, chosen blind to load (most T-bar sites summed over both datasets, reached by >= 2 neurons in each), ordered by FAFB median.
-Spearman of the drawn levels' FAFB vs BANC medians: 0.98. Points outside 1/3-3 drawn at the axis edge: 0.
+Spearman of the drawn levels' FAFB vs BANC medians: 0.52. Points outside 1/3-3 drawn at the axis edge: 1.
 
 |dataset |level                            |  n|    med| sites|
 |:-------|:--------------------------------|--:|------:|-----:|
-|FAFB    |axon:ER3a_b,ER3a                 |  2| 0.7091|   194|
-|FAFB    |axon:LHCENT14                    |  2| 0.4649|   366|
-|FAFB    |axon:WED082                      |  2| 1.0405|   392|
-|FAFB    |axon:WED006                      |  2| 1.2225|   220|
-|FAFB    |axon:WEDPN1A                     |  2| 1.3246|   664|
-|FAFB    |axon:WED080,WED083,WED084,WED087 |  2| 1.0460|   310|
-|FAFB    |axon:CB0980                      |  2| 1.4897|   242|
-|FAFB    |axon:CB1055                      |  2| 0.9097|   200|
-|BANC    |axon:CB1055                      |  2| 1.0422|   404|
-|BANC    |axon:WED080,WED083,WED084,WED087 |  2| 1.0826|   266|
-|BANC    |axon:WED082                      |  2| 1.0519|   288|
-|BANC    |axon:WED006                      |  2| 1.1435|   229|
-|BANC    |axon:WEDPN1A                     |  2| 1.1880|   302|
-|BANC    |axon:LHCENT14                    |  2| 0.8371|   369|
-|BANC    |axon:CB0980                      |  2| 1.1541|   364|
-|BANC    |axon:ER3a_b,ER3a                 |  2| 0.8651|   231|
+|FAFB    |axon:WEDPN1A                     |  2| 1.3142|   664|
+|FAFB    |axon:WED082                      |  2| 1.0587|   392|
+|FAFB    |axon:CB1055                      |  2| 0.9120|   200|
+|FAFB    |axon:CB0980                      |  2| 1.4560|   242|
+|FAFB    |axon:WED080,WED083,WED084,WED087 |  2| 1.0446|   310|
+|FAFB    |axon:WED006                      |  2| 1.2117|   220|
+|FAFB    |axon:LHCENT14                    |  2| 0.4851|   366|
+|FAFB    |axon:LHPV2a1                     |  2| 0.3203|   262|
+|BANC    |axon:CB1055                      |  2| 0.9905|   205|
+|BANC    |axon:CB0980                      |  2| 1.1136|   237|
+|BANC    |axon:WED006                      |  2| 1.1495|   144|
+|BANC    |axon:WED080,WED083,WED084,WED087 |  2| 1.1758|   166|
+|BANC    |axon:WEDPN1A                     |  2| 1.1458|   232|
+|BANC    |axon:WED082                      |  2| 1.1318|   202|
+|BANC    |axon:LHCENT14                    |  2| 0.8628|   236|
+|BANC    |axon:LHPV2a1                     |  2| 1.0669|    93|

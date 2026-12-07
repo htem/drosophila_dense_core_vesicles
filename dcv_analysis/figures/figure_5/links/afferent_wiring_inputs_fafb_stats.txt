@@ -1,13 +1,13 @@
 Afferent DCV vs inputs' DCV (FAFB)
 ----------------------------------
-Date: 2026-11-29 01:37:58
+Date: 2026-12-06 20:46:06
 
 Pooled Spearman rho = +0.20, permutation P = 0.015
 Afferent cell types plotted: 166 (>= 30 synapses with measured intrinsic partners); DCV-rich: 26 (cut 19.51 DCV per um^3 of axon)
-Intrinsic synapses with a partner soma DCV value: median coverage 1.000
+Intrinsic synapses with a partner cell body DCV value: median coverage 1.000
 Statistic: Spearman rho at type level; null = afferent DCV permuted across types (10,000). Stratified: within-stratum
 percentile ranks, centerd, permuted within stratum (strata with < 4 types dropped).
-measure: partner_dcv_wmean = synapse-weighted mean partner soma density; _pct_ = partner percentile;
+measure: partner_dcv_wmean = synapse-weighted mean partner cell body density; _pct_ = partner percentile;
 partner_rich_share = share of synapses onto DCV-rich partner types; _localonly = ascending/descending partners removed.
 Source: data/derived/connectivity/afferent_connectivity_stats.csv
 

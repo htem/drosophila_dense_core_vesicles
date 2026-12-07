@@ -124,7 +124,7 @@ build_dcv_percentile_connectivity_panel <- function() {
     labs(title = "Neurons wire to their own kind of vesicle load, beyond what shared territory explains",
          subtitle = sprintf(paste(
            "BANC intrinsic neurons only (central brain, optic lobe and nerve cord intrinsic classes), binned into the",
-           "paper's\nsomatic DCV percentile brackets, over %s synapses whose source AND target are both scored intrinsic",
+           "paper's\ncell body DCV percentile brackets, over %s synapses whose source AND target are both scored intrinsic",
            "neurons.\nEach cell is observed synapses divided by what the source's OWN NEUROPIL FOOTPRINT predicts: for",
            "each neuropil,\nhow many of its synapses land on each bracket, summed over the neuropils that source actually",
            "innervates. A raw\ncount here would show a strong diagonal whatever the truth, because neurons wire locally",
@@ -146,7 +146,7 @@ build_dcv_percentile_connectivity_panel <- function() {
            min(d$oe[d$pre_bracket %in% c("25-50","50-75") & d$post_bracket %in% c("25-50","50-75")]),
            max(d$oe[d$pre_bracket %in% c("25-50","50-75") & d$post_bracket %in% c("25-50","50-75")]),
            nrow(d)),
-         x = "source soma DCV percentile", y = "target soma DCV percentile") +   # say which percentile
+         x = "source cell body DCV percentile", y = "target cell body DCV percentile") +   # say which percentile
     # Key at the right, vertical: below the matrix it would put the x axis 33 pt above its row-mate's in figure
     # 6's first row, and aligning them would cost the page 0.46 in.
     theme(legend.position = "right", legend.direction = "vertical", legend.title.position = "top",

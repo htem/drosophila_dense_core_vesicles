@@ -1,8 +1,8 @@
 ---
 filename: banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet
-size_bytes: null
-size_human: 9.38 GB
-md5: null
+size_bytes: 9384384287
+size_human: 9.4 GB
+md5: 0b19d0374c65767dfe70213c1df55810
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet

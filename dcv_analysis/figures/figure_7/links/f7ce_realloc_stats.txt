@@ -1,6 +1,6 @@
 Drive reallocated, per DCV-rich cluster x readout
 -------------------------------------------------
-Date: 2026-11-29 02:38:18
+Date: 2026-12-01 18:42:06
 
 1/2 sum over sensory body parts of |share change| of the readout's summed sensory drive, %, BANC, unsigned, other sensory body parts silenced, pin 0.852,
 gain x1.3416 on the inputs of each cluster's direct postsynaptic partners (row gain). Table: data/derived/influence/neuromod_cluster_sensory_effector_flow_unsigned_sil.csv.

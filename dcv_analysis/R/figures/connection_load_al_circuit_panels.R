@@ -85,21 +85,24 @@ pj <- ggplot(P, aes(bandl, row)) +
         panel.spacing.y = unit(2, "pt"), panel.spacing.x = unit(4, "pt"),
         # plain strips: no bold plot titles or strips
         strip.text.y = element_text(angle = 0, hjust = 0, size = pt_theme(5), face = "plain", lineheight = 0.8, margin = margin(0, 0, 0, 2)), strip.clip = "off", strip.text.x = element_text(size = pt_theme(HOUSE_PT$title), face = "plain")) +
-  labs(title = "In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their DCV excess within 0.2 \u00b5m of the T-bar",
+  labs(title = "In the antennal lobe, only PN dendrites onto olfactory receptor neurons carry their NP-DCV excess within 0.2 \u00b5m of the T-bar",
        # the dagger and the a. / d. abbreviations get their legend sentence here (auto-collected)
        subtitle = paste0("Class-level AL connections with a fold excluding 1 in both connectomes in at least one band; dot = 95% CI excludes 1 in that connectome; ",
                          "a. / d., presynaptic axon / dendrite; \u2020, fewer than 10 presynaptic neurons in at least one connectome",
                          if (any(pmin(shown$fafb, shown$banc) < 10L))
                            sprintf(" (%s)", paste(shown[pmin(fafb, banc) < 10L, sprintf("%s %s: %d FAFB, %d BANC", AB[pre_class], CP[comp], fafb, banc)], collapse = "; ")) else ""),
-       x = expression("DCV distance from T-bar (\u00b5m)"), y = NULL)   # an expression: save_panel's wrapper leaves it on one line (it fits)
+       # as (k)'s axis title: with "NP-DCV" in front the title was wider than the 8/28 panel and lost its last character
+       x = "distance from T-bar (\u00b5m)", y = NULL)
 save_panel(pj, "cell_dcv_v4_al_circuit_bands_combined", slot_w(8), H_MAIN, fig = FIG, h_main = H_MAIN, axis_one_line = TRUE)
 st <- readLines(file.path(D, "connection_load_al_circuit_stats.txt"))
 full <- L[, .(dataset, pre = AB[pre_class], comp, partner = AB[class], band = BND[band], fold = round(fold, 3), lo = round(lo, 3), hi = round(hi, 3), n_neurons, n_sites)]
 fwrite(full, STUB("cell_dcv_v4_al_circuit_bands_combined_table.csv"))
 rn <- L[pre_class == "uniglomerular PNs" & comp == "dendrite" & class == "olfactory RNs"]
 write_stat_sidecar(STUB("cell_dcv_v4_al_circuit_bands_combined"), "S12 (was figure 3j): AL circuit class-level connections, NP-DCV load fold by distance band; group 'active zone' drawn as 'within 0.2 um of the T-bar' (2026-11-11)", c(
+  { source("R/startup/skeleton_source.R"); banc_label_line() },
   "Cohort: every AL-circuit neuron (cell_class / cell_sub_class): olfactory RNs, thermo-/hygrosensory RNs, uniglomerular PNs, multiglomerular PNs, AL local neurons, AL centrifugal neurons -- DCV-rich or not. Partner classes: the same set.",
-  "Sites: T-bar sites (medoid) of these neurons whose majority synapse neuropil label is AL and that contact >= 1 partner of an AL-circuit class (any partner id, typed or not). NP-DCVs only (cut033 core3 flags).",
+  "Sites: T-bar sites (medoid) of these neurons whose majority synapse neuropil label is AL and that contact >= 1 partner of an AL-circuit class (any partner id, typed or not).",
+  { source("R/startup/o2_paths.R"); paste0("NP-DCVs only: the call the site tables were measured on, ", np_dcv_vintage(), " (settings/np_dcv_source.csv; O2 stage alconn of O2 script npdcv/run_all.sh writes data/derived/connection_load/connection_load_al_{sites,incp}_<ds>.csv.gz).") },
   "Fold per (pre class, compartment, partner class) and band (<= 0.2, 0.2-1, > 1 um from the T-bar): paired ratio of sums over presynaptic neurons, load at sites onto the class / n x mean at the neuron's other AL-circuit sites in that compartment; polyadic sites count in every class they contact; 95% CI over 2,000 neuron resamples.",
   "Thresholds: >= 5 sites onto the class and >= 5 other sites per neuron x compartment; NO neuron floor per pair (ASB 2026-11-11; was >= 10 per pair and dataset). Pairs with < 3 neurons are descriptive (fold only, no CI, never called). Rows resting on < 10 neurons in either connectome are marked with a dagger.",
   sprintf("Dagger rows (n neurons FAFB, BANC): %s.", paste(shown[pmin(fafb, banc) < 10L, sprintf("%s %s -> %s (%d, %d)", AB[pre_class], comp, AB[class], fafb, banc)], collapse = "; ")),

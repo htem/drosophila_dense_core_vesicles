@@ -1,11 +1,11 @@
 Visceral / circulatory cell types embedded on their sensory-influence profiles
 ------------------------------------------------------------------------------
-Date: 2026-11-09 22:05:47
+Date: 2026-12-06 20:25:14
 
 Points: 57 VC cell types (the heatmap's rows); features: 92 retained sensory source groups.
 UMAP: uwot, metric cosine, n_neighbors 10, min_dist 0.25, seed 42; profiles ranked within type and centred.
 Cosine quartiles over type pairs: raw 0.972 / 0.983 / 0.990; ranked 0.703 / 0.837 / 0.911.
-DCV: median BANC soma density of the type's scored neurons, as a percentile of all 122669 scored BANC neurons; 57 of 57 types scored.
+DCV: median BANC cell body density of the type's scored neurons, as a percentile of all 122669 scored BANC neurons; 57 of 57 types scored.
 Top 4 channels by cell_function_detailed (mean over types of the strongest source group): interoceptive (19.40); oxygenation (19.03); contractile (18.85); reproductive_tract_mechanosensation (17.95).
 
 

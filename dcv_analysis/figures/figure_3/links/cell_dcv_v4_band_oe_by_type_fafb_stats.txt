@@ -1,50 +1,50 @@
-Date: 2026-11-29
+Date: 2026-12-05
 Producer: R/figures/tbar_bands_panels.R
-Source: data/derived/tbar_bands/tbar_bands_by_type.csv (ref site, null vol), f3r_bands_repro.csv; producer R/analysis/tbar_bands_oe.R
-FAFB arbour, 1618 core cell types: every type with >= 1 scored neuron (>= 20 NP-DCVs and >= 5 own T-bar sites in the compartment); no type-size floor (ASB 2026-11-11; was >= 3 scored neurons: 803 types). Bootstrap CI only where n >= 2.
+Source: data/derived/tbar_bands/tbar_bands_by_type.csv (ref site, null vol), tbar_bands_repro.csv; producer R/analysis/tbar_bands_oe.R
+FAFB arbour, 1619 core cell types: every type with >= 1 scored neuron (>= 20 NP-DCVs and >= 5 own T-bar sites in the compartment); no type-size floor (ASB 2026-11-11; was >= 3 scored neurons: 802 types). Bootstrap CI only where n >= 2.
 Point size and opacity = neurons behind the point (one log scale, keys 1, 3, 10, 30; >= 100 at the largest size), the same key on every Figure 3 / S11 / S12 type panel. No type-size floor (ASB 2026-11-11).
-Type medians: within 0.2 um of the T-bar median 2.91 [IQR 2.25-3.83]; perisynaptic median 2.05 [IQR 1.82-2.31]; extrasynaptic median 0.34 [IQR 0.28-0.41].
+Type medians: within 0.2 um of the T-bar median 3.12 [IQR 2.45-4.17]; perisynaptic median 2.07 [IQR 1.85-2.33]; extrasynaptic median 0.32 [IQR 0.26-0.39].
 Types > 1: within 0.2 um of the T-bar 100.0%, perisynaptic 99.9%, extrasynaptic 0.1%.
 Lines: running medians (k = 51, log scale) of the type values in rank order.
-Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, Lat, CB1026, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
-Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 412 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 75 neurons, 24 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Call-out set (data/derived/kind_placement/placement_callout_types.csv, scope all; ASB 2026-11-19 'independent families'): DN1pA, l-LNv, EL, s-LNv, DN1a, EPG, CB1037, CB1026, Lat, CB1537, DNc01, DNc02 (SIFa = DNc01 + DNc02, one label); neurosecretory as a group. All present.
+Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 417 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 75 neurons, 24 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
   -> the strip holds the SIFa neurons only: every neurosecretory type is flow efferent (R/analysis/tbar_bands_oe.R drops them).
 Drawn names (2026-11-19): the Figure 3 call-out set only; strip names grouped as 'neurosecretory' and 'SIFa' (rings).
 Core types of V2_F_LAB (with peptides; NOT all drawn since 2026-11-19), rank by perisynaptic O/E, value [neuron-bootstrap 95% CI]:
-  EL      EL (SIFa)                          rank  22/1618  AZ 4.23 [3.93-5.08]  peri 1.36 [1.25-1.47]  extra 0.85 [0.81-0.93]  n 11
-  s-LNv   s-LNv (PDF, sNPF, ITP)             rank  29/1618  AZ 4.77 [4.20-7.31]  peri 1.40 [1.16-1.50]  extra 0.80 [0.78-0.83]  n 9
-  EPG     EPG                                rank  56/1618  AZ 4.16 [3.88-4.58]  peri 1.49 [1.43-1.51]  extra 0.43 [0.42-0.45]  n 38
-  DN1pA   DN1pA (AstC, CNMa, DH31)           rank  66/1618  AZ 2.19 [1.74-2.88]  peri 1.51 [1.41-1.57]  extra 0.69 [0.62-0.74]  n 7
-  DN1a    DN1a (CCHa1, DH44)                 rank 157/1618  AZ 1.23 [1.04-1.39]  peri 1.62 [1.34-1.72]  extra 0.64 [0.64-0.80]  n 4
-  FB7J    FB7J (DH44)                        rank 391/1618  AZ 1.93 [1.85-1.97]  peri 1.82 [1.81-1.86]  extra 0.29 [0.28-0.38]  n 3
-  CB1215  CB1215 (AstA, AstC, DH31, DH44)    rank 1171/1618  AZ 2.34 [2.02-2.80]  peri 2.28 [2.15-2.38]  extra 0.33 [0.28-0.35]  n 4
-  l-LNv   l-LNv (NPF, PDF)                   rank 1239/1618  AZ 5.17 [3.00-7.92]  peri 2.34 [2.09-2.56]  extra 0.58 [0.54-0.61]  n 7
-  CB1508  CB1508                             rank 1558/1618  AZ 2.56 [2.25-3.58]  peri 2.90 [2.47-2.99]  extra 0.26 [0.24-0.32]  n 6
+  EL      EL (SIFa)                          rank  19/1619  AZ 4.97 [4.54-5.59]  peri 1.35 [1.29-1.46]  extra 0.87 [0.81-0.90]  n 11
+  EPG     EPG                                rank  60/1619  AZ 4.76 [4.40-4.83]  peri 1.49 [1.45-1.53]  extra 0.41 [0.38-0.42]  n 38
+  s-LNv   s-LNv (PDF, sNPF, ITP)             rank  64/1619  AZ 4.47 [3.66-5.54]  peri 1.51 [1.19-1.61]  extra 0.77 [0.75-0.83]  n 9
+  DN1pA   DN1pA (AstC, CNMa, DH31)           rank 143/1619  AZ 2.25 [1.94-3.09]  peri 1.62 [1.47-1.69]  extra 0.65 [0.60-0.69]  n 7
+  DN1a    DN1a (CCHa1, DH44)                 rank 253/1619  AZ 1.68 [1.62-1.72]  peri 1.74 [1.63-1.83]  extra 0.60 [0.57-0.69]  n 4
+  FB7J    FB7J (DH44)                        rank 423/1619  AZ 2.15 [2.06-2.43]  peri 1.86 [1.84-2.06]  extra 0.25 [0.25-0.33]  n 3
+  CB1215  CB1215 (AstA, AstC, DH31, DH44)    rank 1099/1619  AZ 2.68 [2.28-2.86]  peri 2.26 [2.09-2.43]  extra 0.32 [0.26-0.32]  n 4
+  l-LNv   l-LNv (NPF, PDF)                   rank 1215/1619  AZ 5.34 [3.33-7.79]  peri 2.33 [2.10-2.48]  extra 0.58 [0.54-0.61]  n 7
+  CB1508  CB1508                             rank 1548/1619  AZ 2.94 [2.48-4.95]  peri 2.92 [2.75-3.03]  extra 0.25 [0.23-0.33]  n 7
 Strip (neurosecretory group and the SIFa neurons DNc01/DNc02, any n):
-  DNc01          descending     n  1  AZ 2.54  peri 1.71  extra 0.96
-  DNc02          descending     n  1  AZ 3.58  peri 1.98  extra 0.96
+  DNc01          descending     n  1  AZ 2.62  peri 1.74  extra 0.95
+  DNc02          descending     n  1  AZ 3.66  peri 2.03  extra 0.96
 Not drawn -- too few own T-bars in the brain for the bands to be estimated (no neuron with >= 5 expected NP-DCVs in every band;
   with almost all volume beyond 1 um, the extrasynaptic O/E is pinned near 1 and the AZ O/E rests on < 5 expected NP-DCVs):
   (none)
 Reproducibility of each band's type ranking (Spearman of type medians; identity-null ceiling):
-  lr_banc   az     rho +0.40 over 829 types; reliability ceiling +0.38 [+0.36, +0.41]
-  lr2_banc  az     rho +0.52 over 313 types; reliability ceiling +0.47 [+0.42, +0.53]
+  lr_banc   az     rho +0.64 over 856 types; reliability ceiling +0.63 [+0.62, +0.65]
+  lr2_banc  az     rho +0.72 over 314 types; reliability ceiling +0.70 [+0.67, +0.74]
   lr_fafb   az     rho +0.84 over 1423 types; reliability ceiling +0.84 [+0.84, +0.85]
-  lr2_fafb  az     rho +0.87 over 554 types; reliability ceiling +0.86 [+0.85, +0.88]
-  fafb_banc az     rho +0.26 over 913 types; reliability ceiling +0.55 [+0.52, +0.58]
-  fafb_banc3 az     rho +0.24 over 332 types; reliability ceiling +0.59 [+0.54, +0.64]
-  lr_banc   peri   rho +0.61 over 829 types; reliability ceiling +0.62 [+0.60, +0.64]
-  lr2_banc  peri   rho +0.69 over 313 types; reliability ceiling +0.68 [+0.64, +0.71]
+  lr2_fafb  az     rho +0.86 over 556 types; reliability ceiling +0.86 [+0.84, +0.87]
+  fafb_banc az     rho +0.28 over 918 types; reliability ceiling +0.60 [+0.57, +0.63]
+  fafb_banc3 az     rho +0.30 over 333 types; reliability ceiling +0.69 [+0.65, +0.73]
+  lr_banc   peri   rho +0.77 over 856 types; reliability ceiling +0.77 [+0.76, +0.79]
+  lr2_banc  peri   rho +0.80 over 314 types; reliability ceiling +0.82 [+0.79, +0.85]
   lr_fafb   peri   rho +0.81 over 1423 types; reliability ceiling +0.81 [+0.80, +0.81]
-  lr2_fafb  peri   rho +0.85 over 554 types; reliability ceiling +0.85 [+0.83, +0.86]
-  fafb_banc peri   rho +0.48 over 913 types; reliability ceiling +0.66 [+0.63, +0.68]
-  fafb_banc3 peri   rho +0.53 over 332 types; reliability ceiling +0.73 [+0.70, +0.77]
-  lr_banc   extra  rho +0.71 over 829 types; reliability ceiling +0.71 [+0.69, +0.73]
-  lr2_banc  extra  rho +0.74 over 313 types; reliability ceiling +0.76 [+0.72, +0.80]
-  lr_fafb   extra  rho +0.77 over 1423 types; reliability ceiling +0.76 [+0.75, +0.77]
-  lr2_fafb  extra  rho +0.80 over 554 types; reliability ceiling +0.82 [+0.80, +0.84]
-  fafb_banc extra  rho +0.56 over 913 types; reliability ceiling +0.71 [+0.68, +0.73]
-  fafb_banc3 extra  rho +0.62 over 332 types; reliability ceiling +0.80 [+0.76, +0.82]
+  lr2_fafb  peri   rho +0.84 over 556 types; reliability ceiling +0.85 [+0.83, +0.86]
+  fafb_banc peri   rho +0.55 over 918 types; reliability ceiling +0.71 [+0.69, +0.73]
+  fafb_banc3 peri   rho +0.63 over 333 types; reliability ceiling +0.80 [+0.77, +0.82]
+  lr_banc   extra  rho +0.74 over 856 types; reliability ceiling +0.73 [+0.71, +0.75]
+  lr2_banc  extra  rho +0.77 over 314 types; reliability ceiling +0.79 [+0.75, +0.82]
+  lr_fafb   extra  rho +0.76 over 1423 types; reliability ceiling +0.76 [+0.75, +0.77]
+  lr2_fafb  extra  rho +0.79 over 556 types; reliability ceiling +0.82 [+0.80, +0.83]
+  fafb_banc extra  rho +0.54 over 918 types; reliability ceiling +0.71 [+0.69, +0.73]
+  fafb_banc3 extra  rho +0.58 over 333 types; reliability ceiling +0.79 [+0.76, +0.82]
 Proposed legend: (e) NP-DCV enrichment in three bands around a neuron's own T-bars, by cell type (FAFB, whole arbor).
   For each neuron, the share of its NP-DCVs within 0.2 um of an own T-bar, 0.2-1 um (perisynaptic) and
   beyond 1 um (extrasynaptic), divided by the share of its own cable volume in that band (points placed uniformly in

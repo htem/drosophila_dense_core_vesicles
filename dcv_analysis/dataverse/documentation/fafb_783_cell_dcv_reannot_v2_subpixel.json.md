@@ -1,8 +1,8 @@
 ---
 filename: fafb_783_cell_dcv_reannot_v2_subpixel.json
-size_bytes: null
-size_human: ''
-md5: null
+size_bytes: 1800
+size_human: 1.8 KB
+md5: b652c3a076d1e52a608260ad7551eca9
 nrows: null
 ncols: null
 content_type: application/json

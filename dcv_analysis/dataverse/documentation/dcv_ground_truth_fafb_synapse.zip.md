@@ -26,7 +26,7 @@ These volumes are the full working set of FAFB annotation outside the cell body,
 
 ## Provenance
 
-Annotated in webKnossos and written to Zarr by the authors. Per-volume status is in `fafb/fafb_whole_cell_dcv_ground_truth.csv` at github.com/htem/dcv-gt.
+Annotated in webKnossos and written to Zarr by the authors. Per-volume status is in `fafb/fafb_whole_cell_dcv_ground_truth.csv` at github.com/htem/drosophila_dense_core_vesicles (dcv_gt/).
 
 ## Schema
 
@@ -61,7 +61,7 @@ annot = np.asarray(v["dcv_annot"][:]) > 0
 ## Related files
 
 - `dcv_ground_truth_fafb_cell.zip`: the 8 cutouts the paper counts.
-- github.com/htem/dcv-gt: tracking tables.
+- github.com/htem/drosophila_dense_core_vesicles (dcv_gt/): tracking tables.
 - `dcv_unet_checkpoints.zip`: trained weights.
 
 ## Notes

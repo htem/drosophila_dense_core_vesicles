@@ -126,8 +126,10 @@ def main():
     else:
         from cloudvolume import CloudVolume
         if a.dataset == "banc":   # graphene needs the CAVE token
-            import caveclient
-            cl = caveclient.CAVEclient("brain_and_nerve_cord")
+            import sys
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from common.cave import cave_client
+            cl = cave_client()
             cv = CloudVolume(cl.info.segmentation_source(), use_https=True, progress=False, secrets=cl.auth.token)
         else:
             cv = CloudVolume(SRC[a.dataset], use_https=True, progress=False)

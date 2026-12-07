@@ -1,0 +1,19 @@
+{
+ "page": "figures/figure_4/figure_S12",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T20:52:09",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/cell_dcv_sensory_examples_banc_main.pdf": "719323ae9d2953fb1d73aebf1057ad7a",
+  "figures/figure_5/links/afferent_wiring_inputs_banc_main.pdf": "e729f92a4baba0ce9a2689f311c4fb52",
+  "figures/figure_5/links/afferent_wiring_targets_fafb_main.pdf": "59c8856971691d985e18b4b6a190add8",
+  "figures/figure_5/links/afferent_wiring_inputs_fafb_main.pdf": "2ab2eee9457f527ba80d97c92ca00f36"
+ },
+ "slot_check": {
+  "afferent_wiring_inputs_banc": "declared 2.283 in, placed 2.283 in",
+  "afferent_wiring_inputs_fafb": "declared 2.283 in, placed 2.283 in",
+  "afferent_wiring_targets_fafb": "declared 2.283 in, placed 2.283 in",
+  "cell_dcv_sensory_examples_banc": "declared 6.850 in, placed 6.850 in"
+ }
+}

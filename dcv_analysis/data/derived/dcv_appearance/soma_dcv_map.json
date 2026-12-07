@@ -4,7 +4,7 @@
  "roadmap": "\u00a7688i",
  "detections": "ALL (no NP carve-out; ASB \u00a7688h decision 2)",
  "fafb": {
-  "export": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet",
+  "export": "$DCV_SSL_DATA1/pinned_exports_v2_20261027/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet",
   "export_md5": "db624339128fd4ce4e757d8e2ee816f9",
   "rows_export_2d": 63815936,
   "rows_after_section_dedup": 63723535,
@@ -15,7 +15,7 @@
   "mb": 507.4
  },
  "banc": {
-  "export": "/n/data1/hms/neurobio/wilson/dcv_ssl/pinned_exports_v2_20261027/banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet",
+  "export": "$DCV_SSL_DATA1/pinned_exports_v2_20261027/banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet",
   "export_md5": "0b19d0374c65767dfe70213c1df55810",
   "rows_export_2d": 86571582,
   "rows_after_section_dedup": 86477514,

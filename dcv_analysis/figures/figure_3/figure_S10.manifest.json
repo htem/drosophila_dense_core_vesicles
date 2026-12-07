@@ -1,18 +1,30 @@
 {
  "page": "figures/figure_3/figure_S10",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement()'",
- "builder_body_md5": "8e00af3abaae6a3dbbc06f846c3a5657",
- "written": "2026-11-29T17:36:10",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T01:00:45",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_3/links/cell_dcv_s11_cytoneme_survey_rank_combined_main.pdf": "df74cb49b18fba90d063e3ac2274d47c",
-  "figures/figure_3/links/cell_dcv_s11_cytoneme_apposition_matrix_fafb_main.pdf": "7154aa77db412d3a66d37e2982425f91",
-  "figures/figure_3/links/cell_dcv_s11_cytoneme_em_proof_combined_main.pdf": "58082f43b9ec37f8b006f39efc4f5e3f",
-  "figures/figure_3/links/cell_dcv_s11_cb2919_soma_contact_fafb_main.pdf": "3b22c58bc40e67af8f02022aedc8c452",
-  "figures/figure_3/links/cell_dcv_s11_cytoneme_contact_em_fafb_main.pdf": "1d9fa5c481cbc245b2180242d28a73cc"
+  "figures/figure_3/links/cell_dcv_v4_pn_transit_combined_main.pdf": "efb0b088af798375164ce16d4263d313",
+  "figures/figure_3/links/cell_dcv_s13v3_size_distance_fafb_main.pdf": "dd51859ccaa5950439ce3f10851f19a9",
+  "figures/figure_3/links/cell_dcv_s13v3_class_compartments_fafb_main.pdf": "e235b3844a24a010bcd0b66ed19c2978",
+  "figures/figure_3/links/cell_dcv_s13v3_placement_axes_fafb_main.pdf": "e0d7ed2e4c942784604e05b7d83358d1",
+  "figures/figure_3/links/cell_dcv_al_schematic_main.pdf": "016bdcfbdf609795ebab583b3cf648c3",
+  "figures/figure_3/links/cell_dcv_v4_exemplar_pn_zoom_fafb_main.pdf": "25df375422a515b012edb483d212f171",
+  "figures/figure_3/links/cell_dcv_s13v3_al_density_combined_main.pdf": "6b6ec5babdc198ddf766fa8e221356f8",
+  "figures/figure_3/links/cell_dcv_v4_al_class_fold_combined_main.pdf": "bf66ae387e2cd320686fa7cc0a2f4043",
+  "figures/figure_3/links/cell_dcv_v4_al_circuit_bands_combined_main.pdf": "92d321bf2f96ed8913a1608fd29f4cc0",
+  "figures/figure_3/links/cell_dcv_al_rn_az_robustness_combined_main.pdf": "0a8fd51d2b8b5df99686aee7945d98ec",
+  "figures/figure_3/links/cell_dcv_al_tbar_dcv_distance_combined_main.pdf": "d27b2dafa5cd2ddeaad0cf16ea3e4a97",
+  "figures/figure_3/links/cell_dcv_al_glom_rn_enrich_combined_main.pdf": "59b6f4cabb59930453624549ed3cd96e",
+  "figures/figure_3/links/cell_dcv_v3_partner_exemplar_combined_main.pdf": "75b2be3eb69069ba3217339818cc8299"
  },
  "slot_check": {
-  "cell_dcv_s11_cytoneme_apposition_matrix_fafb": "declared 3.425 in, placed 3.425 in",
-  "cell_dcv_s11_cytoneme_survey_rank_combined": "declared 3.425 in, placed 3.425 in"
+  "cell_dcv_s13v3_al_density_combined": "declared 3.180 in, placed 3.180 in",
+  "cell_dcv_s13v3_class_compartments_fafb": "declared 2.997 in, placed 2.997 in",
+  "cell_dcv_s13v3_placement_axes_fafb": "declared 6.850 in, placed 6.850 in",
+  "cell_dcv_s13v3_size_distance_fafb": "declared 2.141 in, placed 2.141 in",
+  "cell_dcv_v4_al_class_fold_combined": "declared 1.712 in, placed 1.712 in",
+  "cell_dcv_v4_pn_transit_combined": "declared 1.712 in, placed 1.712 in"
  }
 }

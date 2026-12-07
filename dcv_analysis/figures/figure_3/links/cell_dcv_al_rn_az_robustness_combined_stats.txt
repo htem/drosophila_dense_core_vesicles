@@ -1,79 +1,81 @@
-S12 (f3r_glom_lr): robustness of the PN -> RN NP-DCV preference within 0.2 um of the T-bar
-------------------------------------------------------------------------------------------
-Date: 2026-11-13 12:13:01
+S12 (al_glom_lr): robustness of the PN -> RN NP-DCV preference within 0.2 um of the T-bar
+-----------------------------------------------------------------------------------------
+Date: 2026-12-05 23:08:20
 
-Fold = pooled within-PN O/E: sum over PNs of NP-DCV occupancy (>= 1 final-chain NP-DCV within 0.2 um of the T-bar) at RN T-bars / sum of n_RN x the PN's occupancy at its other identified-partner dendritic T-bars (figure 3k population: AL PNs >= 30 AL rows; a PN enters with >= 1 RN and >= 5 other T-bars). Row 2 = median per-PN fold over PNs with >= 5 RN T-bars.
+Skeleton source, BANC AL neurons with T-bar sites (n = 699): skeletor 694, none 3, not listed 2.
+BANC radius volumes use the same split skeletons as the other BANC panels (skeletor radius = mean distance to the 5 nearest mesh vertices, doubled from the stored value; twigs shorter than 0.5 um pruned).
+Fold = pooled within-PN O/E: sum over PNs of NP-DCV occupancy (>= 1 NP-DCV within 0.2 um of the T-bar) at RN T-bars / sum of n_RN x the PN's occupancy at its other identified-partner dendritic T-bars (figure 3k population: AL PNs >= 30 AL rows; a PN enters with >= 1 RN and >= 5 other T-bars). Row 2 = median per-PN fold over PNs with >= 5 RN T-bars.
 95% CI over PN resamples (2,000); grey band = 2.5-97.5% of the same estimator after shuffling RN labels among each PN's T-bars (200). Filled point = CI excludes 1.
 Pre-stated criterion: 'robust' = fold > 1 with CI excluding 1 in both datasets, for variants 1-9 (the 3p panel shows the variants of 1-6 plus ORN only; the full forest adds hygro/thermo RNs, hemispheres, PN classes, vesicle sets and the null).
 Rows (order, dataset, variant: fold [95% CI]; null band; n):
- 1 BANC, all PNs, pooled: 1.37 [1.23 to 1.52]; shuffle null 0.92 to 1.08; 369 PNs, 3136 RN T-bars; ROBUST in both
- 2 BANC, median PN: 1.07 [0.94 to 1.33]; shuffle null 0.81 to 1.02; 185 PNs, 3136 RN T-bars; not robust in both
- 3 BANC, without the most loaded 5% of PNs: 1.38 [1.23 to 1.53]; shuffle null 0.92 to 1.09; 363 PNs, 3108 RN T-bars; ROBUST in both
- 4 BANC, NP-DCV count, capped per T-bar: 1.35 [1.20 to 1.50]; shuffle null 0.90 to 1.08; 369 PNs, 3136 RN T-bars; ROBUST in both
- 5 BANC, within 0.15 µm: 1.43 [1.24 to 1.61]; shuffle null 0.87 to 1.11; 369 PNs, 3136 RN T-bars; ROBUST in both
- 6 BANC, within 0.3 µm: 1.13 [1.04 to 1.23]; shuffle null 0.96 to 1.05; 369 PNs, 3136 RN T-bars; not robust in both
- 7 BANC, matched on partner count: 1.33 [1.19 to 1.48]; shuffle null 0.92 to 1.08; 368 PNs, 3126 RN T-bars; ROBUST in both
- 8 BANC, matched on cable caliber: 1.32 [1.18 to 1.48]; shuffle null 0.90 to 1.10; 342 PNs, 2678 RN T-bars; ROBUST in both
- 9 BANC, olfactory RNs only: 1.30 [1.16 to 1.45]; shuffle null 0.90 to 1.10; 325 PNs, 2896 RN T-bars; ROBUST in both
-10 BANC, hygro-/thermo-RNs only: 1.93 [1.48 to 2.50]; shuffle null 0.76 to 1.30; 72 PNs, 240 RN T-bars; not robust in both
-11 BANC, left PNs: 1.54 [1.32 to 1.75]; shuffle null 0.86 to 1.12; 191 PNs, 1544 RN T-bars; not robust in both
-12 BANC, right PNs: 1.22 [1.07 to 1.41]; shuffle null 0.86 to 1.15; 178 PNs, 1592 RN T-bars; not robust in both
-13 BANC, uniglomerular PNs: 1.26 [1.10 to 1.45]; shuffle null 0.90 to 1.11; 224 PNs, 2482 RN T-bars; ROBUST in both
-14 BANC, multiglomerular PNs: 1.67 [1.39 to 2.01]; shuffle null 0.80 to 1.19; 129 PNs, 397 RN T-bars; not robust in both
-15 BANC, all DCVs: 1.29 [1.18 to 1.41]; shuffle null 0.93 to 1.07; 369 PNs, 3136 RN T-bars
-16 BANC, non-NP DCVs only: 1.34 [1.17 to 1.52]; shuffle null 0.88 to 1.12; 369 PNs, 3136 RN T-bars
-17 BANC, RN labels shuffled within PN: 1.00 [0.92 to 1.08]; shuffle null 0.92 to 1.08; 369 PNs, 3136 RN T-bars
- 1 FAFB, all PNs, pooled: 1.30 [1.07 to 1.56]; shuffle null 0.90 to 1.10; 269 PNs, 2078 RN T-bars; ROBUST in both
- 2 FAFB, median PN: 0.80 [0.66 to 1.24]; shuffle null 0.74 to 1.03; 120 PNs, 2078 RN T-bars; not robust in both
- 3 FAFB, without the most loaded 5% of PNs: 1.35 [1.10 to 1.63]; shuffle null 0.89 to 1.13; 261 PNs, 2037 RN T-bars; ROBUST in both
- 4 FAFB, NP-DCV count, capped per T-bar: 1.25 [1.02 to 1.50]; shuffle null 0.90 to 1.10; 269 PNs, 2078 RN T-bars; ROBUST in both
- 5 FAFB, within 0.15 µm: 1.47 [1.13 to 1.84]; shuffle null 0.81 to 1.18; 269 PNs, 2078 RN T-bars; ROBUST in both
- 6 FAFB, within 0.3 µm: 1.04 [0.89 to 1.21]; shuffle null 0.94 to 1.06; 269 PNs, 2078 RN T-bars; not robust in both
- 7 FAFB, matched on partner count: 1.29 [1.04 to 1.56]; shuffle null 0.90 to 1.10; 267 PNs, 2050 RN T-bars; ROBUST in both
- 8 FAFB, matched on cable caliber: 1.36 [1.11 to 1.62]; shuffle null 0.84 to 1.12; 269 PNs, 2058 RN T-bars; ROBUST in both
- 9 FAFB, olfactory RNs only: 1.37 [1.09 to 1.64]; shuffle null 0.88 to 1.12; 234 PNs, 1888 RN T-bars; ROBUST in both
-10 FAFB, hygro-/thermo-RNs only: 0.66 [0.37 to 0.93]; shuffle null 0.66 to 1.39; 50 PNs, 190 RN T-bars; not robust in both
-11 FAFB, left PNs: 1.25 [0.95 to 1.59]; shuffle null 0.87 to 1.15; 135 PNs, 1000 RN T-bars; not robust in both
-12 FAFB, right PNs: 1.35 [0.97 to 1.75]; shuffle null 0.82 to 1.16; 134 PNs, 1078 RN T-bars; not robust in both
-13 FAFB, uniglomerular PNs: 1.43 [1.13 to 1.73]; shuffle null 0.85 to 1.12; 195 PNs, 1750 RN T-bars; ROBUST in both
-14 FAFB, multiglomerular PNs: 0.86 [0.58 to 1.19]; shuffle null 0.77 to 1.28; 74 PNs, 328 RN T-bars; not robust in both
-15 FAFB, all DCVs: 1.12 [0.94 to 1.32]; shuffle null 0.91 to 1.08; 269 PNs, 2078 RN T-bars
-16 FAFB, non-NP DCVs only: 1.11 [0.88 to 1.37]; shuffle null 0.87 to 1.12; 269 PNs, 2078 RN T-bars
-17 FAFB, RN labels shuffled within PN: 0.99 [0.90 to 1.10]; shuffle null 0.90 to 1.10; 269 PNs, 2078 RN T-bars
+ 1 BANC, all PNs, pooled: 1.42 [1.24 to 1.62]; shuffle null 0.91 to 1.12; 370 PNs, 3143 RN T-bars; not robust in both
+ 2 BANC, median PN: 1.05 [0.81 to 1.24]; shuffle null 0.71 to 1.00; 184 PNs, 3143 RN T-bars; not robust in both
+ 3 BANC, without the most loaded 5% of PNs: 1.41 [1.22 to 1.61]; shuffle null 0.87 to 1.11; 360 PNs, 3099 RN T-bars; ROBUST in both
+ 4 BANC, NP-DCV count, capped per T-bar: 1.40 [1.21 to 1.58]; shuffle null 0.90 to 1.11; 370 PNs, 3143 RN T-bars; not robust in both
+ 5 BANC, within 0.15 µm: 1.34 [1.14 to 1.57]; shuffle null 0.85 to 1.16; 370 PNs, 3143 RN T-bars; not robust in both
+ 6 BANC, within 0.3 µm: 1.21 [1.09 to 1.34]; shuffle null 0.94 to 1.07; 370 PNs, 3143 RN T-bars; not robust in both
+ 7 BANC, matched on partner count: 1.37 [1.20 to 1.56]; shuffle null 0.90 to 1.11; 369 PNs, 3133 RN T-bars; not robust in both
+ 8 BANC, matched on cable caliber: 1.46 [1.27 to 1.66]; shuffle null 0.91 to 1.11; 365 PNs, 3119 RN T-bars; ROBUST in both
+ 9 BANC, olfactory RNs only: 1.39 [1.19 to 1.58]; shuffle null 0.89 to 1.12; 325 PNs, 2904 RN T-bars; ROBUST in both
+10 BANC, hygro-/thermo-RNs only: 1.72 [1.27 to 2.24]; shuffle null 0.69 to 1.31; 73 PNs, 239 RN T-bars; not robust in both
+11 BANC, left PNs: 1.59 [1.28 to 1.90]; shuffle null 0.85 to 1.15; 192 PNs, 1550 RN T-bars; not robust in both
+12 BANC, right PNs: 1.28 [1.07 to 1.52]; shuffle null 0.86 to 1.17; 178 PNs, 1593 RN T-bars; not robust in both
+13 BANC, uniglomerular PNs: 1.32 [1.09 to 1.56]; shuffle null 0.86 to 1.16; 236 PNs, 2695 RN T-bars; ROBUST in both
+14 BANC, multiglomerular PNs: 1.69 [1.41 to 1.98]; shuffle null 0.80 to 1.24; 134 PNs, 448 RN T-bars; not robust in both
+15 BANC, all DCVs: 1.28 [1.17 to 1.40]; shuffle null 0.94 to 1.07; 370 PNs, 3143 RN T-bars
+16 BANC, non-NP DCVs only: 1.30 [1.16 to 1.43]; shuffle null 0.91 to 1.10; 370 PNs, 3143 RN T-bars
+17 BANC, RN labels shuffled within PN: 1.00 [0.91 to 1.12]; shuffle null 0.91 to 1.12; 370 PNs, 3143 RN T-bars
+ 1 FAFB, all PNs, pooled: 1.19 [0.99 to 1.40]; shuffle null 0.91 to 1.08; 269 PNs, 2078 RN T-bars; not robust in both
+ 2 FAFB, median PN: 0.87 [0.69 to 1.08]; shuffle null 0.82 to 1.05; 120 PNs, 2078 RN T-bars; not robust in both
+ 3 FAFB, without the most loaded 5% of PNs: 1.21 [1.00 to 1.43]; shuffle null 0.89 to 1.09; 264 PNs, 2056 RN T-bars; ROBUST in both
+ 4 FAFB, NP-DCV count, capped per T-bar: 1.16 [0.97 to 1.36]; shuffle null 0.91 to 1.08; 269 PNs, 2078 RN T-bars; not robust in both
+ 5 FAFB, within 0.15 µm: 1.26 [0.99 to 1.57]; shuffle null 0.87 to 1.17; 269 PNs, 2078 RN T-bars; not robust in both
+ 6 FAFB, within 0.3 µm: 0.96 [0.83 to 1.10]; shuffle null 0.95 to 1.05; 269 PNs, 2078 RN T-bars; not robust in both
+ 7 FAFB, matched on partner count: 1.18 [0.97 to 1.40]; shuffle null 0.91 to 1.09; 267 PNs, 2050 RN T-bars; not robust in both
+ 8 FAFB, matched on cable caliber: 1.22 [1.02 to 1.45]; shuffle null 0.90 to 1.10; 269 PNs, 2057 RN T-bars; ROBUST in both
+ 9 FAFB, olfactory RNs only: 1.26 [1.04 to 1.48]; shuffle null 0.90 to 1.08; 234 PNs, 1888 RN T-bars; ROBUST in both
+10 FAFB, hygro-/thermo-RNs only: 0.47 [0.26 to 0.73]; shuffle null 0.69 to 1.34; 50 PNs, 190 RN T-bars; not robust in both
+11 FAFB, left PNs: 1.14 [0.88 to 1.40]; shuffle null 0.89 to 1.13; 135 PNs, 1000 RN T-bars; not robust in both
+12 FAFB, right PNs: 1.25 [0.94 to 1.59]; shuffle null 0.85 to 1.17; 134 PNs, 1078 RN T-bars; not robust in both
+13 FAFB, uniglomerular PNs: 1.26 [1.03 to 1.50]; shuffle null 0.88 to 1.14; 195 PNs, 1750 RN T-bars; ROBUST in both
+14 FAFB, multiglomerular PNs: 0.88 [0.53 to 1.25]; shuffle null 0.78 to 1.22; 74 PNs, 328 RN T-bars; not robust in both
+15 FAFB, all DCVs: 1.13 [0.94 to 1.32]; shuffle null 0.91 to 1.07; 269 PNs, 2078 RN T-bars
+16 FAFB, non-NP DCVs only: 1.27 [0.96 to 1.62]; shuffle null 0.83 to 1.14; 269 PNs, 2078 RN T-bars
+17 FAFB, RN labels shuffled within PN: 1.00 [0.91 to 1.08]; shuffle null 0.91 to 1.08; 269 PNs, 2078 RN T-bars
 
 | order|dataset |label                             |fold |lo   |hi   |null_lo |null_hi | n_pn| n_rn|robust_both |
 |-----:|:-------|:---------------------------------|:----|:----|:----|:-------|:-------|----:|----:|:-----------|
-|     1|banc    |all PNs, pooled                   |1.37 |1.23 |1.52 |0.92    |1.08    |  369| 3136|TRUE        |
-|     2|banc    |median PN                         |1.07 |0.94 |1.33 |0.81    |1.02    |  185| 3136|FALSE       |
-|     3|banc    |without the most loaded 5% of PNs |1.38 |1.23 |1.53 |0.92    |1.09    |  363| 3108|TRUE        |
-|     4|banc    |NP-DCV count, capped per T-bar    |1.35 |1.20 |1.50 |0.90    |1.08    |  369| 3136|TRUE        |
-|     5|banc    |within 0.15 µm                    |1.43 |1.24 |1.61 |0.87    |1.11    |  369| 3136|TRUE        |
-|     6|banc    |within 0.3 µm                     |1.13 |1.04 |1.23 |0.96    |1.05    |  369| 3136|FALSE       |
-|     7|banc    |matched on partner count          |1.33 |1.19 |1.48 |0.92    |1.08    |  368| 3126|TRUE        |
-|     8|banc    |matched on cable caliber          |1.32 |1.18 |1.48 |0.90    |1.10    |  342| 2678|TRUE        |
-|     9|banc    |olfactory RNs only                |1.30 |1.16 |1.45 |0.90    |1.10    |  325| 2896|TRUE        |
-|    10|banc    |hygro-/thermo-RNs only            |1.93 |1.48 |2.50 |0.76    |1.30    |   72|  240|FALSE       |
-|    11|banc    |left PNs                          |1.54 |1.32 |1.75 |0.86    |1.12    |  191| 1544|FALSE       |
-|    12|banc    |right PNs                         |1.22 |1.07 |1.41 |0.86    |1.15    |  178| 1592|FALSE       |
-|    13|banc    |uniglomerular PNs                 |1.26 |1.10 |1.45 |0.90    |1.11    |  224| 2482|TRUE        |
-|    14|banc    |multiglomerular PNs               |1.67 |1.39 |2.01 |0.80    |1.19    |  129|  397|FALSE       |
-|    15|banc    |all DCVs                          |1.29 |1.18 |1.41 |0.93    |1.07    |  369| 3136|NA          |
-|    16|banc    |non-NP DCVs only                  |1.34 |1.17 |1.52 |0.88    |1.12    |  369| 3136|NA          |
-|    17|banc    |RN labels shuffled within PN      |1.00 |0.92 |1.08 |0.92    |1.08    |  369| 3136|NA          |
-|     1|fafb    |all PNs, pooled                   |1.30 |1.07 |1.56 |0.90    |1.10    |  269| 2078|TRUE        |
-|     2|fafb    |median PN                         |0.80 |0.66 |1.24 |0.74    |1.03    |  120| 2078|FALSE       |
-|     3|fafb    |without the most loaded 5% of PNs |1.35 |1.10 |1.63 |0.89    |1.13    |  261| 2037|TRUE        |
-|     4|fafb    |NP-DCV count, capped per T-bar    |1.25 |1.02 |1.50 |0.90    |1.10    |  269| 2078|TRUE        |
-|     5|fafb    |within 0.15 µm                    |1.47 |1.13 |1.84 |0.81    |1.18    |  269| 2078|TRUE        |
-|     6|fafb    |within 0.3 µm                     |1.04 |0.89 |1.21 |0.94    |1.06    |  269| 2078|FALSE       |
-|     7|fafb    |matched on partner count          |1.29 |1.04 |1.56 |0.90    |1.10    |  267| 2050|TRUE        |
-|     8|fafb    |matched on cable caliber          |1.36 |1.11 |1.62 |0.84    |1.12    |  269| 2058|TRUE        |
-|     9|fafb    |olfactory RNs only                |1.37 |1.09 |1.64 |0.88    |1.12    |  234| 1888|TRUE        |
-|    10|fafb    |hygro-/thermo-RNs only            |0.66 |0.37 |0.93 |0.66    |1.39    |   50|  190|FALSE       |
-|    11|fafb    |left PNs                          |1.25 |0.95 |1.59 |0.87    |1.15    |  135| 1000|FALSE       |
-|    12|fafb    |right PNs                         |1.35 |0.97 |1.75 |0.82    |1.16    |  134| 1078|FALSE       |
-|    13|fafb    |uniglomerular PNs                 |1.43 |1.13 |1.73 |0.85    |1.12    |  195| 1750|TRUE        |
-|    14|fafb    |multiglomerular PNs               |0.86 |0.58 |1.19 |0.77    |1.28    |   74|  328|FALSE       |
-|    15|fafb    |all DCVs                          |1.12 |0.94 |1.32 |0.91    |1.08    |  269| 2078|NA          |
-|    16|fafb    |non-NP DCVs only                  |1.11 |0.88 |1.37 |0.87    |1.12    |  269| 2078|NA          |
-|    17|fafb    |RN labels shuffled within PN      |0.99 |0.90 |1.10 |0.90    |1.10    |  269| 2078|NA          |
+|     1|banc    |all PNs, pooled                   |1.42 |1.24 |1.62 |0.91    |1.12    |  370| 3143|FALSE       |
+|     2|banc    |median PN                         |1.05 |0.81 |1.24 |0.71    |1.00    |  184| 3143|FALSE       |
+|     3|banc    |without the most loaded 5% of PNs |1.41 |1.22 |1.61 |0.87    |1.11    |  360| 3099|TRUE        |
+|     4|banc    |NP-DCV count, capped per T-bar    |1.40 |1.21 |1.58 |0.90    |1.11    |  370| 3143|FALSE       |
+|     5|banc    |within 0.15 µm                    |1.34 |1.14 |1.57 |0.85    |1.16    |  370| 3143|FALSE       |
+|     6|banc    |within 0.3 µm                     |1.21 |1.09 |1.34 |0.94    |1.07    |  370| 3143|FALSE       |
+|     7|banc    |matched on partner count          |1.37 |1.20 |1.56 |0.90    |1.11    |  369| 3133|FALSE       |
+|     8|banc    |matched on cable caliber          |1.46 |1.27 |1.66 |0.91    |1.11    |  365| 3119|TRUE        |
+|     9|banc    |olfactory RNs only                |1.39 |1.19 |1.58 |0.89    |1.12    |  325| 2904|TRUE        |
+|    10|banc    |hygro-/thermo-RNs only            |1.72 |1.27 |2.24 |0.69    |1.31    |   73|  239|FALSE       |
+|    11|banc    |left PNs                          |1.59 |1.28 |1.90 |0.85    |1.15    |  192| 1550|FALSE       |
+|    12|banc    |right PNs                         |1.28 |1.07 |1.52 |0.86    |1.17    |  178| 1593|FALSE       |
+|    13|banc    |uniglomerular PNs                 |1.32 |1.09 |1.56 |0.86    |1.16    |  236| 2695|TRUE        |
+|    14|banc    |multiglomerular PNs               |1.69 |1.41 |1.98 |0.80    |1.24    |  134|  448|FALSE       |
+|    15|banc    |all DCVs                          |1.28 |1.17 |1.40 |0.94    |1.07    |  370| 3143|NA          |
+|    16|banc    |non-NP DCVs only                  |1.30 |1.16 |1.43 |0.91    |1.10    |  370| 3143|NA          |
+|    17|banc    |RN labels shuffled within PN      |1.00 |0.91 |1.12 |0.91    |1.12    |  370| 3143|NA          |
+|     1|fafb    |all PNs, pooled                   |1.19 |0.99 |1.40 |0.91    |1.08    |  269| 2078|FALSE       |
+|     2|fafb    |median PN                         |0.87 |0.69 |1.08 |0.82    |1.05    |  120| 2078|FALSE       |
+|     3|fafb    |without the most loaded 5% of PNs |1.21 |1.00 |1.43 |0.89    |1.09    |  264| 2056|TRUE        |
+|     4|fafb    |NP-DCV count, capped per T-bar    |1.16 |0.97 |1.36 |0.91    |1.08    |  269| 2078|FALSE       |
+|     5|fafb    |within 0.15 µm                    |1.26 |0.99 |1.57 |0.87    |1.17    |  269| 2078|FALSE       |
+|     6|fafb    |within 0.3 µm                     |0.96 |0.83 |1.10 |0.95    |1.05    |  269| 2078|FALSE       |
+|     7|fafb    |matched on partner count          |1.18 |0.97 |1.40 |0.91    |1.09    |  267| 2050|FALSE       |
+|     8|fafb    |matched on cable caliber          |1.22 |1.02 |1.45 |0.90    |1.10    |  269| 2057|TRUE        |
+|     9|fafb    |olfactory RNs only                |1.26 |1.04 |1.48 |0.90    |1.08    |  234| 1888|TRUE        |
+|    10|fafb    |hygro-/thermo-RNs only            |0.47 |0.26 |0.73 |0.69    |1.34    |   50|  190|FALSE       |
+|    11|fafb    |left PNs                          |1.14 |0.88 |1.40 |0.89    |1.13    |  135| 1000|FALSE       |
+|    12|fafb    |right PNs                         |1.25 |0.94 |1.59 |0.85    |1.17    |  134| 1078|FALSE       |
+|    13|fafb    |uniglomerular PNs                 |1.26 |1.03 |1.50 |0.88    |1.14    |  195| 1750|TRUE        |
+|    14|fafb    |multiglomerular PNs               |0.88 |0.53 |1.25 |0.78    |1.22    |   74|  328|FALSE       |
+|    15|fafb    |all DCVs                          |1.13 |0.94 |1.32 |0.91    |1.07    |  269| 2078|NA          |
+|    16|fafb    |non-NP DCVs only                  |1.27 |0.96 |1.62 |0.83    |1.14    |  269| 2078|NA          |
+|    17|fafb    |RN labels shuffled within PN      |1.00 |0.91 |1.08 |0.91    |1.08    |  269| 2078|NA          |

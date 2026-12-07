@@ -275,39 +275,39 @@ LEGEND <- list(
 
   # ---- Figure 1 -------------------------------------------------------------------------
   figure_1_schematic = paste(
-    "Neuropeptides are packaged into dense core vesicles in the SOMA and transported to release",
-    "sites; small clear-core vesicles are loaded at the presynapse instead. This is why the soma",
+    "Neuropeptides are packaged into dense core vesicles in the CELL BODY and transported to release",
+    "sites; small clear-core vesicles are loaded at the presynapse instead. This is why the cell body",
     "is the right place to look for neuropeptidergic identity. Left, APDN3 in frontal view with",
-    "its cell-model detections, its soma and an axonal varicosity magnified; green boxes, exons."),
+    "its cell-model detections, its cell body and an axonal varicosity magnified; green boxes, exons."),
   pipeline_schematic = paste(
     # Schematic: 2.5D U-Net (z_context 3, the v6 inference configs), instance segmentation as one stage.
     "The detection pipeline: human-labeled ground truth in 8 nm EM sub-volumes trains a 2.5D U-Net",
     "that gives a DCV probability, followed by instance segmentation and per-vesicle metrics. One model",
     # one model per connectome
-    "per connectome, trained jointly on soma and whole-cell ground truth, yields both soma and",
+    "per connectome, trained jointly on cell body and whole-cell ground truth, yields both cell body and",
     "whole-cell DCV density."),
-  # No leading letter: .legend() prepends the panel tag itself. The three maps are (c) cell_dcv_vesicle_map_banc,
-  # (d) soma_dcv_vesicle_map_fafb, (e) cell_dcv_vesicle_map_fafb; re-derive the letters if figure 1 is re-cut.
+  # No leading letter: .legend() prepends the panel tag itself. The three maps are (C) cell_dcv_vesicle_map_banc,
+  # (D) soma_dcv_vesicle_map_fafb, (E) cell_dcv_vesicle_map_fafb; re-derive the letters if figure 1 is re-cut.
   # All three are percentile assets from build_detection_map(); counts are left to the sidecars and numbers.csv.
   cell_dcv_vesicle_map_banc = paste(
     "BANC whole-cell detections, frontal, brain above the nerve cord, maximal projection: each vesicle counted once",
     "at its widest section, in 2.8 um cubes, each pixel taking the densest cube along the viewing axis, so the map is",
-    "not a thickness map. In (c-e) each bin is colored by its percentile among that map's own occupied bins (magma,",
+    "not a thickness map. In (C-E) each bin is colored by its percentile among that map's own occupied bins (magma,",
     "bright = high), so a color ranks bins within a map and does not compare counts between the three maps. Scale bars",
-    "200 um; (d) and (e) share one window and one scale. The whole-cell readout detects across the whole arbor, so it",
+    "200 um; (D) and (E) share one window and one scale. The whole-cell readout detects across the whole arbor, so it",
     "fills the neuropil."),
   soma_dcv_vesicle_map_fafb = paste(
     # what a "bin" is ("bin, as a percentile of occupied bins")
-    "FAFB soma detections, frontal, counted in 2 um x 2 um columns that run through the whole brain along the viewing",
-    "axis. The soma model detects only within somata, so it draws the soma rind."),
+    "FAFB cell body detections, frontal, counted in 2 um x 2 um columns that run through the whole brain along the viewing",
+    "axis. Cell body detections lie inside cell bodies, so they draw the cell body rind."),
   cell_dcv_vesicle_map_fafb = paste(
-    "FAFB whole-cell detections, as in (c), in 2.6 um cubes."),
+    "FAFB whole-cell detections, as in (C), in 2.6 um cubes."),
   soma_dcv_vesicle_map_banc_side = paste(
     # Counts left to the sidecars and numbers.csv (this entry and its two neighbours carried
     # 41,542,120, 149,698,710 and 21,139,909 after the maps had moved on).
-    "BANC soma model, sagittal (dorsal up, anterior right), maximal",
+    "BANC cell body detections, sagittal (dorsal up, anterior right), maximal",
     "projection: each bin takes the densest slab along the viewing axis. Bins colored by their",
-    "percentile among this map's occupied bins, as in (g, h)."),
+    "percentile among this map's occupied bins, as in (G, H)."),
   # S1(g, h). These override the panels' subtitles, which describe the `_counts` colouring
   # ("log10 detections per bin", with a clip rule) although the drawn asset is the percentile
   # one -- the subtitle string in build_fafb_vesicle_maps() is shared by both modes.
@@ -317,10 +317,10 @@ LEGEND <- list(
     "map's occupied bins (magma, bright = high). Scale bar 100 um. The cell model detects across",
     "the whole arbor, so it fills the neuropil."),
   soma_dcv_vesicle_map_fafb_side = paste(
-    "FAFB soma model, dorsal view, anterior up, binned and colored as in",
-    "(g). Scale bar 100 um. The soma model detects only within somata, so it draws the soma rind."),
+    "FAFB cell body detections, dorsal view, anterior up, binned and colored as in",
+    "(G). Scale bar 100 um. Cell body detections lie inside cell bodies, so they draw the cell body rind."),
   soma_dcv_em_exemplars_fafb = paste(
-    "Somata of three cell types spanning the somatic DCV score -- DNg22 (86th percentile of the",
+    "Cell bodies of three cell types spanning the cell body DCV score -- DNg22 (86th percentile of the",
     "known-neuropeptide types, FMRFa), LNd (59th; ITP, NPF) and KCab (~1st",
     "percentile, sNPF) -- ordered left to right from highest to lowest density (arrow), each at",
     "the plane with the most detections on which every detection in view has its own instance.",
@@ -332,7 +332,7 @@ LEGEND <- list(
     "The same neurons at their most detection-rich presynaptic site. Cell-model detections mass",
     "at boutons."),
   soma_dcv_fafb_vs_banc_overlay = paste(
-    "Soma DCV density across the two connectomes, one point per shared cell type (its median in",
+    "Cell body DCV density across the two connectomes, one point per shared cell type (its median in",
     "each). The scales differ and the slope is below 1, so agreement is in rank order. Gray dashed",
     "diagonal, y = x; black, the fit.",
     "Gold-brown dashed, each connectome's DCV-rich threshold (FAFB on x, BANC on y); dotted, the",
@@ -348,16 +348,16 @@ LEGEND <- list(
     "Nplp1 detection against vesicle load across nerve-cord hemilineages. One point per hemilineage, the",
     "developmental unit shared by the adult connectome (BANC) and the pupal transcriptome (Cachero, mature",
     "cells). x, the percentage of a hemilineage's cells with Nplp1 detected after thinning to a common",
-    "depth, with counts summed over the four pupal stages. y, the hemilineage's median soma DCV density in",
+    "depth, with counts summed over the four pupal stages. y, the hemilineage's median cell body DCV density in",
     "BANC. Point size, the hemilineage's BANC neuron count; purple, hemilineages that contain a neuron with",
     "a literature-reported neuropeptide; dashed ring, hemilineages that contain efferent neurons. Gray",
     "line, least-squares fit on log axes without 27X, a small hemilineage of undetermined identity. Gray",
-    "bars, bootstrap 95% interval on each median. Dotted lines, percentiles of soma DCV density over all",
+    "bars, bootstrap 95% interval on each median. Dotted lines, percentiles of cell body DCV density over all",
     "scored BANC neurons; gold-brown dashed line, the DCV-rich threshold. Labeled points are the",
     "known-neuropeptidergic hemilineages and the extremes of each axis.",
     "Spearman \u03c1 = 0.74 over 32 hemilineages (bootstrap 95% CI 0.52\u20130.86); 0.72 without 27X."),
   soma_dcv_motor_subclass_banc = paste(
-    "Every BANC efferent neuron with a somatic DCV score, by cell sub-class -- retreating to cell",
+    "Every BANC efferent neuron with a cell body DCV score, by cell sub-class -- retreating to cell",
     "class where the sub-class is absent, which is 295 of the 1,015 and includes every abdominal,",
     "proboscis, pharyngeal and spiracle motor neuron. The rule divides the two efferent types:",
     "visceral and circulatory neurons above it, motor neurons below, each ordered by median within",
@@ -388,7 +388,7 @@ LEGEND <- list(
     "Cargo per release site, one point per cell type present in both connectomes. Dashed line",
     "y = x."),
 
-  # ---- figure_6_supplement ------------------------------------------------------------------
+  # ---- figure_5_supplement ------------------------------------------------------------------
   soma_dcv_cluster_meshes_banc = paste(
     "BANC meshes of every member of the four commonest cell types in each of four connectivity",
     "clusters, colored by cell type within each panel."),
@@ -416,7 +416,7 @@ LEGEND <- list(
     "Each point is a Louvain cluster of the Allen adult central brain, depth-matched. The",
     "processing genes rise together, dimm stays flat, and Cadps runs against them."),
   np_rich_stage_trajectory_singlecell_stages = paste(
-    "Cells with Nplp1 detected after thinning to 2,817 UMI, the rule of (d) and (i), at every",
+    "Cells with Nplp1 detected after thinning to 2,817 UMI, the rule of (D) and (I), at every",
     "stage: embryo, pupal nerve cord and optic lobe, and adult central brain."),
   # y axis is Nplp1 detection (the trio is not used in the paper).
   birthtime_peptide_score_singlecell = paste(
@@ -427,8 +427,8 @@ LEGEND <- list(
   birthtime_dimm_singlecell = paste(
     "Mean dimm expression by birth order, in the same cells."),
   soma_dcv_hemilineage_gene_rho_banc = paste(
-    "Spearman correlation of each curated neuropeptide and machinery gene with BANC median soma DCV",
-    "count -- the same y as (b) -- across the same 32 nerve-cord hemilineages. Count and not",
+    "Spearman correlation of each curated neuropeptide and machinery gene with BANC median cell body DCV",
+    "count -- the same y as (B) -- across the same 32 nerve-cord hemilineages. Count and not",
     "density because the transcriptome is not normalized by cell volume either. Expression is",
     "pseudobulk cp10k",
     "from the Cachero et al. 2026 atlas (mature cells only). Dotted lines mark the family-wise",
@@ -445,13 +445,13 @@ LEGEND <- list(
     "which set the gene ordering applied to both, and Allen's brain populations, the same level",
     "in both. The 59 columns both atlases carry, in four blocks named on the color bar along the",
     "top: processing machinery, neuropeptide precursors, discovery genes, and DCV. The DCV block",
-    "is the connectome measure itself -- median soma DCV density per hemilineage -- so each gene's",
+    "is the connectome measure itself -- median cell body DCV density per hemilineage -- so each gene's",
     "correlation with vesicle load is read from the same matrix as its co-expression; Pal2 (+0.66),",
     "amon (+0.59) and 7B2 (+0.58) lead it. That column is nerve-cord only and blank in the brain",
     "facet, because the Allen arm is correlated over subclusters and we have no DCV per subcluster.",
     "Cadps runs negative against the processing genes in both."),
   proctolin_reporter = paste(
-    "Proctolin-T2A-LexA driving RFP in the brain, with the same preparation at soma level and",
+    "Proctolin-T2A-LexA driving RFP in the brain, with the same preparation at cell body level and",
     "co-labeled cells arrowed. Both images are brain."),
 
   # ---- figure_2_supplement_2 (writes two pages) ---------------------------------------------
@@ -465,8 +465,8 @@ LEGEND <- list(
     "themselves. Gray tiles: no enrichment is defined (no whole-atlas background, or no cell in the",
     "population detects the gene)."),
   np_gene_dcv_correlation_combined = paste(
-    "One row per cell type in six dataset blocks, ordered within a block by DCV density (soma NP-DCV",
-    "density in the soma blocks, axonal DCV density in the ORN block); one",
+    "One row per cell type in six dataset blocks, ordered within a block by DCV density (cell body NP-DCV",
+    "density in the cell body blocks, axonal DCV density in the ORN block); one",
     "column per gene in family blocks -- the curated neuropeptides, the known machinery, the",
     "machinery-tracking genes and the Arc capsids -- with the columns inside a block ordered by",
     "Ward.D2 linkage on the correlation between genes' expression profiles across cell types; a",
@@ -520,7 +520,7 @@ LEGEND <- list(
     # No count here on purpose: it lives in the sidecar and in the manuscript as
     # var/known_pep_protein_types_banc, which both refresh. This text does not.
     "Every BANC cell type with protein-level evidence of neuropeptide expression, ordered by",
-    "median somatic DCV density. Points are neurons colored by super class; black is median and",
+    "median cell body DCV density. Points are neurons colored by super class; black is median and",
     "IQR, hollow where a type rests on one neuron. Dotted lines are the 50th and 99th percentiles of",
     "all scored neurons (the 75th and 95th are left out: they would crowd their neighbors); gold-brown",
     "dashed is the DCV-rich threshold. Names in bold are DCV-rich types, called on the median over",
@@ -532,7 +532,7 @@ LEGEND <- list(
     "known negatives: C3 and Dm2, optic-lobe types with no neuropeptide detected in type-level",
     "single-cell RNA-seq (Kurmangaliyev et al. 2020; Ozel et al. 2021)."),
   soma_dcv_threshold_separation = paste(
-    "Median somatic DCV density per cell type, either side of the DCV-rich threshold (gold-brown",
+    "Median cell body DCV density per cell type, either side of the DCV-rich threshold (gold-brown",
     "dashed), for types with protein-level neuropeptide evidence (violet) and for all others",
     "(gray). The two brain panels name the same six types (larger black dots) so they read against",
     "each other. BANC uses one CNS-wide threshold, so the same line is drawn on both its panels;",
@@ -545,16 +545,16 @@ LEGEND <- list(
     "THE RIGHT-HAND GROUP IS NOT A NEGATIVE CONTROL: it is every cell type with no published",
     "neuropeptide evidence, which for most means nobody has looked. It has no known negatives, so",
     "no ROC is drawn against this comparison; the ROC with real negatives is the human review's",
-    "(Figure S1e). The part of that distribution lying ABOVE the cut is filled GOLD-BROWN because",
+    "(Figure S1E). The part of that distribution lying ABOVE the cut is filled GOLD-BROWN because",
     "those are the types the threshold CALLS neuropeptidergic -- the prediction, not the error;",
     "read the gray below the line as unlabeled and probably not neuropeptidergic, the gold-brown",
     "above it as unlabeled and probably neuropeptidergic. Small dots, on the FAFB panel only, are",
-    "the cell types examined in the human review of Figure S1d: BLACK where the reviewer saw dense",
-    "core vesicles in at least half of that type's reviewed somata, Gray otherwise. They are the",
+    "the cell types examined in the human review of Figure S1D: BLACK where the reviewer saw dense",
+    "core vesicles in at least half of that type's reviewed cell bodies, Gray otherwise. They are the",
     "paper's only labeled negatives. Each dot is positioned by this panel's own median over ALL",
     "the type's neurons, not by the reviewed subset, so it sits on the distribution it annotates."),
   soma_dcv_density_by_superclass_banc = paste(
-    "Somatic DCV density by super class (BANC), one kernel density estimate per class, each",
+    "Cell body DCV density by super class (BANC), one kernel density estimate per class, each",
     "labeled in its own color. Dotted lines are the 1st, 50th, 95th and 99th percentiles of the",
     "whole distribution; gold-brown dashed is the DCV-rich threshold. Glia are the low-DCV control:",
     "their median is under half the neuronal median."),
@@ -562,8 +562,8 @@ LEGEND <- list(
     # The panel runs no significance test (at n ~ 1e5 every |rho| > 0.007 passes); outlined/bold
     # is |rho| >= 0.1. It plots per neuron, while the closing sentence is a cell-type-level rule.
     "Spearman correlation of DCV density with each neuronal metric, PER NEURON. One detector,",
-    "read out two ways in each connectome: soma DCV density, and the DCVs outside the soma",
-    "(inside a neuropil, so soma, primary neurite and rind are excluded) per micrometer of cable,",
+    "read out two ways in each connectome: cell body DCV density, and the DCVs outside the cell body",
+    "(inside a neuropil, so cell body, primary neurite and rind are excluded) per micrometer of cable,",
     "on the same neurons. Metrics that scale with size enter per micrometer of cable. Mitochondria",
     "are host-mapped counts per micrometer of cable, and the excess is the residual of log count on",
     "log cable, log caliber and log input and output synapses. In the output-synapse column and the",
@@ -574,13 +574,13 @@ LEGEND <- list(
     "TYPES rather than across neurons:",
     # Under query: at type level only two shape metrics pass the reproducibility
     # rule, so do not quote numbers against this sentence until that is resolved.
-    "no metric reproducing across both connectomes survives partialling out soma volume."),
+    "no metric reproducing across both connectomes survives partialling out cell body volume."),
   # Claim scaled to the evidence: R^2 = 0.45 over 41 aggregated FAFB neuropils supports an
   # ordering, not a per-neuron substitution of the soma model for the cell model.
   cell_dcv_neuropil_direct_vs_soma_imputed_fafb = paste(
     "Per neuropil, direct cell-DCV density against the value inferred by imputing each",
-    "presynapse's parent-soma DCV density. The two track each other at the NEUROPIL level in FAFB",
-    "(log-log R2 = 0.45, Spearman rho = 0.64 over 41 neuropils), which supports reading the soma",
+    "presynapse's parent cell body DCV density. The two track each other at the NEUROPIL level in FAFB",
+    "(log-log R2 = 0.45, Spearman rho = 0.64 over 41 neuropils), which supports reading the cell body",
     "model as a coarse proxy for where cell DCV density is high -- an ORDERING over territories, not an",
     "equivalence. It does not license substituting one for the other at neuron or cell-type",
     "level: this is an aggregate over 41 territories, each pooling thousands of neurons, and no",
@@ -588,13 +588,13 @@ LEGEND <- list(
     # for FAFB's thr0.5 whole-cell detections.
     "per-neuron test is shown. FAFB only, and on the earlier whole-cell detections: the per-neuropil",
     "labeling has not yet been carried to the current whole-cell exports of either connectome."),
-  # Figure 1(k): VNC neuropils included, on BANC data. Numbers are left to the sidecar and the legend, which
+  # Figure 1(M): VNC neuropils included, on BANC data. Numbers are left to the sidecar and the legend, which
   # numbers.R feeds, so this text stays correct on a re-run.
   cell_dcv_neuropil_direct_vs_soma_imputed_banc = paste(
     # x renamed "parent-soma DCV density": "estimated" beside y read as an estimate OF y, and
     # the two axes have different units. The asset stem keeps "imputed"; it is an identifier only.
-    "Per neuropil, measured whole-cell DCVs per presynapse (y) against parent-soma NP-DCV density (x): the",
-    "soma NP-DCV density of each presynapse's parent neuron, averaged over the neuropil's presynapses. The",
+    "Per neuropil, measured whole-cell DCVs per presynapse (y) against parent cell body NP-DCV density (x): the",
+    "cell body NP-DCV density of each presynapse's parent neuron, averaged over the neuropil's presynapses. The",
     "two axes have different units, so x does not estimate y; the panel tests whether they rank the",
     "neuropils alike. BANC, over brain AND nerve-cord neuropils",
     "(nerve cord in its region color). Neuropil labels for whole-cell detections come from a majority",
@@ -604,21 +604,21 @@ LEGEND <- list(
     "fallback within 5 um (O2 script banc_neuropil_direct_vs_inferred.py). The points far above the fit are",
     "those subdivisions: few presynapses, and most of their detections labeled by the fallback.",
     "Black, the log-log fit with its 95% band; gold-brown dashed, BANC's NP-DCV threshold; dotted, the",
-    "50th percentile of BANC scored neurons' soma NP-DCV density (the 99th lies beyond the neuropils' range).",
+    "50th percentile of BANC scored neurons' cell body NP-DCV density (the 99th lies beyond the neuropils' range).",
     "An ORDERING over territories, not an equivalence:",
     "it does not license substituting one model for the other at neuron or cell-type level."),
   # Per cubic micrometre of axon, not per micrometre of cable (that metric carried calibre).
   cell_dcv_sensory_examples_banc = paste(
     "One neuron each of the two most DCV-rich brain afferent types (top two) and nerve-cord",
-    "afferent types (bottom two), each with every whole-cell DCV detection as a gold dot",
+    "afferent types (bottom two), each with every whole-cell NP-DCV detection as a gold dot",
     "on the gray neuron mesh. The neuron is the type's right-side member with the most",
     "synapses, with its presynapses as red dots. Each view has its own scale bar. Right of each: EM of one axonal",
-    "bouton, DCV masks on the section gold, and dashed, those on the sections immediately above and below; bar 500 nm."),
+    "bouton, NP-DCV masks on the section gold, and dashed, those on the sections immediately above and below; bar 500 nm."),
   cell_dcv_sensory_peptidergic_types_banc = paste(
     "BANC sensory cell types, brain and nerve cord, ranked by axonal DCV per CUBIC micrometre of axon, the measure sensory",
-    "neurons need because their somata lie outside the volume -- per unit VOLUME rather than per",
+    "neurons need because their cell bodies lie outside the volume -- per unit VOLUME rather than per",
     "unit cable, because a per-cable count also counts how thick the axon is. Dashed line,",
-    "BANC's own cell-DCV threshold, set the same way as the somatic one."),
+    "BANC's own cell-DCV threshold, set the same way as the cell body one."),
 
   # ---- Figure 4 -------------------------------------------------------------------------
   # The density panel shows the detections; this panel has no DCV overlay.
@@ -646,16 +646,16 @@ LEGEND <- list(
 
   # The legend text is number-free; figure_1_supplement() appends the reviewed counts, yes-rates
   # and first-majority bins parsed from the panel's own _stats.txt, so they cannot drift from the
-  # drawn bars. Both datasets have a manual review (BANC in (d)), so this entry describes both and
+  # drawn bars. Both datasets have a manual review (BANC in (D)), so this entry describes both and
   # "teal/crimson" after the panel had gained a BANC column and the house accent/grey colours.
   soma_dcv_manual_review_fafb = paste(
     "An independent sparse review of the detector's own output, in both connectomes: one image",
-    "per neuron for FAFB and BANC neurons sampled across the whole range of the somatic DCV score",
+    "per neuron for FAFB and BANC neurons sampled across the whole range of the cell body DCV score",
     "(the BANC sample matched to the FAFB one on cell type and side), judged by eye against a",
-    "single question -- does this soma contain dense core vesicles? Bars are the SHARE of the",
+    "single question -- does this cell body contain dense core vesicles? Bars are the SHARE of the",
     "reviewer's calls in each 5-percentile bin of the score -- each neuron's percentile among all",
     # derived for both facets against the live density (all detections, 10-27 pin), so the two facets are one vintage.
-    "scored somata of its own connectome on the current density -- so every bin runs to 100% and the two",
+    "scored cell bodies of its own connectome on the current density -- so every bin runs to 100% and the two",
     "samples compare despite their different sizes; gold-brown, dense core vesicles seen; gray,",
     "none; dashed, the first bin in which the reviewer saw them more often than not. Unlike the",
     "ground truth, these neurons were sampled from the detector's output AFTER training and were",
@@ -665,8 +665,8 @@ LEGEND <- list(
   # n values are appended from the
   # panel's _stats.txt by figure_1_supplement().
   soma_dcv_review_roc_fafb = paste(
-    "The one ROC the data supports: somatic DCV density against the reviewer's Yes/No on the FAFB",
-    "review in (d). Every other separation in this paper is measured against cell types with NO",
+    "The one ROC the data supports: cell body DCV density against the reviewer's Yes/No on the FAFB",
+    "review in (D). Every other separation in this paper is measured against cell types with NO",
     "published peptide evidence, which means unlabeled, not negative; this curve has real",
     "positives AND real negatives. Gray, per neuron; black, per cell type (types with at least two",
     "reviewed neurons, called positive when at least half were Yes) -- the unit the threshold is",
@@ -676,13 +676,13 @@ LEGEND <- list(
   soma_dcv_vs_presyn_dcv_fafb = paste(
     # The set is not figure 3's placement set and is
     # not DCV-rich by construction (panels_soma_vs_presyn_dcv.R header; types fall either side).
-    "Somatic vesicle load against presynaptic cargo, one point per FAFB cell type with three or",
-    "more neurons that carry a soma DCV score and at least 20 presynapses. x, the type's median",
-    "somatic DCV density; y, its median number of whole-cell DCV detections per presynapse (the",
+    "Cell body vesicle load against presynaptic cargo, one point per FAFB cell type with three or",
+    "more neurons that carry a cell body DCV score and at least 20 presynapses. x, the type's median",
+    "cell body DCV density; y, its median number of whole-cell DCV detections per presynapse (the",
     "cell model's count over the presynapse count, no distance term). Black, the log-log fit;",
     "gold-brown dashed, the DCV-rich threshold; dotted, the 50th and 99th percentiles of FAFB",
-    "scored neurons' soma DCV density. Kenyon cells (dark gray) sit above the fit: they",
-    "carry more cargo to their presynapses than their somatic load predicts. Efferent neurons are",
+    "scored neurons' cell body DCV density. Kenyon cells (dark gray) sit above the fit: they",
+    "carry more cargo to their presynapses than their cell body load predicts. Efferent neurons are",
     "excluded: their axons leave the dataset, so their own presynapses are incomplete.")
 )
 
@@ -1205,14 +1205,17 @@ placeholder <- function(text, kind = c("todo","other_authors","missing"), sub = 
     lettered <- is.null(it$lettered) || isTRUE(it$lettered)
     if (lettered) k <- k + 1L
     # An unlettered entry (e.g. a key strip) gets no "(x) " prefix but keeps its text.
-    pre <- if (lettered) sprintf("(%s) ", letters[k]) else ""
+    pre <- if (lettered) sprintf("(%s) ", LETTERS[k]) else ""
     if (!is.null(it$text)) { ls <- c(ls, paste0(pre, it$text)); next }
     f <- .find_labs(it$name, it$dir)
     if (is.na(f)) { ls <- c(ls, sprintf("%s[%s -- no .labs.tsv; rebuild via save_panel()]", pre, it$name)); next }
     d <- utils::read.delim(f, stringsAsFactors = FALSE, colClasses = "character")
     g <- function(k) { v <- d$text[d$field == k]; if (!length(v) || is.na(v) || !nzchar(v)) NULL else v }
-    # Add a full stop between title and subtitle unless the fragment already ends in punctuation.
-    dot <- function(v) if (is.null(v) || grepl("[.!?:]$", trimws(v))) v else paste0(trimws(v), ".")
+    # Add a full stop between title and subtitle unless the fragment already ends in punctuation; bracketed panel
+    # letters in a panel's own text ("as (a)", "(c-e)") are written in capitals, as the page letters are.
+    cap <- function(v) if (is.null(v)) v else
+      gsub("(?<![A-Za-z0-9_])\\(([a-m](?:(?:-|, )[a-m])*)(?=[);,])", "(\\U\\1", v, perl = TRUE)
+    dot <- function(v) { v <- cap(v); if (is.null(v) || grepl("[.!?:]$", trimws(v))) v else paste0(trimws(v), ".") }
     ls <- c(ls, paste0(pre, paste(Filter(Negate(is.null),
                                          lapply(list(g("title"), g("subtitle"), g("caption")), dot)),
                                   collapse = " ")))
@@ -1251,7 +1254,7 @@ placeholder <- function(text, kind = c("todo","other_authors","missing"), sub = 
 }
 
 # Write a page as PNG + PDF, its scale report, its manifest and its legend .txt.
-# `n` ("2", "1_supplement_rule") picks the directory: figures/figure_<n before "_supplement">/.
+# `n` ("2", "2_supplement_rule") picks the directory: figures/figure_<n before "_supplement">/.
 # `file` overrides the filename; refuses to write a page with missing panels.
 .save <- function(fig, n, w, h, title = NULL, lead = NULL, file = NULL, panels = NULL,
                   parent = NULL) {
@@ -1309,8 +1312,9 @@ placeholder <- function(text, kind = c("todo","other_authors","missing"), sub = 
   }
 }
 
-# Lower-case panel tags only; title and legend live in figure_N.txt.
-.annot <- function() plot_annotation(tag_levels = "a")   # lower case panel letters
+# Capital panel letters (Cell); title and legend live in figure_N.txt. Builders that leave a cell unlettered pass
+# their own tag_levels list of LETTERS.
+.annot <- function() plot_annotation(tag_levels = "A")
 # .tags(): style the tags, warning if the patchwork has no tag_levels (it would render unlettered).
 .tags <- function(fig) {
   ann <- if (inherits(fig, "patchwork")) fig$patches$annotation else NULL
@@ -1331,7 +1335,7 @@ placeholder <- function(text, kind = c("todo","other_authors","missing"), sub = 
 figure_1_supplement <- function() {
   .seq_reset()
   # Dataset corner labels on the two brains, the
-  # Figure 3 convention (ds_label, page furniture): (a) FAFB, (b) BANC, and the BANC-only dense-core CDF (g) inside its empty
+  # Figure 3 convention (ds_label, page furniture): (A) FAFB, (B) BANC, and the BANC-only dense-core CDF (G) inside its empty
   # top-left, clear of the y axis.
   rm(list = ls(.DS_LABEL), envir = .DS_LABEL)
   ds_label("gt_soma_locations_fafb", "FAFB", "tr")
@@ -1348,7 +1352,7 @@ figure_1_supplement <- function() {
   A <- panel("gt_soma_locations_fafb",            dir = "figure_1", slot_in = 4 / 12 * PAGE_W)
   B <- panel("gt_soma_locations_banc",            dir = "figure_1", slot_in = 8 / 12 * PAGE_W)
   C <- panel("gt_class_breakdown",                dir = "figure_1", slot_in = 6 / 12 * PAGE_W)
-  # (d, e) numbers are parsed from the two panels' own stats sidecars, never typed, so the
+  # (D, E) numbers are parsed from the two panels' own stats sidecars, never typed, so the
   # legend cannot disagree with the drawn bars and curves. A failed parse warns and leaves the
   # number-free legend entry alone rather than printing an outdated figure.
   .s1_stats <- function(stem) {
@@ -1396,7 +1400,7 @@ GGGGGGGGGGGGHHHHHHHHHHHH
 "
   hs <- rows_in(c(row_h(c("gt_soma_locations_fafb", "gt_soma_locations_banc"), c(4, 8) / 12),
                   row_h(c("gt_class_breakdown", "soma_dcv_manual_review_fafb",
-                          "soma_dcv_review_roc_fafb"), c(6, 3, 3) / 12), # aligned: (c) saved at h_main 2.54 so its axis meets (d)'s
+                          "soma_dcv_review_roc_fafb"), c(6, 3, 3) / 12), # aligned: (C) saved at h_main 2.54 so its axis meets (D)'s
                                                                           # and the pad is small
                   row_h("soma_dcv_em_overview_combined", 1),
                   row_h(c("soma_dcv_dense_core_banc",
@@ -1408,21 +1412,21 @@ GGGGGGGGGGGGHHHHHHHHHHHH
     .annot()
   .check_composition(fig, design, "figure_1_supplement")
   .save(.tags(fig), "1_supplement", PAGE_W, sum(hs), file = "supplement-1",
-        title = "Ground truth for the somatic DCV detector, its human review, DCV clusters in the EM, and the dense-core check",
-        lead = paste("(a-c) Where the somatic detector's training data came from and which classes",
+        title = "Ground truth, human review and DCVs in EM",
+        lead = paste("(A-C) Where the cell body ground truth came from and which classes",
                      # 999 of the 1,000 sampled FAFB somata carry a
                      # score and a call (soma_dcv_manual_review_fafb_stats.txt). The BANC sample is
                      # matched on (cell type, side): R/process/build_banc_review_sample.R header.
-                     "it covers. (d, e) A human reviewer's verdict on 999 FAFB somata (of 1,000 sampled)",
+                     "it covers. (D, E) A human reviewer's verdict on 999 FAFB cell bodies (of 1,000 sampled)",
                      "and a BANC sample matched to them on cell type and side, by DCV percentile, and",
                      "the ROC the FAFB review implies.",
-                     "(f) DCV clusters in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell",
+                     "(F) DCV clusters in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell",
                      "types (insulin-producing cell, DGI and DH44 neurosecretory cell in FAFB; EN27X010 in BANC), 18 µm",
                      "across; white box, the region shown at high power beneath (2.4 µm across). Bottom, DCV-packed",
                      "varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell body;",
                      "cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2 µm and",
                      "500 nm.",
-                     "Soma volume in both connectomes, against somatic DCV density, is Figure S5b. (g, h) Whether",
+                     "Cell body volume in both connectomes, against cell body DCV density, is Figure S5B. (G, H) Whether",
                      "the detections are dense-cored: their lumen against the cytoplasm around",
                      "them (dotted, 0.5: no darker than cytoplasm), and the core against its surround across DCV",
                      "percentile."))
@@ -1431,70 +1435,69 @@ GGGGGGGGGGGGHHHHHHHHHHHH
 # =============================================================================
 figure_1 <- function() {
   .seq_reset()
-  # (a) is authored in print inches (composite_schematic.R, CAN_W = 2.45), so drawn at that width.
+  # (A) is authored in print inches (composite_schematic.R, CAN_W = 2.45), so drawn at that width.
   A <- artwork(file.path(FIGROOT, "figure_1", "schematic.pdf"), "figure_1_schematic", width_in = 2.45,
                text = paste("Neuropeptides are transcribed, processed through the rough endoplasmic reticulum",
-                            "and Golgi, and packaged into dense core vesicles in the SOMA, then transported",
+                            "and Golgi, and packaged into dense core vesicles in the CELL BODY, then transported",
                             "down the axon to release sites. Small clear-core vesicles, by",
-                            "contrast, are loaded at the presynapse. This is why the soma is the right place",
-                            "to look for evidence of neuropeptidergic identity. APDN3 shown, with soma and axon zooms: amber,",
+                            "contrast, are loaded at the presynapse. This is why the cell body is the right place",
+                            "to look for evidence of neuropeptidergic identity. APDN3 shown, with cell body and axon zooms: amber,",
                             "DCV detections; red, presynapses; black, nucleus."))
   # Current letters, by asset (letters are positions; the asset is the identifier):
-  #   a figure_1_schematic · b pipeline_schematic · c cell_dcv_vesicle_map_banc (replaced
-  #   soma_dcv_vesicle_map_banc_cns, which is kept as (d)'s BANC twin, on no page)
-  #   d soma_dcv_vesicle_map_fafb · e cell_dcv_vesicle_map_fafb · f soma_dcv_em_exemplars_fafb
-  #   g cell_dcv_em_exemplars_presyn_fafb · h-k the four scatters · l cell_dcv_triage_map_banc (+ unlettered
-  #   cell_dcv_triage_size_banc at its right) · m cell_dcv_triage_test_banc
-  # Figure 2 carries soma_dcv_known_peptides_banc, soma_dcv_threshold_separation and
-  # soma_dcv_density_by_superclass_banc; the triage map and the test of its calls follow (k) here. One page only
-  # (no two-page figures).
+  #   A figure_1_schematic · B pipeline_schematic · C cell_dcv_vesicle_map_banc (soma_dcv_vesicle_map_banc_cns is kept
+  #   as (D)'s BANC twin, on no page) · D soma_dcv_vesicle_map_fafb · E cell_dcv_vesicle_map_fafb
+  #   F soma_dcv_em_exemplars_fafb · G cell_dcv_em_exemplars_presyn_fafb · H cell_dcv_triage_map_banc (+ unlettered
+  #   cell_dcv_triage_size_banc at its right) · I cell_dcv_triage_test_banc · J-M the four consistency scatters
+  # The triage panels come before the scatters because the scatters plot NP-DCV density, which the triage network
+  # defines. Figure 2 carries soma_dcv_known_peptides_banc, soma_dcv_threshold_separation and
+  # soma_dcv_density_by_superclass_banc. One page only (no two-page figures).
   B <- panel("pipeline_schematic",              dir = "figure_1", slot_in = 60 / 144 * PAGE_W)   # its cell
-  # (c-e) build_figure1_maps(). (d, e) one window at one saved width, so one scale, side by side under (b).
-  # (d, e) as large as the band allows (5/24 each), (c) 5/24, and (b) lowered onto (d, e) (white space above it, set
-  # after the row heights below). (c) is re-saved for its full cell (FIG1_BANC_MAP_SLOT), 1.29 x 2.05 in drawn, still
-  # inside the band (a) sets, so no row height moves.
-  # (c) is saved 6 pt short of this cell (FIG1_BANC_MAP_SLOT) so its key stops inside the page edge.
+  # (C-E) build_figure1_maps(). (D, E) one window at one saved width, so one scale, side by side under (B).
+  # (D, E) as large as the band allows (5/24 each), (C) 5/24, and (B) lowered onto (D, E) (white space above it, set
+  # after the row heights below). (C) is re-saved for its full cell (FIG1_BANC_MAP_SLOT), 1.29 x 2.05 in drawn, still
+  # inside the band (A) sets, so no row height moves.
+  # (C) is saved 6 pt short of this cell (FIG1_BANC_MAP_SLOT) so its key stops inside the page edge.
   D <- panel("cell_dcv_vesicle_map_banc",       dir = "figure_1", slot_in = 30 / 144 * PAGE_W)
   E <- panel("soma_dcv_vesicle_map_fafb",       dir = "figure_1", slot_in = 5 / 24 * PAGE_W)
   F_<- panel("cell_dcv_vesicle_map_fafb",       dir = "figure_1", slot_in = 5 / 24 * PAGE_W)
-  # (f, g) EM strips, still saved for an 8/24 slot (their producers need O2's EM volumes), so each
+  # (F, G) EM strips, still saved for an 8/24 slot (their producers need O2's EM volumes), so each
   # draws at PANEL_SCALE in a 12/24 cell with white space to its right.
   EMs <- panel("soma_dcv_em_exemplars_fafb",        dir = "figure_1", slot_in = 12 / 24 * PAGE_W)
   EMp <- panel("cell_dcv_em_exemplars_presyn_fafb", dir = "figure_1", slot_in = 12 / 24 * PAGE_W)
-  # (h-k) saved at .hx_w of their cells, i.e. the cell less the 8 pt letter gutter. (h) slightly
-  # wider, m slightly thinner" -- (h) 6/24 -> 7/24 (its data box widens, panels_soma_dcv_validation.R LR_BOX_W) and
-  # (i-k) 6/24 -> 17/72 each; (m) 14/24 -> 13/24 and (n) 10/24 -> 11/24. Hence the 144-column grid below.
-  f1_row4 <- 17 / 72 * PAGE_W
-  f1_h <- 7 / 24 * PAGE_W
-  G <- panel("soma_dcv_lr_hemisphere_combined", dir = "figure_1", slot_in = f1_h)
-  H <- panel("soma_dcv_fafb_vs_banc_overlay",   dir = "figure_1", slot_in = f1_row4)
-  I_<- panel("soma_dcv_vs_presyn_dcv_fafb",     dir = "figure_1", slot_in = f1_row4)
-  # (k) is BANC, brain and nerve cord. Until O2's table exists the BANC asset does not exist,
-  # so the page falls back to the FAFB twin -- loudly, so the fallback cannot pass for the intended page.
-  J_name <- "cell_dcv_neuropil_direct_vs_soma_imputed_banc"
-  if (!file.exists(file.path("figures", "figure_1", "links", paste0(J_name, "_main.pdf")))) {
-    warning("figure_1: ", J_name, " not built yet (O2 script banc_neuropil_direct_vs_inferred.py) -- (k) FALLS ",
-            "BACK to the FAFB brain-only panel. The page is NOT the one ASB asked for (2026-11-02).", call. = FALSE)
-    J_name <- "cell_dcv_neuropil_direct_vs_soma_imputed_fafb"
-  }
-  J_<- panel(J_name, dir = "figure_1", slot_in = f1_row4)
-  # (l, m) the triage panels, rendered on O2 (O2 script fig2_step3/panels.py) and read from figure_2/links.
-  # Slots: (l) 102/144 of PAGE_W with the size density (unlettered) in 42/144; (m) the full width, re-saved compact
+  # (H, I) the triage panels, rendered on O2 (O2 script fig2_step3/panels.py) and read from figure_2/links.
+  # Slots: (H) 102/144 of PAGE_W with the size density (unlettered) in 42/144; (I) the full width, saved compact
   # (10.56 x 3.25 in, top and bottom five metric classes; the full test is S2) so the page fits 9.0 in.
   TM <- panel("cell_dcv_triage_map_banc",  dir = "figure_2", slot_in = 102 / 144 * PAGE_W)
   TS <- panel("cell_dcv_triage_size_banc", dir = "figure_2", slot_in = 42 / 144 * PAGE_W, lettered = FALSE)
   TT <- panel("cell_dcv_triage_test_banc", dir = "figure_2", slot_in = PAGE_W)
-  # No "." cells (patchwork misassigns plots when a design contains one). 144 columns so (d, e) split (b)'s 9/24 evenly and (h) | (i-k) can be
-  # 7/24 | 3 x 17/72. The first band is two grid rows: a and c span them; b sits above the two FAFB maps d and e. (a) is
+  # (J-M) saved at .hx_w of their cells, i.e. the cell less the 8 pt letter gutter. (J) is wider than its row-mates,
+  # 7/24 (its data box is wider, panels_soma_dcv_validation.R LR_BOX_W), and (K-M) 17/72 each. Hence the 144-column
+  # grid below.
+  f1_row4 <- 17 / 72 * PAGE_W
+  f1_h <- 7 / 24 * PAGE_W
+  LR <- panel("soma_dcv_lr_hemisphere_combined", dir = "figure_1", slot_in = f1_h)
+  XD <- panel("soma_dcv_fafb_vs_banc_overlay",   dir = "figure_1", slot_in = f1_row4)
+  PS <- panel("soma_dcv_vs_presyn_dcv_fafb",     dir = "figure_1", slot_in = f1_row4)
+  # (M) is BANC, brain and nerve cord. Until O2's table exists the BANC asset does not exist,
+  # so the page falls back to the FAFB twin -- loudly, so the fallback cannot pass for the intended page.
+  J_name <- "cell_dcv_neuropil_direct_vs_soma_imputed_banc"
+  if (!file.exists(file.path("figures", "figure_1", "links", paste0(J_name, "_main.pdf")))) {
+    warning("figure_1: ", J_name, " not built yet (O2 script banc_neuropil_direct_vs_inferred.py) -- (M) FALLS ",
+            "BACK to the FAFB brain-only panel. The page is NOT the one ASB asked for (2026-11-02).", call. = FALSE)
+    J_name <- "cell_dcv_neuropil_direct_vs_soma_imputed_fafb"
+  }
+  NP <- panel(J_name, dir = "figure_1", slot_in = f1_row4)
+  # No "." cells (patchwork misassigns plots when a design contains one). 144 columns so (D, E) split (B)'s 9/24 evenly and (J) | (K-M) can be
+  # 7/24 | 3 x 17/72. The first band is two grid rows: a and c span them; b sits above the two FAFB maps d and e. (A) is
   # drawn 2.45 in wide, which a 9/24 cell holds with its gutter. Each row is written as (area, columns of 144).
   f1_row <- function(...) { a <- c(...); paste(strrep(names(a), a), collapse = "") }
   design <- paste0("\n", paste(c(
     f1_row(A = 54, B = 60, C = 30),
     f1_row(A = 54, D = 30, E = 30, C = 30),
     f1_row(F = 72, G = 72),
-    f1_row(H = 42, I = 34, J = 34, K = 34),
-    f1_row(L = 102, M = 42),
-    f1_row(N = 144)), collapse = "\n"), "\n")
+    f1_row(H = 102, I = 42),
+    f1_row(J = 144),
+    f1_row(K = 42, L = 34, M = 34, N = 34)), collapse = "\n"), "\n")
   stopifnot(all(nchar(Filter(nzchar, strsplit(design, "\n")[[1]])) == 144))
   # The band's two rows together must reach the taller of the schematic and the tall map.
   gap_fr <- ROW_GAP_PT / 72 / PAGE_W
@@ -1502,35 +1505,35 @@ figure_1 <- function() {
   hDE <- row_h(c("soma_dcv_vesicle_map_fafb", "cell_dcv_vesicle_map_fafb"), c(5, 5) / 24)
   hB <- row_h("pipeline_schematic", 60 / 144)
   hB_row <- max(hB, hBand - hDE - gap_fr)
-  # (b) sits at the bottom of its cell, on top of (d, e): the spare height goes above it (drawn inches; read at draw time).
+  # (B) sits at the bottom of its cell, on top of (D, E): the spare height goes above it (drawn inches; read at draw time).
   assign("pipeline_schematic", max(0, (hB_row - hB) * PAGE_W), envir = .ALIGN_PAD)
   hs <- rows_in(c(
     hB_row,
     hDE,
     row_h(c("soma_dcv_em_exemplars_fafb", "cell_dcv_em_exemplars_presyn_fafb"), c(12, 12) / 24),
+    row_h(c("cell_dcv_triage_map_banc", "cell_dcv_triage_size_banc"), c(102, 42) / 144),
+    row_h("cell_dcv_triage_test_banc", 1),
     row_h(c("soma_dcv_lr_hemisphere_combined", "soma_dcv_fafb_vs_banc_overlay",
             "soma_dcv_vs_presyn_dcv_fafb",
-            J_name), c(21, 17, 17, 17) / 72),
-    row_h(c("cell_dcv_triage_map_banc", "cell_dcv_triage_size_banc"), c(102, 42) / 144),
-    row_h("cell_dcv_triage_test_banc", 1)))
-  plots <- list(A, B, D, E, F_, EMs, EMp, G, H, I_, J_, TM, TS, TT)
+            J_name), c(21, 17, 17, 17) / 72)))
+  plots <- list(A, B, D, E, F_, EMs, EMp, TM, TS, TT, LR, XD, PS, NP)
   .check_design(design, length(plots), "figure 1", heights = hs)
   # List order is area order and must match panel() call order (which writes figure_1.txt).
   fig <- Reduce(`+`, plots) +
     plot_layout(design = design, heights = hs) +
-    plot_annotation(tag_levels = list(c(letters[1:12], "", "m")))   # the size density at (l)'s right carries no letter
+    plot_annotation(tag_levels = list(c(LETTERS[1:8], "", LETTERS[9:13])))   # the size density at (H)'s right carries no letter
   .save(.tags(fig), 1, PAGE_W, sum(hs),
-        title = "Detecting dense core vesicles in two connectomes, and which of them are neuropeptidergic",
+        title = "DCVs across two connectomes",
         lead = paste(
-          "How dense core vesicles are detected and where they fall across two connectomes, whether the",
-          "measurement replicates, and which detected DCVs are neuropeptidergic.",
-          "(l) Every whole-cell DCV of BANC brain and nerve-cord cell types on a map of its measurements, colored by the call of a",
+          "How dense core vesicles are detected and where they fall across two connectomes, which detected DCVs",
+          "are neuropeptidergic, and whether the measurement replicates.",
+          "(H) Every whole-cell DCV of BANC brain and nerve-cord cell types on a map of its measurements, colored by the call of a",
           "network trained on cell types of known status (neuropeptidergic, NP; non-NP, from DCV-poor cell types; serotonergic;",
           "octopaminergic), with the EM across the map; lines and numbers, the metric classes (clusters of the 19 measurements);",
-          "(l, right) the diameter of the DCVs given each call. (m) The test of the calls, on DCVs called by a model that never saw",
-          "their cell type: the share of each call's DCVs in somata, tracts, DCV-poor neurons, reviewed neurons, near presynapses and",
+          "(H, right) the diameter of the DCVs given each call. (I) The test of the calls, on DCVs called by a model that never saw",
+          "their cell type: the share of each call's DCVs in cell bodies, tracts, DCV-poor neurons, reviewed neurons, near presynapses and",
           "mitochondria, with a dense core, and in serotonergic and octopaminergic neurons that are not DCV-rich, against the share of",
-          "all DCVs; below, the same for the five metric classes of (l) with the highest and the five with the lowest soma",
+          "all DCVs; below, the same for the five metric classes of (H) with the highest and the five with the lowest cell body",
           "enrichment (all classes in Figure S2), and the share of each class's DCVs called non-NP."))
 }
 
@@ -1567,20 +1570,20 @@ figure_2_supplement_gallery <- function() {
   A <- panel_group(vapply(three(cxf$known), exf, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_fafb_known", trim = FALSE,
                    lead = paste("FAFB brain cell types with published evidence of neuropeptide expression",
-                                "(citations in Supplemental Data 3). Each rendering shows the",
+                                "(citations in Table S3). Each rendering shows the",
                                 "type's member neurons as gray segmentation meshes behind that type's",
-                                "individual cell-model DCV detections (amber); the circular inset is",
-                                "real EM through one soma, each DCV a translucent mask of its own",
-                                "instance and detections in placement classes enriched in DCV-poor neurons left unmasked, so some dark",
+                                "individual cell-model NP-DCV detections (amber); the circular inset is",
+                                "real EM through one cell body, each NP-DCV a translucent mask of its own",
+                                "instance and DCVs the triage network calls non-NP left unmasked, so some dark",
                                 "vesicles carry no mask (scale bar, 500 nm)."))
   B <- panel_group(vapply(three(cxf$unknown), exf, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_fafb_unknown", trim = FALSE,
                    lead = paste("FAFB cell types ABOVE the DCV-rich threshold with no published neuropeptide",
                                 "assignment, top three by median density: candidate neuropeptidergic",
-                                "discoveries (Supplemental Data 3)."))
+                                "discoveries (Table S3)."))
   C <- panel_group(vapply(three(cxf$bottom), exf, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_fafb_negative", trim = FALSE,
-                   lead = paste("The FAFB negative end, chosen by the data: cell types whose median somatic",
+                   lead = paste("The FAFB negative end, chosen by the data: cell types whose median cell body",
                                 "DCV density sits below the 5th percentile of the cell-type",
                                 "distribution (n >= 4, one region), lowest first."))
   D <- panel_group(vapply(three(cxb$known), exb, ""),
@@ -1589,21 +1592,21 @@ figure_2_supplement_gallery <- function() {
                                 # AN27X013 replaces the Capa cell ENXXX012 (code note only; the lead carries no history,
                                 # panel rules)
                                 "except AN27X013 (ITP, driver-line match), highest median density first; gray member",
-                                "meshes behind the type's whole-cell DCV detections (amber), circular EM inset",
-                                "through one soma. AN27X013's ascending axon leaves the frame toward the brain."))
+                                "meshes behind the type's whole-cell NP-DCV detections (amber), circular EM inset",
+                                "through one cell body. AN27X013's ascending axon leaves the frame toward the brain."))
   # Row e: the original three tiles; the CCHa1-M confocal
   # example moved to the lmem gallery (S4, BANC column) with AN05B100 as the matched type.
   E <- panel_group(vapply(three(cxb$unknown), exb, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_banc_unknown", trim = FALSE,
                    lead = paste("BANC nerve-cord cell types ABOVE the DCV-rich threshold with no published",
-                                "neuropeptide assignment, top three by median density (Supplemental Data 3,",
+                                "neuropeptide assignment, top three by median density (Table S3,",
                                 "banc_vnc tier). IN12B029, which would otherwise be shown, is left out: its EM",
                                 "appears to hold many dense core vesicles the detector missed."))
   F_<- panel_group(vapply(three(cxb$bottom), exb, ""),
                    dir = "figure_1", slot_in = PAGE_W, ncol = 3, name = "chosen_cts_banc_negative", trim = FALSE,
-                   lead = paste("The BANC nerve-cord negative end: cell types whose median somatic DCV",
+                   lead = paste("The BANC nerve-cord negative end: cell types whose median cell body DCV",
                                 "density sits below the 5th percentile of the cell-type distribution",
-                                "(n >= 4, one region), lowest first. Their EM insets hold few or no DCVs."))
+                                "(n >= 4, one region), lowest first. Their EM insets hold few or no NP-DCVs."))
   # No "." empty cells: patchwork 1.3.2 misassigns plots when a design contains one.
   design <- "
 AAAAAAAA
@@ -1624,13 +1627,13 @@ FFFFFFFF
   fig <- A + B + C + D + E + F_ +
     plot_layout(design = design, heights = hs) +
     .annot()
-  .save(.tags(fig), "1_supplement_gallery", PAGE_W, sum(hs), file = "supplement-3",   # S3
-        title = "Exemplar cell types across the DCV range, in both connectomes",
-        lead = paste("What the DCV-rich threshold of Figure 1 picks out, shown as neurons: three",
+  .save(.tags(fig), "2_supplement_gallery", PAGE_W, sum(hs), file = "supplement-3", parent = 2,   # S3; stored beside Figure 2
+        title = "Exemplar cell types across the DCV range",
+        lead = paste("What the DCV-rich threshold of Figure 2 picks out, shown as neurons: three",
                      "exemplar cell types per class in each connectome. Meshes are gray with the",
-                     "type's median soma DCV percentile within its own dataset under the name",
-                     "(bold names: DCV-rich types); only DCVs outside the placement classes enriched in DCV-poor neurons are drawn (amber);",
-                     "circular insets are real EM through one soma, those DCVs masked. Scale bars: 100 \u00b5m for the anatomy (first tile of",
+                     "type's median cell body DCV percentile within its own dataset under the name",
+                     "(bold names: DCV-rich types); only NP-DCVs are drawn (amber); circular insets are real EM",
+                     "through one cell body, NP-DCVs masked. Scale bars: 100 \u00b5m for the anatomy (first tile of",
                      "each connectome), 500 nm for the EM (every inset)."))
 }
 
@@ -1649,10 +1652,10 @@ figure_2_supplement_2 <- function() {
   F_<- panel("np_gene_dcv_correlation_combined",      dir = "figure_1", slot_in = PAGE_W)
   hs2 <- rows_in(c(row_h("np_gene_dcv_correlation_combined", 1)))
   .save(.tags(F_ + plot_layout(heights = hs2) + .annot()),
-        "1_supplement_genes", PAGE_W, sum(hs2), file = "supplement-8",   # S8, after the co-expression page (citation order)
+        "2_supplement_genes", PAGE_W, sum(hs2), file = "supplement-8",   # S8, after the co-expression page (citation order)
         parent = 2,   # lives in its own directory; see .legend()
          panels = "np_gene_dcv_correlation_combined",
-        title = "Per-gene expression against DCV density, six datasets",
+        title = "Neuropeptide and machinery gene expression by cell type, ordered by DCV density",
         # Stated as a relationship, not a page number that could fall out of date.
         lead = paste("The gene-level companion to Figure S6. One row per cell type in six",
                      "dataset blocks; one column per gene in four family blocks. Fill is the",
@@ -1662,17 +1665,17 @@ figure_2_supplement_2 <- function() {
                      "cluster that best expresses the class's marker genes, as in McKim et al.",
                      "(DH44: Dh44, CG13248, CG13743, Lkr and Phm); the cell-type names are inferred."))
 
-  # S19 starts here with an empty sequence, so its manifest and legend hold only its own panels.
+  # S18 starts here with an empty sequence, so its manifest and legend hold only its own panels.
   .seq_reset()
   # FCA muscle x neuropeptide receptor heatmap: where Proc-R actually is
   A <- panel("fca_muscle_npr_expression_singlecell",  dir = "figure_1", slot_in = PAGE_W)
   # FCA sensory populations x peptide potential
   B <- panel("fca_sensory_np_expression_singlecell",  dir = "figure_1", slot_in = PAGE_W)
 
-  # (a) motor sub-class strip, full width (its producer saves at 6.85 / 0.625).
+  # (A) motor sub-class strip, full width (its producer saves at 6.85 / 0.625).
   M <- panel("soma_dcv_motor_subclass_banc", dir = "figure_1", slot_in = PAGE_W)
 
-  # (b) the DCV-rich motor neurons as meshes, one tile per body part.
+  # (B) the DCV-rich motor neurons as meshes, one tile per body part.
   N <- panel("soma_dcv_motor_anatomy_banc", dir = "figure_1", slot_in = PAGE_W)
 
   # Each takes a full row. Motor panels first: the body cites them first.
@@ -1697,22 +1700,22 @@ DDDDDDDDDDDD
         # Pick and order this page's four panels from .SEQ.
         panels = c("soma_dcv_motor_subclass_banc", "soma_dcv_motor_anatomy_banc",
                    "fca_muscle_npr_expression_singlecell", "fca_sensory_np_expression_singlecell"),
-        title = "Efferent DCV density, DCV-rich motor neurons, and peptide signaling genes in muscle and sensory cells",
+        title = "Efferent DCV density, DCV-rich motor neurons, and neuropeptide signaling genes in muscle and sensory cells",
         # The lead describes the panels drawn.
         lead = paste("Efferent neurons measured in EM, then the peptide signaling genes of muscle and sensory",
                      "cells measured by scRNA-seq.",
-                     "(a) Soma NP-DCV density of every BANC efferent neuron by cell sub-class (gray, neurons;",
+                     "(A) Cell body NP-DCV density of every BANC efferent neuron by cell sub-class (gray, neurons;",
                      "black, median and interquartile range; dotted, percentiles of every scored BANC neuron;",
                      "dashed, NP-DCV threshold); visceral / circulatory sub-classes above the horizontal line,",
                      "motor below.",
-                     "(b) The DCV-rich motor neurons themselves, in BANC: every neuron of every",
-                     "motor cell type whose MEDIAN soma NP-DCV density exceeds the NP-DCV",
+                     "(B) The DCV-rich motor neurons themselves, in BANC: every neuron of every",
+                     "motor cell type whose median cell body NP-DCV density exceeds the NP-DCV",
                      "threshold, drawn as meshes, one tile per body part the cell moves, colored",
                      "by BANC cell class. A neuron appears in one tile only -- the block its",
-                     "SOMA is in -- and its geometry is cut at the decapitation plane. The brain",
+                     "cell body is in -- and its geometry is cut at the decapitation plane. The brain",
                      "tiles are framed on the SEZ rather than the whole brain. All tiles are",
                      "drawn at one scale; scale bar 100 \u00b5m.",
-                     "(c, d) The receiving half of a claim the connectome cannot see: which",
+                     "(C, D) The receiving half of a claim the connectome cannot see: which",
                      "muscles and which sensory populations of the Fly Cell Atlas carry",
                      "neuropeptide receptors and peptide machinery. Color, detection relative to the",
                      "whole atlas; numbers, the percentage of the population's cells detecting the gene,",
@@ -1721,7 +1724,7 @@ DDDDDDDDDDDD
 }
 
 
-# Figure 2 and all its supplements (S8-S10) are assembled by python/page_assembly/assemble_pages.py (build_paper.sh stage 5d).
+# Figures 2 and 7 and the supplements S2 and S20 are assembled by python/page_assembly/assemble_pages.py (build_paper.sh stage 5d).
 # soma_dcv_np_metrics_classifier_banc is built (stage 5b) but placed on no page.
 # The per-vesicle chip gallery page is not built.
 
@@ -1729,8 +1732,8 @@ DDDDDDDDDDDD
 .fig3_ds_labels <- function() {
   rm(list = ls(.DS_LABEL), envir = .DS_LABEL)
   L <- list(cell_dcv_example_neuron_fafb = "FAFB", cell_dcv_example_neuron_density_fafb = "FAFB",
-            cell_dcv_v4_compartment_volume_banc = "BANC", cell_dcv_v4_cytoneme_score_combined = "FAFB",
-            cell_dcv_v4_cytoneme_gallery_alt = "FAFB; s-LNv_b BANC", cell_dcv_v4_pn_strips_fafb = "FAFB",
+            cell_dcv_v4_compartment_volume_banc = "BANC", cell_dcv_v4_cytoneme_density_banc = "BANC",
+            cell_dcv_v4_cytoneme_gallery_alt = "FAFB; s-LNv BANC", cell_dcv_v4_pn_strips_fafb = "FAFB",
             cell_dcv_v4_pn_presyn_density_banc = "BANC", cell_dcv_v4_pn_packet_features_combined = "BANC",
             cell_dcv_v3_two_pools_by_type_fafb = "FAFB", cell_dcv_v4_omega_em_fafb = "FAFB", cell_dcv_enrichment_decay_fafb = "FAFB",
             cell_dcv_v4_band_oe_by_type_fafb = "FAFB")
@@ -1738,41 +1741,66 @@ DDDDDDDDDDDD
 }
 # per-panel corner overrides, chosen on the rendered page: a, b below the
 # SMP168 name; d (gallery) just below its key (its top and bottom corners carry tile names and the key); e (strips) under its
-# DCV key (its top right carries SMP592's length since the 9/28 re-save); f (packets) top left;
+# NP-DCV key (its top right carries SMP592's length since the 9/28 re-save); f (packets) top left;
 # l (omega) bottom, right of the scale bar (at 10/28 the locator's "s-LNv" title sits top left, EM tile 1 top right)
 FIG3_DS_POS <- list(cell_dcv_example_neuron_fafb = list(fy = 0.055), cell_dcv_example_neuron_density_fafb = list(fy = 0.055),
                     cell_dcv_v4_cytoneme_gallery_alt = list(corner = "br", fy = 1.01, vjust = 1),
+                    cell_dcv_v4_cytoneme_density_banc = list(fx = 0.98, fy = 0.66, hjust = 1, vjust = 1),   # lower right, under the points (the top carries the percentile marks)
                     cell_dcv_v4_pn_packet_features_combined = list(corner = "tl"),
                     cell_dcv_v4_pn_strips_fafb = list(fx = 1, fy = 0.79, hjust = 1, vjust = 0.5),
                     cell_dcv_v4_omega_em_fafb = list(fx = 0.45, fy = 0.94, hjust = 0.5, vjust = 0.5))
-# the cytoneme cutoff for legend prose (>= 5 DCVs, outside the placement classes enriched in DCV-poor neurons, on one
-# soma process), read from its one home
+# the cytoneme cutoff as a word for legend prose (>= 5 NP-DCVs on one soma process), read from its one home
 .cyt_min_np_word <- function() {
   x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); k <- as.integer(x$value[x$key == "min_np"])
   if (k <= 9) c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[k] else as.character(k)
+}
+# the minimum length (um) of a cell body process, as the legend prints it, from the same file
+.cyt_min_length_um <- function() {
+  x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE); v <- suppressWarnings(as.numeric(x$value[x$key == "min_length_um"]))
+  if (length(v) != 1 || !is.finite(v)) stop("settings/cytoneme_definition.csv: min_length_um is missing or not a number")
+  format(v, trim = TRUE)
+}
+# The clause of the Figure 3 legend that names the call-out types outside the anchors: the types the rule of
+# R/analysis/placement_callout_types.R puts on every type panel for standing out in at least two families of analysis, and the side
+# of the primary-neurite against near-presynapse fit on which that table flags each. Read from the table, so the legend names
+# what the panels ring; a type name typed here goes stale when the rule's inputs change.
+.fig3_callout_clause <- function(f = "data/derived/kind_placement/placement_callout_types.csv") {
+  if (!file.exists(f)) stop(".fig3_callout_clause: ", f, " is absent; run R/analysis/placement_callout_types.R")
+  co <- utils::read.csv(f, comment.char = "#", stringsAsFactors = FALSE)
+  co <- co[co$include %in% TRUE & co$scope == "all" & !(co$anchor %in% TRUE), ]
+  if (!nrow(co)) return("no other type stands out in at least two of these analyses")
+  if (any(co$n_families < 2)) stop(".fig3_callout_clause: ", f, " lists a non-anchor call-out type flagged in fewer than two families (",
+                                   paste(co$cell_type[co$n_families < 2], collapse = ", "), "); the legend's rule no longer describes the table")
+  and <- function(x) if (length(x) < 2) x else paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+  side <- regmatches(co$analyses_flagged, regexpr("PN vs presynapse \\([+-]", co$analyses_flagged))   # one per type flagged there
+  flagged <- grepl("PN vs presynapse \\([+-]", co$analyses_flagged)
+  up <- co$label[flagged][endsWith(side, "+")]; dn <- co$label[flagged][endsWith(side, "-")]
+  where <- paste(c(if (length(up)) paste(and(up), "above the line"), if (length(dn)) paste(and(dn), "below it")), collapse = ", ")
+  paste0("and ", and(co$label), ", the ", if (nrow(co) == 1) "type that stands" else "types that stand", " out in at least two of these analyses",
+         if (nzchar(where)) paste0(" (", where, ")"))
 }
 figure_3 <- function() {
   .seq_reset()
   # Rows run soma -> primary neurite -> presynapses -> extrasynaptic, matching the four Results sections: soma and
   # cytonemes; primary-neurite transit and packets; targeting to presynapses,
-  # including the axon enrichment; extrasynaptic storage and release). The antennal-lobe synapse result is on S12 (h-l).
+  # including the axon enrichment; extrasynaptic storage and release). The antennal-lobe synapse result is on S11 (H-L).
   # Letters = call order.
   # Each panel is saved for its slot (save = slot / 0.625): c 11 (panels_cytoneme_survey.R build_census_panels),
   # e strips 9 and f packets 6 (panels_primary_neurite.R), j band O/E 19 (tbar_bands_panels.R); g, h, i, k, l as
   # below.
-  #   row 1 soma: a example neuron · b its DCV density · c share of each type's neurons with a DCV-carrying soma process, types
-  #               ranked, against the expectation from soma DCVs (the mesh census, build_census_panels)
-  #               · d cytoneme gallery (S11b style; s-LNv_b BANC, DNc02, KCg-m, OCC02b, Dm20, DNc01: cell_dcv_v4_cytoneme_gallery_alt,
-  #               IbSpsP fails the S11 EM merge check, so DNc01, the next mesh- and EM-confirmed FAFB hit, is drawn)
+  #   row 1 soma: a example neuron · b its NP-DCV density · c share of neurons with a cytoneme against cell body NP-DCV density,
+  #               BANC (cell_dcv_v4_cytoneme_density_banc, build_census_panels; FAFB twin on S9A)
+  #               · d cytoneme gallery (S10B style; s-LNv_b BANC, DNc02, KCg-m, OCC02b, Dm20, DNc01: cell_dcv_v4_cytoneme_gallery_alt,
+  #               IbSpsP fails the S10 EM merge check, so DNc01, the next mesh- and EM-confirmed FAFB hit, is drawn)
   #   row 2 primary neurite: e strips (5 exemplars incl. DNg26) 9/28 · f whole-cell packets at features
-  #               (cell_dcv_v4_pn_packet_features_combined, BANC only) 6/28 · g BANC cell volume and DCVs by compartment
+  #               (cell_dcv_v4_pn_packet_features_combined, BANC only) 6/28 · g BANC cell volume and NP-DCVs by compartment
   #               (cell_dcv_v4_compartment_volume_banc) 5/28 · h enrichment decay (cell_dcv_enrichment_decay_fafb) 8/28
-  #   row 3 presynapses: i primary-neurite against near-synapse DCV density by type, BANC with its robust fit, FAFB in the
+  #   row 3 presynapses: i primary-neurite against near-synapse NP-DCV density by type, BANC with its robust fit, FAFB in the
   #               sidecar (cell_dcv_v4_pn_presyn_density_banc, R/figures/panels_primary_neurite_vs_presyn.R) 9/28 · j three-band O/E by
   #               type (cell_dcv_v4_band_oe_by_type_fafb) 19/28
   #   row 4 extrasynaptic: k two pools by type (cell_dcv_v3_two_pools_by_type_fafb) 18/28 · l s-LNv omega (fusion) profiles
-  #               (cell_dcv_v4_omega_em_fafb, build_omega_fig3: whole-neuron locator with every DCV and the sites numbered,
-  #               the three resolved omega sites in a 3-up column; 10/28). The zoom is on S12 beside the five-site
+  #               (cell_dcv_v4_omega_em_fafb, build_omega_fig3: whole-neuron locator with every NP-DCV and the sites numbered,
+  #               the three resolved omega sites in a 3-up column; 10/28). The zoom is on S11 beside the five-site
   #               cell_dcv_s12v3_omega_em_fafb.
   # Detector results are not on the page: the paper presents exemplars found by people; the
   # membrane panels' producers stay for the ground-truth work. Built but off the page: cell_dcv_v4_compartment_shares_combined,
@@ -1784,7 +1812,7 @@ figure_3 <- function() {
   # Every panel is saved at its slot (no panel shrunk). Row 1 is a 5.5 | b 5.5 | c 11 | d 6 of 28; a and b share one
   # width so the neuron is drawn at one scale in both. The design is written on 56 columns so the half-columns are whole
   # letters.
-  st1 <- c("cell_dcv_example_neuron_fafb", "cell_dcv_example_neuron_density_fafb", "cell_dcv_v4_cytoneme_score_combined",
+  st1 <- c("cell_dcv_example_neuron_fafb", "cell_dcv_example_neuron_density_fafb", "cell_dcv_v4_cytoneme_density_banc",
            "cell_dcv_v4_cytoneme_gallery_alt")
   f1 <- c(5.5, 5.5, 11, 6) / 28
   st2 <- c("cell_dcv_v4_pn_strips_fafb", "cell_dcv_v4_pn_packet_features_combined", "cell_dcv_v4_compartment_volume_banc",
@@ -1797,41 +1825,40 @@ figure_3 <- function() {
   # legend entries written to agree with the manuscript's Figure 3 legend (no counts here, they
   # change with the data and live in the sidecars and numbers.csv)
   txt1 <- list(NULL, NULL,
-    paste("Share of each cell type's neurons with a cytoneme, types ranked (FAFB), against the share expected from",
-          "the type's soma DCVs (gray curve). A cytoneme is a thin soma process, other than the primary neurite, that",
-          sprintf("carries at least %s DCVs (Methods). Dashed line, non-DCV-rich reference types; gray band, 95%% CI of the", .cyt_min_np_word()),
-          "non-DCV-rich share. Dagger, possible segmentation merge error. Brown, clock neurons. Gold, SIFa."),
-    paste("Examples from six cell types: s-LNv_b in BANC and DNc02, KCg-m (\u03b3 Kenyon cell), OCC02b, Dm20 and DNc01 in FAFB.",
-          "Processes sky blue, DCVs gold-brown; scale bar 2 \u00b5m per tile."))
+    paste("Share of neurons with a cytoneme, a cell body process other than the primary neurite (at least", .cyt_min_length_um(), "\u00b5m long, Methods) that carries at least",
+          .cyt_min_np_word(), "NP-DCVs, against cell body NP-DCV density (BANC). Dots, bins of 5 percentiles of the typed,",
+          "non-afferent neurons with a primary neurite, weighted to that population; bars, 95% CI; color, the bin's density percentile;",
+          "dotted lines, percentiles; gold-brown dashed line, the DCV-rich threshold. Dashed gray line, all neurons. FAFB in Figure S9A."),
+    paste("Examples from six cell types: s-LNv in BANC and DNc02, KCg-m (\u03b3 Kenyon cell), OCC02b, Dm20 and DNc01 in FAFB.",
+          "Processes sky blue, NP-DCVs gold-brown; scale bar 2 \u00b5m per tile."))
   txt4 <- list(
-    paste("DCVs per \u00b5m away from the neuron's own presynapses (> 1 \u00b5m; y) against DCVs per \u00b5m near them",
-          "(\u2264 1 \u00b5m; x), one dot per cell type (FAFB; soma excluded). Clock and SIFa neurons are among the types with the",
-          "most extrasynaptic DCVs for their near-presynapse density. Line, robust fit (MM regression on log-log axes, weighted",
+    paste("NP-DCVs per \u00b5m away from the neuron's own presynapses (> 1 \u00b5m; y) against NP-DCVs per \u00b5m near them",
+          "(\u2264 1 \u00b5m; x), one dot per cell type (FAFB; cell body excluded). Clock and SIFa neurons are among the types with the",
+          "most extrasynaptic NP-DCVs for their near-presynapse density. Line, robust fit (MM regression on log-log axes, weighted",
           "by neurons). Gold, types above the line (residual CI above 0, top decile); solid, also in BANC's top quartile. SIFa,",
           "not fitted."),
-    paste("Omega (fusion) profiles on s-LNv (small ventrolateral clock neuron) boutons, FAFB. Left, the two left s-LNv_b neurons",
-          "carrying sites 1\u20133: DCVs magenta, omega profiles black dots and docked DCVs small open circles (CATMAID",
+    paste("Omega (fusion) profiles on s-LNv (small ventrolateral clock neuron) boutons, FAFB. Left, the two left s-LNv neurons",
+          "carrying sites 1\u20133: NP-DCVs magenta, omega profiles black dots and docked DCVs small open circles (CATMAID",
           "annotations); rings, sites 1\u20133; scale bar 20 \u00b5m. Right, EM of sites 1-3 (FAFB v14, 4 nm; arrows, the pore;",
-          "orange, the neuron's outline; scale bar 200 nm). The terminal arbor around the sites is enlarged in Figure S12b."))
+          "orange, the neuron's outline; scale bar 200 nm). The terminal arbor around the sites is enlarged in Figure S11B."))
   txt2 <- list(NULL, NULL,
-    paste("How BANC cell volume (left) and DCVs (right) divide among compartments; ribbons join each compartment's shares.",
-          "Volume: soma, the soma export's cytoplasm (nucleus excluded); neurites, the sum of truncated cones along every skeleton",
+    paste("How BANC cell volume (left) and NP-DCVs (right) divide among compartments; ribbons join each compartment's shares.",
+          "Volume: cell body, the cytoplasm of the cell body export (nucleus excluded); neurites, the sum of truncated cones along every skeleton",
           "edge between its node radii (a skeleton volume, not a mesh volume). The same",
           "neurons in both bars (the two-pools cohort with radii); undetermined (< 1%) is unlabelled. FAFB is in source data."), NULL)
   txt3 <- list(
-    paste("DCVs per \u00b5m near the neuron's own presynapses (\u2264 1 \u00b5m; as in k; y) against DCVs per \u00b5m of primary",
+    paste("NP-DCVs per \u00b5m near the neuron's own presynapses (\u2264 1 \u00b5m; as in k; y) against NP-DCVs per \u00b5m of primary",
           "neurite (x), one dot per cell type (BANC; point size, neurons). Line, robust fit across brain-intrinsic cell types (MM",
           "regression on log-log axes, weighted by neurons, as in k); FAFB gives a similar line and is in source data. Rings in i",
           "and k, labeled lines in j: the call-out types (clock neurons: s-LNv and l-LNv, small and large ventrolateral neurons; DN1a and DN1pA,",
           "dorsal neuron 1 subgroups; EL, ellipsoid body ring neurons; EPG, ellipsoid body-protocerebral bridge-gall neurons; SIFa,",
-          "the two SIFamide neuron types DNc01 and DNc02; and CB1026 and Lat, the types that stand out in at least two of these",
-          "analyses; Lat and CB1026 are the largest departures below and above the line); grey names, the",
-          "five most extreme other types on each side (cell types of >= 3 neurons; open squares, BANC types with no FAFB type of the same name). Above the line, DCVs pooled at presynapses",
+          paste0("the two SIFamide neuron types DNc01 and DNc02; ", .fig3_callout_clause(), "); grey names, the"),
+          "five most extreme other types on each side (cell types of >= 3 neurons; open squares, BANC types with no FAFB type of the same name). Above the line, NP-DCVs pooled at presynapses",
           "relative to primary-neurite transit; below, transit-rich and presynapse-poor. A static count is traffic times",
           "residence time (Little's law), so a type's distance above or below the line is a relative pooling index, not a release rate. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
           "so their own presynapses are incomplete."),
-    paste("Share of a neuron's DCVs in each band around its own T-bars over the band's share of the neuron's cable volume",
-          "(O/E), median over the type's neurons (FAFB, whole arbor, soma excluded). Bands: within 0.2 \u00b5m of a T-bar (black),",
+    paste("Share of a neuron's NP-DCVs in each band around its own T-bars over the band's share of the neuron's cable volume",
+          "(O/E), median over the type's neurons (FAFB, whole arbor, cell body excluded). Bands: within 0.2 \u00b5m of a T-bar (black),",
           "0.2\u20131 \u00b5m (perisynaptic, olive) and beyond 1 \u00b5m (extrasynaptic, gold). Types ranked by the perisynaptic value;",
           "lines, running medians. Right, the SIFa neurons, not ranked. Efferent neurons (motor, neurosecretory, other",
           "efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."))
@@ -1856,12 +1883,12 @@ figure_3 <- function() {
   .check_composition(fig, design, "figure 3")
   .check_tag_order(c(st1, st2, st3, st4), "figure 3")
   .save(.tags(fig), 3, PAGE_W, sum(hs),
-        title = "Where neurons keep neuropeptide vesicles: soma, primary neurite, at synapses and away from synapses",
+        title = "Where DCV-rich neurons keep their DCVs: cell body, primary neurite, at synapses and away from synapses",
         lead = paste(
-          "Some neurons carry DCVs out of the soma in cytonemes, thin soma processes; nearly every DCV-rich neuron carries",
-          "DCVs along its primary neurite, where they cluster in packets; DCVs are concentrated within 1 \u00b5m of a",
+          "Some neurons carry NP-DCVs out of the cell body in cytonemes, thin cell body processes; nearly every DCV-rich neuron carries",
+          "NP-DCVs along its primary neurite, where they cluster in packets; NP-DCVs are concentrated within 1 \u00b5m of a",
           "neuron's own presynaptic sites, and the axon holds more of them than its share of cell volume; and clock and SIFa",
-          "neurons are among the types that keep the most DCVs away from synapses for their near-presynapse density,",
+          "neurons are among the types that keep the most NP-DCVs away from synapses for their near-presynapse density,",
           "with DCV fusion visible as omega profiles on s-LNv boutons."))
 }
 
@@ -1871,7 +1898,7 @@ figure_3 <- function() {
 # FAFB and BANC), and territory innervation (a co-location effect). The intrinsic-vs-
 # neuroendocrine result reaches the paper as text via numbers.R (intrinsic_vs_neuroendocrine.R).
 # =============================================================================
-figure_6 <- function() {
+figure_5 <- function() {
   .seq_reset()
   # Current letters, by asset:
   #   a soma_dcv_percentile_connectivity_banc (4/12, whole CNS only; the region matrices are in its sidecar)
@@ -1879,12 +1906,12 @@ figure_6 <- function() {
   #       known-neuropeptide markers are in d)
   #   d soma_dcv_cluster_morphology_influence_combined (panels_cluster_influence_gallery.R; cluster names and the
   #       known neuropeptides written out under each name, the nerve cord turned 180 degrees)
-  #   e-g three circuit vignettes, one per Results paragraph (the other six are on S19), ordered nerve
+  #   e-g three circuit vignettes, one per Results paragraph (the other six are on S18), ordered nerve
   #       cord first and vision last: e VNC2, f CB1, g OL2
   # Order in row 1: the map sits above the gallery that reads its clusters.
-  # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S19g, placed by
-  # figure_6_supplement_cut().
-  # (a) is the neuropil-composition panel, not the _degree asset: the
+  # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S18G, placed by
+  # figure_5_supplement_cut().
+  # (A) is the neuropil-composition panel, not the _degree asset: the
   # degree null (data/derived/connectivity/assortativity_matrix_degree_gcs.csv) agrees cell for cell and is cited in the legend.
   r1 <- c("soma_dcv_percentile_connectivity_banc", "soma_dcv_same_peptide_cosine_banc",
           "soma_dcv_connectivity_umap_combined")
@@ -1907,48 +1934,48 @@ HHHHHHHHHHHH
     row_h("soma_dcv_cluster_morphology_influence_combined", 1),
     row_h(vnm, rep(4, 3) / 12),
     row_h("soma_dcv_vignette_circuit_key_cns_banc", 1)))
-  .check_design(design, 8, "figure_6")
+  .check_design(design, 8, "figure_5")
   fig <- R1[[1]] + R1[[2]] + R1[[3]] + C + V[[1]] + V[[2]] + V[[3]] + K + plot_layout(design = design, heights = hs) +
-    plot_annotation(tag_levels = list(c(letters[1:7], "")))   # the key strip carries no tag
-  .check_composition(fig, design, "figure_6")
-  .save(.tags(fig), 6, PAGE_W, sum(hs),
-        title = "The wiring of DCV-rich cell types, and three circuits that use it",
+    plot_annotation(tag_levels = list(c(LETTERS[1:7], "")))   # the key strip carries no tag
+  .check_composition(fig, design, "figure_5")
+  .save(.tags(fig), 5, PAGE_W, sum(hs),
+        title = "Wiring of DCV-rich neurons",
         lead = paste(
-          "How DCV-rich cell types are wired. (a) Whether a neuron's DCV load predicts its",
+          "How DCV-rich cell types are wired. (A) Whether a neuron's DCV load predicts its",
           "partners' across the whole CNS, against the expectation from the neuropils its synapses occupy (a",
           "degree-preserving null gives nearly the same expectation in every cell); color, observed / expected",
-          "synapses. (b) Cosine similarity of",
+          "synapses. (B) Cosine similarity of",
           "input and output profiles between pairs of BANC cell types with a protein-level neuropeptide call,",
           "for pairs that share a neuropeptide and pairs that do not, on a square-root axis; the dotted line is the",
           "0.1 floor, and the bracket gives Fisher's exact test of the share of pairs above it. In the output",
-          "profiles, efferent neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete. (c) The",
+          "profiles, efferent neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete. (C) The",
           "DCV-rich cell types of FAFB and BANC in one connectivity space, with its clusters.",
           "Efferent cell types are placed by their input and output",
           "connectivity; their outputs are incomplete because their axons leave the dataset.",
-          "(d) Each cluster's intrinsic neurons in black at one scale (FAFB brain, BANC nerve cord; scale bar",
+          "(D) Each cluster's intrinsic neurons in black at one scale (FAFB brain, BANC nerve cord; scale bar",
           "100 μm), with the cluster's number and name above and, in gray below, the neuropeptides of its",
           "protein-level known types; a circle (top right) marks a cluster that includes motor cell types in",
           "either connectome, a triangle one that includes visceral/circulatory (VC) cell types; under",
           "each tile, two bars of its total influence by body part (BANC): upper, sensory input with other",
           "sensory channels silenced; lower, output onto effectors; numbers, each bar's total (a.u.). In the",
           "lower bars, efferent neurons are excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses are incomplete.",
-          "C28 has too few cell types for an effector bar, and C33 too few BANC neurons for either bar. (e-g) Three",
+          "C28 has too few cell types for an effector bar, and C33 too few BANC neurons for either bar. (E-G) Three",
           "circuits from sensor to effector through DCV-rich types; the unlettered key gives transmitter colors,",
-          "the edge-width scale, node shape, node fill (soma DCV percentile, bright = high; the bar's middle tick",
+          "the edge-width scale, node shape, node fill (cell body DCV percentile, bright = high; the bar's middle tick",
           "is the DCV-rich cut) and the black rings,",
-          "and Figure S19 holds six more circuits.",
-          "The ground-truth and super-class views of (c) are in Figure S18."))
+          "and Figure S18 holds six more circuits.",
+          "The ground-truth and super-class views of (C) are in Figure S17."))
 }
 
-figure_6_supplement <- function() {
+figure_5_supplement <- function() {
   .seq_reset()
-  # S20: the connectivity-embedding panels and the same-peptide panels on one page. Current letters (panel() call order),
+  # S19: the connectivity-embedding panels and the same-peptide panels on one page. Current letters (panel() call order),
   # with the page letters:
-  #   a soma_dcv_connectivity_umap_datasets_combined (S18a) · b soma_dcv_connectivity_umap_groundtruth_combined (S18b)
-  #   c soma_dcv_connectivity_umap_superclass_combined (S18c) · d soma_dcv_matched_pair_distance_combined (S18d)
-  #   e soma_dcv_cluster_characterisation_banc (S18e; five strips, output connections / flow / known neuropeptide % dropped)
-  #   f soma_dcv_same_peptide_anatomy_banc (S22a; 5 x 3 tiles, S2 style: grey meshes, amber DCVs)
-  #   g soma_dcv_same_peptide_influence_banc (S22b, 8/24) · h soma_dcv_same_peptide_heterogeneity_banc (S22c, 16/24)
+  #   a soma_dcv_connectivity_umap_datasets_combined (S17A) · b soma_dcv_connectivity_umap_groundtruth_combined (S17B)
+  #   c soma_dcv_connectivity_umap_superclass_combined (S17C) · d soma_dcv_matched_pair_distance_combined (S17D)
+  #   e soma_dcv_cluster_characterisation_banc (S17E; five strips, output connections / flow / known neuropeptide % dropped)
+  #   f soma_dcv_same_peptide_anatomy_banc (S22A; 5 x 3 tiles, S2 style: grey meshes, amber NP-DCVs)
+  #   g soma_dcv_same_peptide_influence_banc (S22B, 8/24) · h soma_dcv_same_peptide_heterogeneity_banc (S22C, 16/24)
   # Not drawn: cell_dcv_afferent_partner_scatter_fafb and soma_dcv_effector_tiling_banc
   # left this page. soma_dcv_cluster_meshes_banc is built but on no page.
   U <- c("soma_dcv_connectivity_umap_datasets_combined",
@@ -1973,30 +2000,30 @@ GGGGGGGGHHHHHHHHHHHHHHHH
     row_h("soma_dcv_cluster_characterisation_banc", 1),
     row_h("soma_dcv_same_peptide_anatomy_banc", 1),
     row_h(c("soma_dcv_same_peptide_influence_banc", "soma_dcv_same_peptide_heterogeneity_banc"), c(8, 16) / 24)))
-  .check_design(design, 8, "figure_6_supplement", heights = hs)
+  .check_design(design, 8, "figure_5_supplement", heights = hs)
   fig <- UP[[1]] + UP[[2]] + UP[[3]] + UP[[4]] + B + PA + PB + PC +
     plot_layout(design = design, heights = hs) +
     .annot()
-  .check_composition(fig, design, "figure_6_supplement")
-  .save(.tags(fig), "6_supplement", PAGE_W, sum(hs), file = "supplement-18",
-        title = "What distinguishes the DCV-rich connectivity clusters, and how cell types that share a neuropeptide are wired",
+  .check_composition(fig, design, "figure_5_supplement")
+  .save(.tags(fig), "5_supplement", PAGE_W, sum(hs), file = "supplement-17",
+        title = "What distinguishes the shared connectivity groups (SCGs), and how cell types sharing a neuropeptide are wired",
         lead = paste(
-          "What separates the connectivity clusters of Figure 6, and whether cell types that share a neuropeptide",
-          "wire alike. None of the measures in (a-e) entered the embedding, which was built on connectivity to",
-          "partner cell types alone. (a-c) The embedding of Figure 6c colored by connectome (the lower-right arm is",
+          "What separates the connectivity clusters of Figure 5, and whether cell types that share a neuropeptide",
+          "wire alike. None of the measures in (A-E) entered the embedding, which was built on connectivity to",
+          "partner cell types alone. (A-C) The embedding of Figure 5C colored by connectome (the lower-right arm is",
           "nerve cord, present in BANC only), by protein-level ground-truth neuropeptide and by super class.",
           "Efferent cell types are placed by their input and output connectivity; their outputs are incomplete",
           "because their axons leave the dataset.",
-          "(d) Distance in the embedding between the FAFB and BANC copies of the same cell type, against randomly",
-          "paired types (permutation test). (e) Per cluster: betweenness centrality, share of connections within",
-          "the cluster, nerve-cord share, transmitter and CNS network. (f) The BANC cell types carrying each",
+          "(D) Distance in the embedding between the FAFB and BANC copies of the same cell type, against randomly",
+          "paired types (permutation test). (E) Per cluster: betweenness centrality, share of connections within",
+          "the cluster, nerve-cord share, transmitter and CNS network. (F) The BANC cell types carrying each",
           "neuropeptide made by more than one type, one tile per neuropeptide: neurons in gray, their whole-cell",
-          "DCV detections in amber (a uniform sample of at most 2,500 per tile); scale bar 100 μm.",
-          "(g) Rank similarity of sensory influence between pairs of neuropeptidergic cell types, for pairs that",
-          "share a neuropeptide and pairs that do not; the dotted line is the pooled upper quartile. (h) Cosine",
+          "NP-DCV detections in amber (a uniform sample of at most 2,500 per tile); scale bar 100 μm.",
+          "(G) Rank similarity of sensory influence between pairs of neuropeptidergic cell types, for pairs that",
+          "share a neuropeptide and pairs that do not; the dotted line is the pooled upper quartile. (H) Cosine",
           "similarity of input and output profiles within each neuropeptide group, groups ordered by their median",
           "input similarity. In the output profiles, efferent neurons are excluded: their axons leave the",
-          "dataset, so their own presynapses are incomplete. The direct-partner comparison is Figure 6b."))
+          "dataset, so their own presynapses are incomplete. The direct-partner comparison is Figure 5B."))
 }
 
 # SIFa case study: one peptidergic type followed from release to reach to receptor. Panels are
@@ -2040,7 +2067,7 @@ EEEEEEFFFFFF
     .annot()
   # Parked: this page is out of the paper and out of ALL_FIGURES (see PARKED_PAGES). Its file number would collide
   # with the antennal-lobe page, which took S14, so give it a new number before bringing it back.
-  .save(.tags(fig), "3_supplement_sifa", PAGE_W, sum(hs), file = "supplement-sifa-parked",   # named: 14 -> 13 would hit S12
+  .save(.tags(fig), "3_supplement_sifa", PAGE_W, sum(hs), file = "supplement-sifa-parked",   # named: 14 -> 13 would hit S11
         title = "A case study in peptidergic action: who is in reach of SIFa?",
         lead = paste(
           # Both numbers from the panel's own sidecar (computed from sifa_dcv_release_sites.csv.gz).
@@ -2048,7 +2075,7 @@ EEEEEEFFFFFF
           "vesicles. FAFB cell-DCV coordinates, proofread neurons. Only 0.35% of the vesicles sit",
           "within 200 nm of one of SIFa's own presynapses, so the neuropeptide's reach is a spatial",
           "question rather than a synaptic one -- and being near the vesicles is not being",
-          "targeted, which is what the co-location null on the second axis of (c) controls for."))
+          "targeted, which is what the co-location null on the second axis of (C) controls for."))
 }
 
 # =========================================================================================
@@ -2058,19 +2085,19 @@ EEEEEEFFFFFF
 #' figure_3_supplement_placement() -- supplement-11: where DCVs sit along the arbour, at antennal-lobe synapses and by
 #' partner cell type. Panel re-saves: R/figures/panels_arbor_placement_resave.R.
 # Assets kept on disk but not on this page:
-#   cell_dcv_class_mito_presyn_combined -- figure 2b and S8b carry the per-class presynapse/mitochondrion placement.
+#   cell_dcv_class_mito_presyn_combined -- figure 2B and S8B carry the per-class presynapse/mitochondrion placement.
 #   cell_dcv_s13v3_kinds_er_halves_combined, ..._kinds_pair_similarity_combined, ..._kinds_twokind_shares_combined
-#     -- tangential (whether appearance changes placement); pair similarity is shown on learned features by S10c (rd_distance).
+#     -- tangential (whether appearance changes placement); pair similarity is shown on learned features by S9C (rd_distance).
 #   cell_dcv_v3_al_rn_fold_partners_combined, cell_dcv_al_row_rn_cluster_combined -- tangential;
-#   cell_dcv_v4_al_type_fold_combined -- figure 3m carries the compact left-right version; cell_dcv_al_row_dm6_pn_combined;
-#   cell_dcv_v4_al_class_band_combined -- figure 3l carries it.
+#   cell_dcv_v4_al_type_fold_combined -- figure 3M carries the compact left-right version; cell_dcv_al_row_dm6_pn_combined;
+#   cell_dcv_v4_al_class_band_combined -- figure 3L carries it.
 figure_3_supplement_placement <- function() {
   # The PN -> RN observation is on this page, with the transit panel, the AL schematic and the PN exemplar zoom. Letters:
   #   a primary-neurite transit (cell_dcv_v4_pn_transit_combined) · b DCV size along the neuron · c placement class x compartment ·
   #   d placement axes (cell_dcv_s13v3_placement_axes_fafb) ·
   #   e AL schematic · f PN exemplar zoom · g AL class densities · h PN dendrite RN vs other T-bar fold, pooled ·
   #   i the same by distance band (0.2 um / 0.2-1 um / > 1 um) · j robustness of the within-0.2-um result ·
-  #   k own DCVs by distance from the T-bar point, FAFB vs BANC · l by glomerulus (>= 30 PN -> RN T-bars in both) ·
+  #   k own NP-DCVs by distance from the T-bar point, FAFB vs BANC · l by glomerulus (>= 30 PN -> RN T-bars in both) ·
   #   m EPG partner-type loading.
   # Dropped (assets kept): transit excess, packet share by type and the two packet exemplars, Somhegyi occupancy, per-PN RN
   # ratio, PN-agreement ladder, both glomerulus heatmaps, the 17-row forest.
@@ -2082,8 +2109,11 @@ figure_3_supplement_placement <- function() {
   #   d 1.30 in drawn, to keep the page inside PAGE_H_MAX.
   # No cell-type inclusion floors: d every type, size = neurons; i every class pair, < 3 neurons descriptive, daggered
   #   rows < 10 neurons; m = LHPV6q1, the literal rule's pick.
-  # (b) reads O16 (data/derived/presynapse/size_by_soma_distance.csv.gz) on the final class calls (display ids 10, 11, 12 are the placement classes enriched in DCV-poor neurons,
-  #   as in c; 7,064 neurons).
+  # (B) reads the O2 table of O2 script o16_size_by_soma_distance.py (O2 script npdcv/run_all.sh stage sizedist): NP status per DCV,
+  #   the call of settings/np_dcv_source.csv; its thin lines are the NP-DCVs of each appearance class.
+  # (C) is the PLACEMENT-CLASS panel by decision (ASB, December 2026): it reads an O2 table scored per appearance class
+  #   (figure5cell_class_compartments.py; class table np_metric_classes_fafbcellcore3.csv), not the per-DCV call, and
+  #   O2 script npdcv/run_all.sh does not remake it. Its title, legend and sidecar say "placement classes" and "DCVs", never NP-DCV.
   # i band labels vertical; i, m strips plain. m keeps its one-line heading "Partner cell types of LHPV6q1, axon": it is the
   #   only place the panel names whose partners these are and the compartment; a y title would cost the long partner names
   #   their width.
@@ -2113,25 +2143,25 @@ figure_3_supplement_placement <- function() {
   h4a <- fh(st[11])                                                   # k; i spans 4a + 4b, l and m span 4b + 4c, j sits in 4c
   h4c <- fh(st[10]); h4b <- max(fh(st[9]) - h4a - gap, max(fh(st[12]), fh(st[13])) - h4c - gap, 0.05)
   hs <- rows_in(c(h1, h2, h3a, h3b, h4a, h4b, h4c) / PAGE_W)
-  message("S11 (placement page) row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
+  message("S10 (placement page) row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
   .check_design(design, length(st), "figure_3_supplement_placement")
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- Reduce(`+`, unname(P)) + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_3_supplement_placement"); .check_tag_order(st, "figure_3_supplement_placement")
-  .save(.tags(fig), "3_supplement_placement", PAGE_W, sum(hs), file = "supplement-11",   # S11, before the fusion page (citation order)
-        title = "Where DCVs sit along the arbor, at antennal-lobe synapses and by partner cell type",
-        lead = paste("(a) Primary-neurite transit, every cell type. (b, c) DCV size along the neuron; where each placement class sits.",
-                     "(d) DCV placement follows cable caliber. (e-g) The antennal lobe, a projection neuron (gray: its DCVs in placement",
-                     "classes enriched in DCV-poor neurons), and DCVs in every antennal-lobe class. (h-l) Projection-neuron T-bars onto receptor neurons: pooled fold, by distance band, robustness,",
+  .save(.tags(fig), "3_supplement_placement", PAGE_W, sum(hs), file = "supplement-10",   # S10, before the fusion page (citation order)
+        title = "Where DCVs are found along the arbor and at antennal lobe synapses and by partner cell type",
+        lead = paste("(A) Primary-neurite transit, every cell type. (B, C) NP-DCV size along the neuron; where each placement class of DCVs sits.",
+                     "(D) NP-DCV placement follows cable caliber. (E-G) The antennal lobe, a projection neuron, and NP-DCVs in every",
+                     "antennal-lobe class. (H-L) Projection-neuron T-bars onto receptor neurons: pooled fold, by distance band, robustness,",
                      "distance profile around the T-bar point in each connectome, and by glomerulus.",
-                     "(m) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.",
-                     "(h-m) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse analyses: their axons",
+                     "(M) Partner-type loading in LHPV6q1, the exemplar the selection rule picks.",
+                     "(H-M) Efferent neurons (motor, neurosecretory, other efferent) are excluded from presynapse analyses: their axons",
                      "leave the dataset, so their own presynapses are incomplete (these cohorts, antennal-lobe neurons and LHPV6q1, contain none)."))
 }
 
 figure_3_supplement_al <- function() {
   .seq_reset()
-  # Figure 3j-k answer Q1 (class-level
+  # Figure 3J-K answer Q1 (class-level
   # enrichment, dendrite and axon) and Q2 (where the pool sits, by band and class). This page holds Somhegyi's (2018)
   # own questions and Q3 (which glomeruli, and whether that reproduces). Letters = call order:
   #   a cell_dcv_v3_al_density_combined (DCVs in every class, LNs densest) · b cell_dcv_al_row_tbar_loaded_somhegyi_combined
@@ -2141,7 +2171,7 @@ figure_3_supplement_al <- function() {
   #   g cell_dcv_al_row_rn_cluster_combined (her clustering test) · h cell_dcv_v4_al_type_repro_combined (Q3 reproducibility)
   # The AL schematic is here (compact glomerulus panel at the end of figure 3);
   # the glomerulus reproducibility panel left (figure 3's compact copy-vs-copy panel shows it; ceilings in the legend) and
-  # the PN-only class x band panel left (figure 3k is now every class-level connection; PN rows in its table).
+  # the PN-only class x band panel left (figure 3K is now every class-level connection; PN rows in its table).
   # Letters: a schematic · b density · c occupancy at her radius · d RN fold by glomerulus · e per PN · f DM6 PNs ·
   # g her clustering test · h fold by partners at the T-bar.
   st <- c("cell_dcv_v3_al_density_combined", "cell_dcv_al_row_tbar_loaded_somhegyi_combined", "cell_dcv_v3_al_rn_fold_partners_combined",
@@ -2157,36 +2187,36 @@ figure_3_supplement_al <- function() {
   .check_design(design, 8, "figure_3_supplement_al")
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- Reduce(`+`, unname(P)) + plot_layout(design = design, heights = hs) + .annot()
-  # Parked: out of ALL_FIGURES; a, b and e are on the S11 page (h, i, j there, re-saved by
-  # R/figures/panels_arbor_placement_resave.R); c, d, f, g, h are tangential or carried by figure 3l/3m. Its file is named, not
+  # Parked: out of ALL_FIGURES; a, b and e are on the S10 page (H, I, j there, re-saved by
+  # R/figures/panels_arbor_placement_resave.R); c, d, f, g, h are tangential or carried by figure 3L/3m. Its file is named, not
   # numbered, so building it by hand cannot overwrite a live page.
   .save(.tags(fig), "3_supplement_al", PAGE_W, sum(hs), file = "supplement-al-parked",
         title = "Dense core vesicles at antennal-lobe projection-neuron synapses, against Somhegyi (2018)",
-        lead = paste("(a, b) DCVs in every antennal-lobe class, and how often a T-bar carries one at Somhegyi's site radius.",
-                     "(c) The projection-neuron to receptor-neuron excess by the number of partners at the T-bar.",
-                     "(d) The excess by glomerulus in each hemisphere of both connectomes. (e, f) Per projection neuron,",
-                     "and in the DM6 projection neurons she annotated. (g) Clustering of receptor-neuron T-bars along each",
-                     "projection neuron. (h) Whether glomeruli agree between hemispheres and connectomes, against the",
+        lead = paste("(A, B) DCVs in every antennal-lobe class, and how often a T-bar carries one at Somhegyi's site radius.",
+                     "(C) The projection-neuron to receptor-neuron excess by the number of partners at the T-bar.",
+                     "(D) The excess by glomerulus in each hemisphere of both connectomes. (E, F) Per projection neuron,",
+                     "and in the DM6 projection neurons she annotated. (G) Clustering of receptor-neuron T-bars along each",
+                     "projection neuron. (H) Whether glomeruli agree between hemispheres and connectomes, against the",
                      "agreement the DCV counts allow."))
 }
 # The S13 legend body (the manuscript's, without var links); kept beside the builder so the page txt and the manuscript agree.
 AL_S15_LEAD <- paste(
-  # Classes are named on the axes, not "as in Figure 3g": 3g's key does not draw three of them.
+  # Classes are named on the axes, not "as in Figure 3G": 3g's key does not draw three of them.
   "Whole-cell DCVs; receptor neurons pooled. DCV-loaded presynapse: own DCV within 200 nm (FAFB). Cell classes are",
-  "named on the axes of (a), (b) and (g). (a) DCVs per \u00b5m of cable; dashed, median of neurons with somata judged DCV-free",
+  "named on the axes of (A), (B) and (G). (A) DCVs per \u00b5m of cable; dashed, median of neurons with cell bodies judged DCV-free",
   "(black; 0.47 BANC, 0.29 FAFB); dotted, 1st to 99th percentiles of all neurons in the connectome; all but 6 BANC and 3 FAFB",
-  "neurons have detections. (b) SD of log10 density (bootstrap 95%). (c) Local neuron type medians (Spearman \u03c1 = 0.81,",
-  "80 types; line, least-squares fit in log-log, R\u00b2 = 0.73); red, lLN2P, which includes the myoinhibitory-peptide-positive lLN2P_b. (d) Per",
-  "projection neuron, dendritic against axonal DCV-loaded share (n = 388; paired Wilcoxon p = 9.8e-08). (e)",
-  "Enrichment of DCV-loaded presynapses onto receptor neurons over a neighbor-shuffled null (Figure 3j), by",
+  "neurons have detections. (B) SD of log10 density (bootstrap 95%). (C) Local neuron type medians (Spearman \u03c1 = 0.81,",
+  "80 types; line, least-squares fit in log-log, R\u00b2 = 0.73); red, lLN2P, which includes the myoinhibitory-peptide-positive lLN2P_b. (D) Per",
+  "projection neuron, dendritic against axonal DCV-loaded share (n = 388; paired Wilcoxon p = 9.8e-08). (E)",
+  "Enrichment of DCV-loaded presynapses onto receptor neurons over a neighbor-shuffled null (Figure 3J), by",
   "glomerulus, one point per neuron; filled, enriched (BH q < 0.05); open, not; red, DM6. Rows are ordered by the",
-  "glomerulus's most enriched projection neuron, and only glomeruli with an enriched one are drawn. (f) Local neurons with DCV-poor glomeruli (red; < 1/4 of the neuron's share, BH q <",
+  "glomerulus's most enriched projection neuron, and only glomeruli with an enriched one are drawn. (F) Local neurons with DCV-poor glomeruli (red; < 1/4 of the neuron's share, BH q <",
   "0.05; 15 of 123); gray, other glomeruli (10th\u201390th percentiles). Glomerulus from partner type (50%",
-  "placed). (g) DCV-loaded share of antennal lobe presynapses (FAFB). (h) DCV density of uniglomerular projection",
-  "neurons and receptor neurons in the five glomeruli at the top of (e) and the five least enriched (FAFB), ranked as",
-  "in (e); the least enriched, not drawn in (e), are the five whose projection neurons place no DCV-loaded presynapse",
+  "placed). (G) DCV-loaded share of antennal lobe presynapses (FAFB). (H) DCV density of uniglomerular projection",
+  "neurons and receptor neurons in the five glomeruli at the top of (E) and the five least enriched (FAFB), ranked as",
+  "in (E); the least enriched, not drawn in (E), are the five whose projection neurons place no DCV-loaded presynapse",
   "on a receptor neuron. Black,",
-  "glomerulus median and quartiles; dotted, percentiles as in (a). Glomerulus medians do not differ (Mann-Whitney",
+  "glomerulus median and quartiles; dotted, percentiles as in (A). Glomerulus medians do not differ (Mann-Whitney",
   "p = 0.69 projection neurons, p = 1 receptor neurons).")
 
 # =========================================================================================
@@ -2209,14 +2239,14 @@ BBBBBBBBBBBB
   # Parked: out of ALL_FIGURES; its file is named, not numbered, so building it by hand cannot overwrite a live page.
   .save(.tags(fig), "1_supplement_optic", PAGE_W, sum(hs), file = "supplement-optic-parked",
         title = "Optic lobe intrinsic cell types that are DCV-rich",
-        lead = paste("(a) The seven optic lobe intrinsic cell types whose median somatic DCV",
+        lead = paste("(A) The seven optic lobe intrinsic cell types whose median cell body DCV",
                      "density clears the DCV-rich threshold in BOTH connectomes. Every",
                      "right-side member is drawn on the right optic lobe neuropils; the bars are",
                      "expression relative to RpL32, from Ozel's adult atlas where it reaches the",
                      "type and Kurmangaliyev V1.1a otherwise, each tile naming its source. Five",
                      "of the seven have no transcriptome match at all -- V1.1a carries no",
                      "serpentine-medulla or lobula-intrinsic nomenclature, so the gap is",
-                     "nomenclature rather than coverage. (b) The converse case: types with a",
+                     "nomenclature rather than coverage. (B) The converse case: types with a",
                      "literature neuropeptide that are DCV-POOR in both connectomes. T1 detects",
                      "corazonin in 58.7% of adult nuclei and carries the secretory machinery",
                      "while making no vesicles the detector finds, which is why its corazonin",
@@ -2224,82 +2254,106 @@ BBBBBBBBBBBB
 }
 
 figure_3_supplement <- function() {
-  # Two Figure 3 supplement pages, EM first. This page = cytonemes (S10, file supplement-10);
-  # figure_3_supplement_membrane() = fusion and multivesicular bodies (S12, supplement-12).
+  # Two Figure 3 supplement pages, EM first. This page = cytonemes (S9, file supplement-10);
+  # figure_3_supplement_membrane() = fusion and multivesicular bodies (S11, supplement-12).
   # T-bar occupancy, type rankings, nulls and sensitivity runs are legend sentences / source data, not panels.
-  # (a) is the mesh-based census rank panel, matching figure 3c (cell_dcv_s11_cytoneme_survey_rank_combined,
-  #   panel_census_rank_s11()), 12/24 x 2.1 in; the matched-neighbour score histogram
-  #   (cell_dcv_s11_cytoneme_neuron_score_combined) is not on the page, its asset kept.
-  # Letters: a census rank, both connectomes · b which somata the processes run against (apposition matrix) ·
-  #   c EM of each verified process (locator + 4 tiles; IbSpsP dropped: possible false merge at the junction; s-LNv_b's BANC
-  #   merge history not checkable) · d CB2919 soma processes and the somata they run against (with CB2280) · e EM at those
-  #   contacts and at SIFa -> IPC.
-  # 24-col grid. Slot re-saves: R/figures/cytoneme_membrane_slot_resave.R (b 12/24, d 9/24, e 9/24 as a 2-column grid); c at its producer's
-  #   save (R/figures/panels_cytoneme_em_proof.R, 15/24 cell).
+  # (A) is the FAFB twin of figure 3C (cell_dcv_s11_cytoneme_density_fafb, build_census_panels()), 12/24 x 2.1 in; the
+  #   matched-neighbour score histogram (cell_dcv_s11_cytoneme_neuron_score_combined) is not on the page, its asset kept.
+  # Letters: a cytoneme share against cell body NP-DCV density, FAFB · b which somata the processes run against (apposition matrix) ·
+  #   c EM of verified processes of four types (locator + 4 tiles; IbSpsP dropped: possible false merge at the junction; s-LNv_b's BANC
+  #   merge history not checkable) · d cell body processes of CB2919 and of a SIFa neuron (DNc01) and the cell bodies they run against · e EM at those
+  #   contacts (CB2919 | LHAV6a3, DNc01 | DNc02); every process drawn in c-e passes the process rule · f meshes of DNg28, CAPA and FMRFa neurons over the nerve cord ·
+  #   g EM at their boutons. cell_dcv_neurohemal_density_banc does not fit on the page; its asset is kept.
+  # 24-col grid. Slot re-saves: R/figures/cytoneme_membrane_slot_resave.R (b 12/24, d 10/24, e 10/24 as a 2-column grid); c, f, g at its producer's
+  #   save (R/figures/panels_cytoneme_em_proof.R 14/24, R/figures/panels_neurohemal.R 14/24 and 24/24). e spans c's lower part and f.
   .seq_reset()
-  st <- c("cell_dcv_s11_cytoneme_survey_rank_combined", "cell_dcv_s11_cytoneme_apposition_matrix_fafb",
-          "cell_dcv_s11_cytoneme_em_proof_combined", "cell_dcv_s11_cb2919_soma_contact_fafb", "cell_dcv_s11_cytoneme_contact_em_fafb")
-  cols <- c(12, 12, 15, 9, 9)
+  st <- c("cell_dcv_s11_cytoneme_density_fafb", "cell_dcv_s11_cytoneme_apposition_matrix_fafb",
+          "cell_dcv_s11_cytoneme_em_proof_combined", "cell_dcv_s11_cb2919_soma_contact_fafb", "cell_dcv_s11_cytoneme_contact_em_fafb",
+          "cell_dcv_neurohemal_meshes_banc", "cell_dcv_neurohemal_em_banc")
+  cols <- c(12, 12, 14, 10, 10, 14, 24)
+  source("R/startup/neurohemal_calls.R", local = TRUE)
+  nh <- dng28_call_shares(); nhp <- function(v) sprintf("%.0f%% (left) and %.0f%% (right)", nh["left", v], nh["right", v])
   txt <- list(
-    paste("Share of each cell type's neurons with at least one cytoneme (a soma process carrying at least", .cyt_min_np_word(), "DCVs), from the neuron mesh (the",
-          "census of Figure 3c), in FAFB and BANC: the mesh-confirmed types, the SIFa neurons (DNc01, DNc02) and clock neurons.",
-          "Dot, share; line, 95% Wilson CI; size, neurons; types with 1-2 neurons in a connectome pale, as in Figure 3c. Dashed",
-          "lines, each connectome's DCV-poor reference sample. BANC meshes yield more processes than FAFB meshes, so shares compare",
-          "within a connectome, not across. Dagger, IbSpsP: unresolved at EM, a possible merge (c)."),
-    paste("Which somata the processes run against (FAFB): source types with the most apposition (rows) and each row's two",
-          "most-apposed soma types (columns); fill, \u00b5m of process within 100 nm of that soma per source neuron; dot, the two",
-          "types share synapses (filled, \u2265 5 in some neuron pair); black frame, above a local-soma permutation null (BH q < 0.1);",
+    paste("As Figure 3C, for FAFB: share of neurons with a cytoneme (a cell body process carrying at least", .cyt_min_np_word(), "NP-DCVs)",
+          "against cell body NP-DCV density, in bins of 5 percentiles weighted to the typed, non-afferent neurons with a primary neurite;",
+          "bars, 95% CI; dashed line, all neurons."),
+    paste("Which cell bodies the processes run against (FAFB; processes that meet the length and radius cuts of Figure 3C): source types with the most apposition (rows) and each row's two",
+          "most-apposed cell body types (columns); fill, \u00b5m of process within 100 nm of that cell body per source neuron; dot, the two",
+          "types share synapses (filled, \u2265 5 in some neuron pair); black frame, above a local cell body permutation null (BH q < 0.1);",
           "triangle, source neurons of both hemispheres contribute."),
-    paste("Each verified process in EM, continuous with its soma. Per row: locator (mesh on the EM section plane; gold-brown, the",
-          "process's DCVs; 1-4, tile centers) and 2.0 \u00b5m EM tiles: 1 where the process leaves the soma, 2 the next",
-          "section, 3 mid-process, 4 the DCV-filled part (arrowheads, DCVs). Outline: the neuron's segment (FAFB",
+    paste("Verified processes of four cell types in EM, continuous with the cell body; each meets the length and radius cuts of Figure 3C.",
+          "Per row: locator (mesh on the EM section plane; gold-brown, the",
+          "process's NP-DCVs; 1-4, tile centers) and 2.0 \u00b5m EM tiles: 1 where the process leaves the cell body, 2 the next",
+          "section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads, NP-DCVs). Outline: the neuron's segment (FAFB",
           "vermilion, BANC blue); gray, other segments. FAFB rows: one segment over every tile in the 2020 automated",
           "segmentation; for OCC02b, a small neighboring profile beside the junction, not on the process, was joined by",
-          "proofreading in 2021. s-LNv_b (BANC): merge history not checkable.",
-          "IbSpsP (a) is not shown: where its process leaves the soma, the segment crosses a membrane in EM (a possible false merge)."),
-    paste("CB2919 soma processes (pink) and the somata they run against: CB2280 (right) and LHAV6a3 and CB2532 (left; orange,",
-          "teal). Gray, other neurons whose soma lies within 100 nm of a process; gold, DCVs of the processes; dashed circle,",
-          "the soma surface. FlyWire v783 meshes."),
-    paste("EM at the contacts, two sections each: CB2919 and CB2280 (right), CB2919 and LHAV6a3 (left), SIFa and an IPC.",
-          "Outlines: process pink, apposed neuron orange; arrows, DCVs of the process on the section; 1.6 \u00b5m fields;",
-          "bar, 500 nm."))
+          "proofreading in 2021. s-LNv (BANC): merge history not checkable.",
+          "IbSpsP (A) is not shown: where its process leaves the cell body, the segment crosses a membrane in EM (a possible false merge)."),
+    paste("Cell body processes (pink) of CB2919 (left) and of a SIFamide (SIFa) neuron (DNc01; right), and the cell bodies they run against:",
+          "LHAV6a3 and CB2532 (orange, teal), and a second SIFa neuron (DNc02; orange). The processes meet the length and radius cuts of",
+          "Figure 3C. Gray, other neurons whose cell body lies within 100 nm of a process; gold, NP-DCVs of the processes; dashed circle,",
+          "the cell body surface. FlyWire v783 meshes; bars, 2 \u00b5m."),
+    paste("EM at two contacts of (D), two sections each: CB2919 with LHAV6a3, and the SIFa neuron DNc01 with DNc02.",
+          "Outlines: process pink, apposed neuron orange; arrows, NP-DCVs of the process on the section; 1.6 \u00b5m fields;",
+          "bar, 500 nm."),
+    paste("DNg28, CAPA (ENXXX012) and FMRFa (EN27X010) neurons over the nerve cord (BANC), each in dorsal (left) and side (right) view.",
+          "Black, neuron meshes; amber, NP-DCVs; blue, DCVs called 5-HT; gray, the neuropil (dark) and the tissue outline (light).",
+          sprintf("DNg28, an efferent serotonergic type, n = %d neurons; the right one is two segments, pooled. It is not DCV-rich;", nrow(nh)),
+          "of its DCVs in the neck connective and nerve cord,", nhp("np_pct"), "are called NP and", nhp("ser_pct"), "5-HT."),
+    paste("EM at boutons of these neurons, 5 \u00b5m fields. Blue-gray outline, the neuron's segment; amber, NP-DCVs; blue, DCVs called",
+          "5-HT; outside, the exterior of the tissue. CAPA boutons abut the sheath; the FMRFa fields do not include the exterior. Bar, 1 \u00b5m."))
   P <- Map(function(x, f, t) panel(x, dir = "figure_3", slot_in = f / 24 * PAGE_W, text = t), st, cols, txt)
   dr <- function(...) { a <- c(...); paste0(unlist(Map(function(l, n) strrep(l, n), names(a), a)), collapse = "") }
-  design <- paste0("\n", paste(c(dr(A = 12, B = 12), dr(C = 15, D = 9), dr(C = 15, E = 9)), collapse = "\n"), "\n")
+  design <- paste0("\n", paste(c(dr(A = 12, B = 12), dr(C = 14, D = 10), dr(C = 14, E = 10), dr(F = 14, E = 10), dr(G = 24)), collapse = "\n"), "\n")
   gap <- ROW_GAP_PT / 72; fh <- function(n) get(n, envir = .FIXED_H)
   h1 <- row_h(st[1:2], cols[1:2] / 24, align = FALSE) * PAGE_W     # a histogram beside a heatmap: no shared axis to align
-  h2 <- fh(st[4]); h3 <- max(fh(st[3]) - h2 - gap, fh(st[5]))           # c spans d + e
-  hs <- rows_in(c(h1, h2, h3) / PAGE_W)
-  message("S11 cytoneme page row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
+  h2 <- fh(st[4]); h3 <- fh(st[3]) - h2 - gap                            # c spans d and the top of e
+  h4 <- max(fh(st[6]), fh(st[5]) - h3 - gap); h5 <- fh(st[7])            # e spans the rest of c and f
+  hs <- rows_in(c(h1, h2, h3, h4, h5) / PAGE_W)
+  message("S10 cytoneme page row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
   .check_design(design, length(st), "figure_3_supplement")
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- Reduce(`+`, unname(P)) + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_3_supplement"); .check_tag_order(st, "figure_3_supplement")
-  .save(.tags(fig), "3_supplement", PAGE_W, sum(hs), file = "supplement-10",
-        title = "DCV-filled processes leaving the soma",
-        lead = paste("(a) The share of neurons with a cytoneme (a soma process carrying at least", .cyt_min_np_word(), "DCVs), by cell type.",
-                     "(b) The somata the processes run against.",
-                     "(c) Each verified process in EM, continuous with its soma. (d, e) CB2919's processes against the somata",
-                     "of CB2280 and LHAV6a3, and SIFa against an IPC, in meshes and EM."))
+  .save(.tags(fig), "3_supplement", PAGE_W, sum(hs), file = "supplement-9",
+        title = "NP-DCV-filled processes leaving the cell body, and neurons over the surface of the nerve cord",
+        lead = paste("(A) The share of neurons with a cytoneme (a cell body process carrying at least", .cyt_min_np_word(), "NP-DCVs) against cell body NP-DCV density, FAFB.",
+                     "(B) The cell bodies the processes run against.",
+                     "(C) Verified processes of four cell types in EM, continuous with the cell body. (D, E) Processes of CB2919 against the cell bodies",
+                     "of LHAV6a3 and CB2532, and of a SIFa neuron (DNc01) against the cell body of another (DNc02), in meshes and in EM.",
+                     "The processes in (B-E) meet the length and radius cuts of Figure 3C.",
+                     "(F, G) DNg28, CAPA and FMRFa neurons over the nerve cord, in meshes and EM."))
+}
+
+# The counts of the S11 (D) legend entry, read from the table the panel draws (the NP-DCV count moves with the NP-DCV call;
+# it was typed here and stayed at the earlier call's 14,543 when the panel was rebuilt).
+.slnv_fusion_counts_clause <- function() {
+  f <- "data/derived/presynapse/slnv_fusion_bands_pooled.csv"
+  d <- utils::read.csv(f, stringsAsFactors = FALSE); d <- d[d$az_cut_um == 0.2 & d$band == "peri" & grepl("^matched_", d$null_geom), ]
+  d <- d[!grepl("_reg$", d$null_geom), ]
+  g <- function(arm, col = "n_points") { x <- unique(d[[col]][d$arm == arm]); if (length(x) != 1) stop(".slnv_fusion_counts_clause: ", f, " holds ", length(x), " values of ", col, " for arm ", arm); x }
+  big <- function(v) format(v, big.mark = ",", trim = TRUE)
+  arms <- unique(d$arm); np <- setdiff(arms, c("omega", "docked")); if (length(np) != 1) stop(".slnv_fusion_counts_clause: NP-DCV arm not identified among ", paste(arms, collapse = ", "))
+  sprintf("(FAFB; %d neurons, %s fusion sites, %s docked DCVs, %s NP-DCVs).", g("omega", "n_neurons"), big(g("omega")), big(g("docked")), big(g(np)))
 }
 
 figure_3_supplement_membrane <- function() {
   # The paper presents exemplars found by people, not detector results: the detector-based panels
   # (cell_dcv_s11_membrane_em_gallery_banc, cell_dcv_v4_membrane_density_banc, cell_dcv_v4_membrane_comp_combined,
   # cell_dcv_s11_extrasyn_apposition_combined) are not on this page; their producers stay for the ground-truth work.
-  # What is shown is fusion (hand-marked) and exemplars. The page is S12 (supplement-12).
+  # What is shown is fusion (hand-marked) and exemplars. The page is S11 (supplement-12).
   # Letters, in text order (the fusion bands are d):
   # a omega profiles on s-LNv boutons, five sites (cell_dcv_s12v3_omega_em_fafb) · b the zoom on sites 1-3
   # (cell_dcv_s11_omega_zoom_fafb) · c an omega profile in a SIFa soma process (cell_dcv_sifa_cytoneme_omega_fafb) ·
   # d s-LNv_b fusion sites by distance band, FAFB (cell_dcv_s12v2_slnv_fusion_bands_fafb) · e candidate multivesicular
   # bodies, BANC (cell_dcv_s11_mvb_candidate_banc).
   # 28-col grid: row 1 a 28 (one row of locator + five EM fields); rows 2-3 b (14) spans both, c over d on the right (14 each);
-  # row 4 e 28. Slot re-saves: placement_slot_resave.R "i" (a, b), cytoneme_membrane_slot_resave.R "fusion" (d), panels_mvb_candidate.R (e).
+  # row 4 e 28. Slot re-saves: placement_slot_resave.R "i" (A, B), cytoneme_membrane_slot_resave.R "fusion" (D), panels_mvb_candidate.R (E).
   .seq_reset()
   st <- c("cell_dcv_s12v3_omega_em_fafb", "cell_dcv_s11_omega_zoom_fafb", "cell_dcv_sifa_cytoneme_omega_fafb",
           "cell_dcv_s12v2_slnv_fusion_bands_fafb", "cell_dcv_s11_mvb_candidate_banc")
   cols <- c(28, 14, 14, 14, 28)
-  # (e) legend text for the candidate multivesicular bodies
+  # (E) legend text for the candidate multivesicular bodies
   mvb_txt <- paste("Candidate multivesicular bodies (MVBs) that the BANC mitochondria model labels as mitochondria. Top, a dense",
     "body about 300 nm across in an m_NSC_DMS neurosecretory cell (BANC 720575941470714891; voxel 122894, 18141, 3840 at",
     "4 x 4 x 45 nm), in six consecutive 45 nm sections. It has dense, untextured content and no cristae, small clear vesicles lie",
@@ -2310,18 +2364,18 @@ figure_3_supplement_membrane <- function() {
   # every entry written here (US English, no internal notes): the producers' auto-collected titles carry "grey", "um" and
   # who located what
   txt <- list(
-    paste("Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv_b neurons. Locator, the neuron and the",
+    paste("Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv neurons. Locator, the neuron and the",
           "five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, the neuron's FlyWire v783 outline; arrows, the pore.",
           "Sites 4 and 5: a vesicle at the membrane, the opening not resolved."),
-    paste("The terminal arbor around sites 1-3 of (a) (the two s-LNv_b neurons of Figure 3l): DCVs (magenta), omega (fusion)",
-          "profiles (black dots) and docked DCVs (open circles) from CATMAID annotations; sites ringed and numbered as in (a); scale",
+    paste("The terminal arbor around sites 1-3 of (A) (the two s-LNv neurons of Figure 3L): NP-DCVs (magenta), omega (fusion)",
+          "profiles (black dots) and docked DCVs (open circles) from CATMAID annotations; sites ringed and numbered as in (A); scale",
           "bar 5 \u00b5m."),
-    paste("An omega profile in a SIFa (DNc01) soma process, 5.4 \u00b5m past the soma surface (FAFB): locator and two",
+    paste("An omega profile in a SIFa (DNc01) cell body process, 5.4 \u00b5m past the cell body surface (FAFB): locator and two",
           "consecutive sections."),
-    paste("s-LNv_b fusion sites, docked DCVs and detected DCVs by distance from the presynapse, against caliber-matched cable",
-          "(FAFB; 7 neurons, 59 fusion sites, 89 docked DCVs, 14,543 detected DCVs). Observed / expected against positions on the same",
+    paste("s-LNv fusion sites, docked DCVs and NP-DCVs by distance from the presynapse, against caliber-matched cable",
+          .slnv_fusion_counts_clause(), "Observed / expected against positions on the same",
           "neuron in the same compartment x caliber-decile stratum; pooled, 95% bootstrap CI over neurons; small points, neurons.",
-          "s-LNv_b neurons are not efferent, so the paper's efferent exclusion for presynapse analyses removes none here."),
+          "s-LNv neurons are not efferent, so the paper's efferent exclusion for presynapse analyses removes none here."),
     mvb_txt)
   P <- Map(function(x, f, t) panel(x, dir = "figure_3", slot_in = f / 28 * PAGE_W, text = t), st, cols, txt)
   dr <- function(...) { a <- c(...); paste0(unlist(Map(function(l, n) strrep(l, n), names(a), a)), collapse = "") }
@@ -2329,85 +2383,83 @@ figure_3_supplement_membrane <- function() {
   gap <- ROW_GAP_PT / 72; fh <- function(n) get(n, envir = .FIXED_H)
   h2 <- fh(st[3]); h3 <- max(fh(st[4]), fh(st[2]) - h2 - gap)                          # b spans c + d
   hs <- rows_in(c(fh(st[1]), h2, h3, fh(st[5])) / PAGE_W)
-  message("S12 (fusion page) row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
+  message("S11 (fusion page) row heights (in): ", paste(round(hs, 2), collapse = " "), " = ", round(sum(hs), 2))
   .check_design(design, length(P), "figure_3_supplement_membrane")
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- Reduce(`+`, unname(P)) + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_3_supplement_membrane")
   .check_tag_order(st, "figure_3_supplement_membrane")
-  .save(.tags(fig), "3_supplement_membrane", PAGE_W, sum(hs), file = "supplement-12",   # S12, after the placement page (citation order)
+  .save(.tags(fig), "3_supplement_membrane", PAGE_W, sum(hs), file = "supplement-11",   # S11, after the placement page (citation order)
         title = "DCV fusion and probable multivesicular bodies",
-        lead = paste("(a-d) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a SIFa soma",
-                     "process, and s-LNv_b fusion sites by distance from the presynapse. (e) Candidate multivesicular bodies."))
+        lead = paste("(A-D) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a SIFa cell body",
+                     "process, and s-LNv fusion sites by distance from the presynapse. (E) Candidate multivesicular bodies."))
 }
-#' figure_7_supplement(n) -- supporting analyses for figure 7's network distances, written as
-#' supplement-n. Rows: AL modulators (a-c), the screen (d-f), the sensitivity sweep (g-i). Panels
+#' figure_6_supplement(n) -- supporting analyses for figure 6's model, written as
+#' supplement-n. Rows: AL modulators (A-C), the screen (D-F), the sensitivity sweep (G-I). Panels
 #' are built by R/figures/build_neuromodulation_panels.R.
-figure_7_supplement <- function(n = NULL) {
+figure_6_supplement <- function(n = NULL) {
   if (is.null(n))
-    stop("figure_7_supplement(n): pass the supplement number this page takes")
-  # One supplement for Figure 7. Left off to fit one page: the
-  # gain category profile (7c covers it), the two modulator-similarity matrices, the sNPF rank example, the model
-  # equations (in the Methods) and the MIP rank heatmap (the MIP reallocation panel covers it). Letters:
-  #   a f7sd_rejections · b f7al_connect · c f7al_mip_realloc · d f7al_flavour (time constant) · e f7al_knobs
-  #   f f7al_departures · g f7op_offpath · h f7sens_effects · i f7scg_alignment
-  # (i): a group moves drive toward the senses that drive it;
-  # R/figures/panels_scg_alignment.R). It first sat in the cell under (b), between (b) and (d), where readers missed
-  # it; it sits at the end of the page beside (h), which is
-  # width to 8/12, so the letters run a-i in reading order and the page height does not change. (b) is saved as tall as
-  # its row-mates to fill the cell (i) left.
+    stop("figure_6_supplement(n): pass the supplement number this page takes")
+  # One supplement for the modeled neuromodulation. Letters:
+  #   a f7sd_rejections (stability) · b cell_dcv_al_schematic · c f7al_realloc (FAFB olfactory modulators; the MIP row
+  #   and its four glomeruli marked) · d f7al_flavour (time constant) · e f7op_offpath · f f7sens_effects
+  #   g f7scg_alignment (a group moves drive toward the senses that drive it; R/figures/panels_scg_alignment.R)
+  # An 84-column grid: row 1 is 5/7 + 2/7 (the schematic keeps the width it is saved at), row 3 is 7/12 + 5/12 and
+  # row 4 is 8/12 + 4/12.
   .seq_reset()
-  A  <- panel("f7sd_rejections",  dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  B  <- panel("f7al_connect",     dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  C  <- panel("f7al_mip_realloc", dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  D  <- panel("f7al_flavour",     dir = "figure_7", slot_in = PAGE_W * 8 / 12)
-  E  <- panel("f7al_knobs",       dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  FF <- panel("f7al_departures",  dir = "figure_7", slot_in = PAGE_W * 8 / 12)
-  GG <- panel("f7op_offpath",     dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  H  <- panel("f7sens_effects",   dir = "figure_7", slot_in = PAGE_W * 8 / 12)
-  I  <- panel("f7scg_alignment",  dir = "figure_7", slot_in = PAGE_W * 4 / 12)
-  design <- "
-AAAABBBBCCCC
-DDDDDDDDEEEE
-FFFFFFFFGGGG
-HHHHHHHHIIII
-"
+  A  <- panel("f7sd_rejections",       dir = "figure_7", slot_in = PAGE_W * 5 / 7)
+  B  <- panel("cell_dcv_al_schematic", dir = "figure_3", slot_in = PAGE_W * 2 / 7)
+  C  <- panel("f7al_realloc",          dir = "figure_7", slot_in = PAGE_W)
+  D  <- panel("f7al_flavour",          dir = "figure_7", slot_in = PAGE_W * 7 / 12)
+  E  <- panel("f7op_offpath",          dir = "figure_7", slot_in = PAGE_W * 5 / 12)
+  FF <- panel("f7sens_effects",        dir = "figure_7", slot_in = PAGE_W * 8 / 12)
+  G  <- panel("f7scg_alignment",       dir = "figure_7", slot_in = PAGE_W * 4 / 12)
+  row <- function(...) { a <- c(...); paste(rep(names(a), a), collapse = "") }
+  design <- paste("", row(A = 60, B = 24), row(C = 84), row(D = 49, E = 35), row(F = 56, G = 28), "", sep = "\n")
   hs <- rows_in(c(
-    row_h(c("f7sd_rejections", "f7al_connect", "f7al_mip_realloc"), c(4, 4, 4) / 12),
-    row_h(c("f7al_flavour", "f7al_knobs"), c(8, 4) / 12),
-    row_h(c("f7al_departures", "f7op_offpath"), c(8, 4) / 12),
+    row_h(c("f7sd_rejections", "cell_dcv_al_schematic"), c(5, 2) / 7),
+    row_h("f7al_realloc", 1),
+    row_h(c("f7al_flavour", "f7op_offpath"), c(7, 5) / 12, align = FALSE),   # a heatmap beside bars: no shared x axis to meet
     row_h(c("f7sens_effects", "f7scg_alignment"), c(8, 4) / 12)))
-  .check_design(design, 9, "figure_7_supplement", heights = hs)
+  .check_design(design, 7, "figure_6_supplement", heights = hs)
   stopifnot(sum(hs) <= PAGE_H_MAX)
-  fig <- A + B + C + D + E + FF + GG + H + I + plot_layout(design = design, heights = hs) + .annot()
-  .check_composition(fig, design, "figure_7_supplement")
-  .save(.tags(fig), "7_supplement", PAGE_W, sum(hs), file = paste0("supplement-", n),
-        parent = 7,
-        panels = c("f7sd_rejections", "f7al_connect", "f7al_mip_realloc", "f7al_flavour", "f7al_knobs", "f7al_departures",
-                   "f7op_offpath", "f7sens_effects", "f7scg_alignment"),
-        title = "Stability, the time constant, and other measures of the modeled neuromodulation",
+  fig <- A + B + C + D + E + FF + G + plot_layout(design = design, heights = hs) + .annot()
+  .check_composition(fig, design, "figure_6_supplement")
+  .save(.tags(fig), "6_supplement", PAGE_W, sum(hs), file = paste0("supplement-", n),
+        parent = 6,
+        panels = c("f7sd_rejections", "cell_dcv_al_schematic", "f7al_realloc", "f7al_flavour", "f7op_offpath",
+                   "f7sens_effects", "f7scg_alignment"),
+        title = "Stability, the olfactory subnetwork and other settings of the modeled neuromodulation",
         lead = paste(
-          "Conventions as in Figure 7: unsigned operator, other sensory channels silenced, pinned at 0.852, gain x1.34",
-          "and time constant x3, except (a), which probes gain x1.8, and (h), which varies the largest eigenvalue",
-          "(0.75-0.99) and the gain step (1.16-1.55). The time constant leaves the steady state unchanged and is read as",
-          "the latency to half of each neuron's steady state. (a) Stability gate. (b) Synapses of lLN2P_b by partner",
-          "class. (c) MIP example: change in the share of drive from four glomeruli. (d) Latency change by odor category",
-          "under the time constant, z-scored within modulator. (e) Rank departure under gain against time constant.",
-          "(f) Kenyon cells against lateral horn, per modulator. (g) Effects on and off the strongest paths. (h) Effects",
-          "at the other settings, relative to the main setting. (i) BANC: for each of 35 groups of DCV-rich cell types,",
-          "the Spearman correlation, across 24 senses, between a sense's share of the group's sensory input and the change",
-          "in that sense's share of drive (mean of 46 target groups) when the group raises its partners' gain, each",
-          "relative to the mean of all groups; gray band and dashed line, the 5th-95th percentile and median of the same",
-          "correlation between different groups (1,190 pairs). In (a), (g), (h) and (i), efferent neurons are excluded as modulators:",
-          "their axons leave the dataset, so their own presynapses are incomplete."))
+          "Conventions as in Figure 6: unsigned operator, other sensory channels silenced, largest eigenvalue pinned at",
+          "0.852, gain x1.34 and time constant x3, except (A), which probes gain x1.8, and (F), which varies the largest",
+          "eigenvalue (0.75-0.99) and the gain step (1.16-1.55). (A) Stability: the largest eigenvalue of the network",
+          "when each DCV-rich cell type's partners take gain x1.8; types above the limit are named with the gain at",
+          "which they cross it. (B) The FAFB olfactory subnetwork: 61 sensory channels, read out at lateral horn output",
+          "neurons and Kenyon cells. (C) FAFB olfactory modulators (rows, Ward order; side bar, cell class): change in",
+          "each glomerulus's share of lateral-horn drive when the modulator raises its partners' gain (top bar, odor",
+          "category); right, the drive reallocated and the reordering of channels (1 - Spearman rho) at Kenyon cells",
+          "and lateral horn output neurons. Bold names and outlined cells mark the MIP example: lLN2P, and the four",
+          "glomeruli whose input MIP raises (DM1, DM4) or lowers (DM2, DM5). (D) Latency change by odor category under",
+          "the time constant, z-scored within modulator; the time constant leaves the steady state unchanged and is",
+          "read as the latency to half of each neuron's steady state. (E) Share of effects with the modulator, one of its",
+          "partners or neither on the sensory-to-readout path (upper row, all fewest-hop paths; lower row, the single",
+          "strongest path), for the top 10% of effects (T) and the rest (R), in three experiments. (F) Named effects at",
+          "the other settings, relative to the main setting (dashed line, 1); most keep their direction.",
+          "(G) BANC: for each of 35 groups of DCV-rich cell types, the Spearman correlation, across",
+          "24 senses, between a sense's share of the group's sensory input and the change in that sense's share of",
+          "drive (mean of 46 target groups) when the group raises its partners' gain, each relative to the mean of all",
+          "groups; gray band and dashed line, the 5th-95th percentile and median of the same correlation between",
+          "different groups (1,190 pairs). In (A) and (E-G), efferent neurons are excluded as modulators: their axons",
+          "leave the dataset, so their own presynapses are incomplete."))
   invisible(TRUE)
 }
 
 figure_2_supplement_coexpression <- function() {
   .seq_reset()   # start this page's own panel sequence
-  # (a) exosome-biogenesis, monoamine and lysosome genes against DCV density, first: the Results cite it (the Vmat
-  # sentence) before the rest of S7, so the text cites S5..., S6a, S7a in order;
-  # then (b) autocrine pairs and (c) the four-atlas co-expression grid.
+  # (A) exosome-biogenesis, monoamine and lysosome genes against DCV density, first: the Results cite it (the Vmat
+  # sentence) before the rest of S7, so the text cites S5..., S6A, S7A in order;
+  # then (B) autocrine pairs and (C) the four-atlas co-expression grid.
   A <- panel("exosome_gene_dcv_correlation_singlecell", dir = "figure_1", slot_in = PAGE_W)
   B <- panel("np_autocrine_pairs_singlecell", dir = "figure_1", slot_in = PAGE_W)
   C <- panel("np_gene_coexpression_combined", dir = "figure_1", slot_in = PAGE_W)
@@ -2423,21 +2475,21 @@ CCCCCCCCCCCC
   .check_design(design, 3, "figure_2_supplement_coexpression", heights = hs)
   fig <- A + B + C + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_2_supplement_coexpression")
-  .save(.tags(fig), "1_supplement_coexpression", PAGE_W, sum(hs), file = "supplement-7",   # S7, before the gene heatmap page (citation order)
+  .save(.tags(fig), "2_supplement_coexpression", PAGE_W, sum(hs), file = "supplement-7",   # S7, before the gene heatmap page (citation order)
         parent = 2,
         panels = c("exosome_gene_dcv_correlation_singlecell", "np_autocrine_pairs_singlecell",
                    "np_gene_coexpression_combined"),
-        title = "Co-expression of neuropeptidergic genes, and of neuropeptides with their receptors",
+        title = "Co-detection of neuropeptides with their receptors, and co-expression of neuropeptidergic genes",
         lead = paste(
-          # the four atlases as drawn, an entry for (a), no history wording
-          "(a) Spearman correlation between each gene's expression and median soma DCV density across",
+          # the four atlases as drawn, an entry for (A), no history wording
+          "(A) Spearman correlation between each gene's expression and median cell body DCV density across",
           "32 nerve-cord hemilineages (Cachero et al. 2026), for neuropeptide-processing, monoamine,",
           "exosome-biogenesis and lysosome genes; filled, BH q < 0.05.",
-          "(b) Co-detection of each neuropeptide with its receptor in the Allen central-brain atlas, as",
+          "(B) Co-detection of each neuropeptide with its receptor in the Allen central-brain atlas, as",
           "observed over expected; filled points, enriched (one-sided hypergeometric test, BH q < 0.05);",
           "point size, the share of peptide-expressing cells that also express the receptor; triangles,",
           "pairs with weaker evidence for the receptor.",
-          "(c) Gene-gene co-expression among the processing machinery, neuropeptide precursors and",
+          "(C) Gene-gene co-expression among the processing machinery, neuropeptide precursors and",
           "discovery genes, in four atlases: Cachero nerve cord, Allen central brain, Kurmangaliyev",
           "optic lobe and \u00d6zel adult optic lobe. Spearman correlation across each atlas's",
           "populations; the block order is fixed across atlases, so the same cell compares the same",
@@ -2465,14 +2517,14 @@ figure_2_supplement <- function() {
   #     · g cell_dcv_sensory_peptidergic_types_banc
   #     (BANC: the brain-only FAFB version cannot hold the nerve-cord afferents)
   #   · h cell_dcv_sensory_examples_banc (an example neuron of the most DCV-rich
-  #     brain and nerve-cord afferent types, in the space right of (g); (g) narrowed to 9/12)
+  #     brain and nerve-cord afferent types, in the space right of (G); (G) narrowed to 9/12)
   A <- panel("soma_dcv_by_fb_layer_fafb",               dir = "figure_1", slot_in = PAGE_W / 2)
   B <- panel("soma_dcv_vs_soma_volume_combined",        dir = "figure_1", slot_in = PAGE_W / 2)
   C <- panel("soma_dcv_metric_correlation_heatmap",     dir = "figure_1", slot_in = PAGE_W)
   D <- panel("soma_dcv_hemilineage_top_combined",       dir = "figure_1", slot_in = PAGE_W)
   E <- panel("hemilineage_gene_scan_volcano_singlecell", dir = "figure_1", slot_in = PAGE_W / 2)
   F_<- panel("cachero_dcv_vs_np_hemilineage_banc",       dir = "figure_1", slot_in = PAGE_W / 2)
-  # (g, h) crossspecies_rule_consistency / pooled_pmf_singlecell: on this page because S5 has no room (its legible candidate
+  # (G, H) crossspecies_rule_consistency / pooled_pmf_singlecell: on this page because S5 has no room (its legible candidate
   # labels and cell-DCV facet take the height).
   G <- panel("crossspecies_rule_consistency",           dir = "figure_1", slot_in = PAGE_W / 2)
   H <- panel("pooled_pmf_singlecell",                          dir = "figure_1", slot_in = PAGE_W / 2)
@@ -2484,8 +2536,8 @@ EEEEEEFFFFFF
 GGGGGGHHHHHH
 "
   hs <- rows_in(c(
-    # align = FALSE: aligning (a)'s rotated family labels with (b)'s scatter axis cost 0.31 in of
-    # blank under (b), the height the page needed when S5 (j, k) moved here as (g, h).
+    # align = FALSE: aligning (A)'s rotated family labels with (B)'s scatter axis cost 0.31 in of
+    # blank under (B), the height the page needed when S5 (J, K) moved here as (G, H).
     row_h(c("soma_dcv_by_fb_layer_fafb", "soma_dcv_vs_soma_volume_combined"), c(6, 6) / 12, align = FALSE),
     row_h("soma_dcv_metric_correlation_heatmap", 1),
     row_h("soma_dcv_hemilineage_top_combined", 1),
@@ -2498,40 +2550,38 @@ GGGGGGHHHHHH
     plot_layout(design = design, heights = hs) +
     .annot()
   .check_composition(fig, design, "figure_2_supplement")
-  .save(.tags(fig), "1_supplement_rule", PAGE_W, sum(hs), file = "supplement-5",
+  .save(.tags(fig), "2_supplement_rule", PAGE_W, sum(hs), file = "supplement-5", parent = 2,
         # Lead letters derived from the panel calls above.
-        title = paste("Developmental origin, the fan-shaped body, the size controls, which",
-                      "neuronal metrics track somatic DCV density, and the transcriptome across",
-                      "hemilineages"),
+        title = "Correlates of cell body DCV density, and machinery genes",
         # Lead describes the current panels only.
-        lead = paste("Developmental groupings of soma DCV density, the size control, the survey of neuronal",
+        lead = paste("Developmental groupings of cell body DCV density, the size control, the survey of neuronal",
                      "metrics, and the single-cell readout that tracks vesicle load across hemilineages.",
                      "Absolute densities differ between connectomes, so every comparison between them is",
                      "made within a connectome.",
-                     "(a) Soma NP-DCV density of fan-shaped body layers and cell-type families in FAFB; color,",
+                     "(A) Cell body NP-DCV density of fan-shaped body layers and cell-type families in FAFB; color,",
                      "the neuropeptide reported for the type; filled circles, protein-level evidence; open",
                      "triangles, RNA evidence only.",
-                     "(b) Soma NP-DCV density against soma volume, per neuron, in each connectome. Shade, number",
+                     "(B) Cell body NP-DCV density against cell body volume, per neuron, in each connectome. Shade, number",
                      "of neurons per hexagon; black line, least-squares fit on log axes.",
-                     "(c) Spearman \u03c1 of each neuronal metric with DCV density, per neuron, in four",
-                     "readouts: soma DCV density and DCVs outside the soma per \u03bcm of cable, in FAFB and in",
+                     "(C) Spearman \u03c1 of each neuronal metric with DCV density, per neuron, in four",
+                     "readouts: cell body DCV density and DCVs outside the cell body per \u03bcm of cable, in FAFB and in",
                      "BANC. Outlined cells, |\u03c1| \u2265 0.1; dash, not measured. Abbreviations: axon-dend.,",
                      "axon-dendrite; 1\u00b0 dend., primary dendrite; mito., mitochondria; vol., volume.",
-                     "(d) The hemilineages with the highest and lowest median soma NP-DCV density in each",
+                     "(D) The hemilineages with the highest and lowest median cell body NP-DCV density in each",
                      "region (central brain in FAFB and BANC, BANC nerve cord), and the BANC nerves ranked",
                      "by DCVs per \u03bcm of cable; fill, region.",
-                     "(e) Each gene's correlation, across nerve-cord hemilineages, with median soma DCV",
+                     "(E) Each gene's correlation, across nerve-cord hemilineages, with median cell body DCV",
                      "density; dashed lines, permutation thresholds. Gene ontology terms (3,062) ranked by",
                      "their genes' correlations: highest, V-type ATPase, glycolysis, trans-Golgi clathrin",
                      "coats; lowest, RNA splicing.",
-                     "(f) Nplp1 detection against median soma NP-DCV density, one point per nerve-cord",
+                     "(F) Nplp1 detection against median cell body NP-DCV density, one point per nerve-cord",
                      "hemilineage.",
-                     "(g) Detection of each processing-machinery gene and Nplp1 in four other arthropods,",
+                     "(G) Detection of each processing-machinery gene and Nplp1 in four other arthropods,",
                      "beside the Drosophila range; n.o., no ortholog mapped; \u2020, amidation enzyme.",
-                     "(h) Number of neuropeptide-precursor and machinery genes detected per cell, in each",
+                     "(H) Number of neuropeptide-precursor and machinery genes detected per cell, in each",
                      "atlas, at a common sequencing depth; solid lines, Drosophila; dashed lines, other",
                      "arthropods. Each atlas's gene pool caps its count.",
-                     "Soma NP-DCV density, on the axes of (a), (b), (d) and (f), is soma DCV density \u00d7 share of sampled DCVs",
+                     "Cell body NP-DCV density, on the axes of (A), (B), (D) and (F), is cell body DCV density \u00d7 share of sampled DCVs",
                      "called NP; dotted lines are its percentiles and the gold-brown dashed line is the NP-DCV threshold."))
 
   # ---- S4 ------------------------------------------------------------------------------------
@@ -2539,13 +2589,13 @@ GGGGGGHHHHHH
   .seq_reset()
   # Letters follow panel call order = plot order = the text's citation order:
   #   a soma_dcv_vs_neurotransmitter_concordant_banc (first: the Results cite it before the rest of
-  #     S6, so the text cites S5..., S6a, S7a in order)
+  #     S6, so the text cites S5..., S6A, S7A in order)
   #   b soma_dcv_split_separation_combined · c soma_dcv_split_pair_cosine_combined
   #   d cell_rule_calibration_combined · e soma_dcv_rich_by_region_combined · f rule_candidates_by_region
   #   g np_machinery_prevalence_combined · h np_rich_stage_trajectory_singlecell_stages
   #   i birthtime_peptide_score_singlecell · j np_genes_per_neuron_singlecell (S5, bottom
-  #     row, as a new panel j"; the row is g, h, i, j at 8/6/5/5 of 24, (h) and (i) re-saved narrower)
-  #   (j, k) crossspecies_rule_consistency / pooled_pmf_singlecell are on S4 (g, h)
+  #     row, as a new panel J"; the row is g, h, i, j at 8/6/5/5 of 24, (H) and (I) re-saved narrower)
+  #   (J, K) crossspecies_rule_consistency / pooled_pmf_singlecell are on S4 (G, H)
   E2 <- panel("soma_dcv_vs_neurotransmitter_concordant_banc", dir = "figure_1", slot_in = PAGE_W)
   A2 <- panel("soma_dcv_split_separation_combined", dir = "figure_1", slot_in = PAGE_W / 2)
   B2 <- panel("soma_dcv_split_pair_cosine_combined", dir = "figure_1", slot_in = PAGE_W / 2)
@@ -2555,7 +2605,7 @@ GGGGGGHHHHHH
   G2 <- panel("np_machinery_prevalence_combined",   dir = "figure_1", slot_in = 4 / 12 * PAGE_W)
   H2 <- panel("np_rich_stage_trajectory_singlecell_stages", dir = "figure_1", slot_in = 6 / 24 * PAGE_W)
   I2 <- panel("birthtime_peptide_score_singlecell", dir = "figure_1", slot_in = 5 / 24 * PAGE_W)
-  # (j): the legend's counts are read from the producer's summary, the file the panel is checked against.
+  # (J): the legend's counts are read from the producer's summary, the file the panel is checked against.
   np_mult <- utils::read.csv("data/derived/np_multiplicity/np_multiplicity_summary.csv")
   np_mult <- np_mult[np_mult$arm == "main", ]
   stopifnot(nrow(np_mult) == 1)
@@ -2566,9 +2616,9 @@ GGGGGGHHHHHH
                                    "percentage of those neurons with that number of genes, and the bracket marks the %.0f%%",
                                    "with two or more."),
                              format(np_mult$n_np, big.mark = ","), np_mult$n_genes_panel, 100 * np_mult$frac_multi_of_np))
-  # 24 columns (rows 1-4 keep their halves and full widths). (i) and (j) take 5/24 each, under the
-  # 3/12 floor for a data panel: three and five bars, and (g)'s ten gene groups keep their third.
-  # design letters are the plots2 order: A = the transmitter panel (S6a), B-E the split / rule halves
+  # 24 columns (rows 1-4 keep their halves and full widths). (I) and (J) take 5/24 each, under the
+  # 3/12 floor for a data panel: three and five bars, and (G)'s ten gene groups keep their third.
+  # design letters are the plots2 order: A = the transmitter panel (S6A), B-E the split / rule halves
   design2 <- "
 AAAAAAAAAAAAAAAAAAAAAAAA
 BBBBBBBBBBBBCCCCCCCCCCCC
@@ -2583,7 +2633,7 @@ GGGGGGGGHHHHHHIIIIIJJJJJ
     row_h("rule_candidates_by_region", 1),
     row_h(c("np_machinery_prevalence_combined", "np_rich_stage_trajectory_singlecell_stages",
             # x axes on one line: the four panels are saved with the axis 1.58 in below their ink top
-            # (their producers' h_main), so aligning pads under a point; (h)'s key sets the row height.
+            # (their producers' h_main), so aligning pads under a point; (H)'s key sets the row height.
             "birthtime_peptide_score_singlecell", "np_genes_per_neuron_singlecell"), c(8, 6, 5, 5) / 24)))
   plots2 <- list(E2, A2, B2, C2, D2, F2, G2, H2, I2, J2)
   .check_design(design2, length(plots2), "figure_2_supplement_b", heights = hs2)
@@ -2591,19 +2641,18 @@ GGGGGGGGHHHHHHIIIIIJJJJJ
     plot_layout(design = design2, heights = hs2) +
     .annot()
   .check_composition(fig2, design2, "figure_2_supplement_b")
-  .save(.tags(fig2), "1_supplement_rule_b", PAGE_W, sum(hs2), file = "supplement-6",
-        title = paste("Candidate subtypes, the transcriptomic rule in full, transmitter class,",
-                      "and neuropeptidergic machinery"),
+  .save(.tags(fig2), "2_supplement_rule_b", PAGE_W, sum(hs2), file = "supplement-6", parent = 2,
+        title = "DCV-rich subtypes, transmitter class and transcriptomic readouts",
         # Lead letters follow the panel calls above.
-        lead = paste("The transcriptome argument behind Figure S5e, f, and three questions the main",
-                     "figure has no room for. (a) Vesicle load by transmitter class, in the soma",
-                     "and in the rest of the cell. (b, c) Whether a cell type's DCV counts divide it into",
-                     "two groups, and whether such a division is also a wiring one. (d, e) Which",
+        lead = paste("The transcriptome argument behind Figure S5E, F, and three questions the main",
+                     "figure has no room for. (A) Vesicle load by transmitter class, in the cell body",
+                     "and in the rest of the cell. (B, C) Whether a cell type's DCV counts divide it into",
+                     "two groups, and whether such a division is also a wiring one. (D, E) Which",
                      "genes calibrate into a per-cell rule and where, and the regional DCV-rich",
-                     "rates, connectome against transcriptome. (f) Which single-cell rule",
-                     "recovers the connectome's DCV-rich rate. (g-i) How the",
+                     "rates, connectome against transcriptome. (F) Which single-cell rule",
+                     "recovers the connectome's DCV-rich rate. (G-I) How the",
                      "neuropeptide-processing machinery is expressed across three single-cell",
-                     "atlases, across development, and by birth order. (j) How many neuropeptide",
+                     "atlases, across development, and by birth order. (J) How many neuropeptide",
                      "precursor genes one central-brain neuron expresses. Prevalences within one",
                      "dataset are raw detection; comparisons between datasets are depth-matched",
                      "by binomial thinning, and each panel says which it draws."))
@@ -2615,12 +2664,12 @@ GGGGGGGGHHHHHHIIIIIJJJJJ
 
 
 # =============================================================================
-# figure_6_supplement_vignettes -- the anatomy of every DCV-rich type in the circuit vignettes.
+# figure_5_supplement_vignettes -- the anatomy of every DCV-rich type in the circuit vignettes.
 # Renders come from panels_vignette_anatomy.R into figure_4/links/vignette_anatomy_{fafb,banc};
 # its index CSV is the one list of what was rendered. Grouped by region (optic lobe, nerve cord,
 # central brain), seven tiles per row -- the largest tile that fits the 9 in page.
 # =============================================================================
-figure_6_supplement_vignettes <- function() {
+figure_5_supplement_vignettes <- function() {
   .seq_reset()
   idx_path <- file.path(FIGROOT, "figure_6", "links", "vignette_anatomy_index.csv")
   if (!file.exists(idx_path)) stop("no vignette_anatomy_index.csv -- run panels_vignette_anatomy.R first")
@@ -2639,24 +2688,24 @@ figure_6_supplement_vignettes <- function() {
     panel_group(m$asset, dir = "figure_6", slot_in = PAGE_W, ncol = ncol, name = name,
                 lead = lead, trim = FALSE)
   }
-  # (a) and (c) said "grey segmentation meshes with their ... DCV detections in purple" (and (c)
+  # (A) and (C) said "grey segmentation meshes with their ... DCV detections in purple" (and (C)
   # explained tiles with "no detections"). panels_vignette_anatomy.R renders every tile with
   # force_mode = "density": neurons coloured by their own soma DCV density, no detections drawn,
   # which is what the page lead and the tiles' own subtitles say. BANC has per-vesicle coordinates for tpn and
   # MNhl87/88, though the tiles draw no detections.
   A <- grp("ol", "vignette_anatomy_ol",
            paste("Optic-lobe vignettes (FAFB): every DCV-rich cell type of the aMe4, MTe10 and cM08b circuits, member",
-                 "neurons drawn from segmentation meshes and colored by their own soma DCV density;",
+                 "neurons drawn from segmentation meshes and colored by their own cell body DCV density;",
                  "focus types first within each vignette."), ncol = 7)
-  # Nerve cord (b) before central brain (c): the body cites them in that order.
+  # Nerve cord (B) before central brain (C): the body cites them in that order.
   B <- grp("vnc", "vignette_anatomy_vnc",
            paste("Nerve-cord vignettes (BANC): the DCV-rich types of the IN09A092/IN09A057, IN17A085 and INXXX390 circuits,",
-                 "drawn over the nerve-cord surface and colored by their own soma DCV density. Membership",
+                 "drawn over the nerve-cord surface and colored by their own cell body DCV density. Membership",
                  "is the census DCV-rich call; a node dark in a vignette but absent here (the abdominal motor neurons",
-                 "of Figure S19f) is a type the census does not score."), ncol = 7)
+                 "of Figure S18F) is a type the census does not score."), ncol = 7)
   C <- grp("cb", "vignette_anatomy_cb",
            paste("Central-brain vignettes (BANC): the DCV-rich types of the CB0823/CB0809, CB2506/CB1022 and DNg26 circuits, member neurons",
-                 "drawn from segmentation meshes and colored by their own soma DCV density."), ncol = 7)
+                 "drawn from segmentation meshes and colored by their own cell body DCV density."), ncol = 7)
   # One colour bar per DATASET: FAFB and BANC soma-DCV scales differ several-fold, so each
   # dataset's renders use its own 1st-99th percentile (`<dir>_scale.tsv`, written with the renders).
   # House bars, unlettered: a key takes no panel letter; each is a short horizontal bar (1 in),
@@ -2665,7 +2714,7 @@ figure_6_supplement_vignettes <- function() {
   .bar <- function(dir, lab) {
     f <- file.path(FIGROOT, "figure_6", "links", paste0(dir, "_scale.tsv"))
     if (!file.exists(f)) {
-      warning("figure_6_supplement_vignettes: ", f, " missing -- the ", lab, " color bar is OMITTED, so ",
+      warning("figure_5_supplement_vignettes: ", f, " missing -- the ", lab, " color bar is OMITTED, so ",
               "that row's colour has no key. Re-run R/figures/panels_vignette_anatomy.R.",
               call. = FALSE)
       return(placeholder(paste(lab, "color scale unavailable"), kind = "missing", record = FALSE))
@@ -2676,7 +2725,7 @@ figure_6_supplement_vignettes <- function() {
     pcts <- c(5, 50, 95, 99)                                          # one tick set for both bars
     at <- stats::quantile(log10(ref), pcts / 100, names = FALSE)
     keep <- at >= lo - 1e-6 & at <= hi + 1e-6
-    if (!all(keep)) warning("figure_6_supplement_vignettes: ", lab, " percentile tick(s) ", paste(pcts[!keep], collapse = ", "),
+    if (!all(keep)) warning("figure_5_supplement_vignettes: ", lab, " percentile tick(s) ", paste(pcts[!keep], collapse = ", "),
                             " fall outside the render limits -- DROPPED from the bar.", call. = FALSE)
     x0 <- 1.62; bw <- 1.0                                             # bar start and length, inches on the page
     n <- 128; v <- seq(lo, hi, length.out = n)
@@ -2688,7 +2737,7 @@ figure_6_supplement_vignettes <- function() {
       geom_segment(data = tk, aes(x = x, xend = x, y = 0.68 - 2.5 / 72, yend = 0.68 + 2.5 / 72), colour = "white",
                    linewidth = 0.3) +
       geom_text(data = tk, aes(x = x, y = 0.68 - 4 / 72, label = lab), vjust = 1, size = 6 / .pt, family = "Helvetica") +
-      annotate("text", x = x0 - 0.06, y = 0.68, label = paste0(lab, " soma DCV density (percentile)"), hjust = 1,
+      annotate("text", x = x0 - 0.06, y = 0.68, label = paste0(lab, " cell body DCV density (percentile)"), hjust = 1,
                vjust = 0.5, size = 6 / .pt, family = "Helvetica") +
       coord_cartesian(xlim = c(0, PAGE_W / 2), ylim = c(0.68 - 0.17, 0.68 + 0.06), expand = FALSE) +
       theme_void()
@@ -2704,30 +2753,30 @@ DDDDEEEE
 "
   hs <- rows_in(c(row_h("vignette_anatomy_ol", 1), row_h("vignette_anatomy_vnc", 1),
                   row_h("vignette_anatomy_cb", 1), 0.23 / PAGE_W))   # the key row, 0.23 in (rows_in() takes page-width fractions)
-  .check_design(design, 5, "6_supplement_vignettes")
+  .check_design(design, 5, "5_supplement_vignettes")
   fig <- A + B + C + D + E + plot_layout(design = design, heights = hs) +
-    plot_annotation(tag_levels = list(c("a", "b", "c", "", "")))   # the two keys carry no letter
-  # Parked: out of ALL_FIGURES; the Methods sentence about vignette anatomy points to Supplemental Information 2.
-  .save(.tags(fig), "6_supplement_vignettes", PAGE_W, sum(hs), file = "supplement-vignettes-parked",
-        parent = 6,
+    plot_annotation(tag_levels = list(c("A", "B", "C", "", "")))   # the two keys carry no letter
+  # Parked: out of ALL_FIGURES; the Methods sentence about vignette anatomy points to Data S1.
+  .save(.tags(fig), "5_supplement_vignettes", PAGE_W, sum(hs), file = "supplement-vignettes-parked",
+        parent = 5,
         title = "The neurons behind the circuit vignettes",
         lead = paste("Every DCV-rich cell type drawn in the circuit vignettes, rendered from its segmentation meshes",
-                     "over the neuropil surface of the connectome its vignette is drawn from. (a) Optic",
-                     "lobe, FAFB. (b) Nerve cord, BANC. (c) Central brain, BANC. Each tile names the",
-                     "type and its median soma DCV density (DCV volume / soma volume); known neuropeptides are printed",
-                     "where the literature has one. Neurons are colored by soma DCV density (magma, bright = high, on a",
+                     "over the neuropil surface of the connectome its vignette is drawn from. (A) Optic",
+                     "lobe, FAFB. (B) Nerve cord, BANC. (C) Central brain, BANC. Each tile names the",
+                     "type and its median cell body DCV density (DCV volume / cell body volume); known neuropeptides are printed",
+                     "where the literature has one. Neurons are colored by cell body DCV density (magma, bright = high, on a",
                      "log scale), and the bars are marked at the dataset's percentiles. The two unlettered color bars are separate because",
-                     "the FAFB and BANC soma-DCV scales differ several-fold: each dataset's renders are",
+                     "the FAFB and BANC cell body DCV scales differ several-fold: each dataset's renders are",
                      "scaled to its own dataset-wide 1st-99th percentile, so the same color does not",
-                     "mean the same density in (a) as in (b) and (c)."))
+                     "mean the same density in (A) as in (B) and (C)."))
 }
 
 # =============================================================================
-# figure_6_supplement_cut -- six further circuit vignettes (the three on figure 6 are e-g), the
-# unlettered key, and the full cluster influence matrix (g). Each circuit is drawn in its own
+# figure_5_supplement_cut -- six further circuit vignettes (the three on figure 5 are E-G), the
+# unlettered key, and the full cluster influence matrix (G). Each circuit is drawn in its own
 # connectome. The cross-connectome `_other` redraws still build but are on no page.
 # =============================================================================
-figure_6_supplement_cut <- function() {
+figure_5_supplement_cut <- function() {
   # In the order the text cites them: nerve cord (a IN17A085,
   # b INXXX390), central brain (c the DH44 circuit, CB2506/CB1022; d DNg26), optic lobe (e aMe4, f cM08b).
   .seq_reset()
@@ -2748,26 +2797,26 @@ HHHHHHHHHHHH
   hs <- rows_in(c(row_h(nm[1:3], rep(4, 3) / 12), row_h(nm[4:6], rep(4, 3) / 12),
                   row_h("soma_dcv_vignette_circuit_legend", 1),
                   row_h("soma_dcv_influence_merged_banc", 1)))
-  .check_design(design, 8, "figure_6_supplement_cut")
+  .check_design(design, 8, "figure_5_supplement_cut")
   fig <- P[[1]] + P[[2]] + P[[3]] + P[[4]] + P[[5]] + P[[6]] + L + H +
     plot_layout(design = design, heights = hs) +
-    plot_annotation(tag_levels = list(c(letters[1:6], "", "g")))
-  .save(.tags(fig), "6_supplement_cut", PAGE_W, sum(hs), file = "supplement-19",
-        title = "Six further DCV-rich circuits, and the full cluster influence matrix",
+    plot_annotation(tag_levels = list(c(LETTERS[1:6], "", "G")))
+  .save(.tags(fig), "5_supplement_cut", PAGE_W, sum(hs), file = "supplement-18",
+        title = "Six further DCV-rich circuits and the SCG influence matrix",
         lead = paste(
-          "Six DCV-rich circuits beyond the three of Figure 6e-g, drawn the same way and in the",
-          "connectome each was built from: nerve cord (a, b, BANC), central brain (c, d, BANC)",
-          "and optic lobe (e, f, FAFB). The unlettered key also decodes Figure 6e-g. Nodes are",
+          "Six DCV-rich circuits beyond the three of Figure 5E-G, drawn the same way and in the",
+          "connectome each was built from: nerve cord (A, B, BANC), central brain (C, D, BANC)",
+          "and optic lobe (E, F, FAFB). The unlettered key also decodes Figure 5E-G. Nodes are",
           "cell types and some pool several types under one label; edges are summed synapses over",
           "both hemispheres.",
-          "Node fill is the cell type's soma DCV percentile and its ramp steps at the DCV-rich",
+          "Node fill is the cell type's cell body DCV percentile and its ramp steps at the DCV-rich",
           "cut, so the bar is deliberately non-linear. A black ring marks a focus type and a",
           "black-ringed triangle an afferent whose axonal DCV clears the cell-model cut, a",
           "FAFB-only measurement applied to shared type names. The rows are a hand-drawn",
-          "schematic rather than a computed hierarchy, so an edge may run upward. (g) Every",
+          "schematic rather than a computed hierarchy, so an edge may run upward. (G) Every",
           "DCV-rich cluster against every sensory group and effector group, seed-normalized adjusted",
-          "influence, the matrix that Figure 6d summarizes. In the cluster-to-effector block, efferent neurons",
-          "are excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses are incomplete. Color keys of (g): the two blocks carry separate",
+          "influence, the matrix that Figure 5D summarizes. In the cluster-to-effector block, efferent neurons",
+          "are excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses are incomplete. Color keys of (G): the two blocks carry separate",
           "scales because they measure different quantities. Left block (viridis, 'from sensory'): influence",
           "of each sensory source group on the cluster; right block (magma, 'to effectors'): influence of",
           "the cluster on each effector group; both are log(influence per source neuron), each on its own",
@@ -2777,23 +2826,29 @@ HHHHHHHHHHHH
           "central brain; teal, optic lobe; green, ventral nerve cord)."))
 }
 
-# figure_4 -- identifying the neuroendocrine cells of brain and cord, the neuropeptide of motor
-# neurons, and what reaches them.
+# figure_4 -- DCV-rich afferents and efferents: the afferent types and their partners, the neuropeptide of
+# motor neurons, and the sensory drive that neuroendocrine cells of brain and cord share.
 figure_4 <- function() {
   .seq_reset()
-  # Current letters, by asset:
-  #   a np_proc_motor_enrichment_combined · b, c the two proctolin microscopy images (hand-supplied)
-  #   d soma_dcv_vc_sensory_influence_summary_banc (the two brain-cord rho values with intervals)
-  #   e soma_dcv_vc_andn_sharing_banc · f soma_dcv_vc_andn_render_banc (its rows and columns as anatomy)
-  #   g-i the three neck-crossing vignettes (EN1-EN3)
-  # Off this page: soma_dcv_efferent_identity_split_banc and cell_dcv_trio_rule_by_class_banc_rna (to S13,
-  # soma_dcv_efferent_count_vs_output_banc; the agreement test and the
-  # sensory matrix UMAP are on S16.
-  # Row 1 is 48/70/46/28 of 192: 4b and c scaled up to the full height of their row, a and d narrower to make
-  # space. (a) and (d) went to their
-  # legibility floor (narrower clipped ticks, strips, key, P label: the producers' notes); the images are width-limited,
-  # so their widths are in the ratio of their aspects plus the tag gutter, and (b) and (c) draw at one
-  # height. The images carry scale bars, with aspects 1.40 and 0.90, hence the 70/46 split.
+  # Current letters, by asset (re-cut 2026-12-06: the afferent examples went to S12 A, the AN/DN matrix and its
+  # rendering came up from S12 into the old examples row):
+  #   a cell_dcv_sensory_peptidergic_types_banc · b afferent_wiring_targets_banc
+  #   c soma_dcv_vc_andn_sharing_banc (AN/DN inputs to visceral / circulatory cell types)
+  #   d soma_dcv_vc_andn_render_banc (its rows and columns as anatomy)
+  #   e np_proc_motor_enrichment_combined · f, g the two proctolin microscopy images (hand-supplied)
+  #   h soma_dcv_vc_sensory_influence_summary_banc (the two brain-cord rho values with intervals)
+  #   i-k the three neck-crossing vignettes (EN1-EN3), over their unlettered key
+  # Row 1 is the afferent type distribution beside the partner scatter, both saved short (~1.7 in drawn). Row 2 is the
+  # sharing matrix (8/12) beside its rendering (4/12): the render is width-limited, so it is saved at the matrix's height.
+  # Efferent row, 48/70/46/28 of 192: the images are width-limited, so their widths are in the ratio of their aspects
+  # (1.40 and 0.90) plus the tag gutter and they draw at one height; the two plots beside them are at their
+  # legibility floor (the producers' notes).
+  A_ <- panel("cell_dcv_sensory_peptidergic_types_banc", dir = "figure_1", slot_in = 8 / 12 * PAGE_W,
+              text = "Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical nerve.")
+  B_ <- panel("afferent_wiring_targets_banc", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
+              text = "Afferent DCV density against that of its intrinsic targets.")
+  C_ <- panel("soma_dcv_vc_andn_sharing_banc", dir = "figure_4", slot_in = 8 / 12 * PAGE_W)
+  D_ <- panel("soma_dcv_vc_andn_render_banc",  dir = "figure_4", slot_in = 4 / 12 * PAGE_W)
   F_ <- panel("np_proc_motor_enrichment_combined",      dir = "figure_2", slot_in = 48 / 192 * PAGE_W)
   G_ <- panel(file.path("manual", "proctolin_reporter_cns_meet"), dir = "figure_2", border = 0,
               slot_in = 70 / 192 * PAGE_W, contract = FALSE,   # microscopy: no authored type
@@ -2808,125 +2863,166 @@ figure_4 <- function() {
                            "anti-Proc (green) with nc82 (blue), RFP (magenta) with nc82, and the",
                            "merge, with arrows on co-labeled cells -- the protein-level",
                            "confirmation. Scale bar 50 um."))
-  # (d) brain-cord agreement in sensory order, visceral / circulatory against motor.
+  # brain-cord agreement in sensory order, visceral / circulatory against motor
   I_ <- panel("soma_dcv_vc_sensory_influence_summary_banc", dir = "figure_4", slot_in = 28 / 192 * PAGE_W)
-  # (e, f) the AN/DN sharing matrix, and its neurons rendered beside it. 64/32 of 96 since the
-  # The page has spare height, so row 2 gets it, and the render is
-  # width-limited, so it needed the extra width to fill the taller row.
-  J_ <- panel("soma_dcv_vc_andn_sharing_banc",                 dir = "figure_4", slot_in = 64 / 96 * PAGE_W)
-  R_ <- panel("soma_dcv_vc_andn_render_banc",                  dir = "figure_4", slot_in = 32 / 96 * PAGE_W)
   L_ <- panel("soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw", dir = "figure_4", slot_in = 4 / 12 * PAGE_W)
   M_ <- panel("soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw", dir = "figure_4", slot_in = 4 / 12 * PAGE_W)
   N_ <- panel("soma_dcv_vignette_circuit_EN3_DNp58_banc_draw",    dir = "figure_4", slot_in = 4 / 12 * PAGE_W)
-  # The vignettes' own one-line key, unlettered (transmitter colours,
-  # edge-width scale, and what the thick black rings mean). Its height came from (g), whose colorbar moved
-  # beside its axis title.
+  # The vignettes' own one-line key, unlettered (transmitter colours, edge-width scale, and what the thick black
+  # rings mean).
   K_ <- panel("soma_dcv_vignette_circuit_key_efferent_banc", dir = "figure_4", slot_in = PAGE_W, lettered = FALSE)
   # No "." cells (patchwork misassigns plots when a design contains one); area letters sort into the order the plots are passed.
-  # 192 columns so row 1 is whole cells (the images' aspect split needs half-columns of 96).
+  # 192 columns so the efferent row is whole cells (the images' aspect split needs half-columns of 96).
   design <- paste0("\n",
-    strrep("A", 48), strrep("B", 70), strrep("C", 46), strrep("D", 28), "\n",
-    strrep("E", 128), strrep("F", 64), "\n",
-    strrep("G", 64), strrep("H", 64), strrep("I", 64), "\n",
-    strrep("J", 192), "\n")
+    strrep("A", 128), strrep("B", 64), "\n",
+    strrep("C", 128), strrep("D", 64), "\n",
+    strrep("E", 48), strrep("F", 70), strrep("G", 46), strrep("H", 28), "\n",
+    strrep("I", 64), strrep("J", 64), strrep("K", 64), "\n",
+    strrep("L", 192), "\n")
   hs <- rows_in(c(
+    row_h(c("cell_dcv_sensory_peptidergic_types_banc", "afferent_wiring_targets_banc"), c(8, 4) / 12),
+    row_h(c("soma_dcv_vc_andn_sharing_banc", "soma_dcv_vc_andn_render_banc"), c(8, 4) / 12),
     row_h(c("np_proc_motor_enrichment_combined", "manual/proctolin_reporter_cns_meet",
             "manual/ok6_antiproc_merge_meet", "soma_dcv_vc_sensory_influence_summary_banc"), c(48, 70, 46, 28) / 192),
-    row_h(c("soma_dcv_vc_andn_sharing_banc", "soma_dcv_vc_andn_render_banc"), c(64, 32) / 96),
     row_h(c("soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw",
             "soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw",
             "soma_dcv_vignette_circuit_EN3_DNp58_banc_draw"), c(4, 4, 4) / 12),
     row_h("soma_dcv_vignette_circuit_key_efferent_banc", 1)))
-  plots <- list(F_, G_, H_, I_, J_, R_, L_, M_, N_, K_)
+  plots <- list(A_, B_, C_, D_, F_, G_, H_, I_, L_, M_, N_, K_)
   .check_design(design, length(plots), "figure 4", heights = hs)
   fig <- Reduce(`+`, plots) +
     plot_layout(design = design, heights = hs) +
-    plot_annotation(tag_levels = list(c(letters[1:9], "")))   # the key strip carries no tag
+    plot_annotation(tag_levels = list(c(LETTERS[1:11], "")))   # the key strip carries no tag
   .save(.tags(fig), 4, PAGE_W, sum(hs),
-        title = paste("Identifying the neuroendocrine cells of the brain and nerve cord, the",
-                      "neuropeptide of motor neurons, and what reaches them"),
+        title = "DCV-rich afferent and efferent neurons, and the sensory drive that neuroendocrine cells share",
         lead = paste(
-          "Motor neurons are neuropeptidergic in their own right (a-c): proctolin is the neuropeptide",
-          "most enriched in them, and a proctolin reporter and antibody mark motor neurons of the brain",
-          "and cord. (d) How well the order of sensory influence agrees between the brain and nerve-cord",
+          "(A, B) Afferent (sensory) neurons in BANC: a few types, mostly internal-organ and nociceptive sensors,",
+          "carry many DCVs in their axons (A) and synapse onto DCV-rich targets (B). (C, D) The visceral / circulatory",
+          "cells share the ascending and descending neurons that feed them (C; rows, ascending and descending cell",
+          "types ordered by how many visceral / circulatory cell types they supply; bold names are DCV-rich cell types),",
+          "drawn in BANC, frontal view (D): ascending green, descending pink, visceral / circulatory black.",
+          "(E-G) Motor neurons are neuropeptidergic in their own right: proctolin is the",
+          "neuropeptide most enriched in them (E), and a proctolin reporter (F) and antibody (G) mark motor neurons",
+          "of the brain and cord. (H) How well the order of sensory influence agrees between the brain and nerve-cord",
           "cells of a class (Spearman rho over sensory streams, 95% bootstrap interval), visceral /",
-          "circulatory cells against motor neurons. (e) The visceral / circulatory cells share the",
-          "ascending and descending neurons that feed them (rows, ascending and descending cell types",
-          "ordered by how many visceral / circulatory cell types they supply; bold names are DCV-rich",
-          "cell types); (f) those neurons and cells drawn in BANC,",
-          "frontal view: ascending green, descending pink, visceral / circulatory black. Three cell",
-          "types carry that signal across the neck (g, h, i), two ascending and one descending,",
-          "each reaching endocrine output in both ganglia; a node is a CELL type and some pool",
+          "circulatory cells against motor neurons. Three cell",
+          "types carry that signal across the neck (I, J, K), two ascending and one descending,",
+          "each reaching endocrine output in both ganglia; a node is a cell type and some pool",
           "several under one label; edge width is the share of the target's input on a log scale,",
           "so a hairline is a weak connection and not an absent one. The unlettered key gives the",
           "transmitter colors, the edge-width scale, node shape (afferent, intrinsic, efferent), node fill",
-          "(the type's soma DCV percentile, bright = high, stepping at the DCV-rich cut), and the two black",
-          "rings: a focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model."))
+          "(the type's cell body DCV percentile, bright = high, stepping at the DCV-rich cut), and the two black",
+          "rings: a focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model.",
+          "Four of the DCV-rich afferents, with EM at one bouton each, are in Figure S12."))
+}
+
+# figure_4_supplement_afferent -- example DCV-rich afferents with EM at a bouton, and the afferent-partner scatters
+# the main figure does not draw.
+figure_4_supplement_afferent <- function() {
+  .seq_reset()
+  # Letters, by asset (re-cut 2026-12-06: a came down from Figure 4; the AN/DN matrix and rendering went up to it):
+  #   a cell_dcv_sensory_examples_banc (a strip of four afferents, each with its EM inset; full width)
+  #   b afferent_wiring_inputs_banc · c afferent_wiring_targets_fafb · d afferent_wiring_inputs_fafb   (4/12 each)
+  A <- panel("cell_dcv_sensory_examples_banc", dir = "figure_1", slot_in = PAGE_W,
+             text = paste("Four DCV-rich afferent types: the neuron's mesh (gray), its NP-DCVs (gold) and its presynapses (red), with one",
+                          "marker size per view, not to scale; each view has its own scale bar. Under each, EM of one axonal bouton:",
+                          "NP-DCV masks on the section (gold), and dashed, those on the sections immediately above and below; bar 500 nm."))
+  B <- panel("afferent_wiring_inputs_banc", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
+             text = "Afferent DCV density against that of its intrinsic presynaptic inputs (BANC).")
+  C <- panel("afferent_wiring_targets_fafb", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
+             text = "Afferent DCV density against that of its intrinsic targets (FAFB; as Figure 4B).")
+  D <- panel("afferent_wiring_inputs_fafb", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
+             text = "Afferent DCV density against that of its intrinsic presynaptic inputs (FAFB; as B).")
+  design <- "
+AAAAAAAAAAAA
+BBBBCCCCDDDD
+"
+  hs <- rows_in(c(row_h("cell_dcv_sensory_examples_banc", 1),
+                  row_h(c("afferent_wiring_inputs_banc", "afferent_wiring_targets_fafb", "afferent_wiring_inputs_fafb"), 4 / 12)))
+  plots <- list(A, B, C, D)
+  .check_design(design, length(plots), "figure_4_supplement_afferent", heights = hs)
+  fig <- Reduce(`+`, plots) + plot_layout(design = design, heights = hs) + .annot()
+  .check_composition(fig, design, "figure_4_supplement_afferent")
+  .save(.tags(fig), "4_supplement_afferent", PAGE_W, sum(hs), file = "supplement-12", parent = 4,
+        title = "DCV-rich afferent neurons with EM at a bouton, and the DCV density of afferent partners",
+        lead = paste("(A) Four DCV-rich afferent types in BANC: the neuron's mesh (gray), its NP-DCVs (gold) and its presynapses",
+                     "(red), with EM at one axonal bouton each. (B-D) Afferent axonal DCV density against the",
+                     "cell body NP-DCV density of the afferent's partners, as Figure 4B: its presynaptic inputs in BANC (B), and its",
+                     "targets (C) and inputs (D) in FAFB."))
+  invisible(hs)
 }
 # Every R-built page as its .save() tag, mains then supplements. build_one() resolves each to its
 # builder (via TAG_BUILDER where the function name differs). Figure 2 and the python-assembled
 # figure-5 supplements are deliberately absent. Page numbers below were read off each builder's
 # `file = "supplement-N"`; re-read them after any renumber.
-ALL_FIGURES <- c("1", "3", "4", "5", "6", "7",
+ALL_FIGURES <- c("1", "3", "4", "5", "6",
                  "1_supplement",              # S1  ground truth
-                 "1_supplement_gallery",      # S3  exemplar cell types
-                 "1_supplement_rule",         # S5 and S6 (one builder, two pages)
-                 "1_supplement_coexpression", # S7  gene-gene co-expression
-                 "1_supplement_genes",        # S8 and S15 (one builder, two pages)
-                 "3_supplement",              # S10 soma cytonemes (file supplement-10)
-                 "3_supplement_placement",    # S11 where DCVs sit along the arbour + antennal-lobe synapses (file supplement-11)
-                 "3_supplement_membrane",     # S12 fusion and probable multivesicular bodies (file supplement-12)
+                 "2_supplement_gallery",      # S3  exemplar cell types
+                 "2_supplement_rule",         # S5 and S6 (one builder, two pages)
+                 "2_supplement_coexpression", # S7  gene-gene co-expression
+                 "2_supplement_genes",        # S8 and S15 (one builder, two pages)
+                 "3_supplement",              # S9  soma cytonemes
+                 "3_supplement_placement",    # S10 where DCVs sit along the arbour + antennal-lobe synapses
+                 "3_supplement_membrane",     # S11 fusion and probable multivesicular bodies
                  "4_supplement",              # S13 and S16; numbers in FIGURE_ARGS
-                 "6_supplement",              # S18 the DCV-rich groups + same-neuropeptide wiring
-                 "6_supplement_cut",          # S19 further circuits + influence matrix
-                 "5_supplement",              # S17 afferent specificity profiles + input / FAFB scatters
-                 "7_supplement")              # S20; number in FIGURE_ARGS
+                 "5_supplement",              # S17 the DCV-rich groups + same-neuropeptide wiring
+                 "5_supplement_cut",          # S18 further circuits + influence matrix
+                 "4_supplement_afferent",     # S12 shared ascending / descending neurons + afferent-partner scatters
+                 "6_supplement")              # S19; number in FIGURE_ARGS
 # Pages taken out of the paper but kept buildable by hand (their builders stay, so they can come back).
 PARKED_PAGES <- c("3_supplement_sifa",       # SIFa reach
                   "1_supplement_optic",      # optic-lobe DCV-rich types
-                  "6_supplement_gallery",    # cluster anatomy (the clusters are in figure 6)
-                  "6_supplement_vignettes",  # vignette-neuron anatomy
+                  "5_supplement_gallery",    # cluster anatomy (the clusters are in figure 5)
+                  "5_supplement_vignettes",  # vignette-neuron anatomy
                   "3_supplement_al")         # antennal lobe
 # =============================================================================
 # =============================================================================
-figure_7 <- function() {
+figure_6 <- function() {
   .seq_reset()
-  # Figure 7: one measure in the main figure, the reallocation of a
-  # readout's sensory drive among channels when a DCV-rich modulator raises its partners' gain; the time constant and
-  # the other measures moved to S20 (figure_7_supplement). Panels: R/figures/panels_neuromod_realloc.R (a, c, d),
-  # panels_al_dcv_questions.R (b, the olfactory schematic of S12, at its S12 slot width), panels_neuromod_screen_distribution.R,
-  # panels_neuromod_cluster_effector.R (d-f, the BANC screen; unchanged). The MIP example moved to S20c and (c) became
-  # glomerulus level. Letters:
-  #   a f7_schematic · b cell_dcv_al_schematic · c f7al_realloc · d f7sd_distribution · e f7ce_realloc · f f7st_margin
-  # A 168-column grid: row 1 is 20/28 + 8/28 (the schematic keeps its S12 width), rows 2-3 are twelfths.
-  A  <- panel("f7_schematic",          dir = "figure_7", slot_in = PAGE_W * 20 / 28)
-  B  <- panel("cell_dcv_al_schematic", dir = "figure_3", slot_in = PAGE_W * 8 / 28)
-  D  <- panel("f7al_realloc",          dir = "figure_7", slot_in = PAGE_W)
+  # From where DCV-rich neurons sit to what they could do. Row 1: the two measured rank panels (a sensory channels,
+  # b efferent classes; R/figures/panels_efferent_rank_dcv.R build_rank_dcv_twins()) beside the toy network (C), which
+  # opens the model. Row 2: the model on BANC (D-F). The FAFB olfactory subnetwork, the time constant and the other
+  # measures are on the supplement (figure_6_supplement). Panels: panels_neuromod_realloc.R (C),
+  # panels_neuromod_screen_distribution.R (D), panels_neuromod_cluster_effector.R (E, F). Letters:
+  #   a sensory_rank_dcv_rho_banc_region · b efferent_rank_dcv_rho_banc · c f7_schematic
+  #   d f7sd_distribution · e f7ce_realloc · f f7st_margin
+  # A 24-column grid: row 1 is 3.5 / 3.5 / 5 of 12, row 2 is 3 / 4.5 / 4.5.
+  A  <- panel("sensory_rank_dcv_rho_banc_region", dir = "figure_5", slot_in = PAGE_W * 3.5 / 12,
+              text = paste("Per sensory channel: influence onto downstream neurons against their DCV density. Internal-organ channels",
+                           "in the visceral hue; open circles, channels with fewer than 4 seeds; bold, channels named in the text."))
+  B  <- panel("efferent_rank_dcv_rho_banc",       dir = "figure_5", slot_in = PAGE_W * 3.5 / 12,
+              text = paste("Per efferent class: influence of upstream neurons onto it against their DCV density. Neurosecretory cells",
+                           "(NSC) in the visceral / circulatory super-class hue."))
+  C  <- panel("f7_schematic",          dir = "figure_7", slot_in = PAGE_W * 5 / 12)
   E  <- panel("f7sd_distribution",     dir = "figure_7", slot_in = PAGE_W * 3 / 12)
   FF <- panel("f7ce_realloc",          dir = "figure_7", slot_in = PAGE_W * 4.5 / 12)
   G  <- panel("f7st_margin",           dir = "figure_7", slot_in = PAGE_W * 4.5 / 12)
   row <- function(...) { a <- c(...); paste(rep(names(a), a), collapse = "") }
-  design <- paste("", row(A = 120, B = 48), row(D = 168), row(E = 42, F = 63, G = 63), "", sep = "\n")
+  design <- paste("", row(A = 7, B = 7, C = 10), row(D = 6, E = 9, F = 9), "", sep = "\n")
   hs <- rows_in(c(
-    row_h(c("f7_schematic", "cell_dcv_al_schematic"), c(20 / 28, 8 / 28)),
-    row_h("f7al_realloc", 1),
+    row_h(c("sensory_rank_dcv_rho_banc_region", "efferent_rank_dcv_rho_banc", "f7_schematic"), c(3.5, 3.5, 5) / 12),
     row_h(c("f7sd_distribution", "f7ce_realloc", "f7st_margin"), c(3, 4.5, 4.5) / 12)))
-  .check_design(design, 6, "figure_7", heights = hs)
-  fig <- A + B + D + E + FF + G + plot_layout(design = design, heights = hs) + .annot()
-  # Bare-number tag "7": a figure_N rename sweep cannot see it, so check it by hand.
-  .save(.tags(fig), "7", PAGE_W, sum(hs),
-        title = "A DCV-rich neuron that raises its partners' gain reallocates sensory drive",
+  .check_design(design, 6, "figure_6", heights = hs)
+  fig <- A + B + C + E + FF + G + plot_layout(design = design, heights = hs) + .annot()
+  # Bare-number tag "6": a figure_N rename sweep cannot see it, so check it by hand.
+  .save(.tags(fig), "6", PAGE_W, sum(hs),
+        title = "DCV-rich neurons lie on internal-state pathways",
         lead = paste(
-          "Influence is the steady state of a linear model of the unsigned, input-normalized connectome (largest",
-          "eigenvalue 0.852), one sensory channel driven at a time with the others silenced. A modulator raises the gain",
-          "of its direct postsynaptic partners 1.34-fold. Drive reallocated: the share of a readout neuron's summed",
-          "influence that changes channel. (a) Toy network solved with the same model. (b, c) FAFB olfactory subnetwork,",
-          "61 channels, read out at lateral horn output neurons and Kenyon cells. (d-f) BANC. Efferent neurons are",
-          "excluded as modulators: their axons leave the dataset, so their own presynapses are incomplete."))
+          "(A, B) Measured in BANC. (A) For each sensory channel (the afferents of one function in one body region),",
+          "the Spearman correlation, over cell types, between the channel's influence on a cell type and that type's",
+          "cell body DCV density; (B) the same for each efferent class, with influence run backward from the class.",
+          "(C-F) Modeled. Influence is the steady state of a linear model of the unsigned, input-normalized connectome",
+          "(largest eigenvalue 0.852), one sensory channel driven at a time with the others silenced; in the model, a",
+          "DCV-rich modulator raises the gain of its direct postsynaptic partners 1.34-fold. Drive reallocated: the",
+          "share of a readout neuron's summed influence that changes channel. (C) Toy network solved with the same",
+          "model, modulator off (top) and on (bottom). (D-F) BANC: (D) drive reallocated by each DCV-rich cell type,",
+          "ranked; (E) by each group of DCV-rich cell types at each readout; (F) the senses that lose and gain the",
+          "most share at each readout. In (D-F), efferent neurons are excluded as modulators: their axons leave the",
+          "dataset, so their own presynapses are incomplete. The FAFB olfactory subnetwork is in Figure S19."))
   invisible(TRUE)
 }
 
-# The same-peptide panels are S20 f-h (figure_6_supplement()).
+# The same-peptide panels are S17 F-H (figure_5_supplement()).
 
 #' figure_4_supplement(n) -- the panels figure 5 drops, over two pages (they need 14.75 in of
 #' ink against the 9 in cap). n = c(first, second) supplement numbers (or one number; the second
@@ -2934,7 +3030,7 @@ figure_7 <- function() {
 figure_4_supplement <- function(n = NULL) {
   if (is.null(n))
     stop("figure_4_supplement(): pass the FIRST page's supplement number; the second takes n + 1. ",
-         "Read the pair from FIGURE_ARGS[[\"5_supplement\"]] -- it moves at every renumber (21 and 24 since 2026-10-25). No default -- a ",
+         "Read the pair from FIGURE_ARGS[[\"4_supplement\"]] -- it moves at every renumber. No default -- a ",
          "guess overwrites a live page with one that looks finished.")
 
   # ---- page one: what the efferent cells are -------------------------------
@@ -2973,25 +3069,25 @@ GGGGGGGGGGGG
                    "soma_dcv_efferent_motor_vs_visceral_banc", "soma_dcv_efferent_cns_output_banc",
                    "soma_dcv_nsc_ascending_input_share_banc",
                    "cell_dcv_efferent_motor_candidates_banc"),
-        title = "The nerve-cord efferent cells behind figure 4, and where their output goes",
+        title = "Nerve-cord neuroendocrine neurons, the neuroendocrine–motor cut, efferent CNS output, and MN-named types above the cut",
         lead = paste(
-          "(a) Every DCV-rich efferent neuron of the nerve cord, one tile per cell type, drawn on",
+          "(A) Every DCV-rich efferent neuron of the nerve cord, one tile per cell type, drawn on",
           "a shared window so the tiles can be compared directly; neurons gray, whole-cell",
-          "DCVs amber. (b) Soma DCV density of the efferent cell types whose identity",
+          "NP-DCVs amber. (B) Cell body DCV density of the efferent cell types whose identity",
           "is attested by light microscopy, motor against visceral / circulatory, and the cut fitted on",
           "them applied to the other efferents; it flags types the nerve-cord datasets named as motor",
-          "that hold endocrine-level loads. (c) Share of each class that is DCV-rich (EM) and that",
+          "that hold endocrine-level loads. (C) Share of each class that is DCV-rich (EM) and that",
           "expresses neuropeptide machinery (RNA), central brain and nerve cord; VC*, BANC's",
           "neurosecretory cells on the EM side and dimm+ cells on the RNA side.",
-          "(d) Efferent neurons per body part, motor and visceral",
-          "circulatory diverging from a common axis. (e) Soma NP-DCV density (soma DCV density \u00d7 share of sampled DCVs called NP) against",
+          "(D) Efferent neurons per body part, motor and visceral",
+          "circulatory diverging from a common axis. (E) Cell body NP-DCV density (cell body DCV density \u00d7 share of sampled DCVs called NP) against",
           "the number of output synapses a neuron makes inside the CNS, motor and visceral",
           "circulatory cells apart; dashed, the DCV-rich threshold; bold names are DCV-rich cell types. Only output synapses inside the CNS are",
-          "counted, because efferent axons leave the dataset. (f) For central brain and cord separately, the share",
+          "counted, because efferent axons leave the dataset. (F) For central brain and cord separately, the share",
           "of each neurosecretory cell type's input synapses arriving from ascending against",
-          "descending neurons; bold names are DCV-rich cell types. (g) The cell types MANC named as motor neurons that BANC still",
-          "classes as motor and whose soma DCV density lies above the endocrine cut of (b),",
-          "every member drawn as in (a)."))
+          "descending neurons; bold names are DCV-rich cell types. (G) The cell types MANC named as motor neurons that BANC still",
+          "classes as motor and whose cell body DCV density lies above the endocrine cut of (B),",
+          "every member drawn as in (A)."))
 
   # ---- page two: co-control, the budgets, the full sensory matrix, the controls ----------
   .seq_reset()
@@ -3030,56 +3126,56 @@ DDDDDDEEEEEEEEEFFFFFFFFF
                    "soma_dcv_efferent_agreement_test_banc",
                    "soma_dcv_visceral_control_output_budget_banc",
                    "soma_dcv_visceral_control_input_budget_banc"),
-        title = "Which neuroendocrine cells are co-controlled, what every sense drives on each of them, and brain-cord agreement in sensory drive",
+        title = "Shared drive of neuroendocrine neurons and brain-cord agreement",
         lead = paste(
-          "(a, b) Which neuroendocrine cell types share their upstream drive. UMAP of the types'",
-          "cosine similarity on their partner-type input shares (a) and on their sensory-influence",
-          "profiles ranked within type, i.e. Spearman rho (b), colored by ganglion and labeled by type;",
+          "(A, B) Which neuroendocrine cell types share their upstream drive. UMAP of the types'",
+          "cosine similarity on their partner-type input shares (A) and on their sensory-influence",
+          "profiles ranked within type, i.e. Spearman rho (B), colored by ganglion and labeled by type;",
           "bold names are DCV-rich cell types. Every edge whose SOURCE is neuroendocrine is dropped",
-          "before (a) is computed, so two types embed together because the same non-endocrine input",
+          "before (A) is computed, so two types embed together because the same non-endocrine input",
           "reaches both and not because they synapse onto each other. Most type pairs share no direct",
-          "partner, so the layout of (a) carries the ganglion the cell sits in and not finer structure.",
-          "(c) Each visceral / circulatory cell type placed by the cosine similarity of its adjusted",
+          "partner, so the layout of (A) carries the ganglion the cell sits in and not finer structure.",
+          "(C) Each visceral / circulatory cell type placed by the cosine similarity of its adjusted",
           "sensory-influence profile across the retained sensory source groups (ranked within type);",
-          "colored by the type's median soma DCV density as a BANC percentile and by the four most",
+          "colored by the type's median cell body DCV density as a BANC percentile and by the four most",
           "influential sensory channels (adjusted influence).",
-          "(d) How far apart each sensory sub-class ranks between a class's brain and nerve-cord",
+          "(D) How far apart each sensory sub-class ranks between a class's brain and nerve-cord",
           "members (one value per sensory sub-class), visceral / circulatory cells against motor",
           "neurons; paired Wilcoxon signed-rank test.",
-          "(e, f) Where the visceral-control cluster's output goes and its input comes from, by",
+          "(E, F) Where the visceral-control cluster's output goes and its input comes from, by",
           "class; bold names are DCV-rich cell types."))
   invisible(list(f1, f2))
 }
 
 
-# figure_6_supplement_gallery -- the per-cluster anatomy gallery (one panel).
-figure_6_supplement_gallery <- function() {
+# figure_5_supplement_gallery -- the per-cluster anatomy gallery (one panel).
+figure_5_supplement_gallery <- function() {
   .seq_reset()
   A <- panel("soma_dcv_cluster_anatomy_gallery_combined",  dir = "figure_6", slot_in = PAGE_W)
   design <- "
 AAAAAAAAAAAA
 "
   hs <- rows_in(row_h("soma_dcv_cluster_anatomy_gallery_combined", 1))
-  .check_design(design, 1, "figure_6_supplement_gallery")
+  .check_design(design, 1, "figure_5_supplement_gallery")
   fig <- A + plot_layout(design = design, heights = hs) + .annot()
-  # Parked: the clusters are in figure 6. Out of ALL_FIGURES; its file is named so it cannot collide with a numbered page.
-  .save(.tags(fig), "6_supplement_gallery", PAGE_W, sum(hs), file = "supplement-gallery-parked",
+  # Parked: the clusters are in figure 5. Out of ALL_FIGURES; its file is named so it cannot collide with a numbered page.
+  .save(.tags(fig), "5_supplement_gallery", PAGE_W, sum(hs), file = "supplement-gallery-parked",
         title = "The anatomy of every DCV-rich connectivity cluster",
         # In legends-style form;
-        # the tile counts left the panel for the stats sidecar and Supplemental Data 4.
-        lead = paste("(a) Each connectivity cluster of Figure 6c, headed by its number and name: brain clusters",
+        # the tile counts left the panel for the stats sidecar and Table S5.
+        lead = paste("(A) Each connectivity cluster of Figure 5C, headed by its number and name: brain clusters",
                      "first, then C35, the one cluster that spans brain and nerve cord (29% of its neurons in the",
                      "cord), then the nerve-cord clusters, then the DCV-rich afferent (brain) and efferent (brain;",
                      "nerve cord) types that the embedding does not contain. Each is drawn once, from FAFB for the",
                      "brain and from BANC for the nerve cord: neurons in gray, one per side of each cell type with",
                      "a left and a right copy, over the region's neuropil surface, with their detected DCVs as",
-                     "amber dots (at most 2,500 per tile). Members are listed in Supplemental Data 4."))
+                     "amber dots (at most 2,500 per tile). Members are listed in Table S5."))
 }
 
 # Supplement numbers for the builders that take one. Both stop() without a number on purpose (a
 # default could overwrite a live page), so the number is declared here, beside the build order.
 FIGURE_ARGS <- list("4_supplement"         = c(13L, 16L),   # S13 and S16 (S14 MNad gallery, S15 FCA between them)
-                    "7_supplement"         = 20L)   # S20
+                    "6_supplement"         = 19L)   # S19
 
 build_figures <- function(todo = ALL_FIGURES) {
   # Coverage check on every build, against ALL_FIGURES (not `todo`). Warns, never stops.
@@ -3089,10 +3185,10 @@ build_figures <- function(todo = ALL_FIGURES) {
 }
 
 # Page tags whose builder function has a different name (the tags moved, the function names stayed).
-TAG_BUILDER <- c("1_supplement_gallery"      = "figure_2_supplement_gallery",       # S3
-                 "1_supplement_rule"         = "figure_2_supplement",               # S5, S6
-                 "1_supplement_genes"        = "figure_2_supplement_2",             # S8, S15
-                 "1_supplement_coexpression" = "figure_2_supplement_coexpression")  # S7
+TAG_BUILDER <- c("2_supplement_gallery"      = "figure_2_supplement_gallery",       # S3
+                 "2_supplement_rule"         = "figure_2_supplement",               # S5, S6
+                 "2_supplement_genes"        = "figure_2_supplement_2",             # S8, S15
+                 "2_supplement_coexpression" = "figure_2_supplement_coexpression")  # S7
 
 #' Build one ALL_FIGURES entry: resolve its builder through TAG_BUILDER, pass its FIGURE_ARGS.
 #' build_paper.sh stage 5 calls this too, so the two cannot resolve a page differently.
@@ -3120,11 +3216,9 @@ check_build_coverage <- function() {
             paste(gap, collapse = ", "), ". A page outside the build is not stale, not missing a ",
             "manifest and not orphaned, so no other check here can see it.", call. = FALSE)
   else message("build coverage: all ", length(tags), " saveable page tag(s) are in ALL_FIGURES ",
-               "(", length(ALL_FIGURES), " entries; figure 5's python-assembled pages are ",
+               "(", length(ALL_FIGURES), " entries; the python-assembled pages (Figures 2 and 7, S2, S20) are ",
                "deliberately outside this file).")
   invisible(gap)
 }
-# Figure 6 (afferents) and its supplement S25 live in their own builder file
-source(file.path("R", "figures", "assemble_afferent_page.R"))
 if (!interactive() && sys.nframe() == 0)
   build_figures(if (length(.cli_args)) .cli_args else ALL_FIGURES)

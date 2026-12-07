@@ -44,15 +44,16 @@ if ("q1" %in% want) {
     facet_grid(cmp ~ ., scales = "free_y", space = "free_y") +
     scale_x_log10(breaks = BRK, labels = format(BRK, drop0trailing = TRUE, trim = TRUE)) + logticks_paper("b") + coord_cartesian(xlim = XL) +
     scale_colour_manual(values = DSC, breaks = c("FAFB", "BANC"), name = NULL, guide = guide_house_keys()) +
-    labs(x = "DCV load fold", y = NULL,   # one line; the legend defines the fold
+    labs(x = "NP-DCV load fold", y = NULL,   # one line; the legend defines the fold
          title = "At the PN dendrite, receptor-neuron synapses carry more DCV load; at the axon, Kenyon-cell synapses do",
          subtitle = "Within each PN: load (\u03bb 250 nm) at its T-bars onto the class \u00f7 at its other T-bars in that compartment; 95% CI over PNs") +
     theme_house(legend = "bottom") + NOGRID + XTH +
     theme(strip.text.y = element_text(angle = -90, face = "plain", size = pt_theme(HOUSE_PT$text)))
   save_panel(p, "cell_dcv_v4_al_class_fold_combined", w = slot_w(7), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
   hs <- cf[readout == "load_250"]
-  write_stat_sidecar(STUB("cell_dcv_v4_al_class_fold_combined"), "Figure S11, Q1: class-level DCV load at PN synapses, dendrite and axon",
-    c("x axis (one line): \"NP-DCV load fold\" = the within-PN fold below (class sites / the PN's other identified sites in the compartment). Row labels: RNs = receptor neurons (ORN + HRN/TRN), ORNs, hygro-/thermo-RNs, uPNs / mPNs = uni- / multiglomerular PNs, LNs = local neurons, centrifugal/other; axon: KCs = Kenyon cells, LH neurons = LH* types, PNs, APL, other; log scale, range 0.5-2.4 (shared with Q2). Carries the row's dataset key.",
+  write_stat_sidecar(STUB("cell_dcv_v4_al_class_fold_combined"), "Class-level DCV load at PN synapses, dendrite and axon",
+    c({ source("R/startup/skeleton_source.R"); skeleton_source_line("data/derived/al_tbar_load/o2_inputs/al_tbar_load_load_neurons_banc.csv", "BANC AL neurons with T-bar sites") },
+      "x axis (one line): \"NP-DCV load fold\" = the within-PN fold below (class sites / the PN's other identified sites in the compartment). Row labels: RNs = receptor neurons (ORN + HRN/TRN), ORNs, hygro-/thermo-RNs, uPNs / mPNs = uni- / multiglomerular PNs, LNs = local neurons, centrifugal/other; axon: KCs = Kenyon cells, LH neurons = LH* types, PNs, APL, other; log scale, range 0.5-2.4 (shared with Q2). Carries the row's dataset key.",
       "Site = a T-bar site of an AL PN (>= 30 AL rows) with >= 1 identified partner, at its medoid presynaptic point; load = sum exp(-d / 250 nm) over the PN's 256 nearest own NP-DCVs.",
       "Fold (within PN, paired) = sum over PNs of the load at the PN's sites onto the class / sum over PNs of (n class sites x the PN's mean load at its other identified sites in the same compartment).",
       "A polyadic site belongs to every class it contacts. PNs need >= 1 class site and >= 5 other sites. 95% CI over 2,000 PN resamples (seed 42).",
@@ -87,7 +88,7 @@ if ("q2" %in% want) {
     scale_y_log10(breaks = BRK, labels = format(BRK, drop0trailing = TRUE, trim = TRUE)) + coord_cartesian(ylim = XL) +
     scale_colour_manual(values = setNames(QC[names(QL)], QL), breaks = unname(QL), name = NULL, guide = guide_house_keys(nrow = 3)) +
     scale_fill_manual(values = setNames(QC[names(QL)], QL), guide = "none") +
-    labs(x = "DCV distance from T-bar (\u00b5m)", y = "DCV load: class \u00f7 others",
+    labs(x = "NP-DCV distance from T-bar (\u00b5m)", y = "NP-DCV load: class \u00f7 others",
          title = "Only the receptor-neuron excess grows toward the active zone",
          subtitle = "Within-PN fold of each part of the load, PN dendrites; receptor neurons thick, bars 95% CI (others' CIs in the stats file)") +
     theme_house(legend = "bottom") + NOGRID + theme(legend.location = "plot")
@@ -125,7 +126,7 @@ if ("q3" %in% want) {
     scale_colour_manual(values = c(CF, CF, CB, CB), name = NULL) + scale_fill_manual(values = c(CF, CF, CB, CB), name = NULL) +
     scale_y_continuous(trans = "log2", breaks = c(1/8, 1/4, 1/2, 1, 2, 4, 8), labels = c("1/8", "1/4", "1/2", "1", "2", "4", "8")) +
     coord_cartesian(ylim = c(CL, CH)) + guides(colour = guide_house_keys(nrow = 1), shape = guide_house_keys(nrow = 1), fill = "none") +
-    labs(x = "glomerulus (ranked by pooled fold)", y = "DCV load: RN T-bars \u00f7 other T-bars",
+    labs(x = "glomerulus (ranked by pooled fold)", y = "NP-DCV load: RN T-bars \u00f7 other T-bars",
          title = "Type by type, the receptor-neuron enrichment does not repeat across hemispheres or datasets",
          subtitle = "Within-PN fold per type and hemisphere (>= 10 RN T-bar sites); bars, 95% CI over sites; grey band, DM6") +
     theme_house(legend = "bottom") + NOGRID +
@@ -146,7 +147,7 @@ if ("q3" %in% want) {
 if ("r" %in% want) {
   rp <- fread(file.path(D, "al_tbar_load_byclass_type_repro.csv"))
   CMP <- c(lr_fafb = "FAFB, left vs right", lr_banc = "BANC, left vs right", fb_same_side = "FAFB vs BANC, same side", fb_pooled = "FAFB vs BANC, sides pooled")
-  RL <- c(load_250 = "DCV load", count_az = "DCVs \u2264 0.2 \u00b5m")   # load = lambda 250 nm (stats)
+  RL <- c(load_250 = "NP-DCV load", count_az = "NP-DCVs \u2264 0.2 \u00b5m")   # load = lambda 250 nm (stats)
   rp[, cmp := factor(CMP[comparison], rev(CMP))]; rp[, rd := factor(RL[readout], RL)]
   bands <- rbind(rp[, .(cmp, rd, lo = ceiling_lo, hi = ceiling_hi, nl = "ceiling (same fold)")], rp[, .(cmp, rd, lo = null_lo, hi = null_hi, nl = "no type differences")])
   bands[, nl := factor(nl, c("ceiling (same fold)", "no type differences"))]
@@ -196,7 +197,7 @@ if ("g" %in% want) {
     guides(colour = guide_house_keys(nrow = 2), shape = guide_house_keys(nrow = 2)) +
     scale_x_continuous(trans = "log2", breaks = BR, labels = BL) + scale_y_continuous(trans = "log2", breaks = BR, labels = BL) +
     coord_equal(xlim = c(CL, CH), ylim = c(CL, CH)) +
-    labs(x = quote(atop("DCV load fold (RN),", "left PNs or FAFB")), y = quote(atop("DCV load fold (RN),", "right PNs or BANC")),
+    labs(x = quote(atop("NP-DCV load fold (RN),", "left PNs or FAFB")), y = quote(atop("NP-DCV load fold (RN),", "right PNs or BANC")),
          title = "Glomerulus by glomerulus, the receptor-neuron fold does not repeat",
          subtitle = "Per uniglomerular PN type: within-PN NP-DCV load at RN T-bars \u00f7 other T-bars, one copy against another; dashed, equal") +
     theme_house(legend = "bottom") + NOGRID + theme(legend.location = "plot")
@@ -237,7 +238,7 @@ if ("h" %in% want) {
   p <- ggplot(h, aes(cp, g, fill = lf)) + geom_tile(colour = "white", linewidth = 0.4) +
     facet_grid(~ds, scales = "free_x", space = "free_x") +
     scale_fill_paper_div(midpoint = 0, limits = c(-2, 2), breaks = c(-2, 0, 2), labels = c("1/4", "1", "4"),
-                         name = "DCV load fold",   # one line; the legend says RN / other T-bars
+                         name = "NP-DCV load fold",   # one line; the legend says RN / other T-bars
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"),
                                                  barwidth = grid::unit(55, "pt"), order = 1)) +
     scale_x_discrete(expand = c(0, 0), labels = function(x) sub("^(FAFB|BANC) ", "", x)) + scale_y_discrete(expand = c(0, 0)) +
@@ -292,7 +293,7 @@ if ("m" %in% want) {
   m[, sd := factor(side, c("left", "right"))]
   # thin line-grey outlines: the ramp starts at white, so a 0% cell must still read as a cell, not a gap
   p <- ggplot(m, aes(sd, g, fill = 100 * share)) + geom_tile(colour = paper_col("line_grey"), linewidth = 0.25) +
-    scale_fill_paper_seq(limits = c(0, 50), breaks = c(0, 25, 50), oob = scales::squish, name = "DCV-loaded (%)",
+    scale_fill_paper_seq(limits = c(0, 50), breaks = c(0, 25, 50), oob = scales::squish, name = "NP-DCV-loaded (%)",
                          guide = guide_colourbar(title.position = "top", direction = "horizontal", barheight = grid::unit(5, "pt"),
                                                  barwidth = grid::unit(55, "pt"))) +
     scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +

@@ -1,0 +1,37 @@
+Figure S7. Co-detection of neuropeptides with their receptors, and co-expression of neuropeptidergic genes. Related to Figure 2.
+
+(A) Spearman correlation between each gene's expression and median cell body DCV density across
+32 nerve-cord hemilineages (Cachero et al. 2026), for neuropeptide-processing, monoamine,
+exosome-biogenesis and lysosome genes; filled, BH q < 0.05. (B) Co-detection of each
+neuropeptide with its receptor in the Allen central-brain atlas, as observed over expected;
+filled points, enriched (one-sided hypergeometric test, BH q < 0.05); point size, the share of
+peptide-expressing cells that also express the receptor; triangles, pairs with weaker evidence
+for the receptor. (C) Gene-gene co-expression among the processing machinery, neuropeptide
+precursors and discovery genes, in four atlases: Cachero nerve cord, Allen central brain,
+Kurmangaliyev optic lobe and Özel adult optic lobe. Spearman correlation across each atlas's
+populations; the block order is fixed across atlases, so the same cell compares the same pair.
+The machinery block is brightest in all four: capacity is carried as a module, and it is not
+what differs between regions.
+
+(A)
+
+(B) Neuropeptide and cognate receptor co-detection, against chance. One point per curated
+peptide/receptor pair (48 scorable of 64 in data/reference/peptide_receptor_pairs.csv) in the
+Allen central-brain atlas. y is observed co-detection over the independence expectation, so 1
+is chance. 30 of 48 pairs clear BH q < 0.05 (one-sided hypergeometric) and all 30 of those sit
+above 1. Point size is the share of peptide-expressing cells that also carry the receptor,
+which is 5-25% for most pairs: the enrichment is consistent but modest. Shape separates
+deorphanized pairs from those resting on weaker evidence, so the two are not read as equally
+established.
+
+(C) Gene-by-gene Spearman correlation over populations -- Cachero's nerve-cord hemilineages,
+which set the gene ordering applied to both, and Allen's brain populations, the same level in
+both. The 59 columns both atlases carry, in four blocks named on the color bar along the top:
+processing machinery, neuropeptide precursors, discovery genes, and DCV. The DCV block is the
+connectome measure itself -- median soma DCV density per hemilineage -- so each gene's
+correlation with vesicle load is read from the same matrix as its co-expression; Pal2 (+0.66),
+amon (+0.59) and 7B2 (+0.58) lead it. That column is nerve-cord only and blank in the brain
+facet, because the Allen arm is correlated over subclusters and we have no DCV per subcluster.
+Cadps runs negative against the processing genes in both.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -1,13 +1,13 @@
 {
  "page": "figures/figure_4/figure_S15",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_2_supplement_2()'",
- "builder_body_md5": "fcb6f6dd2e1eefec593029d975d25744",
- "written": "2026-11-29T01:47:17",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T20:51:02",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/fca_muscle_npr_expression_singlecell_main.pdf": "590224e7a898ab61767d3580246ae3b2",
   "figures/figure_1/links/fca_sensory_np_expression_singlecell_main.pdf": "6d694b392509b1ae2097fd8bc107c766",
-  "figures/figure_1/links/soma_dcv_motor_subclass_banc_main.pdf": "1d9a33e0eccde37070f877759d1579d9",
+  "figures/figure_1/links/soma_dcv_motor_subclass_banc_main.pdf": "e9ce34ccecd72ca91db078e394f4c5b4",
   "figures/figure_1/links/soma_dcv_motor_anatomy_banc_main.pdf": "fd6a57e4e58bb59d4812a36ec160a071"
  },
  "slot_check": {

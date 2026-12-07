@@ -229,7 +229,7 @@ build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
          s = paste("Share of each cell type's direct synaptic INPUT arriving from SENSORY",
                    "neurons, split by the ganglion the sensory neuron arborises in, in the same",
                    "cell-type order as the output panel. Classified against `banc.meta.all`:",
-                   "the soma-DCV tables carry 39 sensory neurons against 16,563, so this panel",
+                   "the cell body-DCV tables carry 39 sensory neurons against 16,563, so this panel",
                    "is meaningless built on them. Partners that are neither sensory nor",
                    "classifiable are drawn, so each bar is still a whole budget."))
   )) {

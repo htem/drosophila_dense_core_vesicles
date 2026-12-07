@@ -1,5 +1,5 @@
-pn groups banc, 2026-11-10 02:43
-neurons 14218, types with >= 3 neurons 1030
-population medians: density 0.539 / um, g0 3.10, g0_cal 2.63, share in packets 0.32, CV2 1.02 (null 0.92), grad log2 fold -1.21
-shares: speckled 0.116, packets 0.652, continuous 0.232; regular (p_cv2 < 0.05, >= 3 packets) 0.038; pptrend periodic 0.064; soma-heavy 0.467, distal-heavy 0.236
-k_best 7 (VVE)
+pn groups banc, 2026-12-04 22:10
+neurons 7232, types with >= 3 neurons 606
+population medians: density 0.521 / um, g0 2.37, g0_cal 2.10, share in packets 0.22, CV2 0.94 (null 0.92), grad log2 fold -2.45
+shares: speckled 0.195, packets 0.502, continuous 0.304; regular (p_cv2 < 0.05, >= 3 packets) 0.041; pptrend periodic 0.057; soma-heavy 0.666, distal-heavy 0.065
+k_best 3 (VVE)

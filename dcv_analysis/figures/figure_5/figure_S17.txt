@@ -1,21 +1,76 @@
-Figure S17. Supplement to Figure 5: specificity profiles and the input / FAFB scatters. Related to Figure 5.
+Figure S17. What distinguishes the shared connectivity groups (SCGs), and how cell types sharing a neuropeptide are wired. Related to Figure 5.
 
-Specificity (influence from or onto one channel minus the mean of the others) separates
-internal from external sensory channels and neurosecretory from skeletal-motor outputs more
-sharply than raw influence.
+What separates the connectivity clusters of Figure 5, and whether cell types that share a
+neuropeptide wire alike. None of the measures in (A-E) entered the embedding, which was built
+on connectivity to partner cell types alone. (A-C) The embedding of Figure 5C colored by
+connectome (the lower-right arm is nerve cord, present in BANC only), by protein-level
+ground-truth neuropeptide and by super class. Efferent cell types are placed by their input and
+output connectivity; their outputs are incomplete because their axons leave the dataset. (D)
+Distance in the embedding between the FAFB and BANC copies of the same cell type, against
+randomly paired types (permutation test). (E) Per cluster: betweenness centrality, share of
+connections within the cluster, nerve-cord share, transmitter and CNS network. (F) The BANC
+cell types carrying each neuropeptide made by more than one type, one tile per neuropeptide:
+neurons in gray, their whole-cell NP-DCV detections in amber (a uniform sample of at most 2,500
+per tile); scale bar 100 μm. (G) Rank similarity of sensory influence between pairs of
+neuropeptidergic cell types, for pairs that share a neuropeptide and pairs that do not; the
+dotted line is the pooled upper quartile. (H) Cosine similarity of input and output profiles
+within each neuropeptide group, groups ordered by their median input similarity. In the output
+profiles, efferent neurons are excluded: their axons leave the dataset, so their own
+presynapses are incomplete. The direct-partner comparison is Figure 5B.
 
-(a) DCV-rich share along each sensory channel's specificity rank: every internal-organ channel,
-and each external modality's largest body region. Dotted line, the share among all neurons; †,
-channels with fewer than 4 seeds.
+(A) The shared connectivity space colored by connectome. FAFB and BANC types intermix rather
+than occupying separate territory. Reproducibility is measured in the original feature space,
+before embedding: for the types present in both connectomes, a BANC type's true FAFB copy is
+the nearest of all FAFB types by cosine distance in about two-thirds of cases (median rank 1),
+and the reverse direction agrees; the numbers are in the panel's sidecar.
 
-(b) DCV-rich share along each efferent class's backward specificity rank: neurosecretory and
-visceral-motor classes, and skeletal-motor classes with ≥ 20 neurons. Dotted line, the share
-among all neurons.
+(B) Where the known peptidergic types sit in the connectivity space. The same joint embedding
+as (A). Types without protein-level neuropeptide evidence are pale gray; the 112 embedded cell
+types with PROTEIN-LEVEL evidence (immuno / protein expression; RNA-level assignments are
+excluded, because they are 76% of the known-neuropeptide set and the DCV threshold was never
+fitted to them) are colored by their first listed neuropeptide, the 8 commonest named and the
+rest dark gray (other). The 6 most peripheral of them are labeled, each once at the midpoint of
+its FAFB and BANC copies; the full list is in the sidecar. This is an orientation guide, not a
+claim: ground-truth types are scattered rather than confined to one region of the map, which is
+the honest picture and is why the clusters are read as a space rather than as
+neuropeptidergic-vs-not.
 
-(c) Afferent DCV density against that of its intrinsic presynaptic inputs (BANC).
+(C) The connectivity embedding, by super class. The 5 largest super classes are named; 125
+types in the remaining classes are gray.
 
-(d) Afferent DCV density against that of its intrinsic targets (FAFB; as main panel c).
+(D) The embedding-internal version of that test, drawn: the distance in the shared space
+between the FAFB and BANC copies of the same cell type, against the same statistic for randomly
+paired types. The two distributions are orders of magnitude apart; its permutation P is the
+floor of 200 shuffles, so it says only that no shuffle matched.
 
-(e) Afferent DCV density against that of its intrinsic presynaptic inputs (FAFB; as c).
+(E) Every DCV-rich BANC neuron assigned to a cluster, summarized by network position, region
+and transmitter. In the CNS network strip, a segment over 40% carries a short code for its
+territory (for example inf, inferior brain; dVNC, dorsal VNC; CX, central complex related).
+
+(F) Neurons that share a neuropeptide, drawn together. One tile per neuropeptide carried by
+more than one BANC cell type: 15 neuropeptides over 66 cell types, every neuron of each type,
+in gray over the brain surface (cut at the neck), with their whole-cell NP-DCV detections in
+amber (a uniform sample of at most 2,500 per tile). One window and one scale bar for every
+tile.
+
+(G) The same test on INDIRECT drive: sensory influence, not direct partners. Rank similarity
+(Spearman rho, i.e. cosine of within-type centered ranks) of silenced full-graph sensory
+influence profiles (108 sensory sub-classes; adjusted influence, seed-normalized) between every
+pair of 61 neuropeptidergic cell types, same groups as the direct-connectivity panel. Ranked
+because the raw cosine SATURATES on the full graph (quartiles 0.996 / 0.998 / 0.999; 100% of
+same and 100% of different pairs above 0.10, no contrast left). 41.1% of same-neuropeptide
+pairs exceed the dotted 0.929 line against 22.3% of different-neuropeptide pairs (Fisher P =
+7.4e-10); the line is the pooled upper quartile. So same-neuropeptide types DO share sensory
+drive, more weakly: 1.8-fold, against 3.6-fold for direct inputs and 1.6-fold for direct
+outputs.
+
+(H) Which neuropeptide groups are coherent, and which are not. Cosine similarity between every
+pair of cell types making the SAME neuropeptide, one box per neuropeptide, ordered by median
+input similarity. A neuropeptide with fewer than three pairs in a profile is not drawn in that
+profile. The dotted line is the 0.10 floor of Figure 5B. A tall box is a neuropeptide whose
+cell types wire differently from each other -- the within-group heterogeneity MZ's text
+describes for NPF, where hDeltaK is specific and DNp29 and CB2123 are not. In the output
+profiles, efferent neurons are excluded: their axons leave the dataset, so their own
+presynapses are incomplete.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

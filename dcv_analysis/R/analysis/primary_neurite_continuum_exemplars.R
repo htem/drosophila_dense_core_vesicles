@@ -15,7 +15,13 @@
 #   Rscript R/analysis/primary_neurite_continuum_exemplars.R
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
 D <- "data/derived/neurite_trunk"; C <- "data/cache/primary_neurite/fafb"; MIN_N <- 6L
-G <- fread(file.path(D, "pn_groups_fafb.csv"), colClasses = c(exemplar_id = "character"))[n >= MIN_N]
+G <- fread(file.path(D, "pn_groups_fafb.csv"), colClasses = c(exemplar_id = "character"))
+# the roles below read the components' signs, which primary_neurite_groups.R fixes; a table from a fit without that
+# orientation would swap the ends
+if (stats::cor(G$pc1, G$clump_u, use = "complete.obs") >= 0 || stats::cor(G$pc2, G$density, use = "complete.obs") <= 0)
+  stop("primary_neurite_continuum_exemplars: pn_groups_fafb.csv is not oriented (PC1 should fall with clump_u, PC2 rise with ",
+       "density); re-run R/analysis/primary_neurite_groups.R")
+G <- G[n >= MIN_N]
 pick <- rbind(G[which.min(pc1)][, role := "packet end"], G[which.max(pc1)][, role := "stream end"],
               G[which.max(pc2)][, role := "dense end"], G[which.min(pc1^2 + pc2^2)][, role := "centre"])
 if (anyDuplicated(pick$cell_type)) stop("primary_neurite_continuum_exemplars: one type fills two roles")

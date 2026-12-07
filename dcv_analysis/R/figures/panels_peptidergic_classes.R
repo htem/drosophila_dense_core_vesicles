@@ -110,7 +110,7 @@ SENSORY_N_LABEL <- 24
   c(cols[names(cols) %in% levels_present], from_csv[!is.na(from_csv)], extra)
 }
 
-panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAGE_W) {
+panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAGE_W, y_headroom = 1.2, name_pt = HOUSE_PT$text) {
   # `slot_in`: the page slot the panel is saved for (figure 5(a) BANC: 8/12, sharing row 1 with (c)).
   # One function, both connectomes, so the afferent DCV-rich analysis and
   # plots now use BANC and FAFB data, as we now have BANC-cell-DCV predictions"). Each dataset uses
@@ -304,11 +304,23 @@ panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAG
   lab_step_lo <- log10(min(lab_df$f)) + 0.09 * dec_per_in                          # clear of the threshold line
   # Narrower slot ((a) at 8/12): the row of names keeps one line of text per name plus 15%, so where the
   # heads crowd, the row starts further left, over the grey curve, and stands above the curve there (y_lab below).
-  pitch_need_in <- 1.15 * pt_theme(HOUSE_PT$text) / 72
+  # `name_pt`: the printed size of the rotated names (Figure 4 sets them at the dense 5 pt so the row is short enough to
+  # stand over the tail of the curve in a 1.7 in row)
+  pitch_need_in <- 1.15 * pt_theme(name_pt) / 72
   lab_step_lo <- min(lab_step_lo, log10(x_hi) - pitch_need_in * (nrow(lab_df) - 1) * dec_per_in)
-  lab_df$x_txt <- 10^seq(lab_step_lo, log10(x_hi), length.out = nrow(lab_df))
+  # Where the row starts left of the threshold, the dashed threshold line runs up through the names; shift the
+  # whole row (at most half a pitch, spacing unchanged) so the line falls midway between two neighbouring names
+  # rather than through one. Placement only: no head, leader order or value moves.
+  lab_pitch_log <- (log10(x_hi) - lab_step_lo) / max(nrow(lab_df) - 1, 1)
+  thr_log <- log10(t$threshold)
+  lab_shift_log <- 0
+  if (nrow(lab_df) > 1 && thr_log > lab_step_lo && thr_log < log10(x_hi)) {
+    thr_frac <- ((thr_log - lab_step_lo) / lab_pitch_log) %% 1
+    lab_shift_log <- (thr_frac - 0.5) * lab_pitch_log
+  }
+  lab_df$x_txt <- 10^(seq(lab_step_lo, log10(x_hi), length.out = nrow(lab_df)) + lab_shift_log)
   name_pitch_in <- (log10(x_hi) - lab_step_lo) / (nrow(lab_df) - 1) / dec_per_in
-  if (name_pitch_in < pt_theme(HOUSE_PT$text) / 72)
+  if (name_pitch_in < pt_theme(name_pt) / 72)
     warning("panel_sensory_peptidergic(", dataset, "): ", nrow(lab_df), " names at ", round(name_pitch_in, 3),
             " in pitch are tighter than one line of text.", call. = FALSE)
   lab_df$y_lab <- dmax * 0.34                                                       # leaders end here; names start just above
@@ -320,7 +332,8 @@ panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAG
                        y = c(stats::approx(log10(dkde$x), dkde$y, log10(c(kx0, x_hi)))$y[1], dkde$y[kin],
                              stats::approx(log10(dkde$x), dkde$y, log10(x_hi))$y))
   # the names stand clear of the curve over their whole run (they start left of the heads when the slot is narrow)
-  lab_df$y_lab <- max(lab_df$y_lab, 1.04 * max(kde_df$y[kde_df$x >= 10^lab_step_lo]))
+  # (from half a line left of the first name: a rotated name is centred on its x, so its left half overhangs it)
+  lab_df$y_lab <- max(lab_df$y_lab, 1.04 * max(kde_df$y[kde_df$x >= 10^(lab_step_lo + lab_shift_log - 0.5 * pitch_need_in * dec_per_in)]))
 
   p <- ggplot() +
     # percentile markers on the per-neuron distribution (house policy):
@@ -372,7 +385,7 @@ panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAG
     geom_segment(data = lab_df, aes(x = f, xend = x_txt, y = y, yend = y_lab), colour = paper_col("mid_grey"),
                  linewidth = 0.2, inherit.aes = FALSE) +
     geom_text(data = lab_df, aes(x = x_txt, y = y_lab + dmax * 0.015, label = name), angle = 90, hjust = 0, vjust = 0.5, fontface = "bold",
-              size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = house_col("ink"), inherit.aes = FALSE) +
+              size = pt_size(name_pt), family = "Helvetica", colour = house_col("ink"), inherit.aes = FALSE) +
     # Every cell function in its palette colour:
     # have removed way too much colour"). The house-style pass had kept only gustatory; the
     # modality / body-part keys are back, their key inside top-left over the empty upper band.
@@ -405,12 +418,14 @@ panel_sensory_peptidergic <- function(dataset = c("fafb", "banc"), slot_in = PAG
                   labels = .hx_log_labels) +   # "1 10 100", not "1.0 10.0 100.0"
     logticks_paper("b") +
     scale_y_continuous(breaks = NULL) +
-    expand_limits(y = dmax * 1.2) +   # headroom: the rotated percentile labels hang from the top and sat on the density peak
+    # headroom: the rotated percentile labels hang from the top and sat on the density peak; a short panel passes a
+    # larger `y_headroom` so the rotated names above the curve stay inside the canvas
+    expand_limits(y = dmax * y_headroom) +
     labs(title = sprintf("DCV-rich sensory cell types in %s: %d of %d gustatory", DS, n_gust, nrow(hi)),
          subtitle = paste(
            sprintf("Gray: distribution over all %s individual sensory NEURONS of axonal DCV density -- %s. Lollipops are CELL-TYPE medians, shown only for types above the threshold.",
                    format(n_neu, big.mark = ","), MET_LONG),
-           sprintf("Dashed line is the threshold (%.2f %s; Youden's J on soma-DCV-defined positives against clear negatives, AUC %.3f). All %d types that clear it are drawn and colored by modality (cell function grouped as in Figure 5c); the %d of highest median density are named, and the full ranked list is in the panel's stats sidecar. Types below the threshold are not individually identified because the distribution, not their identity, is what matters there.",
+           sprintf("Dashed line is the threshold (%.2f %s; Youden's J on cell body-DCV-defined positives against clear negatives, AUC %.3f). All %d types that clear it are drawn and colored by modality (cell function grouped as in Figure 5c); the %d of highest median density are named, and the full ranked list is in the panel's stats sidecar. Types below the threshold are not individually identified because the distribution, not their identity, is what matters there.",
                    t$threshold, MET_UNIT, t$auc, nrow(hi), SENSORY_N_LABEL),
            "Lollipops share one height, which carries no meaning; names stand above them, ordered by density; VCN, ventral cervical nerve.",
            sprintf("Modality (colour; palette settings/paper_colours.csv): %s.",
@@ -517,11 +532,11 @@ panel_dcv_rich_by_region <- function() {
          "different optic rates in one pipeline is the defect that file exists to close.")
   rr <- readr::read_csv(.rr_f, show_col_types = FALSE, progress = FALSE)
   soma <- rbind(
-    data.frame(region = rr$region[rr$dataset == "FAFB"], measure = "FAFB soma",
+    data.frame(region = rr$region[rr$dataset == "FAFB"], measure = "FAFB cell body",
                frac = rr$frac_rich[rr$dataset == "FAFB"],
                n = rr$n_neurons[rr$dataset == "FAFB"], n_types = NA_integer_,
                stringsAsFactors = FALSE),
-    data.frame(region = rr$region[rr$dataset == "BANC"], measure = "BANC soma",
+    data.frame(region = rr$region[rr$dataset == "BANC"], measure = "BANC cell body",
                frac = rr$frac_rich[rr$dataset == "BANC"],
                n = rr$n_neurons[rr$dataset == "BANC"], n_types = NA_integer_,
                stringsAsFactors = FALSE))
@@ -617,8 +632,8 @@ panel_dcv_rich_by_region <- function() {
   # "fig 2, a and b in one row"). Four keys, one of them carrying "(cell model)", wrap to two
   # lines at 3.4 in drawn, and the house rule is a one-line legend. Which detector that bar uses
   # is a legend sentence, not a key label -- the figure legend already says it.
-  d$measure <- factor(d$measure, levels = c("FAFB soma", "FAFB afferent",
-                                            "BANC soma", "BANC afferent", "transcriptome"))
+  d$measure <- factor(d$measure, levels = c("FAFB cell body", "FAFB afferent",
+                                            "BANC cell body", "BANC afferent", "transcriptome"))
 
   # ---- transcriptome-only developmental arms -----------------------------------------------
   # The embryo and the larva are included in 2E:
@@ -715,7 +730,7 @@ panel_dcv_rich_by_region <- function() {
   .strip_lab <- ggplot2::as_labeller(function(x)
     ifelse(x %in% names(reg_short), unname(reg_short[x]), x))
 
-  .fill_vals <- c(`FAFB soma` = unname(paper.cols[["fafb"]]),
+  .fill_vals <- c(`FAFB cell body` = unname(paper.cols[["fafb"]]),
                                  # "afferent", not "sensory". `sensory` is one of six palette
                                  # labels carrying two different hexes -- #F39A13 (type flow) and
                                  # #EBEF37 (type super_class) -- so the lookup silently took
@@ -730,7 +745,7 @@ panel_dcv_rich_by_region <- function() {
                                  # transcriptome bar stays dark grey (a green would read as the
                                  # glutamate key, a hue with no meaning here).
                                  `FAFB afferent` = unname(paper.cols[["afferent"]]),
-                                 `BANC soma` = unname(paper.cols[["banc"]]),
+                                 `BANC cell body` = unname(paper.cols[["banc"]]),
                                  `BANC afferent` = unname(paper.cols[["banc_afferent"]]),
                                  `transcriptome` = house_col("mark_dark"))
   # Value labels staggered where two adjacent ones would touch:
@@ -816,9 +831,9 @@ panel_dcv_rich_by_region <- function() {
                           "rule (Nplp1 detected at matched sequencing depth, 2,817 UMI).",
                           "Nplp1 is a direct target of the dimm switch, so its detection",
                           "reports whether the regulated-secretory programme is running.",
-                          "Soma bars are",
+                          "Cell body bars are",
                           "per-neuron rates on each connectome's own threshold; the afferent",
-                          "bar is over sensory cell types, which have no somatic measurement.",
+                          "bar is over sensory cell types, which have no cell body measurement.",
                           "The LARVA and EMBRYO facets are transcriptome-only (GSE134722,",
                           "first-instar larval brain; GSE202987 stage 16 whole embryo), elav+",
                           "neurons at the same 2,817 UMI: there is no larval or embryonic",
@@ -856,24 +871,23 @@ isTRUE_or_false <- function(x) !is.na(x) & x
 #              region = where most of the type's neurons are annotated. Brain CB4246
 #              (84.8 per um3) and SNcb01 (71.4); nerve cord SNabg11 (120.4, the top type) and SAxx02 (106.3).
 #   neuron  -- pinned to the record in SENS_EX_DCV (right side, most input + output connections when first picked).
-#   DCVs    -- NP whole-cell detections under the final class call (fig3final flags), on a grey mesh;
+#   DCVs    -- NP-DCVs (the active NP-DCV call, settings/np_dcv_source.csv), on a grey mesh;
 #              SENS_EX_DCV is written on O2 by O2 script fig5_bouton_insets.py, whose rule is printed in its docstring.
 #   EM inset -- one bouton of each neuron, by the same script: SENS_EX_EM (PNGs) and SENS_EX_BOUTON (site, masks, presynapses).
 SENS_EX_DCV <- "data/derived/presynapse/sensory_example_np_dcv_banc.csv.gz"
 SENS_EX_EM <- "data/banc/sensory_bouton_em"
 SENS_EX_BOUTON <- "data/derived/presynapse/sensory_example_bouton_em_coords.csv"
 SENS_EX_PRESYN <- "data/derived/presynapse/sensory_example_presynapses_banc.csv.gz"   # every presynaptic site, drawn in red on the mesh
-# Figure 5(b) view geometry, in saved inches (x 0.625 on the page). The neuron meshes and EM cut-outs are drawn
-# EM cut outs be larger". One column of four views, each the neuron (its name band above it) on the left and its EM disc on
-# the right, so a mesh spans most of the 5/12 slot instead of half of it; each mesh is cropped to its own aspect ratio
-# as large as the slot allows (a square of the larger extent would leave the flat neurons as thin lines in empty squares). A view is as tall
-# as the taller of its name band + mesh and its disc.
-SB_SLOT <- 5 / 12     # of the page: (b) is 5/12 wide beside (d) and (e) at 3.5/12 each
+# View geometry, in saved inches (x 0.625 on the page). The panel is a strip of four views across the page: in each,
+# the name band, the neuron's mesh cropped to its own extent (a square of the larger extent would leave the flat
+# neurons as thin lines in empty squares), and under it the EM disc of one bouton. Every view has the same height, so
+# the four discs sit on one line.
+SB_SLOT <- 1          # of the page: the strip is a full-width row
 SB_EM_IN <- 1.62      # EM disc diameter (~1.0 in on the page)
 SB_GAP_IN <- 0.10     # between the mesh box and the disc
 SB_BAND_IN <- 0.30    # two-line name band above the mesh, with the scale bar at its right
-SB_HCAP_IN <- 2.2     # tallest mesh box; a tall neuron is scaled to fit it
-SB_MARGIN_PT <- c(t = 3, r = 4, b = 3, l = 4)   # per view
+SB_HCAP_IN <- 1.15    # the mesh box's height; a tall neuron is scaled to fit it
+SB_MARGIN_PT <- c(t = 3, r = 5, b = 3, l = 5)   # per view
 
 sensory_example_types <- function() {
   st <- cell_dcv_sensory_threshold("banc")$sensory_types
@@ -951,33 +965,31 @@ panel_sensory_examples <- function() {
     dp <- data.frame(X = p[, 1], Y = p[, 2])
     pre_xy <- project(presyn[presyn$root_id == id, c("x", "y", "z")]) / 1000
     pre_dots <- data.frame(X = pre_xy[, 1], Y = pre_xy[, 2])
-    # The view: the mesh window is the neuron's own extent plus 4% each side, scaled by k
-    # saved inches per um so it fills the mesh box's width unless that would make it taller than SB_HCAP_IN. The view's data
-    # frame is then the whole view width at that scale: mesh box on the left, the disc on the right.
-    W_view <- .hx_w(SB_SLOT * PAGE_W) - sum(SB_MARGIN_PT[c("l", "r")]) / 72
-    W_mesh <- W_view - SB_EM_IN - SB_GAP_IN
+    # The view: the mesh window is the neuron's own extent plus 4% each side, scaled by k saved inches per um so it
+    # fills the view's width unless that would make it taller than the mesh box (SB_HCAP_IN). The view's data frame is
+    # the whole view at that scale: name band, mesh box, then the disc, each centred on the view.
+    W_view <- .hx_w(SB_SLOT * PAGE_W) / SB_N_VIEWS - sum(SB_MARGIN_PT[c("l", "r")]) / 72
     xr <- range(v[, 1]); yr <- range(v[, 2]); Sx <- 1.08 * diff(xr); Sy <- 1.08 * diff(yr)
-    k <- min(W_mesh / Sx, SB_HCAP_IN / Sy)
-    band <- SB_BAND_IN / k; Wb <- W_mesh / k; dE <- SB_EM_IN / k; Wv <- W_view / k
-    H_in <- max(SB_BAND_IN + Sy * k, SB_EM_IN)
+    k <- min(W_view / Sx, SB_HCAP_IN / Sy)
+    band <- SB_BAND_IN / k; Wb <- W_view / k; dE <- SB_EM_IN / k; Wv <- Wb
+    H_in <- SB_BAND_IN + SB_HCAP_IN + SB_GAP_IN + SB_EM_IN        # the same for every view
     Hv <- H_in / k
     x0 <- mean(xr) - Wb / 2                                       # the mesh centred in its box
-    y_top_view <- mean(yr) + Sy / 2 + band
-    if (SB_BAND_IN + Sy * k < SB_EM_IN) y_top_view <- y_top_view + (Hv - band - Sy) / 2   # band + mesh centred on the disc
+    y_band <- mean(yr) + SB_HCAP_IN / k / 2                       # the band's floor = the mesh box's top
+    y_top_view <- y_band + band
     xl <- c(x0, x0 + Wv); yl <- c(y_top_view - Hv, y_top_view)
-    y_band <- y_top_view - band                                   # the band's floor
     # a round length near a quarter of the mesh window, chosen per neuron (an independent bar each)
     steps <- c(5, 10, 20, 50, 100, 200)
     um <- steps[max(1, findInterval(Sx / 4, steps))]
     # One marker size per view, smaller in wider views so the dots do not fuse along the axon.
     dcv_size <- min(0.2, max(0.05, 0.15 * 20 / um))
     bx <- x0 + Wb - 0.02 * Wb; by <- y_band + band * 0.15        # bar low in the band at the box's right, label above it
-    # The EM inset: a zoom into one bouton of each neuron, right of the mesh, with a
+    # The EM inset: a zoom into one bouton of each neuron, under the mesh, with a
     # leader from the bouton's ring to the disc's rim.
     site <- bouton[bouton$root_id == id & bouton$mark == "site", ]
     stopifnot(nrow(site) == 1)
     sxy <- project(site[, c("x_nm", "y_nm", "z_nm")]) / 1000
-    best <- list(c = c(xl[2] - dE / 2, mean(yl)), r = dE / 2)
+    best <- list(c = c(mean(xl), yl[1] + dE / 2), r = dE / 2)
     em <- png::readPNG(file.path(SENS_EX_EM, sprintf("em_inset_%s.png", ty$cell_type[i])), native = TRUE)
     # the leader runs from the bouton's ring to the disc's rim
     u <- (best$c - sxy[1, ]) / sqrt(sum((best$c - sxy[1, ])^2))
@@ -1006,13 +1018,14 @@ panel_sensory_examples <- function() {
     attr(g, "mesh_in") <- c(w = Sx * k, h = Sy * k)
     g
   }
-  # One column, brain types first, then nerve cord (each region in rank order); each row as tall as its view
+  # One row, brain types first, then nerve cord (each region in rank order); the views share one height
   ord <- c(which(ty$where == "central brain"), which(ty$where == "nerve cord"))
+  SB_N_VIEWS <- length(ord)
   views <- lapply(ord, one)
   h_in <- vapply(views, attr, 0, "h_in")
-  p <- patchwork::wrap_plots(views, ncol = 1, heights = h_in) &
+  p <- patchwork::wrap_plots(views, nrow = 1) &
     ggplot2::theme(plot.margin = do.call(ggplot2::margin, as.list(unname(SB_MARGIN_PT))))
-  attr(p, "h_in") <- sum(h_in) + length(h_in) * sum(SB_MARGIN_PT[c("t", "b")]) / 72
+  attr(p, "h_in") <- max(h_in) + sum(SB_MARGIN_PT[c("t", "b")]) / 72
   message("panel_sensory_examples: mesh boxes (saved in) ", paste(sprintf("%s %.2f x %.2f", ty$cell_type[ord],
           vapply(views, function(g) attr(g, "mesh_in")[["w"]], 0), vapply(views, function(g) attr(g, "mesh_in")[["h"]], 0)), collapse = "; "))
   attr(p, "examples") <- cbind(ty, nn[, c("root_id", "n_syn", "n_type")], n_np_dcv = as.integer(table(dcv$root_id)[nn$root_id]))
@@ -1094,11 +1107,15 @@ panel_sensory_subclass <- function(pt, min_n = 10, top_n = 12, max_pts = 150) {
   p
 }
 
-# Figure 5(a)'s saved height, 3.5, set by the panel's content
-#  the sub-class violins left the page, (a) took the whole top row and the names became a rotated row.
-SENSORY_TYPES_BANC_H <- 4.9   # at the 8/12 slot the names stand above the curve; row 1 uses figure 5's spare height, with (c)
-SENSORY_PCTS <- c(50, 75, 95, 99)   # figure 5(a) percentile guides (house brackets; 1st-25th sit off the drawn axis or crowd it)
-SENSORY_TYPES_BANC_SLOT <- 8 / 12 * PAGE_W   # figure 5(a) shares row 1 with (c)
+# The afferent type distribution's saved height: the names stand above the curve as a rotated row, and the panel
+# shares its row with the afferent wiring scatter, so it takes that panel's height (AW_H, ~1.7 in drawn). The names
+# are set at the dense 5 pt so their row is narrow enough to stand over the tail of the curve, not its shoulder.
+if (!exists("AW_H")) source("R/figures/panels_afferent_wiring.R")
+SENSORY_TYPES_BANC_H <- AW_H
+SENSORY_TYPES_BANC_HEADROOM <- 1.12
+SENSORY_TYPES_BANC_NAME_PT <- HOUSE_PT$dense
+SENSORY_PCTS <- c(50, 75, 95, 99)   # percentile guides (house brackets; 1st-25th sit off the drawn axis or crowd it)
+SENSORY_TYPES_BANC_SLOT <- 8 / 12 * PAGE_W   # shares its row with the afferent wiring scatter at 4/12
 
 #' Save (b) so its x axis meets (a)'s: (a) carries its key under the axis and (b) none, so at one h_main (b)'s plot area
 #' ran ~14 pt lower. (b) is saved once, its plot-area bottom read from the _geom.json
@@ -1114,16 +1131,15 @@ SENSORY_TYPES_BANC_SLOT <- 8 / 12 * PAGE_W   # figure 5(a) shares row 1 with (c)
 }
 
 build_sensory_examples_panel <- function() {
-  # Figure 5(b). Saved for its 4/12 cell (saved at 3/12 it would draw 0.7 in narrower than its
-  # slot); 1.18 x as tall as wide, the shape of the 2 x 2 grid of square views with their name bands, so the grid fills the
-  # cell's width. The neurons are those recorded in SENS_EX_DCV (panel_sensory_examples).
+  # The strip of four example afferents, saved for a full-width row. The neurons are those recorded in SENS_EX_DCV
+  # (panel_sensory_examples).
   pe <- panel_sensory_examples()
-  # one column of four views; the height is the sum of the views' own heights (panel_sensory_examples)
+  # one row of four views; the height is the views' common height (panel_sensory_examples)
   w <- .hx_w(SB_SLOT * PAGE_W)
   h <- attr(pe, "h_in")
   save_panel(pe, "cell_dcv_sensory_examples_banc", w, h, fig = "figure_1", h_main = h)
   write_stat_sidecar(file.path("figures", "figure_1", "links", "cell_dcv_sensory_examples_banc"),
-                     "Figure 5(b): example neurons of the most DCV-rich brain and nerve-cord afferent types, with an EM inset at one bouton",
+                     "Example neurons of the most DCV-rich brain and nerve-cord afferent types, with an EM inset at one bouton",
                      c("Types ranked on the BANC axonal cut's type medians (data/thresholds/cell_dcv_threshold_banc.rds), all detections per um3 of axon.",
                        "Neuron: right side, most input + output connections. Dots: every NP whole-cell detection (fig3final flags), one glyph size per view (not to scale).",
                        "Inset: the axonal NP-DCV with a presynapse within 1 um and the most axonal NP-DCVs within 1 um (3D); the section near it holding a presynapse with the most NP-DCV profiles; 2 um field (O2 script fig5_bouton_insets.py).",
@@ -1135,7 +1151,8 @@ build_sensory_examples_panel <- function() {
 build_figure5_sensory_row <- function(with_subclass = FALSE) {
   # (a) only, without the rest of build_peptidergic_class_panels. The sub-class violins are not on figure 5;
   # `with_subclass = TRUE` still writes their assets, which no page draws.
-  pt <- panel_sensory_peptidergic("banc", slot_in = SENSORY_TYPES_BANC_SLOT)
+  pt <- panel_sensory_peptidergic("banc", slot_in = SENSORY_TYPES_BANC_SLOT, y_headroom = SENSORY_TYPES_BANC_HEADROOM,
+                                  name_pt = SENSORY_TYPES_BANC_NAME_PT)
   save_panel(pt, "cell_dcv_sensory_peptidergic_types_banc", .hx_w(SENSORY_TYPES_BANC_SLOT), SENSORY_TYPES_BANC_H + 1,
              fig = "figure_1", h_main = SENSORY_TYPES_BANC_H)
   st <- attr(pt, "stats")
@@ -1237,8 +1254,8 @@ build_peptidergic_class_panels <- function() {
         "REGIONAL rate from a switch reporter; the cell-type question is a different one and this",
         "panel does not answer it.",
         "",
-        sprintf("%-14s %11s %11s %11s %13s %8s", "region", "FAFB soma", "FAFB aff.",
-                "BANC soma", "transcriptome", "rho"),
+        sprintf("%-14s %11s %11s %11s %13s %8s", "region", "FAFB cell body", "FAFB aff.",
+                "BANC cell body", "transcriptome", "rho"),
         # Every region the panel drew, taken from the data rather than hardcoded -- otherwise a
         # new facet is absent from the file that documents the panel, which is how the larval arm
         # would go unrecorded once the NA case above is handled.
@@ -1256,9 +1273,9 @@ build_peptidergic_class_panels <- function() {
           # does not have.
           sprintf("%-14s %10s %10s %10s %12s %8s",
                   r,
-                  ifelse(is.na(.g(r, "FAFB soma")), "--", sprintf("%.1f%%", .g(r, "FAFB soma"))),
+                  ifelse(is.na(.g(r, "FAFB cell body")), "--", sprintf("%.1f%%", .g(r, "FAFB cell body"))),
                   ifelse(is.na(.g(r, "FAFB afferent")), "--", sprintf("%.1f%%", .g(r, "FAFB afferent"))),
-                  ifelse(is.na(.g(r, "BANC soma")), "--", sprintf("%.1f%%", .g(r, "BANC soma"))),
+                  ifelse(is.na(.g(r, "BANC cell body")), "--", sprintf("%.1f%%", .g(r, "BANC cell body"))),
                   ifelse(is.na(.g(r, "transcriptome")), "--", sprintf("%.1f%%", .g(r, "transcriptome"))),
                   if (length(.rho(r)) != 1 || is.na(.rho(r))) "--" else sprintf("%+.2f", .rho(r))),
           character(1)), collapse = "\n"),
@@ -1285,7 +1302,7 @@ build_peptidergic_class_panels <- function() {
         "four numbers -- 0.8% (FAFB census rule), 5.1% (BANC census rule), 6.1% (neuron-weighted",
         "over 525 named BANC types) and 9.2% (unweighted over the 40 types the transcriptome",
         "covers). The bar drawn and the rho printed under it were computed against different",
-        "observed sets. Both soma bars are now the PER-NEURON rate on each connectome's own",
+        "observed sets. Both cell body bars are now the PER-NEURON rate on each connectome's own",
         "threshold, from data/derived/single_cell/dcv_rich_region_rates.csv, which is the same quantity",
         "the rho's target uses. BANC is the reference connectome because it is the only one",
         "carrying all three regions, so brain, cord and optic share one threshold.",
@@ -1303,11 +1320,11 @@ build_peptidergic_class_panels <- function() {
         "  set rather than a subset -- BANC's annotated counts sit below the scored-soma counts",
         "  and FAFB's sit above them -- which is why it is not the bar here.",
         "",
-        "DENOMINATORS. Soma bars: neurons with a scored somatic DCV density in that region",
+        "DENOMINATORS. Cell body bars: neurons with a scored cell body DCV density in that region",
         paste0("  (", paste(sprintf("%s %s n=%s", s0$rr$dataset, s0$rr$region,
                                     format(s0$rr$n_neurons, big.mark = ",")),
                             collapse = "; "), ")."),
-        "  Afferent bar: an UNWEIGHTED rate over sensory cell types -- an afferent soma is",
+        "  Afferent bar: an UNWEIGHTED rate over sensory cell types -- an afferent cell body is",
         "  peripheral, so the cell model calls a type rich, never an individual neuron.",
         "  Transcriptome bar: cell-weighted over the cells deep enough to thin.",
         "",

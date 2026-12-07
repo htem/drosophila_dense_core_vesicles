@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"DCVs sit near a neuron's own T-bars and are depleted away from them"
-"subtitle"	"FAFB, whole arbor (soma excluded). Per neuron, share of DCVs within 0.2 um of an own T-bar, 0.2-1 um and beyond 1 um, over the share of the neuron's cable volume in each band; median over the type's neurons. Types ranked by the perisynaptic value; lines are running medians over 51 types. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
+"title"	"NP-DCVs sit near a neuron's own T-bars and are depleted away from them"
+"subtitle"	"FAFB, whole arbor (soma excluded). Per neuron, share of NP-DCVs within 0.2 um of an own T-bar, 0.2-1 um and beyond 1 um, over the share of the neuron's cable volume in each band; median over the type's neurons. Types ranked by the perisynaptic value; lines are running medians over 51 types. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
 "caption"	

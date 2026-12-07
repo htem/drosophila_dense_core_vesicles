@@ -16,7 +16,9 @@ local({
   pc1 <- function(v) sprintf("%.1f%%", as.numeric(v)); pc0 <- function(v) sprintf("%.0f%%", as.numeric(v))
   sup <- function(e) paste(c("-" = "\u207b", "0" = "\u2070", "1" = "\u00b9", "2" = "\u00b2", "3" = "\u00b3", "4" = "\u2074", "5" = "\u2075", "6" = "\u2076",
                              "7" = "\u2077", "8" = "\u2078", "9" = "\u2079")[strsplit(as.character(e), "")[[1]]], collapse = "")
-  pv <- function(p) { p <- as.numeric(p); if (p >= 1e-4) return(formatC(signif(p, 2), format = "fg"))
+  pv <- function(p) { p <- as.numeric(p)
+                      if (!is.finite(p) || p <= 0) { warning("numbers_monoamines: p value ", p, " cannot be formatted -- the row is NA", call. = FALSE); return(NA_character_) }
+                      if (p >= 1e-4) return(formatC(signif(p, 2), format = "fg"))
                       e <- floor(log10(p)); sprintf("%.0f \u00d7 10%s", p / 10^e, sup(e)) }
   f <- "data/derived/monoamine_soma_dcv/monoamine_summary.csv"
   if (!file.exists(f)) warning("numbers_monoamines: ", f, " ABSENT -- monoamine rows SKIPPED", call. = FALSE) else {

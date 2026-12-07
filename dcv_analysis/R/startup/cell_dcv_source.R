@@ -6,7 +6,10 @@
 # volume) are different quantities, so neither is renamed to `size`; (2) neuropil comes from
 # cell_dcv_neuropil() (python/process/assign_cell_dcv_v2_neuropil.py).   source("R/startup/cell_dcv_source.R")
 
-CELL_DCV_V2 <- "data/fafb/fafb_783_cell_dcv_v2_detections.parquet"
+# env DCV_CELL_DCV_V2 points the readers at another table of the same schema (the NP-only table of an O2 run, where the repo
+# path holds every detection); the Python twin python/common/cell_dcv_source.py reads the same variable.
+CELL_DCV_V2 <- if (nzchar(Sys.getenv("DCV_CELL_DCV_V2"))) Sys.getenv("DCV_CELL_DCV_V2") else "data/fafb/fafb_783_cell_dcv_v2_detections.parquet"
+if (nzchar(Sys.getenv("DCV_CELL_DCV_V2"))) message("cell_dcv_source: detections from DCV_CELL_DCV_V2 = ", CELL_DCV_V2)
 CELL_DCV_V2_NEUROPIL <- "data/fafb/fafb_783_cell_dcv_v2_neuropil.parquet"
 
 #' The cell-DCV model in use: always "v2". Stops if DCV_CELL_MODEL asks for another.

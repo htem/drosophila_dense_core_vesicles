@@ -1,19 +1,22 @@
 {
  "page": "figures/figure_2/figure_2",
- "assembler": "assemble.py figure_2 figure_S2",
+ "assembler": "assemble_pages.py figure_2",
  "assembler_src": "python/page_assembly/assemble_pages.py",
- "assembler_src_note": "page written by o2/fig2_step3/assemble.py (md5 below), moved to python/page_assembly/assemble_pages.py in the 2026-11-30 layout reorganisation; re-run it on O2 (dcvssl) to refresh",
- "assembler_md5": "0eab2ffeccdf276642b54cb88690c5cf",
- "written": "2026-11-29T16:55:35",
+ "assembler_md5": "71c9f8765a520db1e7e6e749c67387ce",
+ "written": "2026-12-07T02:34:26",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_2/links/cell_dcv_celltype_profile_banc_sp_main.png": "669063904d901ce9316877372110b0b7",
-  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_banc_main.png": "cd9436764b1a237a84559cb0931e6908",
-  "figures/figure_2/links/cell_dcv_rd_exemplars_banc_main.png": "e6c93ed9d64b16892e6c9ab0d6177cec",
-  "figures/figure_2/links/cell_dcv_rd_pooling_banc_main.png": "da012098b43405430f7d00b5723b33f8",
-  "figures/figure_2/links/cell_dcv_rd_type_map_banc_main.png": "5a33b22e1f356af62199d2c55329ce9b",
-  "figures/figure_2/links/soma_dcv_density_by_superclass_banc_main.png": "224b77a91b86ab980338e14926c026d5",
-  "figures/figure_2/links/soma_dcv_known_peptides_cluster_banc_main.png": "5ae2825ef47cafd32d1b2ecd704c91c6",
-  "figures/figure_2/links/soma_dcv_threshold_separation_main.png": "dc88fbb6c48c16ba966d1ad2751ee692"
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_AN07B060_banc_main.pdf": "5e1abce361f2ba63b7fae18e9af0ea6c",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_CB1548_banc_main.pdf": "119106179fd83a5b2761de1970772e90",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_CB2195_banc_main.pdf": "3176ed8125108833ca49f0d235303d44",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_DGI_banc_main.pdf": "ded1184b803be90db7bad6f9e8113917",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_DNc01_banc_main.pdf": "e839fd93998a9ea68417fbcee75548dd",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_EN27X010_banc_main.pdf": "0e1b51eb3a955baa914b538c76e40418",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_IN13B029_banc_main.pdf": "b9f1d198a73d685ba47e38b643bbde31",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_LHPD2d2_banc_main.pdf": "66ebbc2b4149e5bb1b76dc8f5346f399",
+  "figures/figure_2/links/exemplars_banc/cell_dcv_exemplar_SEZ_NSC_Hugin_banc_main.pdf": "d26fc31f7fba4f1c34d90df5c5d1644a",
+  "figures/figure_2/links/soma_dcv_density_by_superclass_banc_main.pdf": "534171ed0b639551c829cbada06c2de0",
+  "figures/figure_2/links/soma_dcv_known_peptides_superclass_banc_main.png": "0bc811b481bf1874038e874a769637a3",
+  "figures/figure_2/links/soma_dcv_threshold_separation_main.pdf": "2d1d34f8b80ff1794d2c12f835612a9c"
  }
 }

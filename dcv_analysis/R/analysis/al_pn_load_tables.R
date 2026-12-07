@@ -11,7 +11,7 @@
 #   -> data/cache/synapse_load/synapse_load_audit_{fafb,banc}_pn_al_synapses.csv.gz (gitignored)
 #   One row per AL-PN presynapse (pre-post pair, neuropil == "AL") x point kind, scored against the PN's OWN NP-DCVs:
 #   pinned exports reduced to one row per 3D detection (largest section), NP = the figure-3 flags
-#   detection_np_flag_fig3final_{fafbcellcore3,banccellcore3} (cut033_20261105), the family run_final_20261107 uses
+#   np_dcv_flags(ds): the triage NP-DCV call (settings/np_dcv_source.csv)
 #   (synapse_load_REPORT.md section 1; per-neuron NP counts equal data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz).
 #   Point: FAFB's single (presynaptic) point; BANC presyn_xyz (point == "pre"). Other inputs: the per-neuron files
 #   data/derived/synapse_load/synapse_load_audit_{fafb,banc}_neurons.csv (class, cell_type, side), data/fafb/fafb_783_meta.feather,
@@ -39,7 +39,6 @@
 #   data/derived/al_pn_load/al_pn_load_pn.csv                      one row per PN (both datasets)
 #   data/derived/al_pn_load/al_pn_load_type_side.csv               one row per PN cell type x side x dataset
 #   data/derived/al_pn_load/al_pn_load_completeness.csv            partner annotation completeness per dataset x PN side
-#   data/derived/al_pn_load/al_pn_load_rn_per_glomerulus.csv       RN neurons per RN type x side x dataset (annotation check)
 suppressMessages({ library(dplyr); library(arrow); library(data.table) })
 source("R/process/synapse_dcv_load.R")
 OUT <- "data/derived/al_pn_load"; CACHE <- "data/cache/al_pn_load"
@@ -153,12 +152,8 @@ cm2 <- pn[, .(median_rows_rn_per_pn = as.numeric(stats::median(rows_rn)), median
               pn_with_ge10_rn_sites = sum(sites_rn >= 10)), by = .(dataset, pn_side = side)]
 cm <- merge(cm, cm2, by = c("dataset", "pn_side"))
 fwrite(cm, file.path(OUT, "al_pn_load_completeness.csv"))
-rn_all <- rbindlist(lapply(c("fafb", "banc"), function(d) {
-  M <- META[[d]]; k <- names(AL_CLASSES)[match(M$cell_class, AL_CLASSES)]
-  M[k %in% c("ORN", "HRN", "TRN"), .(n_rn = .N), by = .(rn_type, side)][, dataset := d]
-}))
-rn_w <- dcast(rn_all, rn_type ~ dataset + side, value.var = "n_rn", fill = 0)
-fwrite(rn_w, file.path(OUT, "al_pn_load_rn_per_glomerulus.csv"))
+# (al_pn_load_rn_per_glomerulus.csv, the annotated receptor neurons per type and side, is written by its one reader,
+# R/analysis/al_glom_lr.R, from the metadata as it stands)
 
 # ---- console summary ---------------------------------------------------------------------------------------------------
 print(sites[, .(sites = .N, rn = sum(site_class == "RN"), pnln = sum(site_class == "PNLN"), none = sum(site_class == "none"),

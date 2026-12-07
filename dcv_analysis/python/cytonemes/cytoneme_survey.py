@@ -36,10 +36,12 @@ per type. FAFB-BANC agreement is computed in the R panel producer when both
 datasets' tables exist.
 
 Inputs: --cfg picks one of CFG below. `fafb_pilot` is a local pilot: the FAFB export with the fafbcellv2 NP flags
-(not the figure 3 fafbcellcore3 flags), only the neurons in data/fafb/swc_cache with a soma volume (11,501 of
-112,610). Its outputs are labelled `_pilot` everywhere.
-`fafb` / `banc` are the final-chain configs (run_final_20261107/np/..., the NP-only tables every figure 3 producer
-reads); run on O2. The types stage needs only the neurons table and runs anywhere.
+(not the triage call), only the neurons in data/fafb/swc_cache with a soma volume (11,501 of 112,610). Its outputs
+are labelled `_pilot` everywhere.
+`fafb` / `banc` are the O2 configs on the triage NP-DCV call (settings/np_dcv_source.csv): the NP-only tables
+np_dcv_table(ds) every figure 3 producer reads; run on O2. Under a partial (tier-1) source the extract stage keeps only
+neurons whose every DCV is called (np_dcv_complete_roots), says so loudly and records it in the run json: the census
+population is then tier 1, not every neuron. The types stage needs only the neurons table and runs anywhere.
 
     python python/cytonemes/cytoneme_survey.py --cfg fafb_pilot --stage extract,call,types --out data/derived/cytoneme_survey
     python python/cytonemes/cytoneme_survey.py --cfg fafb_pilot --stage exemplars --ids <root,root,...>   (gallery points)
@@ -65,9 +67,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import cell_dcv_source as cds  # noqa: E402  rep_column(): is_rep_subpixel, is_rep only with a warning
 from fetch.fetch_data import o2_root, o2_path, connectome_path   # O2 copy, else the public copy
+from common.np_dcv_source import np_dcv_table, np_dcv_check_table, np_dcv_complete_roots, np_dcv_vintage   # the triage NP-DCV call
 
 D1 = o2_root()
-RF = o2_path("fig3_np_rebuild", "run_final_20261107")
+RF = o2_path("fig3_np_rebuild", "run_final_20261107")   # wt/: soma tables, SWC cache, meta (no NP call)
 CFG = {
     "fafb_pilot": dict(
         tag="fafb_pilot", dataset="fafb",
@@ -79,17 +82,17 @@ CFG = {
         meta="data/fafb/fafb_783_meta.feather", meta_id="fafb_783_id"),
     "fafb": dict(
         tag="fafb", dataset="fafb",
-        det=os.path.join(RF, "np", "fafb_783_cell_dcv_v2_detections.parquet"),
+        det=np_dcv_table("fafb"),
         cols=dict(root="root_783", x="x", y="y", z="z"), np_col=None, rep_col=None,
-        np_flag="fafbcellcore3 cut033 (final chain; table is NP-only)",
+        np_flag=f"{np_dcv_vintage()} (triage NP-DCV call; table is NP-only)",
         soma=os.path.join(RF, "wt", "data", "fafb", "fafb_783_soma_dcv_density_scores_reannot_v2.parquet"), soma_id="fafb_783_id",
-        centre="swc_root", swc=os.path.join(RF, "wt", "data", "fafb", "swc_cache"), swc_fmt="{}.swc",
+        centre="swc_root", swc=os.environ.get("F3R_FAFB_SWC", os.path.join(RF, "wt", "data", "fafb", "swc_cache")), swc_fmt="{}.swc",
         meta=os.path.join(RF, "wt", "data", "fafb", "fafb_783_meta.feather"), meta_id="fafb_783_id"),
     "banc": dict(
         tag="banc", dataset="banc",
-        det=os.path.join(RF, "np", "banc_888_cell_dcv_v2.parquet"),
+        det=np_dcv_table("banc"),
         cols=dict(root="root_id", x="global_x_nm", y="global_y_nm", z="global_z_nm"), np_col=None, rep_col=cds.REP_SUBPIXEL,
-        np_flag="banccellcore3 cut033 (final chain; table is NP-only)",
+        np_flag=f"{np_dcv_vintage()} (triage NP-DCV call; table is NP-only)",
         soma=os.path.join(RF, "wt", "data", "banc", "banc_888_soma_dcv_density_scores_v2.parquet"), soma_id="banc_888_id",
         centre="nucleus", nuclei=os.path.join(RF, "wt", "data", "banc", "banc_888_nuclei.csv.gz"),
         swc=os.environ.get("CYT_BANC_SWC", connectome_path("banc/banc_888/banc_banc_space_split_swc")),
@@ -116,6 +119,10 @@ OL_CLASSES = ("optic_lobe_intrinsic", "visual_projection", "visual_centrifugal")
 # ------------------------------------------------------------------------------------------------ soma + skeleton
 def read_swc(path):
     w = pd.read_csv(path, comment="#", sep=r"\s+", header=None, engine="c").to_numpy(float)
+    import os as _o, sys as _s
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))), "python"))
+    from common.swc_prune import prune_table                # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+    w = prune_table(w)
     node, par = w[:, 0].astype(np.int64), w[:, 6].astype(np.int64)
     idx = {n: i for i, n in enumerate(node)}
     pi = np.array([idx.get(p, -1) for p in par])
@@ -207,6 +214,14 @@ def soma_table(cfg, ids_with_swc=None):
 def extract(cfg, out):
     t0 = time.time(); cache = CACHE; os.makedirs(cache, exist_ok=True)
     so = soma_table(cfg)
+    n_partial_dropped = 0
+    if cfg["tag"] in ("fafb", "banc"):
+        np_dcv_check_table(cfg["dataset"], cfg["det"])
+        done = np_dcv_complete_roots(cfg["dataset"])
+        if done is not None:
+            n0 = len(so); so = so[so.id.isin(done)].reset_index(drop=True); n_partial_dropped = n0 - len(so)
+            print(f"WARNING: PARTIAL NP source ({np_dcv_vintage()}): {n_partial_dropped:,} of {n0:,} somata dropped (only a "
+                  f"sample of their DCVs is called); the census covers {len(so):,} tier-1 neurons", flush=True)
     rid = so.id.astype(np.uint64).to_numpy()
     o = np.argsort(rid); rid = rid[o]; so = so.iloc[o].reset_index(drop=True)
     ctr = so[["cx", "cy", "cz"]].to_numpy(float); R = so.R_um.to_numpy(float)
@@ -242,7 +257,7 @@ def extract(cfg, out):
     so.to_csv(os.path.join(cache, f"cytoneme_survey_soma_{cfg['tag']}.csv.gz"), index=False)
     pts.to_parquet(os.path.join(cache, f"cytoneme_survey_points_{cfg['tag']}.parquet"), index=False)
     print(f"extract: {len(so):,} somata, {n_np:,} NP-DCVs read, {len(pts):,} within d <= {D_MAX_UM} um ({time.time() - t0:.0f} s)")
-    return dict(n_somata=int(len(so)), n_np_read=int(n_np), n_points=int(len(pts)))
+    return dict(n_somata=int(len(so)), n_np_read=int(n_np), n_points=int(len(pts)), n_somata_dropped_partial=int(n_partial_dropped))
 
 
 # ------------------------------------------------------------------------------------------------ stage call

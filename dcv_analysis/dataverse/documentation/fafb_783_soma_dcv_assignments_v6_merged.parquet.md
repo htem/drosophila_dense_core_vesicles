@@ -1,8 +1,8 @@
 ---
 filename: fafb_783_soma_dcv_assignments_v6_merged.parquet
-size_bytes: null
-size_human: 875 MB
-md5: null
+size_bytes: 874593888
+size_human: 874.6 MB
+md5: f33c19907648dfd9b511ae0c9714c436
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet

@@ -1,288 +1,290 @@
-f3r_bands_oe  Date: 2026-11-28 10:27:17
-Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 412 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 75 neurons, 24 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+tbar_bands_oe  Date: 2026-12-05 19:57:03
+Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 417 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 75 neurons, 24 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+BANC radius volumes use the same split skeletons as the other BANC panels (skeletor radius = mean distance to the 5 nearest mesh vertices, doubled from the stored value; twigs shorter than 0.5 um pruned).
+Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 0 BANC neurons dropped; counts and cell-body densities keep them.
 
-== COHORT (status table; cohort = f3r_pools_cohort.csv dcv_rich_type rows)
+== COHORT (status table; cohort = presyn_pools_cohort.csv dcv_rich_type rows)
   FAFB: 7503 cohort neurons; status lt5 presynapse rows 833; ok 6670
-     ok neurons: null draws per neuron median 105703.00 [IQR 54291.25-201726.00]; SWC nodes with imputed radius 4.0 [IQR 3.3-4.7]%; run time per neuron median 0.62 [IQR 0.35-1.21] s
-     axon   scored (>= 20 NP-DCVs, >= 5 sites): 6166 of 6595 measured (core 6157); expected per neuron median 36406.00 [IQR 17604.75-72282.75] (= median 20.72 [IQR 20.58-21.00] x observed)
+     ok neurons: null draws per neuron median 108130.50 [IQR 55549.25-205893.25]; SWC nodes with imputed radius 2.7 [IQR 2.2-3.2]%; run time per neuron median 0.61 [IQR 0.34-1.19] s
+     axon   scored (>= 20 NP-DCVs, >= 5 sites): 6206 of 6595 measured (core 6197); expected per neuron median 36871.00 [IQR 17693.00-72317.25] (= median 20.73 [IQR 20.59-21.00] x observed)
             relative SE of the expected share: AZ median 0.03 [IQR 0.02-0.04]; peri median 0.00 [IQR 0.00-0.01]; extra median 0.01 [IQR 0.00-0.01]; share of scored with all three < 5%: 100.0%; AZ 0.1 um median 0.07 [IQR 0.05-0.11]
-            cable with imputed SWC radius 3.5%
-            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 322 (core 318)
-     arbour scored (>= 20 NP-DCVs, >= 5 sites): 6344 of 6595 measured (core 6287); expected per neuron median 91410.50 [IQR 48257.00-172403.75] (= median 37.45 [IQR 32.47-44.79] x observed)
+            cable with imputed SWC radius 2.8%
+            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 287 (core 283)
+     arbour scored (>= 20 NP-DCVs, >= 5 sites): 6392 of 6595 measured (core 6332); expected per neuron median 93510.50 [IQR 48935.00-174165.75] (= median 37.80 [IQR 32.64-45.12] x observed)
             relative SE of the expected share: AZ median 0.02 [IQR 0.02-0.03]; peri median 0.00 [IQR 0.00-0.01]; extra median 0.00 [IQR 0.00-0.00]; share of scored with all three < 5%: 100.0%; AZ 0.1 um median 0.06 [IQR 0.04-0.08]
-            cable with imputed SWC radius 3.2%
-            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 248 (core 223, core_few_presynapses 6, descending 16)
-  BANC: 6948 cohort neurons; status lt5 presynapse rows 130; no cable outside soma 1; no swc 74; ok 6743
-     ok neurons: null draws per neuron median 124623.00 [IQR 62209.00-274091.00]; SWC nodes with imputed radius 0.0 [IQR 0.0-0.0]%; run time per neuron median 1.40 [IQR 0.74-2.95] s
-     axon   scored (>= 20 NP-DCVs, >= 5 sites): 6017 of 6331 measured (core 4574); expected per neuron median 26287.00 [IQR 11648.00-61755.00] (= median 20.79 [IQR 20.60-21.08] x observed)
+            cable with imputed SWC radius 2.5%
+            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 201 (core 179, core_few_presynapses 6, descending 16)
+  BANC: 6942 cohort neurons; status lt5 presynapse rows 128; no cable outside soma 1; no swc 24; ok 6789
+     ok neurons: null draws per neuron median 172753.00 [IQR 81940.00-358348.00]; SWC nodes with imputed radius 0.0 [IQR 0.0-0.0]%; run time per neuron median 1.39 [IQR 0.70-2.86] s
+     axon   scored (>= 20 NP-DCVs, >= 5 sites): 6047 of 6372 measured (core 4621); expected per neuron median 21616.00 [IQR 9216.00-50332.50] (= median 20.88 [IQR 20.69-21.18] x observed)
             relative SE of the expected share: AZ median 0.02 [IQR 0.01-0.03]; peri median 0.01 [IQR 0.00-0.01]; extra median 0.01 [IQR 0.00-0.01]; share of scored with all three < 5%: 100.0%; AZ 0.1 um median 0.05 [IQR 0.03-0.08]
             cable with imputed SWC radius 0.0%
-            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 212 (core 160, core_few_presynapses 1, other 2, vnc_intrinsic 49)
-     arbour scored (>= 20 NP-DCVs, >= 5 sites): 6107 of 6331 measured (core 4632); expected per neuron median 74828.00 [IQR 36979.50-152958.00] (= median 34.97 [IQR 28.86-43.02] x observed)
-            relative SE of the expected share: AZ median 0.02 [IQR 0.01-0.03]; peri median 0.01 [IQR 0.00-0.01]; extra median 0.00 [IQR 0.00-0.00]; share of scored with all three < 5%: 100.0%; AZ 0.1 um median 0.04 [IQR 0.03-0.06]
+            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 225 (core 157, vnc_intrinsic 68)
+     arbour scored (>= 20 NP-DCVs, >= 5 sites): 6130 of 6372 measured (core 4674); expected per neuron median 65067.50 [IQR 31425.25-130785.50] (= median 37.76 [IQR 30.98-46.88] x observed)
+            relative SE of the expected share: AZ median 0.02 [IQR 0.01-0.02]; peri median 0.01 [IQR 0.00-0.01]; extra median 0.00 [IQR 0.00-0.00]; share of scored with all three < 5%: 100.0%; AZ 0.1 um median 0.04 [IQR 0.03-0.06]
             cable with imputed SWC radius 0.0%
-            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 220 (core 165, core_few_presynapses 27, vnc_intrinsic 28)
+            removed by the expected-count floor (< 5 expected NP-DCVs in a band): 237 (core 163, core_few_presynapses 26, vnc_intrinsic 48)
 
 == PER NEURON, core, T-bar medoid, uniform-volume null: expected share (e) and O/E
-  BANC axon   n 4574
-     az     e median 0.08 [IQR 0.06-0.11]   O/E median 3.10 [IQR 2.36-3.95]   > 1 in 99.7%
-     peri   e median 0.41 [IQR 0.35-0.48]   O/E median 1.56 [IQR 1.32-1.85]   > 1 in 97.9%
-     extra  e median 0.50 [IQR 0.41-0.58]   O/E median 0.17 [IQR 0.13-0.24]   > 1 in 0.1%
-     near   e median 0.50 [IQR 0.42-0.59]   O/E median 1.83 [IQR 1.54-2.15]   > 1 in 99.9%
-     az100  e median 0.01 [IQR 0.01-0.02]   O/E median 3.13 [IQR 2.32-4.14]   > 1 in 98.6%
-     az300  e median 0.17 [IQR 0.13-0.23]   O/E median 2.91 [IQR 2.09-3.66]   > 1 in 99.9%
-     AZ concentration (O/E az / O/E peri) median 1.95 [IQR 1.58-2.39]; > 1 in 97.7%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
-  BANC arbour n 4632
-     az     e median 0.05 [IQR 0.04-0.06]   O/E median 4.64 [IQR 3.68-5.85]   > 1 in 100.0%
-     peri   e median 0.27 [IQR 0.22-0.32]   O/E median 2.17 [IQR 1.84-2.59]   > 1 in 100.0%
-     extra  e median 0.68 [IQR 0.62-0.74]   O/E median 0.26 [IQR 0.21-0.33]   > 1 in 0.0%
-     near   e median 0.32 [IQR 0.26-0.38]   O/E median 2.56 [IQR 2.18-3.02]   > 1 in 100.0%
-     az100  e median 0.01 [IQR 0.01-0.01]   O/E median 4.69 [IQR 3.62-6.12]   > 1 in 99.9%
-     az300  e median 0.10 [IQR 0.08-0.13]   O/E median 4.27 [IQR 3.36-5.34]   > 1 in 100.0%
-     AZ concentration (O/E az / O/E peri) median 2.12 [IQR 1.74-2.58]; > 1 in 99.4%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
-  FAFB axon   n 6157
-     az     e median 0.04 [IQR 0.03-0.05]   O/E median 1.75 [IQR 1.33-2.37]   > 1 in 93.4%
-     peri   e median 0.58 [IQR 0.51-0.64]   O/E median 1.35 [IQR 1.23-1.48]   > 1 in 98.9%
-     extra  e median 0.38 [IQR 0.31-0.45]   O/E median 0.36 [IQR 0.28-0.47]   > 1 in 0.1%
-     near   e median 0.62 [IQR 0.55-0.69]   O/E median 1.38 [IQR 1.27-1.52]   > 1 in 99.9%
-     az100  e median 0.01 [IQR 0.00-0.01]   O/E median 0.98 [IQR 0.53-1.87]   > 1 in 49.2%
-     az300  e median 0.10 [IQR 0.08-0.13]   O/E median 2.01 [IQR 1.70-2.41]   > 1 in 99.7%
-     AZ concentration (O/E az / O/E peri) median 1.25 [IQR 0.97-1.76]; > 1 in 71.4%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
-  FAFB arbour n 6287
-     az     e median 0.02 [IQR 0.02-0.03]   O/E median 2.89 [IQR 2.17-3.89]   > 1 in 99.8%
-     peri   e median 0.35 [IQR 0.30-0.40]   O/E median 2.03 [IQR 1.77-2.35]   > 1 in 99.9%
-     extra  e median 0.63 [IQR 0.57-0.69]   O/E median 0.35 [IQR 0.28-0.43]   > 1 in 0.1%
-     near   e median 0.37 [IQR 0.31-0.43]   O/E median 2.09 [IQR 1.84-2.41]   > 1 in 99.9%
-     az100  e median 0.00 [IQR 0.00-0.00]   O/E median 1.75 [IQR 0.97-3.11]   > 1 in 73.6%
-     az300  e median 0.06 [IQR 0.05-0.07]   O/E median 3.19 [IQR 2.64-3.88]   > 1 in 100.0%
-     AZ concentration (O/E az / O/E peri) median 1.39 [IQR 1.05-1.95]; > 1 in 78.9%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
+  BANC axon   n 4621
+     az     e median 0.11 [IQR 0.09-0.14]   O/E median 2.30 [IQR 1.91-2.83]   > 1 in 99.6%
+     peri   e median 0.46 [IQR 0.39-0.52]   O/E median 1.40 [IQR 1.23-1.64]   > 1 in 97.1%
+     extra  e median 0.42 [IQR 0.34-0.50]   O/E median 0.18 [IQR 0.14-0.25]   > 1 in 0.1%
+     near   e median 0.58 [IQR 0.50-0.66]   O/E median 1.58 [IQR 1.40-1.82]   > 1 in 99.9%
+     az100  e median 0.02 [IQR 0.01-0.03]   O/E median 2.42 [IQR 1.86-3.18]   > 1 in 97.3%
+     az300  e median 0.24 [IQR 0.19-0.29]   O/E median 2.06 [IQR 1.75-2.47]   > 1 in 99.9%
+     AZ concentration (O/E az / O/E peri) median 1.63 [IQR 1.34-1.93]; > 1 in 95.9%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
+  BANC arbour n 4674
+     az     e median 0.06 [IQR 0.05-0.07]   O/E median 3.78 [IQR 3.14-4.67]   > 1 in 100.0%
+     peri   e median 0.28 [IQR 0.23-0.33]   O/E median 2.08 [IQR 1.76-2.52]   > 1 in 99.9%
+     extra  e median 0.66 [IQR 0.59-0.72]   O/E median 0.26 [IQR 0.21-0.33]   > 1 in 0.0%
+     near   e median 0.34 [IQR 0.28-0.41]   O/E median 2.39 [IQR 2.05-2.86]   > 1 in 100.0%
+     az100  e median 0.01 [IQR 0.01-0.01]   O/E median 4.00 [IQR 3.17-5.13]   > 1 in 100.0%
+     az300  e median 0.13 [IQR 0.10-0.16]   O/E median 3.36 [IQR 2.83-4.09]   > 1 in 100.0%
+     AZ concentration (O/E az / O/E peri) median 1.81 [IQR 1.52-2.14]; > 1 in 98.8%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
+  FAFB axon   n 6197
+     az     e median 0.04 [IQR 0.03-0.05]   O/E median 1.89 [IQR 1.44-2.56]   > 1 in 96.0%
+     peri   e median 0.58 [IQR 0.51-0.64]   O/E median 1.35 [IQR 1.24-1.49]   > 1 in 98.9%
+     extra  e median 0.38 [IQR 0.32-0.46]   O/E median 0.35 [IQR 0.26-0.45]   > 1 in 0.1%
+     near   e median 0.62 [IQR 0.54-0.68]   O/E median 1.39 [IQR 1.28-1.54]   > 1 in 99.9%
+     az100  e median 0.01 [IQR 0.00-0.01]   O/E median 1.12 [IQR 0.63-2.05]   > 1 in 55.0%
+     az300  e median 0.10 [IQR 0.08-0.13]   O/E median 2.09 [IQR 1.78-2.52]   > 1 in 99.8%
+     AZ concentration (O/E az / O/E peri) median 1.35 [IQR 1.04-1.88]; > 1 in 78.2%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
+  FAFB arbour n 6332
+     az     e median 0.02 [IQR 0.02-0.03]   O/E median 3.13 [IQR 2.37-4.21]   > 1 in 99.9%
+     peri   e median 0.34 [IQR 0.29-0.40]   O/E median 2.07 [IQR 1.78-2.39]   > 1 in 99.9%
+     extra  e median 0.63 [IQR 0.57-0.69]   O/E median 0.33 [IQR 0.26-0.41]   > 1 in 0.0%
+     near   e median 0.37 [IQR 0.31-0.43]   O/E median 2.13 [IQR 1.87-2.45]   > 1 in 100.0%
+     az100  e median 0.00 [IQR 0.00-0.00]   O/E median 1.99 [IQR 1.16-3.49]   > 1 in 80.3%
+     az300  e median 0.06 [IQR 0.05-0.07]   O/E median 3.36 [IQR 2.79-4.09]   > 1 in 100.0%
+     AZ concentration (O/E az / O/E peri) median 1.49 [IQR 1.12-2.08]; > 1 in 84.4%; AZ O/E = 0 (no NP-DCV within 0.2 um) in 0
 
 == TYPES (core, >= 1 scored neurons), T-bar medoid, uniform-volume null: type-median O/E
-  BANC axon   1244 core types
-     az      type medians median 3.07 [IQR 2.54-3.69]; 99.8% of types > 1; CI above 1: 979; CI below 1: 0
-     peri    type medians median 1.55 [IQR 1.37-1.78]; 99.9% of types > 1; CI above 1: 951; CI below 1: 0
-     extra   type medians median 0.18 [IQR 0.14-0.23]; 0.0% of types > 1; CI above 1: 0; CI below 1: 981
-     near    type medians median 1.83 [IQR 1.61-2.07]; 100.0% of types > 1; CI above 1: 981; CI below 1: 0
-     azconc  type medians median 1.93 [IQR 1.66-2.28]; 99.0% of types > 1; CI above 1: 942; CI below 1: 0
-     az100   type medians median 3.10 [IQR 2.48-3.82]; 99.3% of types > 1; CI above 1: n/a; CI below 1: n/a
-     az300   type medians median 2.85 [IQR 2.32-3.40]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
-  BANC arbour 1247 core types
-     az      type medians median 4.60 [IQR 3.84-5.54]; 100.0% of types > 1; CI above 1: 986; CI below 1: 0
-     peri    type medians median 2.13 [IQR 1.87-2.47]; 99.9% of types > 1; CI above 1: 986; CI below 1: 0
-     extra   type medians median 0.26 [IQR 0.21-0.32]; 0.1% of types > 1; CI above 1: 0; CI below 1: 986
-     near    type medians median 2.51 [IQR 2.22-2.89]; 99.9% of types > 1; CI above 1: 986; CI below 1: 0
-     azconc  type medians median 2.13 [IQR 1.83-2.51]; 99.8% of types > 1; CI above 1: 974; CI below 1: 0
-     az100   type medians median 4.71 [IQR 3.80-5.71]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
-     az300   type medians median 4.27 [IQR 3.56-5.04]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
-  FAFB axon   1614 core types
-     az      type medians median 1.75 [IQR 1.35-2.33]; 95.5% of types > 1; CI above 1: 1266; CI below 1: 23
-     peri    type medians median 1.36 [IQR 1.26-1.48]; 99.8% of types > 1; CI above 1: 1432; CI below 1: 1
-     extra   type medians median 0.36 [IQR 0.29-0.45]; 0.0% of types > 1; CI above 1: 0; CI below 1: 1449
-     near    type medians median 1.39 [IQR 1.29-1.52]; 100.0% of types > 1; CI above 1: 1449; CI below 1: 0
-     azconc  type medians median 1.24 [IQR 0.98-1.71]; 72.7% of types > 1; CI above 1: 810; CI below 1: 231
-     az100   type medians median 0.99 [IQR 0.58-1.85]; 49.6% of types > 1; CI above 1: n/a; CI below 1: n/a
-     az300   type medians median 2.01 [IQR 1.73-2.39]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
-  FAFB arbour 1618 core types
-     az      type medians median 2.91 [IQR 2.25-3.83]; 100.0% of types > 1; CI above 1: 1450; CI below 1: 0
-     peri    type medians median 2.05 [IQR 1.82-2.31]; 99.9% of types > 1; CI above 1: 1452; CI below 1: 0
-     extra   type medians median 0.34 [IQR 0.28-0.41]; 0.1% of types > 1; CI above 1: 0; CI below 1: 1452
-     near    type medians median 2.11 [IQR 1.90-2.37]; 99.9% of types > 1; CI above 1: 1452; CI below 1: 0
-     azconc  type medians median 1.38 [IQR 1.06-1.91]; 80.6% of types > 1; CI above 1: 979; CI below 1: 160
-     az100   type medians median 1.77 [IQR 1.02-3.06]; 76.1% of types > 1; CI above 1: n/a; CI below 1: n/a
-     az300   type medians median 3.21 [IQR 2.73-3.87]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+  BANC axon   1246 core types
+     az      type medians median 2.26 [IQR 1.94-2.69]; 99.8% of types > 1; CI above 1: 1004; CI below 1: 0
+     peri    type medians median 1.39 [IQR 1.26-1.59]; 98.8% of types > 1; CI above 1: 967; CI below 1: 4
+     extra   type medians median 0.19 [IQR 0.15-0.24]; 0.1% of types > 1; CI above 1: 0; CI below 1: 1009
+     near    type medians median 1.57 [IQR 1.43-1.77]; 99.9% of types > 1; CI above 1: 1009; CI below 1: 0
+     azconc  type medians median 1.62 [IQR 1.39-1.87]; 97.6% of types > 1; CI above 1: 924; CI below 1: 3
+     az100   type medians median 2.42 [IQR 1.95-2.96]; 99.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+     az300   type medians median 2.03 [IQR 1.78-2.36]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+  BANC arbour 1252 core types
+     az      type medians median 3.70 [IQR 3.19-4.40]; 100.0% of types > 1; CI above 1: 1015; CI below 1: 0
+     peri    type medians median 2.05 [IQR 1.73-2.40]; 99.8% of types > 1; CI above 1: 1014; CI below 1: 0
+     extra   type medians median 0.26 [IQR 0.21-0.32]; 0.0% of types > 1; CI above 1: 0; CI below 1: 1014
+     near    type medians median 2.36 [IQR 2.03-2.76]; 100.0% of types > 1; CI above 1: 1014; CI below 1: 0
+     azconc  type medians median 1.84 [IQR 1.59-2.10]; 99.4% of types > 1; CI above 1: 988; CI below 1: 0
+     az100   type medians median 3.90 [IQR 3.31-4.77]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+     az300   type medians median 3.31 [IQR 2.85-3.89]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+  FAFB axon   1615 core types
+     az      type medians median 1.88 [IQR 1.46-2.53]; 98.1% of types > 1; CI above 1: 1330; CI below 1: 6
+     peri    type medians median 1.37 [IQR 1.27-1.49]; 99.7% of types > 1; CI above 1: 1435; CI below 1: 2
+     extra   type medians median 0.34 [IQR 0.27-0.43]; 0.0% of types > 1; CI above 1: 0; CI below 1: 1452
+     near    type medians median 1.40 [IQR 1.31-1.53]; 100.0% of types > 1; CI above 1: 1452; CI below 1: 0
+     azconc  type medians median 1.33 [IQR 1.04-1.82]; 80.0% of types > 1; CI above 1: 935; CI below 1: 151
+     az100   type medians median 1.13 [IQR 0.68-2.04]; 56.0% of types > 1; CI above 1: n/a; CI below 1: n/a
+     az300   type medians median 2.09 [IQR 1.81-2.49]; 99.9% of types > 1; CI above 1: n/a; CI below 1: n/a
+  FAFB arbour 1619 core types
+     az      type medians median 3.12 [IQR 2.45-4.17]; 100.0% of types > 1; CI above 1: 1452; CI below 1: 0
+     peri    type medians median 2.07 [IQR 1.85-2.33]; 99.9% of types > 1; CI above 1: 1452; CI below 1: 0
+     extra   type medians median 0.32 [IQR 0.26-0.39]; 0.1% of types > 1; CI above 1: 0; CI below 1: 1452
+     near    type medians median 2.15 [IQR 1.93-2.40]; 99.9% of types > 1; CI above 1: 1452; CI below 1: 0
+     azconc  type medians median 1.46 [IQR 1.14-2.04]; 86.7% of types > 1; CI above 1: 1076; CI below 1: 107
+     az100   type medians median 2.00 [IQR 1.23-3.45]; 83.6% of types > 1; CI above 1: n/a; CI below 1: n/a
+     az300   type medians median 3.37 [IQR 2.87-4.07]; 100.0% of types > 1; CI above 1: n/a; CI below 1: n/a
 
 == SENSITIVITY: type-median O/E by null and site reference (core types)
-  BANC axon   az      primary median 3.07 | site/len_disk median 3.83, rho vs primary +0.90 | site/len_axis median 3.53, rho vs primary +0.86 | row/vol median 3.05, rho vs primary +0.99
-  BANC axon   peri    primary median 1.55 | site/len_disk median 1.68, rho vs primary +0.94 | site/len_axis median 1.61, rho vs primary +0.89 | row/vol median 1.47, rho vs primary +0.98
-  BANC axon   extra   primary median 0.18 | site/len_disk median 0.16, rho vs primary +0.98 | site/len_axis median 0.17, rho vs primary +0.96 | row/vol median 0.17, rho vs primary +1.00
-  BANC axon   azconc  primary median 1.93 | site/len_disk median 2.23, rho vs primary +0.93 | site/len_axis median 2.14, rho vs primary +0.89 | row/vol median 2.05, rho vs primary +0.98
-  BANC arbour az      primary median 4.60 | site/len_disk median 6.63, rho vs primary +0.81 | site/len_axis median 5.98, rho vs primary +0.77 | row/vol median 4.60, rho vs primary +0.99
-  BANC arbour peri    primary median 2.13 | site/len_disk median 2.54, rho vs primary +0.88 | site/len_axis median 2.47, rho vs primary +0.85 | row/vol median 2.01, rho vs primary +0.99
-  BANC arbour extra   primary median 0.26 | site/len_disk median 0.24, rho vs primary +0.98 | site/len_axis median 0.24, rho vs primary +0.98 | row/vol median 0.26, rho vs primary +1.00
-  BANC arbour azconc  primary median 2.13 | site/len_disk median 2.55, rho vs primary +0.93 | site/len_axis median 2.43, rho vs primary +0.90 | row/vol median 2.26, rho vs primary +0.98
-  FAFB axon   az      primary median 1.75 | site/len_disk median 4.45, rho vs primary +0.88 | site/len_axis median 5.20, rho vs primary +0.79 | row/vol median 1.79, rho vs primary +0.99
-  FAFB axon   peri    primary median 1.36 | site/len_disk median 2.76, rho vs primary +0.85 | site/len_axis median 2.60, rho vs primary +0.82 | row/vol median 1.34, rho vs primary +1.00
-  FAFB axon   extra   primary median 0.36 | site/len_disk median 0.20, rho vs primary +0.90 | site/len_axis median 0.20, rho vs primary +0.90 | row/vol median 0.36, rho vs primary +1.00
-  FAFB axon   azconc  primary median 1.24 | site/len_disk median 1.55, rho vs primary +0.95 | site/len_axis median 1.89, rho vs primary +0.84 | row/vol median 1.29, rho vs primary +0.99
-  FAFB arbour az      primary median 2.91 | site/len_disk median 9.32, rho vs primary +0.86 | site/len_axis median 10.04, rho vs primary +0.78 | row/vol median 2.96, rho vs primary +0.99
-  FAFB arbour peri    primary median 2.05 | site/len_disk median 5.39, rho vs primary +0.81 | site/len_axis median 5.06, rho vs primary +0.79 | row/vol median 2.02, rho vs primary +1.00
-  FAFB arbour extra   primary median 0.34 | site/len_disk median 0.24, rho vs primary +0.95 | site/len_axis median 0.25, rho vs primary +0.95 | row/vol median 0.34, rho vs primary +1.00
-  FAFB arbour azconc  primary median 1.38 | site/len_disk median 1.69, rho vs primary +0.96 | site/len_axis median 1.93, rho vs primary +0.88 | row/vol median 1.43, rho vs primary +1.00
-  BANC axon   AZ cut: 0.2 um median 3.07; 0.1 um median 3.10 (rho +0.84); 0.3 um median 2.85 (rho +0.94)
-  BANC arbour AZ cut: 0.2 um median 4.60; 0.1 um median 4.71 (rho +0.87); 0.3 um median 4.27 (rho +0.96)
-  FAFB axon   AZ cut: 0.2 um median 1.75; 0.1 um median 0.99 (rho +0.89); 0.3 um median 2.01 (rho +0.92)
-  FAFB arbour AZ cut: 0.2 um median 2.91; 0.1 um median 1.77 (rho +0.88); 0.3 um median 3.21 (rho +0.90)
+  BANC axon   az      primary median 2.26 | site/len_disk median 2.89, rho vs primary +0.88 | site/len_axis median 2.75, rho vs primary +0.85 | row/vol median 2.26, rho vs primary +0.99
+  BANC axon   peri    primary median 1.39 | site/len_disk median 1.47, rho vs primary +0.96 | site/len_axis median 1.41, rho vs primary +0.90 | row/vol median 1.33, rho vs primary +0.99
+  BANC axon   extra   primary median 0.19 | site/len_disk median 0.16, rho vs primary +0.97 | site/len_axis median 0.17, rho vs primary +0.95 | row/vol median 0.18, rho vs primary +1.00
+  BANC axon   azconc  primary median 1.62 | site/len_disk median 1.95, rho vs primary +0.90 | site/len_axis median 1.94, rho vs primary +0.90 | row/vol median 1.69, rho vs primary +0.97
+  BANC arbour az      primary median 3.70 | site/len_disk median 4.75, rho vs primary +0.89 | site/len_axis median 4.44, rho vs primary +0.86 | row/vol median 3.73, rho vs primary +0.99
+  BANC arbour peri    primary median 2.05 | site/len_disk median 2.18, rho vs primary +0.97 | site/len_axis median 2.08, rho vs primary +0.94 | row/vol median 1.95, rho vs primary +0.99
+  BANC arbour extra   primary median 0.26 | site/len_disk median 0.25, rho vs primary +0.99 | site/len_axis median 0.25, rho vs primary +0.98 | row/vol median 0.26, rho vs primary +1.00
+  BANC arbour azconc  primary median 1.84 | site/len_disk median 2.19, rho vs primary +0.90 | site/len_axis median 2.14, rho vs primary +0.91 | row/vol median 1.93, rho vs primary +0.98
+  FAFB axon   az      primary median 1.88 | site/len_disk median 4.84, rho vs primary +0.89 | site/len_axis median 5.68, rho vs primary +0.77 | row/vol median 1.92, rho vs primary +0.99
+  FAFB axon   peri    primary median 1.37 | site/len_disk median 2.83, rho vs primary +0.85 | site/len_axis median 2.63, rho vs primary +0.82 | row/vol median 1.35, rho vs primary +0.99
+  FAFB axon   extra   primary median 0.34 | site/len_disk median 0.19, rho vs primary +0.91 | site/len_axis median 0.19, rho vs primary +0.90 | row/vol median 0.34, rho vs primary +1.00
+  FAFB axon   azconc  primary median 1.33 | site/len_disk median 1.66, rho vs primary +0.95 | site/len_axis median 2.06, rho vs primary +0.82 | row/vol median 1.37, rho vs primary +0.99
+  FAFB arbour az      primary median 3.12 | site/len_disk median 10.13, rho vs primary +0.84 | site/len_axis median 11.05, rho vs primary +0.75 | row/vol median 3.17, rho vs primary +1.00
+  FAFB arbour peri    primary median 2.07 | site/len_disk median 5.51, rho vs primary +0.81 | site/len_axis median 5.14, rho vs primary +0.80 | row/vol median 2.04, rho vs primary +1.00
+  FAFB arbour extra   primary median 0.32 | site/len_disk median 0.23, rho vs primary +0.95 | site/len_axis median 0.24, rho vs primary +0.95 | row/vol median 0.32, rho vs primary +1.00
+  FAFB arbour azconc  primary median 1.46 | site/len_disk median 1.79, rho vs primary +0.96 | site/len_axis median 2.08, rho vs primary +0.86 | row/vol median 1.52, rho vs primary +1.00
+  BANC axon   AZ cut: 0.2 um median 2.26; 0.1 um median 2.42 (rho +0.85); 0.3 um median 2.03 (rho +0.93)
+  BANC arbour AZ cut: 0.2 um median 3.70; 0.1 um median 3.90 (rho +0.84); 0.3 um median 3.31 (rho +0.95)
+  FAFB axon   AZ cut: 0.2 um median 1.88; 0.1 um median 1.13 (rho +0.90); 0.3 um median 2.09 (rho +0.93)
+  FAFB arbour AZ cut: 0.2 um median 3.12; 0.1 um median 2.00 (rho +0.89); 0.3 um median 3.37 (rho +0.91)
 
 == NAMED TYPES (FAFB and BANC; BANC by fafb_cell_type where it is the cell type), type median [95% CI], core percentile
   BANC axon
-     s-LNv    core            n  10  AZ  2.45 [ 2.00,  3.82] p 22 | peri  1.55 [ 1.30,  1.69] p 50 | extra  0.30 [ 0.27,  0.36] p 92 | AZ conc  1.68 p 27
-     l-LNv    core            n   6  AZ  5.56 [ 5.02,  7.48] p 97 | peri  2.89 [ 2.69,  3.84] p100 | extra  0.36 [ 0.29,  0.38] p 96 | AZ conc  1.94 p 51
-     DN1a     core            n   4  AZ  1.59 [ 1.34,  2.15] p  2 | peri  1.44 [ 1.22,  1.56] p 35 | extra  0.42 [ 0.30,  0.58] p 98 | AZ conc  1.13 p  2
-     DN1pA    core            n   9  AZ  1.82 [ 1.37,  3.33] p  5 | peri  1.52 [ 1.29,  2.13] p 46 | extra  0.40 [ 0.31,  0.50] p 98 | AZ conc  1.27 p  6
-     EL       core            n  15  AZ  3.98 [ 2.91,  5.72] p 83 | peri  1.41 [ 1.26,  1.70] p 31 | extra  0.72 [ 0.68,  0.87] p100 | AZ conc  2.69 p 91
-     EPG      core            n  44  AZ  3.04 [ 2.76,  3.48] p 49 | peri  1.07 [ 0.94,  1.21] p  1 | extra  0.10 [ 0.06,  0.12] p  7 | AZ conc  2.98 p 96
+     s-LNv    core            n  10  AZ  1.96 [ 1.76,  2.38] p 27 | peri  1.24 [ 1.15,  1.50] p 22 | extra  0.36 [ 0.31,  0.41] p 94 | AZ conc  1.58 p 46
+     l-LNv    core            n   6  AZ  4.21 [ 3.37,  7.60] p 98 | peri  2.16 [ 1.82,  3.99] p 98 | extra  0.41 [ 0.33,  0.45] p 97 | AZ conc  1.87 p 75
+     DN1a     core            n   4  AZ  1.48 [ 1.37,  2.72] p  3 | peri  1.32 [ 1.22,  2.14] p 36 | extra  0.45 [ 0.26,  0.55] p 98 | AZ conc  1.17 p  7
+     DN1pA    core            n   9  AZ  1.65 [ 1.44,  2.75] p  8 | peri  1.38 [ 1.34,  1.90] p 48 | extra  0.43 [ 0.29,  0.48] p 97 | AZ conc  1.17 p  8
+     EL       core            n  18  AZ  2.91 [ 2.38,  3.74] p 85 | peri  1.32 [ 1.26,  1.45] p 35 | extra  0.75 [ 0.72,  0.79] p100 | AZ conc  2.09 p 88
+     EPG      core            n  44  AZ  2.43 [ 2.36,  2.56] p 60 | peri  0.94 [ 0.90,  0.98] p  0 | extra  0.10 [ 0.07,  0.13] p  3 | AZ conc  2.70 p 98
      CB1508   not scored on axon
-     FB7J     core            n   5  AZ  2.72 [ 2.28,  4.67] p 33 | peri  1.97 [ 1.51,  2.31] p 89 | extra  0.18 [ 0.13,  0.34] p 55 | AZ conc  1.56 p 19
-     CB1215   core            n   4  AZ  2.91 [ 2.01,  3.11] p 42 | peri  1.47 [ 1.11,  1.86] p 38 | extra  0.17 [ 0.12,  0.20] p 44 | AZ conc  1.91 p 48
-     SMP540   core            n   5  AZ  2.26 [ 1.30,  2.77] p 16 | peri  1.92 [ 1.32,  2.26] p 86 | extra  0.19 [ 0.17,  0.35] p 60 | AZ conc  1.16 p  3
-     DNc01    descending      n   2  AZ  8.71 [ 7.94,  9.47] p100 | peri  2.88 [ 2.68,  3.08] p100 | extra  0.68 [ 0.66,  0.71] p100 | AZ conc  3.02 p 96
-     DNc02    descending      n   2  AZ  5.27 [ 2.47,  8.06] p 96 | peri  2.55 [ 2.43,  2.67] p 99 | extra  0.61 [ 0.55,  0.68] p 99 | AZ conc  2.02 p 57
-     group descending       46 types: median type O/E AZ 4.53, peri 2.16, extra 0.18
+     FB7J     core            n   5  AZ  3.16 [ 2.60,  3.63] p 89 | peri  1.69 [ 1.41,  2.08] p 83 | extra  0.25 [ 0.14,  0.26] p 78 | AZ conc  2.00 p 85
+     CB1215   core            n   5  AZ  2.61 [ 1.89,  3.55] p 71 | peri  1.57 [ 1.15,  1.65] p 73 | extra  0.15 [ 0.12,  0.18] p 25 | AZ conc  1.78 p 68
+     SMP540   core            n   5  AZ  1.50 [ 1.40,  1.87] p  4 | peri  1.44 [ 1.28,  1.60] p 58 | extra  0.22 [ 0.22,  0.28] p 68 | AZ conc  1.11 p  5
+     DNc01    descending      n   2  AZ  3.51 [ 3.02,  3.99] p 94 | peri  2.48 [ 2.08,  2.87] p 99 | extra  0.68 [ 0.68,  0.69] p 99 | AZ conc  1.42 p 28
+     DNc02    descending      n   2  AZ  3.84 [ 2.67,  5.01] p 97 | peri  2.97 [ 2.70,  3.24] p100 | extra  0.60 [ 0.53,  0.67] p 99 | AZ conc  1.27 p 13
+     group descending       46 types: median type O/E AZ 3.05, peri 1.79, extra 0.21
   BANC arbour
-     s-LNv    core            n  10  AZ  3.24 [ 2.69,  4.05] p 10 | peri  1.76 [ 1.55,  1.92] p 17 | extra  0.54 [ 0.47,  0.56] p 98 | AZ conc  1.84 p 26
-     l-LNv    core            n   6  AZ  5.86 [ 5.51,  9.47] p 81 | peri  3.02 [ 2.83,  4.38] p 94 | extra  0.44 [ 0.41,  0.46] p 94 | AZ conc  1.96 p 35
-     DN1a     core            n   4  AZ  1.84 [ 1.58,  2.65] p  0 | peri  1.56 [ 1.36,  1.67] p  7 | extra  0.47 [ 0.41,  0.56] p 96 | AZ conc  1.26 p  2
-     DN1pA    core            n   9  AZ  2.05 [ 1.80,  3.56] p  0 | peri  1.73 [ 1.36,  2.33] p 15 | extra  0.58 [ 0.52,  0.67] p 99 | AZ conc  1.46 p  5
-     EL       core            n  16  AZ  6.25 [ 3.74,  7.37] p 87 | peri  1.89 [ 1.69,  2.25] p 26 | extra  0.70 [ 0.66,  0.72] p100 | AZ conc  2.71 p 84
-     EPG      core            n  45  AZ  7.27 [ 5.13,  8.29] p 95 | peri  1.50 [ 1.44,  1.54] p  6 | extra  0.23 [ 0.22,  0.24] p 36 | AZ conc  4.67 p100
+     s-LNv    core            n  10  AZ  2.75 [ 2.61,  2.89] p 10 | peri  1.62 [ 1.57,  1.89] p 15 | extra  0.52 [ 0.47,  0.55] p 97 | AZ conc  1.73 p 38
+     l-LNv    core            n   6  AZ  5.02 [ 3.80,  8.06] p 88 | peri  2.49 [ 2.26,  4.38] p 80 | extra  0.46 [ 0.44,  0.49] p 96 | AZ conc  1.87 p 54
+     DN1a     core            n   4  AZ  1.78 [ 1.60,  3.28] p  0 | peri  1.54 [ 1.37,  2.39] p 11 | extra  0.45 [ 0.34,  0.53] p 95 | AZ conc  1.25 p  5
+     DN1pA    core            n   9  AZ  1.97 [ 1.76,  2.99] p  1 | peri  1.70 [ 1.39,  2.30] p 22 | extra  0.59 [ 0.55,  0.61] p 98 | AZ conc  1.21 p  4
+     EL       core            n  18  AZ  3.76 [ 3.60,  4.18] p 53 | peri  1.71 [ 1.54,  1.83] p 23 | extra  0.73 [ 0.70,  0.75] p100 | AZ conc  2.24 p 85
+     EPG      core            n  45  AZ  4.74 [ 4.45,  5.00] p 83 | peri  1.45 [ 1.38,  1.53] p  7 | extra  0.25 [ 0.24,  0.27] p 46 | AZ conc  3.22 p 99
      CB1508   not scored on arbour
-     FB7J     core            n   5  AZ  4.12 [ 3.60,  5.54] p 35 | peri  2.41 [ 2.26,  2.71] p 72 | extra  0.27 [ 0.20,  0.33] p 58 | AZ conc  1.69 p 16
-     CB1215   core            n   4  AZ  3.95 [ 3.72,  5.20] p 28 | peri  2.06 [ 1.81,  2.23] p 42 | extra  0.26 [ 0.24,  0.31] p 51 | AZ conc  2.12 p 49
-     SMP540   core            n   5  AZ  3.26 [ 2.29,  4.17] p 10 | peri  2.32 [ 1.82,  3.18] p 66 | extra  0.26 [ 0.24,  0.32] p 49 | AZ conc  1.31 p  2
-     DNc01    descending      n   2  AZ  8.71 [ 7.86,  9.55] p 99 | peri  3.01 [ 2.80,  3.22] p 93 | extra  0.66 [ 0.64,  0.69] p 99 | AZ conc  2.89 p 90
-     DNc02    descending      n   2  AZ  5.65 [ 3.78,  7.52] p 77 | peri  2.76 [ 2.65,  2.86] p 87 | extra  0.67 [ 0.66,  0.68] p 99 | AZ conc  2.08 p 46
-     group descending       46 types: median type O/E AZ 5.73, peri 2.49, extra 0.23
+     FB7J     core            n   5  AZ  3.85 [ 3.60,  4.73] p 57 | peri  2.05 [ 1.83,  2.51] p 50 | extra  0.23 [ 0.21,  0.32] p 35 | AZ conc  1.88 p 56
+     CB1215   core            n   5  AZ  3.91 [ 3.14,  4.58] p 60 | peri  2.06 [ 1.77,  2.46] p 51 | extra  0.23 [ 0.20,  0.29] p 35 | AZ conc  1.96 p 64
+     SMP540   core            n   5  AZ  2.60 [ 2.45,  2.84] p  7 | peri  2.15 [ 2.01,  2.19] p 58 | extra  0.24 [ 0.22,  0.28] p 40 | AZ conc  1.27 p  6
+     DNc01    descending      n   2  AZ  3.92 [ 3.58,  4.25] p 60 | peri  2.73 [ 2.40,  3.05] p 88 | extra  0.69 [ 0.66,  0.72] p 99 | AZ conc  1.44 p 13
+     DNc02    descending      n   2  AZ  4.47 [ 4.06,  4.89] p 77 | peri  3.05 [ 2.89,  3.22] p 95 | extra  0.67 [ 0.65,  0.69] p 99 | AZ conc  1.46 p 15
+     group descending       46 types: median type O/E AZ 4.27, peri 2.29, extra 0.28
   FAFB axon
-     s-LNv    core            n   6  AZ  4.59 [ 3.17,  4.95] p 97 | peri  1.26 [ 1.11,  1.71] p 25 | extra  0.80 [ 0.56,  0.86] p 99 | AZ conc  3.68 p 97
-     l-LNv    core            n   7  AZ  5.22 [ 3.45,  7.22] p 99 | peri  1.69 [ 1.56,  2.00] p 94 | extra  0.62 [ 0.55,  0.69] p 94 | AZ conc  3.07 p 96
-     DN1a     core            n   4  AZ  1.01 [ 0.86,  1.22] p  5 | peri  1.31 [ 1.20,  1.48] p 37 | extra  0.67 [ 0.60,  0.78] p 97 | AZ conc  0.76 p  5
-     DN1pA    core            n   7  AZ  1.36 [ 1.14,  1.88] p 26 | peri  1.19 [ 1.16,  1.26] p 11 | extra  0.69 [ 0.60,  0.76] p 97 | AZ conc  1.06 p 34
-     EL       core            n  11  AZ  3.79 [ 3.54,  4.34] p 94 | peri  1.30 [ 1.24,  1.44] p 35 | extra  0.82 [ 0.77,  0.91] p100 | AZ conc  2.86 p 95
-     EPG      core            n  37  AZ  3.59 [ 3.25,  3.75] p 93 | peri  1.06 [ 1.01,  1.17] p  1 | extra  0.46 [ 0.42,  0.50] p 75 | AZ conc  3.21 p 96
-     CB1508   core            n   7  AZ  1.30 [ 1.10,  1.76] p 21 | peri  1.31 [ 1.24,  1.40] p 37 | extra  0.32 [ 0.28,  0.43] p 35 | AZ conc  0.97 p 23
-     FB7J     core            n   3  AZ  1.66 [ 1.41,  1.80] p 45 | peri  1.53 [ 1.47,  1.62] p 82 | extra  0.27 [ 0.26,  0.38] p 17 | AZ conc  1.09 p 36
-     CB1215   core            n   4  AZ  1.60 [ 1.28,  2.02] p 41 | peri  1.54 [ 1.50,  1.65] p 83 | extra  0.27 [ 0.19,  0.30] p 20 | AZ conc  1.04 p 32
+     s-LNv    core            n   6  AZ  3.56 [ 2.39,  4.52] p 92 | peri  1.25 [ 1.11,  1.33] p 21 | extra  0.80 [ 0.68,  0.87] p 99 | AZ conc  2.87 p 94
+     l-LNv    core            n   7  AZ  5.06 [ 3.22,  6.40] p 98 | peri  1.59 [ 1.49,  1.88] p 87 | extra  0.65 [ 0.56,  0.68] p 97 | AZ conc  3.17 p 96
+     DN1a     core            n   4  AZ  1.31 [ 1.16,  1.52] p 16 | peri  1.45 [ 1.33,  1.51] p 69 | extra  0.60 [ 0.57,  0.64] p 95 | AZ conc  0.91 p 12
+     DN1pA    core            n   7  AZ  1.62 [ 1.40,  1.93] p 36 | peri  1.24 [ 1.15,  1.37] p 19 | extra  0.59 [ 0.49,  0.75] p 94 | AZ conc  1.21 p 40
+     EL       core            n  11  AZ  4.37 [ 4.06,  4.67] p 96 | peri  1.31 [ 1.23,  1.46] p 34 | extra  0.81 [ 0.78,  0.91] p 99 | AZ conc  3.50 p 97
+     EPG      core            n  37  AZ  3.70 [ 3.58,  4.68] p 93 | peri  1.07 [ 1.03,  1.18] p  2 | extra  0.40 [ 0.38,  0.48] p 69 | AZ conc  3.55 p 97
+     CB1508   core            n   7  AZ  1.39 [ 1.27,  2.03] p 20 | peri  1.30 [ 1.28,  1.43] p 32 | extra  0.35 [ 0.23,  0.42] p 52 | AZ conc  0.97 p 18
+     FB7J     core            n   3  AZ  1.87 [ 1.53,  2.24] p 50 | peri  1.54 [ 1.51,  1.78] p 82 | extra  0.24 [ 0.21,  0.31] p 14 | AZ conc  1.21 p 41
+     CB1215   core            n   4  AZ  1.76 [ 1.41,  2.00] p 44 | peri  1.52 [ 1.50,  1.58] p 79 | extra  0.28 [ 0.17,  0.29] p 28 | AZ conc  1.14 p 33
      SMP540   not scored on axon
      DNc01    not scored on axon
      DNc02    not scored on axon
   FAFB arbour
-     s-LNv    core            n   9  AZ  4.77 [ 4.20,  7.31] p 87 | peri  1.40 [ 1.16,  1.51] p  2 | extra  0.80 [ 0.78,  0.83] p 99 | AZ conc  3.75 p 97
-     l-LNv    core            n   7  AZ  5.17 [ 2.99,  7.92] p 91 | peri  2.34 [ 2.09,  2.56] p 77 | extra  0.58 [ 0.54,  0.61] p 96 | AZ conc  2.20 p 84
-     DN1a     core            n   4  AZ  1.23 [ 1.04,  1.39] p  0 | peri  1.62 [ 1.34,  1.72] p 10 | extra  0.64 [ 0.64,  0.80] p 98 | AZ conc  0.76 p  3
-     DN1pA    core            n   7  AZ  2.19 [ 1.74,  2.88] p 22 | peri  1.51 [ 1.41,  1.57] p  4 | extra  0.69 [ 0.62,  0.74] p 99 | AZ conc  1.24 p 40
-     EL       core            n  11  AZ  4.23 [ 3.93,  5.08] p 81 | peri  1.36 [ 1.25,  1.47] p  1 | extra  0.85 [ 0.81,  0.93] p100 | AZ conc  3.19 p 96
-     EPG      core            n  38  AZ  4.16 [ 3.88,  4.58] p 80 | peri  1.48 [ 1.42,  1.51] p  3 | extra  0.43 [ 0.42,  0.45] p 79 | AZ conc  2.92 p 94
-     CB1508   core            n   6  AZ  2.56 [ 2.25,  3.58] p 37 | peri  2.90 [ 2.47,  2.99] p 96 | extra  0.26 [ 0.24,  0.32] p 17 | AZ conc  0.99 p 18
-     FB7J     core            n   3  AZ  1.93 [ 1.85,  1.97] p 13 | peri  1.82 [ 1.81,  1.86] p 24 | extra  0.29 [ 0.28,  0.38] p 32 | AZ conc  1.06 p 25
-     CB1215   core            n   4  AZ  2.34 [ 2.02,  2.80] p 29 | peri  2.28 [ 2.14,  2.38] p 72 | extra  0.33 [ 0.28,  0.35] p 46 | AZ conc  1.04 p 24
+     s-LNv    core            n   9  AZ  4.47 [ 3.66,  5.54] p 81 | peri  1.51 [ 1.19,  1.61] p  4 | extra  0.77 [ 0.75,  0.84] p 99 | AZ conc  3.52 p 96
+     l-LNv    core            n   7  AZ  5.34 [ 3.33,  7.79] p 90 | peri  2.33 [ 2.10,  2.48] p 75 | extra  0.58 [ 0.54,  0.61] p 96 | AZ conc  2.45 p 86
+     DN1a     core            n   4  AZ  1.68 [ 1.62,  1.72] p  3 | peri  1.74 [ 1.63,  1.83] p 16 | extra  0.60 [ 0.57,  0.69] p 97 | AZ conc  0.98 p 12
+     DN1pA    core            n   7  AZ  2.25 [ 1.94,  3.09] p 19 | peri  1.62 [ 1.47,  1.68] p  9 | extra  0.65 [ 0.60,  0.69] p 98 | AZ conc  1.38 p 44
+     EL       core            n  11  AZ  4.97 [ 4.54,  5.59] p 86 | peri  1.35 [ 1.29,  1.46] p  1 | extra  0.87 [ 0.81,  0.90] p100 | AZ conc  3.70 p 97
+     EPG      core            n  38  AZ  4.76 [ 4.40,  4.83] p 84 | peri  1.49 [ 1.45,  1.53] p  4 | extra  0.41 [ 0.38,  0.42] p 78 | AZ conc  3.06 p 94
+     CB1508   core            n   7  AZ  2.95 [ 2.48,  4.95] p 43 | peri  2.92 [ 2.75,  3.03] p 96 | extra  0.25 [ 0.23,  0.33] p 18 | AZ conc  1.01 p 14
+     FB7J     core            n   3  AZ  2.15 [ 2.06,  2.43] p 15 | peri  1.86 [ 1.84,  2.06] p 26 | extra  0.25 [ 0.25,  0.33] p 19 | AZ conc  1.17 p 28
+     CB1215   core            n   4  AZ  2.68 [ 2.28,  2.86] p 34 | peri  2.26 [ 2.09,  2.43] p 68 | extra  0.32 [ 0.26,  0.32] p 46 | AZ conc  1.16 p 27
      SMP540   not scored on arbour
-     DNc01    descending      n   1  AZ  2.54 [   NA,    NA] p 37 | peri  1.71 [   NA,    NA] p 15 | extra  0.96 [   NA,    NA] p100 | AZ conc  1.49 p 58
-     DNc02    descending      n   1  AZ  3.58 [   NA,    NA] p 69 | peri  1.98 [   NA,    NA] p 42 | extra  0.96 [   NA,    NA] p100 | AZ conc  1.81 p 71
-     group descending       34 types: median type O/E AZ 4.98, peri 3.28, extra 0.49
+     DNc01    descending      n   1  AZ  2.62 [   NA,    NA] p 32 | peri  1.74 [   NA,    NA] p 16 | extra  0.95 [   NA,    NA] p100 | AZ conc  1.50 p 52
+     DNc02    descending      n   1  AZ  3.66 [   NA,    NA] p 66 | peri  2.03 [   NA,    NA] p 45 | extra  0.96 [   NA,    NA] p100 | AZ conc  1.80 p 67
+     group descending       34 types: median type O/E AZ 5.93, peri 3.26, extra 0.45
 
 == CORRELATIONS ACROSS CORE TYPES (Spearman of type-median O/E, 95% CI from 2,000 type bootstraps)
    Constraint: e_az O/E_az + e_peri O/E_peri + e_extra O/E_extra = 1 per neuron, so near-synaptic enrichment forces
    extrasynaptic depletion; az_conc = O/E_az / O/E_peri is the AZ axis free of that constraint.
-  BANC axon   az     vs peri   rho +0.48 [+0.43, +0.53], P = 1.3e-73, 1244 types
-  BANC axon   peri   vs extra  rho -0.17 [-0.22, -0.11], P = 3.3e-09, 1244 types
-  BANC axon   az     vs extra  rho -0.31 [-0.37, -0.25], P = 4.8e-29, 1244 types
-  BANC axon   azconc vs peri   rho -0.14 [-0.19, -0.08], P = 1.1e-06, 1244 types
-  BANC axon   azconc vs extra  rho -0.25 [-0.31, -0.19], P = 5.7e-19, 1244 types
-  BANC arbour az     vs peri   rho +0.50 [+0.46, +0.55], P = 2.3e-81, 1247 types
-  BANC arbour peri   vs extra  rho -0.05 [-0.11, +0.00], P = 0.055, 1247 types
-  BANC arbour az     vs extra  rho -0.23 [-0.28, -0.17], P = 3.5e-16, 1247 types
-  BANC arbour azconc vs peri   rho -0.28 [-0.33, -0.22], P = 1.5e-23, 1247 types
-  BANC arbour azconc vs extra  rho -0.22 [-0.27, -0.16], P = 1.4e-14, 1247 types
-  FAFB axon   az     vs peri   rho +0.11 [+0.06, +0.16], P = 9.9e-06, 1614 types
-  FAFB axon   peri   vs extra  rho -0.38 [-0.43, -0.34], P = 1.3e-57, 1614 types
-  FAFB axon   az     vs extra  rho -0.20 [-0.24, -0.15], P = 1.4e-15, 1614 types
-  FAFB axon   azconc vs peri   rho -0.18 [-0.23, -0.13], P = 8.8e-13, 1614 types
-  FAFB axon   azconc vs extra  rho -0.08 [-0.13, -0.03], P = 0.00093, 1614 types
-  FAFB arbour az     vs peri   rho +0.09 [+0.04, +0.14], P = 0.00017, 1618 types
-  FAFB arbour peri   vs extra  rho -0.39 [-0.44, -0.35], P = 2.2e-61, 1618 types
-  FAFB arbour az     vs extra  rho -0.05 [-0.10, -0.01], P = 0.027, 1618 types
-  FAFB arbour azconc vs peri   rho -0.33 [-0.38, -0.29], P = 7.6e-43, 1618 types
-  FAFB arbour azconc vs extra  rho +0.12 [+0.07, +0.17], P = 1.7e-06, 1618 types
-  BANC axon   within-type (neurons, type-centred log O/E) az    vs peri  rho +0.57 over 3451 neurons
-  BANC axon   within-type (neurons, type-centred log O/E) peri  vs extra rho -0.24 over 3451 neurons
-  BANC axon   within-type (neurons, type-centred log O/E) az    vs extra rho -0.35 over 3451 neurons
-  BANC arbour within-type (neurons, type-centred log O/E) az    vs peri  rho +0.57 over 3517 neurons
-  BANC arbour within-type (neurons, type-centred log O/E) peri  vs extra rho -0.18 over 3517 neurons
-  BANC arbour within-type (neurons, type-centred log O/E) az    vs extra rho -0.23 over 3517 neurons
-  FAFB axon   within-type (neurons, type-centred log O/E) az    vs peri  rho +0.15 over 4687 neurons
-  FAFB axon   within-type (neurons, type-centred log O/E) peri  vs extra rho -0.44 over 4687 neurons
-  FAFB axon   within-type (neurons, type-centred log O/E) az    vs extra rho -0.09 over 4687 neurons
-  FAFB arbour within-type (neurons, type-centred log O/E) az    vs peri  rho +0.18 over 4823 neurons
-  FAFB arbour within-type (neurons, type-centred log O/E) peri  vs extra rho -0.42 over 4823 neurons
-  FAFB arbour within-type (neurons, type-centred log O/E) az    vs extra rho -0.04 over 4823 neurons
+  BANC axon   az     vs peri   rho +0.39 [+0.34, +0.44], P = 1.4e-46, 1246 types
+  BANC axon   peri   vs extra  rho -0.22 [-0.27, -0.16], P = 1.2e-14, 1246 types
+  BANC axon   az     vs extra  rho -0.21 [-0.27, -0.16], P = 3.9e-14, 1246 types
+  BANC axon   azconc vs peri   rho -0.27 [-0.32, -0.22], P = 2.4e-22, 1246 types
+  BANC axon   azconc vs extra  rho -0.07 [-0.13, -0.01], P = 0.0097, 1246 types
+  BANC arbour az     vs peri   rho +0.59 [+0.55, +0.63], P = 7.6e-118, 1252 types
+  BANC arbour peri   vs extra  rho -0.17 [-0.22, -0.11], P = 2.7e-09, 1252 types
+  BANC arbour az     vs extra  rho -0.19 [-0.25, -0.14], P = 4e-12, 1252 types
+  BANC arbour azconc vs peri   rho -0.37 [-0.42, -0.32], P = 1.6e-42, 1252 types
+  BANC arbour azconc vs extra  rho -0.03 [-0.08, +0.03], P = 0.34, 1252 types
+  FAFB axon   az     vs peri   rho +0.11 [+0.07, +0.17], P = 4e-06, 1615 types
+  FAFB axon   peri   vs extra  rho -0.35 [-0.40, -0.31], P = 1.2e-48, 1615 types
+  FAFB axon   az     vs extra  rho -0.21 [-0.25, -0.16], P = 4.6e-17, 1615 types
+  FAFB axon   azconc vs peri   rho -0.17 [-0.22, -0.12], P = 4e-12, 1615 types
+  FAFB axon   azconc vs extra  rho -0.10 [-0.15, -0.05], P = 9.4e-05, 1615 types
+  FAFB arbour az     vs peri   rho +0.10 [+0.06, +0.15], P = 2.4e-05, 1619 types
+  FAFB arbour peri   vs extra  rho -0.37 [-0.41, -0.32], P = 9.9e-53, 1619 types
+  FAFB arbour az     vs extra  rho -0.04 [-0.09, +0.01], P = 0.1, 1619 types
+  FAFB arbour azconc vs peri   rho -0.33 [-0.37, -0.29], P = 3.7e-42, 1619 types
+  FAFB arbour azconc vs extra  rho +0.13 [+0.08, +0.18], P = 1.6e-07, 1619 types
+  BANC axon   within-type (neurons, type-centred log O/E) az    vs peri  rho +0.41 over 3473 neurons
+  BANC axon   within-type (neurons, type-centred log O/E) peri  vs extra rho -0.11 over 3473 neurons
+  BANC axon   within-type (neurons, type-centred log O/E) az    vs extra rho -0.14 over 3473 neurons
+  BANC arbour within-type (neurons, type-centred log O/E) az    vs peri  rho +0.53 over 3523 neurons
+  BANC arbour within-type (neurons, type-centred log O/E) peri  vs extra rho -0.13 over 3523 neurons
+  BANC arbour within-type (neurons, type-centred log O/E) az    vs extra rho -0.06 over 3523 neurons
+  FAFB axon   within-type (neurons, type-centred log O/E) az    vs peri  rho +0.15 over 4722 neurons
+  FAFB axon   within-type (neurons, type-centred log O/E) peri  vs extra rho -0.41 over 4722 neurons
+  FAFB axon   within-type (neurons, type-centred log O/E) az    vs extra rho -0.08 over 4722 neurons
+  FAFB arbour within-type (neurons, type-centred log O/E) az    vs peri  rho +0.19 over 4865 neurons
+  FAFB arbour within-type (neurons, type-centred log O/E) peri  vs extra rho -0.40 over 4865 neurons
+  FAFB arbour within-type (neurons, type-centred log O/E) az    vs extra rho -0.04 over 4865 neurons
 
 == REPRODUCIBILITY of each band's type ranking (Spearman of type medians) vs the identity null (reliability ceiling)
    and the no-structure null; 1000 permutations each. L-R: core types with >= 1 scored neuron per side (lr2_: >= 2, the old floor).
-  lr_banc   axon   az     824 types: rho +0.31 | ceiling +0.29 [+0.26, +0.32], P(ceiling <= obs) 0.919 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  axon   az     309 types: rho +0.41 | ceiling +0.38 [+0.31, +0.43], P(ceiling <= obs) 0.903 | no-structure -0.00 (97.5% +0.11), P 0.000999
-  lr_fafb   axon   az     1422 types: rho +0.79 | ceiling +0.80 [+0.79, +0.81], P(ceiling <= obs) 0.091 | no-structure +0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  axon   az     545 types: rho +0.84 | ceiling +0.84 [+0.82, +0.85], P(ceiling <= obs) 0.482 | no-structure +0.00 (97.5% +0.09), P 0.000999
-  fafb_banc axon   az     911 types: rho +0.27 | ceiling +0.53 [+0.50, +0.56], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 axon   az     327 types: rho +0.25 | ceiling +0.59 [+0.54, +0.63], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
-  lr_banc   axon   peri   824 types: rho +0.41 | ceiling +0.43 [+0.40, +0.46], P(ceiling <= obs) 0.079 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  axon   peri   309 types: rho +0.51 | ceiling +0.52 [+0.47, +0.57], P(ceiling <= obs) 0.338 | no-structure +0.00 (97.5% +0.11), P 0.000999
-  lr_fafb   axon   peri   1422 types: rho +0.62 | ceiling +0.62 [+0.61, +0.63], P(ceiling <= obs) 0.472 | no-structure -0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  axon   peri   545 types: rho +0.70 | ceiling +0.71 [+0.68, +0.74], P(ceiling <= obs) 0.218 | no-structure +0.00 (97.5% +0.09), P 0.000999
-  fafb_banc axon   peri   911 types: rho +0.33 | ceiling +0.46 [+0.43, +0.48], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.06), P 0.000999
-  fafb_banc3 axon   peri   327 types: rho +0.46 | ceiling +0.62 [+0.58, +0.67], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
-  lr_banc   axon   extra  824 types: rho +0.52 | ceiling +0.52 [+0.49, +0.54], P(ceiling <= obs) 0.636 | no-structure -0.00 (97.5% +0.08), P 0.000999
-  lr2_banc  axon   extra  309 types: rho +0.63 | ceiling +0.64 [+0.59, +0.69], P(ceiling <= obs) 0.406 | no-structure +0.00 (97.5% +0.12), P 0.000999
-  lr_fafb   axon   extra  1422 types: rho +0.65 | ceiling +0.65 [+0.63, +0.66], P(ceiling <= obs) 0.754 | no-structure -0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  axon   extra  545 types: rho +0.71 | ceiling +0.73 [+0.70, +0.76], P(ceiling <= obs) 0.056 | no-structure +0.00 (97.5% +0.09), P 0.000999
-  fafb_banc axon   extra  911 types: rho +0.44 | ceiling +0.58 [+0.55, +0.61], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 axon   extra  327 types: rho +0.45 | ceiling +0.66 [+0.62, +0.70], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.12), P 0.000999
-  lr_banc   axon   near   824 types: rho +0.34 | ceiling +0.35 [+0.32, +0.37], P(ceiling <= obs) 0.409 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  axon   near   309 types: rho +0.48 | ceiling +0.47 [+0.41, +0.52], P(ceiling <= obs) 0.717 | no-structure +0.00 (97.5% +0.12), P 0.000999
-  lr_fafb   axon   near   1422 types: rho +0.62 | ceiling +0.62 [+0.60, +0.63], P(ceiling <= obs) 0.457 | no-structure +0.00 (97.5% +0.06), P 0.000999
-  lr2_fafb  axon   near   545 types: rho +0.71 | ceiling +0.71 [+0.68, +0.73], P(ceiling <= obs) 0.479 | no-structure +0.00 (97.5% +0.08), P 0.000999
-  fafb_banc axon   near   911 types: rho +0.35 | ceiling +0.45 [+0.42, +0.48], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 axon   near   327 types: rho +0.48 | ceiling +0.62 [+0.57, +0.67], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.10), P 0.000999
-  lr_banc   axon   azconc 824 types: rho +0.48 | ceiling +0.47 [+0.45, +0.50], P(ceiling <= obs) 0.699 | no-structure -0.00 (97.5% +0.06), P 0.000999
-  lr2_banc  axon   azconc 309 types: rho +0.55 | ceiling +0.54 [+0.48, +0.59], P(ceiling <= obs) 0.672 | no-structure +0.00 (97.5% +0.12), P 0.000999
-  lr_fafb   axon   azconc 1422 types: rho +0.81 | ceiling +0.82 [+0.81, +0.83], P(ceiling <= obs) 0.029 | no-structure +0.00 (97.5% +0.06), P 0.000999
-  lr2_fafb  axon   azconc 545 types: rho +0.83 | ceiling +0.84 [+0.82, +0.85], P(ceiling <= obs) 0.143 | no-structure +0.01 (97.5% +0.09), P 0.000999
-  fafb_banc axon   azconc 911 types: rho +0.25 | ceiling +0.57 [+0.53, +0.60], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 axon   azconc 327 types: rho +0.29 | ceiling +0.64 [+0.60, +0.69], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
-  lr_banc   arbour az     829 types: rho +0.40 | ceiling +0.38 [+0.36, +0.41], P(ceiling <= obs) 0.900 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  arbour az     313 types: rho +0.52 | ceiling +0.47 [+0.42, +0.53], P(ceiling <= obs) 0.955 | no-structure -0.00 (97.5% +0.12), P 0.000999
-  lr_fafb   arbour az     1423 types: rho +0.84 | ceiling +0.84 [+0.84, +0.85], P(ceiling <= obs) 0.259 | no-structure +0.00 (97.5% +0.06), P 0.000999
-  lr2_fafb  arbour az     554 types: rho +0.87 | ceiling +0.86 [+0.85, +0.88], P(ceiling <= obs) 0.633 | no-structure +0.00 (97.5% +0.09), P 0.000999
-  fafb_banc arbour az     913 types: rho +0.26 | ceiling +0.55 [+0.52, +0.58], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 arbour az     332 types: rho +0.24 | ceiling +0.59 [+0.54, +0.64], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
-  lr_banc   arbour peri   829 types: rho +0.61 | ceiling +0.62 [+0.60, +0.64], P(ceiling <= obs) 0.214 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  arbour peri   313 types: rho +0.69 | ceiling +0.68 [+0.64, +0.71], P(ceiling <= obs) 0.656 | no-structure +0.00 (97.5% +0.12), P 0.000999
-  lr_fafb   arbour peri   1423 types: rho +0.81 | ceiling +0.81 [+0.80, +0.81], P(ceiling <= obs) 0.677 | no-structure +0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  arbour peri   554 types: rho +0.85 | ceiling +0.85 [+0.83, +0.86], P(ceiling <= obs) 0.523 | no-structure -0.00 (97.5% +0.08), P 0.000999
-  fafb_banc arbour peri   913 types: rho +0.48 | ceiling +0.66 [+0.63, +0.68], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 arbour peri   332 types: rho +0.53 | ceiling +0.73 [+0.70, +0.77], P(ceiling <= obs) 0.000 | no-structure +0.01 (97.5% +0.11), P 0.000999
-  lr_banc   arbour extra  829 types: rho +0.71 | ceiling +0.71 [+0.69, +0.73], P(ceiling <= obs) 0.605 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  arbour extra  313 types: rho +0.74 | ceiling +0.76 [+0.72, +0.80], P(ceiling <= obs) 0.113 | no-structure +0.01 (97.5% +0.12), P 0.000999
-  lr_fafb   arbour extra  1423 types: rho +0.77 | ceiling +0.76 [+0.75, +0.77], P(ceiling <= obs) 0.989 | no-structure -0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  arbour extra  554 types: rho +0.80 | ceiling +0.82 [+0.80, +0.84], P(ceiling <= obs) 0.136 | no-structure -0.00 (97.5% +0.08), P 0.000999
-  fafb_banc arbour extra  913 types: rho +0.56 | ceiling +0.71 [+0.68, +0.73], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 arbour extra  332 types: rho +0.62 | ceiling +0.80 [+0.76, +0.82], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
-  lr_banc   arbour near   829 types: rho +0.55 | ceiling +0.55 [+0.53, +0.57], P(ceiling <= obs) 0.347 | no-structure -0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  arbour near   313 types: rho +0.64 | ceiling +0.64 [+0.60, +0.68], P(ceiling <= obs) 0.503 | no-structure -0.00 (97.5% +0.10), P 0.000999
-  lr_fafb   arbour near   1423 types: rho +0.80 | ceiling +0.80 [+0.79, +0.81], P(ceiling <= obs) 0.546 | no-structure -0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  arbour near   554 types: rho +0.85 | ceiling +0.85 [+0.83, +0.86], P(ceiling <= obs) 0.536 | no-structure +0.00 (97.5% +0.08), P 0.000999
-  fafb_banc arbour near   913 types: rho +0.49 | ceiling +0.64 [+0.61, +0.66], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
-  fafb_banc3 arbour near   332 types: rho +0.54 | ceiling +0.72 [+0.68, +0.75], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
-  lr_banc   arbour azconc 829 types: rho +0.54 | ceiling +0.54 [+0.52, +0.56], P(ceiling <= obs) 0.545 | no-structure -0.00 (97.5% +0.07), P 0.000999
-  lr2_banc  arbour azconc 313 types: rho +0.62 | ceiling +0.61 [+0.56, +0.65], P(ceiling <= obs) 0.764 | no-structure +0.00 (97.5% +0.11), P 0.000999
-  lr_fafb   arbour azconc 1423 types: rho +0.86 | ceiling +0.86 [+0.86, +0.87], P(ceiling <= obs) 0.605 | no-structure +0.00 (97.5% +0.05), P 0.000999
-  lr2_fafb  arbour azconc 554 types: rho +0.88 | ceiling +0.88 [+0.86, +0.89], P(ceiling <= obs) 0.867 | no-structure +0.00 (97.5% +0.08), P 0.000999
-  fafb_banc arbour azconc 913 types: rho +0.28 | ceiling +0.60 [+0.57, +0.63], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.06), P 0.000999
-  fafb_banc3 arbour azconc 332 types: rho +0.33 | ceiling +0.68 [+0.64, +0.72], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_banc   axon   az     853 types: rho +0.59 | ceiling +0.60 [+0.57, +0.62], P(ceiling <= obs) 0.313 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  axon   az     311 types: rho +0.65 | ceiling +0.65 [+0.61, +0.70], P(ceiling <= obs) 0.490 | no-structure -0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   axon   az     1422 types: rho +0.80 | ceiling +0.80 [+0.79, +0.81], P(ceiling <= obs) 0.350 | no-structure +0.00 (97.5% +0.06), P 0.000999
+  lr2_fafb  axon   az     544 types: rho +0.84 | ceiling +0.84 [+0.82, +0.85], P(ceiling <= obs) 0.779 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc axon   az     913 types: rho +0.36 | ceiling +0.63 [+0.60, +0.65], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 axon   az     330 types: rho +0.34 | ceiling +0.69 [+0.64, +0.73], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_banc   axon   peri   853 types: rho +0.57 | ceiling +0.58 [+0.56, +0.60], P(ceiling <= obs) 0.288 | no-structure -0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  axon   peri   311 types: rho +0.68 | ceiling +0.69 [+0.65, +0.73], P(ceiling <= obs) 0.213 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   axon   peri   1422 types: rho +0.60 | ceiling +0.60 [+0.58, +0.61], P(ceiling <= obs) 0.470 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  axon   peri   544 types: rho +0.68 | ceiling +0.68 [+0.65, +0.71], P(ceiling <= obs) 0.528 | no-structure -0.00 (97.5% +0.09), P 0.000999
+  fafb_banc axon   peri   913 types: rho +0.43 | ceiling +0.56 [+0.53, +0.58], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 axon   peri   330 types: rho +0.60 | ceiling +0.71 [+0.67, +0.75], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_banc   axon   extra  853 types: rho +0.59 | ceiling +0.61 [+0.58, +0.63], P(ceiling <= obs) 0.060 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  axon   extra  311 types: rho +0.63 | ceiling +0.66 [+0.62, +0.70], P(ceiling <= obs) 0.074 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   axon   extra  1422 types: rho +0.64 | ceiling +0.65 [+0.64, +0.66], P(ceiling <= obs) 0.068 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  axon   extra  544 types: rho +0.71 | ceiling +0.75 [+0.72, +0.77], P(ceiling <= obs) 0.008 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc axon   extra  913 types: rho +0.44 | ceiling +0.62 [+0.59, +0.65], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.06), P 0.000999
+  fafb_banc3 axon   extra  330 types: rho +0.48 | ceiling +0.70 [+0.66, +0.74], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.10), P 0.000999
+  lr_banc   axon   near   853 types: rho +0.58 | ceiling +0.58 [+0.56, +0.61], P(ceiling <= obs) 0.224 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  axon   near   311 types: rho +0.69 | ceiling +0.71 [+0.66, +0.74], P(ceiling <= obs) 0.230 | no-structure +0.00 (97.5% +0.12), P 0.000999
+  lr_fafb   axon   near   1422 types: rho +0.60 | ceiling +0.60 [+0.59, +0.62], P(ceiling <= obs) 0.529 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  axon   near   544 types: rho +0.70 | ceiling +0.69 [+0.66, +0.71], P(ceiling <= obs) 0.707 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc axon   near   913 types: rho +0.47 | ceiling +0.58 [+0.55, +0.61], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 axon   near   330 types: rho +0.61 | ceiling +0.73 [+0.69, +0.76], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_banc   axon   azconc 853 types: rho +0.63 | ceiling +0.63 [+0.60, +0.65], P(ceiling <= obs) 0.482 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  axon   azconc 311 types: rho +0.69 | ceiling +0.65 [+0.61, +0.70], P(ceiling <= obs) 0.922 | no-structure -0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   axon   azconc 1422 types: rho +0.82 | ceiling +0.82 [+0.81, +0.83], P(ceiling <= obs) 0.164 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  axon   azconc 544 types: rho +0.84 | ceiling +0.84 [+0.82, +0.85], P(ceiling <= obs) 0.692 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc axon   azconc 913 types: rho +0.37 | ceiling +0.63 [+0.60, +0.66], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 axon   azconc 330 types: rho +0.35 | ceiling +0.68 [+0.63, +0.72], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_banc   arbour az     856 types: rho +0.64 | ceiling +0.63 [+0.62, +0.65], P(ceiling <= obs) 0.686 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  arbour az     314 types: rho +0.72 | ceiling +0.70 [+0.67, +0.74], P(ceiling <= obs) 0.753 | no-structure +0.00 (97.5% +0.12), P 0.000999
+  lr_fafb   arbour az     1423 types: rho +0.84 | ceiling +0.84 [+0.84, +0.85], P(ceiling <= obs) 0.293 | no-structure -0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  arbour az     556 types: rho +0.86 | ceiling +0.86 [+0.84, +0.87], P(ceiling <= obs) 0.334 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc arbour az     918 types: rho +0.28 | ceiling +0.60 [+0.57, +0.63], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 arbour az     333 types: rho +0.30 | ceiling +0.69 [+0.65, +0.73], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
+  lr_banc   arbour peri   856 types: rho +0.77 | ceiling +0.77 [+0.76, +0.79], P(ceiling <= obs) 0.178 | no-structure -0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  arbour peri   314 types: rho +0.80 | ceiling +0.82 [+0.79, +0.85], P(ceiling <= obs) 0.060 | no-structure +0.00 (97.5% +0.12), P 0.000999
+  lr_fafb   arbour peri   1423 types: rho +0.81 | ceiling +0.81 [+0.80, +0.81], P(ceiling <= obs) 0.502 | no-structure -0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  arbour peri   556 types: rho +0.84 | ceiling +0.85 [+0.83, +0.86], P(ceiling <= obs) 0.276 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc arbour peri   918 types: rho +0.55 | ceiling +0.71 [+0.69, +0.73], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.06), P 0.000999
+  fafb_banc3 arbour peri   333 types: rho +0.63 | ceiling +0.80 [+0.77, +0.82], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.11), P 0.000999
+  lr_banc   arbour extra  856 types: rho +0.74 | ceiling +0.73 [+0.71, +0.75], P(ceiling <= obs) 0.858 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  arbour extra  314 types: rho +0.77 | ceiling +0.79 [+0.75, +0.82], P(ceiling <= obs) 0.230 | no-structure +0.01 (97.5% +0.12), P 0.000999
+  lr_fafb   arbour extra  1423 types: rho +0.76 | ceiling +0.76 [+0.75, +0.77], P(ceiling <= obs) 0.854 | no-structure +0.00 (97.5% +0.06), P 0.000999
+  lr2_fafb  arbour extra  556 types: rho +0.79 | ceiling +0.82 [+0.80, +0.83], P(ceiling <= obs) 0.005 | no-structure +0.00 (97.5% +0.08), P 0.000999
+  fafb_banc arbour extra  918 types: rho +0.54 | ceiling +0.71 [+0.69, +0.73], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 arbour extra  333 types: rho +0.58 | ceiling +0.79 [+0.76, +0.82], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.12), P 0.000999
+  lr_banc   arbour near   856 types: rho +0.74 | ceiling +0.75 [+0.74, +0.76], P(ceiling <= obs) 0.142 | no-structure -0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  arbour near   314 types: rho +0.79 | ceiling +0.81 [+0.78, +0.84], P(ceiling <= obs) 0.076 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   arbour near   1423 types: rho +0.80 | ceiling +0.80 [+0.79, +0.81], P(ceiling <= obs) 0.611 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  arbour near   556 types: rho +0.84 | ceiling +0.84 [+0.83, +0.86], P(ceiling <= obs) 0.308 | no-structure +0.00 (97.5% +0.09), P 0.000999
+  fafb_banc arbour near   918 types: rho +0.54 | ceiling +0.70 [+0.67, +0.72], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.07), P 0.000999
+  fafb_banc3 arbour near   333 types: rho +0.59 | ceiling +0.78 [+0.75, +0.81], P(ceiling <= obs) 0.000 | no-structure -0.00 (97.5% +0.12), P 0.000999
+  lr_banc   arbour azconc 856 types: rho +0.72 | ceiling +0.71 [+0.69, +0.73], P(ceiling <= obs) 0.682 | no-structure -0.00 (97.5% +0.07), P 0.000999
+  lr2_banc  arbour azconc 314 types: rho +0.73 | ceiling +0.72 [+0.68, +0.76], P(ceiling <= obs) 0.715 | no-structure +0.00 (97.5% +0.11), P 0.000999
+  lr_fafb   arbour azconc 1423 types: rho +0.87 | ceiling +0.86 [+0.86, +0.87], P(ceiling <= obs) 0.795 | no-structure +0.00 (97.5% +0.05), P 0.000999
+  lr2_fafb  arbour azconc 556 types: rho +0.89 | ceiling +0.88 [+0.87, +0.90], P(ceiling <= obs) 0.932 | no-structure +0.00 (97.5% +0.08), P 0.000999
+  fafb_banc arbour azconc 918 types: rho +0.37 | ceiling +0.66 [+0.63, +0.68], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.06), P 0.000999
+  fafb_banc3 arbour azconc 333 types: rho +0.36 | ceiling +0.71 [+0.67, +0.75], P(ceiling <= obs) 0.000 | no-structure +0.00 (97.5% +0.10), P 0.000999
 
-== CHECK: type ranking of the f3r_pools ER_near (per um of cable, calibre-matched) vs the <= 1 um O/E here (band 1 + 2)
-  BANC axon   ER_near vs O/E near  Spearman +0.574 (P = 8.6e-110) over 1242 types
-  BANC axon   ER_near vs O/E peri  Spearman +0.447 (P = 4.6e-62) over 1242 types
-  BANC axon   ER_near vs O/E az    Spearman +0.484 (P = 4.9e-74) over 1242 types
-  BANC axon   ER_near vs O/E extra Spearman -0.834 (P = 1.8e-322) over 1242 types
-  BANC arbour ER_near vs O/E near  Spearman +0.562 (P = 6.1e-105) over 1247 types
-  BANC arbour ER_near vs O/E peri  Spearman +0.462 (P = 4.7e-67) over 1247 types
-  BANC arbour ER_near vs O/E az    Spearman +0.463 (P = 4e-67) over 1247 types
-  BANC arbour ER_near vs O/E extra Spearman -0.809 (P = 5.7e-289) over 1247 types
-  FAFB axon   ER_near vs O/E near  Spearman +0.423 (P = 4.1e-71) over 1614 types
-  FAFB axon   ER_near vs O/E peri  Spearman +0.307 (P = 1.7e-36) over 1614 types
-  FAFB axon   ER_near vs O/E az    Spearman +0.407 (P = 2.5e-65) over 1614 types
-  FAFB axon   ER_near vs O/E extra Spearman -0.790 (P = 0) over 1614 types
-  FAFB arbour ER_near vs O/E near  Spearman +0.618 (P = 4.9e-171) over 1618 types
-  FAFB arbour ER_near vs O/E peri  Spearman +0.590 (P = 2.4e-152) over 1618 types
-  FAFB arbour ER_near vs O/E az    Spearman +0.207 (P = 3.9e-17) over 1618 types
-  FAFB arbour ER_near vs O/E extra Spearman -0.846 (P = 0) over 1618 types
+== CHECK: type ranking of the presyn_pools ER_near (per um of cable, calibre-matched) vs the <= 1 um O/E here (band 1 + 2)
+  BANC axon   ER_near vs O/E near  Spearman +0.548 (P = 2.4e-98) over 1243 types
+  BANC axon   ER_near vs O/E peri  Spearman +0.440 (P = 4.4e-60) over 1243 types
+  BANC axon   ER_near vs O/E az    Spearman +0.378 (P = 1.7e-43) over 1243 types
+  BANC axon   ER_near vs O/E extra Spearman -0.840 (P = 0) over 1243 types
+  BANC arbour ER_near vs O/E near  Spearman +0.640 (P = 1.8e-145) over 1252 types
+  BANC arbour ER_near vs O/E peri  Spearman +0.589 (P = 8.8e-118) over 1252 types
+  BANC arbour ER_near vs O/E az    Spearman +0.488 (P = 6.3e-76) over 1252 types
+  BANC arbour ER_near vs O/E extra Spearman -0.816 (P = 1.2e-299) over 1252 types
+  FAFB axon   ER_near vs O/E near  Spearman +0.421 (P = 3e-70) over 1615 types
+  FAFB axon   ER_near vs O/E peri  Spearman +0.302 (P = 2.3e-35) over 1615 types
+  FAFB axon   ER_near vs O/E az    Spearman +0.393 (P = 8.8e-61) over 1615 types
+  FAFB axon   ER_near vs O/E extra Spearman -0.800 (P = 0) over 1615 types
+  FAFB arbour ER_near vs O/E near  Spearman +0.602 (P = 2.8e-160) over 1619 types
+  FAFB arbour ER_near vs O/E peri  Spearman +0.574 (P = 2.1e-142) over 1619 types
+  FAFB arbour ER_near vs O/E az    Spearman +0.204 (P = 1.1e-16) over 1619 types
+  FAFB arbour ER_near vs O/E extra Spearman -0.848 (P = 0) over 1619 types

@@ -1,3 +1,3 @@
 dataset,n_neurons,n_efferent_excluded,n_efferent_types,n_packets,neurons_with_packet,np_outside_soma,np_soma_zone,share_in_packets_pooled,share_in_packets_median,soma_zone_share_median,packet_cable_um_median,packet_np_median,component_cable_um_median
-banc,12161,591,218,1688455,11991,46546953,15861862,0.60263,0.46774,0.27907,0.94265,10,3.1661
-fafb,11088,131,49,2123120,10877,58566249,14887467,0.70514,0.57726,0.23337,0.83369,12,3.2957
+banc,6503,373,186,1081825,6381,29524879,12254729,0.50581,0.33318,0.32011,0.93681,9,4.1547
+fafb,11080,129,49,2035327,10924,55773098,14923467,0.70727,0.57611,0.23936,0.8347,12,3.2448

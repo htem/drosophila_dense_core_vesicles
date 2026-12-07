@@ -6,13 +6,11 @@
 #     are small dense-core vesicles, a different organelle, so they are not drawn.)
 #   Merighi 2018 Front Cell Neurosci 12:272, rat DRG, immunogold: terminal/soma LDCV diameter 68.9/105.8 nm
 #     (unlabelled), 75.1/100.3 (single-labelled), 78.3/164.5 (double-labelled), 878 LDCVs.
-# Ours: per neuron, the median of each compartment's whole-cell DCVs divided by the median of its perisomatic DCVs
+# Ours: per neuron, the median of each compartment's whole-cell NP-DCVs divided by the median of its perisomatic NP-DCVs
 # (data/derived/presynapse/fafb_783_appearance_by_compartment_nponly_per_neuron.csv; trunk = primary neurite + linker). Root ids are
 # read as text: read as double, distinct 64-bit ids collide.
-# NP kinds only: the table is python/presynapse/appearance_by_compartment.py DCV_NP_ONLY=1, which drops detections of the
-# _fafbcell kinds the bottom-decile test calls non-NP. Against an every-kind table the gradient halves (dendrite
-# 95.1% vs 90.6%, axon 92.2% vs 85.8%, trunk 97.5% vs 95.1% of perisomatic diameter) and keeps its direction, so part
-# of the every-kind gradient is error kinds that sit in the arbour, not NP vesicles shrinking.
+# NP-DCVs only: the table is python/presynapse/appearance_by_compartment.py DCV_NP_ONLY=1 (O2 script npdcv/run_all.sh stage sizedist),
+# which keeps the DCVs the per-DCV NP-DCV call of settings/np_dcv_source.csv calls NP.
 
 GRAD_FILE <- "data/derived/presynapse/fafb_783_appearance_by_compartment_nponly_per_neuron.csv"
 GRAD_LIT <- data.frame(
@@ -88,15 +86,15 @@ build_dcv_size_gradient <- function(w = (6 / 28 * PAGE_W - 8 / 72) / 0.625, h = 
   rownames(s) <- NULL
   utils::write.csv(s, "data/derived/presynapse/dcv_size_gradient_summary.csv", row.names = FALSE)
   write_stat_sidecar(file.path("figures", "figure_3", "links", "cell_dcv_size_gradient_fafb"),
-    "DCV diameter and core fraction by compartment, relative to the same neuron's perisomatic DCVs (FAFB-CELL)",
+    "NP-DCV diameter and core fraction by compartment, relative to the same neuron's perisomatic NP-DCVs (FAFB-CELL)",
     c(apply(s, 1, function(r) sprintf("%-14s %-8s n %s: median %.1f%% (IQR %.1f-%.1f); lower in %.1f%%, tie %.1f%%, higher %.1f%% of neurons; Wilcoxon p %.1e",
                                       r[["metric"]], r[["cls"]], r[["n"]], as.numeric(r[["median_pct"]]), as.numeric(r[["q25"]]), as.numeric(r[["q75"]]),
                                       100 * as.numeric(r[["frac_lower"]]), 100 * as.numeric(r[["frac_tie"]]), 100 * as.numeric(r[["frac_higher"]]), as.numeric(r[["p_wilcox"]]))),
-      "Per neuron: median over the compartment's whole-cell DCVs / median over its perisomatic DCVs. Trunk = primary neurite + linker.",
+      "Per neuron: median over the compartment's whole-cell NP-DCVs / median over its perisomatic NP-DCVs. Trunk = primary neurite + linker.",
       "Boxes drawn on the 2-98% range of neurons per facet; statistics on all neurons. Ties: diameters are whole 8 nm pixels.",
       sprintf("Reference points (diameter only): %s", paste(sprintf("%s %.0f%%", GRAD_LIT$source, GRAD_LIT$pct), collapse = "; ")),
       "Geffen & Ostberg's 443 A terminal vesicles are small dense-core vesicles and are not drawn.",
-      "NP kinds only: detections of _fafbcell kinds called non-NP by the bottom-decile test are dropped.",
+      "NP-DCVs only: DCVs the triage network calls NP (per-DCV call, settings/np_dcv_source.csv).",
       sprintf("producer: R/figures/panels_dcv_size_gradient.R; data: %s", GRAD_FILE)))
   invisible(s)
 }

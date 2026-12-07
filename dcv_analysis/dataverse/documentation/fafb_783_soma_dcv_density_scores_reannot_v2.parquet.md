@@ -1,16 +1,16 @@
 ---
 filename: fafb_783_soma_dcv_density_scores_reannot_v2.parquet
-size_bytes: null
+size_bytes: 10850465
 size_human: 10.9 MB
-md5: null
+md5: a53a4fb14e7a20c0aee509024e616feb
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: fafb_783_id;nucleus_id
-description: 'FAFB soma DCV scores, one row per soma (112,610 somata): DCV count, DCV voxels, soma voxels
-  and density. Source of the soma DCV density in Figure 1 and Supplemental Data 2. Methods, "DCV ground
-  truth and detection". Producer: dcv-segmentation, inference/pipeline/assign_dcvs_to_somata.py. Ids are
-  uint64: read them as text.'
+description: 'FAFB cell body DCV scores, one row per cell body (112,610): DCV count, DCV voxels, cell
+  body voxels and density. Source of the cell body DCV density in Figures 1 and 2 and Table S2. Methods,
+  "DCV ground truth and detection". Producer: dcv-segmentation, inference/pipeline/assign_dcvs_to_somata.py.
+  Ids are uint64: read them as text.'
 categories:
 - Data
 directoryLabel: dcv_detections/fafb
@@ -46,7 +46,7 @@ This table gives a DCV score for each FAFB cell body. It is the input to the DCV
 | `dcv_3d_per_um3` | double | `dcv_3d_count` / `soma_vol_um3`. | per um3 |
 | `root_id_agrees` | double | Section rows of this soma whose detection has the same root as the soma. | count |
 | `dcv_2d_count` | double | Section rows (2D detections) inside the soma mask. | count |
-| `dcv_3d_count` | double | Distinct 3D detections inside the soma mask. `soma_dcv_count` in the Supplemental Data. | count |
+| `dcv_3d_count` | double | Distinct 3D detections inside the soma mask. `soma_dcv_count` in Tables S1 and S2. | count |
 
 ## Usage
 
@@ -68,7 +68,7 @@ x = t.to_pandas()
 
 ## Related files
 
-- `supplemental_data_file_2.csv`: the same scores with neuron identity. Start there.
+- `table_s2_fafb_783_neuron_dcv.csv`: the same scores with neuron identity. Start there.
 - `peptidergic_threshold.json`: the DCV-rich cut on `dcv_density_score`.
 - `fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet`: the detections.
 

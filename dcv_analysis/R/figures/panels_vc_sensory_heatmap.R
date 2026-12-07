@@ -823,7 +823,7 @@ build_vc_sensory_umap <- function(slot_in = PAGE_W, h_main = 3.8) {
           # plain facet titles: bold is for panel letters and DCV-rich names (local override, as S7b, S15d and S22 do;
           # theme_house stays bold paper-wide)
           strip.text = element_text(face = "plain"))
-  d0 <- emb; d0$lab <- "soma DCV density"
+  d0 <- emb; d0$lab <- "cell body DCV density"
   lab_d <- d0 %>% dplyr::filter(is.finite(.data$pct)) %>% dplyr::slice_max(.data$pct, n = 6, with_ties = FALSE)
   # Fixed places for the six names, replacing the repel layer: with every
   # point in the layer, house padding and nudges off the trend, l_NSC_CRZ still printed on the yellow points, leaders ran
@@ -875,7 +875,7 @@ build_vc_sensory_umap <- function(slot_in = PAGE_W, h_main = 3.8) {
       title = "Visceral / circulatory cell types embed by which senses drive them, not by their DCV density",
       subtitle = sprintf(paste("UMAP of the cosine similarity of VC cell types' sensory-influence profiles (%d types x %d sensory",
         "source groups, adjusted influence, min-max within each type, then ranked within type). One embedding, five colorings:",
-        "median soma DCV density of the type as a BANC percentile, and the four most influential channels by cell_function_detailed",
+        "median cell body DCV density of the type as a BANC percentile, and the four most influential channels by cell_function_detailed",
         "(adjusted influence of the type's strongest source group in the channel). UMAP seed %d, %d neighbors, min_dist %.2f."),
         nrow(M), ncol(M), VCU_SEED, VCU_NN, VCU_MIN_DIST))
   w <- (slot_in - 8 / 72) / 0.625
@@ -888,7 +888,7 @@ build_vc_sensory_umap <- function(slot_in = PAGE_W, h_main = 3.8) {
             min(VCU_NN, nrow(R) - 1L), VCU_MIN_DIST, VCU_SEED),
     sprintf("Cosine quartiles over type pairs: raw %.3f / %.3f / %.3f; ranked %.3f / %.3f / %.3f.",
             q_raw[1], q_raw[2], q_raw[3], q_rank[1], q_rank[2], q_rank[3]),
-    sprintf("DCV: median BANC soma density of the type's scored neurons, as a percentile of all %d scored BANC neurons; %d of %d types scored.",
+    sprintf("DCV: median BANC cell body density of the type's scored neurons, as a percentile of all %d scored BANC neurons; %d of %d types scored.",
             length(pool), sum(is.finite(emb$pct)), nrow(emb)),
     sprintf("Top %d channels by cell_function_detailed (mean over types of the strongest source group): %s.", VCU_TOP_N,
             paste(sprintf("%s (%.2f)", top, per_fn[top]), collapse = "; ")),

@@ -4,6 +4,13 @@
 # (R/analysis/al_pn_load_tbar_dcv_distance.R) and glom_enrich/ (R/analysis/al_pn_load_glom_rn_enrich30.R). A missing table SKIPS its rows.
 local({
   f2 <- function(x) sprintf("%.2f", x)
+  sg <- function(v, d) sub("\\.$", "", trimws(formatC(signif(v, d), format = "fg", digits = d, flag = "#")))   # d significant figures, trailing zero kept
+  interval <- function(lo, hi) {   # "lo-hi" with an en dash at two significant figures; three when two would print both ends
+    # alike, or would print an end as 1.0 (no preference) although the interval excludes 1
+    d <- if (sg(lo, 2) == sg(hi, 2) || ((lo > 1 || hi < 1) && "1.0" %in% c(sg(lo, 2), sg(hi, 2)))) 3 else 2
+    list(text = paste0(sg(lo, d), "\u2013", sg(hi, d)),
+         digits_words = if (d == 2) "two significant figures" else "three significant figures, because at two the two ends are the same or an end of an interval that excludes 1 is printed as 1.0")
+  }
   put <- function(n, x, desc) df <<- add_row(df, n, x, desc = desc)
   one <- function(d, ...) { k <- Reduce(`&`, Map(function(col, val) d[[col]] == val, names(list(...)), list(...))); stopifnot(sum(k) == 1); d[k, ] }
   POP <- paste("antennal-lobe projection neurons (uniglomerular and multiglomerular) with at least 30 antennal-lobe synapse rows,",
@@ -17,6 +24,10 @@ local({
       a <- one(v, dataset = ds, stratum = "all", readout = "load_250", variant = "a_pooled")
       put(sprintf("glom_lr_cls_pooled_%s", ds), f2(a$value), sprintf(paste(
         "%s: pooled within-neuron fold of NP-DCV load at T-bars onto receptor neurons over the same neurons' other T-bars, for %s."), D2, POP))
+      iv <- interval(a$lo, a$hi)   # the interval goes in the legend, in a row of its own
+      put(sprintf("glom_lr_cls_pooled_%s_ci", ds), iv$text, sprintf(paste(
+        "%s: 95%% bootstrap interval over projection neurons (columns lo, hi of %s; R/analysis/al_glom_lr_class.R) of the pooled within-neuron fold of",
+        "NP-DCV load at T-bars onto receptor neurons over the same neurons' other T-bars, for %s; as low\u2013high, to %s. Figure legend."), D2, fs, POP, iv$digits_words))
       put(sprintf("glom_lr_cls_n_pn_%s", ds), a$n_pn, sprintf(paste(
         "%s: %s, entering the pooled fold of NP-DCV load at T-bars onto receptor neurons over other T-bars; count of neurons."), D2, POP))
     }

@@ -1,14 +1,14 @@
 Share of NP-DCVs 1-3 um outside the soma that sit in thin processes, per neuron (BANC v888)
 -------------------------------------------------------------------------------------------
-Date: 2026-11-09 16:19:51
+Date: 2026-12-05 23:06:46
 
 n: s-LNv 10, l-LNv 6, DCV-rich controls 25, DCV-poor controls 25 neurons
-medians (%): s-LNv 10.0, l-LNv 5.9, DCV-rich 2.7, DCV-poor 2.9
-Mann-Whitney vs DCV-rich controls: s-LNv P = 0.0018; l-LNv P = 0.03
+medians (%): s-LNv 10.1, l-LNv 5.9, DCV-rich 2.8, DCV-poor 3.9
+Mann-Whitney vs DCV-rich controls: s-LNv P = 0.002; l-LNv P = 0.023
 
 |group    |  n| soma_r_um| thin_per_100um2| thin_with_dcv_pct| dcv_share_in_thin_pct|
 |:--------|--:|---------:|---------------:|-----------------:|---------------------:|
-|s-LNv    | 10|      2.93|            3.84|               100|                  10.0|
+|s-LNv    | 10|      2.93|            3.84|               100|                  10.1|
 |l-LNv    |  6|      5.04|            3.62|               100|                   5.9|
-|dcv_rich | 25|      3.17|            3.44|                87|                   2.7|
-|dcv_poor | 25|      3.02|            3.17|                79|                   2.9|
+|dcv_rich | 25|      3.17|            3.44|                73|                   2.8|
+|dcv_poor | 25|      3.02|            3.17|                60|                   3.9|

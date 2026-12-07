@@ -1,8 +1,8 @@
-FAFB soma NP-DCV density against whole-cell DCV detections per presynapse
--------------------------------------------------------------------------
-Date: 2026-11-29 01:37:08
+FAFB cell body NP-DCV density against whole-cell DCV detections per presynapse
+------------------------------------------------------------------------------
+Date: 2026-12-06 20:24:39
 
-Neurons: 101,028 with a soma DCV score and >= 20 presynapses
+Neurons: 101,028 with a cell body DCV score and >= 20 presynapses
 Cell types: 3,752 with >= 3 such neurons
 Spearman per cell type: +0.672 (P = 0)
 Spearman per neuron:    +0.480
@@ -15,4 +15,4 @@ per-neuron KD-tree from the 142.5M-row detection table against each neuron's own
 presynapses: mean distance rho +0.067, median distance -0.062, fraction within 1 um
 +0.113, within-500 nm per presynapse +0.652, within-1 um per presynapse +0.675, and this
 score (no distance term) +0.716. The radius series is monotone, so no cut-off can beat
-the unrestricted count. Somatic DCV density tracks ABUNDANCE and a distance discards it.
+the unrestricted count. Cell body DCV density tracks ABUNDANCE and a distance discards it.

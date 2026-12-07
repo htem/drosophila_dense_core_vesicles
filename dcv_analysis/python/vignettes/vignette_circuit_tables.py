@@ -124,10 +124,10 @@ SPEC: dict[str, dict] = {
     # unannotated, so the drawn drive is the largest NAMED input.
     "EN2_ANXXX202": dict(title="EN-2 ANXXX202: a descending-driven ascending cell type onto endocrine output in both ganglia", datasets=["banc"], draw="banc", nodes=[
         # Sensory layer: ~30% of its input is sensory
-        # (enteric ENS3-5, aorta CB0991), which also makes EN-2 and EN-3 the same shape.
+        # (enteric ENS3-5, aorta sensory neurons), which also makes EN-2 and EN-3 the same shape.
         # Layer span 0..4 like EN-1's wide span, so two-line effector labels clear their glyphs.
         ("sensory\n(enteric)", ["ENS5", "ENS4", "ENS3"], 0, "sensor"),
-        ("sensory\n(aorta)", ["CB0991"], 0, "sensor"),
+        ("aorta sensory\nneurons", ["CB0991"], 0, "sensor"),
         ("ANXXX202", 2, "focus"),
         ("m_NSC_DMS\n(brain)", ["m_NSC_DMS"], 4, "effector"),
         ("ABLK\n(cord)", ["EFFabg36", "EFFabg37", "EFFabg38"], 4, "effector"),
@@ -142,7 +142,7 @@ SPEC: dict[str, dict] = {
     # edges to the effectors out-weighed the focus neuron's own.
     "EN3_DNp58": dict(title="EN-3 DNp58: a descending neuron onto endocrine output in both ganglia", datasets=["banc"], draw="banc", nodes=[
         ("sensory\n(enteric)", ["ENS4", "ENS5"], 0, "sensor"),
-        ("sensory\n(aorta)", ["CB0991"], 0, "sensor"),
+        ("aorta sensory\nneurons", ["CB0991"], 0, "sensor"),
         ("DNp58", 2, "focus"),
         ("m_NSC_DMS\n(brain)", ["m_NSC_DMS"], 4, "effector"),
         ("ABLK\n(cord)", ["EFFabg44", "EFFabg49", "EFFabg48", "EFFabg45", "EFFabg36"], 4, "effector"),

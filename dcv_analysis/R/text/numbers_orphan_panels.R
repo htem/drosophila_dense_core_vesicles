@@ -154,7 +154,7 @@
   if (is.null(tab)) return(out)
   r <- lapply(split(tab, tab$model), env$.ol_lr_rho)
   cm <- r[["cell model (whole arbor)"]] %||% r[["cell model (whole arbour)"]]  # the model label may carry either spelling
-  sm <- r[["soma model (cell body)"]]
+  sm <- r[["soma DCVs (cell body)"]]
   if (!is.null(cm)) out$cell <- unname(cm["rho"])
   if (!is.null(sm)) { out$soma <- unname(sm["rho"]); out$soma_den <- unname(sm["rho_den"]) }
   out

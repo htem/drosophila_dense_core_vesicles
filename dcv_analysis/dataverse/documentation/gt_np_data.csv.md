@@ -1,8 +1,8 @@
 ---
 filename: gt_np_data.csv
-size_bytes: null
-size_human: ''
-md5: null
+size_bytes: 45787
+size_human: 45.8 KB
+md5: 634af9d8162fad8ab5a6d7858a5eb36b
 nrows: null
 ncols: null
 content_type: text/csv

@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"s-LNv_b fusion sites by band, against calibre-matched cable (FAFB)"
-"subtitle"	"7 neurons; 59 fusion sites, 89 docked DCVs, 14,543 detected DCVs. Obs./exp. against positions on the same neuron in the same SWC-label x calibre-decile stratum with the arm's radial geometry; pooled sum O / sum E, 95% bootstrap over neurons; small points: neurons. Open: expectation < 2, count printed (fusion)."
+"title"	"s-LNv fusion sites by band, against calibre-matched cable (FAFB)"
+"subtitle"	"7 neurons; 59 fusion sites, 89 docked DCVs, 13,422 NP-DCVs. Obs./exp. against positions on the same neuron in the same SWC-label x calibre-decile stratum with the arm's radial geometry; pooled sum O / sum E, 95% bootstrap over neurons; small points: neurons. Open: expectation < 2, count printed (fusion)."
 "caption"	

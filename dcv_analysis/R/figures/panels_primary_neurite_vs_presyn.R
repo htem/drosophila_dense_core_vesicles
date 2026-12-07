@@ -37,7 +37,7 @@ source("R/startup/presyn_flow_rule.R")
 PNP_STEM <- "cell_dcv_v4_pn_presyn_density_banc"; PNP_SLOT <- 9 / 28 * PAGE_W; PNP_H <- 2.1   # 9/28 (row 2 = f 11 | g 9 | h decay 8)
 PNP_OUT <- "data/derived/neurite_trunk/pn_presyn_density_types.csv"
 PNP_MIN_TRUNK_UM <- 5; PNP_MIN_NP <- 5
-PNP_XLIM <- c(0.025, 60); PNP_YLIM <- c(0.25, 200)       # BANC data 0.032-39 (x), 0.36-100 (y); stopifnot below guards drift
+PNP_XLIM <- c(0.025, 60); PNP_YLIM <- c(0.17, 140)      # BANC data 0.04-19 (x), 0.36-71 (y); stopifnot below guards drift
 
 build_pn_presyn_types <- function(write = TRUE) {
   co <- utils::read.csv("data/derived/presynapse/presyn_pools_cohort.csv", colClasses = c(id = "character"))[, c("dataset", "id", "cell_type")]
@@ -51,6 +51,7 @@ build_pn_presyn_types <- function(write = TRUE) {
   # Efferent rule: y is NP-DCVs near own presynapses, so efferent neurons (axons leave the dataset) are
   # excluded from both axes; presyn_pools_by_type.csv (y) already applies it. This removes every neurosecretory type.
   T <- presyn_drop_efferent(T, what = "3g"); PNP_EXCL <<- attr(T, "presyn_excluded")
+  PNP_BANC_IDS <<- T$id[T$dataset == "banc"]
   X <- T |> group_by(dataset, cell_type) |> summarise(n = n(), np_trunk = sum(n_np_trunk), trunk_um = sum(trunk_len_um), .groups = "drop") |>
     filter(np_trunk >= PNP_MIN_NP) |> mutate(x = np_trunk / trunk_um)
   D <- inner_join(X, P, by = c("dataset", "cell_type")) |> filter(is.finite(y), y > 0) |>
@@ -69,7 +70,7 @@ build_pn_presyn_types <- function(write = TRUE) {
 }
 
 PNP_N_X <- 5; PNP_MIN_N_X <- 3; PNP_XCOL <- "grey35"
-PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square
+PNP_KEY_XY <- c(0.05, 0.95)   # npc of the key for the BANC-only square (the empty upper left)
 # the most extreme core types off the fit, both sides (standardised residual = residual / the fit's robust scale), excluding
 # the call-out list; FAFB same direction = the FAFB core type of the same name lies on the same side of FAFB's own fit
 .pnp_extra <- function(d, D = PNP_D) {
@@ -82,64 +83,66 @@ PNP_KEY_XY <- c(0.74, 0.06)   # npc of the key for the BANC-only square
   X
 }
 
-.pnp_plot <- function(d) {
+.pnp_plot <- function(d, panel_in = NULL) {
   INK <- house_col("ink"); CM <- house_col("mark")
   core <- d |> filter(group == "core"); nsc <- d |> filter(group == "neurosecretory"); sf <- d |> filter(sifa)
-  # SIFa (DNc01 + DNc02, one label): one fixed label above the pair with a leader to each ring, so both rings
-  # are labelled; invisible empty-label points across the label's footprint keep the repelled names off it.
-  L <- core |> filter(cell_type %in% FIG3_CALLOUT_CORE) |> transmute(x, y, lab = cell_type)
-  sfl <- if (nrow(sf)) data.frame(x = 10^mean(log10(sf$x)), y = max(sf$y) * 1.75, lab = FIG3_SIFA_LAB) else NULL
-  sfo <- if (nrow(sf)) data.frame(x = sfl$x * 10^seq(-0.16, 0.16, length.out = 7), y = sfl$y, lab = "") else NULL
-  sfs <- if (nrow(sf)) data.frame(x = sfl$x, y = sfl$y / 1.12, xend = sf$x * (sfl$x / sf$x)^0.12, yend = sf$y * 1.12) else NULL
   rings <- bind_rows(core |> filter(cell_type %in% FIG3_CALLOUT_CORE), sf)
   # Extra outliers (as in 3k, the panels where outliers
   # outside the shared list are named, data/derived/kind_placement/placement_callout_types.csv): the PNP_N_X largest standardised residuals on
   # each side among core types with >= PNP_MIN_N_X neurons, neutral dark grey
   XO <- .pnp_extra(d); PNP_EXTRA <<- XO
-  L <- L |> mutate(col = house_col("ink"))
-  L <- bind_rows(L, XO |> transmute(x, y, lab = cell_type, col = PNP_XCOL))
   # fit line over the core types' x range (robust fit, see build_pn_presyn_types)
   xr <- range(log10(core$x)); fl <- data.frame(lx = seq(xr[1], xr[2], length.out = 50)); fl$x <- 10^fl$lx
   fl$y <- 10^(core$fit_a[1] + core$fit_b[1] * fl$lx)
-  # every point with an empty label so names avoid the data (as 3k); the neurosecretory group label joins the repelled set
-  nlab <- if (nrow(nsc)) data.frame(x = 10^stats::quantile(log10(nsc$x), 0.25), y = 10^stats::quantile(log10(nsc$y), 0.05), lab = FIG3_NSC_LAB) else NULL
-  dd <- d; dd$lab <- ""; LL <- bind_rows(dd |> select(x, y, lab), fl |> transmute(x, y, lab = ""), sfo, L, nlab)
-  LL$col[is.na(LL$col)] <- house_col("ink")
-  # EPG's name starts up and left of its point (at 9/28 repel alone leaves it on aMe1 and CB2238); log10 decades
-  LL$nx <- ifelse(LL$lab %in% "EPG", -0.55, 0); LL$ny <- ifelse(LL$lab %in% "EPG", 0.12, 0)
-  ggplot(d, aes(x, y)) + theme_house() +
+  p <- ggplot(d, aes(x, y)) + theme_house() +
     geom_point(data = arrange(core, n), aes(size = n, alpha = n), colour = CM, shape = 16, stroke = 0) +
     geom_line(data = fl, colour = INK, linewidth = 0.4) +
     geom_point(data = nsc, shape = 23, size = 1.1, colour = INK, fill = "white", stroke = 0.3) +
     geom_point(data = rings, shape = FIG3_RING$shape, size = FIG3_RING$size, stroke = FIG3_RING$stroke, colour = INK, fill = NA) +
-    { if (!is.null(sfl)) list(
-        geom_segment(data = sfs, aes(x = x, y = y, xend = xend, yend = yend), inherit.aes = FALSE, colour = "grey45", linewidth = 0.25),   # the house leader (house_labels)
-        house_text(data = sfl, aes(x, y, label = lab), vjust = 0, colour = INK)) } +
     # grey outliers: ring = the FAFB type of the same name exists; open square = BANC only, no FAFB type;
-    # key in the empty lower right
+    # key in the empty upper left
     geom_point(data = XO, aes(shape = ifelse(fafb_same == "no FAFB row", 22, 21)), size = 1.2, stroke = 0.3, colour = PNP_XCOL, fill = NA) +
     scale_shape_identity() +
     annotate("point", x = I(PNP_KEY_XY[1]), y = I(PNP_KEY_XY[2]), shape = 22, size = 1.2, stroke = 0.3, colour = PNP_XCOL) +
     annotate("text", x = I(PNP_KEY_XY[1] + 0.03), y = I(PNP_KEY_XY[2]), label = "BANC only", hjust = 0, vjust = 0.5,
              size = pt_size(HOUSE_PT$dense), family = "Helvetica", colour = PNP_XCOL) +
-    house_labels(data = LL, aes(label = lab, colour = col), nudge_x = LL$nx, nudge_y = LL$ny, box.padding = 0.22, point.padding = 0.08, force = 6, seed = 2, min.segment.length = 0,
-                 max.time = 12, max.iter = 1e6) + scale_colour_identity() +   # fewer iterations leave EPG on aMe1 and CB2238 at 9/28
     scale_x_log10(labels = log_labels_house, limits = PNP_XLIM, expand = c(0, 0)) +
     scale_y_log10(labels = log_labels_house, limits = PNP_YLIM, expand = c(0, 0)) +
     scale_size_n(range = N_KEY_SIZE) + scale_alpha_n() +
     annotation_logticks(sides = "bl", linewidth = 0.2, short = unit(1, "pt"), mid = unit(1.5, "pt"), long = unit(2, "pt"), colour = "grey30") +
     # x title as plotmath on two lines (save_panel's wrapper re-flows character titles to the narrow canvas: 4 lines)
     # y = near own presynapses, x = primary neurite, worded as such
-    labs(x = quote("DCVs per " * mu * "m of primary neurite"), y = "DCVs per \u00b5m near own presynapses") +
+    labs(x = quote("NP-DCVs per " * mu * "m of primary neurite"), y = "NP-DCVs per µm near own presynapses") +
     n_key(where = "bottom", tight = TRUE) + theme(panel.grid = element_blank())
+  # Names placed by rule (house_label_anchors): a name touches no other name and no other marked point, and covers the
+  # fewest dots. Order: the call-out list, SIFa (DNc01 + DNc02: one name at the pair's midpoint, a leader to each ring), the
+  # neurosecretory group name, then the grey outliers. The rings of the SIFa pair and the key are marked points too
+  # (empty names), so no name sits on them.
+  M <- core |> filter(cell_type %in% FIG3_CALLOUT_CORE) |> transmute(x, y, lab = cell_type, col = INK)
+  if (nrow(sf)) M <- bind_rows(M, data.frame(x = 10^mean(log10(sf$x)), y = 10^mean(log10(sf$y)), lab = FIG3_SIFA_LAB, col = INK))
+  if (nrow(nsc)) M <- bind_rows(M, data.frame(x = 10^stats::quantile(log10(nsc$x), 0.25), y = 10^stats::quantile(log10(nsc$y), 0.05), lab = FIG3_NSC_LAB, col = INK))
+  M <- bind_rows(M, XO |> transmute(x, y, lab = cell_type, col = PNP_XCOL))
+  if (nrow(sf)) M <- bind_rows(M, sf |> transmute(x, y, lab = "", col = INK))
+  if (is.null(panel_in)) panel_in <- house_panel_inches(p, house_w(PNP_SLOT), PNP_H / 0.625)
+  kx <- 10^(log10(PNP_XLIM[1]) + (PNP_KEY_XY[1] + c(0, 0.12, 0.24)) * diff(log10(PNP_XLIM))); ky <- 10^(log10(PNP_YLIM[1]) + PNP_KEY_XY[2] * diff(log10(PNP_YLIM)))
+  M <- bind_rows(M, data.frame(x = kx, y = ky, lab = "", col = INK))
+  # EPG's name stands left of its point with a leader (by rule it lands on the rings of the grey outliers below it)
+  fx <- if ("EPG" %in% M$lab) list(EPG = c(M$x[M$lab == "EPG"] * 0.3, M$y[M$lab == "EPG"], 1, 0.5)) else list()
+  A <- house_label_anchors(M$x, M$y, M$lab, c(d$x, fl$x), c(d$y, fl$y), PNP_XLIM, PNP_YLIM, panel_in, log = c(TRUE, TRUE), fixed = fx)
+  A$col <- M$col; A <- A[nzchar(A$lab), ]
+  sg <- A[A$leader & A$lab != FIG3_SIFA_LAB, c("ex", "ey", "x", "y")]
+  if (nrow(sf)) { a <- A[A$lab == FIG3_SIFA_LAB, ]; sg <- rbind(sg, data.frame(ex = a$ex, ey = a$ey, x = sf$x, y = sf$y)) }
+  p + geom_segment(data = sg, aes(x = ex, y = ey, xend = x, yend = y), inherit.aes = FALSE, colour = "grey45", linewidth = 0.25) +   # the house leader (house_labels)
+    geom_text(data = A, aes(x = lx, y = ly, label = lab, hjust = hj, vjust = vj, colour = col), inherit.aes = FALSE,
+              size = pt_size(HOUSE_PT$text), family = "Helvetica") + scale_colour_identity()
 }
 
 build_pn_presyn_panel <- function(D = build_pn_presyn_types(write = TRUE)) {
   PNP_D <<- D
   b <- D |> filter(dataset == "banc", group %in% c("core", "neurosecretory") | sifa)
   stopifnot(all(b$x > PNP_XLIM[1] & b$x < PNP_XLIM[2]), all(b$y > PNP_YLIM[1] & b$y < PNP_YLIM[2]))
-  p <- .pnp_plot(b) + labs(title = "DCVs near own presynapses against DCVs on the primary neurite, by cell type (BANC)",
-    subtitle = paste("x: DCVs per um of primary neurite (type sum / sum); y: Figure 3k's DCVs per um <= 1 um from an own presynapse",
+  p <- .pnp_plot(b) + labs(title = "NP-DCVs near own presynapses against NP-DCVs on the primary neurite, by cell type (BANC)",
+    subtitle = paste("x: NP-DCVs per um of primary neurite (type sum / sum); y: Figure 3k's NP-DCVs per um <= 1 um from an own presynapse",
                      "(type median); line, robust fit over core types; rings, the Figure 3 call-out list; grey, the other most extreme types; efferent neurons excluded"))
   save_panel(p, PNP_STEM, house_w(PNP_SLOT), PNP_H / 0.625 + 1.2, fig = "figure_3", h_main = PNP_H / 0.625, p_main = p,
              axis_one_line = FALSE)
@@ -176,6 +179,7 @@ build_pn_presyn_panel <- function(D = build_pn_presyn_types(write = TRUE)) {
                   "near-synapse density, type median). Dots: core types (n = neurons behind x); line: robust fit; rings: call-out list."),
             PNP_MIN_TRUNK_UM, PNP_MIN_NP),
     presyn_rule_line(PNP_EXCL),
+    { source("R/startup/skeleton_source.R"); skeleton_source_line(PNP_BANC_IDS, "BANC neurons behind x") },
     if (exists("PNP_EXTRA")) c(sprintf(paste("EXTRA OUTLIERS named in grey (ASB 2026-11-20; with 3k the panels that name outliers outside the call-out list): the %d largest",
         "standardised residuals above and below the BANC fit among core types with >= %d neurons. Above = pooled at presynapses relative to",
         "primary-neurite transit; below = transit-rich, presynapse-poor."), PNP_N_X, PNP_MIN_N_X),

@@ -246,7 +246,7 @@ panel_cluster_characterisation <- function(d = cluster_characteristics()) {
     tcols <- stats::setNames(vapply(key, function(k) if (k %in% names(paper.cols)) paper_col(k) else house_col("context"), ""), terr)
     netc$pct <- 100 * netc$frac
     # Tags on the axis, names elsewhere: rotated, a 35-character name needs ~1.9 in of label band; the names
-    # are on figure 6(f)'s rows, on every tile of the S13 gallery and in Supplemental Data 4, so this axis carries
+    # are on figure 6(f)'s rows, on every tile of the S13 gallery and in Table S5, so this axis carries
     # the identifier they are keyed on. Eleven territories take two key lines at 6 pt (the fallback, not the target).
     # code ink by segment luminance: white on the dark hues, black on the rest
     .lum <- apply(grDevices::col2rgb(tcols) / 255, 2, function(v) sum(c(0.299, 0.587, 0.114) * v))

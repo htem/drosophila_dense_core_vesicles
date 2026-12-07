@@ -45,7 +45,7 @@ dcv_pct <- function(x) {
 #'
 #' `thr` optionally marks the DCV-rich cut as a labelled break, so a reader can see where it falls
 #' on the same bar in every figure that has one.
-.dcv_pct_scale <- function(aes_fn, name = "soma DCV percentile", thr = NULL,
+.dcv_pct_scale <- function(aes_fn, name = "cell body DCV percentile", thr = NULL,
                            na.value = "grey85", ...) {
   # Three breaks, not five: these bars are narrow (about 20 mm on the spatial maps), and five
   # labels print as "0  25 50 75100".

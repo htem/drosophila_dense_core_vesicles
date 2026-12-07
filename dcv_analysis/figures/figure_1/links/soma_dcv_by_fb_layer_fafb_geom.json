@@ -1,10 +1,10 @@
 {
   "w_in": 5.3022,
-  "h_in": 8.9194,
+  "h_in": 9.0844,
   "left": 0.9844,
   "right": 4.9206,
-  "top": 4.7466,
-  "bottom": 7.7943,
+  "top": 4.8906,
+  "bottom": 7.9593,
   "n_panels": 1,
   "x_axis": true,
   "asset": "soma_dcv_by_fb_layer_fafb",

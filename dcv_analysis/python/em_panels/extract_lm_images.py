@@ -126,7 +126,7 @@ def main():
                         source_pdf=e["src"]))
     cols = ["dataset", "peptide", "k", "label", "file", "px_w", "px_h", "um_per_px", "width_um", "top_in", "x0_in", "x1_in", "source_pdf"]
     with open(os.path.join(OUT, "lm_images_index.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); [w.writerow({c: r[c] for c in cols}) for r in out]
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n"); w.writeheader(); [w.writerow({c: r[c] for c in cols}) for r in out]
     for r in out: print(r["dataset"], r["peptide"], r["k"], r["px_w"], "x", r["px_h"], "| %.3f um/px | %.0f um wide" % (r["um_per_px"], r["width_um"]), r["label"])
 
 

@@ -1,6 +1,6 @@
 {
  "section": 221,
- "store": "/n/data1/hms/neurobio/wilson/dcv_ssl/bilateral300v",
+ "store": "$DCV_SSL_DATA1/bilateral300v",
  "tag": "bilateral300v_cal",
  "seed": 42,
  "n_types_usable": 288,

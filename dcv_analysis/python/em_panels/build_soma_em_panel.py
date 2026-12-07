@@ -209,7 +209,7 @@ def main():
     # build_presyn_em_panel.py), in axes coordinates because the image y-axis is inverted.
     a0 = np.atleast_1d(axes)[0]
     # lower case, 6 pt
-    a0.text(0.02, 0.98, "soma", transform=a0.transAxes, color="w", ha="left", va="top",
+    a0.text(0.02, 0.98, "cell body", transform=a0.transAxes, color="w", ha="left", va="top",
             fontsize=TEXT_FONTSIZE, path_effects=_ink, zorder=6)
     # ONE key for both strips (figure 1 f and g): filled = this section, dashed = the sections either side. In the white
     # band under the images, right-aligned to the last tile (off the EM).
@@ -226,10 +226,10 @@ def main():
     peps = "; ".join(f"{ct} carries {pep}" for ct, _, pep in order)
     with open(f"{OUT}.labs.tsv", "w") as fh:
         fh.write("field\ttext\n")
-        fh.write("title\tDense core vesicles detected in the somata of three peptidergic cell types\n")
+        fh.write("title\tDense core vesicles detected in the cell bodies of three peptidergic cell types\n")
         fh.write("subtitle\t" + (
-            "FAFB v14 EM, one section through each soma, chosen as the plane holding the most "
-            "detections (each counted once) on which every detection in view has its own instance in the segmentation; columns are ordered by somatic DCV density, highest on the left, as "
+            "FAFB v14 EM, one section through each cell body, chosen as the plane holding the most "
+            "detections (each counted once) on which every detection in view has its own instance in the segmentation; columns are ordered by cell body DCV density, highest on the left, as "
             "the arrow indicates. Each detected vesicle is drawn as a translucent mask: its OWN "
             "instance in the current model's 16 nm instance segmentation (v6, FAFB reannot_v2 "
             "export), drawn over 8 nm EM and filled lightly so the dense core stays visible; "
@@ -242,7 +242,7 @@ def main():
             "legible against both light and dark EM. After the per-vesicle "
             "FlyWire-to-FAFB14 transform, one rigid per-panel shift (at most ~100 nm) registers the "
             "two alignment fields, estimated as the darkness minimum over detection centers; "
-            "detections are never moved individually. Cards give the neuron's somatic DCV "
+            "detections are never moved individually. Cards give the neuron's cell body DCV "
             f"density and its detection count in the drawn section. {peps}. "
             "Scale bar 1 um.") + "\n")
     print(f"wrote {OUT}.png / .pdf (+ _main + .labs.tsv)", flush=True)

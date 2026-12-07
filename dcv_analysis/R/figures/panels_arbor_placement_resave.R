@@ -66,8 +66,14 @@ S12V3_LINKS <- file.path("figures", "figure_3", "links")
 #' The original stem's statistics, under the new stem, with a line naming the re-save.
 .s13v3_stats_from <- function(old, new) {
   src <- file.path(S12V3_LINKS, paste0(old, "_stats.txt"))
-  if (!file.exists(src)) { warning(".s13v3_stats_from: ", src, " is ABSENT; ", new, " gets no stats sidecar", call. = FALSE); return(invisible()) }
-  orig <- gsub("pre-registered", "planned", readLines(src, warn = FALSE), fixed = TRUE)   # house wording
+  # The statistics are "unchanged" only if the original's sidecar was written by the build that drew the original. An absent
+  # sidecar, or one older than the original panel, would leave or copy the statistics of an earlier build under the new stem.
+  if (!file.exists(src)) stop(".s13v3_stats_from: ", src, " is ABSENT, so ", new, " would keep whatever sidecar it had. Run the producer of ", old, " first.")
+  png <- file.path(S12V3_LINKS, paste0(old, "_main.png"))
+  if (file.exists(png) && file.mtime(src) < file.mtime(png) - 600)
+    stop(".s13v3_stats_from: ", src, " (", format(file.mtime(src)), ") is older than the panel it describes (", format(file.mtime(png)),
+         "); the producer of ", old, " drew the panel without writing its sidecar. Nothing copied to ", new, ".")
+  orig <- readLines(src, warn = FALSE)
   # an "NP-DCVs only" header stays the first line (the first line says the data are NP-DCVs)
   np1 <- length(orig) && grepl("^NP-DCVs only", orig[1])
   writeLines(c(if (np1) orig[1],
@@ -78,7 +84,6 @@ S12V3_LINKS <- file.path("figures", "figure_3", "links")
 
 .s13v3_save <- function(p, old, cols28, drawn_in, axis_one_line = TRUE, new = sub("^cell_dcv_", "cell_dcv_s13v3_", old)) {
   hm <- .s13v3_h(drawn_in)
-  if (!is.null(p$labels$subtitle)) p$labels$subtitle <- gsub("pre-registered", "planned", p$labels$subtitle, fixed = TRUE)
   save_panel(p, new, .s13v3_w(cols28), hm + 3.5,   # titled draft: the subtitle wraps longer at a narrow slot
              fig = "figure_3", h_main = hm, axis_one_line = axis_one_line)
   .s13v3_stats_from(old, new)
@@ -108,6 +113,7 @@ build_fig3_v3_s13_panels <- function(only = c(letters[1:7], "s14a", "s14b", "s14
                                 limits = c(0.5, 8.5), expand = ggplot2::expansion(0)))
   save_panel(p, "cell_dcv_s13v3_size_distance_fafb", .s13v3_w(8.75), .s13v3_h(1.75), fig = "figure_3",
              h_main = .s13v3_h(1.75), axis_one_line = TRUE)
+  .s13v3_stats_from("cell_dcv_size_distance_fafb", "cell_dcv_s13v3_size_distance_fafb")   # build_fig3_dcv_size_distance() first
   }
   if (!any(want(c("e", "g", "s14a", "s14b", "s14e", "i", "j", "k")))) return(invisible(NULL))
 
@@ -120,12 +126,12 @@ build_fig3_v3_s13_panels <- function(only = c(letters[1:7], "s14a", "s14b", "s14
   .s13v3_stats_from("cell_dcv_cluster_exemplar_fb1a_fafb", "cell_dcv_s13v3_cluster_exemplar_fb1a_fafb")
   }
 
-  # g: NP-DCV classes by compartment (writes its own sidecar)
+  # g: the placement classes by compartment (S11c; the placement-class panel by decision, never called NP-DCV; writes its own sidecar)
   if (want("g")) {
   source("R/figures/panels_class_compartments.R")
   build_figure6_cell_compartments(slot_in = 12.25 / 28 * PAGE_W - 8 / 72,   # that producer takes the ink width (no gutter)
                                   h_main = .s13v3_h(2.00),
-                                  stub = "cell_dcv_s13v3_class_compartments_fafb", fig = "figure_3")
+                                  stub = "cell_dcv_s13v3_class_compartments_fafb", fig = "figure_3", placement = TRUE)
   }
   # S14 a, b, e: the antennal-lobe producers' plots unchanged, re-saved at this page's slots
   # (a at 2.00 in beside g; b and e at 1.90 in).

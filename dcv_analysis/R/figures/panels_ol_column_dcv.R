@@ -68,12 +68,12 @@ ol_column_dcv_table <- function(write = FALSE) {
     ds <- ca %>% dplyr::inner_join(sm, by = "root_783")
     if (nrow(ds) < 0.05 * nrow(ca))
       warning("ol column map: only ", nrow(ds), " of ", nrow(ca), " column-assigned neurons ",
-              "carry a somatic DCV count -- the soma map rests on a small subset; it is drawn ",
+              "carry a cell body DCV count -- the cell body map rests on a small subset; it is drawn ",
               "with its own n stated.", call. = FALSE)
     out$soma <- ds %>% dplyr::group_by(optic_columnid, hemisphere, p, q) %>%
       dplyr::summarise(n_neurons = dplyr::n(), dcv_sum = sum(soma_n),
                        per_neuron = dcv_sum / n_neurons, .groups = "drop") %>%
-      dplyr::mutate(model = "soma model (cell body)")
+      dplyr::mutate(model = "cell body DCVs")
   } else {
     warning("ol column map: fafb.meta or new_csv_dcv_3d_count unavailable -- the SOMA-model ",
             "map is SKIPPED. Source R/startup/load_meta.R first.", call. = FALSE)

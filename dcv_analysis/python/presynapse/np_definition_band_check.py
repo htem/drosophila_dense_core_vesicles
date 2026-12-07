@@ -9,7 +9,7 @@ With <out dir> it also writes np_band_check_per_neuron.csv.gz (one row per neuro
 counts, whole-arbor near O/E and scored flag per set, group and efferent flag) and np_band_check_summary.json (the numbers printed below).
 The LOOSE scoring (n * e_near >= 5 instead of >= 5 expected in each band) is the run behind check1_report_loose.txt and numbers.R.
 The obs3 band counts come from the O2 run (O2 script np_definition_checks/: c1_prep.sh -> check1_prep_det.py; c1_obs.sh -> check1_bands_obs3.R,
-/n/data1/hms/neurobio/wilson/dcv_ssl/checks1129/out); the null counts are the committed tbar_bands_counts_<ds>.csv.gz (src vol)."""
+$DCV_SSL_DATA1/checks1129/out); the null counts are the committed tbar_bands_counts_<ds>.csv.gz (src vol)."""
 import json
 import glob, os, sys, warnings
 warnings.filterwarnings("ignore")

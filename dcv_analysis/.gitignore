@@ -37,6 +37,16 @@
 figures/*/links/**/*.png
 # Exception: the figure 1 schematic renders are PNG-only artwork inputs with no vector version.
 !figures/figure_1/links/cell_dcv_schematic_render*.png
+# Panel PNGs a python-assembled page is drawn from (its <page>.manifest.json names the file and its md5): tracked by exact
+# path, so a clone reproduces the page (python/page_assembly/assemble_pages.py; python/checks/check_page_manifests.py reports a
+# placed PNG that is missing here). Add the line in the commit that carries the page.
+!figures/figure_2/links/cell_dcv_peptide_cnn_s26_coexpression_banc_main.png
+!figures/figure_2/links/cell_dcv_rd_compare_combined_main.png
+!figures/figure_2/links/cell_dcv_rd_type_map_density_banc_main.png
+!figures/figure_2/links/cell_dcv_triage_decile_test_banc_main.png
+!figures/figure_2/links/cell_dcv_triage_test_fafb_main.png
+!figures/figure_2/links/cell_dcv_triage_test_full_banc_main.png
+!figures/figure_2/links/soma_dcv_known_peptides_superclass_banc_main.png
 # python bytecode
 __pycache__/
 *.pyc
@@ -275,14 +285,46 @@ figures/figure_*/links/*.pdf
 !figures/figure_1/links/lmem_insets_banc/em_inset_AN05B100.png
 !figures/figure_1/links/lmem_insets_banc/em_inset_AN27X013.png
 !figures/figure_1/links/lmem_insets_banc/em_inset_EN27X010.png
+# Figure 2 (D-F) EM insets: built on the cluster (export_em_coords_v6.py insets_fig2_banc -> build_exemplar_em_insets.py fig2_banc), tracked by exact path.
+!figures/figure_2/links/exemplars_banc/em_inset_SEZ_NSC_Hugin.png
+!figures/figure_2/links/exemplars_banc/em_inset_DNc01.png
+!figures/figure_2/links/exemplars_banc/em_inset_EN27X010.png
+!figures/figure_2/links/exemplars_banc/em_inset_DGI.png
+!figures/figure_2/links/exemplars_banc/em_inset_LHPD2d2.png
+!figures/figure_2/links/exemplars_banc/em_inset_IN13B029.png
+!figures/figure_2/links/exemplars_banc/em_inset_CB1548.png
+!figures/figure_2/links/exemplars_banc/em_inset_CB2195.png
+!figures/figure_2/links/exemplars_banc/em_inset_AN07B060.png
 !figures/figure_1/links/lmem_insets_banc/em_inset_ENXXX012.png
+# Figure S3 EM insets, the 18 types on the page: built on the cluster (stage galinsets of the NP-DCV run), tracked by exact path.
+!figures/figure_1/links/chosen_cts_fafb/em_inset_SEZ_NSC_Hugin.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_DNc01.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_AstA1.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_DGI.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_cM08a.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_SLP363.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_CB1725.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_CB2712.png
+!figures/figure_1/links/chosen_cts_fafb/em_inset_TuBu01a.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_EN27X010.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_AN27X013.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_EFFabg47.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_IN13B029.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_IN13B017.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_IN12B032.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_AN07B060.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_AN08B071.png
+!figures/figure_1/links/chosen_cts_banc/em_inset_IN07B080.png
 # LM images for the LM-EM galleries: regenerated from data/external/meet_galleries/*.pdf (collaborators' galleries, untracked:
 # fetch them as data/README.md describes) and figures/figure_1/links/manual/*_deng.png by
 #   python3 python/em_panels/extract_lm_images.py   (5 MB; the index csv beside them stays tracked)
 data/derived/lm_images/*.png
 
-# Supplemental Information 2: 126 MB, over the commit limit; rebuild with python/manuscript/si_gallery_pdf.py
-manuscript/supplemental_information/supplemental_information_2.pdf
+# Data S1 (gallery of DCV-rich cell types): 117 MB, over the commit limit; it is in the Dataverse deposit, and
+# python/manuscript/si_gallery_pdf.py rebuilds it.
+manuscript/supplemental_information/data_s1_dcv_rich_cell_type_gallery.pdf
+# A compressed copy (200 dpi images, 16.5 MB) is tracked: data_s1_dcv_rich_cell_type_gallery_compressed.pdf, made with
+#   gs -sDEVICE=pdfwrite -dPDFSETTINGS=/printer -dColorImageResolution=200 -dGrayImageResolution=200 -o <out> <in>
 
 # Exploratory review sheets stay local; the one page input is kept.
 figures/exploratory/*

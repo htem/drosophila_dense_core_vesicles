@@ -1,16 +1,16 @@
 ---
 filename: banc_888_soma_dcv_density_scores_v2.parquet
-size_bytes: null
-size_human: 14.3 MB
-md5: null
+size_bytes: 14236882
+size_human: 14.2 MB
+md5: 0b12485fd24242380aa5a042b675e596
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: banc_888_id;nucleus_id
-description: 'BANC soma DCV scores, one row per soma (153,008 somata): DCV count, DCV voxels, soma voxels
-  and density. Source of the soma DCV density in Figure 1 and Supplemental Data 1. Methods, "DCV ground
-  truth and detection". Producer: dcv-segmentation, inference/pipeline/assign_dcvs_to_somata.py. Ids are
-  uint64: read them as text.'
+description: 'BANC cell body DCV scores, one row per cell body (153,008): DCV count, DCV voxels, cell
+  body voxels and density. Source of the cell body DCV density in Figures 1 and 2 and Table S1. Methods,
+  "DCV ground truth and detection". Producer: dcv-segmentation, inference/pipeline/assign_dcvs_to_somata.py.
+  Ids are uint64: read them as text.'
 categories:
 - Data
 directoryLabel: dcv_detections/banc
@@ -46,7 +46,7 @@ This table gives a DCV score for each BANC cell body. It is the input to the DCV
 | `dcv_density_score_2d_count` | double | `dcv_2d_count` / `soma_vol_nm3`. | per nm3 |
 | `dcv_density_score_3d_count` | double | `dcv_3d_count` / `soma_vol_nm3`. | per nm3 |
 | `dcv_2d_count` | double | Section rows (2D detections) inside the soma mask. | count |
-| `dcv_3d_count` | double | Distinct 3D detections inside the soma mask. `soma_dcv_count` in the Supplemental Data. | count |
+| `dcv_3d_count` | double | Distinct 3D detections inside the soma mask. `soma_dcv_count` in Tables S1 and S2. | count |
 
 ## Usage
 
@@ -68,7 +68,7 @@ x = t.to_pandas()
 
 ## Related files
 
-- `supplemental_data_file_1.csv`: the same scores with neuron identity. Start there.
+- `table_s1_banc_888_neuron_dcv.csv`: the same scores with neuron identity. Start there.
 - `peptidergic_threshold.json`: the DCV-rich cut on `dcv_density_score`.
 - `banc_888_soma_dcv_coordinates_enriched_metrics_v2.parquet`: the detections.
 

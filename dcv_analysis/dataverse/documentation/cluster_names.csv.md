@@ -1,15 +1,15 @@
 ---
 filename: cluster_names.csv
-size_bytes: 21611
-size_human: 21.6 KB
-md5: 746ca0065ad90eccaf3c3d2494712398
+size_bytes: 21050
+size_human: 21.1 KB
+md5: 68c50aa51598f17645332fdcc5c90b1d
 nrows: 35
 ncols: 4
 content_type: text/csv
 id_columns: null
-description: Names of the 35 DCV-rich connectivity clusters, with confidence and evidence. Serves Figure
-  6b, Figure S21 and Methods, "DCV-percentile wiring and shared connectivity groups". Hand-written from
-  each cluster's network, transmitters, neuropeptides, influence and member types.
+description: Names of the 35 shared connectivity groups (SCGs), with confidence and evidence. Serves Figure
+  5, Figures S17 and S18 and Methods, "DCV-percentile wiring and connectivity groups". Hand-written from
+  each group's network, transmitters, neuropeptides, influence and member types.
 categories:
 - Data
 directoryLabel: dcv_data/derived/clusters
@@ -49,7 +49,7 @@ x = pd.read_csv("cluster_names.csv")
 
 ## Related files
 
-- `supplemental_data_file_4.csv`: cell types per cluster.
+- `table_s5_shared_connectivity_groups.csv`: cell types per cluster.
 - `cluster_membership_summary.csv`: cluster sizes.
 
 ## Notes

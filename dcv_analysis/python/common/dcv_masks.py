@@ -34,7 +34,7 @@ from scipy import ndimage
 #: Override with DCV_PRED_VOL_ROOT.
 VOL_ROOT = os.environ.get(
     "DCV_PRED_VOL_ROOT",
-    "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol")
+    os.path.join(os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv"), "outputs/bancdcvvol"))
 
 #: (dataset, model) -> the probability volume, its operating threshold, and its voxel size.
 #: THRESHOLDS from manuscript/methods_dcv_detection.md section 4. Do not copy one row's

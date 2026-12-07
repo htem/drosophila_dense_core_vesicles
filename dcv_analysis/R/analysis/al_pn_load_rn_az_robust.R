@@ -49,6 +49,11 @@ s[, hrn := key %in% unique(pt[post_class == "RN" & !grepl("^ORN", post_type), pa
 cn <- rbindlist(lapply(DSS, function(d) fread(file.path(OUT, sprintf("al_pn_load_rn_az_counts_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
 s <- merge(s, cn[, !"pre"], by = c("dataset", "tbar_id")); stopifnot(mean(s$n200_np == s$n_200) > 0.999)
 kv <- rbindlist(lapply(DSS, function(d) fread(file.path(OUT, sprintf("al_glom_lr_calibre_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
+# T-bar ids are assigned per O2 run, so a calibre table from another run joins to the wrong sites: within a PN it covers,
+# every site must have a row
+orphan <- s[paste(dataset, pre) %in% kv[, paste(dataset, pre)] & !paste(dataset, tbar_id) %in% kv[, paste(dataset, tbar_id)], .N]
+if (orphan > 0) stop("al_pn_load_rn_az_robust: ", orphan, " sites of PNs in al_glom_lr_calibre_<ds>.csv.gz have no row there -- the calibre table was not made ",
+                     "from these site tables; re-run R/process/al_glom_lr_calibre.R on O2 on the current sites")
 s <- merge(s, kv[, .(dataset, tbar_id, K250, d_node)], by = c("dataset", "tbar_id"), all.x = TRUE)
 s[, cal_ok := !is.na(K250) & d_node <= 1500 & K250 > 0]
 s[, cal_q := NA_integer_][cal_ok == TRUE, cal_q := cut(frank(K250, ties.method = "random") / .N, seq(0, 1, 0.2), labels = FALSE, include.lowest = TRUE), by = dataset]

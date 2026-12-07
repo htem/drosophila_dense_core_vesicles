@@ -161,8 +161,8 @@ panel_v2_er_by_type <- function(v3 = FALSE) {
     scale_x_continuous(limits = c(0, x1 + 0.42 * N), expand = expansion(mult = c(0.005, 0))) +
     labs(title = "NP-DCVs concentrate at a neuron's own presynapses on cable of equal caliber; least so in clock and neurosecretory cells",
          subtitle = sprintf(paste("FAFB. Caliber-matched presynaptic enhancement ratio (ER): NP-DCVs per um of cable within 1 um",
-           "of an own presynapse over NP-DCVs per um beyond 1 um, Mantel-Haenszel over the neuron's SWC-radius deciles, soma",
-           "excluded; median over the type's neurons. Grey: %d soma DCV-rich brain-intrinsic cell types with >= 3 neurons, axon,",
+           "of an own presynapse over NP-DCVs per um beyond 1 um, Mantel-Haenszel over the neuron's SWC-radius deciles, cell body",
+           "excluded; median over the type's neurons. Grey: %d cell body DCV-rich brain-intrinsic cell types with >= 3 neurons, axon,",
            "ranked; black: named types. Right: neurosecretory types (open) and the SIFa neurons DNc01/DNc02 (filled) have no axon",
            "label and are shown on whole-arbor ER beside the core types' arbor median (dotted, %.2f). Shaded: bouton/shaft",
            "range 2.55-3.26 in rat hippocampal axons (Robinson et al. 2016). Dashed: ER = 1."), N, amed),
@@ -224,7 +224,7 @@ panel_v2_az_poisson <- function(stem = "cell_dcv_v2_az_poisson_combined", w = v2
     labs(title = "Which T-bars carry an NP-DCV is what chance at the neuron's own density predicts",
          subtitle = paste("Per neuron (axon, >= 20 T-bar sites; sites = 200 nm complete-linkage clusters of its presynaptic points):",
            "share of sites with >= 1 own NP-DCV within 0.2 um (active zone) against 1 - exp(-m), m the neuron's mean count",
-           "per site. Soma DCV-rich cell types, neurons with >= 100 NP-DCVs. Dashed: identity. No position is permuted."),
+           "per site. Cell body DCV-rich cell types, neurons with >= 100 NP-DCVs. Dashed: identity. No position is permuted."),
          x = "loaded share, Poisson", y = "loaded share, observed") + NOGRID +
     theme(plot.margin = margin(4, 8, 4, 4))
   save_panel(p, stem, w, v2_h() + 1.0, fig = V2_FIG, h_main = v2_h(), axis_one_line = TRUE)
@@ -378,7 +378,7 @@ panel_v2_exemplar <- function(which = c("d", "e"), stem = NULL, w = v2_w(14)) {
   p <- p + plot_annotation(
     title = if (which == "d") "A typical neuron: NP-DCVs gather around its own T-bars" else
       "The exception: s-LNv keep most NP-DCVs > 1 um from their T-bars; annotated fusion is mostly perisynaptic",
-    subtitle = paste("FAFB root", id, sprintf("(%s, %s side). Every NP-DCV of the final call outside the soma exclusion,", cfg$type, me$side),
+    subtitle = paste("FAFB root", id, sprintf("(%s, %s side). Every NP-DCV of the final call outside the cell body exclusion,", cfg$type, me$side),
       "colored by its distance to the neuron's nearest own presynaptic point; red, own T-bars.",
       if (nrow(om)) "Diamonds: annotated fusion (omega) profiles (registration ~0.26 um, so no active-zone call is resolved)." else "",
       sprintf("Box: %g um window shown at right (full-resolution mesh).", V2_ZOOM_UM[[which]])),
@@ -391,7 +391,7 @@ panel_v2_exemplar <- function(which = c("d", "e"), stem = NULL, w = v2_w(14)) {
     sprintf("Root %s (%s, %s side), FAFB v783. Chosen by the rule in R/process/presyn_exemplar_bands.R (%s).", id, cfg$type, me$side,
             if (which == "d") "clean axon/dendrite split, then nearest the type's axon ER" else "most fusion sites, then nearest the type's axon ER"),
     "Source: data/derived/presyn_exemplars/presyn_exemplar_{dcv,pre,omega,neurons} (from the dcv_packets.py detail tables, a5 NP cache of run_final_20261107).",
-    sprintf("NP-DCVs drawn (arbor, soma excluded): %d; active zone <= 0.2 um %d (%.1f%%), perisynaptic 0.2-1 um %d (%.1f%%), extrasynaptic > 1 um %d (%.1f%%)",
+    sprintf("NP-DCVs drawn (arbor, cell body excluded): %d; active zone <= 0.2 um %d (%.1f%%), perisynaptic 0.2-1 um %d (%.1f%%), extrasynaptic > 1 um %d (%.1f%%)",
             tot, sum(d$band == "az"), 100 * mean(d$band == "az"), sum(d$band == "peri"), 100 * mean(d$band == "peri"),
             sum(d$band == "extra"), 100 * mean(d$band == "extra")),
     sprintf("  axon only: active zone %d, perisynaptic %d, extrasynaptic %d", me$n_az_axon, me$n_peri_axon, me$n_extra_axon),

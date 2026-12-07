@@ -1,6 +1,6 @@
 DCV percentile x percentile wiring vs the neuropil-composition expectation (BANC)
 ---------------------------------------------------------------------------------
-Date: 2026-11-09 22:50:10
+Date: 2026-12-06 21:08:25
 
 Synapses between scored intrinsic neurons: 19,173,795.
 Expectation per cell: E[i,j] = sum_k C[k,i] * (P[k,j] / sum_j P[k,j]), i.e. the source

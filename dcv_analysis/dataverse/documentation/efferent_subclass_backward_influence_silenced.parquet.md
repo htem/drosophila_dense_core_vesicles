@@ -8,7 +8,7 @@ ncols: 7
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'Backward influence of every BANC neuron onto each efferent subclass, under the efferent-silencing
-  rule. Serves Figure 5e and Figure S17. Producer: R/process/efferent_class_backward_influence.R.'
+  rule. Serves Figure 4 and Figure S16. Producer: R/process/efferent_class_backward_influence.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence
@@ -56,7 +56,7 @@ x = t.to_pandas()
 ## Related files
 
 - `banc_influence_calculator.rds`: the operator.
-- `supplemental_data_file_1.csv`: DCV values per neuron.
+- `table_s1_banc_888_neuron_dcv.csv`: DCV values per neuron.
 
 ## Notes
 

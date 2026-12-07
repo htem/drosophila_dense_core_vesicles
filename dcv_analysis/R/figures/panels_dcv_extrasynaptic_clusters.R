@@ -18,6 +18,10 @@
 source("R/startup/load_light.R")
 suppressMessages({ library(ggplot2); library(dplyr); library(tidyr); library(arrow); library(nabor); library(patchwork) })
 
+source("R/startup/swc_prune.R")
+# The FAFB split skeletons: F3R_FAFB_SWC when the run sets it (O2 script npdcv/run_all.sh), else the repo's cache
+EXTRASYN_SWC_DIR <- if (nzchar(Sys.getenv("F3R_FAFB_SWC"))) Sys.getenv("F3R_FAFB_SWC") else "data/fafb/swc_cache"
+
 # Smallest DCV subset that may carry a clustering index. Below this the nearest-neighbour
 # ratio is dominated by which few points happened to fall in the compartment.
 MIN_SUBSET <- 10
@@ -75,13 +79,14 @@ MIN_SUBSET <- 10
 .extrasyn_d2p_comp <- function(id, D, S) {
   if (is.null(S) || nrow(S) < 3) return(NULL)
   d2p <- nabor::knn(S, D, k = 1)$nn.dists[, 1]
-  swc <- file.path("data/fafb/swc_cache", paste0(id, ".swc"))
+  swc <- file.path(EXTRASYN_SWC_DIR, paste0(id, ".swc"))
   comp <- if (file.exists(swc)) {
     n4 <- tryCatch(nat::read.neuron(swc), error = function(e) { warning("panels_dcv_extrasynaptic_clusters.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
     if (is.null(n4)) rep(NA_character_, nrow(D)) else {
+      nd <- swc_prune_table(n4$d, cols = c("PointNo", "X", "Y", "Z", "Parent"))   # DCV_TWIG_PRUNE_UM, as every other SWC read
       lab <- c(`2` = "axon", `3` = "dendrite",
-               `4` = "linker", `7` = "primary neurite")[as.character(n4$d$Label)]
-      lab[nabor::knn(nat::xyzmatrix(n4$d), D, k = 1)$nn.idx[, 1]]
+               `4` = "linker", `7` = "primary neurite")[as.character(nd$Label)]
+      lab[nabor::knn(as.matrix(nd[, c("X", "Y", "Z")]), D, k = 1)$nn.idx[, 1]]
     }
   } else rep(NA_character_, nrow(D))
   list(d2p = d2p, comp = comp)
@@ -260,7 +265,7 @@ build_extrasynaptic_clusters <- function(n_neurons = NULL, EXTRA_NM = 1000, min_
       "Extrasynaptic DCVs, whole cell and by compartment (FAFB)",
       c(sprintf("Extrasynaptic cutoff: %.1f um from the neuron's OWN nearest presynapse.",
                 EXTRA_NM / 1000),
-        sprintf("Whole cell: %.1f%% of DCVs are extrasynaptic, over %d neurons of %d DCV-rich types (type median soma NP-DCV density above the NP cut).",
+        sprintf("Whole cell: %.1f%% of DCVs are extrasynaptic, over %d neurons of %d DCV-rich types (type median cell body NP-DCV density above the NP cut).",
                 100 * frac_extra_overall, n_used, inp$n_types),
         inp$efferent_line,
         sprintf("AXON: %.1f%% extrasynaptic (n = %s DCVs).",

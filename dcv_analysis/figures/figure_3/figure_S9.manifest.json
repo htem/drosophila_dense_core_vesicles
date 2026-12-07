@@ -1,0 +1,20 @@
+{
+ "page": "figures/figure_3/figure_S9",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement()'",
+ "builder_body_md5": "7a6971bcac8bce2567d33aa708b8b596",
+ "written": "2026-12-06T22:05:58",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_3/links/cell_dcv_s11_cytoneme_density_fafb_main.pdf": "d6ecd40bc7b2bb1c10432b9021704582",
+  "figures/figure_3/links/cell_dcv_s11_cytoneme_apposition_matrix_fafb_main.pdf": "c1fc37db39a9d20082ed91bbe399d040",
+  "figures/figure_3/links/cell_dcv_s11_cytoneme_em_proof_combined_main.pdf": "cc773829161a1bdd5cb08c4f9bf4ecb3",
+  "figures/figure_3/links/cell_dcv_s11_cb2919_soma_contact_fafb_main.pdf": "c08193a242138400e30ca0fb31a64c5d",
+  "figures/figure_3/links/cell_dcv_s11_cytoneme_contact_em_fafb_main.pdf": "5a6c8fc83d865cda3fdf3988a1a8e503",
+  "figures/figure_3/links/cell_dcv_neurohemal_meshes_banc_main.pdf": "97705ee95b731ffecf8709e4b6e1b9f8",
+  "figures/figure_3/links/cell_dcv_neurohemal_em_banc_main.pdf": "8e6925c2f1441b3e81aa25b30f705fd7"
+ },
+ "slot_check": {
+  "cell_dcv_s11_cytoneme_apposition_matrix_fafb": "declared 3.425 in, placed 3.425 in",
+  "cell_dcv_s11_cytoneme_density_fafb": "declared 3.425 in, placed 3.425 in"
+ }
+}

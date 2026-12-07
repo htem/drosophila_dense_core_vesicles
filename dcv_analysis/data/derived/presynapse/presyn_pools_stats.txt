@@ -1,239 +1,241 @@
-f3r_two_pools  Date: 2026-11-28 10:17:11
-Measures: fafb 8120 neurons; banc 6747 neurons
-FAFB GEOMETRY CHECK against dcv_packets_per_compartment (20730 neuron x compartment rows, 6975 neurons):
+presyn_two_pools  Date: 2026-12-05 19:47:09
+Measures: fafb 8120 neurons; banc 6792 neurons
+FAFB GEOMETRY CHECK against dcv_packets_per_compartment (20729 neuron x compartment rows, 6975 neurons):
   cable_um       vs packets cable_um_pk_all exact (|diff| < 0.5) 99.9%, within 1% 100.0%, Spearman 1.0000
   cable_elig_um  vs packets cable_um_pk_off exact (|diff| < 0.5) 100.0%, within 1% 100.0%, Spearman 1.0000
   n_all          vs packets n_pk_all      exact (|diff| < 0.5) 100.0%, within 1% 100.0%, Spearman 1.0000
   n_off          vs packets n_pk_off      exact (|diff| < 0.5) 100.0%, within 1% 100.0%, Spearman 1.0000
 FAFB neurons by group (DCV-rich cell type, >= 100 NP-DCVs, >= 1 presynapse row): core 6511, core_few_presynapses 15, descending 63, motor 37, neurosecretory 63
-BANC neurons by group (DCV-rich cell type, >= 100 NP-DCVs, >= 1 presynapse row): core 4797, core_few_presynapses 35, descending 97, motor 231, neurosecretory 179, other 163, vnc_intrinsic 1245
+BANC neurons by group (DCV-rich cell type, >= 100 NP-DCVs, >= 1 presynapse row): core 4837, core_few_presynapses 34, descending 97, motor 231, neurosecretory 184, other 163, vnc_intrinsic 1246
 FAFB CORE for analysis: 6511 neurons (brain intrinsic, >= 20 presynapse rows), 1624 cell types; 1624 types with >= 1 neurons
-  arbour medians: ext 0.401 DCV/um eligible cable; pre 5.438 DCV/presynapse; pre 8.932 DCV/um proximal cable; share off 21.0%; presynapse rows per unique site 1.000
-  zeros: n_off = 0 in 0, n_syn = 0 in 0 neurons; median DCV-to-node 378 nm, presynapse-to-piece 352 nm
-BANC CORE for analysis: 4797 neurons (brain intrinsic, >= 20 presynapse rows), 1257 cell types; 1257 types with >= 1 neurons
-  arbour medians: ext 0.401 DCV/um eligible cable; pre 1.351 DCV/presynapse; pre 5.325 DCV/um proximal cable; share off 17.1%; presynapse rows per unique site 1.004
-  zeros: n_off = 0 in 0, n_syn = 0 in 0 neurons; median DCV-to-node 534 nm, presynapse-to-piece 353 nm
-Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 412 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 100 neurons, 27 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, m_NSC_unknown, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+  arbour medians: ext 0.389 DCV/um eligible cable; pre 5.573 DCV/presynapse; pre 9.460 DCV/um proximal cable; share off 20.0%; presynapse rows per unique site 1.000
+  zeros: n_off = 0 in 0, n_syn = 0 in 0 neurons; median DCV-to-node 381 nm, presynapse-to-piece 355 nm
+BANC CORE for analysis: 4837 neurons (brain intrinsic, >= 20 presynapse rows), 1261 cell types; 1261 types with >= 1 neurons
+  arbour medians: ext 0.319 DCV/um eligible cable; pre 1.172 DCV/presynapse; pre 3.513 DCV/um proximal cable; share off 16.6%; presynapse rows per unique site 1.004
+  zeros: n_off = 0 in 0, n_syn = 0 in 0 neurons; median DCV-to-node 213 nm, presynapse-to-piece 232 nm
+Skeleton use rule (per-cable measure; R/startup/skeleton_source.R, skeleton table use = 'whole-cell and cell-body measures only'): 2 BANC neurons dropped (l_NSC_ITP); counts and cell-body densities keep them.
+Efferent rule (ASB 2026-11-19; R/startup/presyn_flow_rule.R, flow == "efferent" in raw dataset metadata): excluded BANC 415 neurons, 115 types (ab-PDF, accessory_tibia_flexor_A_out_of_bundle, accessory_tibia_flexor_A_slow, CB0723, CB0750, CB0873, CB0886, CB2748, CMU, CvN4, CvN9, CvNA2, DProN9, EA00B022, EAXXX079, EFFabg06, EFFabg07, EFFabg08, EFFabg10, EFFabg12, EFFabg14, EFFabg16, EFFabg17, EFFabg18, EFFabg25, EFFabg26, EFFabg27, EFFabg30, EFFabg31, EFFabg32, EFFabg33, EFFabg34, EFFabg36, EFFabg37, EFFabg38, EFFabg39, EFFabg40, EFFabg41, EFFabg42, EFFabg44, +75 more); FAFB 100 neurons, 27 types (CB0750, CB2748, CvN4, l_NSC_CRZ, l_NSC_DH31, l_NSC_ITP, l_NSC_unknown, m_NSC_DH44, m_NSC_DILP, m_NSC_DMS, m_NSC_unknown, MN1, MN10, MN11D, MN12D, MN2Da, MN3L, MN3M, MN4a, MN6, MN7, MN8, MN9, MNx04, SEZ_NSC_CAPA, SEZ_NSC_Hugin, VCvN3). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete.
+Skeleton source, BANC neurons after the efferent rule (n = 6,375): skeletor 6,375.
 FAFB neurons by group after the efferent rule: core 6511, core_few_presynapses 15, descending 63
-BANC neurons by group after the efferent rule: core 4797, core_few_presynapses 35, descending 97, other 161, vnc_intrinsic 1245
+BANC neurons by group after the efferent rule: core 4837, core_few_presynapses 34, descending 97, other 161, vnc_intrinsic 1246
 
 == FAFB, x = pre_syn (NP-DCVs within 1 um of own presynapses per presynapse row): 1624 types (>= 1 neuron; robust line weighted by n)
-  type-level Spearman(log x, log ext) = +0.833 (P = 0); robust MM slope 0.746 (SE 0.010), intercept -0.924; OLS slope 0.765
-  residual SD 0.185 log10 units; robust scale 0.295
-  LEFT-RIGHT residual reproducibility: Spearman +0.807 (P = 0) over 1440 types with >= 1 neuron per side; weighted by min(nL, nR) +0.836
-    sensitivity (old floor, >= 2 per side): Spearman +0.792 over 560 types
-    (for scale: L-R Spearman of ext +0.924, of x +0.945)
-  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.198 (P = 7.9e-16); Spearman(log ext, log radius) +0.203; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 0.184 (SE 0.065), robust scale 0.295 -> 0.295
-  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 133 types (76 CI-only); with the old n >= 3 floor 57
-    candidate super classes: central_brain_intrinsic 123, optic_lobe_intrinsic 1, visual_centrifugal 8, visual_projection 1
-    CB1726                 n   1 (L 0 R 1)  ext   1.113/um  x    1.438  resid +0.85 [NA, NA]  above 100%  L NA R NA  radius 153 nm  
-    FB6A                   n   5 (L 2 R 3)  ext   2.976/um  x    6.752  resid +0.78 [+0.68, +0.81]  above 100%  L +0.79 R +0.77  radius 273 nm  CANDIDATE
-    CB3695                 n   1 (L 0 R 1)  ext   0.674/um  x    1.045  resid +0.74 [NA, NA]  above 100%  L NA R NA  radius 190 nm  
-    s-LNv                  n   9 (L 4 R 5)  ext   3.025/um  x    7.833  resid +0.74 [+0.65, +0.80]  above 100%  L +0.74 R +0.73  radius 221 nm  CANDIDATE
-    FB3A                   n   3 (L 1 R 2)  ext   0.261/um  x    0.300  resid +0.73 [+0.24, +0.86]  above 100%  L +0.24 R +0.79  radius 186 nm  CANDIDATE
-    CB3958                 n   1 (L 0 R 0)  ext   2.886/um  x    7.558  resid +0.73 [NA, NA]  above 100%  L NA R NA  radius  98 nm  
-    DN1a                   n   4 (L 2 R 2)  ext   6.780/um  x   24.207  resid +0.72 [+0.69, +0.77]  above 100%  L +0.71 R +0.76  radius 207 nm  CANDIDATE
-    FB4L                   n   3 (L 1 R 2)  ext   3.402/um  x   10.227  resid +0.70 [+0.55, +0.70]  above 100%  L +0.60 R +0.56  radius 195 nm  CANDIDATE
-    LAL082                 n   1 (L 1 R 0)  ext   3.976/um  x   12.620  resid +0.70 [NA, NA]  above 100%  L NA R NA  radius 204 nm  
-    NPFL1-I                n   1 (L 1 R 0)  ext  12.698/um  x   61.615  resid +0.69 [NA, NA]  above 100%  L NA R NA  radius 191 nm  
-    OA-VUMa3               n   2 (L 0 R 0)  ext   2.347/um  x    6.964  resid +0.67 [+0.65, +0.69]  above 100%  L NA R NA  radius 204 nm  CANDIDATE
-    OA-VUMa8               n   1 (L 0 R 0)  ext   2.744/um  x    8.794  resid +0.66 [NA, NA]  above 100%  L NA R NA  radius  91 nm  
-    DN1pA                  n   7 (L 4 R 3)  ext   2.571/um  x    8.181  resid +0.65 [+0.64, +0.75]  above 100%  L +0.66 R +0.75  radius 115 nm  CANDIDATE
-    FB6C                   n   9 (L 5 R 4)  ext   3.238/um  x   11.250  resid +0.65 [+0.59, +0.70]  above 100%  L +0.62 R +0.63  radius 266 nm  CANDIDATE
-    OA-VPM3                n   1 (L 1 R 0)  ext   2.348/um  x    7.327  resid +0.65 [NA, NA]  above 100%  L NA R NA  radius 104 nm  
-    FB6D                   n   2 (L 1 R 1)  ext   3.650/um  x   13.454  resid +0.64 [+0.60, +0.68]  above 100%  L +0.68 R +0.60  radius 139 nm  CANDIDATE
-    PPL106                 n   2 (L 1 R 1)  ext   1.396/um  x    3.771  resid +0.64 [+0.63, +0.65]  above 100%  L +0.63 R +0.65  radius 159 nm  CANDIDATE
-    l-LNv                  n   7 (L 4 R 3)  ext   7.457/um  x   35.643  resid +0.64 [+0.51, +0.64]  above 100%  L +0.62 R +0.63  radius 116 nm  CANDIDATE
-    SLP374                 n   1 (L 1 R 0)  ext  12.447/um  x   71.098  resid +0.64 [NA, NA]  above 100%  L NA R NA  radius 230 nm  
-    EL                     n  11 (L 6 R 5)  ext   2.492/um  x    8.743  resid +0.62 [+0.58, +0.64]  above 100%  L +0.60 R +0.62  radius 225 nm  CANDIDATE
-    PS046                  n   2 (L 1 R 1)  ext   0.508/um  x    1.071  resid +0.61 [+0.59, +0.63]  above 100%  L +0.59 R +0.63  radius 186 nm  CANDIDATE
-    aMe17a1                n   1 (L 1 R 0)  ext   2.703/um  x   10.162  resid +0.60 [NA, NA]  above 100%  L NA R NA  radius 111 nm  
-    FB6I                   n   2 (L 1 R 1)  ext   2.703/um  x   10.666  resid +0.59 [+0.53, +0.65]  above 100%  L +0.65 R +0.53  radius 293 nm  CANDIDATE
-    lLN2X06                n   3 (L 1 R 2)  ext   1.764/um  x    6.060  resid +0.59 [+0.57, +0.66]  above 100%  L +0.57 R +0.62  radius 184 nm  CANDIDATE
-    CB0699                 n   2 (L 1 R 1)  ext   1.490/um  x    4.921  resid +0.58 [+0.58, +0.58]  above 100%  L +0.58 R +0.58  radius 236 nm  CANDIDATE
+  type-level Spearman(log x, log ext) = +0.821 (P = 0); robust MM slope 0.746 (SE 0.011), intercept -0.942; OLS slope 0.762
+  residual SD 0.187 log10 units; robust scale 0.303
+  LEFT-RIGHT residual reproducibility: Spearman +0.804 (P = 0) over 1440 types with >= 1 neuron per side; weighted by min(nL, nR) +0.837
+    sensitivity (old floor, >= 2 per side): Spearman +0.795 over 560 types
+    (for scale: L-R Spearman of ext +0.920, of x +0.944)
+  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.215 (P = 1.6e-18); Spearman(log ext, log radius) +0.221; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 0.221 (SE 0.067), robust scale 0.303 -> 0.302
+  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 135 types (73 CI-only); with the old n >= 3 floor 62
+    candidate super classes: central_brain_intrinsic 125, optic_lobe_intrinsic 1, visual_centrifugal 8, visual_projection 1
+    CB1726                 n   1 (L 0 R 1)  ext   1.125/um  x    1.638  resid +0.83 [NA, NA]  above 100%  L NA R NA  radius 154 nm  
+    FB6A                   n   5 (L 2 R 3)  ext   2.807/um  x    6.790  resid +0.77 [+0.71, +0.83]  above 100%  L +0.79 R +0.77  radius 275 nm  CANDIDATE
+    CB3695                 n   1 (L 0 R 1)  ext   0.739/um  x    1.235  resid +0.74 [NA, NA]  above 100%  L NA R NA  radius 193 nm  
+    LAL082                 n   1 (L 1 R 0)  ext   5.454/um  x   18.054  resid +0.74 [NA, NA]  above 100%  L NA R NA  radius 206 nm  
+    s-LNv                  n   9 (L 4 R 5)  ext   2.760/um  x    7.495  resid +0.73 [+0.66, +0.80]  above 100%  L +0.74 R +0.72  radius 222 nm  CANDIDATE
+    CB3958                 n   1 (L 0 R 0)  ext   2.099/um  x    5.380  resid +0.72 [NA, NA]  above 100%  L NA R NA  radius  99 nm  
+    NPFL1-I                n   1 (L 1 R 0)  ext  11.118/um  x   52.890  resid +0.70 [NA, NA]  above 100%  L NA R NA  radius 193 nm  
+    FB4L                   n   3 (L 1 R 2)  ext   2.777/um  x    8.375  resid +0.70 [+0.54, +0.70]  above 100%  L +0.58 R +0.56  radius 196 nm  CANDIDATE
+    DN1a                   n   4 (L 2 R 2)  ext   5.141/um  x   19.659  resid +0.69 [+0.66, +0.73]  above 100%  L +0.67 R +0.72  radius 209 nm  CANDIDATE
+    DN1pA                  n   7 (L 4 R 3)  ext   2.622/um  x    8.481  resid +0.67 [+0.65, +0.77]  above 100%  L +0.67 R +0.77  radius 116 nm  CANDIDATE
+    SLP374                 n   1 (L 1 R 0)  ext  12.427/um  x   68.935  resid +0.66 [NA, NA]  above 100%  L NA R NA  radius 233 nm  
+    FB6D                   n   2 (L 1 R 1)  ext   3.450/um  x   12.692  resid +0.66 [+0.62, +0.69]  above 100%  L +0.69 R +0.62  radius 140 nm  CANDIDATE
+    PPL106                 n   2 (L 1 R 1)  ext   1.219/um  x    3.222  resid +0.65 [+0.65, +0.65]  above 100%  L +0.65 R +0.65  radius 162 nm  CANDIDATE
+    FB6C                   n   9 (L 5 R 4)  ext   2.880/um  x   10.263  resid +0.65 [+0.60, +0.71]  above 100%  L +0.63 R +0.63  radius 268 nm  CANDIDATE
+    l-LNv                  n   7 (L 4 R 3)  ext   7.165/um  x   35.010  resid +0.64 [+0.53, +0.66]  above 100%  L +0.63 R +0.65  radius 117 nm  CANDIDATE
+    OA-VUMa3               n   2 (L 0 R 0)  ext   1.284/um  x    3.563  resid +0.64 [+0.62, +0.66]  above 100%  L NA R NA  radius 205 nm  CANDIDATE
+    OA-VPM3                n   1 (L 1 R 0)  ext   1.516/um  x    4.452  resid +0.64 [NA, NA]  above 100%  L NA R NA  radius 105 nm  
+    aMe17a1                n   1 (L 1 R 0)  ext   2.903/um  x   10.852  resid +0.63 [NA, NA]  above 100%  L NA R NA  radius 111 nm  
+    lLN2X06                n   3 (L 1 R 2)  ext   2.086/um  x    7.081  resid +0.63 [+0.60, +0.69]  above 100%  L +0.60 R +0.66  radius 184 nm  CANDIDATE
+    FB3A                   n   3 (L 1 R 2)  ext   0.253/um  x    0.422  resid +0.63 [+0.26, +0.88]  above 100%  L +0.26 R +0.73  radius 188 nm  CANDIDATE
+    OA-VUMa8               n   1 (L 0 R 0)  ext   1.431/um  x    4.391  resid +0.62 [NA, NA]  above 100%  L NA R NA  radius  91 nm  
+    EL                     n  11 (L 6 R 5)  ext   1.846/um  x    6.466  resid +0.60 [+0.58, +0.62]  above 100%  L +0.59 R +0.61  radius 228 nm  CANDIDATE
+    FB6I                   n   2 (L 1 R 1)  ext   2.531/um  x    9.916  resid +0.60 [+0.54, +0.66]  above 100%  L +0.66 R +0.54  radius 294 nm  CANDIDATE
+    PS046                  n   2 (L 1 R 1)  ext   0.497/um  x    1.145  resid +0.59 [+0.57, +0.62]  above 100%  L +0.57 R +0.62  radius 188 nm  CANDIDATE
+    cM08a                  n   2 (L 2 R 0)  ext  11.217/um  x   78.355  resid +0.58 [+0.54, +0.61]  above 100%  L NA R NA  radius  92 nm  CANDIDATE
   VALIDATION / exemplar types (residual vs the core line; percentile among 1624 core types; extras NOT fitted):
-    s-LNv            core            n   9  ext   3.025  x    7.833  resid +0.74 [+0.65, +0.80]  pct  99.8  above 100%  L +0.74 R +0.73  median presynapse rows 133
-    DNc01            descending      n   1  ext   8.064  x   32.068  resid +0.71 [NA, NA]  pct  99.6  above 100%  L NA R NA  median presynapse rows 702
-    DNc02            descending      n   1  ext   7.705  x   35.189  resid +0.66 [NA, NA]  pct  99.3  above 100%  L NA R NA  median presynapse rows 338
-    l-LNv            core            n   7  ext   7.457  x   35.643  resid +0.64 [+0.51, +0.64]  pct  99.0  above 100%  L +0.62 R +0.63  median presynapse rows 949
-    EPG              core            n  45  ext   0.239  x    0.934  resid +0.33 [+0.27, +0.37]  pct  93.3  above  89%  L +0.32 R +0.35  median presynapse rows 1346
-    VP1m+VP2_lvPN1   core            n   2  ext   0.320  x    2.024  resid +0.20 [+0.16, +0.25]  pct  83.4  above 100%  L +0.16 R +0.25  median presynapse rows 728
-  group descending       41 types: median residual +0.17, 71% above the core line; median core-percentile 79
+    s-LNv            core            n   9  ext   2.760  x    7.495  resid +0.73 [+0.66, +0.80]  pct  99.8  above 100%  L +0.74 R +0.72  median presynapse rows 133
+    DNc01            descending      n   1  ext   6.738  x   27.124  resid +0.70 [NA, NA]  pct  99.6  above 100%  L NA R NA  median presynapse rows 702
+    DNc02            descending      n   1  ext   6.307  x   29.139  resid +0.65 [NA, NA]  pct  99.2  above 100%  L NA R NA  median presynapse rows 338
+    l-LNv            core            n   7  ext   7.165  x   35.010  resid +0.64 [+0.53, +0.66]  pct  99.1  above 100%  L +0.63 R +0.65  median presynapse rows 949
+    EPG              core            n  45  ext   0.245  x    1.024  resid +0.32 [+0.28, +0.37]  pct  93.2  above  89%  L +0.33 R +0.33  median presynapse rows 1346
+    VP1m+VP2_lvPN1   core            n   2  ext   0.348  x    2.385  resid +0.20 [+0.15, +0.25]  pct  83.9  above 100%  L +0.15 R +0.25  median presynapse rows 728
+  group descending       41 types: median residual +0.16, 71% above the core line; median core-percentile 79
     absent (not in this dataset's DCV-rich cohort, no presynapse rows, or core type with < 1 neurons): m_NSC_DILP, l_NSC_CRZ, m_NSC_DH44, m_NSC_DMS, l_NSC_ITP, l_NSC_DH31, SEZ_NSC_CAPA, SEZ_NSC_Hugin, FB1A
 
 == FAFB, x = pre_um (NP-DCVs within 1 um of own presynapses per um of presynapse-proximal cable): 1624 types (>= 1 neuron; robust line weighted by n)
-  type-level Spearman(log x, log ext) = +0.767 (P = 2.4e-314); robust MM slope 0.758 (SE 0.012), intercept -1.109; OLS slope 0.745
-  residual SD 0.212 log10 units; robust scale 0.335
-  LEFT-RIGHT residual reproducibility: Spearman +0.822 (P = 0) over 1440 types with >= 1 neuron per side; weighted by min(nL, nR) +0.844
-    sensitivity (old floor, >= 2 per side): Spearman +0.835 over 560 types
-    (for scale: L-R Spearman of ext +0.924, of x +0.935)
-  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.073 (P = 0.0033); Spearman(log ext, log radius) +0.203; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is -0.028 (SE 0.072), robust scale 0.335 -> 0.335
-  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 135 types (75 CI-only); with the old n >= 3 floor 60
-    candidate super classes: central_brain_intrinsic 126, optic_lobe_intrinsic 1, visual_centrifugal 7, visual_projection 1
-    FB3A                   n   3 (L 1 R 2)  ext   0.261/um  x    0.160  resid +1.13 [+0.16, +1.19]  above 100%  L +0.16 R +1.16  radius 186 nm  CANDIDATE
-    LAL082                 n   1 (L 1 R 0)  ext   3.976/um  x    9.440  resid +0.97 [NA, NA]  above 100%  L NA R NA  radius 204 nm  
-    EL                     n  11 (L 6 R 5)  ext   2.492/um  x    5.338  resid +0.95 [+0.92, +1.02]  above 100%  L +0.96 R +0.98  radius 225 nm  CANDIDATE
-    PPL106                 n   2 (L 1 R 1)  ext   1.396/um  x    2.652  resid +0.93 [+0.91, +0.95]  above 100%  L +0.91 R +0.95  radius 159 nm  CANDIDATE
-    CB3958                 n   1 (L 0 R 0)  ext   2.886/um  x    6.943  resid +0.93 [NA, NA]  above 100%  L NA R NA  radius  98 nm  
-    CB1726                 n   1 (L 0 R 1)  ext   1.113/um  x    2.023  resid +0.92 [NA, NA]  above 100%  L NA R NA  radius 153 nm  
-    NPFL1-I                n   1 (L 1 R 0)  ext  12.698/um  x   51.758  resid +0.91 [NA, NA]  above 100%  L NA R NA  radius 191 nm  
-    OA-VUMa3               n   2 (L 0 R 0)  ext   2.347/um  x    5.719  resid +0.91 [+0.88, +0.94]  above 100%  L NA R NA  radius 204 nm  CANDIDATE
-    SLP374                 n   1 (L 1 R 0)  ext  12.447/um  x   54.354  resid +0.89 [NA, NA]  above 100%  L NA R NA  radius 230 nm  
-    FB4L                   n   3 (L 1 R 2)  ext   3.402/um  x   10.005  resid +0.88 [+0.88, +1.00]  above 100%  L +1.00 R +0.86  radius 195 nm  CANDIDATE
-    OA-VPM3                n   1 (L 1 R 0)  ext   2.348/um  x    6.377  resid +0.87 [NA, NA]  above 100%  L NA R NA  radius 104 nm  
-    SMP181                 n   2 (L 1 R 1)  ext   0.967/um  x    2.104  resid +0.85 [+0.84, +0.86]  above 100%  L +0.84 R +0.86  radius 176 nm  CANDIDATE
-    OA-VUMa8               n   1 (L 0 R 0)  ext   2.744/um  x    8.753  resid +0.83 [NA, NA]  above 100%  L NA R NA  radius  91 nm  
-    CB0335                 n   1 (L 0 R 1)  ext   0.179/um  x    0.269  resid +0.79 [NA, NA]  above 100%  L NA R NA  radius 194 nm  
-    SMP588                 n   4 (L 2 R 2)  ext   2.513/um  x    9.359  resid +0.77 [+0.72, +0.80]  above 100%  L +0.74 R +0.78  radius 178 nm  CANDIDATE
-    PPL107                 n   2 (L 1 R 1)  ext   0.611/um  x    1.647  resid +0.73 [+0.73, +0.74]  above 100%  L +0.74 R +0.73  radius 173 nm  CANDIDATE
-    ExR3                   n   1 (L 1 R 0)  ext   2.250/um  x    9.292  resid +0.73 [NA, NA]  above 100%  L NA R NA  radius  90 nm  
-    DN1a                   n   4 (L 2 R 2)  ext   6.780/um  x   41.641  resid +0.71 [+0.71, +0.84]  above 100%  L +0.71 R +0.76  radius 207 nm  CANDIDATE
-    s-LNv                  n   9 (L 4 R 5)  ext   3.025/um  x   15.246  resid +0.69 [+0.62, +0.78]  above 100%  L +0.71 R +0.69  radius 221 nm  CANDIDATE
-    FB6A                   n   5 (L 2 R 3)  ext   2.976/um  x   15.236  resid +0.69 [+0.60, +0.74]  above 100%  L +0.71 R +0.68  radius 273 nm  CANDIDATE
-    OA-AL2i4               n   2 (L 1 R 1)  ext   1.828/um  x    8.355  resid +0.67 [+0.64, +0.70]  above 100%  L +0.64 R +0.70  radius  87 nm  CANDIDATE
-    OA-VUMa1               n   2 (L 0 R 0)  ext   2.474/um  x   13.117  resid +0.66 [+0.64, +0.67]  above 100%  L NA R NA  radius  88 nm  CANDIDATE
-    FB6D                   n   2 (L 1 R 1)  ext   3.650/um  x   23.162  resid +0.64 [+0.59, +0.68]  above 100%  L +0.68 R +0.59  radius 139 nm  CANDIDATE
-    cLM01                  n   2 (L 1 R 1)  ext   1.821/um  x    9.329  resid +0.63 [+0.62, +0.65]  above 100%  L +0.62 R +0.65  radius  89 nm  CANDIDATE
-    lLN2X06                n   3 (L 1 R 2)  ext   1.764/um  x    8.945  resid +0.63 [+0.63, +0.70]  above 100%  L +0.63 R +0.67  radius 184 nm  CANDIDATE
+  type-level Spearman(log x, log ext) = +0.754 (P = 9.6e-299); robust MM slope 0.754 (SE 0.012), intercept -1.131; OLS slope 0.742
+  residual SD 0.216 log10 units; robust scale 0.342
+  LEFT-RIGHT residual reproducibility: Spearman +0.822 (P = 0) over 1440 types with >= 1 neuron per side; weighted by min(nL, nR) +0.847
+    sensitivity (old floor, >= 2 per side): Spearman +0.836 over 560 types
+    (for scale: L-R Spearman of ext +0.920, of x +0.932)
+  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.090 (P = 0.00028); Spearman(log ext, log radius) +0.221; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 0.006 (SE 0.073), robust scale 0.342 -> 0.342
+  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 133 types (69 CI-only); with the old n >= 3 floor 64
+    candidate super classes: central_brain_intrinsic 124, optic_lobe_intrinsic 1, visual_centrifugal 7, visual_projection 1
+    FB3A                   n   3 (L 1 R 2)  ext   0.253/um  x    0.235  resid +1.01 [+0.18, +1.19]  above 100%  L +0.18 R +1.09  radius 188 nm  CANDIDATE
+    LAL082                 n   1 (L 1 R 0)  ext   5.454/um  x   13.816  resid +1.01 [NA, NA]  above 100%  L NA R NA  radius 206 nm  
+    PPL106                 n   2 (L 1 R 1)  ext   1.219/um  x    2.351  resid +0.94 [+0.92, +0.95]  above 100%  L +0.92 R +0.95  radius 162 nm  CANDIDATE
+    NPFL1-I                n   1 (L 1 R 0)  ext  11.118/um  x   45.836  resid +0.92 [NA, NA]  above 100%  L NA R NA  radius 193 nm  
+    CB3958                 n   1 (L 0 R 0)  ext   2.099/um  x    5.032  resid +0.92 [NA, NA]  above 100%  L NA R NA  radius  99 nm  
+    EL                     n  11 (L 6 R 5)  ext   1.846/um  x    4.268  resid +0.92 [+0.90, +0.99]  above 100%  L +0.94 R +0.94  radius 228 nm  CANDIDATE
+    SLP374                 n   1 (L 1 R 0)  ext  12.427/um  x   53.654  resid +0.92 [NA, NA]  above 100%  L NA R NA  radius 233 nm  
+    CB1726                 n   1 (L 0 R 1)  ext   1.125/um  x    2.438  resid +0.89 [NA, NA]  above 100%  L NA R NA  radius 154 nm  
+    OA-VUMa3               n   2 (L 0 R 0)  ext   1.284/um  x    2.970  resid +0.88 [+0.85, +0.92]  above 100%  L NA R NA  radius 205 nm  CANDIDATE
+    FB4L                   n   3 (L 1 R 2)  ext   2.777/um  x    8.570  resid +0.87 [+0.87, +0.97]  above 100%  L +0.97 R +0.86  radius 196 nm  CANDIDATE
+    OA-VPM3                n   1 (L 1 R 0)  ext   1.516/um  x    3.940  resid +0.86 [NA, NA]  above 100%  L NA R NA  radius 105 nm  
+    SMP181                 n   2 (L 1 R 1)  ext   0.770/um  x    1.702  resid +0.84 [+0.83, +0.86]  above 100%  L +0.83 R +0.86  radius 177 nm  CANDIDATE
+    SMP588                 n   4 (L 2 R 2)  ext   2.523/um  x    9.347  resid +0.80 [+0.75, +0.83]  above 100%  L +0.76 R +0.81  radius 179 nm  CANDIDATE
+    OA-VUMa8               n   1 (L 0 R 0)  ext   1.431/um  x    4.428  resid +0.80 [NA, NA]  above 100%  L NA R NA  radius  91 nm  
+    CB0335                 n   1 (L 0 R 1)  ext   0.163/um  x    0.287  resid +0.75 [NA, NA]  above 100%  L NA R NA  radius 197 nm  
+    PPL107                 n   2 (L 1 R 1)  ext   0.562/um  x    1.524  resid +0.74 [+0.74, +0.75]  above 100%  L +0.74 R +0.75  radius 175 nm  CANDIDATE
+    ExR3                   n   1 (L 1 R 0)  ext   1.447/um  x    6.009  resid +0.70 [NA, NA]  above 100%  L NA R NA  radius  90 nm  
+    s-LNv                  n   9 (L 4 R 5)  ext   2.760/um  x   14.776  resid +0.69 [+0.63, +0.77]  above 100%  L +0.69 R +0.69  radius 222 nm  CANDIDATE
+    DN1a                   n   4 (L 2 R 2)  ext   5.141/um  x   34.642  resid +0.68 [+0.67, +0.79]  above 100%  L +0.68 R +0.73  radius 209 nm  CANDIDATE
+    FB6A                   n   5 (L 2 R 3)  ext   2.807/um  x   15.578  resid +0.68 [+0.62, +0.76]  above 100%  L +0.71 R +0.67  radius 275 nm  CANDIDATE
+    lLN2X06                n   3 (L 1 R 2)  ext   2.086/um  x   10.667  resid +0.67 [+0.66, +0.73]  above 100%  L +0.66 R +0.70  radius 184 nm  CANDIDATE
+    cLM01                  n   2 (L 1 R 1)  ext   2.071/um  x   10.565  resid +0.67 [+0.66, +0.69]  above 100%  L +0.66 R +0.69  radius  90 nm  CANDIDATE
+    SLP444                 n   4 (L 2 R 2)  ext  13.647/um  x  133.175  resid +0.66 [+0.58, +0.69]  above 100%  L +0.67 R +0.64  radius 214 nm  CANDIDATE
+    OA-AL2i4               n   2 (L 1 R 1)  ext   1.004/um  x    4.215  resid +0.66 [+0.64, +0.68]  above 100%  L +0.64 R +0.68  radius  88 nm  CANDIDATE
+    FB6D                   n   2 (L 1 R 1)  ext   3.450/um  x   22.460  resid +0.65 [+0.60, +0.69]  above 100%  L +0.69 R +0.60  radius 140 nm  CANDIDATE
   VALIDATION / exemplar types (residual vs the core line; percentile among 1624 core types; extras NOT fitted):
-    DNc02            descending      n   1  ext   7.705  x   23.425  resid +0.96 [NA, NA]  pct  99.9  above 100%  L NA R NA  median presynapse rows 338
-    DNc01            descending      n   1  ext   8.064  x   25.409  resid +0.95 [NA, NA]  pct  99.8  above 100%  L NA R NA  median presynapse rows 702
-    s-LNv            core            n   9  ext   3.025  x   15.246  resid +0.69 [+0.62, +0.78]  pct  98.9  above 100%  L +0.71 R +0.69  median presynapse rows 133
-    l-LNv            core            n   7  ext   7.457  x   84.277  resid +0.52 [+0.45, +0.55]  pct  97.9  above 100%  L +0.49 R +0.55  median presynapse rows 949
-    EPG              core            n  45  ext   0.239  x    1.495  resid +0.36 [+0.31, +0.39]  pct  94.4  above 100%  L +0.33 R +0.38  median presynapse rows 1346
-    VP1m+VP2_lvPN1   core            n   2  ext   0.320  x    4.211  resid +0.14 [+0.12, +0.16]  pct  75.6  above 100%  L +0.12 R +0.16  median presynapse rows 728
-  group descending       41 types: median residual +0.15, 63% above the core line; median core-percentile 77
+    DNc02            descending      n   1  ext   6.307  x   19.687  resid +0.95 [NA, NA]  pct  99.9  above 100%  L NA R NA  median presynapse rows 338
+    DNc01            descending      n   1  ext   6.738  x   21.771  resid +0.95 [NA, NA]  pct  99.9  above 100%  L NA R NA  median presynapse rows 702
+    s-LNv            core            n   9  ext   2.760  x   14.776  resid +0.69 [+0.63, +0.77]  pct  99.0  above 100%  L +0.69 R +0.69  median presynapse rows 133
+    l-LNv            core            n   7  ext   7.165  x   81.931  resid +0.54 [+0.48, +0.57]  pct  97.9  above 100%  L +0.51 R +0.57  median presynapse rows 949
+    EPG              core            n  45  ext   0.245  x    1.667  resid +0.35 [+0.31, +0.39]  pct  94.3  above 100%  L +0.34 R +0.36  median presynapse rows 1346
+    VP1m+VP2_lvPN1   core            n   2  ext   0.348  x    5.026  resid +0.14 [+0.12, +0.16]  pct  75.6  above 100%  L +0.12 R +0.16  median presynapse rows 728
+  group descending       41 types: median residual +0.13, 68% above the core line; median core-percentile 73
     absent (not in this dataset's DCV-rich cohort, no presynapse rows, or core type with < 1 neurons): m_NSC_DILP, l_NSC_CRZ, m_NSC_DH44, m_NSC_DMS, l_NSC_ITP, l_NSC_DH31, SEZ_NSC_CAPA, SEZ_NSC_Hugin, FB1A
 
-== BANC, x = pre_syn (NP-DCVs within 1 um of own presynapses per presynapse row): 1257 types (>= 1 neuron; robust line weighted by n)
-  type-level Spearman(log x, log ext) = +0.757 (P = 1.3e-234); robust MM slope 0.768 (SE 0.014), intercept -0.472; OLS slope 0.772
-  residual SD 0.172 log10 units; robust scale 0.286
-  LEFT-RIGHT residual reproducibility: Spearman +0.651 (P = 3.4e-102) over 838 types with >= 1 neuron per side; weighted by min(nL, nR) +0.704
-    sensitivity (old floor, >= 2 per side): Spearman +0.707 over 322 types
-    (for scale: L-R Spearman of ext +0.802, of x +0.904)
-  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.372 (P = 1.3e-42); Spearman(log ext, log radius) +0.264; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 0.279 (SE 0.025), robust scale 0.286 -> 0.270
-  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 90 types (57 CI-only); with the old n >= 3 floor 33
-    candidate super classes: central_brain_intrinsic 85, visual_projection 5
-    SLP374                 n   1 (L 0 R 1)  ext  12.055/um  x    8.049  resid +0.86 [NA, NA]  above 100%  L NA R NA  radius  50 nm  
-    LHPV12a1               n   1 (L 0 R 1)  ext   0.397/um  x    0.258  resid +0.52 [NA, NA]  above 100%  L NA R NA  radius 144 nm  
-    SAD093                 n   1 (L 0 R 1)  ext   1.479/um  x    1.446  resid +0.52 [NA, NA]  above 100%  L NA R NA  radius 164 nm  
-    CB0877                 n   1 (L 1 R 0)  ext   2.475/um  x    2.859  resid +0.52 [NA, NA]  above 100%  L NA R NA  radius 173 nm  
-    DN1a                   n   4 (L 2 R 2)  ext   3.478/um  x    4.787  resid +0.49 [+0.39, +0.55]  above 100%  L +0.41 R +0.55  radius 119 nm  CANDIDATE
-    SLP004                 n   1 (L 0 R 1)  ext   0.458/um  x    0.367  resid +0.47 [NA, NA]  above 100%  L NA R NA  radius 158 nm  
-    CL110                  n   2 (L 1 R 1)  ext   0.977/um  x    0.994  resid +0.46 [+0.42, +0.50]  above 100%  L +0.42 R +0.50  radius 163 nm  CANDIDATE
-    SMP535                 n   5 (L 2 R 3)  ext   3.240/um  x    4.757  resid +0.46 [-0.24, +0.54]  above  80%  L +0.49 R +0.31  radius 165 nm  
-    CL107                  n   2 (L 1 R 1)  ext   2.377/um  x    3.280  resid +0.45 [+0.38, +0.52]  above 100%  L +0.38 R +0.52  radius 159 nm  CANDIDATE
-    CB3678                 n   1 (L 0 R 1)  ext   1.199/um  x    1.355  resid +0.45 [NA, NA]  above 100%  L NA R NA  radius 143 nm  
-    SLPpm3_P01             n   2 (L 1 R 1)  ext   1.170/um  x    1.320  resid +0.45 [+0.34, +0.52]  above 100%  L +0.52 R +0.34  radius 109 nm  CANDIDATE
-    LTe71                  n   1 (L 0 R 1)  ext   0.513/um  x    0.454  resid +0.45 [NA, NA]  above 100%  L NA R NA  radius 158 nm  
-    DN1pA                  n   9 (L 5 R 4)  ext   3.248/um  x    5.044  resid +0.44 [+0.28, +0.56]  above 100%  L +0.45 R +0.42  radius  53 nm  CANDIDATE
-    VES025                 n   2 (L 1 R 1)  ext   0.559/um  x    0.529  resid +0.43 [+0.40, +0.46]  above 100%  L +0.46 R +0.40  radius 170 nm  CANDIDATE
-    CB1846                 n   3 (L 2 R 1)  ext   0.352/um  x    0.297  resid +0.42 [+0.07, +0.42]  above 100%  L +0.25 R +0.07  radius 116 nm  CANDIDATE
-    MB-C1                  n   4 (L 2 R 2)  ext   0.216/um  x    0.162  resid +0.42 [+0.31, +0.50]  above 100%  L +0.42 R +0.45  radius  99 nm  CANDIDATE
-    aMe13                  n   2 (L 1 R 1)  ext   1.431/um  x    1.912  resid +0.41 [+0.41, +0.41]  above 100%  L +0.41 R +0.41  radius 171 nm  CANDIDATE
-    VES018                 n   2 (L 1 R 1)  ext   0.503/um  x    0.496  resid +0.41 [+0.08, +0.61]  above 100%  L +0.61 R +0.08  radius 106 nm  CANDIDATE
-    CB3767                 n   1 (L 0 R 1)  ext   1.431/um  x    1.940  resid +0.41 [NA, NA]  above 100%  L NA R NA  radius  52 nm  
-    SMP746                 n   4 (L 2 R 2)  ext   1.088/um  x    1.359  resid +0.41 [+0.34, +0.47]  above 100%  L +0.41 R +0.36  radius 134 nm  CANDIDATE
-    SLP363                 n   2 (L 0 R 2)  ext   0.946/um  x    1.139  resid +0.40 [+0.33, +0.50]  above 100%  L NA R NA  radius 151 nm  CANDIDATE
-    SMP081                 n   4 (L 2 R 2)  ext   0.348/um  x    0.317  resid +0.40 [+0.33, +0.46]  above 100%  L +0.38 R +0.41  radius 159 nm  CANDIDATE
-    s-LNv                  n  10 (L 5 R 5)  ext   1.937/um  x    3.011  resid +0.39 [+0.24, +0.47]  above 100%  L +0.41 R +0.36  radius 118 nm  CANDIDATE
-    LHAV2p1                n   2 (L 1 R 1)  ext   0.728/um  x    0.848  resid +0.39 [+0.33, +0.43]  above 100%  L +0.33 R +0.43  radius 161 nm  CANDIDATE
-    aMe17a1                n   2 (L 1 R 1)  ext   2.903/um  x    5.152  resid +0.39 [+0.38, +0.39]  above 100%  L +0.38 R +0.39  radius 199 nm  CANDIDATE
-  VALIDATION / exemplar types (residual vs the core line; percentile among 1257 core types; extras NOT fitted):
-    s-LNv            core            n  10  ext   1.937  x    3.011  resid +0.39 [+0.24, +0.47]  pct  98.2  above 100%  L +0.41 R +0.36  median presynapse rows 544
-    DNc02            descending      n   2  ext   2.645  x    8.993  resid +0.16 [NA, NA]  pct  80.0  above 100%  L NA R NA  median presynapse rows 2906
-    l-LNv            core            n   6  ext   5.331  x   26.519  resid +0.11 [+0.03, +0.20]  pct  69.5  above 100%  L +0.20 R +0.05  median presynapse rows 1606
-    EPG              core            n  45  ext   0.262  x    0.527  resid +0.10 [+0.01, +0.17]  pct  69.2  above  64%  L +0.11 R +0.07  median presynapse rows 3422
-    DNc01            descending      n   2  ext   3.126  x   13.709  resid +0.09 [NA, NA]  pct  67.2  above 100%  L NA R NA  median presynapse rows 3852
-    VP1m+VP2_lvPN1   core            n   2  ext   0.317  x    0.857  resid +0.03 [+0.02, +0.03]  pct  52.0  above 100%  L +0.03 R +0.02  median presynapse rows 3224
-  group descending       46 types: median residual +0.06, 65% above the core line; median core-percentile 58
-  group vnc_intrinsic   317 types: median residual -0.04, 40% above the core line; median core-percentile 36
+== BANC, x = pre_syn (NP-DCVs within 1 um of own presynapses per presynapse row): 1261 types (>= 1 neuron; robust line weighted by n)
+  type-level Spearman(log x, log ext) = +0.783 (P = 2.3e-261); robust MM slope 0.737 (SE 0.012), intercept -0.521; OLS slope 0.745
+  residual SD 0.167 log10 units; robust scale 0.277
+  LEFT-RIGHT residual reproducibility: Spearman +0.771 (P = 8.8e-171) over 861 types with >= 1 neuron per side; weighted by min(nL, nR) +0.798
+    sensitivity (old floor, >= 2 per side): Spearman +0.770 over 323 types
+    (for scale: L-R Spearman of ext +0.872, of x +0.903)
+  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.151 (P = 7.7e-08); Spearman(log ext, log radius) +0.140; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 1.946 (SE 0.321), robust scale 0.277 -> 0.275
+  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 95 types (60 CI-only); with the old n >= 3 floor 35
+    candidate super classes: central_brain_intrinsic 85, visual_centrifugal 3, visual_projection 7
+    SLP374                 n   1 (L 0 R 1)  ext  14.603/um  x    7.924  resid +1.02 [NA, NA]  above 100%  L NA R NA  radius 103 nm  
+    DN1pA                  n   9 (L 5 R 4)  ext   3.860/um  x    4.977  resid +0.59 [+0.45, +0.66]  above 100%  L +0.63 R +0.57  radius 109 nm  CANDIDATE
+    CB2700                 n   4 (L 2 R 2)  ext   0.193/um  x    0.098  resid +0.55 [+0.47, +0.61]  above 100%  L +0.52 R +0.57  radius 110 nm  CANDIDATE
+    DN1a                   n   4 (L 2 R 2)  ext   3.054/um  x    4.303  resid +0.54 [+0.47, +0.56]  above 100%  L +0.54 R +0.50  radius 106 nm  CANDIDATE
+    VES018                 n   2 (L 1 R 1)  ext   0.429/um  x    0.321  resid +0.52 [+0.03, +0.75]  above 100%  L +0.75 R +0.03  radius 100 nm  CANDIDATE
+    SLP444                 n   1 (L 0 R 1)  ext   3.238/um  x    4.988  resid +0.52 [NA, NA]  above 100%  L NA R NA  radius 107 nm  
+    SAD093                 n   1 (L 0 R 1)  ext   1.177/um  x    1.288  resid +0.51 [NA, NA]  above 100%  L NA R NA  radius 106 nm  
+    aMe6a                  n   1 (L 0 R 1)  ext   1.086/um  x    1.250  resid +0.49 [NA, NA]  above 100%  L NA R NA  radius 116 nm  
+    SLPpm3_P01             n   2 (L 1 R 1)  ext   0.932/um  x    1.105  resid +0.46 [+0.45, +0.47]  above 100%  L +0.47 R +0.45  radius 102 nm  CANDIDATE
+    CB4202                 n   1 (L 1 R 0)  ext   1.024/um  x    1.257  resid +0.46 [NA, NA]  above 100%  L NA R NA  radius 108 nm  
+    CB0877                 n   1 (L 1 R 0)  ext   1.469/um  x    2.131  resid +0.45 [NA, NA]  above 100%  L NA R NA  radius 103 nm  
+    CL110                  n   2 (L 1 R 1)  ext   0.675/um  x    0.779  resid +0.43 [+0.39, +0.47]  above 100%  L +0.39 R +0.47  radius 103 nm  CANDIDATE
+    SLP004                 n   1 (L 0 R 1)  ext   0.364/um  x    0.337  resid +0.43 [NA, NA]  above 100%  L NA R NA  radius 101 nm  
+    SIP046                 n   2 (L 1 R 1)  ext   0.903/um  x    1.205  resid +0.42 [+0.40, +0.43]  above 100%  L +0.43 R +0.40  radius 102 nm  CANDIDATE
+    s-LNv                  n  10 (L 5 R 5)  ext   1.743/um  x    2.956  resid +0.42 [+0.37, +0.52]  above 100%  L +0.43 R +0.42  radius 116 nm  CANDIDATE
+    DN1pB                  n   4 (L 2 R 2)  ext   1.439/um  x    2.340  resid +0.41 [+0.37, +0.47]  above 100%  L +0.43 R +0.42  radius 107 nm  CANDIDATE
+    CB0108                 n   2 (L 1 R 1)  ext   1.245/um  x    1.930  resid +0.41 [+0.36, +0.45]  above 100%  L +0.45 R +0.36  radius 110 nm  CANDIDATE
+    SMP535                 n   5 (L 2 R 3)  ext   2.223/um  x    4.238  resid +0.41 [-0.12, +0.48]  above  80%  L +0.41 R +0.40  radius 101 nm  
+    CL135                  n   2 (L 1 R 1)  ext   1.026/um  x    1.497  resid +0.40 [+0.35, +0.45]  above 100%  L +0.35 R +0.45  radius 104 nm  CANDIDATE
+    MB-C1                  n   4 (L 2 R 2)  ext   0.176/um  x    0.138  resid +0.40 [+0.38, +0.50]  above 100%  L +0.41 R +0.43  radius 101 nm  CANDIDATE
+    CB3678                 n   1 (L 0 R 1)  ext   0.891/um  x    1.249  resid +0.40 [NA, NA]  above 100%  L NA R NA  radius 104 nm  
+    NPFL1-I                n   2 (L 1 R 1)  ext   3.062/um  x    6.674  resid +0.40 [+0.39, +0.42]  above 100%  L +0.39 R +0.42  radius 106 nm  CANDIDATE
+    SLP462                 n   2 (L 1 R 1)  ext   0.326/um  x    0.321  resid +0.40 [+0.38, +0.41]  above 100%  L +0.41 R +0.38  radius 103 nm  CANDIDATE
+    SLP373                 n   1 (L 0 R 1)  ext   1.716/um  x    3.092  resid +0.39 [NA, NA]  above 100%  L NA R NA  radius 113 nm  
+    CL107                  n   2 (L 1 R 1)  ext   1.727/um  x    3.217  resid +0.38 [+0.32, +0.45]  above 100%  L +0.32 R +0.45  radius 104 nm  CANDIDATE
+  VALIDATION / exemplar types (residual vs the core line; percentile among 1261 core types; extras NOT fitted):
+    s-LNv            core            n  10  ext   1.743  x    2.956  resid +0.42 [+0.37, +0.52]  pct  98.9  above 100%  L +0.43 R +0.42  median presynapse rows 544
+    DNc02            descending      n   2  ext   2.544  x    7.844  resid +0.27 [NA, NA]  pct  92.5  above 100%  L NA R NA  median presynapse rows 2906
+    l-LNv            core            n   6  ext   4.456  x   22.751  resid +0.17 [+0.15, +0.23]  pct  80.6  above 100%  L +0.23 R +0.15  median presynapse rows 1606
+    DNc01            descending      n   2  ext   2.680  x   11.934  resid +0.16 [NA, NA]  pct  78.3  above 100%  L NA R NA  median presynapse rows 3852
+    EPG              core            n  45  ext   0.199  x    0.425  resid +0.09 [+0.08, +0.13]  pct  67.1  above 100%  L +0.10 R +0.09  median presynapse rows 3422
+    VP1m+VP2_lvPN1   core            n   2  ext   0.210  x    0.726  resid -0.05 [-0.07, -0.04]  pct  33.4  above   0%  L -0.04 R -0.07  median presynapse rows 3224
+  group descending       46 types: median residual +0.12, 72% above the core line; median core-percentile 72
+  group vnc_intrinsic   317 types: median residual -0.01, 48% above the core line; median core-percentile 45
     absent (not in this dataset's DCV-rich cohort, no presynapse rows, or core type with < 1 neurons): m_NSC_DILP, l_NSC_CRZ, m_NSC_DH44, m_NSC_DMS, l_NSC_ITP, l_NSC_DH31, SEZ_NSC_CAPA, SEZ_NSC_Hugin, FB1A
 
-== BANC, x = pre_um (NP-DCVs within 1 um of own presynapses per um of presynapse-proximal cable): 1257 types (>= 1 neuron; robust line weighted by n)
-  type-level Spearman(log x, log ext) = +0.704 (P = 4.9e-189); robust MM slope 0.663 (SE 0.015), intercept -0.865; OLS slope 0.662
-  residual SD 0.195 log10 units; robust scale 0.305
-  LEFT-RIGHT residual reproducibility: Spearman +0.705 (P = 1.1e-126) over 838 types with >= 1 neuron per side; weighted by min(nL, nR) +0.752
-    sensitivity (old floor, >= 2 per side): Spearman +0.744 over 322 types
-    (for scale: L-R Spearman of ext +0.802, of x +0.647)
-  CALIBRE: Spearman(residual, log median radius of eligible cable) -0.088 (P = 0.0019); Spearman(log ext, log radius) +0.264; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is -0.187 (SE 0.030), robust scale 0.305 -> 0.301
-  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 85 types (45 CI-only); with the old n >= 3 floor 40
-    candidate super classes: central_brain_intrinsic 78, optic_lobe_intrinsic 1, visual_centrifugal 4, visual_projection 2
-    Lat                    n   4 (L 3 R 1)  ext   0.529/um  x    0.397  resid +0.85 [+0.67, +0.91]  above 100%  L +0.91 R +0.77  radius  54 nm  CANDIDATE
-    SLP374                 n   1 (L 0 R 1)  ext  12.055/um  x   52.904  resid +0.80 [NA, NA]  above 100%  L NA R NA  radius  50 nm  
-    aMe6a                  n   1 (L 0 R 1)  ext   7.748/um  x   32.010  resid +0.76 [NA, NA]  above 100%  L NA R NA  radius 152 nm  
-    DN1pA                  n   9 (L 5 R 4)  ext   3.248/um  x    8.912  resid +0.75 [+0.46, +0.82]  above 100%  L +0.73 R +0.75  radius  53 nm  CANDIDATE
-    CB4202                 n   1 (L 1 R 0)  ext   1.091/um  x    1.755  resid +0.74 [NA, NA]  above 100%  L NA R NA  radius  53 nm  
-    SLP444                 n   1 (L 0 R 1)  ext   2.382/um  x    6.064  resid +0.72 [NA, NA]  above 100%  L NA R NA  radius  52 nm  
-    NPFL1-I                n   2 (L 1 R 1)  ext   2.956/um  x    9.738  resid +0.68 [+0.62, +0.75]  above 100%  L +0.75 R +0.62  radius 102 nm  CANDIDATE
-    SMP592                 n   3 (L 3 R 0)  ext   2.135/um  x    6.527  resid +0.65 [+0.31, +0.79]  above 100%  L NA R NA  radius  50 nm  CANDIDATE
-    CSD                    n   2 (L 1 R 1)  ext   1.273/um  x    3.040  resid +0.65 [+0.64, +0.66]  above 100%  L +0.64 R +0.66  radius 140 nm  CANDIDATE
-    EL                     n  16 (L 8 R 8)  ext   1.632/um  x    4.675  resid +0.63 [+0.58, +0.66]  above 100%  L +0.60 R +0.65  radius 129 nm  CANDIDATE
-    SMP181                 n   3 (L 2 R 1)  ext   0.916/um  x    1.967  resid +0.63 [+0.00, +0.65]  above 100%  L +0.51 R +0.63  radius  48 nm  CANDIDATE
-    DN1a                   n   4 (L 2 R 2)  ext   3.478/um  x   15.133  resid +0.62 [+0.58, +0.71]  above 100%  L +0.68 R +0.59  radius 119 nm  CANDIDATE
-    cM08b                  n   7 (L 4 R 3)  ext   4.455/um  x   22.337  resid +0.62 [+0.42, +0.66]  above  86%  L +0.63 R +0.42  radius  53 nm  CANDIDATE
-    ExR3                   n   2 (L 1 R 1)  ext   0.841/um  x    1.837  resid +0.61 [+0.59, +0.65]  above 100%  L +0.65 R +0.59  radius  50 nm  CANDIDATE
-    PPL106                 n   1 (L 1 R 0)  ext   1.331/um  x    4.000  resid +0.59 [NA, NA]  above 100%  L NA R NA  radius 141 nm  
-    PPM1201                n   4 (L 2 R 2)  ext   0.796/um  x    1.854  resid +0.59 [+0.53, +0.67]  above 100%  L +0.60 R +0.55  radius  94 nm  CANDIDATE
-    LAL128                 n   2 (L 1 R 1)  ext   0.674/um  x    1.491  resid +0.58 [+0.58, +0.58]  above 100%  L +0.58 R +0.58  radius  50 nm  CANDIDATE
-    CB0892                 n   1 (L 1 R 0)  ext   0.421/um  x    0.789  resid +0.56 [NA, NA]  above 100%  L NA R NA  radius  50 nm  
-    DGI                    n   2 (L 1 R 1)  ext   6.847/um  x   53.817  resid +0.55 [+0.50, +0.61]  above 100%  L +0.50 R +0.61  radius 182 nm  CANDIDATE
-    CB1984                 n   5 (L 3 R 2)  ext   2.320/um  x   10.669  resid +0.55 [+0.37, +0.65]  above 100%  L +0.48 R +0.60  radius  52 nm  CANDIDATE
-    PPL107                 n   2 (L 1 R 1)  ext   1.056/um  x    3.316  resid +0.54 [+0.50, +0.58]  above 100%  L +0.50 R +0.58  radius 138 nm  CANDIDATE
-    SIP087                 n   2 (L 1 R 1)  ext   0.836/um  x    2.337  resid +0.54 [+0.51, +0.57]  above 100%  L +0.57 R +0.51  radius 137 nm  CANDIDATE
-    CB3767                 n   1 (L 0 R 1)  ext   1.431/um  x    5.255  resid +0.54 [NA, NA]  above 100%  L NA R NA  radius  52 nm  
-    SMP588                 n   4 (L 2 R 2)  ext   0.927/um  x    2.823  resid +0.53 [+0.45, +0.56]  above 100%  L +0.53 R +0.52  radius  52 nm  CANDIDATE
-    OA-VUMa5               n   2 (L 1 R 1)  ext   1.798/um  x    7.733  resid +0.53 [+0.53, +0.53]  above 100%  L +0.53 R +0.53  radius 145 nm  CANDIDATE
-  VALIDATION / exemplar types (residual vs the core line; percentile among 1257 core types; extras NOT fitted):
-    DNc02            descending      n   2  ext   2.645  x   12.349  resid +0.56 [NA, NA]  pct  98.6  above 100%  L NA R NA  median presynapse rows 2906
-    DNc01            descending      n   2  ext   3.126  x   16.974  resid +0.54 [NA, NA]  pct  98.4  above 100%  L NA R NA  median presynapse rows 3852
-    s-LNv            core            n  10  ext   1.937  x   10.683  resid +0.47 [+0.40, +0.63]  pct  97.4  above 100%  L +0.41 R +0.63  median presynapse rows 544
-    l-LNv            core            n   6  ext   5.331  x   57.374  resid +0.43 [+0.37, +0.53]  pct  96.6  above 100%  L +0.52 R +0.37  median presynapse rows 1606
-    EPG              core            n  45  ext   0.262  x    2.043  resid +0.08 [+0.01, +0.24]  pct  64.7  above  96%  L +0.08 R +0.02  median presynapse rows 3422
-    VP1m+VP2_lvPN1   core            n   2  ext   0.317  x    6.427  resid -0.17 [-0.21, -0.12]  pct  14.0  above   0%  L -0.12 R -0.21  median presynapse rows 3224
-  group descending       46 types: median residual +0.08, 63% above the core line; median core-percentile 65
-  group vnc_intrinsic   317 types: median residual -0.01, 47% above the core line; median core-percentile 43
+== BANC, x = pre_um (NP-DCVs within 1 um of own presynapses per um of presynapse-proximal cable): 1261 types (>= 1 neuron; robust line weighted by n)
+  type-level Spearman(log x, log ext) = +0.739 (P = 2.2e-218); robust MM slope 0.700 (SE 0.013), intercept -0.856; OLS slope 0.712
+  residual SD 0.187 log10 units; robust scale 0.291
+  LEFT-RIGHT residual reproducibility: Spearman +0.782 (P = 1e-178) over 861 types with >= 1 neuron per side; weighted by min(nL, nR) +0.814
+    sensitivity (old floor, >= 2 per side): Spearman +0.810 over 323 types
+    (for scale: L-R Spearman of ext +0.872, of x +0.892)
+  CALIBRE: Spearman(residual, log median radius of eligible cable) +0.119 (P = 2.2e-05); Spearman(log ext, log radius) +0.140; in lg(ext) ~ lg(x) + lg(radius) the radius coefficient is 1.740 (SE 0.343), robust scale 0.291 -> 0.292
+  CANDIDATES (bootstrap 95% CI of residual above 0, top decile of residual, >= 2/3 of neurons above the line where n >= 3; n = 2 CI-only; n = 1 not called): 98 types (51 CI-only); with the old n >= 3 floor 47
+    candidate super classes: central_brain_intrinsic 89, optic_lobe_intrinsic 1, visual_centrifugal 5, visual_projection 3
+    Lat                    n   4 (L 3 R 1)  ext   0.645/um  x    0.525  resid +0.86 [+0.63, +0.92]  above 100%  L +0.92 R +0.75  radius 109 nm  CANDIDATE
+    aMe6a                  n   1 (L 0 R 1)  ext   1.086/um  x    1.187  resid +0.84 [NA, NA]  above 100%  L NA R NA  radius 116 nm  
+    CB4202                 n   1 (L 1 R 0)  ext   1.024/um  x    1.485  resid +0.75 [NA, NA]  above 100%  L NA R NA  radius 108 nm  
+    DN1pA                  n   9 (L 5 R 4)  ext   3.860/um  x   10.242  resid +0.74 [+0.53, +0.76]  above 100%  L +0.72 R +0.72  radius 109 nm  CANDIDATE
+    SLP374                 n   1 (L 0 R 1)  ext  14.603/um  x   70.632  resid +0.73 [NA, NA]  above 100%  L NA R NA  radius 103 nm  
+    SLP444                 n   1 (L 0 R 1)  ext   3.238/um  x    8.758  resid +0.71 [NA, NA]  above 100%  L NA R NA  radius 107 nm  
+    NPFL1-I                n   2 (L 1 R 1)  ext   3.062/um  x    9.742  resid +0.65 [+0.63, +0.67]  above 100%  L +0.67 R +0.63  radius 106 nm  CANDIDATE
+    CSD                    n   2 (L 1 R 1)  ext   0.654/um  x    1.081  resid +0.65 [+0.64, +0.66]  above 100%  L +0.64 R +0.66  radius 104 nm  CANDIDATE
+    CB2563                 n   1 (L 1 R 0)  ext   0.283/um  x    0.361  resid +0.62 [NA, NA]  above 100%  L NA R NA  radius  99 nm  
+    DN1a                   n   4 (L 2 R 2)  ext   3.054/um  x   10.800  resid +0.62 [+0.51, +0.66]  above 100%  L +0.62 R +0.57  radius 106 nm  CANDIDATE
+    EL                     n  18 (L 9 R 9)  ext   0.975/um  x    2.229  resid +0.60 [+0.57, +0.62]  above 100%  L +0.60 R +0.62  radius 100 nm  CANDIDATE
+    PPL106                 n   1 (L 1 R 0)  ext   0.784/um  x    1.650  resid +0.60 [NA, NA]  above 100%  L NA R NA  radius 102 nm  
+    SMP181                 n   3 (L 2 R 1)  ext   0.765/um  x    1.624  resid +0.59 [+0.17, +0.60]  above 100%  L +0.51 R +0.58  radius  98 nm  CANDIDATE
+    cM08b                  n   7 (L 4 R 3)  ext   5.179/um  x   25.681  resid +0.58 [+0.40, +0.60]  above 100%  L +0.59 R +0.40  radius 107 nm  CANDIDATE
+    PPM1201                n   4 (L 2 R 2)  ext   0.470/um  x    0.894  resid +0.56 [+0.51, +0.64]  above 100%  L +0.61 R +0.54  radius 103 nm  CANDIDATE
+    PPL107                 n   2 (L 1 R 1)  ext   0.592/um  x    1.276  resid +0.55 [+0.54, +0.57]  above 100%  L +0.54 R +0.57  radius  99 nm  CANDIDATE
+    ExR3                   n   2 (L 1 R 1)  ext   0.600/um  x    1.303  resid +0.55 [+0.52, +0.59]  above 100%  L +0.59 R +0.52  radius 102 nm  CANDIDATE
+    LAL128                 n   2 (L 1 R 1)  ext   0.560/um  x    1.237  resid +0.54 [+0.52, +0.56]  above 100%  L +0.52 R +0.56  radius 102 nm  CANDIDATE
+    DGI                    n   2 (L 1 R 1)  ext   5.545/um  x   32.860  resid +0.54 [+0.50, +0.58]  above 100%  L +0.50 R +0.58  radius 107 nm  CANDIDATE
+    CB0461                 n   1 (L 0 R 1)  ext   0.306/um  x    0.536  resid +0.53 [NA, NA]  above 100%  L NA R NA  radius 102 nm  
+    SIP087                 n   2 (L 1 R 1)  ext   0.402/um  x    0.801  resid +0.53 [+0.48, +0.57]  above 100%  L +0.57 R +0.48  radius  99 nm  CANDIDATE
+    SMP535                 n   5 (L 2 R 3)  ext   2.223/um  x    9.529  resid +0.52 [+0.17, +0.57]  above 100%  L +0.53 R +0.52  radius 101 nm  CANDIDATE
+    OA-VUMa5               n   2 (L 1 R 1)  ext   0.957/um  x    2.875  resid +0.52 [+0.51, +0.53]  above 100%  L +0.53 R +0.51  radius 102 nm  CANDIDATE
+    cM08a                  n   3 (L 0 R 3)  ext   4.134/um  x   23.266  resid +0.52 [+0.50, +0.59]  above 100%  L NA R NA  radius 109 nm  CANDIDATE
+    s-LNv                  n  10 (L 5 R 5)  ext   1.743/um  x    6.827  resid +0.51 [+0.49, +0.59]  above 100%  L +0.52 R +0.49  radius 116 nm  CANDIDATE
+  VALIDATION / exemplar types (residual vs the core line; percentile among 1261 core types; extras NOT fitted):
+    DNc01            descending      n   2  ext   2.680  x   10.909  resid +0.56 [NA, NA]  pct  98.8  above 100%  L NA R NA  median presynapse rows 3852
+    DNc02            descending      n   2  ext   2.544  x   10.207  resid +0.56 [NA, NA]  pct  98.8  above 100%  L NA R NA  median presynapse rows 2906
+    s-LNv            core            n  10  ext   1.743  x    6.827  resid +0.51 [+0.49, +0.59]  pct  98.1  above 100%  L +0.52 R +0.49  median presynapse rows 544
+    l-LNv            core            n   6  ext   4.456  x   27.547  resid +0.50 [+0.46, +0.57]  pct  98.0  above 100%  L +0.53 R +0.48  median presynapse rows 1606
+    EPG              core            n  45  ext   0.199  x    1.019  resid +0.15 [+0.13, +0.19]  pct  76.7  above 100%  L +0.14 R +0.15  median presynapse rows 3422
+    VP1m+VP2_lvPN1   core            n   2  ext   0.210  x    3.245  resid -0.18 [-0.21, -0.15]  pct  11.7  above   0%  L -0.15 R -0.21  median presynapse rows 3224
+  group descending       46 types: median residual +0.13, 72% above the core line; median core-percentile 74
+  group vnc_intrinsic   317 types: median residual +0.06, 59% above the core line; median core-percentile 59
     absent (not in this dataset's DCV-rich cohort, no presynapse rows, or core type with < 1 neurons): m_NSC_DILP, l_NSC_CRZ, m_NSC_DH44, m_NSC_DMS, l_NSC_ITP, l_NSC_DH31, SEZ_NSC_CAPA, SEZ_NSC_Hugin, FB1A
 
 == PER COMPARTMENT (x = pre_um; core neurons with >= 5 presynapse rows and >= 10 um eligible cable in that compartment)
-  FAFB axon     6473 neurons, 1623 types: Spearman +0.780 (P = 0), slope 0.95; L-R residual +0.690 (P = 1.4e-203, 1439 types); residual vs arbour residual +0.612 (1623 types)
-  FAFB dendrite 5386 neurons, 1544 types: Spearman +0.716 (P = 1e-242), slope 0.68; L-R residual +0.633 (P = 2.1e-137, 1220 types); residual vs arbour residual +0.600 (1544 types)
-  BANC axon     4621 neurons, 1247 types: Spearman +0.693 (P = 5.1e-179), slope 0.72; L-R residual +0.593 (P = 2.2e-79, 824 types); residual vs arbour residual +0.709 (1247 types)
-  BANC dendrite 4684 neurons, 1253 types: Spearman +0.702 (P = 6.3e-187), slope 0.59; L-R residual +0.557 (P = 2.1e-69, 837 types); residual vs arbour residual +0.619 (1253 types)
+  FAFB axon     6469 neurons, 1624 types: Spearman +0.777 (P = 0), slope 0.96; L-R residual +0.686 (P = 1.8e-200, 1439 types); residual vs arbour residual +0.635 (1624 types)
+  FAFB dendrite 5378 neurons, 1543 types: Spearman +0.699 (P = 8.7e-227), slope 0.68; L-R residual +0.638 (P = 3.5e-140, 1218 types); residual vs arbour residual +0.611 (1543 types)
+  BANC axon     4681 neurons, 1250 types: Spearman +0.764 (P = 1.1e-239), slope 0.80; L-R residual +0.705 (P = 8.2e-129, 850 types); residual vs arbour residual +0.717 (1250 types)
+  BANC dendrite 4731 neurons, 1259 types: Spearman +0.720 (P = 2.6e-201), slope 0.60; L-R residual +0.556 (P = 5.3e-71, 859 types); residual vs arbour residual +0.634 (1259 types)
 
 == FAFB vs BANC, type level (BANC types joined on pooled fafb_cell_type; BANC neurons pooled per FAFB type)
-  x = pre_syn: 922 shared core types. Spearman FAFB vs BANC: ext +0.698 (P = 1.2e-135); x +0.685 (P = 6.6e-129); RESIDUAL +0.527 (P = 3.9e-67) (each dataset's own line); residual weighted by min(n) +0.527
-    sensitivity (old floor, >= 3 in both): 343 types, residual Spearman +0.460
-    BANC line on the shared types: slope 0.791, intercept -0.475
-    FAFB candidates with a BANC match (104): FB6A +0.78/+0.32; s-LNv +0.74/+0.38; FB3A +0.73/-0.21; DN1a +0.72/+0.48; FB4L +0.70/-0.05; OA-VUMa3 +0.67/+0.17; DN1pA +0.65/+0.43; FB6C +0.65/+0.05; PPL106 +0.64/+0.17; l-LNv +0.64/+0.08; EL +0.62/+0.01; PS046 +0.61/+0.28; FB6I +0.59/+0.12; OA-VUMa1 +0.56/+0.06; cM08a +0.56/+0.16; CB0877 +0.56/+0.51; SLP056 +0.54/+0.26; cM08b +0.53/+0.15; SLP004 +0.50/+0.48; SLP444 +0.50/+0.34; CB0232 +0.50/+0.33; SMP588 +0.49/+0.13; SMP181 +0.49/+0.07; CB0153 +0.48/+0.13; SLP076 +0.48/+0.27; CB0113 +0.48/+0.31; LHPV6q1 +0.47/+0.27; SMP338,SMP534 +0.46/+0.18; cLM01 +0.46/-0.05; PPL107 +0.45/+0.30; DSKMP3 +0.44/+0.17; CL107 +0.42/+0.44; CB1537 +0.42/-0.02; AVLP594 +0.41/+0.36; SMP535 +0.40/+0.46; SMP334 +0.40/+0.31; CB1026 +0.40/+0.28; aMe13 +0.40/+0.41; CB0159 +0.40/+0.13; CB0438 +0.39/+0.14; CB0066 +0.39/-0.22; CB0579 +0.38/+0.18; CB0722 +0.38/+0.18; SLP075 +0.38/+0.01; CL135 +0.37/+0.19; CB0684 +0.37/+0.36; CB0532 +0.36/+0.37; FB6E +0.36/+0.01; cM03 +0.36/-0.13; CB3812 +0.35/+0.27; PS249 +0.35/+0.16; DN1-l +0.35/+0.27; CB0354 +0.35/+0.38; SLP131 +0.35/+0.31; CB3156 +0.35/+0.08; CB0108 +0.35/+0.37; FB7A +0.35/+0.15; SMP335 +0.35/+0.23; SLP066 +0.35/+0.24; CB0298 +0.35/+0.06; v2LN30 +0.35/-0.08; aMe17c +0.35/+0.06; SLP463 +0.34/+0.15; CB0575 +0.34/+0.26; CB0060 +0.34/+0.16; Lat +0.34/+0.17; CB2616 +0.34/+0.07; AVLP107 +0.34/+0.04; IB115 +0.34/+0.09; CB1984 +0.34/+0.33; CRZ01,CRZ02 +0.34/+0.15; CB2648 +0.33/-0.11; CB0008 +0.33/+0.03; SLPpm3_P01 +0.33/+0.45; CB0191 +0.33/+0.22; SLP065 +0.33/+0.12; EPG +0.33/+0.11; AVLP215 +0.32/+0.21; v2LN39a +0.31/+0.30; SMP482 +0.31/+0.26; v2LN36 +0.30/-0.19; CB0276 +0.30/+0.22; cM09 +0.30/-0.05; LAL147a +0.29/-0.08; FB9B +0.29/-0.03; APDN3 +0.29/+0.11; v2LN32 +0.29/+0.04; CB3623 +0.29/+0.03; SLP244 +0.29/+0.37; CB1049 +0.29/+0.12; FB5K +0.27/+0.09; CL110 +0.27/+0.47; SLP059 +0.27/+0.22; AVLP567 +0.27/+0.31; VES040 +0.27/+0.17; CB1948 +0.27/+0.07; SLP024a +0.27/-0.14; l2LN22 +0.27/-0.28; CB1267 +0.27/+0.17; SMP193b +0.26/-0.02; SMP538,SMP599 +0.26/+0.34; CB2928 +0.26/+0.19; CB0288 +0.26/+0.22; SLP465b +0.26/+0.16
-    of these, BANC residual > 0 in 89
-    REPRODUCIBLE CANDIDATES (FAFB candidate AND BANC residual in the top quartile of the 922 shared types): 62 -- DN1a (FAFB L +0.71 R +0.76 / BANC +0.48); s-LNv (FAFB L +0.74 R +0.73 / BANC +0.38); FB6A (FAFB L +0.79 R +0.77 / BANC +0.32); DN1pA (FAFB L +0.66 R +0.75 / BANC +0.43); CB0877 (FAFB L +0.58 R +0.53 / BANC +0.51); SLP004 (FAFB L +0.52 R +0.48 / BANC +0.48); PS046 (FAFB L +0.59 R +0.63 / BANC +0.28); CL107 (FAFB L +0.41 R +0.44 / BANC +0.44); SMP535 (FAFB L +0.46 R +0.37 / BANC +0.46); SLP444 (FAFB L +0.50 R +0.49 / BANC +0.34); OA-VUMa3 (FAFB L NA R NA / BANC +0.17); CB0232 (FAFB L +0.49 R +0.51 / BANC +0.33); PPL106 (FAFB L +0.63 R +0.65 / BANC +0.17); aMe13 (FAFB L +0.39 R +0.41 / BANC +0.41); SLP056 (FAFB L +0.53 R +0.55 / BANC +0.26); CB0113 (FAFB L +0.54 R +0.41 / BANC +0.31); SLPpm3_P01 (FAFB L +0.31 R +0.35 / BANC +0.45); AVLP594 (FAFB L +0.41 R +0.40 / BANC +0.36); PPL107 (FAFB L +0.44 R +0.47 / BANC +0.30); SLP076 (FAFB L +0.48 R +0.43 / BANC +0.27); CL110 (FAFB L +0.22 R +0.33 / BANC +0.47); LHPV6q1 (FAFB L +0.47 R +0.47 / BANC +0.27); CB0354 (FAFB L +0.36 R +0.35 / BANC +0.38); CB0684 (FAFB L +0.35 R +0.38 / BANC +0.36); CB0532 (FAFB L +0.53 R +0.30 / BANC +0.37); cM08a (FAFB L NA R NA / BANC +0.16); CB0108 (FAFB L +0.35 R +0.36 / BANC +0.37); SMP334 (FAFB L +0.46 R +0.32 / BANC +0.31); cM08b (FAFB L +0.51 R +0.56 / BANC +0.15); CB1026 (FAFB L +0.41 R +0.36 / BANC +0.28); CB1984 (FAFB L +0.23 R +0.34 / BANC +0.33); SLP131 (FAFB L +0.37 R +0.33 / BANC +0.31); SLP244 (FAFB L +0.26 R +0.27 / BANC +0.37); SMP338,SMP534 (FAFB L +0.50 R +0.44 / BANC +0.18); CB3812 (FAFB L +0.35 R +0.37 / BANC +0.27); DN1-l (FAFB L +0.35 R +0.36 / BANC +0.27); v2LN39a (FAFB L +0.34 R +0.22 / BANC +0.30); SMP538,SMP599 (FAFB L +0.34 R +0.24 / BANC +0.34); DSKMP3 (FAFB L +0.43 R +0.44 / BANC +0.17); CB0575 (FAFB L +0.35 R +0.37 / BANC +0.26); SLP066 (FAFB L +0.35 R +0.35 / BANC +0.24); SMP335 (FAFB L +0.34 R +0.37 / BANC +0.23); AVLP567 (FAFB L +0.32 R +0.20 / BANC +0.31); SMP482 (FAFB L +0.35 R +0.29 / BANC +0.26); CL135 (FAFB L +0.39 R +0.36 / BANC +0.19); CB0579 (FAFB L +0.42 R +0.33 / BANC +0.18); CB0722 (FAFB L +0.36 R +0.42 / BANC +0.18); CB0191 (FAFB L +0.33 R +0.33 / BANC +0.22); AVLP215 (FAFB L +0.35 R +0.29 / BANC +0.21); CB0276 (FAFB L +0.29 R +0.31 / BANC +0.22); PS249 (FAFB L +0.36 R +0.35 / BANC +0.16); CB0060 (FAFB L +0.36 R +0.32 / BANC +0.16); Lat (FAFB L NA R NA / BANC +0.17); FB7A (FAFB L +0.40 R +0.35 / BANC +0.15); SLP059 (FAFB L +0.30 R +0.24 / BANC +0.22); SLP463 (FAFB L +0.33 R +0.31 / BANC +0.15); CB0288 (FAFB L +0.32 R +0.21 / BANC +0.22); CRZ01,CRZ02 (FAFB L +0.28 R +0.37 / BANC +0.15); CB2928 (FAFB L +0.23 R +0.30 / BANC +0.19); VES040 (FAFB L +0.27 R +0.27 / BANC +0.17); CB1267 (FAFB L +0.25 R +0.33 / BANC +0.17); SLP465b (FAFB L +0.23 R +0.29 / BANC +0.16)
-  x = pre_um: 922 shared core types. Spearman FAFB vs BANC: ext +0.698 (P = 1.2e-135); x +0.578 (P = 3.6e-83); RESIDUAL +0.618 (P = 4.8e-98) (each dataset's own line); residual weighted by min(n) +0.642
-    sensitivity (old floor, >= 3 in both): 343 types, residual Spearman +0.609
-    BANC line on the shared types: slope 0.683, intercept -0.870
-    FAFB candidates with a BANC match (102): FB3A +1.13/+0.09; EL +0.95/+0.62; PPL106 +0.93/+0.58; OA-VUMa3 +0.91/+0.45; FB4L +0.88/+0.45; SMP181 +0.85/+0.63; SMP588 +0.77/+0.53; PPL107 +0.73/+0.54; DN1a +0.71/+0.60; s-LNv +0.69/+0.45; FB6A +0.69/+0.43; OA-VUMa1 +0.66/+0.30; cLM01 +0.63/+0.33; SLP444 +0.62/+0.71; Lat +0.59/+0.75; SMP535 +0.57/+0.46; FB6C +0.57/+0.17; cM08a +0.57/+0.46; DSKMP3 +0.55/+0.29; DN1pA +0.53/+0.73; cM08b +0.53/+0.60; l-LNv +0.52/+0.39; v2LN36 +0.52/+0.32; LHAV4d1 +0.51/+0.40; FB6I +0.51/+0.21; CB2616 +0.49/+0.11; CB0878 +0.49/+0.38; cM03 +0.49/+0.24; SLP056 +0.48/+0.33; CB0066 +0.48/-0.10; CB0877 +0.47/+0.32; CB0159 +0.47/+0.25; CB1984 +0.46/+0.53; CB0684 +0.45/+0.38; CB0579 +0.45/+0.43; SMP590 +0.45/+0.35; CB2648 +0.43/+0.14; CB0113 +0.43/+0.35; CB1537 +0.43/-0.00; CB0288 +0.43/+0.29; cM09 +0.42/+0.26; CB0232 +0.42/+0.21; AVLP594 +0.41/+0.29; CB0532 +0.41/+0.30; CB0153 +0.40/+0.18; SLP024a +0.40/-0.00; SMP338,SMP534 +0.39/+0.15; CL107 +0.38/+0.35; SLP463 +0.38/+0.12; CB1722 +0.38/+0.12; v2LN30 +0.37/-0.02; aMe13 +0.37/+0.31; CB2928 +0.37/+0.38; AVLP215 +0.36/+0.13; SMP335 +0.36/+0.24; EPG +0.36/+0.08; SLP066 +0.34/+0.41; SLP300b +0.34/+0.24; SLP131 +0.34/+0.14; CB2105 +0.33/+0.28; CB3812 +0.33/+0.31; ATL017,ATL018 +0.33/+0.11; CB3156 +0.33/+0.06; CB1948 +0.33/+0.15; SLP004 +0.33/+0.15; CB0722 +0.33/+0.24; CB1444 +0.32/+0.21; LHPV6a10 +0.32/+0.29; AVLP107 +0.32/-0.14; l2LN22 +0.32/-0.05; CB0446 +0.32/-0.05; SLP365 +0.32/+0.01; CB0993 +0.32/+0.10; SMP276 +0.31/+0.10; LHAV4l1 +0.31/+0.09; v2LN32 +0.31/+0.05; CB1838 +0.31/+0.11; CB2992 +0.31/+0.05; SMP589 +0.31/+0.09; FB6E +0.31/-0.02; CB1049 +0.30/+0.20; SLP076 +0.30/+0.34; CB3163 +0.30/+0.17; SMP334 +0.30/+0.20; CB3751 +0.30/+0.16; LHPV6l2 +0.29/+0.24; SLP060 +0.29/+0.24; CB1501 +0.29/-0.12; SLP065 +0.29/+0.23; SLP075 +0.29/+0.18; CB1057 +0.29/+0.42; CB1775 +0.29/+0.48; IB094 +0.29/+0.14; SLPpm3_P01 +0.29/+0.36; SLPpm3_S01 +0.28/+0.31; CB1026 +0.28/+0.30; FC1D +0.28/+0.02; CB4130 +0.28/-0.11; VES012 +0.28/+0.20; CRZ01,CRZ02 +0.28/+0.40; SMP311 +0.28/+0.06; CB3698 +0.28/+0.11
-    of these, BANC residual > 0 in 92
-    REPRODUCIBLE CANDIDATES (FAFB candidate AND BANC residual in the top quartile of the 922 shared types): 74 -- EL (FAFB L +0.96 R +0.98 / BANC +0.62); PPL106 (FAFB L +0.91 R +0.95 / BANC +0.58); SMP181 (FAFB L +0.84 R +0.86 / BANC +0.63); OA-VUMa3 (FAFB L NA R NA / BANC +0.45); Lat (FAFB L NA R NA / BANC +0.75); FB4L (FAFB L +1.00 R +0.86 / BANC +0.45); SLP444 (FAFB L +0.62 R +0.60 / BANC +0.71); DN1a (FAFB L +0.71 R +0.76 / BANC +0.60); SMP588 (FAFB L +0.74 R +0.78 / BANC +0.53); PPL107 (FAFB L +0.74 R +0.73 / BANC +0.54); DN1pA (FAFB L +0.51 R +0.63 / BANC +0.73); s-LNv (FAFB L +0.71 R +0.69 / BANC +0.45); cM08b (FAFB L +0.47 R +0.57 / BANC +0.60); FB6A (FAFB L +0.71 R +0.68 / BANC +0.43); SMP535 (FAFB L +0.61 R +0.53 / BANC +0.46); cM08a (FAFB L NA R NA / BANC +0.46); CB1984 (FAFB L +0.41 R +0.44 / BANC +0.53); cLM01 (FAFB L +0.62 R +0.65 / BANC +0.33); OA-VUMa1 (FAFB L NA R NA / BANC +0.30); l-LNv (FAFB L +0.49 R +0.55 / BANC +0.39); LHAV4d1 (FAFB L +0.51 R +0.31 / BANC +0.40); CB0579 (FAFB L +0.49 R +0.40 / BANC +0.43); CB0878 (FAFB L +0.54 R +0.47 / BANC +0.38); DSKMP3 (FAFB L +0.55 R +0.56 / BANC +0.29); v2LN36 (FAFB L +0.53 R +0.50 / BANC +0.32); CB0684 (FAFB L +0.48 R +0.43 / BANC +0.38); SLP056 (FAFB L +0.50 R +0.47 / BANC +0.33); SMP590 (FAFB L +0.52 R +0.47 / BANC +0.35); CB0877 (FAFB L +0.51 R +0.43 / BANC +0.32); CB0113 (FAFB L +0.49 R +0.35 / BANC +0.35); CB1775 (FAFB L +0.19 R +0.37 / BANC +0.48); SLP066 (FAFB L +0.37 R +0.32 / BANC +0.41); CB2928 (FAFB L +0.36 R +0.37 / BANC +0.38); FB6C (FAFB L +0.59 R +0.54 / BANC +0.17); cM03 (FAFB L +0.38 R +0.49 / BANC +0.24); CL107 (FAFB L +0.42 R +0.34 / BANC +0.35); CB0159 (FAFB L +0.44 R +0.49 / BANC +0.25); FB6I (FAFB L +0.59 R +0.43 / BANC +0.21); CB0288 (FAFB L +0.44 R +0.41 / BANC +0.29); CB0532 (FAFB L +0.72 R +0.32 / BANC +0.30); CB1057 (FAFB L +0.35 R +0.08 / BANC +0.42); AVLP594 (FAFB L +0.40 R +0.42 / BANC +0.29); cM09 (FAFB L +0.38 R +0.42 / BANC +0.26); aMe13 (FAFB L +0.34 R +0.39 / BANC +0.31); CRZ01,CRZ02 (FAFB L +0.27 R +0.29 / BANC +0.40); SLPpm3_P01 (FAFB L +0.28 R +0.29 / BANC +0.36); SLP076 (FAFB L +0.34 R +0.24 / BANC +0.34); CB3812 (FAFB L +0.32 R +0.35 / BANC +0.31); CB0232 (FAFB L +0.41 R +0.43 / BANC +0.21); CB2105 (FAFB L NA R NA / BANC +0.28); LHPV6a10 (FAFB L +0.41 R +0.21 / BANC +0.29); SMP335 (FAFB L +0.39 R +0.32 / BANC +0.24); SLPpm3_S01 (FAFB L +0.37 R +0.19 / BANC +0.31); CB0153 (FAFB L +0.40 R +0.41 / BANC +0.18); CB1026 (FAFB L +0.31 R +0.22 / BANC +0.30); SLP300b (FAFB L +0.37 R +0.28 / BANC +0.24); CB2648 (FAFB L +0.48 R +0.39 / BANC +0.14); CB0722 (FAFB L +0.32 R +0.33 / BANC +0.24); SMP338,SMP534 (FAFB L +0.42 R +0.39 / BANC +0.15); SLP060 (FAFB L +0.40 R +0.15 / BANC +0.24); CB1444 (FAFB L +0.30 R +0.36 / BANC +0.21); LHPV6l2 (FAFB L +0.40 R +0.15 / BANC +0.24); SLP065 (FAFB L +0.36 R +0.22 / BANC +0.23); CB1049 (FAFB L +0.27 R +0.36 / BANC +0.20); SMP334 (FAFB L +0.36 R +0.22 / BANC +0.20); AVLP215 (FAFB L +0.40 R +0.31 / BANC +0.13); VES012 (FAFB L +0.29 R +0.27 / BANC +0.20); CB1948 (FAFB L +0.34 R +0.42 / BANC +0.15); SLP131 (FAFB L +0.39 R +0.27 / BANC +0.14); SLP004 (FAFB L +0.36 R +0.29 / BANC +0.15); CB3163 (FAFB L +0.33 R +0.29 / BANC +0.17); SLP075 (FAFB L +0.26 R +0.31 / BANC +0.18); CB3751 (FAFB L +0.27 R +0.32 / BANC +0.16); IB094 (FAFB L +0.26 R +0.31 / BANC +0.14)
-  PARITY: presynapse rows per um of arbour cable, BANC / FAFB in 922 matched core types: median 4.12 (Spearman +0.632)
-  PARITY BANC: 4797 neurons, 1257 types (1257 with >= 1 neurons), 17,584,324 NP-DCVs; median presynapse rows/um 1.029, off-synapse share 0.171, cable 1014 um, SWC radius 130 nm
-  PARITY FAFB: 6511 neurons, 1624 types (1624 with >= 1 neurons), 29,062,684 NP-DCVs; median presynapse rows/um 0.252, off-synapse share 0.210, cable 1331 um, SWC radius 170 nm
+  x = pre_syn: 925 shared core types. Spearman FAFB vs BANC: ext +0.724 (P = 2.6e-151); x +0.712 (P = 3.5e-144); RESIDUAL +0.563 (P = 1.8e-78) (each dataset's own line); residual weighted by min(n) +0.544
+    sensitivity (old floor, >= 3 in both): 342 types, residual Spearman +0.490
+    BANC line on the shared types: slope 0.768, intercept -0.521
+    FAFB candidates with a BANC match (107): FB6A +0.77/+0.25; s-LNv +0.73/+0.40; FB4L +0.70/+0.05; DN1a +0.69/+0.52; DN1pA +0.67/+0.57; PPL106 +0.65/+0.10; FB6C +0.65/+0.14; l-LNv +0.64/+0.13; OA-VUMa3 +0.64/+0.26; FB3A +0.63/-0.10; EL +0.60/-0.01; FB6I +0.60/+0.16; PS046 +0.59/+0.33; cM08a +0.58/+0.26; SLP444 +0.54/+0.50; cM08b +0.54/+0.32; OA-VUMa1 +0.54/+0.17; SLP056 +0.54/+0.36; CB0877 +0.52/+0.44; SMP588 +0.52/+0.23; SLP004 +0.50/+0.44; CB0232 +0.50/+0.27; CB0153 +0.49/+0.14; cLM01 +0.49/+0.10; SMP338,SMP534 +0.49/+0.20; SLP076 +0.49/+0.33; SMP181 +0.48/+0.19; LHPV6q1 +0.48/+0.18; PPL107 +0.47/+0.25; CB1537 +0.47/-0.07; DSKMP3 +0.46/+0.22; SLP075 +0.43/+0.05; CL107 +0.43/+0.37; CB1026 +0.42/+0.23; CB0159 +0.42/+0.07; CB0722 +0.41/+0.11; SMP535 +0.41/+0.40; CB0066 +0.41/-0.15; aMe13 +0.41/+0.37; AVLP594 +0.40/+0.31; CB0438 +0.40/+0.14; CB0113 +0.40/+0.33; CB0579 +0.40/+0.21; CL135 +0.38/+0.40; CRZ01,CRZ02 +0.38/+0.18; v2LN30 +0.37/-0.26; CB0575 +0.37/+0.18; FB6E +0.37/-0.02; CB0354 +0.37/+0.11; SLP066 +0.37/+0.37; CB3156 +0.37/+0.06; CB0684 +0.37/+0.30; cM03 +0.37/+0.06; SMP335 +0.37/+0.22; SMP334 +0.37/+0.26; SLP463 +0.36/+0.17; DN1-l +0.36/+0.24; Lat +0.36/+0.23; CB2648 +0.36/-0.04; v2LN36 +0.36/-0.09; SLP131 +0.35/+0.21; IB115 +0.35/+0.16; CB0008 +0.35/+0.02; CB0298 +0.35/-0.03; FB7A +0.35/+0.14; CB1984 +0.35/+0.35; CB0108 +0.34/+0.40; AVLP107 +0.34/+0.05; PS249 +0.34/+0.19; SMP482 +0.34/+0.28; CB3812 +0.34/+0.26; v2LN39a +0.34/+0.35; CB2616 +0.33/-0.05; SLP065 +0.33/+0.14; EPG +0.32/+0.11; CB0060 +0.32/+0.19; cM09 +0.32/+0.03; CB1948 +0.32/+0.04; aMe17c +0.32/+0.20; CB0532 +0.31/+0.24; SLPpm3_P01 +0.31/+0.46; LAL147a +0.30/+0.04; AVLP215 +0.30/+0.27; CB3623 +0.30/+0.15; CB0276 +0.30/+0.16; CB3024 +0.30/-0.06; CL110 +0.30/+0.43; SLP244 +0.29/+0.33; CB0191 +0.29/+0.24; v2LN32 +0.29/-0.04; SMP590 +0.29/+0.04; l2LN22 +0.29/-0.21; SMP538,SMP599 +0.29/+0.27; CB1444 +0.29/-0.06; CB1267 +0.28/+0.11; AVLP567 +0.28/+0.23; CB1049 +0.28/+0.14; CB3529 +0.28/+0.09; CB2928 +0.28/+0.25; SLP059 +0.28/+0.19; SLP465b +0.27/+0.16; CB1065 +0.27/-0.25; APDN3 +0.27/+0.23; SLP024a +0.27/-0.17; CB3163 +0.27/+0.25; FB5K +0.27/+0.03; SMP427 +0.27/+0.16
+    of these, BANC residual > 0 in 91
+    REPRODUCIBLE CANDIDATES (FAFB candidate AND BANC residual in the top quartile of the 925 shared types): 71 -- DN1pA (FAFB L +0.67 R +0.77 / BANC +0.57); DN1a (FAFB L +0.67 R +0.72 / BANC +0.52); s-LNv (FAFB L +0.74 R +0.72 / BANC +0.40); SLP444 (FAFB L +0.54 R +0.53 / BANC +0.50); FB6A (FAFB L +0.79 R +0.77 / BANC +0.25); CB0877 (FAFB L +0.54 R +0.49 / BANC +0.44); SLP004 (FAFB L +0.53 R +0.48 / BANC +0.44); PS046 (FAFB L +0.57 R +0.62 / BANC +0.33); OA-VUMa3 (FAFB L NA R NA / BANC +0.26); SLP056 (FAFB L +0.53 R +0.54 / BANC +0.36); cM08b (FAFB L +0.51 R +0.56 / BANC +0.32); cM08a (FAFB L NA R NA / BANC +0.26); SLP076 (FAFB L +0.49 R +0.42 / BANC +0.33); SMP535 (FAFB L +0.47 R +0.38 / BANC +0.40); CL107 (FAFB L +0.42 R +0.45 / BANC +0.37); FB6C (FAFB L +0.63 R +0.63 / BANC +0.14); CL135 (FAFB L +0.40 R +0.36 / BANC +0.40); aMe13 (FAFB L +0.39 R +0.42 / BANC +0.37); SLPpm3_P01 (FAFB L +0.29 R +0.34 / BANC +0.46); CB0232 (FAFB L +0.49 R +0.50 / BANC +0.27); FB6I (FAFB L +0.66 R +0.54 / BANC +0.16); SMP588 (FAFB L +0.52 R +0.51 / BANC +0.23); SLP066 (FAFB L +0.38 R +0.37 / BANC +0.37); CB0108 (FAFB L +0.34 R +0.35 / BANC +0.40); CL110 (FAFB L +0.24 R +0.35 / BANC +0.43); CB0113 (FAFB L +0.44 R +0.36 / BANC +0.33); PPL107 (FAFB L +0.44 R +0.49 / BANC +0.25); AVLP594 (FAFB L +0.41 R +0.40 / BANC +0.31); OA-VUMa1 (FAFB L NA R NA / BANC +0.17); CB1984 (FAFB L +0.27 R +0.36 / BANC +0.35); v2LN39a (FAFB L +0.36 R +0.19 / BANC +0.35); SMP338,SMP534 (FAFB L +0.52 R +0.46 / BANC +0.20); DSKMP3 (FAFB L +0.45 R +0.46 / BANC +0.22); SMP181 (FAFB L +0.47 R +0.50 / BANC +0.19); CB0684 (FAFB L +0.36 R +0.38 / BANC +0.30); LHPV6q1 (FAFB L +0.48 R +0.48 / BANC +0.18); CB1026 (FAFB L +0.43 R +0.38 / BANC +0.23); CB0153 (FAFB L +0.50 R +0.49 / BANC +0.14); SMP334 (FAFB L +0.43 R +0.29 / BANC +0.26); SLP244 (FAFB L +0.27 R +0.28 / BANC +0.33); SMP482 (FAFB L +0.38 R +0.32 / BANC +0.28); CB0579 (FAFB L +0.43 R +0.36 / BANC +0.21); DN1-l (FAFB L +0.37 R +0.36 / BANC +0.24); CB3812 (FAFB L +0.33 R +0.37 / BANC +0.26); Lat (FAFB L NA R NA / BANC +0.23); SMP335 (FAFB L +0.36 R +0.39 / BANC +0.22); AVLP215 (FAFB L +0.33 R +0.27 / BANC +0.27); SLP131 (FAFB L +0.36 R +0.35 / BANC +0.21); CRZ01,CRZ02 (FAFB L +0.33 R +0.42 / BANC +0.18); SMP538,SMP599 (FAFB L +0.32 R +0.23 / BANC +0.27); CB0575 (FAFB L +0.38 R +0.41 / BANC +0.18); CB0532 (FAFB L +0.50 R +0.26 / BANC +0.24); CB0438 (FAFB L +0.36 R +0.44 / BANC +0.14); SLP463 (FAFB L +0.35 R +0.33 / BANC +0.17); CB0191 (FAFB L +0.29 R +0.29 / BANC +0.24); PS249 (FAFB L +0.34 R +0.34 / BANC +0.19); CB2928 (FAFB L +0.24 R +0.31 / BANC +0.25); CB3163 (FAFB L +0.24 R +0.30 / BANC +0.25); aMe17c (FAFB L +0.30 R +0.25 / BANC +0.20); IB115 (FAFB L +0.37 R +0.34 / BANC +0.16); AVLP567 (FAFB L +0.31 R +0.21 / BANC +0.23); CB0060 (FAFB L +0.34 R +0.30 / BANC +0.19); APDN3 (FAFB L +0.25 R +0.29 / BANC +0.23); FB7A (FAFB L +0.40 R +0.35 / BANC +0.14); SLP065 (FAFB L +0.29 R +0.30 / BANC +0.14); SLP059 (FAFB L +0.30 R +0.25 / BANC +0.19); CB0276 (FAFB L +0.28 R +0.32 / BANC +0.16); CB3623 (FAFB L +0.28 R +0.31 / BANC +0.15); SLP465b (FAFB L +0.23 R +0.31 / BANC +0.16); SMP427 (FAFB L +0.26 R +0.32 / BANC +0.16); CB1049 (FAFB L +0.27 R +0.29 / BANC +0.14)
+  x = pre_um: 925 shared core types. Spearman FAFB vs BANC: ext +0.724 (P = 2.6e-151); x +0.716 (P = 3.2e-146); RESIDUAL +0.604 (P = 3.6e-93) (each dataset's own line); residual weighted by min(n) +0.616
+    sensitivity (old floor, >= 3 in both): 342 types, residual Spearman +0.574
+    BANC line on the shared types: slope 0.747, intercept -0.875
+    FAFB candidates with a BANC match (102): FB3A +1.01/+0.08; PPL106 +0.94/+0.61; EL +0.92/+0.60; OA-VUMa3 +0.88/+0.46; FB4L +0.87/+0.38; SMP181 +0.84/+0.60; SMP588 +0.80/+0.48; PPL107 +0.74/+0.57; s-LNv +0.69/+0.49; DN1a +0.68/+0.59; FB6A +0.68/+0.46; cLM01 +0.67/+0.32; SLP444 +0.66/+0.68; OA-VUMa1 +0.63/+0.34; Lat +0.62/+0.75; cM08a +0.59/+0.47; SMP535 +0.58/+0.51; DSKMP3 +0.58/+0.31; FB6C +0.57/+0.31; v2LN36 +0.56/+0.30; DN1pA +0.54/+0.71; l-LNv +0.54/+0.46; cM08b +0.53/+0.54; FB6I +0.52/+0.34; LHAV4d1 +0.52/+0.00; CB0878 +0.52/+0.32; cM03 +0.49/+0.26; SMP590 +0.49/+0.33; CB0159 +0.49/+0.28; CB0066 +0.49/-0.22; CB1984 +0.49/+0.46; SLP056 +0.47/+0.29; CB1537 +0.47/-0.04; CB0579 +0.47/+0.41; CB2616 +0.47/+0.00; CB2648 +0.46/+0.05; CB0684 +0.46/+0.35; cM09 +0.45/+0.18; CB0877 +0.43/+0.36; CB0288 +0.43/+0.23; CB0232 +0.42/+0.26; CB0153 +0.42/+0.15; AVLP594 +0.41/+0.30; SLP463 +0.41/+0.20; SMP338,SMP534 +0.40/+0.16; SLP024a +0.40/-0.10; v2LN30 +0.40/-0.04; CL107 +0.39/+0.34; CB1722 +0.39/+0.17; aMe13 +0.38/+0.33; SMP335 +0.38/+0.30; CB1948 +0.37/+0.25; CB1444 +0.37/+0.17; CB2928 +0.37/+0.32; CB0722 +0.37/+0.24; SLP066 +0.36/+0.38; CB0532 +0.36/+0.21; CB3156 +0.35/+0.09; EPG +0.35/+0.17; SLP075 +0.35/+0.06; CB0113 +0.35/+0.32; ATL017,ATL018 +0.35/+0.16; SLP300b +0.34/+0.25; AVLP215 +0.34/+0.28; SMP589 +0.34/+0.23; SLP131 +0.33/+0.14; CB2105 +0.33/+0.30; SLP004 +0.33/+0.26; CB0446 +0.33/+0.22; LHPV6a10 +0.33/+0.24; CB0993 +0.33/+0.11; CRZ01,CRZ02 +0.33/+0.33; CB1838 +0.32/+0.09; FB6E +0.32/+0.05; l2LN22 +0.32/+0.02; CB3812 +0.32/+0.25; CB1026 +0.32/+0.33; SLP076 +0.32/+0.28; SMP276 +0.31/+0.07; SLP365 +0.31/+0.14; AVLP107 +0.31/-0.06; CB2992 +0.31/+0.01; LHAV4l1 +0.31/+0.05; CB1775 +0.31/+0.26; CB3163 +0.31/+0.23; v2LN32 +0.31/+0.08; LHPV6l2 +0.30/+0.26; CB1049 +0.30/+0.15; CB1032 +0.30/+0.26; CB3698 +0.29/+0.07; IB094 +0.29/+0.22; CB1595 +0.29/-0.06; CB4130 +0.28/-0.03; CL135 +0.28/+0.25; SLP060 +0.28/+0.22; SLP065 +0.28/+0.12; CB1501 +0.28/+0.01; SLPpm3_S01 +0.28/+0.24; SMP591 +0.28/+0.40; SMP311 +0.28/+0.06; FC1D +0.28/-0.01; CB1073 +0.28/+0.35
+    of these, BANC residual > 0 in 94
+    REPRODUCIBLE CANDIDATES (FAFB candidate AND BANC residual in the top quartile of the 925 shared types): 75 -- PPL106 (FAFB L +0.92 R +0.95 / BANC +0.61); EL (FAFB L +0.94 R +0.94 / BANC +0.60); SMP181 (FAFB L +0.83 R +0.86 / BANC +0.60); Lat (FAFB L NA R NA / BANC +0.75); OA-VUMa3 (FAFB L NA R NA / BANC +0.46); SLP444 (FAFB L +0.67 R +0.64 / BANC +0.68); PPL107 (FAFB L +0.74 R +0.75 / BANC +0.57); SMP588 (FAFB L +0.76 R +0.81 / BANC +0.48); DN1a (FAFB L +0.68 R +0.73 / BANC +0.59); FB4L (FAFB L +0.97 R +0.86 / BANC +0.38); DN1pA (FAFB L +0.53 R +0.65 / BANC +0.71); s-LNv (FAFB L +0.69 R +0.69 / BANC +0.49); FB6A (FAFB L +0.71 R +0.67 / BANC +0.46); SMP535 (FAFB L +0.63 R +0.55 / BANC +0.51); cM08b (FAFB L +0.48 R +0.58 / BANC +0.54); cM08a (FAFB L NA R NA / BANC +0.47); l-LNv (FAFB L +0.51 R +0.57 / BANC +0.46); cLM01 (FAFB L +0.66 R +0.69 / BANC +0.32); OA-VUMa1 (FAFB L NA R NA / BANC +0.34); CB1984 (FAFB L +0.45 R +0.46 / BANC +0.46); DSKMP3 (FAFB L +0.57 R +0.59 / BANC +0.31); FB6C (FAFB L +0.58 R +0.54 / BANC +0.31); CB0579 (FAFB L +0.51 R +0.43 / BANC +0.41); v2LN36 (FAFB L +0.57 R +0.56 / BANC +0.30); FB6I (FAFB L +0.60 R +0.44 / BANC +0.34); CB0878 (FAFB L +0.53 R +0.48 / BANC +0.32); SMP590 (FAFB L +0.57 R +0.55 / BANC +0.33); CB0684 (FAFB L +0.49 R +0.43 / BANC +0.35); CB0877 (FAFB L +0.47 R +0.38 / BANC +0.36); CB0159 (FAFB L +0.46 R +0.52 / BANC +0.28); SLP056 (FAFB L +0.49 R +0.46 / BANC +0.29); cM03 (FAFB L +0.40 R +0.49 / BANC +0.26); SLP066 (FAFB L +0.40 R +0.33 / BANC +0.38); CL107 (FAFB L +0.43 R +0.35 / BANC +0.34); AVLP594 (FAFB L +0.41 R +0.42 / BANC +0.30); aMe13 (FAFB L +0.35 R +0.41 / BANC +0.33); CB2928 (FAFB L +0.36 R +0.38 / BANC +0.32); SMP591 (FAFB L +0.35 R +0.26 / BANC +0.40); SMP335 (FAFB L +0.40 R +0.34 / BANC +0.30); CB0232 (FAFB L +0.41 R +0.42 / BANC +0.26); CB0113 (FAFB L +0.39 R +0.30 / BANC +0.32); CRZ01,CRZ02 (FAFB L +0.31 R +0.34 / BANC +0.33); CB0288 (FAFB L +0.44 R +0.42 / BANC +0.23); CB1026 (FAFB L +0.34 R +0.25 / BANC +0.33); cM09 (FAFB L +0.40 R +0.44 / BANC +0.18); CB2105 (FAFB L NA R NA / BANC +0.30); CB1073 (FAFB L +0.22 R +0.25 / BANC +0.35); CB1948 (FAFB L +0.37 R +0.44 / BANC +0.25); AVLP215 (FAFB L +0.39 R +0.29 / BANC +0.28); SLP463 (FAFB L +0.34 R +0.40 / BANC +0.20); CB0722 (FAFB L +0.35 R +0.36 / BANC +0.24); SLP076 (FAFB L +0.35 R +0.23 / BANC +0.28); SLP004 (FAFB L +0.37 R +0.29 / BANC +0.26); SLP300b (FAFB L +0.39 R +0.26 / BANC +0.25); LHPV6a10 (FAFB L +0.42 R +0.20 / BANC +0.24); CB3812 (FAFB L +0.31 R +0.34 / BANC +0.25); CB1775 (FAFB L +0.22 R +0.41 / BANC +0.26); SMP589 (FAFB L +0.36 R +0.32 / BANC +0.23); CB0532 (FAFB L +0.68 R +0.28 / BANC +0.21); CB0153 (FAFB L +0.42 R +0.41 / BANC +0.15); CB1722 (FAFB L +0.43 R +0.25 / BANC +0.17); SMP338,SMP534 (FAFB L +0.44 R +0.40 / BANC +0.16); LHPV6l2 (FAFB L +0.41 R +0.15 / BANC +0.26); CB1032 (FAFB L +0.32 R +0.30 / BANC +0.26); CB0446 (FAFB L +0.38 R +0.31 / BANC +0.22); CB1444 (FAFB L +0.35 R +0.40 / BANC +0.17); CL135 (FAFB L +0.31 R +0.25 / BANC +0.25); CB3163 (FAFB L +0.34 R +0.30 / BANC +0.23); SLPpm3_S01 (FAFB L +0.36 R +0.20 / BANC +0.24); EPG (FAFB L +0.34 R +0.36 / BANC +0.17); ATL017,ATL018 (FAFB L +0.42 R +0.36 / BANC +0.16); IB094 (FAFB L +0.26 R +0.32 / BANC +0.22); SLP060 (FAFB L +0.39 R +0.15 / BANC +0.22); SLP131 (FAFB L +0.39 R +0.29 / BANC +0.14); CB1049 (FAFB L +0.26 R +0.34 / BANC +0.15)
+  PARITY: presynapse rows per um of arbour cable, BANC / FAFB in 925 matched core types: median 3.62 (Spearman +0.652)
+  PARITY BANC: 4837 neurons, 1261 types (1261 with >= 1 neurons), 15,251,068 NP-DCVs; median presynapse rows/um 0.964, off-synapse share 0.166, cable 1107 um, SWC radius 104 nm
+  PARITY FAFB: 6511 neurons, 1624 types (1624 with >= 1 neurons), 28,648,997 NP-DCVs; median presynapse rows/um 0.257, off-synapse share 0.200, cable 1304 um, SWC radius 170 nm
 
 == DEMAND SCALING refresh (partial Spearman; numbers.csv: axon -0.24 n 6,831, dendrite +0.044 n 6,584, all-DCV axon +0.07)
-  FAFB rule axon     v1    rho -0.250 (P = 4.7e-93, n = 6483)  L -0.265 R -0.229  within type 79 of 128 negative (sign P = 0.01)
-  FAFB rule axon     v2    rho -0.142 (P = 1.2e-30, n = 6483)  L -0.156 R -0.123  within type 66 of 128 negative (sign P = 0.79)
-  FAFB rule axon     allnp rho +0.082 (P = 3.8e-11, n = 6483)  L +0.069 R +0.093  within type 23 of 128 negative (sign P = 1e-13)
-  FAFB rule dendrite v1    rho +0.071 (P = 2.8e-08, n = 6127)  L +0.050 R +0.096  within type 38 of 115 negative (sign P = 0.00035)
-  FAFB rule dendrite v2    rho +0.186 (P = 1.2e-48, n = 6127)  L +0.163 R +0.212  within type 36 of 115 negative (sign P = 7.5e-05)
-  FAFB rule dendrite allnp rho +0.561 (P = 0, n = 6127)  L +0.532 R +0.592  within type 15 of 115 negative (sign P = 1.4e-16)
-  FAFB fig3 axon     v1    rho -0.246 (P = 1.7e-94, n = 6832)  L -0.262 R -0.227  within type 73 of 110 negative (sign P = 0.00077)
-  FAFB fig3 axon     v2    rho -0.130 (P = 2.8e-27, n = 6832)  L -0.143 R -0.114  within type 68 of 110 negative (sign P = 0.017)
-  FAFB fig3 axon     allnp rho +0.080 (P = 4e-11, n = 6832)  L +0.069 R +0.088  within type 22 of 110 negative (sign P = 1.6e-10)
-  FAFB fig3 dendrite v1    rho +0.052 (P = 2e-05, n = 6593)  L +0.035 R +0.076  within type 39 of 95 negative (sign P = 0.1)
-  FAFB fig3 dendrite v2    rho +0.178 (P = 7.5e-48, n = 6593)  L +0.156 R +0.205  within type 35 of 95 negative (sign P = 0.013)
-  FAFB fig3 dendrite allnp rho +0.553 (P = 0, n = 6593)  L +0.524 R +0.583  within type 11 of 95 negative (sign P = 4.5e-15)
-  BANC rule axon     v1    rho +0.051 (P = 0.00048, n = 4702)  L +0.070 R +0.035  within type 29 of 121 negative (sign P = 8e-09)
-  BANC rule axon     v2    rho +0.113 (P = 7.4e-15, n = 4702)  L +0.133 R +0.096  within type 24 of 121 negative (sign P = 1.3e-11)
-  BANC rule axon     allnp rho +0.391 (P = 2.7e-171, n = 4702)  L +0.416 R +0.368  within type 6 of 121 negative (sign P = 3e-27)
-  BANC rule dendrite v1    rho +0.072 (P = 6.9e-07, n = 4785)  L +0.095 R +0.050  within type 33 of 125 negative (sign P = 1.3e-07)
-  BANC rule dendrite v2    rho +0.221 (P = 3.2e-54, n = 4785)  L +0.239 R +0.205  within type 23 of 125 negative (sign P = 4.6e-13)
-  BANC rule dendrite allnp rho +0.643 (P = 0, n = 4785)  L +0.656 R +0.630  within type 1 of 125 negative (sign P = 5.9e-36)
+  FAFB rule axon     v1    rho -0.275 (P = 5.8e-113, n = 6482)  L -0.293 R -0.255  within type 78 of 128 negative (sign P = 0.017)
+  FAFB rule axon     v2    rho -0.172 (P = 4e-44, n = 6482)  L -0.188 R -0.152  within type 68 of 128 negative (sign P = 0.54)
+  FAFB rule axon     allnp rho +0.062 (P = 6e-07, n = 6482)  L +0.047 R +0.073  within type 21 of 128 negative (sign P = 4.5e-15)
+  FAFB rule dendrite v1    rho +0.080 (P = 3.2e-10, n = 6125)  L +0.065 R +0.099  within type 42 of 115 negative (sign P = 0.0049)
+  FAFB rule dendrite v2    rho +0.194 (P = 5.5e-53, n = 6125)  L +0.177 R +0.214  within type 37 of 115 negative (sign P = 0.00017)
+  FAFB rule dendrite allnp rho +0.583 (P = 0, n = 6125)  L +0.558 R +0.609  within type 14 of 115 negative (sign P = 2e-17)
+  FAFB fig3 axon     v1    rho -0.272 (P = 3.2e-116, n = 6835)  L -0.286 R -0.258  within type 75 of 110 negative (sign P = 0.00017)
+  FAFB fig3 axon     v2    rho -0.161 (P = 9.5e-41, n = 6835)  L -0.173 R -0.146  within type 65 of 110 negative (sign P = 0.07)
+  FAFB fig3 axon     allnp rho +0.058 (P = 1.7e-06, n = 6835)  L +0.048 R +0.064  within type 20 of 110 negative (sign P = 8.6e-12)
+  FAFB fig3 dendrite v1    rho +0.062 (P = 3.9e-07, n = 6594)  L +0.051 R +0.080  within type 43 of 95 negative (sign P = 0.41)
+  FAFB fig3 dendrite v2    rho +0.185 (P = 6.3e-52, n = 6594)  L +0.169 R +0.206  within type 36 of 95 negative (sign P = 0.023)
+  FAFB fig3 dendrite allnp rho +0.573 (P = 0, n = 6594)  L +0.550 R +0.598  within type 12 of 95 negative (sign P = 3.2e-14)
+  BANC rule axon     v1    rho -0.219 (P = 1.3e-52, n = 4737)  L -0.233 R -0.198  within type 78 of 120 negative (sign P = 0.0013)
+  BANC rule axon     v2    rho -0.024 (P = 0.1, n = 4737)  L -0.036 R -0.006  within type 51 of 120 negative (sign P = 0.12)
+  BANC rule axon     allnp rho +0.132 (P = 5.3e-20, n = 4737)  L +0.127 R +0.145  within type 26 of 120 negative (sign P = 3.1e-10)
+  BANC rule dendrite v1    rho -0.088 (P = 7.9e-10, n = 4826)  L -0.097 R -0.086  within type 53 of 123 negative (sign P = 0.15)
+  BANC rule dendrite v2    rho +0.119 (P = 8.9e-17, n = 4826)  L +0.121 R +0.116  within type 31 of 123 negative (sign P = 3.3e-08)
+  BANC rule dendrite allnp rho +0.557 (P = 0, n = 4826)  L +0.580 R +0.538  within type 11 of 123 negative (sign P = 3.2e-22)

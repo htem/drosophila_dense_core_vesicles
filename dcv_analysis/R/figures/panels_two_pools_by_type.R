@@ -68,8 +68,8 @@ nsc_above <- if (nrow(nsc)) sum(log10(nsc$ext) > predict(f, newdata = nsc)) else
 # brackets. x is a plain string that fits one line. y (49 characters) does not fit the 2.1 in plot height, and the wrapper's
 # bracket break leaves a 40-character first line that clips, so y is stacked by hand in plotmath (atop: two lines, which
 # the wrapper leaves alone; mu is plotmath's own, a U+00B5 inside plotmath prints as "<U+00B5>").
-X_TITLE <- "DCVs per \u00b5m near own presynapses (\u2264 1 \u00b5m)"
-Y_TITLE <- quote(atop("DCVs per " * mu * "m away from", "own presynapses (> 1 " * mu * "m)"))
+X_TITLE <- "NP-DCVs per \u00b5m near own presynapses (\u2264 1 \u00b5m)"
+Y_TITLE <- quote(atop("NP-DCVs per " * mu * "m away from", "own presynapses (> 1 " * mu * "m)"))
 p <- ggplot(t, aes(x, ext)) + theme_house() +
   geom_abline(intercept = coef(f)[1], slope = coef(f)[2], colour = INK, linewidth = 0.4) +
   geom_point(data = filter(t, grp == "other") |> arrange(n), aes(size = n, alpha = n), colour = CM, stroke = 0, shape = 16) +
@@ -77,22 +77,44 @@ p <- ggplot(t, aes(x, ext)) + theme_house() +
   geom_point(data = filter(t, grp == "repro"), aes(size = n), colour = CAND, stroke = 0, shape = 16) +
   geom_point(data = nsc, shape = 23, size = 1.3, colour = INK, fill = "white", stroke = 0.35) +
   geom_point(data = bind_rows(lab_a, sifa), shape = FIG3_RING$shape, size = FIG3_RING$size, colour = INK, fill = NA, stroke = FIG3_RING$stroke) +
-  ggrepel::geom_text_repel(data = bind_rows(lab_a |> select(x, ext, lab), sifa_lab), aes(label = lab), size = TXT,
-                           family = "Helvetica", colour = INK, min.segment.length = 0, segment.size = 0.2,
-                           box.padding = 0.25, point.padding = 0.12, force = 2, max.overlaps = 50, seed = 3) +
   geom_text(data = nsc_lab, aes(label = lab), size = TXT, family = "Helvetica", colour = INK, vjust = 0) +
   geom_text(data = fit_lab, aes(label = lab), size = TXT, family = "Helvetica", colour = INK, hjust = 1, vjust = 0.5) +
   scale_x_log10(labels = log_labels_house) + scale_y_log10(labels = log_labels_house) + logticks_paper() +
   scale_size_n() + scale_alpha_n() +
   # n and rho go to the legend
-  labs(title = "Extrasynaptic against presynaptic DCV load, by cell type (FAFB)",
-       subtitle = sprintf(paste("Type medians, %d soma DCV-rich brain-intrinsic types (every type; size = neurons). x: DCVs <= 1 um from an own",
-         "presynapse per um of that cable; y: DCVs > 1 um from every own presynapse per um of that cable; soma excluded.",
+  labs(title = "Extrasynaptic against presynaptic NP-DCV load, by cell type (FAFB)",
+       subtitle = sprintf(paste("Type medians, %d cell body DCV-rich brain-intrinsic types (every type; size = neurons). x: NP-DCVs <= 1 um from an own",
+         "presynapse per um of that cable; y: NP-DCVs > 1 um from every own presynapse per um of that cable; cell body excluded.",
          "Line: robust MM fit weighted by neurons, slope %.2f. Gold: %d types above the line (residual CI > 0, top decile); solid: %d also in",
          "BANC's top quartile. Rings: the Figure 3 call-out list (SIFa not fitted). Efferent neurons excluded (own presynapses incomplete)."),
          nrow(t), coef(f)[2], ncand, nrep),
        x = X_TITLE, y = Y_TITLE) + NOGRID +
   theme(legend.position = "bottom") + n_key(pos = c(0.98, 0.02), compact = TRUE)
+# Names placed by rule (house_label_anchors, as Figure 3i): a name touches no other name and no ringed point and covers the
+# fewest dots; the fitted line counts as dots, so no name sits on it. SIFa: one name at the pair's midpoint, a leader to
+# each ring. (The repelled names left Lat between s-LNv and DN1pA and CB1037 on the line, 4 December 2026.)
+local({
+  pp <- ggplot_build(p)$layout$panel_params[[1]]; XL <- 10^pp$x.range; YL <- 10^pp$y.range
+  M <- bind_rows(lab_a |> transmute(x, y = ext, lab), sifa_lab |> transmute(x, y = ext, lab), sifa |> transmute(x, y = ext, lab = ""))
+  fx <- 10^seq(log10(XL[1]), log10(XL[2]), length.out = 200); fy <- 10^(coef(f)[1] + coef(f)[2] * log10(fx))
+  # s-LNv, Lat and DN1pA are three rings in a row at one height: by rule the names stack above the row and none says which
+  # ring it names. Hand-set: the left ring's name to its left, the right ring's to its right, the middle one's below it
+  # (house_label_anchors warns and falls back to the rule if one leaves the panel with other data).
+  at <- function(l) M[M$lab == l, ][1, ]
+  fixed <- list()
+  if (all(c("s-LNv", "Lat", "DN1pA") %in% M$lab)) {
+    o <- c("s-LNv", "Lat", "DN1pA")[order(c(at("s-LNv")$x, at("Lat")$x, at("DN1pA")$x))]
+    fixed[[o[1]]] <- c(at(o[1])$x / 1.10, at(o[1])$y, 1, 0.5); fixed[[o[3]]] <- c(at(o[3])$x * 1.10, at(o[3])$y, 0, 0.5)
+    fixed[[o[2]]] <- c(at(o[2])$x, at(o[2])$y / 1.2, 0.5, 1)
+  }
+  A <- house_label_anchors(M$x, M$y, M$lab, c(t$x, nsc$x, fx), c(t$ext, nsc$ext, fy), XL, YL,
+                           house_panel_inches(p, W, H_MAIN), log = c(TRUE, TRUE), fixed = fixed)
+  A <- A[nzchar(A$lab), ]
+  sg <- A[A$leader & A$lab != "SIFa", c("ex", "ey", "x", "y")]
+  if (nrow(sifa)) { a <- A[A$lab == "SIFa", ]; sg <- rbind(sg, data.frame(ex = a$ex, ey = a$ey, x = sifa$x, y = sifa$ext)) }
+  p <<- p + geom_segment(data = sg, aes(x = ex, y = ey, xend = x, yend = y), inherit.aes = FALSE, colour = "grey45", linewidth = 0.25) +
+    geom_text(data = A, aes(x = lx, y = ly, label = lab, hjust = hj, vjust = vj), inherit.aes = FALSE, size = TXT, family = "Helvetica", colour = INK)
+})
 nm <- "cell_dcv_v3_two_pools_by_type_fafb"
 # the one-line default (axis_one_line = TRUE) breaks a title that does not fit at its bracket: two lines at most
 save_panel(p, nm, W, H_MAIN + 1.4, fig = FIG, h_main = H_MAIN)

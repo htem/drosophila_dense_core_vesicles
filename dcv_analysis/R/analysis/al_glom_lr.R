@@ -8,7 +8,7 @@
 #   /Library/Frameworks/R.framework/Resources/bin/Rscript R/analysis/al_glom_lr.R
 # DATA  as R/analysis/al_tbar_load_glom_estimators.R: uniglomerular-PN dendritic T-bar sites (PNs >= 30 AL rows) with >= 1
 #       identified partner; RN site = >= 1 receptor-neuron partner row; load_250 = sum exp(-d / 250 nm) over the PN's own
-#       NP-DCVs (final-chain cut033 core3 flags); glomerulus = uPN type; copy = glomerulus x dataset x side, entering with
+#       NP-DCVs (triage NP-DCV call); glomerulus = uPN type; copy = glomerulus x dataset x side, entering with
 #       >= MIN_RN RN sites. The same copies for every estimator.
 # ESTIMATORS of a copy's RN preference (all within PN: each RN site is compared with the same PN's other sites)
 #   a        within-PN O/E of load_250 (the current figure 3 heatmap)
@@ -88,7 +88,9 @@ stopifnot(!anyNA(s$comp_offset_nm), all(s$side %in% c("left", "right")))
 # density under a uniform-by-volume density in the PN's own cable; geo_um = geodesic distance from the SWC root (tuft depth)
 geo <- rbindlist(lapply(DSS, function(d) fread(file.path("data/derived/al_glom_lr/calibre", sprintf("al_glom_lr_calibre_%s.csv.gz", d)), colClasses = list(character = c("pre", "tbar_id")))))
 s <- merge(s, geo[, .(dataset, tbar_id, K250, d_node, r_node, geo_um, leaf_um)], by = c("dataset", "tbar_id"), all.x = TRUE)
-stopifnot(!anyNA(s$K250))
+# T-bar ids are assigned per O2 run: a calibre table from another run leaves sites without a row (and mis-joins others)
+if (anyNA(s$K250)) stop("al_glom_lr: ", sum(is.na(s$K250)), " of ", nrow(s), " sites have no row in data/derived/al_glom_lr/calibre/ -- the calibre ",
+                        "table was not made from these site tables; re-run R/process/al_glom_lr_calibre.R on O2 on the current sites")
 # the geometric expectation needs the site on its own skeleton: BANC split SWCs miss cable at 5.6% of sites (> 1.5 um away; 2.3% K250 = 0)
 s[, cal_ok := d_node <= 1500 & K250 > 0]
 fwrite(s[, .(sites = .N, excluded_off_skeleton = sum(!cal_ok), share_excluded = mean(!cal_ok)), by = dataset], file.path(OUT, "al_glom_lr_calibre_coverage.csv"))
@@ -303,7 +305,19 @@ pn_tab <- s[, .(sites = .N, rn_sites = sum(rn), rn_rows = sum(n_rn_rows), np = n
                 offset = median(comp_offset_nm)), by = .(dataset, side, glom, pre)]
 asym <- pn_tab[, .(n_pn = .N, sites_per_pn = mean(sites), rn_sites_per_pn = mean(rn_sites), rn_rows_per_rn_site = sum(rn_rows) / max(sum(rn_sites), 1),
                    rn_share = sum(rn_sites) / sum(sites), np_per_pn = mean(np), other_load = mean(other_load), offset = mean(offset)), by = .(dataset, side, glom)]
-rpg <- fread("data/derived/al_pn_load/al_pn_load_rn_per_glomerulus.csv")
+# annotated receptor neurons (ORN + HRN + TRN) per cell type x side x dataset, counted here from the metadata as it stands
+# (data/fafb/fafb_783_meta.feather, data/banc/banc_888_annotations_cache.feather) and written beside the other tables; until
+# 4 December 2026 the 30 November table of the retired R/analysis/al_pn_load_tables.R was read
+rn_cls <- c("olfactory_receptor_neuron", "hygrosensory_receptor_neuron", "thermosensory_receptor_neuron")
+rn_meta <- list(
+  fafb = { m <- arrow::read_feather("data/fafb/fafb_783_meta.feather", col_select = c("fafb_783_id", "cell_class", "cell_type", "side"))
+           data.table(id = as.character(m$fafb_783_id), cell_class = m$cell_class, rn_type = m$cell_type, side = m$side) },
+  banc = { m <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather", col_select = c("root_id", "cell_class", "cell_type", "side"))
+           data.table(id = as.character(m$root_id), cell_class = m$cell_class, rn_type = m$cell_type, side = m$side) })
+rpg <- rbindlist(lapply(names(rn_meta), function(d) unique(rn_meta[[d]], by = "id")[cell_class %in% rn_cls, .(n_rn = .N), by = .(rn_type, side)][, dataset := d]))
+rpg <- dcast(rpg, rn_type ~ dataset + side, value.var = "n_rn", fill = 0)
+stopifnot(all(c("fafb_left", "fafb_right", "banc_left", "banc_right") %in% names(rpg)))
+fwrite(rpg, "data/derived/al_pn_load/al_pn_load_rn_per_glomerulus.csv")
 rpg <- melt(rpg, id.vars = "rn_type", measure.vars = c("fafb_left", "fafb_right", "banc_left", "banc_right"), value.name = "rn_annotated")
 rpg[, c("dataset", "side") := tstrsplit(as.character(variable), "_")][, glom := sub("^(ORN|HRN|TRN)_|_(ORN|HRN|TRN)$", "", rn_type)]
 rpg <- rpg[, .(rn_annotated = sum(rn_annotated)), by = .(dataset, side, glom)]

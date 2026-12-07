@@ -16,6 +16,8 @@ from scipy.spatial import cKDTree
 from scipy import stats
 
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"   # repo root, wherever it is checked out
+import sys; sys.path.insert(0, B + "python")
+from common.np_dcv_source import np_dcv_rows_fafb   # noqa: E402
 NDRAW, SNAP_NM = 1000, 1500
 rng = np.random.default_rng(23)
 
@@ -23,7 +25,10 @@ rng = np.random.default_rng(23)
 def read_swc(root):  # cached FAFB skeleton: id, label (2 axon, 3 dendrite, 4/7 trunk), xyz, radius, parent
     s = pd.read_csv(B + f"data/fafb/swc_cache/{root}.swc", sep=r"\s+", comment="#", header=None,
                     names=["id", "lab", "x", "y", "z", "r", "parent"])
-    return s
+    import os as _o, sys as _s
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))), "python"))
+    from common.swc_prune import prune_table                # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+    return prune_table(s)
 
 
 def leaves(s):  # degree-1 nodes, excluding the root
@@ -50,8 +55,7 @@ def cable_points(s, keep_lab, step=50.0):
 def main():
     A = pd.read_csv(B + "data/derived/presynapse/omega_slnv_points.csv", dtype={"root_783": str})
     roots = sorted(A.root_783.unique())
-    D = ds.dataset(B + "data/fafb/fafb_783_cell_dcv_v2_detections.parquet").to_table(
-        filter=pc.field("root_783").isin(pa.array(roots, type=pa.string())), columns=["root_783", "x", "y", "z"]).to_pandas()
+    D = np_dcv_rows_fafb(roots, ["root_783", "x", "y", "z"])
     S = ds.dataset(B + "data/fafb/fafb_783_synapses.parquet")
     pt = S.schema.field("pre").type
     cast = (lambda v: pa.array([int(r) for r in v], type=pt)) if pa.types.is_integer(pt) else (lambda v: pa.array(v, type=pt))

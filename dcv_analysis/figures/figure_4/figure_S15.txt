@@ -1,21 +1,21 @@
-Figure S15. Efferent DCV density, DCV-rich motor neurons, and peptide signaling genes in muscle and sensory cells. Related to Figure 4.
+Figure S15. Efferent DCV density, DCV-rich motor neurons, and neuropeptide signaling genes in muscle and sensory cells. Related to Figure 4.
 
 Efferent neurons measured in EM, then the peptide signaling genes of muscle and sensory cells
-measured by scRNA-seq. (a) Soma NP-DCV density of every BANC efferent neuron by cell sub-class
-(gray, neurons; black, median and interquartile range; dotted, percentiles of every scored BANC
-neuron; dashed, NP-DCV threshold); visceral / circulatory sub-classes above the horizontal
-line, motor below. (b) The DCV-rich motor neurons themselves, in BANC: every neuron of every
-motor cell type whose MEDIAN soma NP-DCV density exceeds the NP-DCV threshold, drawn as meshes,
-one tile per body part the cell moves, colored by BANC cell class. A neuron appears in one tile
-only -- the block its SOMA is in -- and its geometry is cut at the decapitation plane. The
-brain tiles are framed on the SEZ rather than the whole brain. All tiles are drawn at one
-scale; scale bar 100 µm. (c, d) The receiving half of a claim the connectome cannot see: which
-muscles and which sensory populations of the Fly Cell Atlas carry neuropeptide receptors and
-peptide machinery. Color, detection relative to the whole atlas; numbers, the percentage of the
-population's cells detecting the gene, printed where it is at least 10%. The per-gene test
-against DCV density is Figure S8.
+measured by scRNA-seq. (A) Cell body NP-DCV density of every BANC efferent neuron by cell
+sub-class (gray, neurons; black, median and interquartile range; dotted, percentiles of every
+scored BANC neuron; dashed, NP-DCV threshold); visceral / circulatory sub-classes above the
+horizontal line, motor below. (B) The DCV-rich motor neurons themselves, in BANC: every neuron
+of every motor cell type whose median cell body NP-DCV density exceeds the NP-DCV threshold,
+drawn as meshes, one tile per body part the cell moves, colored by BANC cell class. A neuron
+appears in one tile only -- the block its cell body is in -- and its geometry is cut at the
+decapitation plane. The brain tiles are framed on the SEZ rather than the whole brain. All
+tiles are drawn at one scale; scale bar 100 µm. (C, D) The receiving half of a claim the
+connectome cannot see: which muscles and which sensory populations of the Fly Cell Atlas carry
+neuropeptide receptors and peptide machinery. Color, detection relative to the whole atlas;
+numbers, the percentage of the population's cells detecting the gene, printed where it is at
+least 10%. The per-gene test against DCV density is Figure S8.
 
-(a) Every BANC efferent neuron with a somatic DCV score, by cell sub-class -- retreating to
+(A) Every BANC efferent neuron with a cell body DCV score, by cell sub-class -- retreating to
 cell class where the sub-class is absent, which is 295 of the 1,015 and includes every
 abdominal, proboscis, pharyngeal and spiracle motor neuron. The rule divides the two efferent
 types: visceral and circulatory neurons above it, motor neurons below, each ordered by median
@@ -23,7 +23,7 @@ within its type. One gray point per neuron. Black is the class median and IQR. D
 the 1st, 5th, 25th, 50th, 75th, 95th and 99th percentiles of every DCV-scored BANC neuron; the
 gold-brown dashed line is the DCV-rich threshold.
 
-(b) DCV-rich motor neurons in BANC, by the body part they move. 229 neurons in 67 DCV-rich
+(B) DCV-rich motor neurons in BANC, by the body part they move. 229 neurons in 67 DCV-rich
 motor cell types, 229 drawn, one tile per body part the cell moves, in a fixed grid (brain,
 then cord from the legs backwards). Color is the BANC cell class (key). The brain frame is the
 SEZ (GNG, PRW, SAD, AMMC), not the whole brain; geometry is cut at y = 325,000 nm, so a neuron
@@ -31,12 +31,12 @@ appears only in the block its soma is in. All tiles are drawn at one scale. Scal
 Effectors with fewer than 10 neurons are folded into 'other': 'antenna', 'antenna, scape',
 'neck', 'unknown', 'uterus', 'wing'.
 
-(c) Neuropeptide receptors across muscle populations of the Fly Cell Atlas. Color is how much
+(C) Neuropeptide receptors across muscle populations of the Fly Cell Atlas. Color is how much
 more often a population detects a receptor than the whole atlas does; the printed number is the
 detection percentage. Framed: Proc-R, the proctolin receptor. Gray tiles: no enrichment is
 defined, because the gene has no whole-atlas background in that file.
 
-(d) The same for sensory populations by body part, over the neuropeptide machinery and the
+(D) The same for sensory populations by body part, over the neuropeptide machinery and the
 neuropeptides themselves. Gray tiles: no enrichment is defined (no whole-atlas background, or
 no cell in the population detects the gene).
 

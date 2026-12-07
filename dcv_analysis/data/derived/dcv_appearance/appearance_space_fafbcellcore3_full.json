@@ -1,7 +1,7 @@
 {
  "tag": "fafbcellcore3_full",
  "dataset": "fafb",
- "source": "/n/data1/hms/neurobio/wilson/dcv_ssl/enriched_exports/fafb_783_cell_dcv_reannot_v2.parquet",
+ "source": "$DCV_SSL_DATA1/enriched_exports/fafb_783_cell_dcv_reannot_v2.parquet",
  "id_col": "root_id",
  "core_features": "keep",
  "features": [

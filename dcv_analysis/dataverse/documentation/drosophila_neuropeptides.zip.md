@@ -1,8 +1,8 @@
 ---
 filename: drosophila_neuropeptides.zip
-size_bytes: null
-size_human: ''
-md5: null
+size_bytes: 8196009
+size_human: 8.2 MB
+md5: 9742568f586af74562970df9595f05d9
 nrows: null
 ncols: null
 content_type: application/zip

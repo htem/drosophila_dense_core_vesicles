@@ -70,7 +70,7 @@ motor_dcv_data <- function() {
 
 panel_motor_dcv_stripplot <- function() {
   d <- motor_dcv_data()
-  # The subtitle keeps "somatic DCV score (n = " verbatim: numbers.R greps it for efferent_scored_neurons.
+  # The subtitle keeps "cell body DCV score (n = " verbatim: numbers.R greps it for efferent_scored_neurons.
   # The axis is soma NP-DCV density, the metric the drawn DCV-rich cut is fitted on, so line and axis are
   # one metric. `dens` holds it; a neuron with no NP-DCV in its soma cannot sit on the log axis and is counted in the sidecar.
   .dc <- dcv_rich_density_col("banc")
@@ -168,13 +168,13 @@ panel_motor_dcv_stripplot <- function() {
                inherit.aes = FALSE, fontface = "bold", lineheight = 0.9,
                colour = "black", hjust = 0, vjust = 0.5, angle = 0) +
     coord_flip(clip = "off") +
-    labs(title = "Somatic NP-DCV density across the efferent classes, motor against visceral / circulatory",
+    labs(title = "Cell body NP-DCV density across the efferent classes, motor against visceral / circulatory",
          subtitle = paste(
-           sprintf("Every BANC efferent neuron with a somatic DCV score (n = %s) -- motor below the rule, visceral / circulatory above it -- by cell sub-class, retreating to cell class where the sub-class is absent, which is %d of them including every abdominal, proboscis, pharyngeal and spiracle motor neuron.",
+           sprintf("Every BANC efferent neuron with a cell body DCV score (n = %s) -- motor below the rule, visceral / circulatory above it -- by cell sub-class, retreating to cell class where the sub-class is absent, which is %d of them including every abdominal, proboscis, pharyngeal and spiracle motor neuron.",
                    format(nrow(d), big.mark = ","),
                    sum(is.na(d$cell_sub_class) | d$cell_sub_class == "")),
            sprintf("One point per neuron (%d cell types).", n_distinct(d$cell_type)),
-           "Black is the class median and IQR; classes ordered by median WITHIN their efferent type. Dotted lines are the 1st, 5th, 25th, 50th, 75th, 95th and 99th percentiles of soma NP-DCV density over every DCV-scored BANC neuron; dashed is the NP-DCV threshold.",
+           "Black is the class median and IQR; classes ordered by median WITHIN their efferent type. Dotted lines are the 1st, 5th, 25th, 50th, 75th, 95th and 99th percentiles of cell body NP-DCV density over every DCV-scored BANC neuron; dashed is the NP-DCV threshold.",
            sep = " "),
          # the dashed line is named in the legend, not in the axis title
          x = NULL, y = AXIS_SOMA_NP_DCV) +   # units in brackets; the full-page run fits one line
@@ -185,12 +185,12 @@ panel_motor_dcv_stripplot <- function() {
           plot.title.position = "plot")
 
   attr(p, "stats") <- list(
-    title = "Somatic NP-DCV density per BANC efferent class, motor and visceral / circulatory",
-    lines = c(sprintf("Efferent neurons with a somatic NP-DCV density > 0: %d (%d more with soma DCV but no NP-DCV, not drawn); classes: %d; cell types: %d.",
+    title = "Cell body NP-DCV density per BANC efferent class, motor and visceral / circulatory",
+    lines = c(sprintf("Efferent neurons with a cell body NP-DCV density > 0: %d (%d more with cell body DCV but no NP-DCV, not drawn); classes: %d; cell types: %d.",
                       nrow(d), n_np0, nrow(summ), n_distinct(d$cell_type)),
               sprintf("Grouped by cell_sub_class, retreating to cell_class for %d neurons.",
                       sum(is.na(d$cell_sub_class) | d$cell_sub_class == "")),
-              if (is.finite(th)) sprintf("NP-DCV threshold (BANC, soma NP-DCV density, data/thresholds/peptidergic_threshold.rds): %.4g; %d of %d neurons (%.1f%%) above it.",
+              if (is.finite(th)) sprintf("NP-DCV threshold (BANC, cell body NP-DCV density, data/thresholds/peptidergic_threshold.rds): %.4g; %d of %d neurons (%.1f%%) above it.",
                                          th, sum(d$dens >= th), nrow(d),
                                          100 * mean(d$dens >= th)) else
                 "DCV-rich threshold UNAVAILABLE -- the cut line was omitted."),

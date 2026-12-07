@@ -52,7 +52,7 @@ build_dense_core_banc <- function(src = "data/derived/dcv_appearance/dense_core_
     # tick labels in x's format, "0" not "0.00"
     scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = c("0", "0.25", "0.5", "0.75", "1"),
                        expand = expansion(mult = c(0, 0.02))) +
-    labs(title = "The lumen of BANC somatic DCVs is darker than the cytoplasm around them",
+    labs(title = "The lumen of BANC cell body DCVs is darker than the cytoplasm around them",
          subtitle = paste("P(a lumen pixel, >= 12 nm inside the boundary so the membrane is excluded,",
                           "is darker than a pixel 8-32 nm outside it); dashed, a disc of the",
                           "detection's diameter; gray, the same mask moved onto vesicle-free cytoplasm"),
@@ -128,16 +128,16 @@ build_dense_core_by_percentile <- function(dir = "data/derived/dcv_appearance") 
     # BANC's two lowest brackets are 69% and 73% darker, and the weakest BANC bracket is the top one (>99th, 63%).
     # Every bracket median stays below parity in both connectomes.
     labs(title = "Detection cores are darker than their surround in every DCV percentile bracket of both connectomes",
-         subtitle = paste("Every soma detection (best plane): core (the mask eroded, sparing most of",
+         subtitle = paste("Every cell body detection (best plane): core (the mask eroded, sparing most of",
                           "the membrane) / mean of the adjacent ring; median and IQR per",
-                          "soma DCV percentile bracket"),
-         x = "soma DCV percentile", y = "core / ring intensity") +   # lower case
+                          "cell body DCV percentile bracket"),
+         x = "cell body DCV percentile", y = "core / ring intensity") +   # lower case
     # FAFB / BANC key bottom-left: the BANC >99th IQR reaches the top, so a top-right key would cross it; the
     # bottom-left, below the <1 brackets' IQRs, is empty
     theme_house(legend = "inside") + house_legend("inside", pos = c(0.02, 0.02))
   save_panel(p, "soma_dcv_dense_core_by_percentile_combined", .hx_w(PAGE_W / 2), 3.6, fig = "figure_1", h_main = 2.8)
   write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_dense_core_by_percentile_combined"),
-    "Dense-core check across DCV percentile, every soma detection (corpus mode, KMD's core)",
+    "Dense-core check across DCV percentile, every cell body detection (corpus mode, KMD's core)",
     lines = c(sprintf("%s: %s vesicles with a core, %.1f%% of cores darker than their ring", levels(s$dataset),
                       sapply(levels(s$dataset), function(x) format(sum(s$n[s$dataset == x]), big.mark = ",")),
                       sapply(levels(s$dataset), function(x)

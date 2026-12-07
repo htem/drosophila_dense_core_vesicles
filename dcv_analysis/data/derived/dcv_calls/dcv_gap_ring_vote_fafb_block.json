@@ -1,0 +1,53 @@
+{
+ "dataset": "fafb",
+ "block": {
+  "x0": 8192,
+  "y0": 24576,
+  "z0": 3304,
+  "xy": 2048,
+  "z": 40
+ },
+ "rule": {
+  "ring_px": 2,
+  "speck_px": 4,
+  "speck_inside": 0.9,
+  "min_ring_cover": 0.5,
+  "dominance": 0.7
+ },
+ "detections": 10087,
+ "label_ids_found_in_export": 0.8353,
+ "export_root_matches_recomputed_winner": 0.9996,
+ "winner_kind": {
+  "neuron": 2868,
+  "zero": 75,
+  "orphan_load_1": 278,
+  "orphan_load_2_5": 442,
+  "orphan_load_6plus": 6424
+ },
+ "reassigned": {
+  "total": 0,
+  "of_zero": [
+   0,
+   75
+  ],
+  "of_load_1": [
+   0,
+   278
+  ],
+  "of_load_2_5": [
+   0,
+   442
+  ],
+  "of_load_6plus": [
+   0,
+   6424
+  ]
+ },
+ "control_on_neuron_purity_0.9": {
+  "n": 207,
+  "confident_ring": 207,
+  "confident_ring_names_other_neuron": 0,
+  "rate": 0.0
+ },
+ "seconds": 711
+}

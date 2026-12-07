@@ -6,7 +6,7 @@
 #
 # POPULATION. Both exemplars use the SAME NP-DCV set, soma rule and presynapse set: the per-DCV detail tables of
 # python/presynapse/dcv_packets.py (md5 81a01b62...) run with --ids in the environment of
-# O2 script dcv_packets.sh (A5_CACHE = run_final_20261107/a5_cache.parquet, the final cut033 NP call; DATA/CODE =
+# O2 script dcv_packets.sh (A5_CACHE = np_dcv_a5_cache(), the a5 cache on the triage NP-DCV call; DATA/CODE =
 # run_final_20261107/wt). The pool `all` rows are every arbour NP-DCV of the neuron outside the a5 soma exclusion
 # (5 um geodesic or 10 um Euclidean of the SWC root), with x, y, z in FlyWire nm; the `pre` table is the neuron's unique
 # own presynaptic points from fafb_783_synapses.parquet (the presynaptic point, synapse_load step 1).

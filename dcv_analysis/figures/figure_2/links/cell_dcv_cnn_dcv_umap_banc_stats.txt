@@ -1,4 +1,4 @@
 Date: 2026-11-09
 producer: o2/fig2_step2l/panels_fig2_cnn.py
 bags 40,562 of 16 DCVs (<= 6 per neuron); canaries ['l_NSC_ITP', 'CB1026', 'DNp62', 'MLt5', 'DNp27', 'Li11', 'SLP403']; absent []; silhouette of canary bags (cosine, 32-d) 0.543
-DCVs 2,143,679, neurons 7,264, cell types 1,951; rows /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/pop/banc/rows.parquet; run /n/data1/hms/neurobio/wilson/dcv_ssl/fig2_final/cnn_rehead/banc/runs/cnn_s42
+DCVs 2,143,679, neurons 7,264, cell types 1,951; rows $DCV_SSL_DATA1/fig2_final/pop/banc/rows.parquet; run $DCV_SSL_DATA1/fig2_final/cnn_rehead/banc/runs/cnn_s42

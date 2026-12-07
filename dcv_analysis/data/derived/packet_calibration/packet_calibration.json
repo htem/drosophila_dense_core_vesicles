@@ -1,20 +1,20 @@
 {
  "banc": {
-  "neurons_run": 1200,
-  "neurons_after_efferent_rule": 1150,
+  "neurons_run": 6876,
+  "neurons_after_efferent_rule": 6503,
   "permutations_per_model": 50,
-  "rows": 116150,
-  "soma_zone_share_of_np_median": 0.27323039662689746
+  "rows": 656803,
+  "soma_zone_share_of_np_median": 0.3201118738876176
  },
  "fafb": {
-  "neurons_run": 1200,
-  "neurons_after_efferent_rule": 1188,
+  "neurons_run": 11209,
+  "neurons_after_efferent_rule": 11080,
   "permutations_per_model": 50,
-  "rows": 119988,
-  "soma_zone_share_of_np_median": 0.23421707990368762
+  "rows": 1119080,
+  "soma_zone_share_of_np_median": 0.2393573211990328
  },
  "producer": "python/presynapse/packet_calibration.py (O2) + python/presynapse/packet_calibration_summary.py (laptop)",
- "caller": "python/f3r_trunk_wholecell.call_packets at its defaults: soma-zone NP-DCVs removed first (a5 rule: nearest node <= 5 um geodesic or <= 10 um Euclidean from the root); Poisson scan (window 0.5 um, baseline W 10 um floored 0.5 x mean, alpha 1e-4); each significant stretch split into packets of <= 1 um cable, >= 5 NP-DCVs (variant somaex_cap1)",
+ "caller": "python/neurite_trunk_wholecell.call_packets at its defaults: soma-zone NP-DCVs removed first (a5 rule: nearest node <= 5 um geodesic or <= 10 um Euclidean from the root); Poisson scan (window 0.5 um, baseline W 10 um floored 0.5 x mean, alpha 1e-4); each significant stretch split into packets of <= 1 um cable, >= 5 NP-DCVs (variant somaex_cap1)",
  "o2_run": "packet_calibration_20261124/run.sh, sbatch arrays 60668901 (BANC) and 60668902 (FAFB), short -A wilson, 80 tasks x 15 neurons, B = 50; 26 CPU hours",
  "nulls": {
   "uni": "redistributed within SWC label, probability proportional to piece length",
@@ -27,5 +27,5 @@
   "shuffle_and_local_chance": "20261124 + 1000 x task + neuron index",
   "bootstrap": 20261124
  },
- "efferent_rule": "Efferent rule (ASB 2026-11-19; python/presyn_flow_rule.py, flow == \"efferent\" in raw dataset metadata): excluded BANC 50 neurons, 42 types (DLM1-4, DNg28, DProN2, DProN4, DVM1a-c, DVM3a-b, EFFabg12, EFFabg14, EFFabg28, EFFabg37, ENXXX012, ENXXX226, MN1, MN2Db, MN7, MNhm42, MNx01, PS2, PSI, SEZ_NSC_CAPA, accessory_tibia_flexor_A, accessory_tibia_flexor_B, accessory_trochanter_flexor, femur_reductor, hDVM MN, hi1 MN, l_NSC_ITP, long_tendon_muscle_B, long_tendon_muscle_B_femur, long_tendon_muscle_ltm_B, m_NSC_DILP, m_NSC_DMS, pleural_remotor_and_abductor_MesoLN_dorsal_5, sternal_adductor_MetaAN, sternal_anterior_rotator, sternal_anterior_rotator_ventrolateral_ribbon, sternal_posterior_rotator, sternotrochanter_extensor, sternotrochanter_extensor_ventrolateral_ribbon, tergopleural_promotor_pleural_promotor, +2 more); FAFB 12 neurons, 11 types (CB0810, CB0901, DNg28, MN4a, MN7, SEZ_NSC_Hugin, VCvN1,VCvN2, l_NSC_CRZ, l_NSC_unknown, m_NSC_DILP, m_NSC_DMS). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
+ "efferent_rule": "Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py, flow == \"efferent\" in raw dataset metadata): excluded BANC 373 neurons, 187 types (720575941450146638, AN_GNG_90, CB0723, CB0750, CB0804, CB0886, CB2748, CvN1,CvN2, CvN10, CvN11, CvN3, CvN4, CvN5, CvN6, CvN7, CvN9, CvNA1, CvNA2, DLM1-4, DProN2, DProN3a, DProN3b, DProN4, DProN5, DProN6, DProN7, DProN8, DProN9, DVM1a-c, DVM2a-b, DVM3a-b, EAXXX079, EFFabg02, EFFabg06, EFFabg07, EFFabg10, EFFabg12, EFFabg13, EFFabg14, EFFabg17, +147 more); FAFB 129 neurons, 49 types (CB0723, CB0804, CB0810, CB0873, CB0886, CB0901, CB2748, CvN1,CvN2, CvN10, CvN11, CvN3, CvN4, CvN5, CvN6, CvN7, CvN9, DNg28, MN1, MN10, MN11D, MN12D, MN13, MN2Da, MN2Db, MN2V, MN3L, MN3M, MN4a, MN4b, MN5, MN6, MN7, MN8, MN9, MNx01, MNx02, MNx04, MNx05, SEZ_NSC_CAPA, SEZ_NSC_Hugin, +9 more). Legend: Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."
 }

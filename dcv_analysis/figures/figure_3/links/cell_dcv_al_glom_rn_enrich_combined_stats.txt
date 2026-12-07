@@ -1,108 +1,109 @@
-Figure S11 (f3r_glom_lr): PN -> RN synapse NP-DCV enrichment by glomerulus, glomeruli with >= 30 PN -> RN T-bars in both datasets
----------------------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-10 23:06:56
+PN -> RN synapse NP-DCV enrichment by glomerulus (al_glom_lr), glomeruli with >= 30 PN -> RN T-bars in both datasets
+--------------------------------------------------------------------------------------------------------------------
+Date: 2026-12-05 23:08:27
 
-Fold = pooled within-glomerulus O/E: sum over the glomerulus's uniglomerular PNs of the readout at T-bars onto receptor neurons / sum of n_RN x the PN's mean readout at its other identified-partner dendritic T-bars. Readouts: <= 0.2 um = occupancy (>= 1 own final-chain NP-DCV within 0.2 um of the T-bar point); 0.2-1 um = NP-DCV count in that shell.
+Skeleton source, BANC AL neurons with T-bar sites (n = 699): skeletor 694, none 3, not listed 2.
+Fold = pooled within-glomerulus O/E: sum over the glomerulus's uniglomerular PNs of the readout at T-bars onto receptor neurons / sum of n_RN x the PN's mean readout at its other identified-partner dendritic T-bars. Readouts: <= 0.2 um = occupancy (>= 1 own NP-DCV within 0.2 um of the T-bar point); 0.2-1 um = NP-DCV count in that shell.
 A PN enters with >= 1 RN and >= 5 other T-bars; a glomerulus (sides pooled) with >= 10 RN T-bars. Rows: glomeruli qualifying in both datasets, ordered by the mean log2 fold at az. 95% CI: PNs then T-bars resampled (2,000). Filled point: CI excludes 1. Asterisk: CI excludes 1 in both datasets, same direction. Strip: odour scene (modal cell_function_detailed of the glomerulus's FAFB receptor neurons; S14 key).
 3p ROWS: the 17 glomeruli with >= 30 PN -> RN T-bar sites (sides pooled) in BOTH datasets: D, DA1, DA4m, DC3, DL1, DL2d, DL2v, DL3, DM3, DM6, V, VC3, VL2a, VM5d, VM5v, VM6, VM7d. Every row named; ordered by the mean of the FAFB and BANC log2 folds. Axis 1/8 to 4: CIs whose lower bound is 0 (a resample with no occupied RN T-bar) run to the left edge; no point is clipped in this set.
-Filtered set, fafb az: 17 glomeruli, 3 enriched, 1 depleted, median fold 1.69.
-Filtered set, fafb peri: 17 glomeruli, 3 enriched, 5 depleted, median fold 1.09.
-Filtered set, banc az: 17 glomeruli, 0 enriched, 0 depleted, median fold 0.99.
-Filtered set, banc peri: 17 glomeruli, 0 enriched, 4 depleted, median fold 0.90.
-Filtered set, fafb peri_vol: 17 glomeruli, 2 enriched, 1 depleted, median fold 1.93.
-Filtered set, banc peri_vol: 17 glomeruli, 1 enriched, 0 depleted, median fold 1.20.
+Filtered set, fafb az: 17 glomeruli, 2 enriched, 1 depleted, median fold 1.43.
+Filtered set, fafb peri: 17 glomeruli, 2 enriched, 4 depleted, median fold 0.95.
+Filtered set, banc az: 17 glomeruli, 0 enriched, 0 depleted, median fold 1.04.
+Filtered set, banc peri: 17 glomeruli, 0 enriched, 5 depleted, median fold 0.91.
+Filtered set, fafb peri_vol: 17 glomeruli, 3 enriched, 0 depleted, median fold 1.69.
+Filtered set, banc peri_vol: 17 glomeruli, 0 enriched, 1 depleted, median fold 1.13.
 Filtered set, both az: 17 glomeruli, 0 enriched, 0 depleted.
 Filtered set, both peri: 17 glomeruli, 0 enriched, 2 depleted.
 Filtered set, both peri_vol: 17 glomeruli, 0 enriched, 0 depleted.
-Filtered set, az, FAFB vs BANC (sides pooled): 17 glomeruli, rho -0.17 [-0.62 to 0.37], permutation P = 0.74.
-Filtered set, az, FAFB left vs right: 15 glomeruli, rho 0.35 [-0.23 to 0.83], permutation P = 0.093.
-Filtered set, az, BANC left vs right: 15 glomeruli, rho -0.12 [-0.66 to 0.44], permutation P = 0.66.
-Filtered set, peri, FAFB vs BANC (sides pooled): 17 glomeruli, rho 0.18 [-0.28 to 0.55], permutation P = 0.25.
-Filtered set, peri, FAFB left vs right: 15 glomeruli, rho 0.52 [-0.04 to 0.91], permutation P = 0.027.
-Filtered set, peri, BANC left vs right: 15 glomeruli, rho 0.16 [-0.48 to 0.69], permutation P = 0.28.
-Filtered set, peri_vol, FAFB vs BANC (sides pooled): 17 glomeruli, rho 0.16 [-0.32 to 0.62], permutation P = 0.26.
+Filtered set, az, FAFB vs BANC (sides pooled): 17 glomeruli, rho -0.30 [-0.65 to 0.18], permutation P = 0.88.
+Filtered set, az, FAFB left vs right: 15 glomeruli, rho 0.04 [-0.50 to 0.61], permutation P = 0.43.
+Filtered set, az, BANC left vs right: 16 glomeruli, rho -0.35 [-0.66 to 0.13], permutation P = 0.91.
+Filtered set, peri, FAFB vs BANC (sides pooled): 17 glomeruli, rho 0.06 [-0.40 to 0.47], permutation P = 0.41.
+Filtered set, peri, FAFB left vs right: 15 glomeruli, rho 0.51 [-0.05 to 0.93], permutation P = 0.03.
+Filtered set, peri, BANC left vs right: 16 glomeruli, rho 0.15 [-0.44 to 0.76], permutation P = 0.29.
+Filtered set, peri_vol, FAFB vs BANC (sides pooled): 17 glomeruli, rho 0.08 [-0.43 to 0.61], permutation P = 0.38.
 Counts (all qualifying glomeruli per dataset, >= 10 RN T-bars; the S12 rows):
-FAFB az: 43 glomeruli, 3 enriched, 1 depleted (RN-label shuffle: 0.2 enriched, 0.1 depleted on average).
-FAFB peri: 43 glomeruli, 3 enriched, 18 depleted (RN-label shuffle: 0.1 enriched, 1.8 depleted on average).
-BANC az: 51 glomeruli, 3 enriched, 0 depleted (RN-label shuffle: 0.1 enriched, 0.2 depleted on average).
-BANC peri: 51 glomeruli, 1 enriched, 18 depleted (RN-label shuffle: 0.5 enriched, 1.6 depleted on average).
-FAFB peri_vol: 43 glomeruli, 3 enriched, 3 depleted.
-BANC peri_vol: 51 glomeruli, 3 enriched, 1 depleted.
+FAFB az: 43 glomeruli, 2 enriched, 1 depleted (RN-label shuffle: 0.2 enriched, 0.2 depleted on average).
+FAFB peri: 43 glomeruli, 2 enriched, 19 depleted (RN-label shuffle: 0.3 enriched, 1.7 depleted on average).
+BANC az: 51 glomeruli, 2 enriched, 0 depleted (RN-label shuffle: 0.2 enriched, 0.1 depleted on average).
+BANC peri: 51 glomeruli, 2 enriched, 21 depleted (RN-label shuffle: 0.5 enriched, 1.9 depleted on average).
+FAFB peri_vol: 43 glomeruli, 3 enriched, 1 depleted.
+BANC peri_vol: 51 glomeruli, 4 enriched, 4 depleted.
 Agreement of the per-glomerulus log2 fold (Spearman; 95% CI over glomerulus resamples; one-sided permutation P, 10,000):
-az, FAFB vs BANC (sides pooled): 35 glomeruli, rho -0.18 [-0.52 to 0.16], permutation P = 0.85.
-az, FAFB left vs right: 13 glomeruli, rho 0.54 [-0.07 to 0.92], permutation P = 0.028.
-az, BANC left vs right: 25 glomeruli, rho 0.04 [-0.37 to 0.47], permutation P = 0.42.
-peri, FAFB vs BANC (sides pooled): 41 glomeruli, rho 0.02 [-0.31 to 0.33], permutation P = 0.44.
-peri, FAFB left vs right: 21 glomeruli, rho 0.50 [0.07 to 0.85], permutation P = 0.012.
-peri, BANC left vs right: 29 glomeruli, rho 0.19 [-0.21 to 0.53], permutation P = 0.15.
-l_az, FAFB vs BANC (sides pooled): 35 glomeruli, rho -0.16 [-0.46 to 0.18], permutation P = 0.82.
-l_az, FAFB left vs right: 13 glomeruli, rho 0.43 [-0.22 to 0.86], permutation P = 0.069.
-l_az, BANC left vs right: 25 glomeruli, rho -0.21 [-0.63 to 0.23], permutation P = 0.84.
-l_peri, FAFB vs BANC (sides pooled): 41 glomeruli, rho 0.03 [-0.31 to 0.36], permutation P = 0.43.
-l_peri, FAFB left vs right: 21 glomeruli, rho 0.45 [-0.04 to 0.83], permutation P = 0.021.
-l_peri, BANC left vs right: 29 glomeruli, rho 0.06 [-0.31 to 0.40], permutation P = 0.38.
-peri_occ, FAFB vs BANC (sides pooled): 41 glomeruli, rho -0.02 [-0.39 to 0.35], permutation P = 0.55.
-peri_occ, FAFB left vs right: 21 glomeruli, rho 0.74 [0.45 to 0.89], permutation P = 2e-04.
-peri_occ, BANC left vs right: 29 glomeruli, rho 0.22 [-0.12 to 0.50], permutation P = 0.13.
+az, FAFB vs BANC (sides pooled): 35 glomeruli, rho -0.23 [-0.48 to 0.05], permutation P = 0.91.
+az, FAFB left vs right: 16 glomeruli, rho 0.23 [-0.34 to 0.72], permutation P = 0.2.
+az, BANC left vs right: 26 glomeruli, rho -0.15 [-0.55 to 0.30], permutation P = 0.77.
+peri, FAFB vs BANC (sides pooled): 41 glomeruli, rho 0.04 [-0.24 to 0.33], permutation P = 0.39.
+peri, FAFB left vs right: 21 glomeruli, rho 0.47 [-0.00 to 0.81], permutation P = 0.017.
+peri, BANC left vs right: 35 glomeruli, rho 0.28 [-0.04 to 0.57], permutation P = 0.048.
+l_az, FAFB vs BANC (sides pooled): 35 glomeruli, rho -0.19 [-0.46 to 0.12], permutation P = 0.87.
+l_az, FAFB left vs right: 16 glomeruli, rho 0.22 [-0.36 to 0.68], permutation P = 0.2.
+l_az, BANC left vs right: 26 glomeruli, rho -0.35 [-0.75 to 0.12], permutation P = 0.96.
+l_peri, FAFB vs BANC (sides pooled): 41 glomeruli, rho 0.03 [-0.28 to 0.36], permutation P = 0.4.
+l_peri, FAFB left vs right: 21 glomeruli, rho 0.47 [0.02 to 0.83], permutation P = 0.014.
+l_peri, BANC left vs right: 35 glomeruli, rho 0.12 [-0.21 to 0.43], permutation P = 0.25.
+peri_occ, FAFB vs BANC (sides pooled): 41 glomeruli, rho -0.08 [-0.41 to 0.26], permutation P = 0.69.
+peri_occ, FAFB left vs right: 21 glomeruli, rho 0.69 [0.32 to 0.88], permutation P = 3e-04.
+peri_occ, BANC left vs right: 35 glomeruli, rho 0.33 [-0.03 to 0.62], permutation P = 0.027.
 Odour scene / valence (hemibrainr::odour_scenes classes; food = fruity, decaying fruit, yeasty, alcoholic fermentation):
-FAFB az: 1 of 3 enriched glomeruli are food (of 27 food glomeruli in 43); Fisher OR 0.28, P = 0.54; median fold food 0.94 vs other 0.92, Wilcoxon P = 0.51; Kruskal-Wallis over classes P = 0.68.
-FAFB peri: 1 of 3 enriched glomeruli are food (of 27 food glomeruli in 43); Fisher OR 0.28, P = 0.54; median fold food 0.70 vs other 0.64, Wilcoxon P = 0.95; Kruskal-Wallis over classes P = 1.
-BANC az: 2 of 3 enriched glomeruli are food (of 33 food glomeruli in 51); Fisher OR 1.09, P = 1; median fold food 0.99 vs other 1.50, Wilcoxon P = 0.05; Kruskal-Wallis over classes P = 0.092.
-BANC peri: 0 of 1 enriched glomeruli are food (of 33 food glomeruli in 51); Fisher OR 0.00, P = 0.35; median fold food 0.74 vs other 0.95, Wilcoxon P = 0.049; Kruskal-Wallis over classes P = 0.08.
+FAFB az: 1 of 2 enriched glomeruli are food (of 27 food glomeruli in 43); Fisher OR 0.58, P = 1; median fold food 0.92 vs other 0.67, Wilcoxon P = 0.35; Kruskal-Wallis over classes P = 0.96.
+FAFB peri: 1 of 2 enriched glomeruli are food (of 27 food glomeruli in 43); Fisher OR 0.58, P = 1; median fold food 0.69 vs other 0.62, Wilcoxon P = 0.97; Kruskal-Wallis over classes P = 0.98.
+BANC az: 1 of 2 enriched glomeruli are food (of 33 food glomeruli in 51); Fisher OR 0.54, P = 1; median fold food 1.01 vs other 1.61, Wilcoxon P = 0.0041; Kruskal-Wallis over classes P = 0.01.
+BANC peri: 1 of 2 enriched glomeruli are food (of 33 food glomeruli in 51); Fisher OR 0.54, P = 1; median fold food 0.75 vs other 0.98, Wilcoxon P = 0.23; Kruskal-Wallis over classes P = 0.35.
 Glomerulus folds:
 
 |glom |scene                           |banc_az |banc_peri |banc_peri_vol |fafb_az |fafb_peri |fafb_peri_vol |
 |:----|:-------------------------------|:-------|:---------|:-------------|:-------|:---------|:-------------|
-|D    |aversive_volatile               |0.98    |0.76      |0.96          |0.91    |0.46      |0.90          |
-|DA1  |pheromone_volatile              |1.77    |0.95      |1.13          |1.69    |1.11      |1.81          |
-|DA2  |aversive_volatile               |1.41    |1.34      |1.16          |1.19    |0.57      |0.82          |
-|DA4l |aversive_volatile               |2.97    |1.74      |2.68          |NA      |NA        |NA            |
-|DA4m |                                |1.67    |1.78      |1.62          |2.44    |1.39      |1.44          |
-|DC1  |aversive_volatile               |0.75    |0.90      |1.05          |0.57    |0.74      |1.18          |
-|DC2  |plant_matter_volatile           |1.49    |1.93      |2.18          |NA      |NA        |NA            |
-|DC3  |pheromone_volatile              |0.73    |1.01      |1.25          |3.96    |2.72      |3.69          |
-|DC4  |aversive_volatile               |1.15    |0.72      |1.18          |0.94    |0.58      |1.16          |
-|DL1  |fruity_volatile                 |0.84    |0.90      |1.20          |0.15    |0.40      |1.11          |
-|DL2d |decaying_fruit_volatile         |0.41    |0.56      |0.81          |2.28    |0.65      |0.85          |
-|DL2v |decaying_fruit_volatile         |0.63    |0.47      |0.64          |0.83    |0.87      |1.96          |
-|DL3  |pheromone_volatile              |2.20    |0.95      |1.51          |0.20    |0.12      |0.33          |
-|DL4  |aversive_volatile               |0.56    |0.76      |0.83          |0.52    |0.35      |0.87          |
-|DL5  |alcoholic_fermentation_volatile |3.03    |2.04      |2.65          |1.34    |0.70      |1.50          |
-|DM1  |yeasty_volatile                 |1.86    |1.15      |1.25          |NA      |NA        |NA            |
-|DM2  |alcoholic_fermentation_volatile |2.41    |1.29      |1.33          |0.45    |0.39      |1.00          |
-|DM3  |yeasty_volatile                 |1.48    |0.74      |0.89          |1.05    |0.79      |1.07          |
-|DM4  |yeasty_volatile                 |0.95    |0.73      |0.94          |NA      |NA        |NA            |
-|DM5  |yeasty_volatile                 |0.36    |0.74      |1.25          |3.99    |1.25      |1.89          |
-|DM6  |yeasty_volatile                 |0.95    |0.89      |1.18          |2.41    |1.44      |4.25          |
-|DP1l |alcoholic_fermentation_volatile |0.00    |0.87      |1.18          |NA      |NA        |NA            |
-|DP1m |alcoholic_fermentation_volatile |1.07    |0.78      |1.12          |NA      |NA        |NA            |
-|V    |carbon_dioxide_volatile         |1.10    |0.54      |0.86          |1.34    |2.61      |1.93          |
-|VA1d |pheromone_volatile              |1.35    |0.42      |1.06          |0.49    |0.79      |1.09          |
-|VA1v |pheromone_volatile              |1.51    |0.80      |1.01          |0.49    |0.17      |0.36          |
-|VA2  |alcoholic_fermentation_volatile |1.08    |0.89      |1.47          |NA      |NA        |NA            |
-|VA3  |yeasty_volatile                 |0.87    |0.32      |0.86          |1.01    |0.76      |1.06          |
-|VA4  |yeasty_volatile                 |0.00    |0.42      |1.52          |0.39    |0.55      |0.84          |
-|VA5  |animal_matter_volatile          |2.70    |0.59      |1.32          |NA      |NA        |NA            |
-|VA6  |yeasty_volatile                 |2.48    |0.55      |0.53          |0.83    |0.45      |1.08          |
-|VA7l |animal_matter_volatile          |0.00    |0.50      |1.08          |NA      |NA        |NA            |
-|VA7m |aversive_volatile               |0.00    |0.39      |0.56          |4.37    |2.91      |6.31          |
-|VC1  |plant_matter_volatile           |2.96    |2.31      |2.68          |0.81    |0.10      |0.68          |
-|VC2  |yeasty_volatile                 |0.51    |0.45      |1.45          |0.94    |0.17      |0.97          |
-|VC3  |aversive_volatile               |1.96    |1.59      |3.15          |0.41    |0.70      |2.10          |
-|VC4  |alcoholic_fermentation_volatile |1.70    |0.61      |1.21          |0.00    |0.25      |0.94          |
-|VC5  |decaying_fruit_volatile         |1.49    |0.94      |1.35          |0.97    |0.85      |1.98          |
-|VL1  |decaying_fruit_volatile         |1.09    |0.64      |1.10          |NA      |NA        |NA            |
-|VL2a |decaying_fruit_volatile         |0.78    |0.61      |1.85          |0.52    |0.58      |1.14          |
-|VL2p |alcoholic_fermentation_volatile |1.90    |0.64      |1.00          |0.44    |0.43      |0.72          |
-|VM1  |decaying_fruit_volatile         |0.69    |0.82      |0.99          |1.98    |1.48      |3.11          |
-|VM2  |fruity_volatile                 |0.29    |0.54      |0.52          |0.35    |0.38      |0.58          |
-|VM3  |alcoholic_fermentation_volatile |1.64    |0.71      |1.63          |0.00    |0.18      |0.63          |
-|VM4  |decaying_fruit_volatile         |1.31    |0.46      |0.77          |0.00    |0.10      |0.76          |
-|VM5d |fruity_volatile                 |1.27    |1.15      |1.31          |2.21    |1.09      |2.17          |
-|VM5v |yeasty_volatile                 |0.99    |1.01      |1.25          |2.23    |2.03      |5.74          |
-|VM6  |decaying_fruit_volatile         |1.40    |1.00      |1.39          |2.65    |2.57      |3.44          |
-|VM7d |alcoholic_fermentation_volatile |0.43    |0.46      |1.10          |1.93    |1.22      |2.48          |
-|VM7v |fruity_volatile                 |0.92    |0.79      |1.02          |0.00    |0.24      |0.86          |
-|VP1l |cooling, Ir40a                  |NA      |NA        |NA            |0.84    |1.13      |0.84          |
-|VP1m |evaporation, Ir68a              |2.95    |1.84      |2.29          |2.04    |0.18      |0.48          |
-|VP2  |heating, Gr28a                  |NA      |NA        |NA            |1.56    |1.65      |2.41          |
+|D    |aversive_volatile               |1.07    |0.58      |0.67          |0.66    |0.41      |0.82          |
+|DA1  |pheromone_volatile              |1.63    |1.00      |1.14          |1.40    |1.04      |1.69          |
+|DA2  |aversive_volatile               |1.56    |1.35      |1.47          |0.59    |0.57      |0.82          |
+|DA4l |aversive_volatile               |1.60    |1.53      |2.72          |NA      |NA        |NA            |
+|DA4m |                                |1.61    |2.00      |2.48          |1.43    |1.19      |1.25          |
+|DC1  |aversive_volatile               |0.42    |0.84      |0.99          |0.91    |0.75      |1.19          |
+|DC2  |plant_matter_volatile           |2.08    |2.03      |2.81          |NA      |NA        |NA            |
+|DC3  |pheromone_volatile              |1.04    |0.96      |1.04          |3.16    |2.78      |3.78          |
+|DC4  |aversive_volatile               |0.62    |0.73      |1.02          |0.58    |0.57      |1.17          |
+|DL1  |fruity_volatile                 |0.78    |0.94      |1.13          |0.57    |0.39      |1.10          |
+|DL2d |decaying_fruit_volatile         |0.71    |0.46      |0.70          |2.27    |0.81      |1.04          |
+|DL2v |decaying_fruit_volatile         |0.46    |0.46      |0.72          |1.09    |0.68      |1.50          |
+|DL3  |pheromone_volatile              |1.93    |1.04      |1.53          |0.13    |0.15      |0.43          |
+|DL4  |aversive_volatile               |0.77    |0.56      |0.73          |0.29    |0.31      |0.80          |
+|DL5  |alcoholic_fermentation_volatile |5.18    |2.39      |2.18          |1.25    |0.69      |1.50          |
+|DM1  |yeasty_volatile                 |1.02    |1.47      |1.96          |NA      |NA        |NA            |
+|DM2  |alcoholic_fermentation_volatile |2.41    |1.85      |2.50          |0.62    |0.44      |1.15          |
+|DM3  |yeasty_volatile                 |1.39    |0.91      |1.30          |0.98    |0.74      |1.00          |
+|DM4  |yeasty_volatile                 |1.04    |0.51      |0.99          |NA      |NA        |NA            |
+|DM5  |yeasty_volatile                 |0.53    |0.75      |1.00          |2.75    |0.95      |1.43          |
+|DM6  |yeasty_volatile                 |0.62    |0.90      |1.12          |2.04    |1.10      |3.25          |
+|DP1l |alcoholic_fermentation_volatile |0.48    |1.85      |2.12          |NA      |NA        |NA            |
+|DP1m |alcoholic_fermentation_volatile |1.19    |0.79      |1.05          |NA      |NA        |NA            |
+|V    |carbon_dioxide_volatile         |0.92    |0.68      |0.87          |1.84    |2.93      |2.27          |
+|VA1d |pheromone_volatile              |2.09    |0.51      |0.95          |0.76    |0.72      |1.01          |
+|VA1v |pheromone_volatile              |1.20    |0.83      |1.03          |0.36    |0.16      |0.35          |
+|VA2  |alcoholic_fermentation_volatile |1.32    |0.86      |1.25          |NA      |NA        |NA            |
+|VA3  |yeasty_volatile                 |0.44    |0.25      |0.64          |0.80    |0.74      |1.03          |
+|VA4  |yeasty_volatile                 |0.00    |0.28      |0.58          |0.77    |0.46      |0.70          |
+|VA5  |animal_matter_volatile          |1.78    |0.43      |0.96          |NA      |NA        |NA            |
+|VA6  |yeasty_volatile                 |3.27    |0.54      |1.01          |1.22    |0.43      |1.04          |
+|VA7l |animal_matter_volatile          |1.14    |0.22      |0.62          |NA      |NA        |NA            |
+|VA7m |aversive_volatile               |1.58    |0.45      |0.74          |3.34    |2.41      |5.06          |
+|VC1  |plant_matter_volatile           |3.97    |3.64      |5.72          |0.57    |0.15      |1.04          |
+|VC2  |yeasty_volatile                 |0.00    |0.46      |1.05          |0.66    |0.19      |1.12          |
+|VC3  |aversive_volatile               |3.82    |2.64      |3.78          |0.69    |0.68      |2.07          |
+|VC4  |alcoholic_fermentation_volatile |1.07    |0.62      |0.90          |0.00    |0.27      |1.05          |
+|VC5  |decaying_fruit_volatile         |1.96    |1.14      |1.46          |0.62    |0.73      |1.71          |
+|VL1  |decaying_fruit_volatile         |2.01    |0.50      |0.68          |NA      |NA        |NA            |
+|VL2a |decaying_fruit_volatile         |1.01    |0.61      |1.07          |0.83    |0.51      |1.02          |
+|VL2p |alcoholic_fermentation_volatile |1.69    |0.67      |0.85          |0.28    |0.39      |0.64          |
+|VM1  |decaying_fruit_volatile         |1.06    |1.02      |1.27          |1.28    |1.02      |2.16          |
+|VM2  |fruity_volatile                 |0.36    |0.55      |0.69          |0.92    |0.40      |0.62          |
+|VM3  |alcoholic_fermentation_volatile |0.69    |0.62      |0.90          |0.00    |0.18      |0.63          |
+|VM4  |decaying_fruit_volatile         |1.13    |0.63      |1.06          |0.00    |0.08      |0.60          |
+|VM5d |fruity_volatile                 |1.60    |1.19      |1.31          |1.77    |0.95      |1.90          |
+|VM5v |yeasty_volatile                 |0.75    |1.19      |1.43          |2.78    |2.06      |5.92          |
+|VM6  |decaying_fruit_volatile         |1.97    |0.89      |1.19          |2.08    |2.73      |3.66          |
+|VM7d |alcoholic_fermentation_volatile |0.69    |0.57      |0.77          |1.57    |1.50      |3.05          |
+|VM7v |fruity_volatile                 |0.87    |0.98      |1.42          |0.00    |0.18      |0.65          |
+|VP1l |cooling, Ir40a                  |NA      |NA        |NA            |0.91    |1.16      |0.87          |
+|VP1m |evaporation, Ir68a              |3.51    |2.04      |2.92          |0.81    |0.23      |0.61          |
+|VP2  |heating, Gr28a                  |NA      |NA        |NA            |0.61    |1.54      |2.28          |

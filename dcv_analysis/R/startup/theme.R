@@ -469,7 +469,7 @@ anatomy_points <- function(data, anat_size, colour = "grey55",
 }
 
 # ---------------------------------------------------------------------------
-# Figure 1(i-l): the four bottom-row scatters, drawn at one physical size
+# Figure 1(J-M): the four bottom-row scatters, drawn at one physical size
 # ---------------------------------------------------------------------------
 # The scatter plots in i-l have the same X and Y axis extents in mm in the PDF, labels run onto
 # two lines at most, and their font size is standardised.
@@ -496,7 +496,7 @@ FIG1_SCATTER_TXT      <- 10     # pt, axis text AND axis titles, identical in al
 # 10 pt authored lands at 6.25 pt drawn, above the 5 pt floor, and panels_manual_review.R applies
 # the same constant to (l), so all four panels of the row match.
 
-#' theme_paper() plus the fixed panel box and standard type for figure 1(i-l).
+#' theme_paper() plus the fixed panel box and standard type for Figure 1(J-M).
 #'
 #' Use in ALL FOUR of `soma_dcv_lr_hemisphere_fafb`, `soma_dcv_lr_hemisphere_banc`,
 #' `soma_dcv_fafb_vs_banc_overlay` and `soma_dcv_vs_cell_dcv_fafb` -- one definition, called

@@ -1,15 +1,15 @@
 ---
 filename: dcv_ground_truth_banc_soma.zip
-size_bytes: null
-size_human: 0.85 GB
-md5: null
+size_bytes: 1358220277
+size_human: 1.4 GB
+md5: 1e535011b163882bb52d26fb1d454276
 nrows: null
 ncols: null
 content_type: application/zip
 id_columns: Zarr name
 description: '46 hand-annotated BANC soma EM cutouts as Zarr, zipped: EM at volumes/em and annotation
   at volumes/dcv_annot, indexed (z, y, x). With the 4 BANC whole-cell cutouts, trains and tests the BANC
-  detector (Methods: 46 + 4). Serves Figure S1 and Methods, "DCV ground truth and detection". Annotated
+  detector (Methods: 46 + 4). Serves Figures 1 and S1 and Methods, "DCV ground truth and detection". Annotated
   in webKnossos by the authors.'
 categories:
 - Data
@@ -26,7 +26,7 @@ These cutouts are the hand annotations behind the detector, so a reader can retr
 
 ## Provenance
 
-The authors labeled every DCV pixel in webKnossos and wrote the Zarr volumes. Annotation guidelines will be added as Supplemental Information 1. With the 4 BANC whole-cell cutouts, trains and tests the BANC detector (Methods: 46 + 4). Tracking tables are at github.com/htem/dcv-gt.
+The authors labeled every DCV pixel in webKnossos and wrote the Zarr volumes. Annotation guidelines are in Methods S1 (dcv_data/derived/supplemental_information/methods_s1_dcv_annotation_guide.pdf). With the 4 BANC whole-cell cutouts, trains and tests the BANC detector (Methods: 46 + 4). Tracking tables are in the dcv_gt/ folder of github.com/htem/drosophila_dense_core_vesicles.
 
 ## Schema
 
@@ -57,10 +57,10 @@ annot = np.asarray(v["dcv_annot"][:]) > 0
 
 ## Related files
 
-- github.com/htem/dcv-gt: per-cutout tables (`banc/`).
-- github.com/htem/dcv-segmentation: training code.
+- github.com/htem/drosophila_dense_core_vesicles, dcv_gt/: per-cutout tables (`banc/`).
+- github.com/htem/drosophila_dense_core_vesicles (dcv_segmentation/): training code.
 - `dcv_unet_checkpoints.zip`: the trained detector weights.
-- Supplemental Information 1 (annotation guidelines): to be added to this deposit.
+- Methods S1 (annotation guidelines): dcv_data/derived/supplemental_information/methods_s1_dcv_annotation_guide.pdf.
 
 ## Notes
 

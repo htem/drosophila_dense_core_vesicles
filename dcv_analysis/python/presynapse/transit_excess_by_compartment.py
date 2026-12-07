@@ -145,6 +145,10 @@ def stage_dcv(ids, flags=None):
 def read_swc(path):
     """SWC -> (labels, xyz nm, radius, parent row index or -1); None if fewer than 2 nodes."""
     a = np.loadtxt(path, comments="#", ndmin=2)
+    import os as _o, sys as _s
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))), "python"))
+    from common.swc_prune import prune_table                # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+    a = prune_table(a)
     if a.shape[0] < 2:
         return None
     nid = a[:, 0].astype(np.int64)

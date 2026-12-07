@@ -107,7 +107,7 @@ p <- ggplot(tab, aes(y = grp_lab, x = n, fill = called)) +
        subtitle = paste0(
          "One image per neuron, ", format(nrow(d_f), big.mark = ","), " FAFB and ",
          format(nrow(d_b), big.mark = ","), " BANC neurons sampled across the whole range of the ",
-         "somatic DCV score and judged by eye: does this soma contain dense core vesicles? Bars ",
+         "cell body DCV score and judged by eye: does this cell body contain dense core vesicles? Bars ",
          "are the SHARE of calls in 5-percentile bins, so each bin runs to 100% and the two ",
          "samples compare despite their different sizes. Neither sample trained its detector."),
        # y-axis title names the quantity: the tick labels "5-9 ... 95-99" are unreadable as bare numbers (a reader
@@ -117,7 +117,7 @@ p <- ggplot(tab, aes(y = grp_lab, x = n, fill = called)) +
        # One line (axis labels use at most two rows, one preferred); "percentile" already says it is a bin.
        # "% of neurons": "% of reviewed neurons" clips at the house width.
        # "soma DCV percentile", worded as (j) on the same page
-       y = "soma DCV percentile", x = "% of neurons") +
+       y = "cell body DCV percentile", x = "% of neurons") +
   # Type and BOX height are this PANEL'S own: it sits on its own row under the EM, so the box
   # height is not pinned (a pinned scatter-box height on a twenty-bar chart makes the ink run past
   # the canvas, and save_panel then crops the top brackets silently).
@@ -185,17 +185,17 @@ if (nrow(cross)) {
             100 * fr$p[fr$grp_lab == "95-99"], 100 * fr$p[fr$grp_lab == "0-4"]))
 }
 writeLines(c(
-  sprintf("Sparse manual review of the somatic DCV detector, FAFB and BANC. Date: %s",
+  sprintf("Sparse manual review of the cell body DCV detector, FAFB and BANC. Date: %s",
           Sys.Date()),
   "",
-  "One reviewer, one image per neuron, one question: does this soma contain dense core vesicles?",
+  "One reviewer, one image per neuron, one question: does this cell body contain dense core vesicles?",
   "Bars on the panel are SHARES within each 5-percentile bin (each bin runs to 100%), because the",
   "two samples differ in size and a shared count axis would read as 'BANC has fewer neurons'.",
   "",
   .arm("FAFB"),
   .arm("BANC"),
   "",
-  paste("Both facets are binned on percentiles RE-DERIVED against the live soma density (all detections, 10-27 export)",
+  paste("Both facets are binned on percentiles RE-DERIVED against the live cell body density (all detections, 10-27 export)",
         "(FAFB: fafb.meta; BANC: banc.dcv.all, since 2026-10-23), not on the percentiles frozen into",
         "the sample CSVs when they were drawn."),
   sprintf("BANC percentile moved from as-drawn by a median of %.1f points (n = %d with a live density).",
@@ -361,9 +361,9 @@ panel_manual_review_roc <- function(rd = review_roc_data()) {
          subtitle = paste(
            "Every other separation in this paper is measured against cell types with NO published",
            "peptide evidence, which means unlabeled, not negative. This curve is the exception:",
-           sprintf("a reviewer judged %d FAFB somata sampled across the whole score range,", nrow(rd$neuron)),
+           sprintf("a reviewer judged %d FAFB cell bodies sampled across the whole score range,", nrow(rd$neuron)),
            "so it has real positives AND real negatives. Open circles mark where the paper's",
-           "NP-DCV threshold (the DCV-rich cut) falls on each curve; the score is soma NP-DCV density.",
+           "NP-DCV threshold (the DCV-rich cut) falls on each curve; the score is cell body NP-DCV density.",
            sprintf("The per-CELL-TYPE curve (%d types with >= %d reviewed neurons; positive if at least half Yes)",
                    nrow(rd$type), rd$min_n),
            "is the unit the threshold is applied at and the unit that carries to BANC through",
@@ -401,7 +401,7 @@ build_manual_review_roc <- function() {
              w = .hx_w(3 / 12 * PAGE_W), h = 3.9, fig = "figure_1", h_main = 3.2,
              axis_one_line = TRUE)
   writeLines(c(
-    sprintf("ROC of soma NP-DCV density against the human review. Date: %s", Sys.Date()),
+    sprintf("ROC of cell body NP-DCV density against the human review. Date: %s", Sys.Date()),
     sprintf("Per NEURON: n = %d (%d yes, %d no), AUC = %.4f.",
             nrow(rd$neuron), sum(rd$neuron$called == "Yes"), sum(rd$neuron$called == "No"), a_n),
     sprintf("Per CELL TYPE (>= %d reviewed neurons; positive if at least half Yes, ties included): n = %d (%d pos, %d neg), AUC = %.4f.",

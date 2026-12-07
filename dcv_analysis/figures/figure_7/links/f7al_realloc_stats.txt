@@ -1,6 +1,6 @@
-Figure 7c: 21 antennal-lobe modulators and 7 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure
-------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 16:36:48
+FAFB olfactory subnetwork: 21 antennal-lobe modulators and 7 pooled lateral-horn SCGs, partners' gain x1.34; share change by glomerulus (LH), drive reallocated and rank departure
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Date: 2026-12-01 19:02:39
 
 Drive reallocated R = 1/2 sum_k |p'_k - p_k| x 100%, per readout neuron over 61 channels, mean over readout neurons.
 KC > LH in 20 of 28 modulators; paired Wilcoxon V = 339, p = 0.0013.
@@ -33,6 +33,29 @@ Spearman rho(partners, LH R) = 0.83, p = 1.4e-06.
   LH_C14       partners    74  LH  1.44%  KC  1.08%
   v2LN32       partners    59  LH  1.13%  KC  0.86%
   LH_C21       partners    32  LH  0.31%  KC  0.08%
+MIP (outlined cells): lLN2P_b partners' gain raised or lowered 1.34-fold; share of drive of four glomeruli, change in percentage points.
+Sizemore et al. 2023: MIP raises input to DM1 and DM4 and lowers it to DM2 and DM5 (the 'sated' state).
+  ORN_DM1 raised   lateral horn  +0.443 points
+  ORN_DM2 raised   lateral horn  +0.018 points
+  ORN_DM4 raised   lateral horn  +0.083 points
+  ORN_DM5 raised   lateral horn  -0.032 points
+  ORN_DM1 raised   Kenyon cells  +0.122 points
+  ORN_DM2 raised   Kenyon cells  -0.255 points
+  ORN_DM4 raised   Kenyon cells  -0.011 points
+  ORN_DM5 raised   Kenyon cells  -0.232 points
+  ORN_DM1 lowered  lateral horn  -0.247 points
+  ORN_DM2 lowered  lateral horn  -0.055 points
+  ORN_DM4 lowered  lateral horn  -0.100 points
+  ORN_DM5 lowered  lateral horn  +0.004 points
+  ORN_DM1 lowered  Kenyon cells  -0.076 points
+  ORN_DM2 lowered  Kenyon cells  +0.113 points
+  ORN_DM4 lowered  Kenyon cells  -0.009 points
+  ORN_DM5 lowered  Kenyon cells  +0.110 points
+Drive reallocated over all 61 channels:
+  raised   lateral horn  13.09% (n = 1213 readout neurons)
+  raised   Kenyon cells  16.66% (n = 5174 readout neurons)
+  lowered  lateral horn  7.84% (n = 1213 readout neurons)
+  lowered  Kenyon cells  9.29% (n = 5174 readout neurons)
 
 |   |modulator    | n_partners| lateral horn| Kenyon cells|
 |:--|:------------|----------:|------------:|------------:|

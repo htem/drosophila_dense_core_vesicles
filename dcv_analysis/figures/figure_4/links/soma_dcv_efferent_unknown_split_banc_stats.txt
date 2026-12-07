@@ -1,6 +1,6 @@
-Somatic DCV density of efferents with NO light-microscopy evidence, MANC MN* names marked (BANC)
-------------------------------------------------------------------------------------------------
-Date: 2026-11-12 14:23:41
+Cell body DCV density of efferents with NO light-microscopy evidence, MANC MN* names marked (BANC)
+--------------------------------------------------------------------------------------------------
+Date: 2026-12-06 20:25:02
 
 Producer: R/figures/panels_efferent_identity_split.R
 Same axis, same unit and the SAME FITTED CUT as soma_dcv_efferent_known_split_banc

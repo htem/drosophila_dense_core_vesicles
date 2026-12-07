@@ -85,7 +85,11 @@ m <- merge(m, pn, by = c("dataset", "id"), all.x = TRUE)
 # efferent neuron's axon leaves the dataset, so its own presynapses are incomplete -> efferents leave every table below.
 .mx <- presyn_drop_efferent(as.data.frame(unique(m[, .(dataset, id, cell_type)])), what = "tbar_bands_oe")
 say("%s", presyn_rule_line(.mx))
+source("R/startup/skeleton_source.R")
+for (.l in banc_volume_line("radius_tables")) say("%s", .l)
 m <- m[!presyn_is_efferent(id, dataset)]
+# skeleton use rule, per-cable scope: bands are volumes along the skeleton (BANC cell-body-only skeletons leave; counted after the efferent rule)
+m <- skeleton_use_drop(m, "per_cable", what = "tbar_bands_oe"); say("%s", skeleton_use_line(m))
 miss <- m[is.na(group), uniqueN(id)]
 if (miss) warning(sprintf("tbar_bands_oe: %d measured neurons have no presyn_pools_per_neuron row (group NA) -- left out of type tables", miss),
                   call. = FALSE)

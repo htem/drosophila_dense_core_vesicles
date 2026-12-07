@@ -387,26 +387,26 @@ EN2_ANXXX202,banc,"ABLK
 (cord)",ANXXX202,16,0.00468,
 EN2_ANXXX202,banc,ANXXX202,"ABLK
 (cord)",931,0.15114,glutamate
+EN2_ANXXX202,banc,ANXXX202,"aorta sensory
+neurons",1,0.00578,glutamate
 EN2_ANXXX202,banc,ANXXX202,"m_NSC_DMS
 (brain)",130,0.04909,glutamate
 EN2_ANXXX202,banc,ANXXX202,"motor neurons
 (cord)",66,0.00287,glutamate
 EN2_ANXXX202,banc,ANXXX202,"sensory
-(aorta)",1,0.00578,glutamate
-EN2_ANXXX202,banc,ANXXX202,"sensory
 (enteric)",16,0.00475,glutamate
+EN2_ANXXX202,banc,"aorta sensory
+neurons",ANXXX202,24,0.00702,acetylcholine
+EN2_ANXXX202,banc,"aorta sensory
+neurons","m_NSC_DMS
+(brain)",5,0.00189,acetylcholine
+EN2_ANXXX202,banc,"aorta sensory
+neurons","motor neurons
+(cord)",6,0.00026,acetylcholine
 EN2_ANXXX202,banc,"m_NSC_DMS
 (brain)",ANXXX202,2,0.00059,
 EN2_ANXXX202,banc,"motor neurons
 (cord)",ANXXX202,1,0.00029,glutamate
-EN2_ANXXX202,banc,"sensory
-(aorta)",ANXXX202,24,0.00702,acetylcholine
-EN2_ANXXX202,banc,"sensory
-(aorta)","m_NSC_DMS
-(brain)",5,0.00189,acetylcholine
-EN2_ANXXX202,banc,"sensory
-(aorta)","motor neurons
-(cord)",6,0.00026,acetylcholine
 EN2_ANXXX202,banc,"sensory
 (enteric)",ANXXX202,169,0.04946,acetylcholine
 EN2_ANXXX202,banc,"sensory
@@ -425,13 +425,13 @@ EN3_DNp58,banc,DNp58,"motor neurons
 (cord)",2,0.00043,
 EN3_DNp58,banc,DNp58,"sensory
 (enteric)",2,0.00402,
+EN3_DNp58,banc,"aorta sensory
+neurons",DNp58,41,0.01427,acetylcholine
+EN3_DNp58,banc,"aorta sensory
+neurons","m_NSC_DMS
+(brain)",5,0.00189,acetylcholine
 EN3_DNp58,banc,"motor neurons
 (cord)",DNp58,1,0.00035,glutamate
-EN3_DNp58,banc,"sensory
-(aorta)",DNp58,41,0.01427,acetylcholine
-EN3_DNp58,banc,"sensory
-(aorta)","m_NSC_DMS
-(brain)",5,0.00189,acetylcholine
 EN3_DNp58,banc,"sensory
 (enteric)",DNp58,61,0.02122,acetylcholine
 EN3_DNp58,banc,"sensory

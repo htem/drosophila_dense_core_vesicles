@@ -1,8 +1,8 @@
 ---
 filename: banc_888_cell_dcv_v2_subpixel.json
-size_bytes: null
-size_human: ''
-md5: null
+size_bytes: 2050
+size_human: 2.0 KB
+md5: 041ade89bfbf42949888d1f757d95021
 nrows: null
 ncols: null
 content_type: application/json

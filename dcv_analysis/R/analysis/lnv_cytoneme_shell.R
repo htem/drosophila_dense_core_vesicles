@@ -10,8 +10,8 @@
 #                cut by a shell R + 1 to R + 3 um; each mesh component crossing the shell is one process. Width =
 #                2 x the median distance of its vertices from the component's radial axis. THIN = width < 1 um.
 #                The widest component is the primary neurite or, in pear-shaped somata (l-LNv), the soma's own tail.
-#   DCVs         whole-cell NP-DCVs (BANC is_rep rows flagged is_np in fig2_step1/flags/detection_np_flag_fig3final_
-#                banccellcore3.parquet, the flags every figure 3 producer applies) in the same shell, each assigned to the
+#   DCVs         whole-cell NP-DCVs (BANC is_rep rows flagged is_np in np_dcv_flags("banc"), the triage NP-DCV call
+#                every figure 3 producer applies) in the same shell, each assigned to the
 #                nearest process vertex within 1 um
 # Readout: share of the shell's DCVs that sit in thin processes. The count of thin processes per soma area is
 # reported too: it does not separate LNv from controls (thin processes are a general feature of BANC somata).
@@ -29,7 +29,9 @@
 #         data/derived/presynapse/lnv_cytoneme_points_exemplar.csv.gz (the exemplar's DCVs within R + 10 um, with in_thin)
 #
 # Run: Rscript R/analysis/lnv_cytoneme_shell.R <points-dir> <mesh-dir> <controls.csv> [points tags, default np]
-#      controls.csv: columns id (banc_888_id, text), ct, group (dcv_rich / dcv_poor / clock)
+#      controls.csv: columns id (banc_888_id, text), ct, group (dcv_rich / dcv_poor / clock; s-LNv / l-LNv rows are checked
+#      against the metadata, not added twice). In the rebuild (O2 script npdcv/laptop_rebuild.sh): points-dir = data/cache/lnv_cytoneme_shell
+#      (O2 stage lnvshell, fetched), mesh-dir = data/cache_banc_mesh, controls = O2 script npdcv/lnv_shell_roster.csv (the fixed roster).
 
 suppressMessages({library(dplyr); library(igraph); library(RANN)})
 
@@ -77,6 +79,15 @@ main <- function(points_dir, mesh_dir, controls_csv, tags = "np") {
   meta$banc_888_id <- as.character(meta$banc_888_id)
   ctl <- read.csv(controls_csv, colClasses = c(id = "character"))
   lnv <- meta$banc_888_id[grepl("^[sl]-LNv", meta$cell_type) & meta$banc_888_id %in% pts$root_id]
+  # a roster that also lists the LNv (O2 script npdcv/lnv_shell_roster.csv, the O2 stage's --focus): they must be the LNv of the
+  # metadata with points, and only its other rows are controls
+  rl <- ctl$id[ctl$group %in% c("s-LNv", "l-LNv")]; ctl <- ctl[!ctl$group %in% c("s-LNv", "l-LNv"), ]
+  if (length(rl) && !setequal(rl, lnv))
+    stop(sprintf("lnv_cytoneme_shell: the roster lists %d LNv, the metadata and the points give %d (roster only: %s; points only: %s)", length(rl), length(lnv),
+                 paste(setdiff(rl, lnv), collapse = ","), paste(setdiff(lnv, rl), collapse = ",")))
+  nop <- setdiff(ctl$id, pts$root_id)
+  if (length(nop)) warning(sprintf("lnv_cytoneme_shell: %d of %d control neurons have NO NP-DCV within R + 10 um in the points table (measured with 0 points): %s",
+                                   length(nop), nrow(ctl), paste(nop, collapse = ",")), call. = FALSE)
   ids <- data.frame(root_id = c(lnv, ctl$id), group = c(sub("_[ab]$", "", meta$cell_type[match(lnv, meta$banc_888_id)]), ctl$group))
   out <- list()
   for (i in seq_len(nrow(ids))) {

@@ -34,7 +34,7 @@
 #   the same modality's other regions too;
 #   * the summary carries the seed coverage: labelled neurons per channel, how many are in the influence graph, and
 #   the labelled groups that never became a channel.
-# Every labelled channel with >= 1 seed in the graph is solved (35 channels), including CB0991 aorta (2 seeds), AC
+# Every labelled channel with >= 1 seed in the graph is solved (35 channels), including the aorta sensory neurons (CB0991; 2 seeds), AC
 # thermosensory hemolymph (3) and four external 2-seed channels; one of those, proprioception | abdomen (SNpp54),
 # reaches no target (no outgoing edge of >= 5 synapses; in the graph only as a postsynaptic partner), so 34 are
 # ranked, 5 of them flagged in the rho panel (open point, "n = k") and the sidecar. gustatory | hemolymph (1
@@ -59,13 +59,12 @@ srd_rho_limits <- function(...) {
   c(min(-0.05, min(v)) - 0.04, max(0.05, max(v)) + 0.04)
 }
 SRD_PAGE_W <- if (exists("PAGE_W")) PAGE_W else 6.85
-# (d)'s slot on the afferent page, printed inches: 3.5/12, since (b) takes 5/12 for larger meshes and EM, beside (d) and (e)
+# The rank panel's slot, printed inches: 3.5/12 each for the sensory and efferent twins, beside the toy network at 5/12
 SRD_RHO_SLOT_IN <- SRD_PAGE_W * 3.5 / 12
-# h_main, saved inches. Tall enough that the 35 / 30 row names print at 6 pt, not the 5 pt dense size, and
-# 8.6 so (d) and (e) span the height of (b) (5.4 in printed)
-SRD_RHO_H <- 8.6
-SRD_SUP_NCOL <- 6L                   # S17 (a) and (b): one tile width on the page
-SRD_SUP_ROW_H <- 1.25                # saved inches per facet row in S17 (a) and (b); 1.05 / 0.95 gave ~0.2 in plots
+# h_main, saved inches. Tall enough that the 35 / 30 row names print at 6 pt, not the 5 pt dense size (4.75 in printed)
+SRD_RHO_H <- 7.6
+SRD_SUP_NCOL <- 6L                   # profile facets per row
+SRD_SUP_ROW_H <- 1.25                # saved inches per profile facet row; 1.05 / 0.95 gave ~0.2 in plots
 SRD_SUP_FIXED_H <- 0.75              # block headings, x title and key
 SRD_STRIP_WRAP <- 18L                # strwrap width: strip lines of <= 17 characters ("neurohemal complex" clips at 18)
 SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the review-only _all panels)
@@ -195,7 +194,7 @@ sensory_rank_dcv_tables <- function(input = "modality") {
 }
 
 # Display labels. 11-channel: the modality. Region channels: "modality, region", with the named internal sensors
-# by cell type (ISN, SPSN, CB0991) and "visceral" dropped inside internal organs (the organ already says it).
+# by name (ISN, SPSN, aorta sensory neurons) and "visceral" dropped inside internal organs (the organ already says it).
 .srd_label <- function(m) {
   fun_lab <- function(f) {
     f <- gsub("_", " ", f)
@@ -203,7 +202,7 @@ sensory_rank_dcv_tables <- function(input = "modality") {
     f[f == "unknown mechanosensory"] <- "mechano."; f[f == "visceral chemosensation"] <- "visceral chemo."; f
   }
   if (!any(grepl(" | ", m, fixed = TRUE))) return(fun_lab(m))
-  named <- c(`interoceptive | hemolymph` = "ISN (hemolymph)", `aorta | aorta` = "aorta (CB0991)",
+  named <- c(`interoceptive | hemolymph` = "ISN (hemolymph)", `aorta | aorta` = "aorta sensory neurons",
              `visceral_chemosensation | uterus` = "SPSN (uterus)", `thermosensory | hemolymph` = "AC neurons (hemolymph)")
   vapply(strsplit(m, " | ", fixed = TRUE), function(p) {
     # the region value in data/reference/sensory_body_region.csv is UK "haemolymph"; the display is US. Normalise
@@ -358,8 +357,8 @@ build_sensory_rank_dcv <- function(input = "modality") {
   save_panel(panel_sensory_rank_rho(t), "sensory_rank_dcv_rho_banc", house_w(SRD_PAGE_W * 5 / 12), 2.4, fig = "figure_6", h_main = 2.4)
   write_stat_sidecar(file.path("figures", "figure_6", "links", "sensory_rank_dcv_profile_banc"),
     "DCV-rich share along each sensory modality's influence rank (BANC, silenced, adjusted influence)", c(
-      sprintf("Neurons: %s non-afferent BANC neurons with a soma DCV score; %d equal-count rank bins per modality", format(t$n_neurons, big.mark = ","), SRD_BINS),
-      sprintf("DCV-rich: cell type median soma NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, t$sm$overall_rich_pct[1]),
+      sprintf("Neurons: %s non-afferent BANC neurons with a cell body DCV score; %d equal-count rank bins per modality", format(t$n_neurons, big.mark = ","), SRD_BINS),
+      sprintf("DCV-rich: cell type median cell body NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, t$sm$overall_rich_pct[1]),
       sprintf("%s: seeds %d; top 5%% %.1f%% rich, top 25%% %.1f%%, bottom 25%% %.1f%%; rho (types) %.2f, specificity %.2f",
               t$sm$modality, t$sm$n_seed, t$sm$rich_pct_top5, t$sm$rich_pct_top25, t$sm$rich_pct_bottom25, t$sm$rho_type, t$sm$rho_type_spec),
       "producer: R/process/sensory_modality_rank_influence.R (influence); R/figures/panels_sensory_rank_dcv.R (tables, panels)"))
@@ -378,10 +377,6 @@ build_sensory_rank_dcv <- function(input = "modality") {
   save_panel(panel_sensory_rank_rho(t, lim = lim), "sensory_rank_dcv_rho_banc_region", house_w(SRD_RHO_SLOT_IN), SRD_RHO_H,
              fig = fig, h_main = SRD_RHO_H)
   save_panel(panel_sensory_rank_profile(t), "sensory_rank_dcv_profile_banc_region", house_w(SRD_PAGE_W), h_sup, fig = fig, h_main = h_sup)
-  save_panel(panel_sensory_rank_profile(t, "specificity"), "sensory_rank_dcv_spec_banc_region", house_w(SRD_PAGE_W), h_sup, fig = fig, h_main = h_sup)
-  h_all <- 1.25 * ceiling(nrow(t$sm) / 6) + 0.6
-  save_panel(panel_sensory_rank_profile(t, "specificity", layout = "all"), "sensory_rank_dcv_spec_banc_region_all",
-             house_w(SRD_PAGE_W), h_all, fig = fig, h_main = h_all)
   s <- t$sm %>% dplyr::arrange(dplyr::desc(.data$rho_type)); pt <- t$perm$type; ps <- t$perm$type_spec
   common <- c(
     sprintf("Channels: %d silenced cell_function x body-region channels (%d internal organ, %d external surface), >= %d seed in the influence graph",
@@ -389,12 +384,12 @@ build_sensory_rank_dcv <- function(input = "modality") {
     sprintf("FLAGGED (< %d seeds; open point in the rho panel, dagger in the profile strips): %s", SRD_FLAG_SEED,
             paste(sprintf("%s (%d seeds of %d labeled)", t$sm$label[t$sm$n_seed < SRD_FLAG_SEED], t$sm$n_seed[t$sm$n_seed < SRD_FLAG_SEED],
                           t$sm$n_annotated[t$sm$n_seed < SRD_FLAG_SEED]), collapse = "; ")),
-    sprintf("Neurons: %s non-afferent BANC neurons with a soma DCV score; %d equal-count rank bins per channel", format(t$n_neurons, big.mark = ","), SRD_BINS),
-    sprintf("DCV-rich: cell type median soma NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, t$sm$overall_rich_pct[1]),
+    sprintf("Neurons: %s non-afferent BANC neurons with a cell body DCV score; %d equal-count rank bins per channel", format(t$n_neurons, big.mark = ","), SRD_BINS),
+    sprintf("DCV-rich: cell type median cell body NP-DCV density > %.4g (BANC NP-DCV threshold); overall %.1f%% of these neurons", t$thr, t$sm$overall_rich_pct[1]),
     if (!is.null(t$dropped) && nrow(t$dropped)) sprintf("Not a channel: %s (%s; %s)", .srd_label(t$dropped$modality), t$dropped$reason, t$dropped$cell_types))
   write_stat_sidecar(file.path(dir, "sensory_rank_dcv_rho_banc_region"),
     "Spearman rho, adjusted influence vs DCV density over cell types, per sensory channel (BANC, silenced)", c(common,
-      "rho: over cell types, type median adjusted influence vs type median soma DCV density (NP classes)",
+      "rho: over cell types, type median adjusted influence vs type median cell body DCV density (NP classes)",
       sprintf("Internal vs external, rho (types): median %.3f vs %.3f, difference %.3f; site-label permutation p = %.3g (%d perms), Wilcoxon p = %.3g",
               pt$med_int, pt$med_ext, pt$obs, pt$p, pt$n_perm, pt$wilcox_p),
       sprintf("Internal vs external, rho on specificity (types): median %.3f vs %.3f, difference %.3f; permutation p = %.3g, Wilcoxon p = %.3g",
@@ -404,13 +399,12 @@ build_sensory_rank_dcv <- function(input = "modality") {
               s$label, s$site, s$n_seed, s$n_annotated, s$n_types, .srd_value_fmt(s$rho_type), .srd_value_fmt(s$rho_type_spec),
               .srd_value_fmt(s$rho_neuron)),
       "producer: R/process/sensory_modality_rank_influence.R (DCV_MODALITY_GROUPING=function_region); R/figures/panels_sensory_rank_dcv.R"))
-  for (ax in c("profile", "spec")) write_stat_sidecar(file.path(dir, sprintf("sensory_rank_dcv_%s_banc_region", ax)),
-    sprintf("DCV-rich share along each sensory channel's %s rank (BANC, silenced, adjusted influence)", if (ax == "profile") "influence" else "specificity"), c(common,
+  write_stat_sidecar(file.path(dir, "sensory_rank_dcv_profile_banc_region"),
+    "DCV-rich share along each sensory channel's influence rank (BANC, silenced, adjusted influence)", c(common,
       sprintf("Shown (%d of %d): every internal-organ channel (%d) and each external modality's largest body region (%d)",
               n_sup, nrow(t$sm), length(sel$internal), length(sel$external)),
       sprintf("Omitted from this panel (in data/derived/influence/sensory_rank_dcv_region_summary.csv and the _all panel): %s", paste(.srd_label(sel$omitted), collapse = "; ")),
-      sprintf("Gray line: neurons ranked by mean adjusted influence over all %d channels; specificity = influence from the channel minus the mean over the other %d",
-              nrow(t$sm), nrow(t$sm) - 1L),
+      sprintf("Gray line: neurons ranked by mean adjusted influence over all %d channels", nrow(t$sm)),
       sprintf("%s: seeds %d; top 5%% %.1f%% rich, top 25%% %.1f%%, bottom 25%% %.1f%%", t$sm$label, t$sm$n_seed, t$sm$rich_pct_top5,
               t$sm$rich_pct_top25, t$sm$rich_pct_bottom25),
       "producer: R/process/sensory_modality_rank_influence.R; R/figures/panels_sensory_rank_dcv.R"))
@@ -439,7 +433,7 @@ build_sensory_rank_dcv <- function(input = "modality") {
       "BANC sensory channels (cell_function x body region, silenced, >= 1 seed in the graph; < 4 seeds flagged) in the modality-by-region influence ranking.",
       "Of those, channels whose sensors sit in an internal organ (pharynx, gut, reproductive tract, uterus, hemolymph).",
       "Of those, channels on the external body surface.",
-      "Non-afferent BANC neurons with a soma DCV score ranked along each channel.",
+      "Non-afferent BANC neurons with a cell body DCV score ranked along each channel.",
       "Median over internal channels of type-level Spearman rho, adjusted influence vs DCV density.",
       "Median over external channels of the same rho.",
       "Wilcoxon rank-sum p, rho internal vs external channels (channels not independent).",
@@ -450,7 +444,7 @@ build_sensory_rank_dcv <- function(input = "modality") {
       "Site-label permutation p, specificity rho internal vs external.",
       "Type-level rho for the ISN channel (4 seeds).", "Type-level rho for the SPSN channel (uterus, 6 seeds).",
       "Channel with the highest type-level rho.", "Its rho.", "Channel with the lowest type-level rho.", "Its rho.",
-      "CB0991 aorta sensory neurons in the BANC influence graph (the aorta channel's seeds; flagged, < 4).", "CB0991 aorta sensory neurons labeled in BANC."))
+      "Aorta sensory neurons (CB0991) in the BANC influence graph (the channel's seeds; flagged, < 4).", "Aorta sensory neurons (CB0991) labeled in BANC."))
   utils::write.csv(rows, "data/derived/influence/sensory_rank_dcv_region_numbers_proposed.csv", row.names = FALSE)
   invisible(rows)
 }

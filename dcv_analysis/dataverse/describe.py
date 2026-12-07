@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """describe.py -- write the per-file documentation, the folder READMEs and the dataset JSON.
 
-Step 3 of the workflow in dataverse/README.md. Follows wilson-lab-skills:data-deposit-docs
-(one markdown doc per deposit file, YAML frontmatter = machine facts, prose = what a
-stranger needs) and the BANC deposit's layout (BANC-project/manuscript/print/dataverse/
-documentation/<file>.md, where the frontmatter also holds the fields posted to Dataverse).
+Step 3 of the workflow in dataverse/README.md. One markdown doc per deposit file (YAML frontmatter = machine
+facts, prose = what a stranger needs), in the layout of the BANC deposit (doi:10.7910/DVN/7WTH1N), where the
+frontmatter also holds the fields posted to Dataverse.
 
   python3 dataverse/describe.py                       # docs + dataset_metadata.json
   python3 dataverse/describe.py --stage-dir DIR       # also folder READMEs into the stage
@@ -167,12 +166,15 @@ def write_doc(row, inv, res, want_schema: bool, docs: Path) -> Path:
         if local or (gcs and fmt == "parquet"):
             schema, nrows, ncols = schema_of(local, gcs, fmt)
     fm = frontmatter(row, inv, res, nrows, ncols)
+    size_unread = fm["size_bytes"] is None
     if path.exists():
         old_fm, body = split_doc(path)
-        # Keep hand-measured counts if this run could not read the file.
-        for k in ("nrows", "ncols"):
+        # Keep recorded counts, size and md5 if this run could not read the file (a cluster path seen from a laptop).
+        for k in ("nrows", "ncols", "size_bytes", "md5"):
             if fm[k] is None and old_fm.get(k) is not None:
                 fm[k] = old_fm[k]
+        if size_unread and fm["size_bytes"] is not None:
+            fm["size_human"] = human(fm["size_bytes"])
     else:
         r_use, py_use = usage(row["deposit_name"], row["format"].split(" ")[0])
         body = BODY_TEMPLATE.format(name=row["deposit_name"], description=row["description"],
@@ -191,7 +193,7 @@ def dataset_json() -> dict:
     desc_md = (dvlib.HERE / "dataset_description.md").read_text()
     desc = desc_md.split("\n---\n", 1)[1].strip() if "\n---\n" in desc_md else desc_md
     if EM_DASH in desc:
-        log("WARNING: dataset_description.md contains em dashes; replace them (harvard-dataverse skill)")
+        log("WARNING: dataset_description.md contains em dashes; replace them")
 
     def prim(name, value):
         return {"typeName": name, "multiple": False, "typeClass": "primitive", "value": value}
@@ -228,6 +230,11 @@ def dataset_json() -> dict:
     if meta.get("related_material"):
         fields.append({"typeName": "relatedMaterial", "multiple": True, "typeClass": "primitive",
                        "value": list(meta["related_material"])})
+    if meta.get("contributors"):
+        fields.append({"typeName": "contributor", "multiple": True, "typeClass": "compound", "value": [{
+            "contributorType": {"typeName": "contributorType", "multiple": False,
+                                "typeClass": "controlledVocabulary", "value": c["type"]},
+            "contributorName": prim("contributorName", c["name"])} for c in meta["contributors"]]})
     return {"datasetVersion": {"license": meta["license"],
                                "metadataBlocks": {"citation": {"fields": fields}}}}
 
@@ -248,7 +255,11 @@ def folder_readmes(stage: Path, rows: list[dict], inv_by_id: dict, docs: Path) -
         lines =[f"# {d}/", "", "| file | size | md5 | description |", "|---|---|---|---|"]
         for r in by_dir[d]:
             inv = inv_by_id.get(r["row_id"], {})
-            lines.append(f"| `{r['deposit_name']}` | {human(inv.get('size_bytes')) if inv else r['size_noted']} "
+            if not inv and (docs / f"{r['deposit_name']}.md").exists():
+                # not staged on this machine: the size and md5 its doc records
+                fm = split_doc(docs / f"{r['deposit_name']}.md")[0]
+                inv = {k: fm[k] for k in ("size_bytes", "md5") if fm.get(k)}
+            lines.append(f"| `{r['deposit_name']}` | {human(inv['size_bytes']) if inv.get('size_bytes') else r['size_noted']} "
                          f"| {inv.get('md5', '')} | {r['description']} |")
         lines += ["", "Per-file documentation (schema, provenance, usage): "
                   f"`documentation/<file>.md`.", ""]

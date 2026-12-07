@@ -43,6 +43,8 @@ dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 STATS <- file.path(OUT, "connection_load_stats.txt")
 cat(sprintf("connection_load_partner_load.R  %s\n", format(Sys.time(), "%Y-%m-%d %H:%M:%S")), file = STATS)
 say <- function(...) { s <- sprintf(...); cat(s, "\n", sep = "", file = STATS, append = TRUE); message(s) }
+source("R/startup/skeleton_source.R")
+for (.l in banc_label_line()) say("%s", .l)
 bh <- function(p) stats::p.adjust(p, "BH")
 fmtp <- function(p) formatC(p, format = "g", digits = 2)
 pool <- function(x) sub("_[a-z]$", "", x)

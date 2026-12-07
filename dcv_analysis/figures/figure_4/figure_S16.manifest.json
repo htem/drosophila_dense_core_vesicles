@@ -1,13 +1,13 @@
 {
  "page": "figures/figure_4/figure_S16",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4_supplement()'",
- "builder_body_md5": "e38ac48e12bdf418e53d6eb48ae49ed4",
- "written": "2026-11-28T10:43:26",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T20:52:49",
  "evidence": "assembled",
  "assets": {
   "figures/figure_4/links/soma_dcv_nsc_cocontrol_direct_banc_main.pdf": "c82d887f2948b07cf026a469653b20b7",
   "figures/figure_4/links/soma_dcv_nsc_cocontrol_influence_banc_main.pdf": "c975c7a5cbce168cefa4270469dfefc5",
-  "figures/figure_4/links/soma_dcv_vc_sensory_influence_umap_banc_main.pdf": "ff9352fcccc1c78f7c563c81fc8cf376",
+  "figures/figure_4/links/soma_dcv_vc_sensory_influence_umap_banc_main.pdf": "a6601777b1ea1e2091d4a53b59cab149",
   "figures/figure_4/links/soma_dcv_efferent_agreement_test_banc_main.pdf": "0a0c4e51269ca456ff15573be1430fa8",
   "figures/figure_4/links/soma_dcv_visceral_control_output_budget_banc_main.pdf": "6c211ccefbd319bc2157ffe84a23b4a2",
   "figures/figure_4/links/soma_dcv_visceral_control_input_budget_banc_main.pdf": "decb087a2529e68aea252281fe4b7fde"

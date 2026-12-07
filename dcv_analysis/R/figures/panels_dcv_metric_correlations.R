@@ -38,7 +38,7 @@ TYPE_MIN_N <- 2
   # Both datasets are in um3 and the shared axis title is correct: `.derive()` takes FAFB's own um3 column, so the
   # two facets are the same quantity and can be read against each other. Each panel's rho is a rank statistic and
   # does not depend on the unit; the axis does.
-  "soma volume (µm³)" = "soma_volume",
+  "cell body volume (µm³)" = "soma_volume",
   "branch points / µm cable" = "branchpoint_density",  # per cable (derived)
   "input synapses / µm cable"  = "input_syn_density",   # per cable (derived)
   "output synapses / µm cable" = "output_syn_density",  # per cable (derived)
@@ -257,7 +257,7 @@ TYPE_MIN_N <- 2
 # The DCV measures surveyed. One detector, two readouts: each connectome has a soma row (the soma
 # score) and a cell row = whole-cell detections outside the soma, per um of cable. A cell row is
 # drawn only when its per-neuron table is present; `.cell_dcv_arbour()` warns when it is not.
-.SERIES <- c("FAFB soma DCV", "FAFB cell DCV", "BANC soma DCV", "BANC cell DCV")
+.SERIES <- c("FAFB cell body DCV", "FAFB cell DCV", "BANC cell body DCV", "BANC cell DCV")
 
 # "Outside the soma", implemented as inside a neuropil: somata and primary
 # neurites lie in the cell-body rind outside the neuropils, so one filter drops the soma, the
@@ -369,13 +369,13 @@ dcv_metric_correlations <- function() {
   for (u in c("type", "neuron")) {
     if (exists("fafb.meta")) {
       fw <- .augment_mito(fafb.meta, "fafb")
-      res[[paste0("fs_", u)]] <- .dcv_cors(fw, "soma_dcv_density", "FAFB soma DCV", u)
+      res[[paste0("fs_", u)]] <- .dcv_cors(fw, "soma_dcv_density", "FAFB cell body DCV", u)
       fc <- .cell_dcv_arbour(fw, "fafb")
       if (!is.null(fc)) res[[paste0("fc_", u)]] <- .dcv_cors(fc, "cell_dcv_arbour", "FAFB cell DCV", u)
     }
     if (exists("banc.dcv")) {
       bc <- .augment_mito(.augment_banc(banc.dcv), "banc")
-      res[[paste0("bs_", u)]] <- .dcv_cors(bc, "banc_soma_dcv_density", "BANC soma DCV", u)
+      res[[paste0("bs_", u)]] <- .dcv_cors(bc, "banc_soma_dcv_density", "BANC cell body DCV", u)
       bcc <- .cell_dcv_arbour(bc, "banc")
       if (!is.null(bcc)) res[[paste0("bc_", u)]] <- .dcv_cors(bcc, "cell_dcv_arbour", "BANC cell DCV", u)
     }
@@ -445,8 +445,8 @@ build_dcv_metric_heatmap <- function(w = .hx_w(PAGE_W), h = NULL) {
   # The empty BANC outside-soma row is drawn on purpose: omitting it would hide the BANC/FAFB parity gap.
   # Row labels name the connectome and the readout of the one detector, not a model.
   .row_lab <- function(x) {
-    lab <- sub("^(FAFB|BANC) (soma|cell) DCV$", "\\1: \\2 DCVs", x)
-    lab <- sub(": cell DCVs$", ": DCVs outside soma", lab)
+    lab <- sub("^(FAFB|BANC) (cell body|cell) DCV$", "\\1: \\2 DCVs", x)
+    lab <- sub(": cell DCVs$", ": DCVs outside cell body", lab)
     ifelse(x %in% series_done, lab, paste0(lab, "\n(not yet computed)"))
   }
   n_rng <- range(cc$n[cc$unit == "neuron"])
@@ -536,7 +536,7 @@ build_dcv_metric_heatmap <- function(w = .hx_w(PAGE_W), h = NULL) {
       "axon-dendrite polarity" = "axon-dend.\npolarity", "axon-dendrite distance" = "axon-dend.\ndistance",
       "volume / cable (thickness)" = "caliber\n(vol. / cable)", "output synapses / \u00b5m cable" = "outputs /\n\u00b5m cable",
       "input synapses / \u00b5m cable" = "inputs /\n\u00b5m cable", "branch points / \u00b5m cable" = "branch pts /\n\u00b5m cable",
-      "primary dendrite width" = "1\u00b0 dend.\nwidth", "soma volume (\u00b5m\u00b3)" = "soma vol.\n(\u00b5m\u00b3)",
+      "primary dendrite width" = "1\u00b0 dend.\nwidth", "cell body volume (\u00b5m\u00b3)" = "cell body vol.\n(\u00b5m\u00b3)",
       # "mitochondria" is wider than its column at this step and ran into the next label; the legend spells it out
       "mitochondria / \u00b5m cable" = "mito. /\n\u00b5m cable", "mitochondria excess (size-controlled)" = "mito.\nexcess",
       "cable length" = "cable\nlength", "dendrite length" = "dendrite\nlength", "axon length" = "axon\nlength")
@@ -555,9 +555,9 @@ build_dcv_metric_heatmap <- function(w = .hx_w(PAGE_W), h = NULL) {
          # Subtitle states only what is drawn: the mitochondria sentence and the
          # BANC cell row are conditional on their O2 tables, so they are worded from what was computed.
          subtitle = paste0("Spearman correlation of DCV density with each neuronal metric, per NEURON. One detector, ",
-                           "read out two ways in each connectome: SOMA rows are the soma DCV density; the rows below ",
-                           "them count the same detector's DCVs OUTSIDE the soma (inside a neuropil, so soma, primary ",
-                           "neurite and rind are excluded) per um of cable, on the same neurons as the soma row. ",
+                           "read out two ways in each connectome: CELL BODY rows are the cell body DCV density; the rows below ",
+                           "them count the same detector's DCVs OUTSIDE the cell body (inside a neuropil, so cell body, primary ",
+                           "neurite and rind are excluded) per um of cable, on the same neurons as the cell body row. ",
                            if (length(setdiff(.SERIES, series_done)))
                              paste0("Not yet computed, drawn as dashes: ", paste(setdiff(.SERIES, series_done), collapse = ", "),
                                     " (its per-neuron table is built on O2). ") else "",
@@ -610,7 +610,7 @@ build_dcv_metric_heatmap <- function(w = .hx_w(PAGE_W), h = NULL) {
     d0 <- if (k == "fafb") .augment_mito(fafb.meta, "fafb") else .augment_mito(.augment_banc(banc.dcv), "banc")
     d1 <- .cell_dcv_arbour(d0, k)
     dplyr::bind_rows(.mito_size_control(d0, if (k == "fafb") "soma_dcv_density" else "banc_soma_dcv_density",
-                                        paste(toupper(k), "soma DCV")),
+                                        paste(toupper(k), "cell body DCV")),
                      if (!is.null(d1)) .mito_size_control(d1, "cell_dcv_arbour", paste(toupper(k), "cell DCV")))
   })) %>% dplyr::mutate(dplyr::across(-c(dataset, n), ~round(., 3)))
   write_stat_sidecar(file.path("figures", FIG_METRIC, "links", "soma_dcv_metric_correlation_heatmap"),
@@ -630,7 +630,7 @@ build_dcv_metric_heatmap <- function(w = .hx_w(PAGE_W), h = NULL) {
              "; computed: ", paste(series_done, collapse = ", "),
              if (length(setdiff(series, series_done))) paste0("; DRAWN AS DASHES (not computed): ",
                paste(setdiff(series, series_done), collapse = ", ")) else ""),
-      "Cell rows: whole-cell detections inside a neuropil per um of cable, restricted to soma-scored neurons.",
+      "Cell rows: whole-cell detections inside a neuropil per um of cable, restricted to cell-body-scored neurons.",
       "One producer (O2 script cell_dcv_outside_soma_per_neuron.py); its parity table, per dataset:",
       .parity_lines(),
       "Mitochondria: host-mapped per-neuron counts (Noah Pettit). BANC host_root_id, confidence high + medium; FAFB",
@@ -672,13 +672,13 @@ dcv_reproducible_metrics <- function(cc = dcv_metric_correlations()) {
     stop("dcv_reproducible_metrics: `cc` has no `unit` column -- it comes from an older ",
          "dcv_metric_correlations(). Re-source panels_dcv_metric_correlations.R; do NOT run this ",
          "on a neuron-level table, which is the measurement this function was corrected away from.")
-  cc %>% filter(unit == "type", dataset %in% c("FAFB soma DCV", "BANC soma DCV")) %>%
+  cc %>% filter(unit == "type", dataset %in% c("FAFB cell body DCV", "BANC cell body DCV")) %>%
     dplyr::select(dataset, metric, rho, p, n) %>%
     tidyr::pivot_wider(names_from = dataset, values_from = c(rho, p, n),
                        names_sep = ".") %>%
-    rename(rho_fafb = `rho.FAFB soma DCV`, rho_banc = `rho.BANC soma DCV`,
-           p_fafb   = `p.FAFB soma DCV`,   p_banc   = `p.BANC soma DCV`,
-           n_fafb   = `n.FAFB soma DCV`,   n_banc   = `n.BANC soma DCV`) %>%
+    rename(rho_fafb = `rho.FAFB cell body DCV`, rho_banc = `rho.BANC cell body DCV`,
+           p_fafb   = `p.FAFB cell body DCV`,   p_banc   = `p.BANC cell body DCV`,
+           n_fafb   = `n.FAFB cell body DCV`,   n_banc   = `n.BANC cell body DCV`) %>%
     filter(!is.na(rho_fafb), !is.na(rho_banc),
            abs(rho_fafb) >= RHO_FLOOR, abs(rho_banc) >= RHO_FLOOR,
            sign(rho_fafb) == sign(rho_banc)) %>%
@@ -816,7 +816,7 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
   }, character(1))
   p <- patchwork::wrap_plots(rows, ncol = 1) +
     patchwork::plot_annotation(
-      title = "The three strongest correlates of soma DCV density, in both connectomes",
+      title = "The three strongest correlates of cell body DCV density, in both connectomes",
       subtitle = paste0(
         "The three metrics with the largest reproducible Spearman rho in the panel-f survey ",
         "(ranked by the WEAKER of the two datasets' |rho|), each drawn FAFB left, BANC right. ",
@@ -831,7 +831,7 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
   all_pass <- dcv_reproducible_metrics(cc)
   rej <- attr(sel, "rejected")
   write_stat_sidecar(file.path("figures", FIG_METRIC, "links", "soma_dcv_reproducible_metrics"),
-    "Metrics correlating with soma DCV density in BOTH FAFB and BANC",
+    "Metrics correlating with cell body DCV density in BOTH FAFB and BANC",
     c(sprintf("Rule: p < 0.05 and |rho| >= %.2f in both datasets, same sign;", RHO_FLOOR),
       "ranked by the WEAKER of the two |rho| so one dataset cannot carry a metric in.",
       sprintf("%d of %d surveyed metrics pass; %d drawn (%s).",
@@ -844,7 +844,7 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
       "once an already-drawn metric is held constant (i.e. it is the same fact twice):",
       if (is.null(rej)) "  (none)" else sprintf("  %-24s %s", rej$metric, rej$dropped_for), "",
       "Collinearity of the two size metrics:", .size_partials(), "",
-      "Is the soma-volume correlation an artefact of the density ratio?", .ratio_check()),
+      "Is the cell-body-volume correlation an artefact of the density ratio?", .ratio_check()),
     table = all_pass %>% mutate(across(where(is.numeric), ~signif(., 3))))
   invisible(sel)
 }
@@ -863,10 +863,10 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
     # `unit == "type"` and stop()s on a neuron-level table. `pass` above comes from that function, so an exclusion
     # list built on the other unit would explain a different analysis from the one it is paired with.
     r <- cc[cc$metric == m & cc$unit == "type" &
-            cc$dataset %in% c("FAFB soma DCV", "BANC soma DCV"), ]
+            cc$dataset %in% c("FAFB cell body DCV", "BANC cell body DCV"), ]
     if (nrow(r) < 2) return(sprintf("  %-24s not measured in both datasets (%s only)",
-                                    m, sub(" soma DCV", "", r$dataset[1])))
-    f <- r$rho[r$dataset == "FAFB soma DCV"]; b <- r$rho[r$dataset == "BANC soma DCV"]
+                                    m, sub(" cell body DCV", "", r$dataset[1])))
+    f <- r$rho[r$dataset == "FAFB cell body DCV"]; b <- r$rho[r$dataset == "BANC cell body DCV"]
     why <- if (sign(f) != sign(b)) "SIGN FLIPS between datasets"
            else sprintf("|rho| below the %.2f floor", RHO_FLOOR)
     sprintf("  %-24s failed the bar: FAFB %+.2f, BANC %+.2f -- %s", m, f, b, why)
@@ -889,10 +889,10 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
   }
   sf <- slope(fafb.meta, "soma_dcv_count", "soma_volume")
   sb <- slope(banc.dcv, "banc_soma_dcv_count", "banc_soma_volume")
-  c("  No. Dividing by soma volume would make the ratio FALL with volume, so the",
+  c("  No. Dividing by cell body volume would make the ratio FALL with volume, so the",
     "  artefact has the opposite sign to the observed +0.45.",
-    sprintf("  Raw DCV count vs soma volume, log-log slope: FAFB %.2f, BANC %.2f.", sf, sb),
-    "  Both exceed 1, i.e. DCV number grows FASTER than soma volume — large somata are",
+    sprintf("  Raw DCV count vs cell body volume, log-log slope: FAFB %.2f, BANC %.2f.", sf, sb),
+    "  Both exceed 1, i.e. DCV number grows FASTER than cell body volume — large cell bodies are",
     "  disproportionately DCV-loaded, and the density ratio understates the effect.")
 }
 
@@ -919,8 +919,8 @@ build_dcv_reproducible_scatters <- function(n_max = 3, w = PAGE_W / 0.625, h = 9
   }
   f <- pcor(.derive(fafb.meta), "soma_dcv_density")
   b <- pcor(.derive(.augment_banc(banc.dcv)), "banc_soma_dcv_density")
-  c(sprintf("  soma volume  | cable length held: FAFB %+.2f, BANC %+.2f", f[1], b[1]),
-    sprintf("  cable length | soma volume held:  FAFB %+.2f, BANC %+.2f", f[2], b[2]))
+  c(sprintf("  cell body volume  | cable length held: FAFB %+.2f, BANC %+.2f", f[1], b[1]),
+    sprintf("  cable length | cell body volume held:  FAFB %+.2f, BANC %+.2f", f[2], b[2]))
 }
 
 # ---------------------------------------------------------------------------
@@ -956,7 +956,7 @@ build_dcv_metric_detail_scatters <- function(dataset = "fafb", rho_min = RHO_FLO
       annotate("text", x = quantile(df$m, 0.02, na.rm = TRUE), y = quantile(df$dcv, 0.995, na.rm = TRUE),
                hjust = 0, vjust = 1, size = 3.2,
                label = sprintf("Spearman rho = %.2f\nR^2 = %.2f\nn = %d", unname(ct$estimate), r2, nrow(df))) +
-      labs(title = sprintf("%s: soma DCV density vs %s", lab, nm),
+      labs(title = sprintf("%s: cell body DCV density vs %s", lab, nm),
            subtitle = sprintf("Per neuron. Meaningful metric from the correlation survey (p = %s).", fmt_p_value(ct$p.value)),
            x = nm, y = AXIS_SOMA_DCV) + theme_paper()
     name <- sprintf("soma_dcv_vs_%s_detail_%s", .slug(nm), dataset)

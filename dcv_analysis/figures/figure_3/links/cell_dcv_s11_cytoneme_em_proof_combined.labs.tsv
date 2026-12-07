@@ -1,4 +1,4 @@
 "field"	"text"
-"title"	"Soma processes in EM: continuous with the soma, not merged neighbours"
-"subtitle"	"Per row: locator (mesh on the EM section plane; gold-brown, the process's NP-DCVs; 1-4 tile centres) and 2.0 um EM tiles: 1 where the process leaves the soma, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads, NP-DCVs). Outline: the neuron's segment (FAFB red, BANC blue); grey: other segments."
+"title"	"Cell body processes in EM: continuous with the cell body, not merged neighbours"
+"subtitle"	"Per row: locator (mesh on the EM section plane; gold-brown, the process's NP-DCVs; 1-4 tile centres) and 2.0 um EM tiles: 1 where the process leaves the cell body, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads, NP-DCVs). Outline: the neuron's segment (FAFB red, BANC blue); grey: other segments. Tile numbers on the locator are moved apart where they would overlap."
 "caption"	

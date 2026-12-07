@@ -18,11 +18,10 @@
 # the AL; any analysis that includes ORNs also includes HRNs and TRNs.
 #
 # MEASURES
-#   density (1-3, 8, 9; both connectomes): NP whole-cell DCV detections per micrometre of cable.
-#     Receptor neurons have no soma in either volume, so soma DCV cannot compare the classes.
-#     FAFB: data/fafb/fafb_783_cell_dcv_v2_detections.parquet (NP kinds only, fafbcellcore3 flags) per
-#     neuron / fafb.meta$cable_length. BANC: data/banc/banc_888_axonal_dcv_density.csv n_dcv_total
-#     (NP-only) / cable_um. Spread = SD of log10 density over neurons, and over cell-type medians.
+#   density (1-3, 8, 9; both connectomes): NP-DCVs (triage call) per micrometre of cable, both counted outside the cell-body zone
+#     (R/startup/arbor_cable.R); the whole-skeleton value is kept as density_whole. Receptor neurons have no soma in either volume,
+#     so soma DCV cannot compare the classes. Both datasets from the tables of the fetched O2 run (see the density section).
+#     Spread = SD of log10 density over neurons, and over cell-type medians.
 #   AL coverage (4-9; FAFB, where detections and synapses share one frame, FlyWire nm): of a
 #     neuron's presynapses in the AL, the share with one of its OWN NP detections within SEG_R_NM
 #     (200 nm, the paper's segregation radius) -- the figure-3 "DCV+ presynapse". It is the only
@@ -62,28 +61,47 @@ dir.create(OUT_DIR, showWarnings = FALSE)
                                       ifelse(sc %in% "uniglomerular_projection_neuron", sub("_.*", "", ct), NA_character_))
 
 # ---- density, both connectomes (1-3, 8, 9) -----------------------------------------------------
+# Class membership from the metadata; NP-DCVs and cable per neuron from the tables of the O2 run fetched here, one code path for
+# both datasets: data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz (NP-DCVs of the triage call, whole-skeleton cable) and
+# the arbor rule of R/startup/arbor_cable.R (data/derived/compartment/compartment_measure_<ds>.csv.gz). density = NP-DCVs per um of
+# cable, both OUTSIDE the cell-body zone (n_np_arbor / cable_um_arbor; NA without an arbor measure); density_whole = every NP-DCV
+# over the whole-skeleton cable, kept beside it. A neuron with no row or no cable in the count table is left out, as before.
+#   Rscript R/analysis/al_dcv_questions.R density      writes this table alone (laptop step of O2 script npdcv/laptop_rebuild.sh: the
+#                                                      Figure 3 / S11 antennal-lobe analyses take class, PN kind, side and glomerulus from it)
+source("R/startup/arbor_cable.R"); source("R/startup/skeleton_source.R")
+AL_COUNT <- "data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz"
+if (!file.exists(AL_COUNT)) stop("al_dcv_questions: ", AL_COUNT, " ABSENT (O2 stage count; O2 script npdcv/laptop_fetch.py)")
+al_np <- data.table::fread(AL_COUNT, colClasses = list(character = "id"))
+al_members <- list(
+  FAFB = fafb.meta %>% dplyr::filter(cell_class %in% AL_CLASSES) %>%
+    dplyr::transmute(id = as.character(root_783), cell_type, class = .class_of(cell_class), pn_sub = .pn_sub(cell_sub_class), side,
+                     glomerulus = .glom(class, cell_sub_class, cell_type)),
+  BANC = banc.meta.all %>% dplyr::filter(cell_class %in% AL_CLASSES) %>%
+    dplyr::transmute(id = as.character(root_id), cell_type, class = .class_of(cell_class), pn_sub = .pn_sub(cell_sub_class), side,
+                     glomerulus = .glom(class, cell_sub_class, cell_type)))
+dens <- dplyr::bind_rows(lapply(names(al_members), function(ds) {
+  m <- al_members[[ds]]; c1 <- al_np[toupper(dataset) == ds]; k <- match(m$id, c1$id)
+  m$cable_um <- c1$cable_um[k]; m$n_dcv <- c1$n_np[k]
+  ok <- is.finite(m$cable_um) & m$cable_um > 0
+  if (any(!ok)) warning(sprintf("al_dcv_questions: %d of %d %s AL neurons have no row or no cable in %s and are LEFT OUT (%s)", sum(!ok), nrow(m), ds,
+                                basename(AL_COUNT), paste(sprintf("%s %d", names(table(m$class[!ok])), as.integer(table(m$class[!ok]))), collapse = ", ")), call. = FALSE)
+  m <- as.data.frame(arbor_join(m[ok, ], ds, paste(ds, "AL neurons"))); m$dataset <- ds
+  # skeleton use rule, whole-cable scope (R/startup/skeleton_source.R): NP-DCVs per um of cable leave out BANC skeletons for cell-body
+  # measures only and cable > 5x L2 (none among the AL neurons on 5 December 2026; the message states the count)
+  m <- as.data.frame(skeleton_use_drop(m, "whole_cable", dataset = ds, what = paste("AL density", ds)))
+  m$density_whole <- m$n_dcv / m$cable_um
+  m$density <- ifelse(is.finite(m$cable_um_arbor) & m$cable_um_arbor > 0, m$n_np_arbor / m$cable_um_arbor, NA_real_)
+  m[, c("id", "cell_type", "class", "pn_sub", "side", "cable_um", "glomerulus", "n_dcv", "dataset", "density", "cable_um_arbor", "n_np_arbor", "density_whole")]
+}))
+readr::write_csv(dens, file.path(OUT_DIR, "al_dcv_neuron_density.csv"), na = "")   # empty for NA, as the table always was
+message("density (NP-DCVs per um of cable outside the cell-body zone; ", sum(is.na(dens$density)), " neurons without an arbor measure):\n",
+        paste(capture.output(print(dens %>% dplyr::count(dataset, class))), collapse = "\n"))
+if (identical(commandArgs(TRUE), "density")) { message("al_dcv_questions: density table only"); quit(save = "no", status = 0) }
+# the FAFB neurons of the coverage sections: every AL neuron of the metadata, with the density table's counts (NA: not in the count table)
 fa <- fafb.meta %>% dplyr::filter(cell_class %in% AL_CLASSES) %>%
-  dplyr::transmute(id = as.character(root_783), cell_type, class = .class_of(cell_class),
-                   pn_sub = .pn_sub(cell_sub_class), side, cable_um = cable_length,
-                   glomerulus = .glom(class, cell_sub_class, cell_type), odour_scene = cell_function_detailed)
-det <- arrow::open_dataset(cell_dcv_path()) %>% dplyr::filter(root_783 %in% fa$id) %>%
-  dplyr::count(root_783) %>% dplyr::collect()
-fa$n_dcv <- dplyr::coalesce(det$n[match(fa$id, det$root_783)], 0L)
-if (any(is.na(fa$cable_um))) warning(sum(is.na(fa$cable_um)), " FAFB AL neurons have no cable length and drop out of the density", call. = FALSE)
-fa_d <- fa %>% dplyr::filter(is.finite(cable_um), cable_um > 0) %>% dplyr::mutate(dataset = "FAFB")
-
-ax <- readr::read_csv("data/banc/banc_888_axonal_dcv_density.csv", show_col_types = FALSE, col_types = readr::cols(id = "c"))
-ba <- banc.meta.all %>% dplyr::filter(cell_class %in% AL_CLASSES) %>%
-  dplyr::transmute(id = as.character(root_id), cell_type, class = .class_of(cell_class),
-                   pn_sub = .pn_sub(cell_sub_class), side, glomerulus = .glom(class, cell_sub_class, cell_type))
-n_b <- nrow(ba)
-ba <- ba %>% dplyr::inner_join(ax %>% dplyr::transmute(id, n_dcv = n_dcv_total, cable_um), by = "id") %>%
-  dplyr::filter(is.finite(cable_um), cable_um > 0) %>% dplyr::mutate(dataset = "BANC")
-if (n_b > nrow(ba)) warning(n_b - nrow(ba), " BANC AL neurons have no axonal-table row and drop out", call. = FALSE)
-
-dens <- dplyr::bind_rows(fa_d %>% dplyr::select(-odour_scene), ba) %>% dplyr::mutate(density = n_dcv / cable_um)
-readr::write_csv(dens, file.path(OUT_DIR, "al_dcv_neuron_density.csv"))
-message("density:\n", paste(capture.output(print(dens %>% dplyr::count(dataset, class))), collapse = "\n"))
+  dplyr::transmute(id = as.character(root_783), cell_type, class = .class_of(cell_class), pn_sub = .pn_sub(cell_sub_class), side,
+                   glomerulus = .glom(class, cell_sub_class, cell_type), odour_scene = cell_function_detailed) %>%
+  dplyr::left_join(dens %>% dplyr::filter(dataset == "FAFB") %>% dplyr::select(id, n_dcv, cable_um), by = "id")
 
 # ---- AL presynapses of every class, FAFB ------------------------------------------------------------
 cls_map  <- stats::setNames(.class_of(fafb.meta$cell_class), as.character(fafb.meta$root_783))

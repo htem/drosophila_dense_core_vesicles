@@ -2,16 +2,16 @@
 # Refresh the DCV columns of the FAFB neuron table (data/fafb/fafb_783_meta_np.csv) to the paper's values, so the
 # full table can be deposited (manifest row B2). Every other column is copied through as text, unchanged.
 #
-# Replaced, per neuron (root_783), from Supplemental Data 2 (manuscript/supplemental_data/supplemental_data_file_2.csv,
+# Replaced, per neuron (root_783), from Table S2 (manuscript/supplemental_data/supplemental_data_file_2.csv,
 # built by R/process/build_supplemental_data.R from the v2 exports with the loader's exclusions):
-#   soma_dcv_density  DCV volume / soma volume (soma model); blank for afferent and ascending neurons
+#   soma_dcv_density  DCV volume / soma volume (the cell-body subset of the whole-cell detections); blank for afferent and ascending neurons
 #   soma_dcv_count    3D soma DCV count
 #   dcv_density       DCV volume / cell volume (whole-cell model)
 #   dcv_count         whole-cell DCV count
 #   soma_dcv_99 ... soma_dcv_01, soma_dcv_bracket, dcv_99 ... dcv_01, dcv_bracket
 #                     percentile brackets within FAFB, by the rule in R/startup/fafb_load_meta.R (density >= the
-#                     dataset quantile; quantiles over every neuron in Supplemental Data 2)
-# Added: soma_np_share, soma_np_share_source, soma_np_dcv_density, copied from Supplemental Data 2 and
+#                     dataset quantile; quantiles over every neuron in Table S2)
+# Added: soma_np_share, soma_np_share_source, soma_np_dcv_density, copied from Table S2 and
 #                     placed after soma_dcv_density: the neuron's triage NP share, whether it was taken over soma or whole-neuron
 #                     DCVs, and soma_dcv_density x share, the density the DCV-rich call is made on
 #        dcv_rich     the paper's cell-type call: type median soma NP-DCV density above data/thresholds/peptidergic_threshold.rds;
@@ -21,7 +21,7 @@
 # Dropped (not data): the two *_embargoed columns (empty) and the SeaTable bookkeeping columns (_id, _locked,
 #   _locked_by, _archived, _creator, _ctime, _last_modifier, _mtime), which hold editor account ids.
 # Ids: FAFB_nucleus_id is written as a whole number (not '7335842.0').
-# Neurons absent from Supplemental Data 2 get NA in the replaced columns.
+# Neurons absent from Table S2 get NA in the replaced columns.
 #
 # Reads : data/fafb/fafb_783_meta_np_annotation_20260322.csv (the 22 Mar 2026 annotation snapshot, local only)
 #         manuscript/supplemental_data/supplemental_data_file_2.csv
@@ -40,14 +40,14 @@ stopifnot(!anyDuplicated(meta$root_783), !anyDuplicated(sd2$root_id), identical(
 n_in <- dim(meta)
 
 m <- match(meta$root_783, sd2$root_id)
-message("refresh_fafb_meta_dcv: ", sum(!is.na(m)), " of ", nrow(meta), " neurons found in Supplemental Data 2; ",
+message("refresh_fafb_meta_dcv: ", sum(!is.na(m)), " of ", nrow(meta), " neurons found in Table S2; ",
         sum(is.na(m)), " get NA DCV columns")
-if (mean(is.na(m)) > 0.05) warning("refresh_fafb_meta_dcv: more than 5% of neurons are absent from Supplemental Data 2")
+if (mean(is.na(m)) > 0.05) warning("refresh_fafb_meta_dcv: more than 5% of neurons are absent from Table S2")
 
 txt <- function(col) { x <- sd2_txt[[col]][m]; ifelse(is.na(x), "NA", x) }
 lgl <- function(x) ifelse(is.na(x), "NA", ifelse(x, "TRUE", "FALSE"))
 
-#' Bracket flags and label for one density column, by the loader's rule, quantiles over all of Supplemental Data 2.
+#' Bracket flags and label for one density column, by the loader's rule, quantiles over all of Table S2.
 brackets <- function(x_all, x, prefix) {
   q <- stats::quantile(x_all, c(0.99, 0.95, 0.75, 0.50, 0.25, 0.05, 0.01), na.rm = TRUE)
   tags <- c("99", "95", "75", "50", "25", "05", "01")

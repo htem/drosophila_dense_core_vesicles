@@ -65,7 +65,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
   d$dens <- d[[ds$density]]
   d <- d %>%
     filter(!is.na(dens), dens > 0, !is.na(super_class)) %>%
-    # ascending_visceral_circulatory folds into visceral_circulatory (claude.md convention)
+    # ascending_visceral_circulatory folds into visceral_circulatory
     mutate(super_class = sub("^ascending_visceral_circulatory$", "visceral_circulatory", super_class))
 
   # BANC only: add glia as a low-DCV contrast class. The loaders drop
@@ -74,7 +74,7 @@ dcv_dataset <- function(which = c("fafb", "banc")) {
   # Glia have no NP share (the triage network scored neuron DCVs only), so on the NP-DCV metric they cannot be drawn.
   if (identical(ds$name, "banc") && !identical(ds$density, ds$density_all)) {
     warning(".sc_density_rows(banc): glia have no NP-DCV share (np_dcv_soma_density_banc.csv.gz holds neurons only) -- ",
-            "the glia curve is OMITTED from the soma NP-DCV density panels.", call. = FALSE)
+            "the glia curve is OMITTED from the cell body NP-DCV density panels.", call. = FALSE)
   } else if (identical(ds$name, "banc")) {
     gl <- tryCatch(.banc_glia_dcv(), error = function(e) {
       warning("glia join FAILED (", conditionMessage(e), ") -- the glia curve is OMITTED.",
@@ -197,8 +197,8 @@ panel_density_by_superclass <- function(ds) {
   med <- ord$m; names(med) <- as.character(ord$super_class)
   hi <- names(med)[med >= stats::median(med)]
   d$grp <- factor(ifelse(as.character(d$super_class) %in% hi,
-                         "higher somatic DCV", "lower somatic DCV"),
-                  levels = c("higher somatic DCV", "lower somatic DCV"))
+                         "higher cell body DCV", "lower cell body DCV"),
+                  levels = c("higher cell body DCV", "lower cell body DCV"))
 
   # Clip the display (not the data) to the 0.5th-99.9th percentiles, so a few extreme
   # somata do not stretch the axis; coord_cartesian leaves KDEs and percentile lines
@@ -224,7 +224,7 @@ panel_density_by_superclass <- function(ds) {
   tag_ymax <- max(vapply(split(log10(d$dens), d$super_class),
                          function(v) if (length(v) >= 2) max(stats::density(v, adjust = 1.1)$y) else 0,
                          numeric(1)))
-  tag_df <- data.frame(grp = factor("higher somatic DCV", levels = levels(d$grp)),
+  tag_df <- data.frame(grp = factor("higher cell body DCV", levels = levels(d$grp)),
                        x = x_hi, y = tag_ymax)
 
   # One colour-matched label per curve; words overlap neither each other nor the density lines. KDEs are
@@ -294,9 +294,9 @@ panel_density_by_superclass <- function(ds) {
     scale_y_continuous(limits = c(-0.02 * y_top, 1.30 * y_top), expand = expansion(0)) +
     labs(
       title = paste0(ds$label, ": ", .sc_short(top2[1]), " and ", .sc_short(top2[2]),
-                     " neurons carry the most somatic DCV"),
-      subtitle = paste("Kernel density estimate per super class, over soma NP-DCV density (NP-DCV volume per soma",
-                       "volume: soma DCV density times the neuron's triage NP share), one curve per super class.",
+                     " neurons carry the most cell body DCV"),
+      subtitle = paste("Kernel density estimate per super class, over cell body NP-DCV density (NP-DCV volume per cell body",
+                       "volume: cell body DCV density times the neuron's triage NP share), one curve per super class.",
                        "Dotted lines mark the 1st, 50th, 95th and 99th percentiles of the whole distribution.",
                        "Colour encodes super class (settings/paper_colours.csv; key on the panel).",
                        "The colored tag top right names the dataset.",
@@ -304,7 +304,9 @@ panel_density_by_superclass <- function(ds) {
       # Short axis titles (units in the subtitle) so the x title is not clipped.
       # "probability density" (no scale note in an axis title); the legend says the KDE is
       # taken over log10 soma DCV density.
-      x = AXIS_SOMA_NP_DCV, y = expression("probability density")   # expression(): the wrapper split it though it fits
+      # BANC (Figure 2 C, 5.58 in saved): the x title on one line, which the wide panel holds. FAFB keeps the two-line title.
+      x = if (identical(ds$name, "banc")) axis_soma_np_dcv(one_line = TRUE) else AXIS_SOMA_NP_DCV,
+      y = expression("probability density")   # expression(): the wrapper split it though it fits
     ) +
     theme_house(legend = "none")
 }
@@ -378,7 +380,7 @@ panel_fold_over_cut_distribution <- function(ds) {
                       n_types = cell_t$n_sensory_types, n_types_rich = cell_t$n_sensory_rich))))
   st$pct_types_rich <- round(100 * st$n_types_rich / st$n_types, 1)
   attr(st, "notes") <- c(
-    sprintf("Soma cut: %.5g DCV voxels per soma voxel (data/thresholds/peptidergic_threshold.rds).", soma_cut),
+    sprintf("Cell body cut: %.5g DCV voxels per cell body voxel (data/thresholds/peptidergic_threshold.rds).", soma_cut),
     sprintf("Cell cut: %.4g %s (%s, AUC %.3f, fitted %s).", cell_t$threshold, cell_t$metric,
             if (identical(ds$name, "banc")) "data/thresholds/cell_dcv_threshold_banc.rds" else "data/thresholds/cell_dcv_threshold.rds",
             cell_t$auc, cell_t$fitted_at),
@@ -404,10 +406,10 @@ panel_fold_over_cut_distribution <- function(ds) {
     labs(title = sprintf("%s: %.0f%% of afferent cell types are DCV-rich under the cell model",
                          ds$label, st$pct_types_rich[st$curve == "afferent"]),
          subtitle = paste(
-           "Kernel density estimate per super class of somatic DCV density divided by the soma-model",
+           "Kernel density estimate per super class of cell body DCV density divided by the cell body",
            "DCV-rich cut, and (black, dotted) of afferent axonal DCV density divided by the cell-model cut.",
            "The dashed line at 1 is each model's own cut, so a neuron right of it is DCV-rich under the model that",
-           "measured it. Afferents have no in-volume soma, which is why they come from the cell model."),
+           "measured it. Afferents have no in-volume cell body, which is why they come from the cell model."),
          x = "DCV density / DCV-rich cut", y = "density") +
     theme_house(legend = "none")
   attr(p, "fold_stats") <- st
@@ -479,12 +481,13 @@ kp_cross_dataset_rho <- function() {
   ifelse(is.na(out), x, out)
 }
 
-# colour_by = "super_class" or "cluster" (figure 2: the
+# colour_by = "super_class", "super_class_median" (Figure 2A: neurons grey, each cell type's median filled with the
+# colour of its super class, as the cluster version draws it) or "cluster" (the
 # second colours each neuron by the appearance cluster (A1-An) of its cell type on the all-cell-types map of figure 2
 # (O2 script fig2_redirect/panels_rd.py DCV_RD_TYPE_POP=all; a copy of its type_clusters.parquet is `cluster_file`), in the
 # simclust_* colours the map uses. Cell types not on the map (fewer than two mapped neurons) are grey. The cluster
 # version writes none of figure 1's exports (the _types/_neurons CSVs below belong to the super-class panel).
-panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class", "cluster"),
+panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class", "cluster", "super_class_median"),
                                     cluster_file = file.path("data", "derived", "dcv_calls", paste0("triage_type_clusters_", ds$name, ".csv"))) {
   colour_by <- match.arg(colour_by)
   d <- ds$data
@@ -497,7 +500,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
            known_peptides_evidence %in% "protein_expression",
            !is.na(known_peptides), known_peptides != "",
            !is.na(cell_type), cell_type != "",
-           !grepl("^KC", cell_type))          # KCs excluded (claude.md convention)
+           !grepl("^KC", cell_type))          # KCs excluded
   if (nrow(kp) == 0) stop("no known-neuropeptidergic neurons for ", ds$label)
 
   # Points coloured by super class; colour is not the sole encoding (the x axis names each
@@ -524,6 +527,25 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
   sc_cols <- sapply(sc_lev, function(s) if (!is.na(paper.cols[s])) unname(paper.cols[s]) else unname(paper.cols[["mid_grey"]]))
   sc_labs <- .sc_full
   NO_CL <- "not on the map"
+  med_fill <- colour_by != "super_class"   # cluster and super_class_median: the type's median carries the colour
+  if (colour_by == "super_class_median") {
+    # A cell type's super class: the commonest among its neurons (ties to the first in sort order). The fill is a
+    # cell-type property, so a type whose neurons straddle two super classes takes its majority and says so.
+    .type_sc <- function(x) x %>% group_by(cell_type) %>%
+      mutate(n_sc = n_distinct(super_class),
+             super_class = if (all(is.na(super_class))) NA_character_ else
+               names(sort(table(super_class[!is.na(super_class)]), decreasing = TRUE))[1]) %>% ungroup()
+    kp <- .type_sc(kp); ng <- .type_sc(ng)
+    mixed <- unique(as.character(c(kp$cell_type[kp$n_sc > 1], ng$cell_type[ng$n_sc > 1])))
+    if (length(mixed))
+      message("  panel_known_peptidergic(super_class_median): ", length(mixed), " cell type(s) span two or more super ",
+              "classes and take their majority: ", paste(sort(mixed), collapse = ", "))
+    sc_lev  <- sort(unique(c(kp$super_class, ng$super_class)))
+    sc_cols <- sapply(sc_lev, function(s) if (!is.na(paper.cols[s])) unname(paper.cols[s]) else {
+      warning("panel_known_peptidergic: super class '", s, "' has no paper_colours.csv key -- drawn mid grey", call. = FALSE)
+      unname(paper.cols[["mid_grey"]]) })
+    sc_tab <- kp %>% dplyr::distinct(cell_type, super_class) %>% dplyr::count(super_class)
+  }
   if (colour_by == "cluster") {
     # The colour column stays `super_class` so the drawing code below is shared; it holds the cluster label here.
     if (!file.exists(cluster_file)) stop("panel_known_peptidergic(colour_by = 'cluster'): no ", cluster_file)
@@ -659,7 +681,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
              linetype = "dashed", colour = house_col("accent"), linewidth = 0.5) +
     # Super class in its palette colour; key sits inside, top-right.
     # cluster version: the cluster is a cell-type property, so it fills the type's median (below) and the neurons stay grey
-    { if (colour_by == "cluster")
+    { if (med_fill)
         geom_point(colour = unname(paper.cols[["mid_grey"]]), position = position_jitter(width = 0.22, seed = 42),
                    alpha = 0.45, size = 0.8, stroke = 0)
       else geom_point(aes(colour = super_class), position = position_jitter(width = 0.22, seed = 42),
@@ -678,7 +700,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
     # dataset tag left of the negatives rule, so it never meets the rotated "known negatives" line
     annotate("text", x = n_pos + 0.2, y = max(kp_draw$dens), hjust = 1, vjust = 1,
              label = ds$label, size = pt_size(HOUSE_PT$title), family = "Helvetica", fontface = "bold", colour = ds$colour) +
-    { if (colour_by == "cluster") {
+    { if (med_fill) {
         # black IQR bar, median a black-ringed disc filled with the cell type's cluster colour; a diamond, one neuron
         sd_cl <- dplyr::left_join(stats_draw, dplyr::distinct(kp_draw, cell_type, cl = super_class), by = "cell_type") %>%
           dplyr::mutate(cl = factor(as.character(cl), levels = intersect(sc_lev, unique(as.character(cl)))))
@@ -688,7 +710,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
                         size = 1.7, stroke = 0.35, inherit.aes = FALSE),
              scale_shape_manual(values = c(`FALSE` = 21, `TRUE` = 23),
                                 labels = c(`FALSE` = "cell-type median \u00b1 IQR", `TRUE` = "single neuron"), name = NULL),
-             scale_fill_manual(values = sc_cols, name = NULL, drop = TRUE),
+             scale_fill_manual(values = sc_cols, name = NULL, drop = TRUE, labels = sc_labs),
              guides(fill = guide_house_keys(nrow = 1, order = 1, override.aes = list(shape = 21, size = 2, colour = "black")),
                     shape = guide_house_keys(nrow = 1, order = 2, override.aes = list(fill = "white"))))
       } else list(
@@ -713,15 +735,19 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
     .hx_logticks("l") +
     labs(
       title = paste0(ds$label, ": cell types with protein-level evidence of neuropeptide expression",
-                     if (colour_by == "cluster") ", by appearance cluster" else ""),
+                     if (colour_by == "cluster") ", by appearance cluster" else if (med_fill) ", by super class" else ""),
       subtitle = paste0(
-        "All ", nrow(stats), " such cell types (", nrow(kp), " neurons; no Kenyon cells), ordered by median soma NP-DCV density; points are neurons, ",
+        "All ", nrow(stats), " such cell types (", nrow(kp), " neurons; no Kenyon cells), ordered by median cell body NP-DCV density; points are neurons, ",
         if (colour_by == "cluster")
           paste0("grey; each cell type's median is filled with the colour of its appearance cluster on the all-cell-types map ",
                  "(Figure 2 type map; ", paste0(cl_tab$super_class, " ", cl_tab$n, collapse = ", "),
                  " cell types; grey fill, not on the map, which needs two mapped neurons; a diamond marks a single-neuron type), ")
+        else if (med_fill)
+          paste0("grey; each cell type's median is filled with the colour of its super class (the commonest among its neurons; ",
+                 paste0(.sc_full(sc_tab$super_class), " ", sc_tab$n, collapse = ", "),
+                 " cell types; settings/paper_colours.csv; a diamond marks a single-neuron type), ")
         else "coloured by super class (settings/paper_colours.csv; key on the panel), ",
-        if (colour_by == "cluster") "bars are the IQR. " else "black is median ± IQR; a HOLLOW median marks a type resting on a single neuron. ",
+        if (med_fill) "bars are the IQR. " else "black is median ± IQR; a HOLLOW median marks a type resting on a single neuron. ",
         # only the labelled lines are drawn (ref_hline(ref_lab$q)), so the sentence names those
         "Dotted lines are the ", paste(ref_lab$lab, collapse = " and "), " percentiles of all scored neurons.\n",
       # Hit rate is in-sample (the cut was fitted on these types), so the cross-validated
@@ -730,7 +756,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
                 100 * hit,
                 { cvs <- tryCatch(readRDS("data/thresholds/peptidergic_threshold.rds")[[paste0(ds$name, "_cv_sens")]], error = function(e) { warning("panels_soma_dcv_validation.R: ", conditionMessage(e), " -- using NA_real_", call. = FALSE); NA_real_ })
                   if (is.na(cvs)) "not available (rebuild data/thresholds/peptidergic_threshold.rds)" else sprintf("%.2f", cvs) }),
-        sprintf(paste0("%d of %d rest on one neuron (", if (colour_by == "cluster") "diamond" else "hollow", "). Density is NP-DCV volume per soma volume. Cell types named in BOLD are DCV-rich (type median soma NP-DCV density, over ALL the type's scored neurons, above the dataset threshold); %d of %d here.\n"),
+        sprintf(paste0("%d of %d rest on one neuron (", if (med_fill) "diamond" else "hollow", "). Density is NP-DCV volume per cell body volume. Cell types named in BOLD are DCV-rich (type median cell body NP-DCV density, over ALL the type's scored neurons, above the dataset threshold); %d of %d here.\n"),
                 sum(stats$single), nrow(stats), .rich_style$n_rich, .rich_style$n),
         if (length(neg_ord)) sprintf("Right of the rule: the %d known-negative cell types (no neuropeptide by type-level scRNA-seq; data/reference/np_negative_types.csv), %d of them above the threshold. ",
                                      length(neg_ord), sum(stats_neg$md > thr_v)) else "",
@@ -753,7 +779,9 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
           # Top-aligned, so "soma DCV density" sits on the axis and only the unit line overhangs below it (centred,
           # the unit line, longer than the ~1.2 in band, runs off the canvas top; h_main 3.8 shortens the overhang).
           axis.title.y = element_text(hjust = 1)) +
-    house_legend("inside", pos = c(0.005, 0.01)) + theme(legend.box.just = "bottom")
+    house_legend("inside", pos = c(0.005, 0.01)) + theme(legend.box.just = "bottom") +
+    # six super classes and the two marks do not fit one row left of the negatives rule: the marks go on a second row
+    { if (colour_by == "super_class_median") theme(legend.box = "vertical", legend.box.just = "left") }
 }
 
 # ---------------------------------------------------------------------------
@@ -770,7 +798,7 @@ panel_known_peptidergic <- function(ds, top_n = Inf, colour_by = c("super_class"
 # Returns a list of the three with their n, plus super-class and per-neuron tables.
 cross_dataset_stats <- function() {
   stopifnot(exists("fafb.meta"), exists("banc.dcv"))
-  # soma NP-DCV density, the DCV-rich threshold's metric: figure 1 (i) draws the cut on these axes
+  # soma NP-DCV density, the DCV-rich threshold's metric: Figure 1(K) draws the cut on these axes
   fcol <- dcv_rich_density_col("fafb"); bcol <- dcv_rich_density_col("banc")
   fafb.meta <- fafb.meta %>% dplyr::mutate(soma_dcv_density = .data[[fcol]])
   banc.dcv  <- banc.dcv  %>% dplyr::mutate(banc_soma_dcv_density = .data[[bcol]])
@@ -904,20 +932,20 @@ panel_cross_dataset_overlay <- function(st = cross_dataset_stats()) {
     # the tick sits on the panel's right edge and the device cuts "0.1" in half.
     coord_cartesian(xlim = c(rng[1], max(rng[2] * 1.9, 0.14)), ylim = c(rng[1], rng[2] * 1.9), clip = "on") +
     labs(
-      title = "Soma NP-DCV density agrees across two connectomes",
+      title = "Cell body NP-DCV density agrees across two connectomes",
     # paste(), not paste0(): paste0 ran the wrapped words together in the legend.
       subtitle = paste("One point per shared cell type, its median in each connectome.",
                        "Dashed y = x; the scales differ and the slope is below 1, so agreement is",
                        "RANK-ORDER only -- which is why the panel prints the rank statistic",
                        "(Spearman's rho over the shared cell types) above the R-squared.",
-                       "Axes are soma NP-DCV density (NP-DCV volume / soma volume).",
+                       "Axes are cell body NP-DCV density (NP-DCV volume / cell body volume).",
                        "Dashed: the FAFB (vertical) and BANC (horizontal) NP-DCV thresholds; dotted: the 50th and",
                        "99th percentiles of scored neurons in each connectome."),
     # "soma" dropped from axis titles to fit; the legend says soma.
       # No unit line on the y title: at this 2.41 in canvas the 2.0 in unit line runs past the 1.65 in box and is cut
       # at the canvas top, and the extra title width pushes the x title off the right edge. Same quantity as x, whose
       # title carries the unit; the legend says so.
-      x = axis_soma_np_dcv("FAFB"), y = gsub(" ", "\u00a0", sub("\n.*", "", axis_soma_np_dcv("BANC")))   # x the shared two-line title; y line 1 only (at the 17/72 slot a y unit line pushes the box right and the x title off the canvas edge)
+      x = axis_soma_np_dcv("FAFB"), y = gsub(" ", "\u00a0", sub("\n.*", "", axis_soma_np_dcv("BANC", soma = FALSE)))   # x the shared two-line title; y line 1 only (at the 17/72 slot a y unit line pushes the box right and the x title off the canvas edge)
     ) +
   # Fixed panel box shared with the other scatters (theme.R).
     theme_house(legend = "none") + .hx_scatter_box() + .hx_unit_titles()
@@ -1215,7 +1243,7 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
                      expand = expansion(add = c(SEP_LEFT_ADD, SEP_RIGHT_ADD))) +   # percentile labels sit flush right (see above)
     labs(title = "The separation the threshold achieves, in each part of the nervous system",
          subtitle = paste(
-           "Median soma NP-DCV density per cell type, either side of the dashed NP-DCV threshold, for cell types",
+           "Median cell body NP-DCV density per cell type, either side of the dashed NP-DCV threshold, for cell types",
            "with protein-level neuropeptide evidence and for every other type.",
            # Keep the subtitle short: a longer one collapsed the plot to a zero viewport.
            "The right-hand group is UNLabeled, not negative; gold-brown marks the part above the cut,",
@@ -1233,7 +1261,7 @@ panel_threshold_separation <- function(cal = .threshold_calibration()) {
                            "a looser rule than the brain panels use."), s$n_vnc_pos)),
          # quantity with its ratio in brackets, two lines allowed; the log ticks say it is log
          # three lines: the NP-DCV unit line is longer than this 2.2 in panel and is cut at the canvas edge on one
-         x = NULL, y = AXIS_SOMA_NP_DCV) +   # the shared two-line title: the shorter unit line fits
+         x = NULL, y = AXIS_SOMA_NP_DCV) +   # the shared two-line title
     # Narrow facets: strip.clip = "off" so dataset names are never cut ("ANC brai" is wrong,
     # not short); x labels vertical so "known"/"other" do not overprint.
     # strip titles plain, not bold
@@ -1302,11 +1330,11 @@ build_figure_2_panels <- function() {
                # Both in figure_2/links: BANC is Figure 2 (c)
                   fig = "figure_2"))   # shares a row with (b)
     # BANC: the super-class version is off the page; it is still built for its _types/_neurons
-    # exports (figure 5, numbers.R), and Figure 2 (a) draws the cluster-coloured version instead
+    # exports (figure 5, numbers.R), and Figure 2 (a) draws the version with each median filled by super class instead
     if (w == "banc") {
       ok("known_peptides_banc_exports", invisible(panel_known_peptidergic(ds)))
-      ok("known_peptides_cluster_banc",
-         save_panel(panel_known_peptidergic(ds, colour_by = "cluster"), "soma_dcv_known_peptides_cluster_banc",
+      ok("known_peptides_superclass_banc",
+         save_panel(panel_known_peptidergic(ds, colour_by = "super_class_median"), "soma_dcv_known_peptides_superclass_banc",
                     10.45, 6.6, h_main = 4.0, axis_one_line = TRUE, fig = "figure_2"))
       next
     }
@@ -1324,21 +1352,21 @@ build_figure_2_panels <- function() {
   }
   # Both cross-dataset panels read one calculation, so their numbers come from the same join.
   xd <- cross_dataset_stats()
-  ok("cross_dataset_overlay", {                           # figure 1 (i)
+  ok("cross_dataset_overlay", {                           # Figure 1(K)
      save_panel(panel_cross_dataset_overlay(xd), "soma_dcv_fafb_vs_banc_overlay",
                 ROW4_W, TRIO_H, h_main = ROW4_HM, fig = "figure_1")
      write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_fafb_vs_banc_overlay"),
-                        "Soma DCV density per shared cell type, FAFB against BANC (figure 1 i)",
+                        "Cell body DCV density per shared cell type, FAFB against BANC",
                         c(sprintf("Shared cell types: %s", format(nrow(xd$ct), big.mark = ",")),
                           sprintf("Spearman rho over cell types: %.2f", xd$ct_rho),
                           sprintf("log-log lm R2: %.2f", xd$ct_r2)))
   })
   # Figure 1 combined L-R panel, at the same w/h_main as its row-mates.
-  ok("lr_combined", {                                     # figure 1 (h), wider than its row-mates
+  ok("lr_combined", {                                     # Figure 1(J), wider than its row-mates
      .lr <- panel_lr_correlation_combined()
      save_panel(.lr, "soma_dcv_lr_hemisphere_combined", LR_W, TRIO_H, h_main = ROW4_HM, fig = "figure_1")
      write_stat_sidecar(file.path("figures", "figure_1", "links", "soma_dcv_lr_hemisphere_combined"),
-                        "Left against right soma DCV density per cell type, FAFB and BANC (figure 1 h)",
+                        "Left against right cell body DCV density per cell type, FAFB and BANC",
                         with(attr(.lr, "stats"), sprintf("%s: lm on log2, R2 = %.2f, n = %s cell types with both hemispheres",
                                                          dataset, r2, format(n, big.mark = ","))))
   })
@@ -1352,7 +1380,7 @@ build_figure_2_panels <- function() {
     save_panel(.sep, "soma_dcv_threshold_separation",
                  # axis_one_line: keep "cell-type median" on one line.
                .sep_w, FIG1_MN_HM + label_block_height(plot_label_text(.sep), .sep_w),
-               h_main = FIG1_MN_HM, axis_one_line = TRUE, fig = "figure_2")
+               h_main = FIG1_MN_HM + 0.15, axis_one_line = TRUE, fig = "figure_2")   # + 0.15 in: the unit line "(NP-DCV / cell body volume)" is as long as the old canvas was tall
   })
   message("Figure 2 panels done.")
 }
@@ -1417,9 +1445,9 @@ panel_lr_correlation_combined <- function(datasets = c("fafb", "banc")) {
     scale_y_log10(breaks = 10^(-4:-1), labels = .hx_log_labels) +
     .hx_logticks() +
     coord_cartesian(xlim = rng, ylim = rng) +
-    labs(title = "Soma NP-DCV density agrees between hemispheres, in both connectomes",
+    labs(title = "Cell body NP-DCV density agrees between hemispheres, in both connectomes",
          subtitle = paste0(
-           "One point per cell type: median soma NP-DCV density (NP-DCV volume / soma volume) of its left members against its ",
+           "One point per cell type: median cell body NP-DCV density (NP-DCV volume / cell body volume) of its left members against its ",
            "right. Gray dashed diagonal, y = x; solid lines, the per-connectome fits. Axes zoomed to ",
            "the central 99.8% of cell types, which only clips the view -- the fits ",
            "use every type. Dashed vertical and horizontal lines, each connectome's NP-DCV threshold in ",

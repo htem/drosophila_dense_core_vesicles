@@ -7,8 +7,8 @@ nrows: 6664
 ncols: 8
 content_type: text/csv
 id_columns: root_id;nucleus_id
-description: 'BANC neuron to DCV-rich connectivity cluster map, one row per neuron. Serves Figure 6b and
-  Figure S21. Producer: R/process/cluster_names.R.'
+description: 'BANC neuron to shared connectivity group (SCG) map, one row per neuron. Serves Figure 5
+  and Figures S17 and S18. Producer: R/process/cluster_names.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/clusters
@@ -52,7 +52,7 @@ x = pd.read_csv("banc_neuron_clusters.csv", dtype={"root_id": str, "nucleus_id":
 
 ## Related files
 
-- `supplemental_data_file_4.csv`: the same clusters per cell type.
+- `table_s5_shared_connectivity_groups.csv`: the same clusters per cell type.
 - `cluster_names.csv`: names with evidence.
 - `banc_dcv_connectivity_umap_joint.rds`: the embedding.
 

@@ -48,12 +48,12 @@ Producer `fafbpipeline`, `flywire/flywire-sjcabs.R`, with `extend_fafb_meta()` a
 | `body_part_effector` | string | Body part targeted, for efferents. |  |
 | `status` | string | Curation flags. |  |
 | `sexually_dimorphic` | string | Dimorphism call. |  |
-| `soma_dcv_density` | double | A soma DCV column of the upstream table. Do not use: read `supplemental_data_file_2.csv`. |  |
+| `soma_dcv_density` | double | A soma DCV column of the upstream table. Do not use: read `table_s2_fafb_783_neuron_dcv.csv`. |  |
 | `cell_dcv_density_um` | double | A whole-cell DCV column of the upstream table. Do not use. |  |
 | `cell_dcv_density_um3` | double | A whole-cell DCV column of the upstream table. Do not use. |  |
 | `nucleus_id` | string | Nucleus id of the soma. | id |
 | `pd_width` | double | Primary-dendrite width. |  |
-| `volume_nm3` | double | Neuron volume. Source of `cell_volume` in Supplemental Data 2. | nm3 |
+| `volume_nm3` | double | Neuron volume. Source of `cell_volume` in Table S2. | nm3 |
 
 ## Usage
 
@@ -69,7 +69,7 @@ x = feather.read_feather("fafb_783_meta.feather")   # id columns are strings
 ## Related files
 
 - FlyWire Codex: codex.flywire.ai.
-- `supplemental_data_file_2.csv`: FAFB neurons with DCV values.
+- `table_s2_fafb_783_neuron_dcv.csv`: FAFB neurons with DCV values.
 - `fafb_783_meta_np.csv`: further per-neuron measures.
 
 ## Notes

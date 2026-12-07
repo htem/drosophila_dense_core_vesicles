@@ -1,6 +1,6 @@
 {
   "section": 72,
-  "store": "/n/data1/hms/neurobio/wilson/dcv_ssl/merged700vv",
+  "store": "$DCV_SSL_DATA1/merged700vv",
   "tag": "merged700vv",
   "k": 16,
   "seed": 42,
@@ -208,7 +208,7 @@
     "celltype_ratio_learned": 0.5738,
     "celltype_ratio_hand": 0.91
   },
-  "npz": "/home/ab714/dcv/data/dcv_new/three_level_merged700vv_k16_ssl_segx1.npz",
+  "npz": "data/dcv_new/three_level_merged700vv_k16_ssl_segx1.npz",
   "hand_feature_names": [
     "int_mean",
     "int_std",
@@ -243,7 +243,7 @@
     "mask_frac"
   ],
   "section70_decodability": {
-    "path": "/home/ab714/dcv/data/dcv_new/class_hand_decodability_merged700vv_k16.json",
+    "path": "data/dcv_new/class_hand_decodability_merged700vv_k16.json",
     "auc_by_class": [
       0.9093,
       0.9192,

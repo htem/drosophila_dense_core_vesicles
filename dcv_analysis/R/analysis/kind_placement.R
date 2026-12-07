@@ -22,7 +22,16 @@ VLAB <- c(size = "size", dark = "darkness", con = "contrast", ecc = "eccentricit
 log_lines <- character(0)
 say <- function(...) { s <- sprintf(...); log_lines <<- c(log_lines, s); message(s) }
 say("kind_placement  Date: %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
-rd <- function(f) fread(f, colClasses = c(id = "character"))
+# SKELETON USE RULE (R/startup/skeleton_source.R), per-cable scope: placement is measured along the skeleton, so every BANC O2
+# table (name ends _banc) loses the neurons whose skeleton is for cell-body / whole-cell measures only; the ids dropped are pooled
+source("R/startup/skeleton_source.R"); KP_SKEL_IDS <- character(0)
+rd <- function(f) {
+  x <- fread(f, colClasses = c(id = "character"))
+  if (grepl("_banc\\.csv(\\.gz)?$", f)) {
+    k <- x$id %in% skeleton_use_ids("per_cable"); KP_SKEL_IDS <<- union(KP_SKEL_IDS, unique(x$id[k])); x <- x[!k]
+  }
+  x
+}
 rdq <- function(q) rbindlist(lapply(c("fafb", "banc"), function(d) {
   f <- file.path(IN, sprintf("kind_placement_%s_%s.csv.gz", q, d))
   if (!file.exists(f)) { warning("kind_placement: ", f, " ABSENT -- ", d, " NOT ASSESSED", call. = FALSE); return(NULL) }
@@ -398,5 +407,6 @@ if (nrow(PR)) {
 
 fwrite(q2, file.path(OUT, "kind_placement_q2_per_neuron.csv.gz"))
 fwrite(S2, file.path(OUT, "kind_placement_q2_summary.csv"))
+say("%s", skeleton_use_line(list(scope = "per_cable", n_neurons = length(KP_SKEL_IDS), types = character(0))))
 writeLines(log_lines, file.path(OUT, "kind_placement_stats.txt"))
 message("wrote ", OUT)

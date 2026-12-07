@@ -191,7 +191,7 @@ if (file.exists(supplement.path)) {
     # NT probabilities
     "gaba", "acetylcholine", "glutamate", "octopamine", "serotonin", "dopamine",
     "conf_nt_p", "top_p",
-    # DCV counts (v2, from Supplemental Data 2; both are recomputed from the v2 tables below)
+    # DCV counts (v2, from Table S2; both are recomputed from the v2 tables below)
     "dcv_count", "soma_dcv_count",
     # IDs
     "nucleus_id"

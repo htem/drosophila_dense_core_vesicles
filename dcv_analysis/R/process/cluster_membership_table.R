@@ -1,5 +1,5 @@
 ########################################################################
-#### Supplemental Data 4: the DCV-rich connectivity-cluster roster   ####
+#### Table S5: the DCV-rich connectivity-cluster roster   ####
 ########################################################################
 #
 # Lookup table for figure 5's connectivity clusters (C7, C19, ...). One row per (dataset, cell_type):
@@ -58,8 +58,8 @@ main <- function() {
   readr::write_csv(ros, OUT)
   tb <- ros %>% dplyr::count(cluster)
   n_miss <- sum(is.na(ros$median_soma_np_dcv_density))
-  if (n_miss > 0) warning(sprintf("Supplemental Data 4: no soma NP-DCV median for %d of %d rows (type name not in the loader, or no scored neuron); left NA", n_miss, nrow(ros)))
-  message(sprintf("Supplemental Data 4: %d (dataset x cell type) rows across %d clusters; largest %s (%d types)",
+  if (n_miss > 0) warning(sprintf("Table S5: no soma NP-DCV median for %d of %d rows (type name not in the loader, or no scored neuron); left NA", n_miss, nrow(ros)))
+  message(sprintf("Table S5: %d (dataset x cell type) rows across %d clusters; largest %s (%d types)",
                   nrow(ros), dplyr::n_distinct(ros$cluster),
                   tb$cluster[which.max(tb$n)], max(tb$n)))
   message("wrote ", OUT)

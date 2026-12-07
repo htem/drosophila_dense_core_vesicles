@@ -1,0 +1,7 @@
+source,active,dataset,flags,run_dir,coverage,partial,note
+triage,TRUE,banc,fig2_step1/flags/detection_np_flag_triage_banc.parquet,fig3_np_rebuild/run_final_triage,every DCV,FALSE,"the triage network's per-DCV call (np/nonnp/ser/oa) on every is_rep_subpixel whole-cell DCV: capped run + np_triage_full.py tiers t1,t2 (merge --require-full)"
+triage,TRUE,fafb,fig2_step1/flags/detection_np_flag_triage_fafb.parquet,fig3_np_rebuild/run_final_triage,every DCV,FALSE,"as BANC"
+triage_t1,FALSE,banc,fig2_step1/flags/detection_np_flag_triage_t1_banc.parquet,fig3_np_rebuild/run_final_triage_t1,t1 neurons complete; other neurons capped sample only,TRUE,"same call; every DCV of the tier-1 neurons (figure-3 pools cohort, AL neurons, gallery types, every neuron of a cohort type), at most 256 sampled DCVs of any other neuron (merge --tiers t1 --partial; per-neuron coverage in <flags stem>_coverage.parquet)"
+triage_t1,FALSE,fafb,fig2_step1/flags/detection_np_flag_triage_t1_fafb.parquet,fig3_np_rebuild/run_final_triage_t1,t1 neurons complete; other neurons capped sample only,TRUE,"as BANC"
+core3,FALSE,banc,fig2_step1/flags/detection_np_flag_fig3final_banccellcore3.parquet,fig3_np_rebuild/run_final_20261107,every classed DCV,FALSE,"the core3 call (placement classes, cut033); kept only so a check can compare against it, never as a figure input"
+core3,FALSE,fafb,fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet,fig3_np_rebuild/run_final_20261107,every classed DCV,FALSE,"as BANC"

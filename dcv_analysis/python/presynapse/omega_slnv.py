@@ -15,6 +15,8 @@ import json, os, numpy as np, pandas as pd, requests, pyarrow as pa, pyarrow.dat
 from scipy.spatial import cKDTree
 
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"   # repo root, wherever it is checked out
+import sys; sys.path.insert(0, B + "python")
+from common.np_dcv_source import np_dcv_rows_fafb   # noqa: E402
 XLSX = B + "data/DCV_descript.xlsx"
 URL = "https://services.itanna.io/app/transform-service/transform/dataset/flywire_v1_inverse/s/4/values_binary/format/array_float_Nx3"
 NEAR_NM = 1000          # "at a presynapse": within 1 um, the Figure 3c convention
@@ -45,9 +47,7 @@ def main():
     fm = pd.read_feather(B + "data/fafb/fafb_783_meta.feather", columns=["fafb_783_id", "cell_type", "side"])
     sl = fm[fm.cell_type == "s-LNv_b"].copy(); sl["root"] = sl.fafb_783_id.astype(str)
     roots = sl.root.tolist()
-    det = ds.dataset(B + "data/fafb/fafb_783_cell_dcv_v2_detections.parquet")
-    D = det.to_table(filter=pc.field("root_783").isin(pa.array(roots, type=pa.string())),
-                     columns=["root_783", "x", "y", "z", "equiv_diam_px8", "low_purity"]).to_pandas()
+    D = np_dcv_rows_fafb(roots, ["root_783", "x", "y", "z"])
     pre = ds.dataset(B + "data/fafb/fafb_783_presyn_dcv_load.parquet")
     S = pre.to_table(filter=pc.field("pre").isin(pa.array(roots, type=pa.large_string())),
                      columns=["pre", "x", "y", "z"]).to_pandas().rename(columns={"pre": "root_783"})

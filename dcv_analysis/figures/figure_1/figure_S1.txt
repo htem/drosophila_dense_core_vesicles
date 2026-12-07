@@ -1,61 +1,61 @@
-Figure S1. Ground truth for the somatic DCV detector, its human review, DCV clusters in the EM, and the dense-core check. Related to Figure 1.
+Figure S1. Ground truth, human review and DCVs in EM. Related to Figure 1.
 
-(a-c) Where the somatic detector's training data came from and which classes it covers. (d, e)
-A human reviewer's verdict on 999 FAFB somata (of 1,000 sampled) and a BANC sample matched to
-them on cell type and side, by DCV percentile, and the ROC the FAFB review implies. (f) DCV
-clusters in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell types
+(A-C) Where the cell body ground truth came from and which classes it covers. (D, E) A human
+reviewer's verdict on 999 FAFB cell bodies (of 1,000 sampled) and a BANC sample matched to them
+on cell type and side, by DCV percentile, and the ROC the FAFB review implies. (F) DCV clusters
+in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell types
 (insulin-producing cell, DGI and DH44 neurosecretory cell in FAFB; EN27X010 in BANC), 18 µm
 across; white box, the region shown at high power beneath (2.4 µm across). Bottom, DCV-packed
 varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell
 body; cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2
-µm and 500 nm. Soma volume in both connectomes, against somatic DCV density, is Figure S5b. (g,
-h) Whether the detections are dense-cored: their lumen against the cytoplasm around them
-(dotted, 0.5: no darker than cytoplasm), and the core against its surround across DCV
+µm and 500 nm. Cell body volume in both connectomes, against cell body DCV density, is Figure
+S5B. (G, H) Whether the detections are dense-cored: their lumen against the cytoplasm around
+them (dotted, 0.5: no darker than cytoplasm), and the core against its surround across DCV
 percentile.
 
-(a) Ground-truth somata span the FAFB brain. Red: the 46 cell bodies whose DCVs were manually
+(A) Ground-truth somata span the FAFB brain. Red: the 46 cell bodies whose DCVs were manually
 annotated to train and evaluate the somatic detector. Gray: the brain neuropil mesh. Frontal
 view.
 
-(b) Ground-truth somata across the BANC brain AND nerve cord. Drawn on the SAME physical window
-as (a) -- both panels span 1,000 um with coord_equal, and this panel gets twice the page width
-because it carries two facets, so one facet is the same size as (a). Any remaining size
+(B) Ground-truth somata across the BANC brain AND nerve cord. Drawn on the SAME physical window
+as (A) -- both panels span 1,000 um with coord_equal, and this panel gets twice the page width
+because it carries two facets, so one facet is the same size as (A). Any remaining size
 difference is projection, not scale: BANC is shown in its own rotation. Blue: the 46 BANC cell
 bodies annotated to train and evaluate the detector (45 drawn; 1 has no position in the
 annotation), of which 15 are in the nerve cord. Gray: the brain and nerve-cord neuropil meshes.
 Brain (frontal view) left, nerve cord (ventral view) right, each in its own rotation; a single
 frontal projection stacks the nerve cord behind the brain.
 
-(c) Ground truth covers the major cell classes in both connectomes. Annotated cell bodies per
+(C) Ground truth covers the major cell classes in both connectomes. Annotated cell bodies per
 super class, as a population pyramid: FAFB extends left, BANC right, class names shared in the
 center. FAFB n = 46, BANC n = 46; in each dataset, the cutouts of the five cross-validation
 test folds. 'unannotated' are ground-truth somata with no super class in the meta. Bars are the
 PERCENTAGE of that dataset's ground truth, mirrored about zero so the two sides are directly
 comparable.
 
-(d) An independent sparse review of the detector's own output, in both connectomes: one image
-per neuron for FAFB and BANC neurons sampled across the whole range of the somatic DCV score
+(D) An independent sparse review of the detector's own output, in both connectomes: one image
+per neuron for FAFB and BANC neurons sampled across the whole range of the cell body DCV score
 (the BANC sample matched to the FAFB one on cell type and side), judged by eye against a single
-question -- does this soma contain dense core vesicles? Bars are the SHARE of the reviewer's
-calls in each 5-percentile bin of the score -- each neuron's percentile among all scored somata
-of its own connectome on the current density -- so every bin runs to 100% and the two samples
-compare despite their different sizes; gold-brown, dense core vesicles seen; gray, none;
-dashed, the first bin in which the reviewer saw them more often than not. Unlike the ground
-truth, these neurons were sampled from the detector's output AFTER training and were never used
-to fit it, so the panel measures what the score means on the population rather than the model's
-fit to its labels. FAFB: 999 reviewed, DCVs present in 195 (19.5%); first majority-yes bin, the
-85-89 percentile. BANC: 914 reviewed, DCVs present in 265 (29.0%); first majority-yes bin, the
-75-79 percentile.
+question -- does this cell body contain dense core vesicles? Bars are the SHARE of the
+reviewer's calls in each 5-percentile bin of the score -- each neuron's percentile among all
+scored cell bodies of its own connectome on the current density -- so every bin runs to 100%
+and the two samples compare despite their different sizes; gold-brown, dense core vesicles
+seen; gray, none; dashed, the first bin in which the reviewer saw them more often than not.
+Unlike the ground truth, these neurons were sampled from the detector's output AFTER training
+and were never used to fit it, so the panel measures what the score means on the population
+rather than the model's fit to its labels. FAFB: 999 reviewed, DCVs present in 195 (19.5%);
+first majority-yes bin, the 85-89 percentile. BANC: 914 reviewed, DCVs present in 265 (29.0%);
+first majority-yes bin, the 75-79 percentile.
 
-(e) The one ROC the data supports: somatic DCV density against the reviewer's Yes/No on the
-FAFB review in (d). Every other separation in this paper is measured against cell types with NO
+(E) The one ROC the data supports: cell body DCV density against the reviewer's Yes/No on the
+FAFB review in (D). Every other separation in this paper is measured against cell types with NO
 published peptide evidence, which means unlabeled, not negative; this curve has real positives
 AND real negatives. Gray, per neuron; black, per cell type (types with at least two reviewed
 neurons, called positive when at least half were Yes) -- the unit the threshold is applied at.
 Open circles mark where the paper's DCV-rich cut falls on each curve (the larger, per cell
 type). n = 990 neurons and 121 cell types.
 
-(f) Dense core vesicles in whole cell bodies and terminals, at low and high power. Raw EM, one
+(F) Dense core vesicles in whole cell bodies and terminals, at low and high power. Raw EM, one
 section per field, no detection overlay. Top: a whole cell body, 18 um across (16 nm per
 pixel); white box, the region shown below at 8 nm per pixel (2.4 um across). Cells:
 insulin-producing cell (m_NSC_DILP, FAFB); DGI (DGI, FAFB); DH44 neurosecretory cell
@@ -64,13 +64,13 @@ neuropil (4 x 2 um, 8 nm per pixel), at its densest clusters of detections away 
 body; cards give the distance: DGI, 60 µm from cell body (DGI, FAFB); DGI, 250 µm (DGI, FAFB);
 DGI, 165 µm (DGI, FAFB); DGI, 216 µm (DGI, FAFB). Scale bars 2 um and 500 nm.
 
-(g) The lumen of BANC somatic DCVs is darker than the cytoplasm around them. P(a lumen pixel,
+(G) The lumen of BANC somatic DCVs is darker than the cytoplasm around them. P(a lumen pixel,
 >= 12 nm inside the boundary so the membrane is excluded, is darker than a pixel 8-32 nm
 outside it); dashed, a disc of the detection's diameter; gray, the same mask moved onto
 vesicle-free cytoplasm.
 
-(h) Detection cores are darker than their surround in every DCV percentile bracket of both
-connectomes. Every soma detection (best plane): core (the mask eroded, sparing most of the
-membrane) / mean of the adjacent ring; median and IQR per soma DCV percentile bracket.
+(H) Detection cores are darker than their surround in every DCV percentile bracket of both
+connectomes. Every cell body detection (best plane): core (the mask eroded, sparing most of the
+membrane) / mean of the adjacent ring; median and IQR per cell body DCV percentile bracket.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

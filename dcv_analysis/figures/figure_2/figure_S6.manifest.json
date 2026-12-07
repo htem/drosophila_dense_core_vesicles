@@ -1,0 +1,31 @@
+{
+ "page": "figures/figure_2/figure_S6",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-06T20:50:26",
+ "evidence": "assembled",
+ "assets": {
+  "figures/figure_1/links/soma_dcv_vs_neurotransmitter_concordant_banc_main.pdf": "568cbd112763ce656e51db13fb4f3739",
+  "figures/figure_1/links/soma_dcv_split_separation_combined_main.pdf": "dae28336440551178dc781ee976181f3",
+  "figures/figure_1/links/soma_dcv_split_pair_cosine_combined_main.pdf": "300488284baf0c55cf919daa14fa5f2c",
+  "figures/figure_1/links/cell_rule_calibration_combined_main.pdf": "0cfd1467d1e2c1e3353a78dd0c112fb3",
+  "figures/figure_1/links/soma_dcv_rich_by_region_combined_main.pdf": "9ad56afd336532acf620222e52c8ee8d",
+  "figures/figure_1/links/rule_candidates_by_region_main.pdf": "64039ce7df446c4351df6a8f7b8cb626",
+  "figures/figure_1/links/np_machinery_prevalence_combined_main.pdf": "877259c6ed2acc5f5dc9ba59b7132dbc",
+  "figures/figure_1/links/np_rich_stage_trajectory_singlecell_stages_main.pdf": "3042e46b1b333ea16e7bd77dae482c89",
+  "figures/figure_1/links/birthtime_peptide_score_singlecell_main.pdf": "bf2125c1f1f654a59a39acecee1f652d",
+  "figures/figure_1/links/np_genes_per_neuron_singlecell_main.pdf": "ef3afcf674aee4e00b6c4d657fbbc472"
+ },
+ "slot_check": {
+  "birthtime_peptide_score_singlecell": "declared 1.427 in, placed 1.427 in",
+  "cell_rule_calibration_combined": "declared 3.425 in, placed 3.425 in",
+  "np_genes_per_neuron_singlecell": "declared 1.427 in, placed 1.427 in",
+  "np_machinery_prevalence_combined": "declared 2.283 in, placed 2.283 in",
+  "np_rich_stage_trajectory_singlecell_stages": "declared 1.712 in, placed 1.712 in",
+  "rule_candidates_by_region": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_rich_by_region_combined": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_split_pair_cosine_combined": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_split_separation_combined": "declared 3.425 in, placed 3.425 in",
+  "soma_dcv_vs_neurotransmitter_concordant_banc": "declared 6.850 in, placed 6.850 in"
+ }
+}

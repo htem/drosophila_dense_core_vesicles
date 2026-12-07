@@ -1,8 +1,8 @@
 ---
 filename: banc_888_soma_dcv_assignments_v2_merged.parquet
-size_bytes: null
-size_human: 1.36 GB
-md5: null
+size_bytes: 1355761692
+size_human: 1.4 GB
+md5: e5bb8f7b0ffbf2d33c767dc25be2592c
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet

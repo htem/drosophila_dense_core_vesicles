@@ -1,0 +1,54 @@
+{
+ "dataset": "fafb",
+ "whole_cell_detections": 211439033,
+ "by_kind": {
+  "neuron": {
+   "n": 211438789,
+   "share": 1.0,
+   "voxel_share": 0.99998
+  },
+  "background": {
+   "n": 140,
+   "share": 0.0,
+   "voxel_share": 1e-05
+  },
+  "other_segment": {
+   "n": 104,
+   "share": 0.0,
+   "voxel_share": 1e-05
+  }
+ },
+ "orphan_segments": 102,
+ "orphan_segments_holding_1_detection": 100,
+ "detections_in_single_detection_orphans": 100,
+ "orphan_detections_per_segment_quantiles": {
+  "0.5": 1.0,
+  "0.9": 1.0,
+  "0.99": 1.9899999999999949
+ },
+ "cell_body_detections": 47041894,
+ "cell_body_ids_found_in_whole_cell_export": 0.90159,
+ "cell_body_by_kind": {
+  "own_neuron": {
+   "n": 44351167,
+   "share": 0.9428
+  },
+  "other_segment": {
+   "n": 1334135,
+   "share": 0.02836
+  },
+  "other_neuron": {
+   "n": 1293738,
+   "share": 0.0275
+  },
+  "root_0": {
+   "n": 62854,
+   "share": 0.00134
+  }
+ },
+ "neurons_cell_body_count_above_whole_cell": 2398,
+ "of_those_own_only_at_or_below": 1572,
+ "neurons_with_cell_body_detections": 111045,
+ "median_share_of_cell_body_detections_not_own": 0.035796766743648956,
+ "p90_share_of_cell_body_detections_not_own": 0.125
+}

@@ -28,7 +28,7 @@ F7SCG_DIR   <- "data/derived"
 F7SCG_NULL  <- file.path(F7SCG_DIR, "influence/scg_shift_alignment_null.csv")
 F7SCG_BYSCG <- file.path(F7SCG_DIR, "influence/scg_shift_by_scg.csv")
 F7SCG_STATS <- file.path(F7SCG_DIR, "influence/scg_shift_stats.csv")
-F7SCG_N     <- 35L                                   # SCGs in the Figure 7 BANC model; the panel is not drawn for any other count
+F7SCG_N     <- 35L                                   # SCGs in the BANC model; the panel is not drawn for any other count
 # The four SCGs the Results name. Each is drawn as "Cn <name>" with the name exactly as in data/derived/clusters/cluster_names.csv
 # (read through scg_shift_by_scg.csv, and checked against the CSV in f7scg_read()), never a hand-shortened form.
 F7SCG_NAMED <- c("C32", "C8", "C2", "C1")
@@ -122,10 +122,10 @@ plot_f7scg_alignment <- function(d = f7scg_read()) {
 
 #' Build `f7scg_alignment` and its stats sidecar.
 #' @param fig output figure directory; where assemble_manuscript.R reads it (figure_7).
-#' @param slot_in width of the panel's cell on the page (S20: 4 of 12 columns, the last row beside panel h).
-#' @param h_main saved height of the page asset (in). 1.95 / 0.625, the height S20h is saved at, so the last row's two
-#'   panels share one height.
-build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", slot_in = 4 / 12 * PAGE_W, h_main = 1.95 / 0.625) {
+#' @param slot_in width of the panel's cell on the page (4 of 12 columns, the last row beside f7sens_effects).
+#' @param h_main saved height of the page asset (in). 1.6 / 0.625, the height f7sens_effects is saved at, so the last
+#'   row's two panels share one height.
+build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", slot_in = 4 / 12 * PAGE_W, h_main = 1.6 / 0.625) {
   d <- f7scg_read(); m <- d$m; s <- d$s
   save_panel(plot_f7scg_alignment(d), name, w = house_w(slot_in), h = 4.6, fig = fig, h_main = h_main)
   write_stat_sidecar(
@@ -134,7 +134,7 @@ build_f7scg_alignment <- function(fig = "figure_7", name = "f7scg_alignment", sl
     c(sprintf("Model: BANC, gain x1.34 at the partners of each of %d shared connectivity groups (SCGs; drawn as C1-C%d) of DCV-rich cell types.", s$n, s$n),
       sprintf("Per SCG: Spearman rho over %d sensory body parts between input specificity (a sense's share of the SCG's own sensory input minus its mean share over SCGs) and the mean shift in that sense's share of drive over %d target groups (percentage points, centred per sense over SCGs).",
               s$n_senses, s$n_targets),
-      "Efferent rule (rule 17b): the flow table is Figure 7e's (neuromod_cluster_sensory_effector_flow_unsigned_sil.csv), in which efferent member neurons are not sources; counts in the f7ce_realloc sidecar.",
+      "Efferent rule (rule 17b): the flow table is that of f7ce_realloc (neuromod_cluster_sensory_effector_flow_unsigned_sil.csv), in which efferent member neurons are not sources; counts in the f7ce_realloc sidecar.",
       sprintf("Points (matched, an SCG's inputs against its own shifts): n = %d; median rho %.4f; range %.4f to %.4f; %d of %d positive.",
               s$n, s$med, min(m$rho), max(m$rho), s$n_pos, s$n),
       sprintf("Band and dashed line (mismatched, one SCG's inputs against another's shifts): n = %s ordered pairs; 5th percentile %.4f, median %.4f, 95th percentile %.4f.",

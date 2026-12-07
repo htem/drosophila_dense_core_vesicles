@@ -714,7 +714,7 @@ CAG_WIN_PAD <- 0.02   # isotropic pad, as a fraction of the window's longer side
             breaks_in[2], "), so all ", length(.dv), " scored neurons land in ONE color ",
             "bin and the tile draws in a single color. The breaks are a DCV **COUNT** per ",
             "neuron -- the observed maximum here is ", signif(max(.dv), 3), ", which is the ",
-            "range of a soma DCV DENSITY. Pass `banc_soma_dcv_count`, not ",
+            "range of a cell body DCV DENSITY. Pass `banc_soma_dcv_count`, not ",
             "`banc_soma_dcv_density`.", call. = FALSE)
   # And the same check at the other end. The warning above catches a density
   # handed to a count scale; it does not catch a pool whose counts simply run higher than the
@@ -785,7 +785,7 @@ CAG_WIN_PAD <- 0.02   # isotropic pad, as a fraction of the window's longer side
 
   # The label is the cluster, not a list of four names. The names went with the colour key they
   # belonged to; what a reader needs on a tile showing everything is which cluster it is and how
-  # much is in it. The full membership is Supplemental Data 4, which is where a list of ninety
+  # much is in it. The full membership is Table S5, which is where a list of ninety
   # cell types can actually be read.
   # The wrap width follows the column count. 22 is calibrated against a 5-column gallery's
   # 2.19 in tile; at narrower tiles 22 characters no longer fit and names are clipped mid-word.
@@ -965,7 +965,7 @@ CAG_WIN_PAD <- 0.02   # isotropic pad, as a fraction of the window's longer side
         # afferents; it has none measured, which is a different statement.
         out$afferent_brain <- list(ds = "fafb", vnc = FALSE, pick = pk,
                              head = "afferent, central brain\nnot in the embedding",   # "central brain" beside nerve cord, the house region names
-                             sub  = "DCV rank axonal, not somatic")
+                             sub  = "DCV rank axonal, not cell body")
       else warning("cluster anatomy: no DCV-rich afferent type has a sided neuron -- tile OMITTED.",
                    call. = FALSE)
     }
@@ -1345,8 +1345,8 @@ build_cluster_anatomy_gallery <- function() {
           "clusters. EVERY cell type with both a left and a right copy is drawn, one neuron per",
           "side, so no member of the embedding is left off the page. Neurons are gray; the amber",
           "dots are their whole-cell NP-DCV detections, a uniform random subsample of at most 2,500 per tile. The afferent",
-          "tile carries axonal detections, its somata being outside the volume. Color does not",
-          "encode cell type, whose full membership is Supplemental Data 4."),
+          "tile carries axonal detections, its cell bodies being outside the volume. Color does not",
+          "encode cell type, whose full membership is Table S5."),
         "Clusters from the joint connectivity embedding (figure 5b)."),
       theme = theme_house())
   # the saved height is the sum of the measured row heights, not rows x a constant --

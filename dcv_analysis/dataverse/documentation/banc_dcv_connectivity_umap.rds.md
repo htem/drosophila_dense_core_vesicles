@@ -50,4 +50,4 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 
 ## Notes
 
-- Its clusters are not the 35 clusters of `supplemental_data_file_4.csv`. Numbers here do not correspond.
+- Its clusters are not the 35 clusters of `table_s5_shared_connectivity_groups.csv`. Numbers here do not correspond.

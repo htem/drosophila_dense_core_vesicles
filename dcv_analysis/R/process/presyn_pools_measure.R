@@ -22,14 +22,18 @@
 #
 # STAGES
 #   cohort  (local; needs fafb.meta, banc.dcv)  Rscript R/process/presyn_pools_measure.R cohort
-#           -> data/derived/presynapse/presyn_pools_cohort.csv. ONE RULE in both datasets: every neuron of a soma DCV-rich CELL TYPE
+#           -> data/derived/presynapse/presyn_pools_cohort_candidates.csv (every neuron of a DCV-rich cell type, + FAFB in_fig3;
+#           no NP floor).
+#   cohort_floor (O2, base R)  Rscript R/process/presyn_pools_measure.R cohort_floor
+#           -> data/derived/presynapse/presyn_pools_cohort.csv, from the candidates and the active NP-DCV call's counts.
+#           ONE RULE in both datasets: every neuron of a soma DCV-rich CELL TYPE
 #           (connectivity types `_[a-z]` pooled; median soma DCV density over the type's neurons > the dataset's
-#           threshold in data/thresholds/peptidergic_threshold.rds, .cxm_dcv_rich's rule) with >= 100 NP-DCVs on the final call
+#           threshold in data/thresholds/peptidergic_threshold.rds, .cxm_dcv_rich's rule) with >= 100 NP-DCVs on the triage call
 #           (data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz; the a5 DCV floor). The >= 20 presynapse floor is
 #           applied in analysis. FAFB rows also carry in_fig3 (member of the figure-3 packet cohort, the a5 cohort of
 #           run_final_20261107; its non-DCV-rich members are kept and flagged so the packet table can validate).
 #   prep    (O2)  Rscript R/process/presyn_pools_measure.R prep <fafb|banc> -> $F3R_WORK/<ds>_{det,pre}.parquet: the
-#           cohort's NP-DCV positions (FAFB: per-detection export x final NP flags; BANC: the final run's NP-only
+#           cohort's NP-DCV positions (FAFB: per-detection export x the triage NP flags; BANC: the NP-only
 #           per-section table reduced to its is_rep_subpixel rows, one per detection) and its
 #           presynapse rows, in nm.
 #   measure (O2)  Rscript R/process/presyn_pools_measure.R measure <ds> <task> <ntask> -> $F3R_WORK/<ds>_rows_<task>.csv
@@ -41,28 +45,29 @@
 #
 # INPUTS (O2 defaults; override with env vars F3R_<DS>_{DET,SYN,SWC})
 #   FAFB NP-DCVs  connectomes/fafb/cell_dcv_v2_20261027/fafb_783_cell_dcv_v2_detections.parquet (pinned export, one row per
-#                 detection) x is_np of $DCV_SSL_DATA1/fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet
-#                 (the final NP call; the same flags the figure-3 final run cut its NP tables and a5 cache from)
-#   BANC NP-DCVs  $DCV_SSL_DATA1/fig3_np_rebuild/run_final_20261107/np/banc_888_cell_dcv_v2.parquet (per section)
+#                 detection) x is_np of np_dcv_flags("fafb") (the triage NP-DCV call, settings/np_dcv_source.csv)
+#   BANC NP-DCVs  np_dcv_table("banc"): the NP-only per-section table cut from np_dcv_flags("banc")
+#   Under a partial NP source (triage_t1) cohort neurons whose DCVs are not all called are dropped, with a warning.
 #   FAFB synapses data/fafb/fafb_783_synapses.parquet; BANC banc_888_synapses_v3_enriched.parquet
 #   SWC           FAFB data/fafb/swc_cache/<id>.swc; BANC banc_banc_space_split_swc/<id>_split.swc (nm)
 
 source("R/startup/o2_paths.R")   # dcv_o2_path(): O2 copy, else the public copy
+source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
 args <- commandArgs(TRUE)
 stage <- if (length(args)) args[1] else ""
 
 D1   <- dcv_o2_root()
-RF   <- dcv_o2_path("fig3_np_rebuild", "run_final_20261107")
+RF   <- dcv_o2_path("fig3_np_rebuild", "run_final_20261107")   # wt/ only (synapses, SWC cache): not NP-dependent
 WORK <- Sys.getenv("F3R_WORK", "f3r_work")
 COHORT <- Sys.getenv("F3R_COHORT", "data/derived/presynapse/presyn_pools_cohort.csv")
 CFG <- list(
   fafb = list(det = Sys.getenv("F3R_FAFB_DET",
                  dcv_connectome_path("fafb/cell_dcv_v2_20261027/fafb_783_cell_dcv_v2_detections.parquet")),
               flags = Sys.getenv("F3R_FAFB_FLAGS",
-                 dcv_o2_path("fig2_step1", "flags", "detection_np_flag_fig3final_fafbcellcore3.parquet")),
+                 np_dcv_flags("fafb")),
               syn = Sys.getenv("F3R_FAFB_SYN", file.path(RF, "wt", "data", "fafb", "fafb_783_synapses.parquet")),
               swc = Sys.getenv("F3R_FAFB_SWC", file.path(RF, "wt", "data", "fafb", "swc_cache")), swc_name = "%s.swc"),
-  banc = list(det = Sys.getenv("F3R_BANC_DET", file.path(RF, "np", "banc_888_cell_dcv_v2.parquet")),
+  banc = list(det = Sys.getenv("F3R_BANC_DET", np_dcv_table("banc")),
               syn = Sys.getenv("F3R_BANC_SYN",
                      dcv_connectome_path("banc/banc_888/banc_888_synapses_v3_enriched.parquet")),
               swc = Sys.getenv("F3R_BANC_SWC",
@@ -74,6 +79,36 @@ COMPS <- list(pnl = c(4L, 7L), axon = 2L, dendrite = 3L, arbour = c(2L, 3L, 4L, 
 BANC_SYN_VOX <- c(16, 16, 45)
 
 # ------------------------------------------------------------------------------------------------------------- cohort
+COHORT_CAND <- Sys.getenv("F3R_COHORT_CAND", "data/derived/presynapse/presyn_pools_cohort_candidates.csv")
+# the cohort rule's NP floor: >= 100 NP-DCVs (np_dcv_count_cable_per_neuron.csv.gz, the active NP-DCV call); FAFB in_fig3
+# rows are kept whatever their count (flagged). Base R, so stage cohort_floor runs on O2 without the project startup.
+.cohort_floor <- function(cand, np) {
+  np$dataset <- tolower(np$dataset)
+  cand$n_np <- np$n_np[match(paste(cand$dataset, cand$id), paste(np$dataset, np$id))]
+  if ("complete" %in% names(np)) {
+    cand$n_np_complete <- as.logical(np$complete[match(paste(cand$dataset, cand$id), paste(np$dataset, np$id))])
+    est <- sum(!is.na(cand$n_np) & cand$n_np >= 100 & cand$n_np_complete %in% FALSE)
+    if (est) warning(sprintf("pools cohort: %d neurons pass the 100 NP-DCV floor on an ESTIMATED count (partial NP source; ",
+                             est), "not every DCV called): kept, flagged n_np_complete FALSE; prep drops them", call. = FALSE)
+  }
+  keep <- (cand$dcv_rich_type %in% TRUE & !is.na(cand$n_np) & cand$n_np >= 100) | (cand$in_fig3 %in% TRUE)
+  out <- cand[keep, ]
+  first <- c("dataset", "id", "cell_type", "cell_type_raw", "fafb_cell_type", "side", "super_class", "flow", "n_np")
+  out[, c(first, setdiff(names(out), first))]
+}
+
+if (stage == "cohort_floor") {   # O2: candidates x the active call's NP-DCV counts -> COHORT
+  cand <- utils::read.csv(COHORT_CAND, colClasses = c(id = "character"), stringsAsFactors = FALSE)
+  np <- utils::read.csv(gzfile(Sys.getenv("F3R_NP_COUNTS", "data/derived/presynapse/np_dcv_count_cable_per_neuron.csv.gz")),
+                        colClasses = c(id = "character"), stringsAsFactors = FALSE)
+  out <- .cohort_floor(cand, np)
+  utils::write.csv(out, COHORT, row.names = FALSE)
+  message(sprintf("pools cohort_floor (%s): FAFB %d neurons (%d types), BANC %d neurons (%d types) -> %s", np_dcv_vintage(),
+                  sum(out$dataset == "fafb" & out$dcv_rich_type), length(unique(out$cell_type[out$dataset == "fafb"])),
+                  sum(out$dataset == "banc"), length(unique(out$cell_type[out$dataset == "banc"])), COHORT))
+  quit(save = "no")
+}
+
 if (stage == "cohort") {
   suppressMessages(source("R/startup/load_light.R"))
   thr <- readRDS("data/thresholds/peptidergic_threshold.rds")
@@ -99,7 +134,7 @@ if (stage == "cohort") {
   npf <- np[np$dataset == "FAFB", c("id", "n_np")]
   fa <- fm |> dplyr::left_join(fr, by = "ctype") |> dplyr::left_join(npf, by = "id") |>
     dplyr::mutate(in_fig3 = id %in% unique(pc$root_783)) |>
-    dplyr::filter((dcv_rich_type & !is.na(n_np) & n_np >= 100) | in_fig3) |>
+    dplyr::filter(dcv_rich_type | in_fig3) |>
     dplyr::transmute(dataset = "fafb", id, cell_type = ctype, cell_type_raw = cell_type, fafb_cell_type = ctype,
                      side, super_class, flow, n_np, type_soma_density, type_n, dcv_rich_type, in_fig3)
   bm <- banc.dcv |> dplyr::filter(!is.na(banc_888_id), banc_888_id != "") |>
@@ -108,12 +143,18 @@ if (stage == "cohort") {
   br <- rich_call(bm, .rb$col, .rb$cut)
   npb <- np[np$dataset == "BANC", c("id", "n_np")]
   ba <- bm |> dplyr::left_join(br, by = "ctype") |> dplyr::filter(dcv_rich_type) |>
-    dplyr::inner_join(npb, by = "id") |> dplyr::filter(n_np >= 100) |>
+    dplyr::left_join(npb, by = "id") |>
     dplyr::distinct(id, .keep_all = TRUE) |>
     dplyr::transmute(dataset = "banc", id, cell_type = ctype, cell_type_raw = cell_type,
                      fafb_cell_type = pool(fafb_cell_type), side, super_class, flow, n_np,
                      type_soma_density, type_n, dcv_rich_type, in_fig3 = FALSE)
-  out <- dplyr::bind_rows(fa, ba)
+  # CANDIDATES: every neuron of a DCV-rich cell type (+ FAFB in_fig3), any n_np. The NP floor is
+  # applied by .cohort_floor(), here and in stage cohort_floor on O2 once the NP-DCV counts of a new call exist, so the
+  # cohort follows the NP-DCV call without a laptop round trip (the soma DCV-rich call does not depend on it).
+  cand <- dplyr::bind_rows(fa, ba)
+  utils::write.csv(dplyr::select(cand, -n_np), COHORT_CAND, row.names = FALSE)
+  out <- .cohort_floor(cand, np)
+  fa <- out[out$dataset == "fafb", ]; ba <- out[out$dataset == "banc", ]
   utils::write.csv(out, COHORT, row.names = FALSE)
   message(sprintf(paste("f3r cohort: FAFB %d neurons by the rule (%d types), of which %d in the figure-3 cohort;",
                         "%d figure-3 neurons NOT of a DCV-rich cell type (kept, flagged); BANC %d neurons (%d types)"),
@@ -155,25 +196,31 @@ stream_filter <- function(path, cols, id_col, ids, extra = NULL, int64_cols = ch
 
 if (stage == "prep") {
   ds <- args[2]; cf <- CFG[[ds]]; ids <- cohort_ids(ds)
+  cr <- np_dcv_complete_roots(ds)
+  if (!is.null(cr) && any(!ids %in% cr)) {
+    warning(sprintf("prep %s: %d of %d cohort neurons have only a sampled triage call (NP-DCV source %s): DROPPED",
+                    ds, sum(!ids %in% cr), length(ids), np_dcv_source()), call. = FALSE, immediate. = TRUE)
+    ids <- ids[ids %in% cr]
+  }
+  if (ds == "banc" && !nzchar(Sys.getenv("F3R_BANC_DET"))) np_dcv_check_table("banc")
   message(sprintf("prep %s: %d cohort neurons", ds, length(ids)))
   if (ds == "fafb") {
-    # FAFB: the 10-27 per-detection export (one row per detection) restricted to the FINAL NP call, i.e. the group ids
-    # flagged is_np in fig2_step1/flags/detection_np_flag_fig3final_fafbcellcore3.parquet -- the flag table the
-    # figure-3 final run's NP tables were cut from (np/*.counts.json of run_final_20261107).
+    # FAFB: the pinned per-detection export (one row per detection) restricted to the triage NP-DCV call, i.e. the
+    # group ids flagged is_np in np_dcv_flags("fafb") (settings/np_dcv_source.csv).
     fl <- stream_filter(cf$flags, c("root_id", "group_id", "is_np"), "root_id", ids,
                         extra = function(d) d[is_np == TRUE], int64_cols = "group_id")
     det <- stream_filter(cf$det, c("group_id", "root_783", "x", "y", "z"), "root_783", ids, int64_cols = "group_id")
     n_all <- nrow(det)
     det <- det[unique(fl[, .(group_id)]), on = "group_id", nomatch = NULL]   # data.table joins integer64 natively
-    message(sprintf("  FAFB: %s detections of cohort roots, %s NP on the final call (%.1f%%)",
+    message(sprintf("  FAFB: %s detections of cohort roots, %s NP on the triage call (%.1f%%)",
                     format(n_all, big.mark = ","), format(nrow(det), big.mark = ","), 100 * nrow(det) / n_all))
     det <- det[, .(root = root_783, x, y, z)]
     pre <- stream_filter(cf$syn, c("pre", "x", "y", "z"), "pre", ids)
     data.table::setnames(pre, "pre", "root")
   } else {
-    # BANC: the final run's NP-only per-SECTION table, reduced to one row per detection by its is_rep_subpixel section
-    # (root and position). The table run_final_20261107 cut from the PLAIN export has only is_rep (the 16 nm widest
-    # section): cell_dcv_rep_column() then falls back to it and warns; regenerate the NP table from the sub-pixel export.
+    # BANC: the NP-only per-SECTION table, reduced to one row per detection by its is_rep_subpixel section (root and
+    # position). A table cut from the PLAIN export has only is_rep (the 16 nm widest section): cell_dcv_rep_column()
+    # then falls back to it and warns.
     rep_col <- cell_dcv_rep_column(names(arrow::ParquetFileReader$create(cf$det)$GetSchema()), cf$det)
     det <- stream_filter(cf$det, c("root_id", rep_col, "global_x_nm", "global_y_nm", "global_z_nm"), "root_id", ids,
                          extra = function(d) d[get(rep_col) == TRUE])
@@ -198,7 +245,7 @@ read_swc <- function(path) {
   l <- readLines(path, warn = FALSE)
   l <- l[!grepl("^\\s*#", l) & nzchar(trimws(l))]
   w <- data.table::fread(text = l, header = FALSE)
-  w <- w[, 1:7]; data.table::setnames(w, c("node", "lab", "x", "y", "z", "r", "par"))
+  w <- w[, 1:7]; data.table::setnames(w, c("node", "lab", "x", "y", "z", "r", "par")); w <- swc_prune_table(w)
   pi <- match(w$par, w$node)
   root <- which(is.na(pi))
   if (length(root) != 1) stop(length(root), " roots")
@@ -361,12 +408,12 @@ if (stage == "merge") {
                                      data.table::fread, colClasses = c(id = "character")), fill = TRUE)
   m <- merge(rw, st, by = "id", all.x = TRUE)
   m[, dataset := ds]
-  data.table::fwrite(m, file.path(WORK, sprintf("presynapse/presyn_pools_measures_%s.csv.gz", ds)))
+  data.table::fwrite(m, file.path(WORK, sprintf("presyn_pools_measures_%s.csv.gz", ds)))
   data.table::fwrite(st, file.path(WORK, sprintf("presyn_pools_status_%s.csv", ds)))
   sr <- data.table::rbindlist(lapply(Sys.glob(file.path(WORK, sprintf("%s_strata_*.csv", ds))),
                                      data.table::fread, colClasses = c(id = "character")), fill = TRUE)
   sr[, dataset := ds]
-  data.table::fwrite(sr, file.path(WORK, sprintf("presynapse/presyn_pools_strata_%s.csv.gz", ds)))
+  data.table::fwrite(sr, file.path(WORK, sprintf("presyn_pools_strata_%s.csv.gz", ds)))
   message(sprintf("merge %s: %d neurons, status: %s", ds, nrow(st),
                   paste(names(table(sub(":.*", "", st$status))), table(sub(":.*", "", st$status)), collapse = "; ")))
   quit(save = "no")

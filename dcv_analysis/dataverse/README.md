@@ -13,8 +13,10 @@ who wants the data should start at [`../README.md`](../README.md), section "Gett
 | `stage.py` | Resolve and measure every row; with no `--dry-run`, copy into a staging dir outside the repo. |
 | `describe.py` | Per-file docs (`documentation/<file>.md`), folder READMEs, `dataset_metadata.json`. Manifest `notes` are internal and do not reach these. |
 | `validate.py` | Checks the manifest, the sources, id types, the release tag, the staged bytes, agreement with `data/sources/data_sources.csv`, and that named producers exist. |
-| `upload.py` | Dataverse native API upload. Dry run unless `--execute`. Never publishes. |
-| `dataset_metadata.yaml` | Title, authors, contact, keywords, licence, related publication (PLACEHOLDERs to fill). |
+| `upload.py` | Dataverse native API upload: adds what the draft lacks. Dry run unless `--execute`. Never publishes. |
+| `revise.py` | Changes files already in a draft from a plan table: rename and re-describe (`--relabel`), new bytes in place (`--replace`), delete (`--remove`), and a check of the draft against the plan (`--verify`). Dry run unless `--execute`. Never publishes. |
+| `figure_files.py` | The table "From a figure to its files" of `deposit_root/README.md`, from the page manifests, `figures/panel_producers.tsv` and `data/PROVENANCE.tsv`. |
+| `dataset_metadata.yaml` | Title, authors, contributors, contact, keywords, licence, related publication. |
 | `dataset_description.md` | The dataset-level description text (light HTML, no em dashes). |
 
 Generated, and fine to commit once they exist: `documentation/*.md`, `dataset_metadata.json`,
@@ -54,7 +56,7 @@ rows are staged, documented and uploaded; `--include-hold` adds HOLD rows to sta
 |---|---|---|
 | `repo` | a path relative to the repo root (a trailing `/` = directory) | the working tree, or `git show TAG:path` with `--release-tag` |
 | `gcs` | a `gs://` object or prefix | gcsfs with application-default credentials; size and md5 from object metadata |
-| `o2` | an O2 path; `$DCV_SSL_DATA1` expands to its O2 value | measured only when run on O2; from a laptop it is REMOTE_UNVERIFIED |
+| `o2` | a cluster path written with a variable (`$DCV_SSL_DATA1`, `$DCV_DETECTOR_ROOT`, `$DCV_MITO_ARCHIVE`), which must be set in the shell that runs the tools | measured only when run on the cluster; from a laptop it is REMOTE_UNVERIFIED |
 | `local_key` | `<key>:<relative path>`, e.g. `allen_root:allen_percell_brain.csv.gz` | `DCV_<KEY>` env var, then `data/private/paths.csv`, as R's `dcv_path()` does |
 | `cite` | a DOI, URL or accession | not resolved |
 
@@ -95,6 +97,23 @@ python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --execute --only 
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --execute
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --verify            # md5 audit
 ```
+
+## A new version of a published deposit
+
+A published deposit changes through its draft. `upload.py` only adds, so the other changes go through `revise.py`
+and a plan table with one row per file of the next version (`directory_label`, `file_name`, `new_file_name`, `action`,
+`description`, `md5`; `action` is keep, replace, add or remove):
+
+```bash
+python3 dataverse/revise.py PLAN.tsv --relabel [--execute]                    # names and descriptions, metadata only
+python3 dataverse/revise.py PLAN.tsv --replace --stage-dir DIR [--execute]    # new bytes, direct S3, registered on the old file
+python3 dataverse/upload.py --stage-dir DIR [--execute]                       # adds
+python3 dataverse/revise.py PLAN.tsv --remove [--execute]                     # leaves the draft; stays in published versions
+python3 dataverse/revise.py PLAN.tsv --verify                                 # the draft against the plan
+```
+
+Relabel before adding, or `upload.py` takes a renamed file for a missing one. `--release-tag` of `stage.py` and
+`validate.py` takes a tag, a branch or a commit.
 
 ## Upload hazards and how the tools handle them
 

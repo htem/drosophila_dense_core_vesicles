@@ -1,10 +1,10 @@
-Dense-core check across DCV percentile, every soma detection (corpus mode, KMD's core)
-----------------------------------------------------------------------------------------
-Date: 2026-11-04 14:18:46
+Dense-core check across DCV percentile, every cell body detection (corpus mode, KMD's core)
+-------------------------------------------------------------------------------------------
+Date: 2026-12-06 20:24:54
 
 FAFB: 43,643,934 vesicles with a core, 92.8% of cores darker than their ring
 BANC: 68,706,283 vesicles with a core, 77.2% of cores darker than their ring
-Source: data/dcv_new/dense_core_corpus_{fafb,banc}_hist.csv (o2/scripts/dense_core_check.py --corpus)
+Source: data/derived/dcv_appearance/dense_core_corpus_{fafb,banc}_hist.csv (o2/scripts/dense_core_check.py --corpus)
 
 |dataset |bracket |        n|    q25|    q50|    q75| frac_darker|
 |:-------|:-------|--------:|------:|------:|------:|-----------:|

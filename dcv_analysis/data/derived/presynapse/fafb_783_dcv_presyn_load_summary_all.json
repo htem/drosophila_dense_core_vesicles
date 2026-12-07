@@ -6,10 +6,10 @@
     "statement": "Neurons with < 5 own DCV detections are EXCLUDED. This floor is load-bearing: a neuron with almost no vesicles anywhere would otherwise manufacture a false 'DCV-free dendrite'."
   },
   "n_neurons_in_set": 78529,
-  "n_neurons_processed": 78506,
-  "n_neurons_skipped_few_dcv": 23,
-  "n_neurons_with_zero_dcv": 2,
-  "n_synapses": 39908382,
+  "n_neurons_processed": 78509,
+  "n_neurons_skipped_few_dcv": 20,
+  "n_neurons_with_zero_dcv": 3,
+  "n_synapses": 39909281,
   "lambdas_nm": [
     250
   ],
@@ -18,20 +18,20 @@
   "truncation_note": "truncated mass < exp(-12) ~ 6e-6 per vesicle at lambda = 250: negligible",
   "by_compartment": {
     "axon": {
-      "n_neuron_rows": 78506,
-      "n_synapses": 24837151,
-      "pooled_frac_within_200nm": 0.25416,
-      "median_across_neurons_of_frac_within_200nm": 0.15278,
-      "median_across_neurons_of_median_d_nn_nm": 405.8,
-      "median_across_neurons_of_median_load_250": 0.3994
+      "n_neuron_rows": 78509,
+      "n_synapses": 24837533,
+      "pooled_frac_within_200nm": 0.2753,
+      "median_across_neurons_of_frac_within_200nm": 0.19126,
+      "median_across_neurons_of_median_d_nn_nm": 359.1,
+      "median_across_neurons_of_median_load_250": 0.52323
     },
     "dendrite": {
-      "n_neuron_rows": 78506,
-      "n_synapses": 15071231,
-      "pooled_frac_within_200nm": 0.19617,
-      "median_across_neurons_of_frac_within_200nm": 0.11364,
-      "median_across_neurons_of_median_d_nn_nm": 472.9,
-      "median_across_neurons_of_median_load_250": 0.26528
+      "n_neuron_rows": 78509,
+      "n_synapses": 15071748,
+      "pooled_frac_within_200nm": 0.21095,
+      "median_across_neurons_of_frac_within_200nm": 0.13889,
+      "median_across_neurons_of_median_d_nn_nm": 423.4,
+      "median_across_neurons_of_median_load_250": 0.3433
     }
   },
   "null_neuropil_accounting": {
@@ -43,12 +43,12 @@
     "n_shared_rows": 4816,
     "frac_within_200nm_max_abs_diff": 1.1102230246251565e-16,
     "median_d_nn_max_abs_diff_nm": 4.547473508864641e-13,
-    "median_d_nn_max_rel_diff": 3.106893579099279e-16,
-    "median_d_nn_float32_bit_identical_rows": 4658,
+    "median_d_nn_max_rel_diff": 3.12559543067845e-16,
+    "median_d_nn_float32_bit_identical_rows": 4686,
     "median_d_nn_tolerance_rel": 1.1920928955078125e-07,
     "tolerance_note": "median_d_nn is limited by the float32 storage of d_nn shared by both pipelines; the per-synapse d_nn multisets were verified bit-identical against the rich-set cache"
   },
-  "runtime_seconds_this_invocation": 2570.7,
-  "geometry_seconds_all_buckets": 2452.4,
+  "runtime_seconds_this_invocation": 2723.1,
+  "geometry_seconds_all_buckets": 2599.1,
   "resumed_from_checkpoints": false
 }

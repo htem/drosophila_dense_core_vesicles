@@ -13,7 +13,7 @@ invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))  # sidecars keep the multipl
 #   S14 cell_dcv_v3_al_rn_band_split_combined   (14/28) the RN excess split into active-zone / perisynaptic / beyond-1-um load
 #       cell_dcv_v3_al_rn_fold_definitions_combined (12/28) readouts, comparator, whole neuron vs dendrite
 #       cell_dcv_v3_al_rn_fold_partners_combined (9/28) the fold by identified partners at the T-bar
-#       cell_dcv_v3_al_density_combined          (9/28) NP-DCV density by AL class (re-save of the row-4 density panel)
+#       cell_dcv_v3_al_density_combined          (9/28) NP-DCV density by AL class (the row-4 density chart at this slot, with its own sidecar)
 #   /usr/local/bin/Rscript R/figures/al_tbar_load_continuous_panels.R [j k d s]
 # 3-D renders are exempt from the chart functions: theme_void() + house text.
 # =============================================================================
@@ -83,13 +83,13 @@ if ("j" %in% want) {
     stat_summary(fun = stats::median, geom = "crossbar", width = 0.6, linewidth = 0.3, colour = house_col("ink")) +
     house_text(data = tx, aes(grp, y, label = lab, vjust = vj), colour = house_col("ink"), lineheight = 0.9) +
     scale_y_continuous(trans = "log2", breaks = FOLD_BR, labels = .fold_lab(FOLD_BR), expand = expansion(mult = c(0.12, 0.16))) +
-    labs(x = NULL, y = "DCV load: RN T-bars \u00f7 other T-bars", title = "Per PN, receptor-neuron T-bars are loaded more in some PNs and less in more",
+    labs(x = NULL, y = "NP-DCV load: RN T-bars \u00f7 other T-bars", title = "Per PN, receptor-neuron T-bars are loaded more in some PNs and less in more",
          subtitle = "Dendrite, load (\u03bb 250 nm); filled, P < 0.05 by label shuffle; ringed, DM6; bar, median") +
     theme_house(legend = "none") + NOGRID
   save_panel(p, "cell_dcv_v3_al_pn_rn_ratio_combined", w = slot_w(14), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
   ps <- fread(file.path(D, "al_tbar_load_rn_pn_summary.csv"))[!is.na(n_p05)]
   write_stat_sidecar(STUB("cell_dcv_v3_al_pn_rn_ratio_combined"), "S14 v3: per-PN load at receptor-neuron vs other dendritic T-bars (14/28)",
-    c("Load at a T-bar site = sum over the PN's own NP-DCVs (final cut033 call, 256 nearest) of exp(-d / 250 nm), d from the site's medoid presynaptic point.",
+    c("Load at a T-bar site = sum over the PN's own NP-DCVs (256 nearest) of exp(-d / 250 nm), d from the site's medoid presynaptic point.",
       "Within the DENDRITE (split-SWC label; BANC neuropil stand-in for 22 PNs without a split: AL = dendrite): mean load at sites with >= 1 receptor-neuron",
       "(ORN/HRN/TRN) partner over sites with identified partners and no RN partner. PNs with >= 30 AL rows and >= 5 dendritic RN and other sites, split by",
       "uniglomerular / multiglomerular (12 BANC PNs without that class are not drawn; they are in the dataset totals below).",
@@ -114,7 +114,7 @@ if ("k" %in% want) {
   q <- function(d, k) { r <- bt[dataset == d & side == "all" & quantity == k]; .ln("%.2f [%.2f-%.2f]", r$value, r$lo95, r$hi95) }
   write_stat_sidecar(STUB("cell_dcv_v3_al_rn_band_fold_combined"), "Figure 3(k) v3: PN -> RN fold of load (lambda 250 nm), split by the DCV's distance from the T-bar",
     c(.ln("x axis (two lines on the panel): \"%s\" = the fold below; log scale, shared range %.1f-%.1f with (j). y axis: \"DCV distance from T-bar\", rows all / <= 0.2 um / 0.2-1 um / > 1 um.", JK_XLAB_TXT, JK_XLIM[1], JK_XLIM[2]),
-      "Load = sum exp(-d/250 nm) over the PN's 256 nearest own NP-DCVs (final cut033 call), split into DCVs <= 0.2 um (active zone), 0.2-1 um (perisynaptic), > 1 um.",
+      "Load = sum exp(-d/250 nm) over the PN's 256 nearest own NP-DCVs, split into DCVs <= 0.2 um (active zone), 0.2-1 um (perisynaptic), > 1 um.",
       "Fold of each part: mean at dendritic RN-partner T-bar sites over dendritic sites with identified non-RN partners, pooled over PNs >= 30 AL rows;",
       "95% CI over 2,000 PN resamples (seed 42). Source: data/derived/al_tbar_load/rn_load/al_tbar_load_rn_band_split.csv. No dataset key: (j) carries it.",
       vapply(c("fafb", "banc"), function(d) .ln("%s: total %s; <= 0.2 um %s; 0.2-1 um %s; > 1 um %s.", DSN[d], q(d, "fold_total"), q(d, "fold_az"), q(d, "fold_peri"), q(d, "fold_far")), ""),
@@ -146,7 +146,7 @@ if ("s" %in% want) {
   # band split
   bs <- fread(file.path(D, "al_tbar_load_rn_band_split.csv"))[side == "all"]
   bs[, ds := factor(DSN[dataset], c("BANC", "FAFB"))]
-  BL <- c(total = "total load", az = "DCVs \u2264 0.2 \u00b5m", peri = "0.2\u20131 \u00b5m", far = "> 1 \u00b5m")
+  BL <- c(total = "total load", az = "NP-DCVs \u2264 0.2 \u00b5m", peri = "0.2\u20131 \u00b5m", far = "> 1 \u00b5m")
   b1 <- bs[grepl("^fold_", quantity)][, part := sub("fold_", "", quantity)]
   b1[, row := factor(BL[part], rev(BL))]; b1[, facet := "fold, RN / other T-bars"]; setnames(b1, "value", "fold")
   # additive decomposition: each band's contribution to the RN - other difference in mean load (stable under resampling;
@@ -159,7 +159,7 @@ if ("s" %in% want) {
     geom_errorbar(aes(xmin = lo95, xmax = hi95), width = 0, linewidth = 0.4, orientation = "y", position = position_dodge(width = 0.6)) +
     geom_point(size = 1.2, position = position_dodge(width = 0.6)) +
     scale_x_continuous(labels = house_minus) + scale_colour_manual(values = DSC, guide = "none") +
-    labs(x = "RN \u2212 other DCV load", y = NULL, title = "Most of the extra load is perisynaptic",
+    labs(x = "RN \u2212 other NP-DCV load", y = NULL, title = "Most of the extra load is perisynaptic",
          subtitle = "Difference in mean load (\u03bb 250 nm), RN minus other dendritic T-bars, by the DCV's distance from the T-bar; 95% CI over PNs") +
     theme_house(legend = "none") + NOGRID
   save_panel(pb, "cell_dcv_v3_al_rn_band_split_combined", w = slot_w(14), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
@@ -202,7 +202,7 @@ if ("s" %in% want) {
   f <- .fo()[scope == "dendrite" & comparator == "identified non-RN" & readout == "load_250" & stratum == "poly_id" & level %in% c("1", "2", "3+")]
   f[, row := factor(paste0(level, ifelse(level == "1", " partner", " partners")), rev(c("1 partner", "2 partners", "3+ partners")))]
   # one-line x title at 9/28 (the stats / legend give RN / other); no key: one per page, on S14a
-  p <- .fold_plot(f, "DCV load fold", key = FALSE) + labs(title = "By identified partners at the T-bar", subtitle = "Dendrite, load (\u03bb 250 nm); 95% CI over PNs")
+  p <- .fold_plot(f, "NP-DCV load fold", key = FALSE) + labs(title = "By identified partners at the T-bar", subtitle = "Dendrite, load (\u03bb 250 nm); 95% CI over PNs")
   save_panel(p, "cell_dcv_v3_al_rn_fold_partners_combined", w = slot_w(9), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
   write_stat_sidecar(STUB("cell_dcv_v3_al_rn_fold_partners_combined"), "S14 v3: PN -> RN fold by identified partners at the T-bar site",
     c("x axis (long form): fold of load (lambda 250 nm), receptor-neuron T-bars over other dendritic T-bars. No dataset key (drawn once, on S14a).",
@@ -226,12 +226,15 @@ if ("s" %in% want) {
     scale_fill_manual(values = DSC, breaks = c("FAFB", "BANC"), name = NULL, guide = guide_house_keys(order = 1)) +
     scale_shape_manual(values = c(`DM6 (hand)` = 4), name = NULL, guide = guide_house_keys(order = 2)) +
     scale_y_continuous(breaks = log10(BR), labels = format(BR, drop0trailing = TRUE, trim = TRUE)) + scale_x_discrete(labels = C5_LAB) +
-    labs(x = NULL, y = "DCVs per \u00b5m", title = "Local neurons are the densest and most variable",
+    labs(x = NULL, y = "NP-DCVs per \u00b5m", title = "NP-DCV density by antennal lobe class",   # no ranking in the title: which class is densest differs between the datasets (sidecar)
          subtitle = "Box, quartiles; whiskers 1.5 IQR; diamond, mean; cross, Somhegyi 2018 DM6 class mean") +
     house_legend("bottom") + NOGRID + theme(plot.margin = margin(4, 10, 4, 4), legend.location = "plot", legend.spacing.x = grid::unit(.pu(4), "pt")) +
     coord_flip(ylim = lim)
   save_panel(p, "cell_dcv_v3_al_density_combined", w = slot_w(9), h = ROW_H + 0.9, fig = FIG, h_main = ROW_H)
-  file.copy(paste0(STUB("cell_dcv_al_row_density_combined"), "_stats.txt"), paste0(STUB("cell_dcv_v3_al_density_combined"), "_stats.txt"), overwrite = TRUE)
+  # its own sidecar, from the table drawn here (it was a copy of cell_dcv_al_row_density_combined's, a file only
+  # al_tbar_load_panels.R writes: when that script had not run the copy failed without a word and the page kept an old sidecar)
+  source("R/figures/helpers_al_density_sidecar.R", local = TRUE)
+  al_density_sidecar(STUB("cell_dcv_v3_al_density_combined"), sm, C5_LAB[ORD])
 }
 
 # ---- d: the PN exemplar -------------------------------------------------------------------------------------------------------
@@ -241,7 +244,7 @@ if ("d" %in% want) {
   suppressPackageStartupMessages({ library(nat); library(nat.ggplot); library(patchwork) })
   ex <- fread(file.path(D, "al_tbar_load_rn_exemplar.csv"), colClasses = list(character = "pre"))
   dets <- fread("data/derived/al_tbar_load/o2_inputs/al_tbar_load_load_exemplar_dcv_fafb.csv.gz", colClasses = list(character = "root"))
-  # every detection (NP and non-NP) of the exemplar roots, same reader / pin / cut033 core3 flags (O2 R/process/al_tbar_load_exemplar_dcv_all.R)
+  # every detection (NP and non-NP) of the exemplar roots, same reader, export and call (O2 R/process/al_tbar_load_exemplar_dcv_all.R)
   dall <- fread("data/derived/al_tbar_load/o2_inputs/al_tbar_load_exemplar_dcv_all_fafb.csv.gz", colClasses = list(character = c("root", "group_id")))
   sites <- fread("data/cache/al_tbar_load/al_tbar_load_load_sites_fafb.csv.gz", colClasses = list(character = c("pre", "tbar_id")))[pre %in% ex$pre]
   # ---- zoom >= 2x tighter (5 um), every own T-bar site drawn, and a mesh whose cable edges read ----------------
@@ -354,7 +357,7 @@ if ("d" %in% want) {
     azr <- sum(dr$l250_az) / sum(dr$load_250); azo <- sum(do$l250_az) / sum(do$load_250)
     f2 <- function(v) format(signif(v, 2), nsmall = if (v >= 1) 1 else 0)   # 3.0, 0.72
     rat <- mean(dr$load_250) / mean(do$load_250)
-    key <- .v2_key(data.frame(t = c("own DCVs", "own excluded DCVs", "own T-bars onto receptor neurons", "own T-bars onto other partners"),
+    key <- .v2_key(data.frame(t = c("own NP-DCVs", "own non-NP DCVs", "own T-bars onto receptor neurons", "own T-bars onto other partners"),
                               col = c(paper_col("dcv"), NNC, house_col("ink"), house_col("ink")), shape = c(16, 16, 21, 21),
                               fill = c(NA, NA, RNC, OTC)))
     body <- (whole + zoom + plot_layout(widths = c(1.0, 1.0))) / key + plot_layout(heights = c(v2_h() - V2_KEY_H, V2_KEY_H))
@@ -365,17 +368,14 @@ if ("d" %in% want) {
     save_panel(p, stem, v2_w(14), v2_h() + 0.9, fig = FIG, h_main = v2_h(), p_main = body)
     if (stem == "cell_dcv_v3_exemplar_pn_fafb") {
       # ---- compact variant: the EM-scale zoom alone, under the AL schematic -----------------------------------------------
-      # 8/28; the drawing grows with the width, the key row (house-size text, KH) does not.
-      # Placement classes: the grey entry is named in full ("DCVs in placement classes enriched in DCV-poor
-      # neurons", the S11 lead's words), so it takes the right column in three lines beside the other three: key 0.50.
-      # The panel fits the S11 cell under the schematic (beside g and h).
-      ZC <- 8; KH <- 0.50
-      ZH <- (1.55 - 0.30) * v2_w(ZC) / v2_w(7) - 0.13 + KH   # drawing as at 7/28 (1.55 tall with a 0.30 key), scaled, less 0.13, + the key
-      # whole-neuron thumbnail with the zoom box | zoom; key below
-      kc <- data.frame(t = c("DCVs", "T-bars onto RNs", "T-bars onto others", "DCVs in placement\nclasses enriched in\nDCV-poor neurons"),
-                       col = c(paper_col("dcv"), house_col("ink"), house_col("ink"), NNC), shape = c(16, 21, 21, 16),
-                       fill = c(NA, RNC, OTC, NA), sz = c(1.1, 1.6, 1.4, 1.1),
-                       x = c(0.02, 0.02, 0.02, 0.47), y = c(0.83, 0.50, 0.17, 0.50))
+      # 8/28; the drawing grows with the width, the key row (house-size text, KH) does not
+      ZC <- 8; KH <- 0.30
+      ZH <- (1.55 - KH) * v2_w(ZC) / v2_w(7) + KH            # native height (1.55 at 7/28)
+      # whole-neuron thumbnail with the zoom box | zoom; key below, two per row
+      kc <- data.frame(t = c("NP-DCVs", "T-bars onto RNs", "non-NP DCVs", "T-bars onto others"),
+                       col = c(paper_col("dcv"), house_col("ink"), NNC, house_col("ink")), shape = c(16, 21, 16, 21),
+                       fill = c(NA, RNC, NA, OTC), sz = c(1.1, 1.6, 1.1, 1.4),
+                       x = c(0.02, 0.47, 0.02, 0.47), y = c(0.72, 0.72, 0.25, 0.25))
       vkey <- ggplot(kc) + geom_point(aes(x, y), colour = kc$col, fill = kc$fill, shape = kc$shape, size = kc$sz, stroke = 0.3) +
         geom_text(aes(x + 0.035, y, label = t), hjust = 0, vjust = 0.5, size = pt_size(HOUSE_PT$text), lineheight = 0.85,
                   family = "Helvetica", colour = "black") +
@@ -390,14 +390,14 @@ if ("d" %in% want) {
         coord_equal(xlim = xr + c(-pad, pad), ylim = c(yr[1] - pad - 0.07 * span, top + 0.12 * span), expand = FALSE, clip = "off")
       cbody <- (thumb + zoom + plot_layout(widths = c(1, 1.15))) / vkey + plot_layout(heights = c(ZH - KH, KH))
       save_panel(cbody, "cell_dcv_v4_exemplar_pn_zoom_fafb", v2_w(ZC), ZH, fig = FIG, h_main = ZH, p_main = cbody)
-      write_stat_sidecar(STUB("cell_dcv_v4_exemplar_pn_zoom_fafb"), .ln("Figure S11: compact %s zoom (under the schematic)", me$type),
+      write_stat_sidecar(STUB("cell_dcv_v4_exemplar_pn_zoom_fafb"), .ln("Compact %s zoom (under the schematic)", me$type),
         c(.ln("The %g um zoom window of cell_dcv_v3_exemplar_pn_fafb (same root %s, same marks and colours), without the whole-neuron view (ASB 2026-11-10: fit under the AL schematic).", ZOOM_NM / 1000, id),
           "All numbers for the legend are in cell_dcv_v3_exemplar_pn_fafb_stats.txt."))
     }
     wz <- function(t) sum(t$X >= win$x[1] & t$X <= win$x[2] & t$Y >= win$y[1] & t$Y <= win$y[2])
     write_stat_sidecar(STUB(stem), .ln("Figure 3(d) v3 PN exemplar: %s", me$type),
       c(.ln("Root %s (%s, %s side), FAFB v783. %s", id, me$type, me$side, why),
-        "Choice rule (R/analysis/al_tbar_load_load_tables.R, data/derived/al_tbar_load/rn_load/al_tbar_load_rn_exemplar.csv): the soma DCV-rich PN types (presyn_pools_cohort.csv)",
+        "Choice rule (R/analysis/al_tbar_load_load_tables.R, data/derived/al_tbar_load/rn_load/al_tbar_load_rn_exemplar.csv): the cell body DCV-rich PN types (presyn_pools_cohort.csv)",
         "make <= 1 receptor-neuron T-bar site per neuron in FAFB (old 3d PN 720575940626682682, VP1m+VP2_lvPN1: 1 site), below the 5-site connection minimum;",
         .ln("so: FAFB uniglomerular PNs in the top quartile of AL-PN NP-DCV density (>= %.2f per um; this PN %.2f) with >= 20 dendritic RN T-bar sites (7 PNs),", me$density_q75, me$density),
         "the one whose dendritic RN / other load ratio is nearest the set's median.",
@@ -405,9 +405,9 @@ if ("d" %in% want) {
         .ln("For the legend: dendritic T-bar sites onto receptor neurons %d, mean load (lambda 250 nm) %s; onto identified other partners only %d, %s; ratio %s; one-sided shuffle P = %s.",
             nrow(dr), f2(mean(dr$load_250)), nrow(do), f2(mean(do$load_250)), fmt_fold(rat), signif(me$P, 2)),
         .ln("Share of the load from DCVs <= 0.2 um of the T-bar: RN sites %.0f%%, other dendritic sites %.0f%%.", 100 * azr, 100 * azo),
-        .ln("Own non-NP DCVs (all detections minus the cut033 NP call; same pin and flags; R/process/al_tbar_load_exemplar_dcv_all.R on O2): %d on the whole neuron, %d inside the zoom window. Drawn dark grey (#4D4D4D) under the NP-DCVs.", nrow(nn), wz(nn)),
+        .ln("Own non-NP DCVs (all detections minus the NP-DCVs; same export and call; R/process/al_tbar_load_exemplar_dcv_all.R on O2): %d on the whole neuron, %d inside the zoom window. Drawn dark grey (#4D4D4D) under the NP-DCVs.", nrow(nn), wz(nn)),
         "Colours (v6.1, ASB 2026-11-09): T-bars onto other partners purple #963DA8 (paper_colours 'right', misc) with an ink ring; onto receptor neurons yellow with an ink ring; NP-DCVs olive.",
-        .ln("NP-DCVs drawn: %d (all own NP-DCVs, final cut033 call; no soma exclusion). T-bar sites drawn: %d (all compartments); RN-partner sites (yellow): %d, all dendritic.",
+        .ln("NP-DCVs drawn: %d (all own NP-DCVs; no cell body exclusion). T-bar sites drawn: %d (all compartments); RN-partner sites (yellow): %d, all dendritic.",
             nrow(d), nrow(s), nrow(rn)),
         .ln("Zoom window %g um square (v6; was 15 um). Centring rule: candidate centres on a 120 x 120 grid over the PN's dendritic T-bar sites; in the window's inner 80%%, count dendritic RN T-bar sites, dendritic other-partner sites and NP-DCVs; take the centre maximising min(n RN, n other), ties broken by more RN, then more other, then more NP-DCVs. Inner 80%%: %d RN, %d other, %d NP-DCVs.", ZOOM_NM / 1000, win$inner$nr, win$inner$no, win$inner$nd),
         .ln("Inside the drawn %g um window: own T-bar sites onto receptor neurons %d; onto other partners only %d (%s); NP-DCVs %d. Scale bar %g um.", ZOOM_NM / 1000, wz(rn), wz(ot),

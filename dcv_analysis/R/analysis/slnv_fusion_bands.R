@@ -60,8 +60,9 @@ pre_all <- unique(pre_all[, .(root_783, x, y, z)])
 read_swc <- function(r) {
   f <- sprintf("data/fafb/swc_cache/%s.swc", r)
   if (!file.exists(f)) f <- sprintf("data/derived/slnv_swc/%s.swc", r)   # copied from the fig3 worktree, md5-equal
-  fread(text = grep("^#", readLines(f), value = TRUE, invert = TRUE),
-        header = FALSE, col.names = c("id", "lab", "x", "y", "z", "r", "parent"))
+  source("R/startup/swc_prune.R")  # DCV_TWIG_PRUNE_UM: short terminal twigs off at the read
+  swc_prune_table(fread(text = grep("^#", readLines(f), value = TRUE, invert = TRUE),
+        header = FALSE, col.names = c("id", "lab", "x", "y", "z", "r", "parent")), cols = c("id", "x", "y", "z", "parent"))
 }
 sample_cable <- function(s) {                      # points every STEP_NM along child->parent edges
   e <- s[parent > 0]

@@ -1,3 +1,3 @@
 label	text
-title	The cell-type map, colored by soma NP-DCV density.
-subtitle	The map of Figure 2e (BANC, 9,881 cell types), each cell type colored by the median soma NP-DCV density of its neurons (soma DCV density x the neuron's NP-DCV share from the triage network), as a percentile among the 10,861 BANC cell types with scored somata (connectivity types pooled); cut, the DCV-rich threshold (0.00714; 1,543 map cell types above it); gray, no scored soma (329 cell types).
+title	The cell-type map, colored by cell body NP-DCV density.
+subtitle	The map of Figure 2f (BANC, 9,881 cell types), each cell type colored by the median cell body NP-DCV density of its neurons (cell body DCV density x the neuron's NP-DCV share from the triage network), as a percentile among the 10,861 BANC cell types with scored cell bodies (connectivity types pooled); cut, the DCV-rich threshold (0.00714; 1,543 map cell types above it); gray, no scored cell body (329 cell types).

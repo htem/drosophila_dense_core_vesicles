@@ -1,15 +1,16 @@
 ---
 filename: fafb_783_cell_dcv_primary_neurite.parquet
-size_bytes: null
-size_human: 2.00 GB
-md5: null
+size_bytes: 72859185
+size_human: 72.9 MB
+md5: f3d78d62a648339e2a8b65a11694f798
 nrows: null
 ncols: null
 content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
 description: 'Compartments of the whole-cell DCV detections of 131 FAFB neurons on skeletons with a primary-neurite
-  path added; read on top of the main compartment table and the efferent table. Serves Figure S8c-f and
-  Methods, "Contrastive network of NP-DCVs". Producer: O2 cluster script fig2_final/fafb_trunk_overlay.py.'
+  path added; read on top of the main compartment table and the efferent table. Used to select the DCVs
+  of fafb_783_population_rows.parquet (Figure 7; Methods, "Contrastive network of NP-DCVs"). Producer:
+  O2 cluster script fig2_final/fafb_trunk_overlay.py.'
 categories:
 - Data
 directoryLabel: dcv_detections/fafb

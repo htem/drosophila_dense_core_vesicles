@@ -68,7 +68,7 @@ if err > 1e-8:
 
 # ---- DCV-rich lateral horn types onto PNs, pooled by Figure 6 cluster (PPL203, the one mushroom-body candidate,
 # excluded). Candidate: a lateral-horn cell class (FAFB meta cell_class), DCV-rich in FAFB
-# (Supplemental Data 1 census, fafb_rich), with >= 5% of its >= 5-synapse output onto antennal-lobe projection neurons. A type's
+# (Table S1 census, fafb_rich), with >= 5% of its >= 5-synapse output onto antennal-lobe projection neurons. A type's
 # cluster is the majority cluster of its neurons in data/derived/clusters/fafb_neuron_clusters.csv; types with no cluster are left out.
 # Most of these neurons are NOT nodes of the olfactory network, and adding them would change its input normalisation (and every
 # cached solve), so a pool acts through its partners: the network nodes that receive >= 3 synapses from any pool neuron in the

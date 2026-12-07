@@ -27,7 +27,7 @@ These cutouts are the hand annotations behind the detector, so a reader can retr
 
 ## Provenance
 
-The authors labeled every DCV pixel in webKnossos and wrote the Zarr volumes. Annotation guidelines will be added as Supplemental Information 1. A wider set of annotated FAFB somata, 415 holding data. The detector behind these detections trained on the 46 cutouts in dcv_ground_truth_fafb_soma_relabeled.zip and the 8 in dcv_ground_truth_fafb_cell.zip, not on this set. Tracking tables are at github.com/htem/dcv-gt.
+The authors labeled every DCV pixel in webKnossos and wrote the Zarr volumes. Annotation guidelines are in Methods S1 (dcv_data/derived/supplemental_information/methods_s1_dcv_annotation_guide.pdf). A wider set of annotated FAFB somata, 415 holding data. The detector behind these detections trained on the 46 cutouts in dcv_ground_truth_fafb_soma_relabeled.zip and the 8 in dcv_ground_truth_fafb_cell.zip, not on this set. Tracking tables are in the dcv_gt/ folder of github.com/htem/drosophila_dense_core_vesicles.
 
 ## Schema
 
@@ -58,10 +58,10 @@ annot = np.asarray(v["dcv_annot"][:]) > 0
 
 ## Related files
 
-- github.com/htem/dcv-gt: per-cutout tables (`fafb/`).
-- github.com/htem/dcv-segmentation: training code.
+- github.com/htem/drosophila_dense_core_vesicles, dcv_gt/: per-cutout tables (`fafb/`).
+- github.com/htem/drosophila_dense_core_vesicles (dcv_segmentation/): training code.
 - `dcv_unet_checkpoints.zip`: the trained detector weights.
-- Supplemental Information 1 (annotation guidelines): to be added to this deposit.
+- Methods S1 (annotation guidelines): dcv_data/derived/supplemental_information/methods_s1_dcv_annotation_guide.pdf.
 
 ## Notes
 

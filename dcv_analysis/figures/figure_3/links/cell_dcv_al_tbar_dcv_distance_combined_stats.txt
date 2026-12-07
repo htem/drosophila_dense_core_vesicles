@@ -1,7 +1,8 @@
-S12 / reviewer (f3r_glom_lr): own NP-DCVs around AL PN T-bar points, FAFB vs BANC (the 'active zone' check)
------------------------------------------------------------------------------------------------------------
-Date: 2026-11-29 17:32:16
+S12 / reviewer (al_glom_lr): own NP-DCVs around AL PN T-bar points, FAFB vs BANC (the 'active zone' check)
+----------------------------------------------------------------------------------------------------------
+Date: 2026-12-05 23:08:33
 
+BANC radius volumes use the same split skeletons as the other BANC panels (skeletor radius = mean distance to the 5 nearest mesh vertices, doubled from the stored value; twigs shorter than 0.5 um pruned).
 g = observed own NP-DCVs at each distance / expected if the PN's DCVs filled its own cytoplasm uniformly, compartment by compartment (SWC cable volume; 10 simulated points per detection; expected scaled by the PN's NP fraction). 50-nm bins; CI over PNs (1,000). Grey = 0-0.2 um.
 a: up to 300 AL synapse rows per PN, every point the table holds (FAFB one point; BANC presyn_xyz, X,Y,Z, postsyn_xyz). b: T-bar sites (FAFB = the row point; BANC = presyn) by class; axon sites <= 400 per PN. c: within-PN O/E of the NP-DCV count in each bin, RN vs other dendritic T-bars.
 Point separations (BANC, nm, quantiles) and FAFB prepost tabulation:
@@ -25,27 +26,27 @@ banc row_postsyn_q75 111.9
 banc row_postsyn_q90 137.6
 banc rows 129200
 Curve summaries:
-BANC al_row postsyn (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 3.53 at 300 nm; 0-50 0.03, 50-100 0.25, 100-150 1.26, 150-200 2.38, 200-250 3.11; 1-1.5 um 1.44.
-BANC al_row presyn (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 5.16 at 0 nm; 0-50 5.16, 50-100 4.90, 100-150 4.78, 150-200 4.35, 200-250 3.97; 1-1.5 um 1.39.
-BANC al_row row (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 3.84 at 250 nm; 0-50 0.00, 50-100 0.38, 100-150 1.61, 150-200 2.80, 200-250 3.57; 1-1.5 um 1.42.
-BANC axon site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.55 at 50 nm; 0-50 3.39, 50-100 3.55, 100-150 3.20, 150-200 2.79, 200-250 2.47; 1-1.5 um 1.49.
-BANC other site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 4.33 at 50 nm; 0-50 4.14, 50-100 4.33, 100-150 4.27, 150-200 3.88, 200-250 3.52; 1-1.5 um 1.30.
-BANC rn site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 6.42 at 100 nm; 0-50 6.11, 50-100 6.19, 100-150 6.42, 150-200 5.85, 200-250 5.29; 1-1.5 um 1.41.
-FAFB al_row row (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 1100 nm; peak 3.15 at 200 nm; 0-50 1.23, 50-100 1.74, 100-150 2.44, 150-200 3.00, 200-250 3.15; 1-1.5 um 1.00.
-FAFB axon site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 950 nm; peak 1.87 at 200 nm; 0-50 0.87, 50-100 1.32, 100-150 1.69, 150-200 1.86, 200-250 1.87; 1-1.5 um 0.99.
-FAFB other site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.00 at 200 nm; 0-50 1.24, 50-100 1.64, 100-150 2.39, 150-200 2.81, 200-250 3.00; 1-1.5 um 1.06.
-FAFB rn site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 1150 nm; peak 6.86 at 200 nm; 0-50 1.69, 50-100 2.32, 100-150 4.44, 150-200 5.65, 200-250 6.86; 1-1.5 um 1.16.
-BANC al_row postsyn (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 3.54 at 300 nm; 0-50 0.04, 50-100 0.28, 100-150 1.33, 150-200 2.43, 200-250 3.14; 1-1.5 um 1.41.
-BANC al_row presyn (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 5.46 at 0 nm; 0-50 5.46, 50-100 5.12, 100-150 4.90, 150-200 4.41, 200-250 3.97; 1-1.5 um 1.36.
-BANC al_row row (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 3.85 at 250 nm; 0-50 0.03, 50-100 0.44, 100-150 1.70, 150-200 2.86, 200-250 3.66; 1-1.5 um 1.39.
-BANC axon site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.85 at 50 nm; 0-50 3.73, 50-100 3.85, 100-150 3.47, 150-200 3.01, 200-250 2.66; 1-1.5 um 1.58.
-BANC other site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 4.40 at 50 nm; 0-50 4.22, 50-100 4.40, 100-150 4.29, 150-200 3.88, 200-250 3.49; 1-1.5 um 1.27.
-BANC rn site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 6.75 at 100 nm; 0-50 5.71, 50-100 5.90, 100-150 6.75, 150-200 5.63, 200-250 5.30; 1-1.5 um 1.39.
-FAFB al_row row (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.56 at 200 nm; 0-50 1.64, 50-100 2.21, 100-150 3.00, 150-200 3.46, 200-250 3.56; 1-1.5 um 1.11.
-FAFB axon site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 2.14 at 150 nm; 0-50 1.37, 50-100 1.77, 100-150 2.08, 150-200 2.14, 200-250 2.11; 1-1.5 um 1.09.
-FAFB other site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.42 at 200 nm; 0-50 1.59, 50-100 2.10, 100-150 2.93, 150-200 3.31, 200-250 3.42; 1-1.5 um 1.16.
-FAFB rn site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 50 nm, run to 1500 nm; peak 7.17 at 200 nm; 0-50 2.78, 50-100 2.80, 100-150 4.87, 150-200 6.56, 200-250 7.17; 1-1.5 um 1.24.
-FAFB rn_vs_other site (RN / other fold, np): first 50-nm bin with lower CI > 1 at 100 nm, run to 450 nm; peak 1.68 at 200 nm; 0-50 0.69, 50-100 1.06, 100-150 1.51, 150-200 1.42, 200-250 1.68; 1-1.5 um 0.75.
-FAFB rn_vs_other site (RN / other fold, all): first 50-nm bin with lower CI > 1 at 100 nm, run to 400 nm; peak 1.48 at 200 nm; 0-50 1.07, 50-100 1.01, 100-150 1.36, 150-200 1.39, 200-250 1.48; 1-1.5 um 0.73.
-BANC rn_vs_other site (RN / other fold, np): first 50-nm bin with lower CI > 1 at 50 nm, run to 550 nm; peak 1.76 at 0 nm; 0-50 1.76, 50-100 1.53, 100-150 1.52, 150-200 1.51, 200-250 1.37; 1-1.5 um 0.85.
-BANC rn_vs_other site (RN / other fold, all): first 50-nm bin with lower CI > 1 at 50 nm, run to 550 nm; peak 1.57 at 100 nm; 0-50 1.45, 50-100 1.46, 100-150 1.57, 150-200 1.46, 200-250 1.41; 1-1.5 um 0.85.
+BANC al_row postsyn (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 4.67 at 250 nm; 0-50 0.00, 50-100 0.48, 100-150 2.10, 150-200 3.73, 200-250 4.46; 1-1.5 um 2.09.
+BANC al_row presyn (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 6.50 at 0 nm; 0-50 6.50, 50-100 6.17, 100-150 5.99, 150-200 5.37, 200-250 4.83; 1-1.5 um 2.04.
+BANC al_row row (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 5.12 at 250 nm; 0-50 0.12, 50-100 0.76, 100-150 2.65, 150-200 4.11, 200-250 4.95; 1-1.5 um 2.07.
+BANC axon site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 2.87 at 50 nm; 0-50 2.81, 50-100 2.87, 100-150 2.54, 150-200 2.21, 200-250 1.97; 1-1.5 um 1.39.
+BANC other site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 5.16 at 50 nm; 0-50 4.81, 50-100 5.16, 100-150 4.95, 150-200 4.35, 200-250 3.92; 1-1.5 um 1.87.
+BANC rn site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 6.88 at 150 nm; 0-50 4.88, 50-100 5.70, 100-150 6.11, 150-200 6.88, 200-250 6.48; 1-1.5 um 2.19.
+FAFB al_row row (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 1500 nm; peak 3.37 at 200 nm; 0-50 1.27, 50-100 1.90, 100-150 2.71, 150-200 3.19, 200-250 3.37; 1-1.5 um 1.06.
+FAFB axon site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 1100 nm; peak 1.99 at 200 nm; 0-50 1.00, 50-100 1.53, 100-150 1.90, 150-200 1.99, 200-250 1.99; 1-1.5 um 1.00.
+FAFB other site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.25 at 200 nm; 0-50 1.24, 50-100 1.80, 100-150 2.67, 150-200 3.10, 200-250 3.25; 1-1.5 um 1.11.
+FAFB rn site (g vs uniform cytoplasm): first 50-nm bin with lower CI > 1 at 50 nm, run to 1350 nm; peak 6.83 at 200 nm; 0-50 1.80, 50-100 2.43, 100-150 4.54, 150-200 5.78, 200-250 6.83; 1-1.5 um 1.21.
+BANC al_row postsyn (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 5.24 at 250 nm; 0-50 0.00, 50-100 0.52, 100-150 2.35, 150-200 4.08, 200-250 4.95; 1-1.5 um 2.46.
+BANC al_row presyn (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 7.10 at 50 nm; 0-50 7.08, 50-100 7.10, 100-150 6.77, 150-200 5.98, 200-250 5.31; 1-1.5 um 2.41.
+BANC al_row row (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 100 nm, run to 1500 nm; peak 5.64 at 250 nm; 0-50 0.09, 50-100 0.86, 100-150 2.84, 150-200 4.64, 200-250 5.61; 1-1.5 um 2.44.
+BANC axon site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.09 at 50 nm; 0-50 3.02, 50-100 3.09, 100-150 2.71, 150-200 2.33, 200-250 2.05; 1-1.5 um 1.36.
+BANC other site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 6.08 at 50 nm; 0-50 5.64, 50-100 6.08, 100-150 5.85, 150-200 5.16, 200-250 4.57; 1-1.5 um 2.28.
+BANC rn site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 7.65 at 100 nm; 0-50 6.52, 50-100 7.32, 100-150 7.65, 150-200 7.35, 200-250 6.98; 1-1.5 um 2.60.
+FAFB al_row row (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.54 at 200 nm; 0-50 1.71, 50-100 2.21, 100-150 2.99, 150-200 3.41, 200-250 3.54; 1-1.5 um 1.11.
+FAFB axon site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 2.14 at 150 nm; 0-50 1.44, 50-100 1.81, 100-150 2.08, 150-200 2.14, 200-250 2.13; 1-1.5 um 1.09.
+FAFB other site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 0 nm, run to 1500 nm; peak 3.41 at 200 nm; 0-50 1.56, 50-100 2.09, 100-150 2.94, 150-200 3.30, 200-250 3.41; 1-1.5 um 1.16.
+FAFB rn site (g vs uniform cytoplasm, all DCVs): first 50-nm bin with lower CI > 1 at 50 nm, run to 1500 nm; peak 7.31 at 200 nm; 0-50 2.38, 50-100 2.93, 100-150 4.93, 150-200 6.48, 200-250 7.31; 1-1.5 um 1.25.
+FAFB rn_vs_other site (RN / other fold, np): first 50-nm bin with lower CI > 1 at 100 nm, run to 400 nm; peak 1.46 at 200 nm; 0-50 1.01, 50-100 1.00, 100-150 1.41, 150-200 1.32, 200-250 1.46; 1-1.5 um 0.73.
+FAFB rn_vs_other site (RN / other fold, all): first 50-nm bin with lower CI > 1 at 100 nm, run to 400 nm; peak 1.48 at 200 nm; 0-50 1.06, 50-100 1.01, 100-150 1.36, 150-200 1.38, 200-250 1.48; 1-1.5 um 0.73.
+BANC rn_vs_other site (RN / other fold, np): first 50-nm bin with lower CI > 1 at 50 nm, run to 650 nm; peak 1.72 at 150 nm; 0-50 0.99, 50-100 1.45, 100-150 1.36, 150-200 1.72, 200-250 1.56; 1-1.5 um 0.91.
+BANC rn_vs_other site (RN / other fold, all): first 50-nm bin with lower CI > 1 at 50 nm, run to 550 nm; peak 1.49 at 50 nm; 0-50 1.22, 50-100 1.49, 100-150 1.46, 150-200 1.47, 200-250 1.42; 1-1.5 um 0.86.

@@ -7,7 +7,7 @@
 #      soma_np_dcv_density = soma_dcv_density x soma_np_share, the density the DCV-rich threshold is fitted on (R/startup/np_dcv_density.R).
 #   3, cell-type census; 4, connectivity-cluster membership: copies of data/derived/supplemental_data/, whose file names other scripts read.
 #   5, neuropeptide genes, mature peptides and receptors: data/external/Neuropeptide_meta.xlsx, data/reference/np_gene_panel.csv and the pairs table.
-# dcv_density = DCV volume / cell volume, soma_dcv_density = DCV volume / soma volume (soma model), as in the Results.
+# dcv_density = DCV volume / cell volume, soma_dcv_density = DCV volume / soma volume over the cell-body subset of the whole-cell detections, as in the Results.
 # BANC cell volume is the 08-28 banc_888_metrics.feather, as the meta's volume_nm3 holds
 # the pre-fix values (9,815 negative).
 #   Rscript R/process/build_supplemental_data.R
@@ -85,7 +85,7 @@ readr::write_csv(fafb, file.path(OUT, "supplemental_data_file_2.csv"))
 # remaining rows keep the census's bytes; cell_type is the first column.
 census_lines <- readLines("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")
 auto_rows <- grepl('^"?auto:', census_lines)
-message("Supplemental Data 3: ", sum(auto_rows), " auto: rows left out, ", length(census_lines) - 1 - sum(auto_rows), " rows written")
+message("Table S3: ", sum(auto_rows), " auto: rows left out, ", length(census_lines) - 1 - sum(auto_rows), " rows written")
 writeLines(census_lines[!auto_rows], file.path(OUT, "supplemental_data_file_3.csv"))
 file.copy("data/derived/supplemental_data/supplemental_data_2_cluster_membership.csv", file.path(OUT, "supplemental_data_file_4.csv"), overwrite = TRUE)
 
@@ -113,7 +113,7 @@ np5$in_transcriptomic_panel <- np5$gene %in% panel
 np5 <- dplyr::left_join(np5, dplyr::rename(as.data.frame(pairs), gene = neuropeptide, receptor_status = status, receptor_confidence = confidence,
                                            receptor_evidence = evidence, receptor_citation = citation, receptor_pmid = pmid, receptor_doi = doi,
                                            receptor_reference = reference, receptor_comment = comment), by = "gene")
-message("Supplemental Data 5: ", nrow(np5), " rows, ", length(unique(np5$gene)), " genes; in the panel ", length(unique(np5$gene[np5$in_transcriptomic_panel])),
+message("Table S4: ", nrow(np5), " rows, ", length(unique(np5$gene)), " genes; in the panel ", length(unique(np5$gene[np5$in_transcriptomic_panel])),
         ", in the table ", length(unique(np5$gene[!is.na(np5$annotation_id)])), "; ", sum(np5$receptor_status %in% "established"), " established pairs")
 readr::write_csv(np5, file.path(OUT, "supplemental_data_file_5.csv"))
 print(file.info(list.files(OUT, full.names = TRUE))[, "size", drop = FALSE])

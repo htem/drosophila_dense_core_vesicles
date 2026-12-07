@@ -1,0 +1,114 @@
+Figure S6. DCV-rich subtypes, transmitter class and transcriptomic readouts. Related to Figure 2.
+
+The transcriptome argument behind Figure S5E, F, and three questions the main figure has no
+room for. (A) Vesicle load by transmitter class, in the cell body and in the rest of the cell.
+(B, C) Whether a cell type's DCV counts divide it into two groups, and whether such a division
+is also a wiring one. (D, E) Which genes calibrate into a per-cell rule and where, and the
+regional DCV-rich rates, connectome against transcriptome. (F) Which single-cell rule recovers
+the connectome's DCV-rich rate. (G-I) How the neuropeptide-processing machinery is expressed
+across three single-cell atlases, across development, and by birth order. (J) How many
+neuropeptide precursor genes one central-brain neuron expresses. Prevalences within one dataset
+are raw detection; comparisons between datasets are depth-matched by binomial thinning, and
+each panel says which it draws.
+
+(A) Cell body and cell DCV density by transmitter, predicted beside known. BANC neurons, per
+neuron, log10, restricted to the 5,442 cell types (of 7,766 present in both connectomes) whose
+predicted transmitter AGREES between BANC and FAFB -- 70% of mapped types, keeping 42,142 of
+89,839 scored BANC neurons (40,673 of them in the six classes both connectomes predict; the
+rest carry rarer or unresolved transmitter calls). The two predictions are made independently,
+from synapse morphology in different animals, so agreement is a cross-dataset reproducibility
+filter on the x axis itself, not a convenience. Types joined on `fafb_cell_type`. TWO GROUPS
+PER TRANSMITTER: gray is the PREDICTED class (the concordance filter above), green is the KNOWN
+class -- cell types with published transmitter evidence (gt_data.csv, adult D. melanogaster
+only), joined on `fafb_cell_type` for brain types and on `cell_type` for nerve-cord types,
+whose ground truth has no FAFB counterpart. The two groups are NOT independent: a type can be
+both predicted and known to be cholinergic, so the pair shows agreement rather than two
+samples. TYRAMINE AND HISTAMINE are predicted by BANC but not by FAFB, so their predicted group
+is BANC's own call and has NOT passed the BANC-FAFB concordance filter that the other classes'
+predicted groups have. Classes are ordered by the median of the PREDICTED cell body group,
+which all 8 drawn classes have (histamine has no known group). Box = median and IQR; dotted
+lines are the 50th, 95th and 99th percentiles of each facet's predicted neurons; the dashed
+line is the NP-DCV threshold. TWO FACETS, the same neurons, in DIFFERENT UNITS (each strip
+names its own): top, cell body NP-DCV density, NP-DCV volume / cell body volume, a
+dimensionless volume fraction; bottom, cell DCV density with the cell body excluded --
+whole-cell detections outside the 5 um cell body zone per cubic micrometer of neuron volume
+outside the segmented cell body. The cell facet has no threshold line: the cell-DCV threshold
+is fitted on axonal density, a different measurement. The two cell body terms are not the same
+object, so the lower ratio inflates where little volume lies outside the cell body; the sidecar
+re-ranks it per um of cable and on neurons with >= half their volume outside. The predicted DA
+and 5-HT classes are over-called ~28x and ~65x against the aminergic census, so neither is a
+population claim. Serotonergic cell bodies may also score DCV-rich partly because monoamines
+are themselves packaged in dense-core vesicles, and EM transmitter prediction is known to
+over-call serotonergic neurons (Eckstein et al. 2024). Restricting BANC to the central brain
+moves only dopamine and octopamine, whose rank the over-calling caveat already voids; the
+remaining classes keep their order, so the ranking this panel relies on is not geography (see
+sidecar).
+
+(B) How far apart the DCV+ and DCV− pools are. Difference between the two pools' mean DCV
+count, in pooled standard deviations, for each candidate. The partition is a two-component
+mixture on log DCV count, fitted per cell type and blind to everything else.
+
+(C) Do the two pools talk to different partners? Every neuron-to-neuron connectivity cosine
+inside a candidate type, split by whether the pair sits in the same DCV pool or straddles the
+two. If the DCV division were also a wiring division, the 'between' box would sit left of the
+other two. For PFGs it does, by 0.61 in the median; for most candidates it barely moves, as for
+PFNp/m (PFNp and PFNm pooled), so a DCV split need not be a connectivity split. Brain types use
+FAFB connectivity, nerve-cord types BANC.
+
+(D) Which genes can be turned into a calibrated per-cell rule, and where. DARK GRAY: one global
+expression threshold per gene per region, set to call the same overall fraction of cells that
+region's connectome calls DCV-rich, and the bar is how well the resulting predicted proportions
+track the observed ones across populations. A per-population threshold would match by
+construction, so a single global one is what makes it a test. LIGHT GRAY: the same gene's
+correlation with Nplp1 -- the rule the paper adopts -- across those populations, so a gene that
+predicts vesicle load only because it travels with the switch readout can be told from one
+carrying its own information. Nplp1 itself has no light-gray bar; its value is 1 by
+construction. Every score is one gene: the eleven clearing BH in the hemilineage gene scan
+(hemilineage_gene_scan_volcano_singlecell) plus amon, ordered by the nerve cord. n = 32 cord
+hemilineages (Cachero), 20 brain hemilineages (Clowney) and 48 optic cell types
+(Kurmangaliyev), against BANC and FAFB. A missing dark-gray bar is a gene that cannot be
+thresholded there at all, marked n.d. in its place.
+
+(E) DCV-rich rate by region, connectome against transcriptome. Per-region rate of DCV-rich
+neurons, beside the single-cell rule (Nplp1 detected at matched sequencing depth, 2,817 UMI).
+Nplp1 is a direct target of the dimm switch, so its detection reports whether the
+regulated-secretory programme is running. Cell body bars are per-neuron rates on each
+connectome's own threshold; the afferent bar is over sensory cell types, which have no cell
+body measurement. The LARVA and EMBRYO facets are transcriptome-only (GSE134722, first-instar
+larval brain; GSE202987 stage 16 whole embryo), elav+ neurons at the same 2,817 UMI: there is
+no larval or embryonic connectome, so neither carries a connectome bar or a rank agreement. The
+embryo bar is the one arm where 2,817 UMI keeps a much smaller share of cells (20.9% against
+the larva's 60.2%), and its magnitude is depth-fragile: it moves 9.3-fold between 800 and 2,817
+UMI. Its DIRECTION is firm: stage 12 reads zero at every depth swept, so depth selection
+inflates a non-zero rate rather than creating one. FAFB is a brain volume, so its bars are
+absent from the nerve cord. Under each transcriptome bar is that rule's RANK agreement with the
+connectome over the region's populations. NO REGION IS OUT-OF-SAMPLE for the level: the gene
+was chosen from a search scored on all three regional rates. The rank agreements were not the
+selection criterion, and the mechanism is independent of both.
+
+(F) Which rule recovers the connectome's DCV-rich rate. Per region, the percentage of
+transcriptome cells each candidate rule calls peptidergic, against the connectome's own
+DCV-rich rate for that region (dotted line). All rules are depth-matched detection at a common
+2,817 UMI. The optic dimm value is pupal 96 h, the latest stage available.
+
+(G) Fraction of neurons with at least one read of each neuropeptidergic-machinery gene, in
+three single-cell datasets: adult central brain (Allen), pupal nerve cord (Cachero) and pupal
+optic lobe (Kurmangaliyev). Raw detection, not depth-matched, so these are the right absolute
+numbers within a dataset but are not comparable between the three, which differ in sequencing
+depth. A gene absent from an export has no bar for it.
+
+(H) Cells with Nplp1 detected after thinning to 2,817 UMI, the rule of (D) and (I), at every
+stage: embryo, pupal nerve cord and optic lobe, and adult central brain.
+
+(I) The share of mature nerve-cord cells with Nplp1 detected after thinning to 2,817 UMI, by
+birth order. Bars are over cells, points are the same rate per hemilineage, and the
+primary-versus-secondary comparison is paired across the hemilineages containing both. The
+difference is largest at 6 and 24 h APF and small by 36-48 h.
+
+(J) Number of different neuropeptide precursor genes detected per neuron in the single-cell
+transcriptome of the adult central brain (Allen et al. 2026), among the 181,637 neurons with at
+least one of 52 precursor genes (a gene counts at two or more reads): each bar is the
+percentage of those neurons with that number of genes, and the bracket marks the 47% with two
+or more.
+
+-- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

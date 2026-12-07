@@ -284,7 +284,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="report only; copy nothing, write nothing")
     ap.add_argument("--stage-dir", help="staging dir outside the repo (default DCV_DATAVERSE_STAGE / paths.csv)")
-    ap.add_argument("--release-tag", help="git tag to stage tracked files from")
+    ap.add_argument("--release-tag", help="git tag, branch or commit to stage tracked files from")
     ap.add_argument("--only", help="comma-separated row_ids")
     ap.add_argument("--include-hold", action="store_true", help="also stage HOLD rows (decision pending)")
     ap.add_argument("--max-file-bytes", type=int, default=dvlib.DEFAULT_MAX_FILE_BYTES)
@@ -310,8 +310,8 @@ def main():
     if not args.dry_run and stage is None:
         sys.exit("no staging dir: pass --stage-dir or set DCV_DATAVERSE_STAGE / `dataverse_stage` "
                  "in data/private/paths.csv")
-    if args.release_tag and not dvlib.git_tag_exists(args.release_tag):
-        sys.exit(f"release tag {args.release_tag!r} does not exist")
+    if args.release_tag and not dvlib.git_ref_exists(args.release_tag):
+        sys.exit(f"release ref {args.release_tag!r} does not exist")
     want = {"DEPOSIT"} | ({"HOLD"} if args.include_hold else set())
 
     report, inventory, o2_plan = [], [], []

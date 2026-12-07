@@ -8,7 +8,7 @@ ncols: 19
 content_type: application/vnd.apache.arrow.file
 id_columns: banc_888_id
 description: 'BANC v888 per-neuron metrics as this paper read them, including the corrected volume_nm3
-  behind cell_volume in Supplemental Data 1. Producer: bancpipeline, banc/metrics/.'
+  behind cell_volume in Table S1. Producer: bancpipeline, banc/metrics/.'
 categories:
 - Data
 directoryLabel: dcv_data/connectome_snapshots/banc
@@ -43,7 +43,7 @@ Producer `bancpipeline` (`banc/metrics/`). Differs from the copy in the BANC dep
 | `mitochondria_volume` | double | Mitochondrial volume. | nm3 |
 | `pd_width` | double | Primary-dendrite width. |  |
 | `segregation_index` | double | Axon and dendrite segregation index. | 0-1 |
-| `volume_nm3` | double | Neuron volume. Source of `cell_volume` in Supplemental Data 1. | nm3 |
+| `volume_nm3` | double | Neuron volume. Source of `cell_volume` in Table S1. | nm3 |
 | `branchpoints` | int32 | Skeleton branch points. | count |
 | `endpoints` | int32 | Skeleton end points. | count |
 | `axon_length` | double | Axon cable length. |  |
@@ -64,7 +64,7 @@ x = feather.read_feather("banc_888_metrics.feather")   # id columns are strings
 ## Related files
 
 - `banc_888_meta.feather`: join on `banc_888_id`.
-- `supplemental_data_file_1.csv`: `cell_volume` = `volume_nm3` / 1e9.
+- `table_s1_banc_888_neuron_dcv.csv`: `cell_volume` = `volume_nm3` / 1e9.
 - BANC connectome deposit: doi:10.7910/DVN/7WTH1N.
 
 ## Notes

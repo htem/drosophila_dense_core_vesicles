@@ -28,7 +28,7 @@ source("R/figures/panels_presyn_exemplars.R")        # V2_F_LAB, V2_NSC_LAB, V2_
 DIR <- "data/derived/tbar_bands"
 # az drawn as "<= 0.2 um of T-bar" (house rule: "within 0.2 um of the T-bar" or "<= 0.2 um", never "active zone")
 BLAB <- c(az = "\u2264 0.2 \u00b5m of T-bar", peri = "perisynaptic", extra = "extrasynaptic")
-BSHORT <- c(az = "AZ DCVs", peri = "peri DCVs", extra = "extra DCVs")
+BSHORT <- c(az = "AZ NP-DCVs", peri = "peri NP-DCVs", extra = "extra NP-DCVs")
 BCOL <- setNames(unname(V2_BAND_COL), names(BLAB))      # V2_BANDS order: az, peri, extra
 SIFA <- c("DNc01", "DNc02")
 source("R/figures/helpers_placement_callouts.R")   # Figure 3 call-out set: the only names on (m)
@@ -91,19 +91,20 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
   #   left stack: types in the lowest 15% of ranks, x = 0.10 N, rows upward in rank order
   #   beside:     types at 15-45% (the stack's columns): label next to the type's own vertical segment at y = 0.75
   #   right rows: types above 45%, left-aligned just right of the rank, rows descending with rank (the lowest-ranked
-  #               type highest) so no leader crosses a label; a type beyond 85% is right-aligned two rows down
+  #               type highest) so no leader crosses a label; types beyond 85% are right-aligned on the lowest rows, one
+  #               row each, rising with rank (two on one row printed over each other: CB1037 and Lat, 4 December 2026)
   ROWS <- c(6.2, 8.6, 12, 16.5, 23)
   lab_pos <- nm1 |> mutate(zone = ifelse(rank < 0.15 * N, "stack", ifelse(rank < 0.45 * N, "beside", "right"))) |>
     group_by(zone) |> arrange(rank, .by_group = TRUE) |> mutate(k = row_number()) |> ungroup() |>
-    mutate(far = zone == "right" & rank > 0.85 * N,
+    mutate(far = zone == "right" & rank > 0.85 * N, kf = cumsum(far), kn = cumsum(zone == "right" & !far),
            # The stack's rows run downward in rank order (the left-most type takes the top row) and the stack sits just
            # right of its right-most type, so the leaders fan out without crossing.
            ns = sum(zone == "stack"), xs = max(c(rank[zone == "stack"], 0)),
-           ly = dplyr::case_when(zone == "stack" ~ ROWS[pmin(pmax(ns - k + 1L, 1L), 5)], zone == "beside" ~ 0.75, far ~ ROWS[2],
-                                 TRUE ~ ROWS[pmax(6L - k, 1L)]),
+           ly = dplyr::case_when(zone == "stack" ~ ROWS[pmin(pmax(ns - k + 1L, 1L), 5)], zone == "beside" ~ 0.75, far ~ ROWS[pmin(pmax(kf, 1L), 5L)],
+                                 TRUE ~ ROWS[pmax(6L - kn, 1L)]),
            lx = dplyr::case_when(zone == "stack" ~ pmax(0.10 * N, xs + 0.03 * N), far ~ rank - 0.008 * N, TRUE ~ rank + 0.008 * N),
            hj = ifelse(far, 1, 0), lead = zone != "beside")
-  if (label_named && (sum(lab_pos$zone == "stack") > 5 || sum(lab_pos$zone == "right") > 4 || sum(lab_pos$zone == "beside") > 2))
+  if (label_named && (sum(lab_pos$zone == "stack") > 5 || sum(lab_pos$zone == "right") > 5 || sum(lab_pos$far) > 2 || sum(lab_pos$zone == "beside") > 2))
     warning(sprintf("tbar_bands_panels: %s named-label zones hold stack %d / beside %d / right %d types, more than the rows ",
                     cp, sum(lab_pos$zone == "stack"), sum(lab_pos$zone == "beside"), sum(lab_pos$zone == "right")),
             "allow -- LABELS MAY OVERLAP; open the panel", call. = FALSE)
@@ -156,14 +157,14 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
   p <- p + scale_colour_manual(values = BCOL) + scale_fill_manual(values = BCOL) +
     scale_y_log10(breaks = c(0.1, 0.3, 1, 3, 10), labels = log_labels_plain) +
     coord_cartesian(ylim = YL, xlim = c(0, XR), expand = FALSE, clip = "off") +
-    labs(title = "DCVs sit near a neuron's own T-bars and are depleted away from them",
-         subtitle = paste("FAFB, whole arbor (soma excluded). Per neuron, share of DCVs within 0.2 um of an own T-bar,",
+    labs(title = "NP-DCVs sit near a neuron's own T-bars and are depleted away from them",
+         subtitle = paste("FAFB, whole arbor (cell body excluded). Per neuron, share of NP-DCVs within 0.2 um of an own T-bar,",
                           "0.2-1 um and beyond 1 um, over the share of the neuron's cable volume in each band; median over the",
                           "type's neurons. Types ranked by the perisynaptic value; lines are running medians over 51 types.",
                           "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
                           "so their own presynapses are incomplete."),
          x = "cell types, ranked"   # one line at 10/28; ranking rule in the legend
-         , y = "DCV enrichment (O/E)") + NOGRID +
+         , y = "NP-DCV enrichment (O/E)") + NOGRID +
     theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
           axis.title.x = element_text(hjust = 0.4, margin = margin(t = 4)), plot.margin = margin(4, 4, 30, 4))
   p <- p + logticks_paper(sides = "l") + guides(colour = "none", fill = "none") + n_key(pos = c(0, 0), tight = TRUE)
@@ -240,7 +241,7 @@ panel_band_oe_correlations <- function(cp = "arbour", stem = "cell_dcv_v4_band_o
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE)
   # lower-triangular pairs layout: column x = AZ | peri, row y = peri | extra; the empty corner holds the key
   p <- (one("az", "peri", show_x = FALSE) + key) / (one("az", "extra") + one("peri", "extra", show_y = FALSE)) +
-    plot_annotation(title = "Active-zone, perisynaptic and extrasynaptic DCV enrichment across cell types",
+    plot_annotation(title = "Active-zone, perisynaptic and extrasynaptic NP-DCV enrichment across cell types",
                     subtitle = "Type-median O/E per band, FAFB and BANC core DCV-rich types.")
   save_panel(p, stem, w, h_main + 0.8, fig = fig, h_main = h_main, axis_one_line = TRUE)
   cr <- fread(file.path(DIR, "tbar_bands_correlations.csv"))[comp == cp]

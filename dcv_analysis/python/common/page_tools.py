@@ -49,41 +49,60 @@ def _md5(path: str) -> str:
     return h.hexdigest()
 
 
-def imread_panel(path, trim=True):
-    """`trim_white(imread(path))`, and RECORD the file's md5 for the page manifest.
+def resolve_panel(path):
+    """Which file a panel request reads when the caller leaves the choice open: (file, note or None).
 
-    Every assembler read its panels as `trim_white(mpimg.imread(p))`; routing that one call
-    through here is what lets `write_page_manifest()` state what the page drew without any
-    assembler having to keep a second list that could drift from the first.
-
-    Tracked-PDF fallback, as on the R side: panel PNGs are gitignored and the PDFs are tracked,
-    so a machine that did not build a panel has only the PDF. It is rasterised at 600 dpi,
-    matching .find_panel(), with a note on stderr (the result is larger and may trim differently).
-    Where the PNG exists it is preferred.
+    Panel PNGs are gitignored (exact-path exceptions aside) and the `_main.pdf` files are tracked, so a
+    machine that did not build a panel has only the PDF: it is rasterised at 600 dpi, matching
+    .find_panel() on the R side (the result is larger and may trim differently). A PNG older than its PDF
+    is a stale local build (2026-12-01: one drew an old panel on a page) and is not used. Otherwise the
+    PNG is read. The choice depends on what this machine holds and on file times, so it is NOT
+    reproducible across checkouts: an assembler that must reproduce a committed page names the exact file
+    from the page manifest and calls imread_panel(file, exact=True).
     """
+    if path.endswith(".pdf"):
+        return path, None
+    pdf = path[:-4] + ".pdf"
+    if path.endswith(".png") and os.path.exists(pdf):
+        if not os.path.exists(path):
+            return pdf, ("NOTE imread_panel: " + os.path.basename(path) + " is absent (panel PNGs are gitignored); "
+                         "reading the TRACKED " + os.path.basename(pdf) + " at 600 dpi instead.")
+        if os.path.getmtime(pdf) > os.path.getmtime(path) + 60:
+            return pdf, ("WARNING imread_panel: " + os.path.basename(path) + " is OLDER than the tracked "
+                         + os.path.basename(pdf) + "; reading the PDF at 600 dpi instead (the PNG is a stale local build).")
+    return path, None
+
+
+def imread_panel(path, trim=True, exact=False):
+    """`trim_white(imread(path))`, and RECORD the md5 of the file read for the page manifest.
+
+    Routing every assembler's panel read through here is what lets `write_page_manifest()` state what the
+    page drew without a second list that could drift from the first. A PDF is rasterised at 600 dpi
+    (matplotlib's imread cannot read one). With exact=False the file is chosen by resolve_panel() (PNG,
+    or the tracked PDF when the PNG is absent or older), with a note on stderr when it swaps. With
+    exact=True the file given is the file read, and a missing file is an error: no swap.
+    """
+    import sys
     import matplotlib.image as mpimg
-    # HANDED A PDF DIRECTLY. Callers differ: some pass the .png and let the branch below swap it,
-    # others (the supplement assemblers) resolve the .pdf themselves and pass that. matplotlib's
-    # imread cannot read a PDF and dies in PIL with UnidentifiedImageError, which reads as a
-    # corrupt file rather than an unsupported format -- so accept either and rasterise here.
-    if path.endswith(".pdf") and os.path.exists(path):
-        im = _pdf_to_array(path, dpi=600)
-        _DRAWN[os.path.abspath(path)] = _md5(path)
-        return trim_white(im) if trim else im
-    if not os.path.exists(path) and path.endswith(".png"):
-        pdf = path[:-4] + ".pdf"
-        if os.path.exists(pdf):
-            import sys
-            print("  NOTE imread_panel: " + os.path.basename(path) + " is absent (panel PNGs are "
-                  "gitignored); reading the TRACKED " + os.path.basename(pdf) + " at 600 dpi "
-                  "instead. Rebuild the panel here before publishing this page.",
-                  file=sys.stderr, flush=True)
-            im = _pdf_to_array(pdf, dpi=600)
-            _DRAWN[os.path.abspath(pdf)] = _md5(pdf)
-            return trim_white(im) if trim else im
+    if not exact:
+        path, note = resolve_panel(path)
+        if note:
+            print("  " + note, file=sys.stderr, flush=True)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"imread_panel: {path} is absent" + (" (exact=True: no fallback)" if exact else ""))
     _DRAWN[os.path.abspath(path)] = _md5(path)
-    im = mpimg.imread(path)
+    im = _pdf_to_array(path, dpi=600) if path.endswith(".pdf") else mpimg.imread(path)
     return trim_white(im) if trim else im
+
+
+def panel_dpi(path):
+    """Pixels per inch of the raster imread_panel() returns for `path`: a PNG's own dpi tag, 600 for a PDF or an untagged PNG."""
+    if path.endswith(".png") and os.path.exists(path):
+        from PIL import Image
+        d = Image.open(path).info.get("dpi")
+        if d:
+            return float(d[0])
+    return 600.0
 
 
 def _pdf_to_array(pdf, dpi=600):

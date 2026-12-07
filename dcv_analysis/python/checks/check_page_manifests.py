@@ -10,12 +10,16 @@ panels with `panel_group()`. Each assembler writes `<page>.manifest.json` (asset
 which assets it read. Content hashes, not mtimes: a no-op rebuild moves an mtime without changing a
 pixel.
 A finding = an asset now hashes differently -> reassemble with the assembler the manifest names.
-Reported as coverage, not findings:
+A TRACKED asset travels with the manifest, so for it there is no other machine's build to allow for:
+a tracked asset whose md5 is not the recorded one, or that is absent, is a finding whatever its mtime.
+A placed asset git does NOT track is a finding too: no clone can reproduce or check that page (track
+the file with an exact-path `!` line in .gitignore, in the commit that carries the page).
+Reported as coverage, not findings (UNTRACKED assets only):
   * no manifest yet (the page has not been reassembled by a manifest-writing assembler);
   * assets absent here (panel PNGs are gitignored, so a page built elsewhere cannot be verified);
-  * CROSS-MACHINE VINTAGE: an asset that differs but PREDATES the page. The tracked manifest
-    travels between machines while the gitignored PNGs do not, so this machine holds its own
-    build. The mtime only EXCLUDES such impossible debts; findings are still decided by content.
+  * CROSS-MACHINE VINTAGE: an untracked asset that differs but PREDATES the page. The tracked
+    manifest travels between machines while the gitignored PNGs do not, so this machine holds its
+    own build. The mtime only EXCLUDES such impossible debts; findings are still decided by content.
 A changed assembler source (python manifests only) is reported separately as a weaker signal.
 Warns, never fails.
 """
@@ -48,7 +52,7 @@ def pages() -> list[str]:
 
 # Pages placed with `panel_group()`, which python/checks/check_reassembly.py cannot see. Which of them
 # lacks a manifest is computed below.
-PANEL_GROUP_PAGES = {"figure_S2"}   # S9 is python-assembled; the parked vignettes page (S21) also uses panel_group()
+PANEL_GROUP_PAGES = {"figure_S2"}   # S20 is python-assembled; the parked vignettes page also uses panel_group()
 
 
 # Allowance for clock skew between machines: an asset must predate the page by more than this
@@ -78,6 +82,11 @@ def main() -> None:
 
     findings: list[str] = []
     src_findings: list[str] = []
+    # Assets git does not track: the manifest can only say the page matches THIS machine's file, never that the file is the
+    # current build (Figure 2 A, 2026-12-07: a panel PNG cloned from an older worktree was assembled and "verified").
+    import subprocess
+    tracked = set(subprocess.run(["git", "-C", REPO, "ls-files", "figures"], capture_output=True, text=True, check=True).stdout.split("\n"))
+    local_only: list[str] = []
     rows: list[tuple[str, str, str]] = []      # (page, status, detail)
     n_verified = n_nomanifest = n_partial = 0
     n_vintage = 0
@@ -96,15 +105,18 @@ def main() -> None:
             rows.append((rel, "UNREADABLE", f"{man_path}: {exc}"))
             findings.append(f"{rel}: its manifest cannot be read ({exc}). Reassemble the page.")
             continue
-        moved, absent, vintage = [], [], []
+        moved, absent, vintage, gone = [], [], [], []
         ptime = _page_time(man)
         for arel, h in man.get("assets", {}).items():
             apath = os.path.join(REPO, arel)
+            if arel not in tracked:
+                local_only.append(f"{rel}: {arel}")
             if not os.path.exists(apath):
-                absent.append(arel)
+                (gone if arel in tracked else absent).append(arel)
             elif md5(apath) != h:
-                # content decides that it differs; mtime only decides whether it can be a debt
-                if ptime is not None and os.path.getmtime(apath) < ptime - _SKEW_S:
+                # content decides that it differs; mtime only decides whether it can be a debt, and only for an
+                # UNTRACKED asset: a tracked one is the file the manifest was committed with, on every machine
+                if arel not in tracked and ptime is not None and os.path.getmtime(apath) < ptime - _SKEW_S:
                     vintage.append(arel)
                 else:
                     moved.append(arel)
@@ -128,6 +140,13 @@ def main() -> None:
                 f"({man.get('assembler', '?')}, page written {man.get('written', '?')}). Its "
                 f"panels are unchanged, so this is a LAYOUT question: re-run that assembler and "
                 f"compare the PNG -- byte-identical means the edit was cosmetic.")
+        if gone:
+            findings.append(
+                f"{rel} was assembled from {len(gone)} TRACKED asset(s) that are ABSENT from this checkout:"
+                "\n      " + "\n      ".join(sorted(gone))
+                + "\n      -> restore them (git checkout -- <file>); the page cannot be reproduced without them.")
+            if not moved:
+                rows.append((rel, "STALE", f"{len(gone)} of {n_assets} tracked assets absent"))
         if moved:
             findings.append(
                 f"{rel} was assembled from {len(moved)} panel(s) that have CHANGED since "
@@ -135,6 +154,8 @@ def main() -> None:
                 "\n      " + "\n      ".join(sorted(moved))
                 + "\n      -> rebuild the page with that assembler, in the same commit.")
             rows.append((rel, "STALE", f"{len(moved)} of {n_assets} assets changed"))
+        elif gone:
+            pass
         elif vintage:
             n_vintage += 1
             vintage_findings.append(
@@ -153,12 +174,18 @@ def main() -> None:
             n_verified += 1
             rows.append((rel, "verified", f"{n_assets} assets, all unchanged"))
 
+    if local_only:
+        findings.append(
+            f"{len(local_only)} placed asset(s) are NOT TRACKED in git, so no clone can reproduce or check their page, and this "
+            f"machine's check is against a local file only (Figure 2 A, 2026-12-07). Rebuild each from the current code (never "
+            f"copy it from another checkout), then track it with an exact-path `!` line in .gitignore:"
+            "\n      " + "\n      ".join(local_only))
     total = len(rows)
     print(f"check_page_manifests: {total} page(s) in figures/ -- {n_verified} verified against "
           f"their manifest, {n_partial} partly checkable here, "
           + (f"{n_vintage} with cross-machine panel vintages, " if n_vintage else "")
           + f"{n_nomanifest} with no manifest "
-          f"yet, {len(findings)} finding(s)"
+          f"yet, {len(findings)} finding(s) in {len({r for r, st, _ in rows if st in ('STALE', 'UNREADABLE')})} stale page(s)"
           + (f", {len(src_findings)} assembler-source change(s)." if src_findings else "."))
     # findings first; the full inventory only with --coverage
     if findings:

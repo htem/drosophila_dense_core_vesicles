@@ -52,7 +52,7 @@ ECO_LABEL <- c("MNx01", "EA06B010", "EFFabg43", "EFFabg40", "MN11V", "PSI",
              levels = c("motor", "visceral_circulatory", "ascending_visceral_circulatory")))
 }
 
-# Soma DCV density per neuron (the paper's one metric): the BANC table of Supplemental Data 1, written by
+# Soma DCV density per neuron (the paper's one metric): the BANC table of Table S1, written by
 # R/process/build_supplemental_data.R. Joined on root_id, the key both tables share.
 ECO_SD_SRC <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
 .eco_read_soma <- function(d = .eco_read()) {
@@ -89,7 +89,7 @@ panel_efferent_cns_output <- function(d = NULL) {
   n_yna <- sum(is.na(out_$soma_np_dcv_density))
   if (n_y0 + n_yna > 0)
     warning("panels_efferent_cns_output: ", n_y0, " efferents with CNS output have no soma NP-DCV and ", n_yna,
-            " have no soma NP-DCV score; they are not drawn and are counted in the subtitle.", call. = FALSE)
+            " have no cell body NP-DCV score; they are not drawn and are counted in the subtitle.", call. = FALSE)
   off <- nrow(d) - nrow(out_)
   lab <- on %>% dplyr::filter(.data$cell_type %in% ECO_LABEL) %>%
     dplyr::group_by(cell_type) %>% slice_max(.data$cns_output_syn, n = 1, with_ties = FALSE) %>%
@@ -145,11 +145,11 @@ panel_efferent_cns_output <- function(d = NULL) {
     labs(title = "A minority of efferent neurons synapse back into the CNS",
          subtitle = sprintf(paste(
            "One point per BANC efferent neuron with at least one CNS output synapse on a connection of >= %d synapses",
-           "and soma NP-DCVs: %s of %s efferents (%s more make CNS output but have no soma NP-DCV).",
+           "and cell body NP-DCVs: %s of %s efferents (%s more make CNS output but have no cell body NP-DCV).",
            "The other %s make no CNS output and cannot be drawn on a log axis, which is why they are",
            "counted here rather than placed at a pseudo-zero. Thresholds: %s reach >= 1 synapse, %s >= 10, %s >= 50 and",
            "%s >= 100. The named types are the legible top of the list; PSI is the peripherally synapsing interneuron,",
-           "the cell this measurement should rediscover and does. y: soma NP-DCV density, NP-DCV volume over soma volume.",
+           "the cell this measurement should rediscover and does. y: cell body NP-DCV density, NP-DCV volume over cell body volume.",
            "Dashed, the NP-DCV threshold. Bold names, DCV-rich cell types."),
            ECO_MIN_SYN, format(nrow(on), big.mark = ","), format(nrow(d), big.mark = ","),
            format(n_y0 + n_yna, big.mark = ","), format(off, big.mark = ","),
@@ -259,9 +259,9 @@ build_efferent_cns_output_panels <- function() {
     paste("Date:", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
     "Producer: R/figures/panels_efferent_cns_output.R",
     "Source: data/derived/influence/efferent_cns_output.csv (python/influence/efferent_cns_output.py)",
-    sprintf("y: soma NP-DCV density = soma DCV density from %s (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)", ECO_SD_SRC),
+    sprintf("y: cell body NP-DCV density = cell body DCV density from %s (R/process/build_supplemental_data.R), joined on root_id, x triage NP share (R/startup/np_dcv_density.R)", ECO_SD_SRC),
     sprintf("NP-DCV threshold drawn (BANC, data/thresholds/peptidergic_threshold.rds): %.4g", dcv_rich_cut("banc")$cut),
-    sprintf("Drawn (CNS output >= 1 and soma NP-DCV density > 0): %d; CNS output but no soma NP-DCV or no score: %d",
+    sprintf("Drawn (CNS output >= 1 and cell body NP-DCV density > 0): %d; CNS output but no cell body NP-DCV or no score: %d",
             sum(d$cns_output_syn > 0 & (d$soma_np_dcv_density > 0) %in% TRUE),
             sum(d$cns_output_syn > 0 & !((d$soma_np_dcv_density > 0) %in% TRUE))), "",
     sprintf("Efferent neurons total: %s", format(n, big.mark = ",")),

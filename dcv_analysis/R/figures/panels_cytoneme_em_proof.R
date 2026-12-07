@@ -2,8 +2,9 @@
 # panels_cytoneme_em_proof.R -- EM along each main cytoneme hit's soma process, showing each is a cytoneme of
 # that neuron and not a false merge with another neuron.
 #
-#   cell_dcv_s11_cytoneme_em_proof_combined   cytonemes page: one row per Figure 3e hit (s-LNv_b BANC; DNc02, DNc01, KCg-m,
-#                                             OCC02b, Dm20, IbSpsP FAFB), the same neuron and process as 3e. Per row: a locator
+#   cell_dcv_s11_cytoneme_em_proof_combined   cytonemes page: one row per hit (s-LNv_b BANC; DNc02, DNc01,
+#                                             OCC02b FAFB), the same neuron as Figure 3D and a process that passes the paper's
+#                                             process rule (python stage `points`). Per row: a locator
 #                                             (the neuron's mesh projected on the EM section plane, x right / y down as in the
 #                                             tiles; amber = the process's NP-DCVs; 1-4 = tile centres) and four 2.0 um EM tiles:
 #                                             1 where the process leaves the soma, 2 the next section, 3 mid-process, 4 the
@@ -14,8 +15,38 @@
 # Run: source("R/startup/load_light.R"); source("R/figures/panels_cytoneme_em_proof.R"); build_cytoneme_em_proof()
 # =============================================================================
 EMP_DER <- "data/derived/cytoneme_em_proof"; EMP_CACHE <- file.path(EMP_DER, "tiles")
-EMP_ROWS <- c("s-LNv_b", "DNc02", "DNc01", "KCg-m", "OCC02b", "Dm20", "IbSpsP")
+EMP_ROWS <- c("s-LNv_b", "DNc02", "DNc01", "OCC02b")   # the rows drawn; KCg-m, Dm20 and IbSpsP keep their tiles and scores
 EMP_FIELD_NM <- 2000
+# binary dilation by r px (square neighbourhood), base R: OR of the shifted mask
+.emp_dilate <- function(m, r) {
+  out <- m; nr <- nrow(m); nc <- ncol(m)
+  for (dy in -r:r) for (dx in -r:r) {
+    s <- matrix(FALSE, nr, nc)
+    s[max(1, 1 + dy):min(nr, nr + dy), max(1, 1 + dx):min(nc, nc + dx)] <- m[max(1, 1 - dy):min(nr, nr - dy), max(1, 1 - dx):min(nc, nc - dx)]
+    out <- out | s
+  }
+  out
+}
+
+# Locator tile numbers closer than `dmin` (locator fractions; a number box is about 0.09 wide) are moved apart along the line
+# joining them, by equal steps, until every pair is `dmin` apart; positions stay inside the locator.
+.emp_spread <- function(x, y, dmin = 0.12, iter = 200) {
+  n <- length(x); if (n < 2) return(list(x = x, y = y))
+  for (it in seq_len(iter)) {
+    moved <- FALSE
+    for (a in seq_len(n - 1)) for (b in (a + 1):n) {
+      dx <- x[b] - x[a]; dy <- y[b] - y[a]; d <- sqrt(dx^2 + dy^2)
+      if (d < dmin - 1e-6) {
+        if (d < 1e-6) { dx <- 1; dy <- 0; d <- 1 }
+        sh <- (dmin - d) / 2; x[a] <- x[a] - sh * dx / d; y[a] <- y[a] - sh * dy / d; x[b] <- x[b] + sh * dx / d; y[b] <- y[b] + sh * dy / d
+        moved <- TRUE
+      }
+    }
+    x <- pmin(0.94, pmax(0.06, x)); y <- pmin(0.94, pmax(0.06, y))
+    if (!moved) break
+  }
+  list(x = x, y = y)
+}
 
 panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_rows = 1) {
   T <- utils::read.csv(file.path(EMP_DER, "em_proof_tiles.csv"), colClasses = c(root = "character"), stringsAsFactors = FALSE)
@@ -41,10 +72,12 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
     l <- Lc[Lc$row == rw, ]
     d <- l[l$what == "dcv", ]; lpts[[i]] <- data.frame(x = bx + d$fx, y = y1 - d$fy)
     tt <- l[grepl("^tile", l$what) & l$what != "tile2", ]
-    lnum[[i]] <- data.frame(x = bx + tt$fx, y = y1 - tt$fy, lab = sub("tile", "", tt$what))
+    sp <- .emp_spread(tt$fx, tt$fy)   # tile numbers that would overlap (a short process) are pushed apart
+    lnum[[i]] <- data.frame(x = bx + sp$x, y = y1 - sp$y, lab = sub("tile", "", tt$what))
     # the row name in the full dataset colour, as in 3e (the 45% BANC tint is for the outline on EM only; as text
     # on white it reads pale grey)
-    labs[[i]] <- data.frame(x = bx + 0.02, y = y1 - 0.02, lab = rw, col = paper_col(ds))
+    # rows are keyed on the meta's name (tile files, tables); the drawn name is the cell type (s-LNv_b -> s-LNv)
+    labs[[i]] <- data.frame(x = bx + 0.02, y = y1 - 0.02, lab = sub("_[a-z]$", "", rw), col = paper_col(ds))
     for (k in 1:4) {
       x0 <- bx + k * (1 + GAP)
       em <- rd(file.path(EMP_CACHE, sprintf("%s_%d_em.png", rw, k)))
@@ -53,6 +86,9 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
       ov <- matrix(grDevices::adjustcolor(house_col("context"), alpha.f = 0.55), nrow(ot), ncol(ot)); ov[!ot] <- "#00000000"
       p <- p + ggplot2::annotation_raster(ov, x0, x0 + 1, y0, y1, interpolate = FALSE)
       hs <- rd(file.path(EMP_CACHE, sprintf("%s_%d_host.png", rw, k))) > 0.5
+      # BANC: the 8 nm edge (2 px of a 500 px tile) in the pale tint printed at ~1.5 px and read as no outline on the EM; widen it
+      # by 2 px each side (to 24 nm) so it prints like the FAFB outline
+      if (ds == "banc") hs <- .emp_dilate(hs, 2)
       hv <- matrix(grDevices::adjustcolor(hcol, alpha.f = 0.95), nrow(hs), ncol(hs)); hv[!hs] <- "#00000000"
       p <- p + ggplot2::annotation_raster(hv, x0, x0 + 1, y0, y1, interpolate = FALSE)
       nums[[length(nums) + 1]] <- data.frame(x = x0 + 0.035, y = y1 - 0.035, lab = as.character(k))
@@ -102,9 +138,9 @@ build_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, cols = 13, st
     return(invisible(pdf_out))
   }
   sub <- paste("Per row: locator (mesh on the EM section plane; gold-brown, the process's NP-DCVs; 1-4 tile centres) and 2.0 um EM tiles:",
-               "1 where the process leaves the soma, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads, NP-DCVs).",
-               "Outline: the neuron's segment (FAFB red, BANC blue); grey: other segments.")
-  save_panel(p + ggplot2::labs(title = "Soma processes in EM: continuous with the soma, not merged neighbours", subtitle = sub),
+               "1 where the process leaves the cell body, 2 the next section, 3 mid-process, 4 the NP-DCV-filled part (arrowheads, NP-DCVs).",
+               "Outline: the neuron's segment (FAFB red, BANC blue); grey: other segments. Tile numbers on the locator are moved apart where they would overlap.")
+  save_panel(p + ggplot2::labs(title = "Cell body processes in EM: continuous with the cell body, not merged neighbours", subtitle = sub),
              stem, w_in, h_in + 0.9, fig = "figure_3", h_main = h_in, p_main = p)
   T <- utils::read.csv(file.path(EMP_DER, "em_proof_tiles.csv"), colClasses = c(root = "character"), stringsAsFactors = FALSE)
   G <- utils::read.csv(file.path(EMP_DER, "em_proof_merge.csv"), colClasses = c(root = "character"), stringsAsFactors = FALSE)
@@ -114,17 +150,19 @@ build_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, cols = 13, st
     "EM: FAFB = public FlyWire-aligned FAFB v14, 8 nm (bossdb fafbv14 mip 1; a missing chunk falls back to mip 0 2x2 mean, then mip 2);",
     "BANC = EM-4nm (native 4 nm) on O2. Segmentation: FlyWire v783 flat (16 x 16 x 40 nm) / BANC v888 flat (16 x 16 x 45 nm); host = the",
     "neuron's root plus enclosed holes <= 0.5 um^2 (organelles); grey = boundaries between other labels.",
-    "Tile centres (python points stage): the process = 3e's (FAFB: mesh-confirmed survey process with most NP-DCVs; BANC: the 0.8-um",
-    "single-linkage cluster of >= 10 in_thin NP-DCVs reaching farthest past the soma surface). Junction = on the shortest mesh-surface path",
-    "from the process to the soma, the first vertex inside the calibrated soma surface + 0.5 um; its section = the nearest (within 12) whose in-plane mesh slice joins soma and",
+    { x <- utils::read.csv("settings/cytoneme_definition.csv", stringsAsFactors = FALSE)
+      sprintf(paste("Tile centres (python points stage): the process = a mesh process of the census that passes the paper's process rule (>= %s um long,",
+                    "equivalent radius >= %s um; settings/cytoneme_definition.csv), the one with the most NP-DCVs; the python stage stops if a drawn row's",
+                    "tiles lie on no such process. Junction = on the shortest mesh-surface path"), x$value[x$key == "min_length_um"], x$value[x$key == "min_radius_um"]) },
+    "from the process to the cell body, the first vertex inside the calibrated cell body surface + 0.5 um; its section = the nearest (within 12) whose in-plane mesh slice joins cell body and",
     "process, else its own section. Tile 2 = the next section. Tile 3 = half-way along the path; tile 4 = the process NP-DCV nearest",
     "the centroid of the process's NP-DCVs.",
     "Per row (row, dataset, root, junction section, EM source per tile; then the merge check and the by-eye score):")
   for (rw in rows) {
     t <- T[T$row == rw, ]; g <- G[G$row == rw, ]; s <- S[S$row == rw, ]
     es <- vapply(1:4, function(k) { v <- src[[paste0(rw, "|", k)]]; if (is.null(v)) "native" else v }, "")
-    lines <- c(lines, sprintf("  %s (%s %s): tiles at sections %s; %s; EM %s", rw, toupper(t$ds[1]), t$root[1], paste(t$section, collapse = "/"),
-                              t$junction_section[1], paste(es, collapse = ", ")),
+    lines <- c(lines, sprintf("  %s (%s %s): %s; tiles at sections %s; %s; EM %s", sub("_[a-z]$", "", rw), toupper(t$ds[1]), t$root[1], t$process[1],
+                              paste(t$section, collapse = "/"), t$junction_section[1], paste(es, collapse = ", ")),
                sprintf("    merge check: %s", if (nrow(g) && "error" %in% names(g) && !is.na(g$error) && nzchar(g$error)) paste("NOT RUN --", g$error) else
                  sprintf("FlyWire chunkedgraph roots on 2020-06-01 of the host supervoxels in tiles 1-4: %s early root(s); process tiles share the junction's dominant early root: %s; per tile %s",
                          g$n_early_roots_all_tiles, g$process_tiles_share_junction_early_root, g$early_2020_by_tile)),

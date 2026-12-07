@@ -49,6 +49,11 @@ st <- dplyr::bind_rows(lapply(c("fafb", "banc"), function(ds) {
 }))
 pn <- utils::read.csv(gzfile(file.path(OUT, "presynapse/presyn_pools_per_neuron.csv.gz")), colClasses = c(id = "character"),
                       stringsAsFactors = FALSE)
+source("R/startup/skeleton_source.R")
+# skeleton use rule, per-cable scope: radius strata are skeleton geometry (BANC cell-body-only skeletons leave)
+st <- skeleton_use_drop(st, "per_cable", what = "presyn_pools_enhancement"); say("%s", skeleton_use_line(st))
+say("%s", skeleton_source_line(unique(st$id[st$dataset == "banc"]), "BANC neurons with strata"))
+say("BANC strata are deciles of the split-skeleton radius within the neuron (caliber matching on those radii).")
 # the arbour is the three compartments summed, stratum by stratum (deciles are within-neuron, shared by compartments)
 NUMS <- c("cable_near", "cable_local", "cable_far", "n_az100", "n_az", "n_az300", "n_peri", "n_local", "n_far")
 st <- dplyr::bind_rows(st, st |> dplyr::group_by(dataset, id, dec) |>
