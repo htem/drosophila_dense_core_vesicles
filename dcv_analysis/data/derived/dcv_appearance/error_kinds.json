@@ -66,6 +66,5 @@
   12,
   13
  ],
- "producer": "python/dcv_appearance/error_kinds.py",
- "roadmap": "310, 312, rewritten 332/334"
+ "producer": "python/dcv_appearance/error_kinds.py"
 }

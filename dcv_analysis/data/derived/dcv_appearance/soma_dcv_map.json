@@ -1,7 +1,6 @@
 {
  "date": "2026-10-28",
  "script": "O2 script build_soma_map_tables_v2.py",
- "roadmap": "\u00a7688i",
  "detections": "ALL (no NP carve-out; ASB \u00a7688h decision 2)",
  "fafb": {
   "export": "$DCV_SSL_DATA1/pinned_exports_v2_20261027/fafb_783_soma_dcv_coordinates_enriched_metrics_reannot_v2.parquet",

@@ -313,7 +313,6 @@ json.dump({
     "added_vs_previous": sorted(set(sel_set) - set(PREVIOUS_LIVE)),
     "removed_vs_previous": sorted(set(PREVIOUS_LIVE) - set(sel_set)),
     "producer": "python/dcv_appearance/error_kinds.py",
-    "roadmap": "310, 312, rewritten 332/334",
 }, open(os.path.join(DN, "error_kinds.json"), "w"), indent=1)
 
 print(f"wrote {os.path.relpath(os.path.join(DN, 'error_kinds.json'), REPO)}, "

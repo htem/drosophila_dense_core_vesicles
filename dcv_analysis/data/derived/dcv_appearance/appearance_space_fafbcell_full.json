@@ -137,6 +137,5 @@
  "seed": 42,
  "transform": "rank-gaussian per feature, then PCA",
  "why_these_features": "the side-robust block of metric_side_robustness_bilateral300v_calsoma.csv -- step 1 of ASB's narrative. core_shell_ratio (3.80) and cal_core (2.89) are the two most side-robust metrics in the paper and the census banked NEITHER.",
- "producer": "o2/scripts/dcv_appearance_space.py",
- "roadmap": "335, 337"
+ "producer": "o2/scripts/dcv_appearance_space.py"
 }
