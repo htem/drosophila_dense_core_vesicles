@@ -6,19 +6,19 @@
 #SBATCH -t 4:00:00
 #SBATCH -c 4
 #SBATCH --mem=48G
-#SBATCH -o /n/data1/hms/neurobio/wilson/dcv_ssl/cross_dataset_eval/logs/%x_%j.log
+#SBATCH -o logs/%x_%j.log
 #
-# Cross-dataset transfer of the production v2 soma models (dcv-laptop2, 2026-11-19).
+# Cross-dataset transfer of the production v2 soma models.
 # KMD's eval/scripts/evaluate_model.py, read-only, with the run_cv_eval.sh settings verbatim.
 # Run 2: run_kmd_eval.py stubs modules the venv lacks (torchio ...) that the scorer never calls;
 # run 1 (60192851) died on "No module named torchio"; run 2 (60193783) on a probe order that
 # half-imported torch (fixed: torch imported first). Tensor hashes were written by run 2. GT/ckpt check already done by run 1.
-# Env: the vesiclepy_cmp venv that reproduced KMD's CV exactly (ROADMAP §766 zero-shot record).
+# Env: the vesiclepy_cmp venv that reproduced KMD's CV exactly (zero-shot record).
 set -uo pipefail
 export PYTHONDONTWRITEBYTECODE=1
-X=/n/data1/hms/neurobio/wilson/dcv_ssl/cross_dataset_eval
-KD=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv
-PY=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/venv/bin/python
+X=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/cross_dataset_eval
+KD=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}
+PY=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/vesiclepy_cmp/venv/bin/python
 CK=$KD/train/checkpoints/bancsyn
 FAFB_PROD=$CK/unet_20261019_0801_v2_fafbsoma_fafbsyn8nm_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt
 BANC_PROD=$CK/unet_20261019_0908_v2_banc_bancsyn8nmraw_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt

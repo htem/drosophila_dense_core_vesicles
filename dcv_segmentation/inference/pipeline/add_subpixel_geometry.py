@@ -46,7 +46,7 @@ is the argmax of encl_votes summed over the group's sections, which build_subpix
         --pred  .../banc_dcv_pred_wholecns_v6_10202026.zarr \
         --labels .../banc_cell_dcv_instance_16nm_v6_thr0.8.zarr \
         --threshold 0.8 --out out_dir --task $SLURM_ARRAY_TASK_ID --ntasks 200 [--rows keys.parquet] \
-        [--em /n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/EM-4nm --em-nm 4]     (FAFB: fafbv14-em-8nm --em-nm 8)
+        [--em /path/to/banc_volumes/EM-4nm --em-nm 4]     (FAFB: fafbv14-em-8nm --em-nm 8)
 """
 import argparse, os, time
 import numpy as np

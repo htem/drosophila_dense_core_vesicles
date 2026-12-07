@@ -1,4 +1,4 @@
-"""Cross-dataset eval (dcv-laptop2, 2026-11-19): record GT array version per cutout and checkpoint metadata.
+"""Cross-dataset eval: record GT array version per cutout and checkpoint metadata.
 Usage: python gt_and_ckpt_check.py OUT_DIR LST [LST ...] -- CKPT [CKPT ...]"""
 import sys, csv, json, hashlib
 import numpy as np, zarr, torch

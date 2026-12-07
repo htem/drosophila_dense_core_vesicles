@@ -44,7 +44,7 @@ train/runs/
 train/logs/
 train/__pycache__/
 
-# wk_datasets/ IS IGNORED WHOLE, scripts included (ASB, 2026-11-09), as groundtruth/ is below.
+# wk_datasets/ IS IGNORED WHOLE, scripts included, as groundtruth/ is below.
 # The carve-out this replaces tracked 2 files: create_wk_datasets.py and
 # create_wk_datasets_from_local.py, 32 KB, the recipes for building the webKnossos datasets.
 # Nothing imports them, and history keeps them (`git show <rev>:wk_datasets/<file>`), but a
@@ -94,7 +94,7 @@ meshes/
 
 figure_dump/
 
-# groundtruth/ IS IGNORED WHOLE, scripts and configs included (ASB, 2026-11-09).
+# groundtruth/ IS IGNORED WHOLE, scripts and configs included.
 #
 # This replaces an extension-based carve-out that tracked 23 files: 17 .py, 5 .yaml and the
 # README, 150 KB in all. No GT DATA was ever tracked -- it was already ignored -- so what this

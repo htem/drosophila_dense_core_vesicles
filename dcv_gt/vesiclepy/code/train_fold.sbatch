@@ -6,17 +6,17 @@
 #SBATCH -t 5:00:00
 #SBATCH -c 8
 #SBATCH --mem=48G
-#SBATCH -o /n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/logs/%x_%j.log
+#SBATCH -o logs/%x_%j.log
 #
-# ROADMAP §766 fine-tuned arm, ONE CV fold: fine-tune ves_seg from VesiclePy's released
+# Fine-tuned arm, ONE CV fold: fine-tune ves_seg from VesiclePy's released
 # checkpoint on the fold's training cutouts (train_ft.py), then infer its held-out test fold
 # with the chosen checkpoint (predict_vesiclepy.py --pred-name vpyft).
 # Usage: DS=fafb FOLD=0 ITERS=20000 LR=0.002 BATCH=32 SAVE=1000 TAG=ft sbatch train_fold.sbatch
 # From scratch (same data, random init): DS=fafb FOLD=0 ITERS=24000 LR=0.02 BATCH=96 WARMUP=1000 SAVE=1000 \
 #   TAG=scratch INIT=random PRED=vpyscratch sbatch -t 24:00:00 -J vpy_scratch train_fold.sbatch
 set -euo pipefail
-CMP=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp
-KD=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv
+CMP=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/vesiclepy_cmp
+KD=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}
 PY=$CMP/venv/bin/python
 S=$CMP/scripts
 TAG=${TAG:-ft}

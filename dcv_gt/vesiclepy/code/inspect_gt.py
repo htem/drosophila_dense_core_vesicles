@@ -1,4 +1,4 @@
-"""inspect_gt.py -- inventory of the painted soma ground truth for the VesiclePy comparison (ROADMAP §766).
+"""inspect_gt.py -- inventory of the painted soma ground truth for the VesiclePy comparison.
 
 Reads (never writes) KMD's soma cutouts listed in the 5-fold cross-validation test lists
   <KD>/train/dataset/cv/{fafb,banc}_f{0..4}_test.lst
@@ -6,7 +6,7 @@ and writes one row per cutout: dataset, fold, zarr name, array shapes, the label
 volumes/dcv_annot (binary mask or instance ids?), cell_seg values, EM range, and the number of
 3D connected components in the annotation. This is what the scoring harness must agree with.
 
-    /home/ab714/.conda/envs/dcvssl/bin/python inspect_gt.py <KD root> <out.csv>
+    python inspect_gt.py <KD root> <out.csv>
 """
 import glob
 import os

@@ -60,17 +60,17 @@
 # Every section is measured (not only KMD's is_rep), so build_subpixel_export.py can re-pick each DCV's
 # representative section on the sub-pixel area (is_rep_subpixel); KMD's is_rep is chosen on the 16 nm-stepped area.
 DS=${DS:-banc}
-V=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/bancdcvvol
+V=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/outputs/bancdcvvol
 EXPORT=${EXPORT:?set EXPORT to the whole-cell export parquet this run adds to}
 if [ "$DS" = banc ]; then
     PRED=$V/banc_dcv_pred_wholecns_v6_10202026.zarr; LABEL=$V/banc_cell_dcv_instance_16nm_v6_thr0.8.zarr
-    EXTRA=(--em /n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/EM-4nm --em-nm 4
-           --seg precomputed:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/BANC_888_segmentation
+    EXTRA=(--em ${DCV_BANC_VOLUMES:-/path/to/banc_volumes}/EM-4nm --em-nm 4
+           --seg precomputed://${DCV_BANC_VOLUMES:-/path/to/banc_volumes}/BANC_888_segmentation
            --seg-mip 16 16 45)
 else
     PRED=$V/fafb_dcv_pred_wholecell_v6_10192026.zarr; LABEL=$V/fafb_cell_dcv_instance_16nm_v6_thr0.8.zarr
-    EXTRA=(--em /n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm --em-nm 8 --em-offset 8192 0 4
-           --seg precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/flywire_v141_m783
+    EXTRA=(--em ${DCV_FAFB_VOLUMES:-/path/to/fafb_volumes}/fafbv14-em-8nm --em-nm 8 --em-offset 8192 0 4
+           --seg precomputed://${DCV_FAFB_VOLUMES:-/path/to/fafb_volumes}/flywire_v141_m783
            --seg-mip 16 16 40)
 fi
 OUT=${OUT:-$V/subpixel_${DS}}
@@ -78,7 +78,7 @@ umask 002
 unset PYTHONPATH
 module load conda/miniforge3/26.9.4-1
 conda activate ml
-cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+cd ${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/inference/pipeline
 mkdir -p logs
 
 # NTASKS is the STRIDE over row groups, and it must equal the stride the whole run is split by --

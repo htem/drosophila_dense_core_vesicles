@@ -7,7 +7,8 @@ roughly half. Diameter is the apparent diameter of each object's largest section
 import glob, os, sys, numpy as np, pandas as pd, zarr
 from scipy import ndimage as ndi
 
-ROOT = "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv"
+# Detector repository with the ground-truth zarrs: set DCV_DETECTOR_ROOT.
+ROOT = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
 sys.path.insert(0, f"{ROOT}/eval/scripts")
 import evaluate_model as E                                        # noqa: E402
 

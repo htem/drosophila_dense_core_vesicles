@@ -5,26 +5,26 @@
 #SBATCH -t 0:45:00
 #SBATCH -c 2
 #SBATCH --mem=8G
-#SBATCH -o /n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/logs/%x_%j.log
+#SBATCH -o logs/%x_%j.log
 #
-# Build the VesiclePy environment for ROADMAP §766 (VesiclePy vs our DCV detector).
+# Build the VesiclePy environment for the comparison of VesiclePy with our DCV detector.
 #
-# A NEW venv on top of the dcvssl conda python (torch 2.3.1+cu121, numpy 2.4), with
-# --system-site-packages so torch/numpy/scipy/skimage come from dcvssl unchanged. dcvssl
-# itself is never modified: everything installed here lands in the venv.
+# A new venv on top of a base python that already has torch 2.3.1+cu121 and numpy 2.4
+# (DCV_BASE_PYTHON), with --system-site-packages so torch/numpy/scipy/skimage come from the
+# base environment unchanged. The base is never modified: every install lands in the venv.
 #
 # PyTorch Connectomics is the LEGACY yacs/Trainer code (commit 8f242a5a, 2025-06-16): VesiclePy
 # (d5d65fa, 2025-07-31) calls connectomics.engine.Trainer and connectomics.utils.process, which
 # the current PyTC master (a rewrite) no longer has. It is a git worktree at src/pytc_legacy.
 #
-#   sbatch o2/vesiclepy/setup_env.sbatch      (from the copy under vesiclepy_cmp/scripts)
+#   sbatch setup_env.sbatch      (from $CMP, so that logs/ resolves)
 set -euo pipefail
 
-CMP=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp
-BASE_PY=/home/ab714/.conda/envs/dcvssl/bin/python
+CMP=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/vesiclepy_cmp
+BASE_PY=${DCV_BASE_PYTHON:-python3}
 VENV=$CMP/venv
 
-# pip caches go to data1, not $HOME (home quota)
+# pip caches go to the working directory, not $HOME (home quota)
 export PIP_CACHE_DIR=$CMP/pip_cache
 export TMPDIR=$CMP/tmp
 mkdir -p "$PIP_CACHE_DIR" "$TMPDIR"
@@ -34,7 +34,7 @@ if [ ! -x "$VENV/bin/python" ]; then
 fi
 PY=$VENV/bin/python
 
-# Pin what dcvssl already provides, so pip cannot swap torch or numpy underneath it.
+# Pin what the base environment already provides, so pip cannot swap torch or numpy underneath it.
 CONSTRAINTS=$CMP/constraints.txt
 "$PY" - > "$CONSTRAINTS" <<'EOF'
 import importlib.metadata as md
@@ -49,7 +49,7 @@ echo "constraints:"; cat "$CONSTRAINTS"
 # PyTC legacy runtime deps (setup.py install_requires minus jupyter) and em_util's.
 "$PY" -m pip install -c "$CONSTRAINTS" yacs gputil h5py tensorboard einops \
     connected-components-3d networkx edt
-# monai 1.4 declares numpy<2 but dcvssl has numpy 2.4; PyTC legacy imports monai only for its
+# monai 1.4 declares numpy<2 but the base environment has numpy 2.4; PyTC legacy imports monai only for its
 # transformer models (unetr/swinunetr), not VesiclePy's unet_3d. Installed WITHOUT deps so it
 # cannot pull numpy 1.x into the venv; the import check below confirms it still loads.
 echo "WARNING: monai installed with --no-deps over numpy $("$PY" -c 'import numpy; print(numpy.__version__)') (monai 1.4 declares numpy<2)" >&2

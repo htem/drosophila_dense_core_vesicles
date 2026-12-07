@@ -1,4 +1,4 @@
-"""predict_vesiclepy.py -- VesiclePy zero-shot network output on the painted soma GT (ROADMAP §766).
+"""predict_vesiclepy.py -- VesiclePy zero-shot network output on the painted soma GT.
 
 Steps per cutout, as VesiclePy's README and tools/ describe them:
   1. Input = em_zctx (the 6 GT sections plus one real section each side, 8 x Y x X, uint8).

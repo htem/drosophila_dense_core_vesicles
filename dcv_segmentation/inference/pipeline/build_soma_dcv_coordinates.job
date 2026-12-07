@@ -56,10 +56,10 @@ unset PYTHONPATH
 module load conda/miniforge3/24.11.3-0
 conda activate ml
 
-cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+cd ${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/inference/pipeline
 mkdir -p logs
 
-L=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/outputs/metadata
+L=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/outputs/metadata
 
 case "$SLURM_ARRAY_TASK_ID" in
   0) CFG=../configs/banc_cell_888_v6.yaml

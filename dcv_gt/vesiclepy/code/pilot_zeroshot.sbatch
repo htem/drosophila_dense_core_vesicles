@@ -6,13 +6,13 @@
 #SBATCH -t 1:00:00
 #SBATCH -c 4
 #SBATCH --mem=32G
-#SBATCH -o /n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/logs/%x_%j.log
+#SBATCH -o logs/%x_%j.log
 #
-# ROADMAP §766 zero-shot pilot on ONE cutout (FAFB dcvsoma51, CV fold 0): our held-out map,
+# Zero-shot pilot on ONE cutout (FAFB dcvsoma51, CV fold 0): our held-out map,
 # VesiclePy network output, default-setting scoring, and the by-eye overlay PNG.
 set -euo pipefail
-CMP=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp
-KD=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv
+CMP=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/vesiclepy_cmp
+KD=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}
 PY=$CMP/venv/bin/python
 S=$CMP/scripts
 CUT=${CUT:-dcvsoma51}

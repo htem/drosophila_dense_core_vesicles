@@ -78,8 +78,8 @@ unset PYTHONPATH
 module load conda/miniforge3/24.11.3-0
 conda activate ml
 
-cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
-ROOT=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv
+cd ${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/inference/pipeline
+ROOT=${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}
 
 case "${DS:-fafb}" in
   fafb)
@@ -112,7 +112,7 @@ case "${DS:-fafb}" in
     # A bad --seg-mip collapses that number.
     #
     # Everything reads LOCAL copies (423 GB segmentation, 5.9 TB 8 nm EM under
-    # /n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC). At 150 concurrent tasks the cloud
+    # $DCV_BANC_VOLUMES). At 150 concurrent tasks the cloud
     # versions would be far slower and a burden on a shared bucket. FAFB learned this expensively.
     #
     # Sizing measured on BANC itself (a z3000 2-slice run), not inherited from FAFB: the xy grid

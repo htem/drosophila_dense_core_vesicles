@@ -1,4 +1,4 @@
-"""aggregate_controls.py -- pool the review-control scores of the VesiclePy comparison (ROADMAP §766).
+"""aggregate_controls.py -- pool the review-control scores of the VesiclePy comparison.
 
 Decisions held: (1) VesiclePy is run BOTH zero-shot and fine-tuned; (2) only the painted SOMA
 cutouts are scored (46 FAFB + 46 BANC, each by the fold model blind to it). KMD's whole-cell
@@ -20,7 +20,7 @@ Writes <cmp>/results/summary_controls/:
 report_arm = <arm>_<form>_<tuning>:
   arm     vesiclepy (zero-shot) | vesiclepy_ft (fine-tuned) | vesiclepy_scratch (trained from scratch)
   form    dc (dense-core filter; zero-shot only) | raw (all watershed instances) |
-          kmdinst (KMD's pipeline instancing on VesiclePy's foreground channel; review finding 2)
+          kmdinst (KMD's pipeline instancing on VesiclePy's foreground channel)
   tuning  tunedvox (highest pooled voxel F1 on the other four folds, as the first grid) |
           tunedves (highest pooled per-vesicle IoU F1 on the other four folds; finding 4)
 The watershed grid here is the extended one (finding 3): thres1, thres3, thres4, seed_thres,

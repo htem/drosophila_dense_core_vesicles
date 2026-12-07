@@ -1,4 +1,4 @@
-"""vpy_postproc_controls.py -- review controls for the VesiclePy comparison, one cutout x one model (ROADMAP §766).
+"""vpy_postproc_controls.py -- review controls for the VesiclePy comparison, one cutout x one model.
 
 Decisions held for every record of this comparison: (1) VesiclePy is run BOTH zero-shot and
 fine-tuned; (2) only the painted SOMA cutouts are scored. KMD's whole-cell cutouts are never
@@ -14,7 +14,7 @@ Why (scientific review of 2026-11-19, findings 2-4):
     swept seed_thres (32) or thres1 (0.9), so VesiclePy's small-DCV misses could be a gate.
     Extended watershed grid: thres1 x thres3 x thres4 x seed_thres, each followed by
     thres_small in GRID_THRES_SMALL (0 = no removal). The zero-shot default (0.9, 0.3, 0.35,
-    32, 128) is in the grid so the first tables can be reproduced (rule 32 check).
+    32, 128) is in the grid so the first tables can be reproduced.
   * Finding 4: per-vesicle tuning is done downstream (aggregate_controls.py) from these rows.
 
 Forms written: 'raw' (every watershed instance) for both models; 'dc' (VesiclePy's dense-core

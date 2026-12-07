@@ -1,4 +1,4 @@
-"""aggregate_vpy.py -- pool per-cutout scores into the zero-shot comparison tables (ROADMAP §766).
+"""aggregate_vpy.py -- pool per-cutout scores into the zero-shot comparison tables.
 
 Reads <cmp>/results/per_cutout/<dataset>/*.csv (vpy_postproc.py) and writes small tables to
 <cmp>/results/summary/:

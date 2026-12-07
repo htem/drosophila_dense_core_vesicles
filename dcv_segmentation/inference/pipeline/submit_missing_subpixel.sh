@@ -5,8 +5,8 @@
 #
 #   # BANC, keep-unattributed export (569 row groups):
 #   bash submit_missing_subpixel.sh 569 \
-#     /n/data3_vast/.../outputs/metadata/banc/banc_888_cell_dcv_v2_keepunattr.parquet \
-#     /n/data3_vast/.../outputs/bancdcvvol/subpixel_banc_keepunattr banc 60
+#     $DCV_DETECTOR_ROOT/outputs/metadata/banc/banc_888_cell_dcv_v2_keepunattr.parquet \
+#     $DCV_DETECTOR_ROOT/outputs/bancdcvvol/subpixel_banc_keepunattr banc 60
 #
 # NROWGROUPS is passed explicitly rather than read from the parquet so this needs nothing but bash:
 #   python -c "import pyarrow.parquet as pq; print(pq.ParquetFile('<export>').num_row_groups)"

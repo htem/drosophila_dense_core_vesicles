@@ -1,4 +1,4 @@
-"""check_scratch.py -- rule-32 check of the from-scratch arm (ROADMAP §766).
+"""check_scratch.py -- sanity check of the from-scratch arm.
 
 1. Per-cutout rows sum to the pooled rows (both summaries).
 2. One cutout recomputed by hand, outside score_dcv_pr: voxel TP/FP/FN of the KMD-instancing arm
@@ -14,8 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kmd_code import load_kmd_namespace
 from vpy_common import cv_test_cutouts, load_cutout
 
-CMP = "/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp"
-KD = "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv"
+# Working directory and detector repository: set DCV_SSL_DATA1 and DCV_DETECTOR_ROOT.
+CMP = os.path.join(os.environ.get("DCV_SSL_DATA1", "/path/to/dcv_ssl"), "vesiclepy_cmp")
+KD = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
 R = f"{CMP}/results"
 
 # 1. sums

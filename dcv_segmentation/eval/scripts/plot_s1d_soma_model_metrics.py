@@ -19,7 +19,7 @@ design for discussion. Everything below mirrors theme_paper():
   here is multiplied by 0.625 before a reader sees it. The repo's targets are 6 pt axis
   text and 7 pt axis titles DRAWN, i.e. 9.6 pt and 11.2 pt authored -- which is why the
   type looks oversized in this preview and is correct on the page.
-  No gridlines (ASB), L-shaped grey20 axes at 0.4 mm, white ground, legend at the bottom.
+  No gridlines, L-shaped grey20 axes at 0.4 mm, white ground, legend at the bottom.
   Colours from settings/paper_colours.csv: fafb #FC1707, banc #2a5f75.
 
 Saved at 6/12 * PAGE_W / 0.625 = 5.48 in wide, the slot it is proposed for.

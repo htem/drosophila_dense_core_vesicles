@@ -1,4 +1,4 @@
-"""pilot_load_checkpoint.py -- does VesiclePy's released checkpoint load and predict? (ROADMAP §766)
+"""pilot_load_checkpoint.py -- does VesiclePy's released checkpoint load and predict?
 
 Run inside the GPU pilot job (pilot_gpu.sbatch), never on the login node.
 
@@ -10,7 +10,7 @@ What it checks, in order:
   3. One forward pass on the repo's own sample (ves_seg/sample/7-13_clahe.h5, a mouse soma, with
      its ground truth 7-13_ves.h5): voxel precision/recall of the binary channel on a crop. A model
      that loaded correctly should recover the sample's own vesicles; near-zero recall here means
-     the harness is wrong (input scaling, axis order), not the model (rule 32).
+     the harness is wrong (input scaling, axis order), not the model.
 
     python pilot_load_checkpoint.py <VesiclePy repo dir>
 """

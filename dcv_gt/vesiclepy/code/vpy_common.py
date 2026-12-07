@@ -1,7 +1,6 @@
-"""vpy_common.py -- shared facts and loaders for the VesiclePy comparison (ROADMAP §766).
+"""vpy_common.py -- shared facts and loaders for the VesiclePy comparison.
 
-Decisions held for every record of this comparison (ASB's two open questions, decided
-2026-11-19 by dcv-laptop2): (1) VesiclePy is run BOTH zero-shot and fine-tuned; (2) only the
+Decisions held for every record of this comparison: (1) VesiclePy is run BOTH zero-shot and fine-tuned; (2) only the
 painted SOMA cutouts are scored. KMD's whole-cell cutouts are partly training data in every
 fold, so they are never presented as held out.
 

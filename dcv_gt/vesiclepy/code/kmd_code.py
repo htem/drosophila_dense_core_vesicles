@@ -1,4 +1,4 @@
-"""kmd_code.py -- load KMD's own scoring and instancing functions, verbatim, read-only (ROADMAP §766).
+"""kmd_code.py -- load KMD's own scoring and instancing functions, verbatim, read-only.
 
 Why this exists: KMD's eval/scripts/evaluate_model.py imports train/models.py and
 inference/pipeline/utils.py, and those import packages our O2 venv lacks (caveclient,
@@ -15,7 +15,7 @@ Functions provided (names exactly as in KMD's files):
 
 Usage:
     from kmd_code import load_kmd_namespace
-    kmd = load_kmd_namespace("/n/data3_vast/.../kd193/banc_dcv")
+    kmd = load_kmd_namespace(os.environ["DCV_DETECTOR_ROOT"])
     labels = kmd["pipeline_instance_labels"](prob, 0.8, 8.0)
 """
 import ast

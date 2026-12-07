@@ -11,7 +11,7 @@ soma_gt_zarr/fafbsoma_relabel/), together with their originals and all of BANC.
 Usage
 -----
 python measure_fafb_vs_banc_gt.py
-python measure_fafb_vs_banc_gt.py --out /tmp/gt_cmp.csv
+python measure_fafb_vs_banc_gt.py --out gt_cmp.csv
 """
 
 import argparse
@@ -23,7 +23,8 @@ import numpy as np
 import pandas as pd
 import zarr
 
-ROOT = "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv"
+# Detector tree (code, ground truth, checkpoints): set DCV_DETECTOR_ROOT.
+ROOT = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
 sys.path.insert(0, f"{ROOT}/train")
 from models import pipeline_instance_labels  # noqa: E402
 
@@ -58,7 +59,7 @@ def scan(paths, nm_z, tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/tmp/claude-207030/gt_cmp3.csv")
+    ap.add_argument("--out", default="gt_cmp.csv")
     a = ap.parse_args()
 
     newp = sorted(glob.glob(f"{NEW}/*.zarr"))

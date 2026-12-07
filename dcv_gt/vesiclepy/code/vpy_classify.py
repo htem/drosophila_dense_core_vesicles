@@ -1,4 +1,4 @@
-"""vpy_classify.py -- VesiclePy's released clear / dense-core classifier, applied to its own instances (ROADMAP §766).
+"""vpy_classify.py -- VesiclePy's released clear / dense-core classifier, applied to its own instances.
 
 VesiclePy's ves_seg segments ALL vesicles, clear and dense-core; our GT and detector are
 DCV-only. VesiclePy's own answer is ves_cls/: a 3-class 3D CNN (StandardNet; classes CV =

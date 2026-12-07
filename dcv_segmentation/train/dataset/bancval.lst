@@ -1,4 +1,4 @@
-'/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma002.zarr'
-'/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma008.zarr'
-'/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma022.zarr'
-'/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma038.zarr'
+'/path/to/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma002.zarr'
+'/path/to/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma008.zarr'
+'/path/to/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma022.zarr'
+'/path/to/banc_dcv/groundtruth/banc/soma_gt_zarr/bancsoma/bancdcvsoma038.zarr'

@@ -1,4 +1,4 @@
-"""aggregate_ft.py -- pool the fine-tuned VesiclePy scores beside zero-shot and ours (ROADMAP §766).
+"""aggregate_ft.py -- pool the fine-tuned VesiclePy scores beside zero-shot and ours.
 
 Decisions held: (1) VesiclePy is run BOTH zero-shot and fine-tuned; (2) only the painted SOMA
 cutouts are scored (46 FAFB + 46 BANC; each scored by the fold model blind to it). KMD's

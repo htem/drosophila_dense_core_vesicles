@@ -16,19 +16,21 @@
 # is headed `root_888` and its values are `soma_<nucleus_id>` -- e.g. soma_72198606806844001,
 # which is the `nucleus_id` of 1000_sample_meta_banc.csv, not a BANC root id (those are
 # 720575941... and live in `banc_root_id`). Joining on the header's promise instead of the
-# column's content would miss every row, silently, which is the recurring defect CLAUDE.md
-# names. The prefix is stripped and the result is matched against nucleus_id.
+# column's content would miss every row, silently. The prefix is stripped and the result is matched against nucleus_id.
 #
 #   Rscript manual_review/fetch_banc_assessment.R            # fetch and write
 #   Rscript manual_review/fetch_banc_assessment.R --check    # compare, write nothing
 suppressMessages({ library(dplyr); library(readr); library(googlesheets4) })
 
-SHEET <- "11Ofc_GikgUQV8JjA0xcX4-yw0stKE9UPV0FaLAfyGPk"   # BANC_soma_DCV_assessment (S. Chen)
+# Id of the reviewer's Sheet (BANC_soma_DCV_assessment): set DCV_ASSESSMENT_SHEET_ID.
+SHEET <- Sys.getenv("DCV_ASSESSMENT_SHEET_ID")
+if (!nzchar(SHEET)) stop("fetch_banc_assessment: set DCV_ASSESSMENT_SHEET_ID to the id of the assessment Sheet")
 META  <- "manual_review/1000_sample_meta_banc.csv"
 OUT   <- "manual_review/DCV_assessment_SC_banc.csv"
 check_only <- "--check" %in% commandArgs(trailingOnly = TRUE)
 
-gs4_auth(email = Sys.getenv("DCV_GSHEET_EMAIL", "alexander.shakeel.bates@gmail.com"))
+# Google account that can read the Sheet: set DCV_GSHEET_EMAIL (unset: googlesheets4 asks).
+gs4_auth(email = if (nzchar(Sys.getenv("DCV_GSHEET_EMAIL"))) Sys.getenv("DCV_GSHEET_EMAIL") else NULL)
 raw <- read_sheet(SHEET, col_types = "c")
 message("sheet: ", nrow(raw), " row(s), ", ncol(raw), " column(s) -- ",
         paste(names(raw), collapse = " | "))

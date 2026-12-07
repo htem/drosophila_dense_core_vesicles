@@ -1,4 +1,4 @@
-"""train_ft.py -- fine-tune VesiclePy's ves_seg on our painted DCVs for one CV fold (ROADMAP §766),
+"""train_ft.py -- fine-tune VesiclePy's ves_seg on our painted DCVs for one CV fold,
 or (--init random) train it FROM SCRATCH on the same data: the method-vs-method arm KMD asked for.
 
 Decisions held: (1) VesiclePy is run BOTH zero-shot and fine-tuned (this is the fine-tuned

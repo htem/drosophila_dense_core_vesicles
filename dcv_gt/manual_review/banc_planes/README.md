@@ -1,7 +1,7 @@
-# BANC soma plane cut-outs for human DCV review (ROADMAP §506)
+# BANC soma plane cut-outs for human DCV review
 
-Generated 2026-09-04 13:19 EDT by `o2/scripts/banc_soma_plane_cutouts.py`
-(github.com/htem/dcv) from Kevin Dolan's dcv-segmentation per-soma outputs on HMS O2.
+Generated 2026-09-04 13:19 EDT by `banc_soma_plane_cutouts.py` from KMD's dcv-segmentation
+per-soma outputs.
 
 **Sample:** `manual_review/1000_sample_meta_banc.csv` -- **914 somata, not 1,000**
 (see `1000_sample_meta_banc_shortfall.csv` for the 43 cell-type x side cells that could not be
@@ -23,7 +23,7 @@ with layers, or a browser) to judge the detections; view the raw alone to judge 
 `<zzzzz>` is the absolute z section index of the BANC 4/8 nm volume, and `index.csv` gives each
 plane's 8 nm-pixel origin (`x0_8nm`, `y0_8nm`), so a plane can be found again in Neuroglancer.
 
-**Frame.** Kevin's per-soma bbox (`bbox_v1.json`, BANC nm), padded 1000 nm; DCV mask
+**Frame.** KMD's per-soma bbox (`bbox_v1.json`, BANC nm), padded 1000 nm; DCV mask
 `instance_seg_v1_16nm` (16 nm) and cytoplasm mask `soma_mask_64nm` (64 nm) upsampled to the 8 nm
 EM grid by pixel repetition, so mask edges are blocky at 2 and 8 px respectively -- that is the
 resolution the detector was scored at, not a rendering error. The cytoplasm mask is

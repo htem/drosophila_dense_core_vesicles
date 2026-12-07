@@ -2,10 +2,8 @@
 ########################################################################
 #### A BANC review sample matched to the FAFB 1,000-neuron review    ####
 ########################################################################
-# ASB, 2026-08-31: "We have had a human review of FAFB DCV somas, correct? We need to do the same
-# 1k review for BANC neurons, choosing neurons with the same cell types as our FAFB sample, so the
-# samples are as best matched as they can be (same cell types and sides). This list needs to be
-# added and committed to dcv-gt."
+# The BANC review sample holds neurons of the same cell types and sides as the FAFB 1,000-neuron
+# review sample, so that the two samples are as closely matched as they can be.
 #
 # WHY MATCH ON IDENTITY AND NOT ON SCORE. The FAFB sample was stratified by DCV percentile (100
 # blocks of ten). Reproducing that stratification in BANC would produce a sample matched on the
@@ -14,11 +12,11 @@
 # distribution fall where it falls, which is the comparison worth having.
 #
 # TWO JOIN KEYS, IN ORDER, AND EVERY ROW RECORDS WHICH ONE MATCHED IT.
-#  1. `fafb_cell_type` on the BANC meta. CLAUDE.md: this is VERIFIED -- it agrees with the
+#  1. `fafb_cell_type` on the BANC meta. It agrees with the
 #     per-neuron `fafb_match` ground truth 100% of the time (n = 57,029), where BANC's own
 #     `cell_type` agrees only 91.3%. So it is the key, and `cell_type` is never used here.
-#  2. `fafb_alignment_cell_type` from the SeaTable, for whatever key 1 leaves short. CLAUDE.md
-#     says much of the OPTIC-LOBE typology lives only there, and that is exactly what happened:
+#  2. `fafb_alignment_cell_type` from the SeaTable, for whatever key 1 leaves short. Much of
+#     the OPTIC-LOBE typology lives only there:
 #     key 1 left 100 neurons unmatched and 39 of them were LAMINA MONOPOLARS L1-L5, a population
 #     the SeaTable carries 6,771 of. A FAFB sample that is 61% optic-lobe intrinsic cannot be
 #     matched without it.

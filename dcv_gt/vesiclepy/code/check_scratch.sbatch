@@ -5,8 +5,8 @@
 #SBATCH -t 0:30:00
 #SBATCH -c 1
 #SBATCH --mem=12G
-#SBATCH -o /n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/logs/%x_%j.log
-# ROADMAP §766 from-scratch arm: rule-32 checks (check_scratch.py).
+#SBATCH -o logs/%x_%j.log
+# From-scratch arm: sanity checks (check_scratch.py).
 set -euo pipefail
-CMP=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp
+CMP=${DCV_SSL_DATA1:-/path/to/dcv_ssl}/vesiclepy_cmp
 $CMP/venv/bin/python $CMP/scripts/check_scratch.py

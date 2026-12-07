@@ -1,6 +1,6 @@
 {
   "tag": "bancFINAL_syn_val",
-  "checkpoint": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/checkpoints/bancsyn/unet_20261019_0908_v2_banc_bancsyn8nmraw_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt",
+  "checkpoint": "/path/to/banc_dcv/train/checkpoints/bancsyn/unet_20261019_0908_v2_banc_bancsyn8nmraw_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine/best_model.pt",
   "checkpoint_meta": {
     "epoch": 402,
     "train_loss": 0.3077787632743518,
@@ -13,7 +13,7 @@
     "crop_size": 320,
     "loss_size": 256
   },
-  "lst": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/dataset/bancsynval_v2.lst",
+  "lst": "/path/to/banc_dcv/train/dataset/bancsynval_v2.lst",
   "n_zarrs": 1,
   "domain": "syn",
   "roi_voxels": 2227840,

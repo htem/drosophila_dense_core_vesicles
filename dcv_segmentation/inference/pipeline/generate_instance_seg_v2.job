@@ -14,7 +14,7 @@ unset PYTHONPATH
 module load conda/miniforge3/24.11.3-0
 conda activate ml
 
-cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+cd ${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/inference/pipeline
 python3 generate_per_soma_instance_seg_v2.py \
     --config ../configs/fafb_783.yaml \
     --table_batch_size 100 \

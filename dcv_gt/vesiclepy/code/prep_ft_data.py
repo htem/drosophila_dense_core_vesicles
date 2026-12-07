@@ -1,4 +1,4 @@
-"""prep_ft_data.py -- training labels and valid masks for fine-tuning VesiclePy on our painted DCVs (ROADMAP §766).
+"""prep_ft_data.py -- training labels and valid masks for fine-tuning VesiclePy on our painted DCVs.
 
 Decisions held for every record of this comparison: (1) VesiclePy is run BOTH zero-shot and
 fine-tuned (this script feeds the fine-tuned arm); (2) only the painted SOMA cutouts are used.
@@ -30,7 +30,7 @@ printed per cutout and summarised, and a warning is raised if it is above 1%.
 
 Also renders one target check PNG per dataset (the cutout with most GT voxels): CLAHE input,
 instance label, and the binary / contour / distance targets PyTC builds from it, one section,
-to check by eye that labels sit on the image (rule 32).
+to check by eye that labels sit on the image.
 
     python prep_ft_data.py --kmd-repo KD --cmp CMP --dataset fafb
 """

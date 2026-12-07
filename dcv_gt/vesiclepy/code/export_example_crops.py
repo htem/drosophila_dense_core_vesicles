@@ -1,4 +1,4 @@
-"""export_example_crops.py -- small EM / GT / ours / VesiclePy crops for the comparison page (ROADMAP §766).
+"""export_example_crops.py -- small EM / GT / ours / VesiclePy crops for the comparison page.
 
 For one painted soma cutout, picks the painted section with most ground-truth voxels inside the
 scored region, and a WINDOW_PX square window centred on the densest ground-truth patch of that

@@ -13,11 +13,11 @@ Three rows per panel, same crop and section in each column:
   as drawn in the paper   -- exactly the rows of dcv/data/dcv_new/fafb_*_em_coords.csv
   every v2 detection      -- every detection of that neuron in the same box and section
 
-Rows 2 vs 3 is what the NP-only carve-out removes (DCV_EM_NP_ONLY, ROADMAP 680e).
+Rows 2 vs 3 is what the NP-only carve-out removes (DCV_EM_NP_ONLY).
 
 THIS LOCAL EM IS FLYWIRE, NOT FAFB14, and getting that backwards is the trap. The paper
 draws over the public CLAHE FAFB14 volume, so it transforms every detection FlyWire->FAFB14
-first and its table carries both frames. /n/data3_vast/.../fafbv14-em-8nm with coord_offset
+first and its table carries both frames. $DCV_FAFB_VOLUMES/fafbv14-em-8nm with coord_offset
 [8192, 0, 4] is in FlyWire (FAFB14.1) space instead, measured by sampling EM intensity at the
 detection centres against the field median (DCVs are dark, so lower is better aligned):
 
@@ -36,11 +36,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd, pyarrow.parquet as pq, tensorstore as ts
 
-sys.path.insert(0, "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline")
+# Detector tree (code, ground truth, checkpoints): set DCV_DETECTOR_ROOT.
+ROOT = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
+sys.path.insert(0, f"{ROOT}/inference/pipeline")
 from utils import open_tensorstore_vol
 
-ROOT = "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv"
-EM = "precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm"
+# FAFB EM volumes: set DCV_FAFB_VOLUMES.
+EM = "precomputed://" + os.environ.get("DCV_FAFB_VOLUMES", "/path/to/fafb_volumes") + "/fafbv14-em-8nm"
 EM_OFF = [8192, 0, 4]
 HALF, PX = 1250.0, 8
 DRAWN, EXTRA, INK = "#2a78d6", "#eb6834", "#0b0b0b"

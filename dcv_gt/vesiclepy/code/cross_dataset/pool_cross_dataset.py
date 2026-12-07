@@ -1,6 +1,6 @@
 """Pool the cross-dataset transfer scores of the production v2 soma DCV models, next to the in-dataset CV.
 
-Inputs (small tables brought back from O2 job xeval_dcv, see llm/records/cross_dataset_eval_2026-11-19.md):
+Inputs (small tables written by the cluster job xeval.sbatch):
   RESULTS/fafbmodel_on_banc_{metrics,per_zarr}.csv   FAFB production model on all 46 BANC soma cutouts
   RESULTS/bancmodel_on_fafb_{metrics,per_zarr}.csv   BANC production model on all 46 FAFB soma cutouts
   data/external/kmd_soma_cv/cv_{fafb,banc}/          KMD's in-dataset 5-fold CV (same scorer and settings)
@@ -9,7 +9,7 @@ Pooling is KMD's (eval/scripts/pool_cv_results.py): voxel TP/FP/FN summed; objec
 detected / n_pred and recall = detected / n_gt, with counts summed. A transfer run is one run over the
 46-cutout union, so its own counts are already pooled.
 
-Usage: python3 o2/cross_dataset_eval/pool_cross_dataset.py RESULTS_DIR
+Usage: python3 pool_cross_dataset.py RESULTS_DIR
 Writes data/derived/cross_dataset_eval/{pooled,per_cutout}_cross_dataset.csv
 """
 import glob

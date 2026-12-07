@@ -365,13 +365,18 @@ manuscript uses the model trained on the same dataset.
 
 ## Code and run order (`code/`)
 
-The scripts ran on HMS O2 (Slurm). They keep their O2 paths, because the sbatch files and scripts read
-them: `CMP=/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp` (working directory: venv, inputs,
-predictions, logs) and `KD=/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv` (KMD's training
-repository, ground-truth zarrs, CV lists and fold checkpoints, read-only). `setup_env.sbatch` builds the
-venv on a lab conda python; change `BASE_PY` and `CMP` to run elsewhere. All package installs ran inside
-sbatch jobs, never on a login node. Comments that cite "ROADMAP §766" or "rule 32" refer to the
-manuscript repository's internal plan and checking rules.
+The scripts ran on a Slurm cluster. Set three environment variables before submitting:
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `DCV_SSL_DATA1` | parent of the working directory `CMP=$DCV_SSL_DATA1/vesiclepy_cmp` (venv, inputs, predictions, `logs/`; copy `code/` to `$CMP/scripts`) | `/path/to/dcv_ssl` |
+| `DCV_DETECTOR_ROOT` | `KD`: a checkout of the detector repository (`dcv_segmentation/` here) with the ground-truth zarrs, CV lists and fold checkpoints; read-only | `/path/to/banc_dcv` |
+| `DCV_BASE_PYTHON` | python 3.11 with torch 2.3.1+cu121, on which `setup_env.sbatch` builds the venv | `python3` |
+
+Submit from `$CMP` with `sbatch --export=ALL`: the `#SBATCH -o` lines write to `logs/` relative to the
+submission directory. The `-A` (account) and `-p` (partition) lines name our cluster's and need yours.
+The CV lists under `dcv_segmentation/train/dataset/` hold `/path/to/banc_dcv/...` placeholders (see
+`dcv_segmentation/README.md`). All package installs ran inside sbatch jobs, never on a login node.
 
 **Environment.** `setup_env.sbatch`: a venv over python 3.11 with torch 2.3.1+cu121; legacy PyTorch
 Connectomics at 8f242a5a (VesiclePy needs its yacs/`Trainer` API, which the current rewrite lacks), and

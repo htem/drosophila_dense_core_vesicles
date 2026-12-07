@@ -1,4 +1,4 @@
-"""render_overlay.py -- by-eye check of one cutout: EM / GT / ours / VesiclePy, one section (ROADMAP §766).
+"""render_overlay.py -- by-eye check of one cutout: EM / GT / ours / VesiclePy, one section.
 
 Four panels on one painted section (default: the section with most GT voxels), cropped to a
 window around the densest GT patch so vesicles are visible:

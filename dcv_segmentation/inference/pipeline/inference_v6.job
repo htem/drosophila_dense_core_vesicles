@@ -136,7 +136,7 @@ WORKERS=4
 PREFETCH=1
 CACHE_MB=1000
 
-cd /n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline
+cd ${DCV_DETECTOR_ROOT:-/path/to/banc_dcv}/inference/pipeline
 
 echo "dataset $DS  config $CONFIG  task $SLURM_ARRAY_TASK_ID of 0..$MAX_TASK"
 python3 inference.py \

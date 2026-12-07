@@ -1,8 +1,8 @@
 {
   "tag": "fafb_v2_vesiclepy_7-13_large",
-  "checkpoint": "/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/reverse/weights/dcv-fafb-v2.pt",
+  "checkpoint": "/path/to/dcv_ssl/vesiclepy_cmp/reverse/weights/dcv-fafb-v2.pt",
   "checkpoint_meta": {},
-  "lst": "/n/data1/hms/neurobio/wilson/dcv_ssl/vesiclepy_cmp/reverse/dcvseg/eval/external/vesiclepy/data/vesiclepy_large.lst",
+  "lst": "/path/to/dcv_ssl/vesiclepy_cmp/reverse/dcvseg/eval/external/vesiclepy/data/vesiclepy_large.lst",
   "n_zarrs": 1,
   "domain": "soma",
   "roi_voxels": 13649920,

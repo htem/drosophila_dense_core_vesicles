@@ -1,4 +1,4 @@
-"""predict_ours.py -- save OUR detector's held-out probability maps on the painted soma GT (ROADMAP §766).
+"""predict_ours.py -- save OUR detector's held-out probability maps on the painted soma GT.
 
 KMD's CV scorer (eval/scripts/evaluate_model.py) infers and scores in one pass and keeps only
 metrics, so no held-out prediction was ever saved. This re-infers each cutout with the fold

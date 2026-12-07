@@ -1,4 +1,4 @@
-"""score_dcv_pr.py -- ONE scorer for our DCV detector and VesiclePy on the painted soma GT (ROADMAP §766).
+"""score_dcv_pr.py -- ONE scorer for our DCV detector and VesiclePy on the painted soma GT.
 
 Both models are scored by the functions below and nothing else, on the same cutouts, the
 same scored region and the same ground-truth objects.

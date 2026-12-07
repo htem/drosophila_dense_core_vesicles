@@ -1,6 +1,6 @@
 {
   "tag": "fafbcvf4_test",
-  "checkpoint": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/checkpoints/bancsyn/unet_20261021_0402_v2_fafbsoma_fafbsyn8nm_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine_cvf4/best_model.pt",
+  "checkpoint": "/path/to/banc_dcv/train/checkpoints/bancsyn/unet_20261021_0402_v2_fafbsoma_fafbsyn8nm_4depth_z3_crop320loss256_scratch_dicefix_lr0.001_cosine_cvf4/best_model.pt",
   "checkpoint_meta": {
     "epoch": 112,
     "train_loss": 0.2946181640375492,
@@ -13,7 +13,7 @@
     "crop_size": 320,
     "loss_size": 256
   },
-  "lst": "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/train/dataset/cv/fafb_f4_test.lst",
+  "lst": "/path/to/banc_dcv/train/dataset/cv/fafb_f4_test.lst",
   "n_zarrs": 11,
   "domain": "soma",
   "roi_voxels": 28886748,

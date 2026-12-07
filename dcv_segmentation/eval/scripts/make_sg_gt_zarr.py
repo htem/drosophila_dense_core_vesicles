@@ -28,7 +28,8 @@ import tifffile
 import zarr
 from numcodecs import Blosc
 
-ROOT = "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv"
+# Detector tree (code, ground truth, checkpoints): set DCV_DETECTOR_ROOT.
+ROOT = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
 RAW = f"{ROOT}/groundtruth/fafb/raw_sg_fafb_wholecell_gt"
 OUT_DIR = f"{ROOT}/groundtruth/fafb/syn_gt_zarr"
 

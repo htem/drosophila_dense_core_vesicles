@@ -28,7 +28,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd, tensorstore as ts, yaml, zarr
 
-sys.path.insert(0, "/n/data3_vast/hms/neurobio/htem2/users/kd193/banc_dcv/inference/pipeline")
+# Detector tree (code, ground truth, checkpoints): set DCV_DETECTOR_ROOT.
+ROOT = os.environ.get("DCV_DETECTOR_ROOT", "/path/to/banc_dcv")
+# EM volumes: set DCV_FAFB_VOLUMES and DCV_BANC_VOLUMES.
+FAFB_VOLUMES = os.environ.get("DCV_FAFB_VOLUMES", "/path/to/fafb_volumes")
+BANC_VOLUMES = os.environ.get("DCV_BANC_VOLUMES", "/path/to/banc_volumes")
+sys.path.insert(0, f"{ROOT}/inference/pipeline")
 from utils import open_tensorstore_vol
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # eval/, one up
@@ -46,7 +51,7 @@ EM_MIP_XY = 64
 DS = {
  "FAFB": dict(
     colour=FAFB, res_z=40,
-    em="precomputed:///n/data3_vast/hms/neurobio/htem2/fafb/fafbv14-em-8nm",
+    em=f"precomputed://{FAFB_VOLUMES}/fafbv14-em-8nm",
     # offsets are PER SCALE: [8192,0,4] at 8 nm -> [1024,0,4] at 64 nm (the info's own
     # 512 nm offset of [128,0,0] confirms the 8192*8/res rule).
     em_off=[1024, 0, 4],
@@ -56,7 +61,7 @@ DS = {
     idcol="nucleus_id"),
  "BANC": dict(
     colour=BANC, res_z=45,
-    em="precomputed:///n/data3_vast/hms/neurobio/htem/temcagt/datasets/BANC/EM-sharded-8nm-jpegq75/v0",
+    em=f"precomputed://{BANC_VOLUMES}/EM-sharded-8nm-jpegq75/v0",
     em_off=None,
     cache=f"{ROOT}/outputs/metadata/banc/soma_bbox_cache.parquet",
     somadir=f"{ROOT}/outputs/metadata/banc/banc_888_soma_metadata",

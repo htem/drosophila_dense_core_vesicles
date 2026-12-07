@@ -1,4 +1,4 @@
-"""vpy_postproc.py -- one cutout: VesiclePy watershed sweep + dense-core filter + scoring, and our arm (ROADMAP §766).
+"""vpy_postproc.py -- one cutout: VesiclePy watershed sweep + dense-core filter + scoring, and our arm.
 
 Per cutout (CPU job; one array element per cutout):
   GT objects  : KMD's pipeline instancing of the binary mask (score_dcv_pr.GroundTruth).

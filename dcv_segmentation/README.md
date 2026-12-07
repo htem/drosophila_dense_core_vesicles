@@ -28,6 +28,21 @@ in somata by testing position against the soma's own mask, not by root id.
 Scripts are in `inference/pipeline/`; `inference/configs/*_cell_*_v6.yaml` holds paths,
 resolutions, checkpoints and id columns, and selects the dataset.
 
+**Paths.** Cluster paths are written as placeholders. The job files and the evaluation scripts read
+environment variables; the configs and the dataset lists (`inference/configs/*.yaml`,
+`train/dataset/**/*.lst`) and the result tables under `eval/results/` hold the default text, so
+replace it in the configs and lists before a run (for example
+`sed -i "s#/path/to/banc_dcv#$DCV_DETECTOR_ROOT#g" train/dataset/*.lst train/dataset/cv/*.lst`).
+
+| Variable | Meaning | Default text |
+|---|---|---|
+| `DCV_DETECTOR_ROOT` | this tree as run, with `groundtruth/`, `train/checkpoints/`, `outputs/` and `meshes/` | `/path/to/banc_dcv` |
+| `DCV_BANC_VOLUMES` | folder of the BANC EM and segmentation volumes | `/path/to/banc_volumes` |
+| `DCV_FAFB_VOLUMES` | folder of the FAFB EM and FlyWire segmentation volumes | `/path/to/fafb_volumes` |
+
+`paths.base_user_dir` in the configs is the parent folder of `DCV_DETECTOR_ROOT`. Submit jobs with
+`sbatch --export=ALL` so that the variables reach the job.
+
 ```text
 download_meshes_from_seg.py          neuron + nucleus meshes
 generate_per_soma_instance_seg_v2.py soma masks + bboxes
