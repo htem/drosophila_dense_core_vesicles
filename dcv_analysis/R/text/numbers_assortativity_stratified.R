@@ -8,12 +8,12 @@
 # Skips with a warning when absent. Every description names the synapse set the table was built from (column synapse_set).
 .strat_isolated <- !exists("df") || !exists("add_row")
 if (.strat_isolated) {
-  df <- data.frame(name = character, value = character, type = character, description = character)
+  df <- data.frame(name = character(), value = character(), type = character(), description = character())
   add_row <- function(df, name, val, type = "auto", desc = "") rbind(df, data.frame(name = name, value = as.character(val), type = type, description = desc))
 }
 local({
   f <- "data/derived/connectivity/assortativity_stratified_summary.csv"
-  if (!file.exists(f)) { warning("numbers_assortativity_stratified: ", f, " ABSENT -- stratified wiring rows SKIPPED", call. = FALSE); return(invisible) }
+  if (!file.exists(f)) { warning("numbers_assortativity_stratified: ", f, " ABSENT -- stratified wiring rows SKIPPED", call. = FALSE); return(invisible()) }
   S <- utils::read.csv(f, stringsAsFactors = FALSE)
   put <- function(n, v, desc) df <<- add_row(df, n, v, "auto", desc)
   big <- function(v) format(round(as.numeric(v)), big.mark = ",", trim = TRUE)

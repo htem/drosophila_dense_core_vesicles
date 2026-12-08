@@ -257,10 +257,6 @@ handoff/
 # GO consortium files for the hemilineage gene-scan GO rank test; fetch recipe in data/reference/go/README
 data/reference/go/fb.gaf.gz
 data/reference/go/go-basic.obo
-# Per-detection dense-core check (5.4 MB), tracked by exact path: a figure 1 panel reads it and
-# its inputs are cluster-only.
-!data/derived/dcv_appearance/dense_core_check_banc_merged700vv.parquet
-
 # SI DCV-rich gallery: per-type tiles and cached detections, regenerable
 data/si_gallery/
 figures/si_dcv_rich_gallery*

@@ -1,5 +1,5 @@
 # --- Afferent axonal DCV density on NP-DCVs only, beside all detections ---
-# Written to be sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row); the source line is NOT yet in numbers.R.
+# Written to be sourced by R/text/numbers.R (local = TRUE; appends to `df` with add_row); the source() line is NOT yet in numbers.R.
 # Isolated run (writes the rows it would append, touches nothing else):
 #   LC_ALL=en_US.UTF-8 Rscript -e 'source("R/text/numbers_afferent_np_dcv.R")'   -> data/derived/afferent_np_dcv/numbers_afferent_np_dcv_rows.csv
 # Inputs (data/derived/afferent_np_dcv/): afferent_np_dcv_threshold_fits.csv, afferent_np_dcv_summary.csv, afferent_np_dcv_share_by_group.csv
@@ -8,7 +8,7 @@
 # the triage-call rows are written only for a connectome whose triage variant was fitted, and say which share they rest on.
 .anpn_isolated <- !exists("df") || !exists("add_row")
 if (.anpn_isolated) {
-  df <- data.frame(name = character, value = character, type = character, description = character)
+  df <- data.frame(name = character(), value = character(), type = character(), description = character())
   add_row <- function(df, name, val, type = "auto", desc = "") rbind(df, data.frame(name = name, value = as.character(val), type = type, description = desc))
 }
 local({
@@ -18,7 +18,7 @@ local({
   dir <- "data/derived/afferent_np_dcv"
   f <- file.path(dir, c("afferent_np_dcv_threshold_fits.csv", "afferent_np_dcv_summary.csv", "afferent_np_dcv_share_by_group.csv",
                         "afferent_np_dcv_connectivity_stats.csv"))
-  if (!all(file.exists(f))) { warning("numbers_afferent_np_dcv: ", paste(f[!file.exists(f)], collapse = ", "), " ABSENT -- afferent NP-DCV rows SKIPPED", call. = FALSE); return(invisible) }
+  if (!all(file.exists(f))) { warning("numbers_afferent_np_dcv: ", paste(f[!file.exists(f)], collapse = ", "), " ABSENT -- afferent NP-DCV rows SKIPPED", call. = FALSE); return(invisible()) }
   fits <- utils::read.csv(f[1], stringsAsFactors = FALSE); S <- utils::read.csv(f[2], stringsAsFactors = FALSE)
   sh <- utils::read.csv(f[3], stringsAsFactors = FALSE); st <- utils::read.csv(f[4], stringsAsFactors = FALSE)
   src <- "Methods, sensory afferents. data/derived/afferent_np_dcv/ (R/analysis/afferent_np_dcv_density.R; python/connectivity/afferent_connectivity_np.py)."

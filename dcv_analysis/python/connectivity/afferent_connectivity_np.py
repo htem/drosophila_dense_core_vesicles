@@ -33,15 +33,15 @@ WITHIN_NPERM = 10000
 
 
 def load(ds):
-    """afferent_connectivity.load with the neuron table read from this analysis's cache (the tracked copy is not on disk)."""
+    """afferent_connectivity.load() with the neuron table read from this analysis's cache (the tracked copy is not on disk)."""
     p = f"{CACHE}/afferent_wiring_neurons_{ds}.parquet"
     if not os.path.exists(p):
         raise SystemExit(f"{p} absent -- run Rscript R/analysis/afferent_np_dcv_density.R first")
     nt = pd.read_parquet(p)
     nt["id"] = nt["id"].astype(str)
-    sid = set(open(f"data/derived/connectivity/afferent_wiring_sensory_ids_{ds}.txt").read.split)
+    sid = set(open(f"data/derived/connectivity/afferent_wiring_sensory_ids_{ds}.txt").read().split())
     try:
-        sid -= set(open(f"data/derived/connectivity/afferent_wiring_dropped_ids_{ds}.txt").read.split)
+        sid -= set(open(f"data/derived/connectivity/afferent_wiring_dropped_ids_{ds}.txt").read().split())
     except FileNotFoundError:
         if ds == "fafb":     # only FAFB drops neurons (those BANC identifies as ascending interneurons)
             print("WARNING: data/derived/connectivity/afferent_wiring_dropped_ids_fafb.txt absent; no FAFB sensory neuron removed", flush=True)
@@ -60,7 +60,7 @@ def within_perm(x, y, nperm=WITHIN_NPERM):
     return obs, (1 + np.sum(np.abs(null) >= abs(obs))) / (nperm + 1)
 
 
-def main:
+def main():
     types = pd.read_csv(f"{OUT}/afferent_np_dcv_types.csv")
     committed = pd.read_csv("data/derived/connectivity/afferent_connectivity_stats.csv")
     TG, IN, ST = [], [], []
@@ -68,7 +68,7 @@ def main:
     for ds in ["banc", "fafb"]:
         nt, sid, el = load(ds)
         ty = types[types.dataset == ds]
-        variants = ["all"] + [c[2:] for c in ty.columns if c.startswith("f_np_") and ty[c].notna.any]
+        variants = ["all"] + [c[2:] for c in ty.columns if c.startswith("f_np_") and ty[c].notna().any()]
         cls = AC.neuron_classes(nt)
         st0 = ty[["cell_type"]]
         aff = nt[nt.id.isin(sid) & nt.cell_type.isin(st0.cell_type)]
@@ -87,7 +87,7 @@ def main:
         for v in variants:
             base = ty[["cell_type", "n_neurons", f"f_{v}", f"rich_{v}"]].rename(columns={
                 "n_neurons": "n_neurons_axon", f"f_{v}": "afferent_dcv", f"rich_{v}": "dcv_rich"})
-            base = base[base.afferent_dcv.notna].merge(ann, on="cell_type", how="left")
+            base = base[base.afferent_dcv.notna()].merge(ann, on="cell_type", how="left")
             base.insert(0, "variant", v)
             base.insert(0, "dataset", ds)
             for side, store in [("targets", TG), ("inputs", IN)]:
@@ -105,16 +105,16 @@ def main:
                         rho, p = within_perm(g.afferent_dcv.values, g.partner_dcv_wmean.values)
                         ST.append(dict(dataset=ds, variant=v, side=side, measure="partner_dcv_wmean", control=f"within:{k}",
                                        rho=rho, p_perm=np.nan, p_within=p, n=len(g), n_strata=1))
-            print(ds, v, "types", len(base), "DCV-rich", int(base.dcv_rich.sum), "afferent neurons", len(aff_map), flush=True)
+            print(ds, v, "types", len(base), "DCV-rich", int(base.dcv_rich.sum()), "afferent neurons", len(aff_map), flush=True)
     TG, IN, ST = pd.concat(TG), pd.concat(IN), pd.DataFrame(ST)
     # reproduction arm: the all-detection rho against the committed table (same code, today's meta)
     key = ["dataset", "side", "measure", "control"]
     ST = ST.merge(committed[key + ["rho", "n"]].rename(columns={"rho": "committed_rho", "n": "committed_n"}), on=key, how="left")
     ST.loc[ST.variant != "all", ["committed_rho", "committed_n"]] = np.nan
-    a = ST[(ST.variant == "all") & ST.committed_rho.notna]
-    worst = (a.rho - a.committed_rho).abs.max
+    a = ST[(ST.variant == "all") & ST.committed_rho.notna()]
+    worst = (a.rho - a.committed_rho).abs().max()
     print(f"reproduction: all-detection arm vs committed afferent_connectivity_stats.csv, max |rho difference| = {worst:.4f} "
-          f"over {len(a)} rows; n differs in {int((a.n != a.committed_n).sum)} rows", flush=True)
+          f"over {len(a)} rows; n differs in {int((a.n != a.committed_n).sum())} rows", flush=True)
     if worst > 0.005:
         print("WARNING: the all-detection arm does NOT reproduce the committed table (the meta or the type table moved); "
               "compare variants against today's all-detection arm, not the committed numbers", flush=True)
@@ -122,8 +122,8 @@ def main:
     IN.to_csv(f"{OUT}/afferent_np_dcv_connectivity_inputs.csv", index=False)
     ST.to_csv(f"{OUT}/afferent_np_dcv_connectivity_stats.csv", index=False)
     show = ST[ST.measure.eq("partner_dcv_wmean") & ST.control.isin(["pooled", "cell_function"])]
-    print(show.pivot_table(index=["dataset", "side", "control"], columns="variant", values="rho").round(3).to_string)
+    print(show.pivot_table(index=["dataset", "side", "control"], columns="variant", values="rho").round(3).to_string())
 
 
 if __name__ == "__main__":
-    main
+    main()

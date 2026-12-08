@@ -1,21 +1,21 @@
 #!/usr/bin/env Rscript
 # Supplemental-information gallery: one tile per BANC DCV-rich cell type, in the file python/manuscript/si_gallery_pdf.py lays out
 # (intrinsic, efferent, afferent, each by descending DCV density; tiles are gitignored in figures/si_dcv_rich_gallery/).
-# Per type, one neuron (the member with the most whole-cell DCV detections, si_gallery_neurons) as large as it fits over
+# Per type, one neuron (the member with the most whole-cell DCV detections, si_gallery_neurons()) as large as it fits over
 # pale neuropil, cropped to the neuropil and soma, dark grey mesh with small amber NP-DCVs and its own scale bar; in the
 # view's bottom left a standard-size brain or cord context (ascending and descending neurons: both, side by side, cut at
 # the neck) with the whole type in both hemispheres, coloured by depth in magma; then a square of nine NP-DCV crops from
 # its primary neurite and linker, or its soma where those run short, with the surround blurred as in figure
 # 2 (O2 script si_gallery_crops.py). Printed: super class, percentile of the type's soma NP-DCV density and median soma
 # DCV count (afferents: axonal density percentile and median axonal DCV count), known peptides.
-# Which types: the paper's DCV-rich call, dcv_rich_call_types on banc.dcv (type median of soma NP-DCV density,
+# Which types: the paper's DCV-rich call, dcv_rich_call_types() on banc.dcv (type median of soma NP-DCV density,
 # thr$density_col_banc, above the cut in data/thresholds/peptidergic_threshold.rds; connectivity subtypes pooled)
 # for every type with an in-volume soma, and the axonal cut fitted for afferents (data/thresholds/cell_dcv_threshold_banc.rds)
 # for afferent types, whose somata lie outside the volume. So a tile says exactly what the paper's call
 # says, on the basis the paper uses for that type. The call and the printed facts are computed on the laptop
-# (si_gallery_roster) and written into the roster, so the O2 tile array never recomputes them from its own checkout.
+# (si_gallery_roster()) and written into the roster, so the O2 tile array never recomputes them from its own checkout.
 #
-#   roster:     Rscript -e 'source("R/startup/startup.R"); source("R/startup/load_meta.R"); source("R/figures/si_dcv_rich_gallery.R"); si_gallery_roster'
+#   roster:     Rscript -e 'source("R/startup/startup.R"); source("R/startup/load_meta.R"); source("R/figures/si_dcv_rich_gallery.R"); si_gallery_roster()'
 #   detections: O2 script gallery_np_final_extract.py --roster <roster.csv> --out <dir>, on O2
 #   crops:      O2 script si_gallery_crops.py <neurons.tsv> <dir>, on O2
 #   tiles:      Rscript R/figures/si_dcv_rich_gallery.R m_NSC_DILP SNabg11; the full set as an O2 array, O2 script si_gallery_run.sh
@@ -26,10 +26,10 @@ SI_DIR     <- Sys.getenv("DCV_SI_DIR", "figures/si_dcv_rich_gallery")
 SI_AXON    <- "data/banc/banc_888_axonal_dcv_density.csv"
 SI_NP      <- Sys.getenv("DCV_SI_NP", "data/si_gallery/si_gallery_np_final_banc.parquet")    # O2 script gallery_np_final_extract.py, final NP call
 SI_CELL_COUNTS <- "data/derived/supplemental_data/supplemental_data_np_banc.csv.gz"   # whole-cell detections per neuron, v888 ids; O2 script supplemental_data_np_counts.py
-SI_NEURONS <- Sys.getenv("DCV_SI_NEURONS", "data/derived/supplemental_information/si2_gallery_neurons.tsv")   # si_gallery_roster, in page order
+SI_NEURONS <- Sys.getenv("DCV_SI_NEURONS", "data/derived/supplemental_information/si2_gallery_neurons.tsv")   # si_gallery_roster(), in page order
 SI_AXON_CUT <- "data/thresholds/cell_dcv_threshold_banc.rds"   # the axonal cut S2 draws; afferents are called on it
 
-si_dataset <- function {
+si_dataset <- function() {
   # out_dir is relative to figures/figure_6/links, so this lands in the gitignored SI_DIR
   ds <- chosen_ct_dataset("banc", force_mode = "density", out_dir = "../../si_dcv_rich_gallery")
   ds
@@ -38,14 +38,14 @@ si_dataset <- function {
 #' One name per cell type: connectivity subtypes (`_a`, `_b`) pool into their cell type, as the DCV-rich call pools them.
 si_collapse_types <- function(ct) unique(cell_type_from_connectivity(ct))
 
-#' The BANC neurons of a type: its cell_type with connectivity subtypes pooled (cell_type_from_connectivity, the
-#' grouping dcv_rich_call_types uses), so a tile's members are the neurons the call was made on.
+#' The BANC neurons of a type: its cell_type with connectivity subtypes pooled (cell_type_from_connectivity(), the
+#' grouping dcv_rich_call_types() uses), so a tile's members are the neurons the call was made on.
 si_type_rows <- function(ct, meta = banc.meta.all) cell_type_from_connectivity(as.character(meta$cell_type)) %in% ct
 
 #' Every type the gallery draws, and the basis of its call: the soma NP-DCV call for types with an in-volume soma,
 #' the axonal cut for afferent types not already called on the soma. Placeholder labels (a nerve name ending "_cut")
 #' and "auto:" names are not cell types and are dropped by name.
-si_gallery_types <- function {
+si_gallery_types <- function() {
   cut <- cell_dcv_sensory_threshold("banc")
   assert_cell_dcv_model(cut, SI_AXON_CUT)
   soma <- dcv_rich_call_types(banc.dcv, "banc")
@@ -61,7 +61,7 @@ si_gallery_types <- function {
 #' twice: overlapping types are served smallest first, so a type takes its next neuron when a smaller type has used the top
 #' one. Counts join on root_id, the v888 id in banc.meta.all (186,954 of 188,508 neurons match; root_id_live, 170,663). A
 #' type with no counted member warns and takes the member with the most synapses.
-si_gallery_neurons <- function(types = si_gallery_types) {
+si_gallery_neurons <- function(types = si_gallery_types()) {
   det <- read_csv_robust(SI_CELL_COUNTS, col_types = readr::cols(root_id = "c", .default = "c"))
   det <- stats::setNames(as.numeric(det$dcv_count), det$root_id)
   m <- banc.meta.all %>%
@@ -71,7 +71,7 @@ si_gallery_neurons <- function(types = si_gallery_types) {
                              dplyr::coalesce(as.numeric(output_connections), 0)) %>%
     dplyr::mutate(n_det = unname(det[root_id]))
   members <- lapply(types$cell_type, function(ct) { me <- m[si_type_rows(ct, m), ]; me[order(-dplyr::coalesce(me$n_det, -1), -me$n_syn), ] })
-  used <- character; out <- vector("list", nrow(types))
+  used <- character(); out <- vector("list", nrow(types))
   for (i in order(vapply(members, nrow, 0L))) {
     me <- members[[i]]; ct <- types$cell_type[i]
     if (!nrow(me)) next
@@ -102,12 +102,12 @@ si_soma_nm <- function(id) {
 si_type_member_ids <- function(ct) as.character(banc.meta.all$root_id[si_type_rows(ct)])
 
 #' The numbers printed on a tile. Soma types: the type median of soma NP-DCV density (the call's column, thr$density_col_banc),
-#' its percentile among the medians of every BANC type with a positive value (the population dcv_rich_call_types ranks),
+#' its percentile among the medians of every BANC type with a positive value (the population dcv_rich_call_types() ranks),
 #' and the median soma DCV count. Afferents: the axonal cut's type median and its percentile among BANC neurons with an
 #' axonal measure, and the median axonal DCV count.
 si_type_facts <- function(ct, afferent_types = NULL) {
   cut <- readRDS(SI_AXON_CUT)
-  if (is.null(afferent_types)) afferent_types <- si_gallery_types$cell_type[si_gallery_types$basis == "axon"]
+  if (is.null(afferent_types)) afferent_types <- si_gallery_types()$cell_type[si_gallery_types()$basis == "axon"]
   afferent <- ct %in% afferent_types
   bcol <- dcv_rich_density_col("banc")
   sc <- stats::na.omit(banc.meta.all$super_class[si_type_rows(ct)])
@@ -217,7 +217,7 @@ si_mesh_view <- function(m, np, rot, surf, frame, aspect = SI_BODY_H_IN / SI_BOD
   dots_per_cell <- sum(on_view(p)) / max(mesh_cells, 1)
   dot_alpha <- min(1, max(0.06, 1 / dots_per_cell))
   message(sprintf("si_mesh_view: %s dots on %s mesh cells, %.2f per cell, alpha %.2f", sum(on_view(p)), mesh_cells, dots_per_cell, dot_alpha))
-  ggplot2::ggplot +
+  ggplot2::ggplot() +
     ggrastr::rasterise(nat.ggplot::geom_neuron(x = surf, cols = unname(paper.cols[["pale_grey"]]), rotation_matrix = diag(4), alpha = 0.1, show.legend = FALSE), dpi = 600) +
     ggrastr::rasterise(nat.ggplot::geom_neuron(x = m, cols = rep(house_col("mark_dark"), 2), rotation_matrix = diag(4),
                                                alpha = 1, show.legend = FALSE), dpi = 600) +
@@ -285,7 +285,7 @@ si_context_view <- function(region, meshes, ds, spans) {
     data.frame(X = v[f, 1], Y = v[f, 2], Z = v[f, 3], group = rep(seq_len(ncol(m$it)), each = 3))
   })
   tri <- tri[!vapply(tri, is.null, TRUE)]
-  g <- ggplot2::ggplot +
+  g <- ggplot2::ggplot() +
     nat.ggplot::geom_neuron(x = surf, cols = unname(paper.cols[["pale_grey"]]), rotation_matrix = rot, alpha = 0.1, show.legend = FALSE)
   if (length(tri)) {
     off <- cumsum(c(0, vapply(tri, function(d) max(d$group), 0)))[seq_along(tri)]
@@ -297,13 +297,13 @@ si_context_view <- function(region, meshes, ds, spans) {
       ggplot2::scale_fill_gradientn(colours = viridisLite::magma(256, end = 0.85), limits = range(sv[, 3]), oob = scales::squish) +
       ggplot2::scale_colour_gradientn(colours = viridisLite::magma(256, end = 0.85), limits = range(sv[, 3]), oob = scales::squish)
   }
-  g + ggplot2::coord_fixed(xlim = range(sv[, 1]), ylim = range(sv[, 2]), expand = FALSE, clip = "on") + ggplot2::theme_void
+  g + ggplot2::coord_fixed(xlim = range(sv[, 1]), ylim = range(sv[, 2]), expand = FALSE, clip = "on") + ggplot2::theme_void()
 }
 
 #' The tile subtitle, sized to its width: 3.6 pt where it fits, down to 3 pt, and past that the last neuropeptides give
 #' way to "+n", so a long list cannot overrun the tile. Measured in Helvetica on a throwaway device.
 si_fit_subtitle <- function(base, peps, width_in, pt_max = 3.6, pt_min = 3) {
-  grDevices::pdf(NULL); on.exit(grDevices::dev.off)
+  grDevices::pdf(NULL); on.exit(grDevices::dev.off())
   inches <- function(txt, pt) grid::convertWidth(grid::grobWidth(grid::textGrob(txt, gp = grid::gpar(fontsize = pt, fontfamily = "Helvetica"))), "in", valueOnly = TRUE)
   line <- function(k) paste0(base, if (length(peps)) paste0(" · ", paste(peps[seq_len(k)], collapse = ", "), if (k < length(peps)) paste0(" +", length(peps) - k) else ""))
   for (k in rev(seq_len(max(length(peps), 1)))) {
@@ -316,7 +316,7 @@ si_fit_subtitle <- function(base, peps, width_in, pt_max = 3.6, pt_min = 3) {
 
 #' The tile title's size: 5 pt, smaller for a name too long for the tile (motor neuron names run to 45 characters).
 si_fit_title <- function(ct, width_in, pt_max = 5) {
-  grDevices::pdf(NULL); on.exit(grDevices::dev.off)
+  grDevices::pdf(NULL); on.exit(grDevices::dev.off())
   w <- grid::convertWidth(grid::grobWidth(grid::textGrob(ct, gp = grid::gpar(fontsize = pt_max, fontface = "bold", fontfamily = "Helvetica"))), "in", valueOnly = TRUE)
   min(pt_max, pt_max * width_in / w)
 }
@@ -365,7 +365,7 @@ si_compact_tile <- function(ct, nr, ds, facts, np, crops_png = NULL) {
   })
   crops <- if (!is.null(crops_png) && file.exists(crops_png)) grid::rasterGrob(png::readPNG(crops_png), interpolate = FALSE) else {
     warning("si_compact_tile: no crops for ", ct, " -- ", crops_png, " absent; the tile draws a blank square", call. = FALSE)
-    grid::nullGrob
+    grid::nullGrob()
   }
   peps <- if (!is.na(facts$peptides) && nzchar(facts$peptides))
     sort(unique(np_symbol(trimws(unlist(strsplit(facts$peptides, "[,;]")))))) else character(0)
@@ -375,14 +375,14 @@ si_compact_tile <- function(ct, nr, ds, facts, np, crops_png = NULL) {
   line2 <- sprintf("%s · %s %s · %s", scl, if (facts$afferent) "axon" else "soma", .si_fmt_pct(facts$pct),
                    format(round(facts$count), big.mark = ","))
   sub_fit <- si_fit_subtitle(line2, peps, 0.98 * SI_COMPACT_IN[["w"]])
-  head <- ggplot2::ggplot + ggplot2::theme_void +
+  head <- ggplot2::ggplot() + ggplot2::theme_void() +
     ggplot2::annotate("text", x = 0.01, y = 1, label = ct, hjust = 0, vjust = 1, size = si_fit_title(ct, 0.98 * SI_COMPACT_IN[["w"]]) / ggplot2::.pt, fontface = "bold", family = "Helvetica") +
     ggplot2::annotate("text", x = 0.01, y = 0.35, label = sub_fit$text, hjust = 0, vjust = 1, size = sub_fit$pt / ggplot2::.pt, family = "Helvetica") +
     ggplot2::coord_cartesian(xlim = c(0, 1), ylim = c(0, 1.08), expand = FALSE, clip = "off")
   # every piece at fixed tile coordinates, in inches from the bottom left
   W <- SI_COMPACT_IN[["w"]]; H <- SI_COMPACT_IN[["h"]]
   at <- function(canvas, p, x, y, w, h) canvas + cowplot::draw_plot(p, x / W, y / H, w / W, h / H)
-  tile <- at(cowplot::ggdraw, head, 0, BH, W, H - BH)
+  tile <- at(cowplot::ggdraw(), head, 0, BH, W, H - BH)
   for (i in seq_along(views)) {
     tile <- at(tile, views[[i]], boxes[[i]][1], boxes[[i]][2], boxes[[i]][3], boxes[[i]][4])
   }
@@ -395,16 +395,16 @@ si_compact_tile <- function(ct, nr, ds, facts, np, crops_png = NULL) {
   tile + cowplot::draw_grob(crops, ZW / W, 0, SI_BODY_IN[["crops"]] / W, BH / H)
 }
 
-#' The facts a roster row carries (si_gallery_roster), in si_type_facts's shape.
+#' The facts a roster row carries (si_gallery_roster()), in si_type_facts()'s shape.
 si_row_facts <- function(nr) {
   need <- c("afferent", "density", "super_class", "pct", "count", "peptides")
   if (!all(need %in% names(nr))) stop("si_row_facts: the roster has no ", paste(setdiff(need, names(nr)), collapse = ", "),
-                                      " column(s); rebuild it with si_gallery_roster")
+                                      " column(s); rebuild it with si_gallery_roster()")
   list(afferent = as.logical(nr$afferent), density = as.numeric(nr$density), super_class = as.character(nr$super_class),
        pct = as.numeric(nr$pct), count = as.numeric(nr$count), peptides = as.character(nr$peptides))
 }
 
-si_type_tile <- function(ct, nr, ds = si_dataset) {
+si_type_tile <- function(ct, nr, ds = si_dataset()) {
   dir.create(SI_DIR, showWarnings = FALSE, recursive = TRUE)
   stem <- file.path(SI_DIR, gsub("[^A-Za-z0-9]+", "_", ct))
   facts <- si_row_facts(nr)
@@ -438,7 +438,7 @@ si_gallery_order <- function(nn) {
 
 #' The roster the O2 run and the PDF read: the call's types, one neuron each, in page order, with the printed facts.
 si_gallery_roster <- function(out = SI_NEURONS) {
-  nn <- si_gallery_order(si_gallery_neurons)
+  nn <- si_gallery_order(si_gallery_neurons())
   dir.create(dirname(out), showWarnings = FALSE, recursive = TRUE)
   readr::write_tsv(nn, out, na = "")
   message(sprintf("si_gallery_roster: %d types (%s) -> %s", nrow(nn),
@@ -446,10 +446,10 @@ si_gallery_roster <- function(out = SI_NEURONS) {
   invisible(nn)
 }
 
-if (sys.nframe == 0) {
+if (sys.nframe() == 0) {
   args <- commandArgs(trailingOnly = TRUE)
   if (!length(args)) stop("usage: Rscript R/figures/si_dcv_rich_gallery.R <cell type> [...] | --task k n")
-  ds <- si_dataset
+  ds <- si_dataset()
   nn <- readr::read_tsv(SI_NEURONS, show_col_types = FALSE, col_types = readr::cols(root_id = "c", nucleus_id = "c", peptides = "c", super_class = "c"))
   if (args[1] == "--task") {
     # the k-th of n array tasks draws every n-th type and skips a tile already on disk, so a rerun picks up only what failed

@@ -8,7 +8,7 @@
 #   afferent_np_dcv_wiring_{targets,inputs}_{banc,fafb}   the page panels afferent_wiring_* on NP-DCVs
 #   afferent_np_dcv_all_vs_np_types_{banc,fafb}      new: each sensory type, all-detection against NP-DCV axonal density
 #   afferent_np_dcv_share_by_modality_{banc,fafb}    new: NP share of a type's axonal detections, by modality
-# The first two are drawn by the PAGE PANELS' OWN CODE (panel_sensory_peptidergic, .aw_scatter): the function body is
+# The first two are drawn by the PAGE PANELS' OWN CODE (panel_sensory_peptidergic(), .aw_scatter()): the function body is
 # taken as it stands and only its string constants (input paths, asset stem, axis wording) are swapped, so a draft cannot
 # drift from the page panel's drawing code and no parallel copy of either panel exists. If the pages switch, the change is
 # to the production inputs (the axonal tables and data/thresholds/cell_dcv_threshold*.rds), not to this file.
@@ -66,11 +66,11 @@ anpf_sensory_types <- function(ds, variant = "np_class") {
   invisible(p)
 }
 
-#' The page panels afferent_wiring_{targets,inputs}_<ds>, drawn by .aw_scatter on the NP-DCV afferent axis.
+#' The page panels afferent_wiring_{targets,inputs}_<ds>, drawn by .aw_scatter() on the NP-DCV afferent axis.
 anpf_wiring <- function(datasets = c("banc", "fafb"), variant = "np_class") {
-  aw <- new.env(parent = globalenv); sys.source("R/figures/panels_afferent_wiring.R", envir = aw)
+  aw <- new.env(parent = globalenv()); sys.source("R/figures/panels_afferent_wiring.R", envir = aw)
   rd <- function(k) readr::read_csv(file.path(ANPF_DIR, sprintf("afferent_np_dcv_connectivity_%s.csv", k)), show_col_types = FALSE, progress = FALSE)
-  tmp <- file.path(tempdir, paste0("anpf_", c("targets", "inputs", "stats"), "_", variant, ".csv"))
+  tmp <- file.path(tempdir(), paste0("anpf_", c("targets", "inputs", "stats"), "_", variant, ".csv"))
   for (i in 1:3) { d <- rd(c("targets", "inputs", "stats")[i]); d <- d[d$variant == variant, ]
     if (!nrow(d)) stop("panels_afferent_np_dcv: no rows for variant ", variant, " -- run python3 python/connectivity/afferent_connectivity_np.py")
     readr::write_csv(d, tmp[i]) }
@@ -113,9 +113,9 @@ anpf_all_vs_np <- function(ds, variant = "np_class") {
                               colour = paper_col("mid_grey"), linewidth = 0.3),
                      threshold_vline(cut_all), threshold_hline(cut_np)), p$layers)
   p <- p + house_labels(data = chg, aes(f_all, f_np, label = cell_type), colour = house_col("ink"), inherit.aes = FALSE, box.padding = 0.6, force = 4) +
-    scale_colour_manual(values = .aw_cols, drop = TRUE, name = NULL, labels = function(b) sub("^proprioception$", "proprio.", b)) +
+    scale_colour_manual(values = .aw_cols(), drop = TRUE, name = NULL, labels = function(b) sub("^proprioception$", "proprio.", b)) +
     guides(colour = guide_house_keys(nrow = 2, override.aes = list(size = 1.4, alpha = 1))) +
-    theme(legend.location = "plot", legend.justification = "left") + logticks_paper +
+    theme(legend.location = "plot", legend.justification = "left") + logticks_paper() +
     labs(title = sprintf("Afferent axonal density, all detections vs NP-DCVs (%s; %s)", toupper(ds), ANPF_VARIANT_LABEL[[variant]]),
          subtitle = paste0("One point per sensory cell type (median over its neurons). Dashed: the DCV-rich cut fitted on each measure by the same code ",
                            "(vertical, all detections; horizontal, NP-DCVs). Dotted: the median type's NP share. Named: types whose call changes."),
@@ -165,7 +165,7 @@ anpf_share_by_modality <- function(ds) {
   nm <- sprintf("afferent_np_dcv_share_by_modality_%s", ds); w <- house_w(PAGE_W * if (length(calls) > 1) 0.6 else 0.4); h <- 3.0
   save_panel(p, nm, w, h + label_block_height(plot_label_text(p), w), fig = ANPF_FIG, h_main = h)
   tb <- d %>% dplyr::group_by(call, modality) %>%
-    dplyr::summarise(types = dplyr::n, median_share = signif(stats::median(share), 3), q25 = signif(stats::quantile(share, 0.25), 3),
+    dplyr::summarise(types = dplyr::n(), median_share = signif(stats::median(share), 3), q25 = signif(stats::quantile(share, 0.25), 3),
                      q75 = signif(stats::quantile(share, 0.75), 3), .groups = "drop")
   write_stat_sidecar(file.path("figures", ANPF_FIG, "links", nm), sprintf("NP share of afferent axonal detections by modality (%s)", toupper(ds)), c(
     "DRAFT, on no page. Class call: every detection of the type's sensory neurons. Triage call: capped sample (up to 256 DCVs per neuron).",
@@ -181,7 +181,7 @@ build_afferent_np_dcv_panels <- function(variant = Sys.getenv("ANP_PANEL_VARIANT
   cat("wrote figures/", ANPF_FIG, "/links/afferent_np_dcv_* -- OPEN THE PNGs\n", sep = "")
 }
 
-if (!interactive && sys.nframe == 0L) {
+if (!interactive() && sys.nframe() == 0L) {
   suppressMessages(source("R/startup/load_light.R"))
-  build_afferent_np_dcv_panels
+  build_afferent_np_dcv_panels()
 }

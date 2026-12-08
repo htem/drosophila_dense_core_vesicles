@@ -59,12 +59,12 @@ ANP_CLASS_MD5 <- c(banc = "e1708bbe275eb41386dd91fc72a71820", fafb = "2973cc3e24
 #' NP-DCV densities of each variant. One function for both connectomes.
 anp_neuron_table <- function(ds) {
   den <- readr::read_csv(ANP_DEN[[ds]], show_col_types = FALSE, progress = FALSE,
-                         col_types = readr::cols(id = "c", .default = readr::col_guess))
+                         col_types = readr::cols(id = "c", .default = readr::col_guess()))
   if (ds == "banc") {
     m <- banc.meta.all %>% dplyr::transmute(id = as.character(root_id), flow, super_class) %>%
       dplyr::filter(!is.na(id), id != "") %>% dplyr::distinct(id, .keep_all = TRUE)
     k <- match(den$id, m$id)
-    den$is_sensory <- (m$flow[k] %in% "afferent") | grepl("sensory", m$super_class[k])   # the rule of .cdt_banc_groups
+    den$is_sensory <- (m$flow[k] %in% "afferent") | grepl("sensory", m$super_class[k])   # the rule of .cdt_banc_groups()
   } else den$is_sensory <- den$grp %in% "sensory"
   # ---- class call, every detection ----
   if (!identical(unname(tools::md5sum(sprintf(ANP_CLASS, ds))), ANP_CLASS_MD5[[ds]]) && !nzchar(Sys.getenv("ANP_NP_COUNTS_CALL")))
@@ -156,18 +156,18 @@ anp_fit <- function(ds, variant, tab, cdt) {
   t
 }
 
-afferent_np_dcv_density <- function {
+afferent_np_dcv_density <- function() {
   dir.create(ANP_DIR, showWarnings = FALSE, recursive = TRUE); dir.create(ANP_CACHE, showWarnings = FALSE, recursive = TRUE)
   if (!exists("fafb.meta") || !exists("banc.meta.all") || !exists("banc.dcv")) stop("source R/startup/load_light.R first")
   if (!exists(".sensory_function")) source("R/figures/panels_peptidergic_classes.R")
   if (!exists(".aw_group")) source("R/figures/panels_afferent_wiring.R")
-  cdt <- new.env(parent = globalenv); sys.source("R/process/cell_dcv_threshold.R", envir = cdt)   # the run guard does not fire here
+  cdt <- new.env(parent = globalenv()); sys.source("R/process/cell_dcv_threshold.R", envir = cdt)   # the run guard does not fire here
   ann <- readr::read_csv("data/derived/connectivity/afferent_connectivity_targets.csv", show_col_types = FALSE, progress = FALSE) %>%
     dplyr::select(dataset, cell_type, cell_function, body_part, body_region)
   internal_parts <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE)
   internal_parts <- internal_parts$body_part_sensory[internal_parts$internal %in% c(TRUE, "TRUE")]
 
-  FITS <- list; TYPES <- list; CHG <- list; SHARE <- list; SUM <- list; TABS <- list
+  FITS <- list(); TYPES <- list(); CHG <- list(); SHARE <- list(); SUM <- list(); TABS <- list()
   put <- function(ds, variant, key, value) SUM[[length(SUM) + 1]] <<- data.frame(dataset = ds, variant = variant, key = key, value = as.character(value))
   for (ds in c("banc", "fafb")) {
     tab <- anp_neuron_table(ds); TABS[[ds]] <- tab
@@ -222,7 +222,7 @@ afferent_np_dcv_density <- function {
     }
     neu <- neu %>% dplyr::filter(ct %in% ty$cell_type)
     agg <- function(d, by) d %>% dplyr::group_by(dplyr::across(dplyr::all_of(by))) %>%
-      dplyr::summarise(n_neurons = dplyr::n, n_axonal_detections = sum(n_dcv_axon),
+      dplyr::summarise(n_neurons = dplyr::n(), n_axonal_detections = sum(n_dcv_axon),
                        np_share_class_pooled = sum(n_dcv_axon * np_share_class, na.rm = TRUE) / sum(n_dcv_axon[!is.na(np_share_class)]),
                        np_share_class_neuron_median = stats::median(np_share_class, na.rm = TRUE),
                        n_neurons_triage = sum(!is.na(np_share_triage)),
@@ -289,7 +289,7 @@ afferent_np_dcv_density <- function {
   fits <- dplyr::bind_rows(FITS); readr::write_csv(fits, file.path(ANP_DIR, "afferent_np_dcv_threshold_fits.csv"))
   chg <- dplyr::bind_rows(CHG);   readr::write_csv(chg, file.path(ANP_DIR, "afferent_np_dcv_rich_changes.csv"))
   share <- dplyr::bind_rows(SHARE); readr::write_csv(share, file.path(ANP_DIR, "afferent_np_dcv_share_by_group.csv"))
-  .anp_neuron_tables_for_python
+  .anp_neuron_tables_for_python()
   seed <- .anp_seed_channels(TABS$banc); readr::write_csv(seed, file.path(ANP_DIR, "afferent_np_dcv_seed_channel_stats.csv"))
   summ <- dplyr::bind_rows(SUM); readr::write_csv(summ, file.path(ANP_DIR, "afferent_np_dcv_summary.csv"))
   .anp_sidecar(fits, share, chg, summ, seed)
@@ -299,14 +299,14 @@ afferent_np_dcv_density <- function {
 #' Ids of the calibration neurons the production fit uses (DCV-rich / DCV-poor groups), so the tracked per-neuron table
 #' holds the sensory and calibration neurons and not all 190,000 BANC rows.
 .anp_calibration_ids <- function(src, ds, cdt) {
-  d <- readr::read_csv(src, show_col_types = FALSE, progress = FALSE, col_types = readr::cols(id = "c", .default = readr::col_guess))
+  d <- readr::read_csv(src, show_col_types = FALSE, progress = FALSE, col_types = readr::cols(id = "c", .default = readr::col_guess()))
   if (ds == "banc") return(suppressWarnings(suppressMessages(cdt$.cdt_banc_groups(d)))$id)
   d$id[d$grp %in% c("dcv_rich", "dcv_poor")]
 }
 
 #' The neuron tables python/connectivity/afferent_connectivity.py reads, written to the cache by the code of
 #' R/process/afferent_wiring_export.R (that script also rewrites tracked inputs of the page panels, so it is not run here).
-.anp_neuron_tables_for_python <- function {
+.anp_neuron_tables_for_python <- function() {
   .rb <- dcv_rich_cut("banc"); .rf <- dcv_rich_cut("fafb")
   b <- banc.meta.all %>%
     dplyr::transmute(id = as.character(root_id), cell_type, super_class, flow, cell_class, cell_function, body_part_sensory, nerve, region,
@@ -335,11 +335,11 @@ afferent_np_dcv_density <- function {
   ss <- utils::read.csv("data/derived/influence/sensory_rank_dcv_region_summary.csv", stringsAsFactors = FALSE) %>% dplyr::filter(!is.na(.data$rho_type))
   ref <- utils::read.csv("data/derived/influence/seed_dcv_vs_channel_rho_stats.csv", stringsAsFactors = FALSE)
   cols <- c(all = "dcv_per_um3_axon", np_class = "np_dcv_per_um3_axon_class", np_triage = "np_dcv_per_um3_axon_triage")
-  rows <- list
+  rows <- list()
   for (v in names(cols)) {
     ax <- data.frame(root_id = tab$id, ax = tab[[cols[[v]]]])
     sd <- lab %>% dplyr::left_join(ax, by = "root_id") %>% dplyr::group_by(.data$modality) %>%
-      dplyr::summarise(n_seed = dplyr::n, n_ax = sum(!is.na(.data$ax)), seed_dcv = stats::median(.data$ax, na.rm = TRUE), .groups = "drop") %>%
+      dplyr::summarise(n_seed = dplyr::n(), n_ax = sum(!is.na(.data$ax)), seed_dcv = stats::median(.data$ax, na.rm = TRUE), .groups = "drop") %>%
       dplyr::inner_join(ss %>% dplyr::select("modality", "site", "rho_type", "rho_type_spec", n_seed_summary = "n_seed"), by = "modality")
     if (mean(sd$n_ax / sd$n_seed) < ANP_MIN_COVER) {
       warning(sprintf("afferent_np_dcv seed channels: variant %s covers %.0f%% of seed afferents -- NOT tested.", v, 100 * mean(sd$n_ax / sd$n_seed)), call. = FALSE)
@@ -369,7 +369,7 @@ afferent_np_dcv_density <- function {
 
 .anp_sidecar <- function(fits, share, chg, summ, seed) {
   f <- function(x, d = 3) formatC(x, format = "fg", digits = d)
-  L <- c("Afferent axonal DCV density on NP-DCVs only, beside all detections", paste("Date:", Sys.Date),
+  L <- c("Afferent axonal DCV density on NP-DCVs only, beside all detections", paste("Date:", Sys.Date()),
          "Producer: R/analysis/afferent_np_dcv_density.R (threshold code: R/process/cell_dcv_threshold.R, one path for every variant)",
          "NP-DCV density = the axonal table's density x the neuron's NP share. np_class: class call of Figure 3, every detection",
          "(sensory neurons: all detections; calibration neurons: outside the soma compartment). np_triage: triage call on the capped sample.",
@@ -396,9 +396,9 @@ afferent_np_dcv_density <- function {
   writeLines(L, file.path(ANP_DIR, "afferent_np_dcv_stats.txt"))
 }
 
-if (!interactive && sys.nframe == 0L) {
+if (!interactive() && sys.nframe() == 0L) {
   suppressMessages(source("R/startup/load_light.R"))
-  r <- afferent_np_dcv_density
+  r <- afferent_np_dcv_density()
   print(as.data.frame(r$fits), row.names = FALSE)
   cat(readLines(file.path(ANP_DIR, "afferent_np_dcv_stats.txt")), sep = "\n")
 }

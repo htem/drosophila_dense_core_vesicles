@@ -88,9 +88,10 @@ def em_strip_figure(n: int, fig_w: float = STRIP_FIG_W, strip_in: float = STRIP_
 
 def draw_density_arrow(fig, axes, label: str = "cell body DCV density",
                        fontsize: float = TEXT_FONTSIZE) -> None:
-    """Thin left-to-right arrow (high -> low) in the strip above the images, spanning first to last image.
+    """Thin left-to-right arrow (high -> low) in the strip above the images.
 
-    The tail is held at x >= 0.13 (figure coords) so the page's panel tag lands on plain white.
+    The arrow runs from the left edge of the first image to the right edge of the last one; "high" sits at
+    its left end, "low" at its right end and the label midway.
     """
     from matplotlib.patches import FancyArrowPatch
     p0, p1 = axes[0].get_position(), axes[-1].get_position()
@@ -98,11 +99,14 @@ def draw_density_arrow(fig, axes, label: str = "cell body DCV density",
     strip = 1 - top
     y_arrow = top + 0.26 * strip
     y_text = top + 0.42 * strip
-    x0 = max(p0.x0 + 0.02, 0.13)
-    x1 = p1.x1 - 0.005
-    fig.add_artist(FancyArrowPatch((x0, y_arrow), (x1, y_arrow),
+    x0 = p0.x0
+    x1 = p1.x1
+    lw = 0.9
+    # The shaft's round cap reaches half a line width past its tail: start it that far in, so its ink ends on the image edge.
+    cap = lw / 2 / 72 / fig.get_figwidth()
+    fig.add_artist(FancyArrowPatch((x0 + cap, y_arrow), (x1, y_arrow),
                                    transform=fig.transFigure, arrowstyle="-|>",
-                                   mutation_scale=7, lw=0.9, color="black",
+                                   mutation_scale=7, lw=lw, color="black",
                                    shrinkA=0, shrinkB=0))
     fig.text((x0 + x1) / 2, y_text, label, ha="center", va="bottom",
              fontsize=fontsize, color="black")

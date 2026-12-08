@@ -37,13 +37,13 @@
 
 suppressPackageStartupMessages({ library(dplyr); library(robustbase) })
 source("R/startup/presyn_flow_rule.R")
-source("R/startup/skeleton_source.R"); SKEL_USE_N <- 0L   # largest per-window count of the skeleton use rule (population)
+source("R/startup/skeleton_source.R"); SKEL_USE_N <- 0L   # largest per-window count of the skeleton use rule (population())
 set.seed(20261130)
 DIR <- "data/derived/presyn_window"
 PARENT <- "R/analysis/presyn_two_pools.R"
 WANT <- c("B_BOOT", "MIN_PRE", "MIN_TYPE", "BRAIN", "lg", "type_fit", "boot_resid")
 for (.e in parse(PARENT, keep.source = FALSE))
-  if (is.call(.e) && as.character(.e[[1]])[1] == "<-" && is.name(.e[[2]]) && as.character(.e[[2]]) %in% WANT) eval(.e, globalenv)
+  if (is.call(.e) && as.character(.e[[1]])[1] == "<-" && is.name(.e[[2]]) && as.character(.e[[2]]) %in% WANT) eval(.e, globalenv())
 stopifnot(all(vapply(WANT, exists, TRUE)))
 PNP_MIN_TRUNK_UM <- 5; PNP_MIN_NP <- 5      # R/figures/panels_primary_neurite_vs_presyn.R
 MIN_AXON_DCV <- 20L                         # per-neuron axon shares need this many axonal NP-DCVs
@@ -52,12 +52,12 @@ NAMED <- c("s-LNv", "l-LNv", "DN1a", "DN1pA", "EL", "EPG")
 SIFA <- c("DNc01", "DNc02")
 log_lines <- character(0)
 say <- function(...) { s <- sprintf(...); log_lines <<- c(log_lines, s); message(s) }
-rows <- list
+rows <- list()
 put <- function(dataset, np_call, source, window_um, metric, value, n = NA, note = "")
   rows[[length(rows) + 1L]] <<- data.frame(dataset = dataset, np_call = np_call,
     status = if (identical(np_call, "final")) "final" else "provisional", source = source, window_um = window_um,
     metric = metric, value = as.numeric(value), n = as.numeric(n), note = note, stringsAsFactors = FALSE)
-say("presyn_window_sweep  Date: %s", format(Sys.time, "%Y-%m-%d %H:%M:%S"))
+say("presyn_window_sweep  Date: %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
 
 co <- utils::read.csv("data/derived/presynapse/presyn_pools_cohort.csv", colClasses = c(id = "character"), stringsAsFactors = FALSE)
 cm <- co |> select(dataset, id, cell_type, fafb_cell_type, side, super_class, flow, dcv_rich_type, n_np)
@@ -77,7 +77,7 @@ population <- function(ms) {
   # skeleton use rule, per-cable scope (R/startup/skeleton_source.R): BANC cell-body-only skeletons leave, after the efferent rule
   nd <- skeleton_use_drop(nd, "per_cable"); SKEL_USE_N <<- max(SKEL_USE_N, attr(nd, "skeleton_excluded")$n_neurons); nd
 }
-# primary-neurite NP-DCV density per type: build_pn_presyn_types of R/figures/panels_primary_neurite_vs_presyn.R
+# primary-neurite NP-DCV density per type: build_pn_presyn_types() of R/figures/panels_primary_neurite_vs_presyn.R
 pn_density <- function(ds) {
   t <- utils::read.csv(sprintf("data/derived/neurite_trunk/trunk_neurons_all_%s.csv.gz", ds), colClasses = c(id = "character"))
   t <- t[t$status == "ok" & is.finite(t$trunk_len_um) & t$trunk_len_um > PNP_MIN_TRUNK_UM, c("id", "n_np_trunk", "trunk_len_um")]
@@ -88,9 +88,9 @@ pn_density <- function(ds) {
     filter(np_trunk >= PNP_MIN_NP) |> transmute(cell_type, pn_density = np_trunk / trunk_um)
 }
 
-# One window of one measurement: every headline quantity. `nd` = population rows of that window; `ref` = list(resid, cand)
+# One window of one measurement: every headline quantity. `nd` = population() rows of that window; `ref` = list(resid, cand)
 # of the same source's 1 um window (NULL when this IS the 1 um window). Returns that list for the 1 um window.
-by_type <- list
+by_type <- list()
 window_block <- function(nd, ds, npc, source, w, ref = NULL, pn, note_w = "") {
   wu <- w / 1000
   P <- function(metric, value, n = NA, note = note_w) put(ds, npc, source, wu, metric, value, n, note)
@@ -128,7 +128,7 @@ window_block <- function(nd, ds, npc, source, w, ref = NULL, pn, note_w = "") {
   }
   # SIFa (descending, never fitted): placed against the core line
   ex <- nd[nd$comp == "arbour" & nd$cell_type %in% SIFA & is.finite(nd$pre_um), ] |> group_by(cell_type) |>
-    summarise(n = n, ext = median(ext_um), x = median(pre_um), .groups = "drop") |> filter(ext > 0, x > 0) |>
+    summarise(n = n(), ext = median(ext_um), x = median(pre_um), .groups = "drop") |> filter(ext > 0, x > 0) |>
     mutate(resid = lg(ext) - (co_[1] + co_[2] * lg(x)), resid_pct = 100 * vapply(resid, function(r) mean(t$resid <= r), 0), candidate = NA, group = "descending")
   t$group <- "core"
   tt <- bind_rows(t[, c("cell_type", "group", "n", "ext", "x", "resid", "resid_lo", "resid_hi", "resid_pct", "candidate")], ex)

@@ -224,7 +224,7 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure 5 | 8 | `fafb_783_simple_edgelist.feather` | 13 |
 | Figure 6 | 6 | `banc_888_annotations_cache.feather`, `banc_influence_calculator.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 17 |
 | Figure 7 | 5 | none | 25 |
-| Figure S1 | 8 | `banc_888_annotations_cache.feather` | 13 |
+| Figure S1 | 7 | `banc_888_annotations_cache.feather` | 12 |
 | Figure S2 | 8 | none | 32 |
 | Figure S3 | 18 | `fafb_783_synapses.parquet` | 5 |
 | Figure S4 | 2 | none | 4 |

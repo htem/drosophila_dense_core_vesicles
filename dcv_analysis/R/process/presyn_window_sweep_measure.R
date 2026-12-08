@@ -10,9 +10,9 @@
 #
 # ONE GEOMETRY. Nothing is re-implemented: every top-level definition of R/process/presyn_pools_measure.R (inputs, env
 # overrides, 0.5 um pieces, soma rule, compartments, read_swc / pieces_of / nn1 / one_neuron) is evaluated from that file,
-# and its stage blocks are skipped. sweep_neuron below is one_neuron's pool logic with the window as a loop variable,
+# and its stage blocks are skipped. sweep_neuron() below is one_neuron()'s pool logic with the window as a loop variable,
 # so the skeleton and the nearest-neighbour searches are done once per neuron. SELF-CHECK: for the first PWS_CHECK_N
-# neurons of every task (default 25; "all" for every neuron) the 1,000 nm rows are compared with one_neuron itself and
+# neurons of every task (default 25; "all" for every neuron) the 1,000 nm rows are compared with one_neuron() itself and
 # the task stops on any difference. The analysis also compares the 1,000 nm rows of every neuron with the committed
 # data/derived/presynapse/presyn_pools_measures_<ds>.csv.gz.
 #
@@ -36,7 +36,7 @@
 #            -> $F3R_WORK/presyn_window_sweep_measures_<ds>.csv.gz   (copy to data/derived/presyn_window/)
 #   Wrapper for both datasets in one job: O2 script presyn_window/presyn_window_sweep.sh (O2 script npdcv/run_all.sh runs the same stages as pwin_<ds>)
 # ENV  PWS_WINDOWS_NM  comma-separated windows in nm (default 300,400,500,750,1000,1500,2000,3000); must include 1000
-#      PWS_CHECK_N     neurons per task checked against one_neuron (default 25; "all")
+#      PWS_CHECK_N     neurons per task checked against one_neuron() (default 25; "all")
 #      PWS_NP_CALL     label written to the `np_call` column (default "final"); set it when the NP-DCV table is not the
 #                      final call, so a substituted input can never pass as the paper's
 #      F3R_WORK, F3R_COHORT, F3R_<DS>_{DET,FLAGS,SYN,SWC}, F3R_LIMIT   as the parent
@@ -44,8 +44,8 @@
 PWS_PARENT <- "R/process/presyn_pools_measure.R"
 for (.e in parse(PWS_PARENT, keep.source = FALSE)) {
   .head <- if (is.call(.e)) as.character(.e[[1]])[1] else ""
-  if (.head %in% c("if", "stop")) next          # the parent's stage blocks and its usage stop
-  eval(.e, globalenv)
+  if (.head %in% c("if", "stop")) next          # the parent's stage blocks and its usage stop()
+  eval(.e, globalenv())
 }
 stopifnot(exists("one_neuron"), exists("pieces_of"), exists("nn1"), exists("read_swc"), exists("COMPS"),
           EXTRA_NM == 1000, PIECE_UM == 0.5)     # the parent this sweep was written against
@@ -58,7 +58,7 @@ NP_CALL <- Sys.getenv("PWS_NP_CALL", "final")
 CHECK_COLS <- c("n_pieces", "cable_um", "cable_elig_um", "n_all", "n_syn", "n_off", "n_off_moved", "n_pre", "n_pre_sites",
                 "r_med_nm", "r_med_elig_nm", "r_med_near_nm")
 
-# one_neuron's pools (R/process/presyn_pools_measure.R), with EXTRA_NM replaced by each window in turn
+# one_neuron()'s pools (R/process/presyn_pools_measure.R), with EXTRA_NM replaced by each window in turn
 sweep_neuron <- function(rid, D, Sx, swc_path) {
   base <- data.table::data.table(id = rid)
   if (is.null(D) || !nrow(D)) return(list(stat = base[, status := "no dcv"], rows = NULL))
@@ -111,7 +111,7 @@ sweep_neuron <- function(rid, D, Sx, swc_path) {
   list(stat = stat, rows = rows)
 }
 
-# the 1,000 nm rows must be one_neuron's, column for column
+# the 1,000 nm rows must be one_neuron()'s, column for column
 check_against_parent <- function(rid, D, Sx, swc_path, rows) {
   ref <- one_neuron(rid, D, Sx, swc_path)$rows
   mine <- rows[window_nm == 1000]
@@ -121,7 +121,7 @@ check_against_parent <- function(rid, D, Sx, swc_path, rows) {
     a <- mine[[v]]; b <- ref[[v]]
     if (!isTRUE(all.equal(a, b, tolerance = 1e-12, check.attributes = FALSE)))
       stop("presyn_window_sweep self-check FAILED for ", rid, ", column ", v, ": sweep ", paste(format(a), collapse = " "),
-           " vs one_neuron ", paste(format(b), collapse = " "))
+           " vs one_neuron() ", paste(format(b), collapse = " "))
   }
   TRUE
 }
@@ -138,7 +138,7 @@ if (stage == "measure") {
   pre <- pre[root %chin% ids]
   Dl <- split(det[, .(x, y, z)], det$root); Pl <- split(pre[, .(x, y, z)], pre$root)
   n_check <- if (identical(CHECK_N, "all")) length(ids) else as.integer(CHECK_N)
-  t0 <- Sys.time; st <- list; rw <- list; checked <- 0L
+  t0 <- Sys.time(); st <- list(); rw <- list(); checked <- 0L
   for (k in seq_along(ids)) {
     rid <- ids[k]
     D <- if (!is.null(Dl[[rid]])) as.matrix(Dl[[rid]]); Sx <- if (!is.null(Pl[[rid]])) as.matrix(Pl[[rid]])
@@ -149,15 +149,15 @@ if (stage == "measure") {
     # the self-check is outside the tryCatch: a mismatch must stop the task, not become a status line
     if (!is.null(r$rows) && checked < n_check) { check_against_parent(rid, D, Sx, swc, r$rows); checked <- checked + 1L }
     st[[k]] <- r$stat; rw[[k]] <- r$rows
-    if (k %% 50 == 0) message(sprintf("%d / %d (%.0f s)", k, length(ids), as.numeric(Sys.time - t0, units = "secs")))
+    if (k %% 50 == 0) message(sprintf("%d / %d (%.0f s)", k, length(ids), as.numeric(Sys.time() - t0, units = "secs")))
   }
   st <- data.table::rbindlist(st, fill = TRUE); rw <- data.table::rbindlist(rw, fill = TRUE)
   st[, n_checked_task := checked]
   data.table::fwrite(st, file.path(WORK, sprintf("%s_pws_status_%03d.csv", ds, task)))
   data.table::fwrite(rw, file.path(WORK, sprintf("%s_pws_rows_%03d.csv", ds, task)))
-  message(sprintf("task %d: %d neurons, %d ok, %d checked against one_neuron at 1,000 nm (all identical), windows %s nm, %.0f s",
+  message(sprintf("task %d: %d neurons, %d ok, %d checked against one_neuron() at 1,000 nm (all identical), windows %s nm, %.0f s",
                   task, nrow(st), sum(st$status == "ok"), checked, paste(WINDOWS_NM, collapse = "/"),
-                  as.numeric(Sys.time - t0, units = "secs")))
+                  as.numeric(Sys.time() - t0, units = "secs")))
   quit(save = "no")
 }
 

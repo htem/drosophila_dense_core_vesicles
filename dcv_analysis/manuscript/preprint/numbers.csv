@@ -186,14 +186,6 @@ all_dcv_threshold_types_leave_fafb,142,auto,Number of FAFB cell types DCV-rich o
 all_dcv_threshold_types_join_fafb,5,auto,Number of FAFB cell types DCV-rich on NP-DCV soma density but not on all-DCV soma density. Methods: The DCV-rich threshold.
 efferent_known_split_cut,0.01314,auto,"Somatic DCV density threshold (DCVs per unit soma volume) separating BANC efferent cell types known from light microscopy to be visceral or circulatory from those known to be motor, fitted by Youden's J. Methods."
 cachero_nplp1_detected_rho,0.78,auto,"Spearman rho, across nerve-cord hemilineages, between the share of cells with Nplp1 detected (Cachero et al. 2026) and the hemilineage's median BANC soma NP-DCV density."
-dense_core_detections,"120,560",auto,"Number of BANC soma DCV detections, in cropped EM images, with a measurable lumen (at least 12 nm inside the detection boundary)."
-dense_core_neurons,282,auto,Number of BANC neurons contributing the soma DCV detections with a measurable lumen (at least 12 nm inside the boundary).
-lumen_auc_median,0.83,auto,"Median lumen AUC, the probability that a pixel inside the detection is darker than a cytoplasm pixel 8 to 32 nm outside it, over BANC soma DCV detections with a measurable lumen."
-lumen_auc_null_median,0.50,auto,Median lumen AUC (probability that a pixel inside the mask is darker than cytoplasm 8 to 32 nm outside) when each BANC soma DCV detection mask is moved onto vesicle-free cytoplasm; 0.5 means no darker.
-lumen_auc_disc_median,0.73,auto,"Median probability that a pixel inside a disc of the detection's measured diameter is darker than cytoplasm 8 to 32 nm outside, over BANC soma DCV detections, a shape-free control for the lumen AUC."
-lumen_auc_gt07_pct,72,auto,Percentage of BANC soma DCV detections with a measurable lumen whose lumen AUC (probability a lumen pixel is darker than cytoplasm 8 to 32 nm outside) exceeds 0.7.
-lumen_auc_gt07_null_pct,1.4,auto,"Percentage of control masks, BANC soma DCV detection masks moved onto vesicle-free cytoplasm, with lumen AUC above 0.7."
-lumen_lighter_pct,10,auto,Percentage of BANC soma DCV detections with a measurable lumen whose lumen is lighter than cytoplasm 8 to 32 nm outside (lumen AUC below 0.5).
 fafb_core_darker_pct,93,auto,% of FAFB soma detections whose core (mask eroded by one 16 nm pixel) is darker than the adjacent ring (two-pixel dilation annulus). Asset soma_dcv_dense_core_by_percentile_combined.
 banc_core_darker_pct,77,auto,% of BANC soma detections whose core (mask eroded by one 16 nm pixel) is darker than the adjacent ring (two-pixel dilation annulus). Asset soma_dcv_dense_core_by_percentile_combined.
 banc_core_darker_lt1_pct,69,auto,"Percentage of soma DCV detections whose core (mask eroded by one 16 nm pixel) is darker than the surrounding two-pixel ring, in BANC neurons below the 1st percentile of somatic DCV density."

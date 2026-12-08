@@ -1335,17 +1335,16 @@ placeholder <- function(text, kind = c("todo","other_authors","missing"), sub = 
 figure_1_supplement <- function() {
   .seq_reset()
   # Dataset corner labels on the two brains, the
-  # Figure 3 convention (ds_label, page furniture): (A) FAFB, (B) BANC, and the BANC-only dense-core CDF (G) inside its empty
-  # top-left, clear of the y axis.
+  # Figure 3 convention (ds_label, page furniture): (A) FAFB, (B) BANC.
   rm(list = ls(.DS_LABEL), envir = .DS_LABEL)
   ds_label("gt_soma_locations_fafb", "FAFB", "tr")
   ds_label("gt_soma_locations_banc", "BANC", "tr")
-  ds_label("soma_dcv_dense_core_banc", "BANC", fx = 0.16, fy = 0.01, hjust = 0, vjust = 1)
   # Current letters, by asset:
   #   a gt_soma_locations_fafb (4/12) · b gt_soma_locations_banc (8/12: two facets, so each is
   #     drawn to the same scale as a) · c gt_class_breakdown · d soma_dcv_manual_review_fafb
   #   e soma_dcv_review_roc_fafb · f soma_dcv_em_overview_combined (overview EM of whole cell bodies, boxed
-  #   high-power views and terminal fields) · g, h the dense-core check
+  #   high-power views and terminal fields) · g soma_dcv_dense_core_by_percentile_combined (the dense-core check,
+  #   full width)
   # The three detection maps (cell_dcv_vesicle_map_fafb_side, soma_dcv_vesicle_map_fafb_side,
   #   soma_dcv_vesicle_map_banc_side) are not on this page; their assets and builders stay, unplaced.
   # model_metrics is deliberately absent: its values have no surviving provenance.
@@ -1390,22 +1389,20 @@ figure_1_supplement <- function() {
   D <- panel("soma_dcv_manual_review_fafb",       dir = "figure_1", slot_in = 3 / 12 * PAGE_W, text = d_text)
   E <- panel("soma_dcv_review_roc_fafb",          dir = "figure_1", slot_in = 3 / 12 * PAGE_W, text = e_text)
   H <- panel("soma_dcv_em_overview_combined",     dir = "figure_1", slot_in = PAGE_W)
-  L_<- panel("soma_dcv_dense_core_banc",          dir = "figure_1", slot_in = PAGE_W / 2)
-  M_<- panel("soma_dcv_dense_core_by_percentile_combined", dir = "figure_1", slot_in = PAGE_W / 2)
+  G <- panel("soma_dcv_dense_core_by_percentile_combined", dir = "figure_1", slot_in = PAGE_W)
   design <- "
 AAAAAAAABBBBBBBBBBBBBBBB
 CCCCCCCCCCCCDDDDDDEEEEEE
 FFFFFFFFFFFFFFFFFFFFFFFF
-GGGGGGGGGGGGHHHHHHHHHHHH
+GGGGGGGGGGGGGGGGGGGGGGGG
 "
   hs <- rows_in(c(row_h(c("gt_soma_locations_fafb", "gt_soma_locations_banc"), c(4, 8) / 12),
                   row_h(c("gt_class_breakdown", "soma_dcv_manual_review_fafb",
                           "soma_dcv_review_roc_fafb"), c(6, 3, 3) / 12), # aligned: (C) saved at h_main 2.54 so its axis meets (D)'s
                                                                           # and the pad is small
                   row_h("soma_dcv_em_overview_combined", 1),
-                  row_h(c("soma_dcv_dense_core_banc",
-                          "soma_dcv_dense_core_by_percentile_combined"), c(6, 6) / 12)))
-  plots <- list(A, B, C, D, E, H, L_, M_)
+                  row_h("soma_dcv_dense_core_by_percentile_combined", 1)))
+  plots <- list(A, B, C, D, E, H, G)
   .check_design(design, length(plots), "figure_1_supplement", heights = hs)
   fig <- Reduce(`+`, plots) +
     plot_layout(design = design, heights = hs) +
@@ -1426,10 +1423,8 @@ GGGGGGGGGGGGHHHHHHHHHHHH
                      "varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell body;",
                      "cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2 µm and",
                      "500 nm.",
-                     "Cell body volume in both connectomes, against cell body DCV density, is Figure S5B. (G, H) Whether",
-                     "the detections are dense-cored: their lumen against the cytoplasm around",
-                     "them (dotted, 0.5: no darker than cytoplasm), and the core against its surround across DCV",
-                     "percentile."))
+                     "Cell body volume in both connectomes, against cell body DCV density, is Figure S5B. (G) Whether",
+                     "the detections are dense-cored: the core against its surround across DCV percentile."))
 }
 
 # =============================================================================

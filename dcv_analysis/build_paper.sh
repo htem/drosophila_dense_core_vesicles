@@ -197,6 +197,8 @@ fi
 if want 1; then
   # 0 -- provenance: every figure input must have a row in data/PROVENANCE.tsv. Fails.
   run "0 provenance check"           python3 python/checks/check_provenance.py
+  # 0-parse -- every tracked R, python and shell file parses. Fails.
+  run "0-parse code parses"          python3 python/checks/check_code_parses.py
   # 0-producers -- does every asset on an assembled page have a figures/panel_producers.tsv row whose
   # producer script git tracks? Reads the page manifests of the LAST assembly. Fails.
   run "0 panel producers"            python3 python/checks/check_panel_producers.py

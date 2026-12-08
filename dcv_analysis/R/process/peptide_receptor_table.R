@@ -28,8 +28,8 @@ OUT <- "data/derived/supplemental_data/supplemental_data_3_peptide_receptor_pair
   }, character(1), USE.NAMES = FALSE)
 }
 
-main <- function {
-  d <- peptide_receptor_pairs
+main <- function() {
+  d <- peptide_receptor_pairs()
   need <- c("evidence", "citation", "pmid", "doi", "reference")
   miss <- setdiff(need, names(d))
   if (length(miss)) stop("peptide_receptor_table: settings table lacks ", paste(miss, collapse = ", "))
@@ -50,4 +50,4 @@ main <- function {
   invisible(out)
 }
 
-if (sys.nframe == 0L) main
+if (sys.nframe() == 0L) main()

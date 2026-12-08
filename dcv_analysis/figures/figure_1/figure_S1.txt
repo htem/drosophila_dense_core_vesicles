@@ -9,8 +9,7 @@ across; white box, the region shown at high power beneath (2.4 µm across). Bott
 varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell
 body; cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2
 µm and 500 nm. Cell body volume in both connectomes, against cell body DCV density, is Figure
-S5B. (G, H) Whether the detections are dense-cored: their lumen against the cytoplasm around
-them (dotted, 0.5: no darker than cytoplasm), and the core against its surround across DCV
+S5B. (G) Whether the detections are dense-cored: the core against its surround across DCV
 percentile.
 
 (A) Ground-truth somata span the FAFB brain. Red: the 46 cell bodies whose DCVs were manually
@@ -64,12 +63,7 @@ neuropil (4 x 2 um, 8 nm per pixel), at its densest clusters of detections away 
 body; cards give the distance: DGI, 60 µm from cell body (DGI, FAFB); DGI, 250 µm (DGI, FAFB);
 DGI, 165 µm (DGI, FAFB); DGI, 216 µm (DGI, FAFB). Scale bars 2 um and 500 nm.
 
-(G) The lumen of BANC somatic DCVs is darker than the cytoplasm around them. P(a lumen pixel,
->= 12 nm inside the boundary so the membrane is excluded, is darker than a pixel 8-32 nm
-outside it); dashed, a disc of the detection's diameter; gray, the same mask moved onto
-vesicle-free cytoplasm.
-
-(H) Detection cores are darker than their surround in every DCV percentile bracket of both
+(G) Detection cores are darker than their surround in every DCV percentile bracket of both
 connectomes. Every cell body detection (best plane): core (the mask eroded, sparing most of the
 membrane) / mean of the adjacent ring; median and IQR per cell body DCV percentile bracket.
 
