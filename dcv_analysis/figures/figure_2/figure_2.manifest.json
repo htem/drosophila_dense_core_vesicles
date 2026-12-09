@@ -2,7 +2,7 @@
  "page": "figures/figure_2/figure_2",
  "assembler": "assemble_pages.py figure_2",
  "assembler_src": "python/page_assembly/assemble_pages.py",
- "assembler_md5": "71c9f8765a520db1e7e6e749c67387ce",
+ "assembler_md5": "003e8e1f538946968436a3daccbf1a51",
  "written": "2026-12-07T02:34:26",
  "evidence": "assembled",
  "assets": {

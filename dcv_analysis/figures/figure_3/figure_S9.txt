@@ -1,12 +1,33 @@
 Figure S9. NP-DCV-filled processes leaving the cell body, and neurons over the surface of the nerve cord. Related to Figure 3.
 
-(A) The share of neurons with a cytoneme (a cell body process carrying at least five NP-DCVs)
-against cell body NP-DCV density, FAFB. (B) The cell bodies the processes run against. (C)
-Verified processes of four cell types in EM, continuous with the cell body. (D, E) Processes of
-CB2919 against the cell bodies of LHAV6a3 and CB2532, and of a SIFa neuron (DNc01) against the
-cell body of another (DNc02), in meshes and in EM. The processes in (B-E) meet the length and
-radius cuts of Figure 3C. (F, G) DNg28, CAPA and FMRFa neurons over the nerve cord, in meshes
-and EM.
+FAFB NP-DCVs unless stated. (A) As Figure 3C, for FAFB (109,406 neurons, all neurons 3.8%, odds
+ratio per 10-fold density 6.1, 95% CI 5.1–7.3). With any cell body process, 9.2%. With a
+cytoneme, 1.7% of neurons in the lower half of the density range and 11% in the top tenth.
+Shares compare within a connectome. (B) Cell bodies that the processes run against. The
+processes in B–E meet the length and radius cuts of Figure 3C. Rows, source types. Columns,
+their two most-apposed cell body types. Fill, µm of process within 100 nm of that cell body per
+source neuron. Dot, shared synapses (filled, at least 5). Black frame, above a local-cell-body
+null (25 of 177 type pairs, Benjamini–Hochberg q < 0.1). Triangle, both hemispheres contribute.
+Processes carry 3.7 times (95% CI 2.1–7.3) the NP-DCVs per µm where they touch another cell
+body (91 processes). (C) Each verified process in EM, continuous with its cell body. Locator
+(gold-brown, NP-DCVs, with tiles 1–4) and 2.0 µm tiles from where the process leaves the cell
+body (1, 2) to its NP-DCV-filled part (4, arrowheads). Outline, the neuron's segment (FAFB
+vermilion, BANC blue). (D) Cell body processes (pink) of CB2919 against the cell bodies of
+LHAV6a3 and CB2532 (orange, teal), and of a SIFamide (SIFa) neuron (DNc01) against the cell
+body of a second SIFa neuron (DNc02, orange). Gray, other cell bodies within 100 nm. Gold, the
+processes' NP-DCVs. Dashed circle, the cell body surface. Scale bars, 2 µm. (E) EM at two
+contacts of D, two sections each, for CB2919 with LHAV6a3 and DNc01 with DNc02. Process pink,
+apposed neuron orange. Arrows, NP-DCVs. Scale bar, 500 nm. (F) DNg28, CAPA (ENXXX012) and FMRFa
+(EN27X010) neurons over the nerve cord (BANC), dorsal (left) and side (right) views. Black,
+neuron meshes. Amber, NP-DCVs. Blue, DCVs classified as 5-HT. Gray, neuropil (dark) and tissue
+outline (light). DNg28 is an efferent serotonergic type (2 neurons) and is not DCV-rich. Of its
+DCVs in the neck connective and nerve cord, 58% (left neuron) and 59% (right) are classified as
+NP, and 15% and 17% 5-HT. (G) EM at boutons of these neurons, 5 µm fields. Outline, the
+neuron's segment. Amber, NP-DCVs. Blue, DCVs classified as 5-HT. Outside, the exterior of the
+tissue. CAPA boutons abut the sheath. The FMRFa fields do not include the exterior. Scale bar,
+1 µm. Field centers in BANC voxel coordinates (4 × 4 × 45 nm): DNg28, left 111010, 202074, 5809
+and right 135460, 183070, 6207; CAPA, left 103568, 228151, 6356 and right 102080, 228902, 6287;
+FMRFa, left 111936, 189162, 5887 and right 114152, 185124, 5887.
 
 (A) As Figure 3C, for FAFB: share of neurons with a cytoneme (a cell body process carrying at
 least five NP-DCVs) against cell body NP-DCV density, in bins of 5 percentiles weighted to the

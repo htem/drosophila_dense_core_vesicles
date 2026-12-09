@@ -1,29 +1,29 @@
-Figure S5. Correlates of cell body DCV density, and machinery genes. Related to Figure 2.
+Figure S5. Correlates of cell body NP-DCV density, and neuropeptidergic gene expression. Related to Figure 2.
 
-Developmental groupings of cell body DCV density, the size control, the survey of neuronal
-metrics, and the single-cell readout that tracks vesicle load across hemilineages. Absolute
-densities differ between connectomes, so every comparison between them is made within a
-connectome. (A) Cell body NP-DCV density of fan-shaped body layers and cell-type families in
-FAFB; color, the neuropeptide reported for the type; filled circles, protein-level evidence;
-open triangles, RNA evidence only. (B) Cell body NP-DCV density against cell body volume, per
-neuron, in each connectome. Shade, number of neurons per hexagon; black line, least-squares fit
-on log axes. (C) Spearman ρ of each neuronal metric with DCV density, per neuron, in four
-readouts: cell body DCV density and DCVs outside the cell body per μm of cable, in FAFB and in
-BANC. Outlined cells, |ρ| ≥ 0.1; dash, not measured. Abbreviations: axon-dend., axon-dendrite;
-1° dend., primary dendrite; mito., mitochondria; vol., volume. (D) The hemilineages with the
-highest and lowest median cell body NP-DCV density in each region (central brain in FAFB and
-BANC, BANC nerve cord), and the BANC nerves ranked by DCVs per μm of cable; fill, region. (E)
-Each gene's correlation, across nerve-cord hemilineages, with median cell body DCV density;
-dashed lines, permutation thresholds. Gene ontology terms (3,062) ranked by their genes'
-correlations: highest, V-type ATPase, glycolysis, trans-Golgi clathrin coats; lowest, RNA
-splicing. (F) Nplp1 detection against median cell body NP-DCV density, one point per nerve-cord
-hemilineage. (G) Detection of each processing-machinery gene and Nplp1 in four other
-arthropods, beside the Drosophila range; n.o., no ortholog mapped; †, amidation enzyme. (H)
-Number of neuropeptide-precursor and machinery genes detected per cell, in each atlas, at a
-common sequencing depth; solid lines, Drosophila; dashed lines, other arthropods. Each atlas's
-gene pool caps its count. Cell body NP-DCV density, on the axes of (A), (B), (D) and (F), is
-cell body DCV density × share of sampled DCVs called NP; dotted lines are its percentiles and
-the gold-brown dashed line is the NP-DCV threshold.
+(A) FAFB cell body NP-DCV density of fan-shaped body tangential neurons by layer, followed by
+other central complex families. Gold-brown dashed line, DCV-rich threshold. Points, neurons
+with a known neuropeptide (color, the neuropeptide, or the first named in the cell type's
+annotation when it has several, and shape, type of evidence). (B) Cell body NP-DCV density
+against cell body volume. Shading, neurons per bin. Black line, log-log fit. Gold-brown dashed
+line, DCV-rich threshold. (C) Per-neuron Spearman correlation of DCV density with neuronal
+metrics, using all detected DCVs (not only NP-DCVs). Rows, DCV density in the cell body and
+DCVs outside the cell body (inside a neuropil) per µm of cable. Mito., mitochondria. Excess,
+residual of log count on log cable, caliber and synapses. Efferent neurons are excluded from
+the output-synapse column and the excess fit (Methods). Outlined, |ρ| ≥ 0.1. (D) The 15 highest
+and 6 lowest hemilineages ranked by median cell body NP-DCV density (20 or more neurons), and
+BANC nerves by whole-cell DCVs per µm of cable. Black points, neurons with protein-level
+evidence. (E) Spearman correlation of 7,290 genes' expression with median cell body DCV density
+across 32 nerve-cord hemilineages. Dashed line, Benjamini–Hochberg q = 0.05. Dotted lines,
+family-wise threshold. Correlations of neuropeptide-processing and DCV-machinery genes
+persisted after controlling for cell body volume and sequencing depth (partial ρ = 0.52–0.80).
+Gene ontology terms (3,062) ranked by their genes' correlations. Highest, V-type ATPase,
+glycolysis, trans-Golgi clathrin coats. Lowest, RNA splicing. (F) Median BANC cell body NP-DCV
+density against the percentage of cells with Nplp1 detected (depth-matched), per nerve-cord
+hemilineage (32, ρ = 0.78). Size, BANC neurons. Gray line, fit without hemilineage 27X. (G)
+Machinery-gene and Nplp1 detection in four other arthropods, against the fly optic-lobe and
+brain range (gray bar) and nerve cord (tick). n.o., no ortholog. †, amidation enzyme. (H) Cargo
+and machinery genes detected per cell in ten atlases, depth-matched to 2,817 UMI. Gene sets
+differ (57–58 fly, 17–23 ant, honeybee and mosquito, more in the spider).
 
 (A) Central complex: cell body NP-DCV density by fan-shaped body layer and by cell-type family
 (FAFB). TWO halves of one axis. LEFT, fan-shaped body tangential types (FB1x-FB9x) by LAYER

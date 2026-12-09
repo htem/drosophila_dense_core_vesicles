@@ -1,4 +1,4 @@
-Figure S4. Neuropeptidergic cell types matched between light microscopy and the connectomes. Related to Figure 2.
+Figure S4. Neuropeptidergic cell types matched between light microscopy and connectomes. Related to Figure 2.
 
 Each row is one neuropeptide: the cell types matched to it, drawn on the neuropil, and the
 light-microscopy image they were matched to. Matches by M. Zandawala's lab (driver lines,

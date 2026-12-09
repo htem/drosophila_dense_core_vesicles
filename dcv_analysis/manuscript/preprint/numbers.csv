@@ -128,7 +128,8 @@ aminergic_literature_neurons_frac,1.1%,auto,Number of literature-supported non-s
 review_auc_neuron,0.94,auto,"Area under the ROC curve of somatic DCV density against the human reviewer's Yes/No DCV call, per neuron, over reviewed FAFB neurons."
 review_auc_celltype,0.96,auto,"Area under the ROC curve of cell-type median somatic DCV density against cell-type reviewer calls (positive when at least half of reviewed neurons were called Yes, ties included), over FAFB cell types with at least 2 reviewed neurons."
 fafb_soma_dcv_miss_rate,13%,auto,Percentage of reviewed FAFB neurons with somatic DCV density below the DCV-rich threshold in which the human reviewer saw DCVs. Results.
-fafb_soma_dcv_reviewed,990,auto,Number of FAFB neurons in the sparse human review with a somatic DCV score and a Yes/No DCV call.
+fafb_soma_dcv_reviewed,990,auto,"Number of FAFB neurons in the sparse human review with a cell body NP-DCV density and a Yes/No DCV call; the population of the review rates and of the per-neuron ROC."
+fafb_soma_dcv_reviewed_drawn,999,auto,"Number of FAFB neurons in the sparse human review with a Yes/No DCV call, as drawn in the review panel by cell body DCV density percentile (all detections). Figure S1."
 fafb_soma_dcv_fp_k,3,auto,Number of reviewed FAFB neurons with somatic DCV density above the DCV-rich threshold in which the human reviewer saw no DCVs. Results.
 fafb_soma_dcv_reviewed_at_cut,76,auto,Number of reviewed FAFB neurons whose somatic DCV density is above the DCV-rich threshold.
 fafb_soma_dcv_attempted,"111,097",auto,"Number of FAFB cells the somatic DCV detector was run on, before any exclusion (detector coverage). Results."

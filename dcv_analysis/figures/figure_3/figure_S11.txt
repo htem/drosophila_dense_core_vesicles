@@ -1,8 +1,24 @@
 Figure S11. DCV fusion and probable multivesicular bodies. Related to Figure 3.
 
-(A-D) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a
-SIFa cell body process, and s-LNv fusion sites by distance from the presynapse. (E) Candidate
-multivesicular bodies.
+FAFB NP-DCVs unless stated. Fusing and docked DCVs were marked by hand. (A) Omega profiles on
+s-LNv boutons (FAFB v14, 4 nm, 600 nm fields) at five sites on three left s-LNv neurons.
+Arrows, the pore. At sites 4 and 5 the opening is not resolved. Further omega profiles, with
+pale cores presumably due to cargo expulsion, lie at a neurohemal release site in FAFB, for
+example seven within 1 µm of FlyWire voxel 132541, 59142, 5946 (4 × 4 × 40 nm). (B) The
+terminal arbor around sites 1–3 of A, on the two s-LNv neurons of Figure 3L, with NP-DCVs in
+magenta, omega profiles as black dots and docked DCVs as open circles. Scale bar, 5 µm. (C) An
+omega profile in a cell body process of a SIFa neuron (DNc01), 5.4 µm past the cell body
+surface, on two consecutive sections. (D) s-LNv fusion sites, docked DCVs and NP-DCVs by
+distance from the neuron's own T-bars, over caliber-matched cable (7 neurons, 59 fusion sites).
+Fusion sites, 1.5-fold 0.2–1 µm and 0.71-fold beyond 1 µm. Within 0.2 µm, too few are expected
+to test (open). Bars, 95% CI over neurons. (E) Candidate multivesicular bodies or lysosomes
+(BANC), found by eye, that the BANC mitochondria model labels as mitochondria. Top, a dense
+body without cristae in an m_NSC_DMS neurosecretory cell, six 45 nm sections (cyan, the model's
+label, with arrows from the upper right marking the body and arrows from the lower left marking
+a mitochondrion). Bottom, six more in insulin-producing cells (m_NSC_DILP). Scale bar, 200 nm.
+Leech serotonergic neurons take DCVs retrieved after release from the cell body into
+multivesicular bodies, and fly secretory cells degrade surplus secretory granules by fusing
+them with lysosomes.
 
 (A) Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv neurons. Locator,
 the neuron and the five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, the neuron's

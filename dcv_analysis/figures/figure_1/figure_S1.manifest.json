@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_1/figure_S1",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_1_supplement()'",
- "builder_body_md5": "697441d0153120bb39e1f4aeed5284ca",
- "written": "2026-12-08T12:20:44",
+ "builder_body_md5": "47eadffdb15a8a01eefef06e601ae252",
+ "written": "2026-12-08T20:44:26",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/gt_soma_locations_fafb_main.pdf": "88b6d1ff8f659f438111f03936cd3795",
@@ -10,7 +10,7 @@
   "figures/figure_1/links/gt_class_breakdown_main.pdf": "79ed0b415f30bc3b76ed39f9df0cf736",
   "figures/figure_1/links/soma_dcv_manual_review_fafb_main.pdf": "1fb1046b5ac9f879da73301e0e82bfed",
   "figures/figure_1/links/soma_dcv_review_roc_fafb_main.pdf": "4950880ca2988d2a1bc751ec7175d5e0",
-  "figures/figure_1/links/soma_dcv_em_overview_combined_main.pdf": "5bafabc5d07fcde5478bf17559bb272f",
+  "figures/figure_1/links/soma_dcv_em_overview_combined_main.pdf": "e3359cc76159d9db537805050016d12f",
   "figures/figure_1/links/soma_dcv_dense_core_by_percentile_combined_main.pdf": "f0a20cf0a779b4e54992acb4665df2ff"
  },
  "slot_check": {

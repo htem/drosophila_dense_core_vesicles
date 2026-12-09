@@ -1,10 +1,14 @@
-Figure S3. Exemplar cell types across the DCV range. Related to Figure 2.
+Figure S3. Exemplar cell types across the DCV density range. Related to Figure 2.
 
-What the DCV-rich threshold of Figure 2 picks out, shown as neurons: three exemplar cell types
-per class in each connectome. Meshes are gray with the type's median cell body DCV percentile
-within its own dataset under the name (bold names: DCV-rich types); only NP-DCVs are drawn
-(amber); circular insets are real EM through one cell body, NP-DCVs masked. Scale bars: 100 µm
-for the anatomy (first tile of each connectome), 500 nm for the EM (every inset).
+As in Figure 2D-F. (A–C) FAFB cell types with (A) protein-level neuropeptide evidence, (B)
+DCV-rich status but no known neuropeptide and (C) a density below the 5th percentile of
+cell-type medians. Gray, up to four neurons rendered per type. Amber, whole-cell NP-DCV
+detections (in A–F, at most 15,000 per type, drawn at random). Under each name, the median
+percentile of the type's neurons, by cell body DCV density, among all scored neurons, and any
+known neuropeptide. Bold, DCV-rich. (D–F) Same categories in the BANC nerve cord, up to six
+neurons rendered. In (D), AN27X013 (ITP) is matched by driver line, not protein-level evidence.
+Insets (A–F), EM through one cell body, NP-DCVs overlaid. Scale bars, 100 µm (first tiles of A
+and D) and 500 nm (insets).
 
 (A) FAFB brain cell types with published evidence of neuropeptide expression (citations in
 Table S3). Each rendering shows the type's member neurons as gray segmentation

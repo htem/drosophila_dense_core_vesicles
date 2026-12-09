@@ -2641,7 +2641,13 @@ df <- df |>
   add_row("fafb_soma_dcv_miss_rate", .REVIEW$miss, "auto",
           "Percentage of reviewed FAFB neurons with somatic DCV density below the DCV-rich threshold in which the human reviewer saw DCVs. Results.") |>
   add_row("fafb_soma_dcv_reviewed", .REVIEW$n, "auto",
-          "Number of FAFB neurons in the sparse human review with a somatic DCV score and a Yes/No DCV call.") |>
+          "Number of FAFB neurons in the sparse human review with a cell body NP-DCV density and a Yes/No DCV call; the population of the review rates and of the per-neuron ROC.") |>
+  # The review panel bins every reviewed neuron with a call on its cell body DCV density percentile (all detections);
+  # the rates and the ROC need cell body NP-DCV density, which fewer of them carry (fafb_soma_dcv_reviewed).
+  add_row("fafb_soma_dcv_reviewed_drawn", {
+    .d <- tryCatch(manual_review_calls(), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- fafb_soma_dcv_reviewed_drawn is NA", call. = FALSE); NULL })
+    if (is.null(.d)) NA_integer_ else sum(.d$called %in% c("Yes", "No"))
+  }, "auto", "Number of FAFB neurons in the sparse human review with a Yes/No DCV call, as drawn in the review panel by cell body DCV density percentile (all detections). Figure S1.") |>
   add_row("fafb_soma_dcv_fp_k", .REVIEW$k_fp, "auto",
           "Number of reviewed FAFB neurons with somatic DCV density above the DCV-rich threshold in which the human reviewer saw no DCVs. Results.") |>
   add_row("fafb_soma_dcv_reviewed_at_cut", .REVIEW$n_at_cut, "auto",

@@ -1,15 +1,40 @@
-Figure S6. DCV-rich subtypes, transmitter class and transcriptomic readouts. Related to Figure 2.
+Figure S6. DCV-rich subtypes, neurotransmitter class and transcriptomic readouts. Related to Figure 2.
 
-The transcriptome argument behind Figure S5E, F, and three questions the main figure has no
-room for. (A) Vesicle load by transmitter class, in the cell body and in the rest of the cell.
-(B, C) Whether a cell type's DCV counts divide it into two groups, and whether such a division
-is also a wiring one. (D, E) Which genes calibrate into a per-cell rule and where, and the
-regional DCV-rich rates, connectome against transcriptome. (F) Which single-cell rule recovers
-the connectome's DCV-rich rate. (G-I) How the neuropeptide-processing machinery is expressed
-across three single-cell atlases, across development, and by birth order. (J) How many
-neuropeptide precursor genes one central-brain neuron expresses. Prevalences within one dataset
-are raw detection; comparisons between datasets are depth-matched by binomial thinning, and
-each panel says which it draws.
+(A) BANC DCV density by neurotransmitter, predicted and known, for cell types whose predicted
+neurotransmitter agrees between FAFB and BANC. Histamine and tyramine, predicted only in BANC,
+are not filtered for agreement. No type is known to release histamine. Top, cell body NP-DCV
+density. Gold-brown dashed, DCV-rich threshold. Bottom, whole-cell DCVs outside the cell body
+per µm³ of neuron volume outside the cell body. Dotted, 50th, 95th and 99th percentiles of
+predicted neurons in each facet. (B) Candidate cell types whose neurons divide into a DCV-high
+and a DCV-low group by cell body DCV count (each group with four or more neurons). Separation,
+the difference between the two groups' mean log DCV count, divided by their pooled standard
+deviation. (C) Cosine similarity of connectivity between neuron pairs within DCV-high, within
+DCV-low and between groups. Black dots, individual neuron pairs, drawn where there are 30 or
+fewer pairs. (D) Dark bars, for each gene, the correlation across populations (hemilineages or
+cell types) between the fraction of cells expressing the gene above a threshold and the
+fraction of neurons that are DCV-rich in the connectome (Spearman ρ, 95% interval). The
+threshold is one value per gene and region, set so that the gene marks the same overall
+fraction of cells as are DCV-rich. Light bars, the gene's correlation with Nplp1. n.d., gene
+cannot be thresholded in that region. Transcriptomes are depth-matched to 2,817 UMI per cell
+unless otherwise noted. (E) DCV-rich percentage by region in connectomes and transcriptomes
+(Nplp1 detected). Connectome neurons include those whose own cell body DCV density is above the
+threshold. Transcriptome includes populations of cells that map to connectome types. Afferent
+bars, percentage of sensory cell types that are DCV-rich by axonal DCV density (whole-cell
+model). Embryo (stage 16) and larva, transcriptome only. (F) Neurons classified as
+neuropeptidergic by each candidate gene, or by detection of any neuropeptide precursor gene,
+per region, transcriptome over all cells of each atlas. Dotted, the BANC DCV-rich rate.
+Processing enzymes and 7B2, detected in 6.3% to 97% of cells by gene and region. (G) Raw
+detection of machinery genes and two fate factors in central brain, nerve cord and optic lobe.
+(H) Cells with Nplp1 detected across development. Gray, elav+ cells of whole embryos at stages
+12, 14 and 16. Green, nerve cord. Teal, optic lobe. Red, adult central brain. (I) Nerve-cord
+cells with Nplp1 detected, by birth order (primary, early secondary, secondary). Bars, cells
+from all stages together. Points, hemilineages (Wilcoxon signed-rank, primary vs. secondary, on
+hemilineage means). Before testing, each cell's reads were randomly downsampled to a common
+sequencing depth. Median P over 100 random downsamplings was 0.0011, 0.016, 0.29 and 0.50 at 6,
+24, 36 and 48 h after pupal formation, and 0.060 with all stages together. (J) Number of
+different neuropeptide precursor genes detected per neuron in the adult central brain, among
+the 181,637 neurons with at least one of 52 precursor genes at two or more reads. Bracket, the
+47% with two or more.
 
 (A) Cell body and cell DCV density by transmitter, predicted beside known. BANC neurons, per
 neuron, log10, restricted to the 5,442 cell types (of 7,766 present in both connectomes) whose

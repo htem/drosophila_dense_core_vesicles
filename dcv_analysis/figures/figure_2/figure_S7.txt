@@ -1,17 +1,22 @@
 Figure S7. Co-detection of neuropeptides with their receptors, and co-expression of neuropeptidergic genes. Related to Figure 2.
 
-(A) Spearman correlation between each gene's expression and median cell body DCV density across
-32 nerve-cord hemilineages (Cachero et al. 2026), for neuropeptide-processing, monoamine,
-exosome-biogenesis and lysosome genes; filled, BH q < 0.05. (B) Co-detection of each
-neuropeptide with its receptor in the Allen central-brain atlas, as observed over expected;
-filled points, enriched (one-sided hypergeometric test, BH q < 0.05); point size, the share of
-peptide-expressing cells that also express the receptor; triangles, pairs with weaker evidence
-for the receptor. (C) Gene-gene co-expression among the processing machinery, neuropeptide
-precursors and discovery genes, in four atlases: Cachero nerve cord, Allen central brain,
-Kurmangaliyev optic lobe and Özel adult optic lobe. Spearman correlation across each atlas's
-populations; the block order is fixed across atlases, so the same cell compares the same pair.
-The machinery block is brightest in all four: capacity is carried as a module, and it is not
-what differs between regions.
+(A) Spearman correlation between each gene's expression and median cell body NP-DCV density
+across 32 nerve-cord hemilineages, for neuropeptide-processing, monoamine, exosome-biogenesis
+and lysosome genes. Filled, Benjamini–Hochberg q < 0.05. Ykt6 is a SNARE protein needed for
+exosomal Wnt secretion that also fuses Lamp1-positive vesicles with secretory granules during
+crinophagy, their degradation in lysosomes. Lamp1 marks late endosomes and lysosomes. Trh and
+Tdc2 are absent because they were detected in too few hemilineages to pass the gene filter
+(Methods). (B) Observed over expected co-detection of each neuropeptide–receptor pair in single
+central brain cells (48 pairs). Dark gray, Benjamini–Hochberg q < 0.05 (one-sided
+hypergeometric, 30 pairs). Raw counts. Pairings, Table S4. Circles, pairs rated high confidence
+in the table. Triangles, pairs rated medium confidence, based on our assessment of the
+literature. Size, percentage of neuropeptide-expressing cells also expressing the receptor. (C)
+Gene-by-gene Spearman correlation over populations in four atlases, the nerve-cord
+hemilineages, central-brain populations, pupal optic-lobe cell types and adult optic-lobe
+clusters. Gene order follows the nerve-cord heatmap. Colored blocks, processing machinery,
+neuropeptide precursors, discovery genes and the genes of Figure S5E. Gray striped cells are
+genes absent from that atlas. DCV row, median cell body DCV density per population, where
+populations map to the connectome.
 
 (A)
 

@@ -45,9 +45,11 @@ OUT = "figures/figure_1/links/soma_dcv_em_overview_combined"
 CELLS = [
     ("insulin-producing cell",  "fafb", "m_NSC_DILP", 526766, 99200, 67980, (0.63, 0.38)),
     ("DGI",                     "fafb", "DGI",        711095, 193240, 85360, (0.55, 0.70)),
-    # DH44 rather than DMS, for a more distinct contrast. FlyWire soma of 720575940635861146 (the
-    # right DH44 cell with the highest soma DCV density) recentred by eye; section with the nucleus in view.
-    ("DH44 neurosecretory cell", "fafb", "m_NSC_DH44", 543260, 96668, 68680, (0.33, 0.42)),
+    # DH44 neurosecretory cell in BANC (ASB 2026-12-08): v888 root 720575941575210761 (m_NSC_DH44, left), the section of
+    # ASB's example field (BANC voxel 122105, 20384, 5437 at 4 x 4 x 45 nm). Its cell body holds large pale
+    # membrane-bound compartments read as dilated endoplasmic reticulum; the box takes some with DCVs beside them. The
+    # FAFB DH44 cell shown until then (720575940635861146; 543260, 96668, 68680) has none over +-3 um.
+    ("DH44 neurosecretory cell", "banc", "m_NSC_DH44", 488420, 81536, 244665, (0.554, 0.394)),
     ("EN27X010",                "banc", "EN27X010",   502245, 707260, 120885, (0.48, 0.64)),
 ]
 # label, dataset, cell type, x, y, z of the terminal field centre (filled from term_clusters.csv; empty = no row 3)

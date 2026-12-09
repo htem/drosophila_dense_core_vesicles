@@ -1,16 +1,21 @@
 Figure S1. Ground truth, human review and DCVs in EM. Related to Figure 1.
 
-(A-C) Where the cell body ground truth came from and which classes it covers. (D, E) A human
-reviewer's verdict on 999 FAFB cell bodies (of 1,000 sampled) and a BANC sample matched to them
-on cell type and side, by DCV percentile, and the ROC the FAFB review implies. (F) DCV clusters
-in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell types
-(insulin-producing cell, DGI and DH44 neurosecretory cell in FAFB; EN27X010 in BANC), 18 µm
-across; white box, the region shown at high power beneath (2.4 µm across). Bottom, DCV-packed
-varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell
-body; cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2
-µm and 500 nm. Cell body volume in both connectomes, against cell body DCV density, is Figure
-S5B. (G) Whether the detections are dense-cored: the core against its surround across DCV
-percentile.
+(A, B) Locations of cell body cutouts annotated to train and test the DCV detector, in (A) FAFB
+(46), frontal view. (B) BANC (46, 15 in the nerve cord, with 45 drawn because one lacks a
+recorded position), brain frontal, nerve cord ventral views. (C) Ground-truth cell bodies per
+super class. (D) Human review of 999 FAFB and 914 type-matched BANC cell bodies, by cell body
+DCV density percentile. (E) Receiver operating characteristic (ROC) curve of cell body NP-DCV
+density against the FAFB review, per neuron (AUC 0.94, n = 990) and per cell type (AUC 0.96, n
+= 121 types). Open circles, DCV-rich threshold. (F) Electron micrographs of DCVs. Top row, cell
+bodies of four DCV-rich cell types (insulin-producing cell and dorsal giant interneurons (DGI)
+in FAFB, and DH44 neurosecretory cell and EN27X010 in BANC). Middle row, the boxed region
+enlarged. In, for example, the DH44 neurosecretory cell body also holds large, pale
+membrane-bound compartments, which appear to be dilated cisternae of the endoplasmic reticulum.
+Bottom row, DGI varicosities in the neuropil, by distance from the cell body. (G) Electron
+density of DCV core relative to surrounding cytoplasm. Core (eroded DCV mask) over
+adjacent-ring intensity (core and ring as drawn in Figure S2B) for every cell body DCV
+detection, binned by the neuron's cell body DCV density percentile. Median and interquartile
+range. Dotted line, parity.
 
 (A) Ground-truth somata span the FAFB brain. Red: the 46 cell bodies whose DCVs were manually
 annotated to train and evaluate the somatic detector. Gray: the brain neuropil mesh. Frontal
@@ -58,7 +63,7 @@ type). n = 990 neurons and 121 cell types.
 section per field, no detection overlay. Top: a whole cell body, 18 um across (16 nm per
 pixel); white box, the region shown below at 8 nm per pixel (2.4 um across). Cells:
 insulin-producing cell (m_NSC_DILP, FAFB); DGI (DGI, FAFB); DH44 neurosecretory cell
-(m_NSC_DH44, FAFB); EN27X010 (EN27X010, BANC). Bottom: DCV-packed varicosities of DGI in the
+(m_NSC_DH44, BANC); EN27X010 (EN27X010, BANC). Bottom: DCV-packed varicosities of DGI in the
 neuropil (4 x 2 um, 8 nm per pixel), at its densest clusters of detections away from its cell
 body; cards give the distance: DGI, 60 µm from cell body (DGI, FAFB); DGI, 250 µm (DGI, FAFB);
 DGI, 165 µm (DGI, FAFB); DGI, 216 µm (DGI, FAFB). Scale bars 2 um and 500 nm.

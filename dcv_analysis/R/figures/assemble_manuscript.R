@@ -1410,21 +1410,21 @@ GGGGGGGGGGGGGGGGGGGGGGGG
   .check_composition(fig, design, "figure_1_supplement")
   .save(.tags(fig), "1_supplement", PAGE_W, sum(hs), file = "supplement-1",
         title = "Ground truth, human review and DCVs in EM",
-        lead = paste("(A-C) Where the cell body ground truth came from and which classes",
-                     # 999 of the 1,000 sampled FAFB somata carry a
-                     # score and a call (soma_dcv_manual_review_fafb_stats.txt). The BANC sample is
-                     # matched on (cell type, side): R/process/build_banc_review_sample.R header.
-                     "it covers. (D, E) A human reviewer's verdict on 999 FAFB cell bodies (of 1,000 sampled)",
-                     "and a BANC sample matched to them on cell type and side, by DCV percentile, and",
-                     "the ROC the FAFB review implies.",
-                     "(F) DCV clusters in raw EM, one section per image. Top, a whole cell body of four DCV-rich cell",
-                     "types (insulin-producing cell, DGI and DH44 neurosecretory cell in FAFB; EN27X010 in BANC), 18 µm",
-                     "across; white box, the region shown at high power beneath (2.4 µm across). Bottom, DCV-packed",
-                     "varicosities of DGI in the neuropil, at its densest clusters of detections away from the cell body;",
-                     "cards give the distance. Neurohemal release sites lie outside both volumes. Scale bars, 2 µm and",
-                     "500 nm.",
-                     "Cell body volume in both connectomes, against cell body DCV density, is Figure S5B. (G) Whether",
-                     "the detections are dense-cored: the core against its surround across DCV percentile."))
+        lead = paste("(A, B) Locations of cell body cutouts annotated to train and test the DCV detector, in (A) FAFB",
+                     "(46), frontal view. (B) BANC (46, 15 in the nerve cord, with 45 drawn because one lacks a recorded",
+                     "position), brain frontal, nerve cord ventral views. (C) Ground-truth cell bodies per super class.",
+                     "(D) Human review of 999 FAFB and 914 type-matched BANC cell bodies, by cell body DCV density",
+                     "percentile. (E) Receiver operating characteristic (ROC) curve of cell body NP-DCV density against",
+                     "the FAFB review, per neuron (AUC 0.94, n = 990) and per cell type (AUC 0.96, n = 121 types). Open",
+                     "circles, DCV-rich threshold. (F) Electron micrographs of DCVs. Top row, cell bodies of four DCV-rich",
+                     "cell types (insulin-producing cell and dorsal giant interneurons (DGI) in FAFB, and DH44",
+                     "neurosecretory cell and EN27X010 in BANC). Middle row, the boxed region enlarged. In, for example,",
+                     "the DH44 neurosecretory cell body also holds large, pale membrane-bound compartments, which appear",
+                     "to be dilated cisternae of the endoplasmic reticulum. Bottom row, DGI varicosities in the neuropil,",
+                     "by distance from the cell body. (G) Electron density of DCV core relative to surrounding cytoplasm.",
+                     "Core (eroded DCV mask) over adjacent-ring intensity (core and ring as drawn in Figure S2B) for every",
+                     "cell body DCV detection, binned by the neuron's cell body DCV density percentile. Median and",
+                     "interquartile range. Dotted line, parity."))
 }
 
 # =============================================================================
@@ -1623,13 +1623,15 @@ FFFFFFFF
     plot_layout(design = design, heights = hs) +
     .annot()
   .save(.tags(fig), "2_supplement_gallery", PAGE_W, sum(hs), file = "supplement-3", parent = 2,   # S3; stored beside Figure 2
-        title = "Exemplar cell types across the DCV range",
-        lead = paste("What the DCV-rich threshold of Figure 2 picks out, shown as neurons: three",
-                     "exemplar cell types per class in each connectome. Meshes are gray with the",
-                     "type's median cell body DCV percentile within its own dataset under the name",
-                     "(bold names: DCV-rich types); only NP-DCVs are drawn (amber); circular insets are real EM",
-                     "through one cell body, NP-DCVs masked. Scale bars: 100 \u00b5m for the anatomy (first tile of",
-                     "each connectome), 500 nm for the EM (every inset)."))
+        title = "Exemplar cell types across the DCV density range",
+        lead = paste("As in Figure 2D-F. (A\u2013C) FAFB cell types with (A) protein-level neuropeptide evidence, (B) DCV-rich",
+                     "status but no known neuropeptide and (C) a density below the 5th percentile of cell-type medians.",
+                     "Gray, up to four neurons rendered per type. Amber, whole-cell NP-DCV detections (in A\u2013F, at most",
+                     "15,000 per type, drawn at random). Under each name, the median percentile of the type's neurons, by",
+                     "cell body DCV density, among all scored neurons, and any known neuropeptide. Bold, DCV-rich. (D\u2013F)",
+                     "Same categories in the BANC nerve cord, up to six neurons rendered. In (D), AN27X013 (ITP) is",
+                     "matched by driver line, not protein-level evidence. Insets (A\u2013F), EM through one cell body, NP-DCVs",
+                     "overlaid. Scale bars, 100 \u00b5m (first tiles of A and D) and 500 nm (insets)."))
 }
 
 # There is no R builder for figure 2 (the vesicle-appearance figure, python-built by
@@ -2296,7 +2298,10 @@ figure_3_supplement <- function() {
           sprintf("DNg28, an efferent serotonergic type, n = %d neurons; the right one is two segments, pooled. It is not DCV-rich;", nrow(nh)),
           "of its DCVs in the neck connective and nerve cord,", nhp("np_pct"), "are called NP and", nhp("ser_pct"), "5-HT."),
     paste("EM at boutons of these neurons, 5 \u00b5m fields. Blue-gray outline, the neuron's segment; amber, NP-DCVs; blue, DCVs called",
-          "5-HT; outside, the exterior of the tissue. CAPA boutons abut the sheath; the FMRFa fields do not include the exterior. Bar, 1 \u00b5m."))
+          "5-HT; outside, the exterior of the tissue. CAPA boutons abut the sheath; the FMRFa fields do not include the exterior. Bar, 1 \u00b5m.",
+          # Field centres from data/derived/neurohemal/em_fields_{shown,sites}.csv: window origin + crop origin + half the field, / 4 nm; z = section.
+          "Field centers, BANC coordinates (4 \u00d7 4 \u00d7 45 nm voxels): DNg28 left (111010, 202074, 5809), right (135460, 183070, 6207);",
+          "CAPA left (103568, 228151, 6356), right (102080, 228902, 6287); FMRFa left (111936, 189162, 5887), right (114152, 185124, 5887)."))
   P <- Map(function(x, f, t) panel(x, dir = "figure_3", slot_in = f / 24 * PAGE_W, text = t), st, cols, txt)
   dr <- function(...) { a <- c(...); paste0(unlist(Map(function(l, n) strrep(l, n), names(a), a)), collapse = "") }
   design <- paste0("\n", paste(c(dr(A = 12, B = 12), dr(C = 14, D = 10), dr(C = 14, E = 10), dr(F = 14, E = 10), dr(G = 24)), collapse = "\n"), "\n")
@@ -2312,12 +2317,33 @@ figure_3_supplement <- function() {
   .check_composition(fig, design, "figure_3_supplement"); .check_tag_order(st, "figure_3_supplement")
   .save(.tags(fig), "3_supplement", PAGE_W, sum(hs), file = "supplement-9",
         title = "NP-DCV-filled processes leaving the cell body, and neurons over the surface of the nerve cord",
-        lead = paste("(A) The share of neurons with a cytoneme (a cell body process carrying at least", .cyt_min_np_word(), "NP-DCVs) against cell body NP-DCV density, FAFB.",
-                     "(B) The cell bodies the processes run against.",
-                     "(C) Verified processes of four cell types in EM, continuous with the cell body. (D, E) Processes of CB2919 against the cell bodies",
-                     "of LHAV6a3 and CB2532, and of a SIFa neuron (DNc01) against the cell body of another (DNc02), in meshes and in EM.",
-                     "The processes in (B-E) meet the length and radius cuts of Figure 3C.",
-                     "(F, G) DNg28, CAPA and FMRFa neurons over the nerve cord, in meshes and EM."))
+        lead = paste("FAFB NP-DCVs unless stated. (A) As Figure 3C, for FAFB (109,406 neurons, all neurons 3.8%, odds",
+                     "ratio per 10-fold density 6.1, 95% CI 5.1\u20137.3). With any cell body process, 9.2%. With a cytoneme,",
+                     "1.7% of neurons in the lower half of the density range and 11% in the top tenth. Shares compare",
+                     "within a connectome. (B) Cell bodies that the processes run against. The processes in B\u2013E meet the",
+                     "length and radius cuts of Figure 3C. Rows, source types. Columns, their two most-apposed cell body",
+                     "types. Fill, \u00b5m of process within 100 nm of that cell body per source neuron. Dot, shared synapses",
+                     "(filled, at least 5). Black frame, above a local-cell-body null (25 of 177 type pairs,",
+                     "Benjamini\u2013Hochberg q < 0.1). Triangle, both hemispheres contribute. Processes carry 3.7 times (95%",
+                     "CI 2.1\u20137.3) the NP-DCVs per \u00b5m where they touch another cell body (91 processes). (C) Each verified",
+                     "process in EM, continuous with its cell body. Locator (gold-brown, NP-DCVs, with tiles 1\u20134) and 2.0",
+                     "\u00b5m tiles from where the process leaves the cell body (1, 2) to its NP-DCV-filled part (4,",
+                     "arrowheads). Outline, the neuron's segment (FAFB vermilion, BANC blue). (D) Cell body processes",
+                     "(pink) of CB2919 against the cell bodies of LHAV6a3 and CB2532 (orange, teal), and of a SIFamide",
+                     "(SIFa) neuron (DNc01) against the cell body of a second SIFa neuron (DNc02, orange). Gray, other",
+                     "cell bodies within 100 nm. Gold, the processes' NP-DCVs. Dashed circle, the cell body surface. Scale",
+                     "bars, 2 \u00b5m. (E) EM at two contacts of D, two sections each, for CB2919 with LHAV6a3 and DNc01 with",
+                     "DNc02. Process pink, apposed neuron orange. Arrows, NP-DCVs. Scale bar, 500 nm. (F) DNg28, CAPA",
+                     "(ENXXX012) and FMRFa (EN27X010) neurons over the nerve cord (BANC), dorsal (left) and side (right)",
+                     "views. Black, neuron meshes. Amber, NP-DCVs. Blue, DCVs classified as 5-HT. Gray, neuropil (dark)",
+                     "and tissue outline (light). DNg28 is an efferent serotonergic type (2 neurons) and is not DCV-rich.",
+                     "Of its DCVs in the neck connective and nerve cord, 58% (left neuron) and 59% (right) are classified",
+                     "as NP, and 15% and 17% 5-HT. (G) EM at boutons of these neurons, 5 \u00b5m fields. Outline, the neuron's",
+                     "segment. Amber, NP-DCVs. Blue, DCVs classified as 5-HT. Outside, the exterior of the tissue. CAPA",
+                     "boutons abut the sheath. The FMRFa fields do not include the exterior. Scale bar, 1 \u00b5m. Field",
+                     "centers in BANC voxel coordinates (4 \u00d7 4 \u00d7 45 nm): DNg28, left 111010, 202074, 5809 and right",
+                     "135460, 183070, 6207; CAPA, left 103568, 228151, 6356 and right 102080, 228902, 6287; FMRFa, left",
+                     "111936, 189162, 5887 and right 114152, 185124, 5887."))
 }
 
 # The counts of the S11 (D) legend entry, read from the table the panel draws (the NP-DCV count moves with the NP-DCV call;
@@ -2361,7 +2387,8 @@ figure_3_supplement_membrane <- function() {
   txt <- list(
     paste("Omega profiles on s-LNv boutons (FAFB): five sites on three left s-LNv neurons. Locator, the neuron and the",
           "five sites; EM, FAFB v14 4 nm, 600 nm fields; faint orange, the neuron's FlyWire v783 outline; arrows, the pore.",
-          "Sites 4 and 5: a vesicle at the membrane, the opening not resolved."),
+          "Sites 4 and 5: a vesicle at the membrane, the opening not resolved. Further omega profiles, with pale cores, lie at a",
+          "neurohemal release site in FAFB: seven within 1 \u00b5m of FlyWire voxel (132541, 59142, 5946) at 4 \u00d7 4 \u00d7 40 nm."),
     paste("The terminal arbor around sites 1-3 of (A) (the two s-LNv neurons of Figure 3L): NP-DCVs (magenta), omega (fusion)",
           "profiles (black dots) and docked DCVs (open circles) from CATMAID annotations; sites ringed and numbered as in (A); scale",
           "bar 5 \u00b5m."),
@@ -2386,8 +2413,24 @@ figure_3_supplement_membrane <- function() {
   .check_tag_order(st, "figure_3_supplement_membrane")
   .save(.tags(fig), "3_supplement_membrane", PAGE_W, sum(hs), file = "supplement-11",   # S11, after the placement page (citation order)
         title = "DCV fusion and probable multivesicular bodies",
-        lead = paste("(A-D) Fusion: omega profiles on s-LNv boutons and the arbor around them, an omega profile in a SIFa cell body",
-                     "process, and s-LNv fusion sites by distance from the presynapse. (E) Candidate multivesicular bodies."))
+        lead = paste("FAFB NP-DCVs unless stated. Fusing and docked DCVs were marked by hand. (A) Omega profiles on s-LNv",
+                     "boutons (FAFB v14, 4 nm, 600 nm fields) at five sites on three left s-LNv neurons. Arrows, the pore.",
+                     "At sites 4 and 5 the opening is not resolved. Further omega profiles, with pale cores presumably due",
+                     "to cargo expulsion, lie at a neurohemal release site in FAFB, for example seven within 1 \u00b5m of",
+                     "FlyWire voxel 132541, 59142, 5946 (4 \u00d7 4 \u00d7 40 nm). (B) The terminal arbor around sites 1\u20133 of A, on",
+                     "the two s-LNv neurons of Figure 3L, with NP-DCVs in magenta, omega profiles as black dots and docked",
+                     "DCVs as open circles. Scale bar, 5 \u00b5m. (C) An omega profile in a cell body process of a SIFa neuron",
+                     "(DNc01), 5.4 \u00b5m past the cell body surface, on two consecutive sections. (D) s-LNv fusion sites,",
+                     "docked DCVs and NP-DCVs by distance from the neuron's own T-bars, over caliber-matched cable (7",
+                     "neurons, 59 fusion sites). Fusion sites, 1.5-fold 0.2\u20131 \u00b5m and 0.71-fold beyond 1 \u00b5m. Within 0.2 \u00b5m,",
+                     "too few are expected to test (open). Bars, 95% CI over neurons. (E) Candidate multivesicular bodies",
+                     "or lysosomes (BANC), found by eye, that the BANC mitochondria model labels as mitochondria. Top, a",
+                     "dense body without cristae in an m_NSC_DMS neurosecretory cell, six 45 nm sections (cyan, the",
+                     "model's label, with arrows from the upper right marking the body and arrows from the lower left",
+                     "marking a mitochondrion). Bottom, six more in insulin-producing cells (m_NSC_DILP). Scale bar, 200",
+                     "nm. Leech serotonergic neurons take DCVs retrieved after release from the cell body into",
+                     "multivesicular bodies, and fly secretory cells degrade surplus secretory granules by fusing them",
+                     "with lysosomes."))
 }
 #' figure_6_supplement(n) -- supporting analyses for figure 6's model, written as
 #' supplement-n. Rows: AL modulators (A-C), the screen (D-F), the sensitivity sweep (G-I). Panels
@@ -2475,21 +2518,22 @@ CCCCCCCCCCCC
         panels = c("exosome_gene_dcv_correlation_singlecell", "np_autocrine_pairs_singlecell",
                    "np_gene_coexpression_combined"),
         title = "Co-detection of neuropeptides with their receptors, and co-expression of neuropeptidergic genes",
-        lead = paste(
-          # the four atlases as drawn, an entry for (A), no history wording
-          "(A) Spearman correlation between each gene's expression and median cell body DCV density across",
-          "32 nerve-cord hemilineages (Cachero et al. 2026), for neuropeptide-processing, monoamine,",
-          "exosome-biogenesis and lysosome genes; filled, BH q < 0.05.",
-          "(B) Co-detection of each neuropeptide with its receptor in the Allen central-brain atlas, as",
-          "observed over expected; filled points, enriched (one-sided hypergeometric test, BH q < 0.05);",
-          "point size, the share of peptide-expressing cells that also express the receptor; triangles,",
-          "pairs with weaker evidence for the receptor.",
-          "(C) Gene-gene co-expression among the processing machinery, neuropeptide precursors and",
-          "discovery genes, in four atlases: Cachero nerve cord, Allen central brain, Kurmangaliyev",
-          "optic lobe and \u00d6zel adult optic lobe. Spearman correlation across each atlas's",
-          "populations; the block order is fixed across atlases, so the same cell compares the same",
-          "pair. The machinery block is brightest in all four: capacity is carried as a module, and",
-          "it is not what differs between regions."))
+        lead = paste("(A) Spearman correlation between each gene's expression and median cell body NP-DCV density across",
+                     "32 nerve-cord hemilineages, for neuropeptide-processing, monoamine, exosome-biogenesis and lysosome",
+                     "genes. Filled, Benjamini\u2013Hochberg q < 0.05. Ykt6 is a SNARE protein needed for exosomal Wnt",
+                     "secretion that also fuses Lamp1-positive vesicles with secretory granules during crinophagy, their",
+                     "degradation in lysosomes. Lamp1 marks late endosomes and lysosomes. Trh and Tdc2 are absent because",
+                     "they were detected in too few hemilineages to pass the gene filter (Methods). (B) Observed over",
+                     "expected co-detection of each neuropeptide\u2013receptor pair in single central brain cells (48 pairs).",
+                     "Dark gray, Benjamini\u2013Hochberg q < 0.05 (one-sided hypergeometric, 30 pairs). Raw counts. Pairings,",
+                     "Table S4. Circles, pairs rated high confidence in the table. Triangles, pairs rated medium",
+                     "confidence, based on our assessment of the literature. Size, percentage of neuropeptide-expressing",
+                     "cells also expressing the receptor. (C) Gene-by-gene Spearman correlation over populations in four",
+                     "atlases, the nerve-cord hemilineages, central-brain populations, pupal optic-lobe cell types and",
+                     "adult optic-lobe clusters. Gene order follows the nerve-cord heatmap. Colored blocks, processing",
+                     "machinery, neuropeptide precursors, discovery genes and the genes of Figure S5E. Gray striped cells",
+                     "are genes absent from that atlas. DCV row, median cell body DCV density per population, where",
+                     "populations map to the connectome."))
   invisible(TRUE)
 }
 
@@ -2547,37 +2591,31 @@ GGGGGGHHHHHH
   .check_composition(fig, design, "figure_2_supplement")
   .save(.tags(fig), "2_supplement_rule", PAGE_W, sum(hs), file = "supplement-5", parent = 2,
         # Lead letters derived from the panel calls above.
-        title = "Correlates of cell body DCV density, and machinery genes",
+        title = "Correlates of cell body NP-DCV density, and neuropeptidergic gene expression",
         # Lead describes the current panels only.
-        lead = paste("Developmental groupings of cell body DCV density, the size control, the survey of neuronal",
-                     "metrics, and the single-cell readout that tracks vesicle load across hemilineages.",
-                     "Absolute densities differ between connectomes, so every comparison between them is",
-                     "made within a connectome.",
-                     "(A) Cell body NP-DCV density of fan-shaped body layers and cell-type families in FAFB; color,",
-                     "the neuropeptide reported for the type; filled circles, protein-level evidence; open",
-                     "triangles, RNA evidence only.",
-                     "(B) Cell body NP-DCV density against cell body volume, per neuron, in each connectome. Shade, number",
-                     "of neurons per hexagon; black line, least-squares fit on log axes.",
-                     "(C) Spearman \u03c1 of each neuronal metric with DCV density, per neuron, in four",
-                     "readouts: cell body DCV density and DCVs outside the cell body per \u03bcm of cable, in FAFB and in",
-                     "BANC. Outlined cells, |\u03c1| \u2265 0.1; dash, not measured. Abbreviations: axon-dend.,",
-                     "axon-dendrite; 1\u00b0 dend., primary dendrite; mito., mitochondria; vol., volume.",
-                     "(D) The hemilineages with the highest and lowest median cell body NP-DCV density in each",
-                     "region (central brain in FAFB and BANC, BANC nerve cord), and the BANC nerves ranked",
-                     "by DCVs per \u03bcm of cable; fill, region.",
-                     "(E) Each gene's correlation, across nerve-cord hemilineages, with median cell body DCV",
-                     "density; dashed lines, permutation thresholds. Gene ontology terms (3,062) ranked by",
-                     "their genes' correlations: highest, V-type ATPase, glycolysis, trans-Golgi clathrin",
-                     "coats; lowest, RNA splicing.",
-                     "(F) Nplp1 detection against median cell body NP-DCV density, one point per nerve-cord",
-                     "hemilineage.",
-                     "(G) Detection of each processing-machinery gene and Nplp1 in four other arthropods,",
-                     "beside the Drosophila range; n.o., no ortholog mapped; \u2020, amidation enzyme.",
-                     "(H) Number of neuropeptide-precursor and machinery genes detected per cell, in each",
-                     "atlas, at a common sequencing depth; solid lines, Drosophila; dashed lines, other",
-                     "arthropods. Each atlas's gene pool caps its count.",
-                     "Cell body NP-DCV density, on the axes of (A), (B), (D) and (F), is cell body DCV density \u00d7 share of sampled DCVs",
-                     "called NP; dotted lines are its percentiles and the gold-brown dashed line is the NP-DCV threshold."))
+        lead = paste("(A) FAFB cell body NP-DCV density of fan-shaped body tangential neurons by layer, followed by other",
+                     "central complex families. Gold-brown dashed line, DCV-rich threshold. Points, neurons with a known",
+                     "neuropeptide (color, the neuropeptide, or the first named in the cell type's annotation when it has",
+                     "several, and shape, type of evidence). (B) Cell body NP-DCV density against cell body volume.",
+                     "Shading, neurons per bin. Black line, log-log fit. Gold-brown dashed line, DCV-rich threshold. (C)",
+                     "Per-neuron Spearman correlation of DCV density with neuronal metrics, using all detected DCVs (not",
+                     "only NP-DCVs). Rows, DCV density in the cell body and DCVs outside the cell body (inside a neuropil)",
+                     "per \u00b5m of cable. Mito., mitochondria. Excess, residual of log count on log cable, caliber and",
+                     "synapses. Efferent neurons are excluded from the output-synapse column and the excess fit (Methods).",
+                     "Outlined, |\u03c1| \u2265 0.1. (D) The 15 highest and 6 lowest hemilineages ranked by median cell body NP-DCV",
+                     "density (20 or more neurons), and BANC nerves by whole-cell DCVs per \u00b5m of cable. Black points,",
+                     "neurons with protein-level evidence. (E) Spearman correlation of 7,290 genes' expression with median",
+                     "cell body DCV density across 32 nerve-cord hemilineages. Dashed line, Benjamini\u2013Hochberg q = 0.05.",
+                     "Dotted lines, family-wise threshold. Correlations of neuropeptide-processing and DCV-machinery genes",
+                     "persisted after controlling for cell body volume and sequencing depth (partial \u03c1 = 0.52\u20130.80). Gene",
+                     "ontology terms (3,062) ranked by their genes' correlations. Highest, V-type ATPase, glycolysis,",
+                     "trans-Golgi clathrin coats. Lowest, RNA splicing. (F) Median BANC cell body NP-DCV density against",
+                     "the percentage of cells with Nplp1 detected (depth-matched), per nerve-cord hemilineage (32, \u03c1 =",
+                     "0.78). Size, BANC neurons. Gray line, fit without hemilineage 27X. (G) Machinery-gene and Nplp1",
+                     "detection in four other arthropods, against the fly optic-lobe and brain range (gray bar) and nerve",
+                     "cord (tick). n.o., no ortholog. \u2020, amidation enzyme. (H) Cargo and machinery genes detected per cell",
+                     "in ten atlases, depth-matched to 2,817 UMI. Gene sets differ (57\u201358 fly, 17\u201323 ant, honeybee and",
+                     "mosquito, more in the spider)."))
 
   # ---- S4 ------------------------------------------------------------------------------------
   # Reset between the two pages, or page two's legend opens with page one's letters.
@@ -2637,20 +2675,41 @@ GGGGGGGGHHHHHHIIIIIJJJJJ
     .annot()
   .check_composition(fig2, design2, "figure_2_supplement_b")
   .save(.tags(fig2), "2_supplement_rule_b", PAGE_W, sum(hs2), file = "supplement-6", parent = 2,
-        title = "DCV-rich subtypes, transmitter class and transcriptomic readouts",
+        title = "DCV-rich subtypes, neurotransmitter class and transcriptomic readouts",
         # Lead letters follow the panel calls above.
-        lead = paste("The transcriptome argument behind Figure S5E, F, and three questions the main",
-                     "figure has no room for. (A) Vesicle load by transmitter class, in the cell body",
-                     "and in the rest of the cell. (B, C) Whether a cell type's DCV counts divide it into",
-                     "two groups, and whether such a division is also a wiring one. (D, E) Which",
-                     "genes calibrate into a per-cell rule and where, and the regional DCV-rich",
-                     "rates, connectome against transcriptome. (F) Which single-cell rule",
-                     "recovers the connectome's DCV-rich rate. (G-I) How the",
-                     "neuropeptide-processing machinery is expressed across three single-cell",
-                     "atlases, across development, and by birth order. (J) How many neuropeptide",
-                     "precursor genes one central-brain neuron expresses. Prevalences within one",
-                     "dataset are raw detection; comparisons between datasets are depth-matched",
-                     "by binomial thinning, and each panel says which it draws."))
+        lead = paste("(A) BANC DCV density by neurotransmitter, predicted and known, for cell types whose predicted",
+                     "neurotransmitter agrees between FAFB and BANC. Histamine and tyramine, predicted only in BANC, are",
+                     "not filtered for agreement. No type is known to release histamine. Top, cell body NP-DCV density.",
+                     "Gold-brown dashed, DCV-rich threshold. Bottom, whole-cell DCVs outside the cell body per \u00b5m\u00b3 of",
+                     "neuron volume outside the cell body. Dotted, 50th, 95th and 99th percentiles of predicted neurons in",
+                     "each facet. (B) Candidate cell types whose neurons divide into a DCV-high and a DCV-low group by",
+                     "cell body DCV count (each group with four or more neurons). Separation, the difference between the",
+                     "two groups' mean log DCV count, divided by their pooled standard deviation. (C) Cosine similarity of",
+                     "connectivity between neuron pairs within DCV-high, within DCV-low and between groups. Black dots,",
+                     "individual neuron pairs, drawn where there are 30 or fewer pairs. (D) Dark bars, for each gene, the",
+                     "correlation across populations (hemilineages or cell types) between the fraction of cells expressing",
+                     "the gene above a threshold and the fraction of neurons that are DCV-rich in the connectome (Spearman",
+                     "\u03c1, 95% interval). The threshold is one value per gene and region, set so that the gene marks the",
+                     "same overall fraction of cells as are DCV-rich. Light bars, the gene's correlation with Nplp1. n.d.,",
+                     "gene cannot be thresholded in that region. Transcriptomes are depth-matched to 2,817 UMI per cell",
+                     "unless otherwise noted. (E) DCV-rich percentage by region in connectomes and transcriptomes (Nplp1",
+                     "detected). Connectome neurons include those whose own cell body DCV density is above the threshold.",
+                     "Transcriptome includes populations of cells that map to connectome types. Afferent bars, percentage",
+                     "of sensory cell types that are DCV-rich by axonal DCV density (whole-cell model). Embryo (stage 16)",
+                     "and larva, transcriptome only. (F) Neurons classified as neuropeptidergic by each candidate gene, or",
+                     "by detection of any neuropeptide precursor gene, per region, transcriptome over all cells of each",
+                     "atlas. Dotted, the BANC DCV-rich rate. Processing enzymes and 7B2, detected in 6.3% to 97% of cells",
+                     "by gene and region. (G) Raw detection of machinery genes and two fate factors in central brain,",
+                     "nerve cord and optic lobe. (H) Cells with Nplp1 detected across development. Gray, elav+ cells of",
+                     "whole embryos at stages 12, 14 and 16. Green, nerve cord. Teal, optic lobe. Red, adult central",
+                     "brain. (I) Nerve-cord cells with Nplp1 detected, by birth order (primary, early secondary,",
+                     "secondary). Bars, cells from all stages together. Points, hemilineages (Wilcoxon signed-rank,",
+                     "primary vs. secondary, on hemilineage means). Before testing, each cell's reads were randomly",
+                     "downsampled to a common sequencing depth. Median P over 100 random downsamplings was 0.0011, 0.016,",
+                     "0.29 and 0.50 at 6, 24, 36 and 48 h after pupal formation, and 0.060 with all stages together. (J)",
+                     "Number of different neuropeptide precursor genes detected per neuron in the adult central brain,",
+                     "among the 181,637 neurons with at least one of 52 precursor genes at two or more reads. Bracket, the",
+                     "47% with two or more."))
 }
 
 # Command-line arguments, read explicitly (a bare `args` would resolve to base::args when sourced).

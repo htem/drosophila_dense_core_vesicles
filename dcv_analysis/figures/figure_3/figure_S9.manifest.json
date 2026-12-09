@@ -1,7 +1,7 @@
 {
  "page": "figures/figure_3/figure_S9",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement()'",
- "builder_body_md5": "7a6971bcac8bce2567d33aa708b8b596",
+ "builder_body_md5": "f6331386a1223a7d962583a037b6875b",
  "written": "2026-12-06T22:05:58",
  "evidence": "assembled",
  "assets": {

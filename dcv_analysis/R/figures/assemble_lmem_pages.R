@@ -23,7 +23,7 @@ figure_2_supplement_lmem <- function() {
   fig <- Reduce(`+`, plots) + plot_layout(design = design, heights = hs) + .annot()
   .check_composition(fig, design, "figure_2_supplement_lmem")
   .save(.tags(fig), "2_supplement_lmem", PAGE_W, sum(hs), file = "supplement-4", parent = 2,   # S4; stored beside Figure 2
-        title = "Neuropeptidergic cell types matched between light microscopy and the connectomes",
+        title = "Neuropeptidergic cell types matched between light microscopy and connectomes",
         lead = paste("Each row is one neuropeptide: the cell types matched to it, drawn on the neuropil, and the",
                      "light-microscopy image they were matched to. Matches by M. Zandawala's lab",
                      "(driver lines, recorded as transgenic evidence, confidence 3, in the ground truth), except the BANC",
