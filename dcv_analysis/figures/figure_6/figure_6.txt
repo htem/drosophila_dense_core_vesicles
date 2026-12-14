@@ -1,18 +1,18 @@
-Figure 6. DCV-rich neurons lie on internal-state pathways.
+Figure 6. DCV-rich neurons are enriched in internal-state pathways and can modulate sensory influence.
 
 (A, B) Measured in BANC. (A) For each sensory channel (the afferents of one function in one
 body region), the Spearman correlation, over cell types, between the channel's influence on a
 cell type and that type's cell body DCV density; (B) the same for each efferent class, with
-influence run backward from the class. (C-F) Modeled. Influence is the steady state of a linear
-model of the unsigned, input-normalized connectome (largest eigenvalue 0.852), one sensory
-channel driven at a time with the others silenced; in the model, a DCV-rich modulator raises
-the gain of its direct postsynaptic partners 1.34-fold. Drive reallocated: the share of a
-readout neuron's summed influence that changes channel. (C) Toy network solved with the same
-model, modulator off (top) and on (bottom). (D-F) BANC: (D) drive reallocated by each DCV-rich
-cell type, ranked; (E) by each group of DCV-rich cell types at each readout; (F) the senses
-that lose and gain the most share at each readout. In (D-F), efferent neurons are excluded as
-modulators: their axons leave the dataset, so their own presynapses are incomplete. The FAFB
-olfactory subnetwork is in Figure S19.
+influence run backward from the class. NSC, neurosecretory cell. (C-F) Modeled. Influence is
+the steady state of a linear model of the unsigned, input-normalized connectome (largest
+eigenvalue 0.852), one sensory channel driven at a time with the others silenced; in the model,
+a DCV-rich modulator raises the gain of its direct postsynaptic partners 1.34-fold. Drive
+reallocated: the fraction of a readout neuron's summed influence that changes channel. (C) Toy
+network solved with the same model, modulator off (top) and on (bottom). (D-F) BANC: (D) drive
+reallocated by each DCV-rich cell type, ranked; (E) by each group of DCV-rich cell types at
+each readout; (F) the senses that lose and gain the largest fraction of drive at each readout.
+In (D-F), efferent neurons are excluded as modulators: their axons leave the dataset, so their
+own presynapses are incomplete. The FAFB olfactory subnetwork is in Figure S19.
 
 (A) Per sensory channel: influence onto downstream neurons against their DCV density.
 Internal-organ channels in the visceral hue; open circles, channels with fewer than 4 seeds;

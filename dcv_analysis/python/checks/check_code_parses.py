@@ -34,6 +34,11 @@ import tokenize
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# Python files are parsed by the running interpreter, so syntax newer than it reads as a failure.
+# 3.12: the tree uses quote reuse inside f-strings (PEP 701).
+PY_MIN = (3, 12)
+PY_RUNNING = "%d.%d.%d" % sys.version_info[:3]
+
 R_PARSE = r"""
 fs <- readLines(commandArgs(TRUE)[1])
 for (f in fs) {
@@ -91,7 +96,7 @@ def parse_py(files: list) -> list:
         try:
             ast.parse(open(os.path.join(REPO, f), "rb").read(), f)
         except (SyntaxError, ValueError) as e:
-            bad.append((f, str(e)))
+            bad.append((f, "%s (parsed by python %s; may be a VERSION GAP if the file uses newer syntax)" % (e, PY_RUNNING)))
     return bad
 
 
@@ -199,8 +204,11 @@ def main() -> int:
 
     r_files, py_files, sh_files = tracked((".R", ".r")), tracked((".py",)), tracked((".sh",))
     bad = parse_r(r_files) + parse_py(py_files) + parse_sh(sh_files)
-    print("check_code_parses: %d R, %d python, %d shell files; %d do not parse"
-          % (len(r_files), len(py_files), len(sh_files), len(bad)))
+    print("check_code_parses: %d R, %d python, %d shell files; %d do not parse (python %s; assumes >= %d.%d)"
+          % ((len(r_files), len(py_files), len(sh_files), len(bad), PY_RUNNING) + PY_MIN))
+    if sys.version_info[:2] < PY_MIN:
+        print("  WARNING: python %s is OLDER than the %d.%d this check assumes: a python FAIL below may be a version gap"
+              % ((PY_RUNNING,) + PY_MIN))
     for f, why in bad:
         print("  FAIL %s: %s" % (f, why[:300]))
     if args.ref:

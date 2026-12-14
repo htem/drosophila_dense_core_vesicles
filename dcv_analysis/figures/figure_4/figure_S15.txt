@@ -3,17 +3,18 @@ Figure S15. Efferent DCV density, DCV-rich motor neurons, and neuropeptide signa
 Efferent neurons measured in EM, then the peptide signaling genes of muscle and sensory cells
 measured by scRNA-seq. (A) Cell body NP-DCV density of every BANC efferent neuron by cell
 sub-class (gray, neurons; black, median and interquartile range; dotted, percentiles of every
-scored BANC neuron; dashed, NP-DCV threshold); visceral / circulatory sub-classes above the
-horizontal line, motor below. (B) The DCV-rich motor neurons themselves, in BANC: every neuron
-of every motor cell type whose median cell body NP-DCV density exceeds the NP-DCV threshold,
-drawn as meshes, one tile per body part the cell moves, colored by BANC cell class. A neuron
-appears in one tile only -- the block its cell body is in -- and its geometry is cut at the
-decapitation plane. The brain tiles are framed on the SEZ rather than the whole brain. All
-tiles are drawn at one scale; scale bar 100 µm. (C, D) The receiving half of a claim the
-connectome cannot see: which muscles and which sensory populations of the Fly Cell Atlas carry
-neuropeptide receptors and peptide machinery. Color, detection relative to the whole atlas;
-numbers, the percentage of the population's cells detecting the gene, printed where it is at
-least 10%. The per-gene test against DCV density is Figure S8.
+scored BANC neuron; dashed, DCV-rich threshold); neuroendocrine (labeled visceral /
+circulatory) sub-classes above the horizontal line, motor below. (B) The DCV-rich motor neurons
+themselves, in BANC: every neuron of every motor cell type whose median cell body NP-DCV
+density exceeds the DCV-rich threshold, drawn as meshes, one tile per body part the cell moves,
+colored by BANC cell class. A neuron appears in one tile only -- the block its cell body is in
+-- and its geometry is cut at the decapitation plane. The brain tiles are framed on the SEZ
+rather than the whole brain. All tiles are drawn at one scale; scale bar 100 µm. (C, D) The
+receiving half of a claim the connectome cannot see: which muscles and which sensory
+populations of the Fly Cell Atlas carry neuropeptide receptors and peptide machinery. Color,
+detection relative to the whole atlas; numbers, the percentage of the population's cells
+detecting the gene, printed where it is at least 10%. The per-gene test against DCV density is
+Figure S8.
 
 (A) Every BANC efferent neuron with a cell body DCV score, by cell sub-class -- retreating to
 cell class where the sub-class is absent, which is 295 of the 1,015 and includes every

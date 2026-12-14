@@ -18,6 +18,7 @@
 #
 #   Rscript R/analysis/sifa_dcv_distance_to_types.R
 ########################################################################
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(readr); library(arrow); library(nabor) })
 if (!exists("read_csv_robust")) suppressMessages(source("R/startup/load_light.R"))   # read_csv_robust (O2 readr hazard)
 set.seed(1)
@@ -64,7 +65,7 @@ dcv_m <- as.matrix(dcv[, c("x","y","z")])
 message(sprintf("%d DNc01/02 DCVs", nrow(dcv_m)))
 
 ids <- unique(targets$id)
-syn <- open_dataset("data/fafb/fafb_783_synapses.parquet") |>
+syn <- open_dataset(pinned_input("data/fafb/fafb_783_synapses.parquet")) |>
   filter(pre %in% ids | post %in% ids) |> select(pre, post, x, y, z) |> collect()
 pts <- bind_rows(syn |> filter(pre %in% ids) |> transmute(id = pre, x, y, z),
                  syn |> filter(post %in% ids) |> transmute(id = post, x, y, z))

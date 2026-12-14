@@ -2,15 +2,15 @@
  "page": "figures/figure_4/figure_S13",
  "assembler": "assemble_manuscript.R",
  "builder_body_md5": {},
- "written": "2026-12-06T20:52:35",
+ "written": "2026-12-13T23:56:03",
  "evidence": "assembled",
  "assets": {
   "figures/figure_4/links/cell_dcv_vnc_endocrine_gallery_banc_main.pdf": "67d768278f7495fe3736a167690f9bae",
-  "figures/figure_4/links/soma_dcv_efferent_identity_split_banc_main.pdf": "f904442dbd40e382dda4f2ac8c4fc673",
+  "figures/figure_4/links/soma_dcv_efferent_identity_split_banc_main.pdf": "8bd4b2192b7e565b57b47b5031c0a831",
   "figures/figure_2/links/cell_dcv_trio_rule_by_class_banc_rna_main.pdf": "5f8dde45a4db1c8fe6fdac1af6aa9a0b",
   "figures/figure_4/links/soma_dcv_efferent_motor_vs_visceral_banc_main.pdf": "4b0312032e667808755c1f989b0e299d",
   "figures/figure_4/links/soma_dcv_efferent_cns_output_banc_main.pdf": "42e101c22e16638a58d937e3705bc918",
-  "figures/figure_4/links/soma_dcv_nsc_ascending_input_share_banc_main.pdf": "e2eb88b8fc1cede1b8f3acd6799f77c4",
+  "figures/figure_4/links/soma_dcv_nsc_ascending_input_share_banc_main.pdf": "20ffcefb4e9d200dec8c80b2b647f9a0",
   "figures/figure_4/links/cell_dcv_efferent_motor_candidates_banc_main.pdf": "0633806db3740e8fd6467a3fc9b46762"
  },
  "slot_check": {

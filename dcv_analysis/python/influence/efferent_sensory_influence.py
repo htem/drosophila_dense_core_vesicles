@@ -17,6 +17,9 @@ import json, os
 import numpy as np, pandas as pd, scipy.sparse as sp
 import pyarrow.feather as feather
 from scipy.stats import spearmanr
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 DATA = "data/banc"                    # inputs (annotations, edgelist)
 OUTD = "data/derived/influence"       # outputs
@@ -42,7 +45,7 @@ ann = feather.read_table(os.path.join(DATA, "banc_888_annotations_cache.feather"
     + ([AXIS] if AXIS not in ("cell_class",) else [])).to_pandas()
 ann["root_id"] = ann["root_id"].astype(str)
 
-e = feather.read_table(os.path.join(DATA, "banc_888_edgelist_simple_v3.feather"),
+e = feather.read_table(pinned_input(os.path.join(DATA, "banc_888_edgelist_simple_v3.feather")),
                        columns=["pre","post","count","norm"]).to_pandas()
 e = e[e["count"] >= COUNT_THRESH]
 e["pre"], e["post"] = e["pre"].astype(str), e["post"].astype(str)

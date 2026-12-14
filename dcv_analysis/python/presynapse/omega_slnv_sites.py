@@ -13,6 +13,9 @@ Out: data/derived/omega_slnv_site_counts.csv (target x radius x set), data/deriv
 """
 import os, zlib, numpy as np, pandas as pd, pyarrow as pa, pyarrow.dataset as ds, pyarrow.compute as pc
 from scipy.spatial import cKDTree
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"   # repo root, wherever it is checked out
 RADII = [250, 500, 1000, 2000]
@@ -27,7 +30,7 @@ def load():
     roots = sorted(a.root_783.unique())
     D = ds.dataset(B + "data/fafb/fafb_783_cell_dcv_v2_detections.parquet").to_table(
         filter=pc.field("root_783").isin(pa.array(roots, type=pa.string())), columns=["root_783", "x", "y", "z"]).to_pandas()
-    S = ds.dataset(B + "data/fafb/fafb_783_synapses.parquet")
+    S = ds.dataset(pinned_input(B + "data/fafb/fafb_783_synapses.parquet"))
     pt = S.schema.field("pre").type
     ids = pa.array([int(r) for r in roots], type=pt) if pa.types.is_integer(pt) else pa.array(roots, type=pt)
     P = S.to_table(filter=pc.field("pre").isin(ids), columns=["pre", "x", "y", "z"]).to_pandas()
@@ -43,8 +46,13 @@ def load():
             "O15 repeats a coordinate with DIFFERENT labels -- cannot deduplicate"
         L = L.drop_duplicates(k)[k + ["np_status", "cluster_window"]]
         L["non_np"] = L.np_status.map({"NP": False, "non_NP": True})
-        D = D.merge(L, on=k, how="left", validate="many_to_one")
-        assert D.np_status.notna().mean() > 0.99, "O15 labels do not join to the v2 detections"
+        D = D.merge(L, on=k, how="left", validate="many_to_one", indicator="o15_join")
+        # the join is judged on the merge indicator: a joined DCV with no call has an empty np_status too
+        assert (D.o15_join == "both").mean() > 0.99, "O15 labels do not join to the v2 detections"
+        n_uncalled = int(((D.o15_join == "both") & D.non_np.isna()).sum())
+        if n_uncalled:
+            print(f"WARNING: {n_uncalled:,} of {len(D):,} detections join to O15 but carry NO NP call (np_status empty or "
+                  f"unrecognised); they are in the 'all' set and in neither NP set", flush=True)
         sets["non-NP"] = D[D.non_np == True]
         sets["clustered"] = D[D.cluster_window.notna()]
     return a, P, sets

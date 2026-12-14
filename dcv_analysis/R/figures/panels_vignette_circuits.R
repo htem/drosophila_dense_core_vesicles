@@ -129,8 +129,10 @@ EDGE_ALPHA    <- 0.8
 DATA_PER_MM   <- 0.10
 RIM_GAP_MM    <- 0.2            # clear air between an arrow tip and the rim it points at
 GLYPH_MM      <- 1.3            # drawn glyph diameter in mm per unit of `size` (measured on the render: at 1.0 the labels touched the rings)
+# Drawn names of the ring keys; the ring ids in the code keep their short form.
+ring_key_labels <- function(x) sub("^focus type$", "cell type of focus", sub("cell-body", "cell body", x, fixed = TRUE))
 edge_width_scale <- function(k) {
-  continuous_scale("linewidth", name = "input share",   # "share of the target's input"; shortened so the key is two lines
+  continuous_scale("linewidth", name = "fraction of input",   # "fraction of the target's input"; shortened so the key is two lines
                    palette = scales::pal_rescale(EDGE_W_RANGE * k),
                    limits = c(EDGE_W_MIN, EDGE_W_MAX), oob = scales::squish,
                    transform = "log10",
@@ -153,7 +155,14 @@ pct_banc <- banc.dcv %>%
   filter(!is.na(ct), ct != "", !is.na(.np), .np > 0) %>%
   group_by(cell_type = ct) %>% summarise(med = median(.np), .groups = "drop") %>%
   mutate(dcv_pct = 100 * rank(med, ties.method = "average") / n(), dataset = "banc")
-pct_tbl <- bind_rows(pct_fafb, pct_banc) %>% dplyr::select(dataset, cell_type, dcv_pct)
+# A BANC node named by its BANC type has no row above when that type carries another FAFB name
+# (AN05B096 is AN_GNG_SAD_20 in FAFB). It takes the percentile of its own median in the same distribution.
+pct_banc_own <- banc.dcv %>% mutate(.np = .data[[.np_col_banc]]) %>%
+  filter(!is.na(cell_type), cell_type != "", !is.na(.np), .np > 0) %>%
+  group_by(cell_type = as.character(cell_type)) %>% summarise(med = median(.np), .groups = "drop") %>%
+  filter(!cell_type %in% pct_banc$cell_type) %>%
+  mutate(dcv_pct = 100 * ecdf(pct_banc$med)(med), dataset = "banc")
+pct_tbl <- bind_rows(pct_fafb, pct_banc, pct_banc_own) %>% dplyr::select(dataset, cell_type, dcv_pct)
 # where the DCV-rich cut falls in the type-percentile scale, per connectome (the fill scale
 # steps sharply there: non-linear with a sharp transition around the threshold)
 th <- readRDS("data/thresholds/peptidergic_threshold.rds")
@@ -175,7 +184,7 @@ dcv_fill_scale <- function(thr, ...) {
   # scale to start at white")
   f <- c(0.10, 0.18, 0.32, 0.62, 0.82, 1.0)
   v <- c(0, thr / 2, thr - 1.5, thr + 1.5, (thr + 100) / 2, 100)
-  scale_fill_gradientn(name = "cell-body NP-DCV percentile",   # shortened so the key's second line fits the slot
+  scale_fill_gradientn(name = "cell body NP-DCV percentile",   # shortened so the key's second line fits the slot
                        colours = mag[pmax(1, round(256 * f))], values = scales::rescale(v, from = c(0, 100)),
                        limits = c(0, 100), na.value = NA_FILL,
                        # Label the cut with its value. The bar
@@ -880,7 +889,7 @@ leg_p <- ggplot() +
   geom_point(data = data.frame(ring = factor(c("focus type", "DCV-rich afferent axon"),
                                              c("focus type", "DCV-rich afferent axon")), y = 1:2),
              aes(x = 0, y = y, alpha = ring), size = NODE_SIZE * 1.6) +
-  scale_alpha_manual(name = NULL, values = c(1, 1),
+  scale_alpha_manual(name = NULL, values = c(1, 1), labels = ring_key_labels,
                      guide = guide_house_keys(nrow = 1, order = 5,
                                               override.aes = list(shape = c(21, 24), fill = c("grey80", NA_FILL),
                                                                   colour = "black", stroke = RING_STROKE * 1.6,
@@ -892,7 +901,7 @@ leg_p <- ggplot() +
   theme(legend.spacing.x = unit(.pu(10), "pt"),
         legend.title = element_text(size = pt_theme(HOUSE_PT$text)), legend.text = element_text(size = pt_theme(HOUSE_PT$text)),
         legend.key.height = unit(.pu(8), "pt"), legend.key.width = unit(.pu(14), "pt"),
-        legend.margin = margin(2, 8, 2, 8))
+        legend.margin = margin(2, 4, 2, 4))   # 4 pt: with "fraction of input" and "cell type of focus" the second row measured over the slot at 8 pt
 # ggplot2 >= 3.5 names the legend grob by position, and cowplot::get_legend() then returns an
 # empty grob (an empty legend asset saves as a blank white image that magick refuses to trim).
 # Taken straight from the plot's gtable by name. cowplot::get_plot_component(return_all = TRUE) returns
@@ -1013,7 +1022,7 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
     dcv_fill_scale(thr = thr_pg, guide = guide_house_bar(width_in = 1.0, order = 4)) +
     geom_point(data = data.frame(ring = factor(rings, rings), y = seq_along(rings)),
                aes(x = 0, y = y, alpha = ring), size = NODE_SIZE * 1.6) +
-    scale_alpha_manual(name = NULL, values = rep(1, length(rings)),
+    scale_alpha_manual(name = NULL, values = rep(1, length(rings)), labels = ring_key_labels,
                        guide = guide_house_keys(nrow = 1, order = 5,
                                                 override.aes = list(shape = unname(rs), fill = unname(rf),
                                                                     colour = unname(rc), stroke = unname(rk),
@@ -1056,10 +1065,10 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
   }
   out <- body + theme(plot.background = element_rect(fill = "white", colour = NA)) +
     labs(title = "Key to the circuit diagrams",
-         subtitle = paste("Edge color and dash: the presynaptic type's transmitter. Edge width: the share of the",
+         subtitle = paste("Edge color and dash: the presynaptic type's transmitter. Edge width: the fraction of the",
                           "target's input, log scale. Node shape: afferent, intrinsic or efferent. Node fill: the",
-                          paste0("type's cell-body NP-DCV percentile, stepping at the NP-DCV threshold", if (na_swatch) " (gray: no cell-body score)",
-                                 ". Black rings: the focus type,"),
+                          paste0("type's cell body NP-DCV percentile, stepping at the NP-DCV threshold", if (na_swatch) " (gray: no cell body score)",
+                                 ". Black rings: the cell type of focus,"),
                           "and a sensory type whose axon is DCV-rich in the FAFB cell model."))
   save_panel(out, name, w = KEY_W, h = kh + label_block_height(plot_label_text(out), KEY_W), fig = fig, h_main = kh)
   message(sprintf("wrote %s (%s; %d line(s), one-line width %.2f of %.2f in)", name, paste(nt_pg, collapse = ", "),

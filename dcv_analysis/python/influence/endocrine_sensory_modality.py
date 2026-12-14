@@ -42,6 +42,9 @@ import scipy.sparse as sp
 import pyarrow as pa
 import pyarrow.feather as feather
 import pyarrow.parquet as pq
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root
 DATA = os.path.join(ROOT, "data", "banc")
@@ -121,7 +124,7 @@ m["region_grp"] = m["region"].map(region_group)
 # ---------------------------------------------------------------------------
 # 2. Total synaptic output per neuron (full edgelist, as in build_vnc_endocrine)
 # ---------------------------------------------------------------------------
-e_all = feather.read_table(EDGELIST, columns=["pre", "post", "count", "norm"]).to_pandas()
+e_all = feather.read_table(pinned_input(EDGELIST), columns=["pre", "post", "count", "norm"]).to_pandas()
 e_all["pre"] = e_all["pre"].astype(str)
 e_all["post"] = e_all["post"].astype(str)
 tot_out = e_all.groupby("pre")["count"].sum().rename("total_out")

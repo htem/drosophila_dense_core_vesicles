@@ -136,7 +136,7 @@ EX_WIN_PAD <- 0.06
             "drawn with NO synapses -- which looks like a neuron that has none. SKIPPING.")
     return(NULL)
   }
-  s <- arrow::open_dataset(EX_SYN_SRC)
+  s <- arrow::open_dataset(pinned_input(EX_SYN_SRC))
   # `tgt`, never `id`: the table has an `id` column that would shadow the variable and
   # silently match nothing (see header).
   pre  <- s %>% dplyr::filter(pre  == tgt) %>% dplyr::select(x, y, z) %>% dplyr::collect()

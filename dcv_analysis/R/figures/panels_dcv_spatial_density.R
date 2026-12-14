@@ -1088,7 +1088,7 @@ compute_neuropil_direct_vs_inferred <- function(force = FALSE) {
   message("Imputing soma DCV density onto synapses and aggregating per neuropil ...")
   dens_lu <- fafb.meta %>% dplyr::mutate(pre = as.character(root_783)) %>%
     dplyr::filter(!is.na(soma_dcv_density)) %>% dplyr::select(pre, soma_dcv_density)
-  syn <- arrow::open_dataset(SYN_PATH) %>%
+  syn <- arrow::open_dataset(pinned_input(SYN_PATH)) %>%
     dplyr::filter(!is.na(neuropil), prepost == 0L) %>%          # presynapses (release sites)
     dplyr::select(neuropil, pre) %>% dplyr::collect() %>%
     dplyr::mutate(pre = as.character(pre), neuropil = sub("_(L|R)$", "", neuropil)) %>%

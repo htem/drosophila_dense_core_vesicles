@@ -24,7 +24,7 @@ This object lets a reader run new BANC influence queries without rebuilding the 
 
 ## Provenance
 
-An `influencer::influence_calculator_r` object on the BANC v3 simple edgelist (`banc_888_edgelist_simple_v3.feather`, BANC deposit doi:10.7910/DVN/7WTH1N) at 5 or more synapses, with `banc_888_annotations_cache.feather` as metadata.
+An `influencer::influence_calculator_r` object on `banc_888_edgelist_simple_v3_dcv_paper.feather` at 5 or more synapses (1,919,871 connections), with `banc_888_annotations_cache.feather` as metadata.
 
 ## Schema
 
@@ -43,7 +43,7 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 ## Related files
 
 - `sensory_modality_region_influence_all_targets_silenced.parquet`, `efferent_subclass_backward_influence_silenced.parquet`: tables made with it.
-- BANC deposit: doi:10.7910/DVN/7WTH1N.
+- `banc_888_edgelist_simple_v3_dcv_paper.feather`: the edgelist it was built on. The file named `banc_888_edgelist_simple_v3.feather` in the BANC deposit (doi:10.7910/DVN/7WTH1N) is a different file.
 
 ## Notes
 

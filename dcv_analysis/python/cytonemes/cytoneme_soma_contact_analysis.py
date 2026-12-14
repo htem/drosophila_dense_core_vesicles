@@ -34,6 +34,9 @@ import scipy.sparse as sp
 from scipy import stats
 from scipy.sparse.csgraph import shortest_path
 from scipy.spatial import cKDTree
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 OUT = "data/derived/cytoneme_contacts"
 IN = OUT                                       # the collected O2 tables and the matched list are always read from here
@@ -137,7 +140,7 @@ def main(dirs):
     Q = Q.merge(S[["pid", "root", "group", "source", "source_type", "side"]], on="pid", how="left")
     Q["lab_type"] = Q.lab.map(meta.cell_type); Q["lab_side"] = Q.lab.map(meta.side)
     Q["lab_hl"] = Q.lab.map(meta.hemilineage); Q["src_hl"] = Q.root.map(meta.hemilineage)
-    el = pd.read_feather("data/fafb/fafb_783_simple_edgelist.feather", columns=["pre", "post", "count"])
+    el = pd.read_feather(pinned_input("data/fafb/fafb_783_simple_edgelist.feather"), columns=["pre", "post", "count"])
     syn = dict(zip(zip(el.pre, el.post), el["count"]))
     Q["syn_s2t"] = [syn.get((a, b), 0) for a, b in zip(Q.root, Q.lab)]
     Q["syn_t2s"] = [syn.get((b, a), 0) for a, b in zip(Q.root, Q.lab)]

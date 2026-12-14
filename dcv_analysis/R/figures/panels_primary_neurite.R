@@ -371,7 +371,7 @@ panel_wc_features <- function(stem = "cell_dcv_v4_pn_packet_features_combined", 
                           "chance clustering). Gray, not significant. FAFB in source data.",
                           if (!radius_rows) "The caliber-preserving shuffle and boutons are left out: they need skeleton radii.",
                           if (radius_rows && length(banc_off)) sprintf("BANC %s row not drawn (source data).", paste(banc_off, collapse = ", ")),
-                          "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
+                          "Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset,",
                           "so their own presynapses are incomplete."))
   save_panel(p, stem, w, 2.05 / 0.625 + 0.9, fig = FIG, h_main = 2.05 / 0.625)
   fmt <- function(d) paste(d[order(feat, nl), sprintf("%s, %s %.2f [%.2f, %.2f] P %.3g%s", as.character(feat), lab_nl[as.character(nl)],

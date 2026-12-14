@@ -1,16 +1,16 @@
 root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625919363,PS082,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940637700430,PS082,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940617670193,CB4229,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940618532779,CB4229,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940631341928,CB4229,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940618013086,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621394601,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940625464762,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615564556,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624363450,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622450056,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940639994075,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940617670193,CB4229,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940618532779,CB4229,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940631341928,CB4229,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940618013086,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621394601,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940625464762,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615564556,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624363450,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622450056,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940639994075,CB4230,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621825514,SLP402_a,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940640049360,SLP327,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940638080233,SLP327,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -105,8 +105,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940623421112,AVLP586,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940623432918,AstA1,right,central_brain_intrinsic,C9,leg premotor,low
 720575940622160705,AstA1,left,central_brain_intrinsic,C9,leg premotor,low
-720575940618736797,SEZ_NSC_CAPA,right,visceral_circulatory,C2,pharyngeal and neurosecretory,low
-720575940620829878,SEZ_NSC_CAPA,left,visceral_circulatory,C2,pharyngeal and neurosecretory,low
+720575940618736797,SEZ_NSC_CAPA,right,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
+720575940620829878,SEZ_NSC_CAPA,left,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
 720575940624306494,FB1E,right,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940635568480,FB1B,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940607938517,FB1B,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -189,20 +189,20 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940623164856,SAF,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940608434883,SAF,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940605064126,CB0084,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940639068605,CB0130,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940639068605,CB0130,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631742381,CB0135,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940645056791,CB0153,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940628386295,CB0153,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940620553094,CB0159,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940614635175,CB0159,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940645056791,CB0153,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940628386295,CB0153,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940620553094,CB0159,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940614635175,CB0159,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940643543496,CB0204,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940609936882,CB0269,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940619647168,CB0269,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940619214913,CB0286,right,central_brain_intrinsic,C31,lateral horn local,ok
-720575940633170969,CB0296,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940616167730,CB0296,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940633170969,CB0296,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940616167730,CB0296,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621760147,CB0342,right,central_brain_intrinsic,C34,wedge projection,ok
-720575940631459923,CB0351,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940631459923,CB0351,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940631797315,CB0367,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940620476075,CB0367,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940607225010,CB0373,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -218,12 +218,12 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940622998627,CB0580,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940638237662,CB0648,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940625365512,CB0710,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940610895474,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940619845552,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940642666440,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940614254534,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940610895474,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940619845552,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940642666440,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940614254534,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940636928398,CB0878,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940607162754,CB0891,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940607162754,CB0891,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631724077,CB0937,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940636137335,CB0937,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940629318138,CB0937,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
@@ -248,7 +248,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629705514,CB4233,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940628358419,CB4233,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940636315534,CB4233,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940612890002,CB2080,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940612890002,CB2080,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940618300465,CB4233,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940638465112,CB4233,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940626139420,CB4233,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -294,12 +294,12 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940619623083,CB0986,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940643744968,CB0986,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940639776829,CB0992,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
-720575940637798771,CB0993,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624140285,CB0993,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940643088032,CB0993,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940613716274,CB0993,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940630911533,CB0993,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940647050116,CB0993,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940637798771,CB0993,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624140285,CB0993,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940643088032,CB0993,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940613716274,CB0993,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940630911533,CB0993,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940647050116,CB0993,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624649964,CB0996,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940619821771,CB0996,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940638704512,CB0996,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -358,7 +358,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940637152319,CB1089,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940615464889,CB1089,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940604447148,CB1089,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940609425874,CB1096,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940609425874,CB1096,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940613066536,CB1100,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940628190407,CB1100,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940643104456,CB1100,left,central_brain_intrinsic,C31,lateral horn local,ok
@@ -578,8 +578,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940610472899,CB1365,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940624031946,CB1365,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940626980389,CB1365,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
-720575940603944382,CB1369,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940613534354,CB1369,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940603944382,CB1369,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940613534354,CB1369,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620348125,CB1372,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940629058391,CB1372,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940626108553,CB1372,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -594,7 +594,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627163140,CB1387,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940642420128,CB1389,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940624795879,CB1389,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940624535554,CB1390,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940624535554,CB1390,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940630162507,CB1392,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940619365592,CB1393,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940624356756,CB1393,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
@@ -716,10 +716,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940624934844,CB1577,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940627654165,CB1577,left,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940644150819,CB1577,right,central_brain_intrinsic,C30,lateral horn local and output,low
-720575940619186846,CB1586,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626391114,CB1586,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940616295493,CB1586,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940637677126,CB1586,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940619186846,CB1586,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626391114,CB1586,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940616295493,CB1586,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940637677126,CB1586,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940629059833,CB1589,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940623390954,CB1589,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940612244707,CB1589,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
@@ -887,7 +887,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940631224889,CB1812,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940637570014,CB1812,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940612882355,CB1812,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940629365868,CB1814,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940629365868,CB1814,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940618828481,CB1815,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940619056225,CB1816,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940629736310,CB1820,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -935,7 +935,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626439498,CB1923,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940613512514,CB1923,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940620985889,CB1923,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940603676076,CB1925,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940603676076,CB1925,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940636211945,CB1930,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940625278820,CB1930,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620718808,CB1931,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -952,7 +952,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626381882,CB1948,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940626003642,CB1950,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940628592506,CB1950,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940633723060,CB1951,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940633723060,CB1951,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940631898961,CB1953,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940623681757,CB1953,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622249340,CB1953,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -986,7 +986,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940623783431,CB2012,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940625922404,CB2013,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940625996633,CB2016,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940618763686,CB2017,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940618763686,CB2017,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625858536,CB2021,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940606998485,CB2021,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940623558152,CB2021,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -1026,8 +1026,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627377607,CB2074,left,central_brain_intrinsic,C7,inferior brain,low
 720575940639134808,CB2076,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940615929275,CB2076,right,central_brain_intrinsic,C34,wedge projection,ok
-720575940617358552,CB2080,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940630613452,CB2080,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940617358552,CB2080,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940630613452,CB2080,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940628145393,CB2082,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940622637567,CB2082,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940641495693,CB2087,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -1055,8 +1055,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629784376,CB2118,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940631667281,CB2123,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940630658627,CB2123,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940616072221,CB2080,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940632078873,CB2080,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940616072221,CB2080,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940632078873,CB2080,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625540860,CB2136,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940623438460,CB2138,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940631245372,CB2138,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -1138,8 +1138,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940615345595,CB2277,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940628724012,CB2277,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940631029048,CB2277,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940637212894,CB2280,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940630442783,CB2280,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940637212894,CB2280,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940630442783,CB2280,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940654752673,CB2285,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940620339068,CB2285,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940630964311,CB2285,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
@@ -1224,7 +1224,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940617011579,CB2467,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940646369827,CB2467,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622294237,CB2467,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940621633683,CB2468,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940621633683,CB2468,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940633686754,CB2470,left,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940623968236,CB2470,left,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940620400116,CB2471,left,central_brain_intrinsic,C32,antennal lobe local,ok
@@ -1253,17 +1253,17 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940618214827,CB2495,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940627720464,CB2495,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940624615206,CB2500,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940660228737,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619804148,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940644731188,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624024266,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940614716789,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940660228737,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619804148,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940644731188,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624024266,CB2503,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940614716789,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631252428,CB2505,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940634839476,CB2505,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940611411941,CB2505,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940611194994,CB2505,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940623040094,CB2506,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940624608442,CB2506,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940623040094,CB2506,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940624608442,CB2506,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940634729358,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620975069,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940642866199,CB2520,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -1288,8 +1288,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940633167199,CB2542,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940621276650,CB2542,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940627521223,CB2547,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940639142116,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940623252407,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940639142116,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940623252407,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940627501417,CB2563,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940647746100,CB2567,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940625692956,CB2567,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
@@ -1540,7 +1540,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616730251,CB2966,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940611441265,CB1812,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940629425920,CB2967,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940635613358,CB2968,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940635613358,CB2968,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940626284882,CB2969,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940621644638,CB2969,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940623646140,CB2976,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -1624,7 +1624,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616803899,CB3085,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940616559477,CB3085,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940613641127,CB3087,right,central_brain_intrinsic,C23,medulla centrifugal,low
-720575940610623658,CB2080,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940610623658,CB2080,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940637658981,CB3093,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940636625806,CB3094,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940640894709,CB3094,right,central_brain_intrinsic,C31,lateral horn local,ok
@@ -1719,8 +1719,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940611035866,CB3252,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940638798141,CB3252,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940622896115,CB3255,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940631915801,CB3270,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940622934711,CB3270,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940631915801,CB3270,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940622934711,CB3270,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624987394,CB3272,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620691327,CB3272,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940608815314,CB3272,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -1789,20 +1789,20 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940609261892,CB3449,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940631553603,CB3450,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940627878761,CB3450,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
-720575940612261603,CB3463,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940612261603,CB3463,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631457388,CB3470,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940622907687,CB3473,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940622907687,CB3473,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624075278,CB3480,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940622693417,CB3484,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940619403435,CB3492,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940619403435,CB3492,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940614803103,CB3501,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940634389390,CB3503,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940629772795,CB3503,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940634677678,CB3503,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940626012453,CB3504,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940644951575,CB3510,left,central_brain_intrinsic,C31,lateral horn local,ok
-720575940613871046,CB3529,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940617779029,CB3529,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940613871046,CB3529,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940617779029,CB3529,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940627126074,CB3530,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940619005889,CB3530,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940623990797,CB3532,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
@@ -1819,7 +1819,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625053053,CB3578,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940635058283,CB3580,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940627478088,CB3580,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940627679591,CB3600,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940627679591,CB3600,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940628923368,CB3604,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940629929580,CB3604,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940620685750,CB3605,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
@@ -1840,7 +1840,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940624261671,CB3671,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940625179184,CB3678,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940626983185,CB3695,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940627436554,CB3696,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940627436554,CB3696,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940628369683,CB3697,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940608512046,CB3723,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940625393466,CB3723,right,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -1978,23 +1978,23 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625301860,CB3900,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940620687798,CB3076,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940620561713,DN1pA,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940625878909,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940634288735,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940644303639,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940625796839,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940636633848,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940646225006,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940622880525,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940625878909,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940634288735,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940644303639,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940625796839,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940636633848,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940646225006,l_NSC_DH31,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940622880525,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940620823828,DNa14,left,descending,C6,optic lobe intrinsic,low
 720575940618203707,DNc02,left,descending,C32,antennal lobe local,ok
-720575940623068841,DNde007,left,descending,C2,pharyngeal and neurosecretory,low
-720575940610610841,DNg26,right,descending,C2,pharyngeal and neurosecretory,low
+720575940623068841,DNde007,left,descending,C2,pharyngeal and neuroendocrine,low
+720575940610610841,DNg26,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940635549620,DNp29,right,descending,C18,anterior ventrolateral brain,low
 720575940622675421,DNp29,left,descending,C18,anterior ventrolateral brain,low
 720575940620156283,DNp30,left,descending,C17,ventrolateral brain to clamp,low
 720575940641278965,DNp43,right,descending,C7,inferior brain,low
 720575940631122191,DNp43,left,descending,C7,inferior brain,low
-720575940623925173,DNp65,left,descending,C2,pharyngeal and neurosecretory,low
+720575940623925173,DNp65,left,descending,C2,pharyngeal and neuroendocrine,low
 720575940615559892,DNpe034,left,descending,C12,clock and insulin-producing,ok
 720575940632512156,DNpe038,right,descending,C18,anterior ventrolateral brain,low
 720575940609719250,DNpe046,right,descending,C25,superior lateral and medial protocerebrum,low
@@ -2481,26 +2481,26 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940613829535,PFL1,right,central_brain_intrinsic,C27,fan-shaped body columnar,ok
 720575940629606475,PFL1,right,central_brain_intrinsic,C27,fan-shaped body columnar,ok
 720575940611254681,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940623011845,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neurosecretory,ok
+720575940623011845,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neuroendocrine,ok
 720575940624064295,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940635861146,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neurosecretory,ok
+720575940635861146,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neuroendocrine,ok
 720575940631884883,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940614107298,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940614107298,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940628363820,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940643539566,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940615043112,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940629938895,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940631570380,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940638274688,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940629938895,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940631570380,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940638274688,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940618694827,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940608157397,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neurosecretory,low
+720575940608157397,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
 720575940612923390,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940650527222,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940625379859,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940622872870,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neurosecretory,ok
-720575940626375164,m_NSC_DMS,left,visceral_circulatory,C2,pharyngeal and neurosecretory,low
-720575940629974531,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neurosecretory,low
-720575940647963513,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neurosecretory,low
+720575940622872870,m_NSC_DH44,right,visceral_circulatory,C1,DH44 neuroendocrine,ok
+720575940626375164,m_NSC_DMS,left,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
+720575940629974531,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
+720575940647963513,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
 720575940622897639,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940615911380,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
 720575940628199802,m_NSC_DILP,right,visceral_circulatory,C12,clock and insulin-producing,ok
@@ -2570,8 +2570,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940621365012,PS150,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940620091294,PS187,left,central_brain_intrinsic,C7,inferior brain,low
 720575940630708498,PS187,right,central_brain_intrinsic,C7,inferior brain,low
-720575940631297810,PS238,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615198150,PS238,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940631297810,PS238,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615198150,PS238,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940623779111,PS249,left,central_brain_intrinsic,C7,inferior brain,low
 720575940626016911,PS249,right,central_brain_intrinsic,C7,inferior brain,low
 720575940630893869,PS269,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
@@ -2858,8 +2858,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940619876267,SLP421,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940618410177,SLP421,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940630671122,SLP447,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940632009784,SLP455,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940610698052,SLP455,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940632009784,SLP455,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940610698052,SLP455,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621768986,SLP462,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940632701779,SLP464,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940616210333,SLP465b,right,central_brain_intrinsic,C23,medulla centrifugal,low
@@ -2917,10 +2917,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940639465075,SMP089,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940617736166,SMP089,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940618849227,SMP089,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940615077482,SMP093,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940612139443,SMP093,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940618715441,SMP093,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940635189134,SMP093,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940615077482,SMP093,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940612139443,SMP093,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940618715441,SMP093,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940635189134,SMP093,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625659431,SMP095,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940633180300,SMP095,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940604873662,SMP095,right,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -3006,7 +3006,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940621007952,SMP339,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940605842912,SMP340,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940620344897,SMP340,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940621440280,SMP344a,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940621440280,SMP344a,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940623218175,SMP345,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940633275999,SMP345,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940641953933,SMP357,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
@@ -3051,8 +3051,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626862128,SMP495b,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940622869799,SMP495c,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940619419457,SMP495c,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940628369655,SMP509a,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940635455351,SMP509a,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628369655,SMP509a,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940635455351,SMP509a,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940612973674,SMP509b,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940618985894,SMP510a,right,central_brain_intrinsic,C7,inferior brain,low
 720575940625619458,SMP510a,left,central_brain_intrinsic,C7,inferior brain,low
@@ -3071,7 +3071,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625909991,SMP527,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940635590136,SMP527,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940639301027,SMP529,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940611261170,"SMP338,SMP534",left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940611261170,"SMP338,SMP534",left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624343822,"SMP538,SMP599",right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940629240119,"SMP538,SMP599",left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620627836,"SMP538,SMP599",right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -3090,7 +3090,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940608509451,"SMP579,SMP583",right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940621164148,SMP588,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940630118927,SMP597,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940626709373,"SMP602,SMP094",right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626709373,"SMP602,SMP094",right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620767414,SMPp&v1A_S03,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622809747,SMPp&v1B_M02,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940622865577,SMP452,right,central_brain_intrinsic,C9,leg premotor,low
@@ -3100,7 +3100,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940618725547,CB4187,right,central_brain_intrinsic,C7,inferior brain,low
 720575940615192588,CB4187,right,central_brain_intrinsic,C7,inferior brain,low
 720575940634714804,CB4187,right,central_brain_intrinsic,C7,inferior brain,low
-720575940638987864,CB2080,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940638987864,CB2080,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940608508718,CB1508,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940619363207,VES010,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940622731667,VES021,right,central_brain_intrinsic,C7,inferior brain,low
@@ -3336,14 +3336,14 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626397127,FB9B,left,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940612892306,FB9B,left,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940615950109,CB0227,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940627559623,CB0288,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940627559623,CB0288,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624991109,CB0342,left,central_brain_intrinsic,C34,wedge projection,ok
-720575940630661164,CB0354,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940630661164,CB0354,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940615629149,CB0390,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940631203276,CB4220,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940635179359,CB0442,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940627702288,CB0483,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940615296818,CB0548,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940615296818,CB0548,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940618165393,CB0580,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940637951977,CB0710,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940624156139,CB0710,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
@@ -3352,7 +3352,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940624078484,FLA101f_b,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940615046450,FLA101f_b,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940622386056,FLA101f_b,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
-720575940628017563,CB0985,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628017563,CB0985,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620569953,CB1016,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940615979067,CB1026,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620104361,CB1054,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
@@ -3383,7 +3383,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627034942,CB1352,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940624908440,CB2021,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940624275262,CB1387,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940618413295,CB1390,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940618413295,CB1390,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940627071687,CB1396,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940644545060,CB1413,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940627286149,CB1419,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -3395,8 +3395,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940624942128,CB1534,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940621579179,CB1537,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620716293,CB1551,right,central_brain_intrinsic,C23,medulla centrifugal,low
-720575940618552761,CB1586,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940617504561,CB1586,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940618552761,CB1586,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940617504561,CB1586,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940611752857,CB1589,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940611751731,CB1595,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940629423887,CB1610,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -3424,7 +3424,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940660314241,CB1948,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940627218882,CB1948,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940624134296,CB1948,left,central_brain_intrinsic,C34,wedge projection,ok
-720575940637531369,CB1951,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940637531369,CB1951,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940611335859,CB1969,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940633040097,CB1969,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940659307649,CB1979,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -3516,7 +3516,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940631956242,CB3479,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940629789562,CB3503,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940626716464,CB3503,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
-720575940622536179,CB3529,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940622536179,CB3529,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940619834094,CB3539,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940616644582,CB3546,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940633223052,CB3552,left,central_brain_intrinsic,C34,wedge projection,ok
@@ -3524,7 +3524,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627126354,CB3605,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940646535476,CB3617,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940623986364,CB3623,left,central_brain_intrinsic,C7,inferior brain,low
-720575940610624206,CB3627,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940610624206,CB3627,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940615002162,CB3664,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940603853792,CB3678,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940613895934,CB3695,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -3652,7 +3652,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629372985,SMP578,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940637200503,SMP589,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940632585932,SMPp&v1B_M01,left,central_brain_intrinsic,C7,inferior brain,low
-720575940611717357,CB2080,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940611717357,CB2080,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940617281025,VES010,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940610375214,VES012,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940623983859,VES013,left,central_brain_intrinsic,C7,inferior brain,low
@@ -3691,7 +3691,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626815826,v2LN42b,right,central_brain_intrinsic,C32,antennal lobe local,ok
 720575940625642517,v2LN42c,right,central_brain_intrinsic,C32,antennal lobe local,ok
 720575940638853454,v2LN42c,left,central_brain_intrinsic,C32,antennal lobe local,ok
-720575940613163170,CB4229,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940613163170,CB4229,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940629714704,"ATL017,ATL018",left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622420812,"ATL024,IB042",left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940617282075,AVLP019,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
@@ -3704,24 +3704,24 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940615102127,FB9B,left,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940621977046,SAF,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940634062328,SAF,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940632648612,CB0008,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940632648612,CB0008,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940624028855,CB0108,left,central_brain_intrinsic,C8,proboscis motor and leg premotor,low
-720575940610232274,CB0110,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940614136371,CB0184,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624176312,CB0217,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940623158709,CB0217,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940626243428,CB0240,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940630640804,CB0270,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940610232274,CB0110,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940614136371,CB0184,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624176312,CB0217,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940623158709,CB0217,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940626243428,CB0240,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940630640804,CB0270,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625962242,CB0433,right,central_brain_intrinsic,C7,inferior brain,low
-720575940621771041,CB0438,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940621771041,CB0438,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940647606148,CB0512,left,central_brain_intrinsic,C9,leg premotor,low
 720575940640469848,CB0602,right,central_brain_intrinsic,C7,inferior brain,low
 720575940617787649,CB0609,left,central_brain_intrinsic,C7,inferior brain,low
 720575940640536408,CB0609,right,central_brain_intrinsic,C7,inferior brain,low
 720575940631995167,CB0648,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940625376442,CB0684,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940629548107,CB0840,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940603514141,CB0840,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940629548107,CB0840,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940603514141,CB0840,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940623445188,CB0943,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940636492358,CB0980,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940619201403,CB0980,left,central_brain_intrinsic,C34,wedge projection,ok
@@ -3730,7 +3730,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940622919655,CB0980,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940610656242,CB0980,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940615085462,CB0980,right,central_brain_intrinsic,C34,wedge projection,ok
-720575940623231527,CB0985,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940623231527,CB0985,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940634341587,CB0986,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940632256481,CB0986,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940626925391,CB0986,left,central_brain_intrinsic,C34,wedge projection,ok
@@ -3741,22 +3741,22 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940640258101,CB0999,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940639497277,CB1011,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940619246246,CB1011,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940614155462,CB1022,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940628866242,CB1022,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940616615453,CB1037,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940632508627,CB1037,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940624817470,CB1037,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940614155462,CB1022,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940628866242,CB1022,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940616615453,CB1037,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940632508627,CB1037,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940624817470,CB1037,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940628504081,CB1049,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940620933835,CB1049,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940629108332,CB1067,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940628783632,CB1067,right,central_brain_intrinsic,C30,lateral horn local and output,low
-720575940625137497,CB1095,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940617184001,CB1095,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940630311528,CB1095,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940620203764,CB1096,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940634788247,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940608239371,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940631144109,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940625137497,CB1095,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940617184001,CB1095,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940630311528,CB1095,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940620203764,CB1096,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940634788247,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940608239371,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940631144109,CB1097,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940619048533,CB4141,left,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940646097175,CB4141,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940604745346,CB1145,left,central_brain_intrinsic,C34,wedge projection,ok
@@ -3771,18 +3771,18 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940619501659,CB1212,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940634095767,CB1223,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940628526636,CB1223,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940605938633,CB1230,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940621138977,CB1230,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940633715831,CB1230,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940605938633,CB1230,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940621138977,CB1230,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940633715831,CB1230,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940618574400,CB1258,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940628917763,CB1258,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940642288269,CB1258,right,central_brain_intrinsic,C31,lateral horn local,ok
-720575940604130481,CB1267,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940645878068,CB1267,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940604130481,CB1267,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940645878068,CB1267,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940622374896,CB1284,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940621199273,CB1284,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940631842104,CB1284,left,central_brain_intrinsic,C23,medulla centrifugal,low
-720575940614753653,CB1297,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940614753653,CB1297,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940629613196,CB1332,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940633220423,CB1332,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940623474019,CB1338,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -3797,8 +3797,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940636092590,CB1353,right,central_brain_intrinsic,C7,inferior brain,low
 720575940626439426,CB1363,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940622352055,CB1363,right,central_brain_intrinsic,C31,lateral horn local,ok
-720575940607777628,CB1369,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624580390,CB1369,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940607777628,CB1369,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624580390,CB1369,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940629551375,CB1372,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940625115063,CB1372,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940620034401,CB1372,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -3810,14 +3810,14 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629033977,CB1420,right,central_brain_intrinsic,C7,inferior brain,low
 720575940642651611,CB1429,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940627183345,CB1429,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940610991513,CB1449,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940610991513,CB1449,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940627713045,CB1462,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940631870291,CB1506,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940637192169,CB1506,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940633286335,CB1593,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940634911589,CB1593,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940623299623,CB1593,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940624865584,CB1643,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940624865584,CB1643,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940610458737,CB1648,right,central_brain_intrinsic,C7,inferior brain,low
 720575940619832491,CB1648,right,central_brain_intrinsic,C7,inferior brain,low
 720575940619583597,CB1648,right,central_brain_intrinsic,C7,inferior brain,low
@@ -3829,25 +3829,25 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940631322472,CB1770,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940612148210,CB1791,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940638186842,CB1791,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940630620207,CB1814,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940610356849,CB1814,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940630620207,CB1814,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940610356849,CB1814,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940618263174,CB1816,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940613708812,CB1816,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940622229825,CB1825,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940626146052,CB1345,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940622466027,CB1829,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940622466027,CB1829,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940621233925,CB1884,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940630329411,CB1923,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940617240128,CB1923,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940619233985,CB1923,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940619602311,CB1923,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940639177891,CB1925,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940639177891,CB1925,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940607596811,CB1950,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940624735565,CB1951,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940612348438,CB1951,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624208169,CB1951,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624273149,CB1974,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940630575943,CB1974,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940624735565,CB1951,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940612348438,CB1951,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624208169,CB1951,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624273149,CB1974,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940630575943,CB1974,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940617099494,CB1975,right,central_brain_intrinsic,C7,inferior brain,low
 720575940613360278,CB1975,right,central_brain_intrinsic,C7,inferior brain,low
 720575940642423541,CB1979,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -3883,8 +3883,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940623759248,CB2139,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940624576806,CB2139,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940630908589,CB2139,left,central_brain_intrinsic,C34,wedge projection,ok
-720575940631901409,CB2142,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940616896257,CB2142,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940631901409,CB2142,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940616896257,CB2142,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940638528053,CB2151,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940612219629,CB2179,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940617874085,CB2216,right,central_brain_intrinsic,C14,accessory medulla clock,ok
@@ -3893,55 +3893,55 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940639420800,CB2216,right,central_brain_intrinsic,C14,accessory medulla clock,ok
 720575940610457457,CB2273,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940623853837,CB2291,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940624222205,CB2299,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940629987587,CB2299,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940630619719,CB2303,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940624222205,CB2299,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940629987587,CB2299,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940630619719,CB2303,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940635488942,CB2312,right,central_brain_intrinsic,C7,inferior brain,low
 720575940626709002,CB2312,right,central_brain_intrinsic,C7,inferior brain,low
 720575940605024684,CB2335,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940613234838,CB2335,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940638557312,CB2355,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940638557312,CB2355,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940628823299,CB2378,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940643782048,CB2421,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940613858046,CB2421,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940619283553,CB2450,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940624091379,SLP041,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940634085983,CB2455,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621435585,CB2455,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615824011,CB2468,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940630157643,CB1096,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940634085983,CB2455,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621435585,CB2455,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615824011,CB2468,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940630157643,CB1096,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940624037863,CB2487,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940621680264,CB2490,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940614950194,CB2506,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940614950194,CB2506,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940630778060,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940627545162,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940627469898,CB2517,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940626733032,CB2517,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940659170433,CB2535,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940634776511,CB2535,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940611156978,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940611156978,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940627073768,CB2567,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940627668423,CB2567,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940615076162,CB2573,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940626065736,CB2573,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940617155558,CB2573,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940621701846,CB2588,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940639688064,CB2588,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940615076162,CB2573,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940626065736,CB2573,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940617155558,CB2573,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940621701846,CB2588,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940639688064,CB2588,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940621671687,CB2626,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940612708323,CB2626,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940643191575,CB2643,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940623605180,CB2643,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940610867683,CB2668,right,central_brain_intrinsic,C7,inferior brain,low
 720575940618397598,CB2689,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940650715638,CB2780,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624007523,CB2780,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940650715638,CB2780,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624007523,CB2780,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940620848086,CB2785,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940639533008,CB2785,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940631923304,CB2811,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940628034044,CB2811,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940631923304,CB2811,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940628034044,CB2811,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940620801245,CB2814,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940627405041,CB2814,right,central_brain_intrinsic,C23,medulla centrifugal,low
-720575940625749842,CB2843,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940625749842,CB2843,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624543418,CB2873,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940613045666,CB2873,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940611119578,CB2892,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -3951,10 +3951,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940622784127,CB2892,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940614380556,CB2892,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940620471232,CB2913,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940633571020,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940626348106,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940633156799,CB2968,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619111515,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940633571020,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940626348106,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940633156799,CB2968,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619111515,CB2968,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940613967426,CB2970,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940627842308,CB3048,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940620107399,CB3048,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -3971,15 +3971,15 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940618376614,CB3125,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940620431752,CB3125,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940619935829,CB3145,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940627498499,CB3156,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940627498499,CB3156,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940626255632,CB3166,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940605960626,CB3192,right,central_brain_intrinsic,C33,dorsal clock neurons,ok
 720575940639292800,CB3199,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940625490178,CB3226,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940613118259,CB3252,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940622378474,CB3252,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940637417038,CB3267,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940620798284,CB3267,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940637417038,CB3267,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940620798284,CB3267,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940645044515,CB3276,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940622113702,CB3276,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940630196311,CB3276,right,central_brain_intrinsic,C20,superior and inferior clamp,low
@@ -3987,50 +3987,50 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616335316,CB3280,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940637664357,LHPV2b5,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940619846932,CB3300,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940631044141,CB3312,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940627376702,CB3312,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940631570636,CB3312,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940607071106,CB3325,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940631065144,CB3325,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940631044141,CB3312,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940627376702,CB3312,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940631570636,CB3312,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940607071106,CB3325,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940631065144,CB3325,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940634007891,CB3354,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940643426414,CB3386,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940633594797,CB3386,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940633782112,CB3386,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940628347398,CB3448,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940649803129,CB3448,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940628825210,CB3463,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940628825210,CB3463,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940643996196,CB3470,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940623043069,CB3474,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940623043069,CB3474,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940629805372,CB3479,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940619496174,CB3479,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940649120121,CB3480,left,central_brain_intrinsic,C34,wedge projection,ok
-720575940635954879,CB3485,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940628713724,CB3492,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624040743,CB3500,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940618529217,CB3500,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940635954879,CB3485,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940628713724,CB3492,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624040743,CB3500,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940618529217,CB3500,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940626146125,CB3502,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940627492866,CB3502,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940610079957,CB3527,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940610079957,CB3527,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940630685511,CB3553,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940612308776,CB3601,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940629894716,CB3623,right,central_brain_intrinsic,C7,inferior brain,low
-720575940644751651,CB3627,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940623339305,CB3632,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940626476305,CB3632,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622193546,CB3632,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940644751651,CB3627,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940623339305,CB3632,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940626476305,CB3632,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622193546,CB3632,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940625388730,CB3655,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940619182933,CB3655,right,central_brain_intrinsic,C34,wedge projection,ok
-720575940643337508,CB3656,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624659789,CB3658,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940628784066,CB3659,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621761729,CB3659,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615044502,CB3659,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624988455,CB3670,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940612339123,CB3670,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940643337508,CB3656,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624659789,CB3658,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940628784066,CB3659,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621761729,CB3659,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615044502,CB3659,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624988455,CB3670,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940612339123,CB3670,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940617369117,CB3687,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940618533265,CB3697,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940648748409,CB3697,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940626902856,CB3713,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626902856,CB3713,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940618873179,CB3738,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940618410069,CB3739,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940612975085,CB3739,right,central_brain_intrinsic,C34,wedge projection,ok
@@ -4063,7 +4063,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940631106349,CL016,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940633140435,CL016,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940632777261,CL030,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940620203502,CL037,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940620203502,CL037,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625306697,CL042,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940625768336,CL077,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940631250232,CL077,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
@@ -4095,7 +4095,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625289545,CRE066,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940620583217,CRE066,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940625498512,CRE069,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940620503512,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940620503512,l_NSC_DH31,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940647964281,DNg02_b,right,descending,C6,optic lobe intrinsic,low
 720575940622681864,DNg02_b,left,descending,C6,optic lobe intrinsic,low
 720575940626904219,DNg02_b,left,descending,C6,optic lobe intrinsic,low
@@ -4103,13 +4103,13 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627414887,DNg02_b,right,descending,C6,optic lobe intrinsic,low
 720575940613668620,DNg02_b,left,descending,C6,optic lobe intrinsic,low
 720575940613793170,DNg02_b,left,descending,C6,optic lobe intrinsic,low
-720575940618666142,DNg33,left,descending,C5,abdominal neurosecretory,ok
-720575940630244060,DNg33,right,descending,C5,abdominal neurosecretory,ok
+720575940618666142,DNg33,left,descending,C5,abdominal neuroendocrine,ok
+720575940630244060,DNg33,right,descending,C5,abdominal neuroendocrine,ok
 720575940629543409,DNg68,left,descending,C9,leg premotor,low
 720575940630808827,DNg68,right,descending,C9,leg premotor,low
 720575940632524559,DNg70,right,descending,C9,leg premotor,low
 720575940623338281,DNg98,right,descending,C7,inferior brain,low
-720575940620017261,DNge009,right,descending,C2,pharyngeal and neurosecretory,low
+720575940620017261,DNge009,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940611807795,DNge024,right,descending,C8,proboscis motor and leg premotor,low
 720575940622478349,DNge024,right,descending,C8,proboscis motor and leg premotor,low
 720575940645032068,DNge024,right,descending,C8,proboscis motor and leg premotor,low
@@ -4125,7 +4125,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627629598,DNge142,left,descending,C9,leg premotor,low
 720575940623786376,DNp24,left,descending,C26,lateral horn peptidergic output,ok
 720575940628731140,DNp27,left,descending,C12,clock and insulin-producing,ok
-720575940635210859,DNpe007,left,descending,C2,pharyngeal and neurosecretory,low
+720575940635210859,DNpe007,left,descending,C2,pharyngeal and neuroendocrine,low
 720575940628799509,DSKMP3,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622779263,LHAV2f2_a,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940618715550,LHPD2c7,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
@@ -4140,15 +4140,15 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940614103505,LHPV5c1,left,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940614232231,LTe72,left,visual_projection,C23,medulla centrifugal,low
 720575940603765280,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940616153371,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neurosecretory,ok
-720575940628756951,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940624606502,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940616153371,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neuroendocrine,ok
+720575940628756951,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940624606502,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940623081400,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940623401703,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940610467682,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940610733797,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940626619398,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neurosecretory,ok
-720575940618385718,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neurosecretory,ok
+720575940623401703,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940610467682,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940610733797,m_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940626619398,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neuroendocrine,ok
+720575940618385718,m_NSC_DH44,left,visceral_circulatory,C1,DH44 neuroendocrine,ok
 720575940630098284,PLP004,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940635529464,PLP005,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940623084799,PLP006,right,central_brain_intrinsic,C20,superior and inferior clamp,low
@@ -4231,13 +4231,13 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629298679,SMP334,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940634666466,SMP359,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940628378378,SMP469a,left,central_brain_intrinsic,C7,inferior brain,low
-720575940626788625,"SMP338,SMP534",right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940619544941,"SMP338,SMP534",left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626788625,"SMP338,SMP534",right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940619544941,"SMP338,SMP534",left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620034102,SMP535,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940627072617,SMP535,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940616884225,SMP535,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940638517181,SMP598,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940623083519,"SMP602,SMP094",left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940623083519,"SMP602,SMP094",left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940621400084,SMPp&v1B_M01,right,central_brain_intrinsic,C7,inferior brain,low
 720575940633564703,CB0878,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940625082298,CB0878,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -4272,17 +4272,17 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940620766497,CB3760,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940620759841,SMP442,left,central_brain_intrinsic,C7,inferior brain,low
 720575940624109093,AVLP026,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940639956643,CB0453,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940643325581,CB0453,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940639956643,CB0453,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940643325581,CB0453,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940628278654,CB0943,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940624586384,CB0946,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940616856605,CB1169,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940635334044,CB1401,left,central_brain_intrinsic,C32,antennal lobe local,ok
 720575940622745588,CB1604,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940614613410,CB1735,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940638041459,CB2080,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940638041459,CB2080,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940635493812,CB3149,left,central_brain_intrinsic,C31,lateral horn local,ok
-720575940606335410,CB3270,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940606335410,CB3270,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940626935838,CB3315,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940621635325,CB3432,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940606182758,CB3571,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
@@ -4333,7 +4333,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940632407567,"SMP060,SMP374",right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940645207918,SMP172,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940639210724,WED082,right,central_brain_intrinsic,C34,wedge projection,ok
-720575940622685478,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940622685478,CB4230,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940646576436,lLN2T_c,right,central_brain_intrinsic,C32,antennal lobe local,ok
 720575940628419338,AVLP045,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940612488419,AVLP045,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
@@ -4344,29 +4344,29 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940621442124,CB0101,right,central_brain_intrinsic,C9,leg premotor,low
 720575940630649448,CB0106,left,central_brain_intrinsic,C8,proboscis motor and leg premotor,low
 720575940620093019,CB0108,right,central_brain_intrinsic,C8,proboscis motor and leg premotor,low
-720575940648864633,CB0110,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940648864633,CB0110,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621651327,CB0114,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940626015640,CB0138,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940626015640,CB0138,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940626843194,CB0191,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940613428707,CB0699,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940618963732,CB0770,left,central_brain_intrinsic,C3,pharyngeal motor,ok
-720575940628182910,CB0877,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940628182910,CB0877,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940632734033,CB0894,left,central_brain_intrinsic,C7,inferior brain,low
 720575940631023099,CvN4,right,motor,C8,proboscis motor and leg premotor,low
 720575940630233404,MN12D,right,motor,C3,pharyngeal motor,ok
 720575940637370175,FLA101f_b,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
-720575940628038187,CB1022,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940628038187,CB1022,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940634545634,CB1049,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940627826929,CB1095,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940627826929,CB1095,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940633128032,CB1406,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940618642054,FLA100f,left,central_brain_intrinsic,C7,inferior brain,low
 720575940607507157,CB1443,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940639046051,"SMP416,SMP417",right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940603943648,CB1586,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940603943648,CB1586,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940633714402,CB1816,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940619686849,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940611263667,CB2533,right,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940631133952,CB2573,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940631133952,CB2573,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940621357844,CB2637,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940635223694,CB2671,left,central_brain_intrinsic,C7,inferior brain,low
 720575940634665839,CB3005,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -4394,7 +4394,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940630610042,DNp32,right,descending,C19,lateral horn centrifugal,low
 720575940650929273,DNp32,left,descending,C19,lateral horn centrifugal,low
 720575940617904208,DNp62,right,descending,C9,leg premotor,low
-720575940624404872,DNpe007,right,descending,C2,pharyngeal and neurosecretory,low
+720575940624404872,DNpe007,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940629163419,DSKMP3,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940622697496,H01,right,central_brain_intrinsic,C7,inferior brain,low
 720575940625765520,LHAV3j1,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -4403,8 +4403,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626853306,Lat,left,visual_centrifugal,C6,optic lobe intrinsic,low
 720575940609865227,Lat,right,visual_centrifugal,C6,optic lobe intrinsic,low
 720575940633631396,OA-VUMa1,center,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940613520351,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neurosecretory,low
-720575940604934502,m_NSC_DMS,left,visceral_circulatory,C2,pharyngeal and neurosecretory,low
+720575940613520351,m_NSC_DMS,right,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
+720575940604934502,m_NSC_DMS,left,visceral_circulatory,C2,pharyngeal and neuroendocrine,low
 720575940625703404,PLP042b,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940611855578,PLP042c,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940622789645,PLP042c,left,central_brain_intrinsic,C34,wedge projection,ok
@@ -4452,8 +4452,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940624600840,CB0219,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940626826288,CB0219,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940628422555,CB0232,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940619042427,CB0250,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940614736290,CB0250,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940619042427,CB0250,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940614736290,CB0250,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940643266340,CB0424,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940611503322,CB0424,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940632295751,CB0602,left,central_brain_intrinsic,C7,inferior brain,low
@@ -4472,16 +4472,16 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629936348,MN1,right,motor,C8,proboscis motor and leg premotor,low
 720575940623415849,MN1,right,motor,C8,proboscis motor and leg premotor,low
 720575940615500030,MN1,left,motor,C8,proboscis motor and leg premotor,low
-720575940614965691,CB0722,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624528068,CB0722,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619453831,CB0722,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940623988733,CB0722,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940614965691,CB0722,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624528068,CB0722,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619453831,CB0722,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940623988733,CB0722,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940623473335,CB0750,left,motor,C8,proboscis motor and leg premotor,low
 720575940637662697,CB0750,right,motor,C8,proboscis motor and leg premotor,low
-720575940621586854,MN7,left,motor,C2,pharyngeal and neurosecretory,low
-720575940628997123,MN7,right,motor,C2,pharyngeal and neurosecretory,low
-720575940626094350,MN7,right,motor,C2,pharyngeal and neurosecretory,low
-720575940633185567,MN7,left,motor,C2,pharyngeal and neurosecretory,low
+720575940621586854,MN7,left,motor,C2,pharyngeal and neuroendocrine,low
+720575940628997123,MN7,right,motor,C2,pharyngeal and neuroendocrine,low
+720575940626094350,MN7,right,motor,C2,pharyngeal and neuroendocrine,low
+720575940633185567,MN7,left,motor,C2,pharyngeal and neuroendocrine,low
 720575940625004034,CB0770,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940621763312,CB0770,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940624466440,CB0770,right,central_brain_intrinsic,C3,pharyngeal motor,ok
@@ -4491,8 +4491,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616038294,CB0786,right,central_brain_intrinsic,C8,proboscis motor and leg premotor,low
 720575940645697828,MN2Da,right,motor,C8,proboscis motor and leg premotor,low
 720575940628998659,MN2Da,left,motor,C8,proboscis motor and leg premotor,low
-720575940635610548,CB0797,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940617853730,CB0797,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940635610548,CB0797,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940617853730,CB0797,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940630683385,CB0801,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940611548878,CB0801,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940608370645,CB0809,right,central_brain_intrinsic,C3,pharyngeal motor,ok
@@ -4505,33 +4505,33 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940609922372,CB0823,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940623455684,CB0828,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940607573001,CB0828,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940626735100,CB0840,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626735100,CB0840,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940607193986,MN4a,right,motor,C8,proboscis motor and leg premotor,low
 720575940625612474,MN4a,left,motor,C8,proboscis motor and leg premotor,low
 720575940629561347,MN4a,right,motor,C8,proboscis motor and leg premotor,low
 720575940614386070,MN4a,left,motor,C8,proboscis motor and leg premotor,low
-720575940620031366,CB0853,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940617488477,CB0853,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940620031366,CB0853,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940617488477,CB0853,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940627410451,MN6,left,motor,C8,proboscis motor and leg premotor,low
 720575940628826128,MN6,right,motor,C8,proboscis motor and leg premotor,low
-720575940630580854,MN3L,left,motor,C2,pharyngeal and neurosecretory,low
-720575940645528430,MN3L,right,motor,C2,pharyngeal and neurosecretory,low
-720575940629954872,CB0877,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940630580854,MN3L,left,motor,C2,pharyngeal and neuroendocrine,low
+720575940645528430,MN3L,right,motor,C2,pharyngeal and neuroendocrine,low
+720575940629954872,CB0877,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940629299018,CB0878,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940647474979,MN3L,left,motor,C2,pharyngeal and neurosecretory,low
-720575940623993015,MN3L,right,motor,C2,pharyngeal and neurosecretory,low
-720575940625102692,CB0883,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940629370844,CB0883,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940647474979,MN3L,left,motor,C2,pharyngeal and neuroendocrine,low
+720575940623993015,MN3L,right,motor,C2,pharyngeal and neuroendocrine,low
+720575940625102692,CB0883,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940629370844,CB0883,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940635202155,CB0884,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940628668009,CB0884,left,central_brain_intrinsic,C3,pharyngeal motor,ok
-720575940630691958,CB0891,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940630691958,CB0891,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940624470247,CB0894,right,central_brain_intrinsic,C7,inferior brain,low
-720575940632636959,CB0895,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940616217403,CB0895,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940632636959,CB0895,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940616217403,CB0895,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940633710756,CvN4,left,motor,C8,proboscis motor and leg premotor,low
-720575940622732253,CB0902,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940625178768,CB0902,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940620332141,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940622732253,CB0902,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940625178768,CB0902,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940620332141,l_NSC_CRZ,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940613563117,CB0906,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940626557186,CB0906,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940612888178,MN8,right,motor,C8,proboscis motor and leg premotor,low
@@ -4640,7 +4640,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940612599533,FB2F_b,left,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940612374501,CB0286,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940616950161,CB0710,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940609268316,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940609268316,l_NSC_CRZ,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940624887324,CB0938,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940620260980,CB0938,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940606632114,CB0946,right,central_brain_intrinsic,C20,superior and inferior clamp,low
@@ -4783,7 +4783,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940635962735,CB1909,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940612375761,CB1939,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940624275711,CB1947,left,central_brain_intrinsic,C31,lateral horn local,ok
-720575940633993623,CB1951,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940633993623,CB1951,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620050303,CB1984,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940614921670,CB1987,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940610676834,CB1991,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
@@ -4861,7 +4861,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940650838137,LHAV5a2_b,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940634881899,LHAV5a2_b,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940620459910,LHAV5a2_a3,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940626953475,CB2843,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626953475,CB2843,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940634911374,CB2850,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940607077899,CB2850,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940613863087,CB2854,left,central_brain_intrinsic,C30,lateral horn local and output,low
@@ -4913,8 +4913,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940605726385,LHPV2b5,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940608970453,CB3290,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940611720165,CB3310,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940621126621,CB3312,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940604764862,CB3312,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940621126621,CB3312,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940604764862,CB3312,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940631960773,CB3352,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940607045641,CB3354,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940622096778,CB3386,right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
@@ -4927,7 +4927,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940630510454,CB3477,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940622299235,CB3501,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940625869331,CB3578,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940618023707,CB3600,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940618023707,CB3600,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940629339703,CB3604,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940620528475,CB3869,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940627168273,CB3869,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
@@ -4950,13 +4950,13 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629349340,CL252,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940606722150,CRE081,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940624183699,"CRZ01,CRZ02",right,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
-720575940611186034,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940619186240,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940617626235,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940622644872,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940628362993,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940632080429,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940616353675,DNge009,left,descending,C2,pharyngeal and neurosecretory,low
+720575940611186034,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940619186240,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940617626235,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940622644872,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940628362993,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940632080429,l_NSC_unknown,left,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940616353675,DNge009,left,descending,C2,pharyngeal and neuroendocrine,low
 720575940632646114,DNpe046,left,descending,C25,superior lateral and medial protocerebrum,low
 720575940611547098,FS4A,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940605020448,FS4A,right,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -5110,7 +5110,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940620496555,SMP191,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940630402834,SMP248a,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940627903484,SMP272,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940627091146,SMP344a,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940627091146,SMP344a,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624678733,SMP357,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940624543013,CL165,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940629225463,SMP441,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
@@ -5208,7 +5208,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629957432,FB9B,right,central_brain_intrinsic,C35,central complex peptidergic,ok
 720575940628372613,VCvN3,left,motor,C8,proboscis motor and leg premotor,low
 720575940620182181,VCvN3,right,motor,C8,proboscis motor and leg premotor,low
-720575940641366517,CB0008,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940641366517,CB0008,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940633307036,CB0024,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940619803840,CB0024,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940638370237,CB0029,right,central_brain_intrinsic,C20,superior and inferior clamp,low
@@ -5222,44 +5222,44 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629468026,CB0113,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940627327238,CB0113,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940617630182,CB0114,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940637790527,CB0130,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940637790527,CB0130,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940639512192,CB0135,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940623044103,CB0138,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940623044103,CB0138,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940618722542,CB0149,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940622140109,CB0149,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940626468178,CB0176,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940629865319,CB0176,left,central_brain_intrinsic,C3,pharyngeal motor,ok
-720575940644064968,CB0184,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940644064968,CB0184,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940634139799,CB0191,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940640908707,CB0224,right,central_brain_intrinsic,C34,wedge projection,ok
 720575940634825367,CB0224,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940621252468,CB0227,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940631968599,CB0232,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940620741102,CB0240,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940612572723,CB0270,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940620741102,CB0240,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940612572723,CB0270,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940611812050,CB0272,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940621119367,CB0272,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940622357965,CB0276,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940625823280,CB0276,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940613754833,CB0288,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940622357965,CB0276,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940625823280,CB0276,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940613754833,CB0288,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940629422183,CB0298,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940621827419,CB0298,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940629207963,CB0302,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940639786915,CB0302,left,central_brain_intrinsic,C3,pharyngeal motor,ok
-720575940630672938,CB0323,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940628071211,CB0323,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940604893361,CB0351,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626809109,CB0354,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940630672938,CB0323,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940628071211,CB0323,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940604893361,CB0351,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626809109,CB0354,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940610590869,CB0364,right,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940617493597,CB0364,left,central_brain_intrinsic,C3,pharyngeal motor,ok
 720575940632918041,CB0394,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940624631788,CB4220,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940607472988,CB0422,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940626507346,CB0422,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940607472988,CB0422,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940626507346,CB0422,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940645445156,CB0433,left,central_brain_intrinsic,C7,inferior brain,low
-720575940614128691,CB0437,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940617299515,CB0437,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940632030008,CB0438,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940614128691,CB0437,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940617299515,CB0437,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940632030008,CB0438,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940620037312,CB0446,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940634538847,CB0446,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940621668079,CB0456,left,central_brain_intrinsic,C7,inferior brain,low
@@ -5268,20 +5268,20 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940617045516,CB0509,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940629664108,CB0509,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940619310757,CB0512,right,central_brain_intrinsic,C9,leg premotor,low
-720575940620129182,CB0521,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940636541285,CB0521,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940620129182,CB0521,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940636541285,CB0521,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940606746034,CB0532,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940616801622,CB0532,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940610803554,CB0538,right,central_brain_intrinsic,C7,inferior brain,low
 720575940609405635,CB0538,left,central_brain_intrinsic,C7,inferior brain,low
 720575940639112765,CB0539,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940621345012,CB0548,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940621345012,CB0548,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940644053271,CB0575,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940610916194,CB0575,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940617755220,CB0579,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940620061793,CB0579,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940629317450,CB0583,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621736669,CB0583,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940617755220,CB0579,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940620061793,CB0579,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940629317450,CB0583,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621736669,CB0583,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940632298669,CB0633,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940629468716,CB0633,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940654310049,CB0649,right,central_brain_intrinsic,C9,leg premotor,low
@@ -5315,13 +5315,13 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940635008607,CB1011,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940640372277,CB1015,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940630286136,CB1016,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940606720265,CB1022,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940606720265,CB1022,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940633545823,CB1032,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
-720575940636748095,CB1037,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940615482878,CB1037,left,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940632828264,CB1037,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940615228467,CB1037,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940607877833,CB1037,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940636748095,CB1037,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940615482878,CB1037,left,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940632828264,CB1037,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940615228467,CB1037,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940607877833,CB1037,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940633007073,CB1049,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940633017903,CB1049,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940606650400,CB1059,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
@@ -5330,16 +5330,16 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940625622909,CB1065,left,central_brain_intrinsic,C34,wedge projection,ok
 720575940622403510,CB1083,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940624133780,CB1083,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940639037016,CB1095,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940626021052,CB1095,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940615244595,CB1096,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940621373534,CB1096,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940615029288,CB1096,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940629598935,CB1097,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621149709,CB1097,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624905091,CB1120,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622835947,CB1120,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940625740346,CB1120,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940639037016,CB1095,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940626021052,CB1095,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940615244595,CB1096,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940621373534,CB1096,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940615029288,CB1096,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940629598935,CB1097,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621149709,CB1097,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624905091,CB1120,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622835947,CB1120,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940625740346,CB1120,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940623436364,CB1134,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940621749375,CB1134,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940636609166,CB1134,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -5363,14 +5363,14 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940632844825,CB1201,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940626259458,CB1226,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940628530961,CB1228,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940606676572,CB1230,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940634842804,CB1230,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940616328705,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940610615013,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940624607076,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940639993819,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615215922,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940611157746,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940606676572,CB1230,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940634842804,CB1230,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940616328705,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940610615013,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940624607076,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940639993819,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615215922,CB1232,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940611157746,CB1232,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940625585957,LHAV5a2_a2,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940640253403,CB1243,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940618570726,CB1243,right,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -5383,11 +5383,11 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616750481,CB1259,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940624303347,CB1262,right,central_brain_intrinsic,C7,inferior brain,low
 720575940604222944,CB1262,right,central_brain_intrinsic,C7,inferior brain,low
-720575940623600619,CB1267,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940623600619,CB1267,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940620900193,CB1279,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940616960054,CB1281,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940619506823,CB1286,right,central_brain_intrinsic,C31,lateral horn local,ok
-720575940627284935,CB1297,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940627284935,CB1297,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940632260577,SMP591,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940625067593,SMP590,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940639042749,SMP590,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
@@ -5405,10 +5405,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940632900503,CB1344,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940625795091,CB1344,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940634970559,CB1363,left,central_brain_intrinsic,C31,lateral horn local,ok
-720575940611866744,CB1369,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940630073145,CB1369,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940623802151,CB1369,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940622156720,CB1369,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940611866744,CB1369,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940630073145,CB1369,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940623802151,CB1369,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940622156720,CB1369,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625902473,CB1387,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940604713184,CB1387,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940637022015,CB1387,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -5430,7 +5430,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940612150225,CB1443,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940639782864,CB1443,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940629513175,CB1443,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940625956371,CB1449,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940625956371,CB1449,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940625991667,CB1467,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940631180508,CB1467,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940606756198,CB1467,left,central_brain_intrinsic,C23,medulla centrifugal,low
@@ -5440,7 +5440,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940633034265,CB1529,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940610504398,CB1529,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940628254193,CB1576,right,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940607013897,CB1586,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940607013897,CB1586,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940642320544,CB1603,right,central_brain_intrinsic,C7,inferior brain,low
 720575940631393384,CB1604,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940625158330,CB1610,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -5451,7 +5451,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629610967,CB1610,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940613247441,CB1610,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940616102033,CB1627,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940617138466,CB1643,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940617138466,CB1643,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940619487110,CB1648,right,central_brain_intrinsic,C7,inferior brain,low
 720575940626796776,CB1648,left,central_brain_intrinsic,C7,inferior brain,low
 720575940621473805,CB1685,left,central_brain_intrinsic,C21,fan-shaped body output,ok
@@ -5490,15 +5490,15 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940630642380,CB1791,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940610128082,CB1791,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940612139506,CB1808,right,central_brain_intrinsic,C7,inferior brain,low
-720575940620026864,CB1814,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940625567004,CB1814,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940620026864,CB1814,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940625567004,CB1814,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940621010181,CB1815,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940609813624,CB1815,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940612910503,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940630867148,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940639705808,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619847371,CB1822,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940611496165,CB1829,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940612910503,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940630867148,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940639705808,CB1822,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619847371,CB1822,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940611496165,CB1829,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940624939036,CB4130,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940628371191,CB4130,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940638799011,CB1838,left,central_brain_intrinsic,C23,medulla centrifugal,low
@@ -5515,26 +5515,26 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940626992202,CB1903,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940634834356,CB1916,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940633403839,CB1916,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
-720575940628083578,CB1925,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940631236311,CB1925,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628083578,CB1925,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940631236311,CB1925,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940613634713,CB1945,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940614681746,CB1945,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940618998613,CB1953,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940626160668,CB1967,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
-720575940605703456,CB1974,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940605703456,CB1974,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631013203,CB1975,left,central_brain_intrinsic,C7,inferior brain,low
 720575940626102289,CB1975,right,central_brain_intrinsic,C7,inferior brain,low
 720575940619916629,CB1979,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940610861554,CB1985,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619962608,CB1985,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622917927,CB1985,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940610861554,CB1985,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619962608,CB1985,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622917927,CB1985,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621075482,CB1991,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940631518495,CB2003,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940621163277,CB2003,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940610548337,CB2003,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940630883343,CB2003,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
-720575940621282486,CB2017,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940628232451,CB2017,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940621282486,CB2017,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940628232451,CB2017,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940618043806,CB2036,left,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940623196819,CB2048,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940623108036,CB2048,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
@@ -5549,8 +5549,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940639209013,CB2744,right,central_brain_intrinsic,C32,antennal lobe local,ok
 720575940629795958,CB2098,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940630616139,CB2136,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940619414321,CB2142,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940623039838,CB2142,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940619414321,CB2142,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940623039838,CB2142,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940626617914,CB2145,right,central_brain_intrinsic,C25,superior lateral and medial protocerebrum,low
 720575940623252884,CB2179,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940641361104,CB2179,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
@@ -5567,10 +5567,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940631558191,CB2220,right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940640272629,CB2220,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940604736544,CB2259,right,central_brain_intrinsic,C7,inferior brain,low
-720575940626667663,CB2265,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940619932404,CB2265,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940629155958,CB2265,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940638236504,CB2265,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940626667663,CB2265,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940619932404,CB2265,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940629155958,CB2265,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940638236504,CB2265,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940612738197,CB2291,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940628207047,CB2292,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940626883345,CB2298,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -5580,10 +5580,10 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940622964735,CB2298,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940615581126,CB2298,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940632303073,CB2298,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
-720575940613828202,CB2299,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940620451866,CB2299,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940661333889,CB2303,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940632012243,CB2303,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940613828202,CB2299,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940620451866,CB2299,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940661333889,CB2303,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940632012243,CB2303,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940614253279,CB2343,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940640157136,CB2343,right,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940638846269,CB2343,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
@@ -5592,7 +5592,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940643465838,CB2343,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940607601988,CB2346,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940628521463,CB2346,right,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940637788137,CB2355,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940637788137,CB2355,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940610888562,CB2362,right,central_brain_intrinsic,C33,dorsal clock neurons,ok
 720575940637824575,CB2401,right,central_brain_intrinsic,C7,inferior brain,low
 720575940628112714,CB2401,left,central_brain_intrinsic,C7,inferior brain,low
@@ -5602,15 +5602,15 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940612304226,CB2443,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940613608190,CB2443,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940653941153,CB2443,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940617346718,CB2455,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940629642693,CB2455,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940630718511,CB2468,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940605647234,CB2468,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940617346718,CB2455,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940629642693,CB2455,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940630718511,CB2468,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940605647234,CB2468,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940630258572,CB2470,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940631585388,CB2470,right,central_brain_intrinsic,C30,lateral horn local and output,low
 720575940614443175,LHAV5a2_a2,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940632986338,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622834411,CB2506,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940632986338,CB2503,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622834411,CB2506,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940620093787,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940626063688,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940634201967,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -5630,30 +5630,30 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940611682290,CB2517,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940634801263,CB2517,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940605956553,CB2517,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940628174848,CB2526,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940627101512,CB2526,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940618846228,CB2526,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940628174848,CB2526,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940627101512,CB2526,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940618846228,CB2526,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940612892322,CB2533,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940630557511,CB2533,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940637197382,CB2533,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940653507745,CB2533,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940626166936,CB2538,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940621800175,CB2547,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940612879783,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940621431884,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622392260,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940612879783,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940621431884,CB2551,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622392260,CB2551,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940604615014,CB2563,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940623659192,CB2567,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940621115312,CB2572,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940631568927,CB2572,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940623530936,CB2572,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940625869693,CB2572,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940648601988,CB2573,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940624281165,CB2573,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940648601988,CB2573,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940624281165,CB2573,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940611288690,CB2575,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940630586642,CB2587,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940628325242,CB2588,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626017960,CB2588,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628325242,CB2588,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626017960,CB2588,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940631408548,CB2598,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940632225071,CB2628,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940652306934,CB2628,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
@@ -5683,9 +5683,9 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940629047746,CB2685,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940611027246,CB2685,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940646436899,CB2689,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940607672003,CB2702,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940635684526,CB2702,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940613604162,CB2702,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940607672003,CB2702,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940635684526,CB2702,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940613604162,CB2702,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940629259095,CB2720,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940628267599,CB2720,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
 720575940633687391,CB2720,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
@@ -5704,12 +5704,12 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940607933891,CB2760,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940632694368,CB2779,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940612788655,CB2779,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940621593626,CB2780,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940621593626,CB2780,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940610822314,CB2783,right,central_brain_intrinsic,C7,inferior brain,low
 720575940625351205,CB2783,left,central_brain_intrinsic,C7,inferior brain,low
 720575940610558833,CB2783,left,central_brain_intrinsic,C7,inferior brain,low
-720575940612564135,CB2811,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940611142323,CB2811,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940612564135,CB2811,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940611142323,CB2811,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940611332722,CB2814,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940635354981,CB2814,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940616639417,CB2814,left,central_brain_intrinsic,C23,medulla centrifugal,low
@@ -5726,9 +5726,9 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940609719762,CB2894,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940627390440,CB2908,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940613868511,CB2913,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
-720575940628936898,CB2926,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940625834132,CB2926,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622931976,CB2926,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940628936898,CB2926,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940625834132,CB2926,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622931976,CB2926,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940622067594,CB2942,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
 720575940633922605,CB2954,right,central_brain_intrinsic,C7,inferior brain,low
 720575940628185088,CB2954,right,central_brain_intrinsic,C7,inferior brain,low
@@ -5770,8 +5770,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940638097536,CB3130,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940625728574,CB3130,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940626016028,CB3130,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
-720575940628269303,CB3156,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940621373278,CB3156,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628269303,CB3156,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940621373278,CB3156,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940632692307,CB3160,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940637184831,CB3163,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940629074988,CB3163,right,central_brain_intrinsic,C23,medulla centrifugal,low
@@ -5793,14 +5793,14 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940612738001,CB3230,right,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940619902117,CB3248,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940608280533,CB3253,left,central_brain_intrinsic,C20,superior and inferior clamp,low
-720575940618870187,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940623192871,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940626127432,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940622946855,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940608868654,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940617648197,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940628842106,CB3267,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940625637946,CB3267,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940618870187,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940623192871,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940626127432,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940622946855,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940608868654,CB3256,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940617648197,CB3256,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940628842106,CB3267,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940625637946,CB3267,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940630724906,CB3269,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940627363687,CB3269,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940616451909,CB3269,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
@@ -5825,21 +5825,21 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940632549858,CB3454,right,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940625993730,CB3454,left,central_brain_intrinsic,C29,cholinergic lateral horn,ok
 720575940627168784,CB3470,right,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940622266748,CB3473,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940632582829,CB3474,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940615049578,CB3474,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940622266748,CB3473,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940632582829,CB3474,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940615049578,CB3474,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940624962448,CB3484,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940646676612,CB3484,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940606867145,CB3485,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940631327021,CB1230,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940623139111,CB3500,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
-720575940635322524,CB3500,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940606867145,CB3485,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940631327021,CB1230,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940623139111,CB3500,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
+720575940635322524,CB3500,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940617033565,CB3501,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940633711028,CB3502,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940614314723,CB3504,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940627484956,CB3504,right,central_brain_intrinsic,C31,lateral horn local,ok
 720575940616409489,CB3510,right,central_brain_intrinsic,C31,lateral horn local,ok
-720575940628504849,CB3527,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940628504849,CB3527,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940622893960,CB3530,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
 720575940622115425,CB3539,left,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940626629139,CB3539,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
@@ -5854,35 +5854,35 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940636378596,CB3603,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940631301079,CB3603,left,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
 720575940619793488,CB3603,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940613133718,CB3645,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940614916725,CB3645,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940613133718,CB3645,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940614916725,CB3645,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940622715909,CB3651,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940646555700,CB3651,left,central_brain_intrinsic,C18,anterior ventrolateral brain,low
 720575940617124865,CB3651,right,central_brain_intrinsic,C18,anterior ventrolateral brain,low
-720575940621741094,CB3656,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626456582,CB3658,right,central_brain_intrinsic,C1,DH44 neurosecretory,ok
+720575940621741094,CB3656,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626456582,CB3658,right,central_brain_intrinsic,C1,DH44 neuroendocrine,ok
 720575940633119457,CB3664,right,central_brain_intrinsic,C24,superior lateral protocerebrum,low
 720575940638380254,CB3676,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940645872004,CB3676,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940603579616,CB3687,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940645920052,CB3696,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940622369718,CB3696,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626500362,CB3696,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940645920052,CB3696,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940622369718,CB3696,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626500362,CB3696,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940633218351,CB3698,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940615736693,CB3698,left,central_brain_intrinsic,C21,fan-shaped body output,ok
-720575940635184735,CB3699,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940627371834,CB3699,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940635184735,CB3699,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940627371834,CB3699,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940631314908,CB3703,right,central_brain_intrinsic,C9,leg premotor,low
 720575940622184105,CB3703,left,central_brain_intrinsic,C9,leg premotor,low
-720575940633226652,CB3713,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940633226652,CB3713,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940629467692,CB3729,left,central_brain_intrinsic,C31,lateral horn local,ok
 720575940637181929,CB3556,left,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940633240367,CB3772,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940625770554,CB3779,left,central_brain_intrinsic,C16,superior medial protocerebrum output,low
-720575940615050346,CB3812,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940633198284,CB3812,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940632134227,CB3813,left,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
-720575940637360730,CB3813,right,central_brain_intrinsic,C2,pharyngeal and neurosecretory,low
+720575940615050346,CB3812,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940633198284,CB3812,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940632134227,CB3813,left,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
+720575940637360730,CB3813,right,central_brain_intrinsic,C2,pharyngeal and neuroendocrine,low
 720575940621782875,CB3889,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940637909326,CB3889,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940613244057,CB3890,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
@@ -5894,7 +5894,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940616570783,CL028,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940625751589,CL030,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940620107387,CL030,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
-720575940605302974,CL037,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940605302974,CL037,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940631112223,CL042,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940621856033,CL042,left,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940632344607,CL093,left,central_brain_intrinsic,C17,ventrolateral brain to clamp,low
@@ -5972,29 +5972,29 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940623036766,DN1pA,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940644609440,DN1pA,left,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940622228999,DN1pA,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940620926740,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940626878214,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940626841354,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940625054901,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940624041203,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
-720575940633416275,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940620926740,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940626878214,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940626841354,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940625054901,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940624041203,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
+720575940633416275,l_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940625733351,DNc02,right,descending,C32,antennal lobe local,ok
-720575940651601910,SMP746,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940626449158,SMP746,left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940622839786,SMP746,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940618791515,SMP746,right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940624459907,DNde007,right,descending,C2,pharyngeal and neurosecretory,low
+720575940651601910,SMP746,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940626449158,SMP746,left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940622839786,SMP746,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940618791515,SMP746,right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940624459907,DNde007,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940621566844,DNg22,left,descending,C8,proboscis motor and leg premotor,low
 720575940628030440,DNg22,right,descending,C8,proboscis motor and leg premotor,low
-720575940625047479,DNg26,left,descending,C2,pharyngeal and neurosecretory,low
-720575940605300140,DNg26,right,descending,C2,pharyngeal and neurosecretory,low
-720575940630274459,DNg26,left,descending,C2,pharyngeal and neurosecretory,low
-720575940644666660,DNg27,right,descending,C13,pars lateralis neurosecretory,ok
-720575940619757366,DNg27,left,descending,C13,pars lateralis neurosecretory,ok
+720575940625047479,DNg26,left,descending,C2,pharyngeal and neuroendocrine,low
+720575940605300140,DNg26,right,descending,C2,pharyngeal and neuroendocrine,low
+720575940630274459,DNg26,left,descending,C2,pharyngeal and neuroendocrine,low
+720575940644666660,DNg27,right,descending,C13,pars lateralis neuroendocrine,ok
+720575940619757366,DNg27,left,descending,C13,pars lateralis neuroendocrine,ok
 720575940623446860,DNg30,right,descending,C26,lateral horn peptidergic output,ok
 720575940632407826,DNg70,left,descending,C9,leg premotor,low
-720575940630697078,DNg80,left,descending,C2,pharyngeal and neurosecretory,low
-720575940631110095,DNg80,right,descending,C2,pharyngeal and neurosecretory,low
+720575940630697078,DNg80,left,descending,C2,pharyngeal and neuroendocrine,low
+720575940631110095,DNg80,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940613019541,DNg93,right,descending,C6,optic lobe intrinsic,low
 720575940630810486,DNg98,left,descending,C7,inferior brain,low
 720575940650282742,DNge005,left,descending,C3,pharyngeal motor,ok
@@ -6008,7 +6008,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940645258606,DNp59,left,descending,C7,inferior brain,low
 720575940614581410,DNp59,right,descending,C7,inferior brain,low
 720575940635640312,DNp62,left,descending,C9,leg premotor,low
-720575940620878785,DNp65,right,descending,C2,pharyngeal and neurosecretory,low
+720575940620878785,DNp65,right,descending,C2,pharyngeal and neuroendocrine,low
 720575940605162924,DNpe030,right,descending,C9,leg premotor,low
 720575940605030316,DSKMP3,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940615032495,EL,left,central_brain_intrinsic,C6,optic lobe intrinsic,low
@@ -6192,7 +6192,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940630631736,PFL1,left,central_brain_intrinsic,C27,fan-shaped body columnar,ok
 720575940612272424,PFL1,left,central_brain_intrinsic,C27,fan-shaped body columnar,ok
 720575940614623455,m_NSC_DILP,left,visceral_circulatory,C12,clock and insulin-producing,ok
-720575940644562286,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neurosecretory,ok
+720575940644562286,m_NSC_unknown,right,visceral_circulatory,C13,pars lateralis neuroendocrine,ok
 720575940617812696,PLP004,left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940626083356,PLP005,left,central_brain_intrinsic,C19,lateral horn centrifugal,low
 720575940610370258,PLP069,right,central_brain_intrinsic,C19,lateral horn centrifugal,low
@@ -6459,7 +6459,7 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940628262249,"SMP501,SMP502",left,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940621044348,"SMP501,SMP502",right,central_brain_intrinsic,C20,superior and inferior clamp,low
 720575940639778904,SMP529,right,central_brain_intrinsic,C26,lateral horn peptidergic output,ok
-720575940626118552,"SMP338,SMP534",right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940626118552,"SMP338,SMP534",right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940632033709,SMP535,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
 720575940634952299,SMP542,right,central_brain_intrinsic,C22,dopaminergic superior brain,ok
 720575940639160408,SMP553,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
@@ -6477,8 +6477,8 @@ root_id,cell_type,side,super_class,cluster,cluster_name,confidence
 720575940627410770,SMP596,left,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940618636086,SMP596,right,central_brain_intrinsic,C15,superior medial protocerebrum local,ok
 720575940619093163,SMP598,right,central_brain_intrinsic,C12,clock and insulin-producing,ok
-720575940629330944,"SMP602,SMP094",right,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
-720575940619047547,"SMP602,SMP094",left,central_brain_intrinsic,C13,pars lateralis neurosecretory,ok
+720575940629330944,"SMP602,SMP094",right,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
+720575940619047547,"SMP602,SMP094",left,central_brain_intrinsic,C13,pars lateralis neuroendocrine,ok
 720575940613070632,SMPp&v1A_S03,right,central_brain_intrinsic,C21,fan-shaped body output,ok
 720575940620445605,SMPp&v1B_H01,left,central_brain_intrinsic,C23,medulla centrifugal,low
 720575940622678781,CB0878,left,central_brain_intrinsic,C12,clock and insulin-producing,ok

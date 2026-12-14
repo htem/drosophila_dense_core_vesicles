@@ -11,6 +11,7 @@
 # Output : data/banc/banc_cluster_to_effector_influence.rds (cached; delete to rebuild)
 #
 #   Rscript R/process/cluster_effector_influence.R
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 
 EL    <- "data/banc/banc_888_edgelist_simple_v3.feather"
@@ -48,7 +49,7 @@ main <- function() {
                   format(nrow(seeds), big.mark = ","), dplyr::n_distinct(seeds$cluster),
                   format(nrow(eff), big.mark = ",")))
 
-  el <- arrow::open_dataset(EL, format = "feather") %>%
+  el <- arrow::open_dataset(pinned_input(EL), format = "feather") %>%
     dplyr::filter(count >= MIN_COUNT) %>% dplyr::select(pre, post, count) %>%
     dplyr::collect() %>%
     dplyr::mutate(pre = as.character(pre), post = as.character(post))
@@ -61,7 +62,7 @@ main <- function() {
   # Reuse the cached calculator if present (building it is the slow step).
   if (file.exists(CALC)) {
     message("Loading the cached influence calculator from ", CALC)
-    calc <- readRDS(CALC)
+    calc <- readRDS(pinned_input(CALC))
   } else {
   message("Building the influence calculator -- this is the ~55 min eigendecomposition ...")
   # Edgelist is already filtered at MIN_COUNT, so count_thresh matches. `meta` is required when

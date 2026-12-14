@@ -91,7 +91,7 @@ def main():
         "lateral horn":           (cls_.str.contains("lateral_horn"), "cell_class"),          # output + local + centrifugal
         "descending neurons":     (cls_ == "descending_neuron", "cell_class"),
         "ascending neurons":      (cls_ == "ascending_neuron", "cell_class"),
-        "neurosecretory cells":   (cls_.str.contains("neurosecretory"), "cell_class"),
+        "neuroendocrine cells":   (cls_.str.contains("neurosecretory"), "cell_class"),
         "circadian neurons":      (cls_ == "circadian_neuron", "cell_class"),
         "visual projection":      (scl_ == "visual_projection", "super_class"),
         "optic lobe intrinsic":   (scl_ == "optic_lobe_intrinsic", "super_class"),

@@ -15,6 +15,7 @@
 #   Rscript R/analysis/threshold_propagation_sets.R
 # -> data/derived/influence/threshold_propagation_scenarios.csv, data/derived/influence/threshold_propagation_efferent.csv,
 #    data/derived/influence/threshold_propagation_screen.csv
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 if (!exists("banc.dcv.all")) banc.dcv.all <- banc.dcv
 source("R/figures/panels_efferent_identity_split.R")
@@ -72,7 +73,7 @@ d$realloc <- d$sum_abs_pp / 2; d <- d[order(-d$realloc), ]; d$rank <- seq_len(nr
 screened_all <- utils::read.csv(f7sd_table(), stringsAsFactors = FALSE)
 screened <- unique(screened_all$cell_type)
 # types present in the screen's graph: FAFB edgelist at >= 3 synapses (neuromod_screen_unsigned.build())
-el <- arrow::read_feather("data/fafb/fafb_783_simple_edgelist.feather", col_select = c("pre", "post", "count"))
+el <- arrow::read_feather(pinned_input("data/fafb/fafb_783_simple_edgelist.feather"), col_select = c("pre", "post", "count"))
 el <- el[el$count >= 3, ]
 nodes <- unique(c(as.character(el$pre), as.character(el$post)))
 types_in_graph <- unique(fafb.meta$cell_type[as.character(fafb.meta$root_783) %in% nodes])

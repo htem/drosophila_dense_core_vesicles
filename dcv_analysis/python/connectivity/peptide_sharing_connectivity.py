@@ -48,6 +48,9 @@ from collections import defaultdict
 
 import numpy as np
 import pyarrow.feather as feather
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -94,7 +97,7 @@ def type_feature_matrix(edgelist_path, id2ct, types, efferent_ids=frozenset()):
     feature space this measures similarity in is the space the figure-4 embedding is built on.
     Returns (dense matrix over `types`, {(pre_ct, post_ct): weight}).
     """
-    tab = feather.read_table(edgelist_path, columns=["pre", "post", "count"])
+    tab = feather.read_table(pinned_input(edgelist_path), columns=["pre", "post", "count"])
     pre = tab.column("pre").to_pylist()
     post = tab.column("post").to_pylist()
     cnt = tab.column("count").to_pylist()
@@ -166,7 +169,7 @@ def spectral_partition_all_types(edgelist_path, id2ct, k_eig=13, k_clusters=31, 
     import scipy.sparse.linalg as spla
     from scipy.cluster.hierarchy import fcluster, linkage
 
-    tab = feather.read_table(edgelist_path, columns=["pre", "post", "count"])
+    tab = feather.read_table(pinned_input(edgelist_path), columns=["pre", "post", "count"])
     agg = defaultdict(int)
     for a, b, c in zip(tab.column("pre").to_pylist(), tab.column("post").to_pylist(),
                        tab.column("count").to_pylist()):

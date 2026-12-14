@@ -18,7 +18,7 @@
 #   PRESYN_FLOW_LEGEND                               # the legend sentence
 # =============================================================================
 EXCLUDE_FLOW <- "efferent"
-PRESYN_FLOW_LEGEND <- paste("Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
+PRESYN_FLOW_LEGEND <- paste("Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset,",
                             "so their own presynapses are incomplete.")
 
 presyn_efferent_ids <- local({

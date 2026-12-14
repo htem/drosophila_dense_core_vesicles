@@ -34,6 +34,7 @@
 #          draws per point at its stratum share; normal approximation for arms > 2,000 points, i.e. model DCVs).
 # DIAGNOSTIC  each arm's distance to the nearest cable centreline over the local SWC radius (membrane ~ 1 by design).
 # OUT    data/derived/presynapse/slnv_fusion_bands_{points,per_neuron,pooled,diag}.csv
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages(source("R/startup/load_light.R"))
 suppressMessages(library(data.table))
 set.seed(20261109)
@@ -50,7 +51,7 @@ AZ_CUTS <- c(0.1, 0.2, 0.3)
 pts <- fread(PTS, colClasses = list(character = c("root_783", "neuron", "nearest_root")))
 md <- fread(MD, colClasses = list(character = "root_783"))
 roots <- sort(unique(pts$root_783))
-syn <- arrow::open_dataset(SYN)
+syn <- arrow::open_dataset(pinned_input(SYN))
 ptype <- syn$schema$GetFieldByName("pre")$type$ToString()
 rv <- if (grepl("int", ptype)) bit64::as.integer64(roots) else roots
 pre_all <- syn |> dplyr::filter(pre %in% rv) |> dplyr::select(pre, x, y, z) |> dplyr::collect() |> as.data.table()

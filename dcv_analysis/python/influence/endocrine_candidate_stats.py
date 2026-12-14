@@ -17,6 +17,9 @@ import numpy as np
 import pandas as pd
 import pyarrow.feather as fe
 import pyarrow.parquet as pq
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
@@ -50,7 +53,7 @@ def main():
               f"in {NP_SHARE} -> NP-DCV density NA")
     dcv["np_dcv_density"] = dcv["dcv_density_score"] * dcv["np_share"]
 
-    el = fe.read_table(EL, columns=["pre", "post", "count"]).to_pandas()
+    el = fe.read_table(pinned_input(EL), columns=["pre", "post", "count"]).to_pandas()
     el["pre"] = el["pre"].astype(str)
     # The output axis is the UNTHRESHOLDED edgelist partner count (the annotation's output_connections is
     # wrong; e.g. cL21 has 0 there but 4,126 edgelist partners). It best matches the

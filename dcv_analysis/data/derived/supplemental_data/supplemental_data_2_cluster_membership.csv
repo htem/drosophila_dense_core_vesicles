@@ -1,164 +1,164 @@
 dataset,cell_type,cluster,cluster_name,n_neurons,median_soma_dcv_density,median_soma_np_dcv_density,top_nt,flow,cross_connectome_matched,known_peptides
-BANC,CB1037,C1,DH44 neurosecretory,4,0.056751917377346736,0.05146003999160324,acetylcholine,intrinsic,TRUE,NA
-BANC,m_NSC_DH44,C1,DH44 neurosecretory,6,0.05061580973791743,0.04332473866691247,octopamine,efferent,TRUE,dh44
-BANC,CB1814,C1,DH44 neurosecretory,6,0.039100511752569594,0.031245187158587102,acetylcholine,intrinsic,TRUE,NA
-BANC,CB3500,C1,DH44 neurosecretory,7,0.03600637239664284,0.026813261402704385,acetylcholine,intrinsic,TRUE,NA
-BANC,CB1297,C1,DH44 neurosecretory,6,0.035412568923624904,0.027477503503205245,acetylcholine,intrinsic,TRUE,NA
-BANC,CB1022,C1,DH44 neurosecretory,8,0.026341939237420772,0.019751711372078616,acetylcholine,intrinsic,TRUE,NA
-BANC,CB1096,C1,DH44 neurosecretory,12,0.025634456425088336,0.01841796176105892,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2142,C1,DH44 neurosecretory,2,0.022891020280796003,0.017174788991734777,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2573,C1,DH44 neurosecretory,4,0.016966378356918384,0.012463629437401588,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2506,C1,DH44 neurosecretory,6,0.015660050344214534,0.008608525878674705,acetylcholine,intrinsic,TRUE,NA
-BANC,CB3658,C1,DH44 neurosecretory,5,0.014255072597231175,0.010176240775542064,serotonin,intrinsic,TRUE,NA
-BANC,CB0317,C1,DH44 neurosecretory,2,0.01069205130731107,0.007440644000618866,dopamine,intrinsic,FALSE,NA
-FAFB,m_NSC_DH44,C1,DH44 neurosecretory,6,0.06145205043861571,0.04229538553617952,octopamine,efferent,TRUE,dh44
-FAFB,CB1037,C1,DH44 neurosecretory,8,0.03926183282363461,0.03834963250126846,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2468,C1,DH44 neurosecretory,4,0.0317565490320265,0.0313681144525163,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB1814,C1,DH44 neurosecretory,5,0.029747750157810903,0.029339727568260823,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1095,C1,DH44 neurosecretory,6,0.027988282916085523,0.023649000781454446,serotonin,intrinsic,TRUE,NA
-FAFB,CB1297,C1,DH44 neurosecretory,2,0.021945817600097974,0.021523013031071438,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2573,C1,DH44 neurosecretory,6,0.02064867890292557,0.01721962235489305,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2142,C1,DH44 neurosecretory,4,0.017504522636868407,0.015809201813818865,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2506,C1,DH44 neurosecretory,4,0.010340683114052913,0.008684415198236383,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3500,C1,DH44 neurosecretory,4,0.010092000614723373,0.009520034859495988,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3658,C1,DH44 neurosecretory,2,0.009501892340018421,0.009318362224449601,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1096,C1,DH44 neurosecretory,6,0.009400745765634627,0.008754756548613914,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1022,C1,DH44 neurosecretory,4,0.008452464989396311,0.006593647515112686,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0138,C1,DH44 neurosecretory,2,0.007678046491275817,0.0072189790219758555,glutamate,intrinsic,FALSE,NA
-BANC,m_NSC_DMS,C2,pharyngeal and neurosecretory,6,0.14007289961775862,0.12614396142902487,octopamine,efferent,TRUE,ms
-BANC,DNg80,C2,pharyngeal and neurosecretory,2,0.0721376883216989,0.06265501539864592,glutamate,intrinsic,TRUE,"burs, ccap"
-BANC,CB0722,C2,pharyngeal and neurosecretory,4,0.04704856569764153,0.0411626605153477,glutamate,intrinsic,TRUE,NA
-BANC,DNg63,C2,pharyngeal and neurosecretory,2,0.03554137033526475,0.029557951745021516,acetylcholine,intrinsic,FALSE,NA
-BANC,CB0579,C2,pharyngeal and neurosecretory,2,0.029667969349396937,0.026236047150990316,serotonin,intrinsic,TRUE,NA
-BANC,CB4230,C2,pharyngeal and neurosecretory,12,0.02879658997097905,0.023368734297634194,glutamate,intrinsic,TRUE,NA
-BANC,AN_GNG_PRW_3,C2,pharyngeal and neurosecretory,2,0.028574178958116328,0.023283654351358683,gaba,intrinsic,FALSE,NA
-BANC,CB0184,C2,pharyngeal and neurosecretory,2,0.027983076827116617,0.019387657971396098,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0153,C2,pharyngeal and neurosecretory,2,0.02796742944393011,0.02049189605384058,acetylcholine,intrinsic,TRUE,ccap
-BANC,AN_GNG_SAD_5,C2,pharyngeal and neurosecretory,2,0.026712963301184764,0.02016242441276761,acetylcholine,intrinsic,FALSE,NA
-BANC,CB0159,C2,pharyngeal and neurosecretory,2,0.02564105911632544,0.018325448459163052,gaba,intrinsic,TRUE,NA
-BANC,CB0354,C2,pharyngeal and neurosecretory,2,0.024514640925933986,0.012686570628474893,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2926,C2,pharyngeal and neurosecretory,5,0.02367728027665916,0.020034625415216254,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0219,C2,pharyngeal and neurosecretory,2,0.0210337414702037,0.013619938846989896,glutamate,intrinsic,TRUE,NA
-BANC,DNg103,C2,pharyngeal and neurosecretory,2,0.020993105401711332,0.018892870276906018,gaba,intrinsic,FALSE,NA
-BANC,CB0438,C2,pharyngeal and neurosecretory,2,0.02048895774250241,0.013624461653819264,gaba,intrinsic,TRUE,NA
-BANC,CB0130,C2,pharyngeal and neurosecretory,2,0.02023888015105171,0.016384301384628507,dopamine,intrinsic,TRUE,NA
-BANC,CB0521,C2,pharyngeal and neurosecretory,2,0.020143109603044117,0.016597605979613714,acetylcholine,intrinsic,TRUE,NA
-BANC,SEZ_NSC_CAPA,C2,pharyngeal and neurosecretory,2,0.019570570666196867,0.01764426529684808,dopamine,efferent,TRUE,"capa, ms"
-BANC,AN_PRW_FLA_1,C2,pharyngeal and neurosecretory,2,0.017305788710091814,0.012368947496320951,glutamate,intrinsic,FALSE,NA
-BANC,AN_GNG_PRW_4,C2,pharyngeal and neurosecretory,2,0.016884067075277735,0.013407145758292362,gaba,intrinsic,FALSE,NA
-BANC,CB3812,C2,pharyngeal and neurosecretory,2,0.016852297482173574,0.011511243762651845,acetylcholine,intrinsic,TRUE,NA
-BANC,PS238,C2,pharyngeal and neurosecretory,2,0.016688655116216,0.011390912076369043,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0638,C2,pharyngeal and neurosecretory,2,0.016569298971693975,0.011330431547850302,dopamine,intrinsic,FALSE,NA
-BANC,CB0008,C2,pharyngeal and neurosecretory,2,0.016466009145176673,0.011676579260329157,gaba,intrinsic,TRUE,NA
-BANC,CB0099,C2,pharyngeal and neurosecretory,2,0.01637338628535782,0.013158032817889551,acetylcholine,intrinsic,FALSE,NA
-BANC,CB0276,C2,pharyngeal and neurosecretory,2,0.015298823656984534,0.010598003319206132,gaba,intrinsic,TRUE,NA
-BANC,CB2355,C2,pharyngeal and neurosecretory,2,0.014939287429145482,0.010442917886063448,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0071,C2,pharyngeal and neurosecretory,2,0.014581713416286939,0.010210246662273133,glutamate,intrinsic,FALSE,NA
-BANC,CB1822,C2,pharyngeal and neurosecretory,6,0.014459553524461093,0.01122374624983455,acetylcholine,intrinsic,TRUE,NA
-BANC,CB3699,C2,pharyngeal and neurosecretory,2,0.014250042142198478,0.010554257966982953,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0895,C2,pharyngeal and neurosecretory,2,0.014066867993577835,0.010738826533494032,glutamate,intrinsic,TRUE,NA
-BANC,AN_FLA_PRW_1,C2,pharyngeal and neurosecretory,3,0.014052567699204025,0.010155172363235983,glutamate,intrinsic,FALSE,NA
-BANC,CB0422,C2,pharyngeal and neurosecretory,2,0.013957721977449138,0.011278760953267353,gaba,intrinsic,TRUE,NA
-BANC,CB0797,C2,pharyngeal and neurosecretory,2,0.013662586284842682,0.008834397640474964,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0770,C2,pharyngeal and neurosecretory,2,0.013461949151988308,0.01166616337044889,gaba,intrinsic,TRUE,NA
-BANC,CB1974,C2,pharyngeal and neurosecretory,5,0.013153355464427521,0.00739876244874048,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0298,C2,pharyngeal and neurosecretory,2,0.013097062376031698,0.009045908905745133,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2503,C2,pharyngeal and neurosecretory,9,0.012811331053976744,0.009277171646764611,acetylcholine,intrinsic,TRUE,NA
-BANC,CB1985,C2,pharyngeal and neurosecretory,2,0.012751890001477263,0.010155686661594839,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2516,C2,pharyngeal and neurosecretory,3,0.01245451376489993,0.011371506611445528,gaba,intrinsic,FALSE,NA
-BANC,CB0704,C2,pharyngeal and neurosecretory,3,0.012452342758571436,0.010100232187247636,glutamate,intrinsic,FALSE,NA
-BANC,CB1097,C2,pharyngeal and neurosecretory,2,0.012268577109639432,0.008743440789508993,acetylcholine,intrinsic,TRUE,NA
-BANC,DNp65,C2,pharyngeal and neurosecretory,2,0.011922134220623182,0.008216797791598729,gaba,intrinsic,TRUE,NA
-BANC,CB1568,C2,pharyngeal and neurosecretory,5,0.011917493527705863,0.007944999657635085,acetylcholine,intrinsic,FALSE,NA
-BANC,mAL6,C2,pharyngeal and neurosecretory,4,0.011758783823981636,0.009478357708640927,gaba,intrinsic,TRUE,NA
-BANC,AN_GNG_PRW_2,C2,pharyngeal and neurosecretory,2,0.01173344723536103,0.009968602046505825,gaba,intrinsic,FALSE,NA
-BANC,CB0571,C2,pharyngeal and neurosecretory,2,0.011714981841208779,0.009283043787472082,glutamate,intrinsic,FALSE,NA
-BANC,CB0254,C2,pharyngeal and neurosecretory,3,0.011609860343830002,0.009331543420932708,serotonin,intrinsic,FALSE,NA
-BANC,IN01B073,C2,pharyngeal and neurosecretory,8,0.011454489775638593,0.009803264050719272,gaba,intrinsic,FALSE,NA
-BANC,DNde007,C2,pharyngeal and neurosecretory,2,0.01144371587216049,0.008729529887431753,glutamate,intrinsic,TRUE,NA
-BANC,CB3343,C2,pharyngeal and neurosecretory,2,0.010927931675883355,0.009246772625990357,acetylcholine,intrinsic,FALSE,NA
-BANC,CB2526,C2,pharyngeal and neurosecretory,2,0.010826606436861452,0.00864912307380887,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0016,C2,pharyngeal and neurosecretory,2,0.010588734142023382,0.008622384931661013,glutamate,intrinsic,FALSE,NA
-BANC,CB0445,C2,pharyngeal and neurosecretory,2,0.010544783498798935,0.008607062726748264,acetylcholine,intrinsic,FALSE,NA
-BANC,CB3813,C2,pharyngeal and neurosecretory,3,0.010436908673268975,0.009822967957472601,gaba,intrinsic,TRUE,NA
-BANC,CB1040,C2,pharyngeal and neurosecretory,6,0.01035822691957081,0.007804114977449582,dopamine,intrinsic,FALSE,NA
-BANC,CB0161,C2,pharyngeal and neurosecretory,2,0.010320926972976903,0.007703247062412544,glutamate,intrinsic,FALSE,NA
-BANC,AN_multi_72,C2,pharyngeal and neurosecretory,2,0.010298335117047547,0.008755618380949865,glutamate,intrinsic,FALSE,NA
-BANC,CB2619,C2,pharyngeal and neurosecretory,2,0.01019616079065131,0.008619730773849994,glutamate,intrinsic,FALSE,NA
-BANC,SMP545,C2,pharyngeal and neurosecretory,2,0.009753141665910592,0.00804737360934981,gaba,intrinsic,FALSE,NA
-BANC,IN01B074,C2,pharyngeal and neurosecretory,6,0.009532155777970534,0.007474611087054828,gaba,intrinsic,FALSE,NA
-BANC,CB0211,C2,pharyngeal and neurosecretory,2,0.009422636980099475,0.007667993231975231,gaba,intrinsic,FALSE,NA
-FAFB,m_NSC_DMS,C2,pharyngeal and neurosecretory,6,0.1303838038376915,0.1295663118671581,acetylcholine,efferent,TRUE,ms
-FAFB,DNg26,C2,pharyngeal and neurosecretory,4,0.10171830680888731,0.07390465643167879,serotonin,intrinsic,TRUE,"astc, hug"
-FAFB,DNg80,C2,pharyngeal and neurosecretory,2,0.09485980199808652,0.08407301999193353,glutamate,intrinsic,TRUE,"burs, ccap"
-FAFB,CB0153,C2,pharyngeal and neurosecretory,2,0.03736317677657,0.034519936356026806,acetylcholine,intrinsic,TRUE,ccap
-FAFB,CB0722,C2,pharyngeal and neurosecretory,4,0.029581522848204214,0.029581522848204214,serotonin,intrinsic,TRUE,NA
-FAFB,DNpe007,C2,pharyngeal and neurosecretory,2,0.021378273633244523,0.016005178239640143,serotonin,intrinsic,TRUE,NA
-FAFB,CB3474,C2,pharyngeal and neurosecretory,3,0.018776642214824744,0.01756524836569311,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB4230,C2,pharyngeal and neurosecretory,8,0.01759655873978484,0.015812089500263537,glutamate,intrinsic,TRUE,NA
-FAFB,CB1985,C2,pharyngeal and neurosecretory,3,0.01661037726408486,0.013635392254578205,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0877,C2,pharyngeal and neurosecretory,2,0.016580271917565188,0.013658919309266432,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0548,C2,pharyngeal and neurosecretory,2,0.01629967655526593,0.013595347552737391,acetylcholine,intrinsic,FALSE,NA
-FAFB,DNge009,C2,pharyngeal and neurosecretory,2,0.01607021066598061,0.013510841864903027,acetylcholine,intrinsic,FALSE,NA
-FAFB,PS238,C2,pharyngeal and neurosecretory,2,0.01561877369594103,0.012167295659742075,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2780,C2,pharyngeal and neurosecretory,3,0.015318580062091901,0.013480350454640874,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0354,C2,pharyngeal and neurosecretory,2,0.015207595829641854,0.014392216221912748,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3325,C2,pharyngeal and neurosecretory,2,0.014826053756214975,0.014279044090860955,glutamate,intrinsic,FALSE,NA
-FAFB,CB2702,C2,pharyngeal and neurosecretory,3,0.014529203883127697,0.012940072208410605,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0579,C2,pharyngeal and neurosecretory,2,0.014175125926842159,0.013622576214619275,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0276,C2,pharyngeal and neurosecretory,2,0.014113965902177488,0.011961651102332396,gaba,intrinsic,TRUE,NA
-FAFB,CB2551,C2,pharyngeal and neurosecretory,6,0.013877886004348706,0.011452741668205448,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0422,C2,pharyngeal and neurosecretory,2,0.013205726015529532,0.01178077565147384,gaba,intrinsic,TRUE,NA
-FAFB,CB3659,C2,pharyngeal and neurosecretory,3,0.012951189154640563,0.012566500492940717,glutamate,intrinsic,FALSE,NA
-FAFB,CB0853,C2,pharyngeal and neurosecretory,2,0.0124614098041738,0.01126862748106711,glutamate,intrinsic,FALSE,NA
-FAFB,CB0895,C2,pharyngeal and neurosecretory,2,0.012429893050355707,0.009930704631749467,glutamate,intrinsic,TRUE,NA
-FAFB,CB0521,C2,pharyngeal and neurosecretory,2,0.01207072497196874,0.011171307566492598,acetylcholine,intrinsic,TRUE,NA
-FAFB,MN7,C2,pharyngeal and neurosecretory,4,0.01188770483637232,0.010469356640586801,acetylcholine,efferent,TRUE,NA
-FAFB,CB3670,C2,pharyngeal and neurosecretory,2,0.011415710955947659,0.010517126190998882,gaba,intrinsic,FALSE,NA
-FAFB,CB2299,C2,pharyngeal and neurosecretory,4,0.011204184034624174,0.010384492252890051,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB2503,C2,pharyngeal and neurosecretory,6,0.011165249145739936,0.009187387675119495,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB4229,C2,pharyngeal and neurosecretory,4,0.011116312527370494,0.008708385430441622,glutamate,intrinsic,FALSE,NA
-FAFB,SLP455,C2,pharyngeal and neurosecretory,2,0.011042380785003079,0.008910649464269177,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB3645,C2,pharyngeal and neurosecretory,2,0.010916290045433466,0.00975694720569592,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB1822,C2,pharyngeal and neurosecretory,4,0.010786471403702595,0.009741316955640112,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3256,C2,pharyngeal and neurosecretory,6,0.010511792096927954,0.00975409589243537,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0184,C2,pharyngeal and neurosecretory,2,0.0104913645697155,0.008449459137106841,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2926,C2,pharyngeal and neurosecretory,3,0.01017511967383193,0.009628074714807703,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3632,C2,pharyngeal and neurosecretory,3,0.01011990072359912,0.009853585416156885,glutamate,intrinsic,FALSE,NA
-FAFB,CB2265,C2,pharyngeal and neurosecretory,4,0.010051260096178903,0.00758263608240186,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0323,C2,pharyngeal and neurosecretory,2,0.009982696963932147,0.00869568949713197,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0296,C2,pharyngeal and neurosecretory,2,0.009911702250614825,0.008174959513709086,glutamate,intrinsic,FALSE,NA
-FAFB,CB2811,C2,pharyngeal and neurosecretory,4,0.009879931652615208,0.008599196112486699,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB3813,C2,pharyngeal and neurosecretory,2,0.00971128425863542,0.008729348214687373,gaba,intrinsic,TRUE,NA
-FAFB,CB2968,C2,pharyngeal and neurosecretory,5,0.009676684881602914,0.009486944444444444,glutamate,intrinsic,FALSE,NA
-FAFB,CB0217,C2,pharyngeal and neurosecretory,2,0.009660072757822862,0.009336002080570914,gaba,intrinsic,FALSE,NA
-FAFB,CB0437,C2,pharyngeal and neurosecretory,2,0.009490486586418653,0.007890528272922515,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0797,C2,pharyngeal and neurosecretory,2,0.00939760280408344,0.007511520304038965,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3699,C2,pharyngeal and neurosecretory,2,0.009380737343451807,0.008489223673494323,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2355,C2,pharyngeal and neurosecretory,2,0.00936608431491423,0.009038522028076841,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0110,C2,pharyngeal and neurosecretory,2,0.009266327604103654,0.00786757955459225,glutamate,intrinsic,FALSE,NA
-FAFB,CB2526,C2,pharyngeal and neurosecretory,3,0.009161756984364026,0.0088458321182722,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0159,C2,pharyngeal and neurosecretory,2,0.009148387013381786,0.008875828934347471,gaba,intrinsic,TRUE,NA
-FAFB,CB3812,C2,pharyngeal and neurosecretory,2,0.009136805576238615,0.008066213214579145,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0883,C2,pharyngeal and neurosecretory,2,0.00892777530434693,0.00892777530434693,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0130,C2,pharyngeal and neurosecretory,2,0.008711763733802537,0.00852404132917408,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1097,C2,pharyngeal and neurosecretory,5,0.008607480142598036,0.008041447261142963,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1232,C2,pharyngeal and neurosecretory,6,0.008580751940401057,0.007960078042891503,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB2455,C2,pharyngeal and neurosecretory,4,0.008342086543970074,0.007869399889612516,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB1120,C2,pharyngeal and neurosecretory,3,0.008241476053228674,0.007535066174802232,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0250,C2,pharyngeal and neurosecretory,2,0.008211172505932268,0.007356894813306101,glutamate,intrinsic,FALSE,NA
-FAFB,SEZ_NSC_CAPA,C2,pharyngeal and neurosecretory,2,0.008205454618849396,0.0076739698898370375,octopamine,efferent,TRUE,"capa, ms"
-FAFB,CB0583,C2,pharyngeal and neurosecretory,2,0.00811125854403349,0.00811125854403349,glutamate,intrinsic,FALSE,NA
-FAFB,MN3L,C2,pharyngeal and neurosecretory,4,0.008056449629158066,0.0074804097274947514,acetylcholine,efferent,FALSE,NA
-FAFB,CB0008,C2,pharyngeal and neurosecretory,2,0.0077925723915996305,0.007613069524504823,gaba,intrinsic,TRUE,NA
-FAFB,CB0902,C2,pharyngeal and neurosecretory,2,0.007778465031573535,0.007570775458112631,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0438,C2,pharyngeal and neurosecretory,2,0.007678549406830829,0.0071386497336614115,gaba,intrinsic,TRUE,NA
-FAFB,DNde007,C2,pharyngeal and neurosecretory,2,0.007493119807259693,0.006907887525326912,glutamate,intrinsic,TRUE,NA
-FAFB,CB0240,C2,pharyngeal and neurosecretory,2,0.007394096501653784,0.007012177304745723,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0891,C2,pharyngeal and neurosecretory,2,0.007227212700459837,0.0070875436160883695,gaba,intrinsic,FALSE,NA
-FAFB,DNp65,C2,pharyngeal and neurosecretory,2,0.007042859655671281,0.006460167226739219,gaba,intrinsic,TRUE,NA
-FAFB,CB1974,C2,pharyngeal and neurosecretory,3,0.006895071350721111,0.006864316776221012,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3463,C2,pharyngeal and neurosecretory,2,0.0067646447080378395,0.006511142690967817,gaba,intrinsic,FALSE,NA
+BANC,CB1037,C1,DH44 neuroendocrine,4,0.056751917377346736,0.05146003999160324,acetylcholine,intrinsic,TRUE,NA
+BANC,m_NSC_DH44,C1,DH44 neuroendocrine,6,0.05061580973791743,0.04332473866691247,octopamine,efferent,TRUE,dh44
+BANC,CB1814,C1,DH44 neuroendocrine,6,0.039100511752569594,0.031245187158587102,acetylcholine,intrinsic,TRUE,NA
+BANC,CB3500,C1,DH44 neuroendocrine,7,0.03600637239664284,0.026813261402704385,acetylcholine,intrinsic,TRUE,NA
+BANC,CB1297,C1,DH44 neuroendocrine,6,0.035412568923624904,0.027477503503205245,acetylcholine,intrinsic,TRUE,NA
+BANC,CB1022,C1,DH44 neuroendocrine,8,0.026341939237420772,0.019751711372078616,acetylcholine,intrinsic,TRUE,NA
+BANC,CB1096,C1,DH44 neuroendocrine,12,0.025634456425088336,0.01841796176105892,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2142,C1,DH44 neuroendocrine,2,0.022891020280796003,0.017174788991734777,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2573,C1,DH44 neuroendocrine,4,0.016966378356918384,0.012463629437401588,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2506,C1,DH44 neuroendocrine,6,0.015660050344214534,0.008608525878674705,acetylcholine,intrinsic,TRUE,NA
+BANC,CB3658,C1,DH44 neuroendocrine,5,0.014255072597231175,0.010176240775542064,serotonin,intrinsic,TRUE,NA
+BANC,CB0317,C1,DH44 neuroendocrine,2,0.01069205130731107,0.007440644000618866,dopamine,intrinsic,FALSE,NA
+FAFB,m_NSC_DH44,C1,DH44 neuroendocrine,6,0.06145205043861571,0.04229538553617952,octopamine,efferent,TRUE,dh44
+FAFB,CB1037,C1,DH44 neuroendocrine,8,0.03926183282363461,0.03834963250126846,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2468,C1,DH44 neuroendocrine,4,0.0317565490320265,0.0313681144525163,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB1814,C1,DH44 neuroendocrine,5,0.029747750157810903,0.029339727568260823,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1095,C1,DH44 neuroendocrine,6,0.027988282916085523,0.023649000781454446,serotonin,intrinsic,TRUE,NA
+FAFB,CB1297,C1,DH44 neuroendocrine,2,0.021945817600097974,0.021523013031071438,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2573,C1,DH44 neuroendocrine,6,0.02064867890292557,0.01721962235489305,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2142,C1,DH44 neuroendocrine,4,0.017504522636868407,0.015809201813818865,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2506,C1,DH44 neuroendocrine,4,0.010340683114052913,0.008684415198236383,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3500,C1,DH44 neuroendocrine,4,0.010092000614723373,0.009520034859495988,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3658,C1,DH44 neuroendocrine,2,0.009501892340018421,0.009318362224449601,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1096,C1,DH44 neuroendocrine,6,0.009400745765634627,0.008754756548613914,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1022,C1,DH44 neuroendocrine,4,0.008452464989396311,0.006593647515112686,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0138,C1,DH44 neuroendocrine,2,0.007678046491275817,0.0072189790219758555,glutamate,intrinsic,FALSE,NA
+BANC,m_NSC_DMS,C2,pharyngeal and neuroendocrine,6,0.14007289961775862,0.12614396142902487,octopamine,efferent,TRUE,ms
+BANC,DNg80,C2,pharyngeal and neuroendocrine,2,0.0721376883216989,0.06265501539864592,glutamate,intrinsic,TRUE,"burs, ccap"
+BANC,CB0722,C2,pharyngeal and neuroendocrine,4,0.04704856569764153,0.0411626605153477,glutamate,intrinsic,TRUE,NA
+BANC,DNg63,C2,pharyngeal and neuroendocrine,2,0.03554137033526475,0.029557951745021516,acetylcholine,intrinsic,FALSE,NA
+BANC,CB0579,C2,pharyngeal and neuroendocrine,2,0.029667969349396937,0.026236047150990316,serotonin,intrinsic,TRUE,NA
+BANC,CB4230,C2,pharyngeal and neuroendocrine,12,0.02879658997097905,0.023368734297634194,glutamate,intrinsic,TRUE,NA
+BANC,AN_GNG_PRW_3,C2,pharyngeal and neuroendocrine,2,0.028574178958116328,0.023283654351358683,gaba,intrinsic,FALSE,NA
+BANC,CB0184,C2,pharyngeal and neuroendocrine,2,0.027983076827116617,0.019387657971396098,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0153,C2,pharyngeal and neuroendocrine,2,0.02796742944393011,0.02049189605384058,acetylcholine,intrinsic,TRUE,ccap
+BANC,AN_GNG_SAD_5,C2,pharyngeal and neuroendocrine,2,0.026712963301184764,0.02016242441276761,acetylcholine,intrinsic,FALSE,NA
+BANC,CB0159,C2,pharyngeal and neuroendocrine,2,0.02564105911632544,0.018325448459163052,gaba,intrinsic,TRUE,NA
+BANC,CB0354,C2,pharyngeal and neuroendocrine,2,0.024514640925933986,0.012686570628474893,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2926,C2,pharyngeal and neuroendocrine,5,0.02367728027665916,0.020034625415216254,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0219,C2,pharyngeal and neuroendocrine,2,0.0210337414702037,0.013619938846989896,glutamate,intrinsic,TRUE,NA
+BANC,DNg103,C2,pharyngeal and neuroendocrine,2,0.020993105401711332,0.018892870276906018,gaba,intrinsic,FALSE,NA
+BANC,CB0438,C2,pharyngeal and neuroendocrine,2,0.02048895774250241,0.013624461653819264,gaba,intrinsic,TRUE,NA
+BANC,CB0130,C2,pharyngeal and neuroendocrine,2,0.02023888015105171,0.016384301384628507,dopamine,intrinsic,TRUE,NA
+BANC,CB0521,C2,pharyngeal and neuroendocrine,2,0.020143109603044117,0.016597605979613714,acetylcholine,intrinsic,TRUE,NA
+BANC,SEZ_NSC_CAPA,C2,pharyngeal and neuroendocrine,2,0.019570570666196867,0.01764426529684808,dopamine,efferent,TRUE,"capa, ms"
+BANC,AN_PRW_FLA_1,C2,pharyngeal and neuroendocrine,2,0.017305788710091814,0.012368947496320951,glutamate,intrinsic,FALSE,NA
+BANC,AN_GNG_PRW_4,C2,pharyngeal and neuroendocrine,2,0.016884067075277735,0.013407145758292362,gaba,intrinsic,FALSE,NA
+BANC,CB3812,C2,pharyngeal and neuroendocrine,2,0.016852297482173574,0.011511243762651845,acetylcholine,intrinsic,TRUE,NA
+BANC,PS238,C2,pharyngeal and neuroendocrine,2,0.016688655116216,0.011390912076369043,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0638,C2,pharyngeal and neuroendocrine,2,0.016569298971693975,0.011330431547850302,dopamine,intrinsic,FALSE,NA
+BANC,CB0008,C2,pharyngeal and neuroendocrine,2,0.016466009145176673,0.011676579260329157,gaba,intrinsic,TRUE,NA
+BANC,CB0099,C2,pharyngeal and neuroendocrine,2,0.01637338628535782,0.013158032817889551,acetylcholine,intrinsic,FALSE,NA
+BANC,CB0276,C2,pharyngeal and neuroendocrine,2,0.015298823656984534,0.010598003319206132,gaba,intrinsic,TRUE,NA
+BANC,CB2355,C2,pharyngeal and neuroendocrine,2,0.014939287429145482,0.010442917886063448,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0071,C2,pharyngeal and neuroendocrine,2,0.014581713416286939,0.010210246662273133,glutamate,intrinsic,FALSE,NA
+BANC,CB1822,C2,pharyngeal and neuroendocrine,6,0.014459553524461093,0.01122374624983455,acetylcholine,intrinsic,TRUE,NA
+BANC,CB3699,C2,pharyngeal and neuroendocrine,2,0.014250042142198478,0.010554257966982953,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0895,C2,pharyngeal and neuroendocrine,2,0.014066867993577835,0.010738826533494032,glutamate,intrinsic,TRUE,NA
+BANC,AN_FLA_PRW_1,C2,pharyngeal and neuroendocrine,3,0.014052567699204025,0.010155172363235983,glutamate,intrinsic,FALSE,NA
+BANC,CB0422,C2,pharyngeal and neuroendocrine,2,0.013957721977449138,0.011278760953267353,gaba,intrinsic,TRUE,NA
+BANC,CB0797,C2,pharyngeal and neuroendocrine,2,0.013662586284842682,0.008834397640474964,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0770,C2,pharyngeal and neuroendocrine,2,0.013461949151988308,0.01166616337044889,gaba,intrinsic,TRUE,NA
+BANC,CB1974,C2,pharyngeal and neuroendocrine,5,0.013153355464427521,0.00739876244874048,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0298,C2,pharyngeal and neuroendocrine,2,0.013097062376031698,0.009045908905745133,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2503,C2,pharyngeal and neuroendocrine,9,0.012811331053976744,0.009277171646764611,acetylcholine,intrinsic,TRUE,NA
+BANC,CB1985,C2,pharyngeal and neuroendocrine,2,0.012751890001477263,0.010155686661594839,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2516,C2,pharyngeal and neuroendocrine,3,0.01245451376489993,0.011371506611445528,gaba,intrinsic,FALSE,NA
+BANC,CB0704,C2,pharyngeal and neuroendocrine,3,0.012452342758571436,0.010100232187247636,glutamate,intrinsic,FALSE,NA
+BANC,CB1097,C2,pharyngeal and neuroendocrine,2,0.012268577109639432,0.008743440789508993,acetylcholine,intrinsic,TRUE,NA
+BANC,DNp65,C2,pharyngeal and neuroendocrine,2,0.011922134220623182,0.008216797791598729,gaba,intrinsic,TRUE,NA
+BANC,CB1568,C2,pharyngeal and neuroendocrine,5,0.011917493527705863,0.007944999657635085,acetylcholine,intrinsic,FALSE,NA
+BANC,mAL6,C2,pharyngeal and neuroendocrine,4,0.011758783823981636,0.009478357708640927,gaba,intrinsic,TRUE,NA
+BANC,AN_GNG_PRW_2,C2,pharyngeal and neuroendocrine,2,0.01173344723536103,0.009968602046505825,gaba,intrinsic,FALSE,NA
+BANC,CB0571,C2,pharyngeal and neuroendocrine,2,0.011714981841208779,0.009283043787472082,glutamate,intrinsic,FALSE,NA
+BANC,CB0254,C2,pharyngeal and neuroendocrine,3,0.011609860343830002,0.009331543420932708,serotonin,intrinsic,FALSE,NA
+BANC,IN01B073,C2,pharyngeal and neuroendocrine,8,0.011454489775638593,0.009803264050719272,gaba,intrinsic,FALSE,NA
+BANC,DNde007,C2,pharyngeal and neuroendocrine,2,0.01144371587216049,0.008729529887431753,glutamate,intrinsic,TRUE,NA
+BANC,CB3343,C2,pharyngeal and neuroendocrine,2,0.010927931675883355,0.009246772625990357,acetylcholine,intrinsic,FALSE,NA
+BANC,CB2526,C2,pharyngeal and neuroendocrine,2,0.010826606436861452,0.00864912307380887,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0016,C2,pharyngeal and neuroendocrine,2,0.010588734142023382,0.008622384931661013,glutamate,intrinsic,FALSE,NA
+BANC,CB0445,C2,pharyngeal and neuroendocrine,2,0.010544783498798935,0.008607062726748264,acetylcholine,intrinsic,FALSE,NA
+BANC,CB3813,C2,pharyngeal and neuroendocrine,3,0.010436908673268975,0.009822967957472601,gaba,intrinsic,TRUE,NA
+BANC,CB1040,C2,pharyngeal and neuroendocrine,6,0.01035822691957081,0.007804114977449582,dopamine,intrinsic,FALSE,NA
+BANC,CB0161,C2,pharyngeal and neuroendocrine,2,0.010320926972976903,0.007703247062412544,glutamate,intrinsic,FALSE,NA
+BANC,AN_multi_72,C2,pharyngeal and neuroendocrine,2,0.010298335117047547,0.008755618380949865,glutamate,intrinsic,FALSE,NA
+BANC,CB2619,C2,pharyngeal and neuroendocrine,2,0.01019616079065131,0.008619730773849994,glutamate,intrinsic,FALSE,NA
+BANC,SMP545,C2,pharyngeal and neuroendocrine,2,0.009753141665910592,0.00804737360934981,gaba,intrinsic,FALSE,NA
+BANC,IN01B074,C2,pharyngeal and neuroendocrine,6,0.009532155777970534,0.007474611087054828,gaba,intrinsic,FALSE,NA
+BANC,CB0211,C2,pharyngeal and neuroendocrine,2,0.009422636980099475,0.007667993231975231,gaba,intrinsic,FALSE,NA
+FAFB,m_NSC_DMS,C2,pharyngeal and neuroendocrine,6,0.1303838038376915,0.1295663118671581,acetylcholine,efferent,TRUE,ms
+FAFB,DNg26,C2,pharyngeal and neuroendocrine,4,0.10171830680888731,0.07390465643167879,serotonin,intrinsic,TRUE,"astc, hug"
+FAFB,DNg80,C2,pharyngeal and neuroendocrine,2,0.09485980199808652,0.08407301999193353,glutamate,intrinsic,TRUE,"burs, ccap"
+FAFB,CB0153,C2,pharyngeal and neuroendocrine,2,0.03736317677657,0.034519936356026806,acetylcholine,intrinsic,TRUE,ccap
+FAFB,CB0722,C2,pharyngeal and neuroendocrine,4,0.029581522848204214,0.029581522848204214,serotonin,intrinsic,TRUE,NA
+FAFB,DNpe007,C2,pharyngeal and neuroendocrine,2,0.021378273633244523,0.016005178239640143,serotonin,intrinsic,TRUE,NA
+FAFB,CB3474,C2,pharyngeal and neuroendocrine,3,0.018776642214824744,0.01756524836569311,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB4230,C2,pharyngeal and neuroendocrine,8,0.01759655873978484,0.015812089500263537,glutamate,intrinsic,TRUE,NA
+FAFB,CB1985,C2,pharyngeal and neuroendocrine,3,0.01661037726408486,0.013635392254578205,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0877,C2,pharyngeal and neuroendocrine,2,0.016580271917565188,0.013658919309266432,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0548,C2,pharyngeal and neuroendocrine,2,0.01629967655526593,0.013595347552737391,acetylcholine,intrinsic,FALSE,NA
+FAFB,DNge009,C2,pharyngeal and neuroendocrine,2,0.01607021066598061,0.013510841864903027,acetylcholine,intrinsic,FALSE,NA
+FAFB,PS238,C2,pharyngeal and neuroendocrine,2,0.01561877369594103,0.012167295659742075,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2780,C2,pharyngeal and neuroendocrine,3,0.015318580062091901,0.013480350454640874,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0354,C2,pharyngeal and neuroendocrine,2,0.015207595829641854,0.014392216221912748,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3325,C2,pharyngeal and neuroendocrine,2,0.014826053756214975,0.014279044090860955,glutamate,intrinsic,FALSE,NA
+FAFB,CB2702,C2,pharyngeal and neuroendocrine,3,0.014529203883127697,0.012940072208410605,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0579,C2,pharyngeal and neuroendocrine,2,0.014175125926842159,0.013622576214619275,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0276,C2,pharyngeal and neuroendocrine,2,0.014113965902177488,0.011961651102332396,gaba,intrinsic,TRUE,NA
+FAFB,CB2551,C2,pharyngeal and neuroendocrine,6,0.013877886004348706,0.011452741668205448,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0422,C2,pharyngeal and neuroendocrine,2,0.013205726015529532,0.01178077565147384,gaba,intrinsic,TRUE,NA
+FAFB,CB3659,C2,pharyngeal and neuroendocrine,3,0.012951189154640563,0.012566500492940717,glutamate,intrinsic,FALSE,NA
+FAFB,CB0853,C2,pharyngeal and neuroendocrine,2,0.0124614098041738,0.01126862748106711,glutamate,intrinsic,FALSE,NA
+FAFB,CB0895,C2,pharyngeal and neuroendocrine,2,0.012429893050355707,0.009930704631749467,glutamate,intrinsic,TRUE,NA
+FAFB,CB0521,C2,pharyngeal and neuroendocrine,2,0.01207072497196874,0.011171307566492598,acetylcholine,intrinsic,TRUE,NA
+FAFB,MN7,C2,pharyngeal and neuroendocrine,4,0.01188770483637232,0.010469356640586801,acetylcholine,efferent,TRUE,NA
+FAFB,CB3670,C2,pharyngeal and neuroendocrine,2,0.011415710955947659,0.010517126190998882,gaba,intrinsic,FALSE,NA
+FAFB,CB2299,C2,pharyngeal and neuroendocrine,4,0.011204184034624174,0.010384492252890051,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB2503,C2,pharyngeal and neuroendocrine,6,0.011165249145739936,0.009187387675119495,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB4229,C2,pharyngeal and neuroendocrine,4,0.011116312527370494,0.008708385430441622,glutamate,intrinsic,FALSE,NA
+FAFB,SLP455,C2,pharyngeal and neuroendocrine,2,0.011042380785003079,0.008910649464269177,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB3645,C2,pharyngeal and neuroendocrine,2,0.010916290045433466,0.00975694720569592,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB1822,C2,pharyngeal and neuroendocrine,4,0.010786471403702595,0.009741316955640112,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3256,C2,pharyngeal and neuroendocrine,6,0.010511792096927954,0.00975409589243537,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0184,C2,pharyngeal and neuroendocrine,2,0.0104913645697155,0.008449459137106841,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2926,C2,pharyngeal and neuroendocrine,3,0.01017511967383193,0.009628074714807703,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3632,C2,pharyngeal and neuroendocrine,3,0.01011990072359912,0.009853585416156885,glutamate,intrinsic,FALSE,NA
+FAFB,CB2265,C2,pharyngeal and neuroendocrine,4,0.010051260096178903,0.00758263608240186,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0323,C2,pharyngeal and neuroendocrine,2,0.009982696963932147,0.00869568949713197,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0296,C2,pharyngeal and neuroendocrine,2,0.009911702250614825,0.008174959513709086,glutamate,intrinsic,FALSE,NA
+FAFB,CB2811,C2,pharyngeal and neuroendocrine,4,0.009879931652615208,0.008599196112486699,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB3813,C2,pharyngeal and neuroendocrine,2,0.00971128425863542,0.008729348214687373,gaba,intrinsic,TRUE,NA
+FAFB,CB2968,C2,pharyngeal and neuroendocrine,5,0.009676684881602914,0.009486944444444444,glutamate,intrinsic,FALSE,NA
+FAFB,CB0217,C2,pharyngeal and neuroendocrine,2,0.009660072757822862,0.009336002080570914,gaba,intrinsic,FALSE,NA
+FAFB,CB0437,C2,pharyngeal and neuroendocrine,2,0.009490486586418653,0.007890528272922515,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0797,C2,pharyngeal and neuroendocrine,2,0.00939760280408344,0.007511520304038965,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3699,C2,pharyngeal and neuroendocrine,2,0.009380737343451807,0.008489223673494323,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2355,C2,pharyngeal and neuroendocrine,2,0.00936608431491423,0.009038522028076841,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0110,C2,pharyngeal and neuroendocrine,2,0.009266327604103654,0.00786757955459225,glutamate,intrinsic,FALSE,NA
+FAFB,CB2526,C2,pharyngeal and neuroendocrine,3,0.009161756984364026,0.0088458321182722,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0159,C2,pharyngeal and neuroendocrine,2,0.009148387013381786,0.008875828934347471,gaba,intrinsic,TRUE,NA
+FAFB,CB3812,C2,pharyngeal and neuroendocrine,2,0.009136805576238615,0.008066213214579145,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0883,C2,pharyngeal and neuroendocrine,2,0.00892777530434693,0.00892777530434693,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0130,C2,pharyngeal and neuroendocrine,2,0.008711763733802537,0.00852404132917408,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1097,C2,pharyngeal and neuroendocrine,5,0.008607480142598036,0.008041447261142963,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1232,C2,pharyngeal and neuroendocrine,6,0.008580751940401057,0.007960078042891503,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB2455,C2,pharyngeal and neuroendocrine,4,0.008342086543970074,0.007869399889612516,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB1120,C2,pharyngeal and neuroendocrine,3,0.008241476053228674,0.007535066174802232,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0250,C2,pharyngeal and neuroendocrine,2,0.008211172505932268,0.007356894813306101,glutamate,intrinsic,FALSE,NA
+FAFB,SEZ_NSC_CAPA,C2,pharyngeal and neuroendocrine,2,0.008205454618849396,0.0076739698898370375,octopamine,efferent,TRUE,"capa, ms"
+FAFB,CB0583,C2,pharyngeal and neuroendocrine,2,0.00811125854403349,0.00811125854403349,glutamate,intrinsic,FALSE,NA
+FAFB,MN3L,C2,pharyngeal and neuroendocrine,4,0.008056449629158066,0.0074804097274947514,acetylcholine,efferent,FALSE,NA
+FAFB,CB0008,C2,pharyngeal and neuroendocrine,2,0.0077925723915996305,0.007613069524504823,gaba,intrinsic,TRUE,NA
+FAFB,CB0902,C2,pharyngeal and neuroendocrine,2,0.007778465031573535,0.007570775458112631,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0438,C2,pharyngeal and neuroendocrine,2,0.007678549406830829,0.0071386497336614115,gaba,intrinsic,TRUE,NA
+FAFB,DNde007,C2,pharyngeal and neuroendocrine,2,0.007493119807259693,0.006907887525326912,glutamate,intrinsic,TRUE,NA
+FAFB,CB0240,C2,pharyngeal and neuroendocrine,2,0.007394096501653784,0.007012177304745723,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0891,C2,pharyngeal and neuroendocrine,2,0.007227212700459837,0.0070875436160883695,gaba,intrinsic,FALSE,NA
+FAFB,DNp65,C2,pharyngeal and neuroendocrine,2,0.007042859655671281,0.006460167226739219,gaba,intrinsic,TRUE,NA
+FAFB,CB1974,C2,pharyngeal and neuroendocrine,3,0.006895071350721111,0.006864316776221012,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3463,C2,pharyngeal and neuroendocrine,2,0.0067646447080378395,0.006511142690967817,gaba,intrinsic,FALSE,NA
 BANC,CB0364,C3,pharyngeal motor,2,0.030620945210892394,0.02483425533461522,acetylcholine,intrinsic,TRUE,NA
 BANC,CB0823,C3,pharyngeal motor,3,0.026313709564287472,0.012263481264098302,acetylcholine,intrinsic,TRUE,NA
 BANC,MN12D,C3,pharyngeal motor,4,0.024886503500831828,0.01808012353119632,acetylcholine,efferent,TRUE,NA
@@ -282,50 +282,50 @@ BANC,IN14A058,C4,abdominal motor,3,0.009318986701358774,0.007701639283391154,glu
 BANC,EFFabg18,C4,abdominal motor,7,0.009181161305818539,0.007430706844528104,gaba,efferent,FALSE,NA
 BANC,EFFabg34,C4,abdominal motor,2,0.009142106013223772,0.008539092621025157,acetylcholine,efferent,FALSE,NA
 BANC,INXXX856_f,C4,abdominal motor,2,0.008875115434969726,0.007281826407314477,acetylcholine,intrinsic,FALSE,NA
-BANC,INXXX903_f,C5,abdominal neurosecretory,2,0.05978108446466939,0.055374101655512195,acetylcholine,intrinsic,FALSE,NA
-BANC,AN09A005,C5,abdominal neurosecretory,2,0.058266172468200934,0.054084362585255126,dopamine,intrinsic,FALSE,NA
-BANC,INXXX184,C5,abdominal neurosecretory,2,0.055696393170384294,0.05086438405134164,acetylcholine,intrinsic,FALSE,NA
-BANC,AN_multi_124,C5,abdominal neurosecretory,6,0.04696187295165863,0.04192842629358179,dopamine,intrinsic,FALSE,itp
-BANC,EFFabg49,C5,abdominal neurosecretory,5,0.04145557358088929,0.02763706287245072,octopamine,efferent,FALSE,"dh44, lk"
-BANC,EFFabg48,C5,abdominal neurosecretory,8,0.035232924823827005,0.030356160758142136,glutamate,efferent,FALSE,"dh44, lk"
-BANC,IN10B011,C5,abdominal neurosecretory,4,0.03403124866151078,0.024496892667451746,acetylcholine,intrinsic,FALSE,NA
-BANC,AN_GNG_70,C5,abdominal neurosecretory,2,0.032567654245992506,0.02283553004800637,acetylcholine,intrinsic,FALSE,NA
-BANC,AN_GNG_204,C5,abdominal neurosecretory,2,0.029724162994219556,0.026955337848002386,dopamine,intrinsic,FALSE,NA
-BANC,EFFabg50,C5,abdominal neurosecretory,2,0.02909066290157653,0.0240437722282739,octopamine,efferent,FALSE,NA
-BANC,IN05B013,C5,abdominal neurosecretory,2,0.02853722043217464,0.023438751964143262,gaba,intrinsic,FALSE,NA
-BANC,EFFabg36,C5,abdominal neurosecretory,8,0.026194382153923022,0.022368780012306713,octopamine,efferent,FALSE,"dh44, lk"
-BANC,EFFabg38,C5,abdominal neurosecretory,7,0.025565717435021333,0.022671473695637438,octopamine,efferent,FALSE,"dh44, lk"
-BANC,INXXX926_f,C5,abdominal neurosecretory,2,0.024898603040945183,0.02126277322479452,octopamine,intrinsic,FALSE,NA
-BANC,AN_FLA_SMP_2,C5,abdominal neurosecretory,4,0.024461784489075572,0.01834633836680668,dopamine,intrinsic,FALSE,NA
-BANC,EFFabg44,C5,abdominal neurosecretory,7,0.02390251657507084,0.01792688743130313,octopamine,efferent,FALSE,"dh44, lk"
-BANC,INXXX239,C5,abdominal neurosecretory,4,0.021699742616285857,0.01719892292244342,acetylcholine,intrinsic,FALSE,NA
-BANC,DNg33,C5,abdominal neurosecretory,2,0.0199463082744396,0.01442616012944298,acetylcholine,intrinsic,TRUE,NA
-BANC,CV1008,C5,abdominal neurosecretory,2,0.019486021855498307,0.015423284871353447,gaba,intrinsic,FALSE,NA
-BANC,AN_SMP_FLA_1,C5,abdominal neurosecretory,2,0.01942007353067402,0.013846382675540822,acetylcholine,intrinsic,FALSE,NA
-BANC,AN27X013,C5,abdominal neurosecretory,2,0.0187057033326928,0.017232106432951422,dopamine,intrinsic,FALSE,itp
-BANC,EFFabg42,C5,abdominal neurosecretory,2,0.015282063408393685,0.013610639986523555,octopamine,efferent,FALSE,NA
-BANC,INXXX158,C5,abdominal neurosecretory,4,0.014444622663068707,0.011696839513800208,gaba,intrinsic,FALSE,NA
-BANC,INXXX968_f,C5,abdominal neurosecretory,2,0.01376676540728966,0.00969358054694906,acetylcholine,intrinsic,FALSE,NA
-BANC,EFFabg39,C5,abdominal neurosecretory,4,0.013733103986935911,0.010254405613040703,octopamine,efferent,FALSE,NA
-BANC,INXXX265,C5,abdominal neurosecretory,4,0.01328716371698583,0.00867051377301043,gaba,intrinsic,FALSE,NA
-BANC,ab-PDF,C5,abdominal neurosecretory,10,0.013283491805836338,0.00890966777036689,octopamine,efferent,FALSE,NA
-BANC,EFFabg41,C5,abdominal neurosecretory,6,0.013029198180166958,0.008429336488273442,octopamine,efferent,FALSE,NA
-BANC,EFFabg95f,C5,abdominal neurosecretory,4,0.013028980895223665,0.01024780277214047,gaba,efferent,FALSE,NA
-BANC,INXXX221,C5,abdominal neurosecretory,2,0.012751468300475098,0.01067154975818322,octopamine,intrinsic,FALSE,NA
-BANC,AN_FLA_GNG_2,C5,abdominal neurosecretory,2,0.012693267319434539,0.009985033578269376,acetylcholine,intrinsic,FALSE,NA
-BANC,EFFabg45,C5,abdominal neurosecretory,4,0.012600104943273713,0.011758190582201837,octopamine,efferent,FALSE,NA
-BANC,INXXX385,C5,abdominal neurosecretory,2,0.01235000750438796,0.00973805402341096,gaba,intrinsic,FALSE,NA
-BANC,EFFabg40,C5,abdominal neurosecretory,7,0.012266539902730028,0.010589470833768681,serotonin,efferent,FALSE,NA
-BANC,INXXX183,C5,abdominal neurosecretory,2,0.011699382117571742,0.008776278595603672,gaba,intrinsic,FALSE,NA
-BANC,EFFabg47,C5,abdominal neurosecretory,4,0.011524170666369526,0.009202582573420912,acetylcholine,efferent,FALSE,"dh44, lk"
-BANC,INXXX302,C5,abdominal neurosecretory,2,0.01138848380423605,0.00793990865382175,acetylcholine,intrinsic,FALSE,NA
-BANC,MNad09,C5,abdominal neurosecretory,2,0.010353437849828149,0.008521563633416865,acetylcholine,efferent,FALSE,NA
-BANC,MNad53,C5,abdominal neurosecretory,2,0.010217832029199889,0.007653343577824847,gaba,efferent,FALSE,NA
-BANC,INXXX386,C5,abdominal neurosecretory,6,0.010105119299751665,0.008390463231447333,glutamate,intrinsic,FALSE,NA
-BANC,AN_multi_1,C5,abdominal neurosecretory,2,0.010043668333631383,0.007926727911144165,glutamate,intrinsic,FALSE,NA
-BANC,INXXX963_f,C5,abdominal neurosecretory,2,0.008751638580869622,0.007311945232176544,glutamate,intrinsic,FALSE,NA
-BANC,INXXX944_f,C5,abdominal neurosecretory,2,0.008613005413815317,0.007354256852990829,acetylcholine,intrinsic,FALSE,NA
-FAFB,DNg33,C5,abdominal neurosecretory,2,0.017908160197902874,0.01435752315673772,acetylcholine,intrinsic,TRUE,NA
+BANC,INXXX903_f,C5,abdominal neuroendocrine,2,0.05978108446466939,0.055374101655512195,acetylcholine,intrinsic,FALSE,NA
+BANC,AN09A005,C5,abdominal neuroendocrine,2,0.058266172468200934,0.054084362585255126,dopamine,intrinsic,FALSE,NA
+BANC,INXXX184,C5,abdominal neuroendocrine,2,0.055696393170384294,0.05086438405134164,acetylcholine,intrinsic,FALSE,NA
+BANC,AN_multi_124,C5,abdominal neuroendocrine,6,0.04696187295165863,0.04192842629358179,dopamine,intrinsic,FALSE,itp
+BANC,EFFabg49,C5,abdominal neuroendocrine,5,0.04145557358088929,0.02763706287245072,octopamine,efferent,FALSE,"dh44, lk"
+BANC,EFFabg48,C5,abdominal neuroendocrine,8,0.035232924823827005,0.030356160758142136,glutamate,efferent,FALSE,"dh44, lk"
+BANC,IN10B011,C5,abdominal neuroendocrine,4,0.03403124866151078,0.024496892667451746,acetylcholine,intrinsic,FALSE,NA
+BANC,AN_GNG_70,C5,abdominal neuroendocrine,2,0.032567654245992506,0.02283553004800637,acetylcholine,intrinsic,FALSE,NA
+BANC,AN_GNG_204,C5,abdominal neuroendocrine,2,0.029724162994219556,0.026955337848002386,dopamine,intrinsic,FALSE,NA
+BANC,EFFabg50,C5,abdominal neuroendocrine,2,0.02909066290157653,0.0240437722282739,octopamine,efferent,FALSE,NA
+BANC,IN05B013,C5,abdominal neuroendocrine,2,0.02853722043217464,0.023438751964143262,gaba,intrinsic,FALSE,NA
+BANC,EFFabg36,C5,abdominal neuroendocrine,8,0.026194382153923022,0.022368780012306713,octopamine,efferent,FALSE,"dh44, lk"
+BANC,EFFabg38,C5,abdominal neuroendocrine,7,0.025565717435021333,0.022671473695637438,octopamine,efferent,FALSE,"dh44, lk"
+BANC,INXXX926_f,C5,abdominal neuroendocrine,2,0.024898603040945183,0.02126277322479452,octopamine,intrinsic,FALSE,NA
+BANC,AN_FLA_SMP_2,C5,abdominal neuroendocrine,4,0.024461784489075572,0.01834633836680668,dopamine,intrinsic,FALSE,NA
+BANC,EFFabg44,C5,abdominal neuroendocrine,7,0.02390251657507084,0.01792688743130313,octopamine,efferent,FALSE,"dh44, lk"
+BANC,INXXX239,C5,abdominal neuroendocrine,4,0.021699742616285857,0.01719892292244342,acetylcholine,intrinsic,FALSE,NA
+BANC,DNg33,C5,abdominal neuroendocrine,2,0.0199463082744396,0.01442616012944298,acetylcholine,intrinsic,TRUE,NA
+BANC,CV1008,C5,abdominal neuroendocrine,2,0.019486021855498307,0.015423284871353447,gaba,intrinsic,FALSE,NA
+BANC,AN_SMP_FLA_1,C5,abdominal neuroendocrine,2,0.01942007353067402,0.013846382675540822,acetylcholine,intrinsic,FALSE,NA
+BANC,AN27X013,C5,abdominal neuroendocrine,2,0.0187057033326928,0.017232106432951422,dopamine,intrinsic,FALSE,itp
+BANC,EFFabg42,C5,abdominal neuroendocrine,2,0.015282063408393685,0.013610639986523555,octopamine,efferent,FALSE,NA
+BANC,INXXX158,C5,abdominal neuroendocrine,4,0.014444622663068707,0.011696839513800208,gaba,intrinsic,FALSE,NA
+BANC,INXXX968_f,C5,abdominal neuroendocrine,2,0.01376676540728966,0.00969358054694906,acetylcholine,intrinsic,FALSE,NA
+BANC,EFFabg39,C5,abdominal neuroendocrine,4,0.013733103986935911,0.010254405613040703,octopamine,efferent,FALSE,NA
+BANC,INXXX265,C5,abdominal neuroendocrine,4,0.01328716371698583,0.00867051377301043,gaba,intrinsic,FALSE,NA
+BANC,ab-PDF,C5,abdominal neuroendocrine,10,0.013283491805836338,0.00890966777036689,octopamine,efferent,FALSE,NA
+BANC,EFFabg41,C5,abdominal neuroendocrine,6,0.013029198180166958,0.008429336488273442,octopamine,efferent,FALSE,NA
+BANC,EFFabg95f,C5,abdominal neuroendocrine,4,0.013028980895223665,0.01024780277214047,gaba,efferent,FALSE,NA
+BANC,INXXX221,C5,abdominal neuroendocrine,2,0.012751468300475098,0.01067154975818322,octopamine,intrinsic,FALSE,NA
+BANC,AN_FLA_GNG_2,C5,abdominal neuroendocrine,2,0.012693267319434539,0.009985033578269376,acetylcholine,intrinsic,FALSE,NA
+BANC,EFFabg45,C5,abdominal neuroendocrine,4,0.012600104943273713,0.011758190582201837,octopamine,efferent,FALSE,NA
+BANC,INXXX385,C5,abdominal neuroendocrine,2,0.01235000750438796,0.00973805402341096,gaba,intrinsic,FALSE,NA
+BANC,EFFabg40,C5,abdominal neuroendocrine,7,0.012266539902730028,0.010589470833768681,serotonin,efferent,FALSE,NA
+BANC,INXXX183,C5,abdominal neuroendocrine,2,0.011699382117571742,0.008776278595603672,gaba,intrinsic,FALSE,NA
+BANC,EFFabg47,C5,abdominal neuroendocrine,4,0.011524170666369526,0.009202582573420912,acetylcholine,efferent,FALSE,"dh44, lk"
+BANC,INXXX302,C5,abdominal neuroendocrine,2,0.01138848380423605,0.00793990865382175,acetylcholine,intrinsic,FALSE,NA
+BANC,MNad09,C5,abdominal neuroendocrine,2,0.010353437849828149,0.008521563633416865,acetylcholine,efferent,FALSE,NA
+BANC,MNad53,C5,abdominal neuroendocrine,2,0.010217832029199889,0.007653343577824847,gaba,efferent,FALSE,NA
+BANC,INXXX386,C5,abdominal neuroendocrine,6,0.010105119299751665,0.008390463231447333,glutamate,intrinsic,FALSE,NA
+BANC,AN_multi_1,C5,abdominal neuroendocrine,2,0.010043668333631383,0.007926727911144165,glutamate,intrinsic,FALSE,NA
+BANC,INXXX963_f,C5,abdominal neuroendocrine,2,0.008751638580869622,0.007311945232176544,glutamate,intrinsic,FALSE,NA
+BANC,INXXX944_f,C5,abdominal neuroendocrine,2,0.008613005413815317,0.007354256852990829,acetylcholine,intrinsic,FALSE,NA
+FAFB,DNg33,C5,abdominal neuroendocrine,2,0.017908160197902874,0.01435752315673772,acetylcholine,intrinsic,TRUE,NA
 BANC,CB2748,C6,optic lobe intrinsic,4,0.15791996954986787,0.12636703478078515,NA,efferent,TRUE,"ccap, hug"
 BANC,SEZ_NSC_Hugin,C6,optic lobe intrinsic,4,0.10502490852744567,0.09663024167185554,serotonin,efferent,TRUE,hug
 BANC,OA-VUMa1,C6,optic lobe intrinsic,2,0.04792314095697632,0.018879781977077376,octopamine,intrinsic,TRUE,NA
@@ -1013,119 +1013,119 @@ FAFB,CB2517,C12,clock and insulin-producing,26,0.007247743304515049,0.0070751745
 FAFB,CB1372,C12,clock and insulin-producing,10,0.0070902530868831165,0.00659659747618219,acetylcholine,intrinsic,FALSE,NA
 FAFB,SLP068,C12,clock and insulin-producing,2,0.006835379054657368,0.006484541814333254,glutamate,intrinsic,FALSE,NA
 FAFB,CB2422,C12,clock and insulin-producing,4,0.006818638929024115,0.006524364169570701,acetylcholine,intrinsic,TRUE,NA
-BANC,l_NSC_CRZ,C13,pars lateralis neurosecretory,4,0.07969711198468972,0.06818166216163683,dopamine,efferent,TRUE,"crz, snpf"
-BANC,m_NSC_unknown,C13,pars lateralis neurosecretory,9,0.06855798494471703,0.06264113783391029,octopamine,efferent,TRUE,NA
-BANC,CB3687,C13,pars lateralis neurosecretory,2,0.03603955931894304,0.02610385151817346,serotonin,intrinsic,TRUE,NA
-BANC,l_NSC_DH31,C13,pars lateralis neurosecretory,5,0.030601240292661622,0.021550067868373636,dopamine,efferent,TRUE,dh31
-BANC,CB0288,C13,pars lateralis neurosecretory,4,0.029471616713014244,0.02481650450863292,acetylcholine,intrinsic,TRUE,NA
-BANC,DNg27,C13,pars lateralis neurosecretory,2,0.029203568968787105,0.01974687814278908,glutamate,intrinsic,TRUE,NA
-BANC,CB2280,C13,pars lateralis neurosecretory,3,0.02744188632867871,0.018033243507686914,glutamate,intrinsic,TRUE,NA
-BANC,CB3566,C13,pars lateralis neurosecretory,2,0.02718032811122678,0.02146912986743358,glutamate,intrinsic,FALSE,NA
-BANC,CB3527,C13,pars lateralis neurosecretory,2,0.02420841637248717,0.019153025516219918,dopamine,intrinsic,TRUE,NA
-BANC,CB1338,C13,pars lateralis neurosecretory,3,0.023996916320418577,0.022412207960450774,glutamate,intrinsic,TRUE,NA
-BANC,CB0993,C13,pars lateralis neurosecretory,3,0.023400838101054255,0.014347966472442304,glutamate,intrinsic,TRUE,NA
-BANC,CB3612,C13,pars lateralis neurosecretory,2,0.022251354824787545,0.016760679770388736,glutamate,intrinsic,FALSE,NA
-BANC,CB1049,C13,pars lateralis neurosecretory,7,0.021866681404109904,0.017683872367397144,serotonin,intrinsic,TRUE,NA
-BANC,SMP093,C13,pars lateralis neurosecretory,4,0.02054903852568834,0.017365389622304234,glutamate,intrinsic,TRUE,NA
-BANC,CB3713,C13,pars lateralis neurosecretory,2,0.02024332943723744,0.01645874386622198,gaba,intrinsic,TRUE,NA
-BANC,SMP746,C13,pars lateralis neurosecretory,4,0.01956068117727336,0.01716016091683882,serotonin,intrinsic,TRUE,NA
-BANC,CB1369,C13,pars lateralis neurosecretory,11,0.019041008830612792,0.016595910400709308,serotonin,intrinsic,TRUE,NA
-BANC,CB3270,C13,pars lateralis neurosecretory,2,0.018920080030678375,0.014577830860177096,dopamine,intrinsic,TRUE,NA
-BANC,CB1925,C13,pars lateralis neurosecretory,4,0.018191748346901317,0.014508182781119365,dopamine,intrinsic,TRUE,NA
-BANC,CB1951,C13,pars lateralis neurosecretory,6,0.017575170766001555,0.013526575481181571,dopamine,intrinsic,TRUE,NA
-BANC,EFFabg37,C13,pars lateralis neurosecretory,4,0.01729250625903958,0.012801657983472279,acetylcholine,efferent,FALSE,"dh44, lk"
-BANC,AN_multi_77,C13,pars lateralis neurosecretory,2,0.017106860620732318,0.010894423361803945,acetylcholine,intrinsic,FALSE,NA
-BANC,CB3627,C13,pars lateralis neurosecretory,3,0.016999870400770188,0.011484073743297586,dopamine,intrinsic,TRUE,NA
-BANC,CB3656,C13,pars lateralis neurosecretory,5,0.01677176277399246,0.01032109123467335,gaba,intrinsic,TRUE,NA
-BANC,CB3764,C13,pars lateralis neurosecretory,5,0.016464728700732723,0.013202851903644461,glutamate,intrinsic,FALSE,NA
-BANC,l_NSC_unknown,C13,pars lateralis neurosecretory,10,0.016430514594874473,0.011746007056682927,NA,efferent,TRUE,NA
-BANC,CB2490,C13,pars lateralis neurosecretory,3,0.016316947562781313,0.012107162621584545,dopamine,intrinsic,TRUE,NA
-BANC,CB1449,C13,pars lateralis neurosecretory,3,0.016168393667170683,0.012509858053344303,glutamate,intrinsic,TRUE,NA
-BANC,CB3156,C13,pars lateralis neurosecretory,5,0.016104706014731723,0.011503366040438662,gaba,intrinsic,TRUE,NA
-BANC,CB3696,C13,pars lateralis neurosecretory,4,0.01560938915522635,0.010909899063039191,dopamine,intrinsic,TRUE,NA
-BANC,AN_multi_92,C13,pars lateralis neurosecretory,2,0.015555214956347752,0.010574792045533195,acetylcholine,intrinsic,FALSE,NA
-BANC,SMP537,C13,pars lateralis neurosecretory,3,0.015470615586442816,0.013865291380674561,glutamate,intrinsic,FALSE,NA
-BANC,CB3529,C13,pars lateralis neurosecretory,3,0.015401599396860444,0.01125501138964431,serotonin,intrinsic,TRUE,NA
-BANC,CB3413,C13,pars lateralis neurosecretory,2,0.015313997013272346,0.011242708365904887,dopamine,intrinsic,FALSE,NA
-BANC,IN03B054,C13,pars lateralis neurosecretory,6,0.015209653774209408,0.01068656151520353,gaba,intrinsic,FALSE,NA
-BANC,CB1267,C13,pars lateralis neurosecretory,2,0.015173652755252936,0.009497951808615915,gaba,intrinsic,TRUE,NA
-BANC,CB1230,C13,pars lateralis neurosecretory,3,0.014705971402504502,0.011029478551878377,acetylcholine,intrinsic,TRUE,NA
-BANC,CB2588,C13,pars lateralis neurosecretory,7,0.014362392836198792,0.0118855320223408,acetylcholine,intrinsic,TRUE,NA
-BANC,CB3564,C13,pars lateralis neurosecretory,3,0.014024190017513136,0.010616438060967601,glutamate,intrinsic,FALSE,NA
-BANC,CB3312,C13,pars lateralis neurosecretory,7,0.014017602660939828,0.009734440062273697,dopamine,intrinsic,TRUE,NA
-BANC,CB1586,C13,pars lateralis neurosecretory,13,0.013711546895557923,0.010150109704905708,dopamine,intrinsic,TRUE,NA
-BANC,CB1011,C13,pars lateralis neurosecretory,9,0.013541081669815014,0.011917108495221155,glutamate,intrinsic,TRUE,NA
-BANC,CB0736,C13,pars lateralis neurosecretory,2,0.013345399662556753,0.010990487082572038,serotonin,intrinsic,FALSE,NA
-BANC,"SMP338,SMP534",C13,pars lateralis neurosecretory,4,0.013176180416586924,0.010950060358760314,glutamate,intrinsic,TRUE,NA
-BANC,SMP526,C13,pars lateralis neurosecretory,4,0.013155168173521406,0.010065131864975038,dopamine,intrinsic,FALSE,NA
-BANC,CB0270,C13,pars lateralis neurosecretory,3,0.012992416262902887,0.012992416262902887,serotonin,intrinsic,TRUE,NA
-BANC,CB3267,C13,pars lateralis neurosecretory,4,0.012852374216998318,0.008472831563206227,gaba,intrinsic,TRUE,NA
-BANC,CB1709,C13,pars lateralis neurosecretory,3,0.012599450540725097,0.01213280469104826,glutamate,intrinsic,FALSE,NA
-BANC,CB3485,C13,pars lateralis neurosecretory,2,0.012363383959977292,0.010429366358001325,acetylcholine,intrinsic,TRUE,NA
-BANC,CB0586,C13,pars lateralis neurosecretory,2,0.012206165274083691,0.00948887335348165,gaba,intrinsic,FALSE,NA
-BANC,SMP083,C13,pars lateralis neurosecretory,4,0.012200057088804466,0.01136508884980553,glutamate,intrinsic,FALSE,NA
-BANC,CB1718,C13,pars lateralis neurosecretory,3,0.012101804786350723,0.008141210828507363,gaba,intrinsic,FALSE,NA
-BANC,CB0032,C13,pars lateralis neurosecretory,2,0.011694382682136274,0.008654157780069265,dopamine,intrinsic,FALSE,NA
-BANC,CB3473,C13,pars lateralis neurosecretory,4,0.01152755771409672,0.007920001584938404,dopamine,intrinsic,TRUE,NA
-BANC,CB2809,C13,pars lateralis neurosecretory,2,0.011479448016440815,0.009125831233322541,glutamate,intrinsic,FALSE,NA
-BANC,CB0555,C13,pars lateralis neurosecretory,2,0.011477175610298328,0.009610007888328791,gaba,intrinsic,FALSE,NA
-BANC,CB2284,C13,pars lateralis neurosecretory,3,0.011213813509623074,0.007861230898464572,dopamine,intrinsic,FALSE,NA
-BANC,SMP540,C13,pars lateralis neurosecretory,5,0.010766818700114025,0.008181065583775847,glutamate,intrinsic,FALSE,asta
-BANC,CB0387,C13,pars lateralis neurosecretory,2,0.010454228112448852,0.008112857059905401,gaba,intrinsic,FALSE,NA
-BANC,CB3534,C13,pars lateralis neurosecretory,6,0.010192476785660577,0.008057588240130208,gaba,intrinsic,FALSE,NA
-BANC,CB1949,C13,pars lateralis neurosecretory,14,0.009923046943054674,0.007213144077569058,gaba,intrinsic,FALSE,NA
-BANC,CB3505,C13,pars lateralis neurosecretory,4,0.009743555454171287,0.007722013257164631,gaba,intrinsic,FALSE,NA
-BANC,CB3508,C13,pars lateralis neurosecretory,15,0.00862016604050867,0.008189157738483235,glutamate,intrinsic,FALSE,NA
-BANC,CB3626,C13,pars lateralis neurosecretory,5,0.008095598999831578,0.007193853756564824,glutamate,intrinsic,FALSE,NA
-FAFB,l_NSC_CRZ,C13,pars lateralis neurosecretory,6,0.07112298677736532,0.0637305614559491,serotonin,efferent,TRUE,"crz, snpf"
-FAFB,m_NSC_unknown,C13,pars lateralis neurosecretory,10,0.06814997224490202,0.056863328272735505,serotonin,efferent,TRUE,NA
-FAFB,CB0288,C13,pars lateralis neurosecretory,2,0.034254187083982895,0.03342085422350313,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0351,C13,pars lateralis neurosecretory,2,0.027156866233382204,0.02258303598303739,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0993,C13,pars lateralis neurosecretory,6,0.02325216312998115,0.021316324857934686,glutamate,intrinsic,TRUE,NA
-FAFB,l_NSC_DH31,C13,pars lateralis neurosecretory,6,0.02232113571930195,0.01888773001539127,acetylcholine,efferent,TRUE,dh31
-FAFB,CB2017,C13,pars lateralis neurosecretory,3,0.022058908115763453,0.021678590480939577,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB0270,C13,pars lateralis neurosecretory,2,0.02025429692442591,0.01796696915059493,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3529,C13,pars lateralis neurosecretory,3,0.01975710512254383,0.0178625963123431,acetylcholine,intrinsic,TRUE,NA
-FAFB,DNg27,C13,pars lateralis neurosecretory,2,0.019754779437498336,0.019645301380900985,glutamate,intrinsic,TRUE,NA
-FAFB,CB3270,C13,pars lateralis neurosecretory,3,0.019068523919127455,0.01690165313505349,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2280,C13,pars lateralis neurosecretory,2,0.018822063573143803,0.01813759994005646,glutamate,intrinsic,TRUE,NA
-FAFB,CB3713,C13,pars lateralis neurosecretory,2,0.017847441531496793,0.017772716576254767,gaba,intrinsic,TRUE,NA
-FAFB,CB3485,C13,pars lateralis neurosecretory,2,0.017500131822946005,0.017500131822946005,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1925,C13,pars lateralis neurosecretory,4,0.017025910269980148,0.015323532413888568,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1829,C13,pars lateralis neurosecretory,2,0.01681224850257958,0.015166795693527758,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB2080,C13,pars lateralis neurosecretory,9,0.016654571577272962,0.015486083000690874,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB3527,C13,pars lateralis neurosecretory,2,0.01650202631605091,0.01622485361983022,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2303,C13,pars lateralis neurosecretory,3,0.016181807111544082,0.015957057992571844,gaba,intrinsic,FALSE,NA
-FAFB,CB3656,C13,pars lateralis neurosecretory,2,0.015430974705042452,0.015430974705042452,gaba,intrinsic,TRUE,NA
-FAFB,CB1586,C13,pars lateralis neurosecretory,8,0.015339259364769955,0.014004931375616442,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1267,C13,pars lateralis neurosecretory,3,0.015273845360958127,0.015273845360958127,gaba,intrinsic,TRUE,NA
-FAFB,CB1369,C13,pars lateralis neurosecretory,8,0.01459052694038656,0.013257839278650738,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3156,C13,pars lateralis neurosecretory,3,0.014320531390675812,0.013987493112654254,gaba,intrinsic,TRUE,NA
-FAFB,CB3696,C13,pars lateralis neurosecretory,4,0.014030919521123515,0.01351508358230167,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB1643,C13,pars lateralis neurosecretory,2,0.01365306849884438,0.01346352767005937,glutamate,intrinsic,FALSE,NA
-FAFB,CB2588,C13,pars lateralis neurosecretory,4,0.012475471829926744,0.011810270773982562,acetylcholine,intrinsic,TRUE,NA
-FAFB,"SMP602,SMP094",C13,pars lateralis neurosecretory,4,0.011787836038241694,0.009985893876551438,glutamate,intrinsic,TRUE,NA
-FAFB,CL037,C13,pars lateralis neurosecretory,2,0.011506234462685384,0.010471473991624479,glutamate,intrinsic,FALSE,NA
-FAFB,CB1449,C13,pars lateralis neurosecretory,2,0.011000027144337966,0.010755334687764725,glutamate,intrinsic,TRUE,NA
-FAFB,CB1230,C13,pars lateralis neurosecretory,6,0.010829662364510335,0.010075122952307732,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB2843,C13,pars lateralis neurosecretory,2,0.01052343601440188,0.01024975404043881,glutamate,intrinsic,FALSE,NA
-FAFB,SMP509a,C13,pars lateralis neurosecretory,2,0.01018842194325361,0.009293507038302083,acetylcholine,intrinsic,FALSE,NA
-FAFB,"SMP338,SMP534",C13,pars lateralis neurosecretory,4,0.010047282863944705,0.009610096903123394,glutamate,intrinsic,TRUE,NA
-FAFB,CB0840,C13,pars lateralis neurosecretory,3,0.009742819453175724,0.008791637787146337,gaba,intrinsic,FALSE,NA
-FAFB,CB1951,C13,pars lateralis neurosecretory,6,0.009733105925541873,0.009733105925541873,acetylcholine,intrinsic,TRUE,NA
-FAFB,l_NSC_unknown,C13,pars lateralis neurosecretory,14,0.009162185089887413,0.008603646668683074,acetylcholine,efferent,TRUE,NA
-FAFB,CB3492,C13,pars lateralis neurosecretory,2,0.0091068771292451,0.009008800253602203,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB3312,C13,pars lateralis neurosecretory,5,0.009077138980172763,0.008967777609739642,acetylcholine,intrinsic,TRUE,NA
-FAFB,SMP746,C13,pars lateralis neurosecretory,4,0.009049420770385497,0.008864139098348392,glutamate,intrinsic,TRUE,NA
-FAFB,CB3267,C13,pars lateralis neurosecretory,4,0.008909795162637735,0.008405186284145499,glutamate,intrinsic,TRUE,NA
-FAFB,SMP344a,C13,pars lateralis neurosecretory,2,0.008850619210343223,0.008694689509590084,glutamate,intrinsic,FALSE,NA
-FAFB,CB3600,C13,pars lateralis neurosecretory,2,0.008707145358276741,0.008458490431990897,acetylcholine,intrinsic,FALSE,NA
-FAFB,SMP093,C13,pars lateralis neurosecretory,4,0.008454955847100524,0.00816975303079356,glutamate,intrinsic,TRUE,NA
-FAFB,CB3627,C13,pars lateralis neurosecretory,2,0.00829901461887832,0.008093192191262564,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB3473,C13,pars lateralis neurosecretory,2,0.008247546061105542,0.00811842587652661,acetylcholine,intrinsic,TRUE,NA
-FAFB,CB0453,C13,pars lateralis neurosecretory,2,0.007952936737458253,0.007150884312330423,glutamate,intrinsic,FALSE,NA
-FAFB,CB0985,C13,pars lateralis neurosecretory,2,0.007630246501273451,0.007329426366099512,acetylcholine,intrinsic,FALSE,NA
-FAFB,CB1390,C13,pars lateralis neurosecretory,2,0.007319111591926199,0.00702906094631058,acetylcholine,intrinsic,FALSE,NA
+BANC,l_NSC_CRZ,C13,pars lateralis neuroendocrine,4,0.07969711198468972,0.06818166216163683,dopamine,efferent,TRUE,"crz, snpf"
+BANC,m_NSC_unknown,C13,pars lateralis neuroendocrine,9,0.06855798494471703,0.06264113783391029,octopamine,efferent,TRUE,NA
+BANC,CB3687,C13,pars lateralis neuroendocrine,2,0.03603955931894304,0.02610385151817346,serotonin,intrinsic,TRUE,NA
+BANC,l_NSC_DH31,C13,pars lateralis neuroendocrine,5,0.030601240292661622,0.021550067868373636,dopamine,efferent,TRUE,dh31
+BANC,CB0288,C13,pars lateralis neuroendocrine,4,0.029471616713014244,0.02481650450863292,acetylcholine,intrinsic,TRUE,NA
+BANC,DNg27,C13,pars lateralis neuroendocrine,2,0.029203568968787105,0.01974687814278908,glutamate,intrinsic,TRUE,NA
+BANC,CB2280,C13,pars lateralis neuroendocrine,3,0.02744188632867871,0.018033243507686914,glutamate,intrinsic,TRUE,NA
+BANC,CB3566,C13,pars lateralis neuroendocrine,2,0.02718032811122678,0.02146912986743358,glutamate,intrinsic,FALSE,NA
+BANC,CB3527,C13,pars lateralis neuroendocrine,2,0.02420841637248717,0.019153025516219918,dopamine,intrinsic,TRUE,NA
+BANC,CB1338,C13,pars lateralis neuroendocrine,3,0.023996916320418577,0.022412207960450774,glutamate,intrinsic,TRUE,NA
+BANC,CB0993,C13,pars lateralis neuroendocrine,3,0.023400838101054255,0.014347966472442304,glutamate,intrinsic,TRUE,NA
+BANC,CB3612,C13,pars lateralis neuroendocrine,2,0.022251354824787545,0.016760679770388736,glutamate,intrinsic,FALSE,NA
+BANC,CB1049,C13,pars lateralis neuroendocrine,7,0.021866681404109904,0.017683872367397144,serotonin,intrinsic,TRUE,NA
+BANC,SMP093,C13,pars lateralis neuroendocrine,4,0.02054903852568834,0.017365389622304234,glutamate,intrinsic,TRUE,NA
+BANC,CB3713,C13,pars lateralis neuroendocrine,2,0.02024332943723744,0.01645874386622198,gaba,intrinsic,TRUE,NA
+BANC,SMP746,C13,pars lateralis neuroendocrine,4,0.01956068117727336,0.01716016091683882,serotonin,intrinsic,TRUE,NA
+BANC,CB1369,C13,pars lateralis neuroendocrine,11,0.019041008830612792,0.016595910400709308,serotonin,intrinsic,TRUE,NA
+BANC,CB3270,C13,pars lateralis neuroendocrine,2,0.018920080030678375,0.014577830860177096,dopamine,intrinsic,TRUE,NA
+BANC,CB1925,C13,pars lateralis neuroendocrine,4,0.018191748346901317,0.014508182781119365,dopamine,intrinsic,TRUE,NA
+BANC,CB1951,C13,pars lateralis neuroendocrine,6,0.017575170766001555,0.013526575481181571,dopamine,intrinsic,TRUE,NA
+BANC,EFFabg37,C13,pars lateralis neuroendocrine,4,0.01729250625903958,0.012801657983472279,acetylcholine,efferent,FALSE,"dh44, lk"
+BANC,AN_multi_77,C13,pars lateralis neuroendocrine,2,0.017106860620732318,0.010894423361803945,acetylcholine,intrinsic,FALSE,NA
+BANC,CB3627,C13,pars lateralis neuroendocrine,3,0.016999870400770188,0.011484073743297586,dopamine,intrinsic,TRUE,NA
+BANC,CB3656,C13,pars lateralis neuroendocrine,5,0.01677176277399246,0.01032109123467335,gaba,intrinsic,TRUE,NA
+BANC,CB3764,C13,pars lateralis neuroendocrine,5,0.016464728700732723,0.013202851903644461,glutamate,intrinsic,FALSE,NA
+BANC,l_NSC_unknown,C13,pars lateralis neuroendocrine,10,0.016430514594874473,0.011746007056682927,NA,efferent,TRUE,NA
+BANC,CB2490,C13,pars lateralis neuroendocrine,3,0.016316947562781313,0.012107162621584545,dopamine,intrinsic,TRUE,NA
+BANC,CB1449,C13,pars lateralis neuroendocrine,3,0.016168393667170683,0.012509858053344303,glutamate,intrinsic,TRUE,NA
+BANC,CB3156,C13,pars lateralis neuroendocrine,5,0.016104706014731723,0.011503366040438662,gaba,intrinsic,TRUE,NA
+BANC,CB3696,C13,pars lateralis neuroendocrine,4,0.01560938915522635,0.010909899063039191,dopamine,intrinsic,TRUE,NA
+BANC,AN_multi_92,C13,pars lateralis neuroendocrine,2,0.015555214956347752,0.010574792045533195,acetylcholine,intrinsic,FALSE,NA
+BANC,SMP537,C13,pars lateralis neuroendocrine,3,0.015470615586442816,0.013865291380674561,glutamate,intrinsic,FALSE,NA
+BANC,CB3529,C13,pars lateralis neuroendocrine,3,0.015401599396860444,0.01125501138964431,serotonin,intrinsic,TRUE,NA
+BANC,CB3413,C13,pars lateralis neuroendocrine,2,0.015313997013272346,0.011242708365904887,dopamine,intrinsic,FALSE,NA
+BANC,IN03B054,C13,pars lateralis neuroendocrine,6,0.015209653774209408,0.01068656151520353,gaba,intrinsic,FALSE,NA
+BANC,CB1267,C13,pars lateralis neuroendocrine,2,0.015173652755252936,0.009497951808615915,gaba,intrinsic,TRUE,NA
+BANC,CB1230,C13,pars lateralis neuroendocrine,3,0.014705971402504502,0.011029478551878377,acetylcholine,intrinsic,TRUE,NA
+BANC,CB2588,C13,pars lateralis neuroendocrine,7,0.014362392836198792,0.0118855320223408,acetylcholine,intrinsic,TRUE,NA
+BANC,CB3564,C13,pars lateralis neuroendocrine,3,0.014024190017513136,0.010616438060967601,glutamate,intrinsic,FALSE,NA
+BANC,CB3312,C13,pars lateralis neuroendocrine,7,0.014017602660939828,0.009734440062273697,dopamine,intrinsic,TRUE,NA
+BANC,CB1586,C13,pars lateralis neuroendocrine,13,0.013711546895557923,0.010150109704905708,dopamine,intrinsic,TRUE,NA
+BANC,CB1011,C13,pars lateralis neuroendocrine,9,0.013541081669815014,0.011917108495221155,glutamate,intrinsic,TRUE,NA
+BANC,CB0736,C13,pars lateralis neuroendocrine,2,0.013345399662556753,0.010990487082572038,serotonin,intrinsic,FALSE,NA
+BANC,"SMP338,SMP534",C13,pars lateralis neuroendocrine,4,0.013176180416586924,0.010950060358760314,glutamate,intrinsic,TRUE,NA
+BANC,SMP526,C13,pars lateralis neuroendocrine,4,0.013155168173521406,0.010065131864975038,dopamine,intrinsic,FALSE,NA
+BANC,CB0270,C13,pars lateralis neuroendocrine,3,0.012992416262902887,0.012992416262902887,serotonin,intrinsic,TRUE,NA
+BANC,CB3267,C13,pars lateralis neuroendocrine,4,0.012852374216998318,0.008472831563206227,gaba,intrinsic,TRUE,NA
+BANC,CB1709,C13,pars lateralis neuroendocrine,3,0.012599450540725097,0.01213280469104826,glutamate,intrinsic,FALSE,NA
+BANC,CB3485,C13,pars lateralis neuroendocrine,2,0.012363383959977292,0.010429366358001325,acetylcholine,intrinsic,TRUE,NA
+BANC,CB0586,C13,pars lateralis neuroendocrine,2,0.012206165274083691,0.00948887335348165,gaba,intrinsic,FALSE,NA
+BANC,SMP083,C13,pars lateralis neuroendocrine,4,0.012200057088804466,0.01136508884980553,glutamate,intrinsic,FALSE,NA
+BANC,CB1718,C13,pars lateralis neuroendocrine,3,0.012101804786350723,0.008141210828507363,gaba,intrinsic,FALSE,NA
+BANC,CB0032,C13,pars lateralis neuroendocrine,2,0.011694382682136274,0.008654157780069265,dopamine,intrinsic,FALSE,NA
+BANC,CB3473,C13,pars lateralis neuroendocrine,4,0.01152755771409672,0.007920001584938404,dopamine,intrinsic,TRUE,NA
+BANC,CB2809,C13,pars lateralis neuroendocrine,2,0.011479448016440815,0.009125831233322541,glutamate,intrinsic,FALSE,NA
+BANC,CB0555,C13,pars lateralis neuroendocrine,2,0.011477175610298328,0.009610007888328791,gaba,intrinsic,FALSE,NA
+BANC,CB2284,C13,pars lateralis neuroendocrine,3,0.011213813509623074,0.007861230898464572,dopamine,intrinsic,FALSE,NA
+BANC,SMP540,C13,pars lateralis neuroendocrine,5,0.010766818700114025,0.008181065583775847,glutamate,intrinsic,FALSE,asta
+BANC,CB0387,C13,pars lateralis neuroendocrine,2,0.010454228112448852,0.008112857059905401,gaba,intrinsic,FALSE,NA
+BANC,CB3534,C13,pars lateralis neuroendocrine,6,0.010192476785660577,0.008057588240130208,gaba,intrinsic,FALSE,NA
+BANC,CB1949,C13,pars lateralis neuroendocrine,14,0.009923046943054674,0.007213144077569058,gaba,intrinsic,FALSE,NA
+BANC,CB3505,C13,pars lateralis neuroendocrine,4,0.009743555454171287,0.007722013257164631,gaba,intrinsic,FALSE,NA
+BANC,CB3508,C13,pars lateralis neuroendocrine,15,0.00862016604050867,0.008189157738483235,glutamate,intrinsic,FALSE,NA
+BANC,CB3626,C13,pars lateralis neuroendocrine,5,0.008095598999831578,0.007193853756564824,glutamate,intrinsic,FALSE,NA
+FAFB,l_NSC_CRZ,C13,pars lateralis neuroendocrine,6,0.07112298677736532,0.0637305614559491,serotonin,efferent,TRUE,"crz, snpf"
+FAFB,m_NSC_unknown,C13,pars lateralis neuroendocrine,10,0.06814997224490202,0.056863328272735505,serotonin,efferent,TRUE,NA
+FAFB,CB0288,C13,pars lateralis neuroendocrine,2,0.034254187083982895,0.03342085422350313,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0351,C13,pars lateralis neuroendocrine,2,0.027156866233382204,0.02258303598303739,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0993,C13,pars lateralis neuroendocrine,6,0.02325216312998115,0.021316324857934686,glutamate,intrinsic,TRUE,NA
+FAFB,l_NSC_DH31,C13,pars lateralis neuroendocrine,6,0.02232113571930195,0.01888773001539127,acetylcholine,efferent,TRUE,dh31
+FAFB,CB2017,C13,pars lateralis neuroendocrine,3,0.022058908115763453,0.021678590480939577,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB0270,C13,pars lateralis neuroendocrine,2,0.02025429692442591,0.01796696915059493,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3529,C13,pars lateralis neuroendocrine,3,0.01975710512254383,0.0178625963123431,acetylcholine,intrinsic,TRUE,NA
+FAFB,DNg27,C13,pars lateralis neuroendocrine,2,0.019754779437498336,0.019645301380900985,glutamate,intrinsic,TRUE,NA
+FAFB,CB3270,C13,pars lateralis neuroendocrine,3,0.019068523919127455,0.01690165313505349,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2280,C13,pars lateralis neuroendocrine,2,0.018822063573143803,0.01813759994005646,glutamate,intrinsic,TRUE,NA
+FAFB,CB3713,C13,pars lateralis neuroendocrine,2,0.017847441531496793,0.017772716576254767,gaba,intrinsic,TRUE,NA
+FAFB,CB3485,C13,pars lateralis neuroendocrine,2,0.017500131822946005,0.017500131822946005,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1925,C13,pars lateralis neuroendocrine,4,0.017025910269980148,0.015323532413888568,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1829,C13,pars lateralis neuroendocrine,2,0.01681224850257958,0.015166795693527758,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB2080,C13,pars lateralis neuroendocrine,9,0.016654571577272962,0.015486083000690874,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB3527,C13,pars lateralis neuroendocrine,2,0.01650202631605091,0.01622485361983022,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2303,C13,pars lateralis neuroendocrine,3,0.016181807111544082,0.015957057992571844,gaba,intrinsic,FALSE,NA
+FAFB,CB3656,C13,pars lateralis neuroendocrine,2,0.015430974705042452,0.015430974705042452,gaba,intrinsic,TRUE,NA
+FAFB,CB1586,C13,pars lateralis neuroendocrine,8,0.015339259364769955,0.014004931375616442,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1267,C13,pars lateralis neuroendocrine,3,0.015273845360958127,0.015273845360958127,gaba,intrinsic,TRUE,NA
+FAFB,CB1369,C13,pars lateralis neuroendocrine,8,0.01459052694038656,0.013257839278650738,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3156,C13,pars lateralis neuroendocrine,3,0.014320531390675812,0.013987493112654254,gaba,intrinsic,TRUE,NA
+FAFB,CB3696,C13,pars lateralis neuroendocrine,4,0.014030919521123515,0.01351508358230167,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB1643,C13,pars lateralis neuroendocrine,2,0.01365306849884438,0.01346352767005937,glutamate,intrinsic,FALSE,NA
+FAFB,CB2588,C13,pars lateralis neuroendocrine,4,0.012475471829926744,0.011810270773982562,acetylcholine,intrinsic,TRUE,NA
+FAFB,"SMP602,SMP094",C13,pars lateralis neuroendocrine,4,0.011787836038241694,0.009985893876551438,glutamate,intrinsic,TRUE,NA
+FAFB,CL037,C13,pars lateralis neuroendocrine,2,0.011506234462685384,0.010471473991624479,glutamate,intrinsic,FALSE,NA
+FAFB,CB1449,C13,pars lateralis neuroendocrine,2,0.011000027144337966,0.010755334687764725,glutamate,intrinsic,TRUE,NA
+FAFB,CB1230,C13,pars lateralis neuroendocrine,6,0.010829662364510335,0.010075122952307732,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB2843,C13,pars lateralis neuroendocrine,2,0.01052343601440188,0.01024975404043881,glutamate,intrinsic,FALSE,NA
+FAFB,SMP509a,C13,pars lateralis neuroendocrine,2,0.01018842194325361,0.009293507038302083,acetylcholine,intrinsic,FALSE,NA
+FAFB,"SMP338,SMP534",C13,pars lateralis neuroendocrine,4,0.010047282863944705,0.009610096903123394,glutamate,intrinsic,TRUE,NA
+FAFB,CB0840,C13,pars lateralis neuroendocrine,3,0.009742819453175724,0.008791637787146337,gaba,intrinsic,FALSE,NA
+FAFB,CB1951,C13,pars lateralis neuroendocrine,6,0.009733105925541873,0.009733105925541873,acetylcholine,intrinsic,TRUE,NA
+FAFB,l_NSC_unknown,C13,pars lateralis neuroendocrine,14,0.009162185089887413,0.008603646668683074,acetylcholine,efferent,TRUE,NA
+FAFB,CB3492,C13,pars lateralis neuroendocrine,2,0.0091068771292451,0.009008800253602203,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB3312,C13,pars lateralis neuroendocrine,5,0.009077138980172763,0.008967777609739642,acetylcholine,intrinsic,TRUE,NA
+FAFB,SMP746,C13,pars lateralis neuroendocrine,4,0.009049420770385497,0.008864139098348392,glutamate,intrinsic,TRUE,NA
+FAFB,CB3267,C13,pars lateralis neuroendocrine,4,0.008909795162637735,0.008405186284145499,glutamate,intrinsic,TRUE,NA
+FAFB,SMP344a,C13,pars lateralis neuroendocrine,2,0.008850619210343223,0.008694689509590084,glutamate,intrinsic,FALSE,NA
+FAFB,CB3600,C13,pars lateralis neuroendocrine,2,0.008707145358276741,0.008458490431990897,acetylcholine,intrinsic,FALSE,NA
+FAFB,SMP093,C13,pars lateralis neuroendocrine,4,0.008454955847100524,0.00816975303079356,glutamate,intrinsic,TRUE,NA
+FAFB,CB3627,C13,pars lateralis neuroendocrine,2,0.00829901461887832,0.008093192191262564,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB3473,C13,pars lateralis neuroendocrine,2,0.008247546061105542,0.00811842587652661,acetylcholine,intrinsic,TRUE,NA
+FAFB,CB0453,C13,pars lateralis neuroendocrine,2,0.007952936737458253,0.007150884312330423,glutamate,intrinsic,FALSE,NA
+FAFB,CB0985,C13,pars lateralis neuroendocrine,2,0.007630246501273451,0.007329426366099512,acetylcholine,intrinsic,FALSE,NA
+FAFB,CB1390,C13,pars lateralis neuroendocrine,2,0.007319111591926199,0.00702906094631058,acetylcholine,intrinsic,FALSE,NA
 BANC,l-LNv,C14,accessory medulla clock,6,0.06392471531297345,0.05777310520037371,glutamate,intrinsic,TRUE,"npf, pdf"
 BANC,DN1a,C14,accessory medulla clock,4,0.035896363655494215,0.028946375149106588,glutamate,intrinsic,TRUE,"ccha1, dh44"
 BANC,auto:aMe1,C14,accessory medulla clock,2,0.030228902975918938,0.02735839507139358,acetylcholine,intrinsic,FALSE,NA

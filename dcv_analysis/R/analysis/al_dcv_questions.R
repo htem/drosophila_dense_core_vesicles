@@ -41,6 +41,7 @@
 #   Rscript R/analysis/al_dcv_questions.R
 # Writes, under data/derived/al/: al_dcv_neuron_density.csv, al_presyn_coverage.csv,
 #   al_pn_rn_dcv_synapse.csv, al_ln_glomerulus_dcv.csv.
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 source("R/startup/load_light.R")
 source("R/figures/segregation_constants.R")
@@ -106,7 +107,7 @@ fa <- fafb.meta %>% dplyr::filter(cell_class %in% AL_CLASSES) %>%
 # ---- AL presynapses of every class, FAFB ------------------------------------------------------------
 cls_map  <- stats::setNames(.class_of(fafb.meta$cell_class), as.character(fafb.meta$root_783))
 glom_map <- stats::setNames(fa$glomerulus, fa$id)
-syn_all <- arrow::open_dataset(SYN_PATH) %>% dplyr::filter(pre %in% fa$id) %>%
+syn_all <- arrow::open_dataset(pinned_input(SYN_PATH)) %>% dplyr::filter(pre %in% fa$id) %>%
   dplyr::select(pre, post, x, y, z, neuropil) %>% dplyr::collect()
 dcv <- arrow::open_dataset(cell_dcv_path()) %>% dplyr::filter(root_783 %in% fa$id) %>%
   dplyr::select(root_783, x, y, z) %>% dplyr::collect()

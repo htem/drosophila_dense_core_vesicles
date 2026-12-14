@@ -49,11 +49,9 @@ NEC_NE    <- c("visceral_circulatory", "ascending_visceral_circulatory")
 NEC_MIN_SYN  <- 5
 NEC_MIN_CELLS <- 2      # a type needs >= 2 scored neurons to have a mean profile worth embedding
 # Saved height. The ~60 type labels need the height to clear each other (repel settings alone are
-# inert), and the page has the headroom. (a) is computed on O2 (the laptop table gives 57
-# types, the O2 pin 58), and the laptop draws it with .nec_save_direct().
-NEC_H <- 6.4   # (a) is drawn from the O2 pin embedding, so both
-# both heights rise together and the extra height clears the (a) labels; (b) matches (a).
-NEC_H_B <- NEC_H
+# inert), and the page has the headroom.
+NEC_H <- 6.4
+NEC_H_B <- NEC_H   # one height, so the pair's x axes align
 
 .nec_ann <- function() {
   banc.meta.all %>%
@@ -66,7 +64,7 @@ NEC_H_B <- NEC_H
 .nec_direct <- function(ann) {
   ne_ids <- ann$root_id[ann$super_class %in% NEC_NE]
   tg <- ann %>% filter(.data$super_class %in% NEC_NE)
-  e <- arrow::open_dataset(NEC_EDGES, format = "arrow") %>%
+  e <- arrow::open_dataset(pinned_input(NEC_EDGES), format = "arrow") %>%
     dplyr::select(pre, post, count) %>% filter(count >= NEC_MIN_SYN) %>% collect() %>%
     mutate(pre = as.character(pre), post = as.character(post)) %>%
     filter(.data$post %in% tg$root_id)
@@ -193,18 +191,16 @@ NEC_H_B <- NEC_H
           panel.grid.major = element_blank())
 }
 
-# (a), split out so it can be drawn from an embedding computed on the O2 pin: an O2 job saves
-# ud, ann and Md to an rds and the laptop draws it (the laptop's own table gives 57 types, the pin 58). The repel run is
-# capped at 20,000 iterations so it ends before max.time and the layout is reproducible (a run cut by the
-# 30 s clock differs every time). The nudges pull labels that ggrepel leaves on a marker or touching a neighbour
-# (e.g. EFFabg36, EFFabg42/45/50, EFFabg46 near MNad07).
-NEC_NUDGE_A <- list(EFFabg42 = c(0.12, 0), EFFabg43 = c(0.02, -0.04), EFFabg50 = c(-0.02, -0.08), EFFabg37 = c(-0.02, 0),
-                    EFFabg45 = c(0, -0.035), MNad07 = c(0.02, -0.01))
+# (a), split out so the labels can be adjusted without refitting the embedding. The repel run is capped at
+# 20,000 iterations so it ends before max.time and the layout is reproducible (a run cut by the 30 s clock
+# differs every time). The nudges pull labels that ggrepel leaves on a marker or touching a neighbour.
+NEC_NUDGE_A <- list(EFFabg37 = c(-0.02, 0), EN00B008_T1 = c(-0.09, -0.005), EFFabg40 = c(0.02, 0.02), EFFabg50 = c(-0.02, -0.04),
+                    m_NSC_DILP = c(0.09, 0.005), m_NSC_DH44 = c(-0.05, -0.01), l_NSC_DH31 = c(0.06, 0.01), EFFabg46 = c(0.03, 0.01))
 NEC_REPEL_A <- list(force = 6, box_pad = 0.3, seed = 7, max_iter = 20000)
 .nec_save_direct <- function(ud, ann, Md, n_before, n_dropped, w, nudge = NEC_NUDGE_A, repel = NEC_REPEL_A) {
   save_panel(.nec_panel(ud, ann, "Co-control by direct input",
                           # one line at the 7 pt axis-title size (house ladder): the type count is in the subtitle
-                          "cosine on partner-type input shares",
+                          "cosine on partner-type input fractions",
                           note = sprintf(paste(
                             "%d endocrine cell types by %d partner types, %.1f%% of cells filled,",
                             "median %d partner types each. %s THE MATRIX IS SPARSE: %.0f%% of type",
@@ -268,9 +264,8 @@ build_neuroendocrine_cocontrol <- function(slot_in = PAGE_W / 2) {
 
   # save width: (slot - 8 pt tag gutter) / 0.625, so the panel is not shrunk at placement
   w <- (slot_in - 8 / 72) / 0.625
-  # (a) is drawn from the O2 pin embedding, not rebuilt on the laptop: the laptop's table has 57 types x 566 partners
-  # from 4,104 edges against the O2 pin's 58 x 567 from 4,107 (bare name ENXXX is the type lost), which would move
-  # cocontrol_direct_types and redraw the UMAP.
+  # (a) depends on the edgelist build: on the paper's file (pinned in data/sources/data_sources.csv) the matrix is
+  # 57 types x 566 partner types.
   if (!is.null(ud)) .nec_save_direct(ud, ann, Md, .n_before, .n_dropped, w)
   if (!is.null(ui))
     save_panel(.nec_panel(ui, ann, "Co-control by sensory influence",

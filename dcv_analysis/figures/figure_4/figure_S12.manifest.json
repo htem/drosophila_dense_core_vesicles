@@ -1,14 +1,14 @@
 {
  "page": "figures/figure_4/figure_S12",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-12-06T20:52:09",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4_supplement_afferent()'",
+ "builder_body_md5": "a1158600e4911c3e8dc4af822964e079",
+ "written": "2026-12-14T00:04:16",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_1/links/cell_dcv_sensory_examples_banc_main.pdf": "719323ae9d2953fb1d73aebf1057ad7a",
-  "figures/figure_5/links/afferent_wiring_inputs_banc_main.pdf": "e729f92a4baba0ce9a2689f311c4fb52",
-  "figures/figure_5/links/afferent_wiring_targets_fafb_main.pdf": "59c8856971691d985e18b4b6a190add8",
-  "figures/figure_5/links/afferent_wiring_inputs_fafb_main.pdf": "2ab2eee9457f527ba80d97c92ca00f36"
+  "figures/figure_1/links/cell_dcv_sensory_examples_banc_main.pdf": "e005ce63d9fede7c9baad5fae3819cc8",
+  "figures/figure_5/links/afferent_wiring_inputs_banc_main.pdf": "473e4bf2fadfec7abaec9a73c9e07f9e",
+  "figures/figure_5/links/afferent_wiring_targets_fafb_main.pdf": "6b9aae5ce1aabd284f6ea79a2aed80cf",
+  "figures/figure_5/links/afferent_wiring_inputs_fafb_main.pdf": "dcc5f54c6938af2634fd805141a1e255"
  },
  "slot_check": {
   "afferent_wiring_inputs_banc": "declared 2.283 in, placed 2.283 in",

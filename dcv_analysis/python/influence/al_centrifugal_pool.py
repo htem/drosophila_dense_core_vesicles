@@ -27,6 +27,7 @@ import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from influence import influence_common as ic
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 B = ic.B
 OUT = B + "data/derived/influence/al_neuromod_centrifugal_pool.csv"
@@ -44,7 +45,7 @@ def build_pool():
     rich_table = pd.read_csv(B + "data/derived/dcv_appearance/fafb_celltype_rich.csv")
     rich_types = set(rich_table[rich_table.rich.astype(str).str.lower().isin(["true", "1", "yes"])].cell_type.astype(str))
 
-    edges = pd.read_feather(B + "data/fafb/fafb_783_simple_edgelist.feather", columns=["pre", "post", "count"])
+    edges = pd.read_feather(pinned_input(B + "data/fafb/fafb_783_simple_edgelist.feather"), columns=["pre", "post", "count"])
     edges = edges[edges["count"] >= MIN_EDGE_SYNAPSES]
     meta = pd.read_csv(B + "data/fafb/fafb_783_meta_np.csv", low_memory=False,
                        usecols=["fafb_id", "cell_type", "cell_class"])

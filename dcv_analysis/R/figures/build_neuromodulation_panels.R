@@ -73,7 +73,8 @@ save_panel(build_f7st_margin(),         "f7st_margin",    (P*4.5/12 - GUT)/K, 4.
 # rank departure, one asset, full width), the MIP row and glomeruli marked on it. Row 3: the time constant (7/12) and
 # the on-path shares (5/12). Row 4: the other settings (8/12) and the input specificity of the BANC groups (4/12).
 save_panel(build_f7sd_rejections(),     "f7sd_rejections", (P*5/7 - GUT)/K, 3.2, fig = M, h_main = 1.5/K)
-save_panel(build_f7al_realloc_pair(),   "f7al_realloc",    (P - GUT)/K, 6.0, fig = M, h_main = 3.5/K); f7al_realloc_sidecar()
+# 3.3/K: the heatmap's keys sit just under it (F7RA_KEY_LIFT_PT), so the asset is 0.2 in shorter on the page at the same plot height
+save_panel(build_f7al_realloc_pair(),   "f7al_realloc",    (P - GUT)/K, 6.0, fig = M, h_main = 3.3/K); f7al_realloc_sidecar()
 # the class side bar takes its key from the heatmap above it (bar_bottom: no class key, a short colour bar)
 save_panel(build_f7al_flavour(knob = "tau", bar_bottom = TRUE), "f7al_flavour", (P*7/12 - GUT)/K, 3.3, fig = M, h_main = 1.95/K)
 save_panel(build_f7op_offpath(),        "f7op_offpath",    (P*5/12 - GUT)/K, 3.4, fig = M, h_main = 1.95/K); f7op_sidecar()

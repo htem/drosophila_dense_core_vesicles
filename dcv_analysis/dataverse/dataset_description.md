@@ -18,5 +18,5 @@ Files over the 46.6 GB per-file limit are split into numbered parts (_part01, ..
 <br>
 <b>Identifiers.</b> Neurons are root ids (v783 in FAFB, v888 in BANC). Read ids as text or unsigned 64-bit integers, never as doubles.<br>
 <b>EM.</b> Not re-hosted. BANC: BossDB, doi:10.60533/boss-2025-941r. FAFB: BossDB (project flywire); Zheng, Lauritzen et al. 2018, CC BY-NC 4.0. FAFB positions are in FlyWire space (FAFB14.1).<br>
-<b>Code.</b> Analysis code: github.com/htem/drosophila_dense_core_vesicles. DCV detector package: dcvdetect, doi:10.5281/zenodo.24693671.<br>
+<b>Code.</b> Analysis code: github.com/htem/drosophila_dense_core_vesicles. DCV detector package: dcvdetect, doi:10.5281/zenodo.24693670.<br>
 <b>Related.</b> BANC connectome: Harvard Dataverse doi:10.7910/DVN/7WTH1N. FAFB connectome: FlyWire Codex, https://codex.flywire.ai.

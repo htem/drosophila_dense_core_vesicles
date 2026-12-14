@@ -172,7 +172,7 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
     ggplot2::scale_colour_manual(values = sc_cols, guide = "none") +
     scale_fill_paper_seq(trans = "sqrt", limits = c(0, NA),
                          breaks = c(0.05, 0.25, 0.75), labels = scales::percent_format(accuracy = 1),
-                         name = "share of input", guide = guide_house_bar()) +   # house 0.6 in bar, title left
+                         name = "fraction of input", guide = guide_house_bar()) +   # house 0.6 in bar, title left
     ggplot2::labs(x = "visceral / circulatory cell types", y = NULL) +
     # Column names on, at 5.5 pt printed: the 52-column pitch at full width is ~8 pt, so they clear, and at 6 pt
     # the 20 row names overprint; the panel's height holds the 5.5 pt rows.
@@ -197,7 +197,7 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
       subtitle = sprintf(paste(
         "Rows: the %d AN/DN cell types supplying at least %.0f%% of the input of %d or more of the %d VC types",
         "together they carry a median %.0f%% of a VC type's AN/DN input.",
-        "Columns: every VC type, by total AN/DN share. Fill, share of the column's input synapses (connections",
+        "Columns: every VC type, by total AN/DN fraction. Fill, fraction of the column's input synapses (connections",
         ">= 5 synapses). Bold, DCV-rich types. The types drawn in the circuit vignettes of Figure 4 are %s."),
         nrow(x$rows), 100 * x$min_share, x$min_vc, x$n_vc, 100 * x$carried_median,
         paste(intersect(VC_VIGNETTES, x$rows$pre), collapse = ", ")))

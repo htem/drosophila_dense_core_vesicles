@@ -52,6 +52,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 from scipy.stats import wilcoxon
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # the NP-only FAFB table: env A5_DET (O2 script npdcv/run_all.sh passes np_dcv_table("fafb"), the triage NP-DCV call), else the
@@ -423,7 +424,7 @@ def load(ids):
         t["root_783"] = t.root_783.astype("category")
         t.to_parquet(cache)
     print(f"detections {len(t):,} ({time.time()-t0:.0f}s)", flush=True)
-    s = ds.dataset(SYN).to_table(columns=["pre", "post", "x", "y", "z"],
+    s = ds.dataset(pinned_input(SYN)).to_table(columns=["pre", "post", "x", "y", "z"],
                                  filter=pc.field("pre").isin(ids) | pc.field("post").isin(ids)).to_pandas()
     print(f"synapse rows {len(s):,} ({time.time()-t0:.0f}s)", flush=True)
     xyz = ["x", "y", "z"]

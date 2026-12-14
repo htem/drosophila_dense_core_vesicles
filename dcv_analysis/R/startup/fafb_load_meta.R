@@ -533,7 +533,7 @@ message("FAFB fafb.ct.meta: ", nrow(fafb.ct.meta), " cell types with known pepti
 # Simple edgelist: local cache, else stream from GCS and cache (NULL if both fail)
 fafb.edgelist.path <- file.path(local_data_root, "fafb", "fafb_783_simple_edgelist.feather")
 if (file.exists(fafb.edgelist.path)) {
-  fafb.edgelist <- arrow::read_feather(fafb.edgelist.path)
+  fafb.edgelist <- arrow::read_feather(pinned_input(fafb.edgelist.path))
   message("FAFB edgelist loaded from local cache (n = ", nrow(fafb.edgelist), " connections)")
 } else {
   tryCatch({

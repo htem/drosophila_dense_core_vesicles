@@ -516,7 +516,8 @@ influence_cluster_effector_matrix <- function(mode = "log", total = FALSE) {
 .hx_col_group_labels <- function(cl, grp, pt = HOUSE_PT$dense) {
   g <- unname(grp[cl]); g[is.na(g)] <- "other"
   r <- rle(g); end <- cumsum(r$lengths); start <- end - r$lengths + 1
-  lab <- gsub("_", " ", r$values)
+  # Display only: the effector class key stays `neurosecretory` (settings/paper_colours.csv); the paper writes "neuroendocrine".
+  lab <- sub("^neurosecretory$", "neuroendocrine", gsub("_", " ", r$values))
   d <- data.frame(lab = lab, x0 = start - 0.45, x1 = end + 0.45, xm = (start + end) / 2)
   # pitch in column units: the printed matrix width is unknown here, so it is taken from the slot
   # (full width less the row-name and strip allowance the caller already measured, ~0.8 of the slot)

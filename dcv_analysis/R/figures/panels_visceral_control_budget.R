@@ -2,7 +2,7 @@
 #### The visceral-control ANs/DNs, output and input budgets        ####
 ########################################################################
 # Stacked bars of the ANs/DNs in the visceral-control cluster: the proportion of direct output they give to
-# brain / nerve-cord efferent neurons (colour by region, chunk by cell type), and their input budget, coloured
+# brain / nerve cord efferent neurons (colour by region, chunk by cell type), and their input budget, coloured
 # and grouped the same way.
 #
 # Which cluster: a "super cluster" in the BANC metadata, not a connectivity-UMAP cluster.
@@ -49,13 +49,13 @@ vcb_members <- function() {
   m
 }
 
-#' Budget of one direction, as a share per cell type.
+#' Budget of one direction, as a fraction per cell type.
 #'
 #' `dir` is "out" (the members are PRE) or "in" (the members are post). The classification of the
-#' partner is the same in both: brain efferent, nerve-cord efferent, or neither.
+#' partner is the same in both: brain efferent, nerve cord efferent, or neither.
 .vcb_budget <- function(mem, dir = c("out", "in"), scheme = c("efferent", "sensory")) {
   dir <- match.arg(dir); scheme <- match.arg(scheme)
-  e <- arrow::open_dataset(.vcb_need(VCB_EDGES, "it ships with the repo's BANC cache"),
+  e <- arrow::open_dataset(pinned_input(.vcb_need(VCB_EDGES, "python3 python/fetch/fetch_data.py fetches it")),
                            format = "arrow")
   ids <- unique(mem$root_id)
   self <- if (dir == "out") "pre" else "post"; other <- if (dir == "out") "post" else "pre"
@@ -79,12 +79,12 @@ vcb_members <- function() {
       # This is only meaningful on banc.meta.all (see the note above).
       is.na(.data$super_class) ~ "unclassified",
       .data$super_class %in% "sensory" & .data$banc_region %in% "ventral_nerve_cord" ~
-        "nerve-cord sensory",
+        "nerve cord sensory",
       .data$super_class %in% "sensory" ~ "brain sensory",
       TRUE ~ "not sensory") else dplyr::case_when(
       is.na(.data$super_class) ~ "unclassified",
       .data$super_class %in% VCB_EFF & .data$banc_region %in% "ventral_nerve_cord" ~
-        "nerve-cord efferent",
+        "nerve cord efferent",
       .data$super_class %in% VCB_EFF ~ "brain efferent",
       TRUE ~ "not efferent"))
   d %>% left_join(mem %>% dplyr::select(root_id, cell_type) %>%
@@ -99,8 +99,8 @@ vcb_members <- function() {
     mutate(direction = if (dir == "out") "output" else "input")
 }
 
-VCB_LV <- c("brain efferent", "nerve-cord efferent", "not efferent", "unclassified")
-VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassified")
+VCB_LV <- c("brain efferent", "nerve cord efferent", "not efferent", "unclassified")
+VCB_LV_SENS <- c("brain sensory", "nerve cord sensory", "not sensory", "unclassified")
 .vcb_levels <- function(scheme) if (identical(scheme, "sensory")) VCB_LV_SENS else VCB_LV
 
 # One pair of region colours for both schemes, so brain is the same colour on the output panel
@@ -108,7 +108,7 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
 .vcb_cols <- function(scheme = "efferent") {
   lv <- .vcb_levels(scheme)
   # Brain and nerve cord in their region hues. The bulk ("not efferent") stays
-  # near-white and the rare unclassified remainder pale grey, so only the two efferent shares
+  # near-white and the rare unclassified remainder pale grey, so only the two efferent fractions
   # carry hue.
   stats::setNames(c(unname(paper.cols[["brain"]]), unname(paper.cols[["ventral_nerve_cord"]]),
                     paper_col("unreviewed"), house_col("context")), lv)
@@ -131,7 +131,7 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
                       guide = guide_house_keys(nrow = 2)) +
     # A sliver of expansion at the top. With expand = c(0, 0) the 100% label sits exactly on the
     # panel edge and the assembled page clips its first glyph. The bars still
-    # start flush at zero, which is the property that matters for a share axis.
+    # start flush at zero, which is the property that matters for a fraction axis.
     scale_y_continuous(labels = scales::percent_format(accuracy = 1),
                        expand = expansion(mult = c(0, 0.04))) +
     labs(title = ttl, subtitle = sub, x = NULL, y = ylab) +   # y label
@@ -147,7 +147,7 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
 
 #' Write the pair's numbers beside the assets, so a claim made about this panel can be checked.
 #'
-#' This file records synapse share onto efferent neurons, which is what these panels draw. It is not a count
+#' This file records the fraction of synapses onto efferent neurons, which is what these panels draw. It is not a count
 #' of endocrine partners, and must not be read as one.
 .vcb_stats <- function(mem, out, inp, ord) {
   # The two panels use different category names, so this takes them as arguments. Hard-coding
@@ -158,8 +158,8 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
     dplyr::summarise(brain = sum(.data$share[.data$kind == b_lab]),
                      cord  = sum(.data$share[.data$kind == c_lab]),
                      tot   = sum(.data$share), .groups = "drop")
-  eo <- eff(out, "brain efferent", "nerve-cord efferent")
-  ei <- eff(inp, "brain sensory",  "nerve-cord sensory")
+  eo <- eff(out, "brain efferent", "nerve cord efferent")
+  ei <- eff(inp, "brain sensory",  "nerve cord sensory")
   line <- function(d, ct) {
     r <- d[d$cell_type == ct, ]
     if (!nrow(r)) return(sprintf("  %-16s  (not drawn -- under the %d-synapse floor)", ct, VCB_MIN_N))
@@ -182,32 +182,32 @@ VCB_LV_SENS <- c("brain sensory", "nerve-cord sensory", "not sensory", "unclassi
     sprintf("Cell types drawn: %d (a type needs >= %d synapses in a direction)",
             length(ord), VCB_MIN_N),
     "",
-    "OUTPUT -- share of each type's outgoing synapses landing on an efferent neuron,",
+    "OUTPUT -- fraction of each type's outgoing synapses landing on an efferent neuron,",
     "ordered as the panel orders them (most efferent-directed first):",
     vapply(ord, function(ct) line(eo, ct), character(1)),
     "",
-    "INPUT -- share of each type's incoming synapses arriving from a SENSORY neuron",
+    "INPUT -- fraction of each type's incoming synapses arriving from a SENSORY neuron",
     "(a different classification from the output block above, by design):",
     vapply(ord, function(ct) line(ei, ct), character(1)),
     "",
     "NB the four bar categories sum to 1 by construction: partners that are neither brain nor",
-    "nerve-cord efferent are DRAWN, split into annotated non-efferent and unclassified, rather",
-    "than dropped -- so a low efferent share here is a real budget, not a missing denominator."
+    "nerve cord efferent are DRAWN, split into annotated non-efferent and unclassified, rather",
+    "than dropped -- so a low efferent fraction here is a real budget, not a missing denominator."
   ), p)
   message("  wrote ", basename(p))
   invisible(p)
 }
 
 # The default must match the slot the page gives it: assemble_manuscript.R places both panels at
-# `6 / 12 * PAGE_W` = 3.425 in, so a 6.85 default would save them 2x too wide and halve their apparent text
+# `4.5 / 12 * PAGE_W` = 2.57 in, so a 6.85 default would save them 2.7x too wide and shrink their apparent text
 # size, without any warning, because a panel that underfills its slot is legitimate.
-build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
+build_visceral_control_budget <- function(slot_in = 4.5 / 12 * PAGE_W) {
   mem <- vcb_members()
   out <- .vcb_budget(mem, "out", scheme = "efferent")
   inp <- .vcb_budget(mem, "in",  scheme = "sensory")
   # One order for both panels, so an input bar sits under its own output bar. Ordered by the
-  # efferent share of output, descending: the panel's subject is where the output goes.
-  ord <- out %>% filter(.data$kind %in% c("brain efferent", "nerve-cord efferent")) %>%
+  # efferent fraction of output, descending: the panel's subject is where the output goes.
+  ord <- out %>% filter(.data$kind %in% c("brain efferent", "nerve cord efferent")) %>%
     group_by(.data$cell_type) %>% summarise(e = sum(.data$share), .groups = "drop") %>%
     arrange(desc(.data$e)) %>% pull(.data$cell_type)
   ord <- c(ord, setdiff(union(out$cell_type, inp$cell_type), ord))
@@ -217,7 +217,7 @@ build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
   for (sp in list(
     list(b = out, nm = "soma_dcv_visceral_control_output_budget_banc", scheme = "efferent",
          t = "Where the visceral-control ANs and DNs send their output",
-         s = sprintf(paste("Share of each cell type's direct synaptic output landing on efferent",
+         s = sprintf(paste("Fraction of each cell type's direct synaptic output landing on efferent",
                            "neurons, split by the efferent's region; %d AN/DN cell types of the",
                            "BANC `super_cluster` \"visceral control\" (%d neurons, %d ascending",
                            "and %d descending). Bars sum to 1. Cell types with fewer than %d",
@@ -226,7 +226,7 @@ build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
                      sum(mem$super_class == "descending"), VCB_MIN_N)),
     list(b = inp, nm = "soma_dcv_visceral_control_input_budget_banc", scheme = "sensory",
          t = "What drives the same cells: sensory input, brain against nerve cord",
-         s = paste("Share of each cell type's direct synaptic INPUT arriving from SENSORY",
+         s = paste("Fraction of each cell type's direct synaptic INPUT arriving from SENSORY",
                    "neurons, split by the ganglion the sensory neuron arborises in, in the same",
                    "cell-type order as the output panel. Classified against `banc.meta.all`:",
                    "the cell body-DCV tables carry 39 sensory neurons against 16,563, so this panel",
@@ -234,7 +234,7 @@ build_visceral_control_budget <- function(slot_in = 6 / 12 * PAGE_W) {
                    "classifiable are drawn, so each bar is still a whole budget."))
   )) {
     p <- .vcb_panel(sp$b, ord, sp$t, sp$s, scheme = sp$scheme,
-                    ylab = if (sp$scheme == "efferent") "output share" else "input share")
+                    ylab = if (sp$scheme == "efferent") "output fraction" else "input fraction")
     # h_main 3.4: the rotated names take the lower band, so a taller plot meets the agreement test's axis
     # beside it instead of padding white space above.
     h <- 3.4 + label_block_height(plot_label_text(p), w)

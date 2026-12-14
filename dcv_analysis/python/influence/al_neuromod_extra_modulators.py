@@ -25,6 +25,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from influence import influence_common as ic  # noqa: E402
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 B = ic.B
 LADDER = B + "data/derived/al_neuromod_unsigned_ladder_sil.csv"
@@ -77,7 +78,7 @@ PN_FRAC = 0.05
 meta = pd.read_csv(B + "data/fafb/fafb_783_meta_np.csv", low_memory=False)
 meta = meta[meta.fafb_id.notna()].copy(); meta["fid"] = meta.fafb_id.astype("Int64").astype(str)
 cls_of = meta.set_index("fid").cell_class; typ_of = meta.set_index("fid").cell_type
-E = pd.read_feather(B + "data/fafb/fafb_783_simple_edgelist.feather")
+E = pd.read_feather(pinned_input(B + "data/fafb/fafb_783_simple_edgelist.feather"))
 E5 = E[E["count"] >= 5].copy()
 E5["pre_cls"] = E5.pre.map(cls_of); E5["post_cls"] = E5.post.map(cls_of); E5["pre_type"] = E5.pre.map(typ_of)
 cen = pd.read_csv(B + "data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")

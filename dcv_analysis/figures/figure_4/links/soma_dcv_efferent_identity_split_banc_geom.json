@@ -1,10 +1,10 @@
 {
   "w_in": 3.43,
-  "h_in": 9.8344,
+  "h_in": 9.9994,
   "left": 0.7392,
   "right": 3.3747,
-  "top": 5.8266,
-  "bottom": 8.9409,
+  "top": 5.9706,
+  "bottom": 9.1059,
   "n_panels": 1,
   "x_axis": true,
   "asset": "soma_dcv_efferent_identity_split_banc",

@@ -26,6 +26,12 @@ folder that arrow and pyarrow read as one table; a zarr store deposited as zips 
 `dcv_source_file("<file>")` returns the local path and `dcv_fetch_for("<script>", get = TRUE)` fetches a script's
 inputs.
 
+Scripts check the large inputs they read against the same table (`pinned_input()`, in `R/startup/pinned_input.R` and
+`python/common/pinned_input.py`) and stop on a file that is not the one the paper read. `DCV_PINNED_INPUTS=warn` turns the
+stop into a warning. The column `equivalent_md5` lists other builds whose columns in common were compared and are
+identical; they are accepted. The BANC simple edgelist comes from this paper's deposit only, because the public BANC file
+of the same name is a different file (`../README.md`, "Which BANC edgelist").
+
 Single-cell atlases are not re-hosted. `data/sources/single_cell_sources.csv` lists them; `--for ... --get` fetches the
 public ones from GEO or Zenodo, and stops on a file that is not public with a note saying whom to contact.
 

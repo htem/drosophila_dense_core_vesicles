@@ -1,12 +1,12 @@
 {
  "page": "figures/figure_4/figure_S14",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4_supplement_mnad()'",
- "builder_body_md5": "fe1093418454286eed1c3a6693868744",
- "written": "2026-12-06T03:16:02",
+ "builder_body_md5": "b3d1b24efb110b3c8fbf527b5ef83c5b",
+ "written": "2026-12-14T12:12:25",
  "evidence": "assembled",
  "assets": {
   "figures/figure_4/links/lmem_mnad_gallery_manc_main.pdf": "4a1078a7e63b7461931f1250ca6d3085",
-  "figures/figure_4/links/cell_dcv_proctolin_motor_meshes_banc_main.pdf": "340692a60bf2b65d8ca3b5f9064310c3"
+  "figures/figure_4/links/cell_dcv_proctolin_motor_meshes_banc_main.pdf": "3e25ff9ed8abf512f4b8a8ceec756e3c"
  },
  "slot_check": {
   "cell_dcv_proctolin_motor_meshes_banc": "declared 6.850 in, placed 6.850 in",

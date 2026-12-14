@@ -12,6 +12,7 @@ Added
 - Weights of the triage network that makes the NP-DCV call, three networks per connectome: `dcv_detections/models/dcv_triage_checkpoints.zip`.
 - Weights of the appearance networks of Figure 7 and Figure S20, the contrastive network and the supervised neuropeptide network, per connectome: `dcv_detections/models/dcv_appearance_network_checkpoints.zip`.
 - Mitochondrion to neuron tables for BANC and FAFB, created by Noah Pettit, who is now listed as a contributor: `dcv_data/derived/mitochondria/`.
+- The BANC simple edgelist that the paper's connection and influence analyses read: `dcv_data/connectome_snapshots/banc/banc_888_edgelist_simple_v3_dcv_paper.feather`. It differs from the file named `banc_888_edgelist_simple_v3.feather` in the BANC deposit (README, "Which BANC edgelist").
 
 Changed
 - The compartment of each whole-cell DCV (`banc_888_cell_dcv_compartments.parquet`, `fafb_783_cell_dcv_compartments.parquet`) is now labeled on the skeletons that the paper's placement analyses use. Labels differ from version 1.0 for the neurons whose skeleton changed.

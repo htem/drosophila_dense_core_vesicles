@@ -1,16 +1,16 @@
 {
  "page": "figures/figure_6/figure_6",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-12-01T19:07:00",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_6()'",
+ "builder_body_md5": "8837eb7f1d8dba8c75900af2cace30e3",
+ "written": "2026-12-13T23:57:05",
  "evidence": "assembled",
  "assets": {
   "figures/figure_5/links/sensory_rank_dcv_rho_banc_region_main.pdf": "c0fcc85cfe2364d9dcd4f4f8c5c2881d",
   "figures/figure_5/links/efferent_rank_dcv_rho_banc_main.pdf": "5494be8263fdd4f00ceab87b5b700a8f",
   "figures/figure_7/links/f7_schematic_main.pdf": "e531dd549c7d71cf306320adcbac833d",
   "figures/figure_7/links/f7sd_distribution_main.pdf": "c64dcc2a824cd9593fdce6cdb52c34bf",
-  "figures/figure_7/links/f7ce_realloc_main.pdf": "4688e1e1d7d3708df241900d2406c017",
-  "figures/figure_7/links/f7st_margin_main.pdf": "589e7dc0582beb0f0b4660162b5c4337"
+  "figures/figure_7/links/f7ce_realloc_main.pdf": "1f8bb76680e8991a9bccb31b38b2f7ff",
+  "figures/figure_7/links/f7st_margin_main.pdf": "e8d6237553a1dbbc78ece6f4222dc38c"
  },
  "slot_check": {
   "efferent_rank_dcv_rho_banc": "declared 1.998 in, placed 1.998 in",

@@ -16,6 +16,7 @@
 #   DCV_INFLUENCE_SUFFIX (output name suffix), DCV_INFLUENCE_PART "k/n" / DCV_INFLUENCE_MERGE "n"
 #   (split across a SLURM array, then merge). Long job: run detached:
 #   ( nohup Rscript R/process/sensory_function_influence.R > /tmp/sfi.log 2>&1 < /dev/null & )
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 
 CALC <- Sys.getenv("DCV_INFLUENCE_CALC", "data/banc/banc_influence_calculator.rds")
@@ -44,7 +45,7 @@ SEP        <- " || "  # combo key separator; must not occur in a cell_type or a 
 # Run the whole analysis and write OUT (called when run with Rscript).
 main <- function() {
   for (p in c(CALC, ANN)) if (!file.exists(p)) stop("missing ", p)
-  calc <- readRDS(CALC)
+  calc <- readRDS(pinned_input(CALC))
   ids  <- calc$index_to_id
   tgt_cluster <- NULL
   if (identical(TARGETS, "dcv_rich_clusters")) {

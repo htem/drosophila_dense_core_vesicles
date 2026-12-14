@@ -17,6 +17,9 @@ Outputs: data/derived/afferent_connectivity_{targets,inputs,wiring,stats}.csv, d
 """
 import json, numpy as np, pandas as pd, pyarrow.feather as pf
 from scipy import stats
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 MIN_W = 3          # synapses an edge needs to count
 MIN_SYN_TYPE = 30  # measured synapses a type needs before its partner mean is used
@@ -45,7 +48,7 @@ def load(ds):
         sid -= set(open(f"data/derived/connectivity/afferent_wiring_dropped_ids_{ds}.txt").read().split())
     except FileNotFoundError:
         pass
-    el = pd.read_feather(EDGES[ds], columns=["pre", "post", "count"])
+    el = pd.read_feather(pinned_input(EDGES[ds]), columns=["pre", "post", "count"])
     el = el[el["count"] >= MIN_W].rename(columns={"count": "w"})
     el["pre"] = el["pre"].astype(str); el["post"] = el["post"].astype(str)
     return nt, st, sid, el

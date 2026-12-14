@@ -70,7 +70,7 @@ x = pd.read_csv("table_s4_neuropeptide_receptor_pairs.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It records which cell types express each neuropeptide. This table describes the genes.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It records which cell types express each neuropeptide. This table describes the genes.
 - `table_s3_cell_type_census.csv`: neuropeptides per cell type.
 
 ## Notes

@@ -27,6 +27,7 @@ import neuromod_arms as F
 import neuromod_function_shifts as FS
 
 from common.dcv_paths import REPO, dcv_path
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 ROOT = Path(REPO)
 OUT = ROOT / "review"
@@ -48,7 +49,7 @@ def banc_arms():
 def build():
     """BANC graph: W[post, pre] = sign(pre) * input share (edges >= MIN_COUNT), its unsigned |W|, the
     node index, annotations, and sensory channels (sensory cell types with >= MIN_CHANNEL_N neurons)."""
-    el = ft.read_feather(EDGES)
+    el = ft.read_feather(pinned_input(EDGES))
     el = el[el["count"] >= MIN_COUNT]
     a = ft.read_feather(ANN)
     a = a.dropna(subset=["root_id"]).copy()

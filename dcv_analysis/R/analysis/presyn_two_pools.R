@@ -143,6 +143,7 @@ type_fit <- function(a, xcol) {
                      cable_um = median(cable_um), n_pre = median(n_pre), off_share = median(n_off / (n_off + n_syn)),
                      .groups = "drop") |>
     dplyr::filter(n >= MIN_TYPE, ext > 0, x > 0)
+  # KS2014: the robust MM settings recommended for small samples and skewed residuals.
   f <- robustbase::lmrob(lg(ext) ~ lg(x), data = t, weights = n, setting = "KS2014")   # weights = neurons per type
   t$fit <- predict(f, newdata = t); t$resid <- lg(t$ext) - t$fit
   list(t = t, f = f)

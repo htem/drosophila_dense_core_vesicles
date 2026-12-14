@@ -31,6 +31,12 @@ Split files. A deposit_path ending _partNN.parquet names a table deposited as pa
 A deposit_path ending .zarr.zip names a zarr store deposited as one or more zips (x.zarr.part01.zip,
 ...): they are unzipped into one store at local_path. Each part is checked against the deposit's md5.
 
+The table's `file` is the name the analyses read; the deposit may hold it under another name (deposit_path).
+The BANC simple edgelist is the case that matters: the paper read one build, deposited as
+banc_888_edgelist_simple_v3_dcv_paper.feather, and the public BANC file named banc_888_edgelist_simple_v3.feather
+is a different file, so the row has no other route. Readers check their large inputs with pinned_input()
+(python/common/pinned_input.py, R/startup/pinned_input.R).
+
 Every single-file download is checked against the table's md5. Rows with source = stream are read IN
 PLACE (e.g. the FAFB v14 EM volumes): listed for provenance, never downloaded. Rows with source =
 derived are built by the script named in `location`. Single-cell atlases are not deposited here: --for
@@ -221,8 +227,12 @@ def local_copy(row, strict):
         if os.path.isdir(path):  # a folder of parquet parts or a zarr store; fetch() only writes complete ones
             log(f"ok       {row['file']} ({path}, a folder: not md5-checked)")
             return path
-        if not row["md5"] or md5_of(path) == row["md5"]:
+        found = md5_of(path) if row["md5"] else ""
+        if found == row["md5"]:
             log(f"ok       {row['file']} ({path})")
+            return path
+        if found in row["equivalent_md5"].split(";"):  # another build; the columns in common are identical
+            log(f"ok       {row['file']} ({path}, the equivalent build {found}; see the note in the table)")
             return path
         if strict:
             sys.exit(f"{path} exists with a different md5. Move it aside to refetch it; "

@@ -9,7 +9,7 @@
 #                                             tiles; amber = the process's NP-DCVs; 1-4 = tile centres) and four 2.0 um EM tiles:
 #                                             1 where the process leaves the soma, 2 the next section, 3 mid-process, 4 the
 #                                             NP-DCV-filled part (amber arrowheads = the process's NP-DCVs within one section).
-#                                             Host outline in the dataset colour; other segments' boundaries faint grey.
+#                                             Host outline in the dataset colour over a white casing; arrows amber over an ink casing; other segments' boundaries faint grey.
 # Inputs: data/derived/cytoneme_em_proof/em_proof_{tiles,dcvs,tile_marks,locator,merge}.csv and the tile / locator PNGs in
 #   data/derived/cytoneme_em_proof/tiles/ (python/em_panels/cytoneme_em_proof.py points -> O2 fetch -> tiles).
 # Run: source("R/startup/load_light.R"); source("R/figures/panels_cytoneme_em_proof.R"); build_cytoneme_em_proof()
@@ -17,14 +17,31 @@
 EMP_DER <- "data/derived/cytoneme_em_proof"; EMP_CACHE <- file.path(EMP_DER, "tiles")
 EMP_ROWS <- c("s-LNv_b", "DNc02", "DNc01", "OCC02b")   # the rows drawn; KCg-m, Dm20 and IbSpsP keep their tiles and scores
 EMP_FIELD_NM <- 2000
-# binary dilation by r px (square neighbourhood), base R: OR of the shifted mask
+EMP_EDGE_PX <- 1000        # host outlines are drawn on a 1000 px grid (2 nm per px of a 2.0 um tile) in both datasets
+EMP_LINE_NM <- 32          # outline width; prints at 0.9 pt on a 54 pt tile (it was 16 nm FAFB, about 24 nm BANC)
+# NP-DCV arrows, tile fractions and saved units: tail at +from, tip at +to from the NP-DCV (both along the diagonal); they ran
+# from 0.06 to 0.022, 0.3 wide with a 1.4 pt head
+EMP_ARROW <- list(from = 0.098, to = 0.028, lw = 0.5, head_pt = 2.8, casing = 0.4)
+EMP_CASING_NM <- 8         # white casing each side of the outline, so it shows on dark membrane as well as on pale cytoplasm
+# binary dilation by r px (square neighbourhood), base R: OR of the mask shifted along rows, then along columns
 .emp_dilate <- function(m, r) {
-  out <- m; nr <- nrow(m); nc <- ncol(m)
-  for (dy in -r:r) for (dx in -r:r) {
-    s <- matrix(FALSE, nr, nc)
-    s[max(1, 1 + dy):min(nr, nr + dy), max(1, 1 + dx):min(nc, nc + dx)] <- m[max(1, 1 - dy):min(nr, nr - dy), max(1, 1 - dx):min(nc, nc - dx)]
-    out <- out | s
-  }
+  if (r < 1) return(m)
+  nr <- nrow(m); nc <- ncol(m); o1 <- m
+  for (d in seq_len(r)) { o1[-seq_len(d), ] <- o1[-seq_len(d), ] | m[seq_len(nr - d), ]; o1[seq_len(nr - d), ] <- o1[seq_len(nr - d), ] | m[-seq_len(d), ] }
+  out <- o1
+  for (d in seq_len(r)) { out[, -seq_len(d)] <- out[, -seq_len(d)] | o1[, seq_len(nc - d)]; out[, seq_len(nc - d)] <- out[, seq_len(nc - d)] | o1[, -seq_len(d)] }
+  out
+}
+# The host edge mask (250 px FAFB, 500 px BANC; about 16 nm wide) on the EMP_EDGE_PX grid, widened to EMP_LINE_NM, with its casing:
+# a raster of the outline colour over white.
+.emp_outline <- function(hs, col) {
+  f <- EMP_EDGE_PX / nrow(hs); stopifnot(f == round(f), nrow(hs) == ncol(hs))
+  m <- hs[rep(seq_len(nrow(hs)), each = f), rep(seq_len(ncol(hs)), each = f)]
+  nm_px <- EMP_FIELD_NM / EMP_EDGE_PX
+  w0 <- 2 * sum(m) / max(1, sum(m & !(rbind(m[-1, ], FALSE) & rbind(FALSE, m[-nrow(m), ]) & cbind(m[, -1], FALSE) & cbind(FALSE, m[, -ncol(m)]))))   # mean width, px: 2 x area / boundary px
+  r <- max(0, round((EMP_LINE_NM / nm_px - w0) / 2))
+  line <- .emp_dilate(m, r); casing <- .emp_dilate(line, round(EMP_CASING_NM / nm_px))
+  out <- matrix("#00000000", nrow(m), ncol(m)); out[casing] <- "#FFFFFFFF"; out[line] <- grDevices::adjustcolor(col, alpha.f = 1)
   out
 }
 
@@ -62,9 +79,9 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
     rw <- rows[i]; t <- T[T$row == rw, ]; ds <- t$ds[1]
     li <- (i - 1) %/% per_line; ci <- (i - 1) %% per_line
     bx <- ci * (W1 + BGAP); y1 <- -li * (1 + RGAP); y0 <- y1 - 1
-    # host outline in the dataset colour; BANC slate is mid-dark and vanishes on EM, so it is
-    # drawn as a 45% tint toward white (same hue, lighter)
-    hcol <- if (ds == "banc") grDevices::colorRampPalette(c(paper_col("banc"), "white"))(100)[46] else paper_col(ds)
+    # host outline in the dataset colour over a white casing (.emp_outline): the casing carries it over dark membrane, the
+    # colour over pale cytoplasm, so BANC slate is drawn at full strength (it was a 45% tint toward white, lost on pale EM)
+    hcol <- paper_col(ds)
     # locator
     lm <- rd(file.path(EMP_CACHE, sprintf("%s_locator.png", rw))) > 0.5
     ras <- matrix(grDevices::adjustcolor(house_col("context"), 1), nrow(lm), ncol(lm)); ras[!lm] <- "#FFFFFF00"
@@ -86,15 +103,11 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
       ov <- matrix(grDevices::adjustcolor(house_col("context"), alpha.f = 0.55), nrow(ot), ncol(ot)); ov[!ot] <- "#00000000"
       p <- p + ggplot2::annotation_raster(ov, x0, x0 + 1, y0, y1, interpolate = FALSE)
       hs <- rd(file.path(EMP_CACHE, sprintf("%s_%d_host.png", rw, k))) > 0.5
-      # BANC: the 8 nm edge (2 px of a 500 px tile) in the pale tint printed at ~1.5 px and read as no outline on the EM; widen it
-      # by 2 px each side (to 24 nm) so it prints like the FAFB outline
-      if (ds == "banc") hs <- .emp_dilate(hs, 2)
-      hv <- matrix(grDevices::adjustcolor(hcol, alpha.f = 0.95), nrow(hs), ncol(hs)); hv[!hs] <- "#00000000"
-      p <- p + ggplot2::annotation_raster(hv, x0, x0 + 1, y0, y1, interpolate = FALSE)
+      p <- p + ggplot2::annotation_raster(.emp_outline(hs, hcol), x0, x0 + 1, y0, y1, interpolate = FALSE)
       nums[[length(nums) + 1]] <- data.frame(x = x0 + 0.035, y = y1 - 0.035, lab = as.character(k))
       if (k == 4) {
         m <- Mk[Mk$row == rw, ]
-        if (nrow(m)) arr[[length(arr) + 1]] <- data.frame(x = x0 + m$fx + 0.06, y = y1 - m$fy + 0.06, xend = x0 + m$fx + 0.022, yend = y1 - m$fy + 0.022)
+        if (nrow(m)) arr[[length(arr) + 1]] <- data.frame(x = x0 + m$fx + EMP_ARROW$from, y = y1 - m$fy + EMP_ARROW$from, xend = x0 + m$fx + EMP_ARROW$to, yend = y1 - m$fy + EMP_ARROW$to)
         bars[[length(bars) + 1]] <- data.frame(x = x0 + 0.95 - 500 / EMP_FIELD_NM, xend = x0 + 0.95, y = y0 + 0.06,
                                                lab = if (i <= bar_label_rows) "500 nm" else "")
       }
@@ -123,8 +136,10 @@ panel_cytoneme_em_proof <- function(rows = EMP_ROWS, per_line = 1, bar_label_row
                        size = pt_size(HOUSE_PT$dense), family = "Helvetica") +
     ggplot2::coord_equal(xlim = c(0, W_U), ylim = c(-H_U, 0), expand = FALSE, clip = "off") +
     ggplot2::theme(plot.margin = ggplot2::margin(1, 1, 1, 1, "pt"))
-  if (!is.null(A)) p <- p + ggplot2::geom_segment(data = A, ggplot2::aes(x, y, xend = xend, yend = yend), colour = paper_col("dcv_em"),
-                                                  linewidth = 0.3, arrow = grid::arrow(length = grid::unit(1.4, "pt"), type = "closed"))
+  # arrows: amber over an ink casing (the same arrow, a wider stroke), so they show on pale cytoplasm and on dark membrane
+  if (!is.null(A)) for (z in list(list(col = house_col("ink"), lw = EMP_ARROW$lw + EMP_ARROW$casing), list(col = paper_col("dcv_em"), lw = EMP_ARROW$lw)))
+    p <- p + ggplot2::geom_segment(data = A, ggplot2::aes(x, y, xend = xend, yend = yend), colour = z$col, linewidth = z$lw, linejoin = "mitre",
+                                   arrow = grid::arrow(length = grid::unit(EMP_ARROW$head_pt, "pt"), type = "closed"), arrow.fill = z$col)
   attr(p, "aspect") <- H_U / W_U
   p
 }

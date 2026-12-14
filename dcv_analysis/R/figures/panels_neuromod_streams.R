@@ -88,7 +88,7 @@ build_f7st_margin <- function(slot_in = PAGE_W * 4.5 / 12, min_share = 0.02) {
     house_text(data = data.frame(kind = factor("motor", levels(f$kind)), x = c(-Inf, Inf), y = Inf,
                                  # no arrow glyphs: the embedded Helvetica has no U+2190/2192,
                                  # so the page PNG would draw them as boxes; the side and the hue already say which is which
-                                 lab = c("share lost", "share gained"), h = c(-0.05, 1.05)),
+                                 lab = c("fraction lost", "fraction gained"), h = c(-0.05, 1.05)),
                ggplot2::aes(x = x, y = y, label = lab, hjust = h), vjust = -0.5,
                colour = c(house_col("div_low"), house_col("div_high"))) +
     ggplot2::coord_cartesian(xlim = xlim, expand = c(TRUE, FALSE, TRUE, FALSE), clip = "off") +   # x exact (top, right, bottom, left)
@@ -98,7 +98,7 @@ build_f7st_margin <- function(slot_in = PAGE_W * 4.5 / 12, min_share = 0.02) {
                                 labels = function(b) ifelse(b == 0, "", house_minus(b))) +
     ggplot2::facet_grid(kind ~ ., scales = "free_y", space = "free_y", switch = "y") +
     ggplot2::scale_y_discrete(labels = function(x) sub(" \\((motor|visceral)\\)$", "", x)) +
-    ggplot2::labs(x = "share of drive, change (percentage points)", y = NULL) +   # unit spelled out
+    ggplot2::labs(x = "fraction of drive, change (percentage points)", y = NULL) +   # unit spelled out
     # row names at the dense 5 pt and the group strips at 7 pt (plain) from theme_house(dense = TRUE)
     theme_house(dense = TRUE, legend = "none") +
     ggplot2::theme(axis.text.x = ggplot2::element_text(size = pt_theme(HOUSE_PT$text)),

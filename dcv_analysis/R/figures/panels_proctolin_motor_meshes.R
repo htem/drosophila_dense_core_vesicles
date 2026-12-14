@@ -152,8 +152,8 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
     subtitle = paste("DCV-rich BANC motor cell types whose effector is the pharynx, neck or wing",
                      "(meshes; neurons colored by body part; types named in bold). One scale for the three tiles",
                      "(scale bar, 100 um), each centered on its neurons; in the wing tile, processes that run further laterally leave the frame. Pharynx and wing are cut at y = 325,000 nm so each",
-                     "neuron is drawn in the block of its cell body; pharynx and neck, front view; wing, nerve-cord view; neck motor neurons",
-                     "are uncut, with brain and nerve-cord neuropils in grey. Types are DCV-rich, not shown to express proctolin."),
+                     "neuron is drawn in the block of its cell body; pharynx and neck, front view; wing, nerve cord view; neck motor neurons",
+                     "are uncut, with brain and nerve cord neuropils in grey. Types are DCV-rich, not shown to express proctolin."),
     theme = theme(plot.title = element_text(size = pt_theme(HOUSE_PT$title), face = "bold"),
                   plot.subtitle = element_text(size = pt_theme(HOUSE_PT$text))))
   save_panel(fig, "cell_dcv_proctolin_motor_meshes_banc", w = w_in, h = h_main + 0.9, fig = "figure_4",
@@ -162,7 +162,7 @@ build_proctolin_motor_meshes <- function(slot_in = PAGE_W) {
   st <- "figures/figure_4/links/cell_dcv_proctolin_motor_meshes_banc_stats.txt"
   writeLines(c("BANC meshes of DCV-rich pharynx / neck / wing motor neurons (Figure 4d companion)",
                paste("Date:", format(Sys.time())),
-               sprintf("threshold (median banc_soma_dcv_density): %.5g", attr(d, "threshold")),
+               sprintf("DCV-rich threshold (cell-type median of cell-body NP-DCV density): %.5g", attr(d, "threshold")),
                unlist(lapply(PM_PARTS, function(p) {
                  s <- info[[p]]$sel
                  c(sprintf("%s: %d neurons drawn, %d types (frame %s nm wide; one frame size for all tiles)", p, length(s),

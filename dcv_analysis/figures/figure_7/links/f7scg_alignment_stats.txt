@@ -1,6 +1,6 @@
 Alignment of each DCV-rich group's sensory input with the senses that gain drive when its partners' gain is raised
 ------------------------------------------------------------------------------------------------------------------
-Date: 2026-12-01 19:02:44
+Date: 2026-12-11 19:24:50
 
 Model: BANC, gain x1.34 at the partners of each of 35 shared connectivity groups (SCGs; drawn as C1-C35) of DCV-rich cell types.
 Per SCG: Spearman rho over 24 sensory body parts between input specificity (a sense's share of the SCG's own sensory input minus its mean share over SCGs) and the mean shift in that sense's share of drive over 46 target groups (percentage points, centred per sense over SCGs).
@@ -10,7 +10,7 @@ Band and dashed line (mismatched, one SCG's inputs against another's shifts): n 
 Matched SCGs above the mismatched median: 31 of 35; above the mismatched 95th percentile: 12 of 35; below its 5th percentile: 0.
 Permutation P (mean matched rho against 10,000 shuffled pairings of inputs with shifts, seed 0; data/derived/influence/scg_shift_stats.csv, alignment_perm_p): 9.999e-05. Not drawn.
 Solid line: zero. The band's ends are type-7 quantiles (R default) of the 1,190 mismatched rho values.
-Named on the plot, with the names in data/derived/clusters/cluster_names.csv: C32 antennal lobe local; C8 proboscis motor and leg premotor; C2 pharyngeal and neurosecretory; C1 DH44 neurosecretory.
+Named on the plot, with the names in data/derived/clusters/cluster_names.csv: C32 antennal lobe local; C8 proboscis motor and leg premotor; C2 pharyngeal and neuroendocrine; C1 DH44 neuroendocrine.
 Source: data/derived/influence/scg_shift_alignment_null.csv, data/derived/influence/scg_shift_by_scg.csv and data/derived/influence/scg_shift_stats.csv, read as written by python/influence/scg_shift_summary.py; nothing is recomputed from the model here.
 
 | rank|group |name                                      |     rho|named_on_plot |
@@ -29,18 +29,18 @@ Source: data/derived/influence/scg_shift_alignment_null.csv, data/derived/influe
 |   12|C30   |lateral horn local and output             |  0.2504|              |
 |   13|C18   |anterior ventrolateral brain              |  0.2930|              |
 |   14|C12   |clock and insulin-producing               |  0.3139|              |
-|   15|C13   |pars lateralis neurosecretory             |  0.3148|              |
+|   15|C13   |pars lateralis neuroendocrine             |  0.3148|              |
 |   16|C26   |lateral horn peptidergic output           |  0.3783|              |
 |   17|C35   |central complex peptidergic               |  0.3835|              |
 |   18|C31   |lateral horn local                        |  0.3922|              |
 |   19|C14   |accessory medulla clock                   |  0.3939|              |
 |   20|C19   |lateral horn centrifugal                  |  0.4183|              |
-|   21|C5    |abdominal neurosecretory                  |  0.5165|              |
+|   21|C5    |abdominal neuroendocrine                  |  0.5165|              |
 |   22|C21   |fan-shaped body output                    |  0.5252|              |
 |   23|C4    |abdominal motor                           |  0.5330|              |
 |   24|C29   |cholinergic lateral horn                  |  0.5478|              |
 |   25|C9    |leg premotor                              |  0.5617|              |
-|   26|C1    |DH44 neurosecretory                       |  0.5870|yes           |
+|   26|C1    |DH44 neuroendocrine                       |  0.5870|yes           |
 |   27|C6    |optic lobe intrinsic                      |  0.5974|              |
 |   28|C34   |wedge projection                          |  0.6191|              |
 |   29|C22   |dopaminergic superior brain               |  0.6287|              |
@@ -48,5 +48,5 @@ Source: data/derived/influence/scg_shift_alignment_null.csv, data/derived/influe
 |   31|C17   |ventrolateral brain to clamp              |  0.6870|              |
 |   32|C11   |leg motor neurons                         |  0.6878|              |
 |   33|C8    |proboscis motor and leg premotor          |  0.7261|yes           |
-|   34|C2    |pharyngeal and neurosecretory             |  0.7409|yes           |
+|   34|C2    |pharyngeal and neuroendocrine             |  0.7409|yes           |
 |   35|C32   |antennal lobe local                       |  0.7600|yes           |

@@ -1,14 +1,14 @@
-Figure S10. Where DCVs are found along the arbor and at antennal lobe synapses and by partner cell type. Related to Figure 3.
+Figure S10. Subcellular and synaptic distribution of NP-DCVs. Related to Figure 3.
 
 (A) Primary-neurite transit, every cell type. (B, C) NP-DCV size along the neuron; where each
 placement class of DCVs sits. (D) NP-DCV placement follows cable caliber. (E-G) The antennal
 lobe, a projection neuron, and NP-DCVs in every antennal-lobe class. (H-L) Projection-neuron
 T-bars onto receptor neurons: pooled fold, by distance band, robustness, distance profile
 around the T-bar point in each connectome, and by glomerulus. (M) Partner-type loading in
-LHPV6q1, the exemplar the selection rule picks. (H-M) Efferent neurons (motor, neurosecretory,
-other efferent) are excluded from presynapse analyses: their axons leave the dataset, so their
-own presynapses are incomplete (these cohorts, antennal-lobe neurons and LHPV6q1, contain
-none).
+LHPV6q1, the exemplar the selection rule picks. (C, D, H-M) Efferent neurons (motor,
+neuroendocrine, other efferent) are excluded from presynapse analyses: their axons leave the
+dataset, so their own presynapses are incomplete (the cohorts of H-M, antennal-lobe neurons and
+LHPV6q1, contain none).
 
 (A) Primary-neurite load is a reproducible property of a cell type. Every cell type; geometric
 means; dashed: equal density; magenta: types of e (neurosecretory from BANC).
@@ -35,7 +35,7 @@ dendrite, against 3.1- and 2.2-fold for branch order and 2.3- and 2.6-fold for d
 the cell body. Normalizing branch order per neuron changes nothing (2.8- and 2.0-fold) because
 WITHIN a neuron the normalized and raw orders are a monotone transform of each other. Only the
 pool at the neuron's own presynapses is drawn; the leftover pool behaves the same on this axis.
-Trunk cable is excluded. Efferent neurons (motor, neurosecretory, other efferent) are excluded:
+Trunk cable is excluded. Efferent neurons (motor, neuroendocrine, other efferent) are excluded:
 their axons leave the dataset, so their own presynapses are incomplete.
 
 (E)

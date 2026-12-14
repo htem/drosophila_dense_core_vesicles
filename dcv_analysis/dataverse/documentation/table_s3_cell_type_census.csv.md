@@ -64,7 +64,7 @@ x = pd.read_csv("table_s3_cell_type_census.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It is the more authoritative resource for the neuropeptide columns.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. It is the more authoritative resource for the neuropeptide columns.
 - `peptidergic_threshold.json`: the two cuts.
 - `banc_888_peptide_map.csv`, `fafb_783_peptide_map.csv`: the annotation as applied to each connectome.
 - `table_s1_banc_888_neuron_dcv.csv`, `table_s2_fafb_783_neuron_dcv.csv`: per-neuron values.

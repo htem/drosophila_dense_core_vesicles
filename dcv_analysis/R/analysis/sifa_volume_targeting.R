@@ -15,6 +15,7 @@
 #   source("R/startup/load_light.R"); source("R/analysis/sifa_volume_targeting.R")
 #   validate_manyweak_premise("banc")   # or "fafb"
 
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(tidyr); library(ggplot2); library(scales); library(arrow) })
 
 # per-dataset edgelist path, meta object, id/density columns and colour key
@@ -37,7 +38,7 @@ suppressMessages({ library(dplyr); library(tidyr); library(ggplot2); library(sca
 # Exclude flow == "efferent" (their downstream is peripheral, not in-volume).
 compute_manyweak <- function(dataset) {
   cfg <- .sifa_cfg(dataset)
-  el <- arrow::read_feather(cfg$el) %>%
+  el <- arrow::read_feather(pinned_input(cfg$el)) %>%
     dplyr::mutate(pre = as.character(pre), post = as.character(post)) %>%
     dplyr::filter(count > 0)
   conc <- el %>% dplyr::group_by(pre) %>%
@@ -148,7 +149,7 @@ mark_dcv_release_sites <- function(radius = 200) {
   dcv <- cell_dcv_open() %>%
     dplyr::filter(root_783 %in% si) %>% dplyr::select(dplyr::all_of(.want)) %>% dplyr::collect() %>%
     dplyr::mutate(dplyr::across(dplyr::any_of(c("x", "y", "z", "size", "n_voxels_16nm")), as.numeric))
-  presyn <- arrow::open_dataset("data/fafb/fafb_783_synapses.parquet") %>%
+  presyn <- arrow::open_dataset(pinned_input("data/fafb/fafb_783_synapses.parquet")) %>%
     dplyr::filter(pre %in% si) %>% dplyr::select(x, y, z) %>% dplyr::collect() %>%
     dplyr::mutate(dplyr::across(everything(), as.numeric))
   nn <- nabor::knn(as.matrix(presyn[, c("x","y","z")]), as.matrix(dcv[, c("x","y","z")]), k = 1)$nn.dists[, 1]
@@ -419,7 +420,7 @@ sifa_manyweak_figure <- function(dataset = "fafb") {
   set.seed(1); peers <- sample(peers, min(length(peers), 800))
   # pre-split the edgelist ONCE over just the neurons we need (fast; avoids per-id full scans)
   keep <- c(peers, si_ids)
-  elk <- arrow::read_feather(cfg$el) %>% dplyr::mutate(pre = as.character(pre)) %>%
+  elk <- arrow::read_feather(pinned_input(cfg$el)) %>% dplyr::mutate(pre = as.character(pre)) %>%
     dplyr::filter(count > 0, pre %in% keep)
   by_pre <- split(elk$count, elk$pre)
   ra1 <- function(id) { v <- by_pre[[id]]; if (is.null(v) || !length(v)) return(NULL)

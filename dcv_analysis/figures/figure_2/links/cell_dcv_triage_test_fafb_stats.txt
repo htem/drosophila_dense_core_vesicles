@@ -1,4 +1,4 @@
-Date: 2026-11-28
+Date: 2026-12-14
 producer: o2/fig2_step1/panels.py --dataset fafb --suffix _fafbcellsp --label-name triage
 family: fafbcellsp
 held-out DCVs: 5338716

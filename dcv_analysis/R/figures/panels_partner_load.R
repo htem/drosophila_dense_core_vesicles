@@ -152,7 +152,7 @@ build_partner_load_panel <- function() {
     sprintf("Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s). %s",
             s$efferent_excluded$n_neurons, s$efferent_excluded$n_types,
             paste(s$efferent_excluded$types, collapse = ", "),
-            "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."),
+            "Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset, so their own presynapses are incomplete."),
     "",
     "NO SPATIAL NULL. Nothing is permuted and no position enters the statistic. This panel",
     "replaces cell_dcv_load_structure_fafb, which scored each grouping against a null that",

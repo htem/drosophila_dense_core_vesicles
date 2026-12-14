@@ -12,6 +12,7 @@
 #   Rscript R/analysis/intrinsic_vs_neuroendocrine.R
 # Writes: data/derived/vnc/intrinsic_vs_neuroendocrine.csv
 
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ source("R/startup/load_light.R"); library(dplyr) })
 
 set.seed(1)
@@ -22,7 +23,7 @@ NPCOL <- dcv_rich_density_col("banc")   # the DCV-rich call is on soma NP-DCV de
 # visceral_circulatory, motor and sensory neurons would drop every neurosecretory cell.
 BANC_EL <- "data/banc/banc_888_edgelist_simple_v3.feather"
 if (!file.exists(BANC_EL)) stop("BANC edgelist not found: ", BANC_EL)
-el <- arrow::read_feather(BANC_EL) %>%
+el <- arrow::read_feather(pinned_input(BANC_EL)) %>%
   dplyr::mutate(pre = as.character(pre), post = as.character(post))
 deg_out <- el %>% dplyr::group_by(id = pre)  %>% dplyr::summarise(total_outputs = sum(count), .groups = "drop")
 deg_in  <- el %>% dplyr::group_by(id = post) %>% dplyr::summarise(total_inputs  = sum(count), .groups = "drop")

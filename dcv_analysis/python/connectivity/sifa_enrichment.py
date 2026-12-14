@@ -32,6 +32,7 @@ import sys, os as _os
 _REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 sys.path.insert(0, _os.path.join(_REPO, "python"))
 from common import cell_dcv_source as _cds
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 DCV = _cds.path()
 META = "data/fafb/fafb_783_meta.feather"
 
@@ -91,7 +92,7 @@ def main():
 
     # One streaming pass over all synapses: flag those within X nm of a SIFa DCV, and count
     # per neuropil (background p_k) and per (post neuron, neuropil) (for E_i and O_i).
-    dataset = ds.dataset(SYN)
+    dataset = ds.dataset(pinned_input(SYN))
     cols = ["x", "y", "z", "post", "neuropil"]
     parts, bg_parts, nb = [], [], 0
     for batch in dataset.to_batches(columns=cols, batch_size=3_000_000):

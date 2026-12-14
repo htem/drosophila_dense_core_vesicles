@@ -15,8 +15,9 @@
 #   source("R/startup/load_light.R"); source("R/analysis/seed_dcv_vs_channel_rho.R"); seed_dcv_vs_channel_rho()
 # Writes data/derived/seed_dcv_vs_channel_rho_{sensory,efferent,stats}.csv.
 
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 seed_dcv_vs_channel_rho <- function() {
-  calc_ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
+  calc_ids <- as.character(readRDS(pinned_input("data/banc/banc_influence_calculator.rds"))$index_to_id)
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id))
   .rc <- dcv_rich_cut("banc"); thr <- .rc$cut   # cut on soma NP-DCV density; type_rich reads soma_np
 

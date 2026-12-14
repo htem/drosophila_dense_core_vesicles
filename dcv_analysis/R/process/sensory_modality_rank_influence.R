@@ -18,6 +18,7 @@
 #   Rscript R/process/sensory_modality_rank_influence.R
 #   -> data/banc/sensory_modality_influence_all_targets_silenced.parquet
 #      (root_id, modality, n_seed, influence_raw, influence_per_seed, adjusted_influence)
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 
 CALC <- "data/banc/banc_influence_calculator.rds"
@@ -42,7 +43,7 @@ CONST <- 24
 
 main <- function() {
   for (p in c(CALC, ANN)) if (!file.exists(p)) stop("missing ", p)
-  calc <- readRDS(CALC); ids <- calc$index_to_id
+  calc <- readRDS(pinned_input(CALC)); ids <- calc$index_to_id
   ann <- arrow::read_feather(ANN) %>% dplyr::mutate(root_id = as.character(.data$root_id))
   sens <- ann %>% dplyr::filter(grepl("sensory", .data$super_class), .data$root_id %in% ids)
   universe <- unique(sens$root_id)

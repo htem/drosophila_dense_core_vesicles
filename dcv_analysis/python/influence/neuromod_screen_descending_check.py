@@ -24,6 +24,7 @@ from scipy.stats import fisher_exact, mannwhitneyu
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common.dcv_paths import REPO
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 B = REPO + "/"
 SCREEN = B + "data/derived/influence/neuromod_screen_final_unsigned_sil_banc.csv"
@@ -50,7 +51,7 @@ kp = pd.read_csv(KNOWN)
 d["peptides"] = d.cell_type.map(dict(zip(kp.cell_type, kp.peptides)))
 
 # partner composition: direct postsynaptic partners at >= 3 synapses, excluding the type's own neurons
-el = ft.read_feather(EDGES, columns=["pre", "post", "count"])
+el = ft.read_feather(pinned_input(EDGES), columns=["pre", "post", "count"])
 el = el[el["count"] >= 3]
 ct_of = dict(zip(a.fid, a.ct))
 sc_of = dict(zip(a.fid, a.super_class.astype(str)))

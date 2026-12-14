@@ -102,6 +102,10 @@ AW_GROUPS <- c(olfactory = "olfactory", gustatory = "gustatory", tactile = "tact
   p <- p +
     annotate("text", x = Inf, y = pl$y, label = pl$lab, hjust = 1.05, vjust = -0.3,
              size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = "grey35") +
+    # dataset name inside the panel, top-left, in the dataset colour with the word (as soma_dcv_vs_soma_volume_combined):
+    # npc coordinates, so it moves no scale and no data mark
+    annotate("text", x = I(0.03), y = I(0.975), label = toupper(ds), hjust = 0, vjust = 1, size = pt_size(HOUSE_PT$title),
+             family = "Helvetica", fontface = "plain", colour = paper_col(ds)) +
     scale_colour_manual(values = .aw_cols(), drop = TRUE, name = NULL, labels = function(b) sub("^proprioception$", "proprio.", b)) +
     guides(colour = guide_house_keys(nrow = 2, override.aes = list(size = 1.4, alpha = 1))) +
     # key aligned to the whole plot, not the panel, so its two rows of four fit the 4/12 slot

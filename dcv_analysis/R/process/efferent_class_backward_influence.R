@@ -32,6 +32,7 @@
 #   -> data/banc/efferent_subclass_backward_influence_silenced.parquet
 #      (root_id, efferent_class, family, n_seed, influence_raw, influence_per_seed, adjusted_influence)
 #      data/derived/influence/efferent_subclass_backward_seeds.csv (class, family, n_labelled, n_in_graph, cell_class, super_class)
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow); library(Matrix) })
 
 CALC  <- "data/banc/banc_influence_calculator.rds"
@@ -126,11 +127,11 @@ validate_backward <- function(n = 300, density = 0.02, seed = 7, tol = 1e-8) {
 main <- function() {
   for (p in c(CALC, ANN)) if (!file.exists(p)) stop("missing ", p)
   validate_backward()
-  calc <- readRDS(CALC); ids <- as.character(calc$index_to_id)
+  calc <- readRDS(pinned_input(CALC)); ids <- as.character(calc$index_to_id)
   ann <- arrow::read_feather(ANN, col_select = c("root_id", "flow", "super_class", "cell_class", "cell_sub_class")) %>%
     dplyr::mutate(root_id = as.character(.data$root_id))
   # orientation check on the real graph (see header): W[post, pre] carries every edge
-  el <- arrow::read_feather("data/banc/banc_888_edgelist_simple_v3.feather", col_select = c("pre", "post", "count")) %>%
+  el <- arrow::read_feather(pinned_input("data/banc/banc_888_edgelist_simple_v3.feather"), col_select = c("pre", "post", "count")) %>%
     dplyr::mutate(pre = as.character(.data$pre), post = as.character(.data$post)) %>%
     dplyr::filter(.data$count >= 50, .data$pre %in% ids, .data$post %in% ids) %>% dplyr::slice_sample(n = 200)
   w_pp <- calc$W[cbind(calc$id_to_index[el$post], calc$id_to_index[el$pre])]

@@ -220,9 +220,15 @@ lstart <- vapply(leg_ids, function(id) {
   h <- which(startsWith(fl_keep, paste0("Figure ", id, ". "))); if (length(h) != 1) NA_integer_ else h }, 0L)
 if (anyNA(lstart) || is.unsorted(lstart))
   stop("legend pages not found once each, in order: ", paste(leg_ids[is.na(lstart)], collapse = ", "))
-next_sec <- which(seq_along(fl_keep) > max(lstart) & endsWith(fl_keep, sub(".*?([A-Za-z ]+)$", "\\1", ptxt[after])))[1]
+# A heading starts a page if the page's first line ends with the heading's alphabetic tail: glyphs and no-break
+# spaces ("STAR Methods" with a star) do not survive from the docx to the PDF text.
+heading_page <- function(k, from) {
+  tail <- trimws(sub(".*?([A-Za-z ]+)$", "\\1", ptxt[k]))
+  which(seq_along(fl_keep) > from & endsWith(trimws(fl_keep), tail))[1]
+}
+next_sec <- heading_page(after, max(lstart))
 if (is.na(next_sec)) stop("the section after the legends (\"", ptxt[after], "\") does not start a page")
-mid_sec <- which(seq_along(fl_keep) > max(lstart[is_main]) & fl_keep == ptxt[after_main])[1]
+mid_sec <- heading_page(after_main, max(lstart[is_main]))
 if (is.na(mid_sec) || mid_sec > min(lstart[!is_main])) stop("the section after the main legends (\"", ptxt[after_main], "\") does not start a page")
 lend <- c(lstart[-1] - 1L, next_sec - 1L); lend[sum(is_main)] <- mid_sec - 1L
 body_pages <- c(seq_len(lstart[1] - 1L), mid_sec:(min(lstart[!is_main]) - 1L), next_sec:length(keep))

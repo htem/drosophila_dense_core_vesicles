@@ -1,4 +1,4 @@
-Date: 2026-11-26
+Date: 2026-12-14
 producer: o2/fig2_step3/panels.py (combined)
 darkness	LR_banc 0.812	LR_fafb 0.860	BxF 0.703 (p95 0.048)	eta2_banc 0.772
 diameter	LR_banc 0.782	LR_fafb 0.804	BxF 0.718 (p95 0.049)	eta2_banc 0.735

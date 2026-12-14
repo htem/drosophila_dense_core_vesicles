@@ -39,6 +39,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # Crowding columns are detection COUNTS, so they scale with detector sensitivity and are not
 # comparable across detector models; distance ratios are.
 from common import cell_dcv_source as _cds
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 DCV = _cds.path()
 SYN = os.path.join(REPO, "data", "fafb", "fafb_783_synapses.parquet")
 OUT = os.path.join(REPO, "data", "fafb", "fafb_783_dcv_synapse_clustering.csv")
@@ -115,7 +116,7 @@ def main(n_neurons: int) -> int:
     print(f"  {len(dcv):,} detections on {dcv['root_id'].nunique()} of {len(want)} neurons")
 
     print("reading synapses ...")
-    syn = pq.read_table(SYN, columns=["pre", "post", "x", "y", "z",
+    syn = pq.read_table(pinned_input(SYN), columns=["pre", "post", "x", "y", "z",
                                       "pre_label", "post_label"]).to_pandas()
     syn["pre"] = syn["pre"].astype(str)
     syn["post"] = syn["post"].astype(str)

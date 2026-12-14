@@ -21,6 +21,7 @@
 #          data/dcv_split_hemilineage.csv   -- hemilineage composition of the two pools
 #          data/derived/dcv_split/dcv_split_partition.csv, data/derived/dcv_split/dcv_split_pair_cosine_summary.csv
 #   Rscript R/analysis/dcv_split_candidates.R
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow); library(mclust) })
 source("R/startup/load_light.R")
 
@@ -69,7 +70,7 @@ COLUMNAR <- c("transverse_neuron", "transmedullary", "medulla_intrinsic", "lamin
          lut = banc.meta %>%
            dplyr::transmute(id = as.character(root_id),
                             pt = sub("_(L|R)$", "", as.character(cell_type))),
-         edges = arrow::read_feather("data/banc/banc_888_edgelist_simple_v3.feather",
+         edges = arrow::read_feather(pinned_input("data/banc/banc_888_edgelist_simple_v3.feather"),
                                      col_select = c("pre", "post", "count")))
   } else stop("split screen: unknown dataset '", name, "'")
 }
@@ -127,6 +128,7 @@ COLUMNAR <- c("transverse_neuron", "transmedullary", "medulla_intrinsic", "lamin
   }
   part <- dplyr::bind_rows(lapply(cands, function(ct) {
     g <- d0 %>% dplyr::filter(cell_type == ct)
+    # Model "V": the two components may have different variances.
     f <- tryCatch(mclust::Mclust(g$cnt, G = 2, modelNames = "V", verbose = FALSE),
                   error = function(e) NULL)
     if (is.null(f)) {

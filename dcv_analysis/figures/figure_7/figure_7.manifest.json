@@ -1,13 +1,13 @@
 {
  "page": "figures/figure_7/figure_7",
- "assembler": "assemble_pages.py figure_7 figure_S2 figure_S20",
+ "assembler": "assemble_pages.py --rebuild figure_7 figure_S20",
  "assembler_src": "python/page_assembly/assemble_pages.py",
- "assembler_md5": "003e8e1f538946968436a3daccbf1a51",
- "written": "2026-12-07T02:34:39",
+ "assembler_md5": "30f5a550ee4d584a6b7db418337288ba",
+ "written": "2026-12-14T00:37:10",
  "evidence": "assembled",
  "assets": {
   "figures/figure_2/links/cell_dcv_celltype_profile_banc_sp_main.pdf": "af0f2e990b4c52263d69b926815694e0",
-  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_banc_main.pdf": "ebde6a24fbf8ef0bc6dcb6eca1174292",
+  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_banc_main.pdf": "ce7f5e219f32ee64bc75ec97a6d41c7f",
   "figures/figure_2/links/cell_dcv_rd_exemplars_banc_main.pdf": "4ef1ea841e3f4186b535aedb8c1a4839",
   "figures/figure_2/links/cell_dcv_rd_pooling_banc_main.pdf": "258a4dfe1ec07e65ec22f4d62da7e6ee",
   "figures/figure_2/links/cell_dcv_rd_type_map_banc_main.pdf": "a714a13894bb222327e64ce3282c3365"

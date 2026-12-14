@@ -18,6 +18,7 @@
 #          and supplies n/sifar_pct/mean_expr; only n_partners/syn/syn_frac are computed here)
 # Output : data/derived/sifa/sifar_vs_dnc_connectivity.csv (only with --write)
 ########################################################################
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr) })
 
 OUT      <- "data/derived/sifa/sifar_vs_dnc_connectivity.csv"
@@ -40,7 +41,7 @@ sifa_dnc_vnc_connectivity <- function(write = FALSE) {
          "the neurons are gone.")
   message("  DNc01/02: ", length(dnc), " root id(s)")
 
-  el  <- arrow::read_feather(EDGELIST)
+  el  <- arrow::read_feather(pinned_input(EDGELIST))
   out <- el %>% filter(as.character(pre) %in% as.character(dnc))
   post <- meta %>% dplyr::select(banc_root_id, region, hemilineage) %>%
     mutate(banc_root_id = as.character(banc_root_id))

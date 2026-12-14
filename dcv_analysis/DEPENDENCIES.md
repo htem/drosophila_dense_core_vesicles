@@ -118,6 +118,13 @@ version is pinned. `python/presynapse/dcv_packets.py` also imports `call_varicos
 12.10.0, gcsfs 2025.10.0, numpy 1.26.4). Point reticulate at the venv above with `RETICULATE_PYTHON` to use one
 environment for both.
 
+## Connectome inputs
+`data/sources/data_sources.csv` pins each connectome file by size and md5. The paper's BANC connection and influence
+analyses read the simple edgelist with md5 `d7c04a2e22ce5b28e46a4966c1c66255`, deposited with this paper
+(doi:10.7910/DVN/AJTJKJ) as `banc_888_edgelist_simple_v3_dcv_paper.feather`; the deposited influence calculator and influence tables
+were computed on it. The BANC deposit (doi:10.7910/DVN/7WTH1N) has a different file under the name
+`banc_888_edgelist_simple_v3.feather` (README, "Getting the data").
+
 ## Sibling repositories (data and producers this repo reads)
 Each is pinned to the commit that produced, or was current for, the files used here. `data/PROVENANCE.tsv` rows carry
 the same pins. The v2 DCV exports (`*_v2` / `*_reannot_v2` parquets) have no producer commit recorded in

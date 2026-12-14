@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_2/figure_S6",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-12-06T20:50:26",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_2_supplement()'",
+ "builder_body_md5": "0da1a712b5c9d83616c91d98a8fa8d83",
+ "written": "2026-12-14T12:11:29",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/soma_dcv_vs_neurotransmitter_concordant_banc_main.pdf": "568cbd112763ce656e51db13fb4f3739",
@@ -10,7 +10,7 @@
   "figures/figure_1/links/soma_dcv_split_pair_cosine_combined_main.pdf": "300488284baf0c55cf919daa14fa5f2c",
   "figures/figure_1/links/cell_rule_calibration_combined_main.pdf": "0cfd1467d1e2c1e3353a78dd0c112fb3",
   "figures/figure_1/links/soma_dcv_rich_by_region_combined_main.pdf": "9ad56afd336532acf620222e52c8ee8d",
-  "figures/figure_1/links/rule_candidates_by_region_main.pdf": "64039ce7df446c4351df6a8f7b8cb626",
+  "figures/figure_1/links/rule_candidates_by_region_main.pdf": "fe978585508d20416307b35bba9dff66",
   "figures/figure_1/links/np_machinery_prevalence_combined_main.pdf": "877259c6ed2acc5f5dc9ba59b7132dbc",
   "figures/figure_1/links/np_rich_stage_trajectory_singlecell_stages_main.pdf": "3042e46b1b333ea16e7bd77dae482c89",
   "figures/figure_1/links/birthtime_peptide_score_singlecell_main.pdf": "bf2125c1f1f654a59a39acecee1f652d",

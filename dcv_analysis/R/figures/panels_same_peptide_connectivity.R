@@ -87,7 +87,7 @@ spc_groups <- function() {
                                     dplyr::n_distinct(ann$cell_type[drop_eff & ann$cell_type %in% types]), length(types)))
   ann <- ann %>% select(-"flow")
   self <- if (dir == "in") "post" else "pre"; other <- if (dir == "in") "pre" else "post"
-  e <- arrow::open_dataset(SPC_EDGES, format = "arrow")
+  e <- arrow::open_dataset(pinned_input(SPC_EDGES), format = "arrow")
   d <- e %>% filter(.data[[self]] %in% ids) %>%
     select(all_of(c(self, other, "count"))) %>% collect() %>%
     rename(me = !!self, them = !!other) %>%

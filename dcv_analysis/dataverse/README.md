@@ -44,6 +44,12 @@ Each row's `deposit_path` is `<deposit_dir>/<deposit_name>` from `manifest.csv`;
 disagree. Other people's single-cell data is never deposited: rows point at GEO, and a file that is not public
 keeps its row with a note, so the analysis that needs it stops with that note.
 
+**The BANC simple edgelist.** The paper's BANC connection and influence analyses read one build of
+`banc_888_edgelist_simple_v3.feather` (352,129,906 bytes, md5 `d7c04a2e22ce5b28e46a4966c1c66255`). Row B25e deposits it as
+`banc_888_edgelist_simple_v3_dcv_paper.feather`, so that its name cannot be taken for the different file of the BANC deposit, and its
+`data_sources.csv` row has the deposit as its only route. `banc_influence_calculator.rds` and both influence tables of
+`dcv_data/derived/influence/` were computed on it.
+
 ## `manifest.csv` columns
 
 `action` is one of **DEPOSIT** (goes in), **HOLD** (decision pending; see `notes`), **CITE**

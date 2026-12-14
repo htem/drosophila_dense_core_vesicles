@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_3/figure_3",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3()'",
- "builder_body_md5": "146b36a886d7e1e64be6bf111a2cc681",
- "written": "2026-12-06T20:00:08",
+ "builder_body_md5": "dcd642a9e237cdebb9fb152ee2e22500",
+ "written": "2026-12-09T19:20:22",
  "evidence": "assembled",
  "assets": {
   "figures/figure_3/links/cell_dcv_example_neuron_fafb_main.pdf": "9d30c81f93e25ad32362e9fb10ea08d1",
@@ -11,7 +11,7 @@
   "figures/figure_3/links/cell_dcv_v4_cytoneme_gallery_alt_main.pdf": "82b798bf3b04f82cd80ff885850d0869",
   "figures/figure_3/links/cell_dcv_v4_pn_strips_fafb_main.pdf": "53899c1382d65e280d0e22be4b238f52",
   "figures/figure_3/links/cell_dcv_v4_pn_packet_features_combined_main.pdf": "8edaf2d54251ea67bf9a5c48cd8f5597",
-  "figures/figure_3/links/cell_dcv_v4_compartment_volume_banc_main.pdf": "057b4983c1f371724b54c8b74559b37f",
+  "figures/figure_3/links/cell_dcv_v4_compartment_volume_banc_main.pdf": "70a1b88ccdc77c0943f7d1967dfdcfd2",
   "figures/figure_3/links/cell_dcv_enrichment_decay_fafb_main.pdf": "d42bc7eff4178ff5d9fb3c205cfe8c4d",
   "figures/figure_3/links/cell_dcv_v4_pn_presyn_density_banc_main.pdf": "cee81111428a1c369a65a00900c36475",
   "figures/figure_3/links/cell_dcv_v4_band_oe_by_type_fafb_main.pdf": "3e2aabdf7f7befc5c81c093f820a9819",

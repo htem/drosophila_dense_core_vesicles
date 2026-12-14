@@ -141,7 +141,7 @@ TYPE_MIN_N <- 2
   b$id <- as.character(b$banc_root_id)
   bel <- "data/banc/banc_888_edgelist_simple_v3.feather"
   if (file.exists(bel)) {
-    el <- arrow::read_feather(bel) %>% dplyr::mutate(pre = as.character(pre), post = as.character(post))
+    el <- arrow::read_feather(pinned_input(bel)) %>% dplyr::mutate(pre = as.character(pre), post = as.character(post))
     din <- el %>% dplyr::group_by(id = post) %>% dplyr::summarise(total_inputs = sum(count), .groups = "drop")
     dou <- el %>% dplyr::group_by(id = pre)  %>% dplyr::summarise(total_outputs = sum(count), .groups = "drop")
     b <- b %>% dplyr::left_join(din, by = "id") %>% dplyr::left_join(dou, by = "id")

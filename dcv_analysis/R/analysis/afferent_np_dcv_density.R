@@ -37,6 +37,7 @@
 #   afferent_np_dcv_seed_channel_stats.csv, afferent_np_dcv_summary.csv, afferent_np_dcv_stats.txt.
 # Regenerable intermediates (data/cache/afferent_np_dcv/, gitignored): per-variant density tables and threshold
 #   RDS in the production format (read by R/figures/panels_afferent_np_dcv.R), and the neuron tables the python step reads.
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr) })
 
 ANP_DIR   <- "data/derived/afferent_np_dcv"
@@ -326,7 +327,7 @@ afferent_np_dcv_density <- function() {
 #' Does a sensory channel's influence rho still follow the DCV density of its seed afferents on NP-DCVs? The sensory half
 #' of R/analysis/seed_dcv_vs_channel_rho.R (same seeds, same tests), once per variant; BANC only, as there.
 .anp_seed_channels <- function(tab) {
-  calc_ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
+  calc_ids <- as.character(readRDS(pinned_input("data/banc/banc_influence_calculator.rds"))$index_to_id)
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id))
   reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
   lab <- ann %>% dplyr::filter(grepl("sensory", .data$super_class), .data$root_id %in% calc_ids, !is.na(.data$cell_function), .data$cell_function != "") %>%

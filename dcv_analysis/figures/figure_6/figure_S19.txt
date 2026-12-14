@@ -1,4 +1,4 @@
-Figure S19. Stability, the olfactory subnetwork and other settings of the modeled neuromodulation. Related to Figure 6.
+Figure S19. Model stability, parameterization, and sensitivity and modeled neuromodulation of the olfactory subnetwork. Related to Figure 6.
 
 Conventions as in Figure 6: unsigned operator, other sensory channels silenced, largest
 eigenvalue pinned at 0.852, gain x1.34 and time constant x3, except (A), which probes gain
@@ -7,23 +7,23 @@ x1.8, and (F), which varies the largest eigenvalue (0.75-0.99) and the gain step
 take gain x1.8; types above the limit are named with the gain at which they cross it. (B) The
 FAFB olfactory subnetwork: 61 sensory channels, read out at lateral horn output neurons and
 Kenyon cells. (C) FAFB olfactory modulators (rows, Ward order; side bar, cell class): change in
-each glomerulus's share of lateral-horn drive when the modulator raises its partners' gain (top
-bar, odor category); right, the drive reallocated and the reordering of channels (1 - Spearman
-rho) at Kenyon cells and lateral horn output neurons. Bold names and outlined cells mark the
-MIP example: lLN2P, and the four glomeruli whose input MIP raises (DM1, DM4) or lowers (DM2,
-DM5). (D) Latency change by odor category under the time constant, z-scored within modulator;
-the time constant leaves the steady state unchanged and is read as the latency to half of each
-neuron's steady state. (E) Share of effects with the modulator, one of its partners or neither
-on the sensory-to-readout path (upper row, all fewest-hop paths; lower row, the single
-strongest path), for the top 10% of effects (T) and the rest (R), in three experiments. (F)
-Named effects at the other settings, relative to the main setting (dashed line, 1); most keep
-their direction. (G) BANC: for each of 35 groups of DCV-rich cell types, the Spearman
-correlation, across 24 senses, between a sense's share of the group's sensory input and the
-change in that sense's share of drive (mean of 46 target groups) when the group raises its
-partners' gain, each relative to the mean of all groups; gray band and dashed line, the
-5th-95th percentile and median of the same correlation between different groups (1,190 pairs).
-In (A) and (E-G), efferent neurons are excluded as modulators: their axons leave the dataset,
-so their own presynapses are incomplete.
+each glomerulus's fraction of lateral-horn drive when the modulator raises its partners' gain
+(top bar, odor category); right, the drive reallocated and the reordering of channels (1 -
+Spearman rho) at Kenyon cells and lateral horn output neurons. Bold names and outlined cells
+mark the MIP example: lLN2P, and the four glomeruli whose input MIP raises (DM1, DM4) or lowers
+(DM2, DM5). (D) Latency change by odor category under the time constant, z-scored within
+modulator; the time constant leaves the steady state unchanged and is read as the latency to
+half of each neuron's steady state. (E) Fraction of effects with the modulator, one of its
+partners or neither on the sensory-to-readout path (upper row, all fewest-hop paths; lower row,
+the single strongest path), for the top 10% of effects (T) and the rest (R), in three
+experiments. (F) Named effects at the other combinations of largest eigenvalue and gain step,
+relative to the values used in Figure 6 (dashed line, 1); most keep their direction. (G) BANC:
+for each of 35 groups of DCV-rich cell types, the Spearman correlation, across 24 senses,
+between a sense's fraction of the group's sensory input and the change in that sense's fraction
+of drive (mean of 46 target groups) when the group raises its partners' gain, each relative to
+the mean of all groups; gray band and dashed line, the 5th-95th percentile and median of the
+same correlation between different groups (1,190 pairs). In (A) and (E-G), efferent neurons are
+excluded as modulators: their axons leave the dataset, so their own presynapses are incomplete.
 
 (A)
 

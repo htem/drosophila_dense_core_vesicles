@@ -1017,7 +1017,7 @@ build_schematic_render_asset <- function(ct = "APDN3") {
   .sp <- if (exists("SYN_PATH")) SYN_PATH else "data/fafb/fafb_783_synapses.parquet"
   if (file.exists(.sp)) {
     .ps <- tryCatch(
-      arrow::open_dataset(.sp) %>%
+      arrow::open_dataset(pinned_input(.sp)) %>%
         dplyr::filter(pre == !!as.character(id), prepost == 0L) %>%
         dplyr::select(x, y, z) %>% dplyr::collect(),
       error = function(e) { warning("schematic render: presynapse read FAILED (",

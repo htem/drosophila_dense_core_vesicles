@@ -62,7 +62,7 @@ MIN_SUBSET <- 10
   dcv <- cell_dcv_open() %>%
     dplyr::filter(root_783 %in% ids) %>% dplyr::select(x, y, z, root_783) %>% dplyr::collect() %>%
     dplyr::mutate(root_783 = as.character(root_783), dplyr::across(c(x, y, z), as.numeric))
-  pre <- arrow::open_dataset(SYN) %>% dplyr::filter(pre %in% ids) %>%
+  pre <- arrow::open_dataset(pinned_input(SYN)) %>% dplyr::filter(pre %in% ids) %>%
     dplyr::select(pre, x, y, z) %>% dplyr::collect() %>%
     dplyr::mutate(pre = as.character(pre), dplyr::across(c(x, y, z), as.numeric))
   dcv <- dcv %>% dplyr::group_by(root_783) %>% dplyr::filter(dplyr::n() >= min_dcv) %>% dplyr::ungroup()

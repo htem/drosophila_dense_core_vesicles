@@ -79,6 +79,7 @@ SYNAPSE_PARQUET = "data/fafb/fafb_783_synapses.parquet"
 # Cell-DCV table resolved by python/common/cell_dcv_source.py (v2 parquet only), despite the name DCV_FEATHER.
 import time as _time
 from common import cell_dcv_source as _cds
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 DCV_FEATHER = _cds.path()
 DCV_IS_V2 = _cds.version() == "v2"
 META_FEATHER = "data/fafb/fafb_783_meta.feather"
@@ -145,7 +146,7 @@ def load_output_synapses(neuron_ids):
     one (pre, post) synaptic contact; connector_id in this export is unused
     (all zero), so no deduplication is needed.
     """
-    dataset = pads.dataset(SYNAPSE_PARQUET)
+    dataset = pads.dataset(pinned_input(SYNAPSE_PARQUET))
     table = dataset.to_table(
         filter=pc.field("pre").isin(neuron_ids),
         columns=["pre", "post", "x", "y", "z", "pre_label", "neuropil"],
@@ -529,7 +530,7 @@ def load_population_neuron_set():
     rule: 18-digit root ids corrupt silently as floats). Returns a sorted
     list for a deterministic neuron -> bucket assignment across resumes.
     """
-    table = pads.dataset(SYNAPSE_PARQUET).to_table(columns=["pre", "pre_label"])
+    table = pads.dataset(pinned_input(SYNAPSE_PARQUET)).to_table(columns=["pre", "pre_label"])
     counts = (table.group_by(["pre", "pre_label"])
               .aggregate([([], "count_all")]).to_pandas())
     del table
@@ -684,7 +685,7 @@ def process_population_bucket(bucket, neuron_ids, bucket_dir, ckpt_dir):
     order = np.argsort(v_idx, kind="stable")
     v_idx, v_xyz = v_idx[order], v_xyz[order]
 
-    synapses = pads.dataset(SYNAPSE_PARQUET).to_table(
+    synapses = pads.dataset(pinned_input(SYNAPSE_PARQUET)).to_table(
         filter=(pc.field("pre").isin(roster_ids)
                 & pc.field("pre_label").isin(["axon", "dendrite"])),
         columns=["pre", "x", "y", "z", "pre_label", "neuropil"]).to_pandas()

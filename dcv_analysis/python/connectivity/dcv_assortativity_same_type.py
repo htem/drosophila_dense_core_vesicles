@@ -19,6 +19,9 @@ Writes: data/derived/connectivity/assortativity_same_type.csv (one row per brack
 """
 import os, sys
 import numpy as np, pandas as pd, pyarrow.ipc as ipc
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORDER = ["<1st", "1-5", "5-25", "25-50", "50-75", "75-95", "95-99", ">99"]
@@ -37,7 +40,7 @@ def main():
     ann = pd.read_feather(ANN, columns=["root_id", "cell_type"]); ann["root_id"] = ann.root_id.astype(str)
     ct = ann.drop_duplicates("root_id").set_index("root_id").cell_type.astype("string")
     ct = ct.where(ct.notna() & (ct.str.len() > 0))
-    e = ipc.open_file(EDGES).read_all().select(["pre", "post", "count"]).to_pandas()
+    e = ipc.open_file(pinned_input(EDGES)).read_all().select(["pre", "post", "count"]).to_pandas()
     e["pre"] = e.pre.astype(str); e["post"] = e.post.astype(str)
     e = e[e.pre.isin(br.index) & e.post.isin(br.index) & (e.pre != e.post)]
     e = e.assign(bp=e.pre.map(br).map(bi), bq=e.post.map(br).map(bi), tp=e.pre.map(ct), tq=e.post.map(ct))

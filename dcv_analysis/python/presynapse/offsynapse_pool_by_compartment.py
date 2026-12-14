@@ -41,6 +41,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 from fetch.fetch_data import o2_root, connectome_path   # O2 copy, else the public copy
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA1 = o2_root()
@@ -175,7 +176,7 @@ def main():
                                  filter=pc.field("nucleus_id").isin([int(i) for i in ids])).to_pandas()
     t["nucleus_id"] = t.nucleus_id.astype(str)
     print(f"detections {len(t):,} ({time.time()-t0:.0f}s)", flush=True)
-    s = ds.dataset(SYN).to_table(columns=["pre", "x", "y", "z"], filter=pc.field("pre").isin(ids)).to_pandas()
+    s = ds.dataset(pinned_input(SYN)).to_table(columns=["pre", "x", "y", "z"], filter=pc.field("pre").isin(ids)).to_pandas()
     print(f"presynapse rows {len(s):,} ({time.time()-t0:.0f}s)", flush=True)
     _G["dcv"] = {k: g[["global_x_nm", "global_y_nm", "global_z_nm"]].to_numpy(np.float64)
                  for k, g in t.groupby("nucleus_id", sort=False)}

@@ -191,7 +191,7 @@ banc_meta_lookup <- banc.dcv %>%
                    super_class, cell_class, cell_type,
                    region_grp = region_grp(banc_region)) %>%
   dplyr::filter(!is.na(key), key != "") %>% dplyr::distinct(key, .keep_all = TRUE)
-banc_el <- arrow::read_feather(banc_el_file)
+banc_el <- arrow::read_feather(pinned_input(banc_el_file))
 
 banc_neuron_df <- run_neuron_umap("BANC", banc_nodes, banc_el, banc_meta_lookup,
                 "data/banc/banc_spectral_embedding.rds",

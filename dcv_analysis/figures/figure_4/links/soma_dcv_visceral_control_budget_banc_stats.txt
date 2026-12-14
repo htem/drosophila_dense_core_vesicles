@@ -1,7 +1,7 @@
 Visceral-control ANs and DNs: how much of their traffic touches efferent neurons (BANC)
 --------------------------------------------------------------------------------------
 
-Date: 2026-11-09 22:06:19
+Date: 2026-12-14 12:03:12
 Producer: R/figures/panels_visceral_control_budget.R
 Sources: data/derived/clusters/banc_super_cluster.csv; data/banc/banc_888_edgelist_simple_v3.feather
 Panels: soma_dcv_visceral_control_output_budget_banc, ...input_budget_banc
@@ -9,7 +9,7 @@ Panels: soma_dcv_visceral_control_output_budget_banc, ...input_budget_banc
 Members: 91 neurons in 26 cell types (67 ascending, 24 descending)
 Cell types drawn: 26 (a type needs >= 3 synapses in a direction)
 
-OUTPUT -- share of each type's outgoing synapses landing on an efferent neuron,
+OUTPUT -- fraction of each type's outgoing synapses landing on an efferent neuron,
 ordered as the panel orders them (most efferent-directed first):
   DNpe036           efferent  56.1%   brain   4.8%   cord  51.3%
   DNge172           efferent  51.4%   brain   0.8%   cord  50.6%
@@ -38,7 +38,7 @@ ordered as the panel orders them (most efferent-directed first):
   ANXXX090          (not drawn -- under the 3-synapse floor)
   AN_multi_124      (not drawn -- under the 3-synapse floor)
 
-INPUT -- share of each type's incoming synapses arriving from a SENSORY neuron
+INPUT -- fraction of each type's incoming synapses arriving from a SENSORY neuron
 (a different classification from the output block above, by design):
   DNpe036           efferent  17.6%   brain  17.2%   cord   0.4%
   DNge172           efferent  19.8%   brain  17.9%   cord   1.9%
@@ -68,5 +68,5 @@ INPUT -- share of each type's incoming synapses arriving from a SENSORY neuron
   AN_multi_124      efferent   5.6%   brain   3.6%   cord   2.0%
 
 NB the four bar categories sum to 1 by construction: partners that are neither brain nor
-nerve-cord efferent are DRAWN, split into annotated non-efferent and unclassified, rather
-than dropped -- so a low efferent share here is a real budget, not a missing denominator.
+nerve cord efferent are DRAWN, split into annotated non-efferent and unclassified, rather
+than dropped -- so a low efferent fraction here is a real budget, not a missing denominator.

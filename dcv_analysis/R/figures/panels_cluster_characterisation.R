@@ -57,7 +57,7 @@ cluster_characteristics <- function() {
   inter <- NULL
   if (file.exists(CCH_EL)) {
     key <- mem %>% dplyr::select(id, cluster)
-    el <- arrow::open_dataset(CCH_EL, format = "feather") %>%
+    el <- arrow::open_dataset(pinned_input(CCH_EL), format = "feather") %>%
       dplyr::filter(count >= 5) %>% dplyr::select(pre, post) %>% dplyr::collect() %>%
       dplyr::mutate(pre = as.character(pre), post = as.character(post)) %>%
       dplyr::inner_join(key, by = c("pre" = "id")) %>%

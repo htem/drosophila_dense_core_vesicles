@@ -169,7 +169,7 @@ build_f7al_cat_realloc <- function() {
                     cls = f7al_modulator_class(ord), stringsAsFactors = FALSE)
   ggplot(d, aes(category, modulator, fill = share_change_pts)) +
     geom_tile(colour = "white", linewidth = 0.15) +
-    scale_fill_paper_div(limits = c(-lim, lim), name = "change in share of\nlateral-horn drive (points)",
+    scale_fill_paper_div(limits = c(-lim, lim), name = "change in fraction of\nlateral-horn drive (points)",
                          labels = house_minus, guide = guide_house_bar()) +
     ggnewscale::new_scale_fill() +
     geom_tile(data = cls, aes(x = 0, y = modulator, fill = cls), inherit.aes = FALSE, width = 0.7) +
@@ -287,7 +287,7 @@ build_f7al_glom_realloc <- function() {
   ggplot(d, aes(glom, modulator, fill = share_change_pts)) +
     geom_tile(colour = "white", linewidth = 0.1) +
     geom_tile(data = mip_cells, aes(glom, modulator), inherit.aes = FALSE, fill = NA, colour = house_col("ink"), linewidth = 0.35) +
-    scale_fill_paper_div(limits = c(-lim, lim), name = "change in share of lateral-horn\ndrive (percentage points)",
+    scale_fill_paper_div(limits = c(-lim, lim), name = "change in fraction of lateral-horn\ndrive (percentage points)",
                          breaks = c(-1, 0, 1), labels = house_minus, guide = guide_house_bar(order = 2)) +
     ggnewscale::new_scale_fill() +
     geom_tile(data = cls, aes(x = 0, y = modulator, fill = cls), inherit.aes = FALSE, width = 0.9) +
@@ -300,7 +300,7 @@ build_f7al_glom_realloc <- function() {
     # odour category as its own column colour bar, the top row
     geom_tile(data = cats, aes(x = glom, y = modulator, fill = grp), inherit.aes = FALSE, height = 0.9) +
     scale_fill_manual(values = cat_cols, breaks = names(cat_cols), name = NULL,
-                      guide = guide_legend(nrow = 2, override.aes = list(colour = NA), order = 3)) +
+                      guide = guide_legend(nrow = 3, override.aes = list(colour = NA), order = 3)) +   # three rows: the key ends left of the dumbbell columns' key
     scale_x_discrete(position = "top", expand = expansion(add = c(1.4, 0))) +
     scale_y_discrete(limits = ylev, labels = function(x) ifelse(x == "odor", "odor category", ifelse(x == mip_row, paste(x, "(MIP)"), x))) +
     labs(x = NULL, y = NULL) +
@@ -341,8 +341,12 @@ build_f7al_rank_bars <- function() {
 # ---- (d) as one asset: the category heatmap and the drive-reallocated dumbbell share their rows -----------------
 # Pages are assembled from rasters, so two separate assets cannot share row positions exactly; patchwork inside one
 # asset aligns the modulator rows by construction.
+F7RA_KEY_LIFT_PT <- 32   # saved pt: the dumbbell columns' x tick labels and title, less a 4 pt gap under the heatmap
 build_f7al_realloc_pair <- function() {
-  patchwork::wrap_plots(build_f7al_glom_realloc() + theme(plot.margin = margin(2, 1, 2, 2)),
+  # The heatmap has no x axis below it, while the two dumbbell columns do, and patchwork lines the keys of all three up
+  # under that axis row: the heatmap's keys are drawn up by that row's height (F7RA_KEY_LIFT_PT), to sit just under the heatmap.
+  patchwork::wrap_plots(build_f7al_glom_realloc() + theme(plot.margin = margin(2, 1, 2, 2),
+                                                          legend.box.margin = margin(t = -F7RA_KEY_LIFT_PT)),
                         build_f7al_realloc_bars() + theme(plot.margin = margin(2, 3, 2, 1)),
                         build_f7al_rank_bars() + theme(plot.margin = margin(2, 2, 2, 3)),
                         widths = c(8, 1.45, 1.45))

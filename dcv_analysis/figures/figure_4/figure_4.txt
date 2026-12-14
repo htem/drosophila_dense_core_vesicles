@@ -1,23 +1,25 @@
-Figure 4. DCV-rich afferent and efferent neurons, and the sensory drive that neuroendocrine cells share.
+Figure 4. DCV-rich afferent and efferent neurons and shared sensory drive of neuroendocrine cells.
 
 (A, B) Afferent (sensory) neurons in BANC: a few types, mostly internal-organ and nociceptive
 sensors, carry many DCVs in their axons (A) and synapse onto DCV-rich targets (B). (C, D) The
 visceral / circulatory cells share the ascending and descending neurons that feed them (C;
 rows, ascending and descending cell types ordered by how many visceral / circulatory cell types
-they supply; bold names are DCV-rich cell types), drawn in BANC, frontal view (D): ascending
-green, descending pink, visceral / circulatory black. (E-G) Motor neurons are neuropeptidergic
-in their own right: proctolin is the neuropeptide most enriched in them (E), and a proctolin
-reporter (F) and antibody (G) mark motor neurons of the brain and cord. (H) How well the order
-of sensory influence agrees between the brain and nerve-cord cells of a class (Spearman rho
-over sensory streams, 95% bootstrap interval), visceral / circulatory cells against motor
-neurons. Three cell types carry that signal across the neck (I, J, K), two ascending and one
-descending, each reaching endocrine output in both ganglia; a node is a cell type and some pool
-several under one label; edge width is the share of the target's input on a log scale, so a
-hairline is a weak connection and not an absent one. The unlettered key gives the transmitter
-colors, the edge-width scale, node shape (afferent, intrinsic, efferent), node fill (the type's
-cell body DCV percentile, bright = high, stepping at the DCV-rich cut), and the two black
-rings: a focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model. Four of
-the DCV-rich afferents, with EM at one bouton each, are in Figure S12.
+they supply; fill, fraction of input; bold names are DCV-rich cell types), drawn in BANC,
+frontal view (D): ascending green, descending pink, visceral / circulatory black. (E-G) Motor
+neurons are neuropeptidergic in their own right: proctolin is the neuropeptide most enriched in
+them (E), and a proctolin reporter (F) and antibody (G) mark motor neurons of the brain and
+cord. (H) How well the order of sensory influence agrees between the brain and nerve cord cells
+of a class (Spearman rho over 92 (neuroendocrine) and 101 (motor) sensory channels, 95%
+bootstrap interval), visceral / circulatory cells and motor neurons. Three circuits carry that
+signal across the neck, of the ascending neurons AN05B096 and AN05B097 (I) and ANXXX202 (J) and
+of the descending neuron DNp58 (K), each reaching neuroendocrine output in both ganglia; a node
+is a cell type and some pool several under one label; arrow width is the fraction of the
+target's input on a log scale, so a hairline is a weak connection and not an absent one. The
+unlettered key gives the transmitter colors, the arrow-width scale, node shape (afferent,
+intrinsic, efferent), node fill (the type's cell body DCV percentile, bright = high, stepping
+at the DCV-rich threshold), and the two black rings: a cell type of focus, and a sensory type
+whose axon is DCV-rich in the FAFB whole-cell model. Four of the DCV-rich afferents, with EM at
+one bouton each, are in Figure S12.
 
 (A) Axonal DCV density of BANC sensory neurons; DCV-rich types named. VCN, ventral cervical
 nerve.
@@ -27,8 +29,8 @@ nerve.
 (C) Visceral/circulatory cell types share their ascending and descending inputs. Rows: the 20
 AN/DN cell types supplying at least 2% of the input of 3 or more of the 51 VC types together
 they carry a median 90% of a VC type's AN/DN input. Columns: every VC type, by total AN/DN
-share. Fill, share of the column's input synapses (connections >= 5 synapses). Bold, DCV-rich
-types. The types drawn in the circuit vignettes of Figure 4 are ANXXX202, DNp58.
+fraction. Fill, fraction of the column's input synapses (connections >= 5 synapses). Bold,
+DCV-rich types. The types drawn in the circuit vignettes of Figure 4 are ANXXX202, DNp58.
 
 (D) The AN/DN rows and visceral / circulatory columns of the sharing matrix, in BANC. Frontal
 view of brain and nerve cord. Every BANC neuron of the 20 AN/DN cell types (ascending 32
@@ -80,9 +82,9 @@ shared key.
 cell-body NP-DCV percentile of the cell type (bright = high); see the shared key.
 
 Key to the circuit diagrams. Edge color and dash: the presynaptic type's transmitter. Edge
-width: the share of the target's input, log scale. Node shape: afferent, intrinsic or efferent.
-Node fill: the type's cell-body NP-DCV percentile, stepping at the NP-DCV threshold (gray: no
-cell-body score). Black rings: the focus type, and a sensory type whose axon is DCV-rich in the
-FAFB cell model.
+width: the fraction of the target's input, log scale. Node shape: afferent, intrinsic or
+efferent. Node fill: the type's cell body NP-DCV percentile, stepping at the NP-DCV threshold
+(gray: no cell body score). Black rings: the cell type of focus, and a sensory type whose axon
+is DCV-rich in the FAFB cell model.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

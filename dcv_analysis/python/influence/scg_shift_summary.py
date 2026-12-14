@@ -73,7 +73,7 @@ by_t = pd.DataFrame({"mean_moved_pp": M.mean(axis=0), "effective_senses": enc[M.
                      "top_share": base.max(axis=1)[M.columns], "n_scg_largest_here": M.idxmax(axis=1).value_counts().reindex(M.columns).fillna(0).astype(int)})
 by_t.sort_values("mean_moved_pp", ascending=False).to_csv(os.path.join(D, "scg_shift_by_target.csv"))
 # Examples the Results and the Figure 7 legend name, in the refit clustering (cluster ids are those of the refit; values are
-# re-solved). Chosen as the groups that carry the effect the text names (antennal lobe local C32; proboscis motor and leg premotor C8; pharyngeal and neurosecretory C2; the
+# re-solved). Chosen as the groups that carry the effect the text names (antennal lobe local C32; proboscis motor and leg premotor C8; pharyngeal and neuroendocrine C2; the
 # neurosecretory groups C1, C13, C12 at the retrocerebral complex; abdominal C4, C5; accessory medulla clock C14).
 EX = [("C32", "antenna", "CX output"), ("C32", "antenna", "circadian neurons"), ("C32", "antenna", "corpus_allatum (visceral)"), ("C32", "retina", "CX input"),
       ("C8", "middle_leg", "CX output"), ("C8", "antenna", "CX output"),

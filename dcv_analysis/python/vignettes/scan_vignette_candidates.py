@@ -45,6 +45,9 @@ import pathlib
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 OUT_DIR = REPO / "data" / "derived" / "vignettes"
@@ -69,12 +72,12 @@ def load_dataset(name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     if name == "banc":
         meta = pd.read_feather(REPO / "data/banc/banc_888_annotations_cache.feather")
         meta = meta.rename(columns={"root_id": "id"})
-        edges = pd.read_feather(REPO / "data/banc/banc_888_edgelist_simple_v3.feather")
+        edges = pd.read_feather(pinned_input(REPO / "data/banc/banc_888_edgelist_simple_v3.feather"))
         edges["out_frac"] = edges["count"] / edges["pre_count"]
     elif name == "fafb":
         meta = pd.read_feather(REPO / "data/fafb/fafb_783_meta.feather")
         meta = meta.rename(columns={"fafb_783_id": "id"})
-        edges = pd.read_feather(REPO / "data/fafb/fafb_783_simple_edgelist.feather")
+        edges = pd.read_feather(pinned_input(REPO / "data/fafb/fafb_783_simple_edgelist.feather"))
         # FAFB edgelist carries only the post-side total; build the pre-side total here.
         pre_total = edges.groupby("pre")["count"].transform("sum")
         edges["out_frac"] = edges["count"] / pre_total

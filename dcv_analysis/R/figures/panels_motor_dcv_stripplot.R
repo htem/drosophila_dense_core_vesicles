@@ -93,7 +93,9 @@ panel_motor_dcv_stripplot <- function() {
   d$grp <- factor(d$grp, levels = summ$grp)
   summ$grp <- factor(summ$grp, levels = summ$grp)
   # no count in the label (no n on panels); per-class n in the sidecar
-  lab <- setNames(gsub("_", " ", summ$grp), summ$grp)
+  # Display only: BANC's class names say "neurosecretory cell"; the paper writes "neuroendocrine". The annotation
+  # values, the grouping and the sidecar table keep BANC's own names.
+  lab <- setNames(gsub("neurosecretory", "neuroendocrine", gsub("_", " ", summ$grp), fixed = TRUE), summ$grp)
 
   # references: the percentiles of the whole BANC distribution, and the DCV-rich cut.
   # banc.dcv.all, not the annotated subset: the percentile of a score is a statement about

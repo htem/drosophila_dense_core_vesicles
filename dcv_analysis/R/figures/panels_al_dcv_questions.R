@@ -132,11 +132,14 @@ panel_al_schematic <- function() {
   # No key: the direct labels name receptor and projection neurons; local neurons, the one class without a direct
   # label, are named beside their soma (the green dot at 7% / 41% of the drawing), left of the antennal lobe.
   ln <- data.frame(x = 0.61 * w, y = 0.055 * h, t = "local neurons")
+  # Kenyon cells: named beside their gray cell bodies above the calyx, in the label style of the other classes
+  kc <- data.frame(x = 0.765 * w, y = 0.715 * h, t = "Kenyon cells")
   ggplot() +
     annotation_raster(ras, xmin = 0, xmax = w, ymin = 0, ymax = h, interpolate = TRUE) +
     house_text(data = lab, aes(x, y, label = t, hjust = hj), vjust = 0.5, lineheight = 0.9, colour = house_col("ink")) +
     house_text(data = al, aes(x, y, label = t), hjust = 0.5, vjust = 1, colour = house_col("ink")) +
     house_text(data = ln, aes(x, y, label = t), hjust = 0, vjust = 0.5, lineheight = 0.9, colour = house_col("ink")) +
+    house_text(data = kc, aes(x, y, label = t), hjust = 0, vjust = 0.5, lineheight = 0.9, colour = house_col("ink")) +
     # the drawing takes the width a key would use: 2.0 drawing-widths across
     coord_fixed(xlim = AL_SCH_XLIM * w, ylim = c(0, h), expand = FALSE, clip = "off") +
     theme_void(base_family = "Helvetica")

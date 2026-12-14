@@ -161,7 +161,7 @@ panel_band_oe_by_type <- function(cp = "arbour", stem = "cell_dcv_v4_band_oe_by_
          subtitle = paste("FAFB, whole arbor (cell body excluded). Per neuron, share of NP-DCVs within 0.2 um of an own T-bar,",
                           "0.2-1 um and beyond 1 um, over the share of the neuron's cable volume in each band; median over the",
                           "type's neurons. Types ranked by the perisynaptic value; lines are running medians over 51 types.",
-                          "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset,",
+                          "Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset,",
                           "so their own presynapses are incomplete."),
          x = "cell types, ranked"   # one line at 10/28; ranking rule in the legend
          , y = "NP-DCV enrichment (O/E)") + NOGRID +

@@ -221,14 +221,14 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure 2 | 12 | `fafb_783_synapses.parquet` | 11 |
 | Figure 3 | 12 | `fafb_783_meta.feather`, `fafb_783_synapses.parquet` | 95 |
 | Figure 4 | 12 | none | 27 |
-| Figure 5 | 8 | `fafb_783_simple_edgelist.feather` | 13 |
+| Figure 5 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 13 |
 | Figure 6 | 6 | `banc_888_annotations_cache.feather`, `banc_influence_calculator.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 17 |
 | Figure 7 | 5 | none | 25 |
 | Figure S1 | 7 | `banc_888_annotations_cache.feather` | 12 |
 | Figure S2 | 8 | none | 32 |
 | Figure S3 | 18 | `fafb_783_synapses.parquet` | 5 |
 | Figure S4 | 2 | none | 4 |
-| Figure S5 | 8 | `banc_888_metrics.feather` | 17 |
+| Figure S5 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `banc_888_metrics.feather` | 17 |
 | Figure S6 | 10 | none | 22 |
 | Figure S7 | 3 | none | 4 |
 | Figure S8 | 1 | none | 3 |
@@ -239,8 +239,8 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure S13 | 7 | `banc_888_annotations_cache.feather` | 9 |
 | Figure S14 | 2 | none | 4 |
 | Figure S15 | 4 | none | 1 |
-| Figure S16 | 6 | none | 5 |
-| Figure S17 | 8 | `fafb_783_simple_edgelist.feather` | 8 |
+| Figure S16 | 6 | `banc_888_edgelist_simple_v3_dcv_paper.feather` | 6 |
+| Figure S17 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 8 |
 | Figure S18 | 8 | none | 9 |
 | Figure S19 | 7 | none | 25 |
 | Figure S20 | 12 | none | 25 |
@@ -266,10 +266,12 @@ Each file's documentation names the script that made it. A path such as `R/proce
 |---|---|
 | BANC connectome | Harvard Dataverse, [doi:10.7910/DVN/7WTH1N](https://doi.org/10.7910/DVN/7WTH1N); [Codex](https://codex.flywire.ai/banc) |
 | FAFB connectome | [FlyWire Codex](https://codex.flywire.ai) |
-| The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM, fine-tunes them, and runs the triage network on the detected DCVs | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693671](https://doi.org/10.5281/zenodo.24693671) (v1.0.0) |
-| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.24693672](https://doi.org/10.5281/zenodo.24693672) (v1.2.0) |
+| The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM, fine-tunes them, and runs the triage network on the detected DCVs | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) (all versions) |
+| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) (all versions). The paper read v1.2.0, [doi:10.5281/zenodo.24693672](https://doi.org/10.5281/zenodo.24693672) |
 | Single-cell atlases | Not deposited here. GEO and Zenodo accessions are in the code repository's `data/sources/single_cell_sources.csv`, and `python/fetch/fetch_single_cell_atlases.py` downloads them. A few authors' files are not public; the code names them and says to contact those authors |
 | BANC split skeletons | Not deposited here: they are BANC data (see "Skeletons") |
+
+**Which BANC edgelist.** The paper's BANC connection and influence analyses read `dcv_data/connectome_snapshots/banc/banc_888_edgelist_simple_v3_dcv_paper.feather` (13,507,098 connections), and the influence calculator and influence tables in `dcv_data/derived/influence/` were computed on it. The analysis code reads this file under the name `banc_888_edgelist_simple_v3.feather`. The file of that name in the BANC deposit is a different file: it has 114,197 further connections (0.85%) on 6,884 further nodes, 6,072 of them glia. Connections present in both files have the same synapse counts.
 
 ## Folders
 | Folder | Holds |

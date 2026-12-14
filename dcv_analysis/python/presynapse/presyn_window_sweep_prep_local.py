@@ -28,6 +28,9 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 COHORT = "data/derived/presynapse/presyn_pools_cohort.csv"
 DET = "data/fafb/fafb_783_cell_dcv_v2_detections_all.parquet"
@@ -64,7 +67,7 @@ def main(work, flags=FLAGS):
           f"({100 * det.num_rows / n_all:.1f}%)")
     f64 = lambda c: pc.cast(c, pa.float64())
     det = pa.table({"root": det["root_783"], "x": f64(det["x"]), "y": f64(det["y"]), "z": f64(det["z"])})
-    pre = stream(SYN, ["pre", "x", "y", "z"], "pre", ids)
+    pre = stream(pinned_input(SYN), ["pre", "x", "y", "z"], "pre", ids)
     pre = pa.table({"root": pre["pre"], "x": f64(pre["x"]), "y": f64(pre["y"]), "z": f64(pre["z"])})
     det = det.sort_by("root")
     pre = pre.sort_by("root")

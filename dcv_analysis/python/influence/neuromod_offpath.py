@@ -285,7 +285,7 @@ def arm_banc():
         "lateral horn": cls_.str.contains("lateral_horn"),
         "descending neurons": cls_ == "descending_neuron",
         "ascending neurons": cls_ == "ascending_neuron",
-        "neurosecretory cells": cls_.str.contains("neurosecretory"),
+        "neuroendocrine cells": cls_.str.contains("neurosecretory"),
         "circadian neurons": cls_ == "circadian_neuron",
         "visual projection": scl_ == "visual_projection",
         "optic lobe intrinsic": scl_ == "optic_lobe_intrinsic",

@@ -24,6 +24,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)
 import numpy as np, pandas as pd, scipy.sparse as sp, re
 from scipy.sparse.linalg import splu, eigs
 from common.dcv_paths import REPO
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 B = REPO + "/"
 AL_CLASS_RE = "olfactory|kenyon|lateral_horn|antennal_lobe|hygrosensory|thermosensory"
@@ -102,7 +103,7 @@ def build_al_network(extra_types=()):
     m = meta[sel].drop_duplicates("fid")
     nodes = m.fid.values
     idx = {n: i for i, n in enumerate(nodes)}
-    E = pd.read_feather(B+"data/fafb/fafb_783_simple_edgelist.feather")
+    E = pd.read_feather(pinned_input(B+"data/fafb/fafb_783_simple_edgelist.feather"))
     sub = E[E.pre.isin(idx) & E.post.isin(idx) & (E["count"] >= 3)]
     # drop nodes with no edge at count >= 3 inside the subnetwork (reproduces the committed node set)
     connected = set(sub.pre) | set(sub.post)

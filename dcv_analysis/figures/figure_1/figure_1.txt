@@ -2,16 +2,16 @@ Figure 1. DCVs across two connectomes.
 
 How dense core vesicles are detected and where they fall across two connectomes, which detected
 DCVs are neuropeptidergic, and whether the measurement replicates. (H) Every whole-cell DCV of
-BANC brain and nerve-cord cell types on a map of its measurements, colored by the call of a
+BANC brain and nerve cord cell types on a map of its measurements, colored by the call of a
 network trained on cell types of known status (neuropeptidergic, NP; non-NP, from DCV-poor cell
 types; serotonergic; octopaminergic), with the EM across the map; lines and numbers, the metric
 classes (clusters of the 19 measurements); (H, right) the diameter of the DCVs given each call.
-(I) The test of the calls, on DCVs called by a model that never saw their cell type: the share
-of each call's DCVs in cell bodies, tracts, DCV-poor neurons, reviewed neurons, near
+(I) The test of the calls, on DCVs called by a model that never saw their cell type: the
+fraction of each call's DCVs in cell bodies, tracts, DCV-poor neurons, reviewed neurons, near
 presynapses and mitochondria, with a dense core, and in serotonergic and octopaminergic neurons
-that are not DCV-rich, against the share of all DCVs; below, the same for the five metric
-classes of (H) with the highest and the five with the lowest cell body enrichment (all classes
-in Figure S2), and the share of each class's DCVs called non-NP.
+that are not DCV-rich, relative to the fraction of all DCVs; below, the same for the five
+metric classes of (H) with the highest and the five with the lowest cell body enrichment (all
+classes in Figure S2), and the fraction of each class's DCVs called non-NP.
 
 (A) Neuropeptides are transcribed, processed through the rough endoplasmic reticulum and Golgi,
 and packaged into dense core vesicles in the CELL BODY, then transported down the axon to

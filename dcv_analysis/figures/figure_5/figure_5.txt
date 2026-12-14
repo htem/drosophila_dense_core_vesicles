@@ -1,12 +1,12 @@
 Figure 5. Wiring of DCV-rich neurons.
 
 How DCV-rich cell types are wired. (A) Whether a neuron's DCV load predicts its partners'
-across the whole CNS, against the expectation from the neuropils its synapses occupy (a
+across the whole CNS, relative to the expectation from the neuropils its synapses occupy (a
 degree-preserving null gives nearly the same expectation in every cell); color, observed /
 expected synapses. (B) Cosine similarity of input and output profiles between pairs of BANC
 cell types with a protein-level neuropeptide call, for pairs that share a neuropeptide and
 pairs that do not, on a square-root axis; the dotted line is the 0.1 floor, and the bracket
-gives Fisher's exact test of the share of pairs above it. In the output profiles, efferent
+gives Fisher's exact test of the fraction of pairs above it. In the output profiles, efferent
 neurons are excluded: their axons leave the dataset, so their own presynapses are incomplete.
 (C) The DCV-rich cell types of FAFB and BANC in one connectivity space, with its clusters.
 Efferent cell types are placed by their input and output connectivity; their outputs are
@@ -20,10 +20,10 @@ lower, output onto effectors; numbers, each bar's total (a.u.). In the lower bar
 neurons are excluded as seeds but kept as targets: their axons leave the dataset, so their own
 presynapses are incomplete. C28 has too few cell types for an effector bar, and C33 too few
 BANC neurons for either bar. (E-G) Three circuits from sensor to effector through DCV-rich
-types; the unlettered key gives transmitter colors, the edge-width scale, node shape, node fill
-(cell body DCV percentile, bright = high; the bar's middle tick is the DCV-rich cut) and the
-black rings, and Figure S18 holds six more circuits. The ground-truth and super-class views of
-(C) are in Figure S17.
+types; the unlettered key gives transmitter colors, the arrow-width scale, node shape, node
+fill (cell body DCV percentile, bright = high; the bar's middle tick is the DCV-rich threshold)
+and the black rings, and Figure S18 holds six more circuits. The ground-truth and super-class
+views of (C) are in Figure S17.
 
 (A) Neurons wire to their own kind of vesicle load, beyond what shared territory explains. BANC
 intrinsic neurons only (central brain, optic lobe and nerve cord intrinsic classes), binned
@@ -87,8 +87,9 @@ from ENS1/2 onto the pharyngeal pump motor neuron MN12D.
 neck motor neurons CvN4, 6 and 7 via CB0213 and the descending neurons DNb06 and DNge070.
 
 Key to the circuit diagrams. Edge color and dash: the presynaptic type's transmitter. Edge
-width: the share of the target's input, log scale. Node shape: afferent, intrinsic or efferent.
-Node fill: the type's cell-body NP-DCV percentile, stepping at the NP-DCV threshold. Black
-rings: the focus type, and a sensory type whose axon is DCV-rich in the FAFB cell model.
+width: the fraction of the target's input, log scale. Node shape: afferent, intrinsic or
+efferent. Node fill: the type's cell body NP-DCV percentile, stepping at the NP-DCV threshold.
+Black rings: the cell type of focus, and a sensory type whose axon is DCV-rich in the FAFB cell
+model.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

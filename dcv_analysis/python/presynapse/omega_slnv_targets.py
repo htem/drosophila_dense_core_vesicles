@@ -18,6 +18,7 @@ from scipy import stats
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"   # repo root, wherever it is checked out
 import sys; sys.path.insert(0, B + "python")
 from common.np_dcv_source import np_dcv_rows_fafb   # noqa: E402
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 NDRAW, SNAP_NM = 1000, 1500
 rng = np.random.default_rng(23)
 
@@ -56,7 +57,7 @@ def main():
     A = pd.read_csv(B + "data/derived/presynapse/omega_slnv_points.csv", dtype={"root_783": str})
     roots = sorted(A.root_783.unique())
     D = np_dcv_rows_fafb(roots, ["root_783", "x", "y", "z"])
-    S = ds.dataset(B + "data/fafb/fafb_783_synapses.parquet")
+    S = ds.dataset(pinned_input(B + "data/fafb/fafb_783_synapses.parquet"))
     pt = S.schema.field("pre").type
     cast = (lambda v: pa.array([int(r) for r in v], type=pt)) if pa.types.is_integer(pt) else (lambda v: pa.array(v, type=pt))
     pre = S.to_table(filter=pc.field("pre").isin(cast(roots)), columns=["pre", "x", "y", "z"]).to_pandas()

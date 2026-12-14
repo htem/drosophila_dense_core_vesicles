@@ -170,9 +170,14 @@ def write_doc(row, inv, res, want_schema: bool, docs: Path) -> Path:
     if path.exists():
         old_fm, body = split_doc(path)
         # Keep recorded counts, size and md5 if this run could not read the file (a cluster path seen from a laptop).
+        kept = []
         for k in ("nrows", "ncols", "size_bytes", "md5"):
             if fm[k] is None and old_fm.get(k) is not None:
                 fm[k] = old_fm[k]
+                kept.append(k)
+        if {"size_bytes", "md5"} & set(kept):
+            log(f"[describe] WARNING {row['deposit_name']}: NOT READ on this machine, so the {', '.join(kept)} recorded in "
+                f"{path.name} were KEPT UNCHECKED")
         if size_unread and fm["size_bytes"] is not None:
             fm["size_human"] = human(fm["size_bytes"])
     else:
@@ -259,6 +264,8 @@ def folder_readmes(stage: Path, rows: list[dict], inv_by_id: dict, docs: Path) -
                 # not staged on this machine: the size and md5 its doc records
                 fm = split_doc(docs / f"{r['deposit_name']}.md")[0]
                 inv = {k: fm[k] for k in ("size_bytes", "md5") if fm.get(k)}
+                log(f"[describe] WARNING {r['deposit_name']}: NOT STAGED on this machine, so {d}/README.md lists the "
+                    f"{', '.join(inv) or 'no'} value(s) its doc records, UNCHECKED")
             lines.append(f"| `{r['deposit_name']}` | {human(inv['size_bytes']) if inv.get('size_bytes') else r['size_noted']} "
                          f"| {inv.get('md5', '')} | {r['description']} |")
         lines += ["", "Per-file documentation (schema, provenance, usage): "

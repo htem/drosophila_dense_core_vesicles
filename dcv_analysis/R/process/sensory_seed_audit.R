@@ -11,13 +11,14 @@
 #   Rscript R/process/sensory_seed_audit.R
 #   -> data/derived/influence/sensory_seed_coverage_audit.csv (one row per labelled sensory neuron not in the graph, with the reason)
 #      data/derived/influence/aorta_seed_audit.csv            (the five CB0991 neurons: graph status, edges, DCV measures, percentiles)
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 
 main <- function() {
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id),
                                                                                            root_id_live = as.character(.data$root_id_live))
-  ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
-  el <- arrow::read_feather("data/banc/banc_888_edgelist_simple_v3.feather", col_select = c("pre", "post", "count")) %>%
+  ids <- as.character(readRDS(pinned_input("data/banc/banc_influence_calculator.rds"))$index_to_id)
+  el <- arrow::read_feather(pinned_input("data/banc/banc_888_edgelist_simple_v3.feather"), col_select = c("pre", "post", "count")) %>%
     dplyr::mutate(pre = as.character(.data$pre), post = as.character(.data$post))
   mx <- dplyr::bind_rows(el %>% dplyr::select(id = "pre", count = "count"), el %>% dplyr::select(id = "post", count = "count")) %>%
     dplyr::group_by(.data$id) %>% dplyr::summarise(max_edge = max(.data$count), n_edges = dplyr::n(), .groups = "drop")

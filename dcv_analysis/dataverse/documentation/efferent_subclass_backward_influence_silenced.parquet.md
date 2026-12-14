@@ -24,7 +24,7 @@ This table says which BANC neurons drive each motor or neurosecretory output. We
 
 ## Provenance
 
-Producer `R/process/efferent_class_backward_influence.R`. Input: `banc_influence_calculator.rds`, `banc_888_annotations_cache.feather`. Solver: `R/process/influence_multi_rhs.R`, a Neumann series. When a sensory or efferent group is seeded, every other sensory or efferent neuron has its outgoing connections set to zero for that run.
+Producer `R/process/efferent_class_backward_influence.R`. Input: `banc_influence_calculator.rds` (built on `banc_888_edgelist_simple_v3_dcv_paper.feather`), `banc_888_annotations_cache.feather`. Solver: `R/process/influence_multi_rhs.R`, a Neumann series. When a sensory or efferent group is seeded, every other sensory or efferent neuron has its outgoing connections set to zero for that run.
 
 ## Schema
 

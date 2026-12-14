@@ -153,14 +153,14 @@ panel_en_nsc_andn_share <- function(min_share = 0.02, label_above = 0.10, top_n 
     ggplot2::labs(
       title = "A few ascending and descending neurons supply neuroendocrine cells in both ganglia",
       subtitle = paste(
-        "Per neuroendocrine (visceral/circulatory) cell type, the share of its TOTAL input synapses",
+        "Per neuroendocrine (visceral/circulatory) cell type, the fraction of its TOTAL input synapses",
         "coming from ascending and descending neurons, on connections of five synapses or more.",
         "Types taking under",
         sprintf("%.0f%%", 100 * min_share), "of their input from AN/DN are not drawn, and each",
         sprintf("ganglion is capped at its top %d (%d further type%s dropped).",
                 top_n, n_dropped, if (n_dropped == 1) "" else "s"),
         "The denominator is every input the type has, not only its AN/DN input."),
-      x = NULL, y = "ascending + descending share of input synapses (%)")   # no AN/DN jargon
+      x = NULL, y = "ascending + descending fraction of input synapses (%)")   # no AN/DN jargon
   attr(p, "tot") <- tot
   p
 }

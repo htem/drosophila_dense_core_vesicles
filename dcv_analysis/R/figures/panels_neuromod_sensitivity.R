@@ -113,7 +113,7 @@ f7sens_banc_summary <- function(f = .f7sens_banc()) {
 # The cluster-target effects the text names (Results: the antennal lobe local group raises the antenna's share at the central complex and
 # the corpus allatum; Figure 7 legend: the abdominal groups move the reproductive tract's drive from the abdominal wall towards the abdomen):
 # each is a share change (pp) of one sensory body part in one target's drive. Ids are those of the current clustering
-# (C32 antennal lobe local, C4 abdominal motor, C5 abdominal neurosecretory); ids from any other clustering do not carry over.
+# (C32 antennal lobe local, C4 abdominal motor, C5 abdominal neuroendocrine); ids from any other clustering do not carry over.
 F6SENS_BANC_CLAIMS <- data.frame(
   claim = c("C32 CX input: antenna share up", "C32 CX output: antenna share up",
             "C32 corpus allatum: antenna share up",
@@ -232,7 +232,9 @@ build_f7sens_effects <- function() {
                                  guide = guide_house_keys()) +
     ggplot2::scale_x_continuous(limits = c(0, 3), breaks = 0:3, expand = ggplot2::expansion(mult = c(0.01, 0.02))) +
     # the title states the finding (kept in the labs sidecar and the legend; the page asset carries no title)
-    ggplot2::labs(x = "effect relative to the main setting", y = NULL,
+    # drawn row names say "fraction"; the claim key in the tracked tables keeps its wording, so no table is rewritten
+    ggplot2::scale_y_discrete(labels = function(x) sub("antenna share up", "antenna fraction up", x, fixed = TRUE)) +
+    ggplot2::labs(x = "effect relative to the values used in Figure 6", y = NULL,
                   title = sprintf("Named effects keep their direction at %d of %d other settings solved",
                                   sum(d$same_sign %in% TRUE & !is.na(d$ratio_to_main)), sum(!is.na(d$ratio_to_main)))) +
     theme_house(legend = "bottom")

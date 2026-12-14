@@ -1,6 +1,6 @@
 Cell body DCV density: light-microscopy-known motor against known visceral efferents (BANC)
 -------------------------------------------------------------------------------------------
-Date: 2026-12-06 20:25:02
+Date: 2026-12-13 23:46:42
 
 Producer: R/figures/panels_efferent_identity_split.R
 Evidence: data/derived/influence/efferent_lm_evidence.csv (python/influence/efferent_lm_evidence.py), column evidence_class

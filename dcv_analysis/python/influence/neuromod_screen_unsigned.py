@@ -26,6 +26,7 @@ from scipy.sparse.linalg import bicgstab, LinearOperator, eigs
 from scipy.stats import spearmanr
 
 from common.dcv_paths import REPO
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 B = REPO + "/"
 RHO_TOL = 1e-3                       # house rule: rho - rho0 <= 1e-3, never a strict < vs 0.99
 GAIN_TOP = 1.8
@@ -38,7 +39,7 @@ N_THREADS = int(os.environ.get("SCREEN_THREADS", "8"))
 
 def build():
     """The signed screen's graph, channels, readout and type list (its original code, reproduced), plus |W|."""
-    E = pd.read_feather(B + "data/fafb/fafb_783_simple_edgelist.feather", columns=["pre", "post", "count"])
+    E = pd.read_feather(pinned_input(B + "data/fafb/fafb_783_simple_edgelist.feather"), columns=["pre", "post", "count"])
     E = E[E["count"] >= 3]
     # The six columns below, extracted from fafb_783_meta_np.csv, are all the screen needs; the compact file travels
     # between machines where other copies of fafb_783_meta_np.csv may differ in schema.

@@ -81,7 +81,7 @@ UMAP_SEED    <- 42
   message(sprintf("%s DCV-rich cell types (>= %d neurons) to embed", nrow(rich), UMAP_MIN_N))
   if (nrow(rich) < 20) { warning("only ", nrow(rich), " DCV-rich types -- too few to embed."); return(NULL) }
 
-  el <- arrow::open_dataset(UMAP_EL, format = "feather") %>%
+  el <- arrow::open_dataset(pinned_input(UMAP_EL), format = "feather") %>%
     dplyr::filter(count >= UMAP_MIN_SYN) %>%
     dplyr::select(pre, post, count) %>% dplyr::collect() %>%
     dplyr::mutate(pre = as.character(pre), post = as.character(post))
@@ -188,7 +188,7 @@ UMAP_SEED    <- 42
 
   # --- per dataset: type x partner-type weights ------------------------------------------
   tt <- function(path, id2ct) {
-    el <- arrow::open_dataset(path, format = "feather") %>%
+    el <- arrow::open_dataset(pinned_input(path), format = "feather") %>%
       dplyr::filter(count >= UMAP_MIN_SYN) %>% dplyr::select(pre, post, count) %>%
       dplyr::collect() %>% dplyr::mutate(pre = as.character(pre), post = as.character(post))
     el$pre_ct <- id2ct[el$pre]; el$post_ct <- id2ct[el$post]

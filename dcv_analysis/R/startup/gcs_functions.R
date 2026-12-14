@@ -2,6 +2,8 @@
 # data cache (local_data_root), a session-only mesh cache, and GCS/local feather reading via
 # gcsfs + arrow. Adapted from the sjcabs fly_connectome_data_tutorial.
 
+source("R/startup/pinned_input.R")   # pinned_input(): size and md5 check of the large inputs
+
 # GCS data path (brain-and-nerve-cord exports)
 gcs_data_path <- "gs://brain-and-nerve-cord_exports/processed_data"
 

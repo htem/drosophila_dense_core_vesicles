@@ -26,7 +26,7 @@ build_vnc_endocrine <- function() {
   vnc <- vnc %>% left_join(ct %>% dplyr::select(cell_type, ct_med, dcv_rich), by = "cell_type")
 
   # total synaptic output per neuron (from the edgelist)
-  el <- read_feather("data/banc/banc_888_edgelist_simple_v3.feather") %>%
+  el <- read_feather(pinned_input("data/banc/banc_888_edgelist_simple_v3.feather")) %>%
     mutate(pre = as.character(pre))
   out <- el %>% group_by(pre) %>% summarise(total_out = sum(count), .groups = "drop")
   vnc <- vnc %>% left_join(out, by = c("id" = "pre")) %>% mutate(total_out = tidyr::replace_na(total_out, 0))

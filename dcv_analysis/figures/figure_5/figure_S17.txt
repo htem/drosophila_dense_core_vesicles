@@ -1,4 +1,4 @@
-Figure S17. What distinguishes the shared connectivity groups (SCGs), and how cell types sharing a neuropeptide are wired. Related to Figure 5.
+Figure S17. Properties of the shared connectivity groups (SCGs) and connectivity between cell types that share a neuropeptide. Related to Figure 5.
 
 What separates the connectivity clusters of Figure 5, and whether cell types that share a
 neuropeptide wire alike. None of the measures in (A-E) entered the embedding, which was built
@@ -6,17 +6,18 @@ on connectivity to partner cell types alone. (A-C) The embedding of Figure 5C co
 connectome (the lower-right arm is nerve cord, present in BANC only), by protein-level
 ground-truth neuropeptide and by super class. Efferent cell types are placed by their input and
 output connectivity; their outputs are incomplete because their axons leave the dataset. (D)
-Distance in the embedding between the FAFB and BANC copies of the same cell type, against
-randomly paired types (permutation test). (E) Per cluster: betweenness centrality, share of
-connections within the cluster, nerve-cord share, transmitter and CNS network. (F) The BANC
-cell types carrying each neuropeptide made by more than one type, one tile per neuropeptide:
-neurons in gray, their whole-cell NP-DCV detections in amber (a uniform sample of at most 2,500
-per tile); scale bar 100 μm. (G) Rank similarity of sensory influence between pairs of
-neuropeptidergic cell types, for pairs that share a neuropeptide and pairs that do not; the
-dotted line is the pooled upper quartile. (H) Cosine similarity of input and output profiles
-within each neuropeptide group, groups ordered by their median input similarity. In the output
-profiles, efferent neurons are excluded: their axons leave the dataset, so their own
-presynapses are incomplete. The direct-partner comparison is Figure 5B.
+Distance in the embedding between the FAFB and BANC copies of the same cell type, compared with
+randomly paired types (permutation test). (E) Per cluster: median betweenness centrality,
+percentage of connections within the cluster, percentage of neurons in the nerve cord,
+transmitter and CNS network. (F) The BANC cell types expressing each neuropeptide made by three
+or more cell types, one tile per neuropeptide: neurons in gray, their whole-cell NP-DCV
+detections in amber (a uniform sample of at most 2,500 per tile); scale bar 100 μm. (G) Rank
+similarity of sensory influence between pairs of neuropeptidergic cell types, for pairs that
+share a neuropeptide and pairs that do not; the dotted line is the pooled upper quartile. (H)
+Cosine similarity of input and output profiles within each neuropeptide group, groups ordered
+by their median input similarity. In the output profiles, efferent neurons are excluded: their
+axons leave the dataset, so their own presynapses are incomplete. The direct-partner comparison
+is Figure 5B.
 
 (A) The shared connectivity space colored by connectome. FAFB and BANC types intermix rather
 than occupying separate territory. Reproducibility is measured in the original feature space,

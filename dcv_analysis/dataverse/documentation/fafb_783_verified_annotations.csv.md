@@ -50,7 +50,7 @@ x = pd.read_csv("fafb_783_verified_annotations.csv", dtype={"fafb_783_id": str})
 ## Related files
 
 - `fafb_783_peptide_map.csv`: neuropeptides per cell type, the form the paper uses for ground truth.
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, Zenodo doi:10.5281/zenodo.24693672): the literature annotation. Not deposited here.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation. Not deposited here.
 
 ## Notes
 

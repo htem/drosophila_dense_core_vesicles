@@ -1,6 +1,6 @@
 Example neurons of the most DCV-rich brain and nerve-cord afferent types, with an EM inset at one bouton
 --------------------------------------------------------------------------------------------------------
-Date: 2026-12-06 20:20:03
+Date: 2026-12-14 00:03:12
 
 Types ranked on the BANC axonal cut's type medians (data/thresholds/cell_dcv_threshold_banc.rds), all detections per um3 of axon.
 Neuron: right side, most input + output connections. Dots: every NP whole-cell detection (fig3final flags), one glyph size per view (not to scale).

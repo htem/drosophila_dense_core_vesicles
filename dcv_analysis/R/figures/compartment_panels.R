@@ -183,7 +183,7 @@ panel_comp_volume <- function(stem = "cell_dcv_v4_compartment_volume_banc", w = 
              colour = house_col("ink"), size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     scale_x_continuous(breaks = 1:2, labels = c("volume", "NP-DCVs"), limits = c(0.45, XMAX), expand = c(0, 0)) +
     scale_y_continuous(breaks = seq(0, 100, 25), limits = c(-2, 102), expand = c(0, 0), oob = scales::oob_keep) +
-    labs(x = NULL, y = "share by compartment (%)", title = "Cell volume and NP-DCVs by compartment (BANC)",
+    labs(x = NULL, y = "fraction\u00a0by\u00a0compartment\u00a0(%)", title = "Cell volume and NP-DCVs by compartment (BANC)",
          subtitle = "volume (cell body export, nucleus excluded; neurites truncated-cone sum over the skeleton) -> NP-DCVs, the same neurons") +
     theme_house(legend = "none") + NOGRID +
     theme(axis.line.x = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, colour = NA),

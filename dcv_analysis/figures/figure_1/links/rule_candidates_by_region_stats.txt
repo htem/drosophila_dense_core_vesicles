@@ -1,6 +1,6 @@
 Which transcriptomic rule recovers the connectome's DCV-rich rate, and how the others fail
 ------------------------------------------------------------------------------------------
-Date: 2026-11-19 14:06:26
+Date: 2026-12-14 11:59:37
 
 WHAT THIS PANEL IS FOR. The switch rule drawn in panel (a) was chosen over these three,
 and until 2026-09-28 the page showed the winner without showing what it beat. Three of
@@ -19,7 +19,7 @@ Pal2                     50.04%         46.58%          9.91%
 7B2                      83.73%         97.07%         44.33%
 IA-2                     92.00%         98.82%         39.60%
 Cadps                    91.23%         78.41%         78.47%
-OBSERVED (EM)             2.50%         18.62%         13.13%
+OBSERVED (EM)             2.71%         17.87%         12.91%
 
 PER-ROW PROVENANCE (source, depth, and what was done about stage):
   optic lobe     dimm               kurmangaliyev_percell_np.csv.gz                  2817 UMI
@@ -62,16 +62,16 @@ PER-ROW PROVENANCE (source, depth, and what was done about stage):
 AS FOLD OF THE OBSERVED RATE:
   dimm                   0.0x       0.0x       0.0x
   CrebA                  0.7x       0.1x       0.1x
-  any neuropeptide      25.5x       4.9x       4.6x
-  Nplp1                  5.8x       1.6x       1.5x
-  amon                  20.0x       2.9x       1.2x
-  svr                   10.5x       2.8x       2.0x
-  Phm                    7.0x       1.4x       0.7x
-  Pal1                   2.5x       0.7x       0.6x
-  Pal2                  20.0x       2.5x       0.8x
-  7B2                   33.5x       5.2x       3.4x
-  IA-2                  36.8x       5.3x       3.0x
-  Cadps                 36.5x       4.2x       6.0x
+  any neuropeptide      23.5x       5.1x       4.6x
+  Nplp1                  5.3x       1.7x       1.5x
+  amon                  18.5x       3.1x       1.2x
+  svr                    9.7x       3.0x       2.0x
+  Phm                    6.5x       1.4x       0.7x
+  Pal1                   2.3x       0.7x       0.6x
+  Pal2                  18.5x       2.6x       0.8x
+  7B2                   30.9x       5.4x       3.4x
+  IA-2                  34.0x       5.5x       3.1x
+  Cadps                 33.7x       4.4x       6.1x
 
 THE TWO FAILURE MODES, which are opposite and both informative.
   dimm UNDER-PREDICTS by two orders of magnitude. It is the fate-specifying switch, so on

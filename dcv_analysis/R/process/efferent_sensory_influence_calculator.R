@@ -11,6 +11,7 @@
 #
 # Read root_id AS CHARACTER: readr guesses 18-digit ids as doubles, which lose precision and make
 # every join miss.
+if (!exists("pinned_input")) source("R/startup/pinned_input.R")   # size and md5 check of the large inputs
 suppressMessages({ library(dplyr); library(arrow) })
 
 # Calculator and output suffix are parameters, so another synaptic threshold writes beside this
@@ -35,7 +36,7 @@ MIN_SEED_N <- 2        # minimum neurons per seed group; matches the hop table's
 
 main <- function() {
   for (p in c(CALC, SRC, ANN)) if (!file.exists(p)) stop("missing ", p)
-  cc <- readRDS(CALC)
+  cc <- readRDS(pinned_input(CALC))
   ids <- cc$index_to_id
   src <- readr::read_csv(SRC, col_types = readr::cols(root_id = "c", .default = readr::col_guess()),
                          progress = FALSE)

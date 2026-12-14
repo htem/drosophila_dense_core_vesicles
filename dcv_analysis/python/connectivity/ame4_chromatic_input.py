@@ -18,6 +18,9 @@ import os
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data/derived/vignettes/ame4_photoreceptor_input.csv")
@@ -29,7 +32,7 @@ HOPS = 3
 
 def main() -> None:
     m = pd.read_feather(os.path.join(ROOT, "data/fafb/fafb_783_meta.feather"))
-    e = pd.read_feather(os.path.join(ROOT, "data/fafb/fafb_783_simple_edgelist.feather"))
+    e = pd.read_feather(pinned_input(os.path.join(ROOT, "data/fafb/fafb_783_simple_edgelist.feather")))
     # 18-digit root ids as strings: as doubles they lose precision and every join misses.
     m["fafb_783_id"] = m["fafb_783_id"].astype(str)
     e["pre"] = e["pre"].astype(str)

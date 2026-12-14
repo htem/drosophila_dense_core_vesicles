@@ -1,25 +1,25 @@
 Figure S16. Shared drive of neuroendocrine neurons and brain-cord agreement. Related to Figure 4.
 
 (A, B) Which neuroendocrine cell types share their upstream drive. UMAP of the types' cosine
-similarity on their partner-type input shares (A) and on their sensory-influence profiles
-ranked within type, i.e. Spearman rho (B), colored by ganglion and labeled by type; bold names
-are DCV-rich cell types. Every edge whose SOURCE is neuroendocrine is dropped before (A) is
-computed, so two types embed together because the same non-endocrine input reaches both and not
-because they synapse onto each other. Most type pairs share no direct partner, so the layout of
-(A) carries the ganglion the cell sits in and not finer structure. (C) Each visceral /
-circulatory cell type placed by the cosine similarity of its adjusted sensory-influence profile
-across the retained sensory source groups (ranked within type); colored by the type's median
-cell body DCV density as a BANC percentile and by the four most influential sensory channels
-(adjusted influence). (D) How far apart each sensory sub-class ranks between a class's brain
-and nerve-cord members (one value per sensory sub-class), visceral / circulatory cells against
-motor neurons; paired Wilcoxon signed-rank test. (E, F) Where the visceral-control cluster's
-output goes and its input comes from, by class; bold names are DCV-rich cell types.
+similarity on their fractional input from partner cell types (A) and on their sensory-influence
+profiles ranked within type, i.e. Spearman rho (B), colored by ganglion and labeled by type;
+bold names are DCV-rich cell types. Every edge whose SOURCE is neuroendocrine is dropped before
+(A) is computed, so two types embed together because the same non-endocrine input reaches both
+and not because they synapse onto each other. Most type pairs share no direct partner, so the
+layout of (A) carries the ganglion the cell sits in and not finer structure. (C) Each visceral
+/ circulatory cell type placed by the cosine similarity of its adjusted sensory-influence
+profile across the retained sensory source groups (ranked within type); colored by the type's
+median cell body DCV density as a BANC percentile and by the four most influential sensory
+channels (adjusted influence). (D) How far apart each sensory sub-class ranks between a class's
+brain and nerve cord members (one value per sensory sub-class), visceral / circulatory cells
+vs. motor neurons; paired Wilcoxon signed-rank test. (E, F) Where the visceral-control
+cluster's output goes and its input comes from, by class; bold names are DCV-rich cell types.
 
-(A) Co-control by direct input. 58 endocrine cell types by 567 partner types, 3.6% of cells
-filled, median 18 partner types each. 68 of 4,107 edges were dropped first, those whose SOURCE
-is neuroendocrine. THE MATRIX IS SPARSE: 57% of type pairs share no partner, so their cosine is
+(A) Co-control by direct input. 57 endocrine cell types by 566 partner types, 3.6% of cells
+filled, median 18 partner types each. 68 of 4,104 edges were dropped first, those whose SOURCE
+is neuroendocrine. THE MATRIX IS SPARSE: 56% of type pairs share no partner, so their cosine is
 exactly 0 and the embedding has nothing to place them by. What the layout does carry is the
-ganglion: same-ganglion pairs mean cosine 0.093 against 0.022 across. Read the split, not the
+ganglion: same-ganglion pairs mean cosine 0.097 against 0.023 across. Read the split, not the
 fine structure; the influence panel is the densely populated arm.
 
 (B) Co-control by sensory influence. 38 endocrine cell types by 107 sensory sub-classes, 100%
@@ -43,17 +43,17 @@ members and its CORD members. Small = the two ganglia are driven alike. Median g
 visceral / circulatory against 9 for motor; paired by sub-class, so the same sensory
 populations are compared on both sides. Wilcoxon signed-rank P = 2.8e-10.
 
-(E) Where the visceral-control ANs and DNs send their output. Share of each cell type's direct
-synaptic output landing on efferent neurons, split by the efferent's region; 26 AN/DN cell
-types of the BANC `super_cluster` \visceral control\ (91 neurons, 67 ascending and 24
+(E) Where the visceral-control ANs and DNs send their output. Fraction of each cell type's
+direct synaptic output landing on efferent neurons, split by the efferent's region; 26 AN/DN
+cell types of the BANC `super_cluster` \visceral control\ (91 neurons, 67 ascending and 24
 descending). Bars sum to 1. Cell types with fewer than 3 synapses in this direction are not
 drawn.
 
-(F) What drives the same cells: sensory input, brain against nerve cord. Share of each cell
+(F) What drives the same cells: sensory input, brain against nerve cord. Fraction of each cell
 type's direct synaptic INPUT arriving from SENSORY neurons, split by the ganglion the sensory
 neuron arborises in, in the same cell-type order as the output panel. Classified against
-`banc.meta.all`: the soma-DCV tables carry 39 sensory neurons against 16,563, so this panel is
-meaningless built on them. Partners that are neither sensory nor classifiable are drawn, so
-each bar is still a whole budget.
+`banc.meta.all`: the cell body-DCV tables carry 39 sensory neurons against 16,563, so this
+panel is meaningless built on them. Partners that are neither sensory nor classifiable are
+drawn, so each bar is still a whole budget.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -1,22 +1,22 @@
 {
  "page": "figures/figure_4/figure_4",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4()'",
- "builder_body_md5": "46e19809d3912936afc337e43dfa5d6d",
- "written": "2026-12-06T23:22:05",
+ "builder_body_md5": "543a4e136e63dfef0089f7512e4201fc",
+ "written": "2026-12-14T12:10:10",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/cell_dcv_sensory_peptidergic_types_banc_main.pdf": "80cd89d1ed53066b27c6febb81ac59af",
-  "figures/figure_5/links/afferent_wiring_targets_banc_main.pdf": "27970f2c428f86d5858182bfe06d2645",
-  "figures/figure_4/links/soma_dcv_vc_andn_sharing_banc_main.pdf": "c40b1c227d90ba92f180dc0a793ee67d",
+  "figures/figure_5/links/afferent_wiring_targets_banc_main.pdf": "da45187ad701fd026fc3cb85cbbf7963",
+  "figures/figure_4/links/soma_dcv_vc_andn_sharing_banc_main.pdf": "9b0566805cfc082107c4cf64e568e409",
   "figures/figure_4/links/soma_dcv_vc_andn_render_banc_main.pdf": "8155f95ad4c381312160d5511eb1cb41",
   "figures/figure_2/links/np_proc_motor_enrichment_combined_main.pdf": "fec2fbf9cf7ef13be29acbecb631965a",
   "figures/figure_2/links/manual/proctolin_reporter_cns_meet.png": "f84ce874ce3f9d34e4970a3e5ede182d",
   "figures/figure_2/links/manual/ok6_antiproc_merge_meet.png": "97a0c16947dcaeae0f0d62997f92f6ed",
   "figures/figure_4/links/soma_dcv_vc_sensory_influence_summary_banc_main.pdf": "55666cd98b172fda7f36d1b20607aaff",
-  "figures/figure_4/links/soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw_main.pdf": "1f14d469bfe365f6544cc7222238c7be",
-  "figures/figure_4/links/soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw_main.pdf": "bb99f8a827ef313f70c97b8fec5b571f",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw_main.pdf": "6051974dc9c78a76c6799cd762185526",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw_main.pdf": "c08fd3365995196761e30e02faf3db8f",
   "figures/figure_4/links/soma_dcv_vignette_circuit_EN3_DNp58_banc_draw_main.pdf": "ed41abc1a0834a54e91097d5c2f3fd7f",
-  "figures/figure_4/links/soma_dcv_vignette_circuit_key_efferent_banc_main.pdf": "139405b6911b6ea17510178f6745d709"
+  "figures/figure_4/links/soma_dcv_vignette_circuit_key_efferent_banc_main.pdf": "381f936b91ec20960fdad7cd7576d42b"
  },
  "slot_check": {
   "afferent_wiring_targets_banc": "declared 2.283 in, placed 2.283 in",

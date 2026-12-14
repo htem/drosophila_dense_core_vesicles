@@ -37,6 +37,9 @@ from scipy.spatial.distance import pdist, squareform
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import normalize
 from dynamicTreeCut import cutreeHybrid
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 # ----------------------------------------------------------------------------
 # Config
@@ -119,7 +122,7 @@ log(f"candidate DCV-rich target neurons (pre edgelist): {len(targets)}")
 # ----------------------------------------------------------------------------
 # 2. Build input-normalised sparse J once (count>=5)
 # ----------------------------------------------------------------------------
-e = feather.read_table(EDGELIST, columns=["pre","post","count","norm"]).to_pandas()
+e = feather.read_table(pinned_input(EDGELIST), columns=["pre","post","count","norm"]).to_pandas()
 e = e[e["count"] >= COUNT_THRESH]
 e["pre"]  = e["pre"].astype(str)
 e["post"] = e["post"].astype(str)

@@ -1,6 +1,6 @@
 Afferent DCV vs targets' DCV (FAFB)
 -----------------------------------
-Date: 2026-12-06 20:46:05
+Date: 2026-12-13 23:35:18
 
 Pooled Spearman rho = +0.63, permutation P ≤ 0.0001
 Afferent cell types plotted: 176 (>= 30 synapses with measured intrinsic partners); DCV-rich: 30 (cut 19.51 DCV per um^3 of axon)

@@ -34,6 +34,9 @@ import glob
 import os
 
 import numpy as np
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 # DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it.
 REPO = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -157,7 +160,7 @@ def stage_extract(a):
     ids = cohort_ids(a.cohort)
     os.makedirs(a.work, exist_ok=True)
     print(f"cohort {len(ids):,}", flush=True)
-    _extract(SYN, "pre", ids, "pre", a.work)
+    _extract(pinned_input(SYN), "pre", ids, "pre", a.work)
     _extract(a.det, "root_783", ids, "dcv", a.work, np_group_ids(a.flags) if a.flags else None)
 
 

@@ -177,10 +177,13 @@ def remove(cl, live, rows, execute) -> int:
     return n
 
 
-def verify(live, rows) -> int:
+def verify(live, rows, only=None) -> int:
+    """Compare the draft with the plan. `only` restricts the per-file comparisons; the plan stays whole for the extras."""
     bad = 0
     want = {key(r, new=True): r for r in rows if r["action"] != "remove"}
     for k, r in sorted(want.items()):
+        if only is not None and not {r["file_name"], r["new_file_name"]} & only:
+            continue
         have = live.get(k)
         if not have:
             bad += 1; log(f"  - MISSING from draft: {k}")
@@ -212,15 +215,15 @@ def main():
         sys.exit("need DATAVERSE_PERSISTENT_ID / --persistent-id")
     if a.replace and not a.stage_dir:
         sys.exit("--replace needs --stage-dir")
-    rows = read_plan(a.plan)
-    if a.only:
-        keep = set(a.only.split(","))
-        rows = [r for r in rows if r["file_name"] in keep or r["new_file_name"] in keep]
+    plan = rows = read_plan(a.plan)
+    keep = set(a.only.split(",")) if a.only else None
+    if keep:
+        rows = [r for r in plan if r["file_name"] in keep or r["new_file_name"] in keep]
     cl = Client(a.server, token())
     try:
         live = live_files(cl, a.persistent_id)
         if a.verify:
-            sys.exit(1 if verify(live, rows) else 0)
+            sys.exit(1 if verify(live, plan, keep) else 0)
         n = (relabel(cl, live, rows, a.execute) if a.relabel else
              replace(cl, a.persistent_id, live, rows, Path(a.stage_dir), a.execute) if a.replace else
              remove(cl, live, rows, a.execute))

@@ -4246,7 +4246,7 @@ local({
   if (!is.null(g)) put("cocontrol_direct_fill", paste0(g[1], "%"),
       "Share of the neuroendocrine-type x partner-type input matrix that is non-zero (the direct co-control embedding).")
   put("cocontrol_direct_types", grab(t, "([0-9]+) endocrine cell types by [0-9,]+ partner types", f)[1],
-      "Number of BANC neuroendocrine cell types embedded by the share of their synaptic input from each partner cell type, the rows of the direct co-control matrix.")
+      "Number of BANC neuroendocrine cell types embedded by the fraction of their synaptic input from each partner cell type, the rows of the direct co-control matrix.")
   f <- paste0(L5, "soma_dcv_nsc_cocontrol_influence_banc.labs.tsv"); t <- rd(f)
   g <- grab(t, "([0-9.]+)% of cells filled", f)
   if (!is.null(g)) put("cocontrol_influence_fill", paste0(g[1], "%"),
@@ -4721,6 +4721,11 @@ local({
   f2 <- function(v, i) if (length(v) == 5) sprintf("%.2f", num(v[i])) else NA
   df <<- add_row(df, "brain_cord_rho_diff_p", if (length(d) == 5) { p <- num(d[5]); if (p == 0) "< 0.0005" else signif(p, 2) } else NA, "auto",
     "Bootstrap P for the difference: share of the 2,000 draws in which the motor rho is at least the visceral / circulatory rho (0 of 2,000 is written < 0.0005, as on the panel).")
+  # n of each rho: the sensory channels (retained source groups) the brain and nerve cord means are correlated over
+  df <<- add_row(df, "brain_cord_agreement_channels_neuroendocrine", if (length(m) == 5) as.integer(g(3)) else NA, "auto",
+    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the visceral / circulatory influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord neuroendocrine cell types is computed (other sensory channels silenced). Figure 4 legend.")
+  df <<- add_row(df, "brain_cord_agreement_channels_motor", if (length(m) == 5) as.integer(g(5)) else NA, "auto",
+    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the motor influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord motor cell types is computed (other sensory channels silenced). Figure 4 legend.")
 })
 
 # ---- S4(c): mitochondria per um of cable and the size-controlled mitochondria excess against soma DCV density ------

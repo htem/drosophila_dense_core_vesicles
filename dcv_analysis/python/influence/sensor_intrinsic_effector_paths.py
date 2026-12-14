@@ -18,6 +18,9 @@ import os
 import numpy as np
 import pandas as pd
 import pyarrow.feather as fe
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
@@ -42,7 +45,7 @@ def main():
             np.where(ann["super_class"].isin(EFFECTOR), "effector", "intrinsic"))
     ann["role"] = role
 
-    el = fe.read_table(EL, columns=["pre", "post", "count"]).to_pandas()
+    el = fe.read_table(pinned_input(EL), columns=["pre", "post", "count"]).to_pandas()
     el["pre"] = el["pre"].astype(str); el["post"] = el["post"].astype(str)
     el = el[el["count"] >= MIN_SYN]
 

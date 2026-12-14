@@ -195,7 +195,7 @@ p_decay <- ggplot(dec, aes(as.integer(band))) + theme_house(legend = "inside") +
          "cohort. At a presynapse-bearing node the axon holds %.0f%% of its NP-DCVs on %.0f%% of its cable and",
          "the dendrite %.0f%% on %.1f%% -- proportionally the sharper pile-up is dendritic. Past two micrometres",
          "the compartments diverge: %.1f%% of axonal NP-DCVs lie beyond 50 um against %.1f%% of dendritic ones.",
-         "Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, so their own",
+         "Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset, so their own",
          "presynapses are incomplete (this cohort, central-brain intrinsic and descending types, contains none)."),
          d0$dcv[d0$comp=="axon"], d0$cable[d0$comp=="axon"],
          d0$dcv[d0$comp=="dendrite"], d0$cable[d0$comp=="dendrite"],
@@ -628,7 +628,7 @@ if (!file.exists(TT_FILE)) stop(TT_FILE, " is absent -- run python/presynapse/pa
 if (is.null(.pl_eff)) stop(.pl_json, " is absent or has no `efferent_excluded`: rerun python/presynapse/partner_load_contrast.py ",
                            "(it writes ", TT_FILE, " in the same run) before stating the efferent rule in the sidecars.")
 PL_EFF_LINE <- sprintf(paste("Efferent rule (ASB 2026-11-19; python/common/presyn_flow_rule.py): excluded FAFB %d neurons, %d types (%s)",
-                             "before the type stage. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their",
+                             "before the type stage. Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their",
                              "axons leave the dataset, so their own presynapses are incomplete."),
                        .pl_eff$n_neurons, .pl_eff$n_types, paste(.pl_eff$types, collapse = ", "))
 .tt <- read.csv(TT_FILE, stringsAsFactors = FALSE)
@@ -759,7 +759,7 @@ p_axes <- ggplot(rr, aes(quintile, rel_rate, colour = comp, group = comp)) + the
          "order and %.1f- and %.1f-fold for distance from the cell body. Normalizing branch order per neuron changes nothing",
          "(%.1f- and %.1f-fold) because WITHIN a neuron the normalized and raw orders are a monotone transform of each",
          "other. Only the pool at the neuron's own presynapses is drawn; the leftover pool behaves the same on this axis.",
-         "Trunk cable is excluded. Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave",
+         "Trunk cable is excluded. Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave",
          "the dataset, so their own presynapses are incomplete."),
          sg("log_r","axon"), sg("log_r","dendrite"), sg("strahler","axon"), sg("strahler","dendrite"),
          sg("geo_um","axon"), sg("geo_um","dendrite"), sg("norm_str","axon"), sg("norm_str","dendrite")),

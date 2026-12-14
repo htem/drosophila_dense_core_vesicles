@@ -10,7 +10,7 @@ import os
 import pandas as pd
 
 EXCLUDE_FLOW = "efferent"
-LEGEND = ("Efferent neurons (motor, neurosecretory, other efferent) are excluded: their axons leave the dataset, "
+LEGEND = ("Efferent neurons (motor, neuroendocrine, other efferent) are excluded: their axons leave the dataset, "
           "so their own presynapses are incomplete.")
 _REPO = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _CACHE = {}

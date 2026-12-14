@@ -13,6 +13,9 @@ banc_888_soma_dcv_density_scores_v2.parquet. Output: data/derived/influence/effe
 import os
 import pyarrow.feather as fe
 import pandas as pd
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 MIN_SYN = 5
 ANN = "data/banc/banc_888_annotations_cache.feather"
@@ -33,7 +36,7 @@ def main():
     eff["class_folded"] = eff["super_class"].replace(
         {"ascending_visceral_circulatory": "visceral_circulatory"})
 
-    el = fe.read_table(EL, columns=["pre", "post", "count"]).to_pandas()
+    el = fe.read_table(pinned_input(EL), columns=["pre", "post", "count"]).to_pandas()
     el["pre"] = el["pre"].astype(str)
     el = el[el["count"] >= MIN_SYN]
     out = el.groupby("pre")["count"].agg(cns_output_syn="sum", cns_partners="size")

@@ -27,6 +27,7 @@ skeleton_source_line <- function(x, what = "BANC neurons") {
 #   scope "per_cable"   -- per-cable and skeleton-geometry measures (pools, T-bar bands, near-presynapse window, packets,
 #                          compartment shares by skeleton label, kinds): neurons whose `use` is cell-body / whole-cell only
 #   scope "whole_cable" -- whole-cable measures (primary-neurite turnover, whole-cell NP-DCVs per um): those AND cable_gt5x_l2
+# Why a BANC segment has no usable skeleton: unannotated fragment, non-neuronal, failed validation, no split, no synapses, no mesh.
 # Counts and cell-body densities keep every neuron. The dropped count rides along as attr "skeleton_excluded";
 # skeleton_use_line(x) is the sidecar line. A missing table or column STOPS (the rule cannot be applied silently).
 SKELETON_USE_LIMITED <- "whole-cell and cell-body measures only"
@@ -55,6 +56,7 @@ skeleton_use_drop <- function(d, scope = c("per_cable", "whole_cable"), id_col =
   ids <- unique(as.character(d[[id_col]][hit]))
   ty <- if (type_col %in% names(d)) sort(unique(stats::na.omit(as.character(d[[type_col]][hit])))) else character(0)
   out <- if (dt) d[!hit] else d[!hit, , drop = FALSE]
+  # `types`: the named cell types that lose at least one neuron.
   attr(out, "skeleton_excluded") <- list(scope = scope, n_neurons = length(ids), types = ty, what = what)
   if (nzchar(what)) message(sprintf("skeleton use rule [%s, %s]: dropped %d BANC neurons%s", what, scope, length(ids),
                                     if (length(ty)) paste0(" (", paste(head(ty, 12), collapse = ", "), if (length(ty) > 12) ", ..." else "", ")") else ""))

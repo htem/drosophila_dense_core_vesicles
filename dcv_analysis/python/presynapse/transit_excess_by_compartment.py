@@ -27,6 +27,9 @@ Stages (run in order; pre/dcv cache compact arrays in data/cache/transit, comput
 """
 import argparse, os, sys
 import numpy as np
+import os as _os, sys as _sys  # python/ holds the shared helpers this script imports
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 # DCV_REPO: read inputs from another checkout (e.g. a run worktree) without writing into it.
 REPO   = os.environ.get("DCV_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -89,7 +92,7 @@ def stage_pre(ids):
     code = {str(v): i for i, v in enumerate(ids)}
     want = pc.field("pre").isin(list(code))
     rc, xyz = [], []
-    for b in ds.dataset(SYN).to_batches(columns=["pre", "x", "y", "z"], filter=want):
+    for b in ds.dataset(pinned_input(SYN)).to_batches(columns=["pre", "x", "y", "z"], filter=want):
         if b.num_rows == 0:
             continue
         c = np.array([code[v] for v in b.column("pre").to_pylist()], dtype=np.int32)

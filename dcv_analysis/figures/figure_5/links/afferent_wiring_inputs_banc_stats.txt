@@ -1,6 +1,6 @@
 Afferent DCV vs inputs' DCV (BANC)
 ----------------------------------
-Date: 2026-12-06 20:46:04
+Date: 2026-12-13 23:35:17
 
 Pooled Spearman rho = +0.36, permutation P ≤ 0.0001
 Afferent cell types plotted: 321 (>= 30 synapses with measured intrinsic partners); DCV-rich: 27 (cut 29.11 DCV per um^3 of axon)

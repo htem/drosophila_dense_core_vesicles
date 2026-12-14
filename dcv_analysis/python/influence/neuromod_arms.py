@@ -30,6 +30,7 @@ from scipy.sparse.linalg import bicgstab, eigs, gmres
 
 from common.dcv_paths import REPO
 from fetch.fetch_data import np_truth_file
+from common.pinned_input import pinned_input   # noqa: E402  size and md5 check
 
 ROOT = Path(REPO)
 EDGES = ROOT / "data/fafb/fafb_783_simple_edgelist.feather"
@@ -60,7 +61,7 @@ def _sign(s):
 def build():
     """FAFB graph: W[post, pre] = sign(pre) * count / total_input(post) (edges >= MIN_COUNT), |W|, node
     index, annotations, the sensory channels and the central-brain intrinsic readout."""
-    el = pd.read_feather(EDGES)
+    el = pd.read_feather(pinned_input(EDGES))
     el = el[el["count"] >= MIN_COUNT]
     meta = pd.read_csv(META, low_memory=False)
     meta = meta.dropna(subset=["fafb_id"]).copy()

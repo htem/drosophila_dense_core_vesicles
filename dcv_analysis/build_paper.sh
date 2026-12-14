@@ -197,6 +197,8 @@ fi
 if want 1; then
   # 0 -- provenance: every figure input must have a row in data/PROVENANCE.tsv. Fails.
   run "0 provenance check"           python3 python/checks/check_provenance.py
+  # 0-pins -- does every large input on this disk match its size and md5 in data/sources/data_sources.csv? Fails.
+  run "0-pins pinned inputs"         python3 python/checks/check_pinned_inputs.py
   # 0-parse -- every tracked R, python and shell file parses. Fails.
   run "0-parse code parses"          python3 python/checks/check_code_parses.py
   # 0-producers -- does every asset on an assembled page have a figures/panel_producers.tsv row whose
@@ -225,8 +227,9 @@ if want 1; then
   # make and git does not carry.
   run "0b build-order check"         python3 python/checks/check_build_order.py --warn-only
   # 0d4 -- pages not rebuilt since a panel they draw changed (parses the panel->page map).
-  # 0d5 -- legend producer signatures. Both advisory.
   run "0d4 reassembly gaps"          python3 python/checks/check_reassembly.py || true
+  # 0d6 -- statistics typed into legend leads against numbers.csv (fails on a number that disagrees).
+  run "0d6 legend literals"          python3 python/checks/check_legend_literals.py
   # 1@0 -- keep NP vesicle kinds only in the per-vesicle tables: rewrites
   # banc_dcv_vesicle_features.parquet and fafb_783_cell_dcv_v2_detections.parquet, keeping
   # originals as *_all; idempotent. Must run before anything reads detections.

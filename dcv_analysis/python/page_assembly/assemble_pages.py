@@ -108,50 +108,48 @@ PAGES = {
         # (A) the known-peptide plot, each type median filled by super class; (B, C) saved at these slots by
         # R/figures/panels_soma_dcv_validation.R; (D-F) BANC exemplars, one row per class, two brain types then one nerve-cord type
         # (R/figures/panels_chosen_cell_types.R build_figure2_exemplars(); the types are in chosen_exemplars_fig2_banc.csv)
-        lead=("DCVs that the triage network classifies as neuropeptidergic (Figure 1H) are henceforth considered neuropeptidergic "
-              "DCVs (NP-DCVs). (A) Cell body NP-DCV density of the 72 BANC cell types with protein-level neuropeptide evidence "
-              "(Kenyon cells excluded). Gray dots, neurons. Discs, cell-type medians, colored by super class. Diamonds, cell types "
-              "with one neuron. Bars, interquartile range. Bold, DCV-rich cell types, classified on all neurons of the type (for LNd "
-              "and lLN2P the median over all neurons of the type is below the threshold). Right of the vertical line, the known "
-              "negative cell types C3 and Dm2, with no neuropeptide detected by single-cell RNA sequencing. In (A–C), dashed line, "
-              "the DCV-rich threshold. Dotted lines, percentiles of scored neurons. (B) Median cell body NP-DCV density per cell type"
-              " by region of the nervous system, in FAFB and BANC. Violet, cell types with protein-level evidence. Gray, all others "
-              "(gold-brown above the threshold). Large labeled dots, example cell types, named by cell type or neuropeptide. The two "
-              "brain panels show the same six. Small dots (FAFB brain), cell types in the human review (Figure S1D), black if DCVs "
-              "were observed and gray if not. (C) Distribution of cell body NP-DCV density among BANC neurons, by super class. (D–F) "
-              "BANC cell types, two in the brain (left and middle columns, frontal view) and one in the nerve cord (right column, "
-              "ventral view). (D) DCV-rich, with protein-level neuropeptide evidence. (E) DCV-rich, with no known neuropeptide. (F) "
-              "DCV-poor, median below the 5th percentile of cell-type medians. Gray, up to six neurons per type rendered. Amber, "
-              "whole-cell NP-DCV detections (at most 15,000 per type, drawn at random). Under each name, the median percentile of the"
-              " type's neurons, by cell body DCV density (all detected DCVs, whereas bold names and amber detections use NP-DCVs), "
-              "among all scored neurons, and any known neuropeptide. Bold, DCV-rich. Insets, EM through one cell body, with NP-DCVs "
-              "overlaid in amber. Scale bars, 100 µm (first brain and first nerve-cord tile of D) and 500 nm (insets). See also "
-              "Figures S3–S8."),
+        lead=("DCVs that the triage network classifies as neuropeptidergic (Figure 1H) are henceforth considered neuropeptidergic DCVs "
+              "(NP-DCVs). (A) Cell body NP-DCV density of the 72 BANC cell types with protein-level neuropeptide evidence (Kenyon cells "
+              "excluded). Gray dots, neurons. Discs, cell-type medians, colored by super class. Diamonds, cell types with one neuron. "
+              "Bars, interquartile range. Bold, DCV-rich cell types, classified on all neurons of the type (for LNd and lLN2P the "
+              "median over all neurons of the type is below the threshold). Right of the vertical line, the known negative cell types "
+              "C3 and Dm2, with no neuropeptide detected by single-cell RNA sequencing. In (A–C), dashed line, the DCV-rich threshold. "
+              "Dotted lines, percentiles of scored neurons. (B) Median cell body NP-DCV density per cell type by region of the nervous "
+              "system, in FAFB and BANC. Violet, cell types with protein-level evidence. Gray, all others (gold-brown above the "
+              "threshold). Large labeled dots, example cell types, named by cell type or neuropeptide. Small dots (FAFB brain), cell "
+              "types in the human review (Figure S1D), black if DCVs were observed and gray if not. (C) Distribution of cell body "
+              "NP-DCV density among BANC neurons, by super class. (D–F) BANC cell types, two in the brain (left and middle columns, "
+              "frontal view) and one in the nerve cord (right column, ventral view). (D) DCV-rich, with protein-level neuropeptide "
+              "evidence. (E) DCV-rich, with no known neuropeptide. (F) DCV-poor, median below the 5th percentile of cell-type medians. "
+              "Gray, up to six neurons per type rendered. Amber, whole-cell NP-DCV detections (subsampled). Under each name, the median "
+              "percentile of the type's neurons by cell body density of all detected DCVs, and any known neuropeptide. Bold, DCV-rich. "
+              "Insets, EM through one cell body, with NP-DCVs overlaid in amber. Scale bars, 100 µm (first brain and first nerve cord "
+              "tile of D) and 500 nm (insets). See also Figures S3–S8."),
         rows=[[("a", "soma_dcv_known_peptides_superclass_banc", 1.0)],
               [("b", "soma_dcv_threshold_separation", 0.44), ("c", "soma_dcv_density_by_superclass_banc", 0.56)]]
              + [_fig2_exemplar_rows]),   # a callable: resolved in build(), so a bad exemplar table fails Figure 2 only
     "figure_7": dict(
         dir="figure_7",
-        title="Figure 7. DCV appearance follows cell type and identifies a subset of neuropeptides.",
+        title="Figure 7. DCV appearance predicts cell type and identifies a subset of neuropeptides.",
         # the exemplars, the all-types map and the retrieval (input, space, then the test of the space), the profiles and the
         # supervised network; the panels are those of the appearance rows the DCV-rich figure gave up, at the same slots
-        lead=("BANC NP-DCVs, DCVs that the triage network classifies as neuropeptidergic. (A) The five NP-DCVs nearest the mean "
-              "contrastive-network output of each cell type labeled in (B) and of held-out motor neurons, as the network sees them. "
-              "Tiles, 256 nm. (B) UMAP of the mean network embeddings of all 9,881 cell types with at least 2 neurons (1,696 of them "
-              "DCV-rich), colored by appearance cluster (A1–A8). Black squares, neuroendocrine. Triangles, motor. Open circles, "
-              "labeled cell types. (C) Share of held-out neurons whose most similar held-out neuron is of their own cell type, by "
-              "number of NP-DCVs included (1,492 neurons of 399 held-out cell types), for a contrastive network trained without "
-              "neuropeptide labels on sets of 64 NP-DCVs from two neurons of one cell type (band, range over draws), 13 measured "
-              "features (mask features) and the untrained network. Dotted, chance. (D) Cell types with protein-level neuropeptide "
-              "evidence (columns, neuropeptides in parentheses), and motor neurons. Top, median of six of the 19 measurements used "
+        lead=("BANC NP-DCVs. (A) The five NP-DCVs nearest the mean contrastive-network output of each cell type labeled in (B) and of"
+              " held-out motor neurons. Tiles, 256 × 256 nm. (B) UMAP of the mean network embeddings of all 9,881 cell types with at "
+              "least 2 neurons (1,696 of them DCV-rich), colored by appearance cluster (A1–A8). Black squares, neuroendocrine. "
+              "Triangles, motor neurons. Open circles, labeled cell types. (C) Fraction of neurons whose most similar neuron is of "
+              "the same cell type, as a function of the number of NP-DCVs sampled per neuron (1,492 neurons of 399 held-out cell "
+              "types). Black line, the contrastive network, trained so that sets of 64 NP-DCVs from two neurons of the same cell type"
+              " give similar outputs (shaded band, range over random draws of NP-DCVs). Amber line, 13 measured features of each DCV "
+              "(mask features). Gray line, the untrained network. Dotted line, chance. (D) Cell types with protein-level neuropeptide"
+              " evidence (columns, neuropeptides in parentheses) and motor neurons. Top, median of six of the 19 measurements used "
               "for metric classes. Bottom, mean 64-dimensional embedding. Both as robust z-scores. Cell types are grouped by cluster "
-              "of (B) (strip) and ordered by hierarchical clustering within each. Bold, labeled in (A) and (B). After the gap, the "
-              "mean of each appearance cluster of (B) over all its cell types. (E) Maximum F1 score per neuropeptide over held-out "
-              "neurons (305 neurons, 72 cell types with protein-level evidence) for a supervised network trained on primary-neurite "
-              "and linker NP-DCVs of 63 cell types (in parentheses, neurons with each neuropeptide). Gray bar, 95th percentile of a "
-              "cell-type permutation null. Gold, Benjamini–Hochberg q < 0.05 on held-out cell types (15 of 21 neuropeptides). Red, "
-              "neuropeptides found in a single cell type, tested on held-out neurons. Blue diamonds, AUC over cell types with "
-              "RNA-level evidence. See also Figure S20."),
+              "in (B) (strip) and ordered by hierarchical clustering within each group. Bold, labeled in (A) and (B). After the gap, "
+              "the mean of each appearance cluster of (B) over all its cell types. (E) Maximum F1 score per neuropeptide over "
+              "held-out neurons (305 neurons, 72 cell types with protein-level evidence) for a supervised network trained on "
+              "primary-neurite and linker NP-DCVs of 63 cell types (in parentheses, neurons with each neuropeptide). Gray bar, 95th "
+              "percentile of a cell-type permutation null. Gold, Benjamini–Hochberg q < 0.05 on held-out cell types (15 of 21 "
+              "neuropeptides). Red, neuropeptides found in a single cell type, tested on held-out neurons. Blue diamonds, AUC over "
+              "cell types with RNA-level evidence. See also Figure S20."),
         rows=[[("a", "cell_dcv_rd_exemplars_banc", FRAC_EX_R), ("b", "cell_dcv_rd_type_map_banc", FRAC_MAP_R),
                ("c", "cell_dcv_rd_pooling_banc", FRAC_POOL_R)],
               # the matrix and the supervised F1 share a row, up to the page's right edge
@@ -163,21 +161,20 @@ PAGES = {
         # BANC test of the calls (E; Figure 1 draws its 5 + 5 metric classes and points here), then FAFB: the map (F) beside the triage
         # calls within the metric classes of both datasets (G, re-saved to the slot), and FAFB's test (H, its 3 + 3 most and least
         # soma-enriched metric classes). The FAFB diameter-by-call density (cell_dcv_triage_size_fafb) is off the page; its result is in the lead.
-        lead=("(A) Electron micrographs of one DCV (from DNp32) across four serial-sections. Check mark on the section (z4092) where "
-              "it is the largest (number of pixels the DCV covers below each micrograph). Below, the number of serial-sections each "
-              "DCV spans (88% are in one). (B) DCV outline, axes and regions (with number of pixels in the core, shell, and ring "
-              "regions). (C) Performance of the triage network on DCVs of cell types held out of training. Each curve is the receiver"
-              " operating characteristic (ROC) for separating one triage class from the other three, in BANC (158,212 DCVs of 703 "
-              "cell types). Below, area under the curve (AUC) for the network (net) and for a logistic regression on the 19 "
-              "measurements (base), BANC and FAFB (101,280 DCVs of 508 cell types). (D) As Figure 1I, with held-out DCVs divided into"
-              " ten equal groups (deciles) by the probability that the network assigns to the non-NP classes, 1 − p(NP), from the "
-              "most NP-like (decile 1) to the least (decile 10). (E) The test of Figure 1I with every BANC metric class, ordered by "
-              "cell body enrichment. (F–H) FAFB whole-cell DCVs, with a triage network, metric classes and maps fitted on FAFB alone."
-              " (F) As Figure 1H, for BANC (945,022 DCVs from 690 neurons, EM at 8 nm, 18 metric classes, black dots for 1,699 "
-              "DCV-rich cell types), with NP assigned at p(NP) ≥ 0.17. Median DCV diameter by triage class: non-NP 55 nm, 5-HT 61 nm,"
-              " NP 74 nm, OA 92 nm. (G) Triage classifications of held-out DCVs of labeled cell types (BANC 151,842, FAFB 100,843) in"
-              " each metric class of Figure 1H and (F), with classes grouped as enriched in DCV-poor neurons or not. (H) As Figure 1I"
-              " (5,338,716 held-out DCVs in 8,413 neurons), with FAFB's three most and three least cell-body-enriched metric classes."),
+        lead=("(A) Electron micrographs of one DCV (from DNp32) across four serial-sections. Check mark on the section (z4092) where it "
+              "is the largest (number of pixels the DCV covers below each micrograph). Below, the number of serial-sections each DCV "
+              "spans (88% are in one). (B) DCV outline, axes and regions (with number of pixels in the core, shell, and ring regions). "
+              "(C) Performance of the triage network on DCVs of cell types held out of training. Each curve is the receiver operating "
+              "characteristic (ROC) for separating one triage class from the other three, in BANC (158,212 DCVs of 703 cell types). "
+              "Below, area under the curve (AUC) for the network (net) and for a logistic regression on the 19 measurements (base), "
+              "BANC and FAFB (101,280 DCVs of 508 cell types). (D) As Figure 1I, with held-out DCVs divided into ten equal groups "
+              "(deciles) by the probability that the network assigns to the non-NP classes, 1 − p(NP), from the most NP-like (decile 1) "
+              "to the least (decile 10). (E) The test of Figure 1I with every BANC metric class, ordered by cell body enrichment. (F–H) "
+              "FAFB whole-cell DCVs, with a triage network, metric classes and maps fitted on FAFB alone. (F) As Figure 1H, for FAFB "
+              "(945,022 DCVs from 690 neurons, EM at 8 nm, 18 metric classes, black dots for 1,699 DCV-rich cell types), with NP "
+              "assigned at p(NP) ≥ 0.17. (G) Triage classifications of held-out DCVs of labeled cell types (BANC 151,842, FAFB 100,843) "
+              "in each metric class of Figure 1H and (F), with classes grouped as enriched in DCV-poor neurons or not. (H) As Figure 1I "
+              "(5,338,716 held-out DCVs in 8,413 neurons), with FAFB's three most and three least cell-body-enriched metric classes."),
         rows=[[("ab", [("a", "dcv_plane_choice_banccelldark3"), ("b", "dcv_metric_anatomy_banccelldark3")], 5 / 24),
                ("c", "cell_dcv_triage_separation_combined", 7 / 24), ("d", "cell_dcv_triage_decile_test_banc", 12 / 24)],
               [("e", "cell_dcv_triage_test_full_banc", 1.0)],
@@ -188,22 +185,24 @@ PAGES = {
         # ONE page (no figure spans two pages): the region / density maps re-saved two to a row
         # (npshare_rd.py NPSHARE_OVL_W), the FAFB type map at half width (panels_rd.py DCV_RD_TYPE_MAP_IN) beside the per-peptide maps
         # wrapped into two rows (NPSHARE_PEP_ROW_W / NPSHARE_PEP_NCOL); then the supervised network's panels
-        title="Figure S20. The label-free DCV network, the cell-type map and the supervised network. Related to Figure 7.",
-        lead=("BANC unless stated. (A) As Figure 7C, BANC and FAFB, for the network of Figure 7 (black) and other representations. "
-              "(B) Spearman correlation of cell-type medians of the 13 mask features between hemispheres (BANC 1,420, FAFB 1,814 cell"
-              " types) and connectomes (1,105). Gray ticks, shuffle 95th percentile. (C) Similarity of a DCV to a neighbor in its own"
-              " neuron minus that to a neighbor in another neuron, by distance. (D) Effective number of DCV-space regions occupied by"
-              " a neuron's NP-DCVs, median per held-out cell type, left against right. (E, F) The map of Figure 7B colored by main "
-              "region (E) and by median cell body NP-DCV density (F, gray if no cell body was scored). (G) As Figure 7B, in FAFB, "
-              "from a network trained on FAFB alone (8,568 cell types). (H) The map of Figure 7B once per neuropeptide carried by at "
-              "least 4 cell types. Color, carriers with protein-level evidence. Dark gray, other cell types with neuropeptide "
-              "evidence. q, Benjamini–Hochberg q for carrier clustering. (I) As Figure 7E, for a network trained on FAFB alone (306 "
-              "neurons, 60 cell types, with 5 of 20 outputs passing). (J–L) The network of Figure 7E. A neuron's score is the mean "
-              "over its NP-DCVs. (J) Fraction of neurons on which each passing output fires, per cell type with 2 or more passing "
-              "outputs. Black outline, a carried neuropeptide. (K) Cell types with RNA-level (circle) or other non-protein (diamond) "
-              "evidence, not used in training (17 pairs, 15 cell types). Printed, AUC and q. (L) Left, significant outputs with each "
-              "neuron capped at n NP-DCVs. Right, carrier cell types against their nearest non-carrier in the contrastive embedding "
-              "(50 of 67 pairs, sign test, P = 3.4 × 10⁻⁵)."),
+        title="Figure S20. The contrastive DCV network, the cell-type map and the supervised network. Related to Figure 7.",
+        lead=("(A) As Figure 7C, BANC and FAFB, for the network of Figure 7. (B) Spearman correlation of cell-type medians of the 13 "
+              "mask features between hemispheres (BANC 1,420, FAFB 1,814 cell types) and connectomes (1,105). Gray ticks, shuffle 95th "
+              "percentile. (C) Cosine similarity (contrastive-network output) of a DCV to a neighbor in its own neuron minus that to a "
+              "neighbor in another neuron, by physical distance. (D) How varied a neuron's NP-DCVs are in appearance, as the effective "
+              "number of groups of similar-looking DCVs (regions of the network's DCV space) that they fall into. Dots, cell types not "
+              "used in training (median over neurons), left vs. right side. (E, F) UMAP from Figure 7B colored by main region (E) and "
+              "by median cell body NP-DCV density (F, gray if no cell body was scored). (G) As Figure 7B, but for FAFB, from a network "
+              "trained on FAFB alone (8,568 cell types). (H) The map of Figure 7B once per neuropeptide expressed by at least 4 cell "
+              "types. Color, cell types with protein-level evidence for it. Dark gray, other cell types with neuropeptide evidence. q, "
+              "Benjamini–Hochberg q for clustering of these cell types. (I) As Figure 7E, for a network trained on FAFB alone (306 "
+              "neurons, 60 cell types, with 5 of 20 outputs passing). (J–L) The network of Figure 7E. (J) Fraction of a cell type's "
+              "neurons that score above threshold on each neuropeptide output (shading), for outputs that were significant on held-out "
+              "cell types and for cell types that express 2 or more of those neuropeptides. Black outline, a neuropeptide that the cell "
+              "type expresses. (K) Cell types with RNA-level (circle) or other non-protein (diamond) evidence, not used in training (17 "
+              "pairs, 15 cell types). Printed, AUC and q. (L) Left, significant outputs with each neuron capped at n NP-DCVs. Right, "
+              "cell types expressing a neuropeptide against the nearest cell type that does not, in the contrastive embedding (50 of 67 "
+              "pairs, sign test, P = 3.4 × 10⁻⁵). BANC unless otherwise stated."),
         # citation order: compare, reproducibility, distance, mixedness, then the map colourings; three stacked
         # columns keep the six panels in one band of the page
         rows=[[("ab", [("a", "cell_dcv_rd_compare_combined"), ("b", "cell_dcv_axes_reproducibility_combined")], 0.415),
@@ -222,21 +221,36 @@ PAGES = {
 _CAP = re.compile(r"(?<![A-Za-z0-9_])\(([a-m](?:(?:-|, )[a-m])*)(?=[);,])")
 
 
+def _tracked(path):
+    """The git-tracked files under `path` (repo-relative), or None, with a warning, when git cannot say."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", REPO, "ls-files", "--", path], capture_output=True, text=True)
+        err = r.stderr.strip() if r.returncode else ""
+    except OSError as e:
+        r, err = None, str(e)
+    if r is None or r.returncode:
+        print(f"WARNING: `git ls-files` FAILED ({err or 'no message'}), so which panels are tracked is UNKNOWN: every panel falls "
+              f"back to the PNG-or-newer-PDF rule and no untracked panel is reported.", flush=True)
+        return None
+    return set(r.stdout.split("\n"))
+
+
 def _panel_files(name, out, stems, rebuild):
     """{panel key: file to read} for a page. REPRODUCE (default): the file the page manifest names, which must be present with
     the recorded md5. --rebuild: the file resolve_panel() picks from what is on disk, with every change from the manifest listed."""
-    import json, subprocess
+    import json
     man_path = out + ".manifest.json"
     recorded = json.load(open(man_path)).get("assets", {}) if os.path.exists(man_path) else {}
     rel = lambda p: os.path.relpath(p, REPO)
     files, bad = {}, []
-    tracked = set(subprocess.run(["git", "-C", REPO, "ls-files", "--", rel(L)], capture_output=True, text=True, check=True).stdout.split("\n"))
+    tracked = _tracked(rel(L)) if rebuild else None   # None: not asked for (reproduce), or git could not say
     for k, stem in stems.items():
         png = os.path.join(L, f"{stem}_main.png")
         cands = [p for p in (png, png[:-4] + ".pdf") if rel(p) in recorded]
         if rebuild:
             # a TRACKED PNG is the panel: its file time is the checkout's, so the older-than-its-PDF rule says nothing about it
-            f, note = (png, None) if rel(png) in tracked and os.path.exists(png) else resolve_panel(png)
+            f, note = (png, None) if tracked is not None and rel(png) in tracked and os.path.exists(png) else resolve_panel(png)
             if note:
                 print("  " + note, flush=True)
             if not os.path.exists(f):
@@ -265,7 +279,7 @@ def _panel_files(name, out, stems, rebuild):
                          f"records, so the committed page cannot be reproduced") + "\n  " + "\n  ".join(bad)
                          + ("" if rebuild else "\n  Restore the recorded file (git checkout -- <file>), or, if the panel was rebuilt "
                             "on purpose, run with --rebuild to accept the panels on disk and rewrite the manifest."))
-    if rebuild:
+    if rebuild and tracked is not None:
         for f in sorted(set(files.values())):
             if rel(f) not in tracked:
                 print(f"  WARNING {name}: {rel(f)} is NOT TRACKED in git, so a clone cannot reproduce this page. Add an exact-path "
@@ -361,5 +375,16 @@ if __name__ == "__main__":
     _unknown = [a for a in _args if a not in PAGES]
     if _unknown:
         raise SystemExit(f"FATAL: unknown page or flag {_unknown}; pages are {list(PAGES)}, the one flag is --rebuild")
+    _failed = []
     for nm in (_args or list(PAGES)):
-        build(nm, rebuild="--rebuild" in sys.argv[1:])
+        # one page's failure must not stop the others
+        try:
+            build(nm, rebuild="--rebuild" in sys.argv[1:])
+        except (SystemExit, Exception) as e:
+            if not isinstance(e, SystemExit):
+                import traceback
+                traceback.print_exc()
+            print(f"PAGE FAILED {nm}: {e if str(e) else type(e).__name__}", flush=True)
+            _failed.append(nm)
+    if _failed:
+        raise SystemExit(f"FATAL: {len(_failed)} page(s) NOT built: {', '.join(_failed)} (see PAGE FAILED above)")

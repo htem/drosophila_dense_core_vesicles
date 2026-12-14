@@ -37,7 +37,7 @@ compute_betweenness <- function(dataset, force = FALSE) {
     return(readr::read_csv(cfg$cache, col_types = readr::cols(id = "c", .default = readr::col_guess())))
   }
   message("Reading edgelist ", cfg$el, " (count>=", BETW_MIN_COUNT, ") ...")
-  el <- arrow::open_dataset(cfg$el, format = "feather") %>%
+  el <- arrow::open_dataset(pinned_input(cfg$el), format = "feather") %>%
     dplyr::filter(count >= BETW_MIN_COUNT) %>% dplyr::select(pre, post) %>% dplyr::collect() %>%
     dplyr::mutate(pre = as.character(pre), post = as.character(post))
   g <- igraph::graph_from_data_frame(el, directed = TRUE)

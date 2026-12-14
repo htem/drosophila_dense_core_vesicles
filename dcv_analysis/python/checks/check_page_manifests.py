@@ -74,6 +74,21 @@ def _page_time(man):
         return None
 
 
+def git_tracked():
+    """Tracked files under figures/, or None, with a warning, when git cannot say (no git, not a checkout)."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", REPO, "ls-files", "figures"], capture_output=True, text=True)
+        err = r.stderr.strip() if r.returncode else ""
+    except OSError as exc:
+        r, err = None, str(exc)
+    if r is None or r.returncode:
+        print(f"WARNING: `git ls-files` FAILED ({err or 'no message'}), so which assets are tracked is UNKNOWN: untracked "
+              f"assets are NOT reported, an absent asset counts as built elsewhere, and every changed asset is a finding.")
+        return None
+    return set(r.stdout.split("\n"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--coverage", action="store_true",
@@ -84,8 +99,7 @@ def main() -> None:
     src_findings: list[str] = []
     # Assets git does not track: the manifest can only say the page matches THIS machine's file, never that the file is the
     # current build (Figure 2 A, 2026-12-07: a panel PNG cloned from an older worktree was assembled and "verified").
-    import subprocess
-    tracked = set(subprocess.run(["git", "-C", REPO, "ls-files", "figures"], capture_output=True, text=True, check=True).stdout.split("\n"))
+    tracked = git_tracked()
     local_only: list[str] = []
     rows: list[tuple[str, str, str]] = []      # (page, status, detail)
     n_verified = n_nomanifest = n_partial = 0
@@ -109,14 +123,15 @@ def main() -> None:
         ptime = _page_time(man)
         for arel, h in man.get("assets", {}).items():
             apath = os.path.join(REPO, arel)
-            if arel not in tracked:
+            is_tracked = tracked is not None and arel in tracked     # git unknown: nothing is called tracked or local-only
+            if tracked is not None and not is_tracked:
                 local_only.append(f"{rel}: {arel}")
             if not os.path.exists(apath):
-                (gone if arel in tracked else absent).append(arel)
+                (gone if is_tracked else absent).append(arel)
             elif md5(apath) != h:
                 # content decides that it differs; mtime only decides whether it can be a debt, and only for an
                 # UNTRACKED asset: a tracked one is the file the manifest was committed with, on every machine
-                if arel not in tracked and ptime is not None and os.path.getmtime(apath) < ptime - _SKEW_S:
+                if tracked is not None and not is_tracked and ptime is not None and os.path.getmtime(apath) < ptime - _SKEW_S:
                     vintage.append(arel)
                 else:
                     moved.append(arel)

@@ -62,6 +62,15 @@ credentials have access, and from public sources if they do not: this paper's Ha
 ([doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ)), the BANC deposit
 ([doi:10.7910/DVN/7WTH1N](https://doi.org/10.7910/DVN/7WTH1N)), or a public URL.
 
+**Which BANC edgelist.** The paper's BANC connection and influence analyses read one build of
+`banc_888_edgelist_simple_v3.feather`: 352,129,906 bytes, md5 `d7c04a2e22ce5b28e46a4966c1c66255`, 13,507,098
+connections. This paper's deposit holds it as `banc_888_edgelist_simple_v3_dcv_paper.feather`, and the deposited influence calculator
+and influence tables were computed on it. The file of the same name in the BANC deposit and its public buckets is a
+different file (359,161,658 bytes, md5 `08542b0771db7418ed474be60dc9886c`). It has 114,197 further connections (0.85%)
+on 6,884 further nodes, 6,072 of them glia; connections present in both files have the same synapse counts. Scripts stop if
+the file on disk is not the one the paper read; `DCV_PINNED_INPUTS=warn` lets them continue, and
+`python3 python/checks/check_pinned_inputs.py` compares every large input on disk with its recorded size and md5.
+
 Files are fetched lazily: the R loaders call the fetcher the first time a file is needed. To fetch ahead:
 
 ```sh
@@ -177,10 +186,10 @@ The paper's code, data and tools live in four places. This code is the `dcv_anal
 
 | Resource | What it holds | Where |
 |---|---|---|
-| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo DOI on release |
-| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo DOI on release |
+| `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo [doi:10.5281/zenodo.24696517](https://doi.org/10.5281/zenodo.24696517) (all versions) |
+| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) (all versions) |
 | DCV data deposit | Every detection, per-neuron scores, ground truth, detector weights, volumes and the paper's tables | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
-| `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818144](https://doi.org/10.5281/zenodo.20818144) |
+| `drosophila_neuropeptides` | Neuropeptide expression per cell type from the literature, the paper's neuropeptide ground truth | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) (all versions) |
 
 ## Citation
 

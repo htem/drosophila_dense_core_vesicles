@@ -375,7 +375,7 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
   # Only the fitted cut is drawn: the paper's DCV-rich threshold is fitted on soma NP-DCV density and this axis is
   # all-DCV soma density, so drawing it here would put two metrics on one axis. The NP comparison stays in the
   # sidecar; bold names still mark the DCV-rich call (type median NP-DCV density).
-  cut_kinds <- c(fitted = "fitted cut (all-DCV)")
+  cut_kinds <- c(fitted = "fitted threshold (all-DCV)")
   cuts <- data.frame(kind = factor("fitted", levels = names(cut_kinds)), y = thr)
   cuts <- cuts[is.finite(cuts$y), , drop = FALSE]
   if (nrow(cuts))
@@ -416,7 +416,7 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
     # so colour is never the only channel. The hues are the two classes the cut separates.
     scale_fill_manual(values = c("below cut" = unname(paper.cols[["motor"]]),
                                    "above cut" = unname(paper.cols[["ventral_nerve_cord_visceral_circulatory"]])),
-                        labels = c("below cut" = "below cut", "above cut" = "above cut"),   # the legend: "Fill, side of the cut"
+                        labels = c("below cut" = "below threshold", "above cut" = "above threshold"),   # drawn as "threshold"; the level names stay
                         name = NULL, drop = FALSE, na.translate = FALSE) +
     # House style: keys via guide_house_keys, fill first, on two lines: the four keys on one line are wider
     # than the 3.43 in canvas.
@@ -439,16 +439,16 @@ panel_efferent_identity_split <- function(ct, ylim, thr, pct_ref = NULL) {
           legend.location = "plot", legend.justification = "left",
           legend.position.inside = c(0.01, 0.99), legend.justification.inside = c(0, 1),
           legend.key.width = grid::unit(.pu(10), "pt")) +
-    labs(title = "Cell body DCV density separates known endocrine from known motor efferents, and the fitted cut flags the rest",
+    labs(title = "Cell body DCV density separates known endocrine from known motor efferents, and the fitted threshold flags the rest",
          subtitle = sprintf(paste(
            "One point per efferent CELL TYPE, at the median cell body DCV density (all DCVs) of its neurons.",
            "Known: %d motor and %d visceral or circulatory types with retained LIGHT-MICROSCOPY evidence;",
-           "medians %.4f and %.4f, Mann-Whitney p = %.2g, AUC = %.3f. The dashed line is a cut FITTED on",
+           "medians %.4f and %.4f, Mann-Whitney p = %.2g, AUC = %.3f. The dashed line is a threshold FITTED on",
            "the known types on all-DCV cell body density (%.4f, Youden J), not the paper's NP-DCV threshold. Other: %d efferent types",
-           "with no such evidence, colored by the side of the cut they fall on; of the %d whose MANC name",
+           "with no such evidence, colored by the side of the threshold they fall on; of the %d whose MANC name",
            "begins MN, %d lie above it, %d of them types BANC still calls motor. Above the line is a flag",
            "for review, not a re-labeling: %d of %d known motor types also lie above it. Named: the types",
-           "above the cut that BANC still calls motor (bold, DCV-rich: type median cell body NP-DCV density above the",
+           "above the threshold that BANC still calls motor (bold, DCV-rich: type median cell body NP-DCV density above the",
            "NP-DCV threshold). Dotted lines, percentiles of all-DCV cell body density over every scored BANC neuron."),
            sk$n_motor_ct, sk$n_vc_ct, sk$med_motor, sk$med_vc, sk$p, sk$auc, thr,
            su$n_ct, su$mn_ct, su$mn_above_ct, su$mn_above_motorclass_ct,

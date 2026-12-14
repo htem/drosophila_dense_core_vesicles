@@ -77,7 +77,7 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
 .srd_data <- function(input = "modality") {
   path <- SRD_INPUTS[[input]]$path
   stopifnot(!is.null(path), file.exists(path))
-  inf <- arrow::read_parquet(path) %>% dplyr::mutate(root_id = as.character(.data$root_id))
+  inf <- arrow::read_parquet(pinned_input(path)) %>% dplyr::mutate(root_id = as.character(.data$root_id))
   # A channel can be solved yet reach no target (proprioception | abdomen, SNpp54: 2 seeds that are in the
   # graph only as postsynaptic partners, with no outgoing edge of >= 5 synapses): no rank, no rho. Removed here,
   # before the all-channel baseline and specificity means, and reported with the dropped groups.
@@ -118,7 +118,7 @@ SRD_DENSE_ROWS <- 40L                # more rows than this: dense size (the revi
 # neurons x data/reference/sensory_body_region.csv, "unknown_sensory" dropped), counted with and without the graph filter.
 .srd_seed_coverage <- function() {
   ann <- arrow::read_feather("data/banc/banc_888_annotations_cache.feather") %>% dplyr::mutate(root_id = as.character(.data$root_id))
-  ids <- as.character(readRDS("data/banc/banc_influence_calculator.rds")$index_to_id)
+  ids <- as.character(readRDS(pinned_input("data/banc/banc_influence_calculator.rds"))$index_to_id)
   reg <- utils::read.csv("data/reference/sensory_body_region.csv", stringsAsFactors = FALSE) %>% dplyr::rename(body_region = "region")
   ann %>% dplyr::filter(grepl("sensory", .data$super_class), !is.na(.data$cell_function), .data$cell_function != "",
                         .data$cell_function != "unknown_sensory") %>%
