@@ -16,6 +16,10 @@ on the same cutouts, with no Hydra pre-training, VesiclePy does almost as well a
 0.74 / 0.79, BANC 0.57 / 0.68). Neither VesiclePy nor our per-dataset models transfer between species
 and preparations, and the per-dataset models do not transfer between FAFB and BANC.
 
+**Which model the paper uses.** Every DCV detection and number in the paper, its VesiclePy comparison
+included, comes from the per-dataset models (`dcv-fafb-v2` and `dcv-banc-v2` in `dcvdetect`), shown here as
+"ours, per-dataset". The joint model was trained later and is what `dcvdetect` runs by default on new data.
+
 All numbers are pooled over the 46 held-out cutouts of each dataset (counts summed over cutouts, then
 divided) and rounded to two significant figures. The full-precision values are in `results/`.
 

@@ -22,7 +22,7 @@ Neuropeptides are the largest class of neuromodulators, but which neurons use th
 
 ## What is new in version 2
 
-Every detected DCV now carries the call of a triage network: neuropeptidergic (an NP-DCV) or not. The DCV-rich thresholds, the per-neuron scores and the analyses of where DCVs lie within neurons all use NP-DCVs. Cytonemes, cell body processes that carry NP-DCVs, are counted by one rule in both connectomes. The paper has seven main figures, and its supplemental items are Document S1 (Figures S1 to S20), Tables S1 to S5, Data S1 and Methods S1. Version 2.0 of the Dataverse deposit ([doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ)) adds the NP-DCV calls and the weights of the triage and appearance networks, and is pending publication. The triage step will be available from [`dcvdetect`](https://github.com/htem/dcvdetect) once released.
+Every detected DCV now carries the call of a triage network: neuropeptidergic (an NP-DCV) or not. The DCV-rich thresholds, the per-neuron scores and the analyses of where DCVs lie within neurons all use NP-DCVs. Cytonemes, cell body processes that carry NP-DCVs, are counted by one rule in both connectomes. The paper has seven main figures, and its supplemental items are Document S1 (Figures S1 to S20), Tables S1 to S5, Data S1 and Methods S1. Version 2.0 of the Dataverse deposit ([doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ)) adds the NP-DCV calls and the weights of the triage and appearance networks, and is pending publication. The triage step is available from [`dcvdetect`](https://github.com/htem/dcvdetect).
 
 ## What is in this repository
 
@@ -64,7 +64,7 @@ This repository is one of six resources from the paper.
 | Resource | What it holds | Where |
 |---|---|---|
 | `drosophila_dense_core_vesicles` (this one) | Code for the paper: the analysis (`dcv_analysis`), the ground-truth tooling (`dcv_gt`) and detector training (`dcv_segmentation`) | [GitHub](https://github.com/htem/drosophila_dense_core_vesicles); Zenodo [doi:10.5281/zenodo.24696517](https://doi.org/10.5281/zenodo.24696517) |
-| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations; the triage step that calls NP-DCVs is available from `dcvdetect` once released | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
+| `dcvdetect` | Python package that runs the trained DCV detectors on new EM and fine-tunes them on new annotations; it also runs the triage step that calls NP-DCVs. The paper's detections come from its `dcv-fafb-v2` and `dcv-banc-v2` models, not its default joint model | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) |
 | DCV data deposit | Every detection and its neuropeptidergic call, per-neuron scores, ground truth, the weights of the detector, triage and appearance networks, volumes, Tables S1 to S5, Methods S1 and Data S1 | Harvard Dataverse, [doi:10.7910/DVN/AJTJKJ](https://doi.org/10.7910/DVN/AJTJKJ) |
 | BANC DCV detections as a Neuroglancer layer | Whole volume, 8 × 8 × 45 nm | `precomputed://gs://fly_dense_core_vesicles/banc_dcv_detect_v1` |
 | Per-neuron DCV scores in FlyWire Codex | Each FAFB and BANC neuron's DCV counts, density percentiles and whether its cell type is DCV-rich, on its Cell Info page | [Explainer](https://codex.flywire.ai/app/dense_core_vesicles) (summary by super class; sign-in required); [FAQ](https://codex.flywire.ai/faq); [data credits](https://codex.flywire.ai/about_flywire) |
@@ -126,7 +126,7 @@ Page, legend and panels: `dcv_analysis/figures/figure_5/` (`figure_5.png`, `figu
 
 ## Figure 6. DCV-rich neurons lie on internal-state pathways
 
-In BANC, the neurons most influenced by internal-organ sensory channels tend to be DCV-rich, and so do the neurons upstream of neurosecretory cells. The lower panels are a model: influence is the steady state of a linear model of the connectome, a DCV-rich cell type raises the gain of its postsynaptic partners, and the readout is the share of a neuron's sensory drive that changes channel. Single cell types move little drive. 78% of the screened DCV-rich cell types move less than 0.1% of central-brain sensory drive.
+In BANC, the neurons most influenced by internal-organ sensory channels tend to be DCV-rich, and so do the neurons upstream of neuroendocrine cells. The lower panels are a model: influence is the steady state of a linear model of the connectome, a DCV-rich cell type raises the gain of its postsynaptic partners, and the readout is the share of a neuron's sensory drive that changes channel. Single cell types move little drive. 78% of the screened DCV-rich cell types move less than 0.1% of central-brain sensory drive.
 
 <p align="center">
 <img src="dcv_analysis/figures/figure_6/figure_6.png" width="700" alt="Figure 6: correlation between influence and cell body DCV density for each sensory channel and each efferent class, a toy network with the modulator off and on, sensory drive reallocated by each DCV-rich cell type, by each group of DCV-rich cell types at each readout, and the senses that lose and gain the most share">
