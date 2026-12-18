@@ -13,4 +13,4 @@ ring_mean (drawn image): 140.80  n_px: 71
 printed labels: drawn image core 92.31, shell 64.33, ring 140.80
 masks: banc_cell_dcv_instance_16nm_v6_thr0.8.zarr (v6 (BANC _v2 exports); label == export group_id); DIL=2 ERO=1 at 16 nm (the pipeline's 2 / 1 at 16 nm)
 EM cross-check (drawn vs export): {20434733149: {'z': 4092, 'drawn': {'mean': 83.476318359375, 'ring': 140.7957763671875, 'core': 92.31153869628906}, 'export': {'mean': 83.21315789473684, 'ring': 143.4258064516129, 'core': 95.21138211382114}}}
-geometry reused from htem/dcv-segmentation analyze_banc_feature_families_em.py (KMD Doyle)
+geometry reused from analyze_banc_feature_families_em.py in the lab's internal detection repository (KMD)

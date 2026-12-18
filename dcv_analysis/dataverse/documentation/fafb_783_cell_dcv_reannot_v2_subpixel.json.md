@@ -20,27 +20,39 @@ tabIngest: false
 
 ## Purpose
 
-Column dictionary and build record of the sub-pixel whole-cell export (units, renamed crop_ columns, is_rep_subpixel).
+This file is the build record of `fafb_783_cell_dcv_reannot_v2_subpixel_partNN.parquet`: it lists the columns in order and gives the row count and checksum of the table before it was split into parts. Terms are defined in the glossary in `README.md`.
 
 ## Provenance
 
-- Producer: UNKNOWN
-- Ids and vintage: n/a
+- Producer: `dcv_segmentation/inference/pipeline/build_subpixel_export.py` in github.com/htem/drosophila_dense_core_vesicles, written beside the table when it was built.
+- Ids and vintage: n/a.
 
 ## Schema
 
-TODO
+One JSON object.
+
+| key | type | meaning |
+|---|---|---|
+| `source` | string | Path, on the cluster that built it, of the plain whole-cell export the table was made from (`fafb_783_cell_dcv_reannot_v2.parquet`). Not a deposit path. |
+| `rows` | integer | Rows of the table: 260,848,787. |
+| `row_groups` | integer | Parquet row groups: 462. |
+| `columns` | list of strings | The 83 column names, in order. Meanings: `documentation/fafb_783_cell_dcv_reannot_v2_subpixel_partNN.parquet.md`. |
+| `md5` | string | md5 of the unsplit table (`fcc128ca80c9d3829d26f96b433c22c7`). Each deposited part has its own md5 in the deposit listing. |
+| `producer` | string | The script that wrote the table. |
 
 ## Usage
 
 ```r
-# see Schema
+meta <- jsonlite::fromJSON("fafb_783_cell_dcv_reannot_v2_subpixel.json")
+meta$columns
 ```
 
 ```python
-# see Schema
+import json
+meta = json.load(open("fafb_783_cell_dcv_reannot_v2_subpixel.json"))
+meta["columns"]
 ```
 
-## Notes / gotchas
+## Notes
 
-- Ids are 64-bit integers. Read them as text before joining (see the dataset README).
+- The md5 does not match any one part: the table was split after it was built.

@@ -2146,7 +2146,7 @@ stopifnot(length(unique(.rv$n_gt)) == 1)
 
 df <- df |>
   # FIVE-FOLD CROSS-VALIDATED INSTANCE SCORES of the v2 soma detectors. Read from the committed table,
-  # htem/dcv-segmentation eval/results/cv_{fafb,banc}/pooled_instance.csv, row threshold = 0.8 (the production
+  # the lab's internal detection repository eval/results/cv_{fafb,banc}/pooled_instance.csv, row threshold = 0.8 (the production
   # threshold, Methods): micro_p / micro_r pool the counts over the five folds, as the Methods quote them.
   (\(d) {
     cvf <- function(ds, col) {
@@ -2175,7 +2175,7 @@ df <- df |>
       if (is.null(v) || is.na(v)) warning("numbers.R: no threshold-0.8 voxel precision in ", f, call. = FALSE)
       d <- add_row(d, sprintf("%s_%s_val_voxel_precision", ds, dom), if (is.null(v) || is.na(v)) NA else sprintf("%.0f%%", 100 * v),
         "auto", sprintf(paste("Voxel precision at threshold 0.8 of the %s detector on its held-out %s validation cutouts",
-                              "(htem/dcv-segmentation eval/results/%sFINAL_%s_val_summary.json; %s). Results (soma vs synapse)."),
+                              "(the lab's internal detection repository eval/results/%sFINAL_%s_val_summary.json; %s). Results (soma vs synapse)."),
                         toupper(ds), if (dom == "soma") "soma" else "whole-cell (synapse-rich)", ds, dom,
                         if (ds == "banc" && dom == "syn") "ONE cutout" else "several cutouts"))
     }

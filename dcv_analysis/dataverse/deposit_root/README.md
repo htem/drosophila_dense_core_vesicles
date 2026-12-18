@@ -62,7 +62,7 @@ Each file of a supplemental item carries the paper's item name. Version 1.0 of t
 | Methods S1 | `dcv_data/derived/supplemental_information/methods_s1_dcv_annotation_guide.pdf` | `supplemental_information_1.pdf` |
 | Data S1 | `dcv_data/derived/supplemental_information/data_s1_dcv_rich_cell_type_gallery.pdf` | `supplemental_information_2.pdf` |
 
-The files of Tables S1 to S5 and Methods S1 hold the same bytes as in version 1.0.
+The file of Methods S1 holds the same bytes as in version 1.0; Table S5 has changed (`CHANGELOG.md`).
 
 ## Mitochondria
 

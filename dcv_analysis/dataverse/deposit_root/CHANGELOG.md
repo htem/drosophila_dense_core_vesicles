@@ -19,8 +19,9 @@ Changed
 - `primary_neurite_skeletons.zip` holds 148 skeletons (17 BANC, 131 FAFB). Version 1.0 held 295. The other BANC neurons now carry a primary neurite label in their own split skeleton. Members are under `trunks/`.
 - `figure_inputs.zip`, `figures.zip` and `numbers.csv` follow the revised figures.
 - Data S1 (the gallery of DCV-rich cell types) is rebuilt on the revised DCV-rich calls.
-- The files of the supplemental items take the paper's item names: Tables S1 to S5, Methods S1 and Data S1 (README, "Names of the supplemental items"). The bytes of Tables S1 to S5 and Methods S1 are unchanged.
+- The files of the supplemental items take the paper's item names: Tables S1 to S5, Methods S1 and Data S1 (README, "Names of the supplemental items"). Methods S1 holds the same bytes as in version 1.0.
 - The description and the documentation of every file name the revised figures and Methods sections.
+- Table S5 (`table_s5_shared_connectivity_groups.csv`), `banc_neuron_clusters.csv` and `cluster_names.csv` name the groups as the revised figures do ("neuroendocrine" where version 1.0 said "neurosecretory").
 - `peptidergic_threshold.json` and `cluster_names.csv`: text only. Two fields of the first held a file path of the machine that wrote it, and the evidence column of the second cited working notes. No number changed.
 
 Removed
@@ -28,7 +29,7 @@ Removed
 - `banc_888_neuron_class_proximity.parquet` and `fafb_783_neuron_class_proximity.parquet`, the per-neuron counts by placement class. No figure or number of the paper reads them. The placement class layouts stay in `dcv_data/derived/dcv_appearance/`. Version 1.0 keeps both files.
 
 Unchanged
-- Detections, cell body tables, probability and instance volumes, ground truth, detector weights, thresholds, connectome tables, clusters and influence tables.
+- Detections, cell body tables, probability and instance volumes, ground truth, detector weights, thresholds, connectome tables, cluster membership and influence tables.
 
 ## Version 1.0
 First release, with the preprint.

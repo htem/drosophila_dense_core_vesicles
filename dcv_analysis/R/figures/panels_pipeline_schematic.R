@@ -1,7 +1,7 @@
 # =============================================================================
 # Figure 1b: the detection pipeline, as a flowchart read left to right
 # -----------------------------------------------------------------------------
-# Stages from github.com/htem/dcv-segmentation (README + train/README): raw EM -> 2D U-Net within cell
+# Stages from the detection pipeline (dcv_segmentation/ in the public repository: README + train/README): raw EM -> 2D U-Net within cell
 # masks -> instance segmentation -> 3D stitching -> per-vesicle metrics -> per-neuron
 # aggregates. Text-only boxes drawn with ggplot so the panel re-renders with the house
 # theme; no artwork dependency.
@@ -72,7 +72,7 @@ build_pipeline_schematic <- function() {
     scale_y_continuous(limits = c(1 - half_h[["1"]] - 0.02, 3 + half_h[["3"]] + 0.02), expand = c(0, 0)) +
     labs(title = "The detection pipeline",
          subtitle = paste("One vesicle pipeline, one model per connectome: each yields cell body and whole-cell DCV density",
-                          "(github.com/htem/dcv-segmentation). The U-Net is trained on human-annotated vesicles in EM",
+                          "(dcv_segmentation/ in github.com/htem/drosophila_dense_core_vesicles). The U-Net is trained on human-annotated vesicles in EM",
                           "sub-volumes (ground truth in Figure S1).")) +
     theme_void() +
     theme(text = ggplot2::element_text(family = "Helvetica"),

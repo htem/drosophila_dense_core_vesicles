@@ -134,8 +134,8 @@ htem/drosophila_dense_core_vesicles (`dcv_segmentation/`, `dcv_gt/`). Settings k
 
 | Repository | What this repo needs | Pin |
 |---|---|---|
-| htem/dcv-segmentation (KMD) | DCV detection pipeline; `eval/results/*` read by `R/text/numbers.R` (key `dcv_segmentation`) | per-soma metrics 8f740c6 (v4/06082026; the per-rootid aggregation is in no repo), v2 exports 3c4fd0a, eval 9ff747b, finders 52c3c68, MVB tab 79ce019 |
-| htem/dcv-gt | manual review tables in `data/ground_truth/dcv_detection_manual_review/` | 80f8fd2 (BANC review), 886a53a (BANC sample, shortfall), 0fbc20c (FAFB sample, FAFB review) |
+| internal detection repository (KMD; its code is published as `dcv_segmentation/`) | DCV detection pipeline; `eval/results/*` read by `R/text/numbers.R` (key `dcv_segmentation`) | per-soma metrics 8f740c6 (v4/06082026; the per-rootid aggregation is in no repo), v2 exports 3c4fd0a, eval 9ff747b, finders 52c3c68, MVB tab 79ce019 |
+| internal ground-truth repository (published as `dcv_gt/`) | manual review tables in `data/ground_truth/dcv_detection_manual_review/` | 80f8fd2 (BANC review), 886a53a (BANC sample, shortfall), 0fbc20c (FAFB sample, FAFB review) |
 | flyconnectome/fafbpipeline | FAFB volumes, visual columns, FAFB SWCs | 4a8d53b, 001fd72, a26226f |
 | wilson-lab/bancpipeline (mirror htem/bancpipeline) | BANC compartment-split SWC export | a53552f |
 | wilson-lab/connectome-agents | CX annotations (key `connectome_agents`), data skills | 9e1c3fa |

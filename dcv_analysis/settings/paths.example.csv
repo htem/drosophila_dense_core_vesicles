@@ -10,7 +10,7 @@ allen_root,/path/to/neuroanat/allen_et_al_2026
 singlecell_root,/path/to/neuroanat
 np_ground_truth,/path/to/Papers/synister/drosophila_neuropeptides
 connectome_agents,/path/to/projects/htem/connectome-agents
-dcv_segmentation,/path/to/projects/htem/dcv-segmentation
+dcv_segmentation,/path/to/dcv_segmentation
 aso_root,/path/to/neuroanat/aso_et_al_2019
 fly_cell_atlas,/path/to/fly_cell_atlas
 # ^ holds GSE218661_adata_body_S_v1.0.h5ad and GSE218661_adata_head_S_v1.0.h5ad, read by

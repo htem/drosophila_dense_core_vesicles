@@ -182,7 +182,7 @@ packages, and the sibling repositories this code reads.
 
 ## Related resources
 
-The paper's code, data and tools live in four places. This code is the `dcv_analysis` folder of `drosophila_dense_core_vesicles`.
+The paper's code, data and tools live in the four places below; the README at the top of `drosophila_dense_core_vesicles` also lists the BANC Neuroglancer layer and the scores in FlyWire Codex. This code is the `dcv_analysis` folder of `drosophila_dense_core_vesicles`.
 
 | Resource | What it holds | Where |
 |---|---|---|

@@ -98,7 +98,7 @@ python3 dataverse/validate.py --stage-dir "$DCV_DATAVERSE_STAGE" --release-tag d
 # 5. Upload: dry run, then a new draft, then one file, then the rest. Publish in the web UI.
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE"                     # dry run
 DATAVERSE_COLLECTION=<alias> python3 dataverse/upload.py --create-dataset --execute
-export DATAVERSE_PERSISTENT_ID=doi:10.7910/DVN/XXXXXX
+export DATAVERSE_PERSISTENT_ID=doi:10.7910/DVN/AJTJKJ
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --execute --only A6b
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --execute
 python3 dataverse/upload.py --stage-dir "$DCV_DATAVERSE_STAGE" --verify            # md5 audit
