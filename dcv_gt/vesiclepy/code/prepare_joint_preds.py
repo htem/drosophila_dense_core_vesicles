@@ -4,7 +4,7 @@ The joint detector (dcvdetect model joint_fafb_banc_v1) is an nnU-Net 2D trained
 BANC ground truth together. Its accuracy comes from five cross-validation fold models
 (Dataset503_DCVjoint, fold_0..fold_4). Fold k predicted the fold-k test cutouts of both datasets with
 nnU-Net's own predictor; the probabilities were rounded to uint8 per section and stacked per cutout
-(htem/dcv-segmentation v3/adapters/nnunet_v2.py `import`) under
+(v3/adapters/nnunet_v2.py `import`, in the lab's internal detection repository) under
   <benchmark>/joint_nnunet2d/<dataset>/f<k>/<cutout>.npz   (key 'prob', uint8 (6, Y, X)).
 
 This script copies those maps to <cmp>/preds/ours_joint/<dataset>/<cutout>.npy, the layout and format

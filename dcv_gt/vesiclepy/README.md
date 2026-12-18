@@ -225,7 +225,7 @@ by lowest validation loss every 1,000 iterations, same inference, post-processin
 change is random initialisation (`train_ft.py --init random`). Solver: VesiclePy's own from-scratch
 values from `03_base.yaml` (learning rate 0.02, batch 96, WarmupCosineLR, PyTorch Connectomics'
 default warm-up of 1,000), except the length. Their 1,000,000 iterations would take months on our GPUs;
-we used the 24,000 steps of our v2 detector (`train/train_v2.py` `MAX_STEPS`, in htem/dcv-segmentation).
+we used the 24,000 steps of our v2 detector (`train/train_v2.py` `MAX_STEPS`, in `dcv_segmentation/` of this repository).
 Per step this is about 3.6 M input voxels for VesiclePy (96 x 9 x 65 x 65) against about 4.9 M for ours
 (16 x 3 x 320 x 320), so the two budgets are of the same order.
 
@@ -463,7 +463,7 @@ Connectomics at 8f242a5a (VesiclePy needs its yacs/`Trainer` API, which the curr
 4. `check_scratch.sbatch`: `check_scratch.py` (sums, fold provenance, one cutout by hand).
 The held-out network outputs stay on O2 at `$CMP/preds/vpyscratch/<dataset>/<cutout>.npy`
 ((3, 8, Y, X) uint8: foreground, contour, distance over the 8 sections; 1-6 are the painted sections),
-where htem/dcv-segmentation `v3/adapters/vesiclepy.py` reads them as detector-upgrade candidates.
+where `v3/adapters/vesiclepy.py` in the lab's internal detection repository reads them as detector-upgrade candidates.
 
 **Joint model** (`prepare_joint_preds.py`, `score_ours_joint.py`, `joint_score.sbatch`,
 `joint_regression.sbatch`). `prepare_joint_preds.py` collects the held-out probability maps of the
@@ -481,8 +481,7 @@ post-processing from his repository without modifying it).
 
 **Reverse transfer.** The scripts (`score2.py`, `score_vp.py`, `clahe_control.py`, `ctx_fly.py`,
 `overlay.py`) used `dcvdetect` 0.1.0 and stayed on O2 under `$CMP/reverse/`; they are not in this
-directory. The same test, written on KMD's `evaluate_model.py`, is in htem/dcv-segmentation, branch
-`external-eval-vesiclepy` (pull request #4).
+directory. The same test, written on KMD's `evaluate_model.py`, is in the lab's internal detection repository.
 
 **Cross-dataset** (`code/cross_dataset/`). `xeval.sbatch` runs `gt_and_ckpt_check.py` (ground-truth
 version and checkpoint hashes), `run_kmd_eval.py` (KMD's `evaluate_model.py` unchanged, with the CV
@@ -501,6 +500,5 @@ pooled table.
   PyTorch Connectomics (<https://github.com/PytorchConnectomics/pytorch_connectomics>) pinned at
   8f242a5a. No VesiclePy files are copied here: the scripts import it, and `vpy_classify.py` re-implements its
   classifier's patch extraction to apply the released checkpoint.
-- **DCV data.** Harvard Dataverse, doi:10.7910/DVN/AJTJKJ (draft deposit, not yet public).
-- **Our packaged detector.** `dcvdetect`, <https://github.com/htem/dcvdetect> (private until
-  publication).
+- **DCV data.** Harvard Dataverse, doi:10.7910/DVN/AJTJKJ.
+- **Our packaged detector.** `dcvdetect`, <https://github.com/htem/dcvdetect>; Zenodo, doi:10.5281/zenodo.24693670 (all versions).

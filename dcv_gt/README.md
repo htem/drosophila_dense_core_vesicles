@@ -1,7 +1,7 @@
 # dcv-gt — image ground truth for the DCV detection project
 
 Human annotations for dense core vesicle (DCV) detection in the FAFB and BANC *Drosophila* EM
-volumes, supporting the DCV manuscript (`github.com/htem/dcv`).
+volumes, supporting the DCV manuscript (analysis code in `dcv_analysis/` of this repository).
 
 DCVs were painted by hand in WebKnossos on serial sections from neurons spanning a broad range
 of cell types, identified by electron density, vesicular morphology and appearance across
@@ -33,7 +33,7 @@ adjacent sections. Every annotation was peer reviewed by a second annotator.
 
 ## `fafb/fafb_whole_cell_dcv_ground_truth.csv` — the FAFB whole-cell cutouts
 
-**8 rows.** One per whole-cell subvolume.
+**8 rows.** One per whole-cell subvolume. Sections per cutout: 100, except `006` and `007`, whose 12 revised sections are the ground truth.
 
 | column | meaning |
 |---|---|
@@ -57,7 +57,7 @@ One row per annotated BANC cell body: **50 rows** (16 in the ventral nerve cord)
 
 ## `banc/banc_whole_cell_dcv_ground_truth.csv` — the BANC whole-cell cutouts
 
-**4 rows.** `WK_name` (the Zarr name) and `zarr_shape_zyx` (shape of `dcv_annot`).
+**4 rows.** `WK_name` (the Zarr name) and `zarr_shape_zyx` (shape of `dcv_annot`). Sections per cutout: 30 for `bancdcvsyn000` and `001`, 10 for `002` and `003`.
 
 ## `labels/gt_soma_labels_combined.csv` — the harmonised per-soma labels, both datasets
 
@@ -106,8 +106,8 @@ A stratified 1,000-neuron FAFB sample whose detector output was reviewed by eye.
 
 ### `manual_review/DCV_assessment_SC_fafb.csv` — the reviewer's calls (1,000 rows)
 
-One row per sampled neuron: `root_783` (string) plus one-hot `Yes` / `No` — whether the
-reviewer confirmed the detections on inspecting the neuron. Reviewer initials SC.
+One row per sampled neuron: `root_783` (string) plus `Yes` / `No` (1 or 0) — whether the
+reviewer confirmed the detections on inspecting the neuron. 195 rows are Yes, 804 No, and one row has neither. Reviewer initials SC.
 
 ### `manual_review/DCV_manual_assessment.R`
 
@@ -155,7 +155,7 @@ its entire purpose. This table says what is missing and why, per (cell type, sid
 ### `manual_review/DCV_assessment_SC_banc.csv` — the BANC reviewer's calls (914 rows)
 
 `nucleus_id` plus one-hot `Yes` / `No`, same question as FAFB. **262 Yes, 652 No**, against
-FAFB's 195 / 805.
+FAFB's 195 Yes and 804 No (one FAFB row has neither).
 
 ### `manual_review/build_banc_review_sample.R`
 

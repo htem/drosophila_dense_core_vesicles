@@ -3,7 +3,7 @@
 **Dense-core vesicles (DCVs)** in connectomic EM: 2.5D U-Net probability, watershed
 instances, per-vesicle metrics over whole cells. Applied to **BANC** (`banc_888`, brain +
 nerve cord) and **FAFB** (`fafb_783`, FlyWire v14.1). Runs on Slurm (HMS O2).
-Builds on [htem/vesicleseg](https://github.com/htem/vesicleseg).
+Builds on the lab's earlier internal vesicle segmentation code.
 
 <table align="center"><tr valign="middle">
 <td align="center"><img src="docs/dcv_map_banc_cns.png" height="360" alt="BANC whole CNS"></td>
