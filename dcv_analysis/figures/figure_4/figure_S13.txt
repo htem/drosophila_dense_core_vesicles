@@ -78,10 +78,10 @@ input.
 
 (G) MANC-named motor types that BANC still calls motor, above the endocrine cut. Every member
 of the 5 cell types whose MANC name begins MN, that carry no light-microscopy evidence, that
-BANC classes as motor, and whose median soma DCV density lies above the cut fitted on the
-light-microscopy-known types (0.01314; (B)): 5 of the 15 MN*-named types above that cut, out of
+BANC classes as motor, and whose median cell body DCV density lies above the cut fitted on the
+light-microscopy-known types (0.013; (B)): 5 of the 15 MN*-named types above that cut, out of
 81 MN*-named types. Ordered by median density, highest first. Neurons are gray and their
-neuropeptidergic DCVs amber (soma detections, so the dots sit in the somata), drawn as in the
-endocrine gallery of (A). Above the cut is a flag for review, not a re-labeling.
+neuropeptidergic DCVs amber (cell body detections, so the dots sit in the cell bodies), drawn
+as in the endocrine gallery of (A). Above the cut is a flag for review, not a re-labeling.
 
 -- draft legend, auto-collected from panel titles/subtitles by assemble_manuscript.R --

@@ -190,8 +190,9 @@ panel_pn_transit <- function(stem = "cell_dcv_v4_pn_transit_combined", w = house
   source("R/figures/helpers_n_key.R", local = TRUE)
   # axes tight to the data on each side (fill the slot; no empty decade), not a forced square
   xl <- range(T$arbor_density) * c(0.9, 1.1); yl <- range(T$pn_density) * c(0.9, 1.1)
-  # the four FAFB types drawn in e and marked in g (R/analysis/primary_neurite_continuum_exemplars.R), same magenta
-  E <- rd("pn_exemplars_fafb.csv", colClasses = c(id = "character"))
+  # the FAFB types drawn in Figure 3E (R/analysis/primary_neurite_continuum_exemplars.R): the four continuum exemplars
+  # and DNg26, same magenta
+  E <- rd("pn_exemplars_e_fafb.csv", colClasses = c(id = "character"))
   # neurosecretory exemplar from BANC (FAFB neurosecretory outputs lie outside the volume)
   nm <- T[type %in% E$cell_type & ((dataset == "fafb" & !grepl("_NSC_", type)) | (dataset == "banc" & grepl("_NSC_", type)))]
   stopifnot(nrow(nm) == nrow(E))

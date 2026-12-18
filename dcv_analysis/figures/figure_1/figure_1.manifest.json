@@ -2,7 +2,7 @@
  "page": "figures/figure_1/figure_1",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_1()'",
  "builder_body_md5": "57e641b5244c557a8a2d38f26f426d16",
- "written": "2026-12-14T00:38:05",
+ "written": "2026-12-18T12:46:41",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/pipeline_schematic_main.pdf": "b0250f7770d502206c0e1ff54d773cc4",
@@ -13,7 +13,7 @@
   "figures/figure_1/links/cell_dcv_em_exemplars_presyn_fafb_main.pdf": "ede6f1848e17ca6a4150c40d322459f1",
   "figures/figure_2/links/cell_dcv_triage_map_banc_main.pdf": "50cf3230951e18215888d197d5a770ca",
   "figures/figure_2/links/cell_dcv_triage_size_banc_main.pdf": "19a28ca3ab3c83730610e57282134f14",
-  "figures/figure_2/links/cell_dcv_triage_test_banc_main.pdf": "122d7a21de13539ff9ac681c1f521f78",
+  "figures/figure_2/links/cell_dcv_triage_test_banc_main.pdf": "b1b0d64133df8f628cc624dfaf634d9f",
   "figures/figure_1/links/soma_dcv_lr_hemisphere_combined_main.pdf": "bef7620e969fadf51e8786067ad66f87",
   "figures/figure_1/links/soma_dcv_fafb_vs_banc_overlay_main.pdf": "3f3fccbc27734853ee4a24acb86d357d",
   "figures/figure_1/links/soma_dcv_vs_presyn_dcv_fafb_main.pdf": "6611464482dbedff7a36b5e720c68822",

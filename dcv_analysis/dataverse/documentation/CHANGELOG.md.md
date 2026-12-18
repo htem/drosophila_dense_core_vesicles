@@ -1,8 +1,8 @@
 ---
 filename: CHANGELOG.md
-size_bytes: 3541
-size_human: 3.5 KB
-md5: b94beffe374a9f327d2f1d2ab12d98c7
+size_bytes: 4634
+size_human: 4.6 KB
+md5: 228623dc93b8bff303daf6ea5a0db173
 nrows: null
 ncols: null
 content_type: text/markdown

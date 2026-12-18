@@ -131,13 +131,13 @@ RIM_GAP_MM    <- 0.2            # clear air between an arrow tip and the rim it 
 GLYPH_MM      <- 1.3            # drawn glyph diameter in mm per unit of `size` (measured on the render: at 1.0 the labels touched the rings)
 # Drawn names of the ring keys; the ring ids in the code keep their short form.
 ring_key_labels <- function(x) sub("^focus type$", "cell type of focus", sub("cell-body", "cell body", x, fixed = TRUE))
-edge_width_scale <- function(k) {
+edge_width_scale <- function(k, order = 4) {
   continuous_scale("linewidth", name = "fraction of input",   # "fraction of the target's input"; shortened so the key is two lines
                    palette = scales::pal_rescale(EDGE_W_RANGE * k),
                    limits = c(EDGE_W_MIN, EDGE_W_MAX), oob = scales::squish,
                    transform = "log10",
                    breaks = EDGE_W_BREAKS, labels = EDGE_W_LABELS,
-                   guide = guide_legend(order = 4))
+                   guide = guide_legend(order = order))
 }
 
 # --- soma NP-DCV percentile per cell type, the census recipe -------------------------------
@@ -175,7 +175,7 @@ message(sprintf("DCV-rich cut at the %.1f (FAFB) / %.1f (BANC) percentile of cel
 # asked to rank percentiles within either side.
 mag <- NULL  # every use takes theme.R's dcv_ramp() -- see dcv_fill_scale()
 NA_FILL <- "grey82"   # no DCV score (afferents have no soma in the volume): grey, never white
-dcv_fill_scale <- function(thr, ...) {
+dcv_fill_scale <- function(thr, name = "cell body NP-DCV percentile", ...) {
   # The ramp comes from theme.R (dcv_ramp), so this panel cannot drift from the maps, galleries
   # and UMAPs. `mag` is the shared ramp, so this scale follows the rest of the paper (bright = high).
   mag <- dcv_ramp(256)
@@ -184,7 +184,7 @@ dcv_fill_scale <- function(thr, ...) {
   # scale to start at white")
   f <- c(0.10, 0.18, 0.32, 0.62, 0.82, 1.0)
   v <- c(0, thr / 2, thr - 1.5, thr + 1.5, (thr + 100) / 2, 100)
-  scale_fill_gradientn(name = "cell body NP-DCV percentile",   # shortened so the key's second line fits the slot
+  scale_fill_gradientn(name = name,   # shortened so the key's second line fits the slot
                        colours = mag[pmax(1, round(256 * f))], values = scales::rescale(v, from = c(0, 100)),
                        limits = c(0, 100), na.value = NA_FILL,
                        # Label the cut with its value. The bar
@@ -195,6 +195,24 @@ dcv_fill_scale <- function(thr, ...) {
                        # point -- so the tick spacing is not proportional and the legend says so.
                        breaks = c(0, round(thr), 100),
                        labels = c("0", round(thr), "100"), ...)
+}
+
+# The fill of a panel steps at its own connectome's cut (thr_pct, printed above: FAFB and BANC differ by
+# several percentile points, so one bar cannot stand for both). A key for a page that draws both connectomes
+# carries one bar per connectome, each stepping at that connectome's cut, so the step a reader decodes is
+# the step of the panel's connectome. The second bar needs its own fill scale (ggnewscale) and a carrier
+# layer that draws nothing. Returns the layers and the number of guide orders the bars take.
+dcv_fill_bars <- function(ds, carrier, width_in, order) {
+  ds <- intersect(c("fafb", "banc"), ds)
+  if (!length(ds)) stop("dcv_fill_bars: no connectome among ", paste(ds, collapse = ", "))
+  bar <- function(d, nm, o) dcv_fill_scale(thr = thr_pct[[d]], name = nm,
+                                           guide = guide_house_bar(width_in = width_in, order = o))
+  if (length(ds) == 1) return(list(layers = list(bar(ds, "cell body NP-DCV percentile", order)), n = 1L))
+  list(layers = list(bar("fafb", "cell body NP-DCV percentile, FAFB", order),
+                     ggnewscale::new_scale_fill(),
+                     geom_point(data = carrier, aes(x = 0, y = y, fill = pct), shape = 21, size = 0, alpha = 0),
+                     bar("banc", "BANC", order + 1L)),
+       n = 2L)
 }
 
 # Afferents have no soma in the volume; the paper scores sensory types on the FAFB cell model
@@ -390,6 +408,9 @@ SMALL_ARROW_K <- 0.6
 
 draw_vignette <- function(vid, neck_y = NA, datasets = NULL, strip = TRUE, k = 1) {
   single <- !is.null(datasets) && length(datasets) == 1
+  # One fill scale per panel, so a panel draws one connectome: the fill steps at that connectome's cut.
+  if (!single) stop("draw_vignette(", vid, "): draw one connectome per panel; a two-connectome panel cannot ",
+                    "step its fill at both connectomes' DCV-rich cuts")
   # Isolated nodes are not drawn. VNC-1 drew IN17A063 as a lone
   # glyph in the middle of the diagram with NO incident edge at all -- a reader takes a node in a
   # circuit diagram to be part of the circuit, and nothing on the page said otherwise. The cause
@@ -736,7 +757,7 @@ draw_vignette <- function(vid, neck_y = NA, datasets = NULL, strip = TRUE, k = 1
               bg.r = if (vid %in% LABEL_HALO) 0.18 else 0.12,
               direction = "both", seed = 7) +
     { if (strip) facet_wrap(~dataset, nrow = 1, drop = TRUE) } +
-    dcv_fill_scale(thr = if (single) thr_pct[[datasets]] else thr_pct[["fafb"]],
+    dcv_fill_scale(thr = thr_pct[[datasets]],
                    guide = guide_colourbar(order = 3, barheight = unit(2.5, "mm"),
                                            barwidth = unit(28, "mm"), title.position = "top")) +
     scale_shape_manual(name = NULL, values = flow_shapes, drop = FALSE,
@@ -844,6 +865,7 @@ nt_used <- edges_in %>% mutate(nt = tolower(coalesce(pre_nt, "unclear")), nt = i
 nt_used <- names(nt_cols)[names(nt_cols) %in% nt_used]
 key_edges <- data.frame(nt = factor(nt_used, levels = names(nt_cols)), y = seq_along(nt_used), w = 0.05)
 key_nodes <- data.frame(flow = factor(names(flow_shapes), levels = names(flow_shapes)), y = 1:3, pct = c(NA, 50, 95))
+.fb_full <- dcv_fill_bars(unique(unname(DRAW)), key_nodes, width_in = 1.1, order = 3L)
 leg_p <- ggplot() +
   geom_segment(data = key_edges, aes(x = 0, xend = 1, y = y, yend = y, colour = nt,
                                      linetype = nt, linewidth = w),
@@ -864,37 +886,23 @@ leg_p <- ggplot() +
                       guide = guide_house_keys(nrow = 1, order = 1, override.aes = list(linewidth = 1.2))) +
   scale_shape_manual(name = NULL, values = flow_shapes, drop = FALSE,
                      guide = guide_legend(order = 2, override.aes = list(fill = "grey80", size = 3))) +
-  # one key, two cuts: the FAFB panels step at thr_pct$fafb and the BANC panels at thr_pct$banc;
-  # the bar is drawn on the FAFB scale and the tick reads "cut"; the figure legend gives both numbers
-  # the shared key is drawn on the FAFB cut, and that is safe only because the two agree.
-  # FAFB 75.8, BANC 76.5: 0.7 percentile points apart, and both render
-  # as "76th" at the precision the bar prints, so drawing on the FAFB cut while six of nine panels
-  # are BANC is immaterial, not wrong. The individual panels already use their own dataset's cut (see the `single`
-  # branch above), so only this one shared bar is affected.
-  # IT IS a coincidence, though, and worth RE-checking when either threshold moves. The
-  # thresholds are refit whenever the ground truth changes, and the two connectomes' scales
-  # differ several-fold, so nothing guarantees the percentiles stay within rounding of each
-  # other. The builder already prints both at line 52 -- read that message after a refit, and
-  # if they diverge, label the bar with both cuts rather than picking one.
-  dcv_fill_scale(thr = thr_pct[["fafb"]],
-                 # 46 mm, not 28: the bar's three breaks are 0, the cut (76th) and 100, and the
-                 # upper two sit only 24% of the bar apart -- at 28 mm their labels touched and
-                 # the one number a reader needs to decode a node's fill read as "76th100".
-                 # The per-panel bar keeps 28 mm: it is drawn only on the check
-                 # contact sheet, where widening it would reflow every panel.
-                 # a house bar, title to its left on the same line; 1.1 in printed so 0 / cut / 100 clear
-                 guide = guide_house_bar(width_in = 1.1, order = 3)) +
+  # one bar per connectome: this key decodes Figure S18 (and Figure 5's three), which draw BANC and FAFB panels,
+  # and each panel steps at its own connectome's cut (thr_pct). One bar on one cut misread the other connectome's
+  # panels (FAFB 78th, BANC 84th percentile at the 2026-12 refit), so the key draws both (dcv_fill_bars()).
+  # 1.1 in each, not 28 mm: the bar's three breaks are 0, the cut and 100, and the upper two sit about a fifth of
+  # the bar apart; narrower, their labels touched.
+  .fb_full$layers +
   # The rings are keyed (the thick black ring and the black-ringed triangle need a key, not only the caption).
   # A fifth guide, on the alpha channel, draws both glyphs.
   geom_point(data = data.frame(ring = factor(c("focus type", "DCV-rich afferent axon"),
                                              c("focus type", "DCV-rich afferent axon")), y = 1:2),
              aes(x = 0, y = y, alpha = ring), size = NODE_SIZE * 1.6) +
   scale_alpha_manual(name = NULL, values = c(1, 1), labels = ring_key_labels,
-                     guide = guide_house_keys(nrow = 1, order = 5,
+                     guide = guide_house_keys(nrow = 1, order = 4L + .fb_full$n,
                                               override.aes = list(shape = c(21, 24), fill = c("grey80", NA_FILL),
                                                                   colour = "black", stroke = RING_STROKE * 1.6,
                                                                   size = c(FOCUS_SIZE, NODE_SIZE) * 1.1))) +
-  edge_width_scale(1.6) +
+  edge_width_scale(1.6, order = 3L + .fb_full$n) +
   # House style: key text at 6 pt printed, no larger than the 6 pt node labels it
   # decodes -- an inverted hierarchy), titles beside their keys (house_legend).
   theme_void(base_family = "Helvetica") + house_legend("bottom") +
@@ -926,8 +934,8 @@ inner <- Filter(function(g) !inherits(g, "zeroGrob"), legs[[1]]$grobs)
 # Five guides are expected: transmitter (colour and linetype, merged), flow shape, the DCV
 # percentile bar, edge width, and the two rings. A sixth means the colour/linetype merge
 # did not happen, so the key carries the transmitter twice -- wider, and it reads as two things.
-if (length(inner) != 5)
-  warning("vignette key: ", length(inner), " guides, expected 5. If it is 6, the color and ",
+if (length(inner) != 4L + .fb_full$n)
+  warning("vignette key: ", length(inner), " guides, expected ", 4L + .fb_full$n, ". If one more, the color and ",
           "linetype scales stopped merging -- transmitter is drawn as two separate guides. ",
           "Check that both still carry name = NULL, the same `limits`, and the same order.")
 gw <- vapply(inner, function(g)
@@ -941,17 +949,30 @@ if (length(inner) < 2 || anyNA(gw)) {
     theme(plot.background = element_rect(fill = "white", colour = NA))
   key_w <- 13.5; key_h <- 1.4
 } else {
-  # Split in declared guide order (order = 1..4 above), at whichever cut balances the two rows.
+  # Rows in declared guide order. Two rows, split at whichever cut balances them, while that fits the slot; with
+  # one DCV bar per connectome (dcv_fill_bars()) two rows no longer fit, so the guides are packed greedily, in
+  # order, into as many rows as the slot needs (a row too wide for the slot overprints its neighbours).
   cuts  <- seq_len(length(inner) - 1)
   worst <- vapply(cuts, function(k) max(sum(gw[seq_len(k)]), sum(gw[-seq_len(k)])), numeric(1))
-  k     <- cuts[which.min(worst)]
   gh <- vapply(inner, function(g)
     tryCatch(sum(as.numeric(grid::convertHeight(sum(g$heights), "in"))), error = function(e) 0.4),
     numeric(1))
+  if (min(worst) <= KEY_W) {
+    k <- cuts[which.min(worst)]
+    rows <- list(seq_len(k), seq_along(inner)[-seq_len(k)])
+  } else {
+    rows <- list(); cur <- integer(0)
+    for (i in seq_along(inner)) {
+      if (length(cur) && sum(gw[c(cur, i)]) > KEY_W) { rows[[length(rows) + 1]] <- cur; cur <- integer(0) }
+      cur <- c(cur, i)
+    }
+    rows[[length(rows) + 1]] <- cur
+    if (any(vapply(rows, function(r) sum(gw[r]), numeric(1)) > KEY_W))
+      warning("vignette key: a single guide is wider than the ", round(KEY_W, 2), " in slot -- the key will clip.")
+  }
   # Each row is padded to the full canvas width so its guides sit as one centred group; without
   # the spacers plot_grid gives every guide a proportional cell and centres it inside, which
   # spreads two guides to opposite edges with a hand's width of nothing between them.
-  i1 <- seq_len(k); i2 <- seq_along(inner)[-i1]
   mkrow <- function(i) {
     pad <- max((KEY_W - sum(gw[i])) / 2, 1e-3)
     cowplot::plot_grid(plotlist = c(list(NULL), inner[i], list(NULL)),
@@ -960,17 +981,14 @@ if (length(inner) < 2 || anyNA(gw)) {
   # Rows sized to their measured content, not equally: the first row carries a two-deep
   # transmitter key and the second a colour bar, so equal heights opened a dead band between
   # them and left the page taller than the key needed.
-  h1 <- max(gh[i1]); h2 <- max(gh[i2])
-  leg_plot <- cowplot::plot_grid(mkrow(i1), mkrow(i2), ncol = 1, rel_heights = c(h1, h2)) +
+  rh <- vapply(rows, function(r) max(gh[r]), numeric(1))
+  leg_plot <- cowplot::plot_grid(plotlist = lapply(rows, mkrow), ncol = 1, rel_heights = rh) +
     theme(plot.background = element_rect(fill = "white", colour = NA))
   # Saved at the slot's full width whatever the content measures: the contract is
   # slot_in / PANEL_SCALE, and leftover whitespace in a slot is correct, not a defect.
-  # height from the two measured lines (a 1.4 in floor would leave a dead band under the key)
-  key_w <- KEY_W; key_h <- (h1 + h2) * 1.15
-  if (min(worst) > KEY_W)
-    warning("vignette key: the best two-row split is still ", round(min(worst), 2), " in wide, ",
-            "over the ", KEY_W, " in slot -- the key will clip or draw below page scale. ",
-            "Shorten a guide's labels or split it across three rows.")
+  # height from the measured lines (a 1.4 in floor would leave a dead band under the key)
+  key_w <- KEY_W; key_h <- sum(rh) * 1.15
+  message(sprintf("vignette key: %d row(s) of guides in the %.2f in slot", length(rows), KEY_W))
 }
 ggsave(file.path("figures", FIG, "links", "soma_dcv_vignette_circuit_legend_main.png"), leg_plot,
        width = key_w, height = key_h, dpi = 300, bg = "white")
@@ -1004,11 +1022,11 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
   rz <- c(`no cell-body score` = NODE_SIZE, `DCV-rich afferent axon` = NODE_SIZE, `focus type` = FOCUS_SIZE)[rings] * 1.1
   rc <- c(`no cell-body score` = house_col("mark_dark"), `DCV-rich afferent axon` = "black", `focus type` = "black")[rings]
   rk <- c(`no cell-body score` = 0.4, `DCV-rich afferent axon` = RING_STROKE * 1.6, `focus type` = RING_STROKE * 1.6)[rings]
-  # the DCV cut on the bar is the drawn connectome's; a page drawing both uses FAFB's, as the S23 key does
-  # (they agree to within a percentile point -- see the note on the full key above)
+  # the DCV cut on the bar is the drawn connectome's; a page drawing both carries one bar per connectome
+  # (dcv_fill_bars(): the two cuts differ, see the note on the full key above)
   ds_pg <- unique(unname(DRAW[vids]))
-  thr_pg <- if (length(ds_pg) == 1) thr_pct[[ds_pg]] else thr_pct[["fafb"]]
   kn <- data.frame(flow = factor(names(flow_shapes), levels = names(flow_shapes)), y = 1:3, pct = c(10, 50, 95))
+  fb <- dcv_fill_bars(ds_pg, kn, width_in = 1.0, order = 4L)
   kp <- ggplot() +
     geom_segment(data = ke, aes(x = 0, xend = 1, y = y, yend = y, colour = nt, linetype = nt, linewidth = w),
                  arrow = arrow(length = unit(ARROW_MM * 1.6, "mm"), type = "closed", angle = 24)) +
@@ -1019,11 +1037,11 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
     geom_point(data = kn, aes(x = 0, y = y, shape = flow, fill = pct), size = NODE_SIZE * 1.6, colour = "black") +
     scale_shape_manual(name = NULL, values = flow_shapes, drop = FALSE,
                        guide = guide_house_keys(nrow = 1, order = 3, override.aes = list(fill = "white", size = 3))) +
-    dcv_fill_scale(thr = thr_pg, guide = guide_house_bar(width_in = 1.0, order = 4)) +
+    fb$layers +
     geom_point(data = data.frame(ring = factor(rings, rings), y = seq_along(rings)),
                aes(x = 0, y = y, alpha = ring), size = NODE_SIZE * 1.6) +
     scale_alpha_manual(name = NULL, values = rep(1, length(rings)), labels = ring_key_labels,
-                       guide = guide_house_keys(nrow = 1, order = 5,
+                       guide = guide_house_keys(nrow = 1, order = 4L + fb$n,
                                                 override.aes = list(shape = unname(rs), fill = unname(rf),
                                                                     colour = unname(rc), stroke = unname(rk),
                                                                     size = unname(rz)))) +
@@ -1037,9 +1055,9 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
           legend.margin = margin(1, 4, 1, 4))
   g <- ggplotGrob(kp); gb <- g$grobs[[which(g$layout$name == "guide-box-bottom")]]
   inner <- Filter(function(x) !inherits(x, "zeroGrob"), gb$grobs)
-  if (length(inner) != 5)
-    warning(sprintf("vignette page key %s: %d guides, expected 5 (transmitter, input share, shape, DCV percentile, rings)",
-                    name, length(inner)))
+  if (length(inner) != 4L + fb$n)
+    warning(sprintf("vignette page key %s: %d guides, expected %d (transmitter, input share, shape, DCV percentile bar(s), rings)",
+                    name, length(inner), 4L + fb$n))
   gw <- vapply(inner, function(x) sum(as.numeric(grid::convertWidth(sum(x$widths), "in"))), numeric(1))
   gh <- vapply(inner, function(x) sum(as.numeric(grid::convertHeight(sum(x$heights), "in"))), numeric(1))
   sp <- .pu(6) / 72
@@ -1067,7 +1085,9 @@ build_vignette_page_key <- function(vids, name, fig, na_swatch = FALSE) {
     labs(title = "Key to the circuit diagrams",
          subtitle = paste("Edge color and dash: the presynaptic type's transmitter. Edge width: the fraction of the",
                           "target's input, log scale. Node shape: afferent, intrinsic or efferent. Node fill: the",
-                          paste0("type's cell body NP-DCV percentile, stepping at the NP-DCV threshold", if (na_swatch) " (gray: no cell body score)",
+                          paste0("type's cell body NP-DCV percentile, stepping at the NP-DCV threshold",
+                                 if (fb$n > 1) " of the panel's connectome (one bar each)",
+                                 if (na_swatch) " (gray: no cell body score)",
                                  ". Black rings: the cell type of focus,"),
                           "and a sensory type whose axon is DCV-rich in the FAFB cell model."))
   save_panel(out, name, w = KEY_W, h = kh + label_block_height(plot_label_text(out), KEY_W), fig = fig, h_main = kh)

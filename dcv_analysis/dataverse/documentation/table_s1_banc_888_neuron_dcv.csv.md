@@ -1,13 +1,13 @@
 ---
 filename: table_s1_banc_888_neuron_dcv.csv
-size_bytes: 41614646
-size_human: 41.6 MB
-md5: f72357484e1f14e25822cae2e603595d
-nrows: 188508
+size_bytes: 41405215
+size_human: 41.4 MB
+md5: a8fc5cd07ee65d95a25bd84b54f0d724
+nrows: 188507
 ncols: 23
 content_type: text/csv
 id_columns: root_id;nucleus_id
-description: 'Table S1. DCV counts and densities for every BANC v888 neuron (188,508): identity, whole-cell
+description: 'Table S1. DCV counts and densities for every BANC v888 neuron (188,507): identity, whole-cell
   and cell body DCV counts and densities, the cell body NP share and NP-DCV density, and volumes. Start
   here for per-neuron numbers. Related to Figure 2. Methods, "DCV ground truth and detection". Producer:
   R/process/build_supplemental_data.R, with counts from O2 cluster script supplemental_data_np_counts.py.
@@ -50,7 +50,7 @@ Producer `R/process/build_supplemental_data.R`. Whole-cell counts come from `dat
 | `dcv_density` | double | DCV volume / `cell_volume`, whole cell. | fraction |
 | `soma_dcv_count` | double | Whole-cell DCV detections whose position falls in the soma mask, counted whichever neuron each detection is assigned to, so it can exceed `dcv_count`. Empty with no soma score, including afferents. | count |
 | `soma_dcv_density` | double | Volume of the DCVs in `soma_dcv_count` / `soma_volume`. Empty with no soma score. | fraction |
-| `soma_np_share` | double | Share of the neuron's sampled whole-cell DCVs that the triage network calls neuropeptidergic. Neurons of the network's training cell types are scored by the cross-validation model that did not see them. Empty with no sampled DCVs. | fraction |
+| `soma_np_share` | double | Share of the neuron's sampled whole-cell DCVs that the triage network calls neuropeptidergic. Neurons of the network's training cell types are scored by the cross-validation model that did not see them. Empty where the cell body has no DCV sample. | fraction |
 | `soma_np_share_source` | text | `soma` if the share is taken over the neuron's soma DCVs (10 or more sampled), `whole` if over all its sampled DCVs. | |
 | `soma_np_dcv_density` | double | Soma NP-DCV density, `soma_dcv_density` x `soma_np_share`: the density the DCV-rich threshold is set on (Table S3). Empty if either is empty. | fraction |
 | `soma_volume` | double | Soma mask volume, nucleus removed. | um3 |
@@ -78,9 +78,9 @@ x = pd.read_csv("table_s1_banc_888_neuron_dcv.csv", dtype={"root_id": str, "nucl
 
 ## Notes
 
-- 188,508 rows. Median `dcv_density` is 0.0013. 3 neurons have no density because they have no positive volume.
+- 188,507 rows. Median `dcv_density` is 0.0013. 2 neurons have no density because they have no positive volume.
 - `dcv_density` and `soma_dcv_density` are volume fractions, not counts per volume. The detector's `area` is in 8 nm-equivalent px and this connectome's sections are 45 nm.
 - The two detectors do not share a scale. Compare the connectomes by rank or percentile.
 - Neurons with detections but no row in the neuron table are left out.
-- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold_banc.rds`. All others take the soma cut in Table S3. Cell types are matched by name, so a few afferent neurons with a shared name can differ from the type's listed call. 295 afferent neurons in 36 cell-type names read TRUE.
+- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold_banc.rds`. All others take the soma cut: the median cell body NP-DCV density of the neurons of the neuron's own BANC `cell_type` (connectivity subtypes pooled) in this table. A neuron with no `cell_type` is empty (69,759 rows). 293 afferent neurons in 35 cell types read TRUE.
 - Read ids as text (README, "Identifiers").

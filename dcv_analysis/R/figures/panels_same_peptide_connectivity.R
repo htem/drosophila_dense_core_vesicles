@@ -163,7 +163,7 @@ build_same_peptide_connectivity <- function(slot_in = 8 / 12 * PAGE_W, pair_in =
   # The test is drawn (with figure 4d, the exception to the no-statistics rule): one same-vs-different bracket
   # per facet, the Fisher tail test's P by house_p(), 6 pt, 0.3 pt near-black. The test is named in the subtitle
   # (.labs.tsv) and the legend.
-  br <- st %>% transmute(direction, y = 1.0, yl = 1.04, lab = house_p(.data$p))
+  br <- st %>% transmute(direction, y = 1.0, yl = 1.04, lab = house_p(.data$p, digits = 2))
   # Fold computed, not typed: the title carries each arm's fold from `st`, so a rebuild that moves
   # the numbers moves the title with the subtitle.
   .fold <- setNames(st$t_w / st$t_b, sub(" profile$", "", st$direction))

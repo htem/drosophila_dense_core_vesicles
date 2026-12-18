@@ -1982,8 +1982,8 @@ HHHHHHHHHHHH
           "lower bars, efferent neurons are excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses are incomplete.",
           "C28 has too few cell types for an effector bar, and C33 too few BANC neurons for either bar. (E-G) Three",
           "circuits from sensor to effector through DCV-rich types; the unlettered key gives transmitter colors,",
-          "the arrow-width scale, node shape, node fill (cell body DCV percentile, bright = high; the bar's middle tick",
-          "is the DCV-rich threshold) and the black rings,",
+          "the arrow-width scale, node shape, node fill (cell body DCV percentile, bright = high; one bar per connectome,",
+          "whose middle tick is that connectome's DCV-rich threshold) and the black rings,",
           "and Figure S18 holds six more circuits.",
           "The ground-truth and super-class views of (C) are in Figure S17."))
 }
@@ -2874,7 +2874,7 @@ HHHHHHHHHHHH
           "cell types and some pool several types under one label; arrows are summed synapses over",
           "both hemispheres.",
           "Node fill is the cell type's cell body DCV percentile and its ramp steps at the DCV-rich",
-          "threshold, so the bar is deliberately non-linear. A black ring marks a cell type of focus and a",
+          "threshold of the connectome drawn (one bar each for FAFB and BANC), so the bars are deliberately non-linear. A black ring marks a cell type of focus and a",
           "black-ringed triangle an afferent whose axonal DCV clears the cell-model threshold, a",
           "FAFB-only measurement applied to shared type names. The rows are a hand-drawn",
           "schematic rather than a computed hierarchy, so an arrow may run upward. (G) Every",

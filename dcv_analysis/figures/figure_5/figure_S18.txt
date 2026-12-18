@@ -4,21 +4,22 @@ Six DCV-rich circuits beyond the three of Figure 5E-G, drawn the same way and in
 each was built from: nerve cord (A, B, BANC), central brain (C, D, BANC) and optic lobe (E, F,
 FAFB). The unlettered key also decodes Figure 5E-G. Nodes are cell types and some pool several
 types under one label; arrows are summed synapses over both hemispheres. Node fill is the cell
-type's cell body DCV percentile and its ramp steps at the DCV-rich threshold, so the bar is
-deliberately non-linear. A black ring marks a cell type of focus and a black-ringed triangle an
-afferent whose axonal DCV clears the cell-model threshold, a FAFB-only measurement applied to
-shared type names. The rows are a hand-drawn schematic rather than a computed hierarchy, so an
-arrow may run upward. (G) Every DCV-rich cluster by every sensory group and effector group,
-seed-normalized adjusted influence, the matrix that Figure 5D summarizes. In the
-cluster-to-effector block, efferent neurons are excluded as seeds but kept as targets: their
-axons leave the dataset, so their own presynapses are incomplete. Color keys of (G): the two
-blocks carry separate scales because they measure different quantities. Left block (viridis,
-'from sensory'): influence of each sensory source group on the cluster; right block (magma, 'to
-effectors'): influence of the cluster on each effector group; both are log(influence per source
-neuron), each on its own range, and pale blue cells were not measured. The upper strip marks
-the block (orange, sensory to cluster; pink, cluster to effector); the lower strip gives the
-source's body part or the effector's class, labeled beneath; the strip beside the rows gives
-the cluster's region (red, central brain; teal, optic lobe; green, ventral nerve cord).
+type's cell body DCV percentile and its ramp steps at the DCV-rich threshold of the connectome
+drawn (one bar each for FAFB and BANC), so the bars are deliberately non-linear. A black ring
+marks a cell type of focus and a black-ringed triangle an afferent whose axonal DCV clears the
+cell-model threshold, a FAFB-only measurement applied to shared type names. The rows are a
+hand-drawn schematic rather than a computed hierarchy, so an arrow may run upward. (G) Every
+DCV-rich cluster by every sensory group and effector group, seed-normalized adjusted influence,
+the matrix that Figure 5D summarizes. In the cluster-to-effector block, efferent neurons are
+excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses
+are incomplete. Color keys of (G): the two blocks carry separate scales because they measure
+different quantities. Left block (viridis, 'from sensory'): influence of each sensory source
+group on the cluster; right block (magma, 'to effectors'): influence of the cluster on each
+effector group; both are log(influence per source neuron), each on its own range, and pale blue
+cells were not measured. The upper strip marks the block (orange, sensory to cluster; pink,
+cluster to effector); the lower strip gives the source's body part or the effector's class,
+labeled beneath; the strip beside the rows gives the cluster's region (red, central brain;
+teal, optic lobe; green, ventral nerve cord).
 
 (A) IN17A085, taking 16-30% of its input from the wing proprioceptor SNpp16 and sending 15% of
 its output to the tpn wing motor neuron.

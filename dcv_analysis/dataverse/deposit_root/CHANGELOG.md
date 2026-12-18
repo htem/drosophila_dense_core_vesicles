@@ -21,6 +21,9 @@ Changed
 - Data S1 (the gallery of DCV-rich cell types) is rebuilt on the revised DCV-rich calls.
 - The files of the supplemental items take the paper's item names: Tables S1 to S5, Methods S1 and Data S1 (README, "Names of the supplemental items"). Methods S1 holds the same bytes as in version 1.0.
 - The description and the documentation of every file name the revised figures and Methods sections.
+- Table S1 (`table_s1_banc_888_neuron_dcv.csv`): `dcv_rich` is the call of the neuron's own BANC cell type, connectivity subtypes pooled (the type's median cell body NP-DCV density above the BANC cut; afferents on the axonal cut; NA for a neuron with no cell type). One row whose id was not a BANC v888 root is dropped (188,507 rows), a `nucleus_id` of 1 is NA, and `soma_np_share` and its source are NA where the cell body has no DCV sample. 41,405,215 bytes.
+- Table S2 (`table_s2_fafb_783_neuron_dcv.csv`): `soma_np_share` and its source are NA where the cell body has no DCV sample (28,461 rows); `dcv_rich` and the other columns are unchanged. 30,962,159 bytes.
+- Table S3 (`table_s3_cell_type_census.csv`): 30 citation strings in `peptide_citation` and `peptide_evidence` corrected at their source (author names, years, punctuation). No call or number changed. 471,141 bytes.
 - Table S5 (`table_s5_shared_connectivity_groups.csv`), `banc_neuron_clusters.csv` and `cluster_names.csv` name the groups as the revised figures do ("neuroendocrine" where version 1.0 said "neurosecretory").
 - `peptidergic_threshold.json` and `cluster_names.csv`: text only. Two fields of the first held a file path of the machine that wrote it, and the evidence column of the second cited working notes. No number changed.
 

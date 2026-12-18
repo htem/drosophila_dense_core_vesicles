@@ -144,7 +144,7 @@ build_efferent_motor_candidates <- function() {
       subtitle = trimws(gsub("[[:space:]]+", " ", sprintf(paste(
         "Every member of the %d cell types whose MANC name begins MN, that carry no",
         "light-microscopy evidence, that BANC classes as motor, and whose median cell body DCV density",
-        "lies above the cut fitted on the light-microscopy-known types (%.4g; (b)): %d of",
+        "lies above the cut fitted on the light-microscopy-known types (%.2g; (b)): %d of",
         "the %d MN*-named types above that cut, out of %d MN*-named types. Ordered by median",
         "density, highest first. Neurons are gray and their neuropeptidergic DCVs amber (cell body detections, so the",
         "dots sit in the cell bodies), drawn as in the endocrine gallery of (a). %s Above the cut is a",

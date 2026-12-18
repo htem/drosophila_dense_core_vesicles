@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_4/figure_S13",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-12-13T23:56:03",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4_supplement()'",
+ "builder_body_md5": "88f66ee45819403c31be67f92c16bb64",
+ "written": "2026-12-18T12:30:14",
  "evidence": "assembled",
  "assets": {
   "figures/figure_4/links/cell_dcv_vnc_endocrine_gallery_banc_main.pdf": "67d768278f7495fe3736a167690f9bae",

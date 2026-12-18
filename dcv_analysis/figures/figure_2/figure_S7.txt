@@ -33,7 +33,7 @@ established.
 which set the gene ordering applied to both, and Allen's brain populations, the same level in
 both. The 59 columns both atlases carry, in four blocks named on the color bar along the top:
 processing machinery, neuropeptide precursors, discovery genes, and DCV. The DCV block is the
-connectome measure itself -- median soma DCV density per hemilineage -- so each gene's
+connectome measure itself -- median cell body DCV density per hemilineage -- so each gene's
 correlation with vesicle load is read from the same matrix as its co-expression; Pal2 (+0.66),
 amon (+0.59) and 7B2 (+0.58) lead it. That column is nerve-cord only and blank in the brain
 facet, because the Allen arm is correlated over subclusters and we have no DCV per subcluster.

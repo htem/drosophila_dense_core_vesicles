@@ -91,7 +91,7 @@ metric class of the measurement map (20 classes, numbered as on the map; cluster
 measurements), on the same held-out DCVs and columns; the classes are ordered by their cell
 body enrichment, highest at the top; 140,145 held-out DCVs without a class count in every
 denominator and in no class row; here only the 5 most and 5 least cell-body-enriched classes
-(dashed break: classes 6–15 of the cell body order, Figure S2e; every class in the stats
+(dashed break: classes 6–15 of the cell body order, Figure S2E; every class in the stats
 sidecar). Last column, class rows only: the share of the class's DCVs the network calls non-NP
 over that share among all held-out DCVs (diamond, against each neuron's own non-NP share).
 

@@ -8,21 +8,18 @@
 #   3, cell-type census; 4, connectivity-cluster membership: copies of data/derived/supplemental_data/, whose file names other scripts read.
 #   5, neuropeptide genes, mature peptides and receptors: data/external/Neuropeptide_meta.xlsx, data/reference/np_gene_panel.csv and the pairs table.
 # dcv_density = DCV volume / cell volume, soma_dcv_density = DCV volume / soma volume over the cell-body subset of the whole-cell detections, as in the Results.
+# dcv_rich is a cell-type call: every neuron carries its own cell_type's call, so no type is split. BANC non-afferent
+#   neurons: the type's median soma NP-DCV density above the BANC cut of data/thresholds/peptidergic_threshold.rds, through
+#   dcv_rich_call_types() (R/startup/theme.R; connectivity subtypes pooled), on this table's own neurons. Afferents: the type's axonal call in
+#   data/thresholds/cell_dcv_threshold_banc.rds. A neuron with no cell_type has no call (NA). FAFB keeps the census call (below).
+# soma_np_share and its source are NA where the cell body has no DCV sample (soma DCV count 0 or no soma DCV density), as soma_np_dcv_density is.
 # BANC cell volume is the 08-28 banc_888_metrics.feather, as the meta's volume_nm3 holds
 # the pre-fix values (9,815 negative).
 #   Rscript R/process/build_supplemental_data.R
 suppressMessages({source("R/startup/startup.R"); source("R/startup/load_meta.R")})
 OUT <- "manuscript/supplemental_data"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
-census <- readr::read_csv("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv", show_col_types = FALSE)
 VOXEL_NM3 <- c(banc = 8 * 8 * 45, fafb = 8 * 8 * 40)    # the export's `area` is in 8 nm-equivalent pixels, at each volume's section thickness
-
-#' Cell types the census calls DCV-rich in this dataset, by the name it carries there.
-rich_type <- function(ct, fafb_ct, rich) {
-  base <- function(x) sub("_[a-z]$", "", x)
-  named <- c(rich, sub("^auto:", "", rich), trimws(unlist(strsplit(sub("^auto:", "", rich), ","))))
-  ct %in% named | base(ct) %in% named | fafb_ct %in% named
-}
 
 #' Join the NP table on, derive the densities, order the columns, and report what fell outside the neuron table.
 finish <- function(x, ds) {
@@ -35,6 +32,13 @@ finish <- function(x, ds) {
   x$dcv_count <- zero(np$dcv_count[m])
   ok <- !is.na(x$cell_volume) & x$cell_volume > 0
   x$dcv_density <- ifelse(ok, um3(zero(np$dcv_voxels[m])) / x$cell_volume, NA)
+  # A share with no cell body DCV sample behind it (afferents, whose soma scores the loaders blank, and somata with no DCV) is not a soma share.
+  no_sample <- is.na(x$soma_dcv_density) | x$soma_dcv_count %in% 0
+  if (any(no_sample & !is.na(x$soma_np_share)))
+    message(ds, ": soma_np_share and its source set NA for ", sum(no_sample & !is.na(x$soma_np_share)), " neurons with no cell body DCV sample (",
+            sum(no_sample & !is.na(x$soma_np_share) & x$flow %in% "afferent"), " afferent)")
+  x$soma_np_share[no_sample] <- NA
+  x$soma_np_share_source[no_sample] <- NA
   dplyr::select(x, root_id, nucleus_id, cell_type, dplyr::any_of("fafb_cell_type"), super_class, cell_class, flow, side, region, hemilineage,
                 neurotransmitter_predicted, known_peptides, dcv_rich,
                 dcv_count, dcv_density, soma_dcv_count, soma_dcv_density, soma_np_share, soma_np_share_source, soma_np_dcv_density,
@@ -44,7 +48,7 @@ finish <- function(x, ds) {
 check <- function(x, ds) {
   stopifnot(!anyDuplicated(x$root_id))
   message(ds, ": ", nrow(x), " neurons; median cell volume ", signif(stats::median(x$cell_volume, na.rm = TRUE), 3), " um3; DCVs ", sum(x$dcv_count),
-          "; with soma score ", sum(!is.na(x$soma_dcv_density)), "; DCV-rich types ", length(unique(x$cell_type[x$dcv_rich])))
+          "; with soma score ", sum(!is.na(x$soma_dcv_density)), "; DCV-rich types ", length(unique(x$cell_type[x$dcv_rich %in% TRUE])))
   x
 }
 
@@ -62,13 +66,37 @@ banc <- banc.meta.all %>% dplyr::transmute(root_id = as.character(root_id), nucl
 banc <- banc %>% dplyr::left_join(sb[, c("root_id", "soma_dcv_count", "soma_dcv_density", "soma_np_share", "soma_np_share_source", "soma_np_dcv_density", "soma_volume")], by = "root_id") %>% dplyr::left_join(pep, by = "root_id")
 banc$cell_volume <- vol$volume_nm3[match(banc$root_id, as.character(vol[[vid]]))] / 1e9
 if (any(banc$cell_volume <= 0, na.rm = TRUE)) warning("build_supplemental_data: ", sum(banc$cell_volume <= 0, na.rm = TRUE), " BANC volumes are not positive; density left NA", call. = FALSE)
-# The paper's call on the basis it uses for the neuron: afferents on the axonal cut, every other neuron on the soma cut.
-axonal_rich <- function(rds) { st <- readRDS(rds)$sensory_types; st$cell_type[st$dcv_rich %in% TRUE] }
-call_rich <- function(x, soma_rich, rds) {
-  fafb_ct <- if ("fafb_cell_type" %in% names(x)) x$fafb_cell_type else NA
-  ifelse(x$flow %in% "afferent", rich_type(x$cell_type, fafb_ct, axonal_rich(rds)), rich_type(x$cell_type, fafb_ct, soma_rich))
+# The paper's call on the basis it uses for the neuron: afferents on the type's axonal cut, every other neuron on its type's median soma
+# NP-DCV density. Keyed on the neuron's own cell_type (connectivity subtypes pooled), never on a cross-dataset name, so one type carries one call.
+call_rich <- function(x, ds, rds) {
+  ct <- cell_type_from_connectivity(as.character(x$cell_type))
+  soma <- x[, "cell_type", drop = FALSE]
+  soma[[dcv_rich_density_col(ds)]] <- x$soma_np_dcv_density
+  soma_rich <- dcv_rich_call_types(soma, ds)
+  st <- readRDS(rds)$sensory_types
+  axonal_rich <- st$cell_type[st$dcv_rich %in% TRUE]
+  out <- ifelse(x$flow %in% "afferent", ct %in% axonal_rich | x$cell_type %in% axonal_rich, ct %in% soma_rich)
+  out[is.na(ct) | !nzchar(ct)] <- NA
+  message(ds, ": DCV-rich types ", length(unique(ct[out %in% TRUE])), " (soma-rich ", length(soma_rich), ", axonal-rich ", length(axonal_rich),
+          "); ", sum(is.na(out)), " neurons with no cell_type have no call")
+  out
 }
-banc$dcv_rich <- call_rich(banc, census$cell_type[census$banc_rich %in% TRUE], "data/thresholds/cell_dcv_threshold_banc.rds")
+# Row ids: a BANC root id carries its chunkedgraph layer in its top byte; a v888 root is layer 10. Anything else (a layer-2 chunk id) is not a neuron.
+layer <- as.integer(bit64::as.integer64(banc$root_id) %/% bit64::as.integer64("72057594037927936"))
+if (any(layer != 10L | is.na(layer))) {
+  warning("build_supplemental_data: ", sum(layer != 10L | is.na(layer)), " BANC rows have an id that is not a v888 root id (layer ",
+          paste(unique(layer[layer != 10L | is.na(layer)]), collapse = ", "), "): ", paste(banc$root_id[layer != 10L | is.na(layer)], collapse = ", "),
+          "; dropped", call. = FALSE)
+  banc <- banc[layer %in% 10L, ]
+}
+# Nucleus ids are 17-digit; a short value is a placeholder.
+bad_nuc <- !is.na(banc$nucleus_id) & !grepl("^[0-9]{15,}$", banc$nucleus_id)
+if (any(bad_nuc)) {
+  warning("build_supplemental_data: ", sum(bad_nuc), " BANC nucleus_id values are not nucleus ids (", paste(unique(banc$nucleus_id[bad_nuc]), collapse = ", "),
+          "); set NA", call. = FALSE)
+  banc$nucleus_id[bad_nuc] <- NA
+}
+banc$dcv_rich <- call_rich(banc, "banc", "data/thresholds/cell_dcv_threshold_banc.rds")
 banc <- check(finish(banc, "banc"), "banc")
 readr::write_csv(banc, file.path(OUT, "supplemental_data_file_1.csv"))
 
@@ -77,7 +105,16 @@ fafb <- fafb.meta %>% dplyr::transmute(root_id = as.character(root_783), nucleus
                                        neurotransmitter_predicted = top_nt, known_peptides, cable_length_um = cable_length,
                                        soma_dcv_count, soma_dcv_density, soma_np_share, soma_np_share_source, soma_np_dcv_density,
                                        soma_volume = soma_volume_um3, cell_volume = volume_nm3 / 1e9)
-fafb$dcv_rich <- call_rich(fafb, census$cell_type[census$fafb_rich %in% TRUE], "data/thresholds/cell_dcv_threshold.rds")
+# FAFB keeps the census call (data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv, fafb_rich), matched on the FAFB cell_type
+# and its connectivity subtypes. It splits no type; call_rich() would pool 19 connectivity subtypes differently (89 neurons). Not changed here.
+census <- readr::read_csv("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv", show_col_types = FALSE)
+census_rich <- census$cell_type[census$fafb_rich %in% TRUE]
+st_fafb <- readRDS("data/thresholds/cell_dcv_threshold.rds")$sensory_types
+rich_type <- function(ct, rich) {
+  named <- c(rich, sub("^auto:", "", rich), trimws(unlist(strsplit(sub("^auto:", "", rich), ","))))
+  ct %in% named | sub("_[a-z]$", "", ct) %in% named
+}
+fafb$dcv_rich <- ifelse(fafb$flow %in% "afferent", rich_type(fafb$cell_type, st_fafb$cell_type[st_fafb$dcv_rich %in% TRUE]), rich_type(fafb$cell_type, census_rich))
 fafb <- check(finish(fafb, "fafb"), "fafb")
 readr::write_csv(fafb, file.path(OUT, "supplemental_data_file_2.csv"))
 

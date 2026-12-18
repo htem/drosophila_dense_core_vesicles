@@ -5617,6 +5617,23 @@ for (.sd in list(list("supplemental_data_neurons_banc", "supplemental_data_file_
   .f <- file.path("manuscript/supplemental_data", paste0(.sd[[2]], ".csv"))
   if (file.exists(.f)) df <- add_row(df, .sd[[1]], format(nrow(read_csv_robust(.f)), big.mark = ","), "auto", paste0(.sd[[3]], " neurons with a row in ", .sd[[4]], ", the per-neuron table of DCV counts and densities. ", .sd[[4]], "."))
 }
+# Methods numbers with no producer in this repository, typed once here with their source (consistency audit of 2026-12-17, C7).
+# They sit after the two-significant-figure pass, so the millions keep the precision the Methods quote.
+df <- add_row(df, "mito_fafb_million", "23.8", "hardcoded",
+              paste("FAFB v783 mitochondria, in millions, left after objects under 100 voxels (0.001 um^3) were discarded: 23,829,515, the",
+                    "row count of fafb_783_mito_table_all.parquet (Noah Pettit, file of 2026-10-25), read from the parquet footer",
+                    "(dataverse/documentation/fafb_783_mito_table_all.parquet.md). Three significant figures, because two would round",
+                    "to 24 million. Methods: mitochondria."))
+df <- add_row(df, "mito_banc_million", "39.4", "hardcoded",
+              paste("BANC v888 mitochondria, in millions, in the mitochondrion segmentation that each was assigned a host neuron from:",
+                    "39,388,244, the row count of banc_mito_hosts_v888.parquet (Noah Pettit, built 2026-10-05), read from the parquet",
+                    "footer (dataverse/documentation/banc_mito_hosts_v888.parquet.md). Three significant figures, because two would",
+                    "round to 39 million. Methods: mitochondria."))
+df <- add_row(df, "primary_neurite_mito_spot_controls_fafb", 20, "hardcoded",
+              paste("FAFB: control sites (decoy boxes away from mitochondria) mixed blind into the EM spot check of the mitochondrion",
+                    "table on primary-neurite cable; none was called a mitochondrion (0 of 20, 3 unsure). Source: the note of row",
+                    "mito_qc / fafb_spot_mito_yes of data/derived/neurite_trunk/pn_packet_stats.csv, whose 38 of 40 is",
+                    "primary_neurite_mito_spot_fafb. Methods: mitochondria."))
 # The second look at BANC somata first called DCV-poor above the cut.
 source("R/text/numbers_cnn_axis.R", local = TRUE); df <- add_cnn_axis_rows(df)
 # CARRIED ROWS RECOMPUTED BELOW THE CARRY BLOCK ARE DROPPED. The rows emitted after the carry (dcv_rich_gallery_types,

@@ -71,6 +71,10 @@ panel_sifa_cytoneme_omega <- function() {
                           arrow = grid::arrow(length = grid::unit(3.5, "pt"), type = "closed")) +
     ggplot2::annotate("segment", x = 2 * n8 + 8 - 5 - bar, xend = 2 * n8 + 8 - 5, y = -n8 + 6, yend = -n8 + 6, colour = "white",
                       linewidth = 0.9, lineend = "butt") +
+    # the bar's value above the bar, white on a black box as in (A), right-aligned with the bar so it stays on the tile
+    ggplot2::annotate("label", x = 2 * n8 + 8 - 5, y = -n8 + 9, label = "200 nm", hjust = 1, vjust = 0, colour = "white",
+                      fill = "black", label.r = grid::unit(0, "pt"), label.padding = grid::unit(0.8, "pt"), border.colour = NA,
+                      size = pt_size(HOUSE_PT$text), family = "Helvetica") +
     ggplot2::annotate("text", x = c(n8 / 2, 1.5 * n8 + 8), y = 4, label = paste("section", secs), vjust = 0,
                       size = pt_size(HOUSE_PT$text), family = "Helvetica", colour = house_col("ink")) +
     ggplot2::coord_equal(xlim = c(0.5, 2 * n8 + 8.5), ylim = c(-n8 - 0.5, 16), expand = FALSE, clip = "off") + ggplot2::theme_void()

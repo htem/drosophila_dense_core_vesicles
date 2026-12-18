@@ -1,8 +1,8 @@
 ---
 filename: table_s3_cell_type_census.csv
-size_bytes: 471127
+size_bytes: 471141
 size_human: 471.1 KB
-md5: eafbc0f0644d209d3a42626c3f0b8e62
+md5: dac3a1a1361cb6e9bb7ba78453c79cda
 nrows: 2600
 ncols: 18
 content_type: text/csv

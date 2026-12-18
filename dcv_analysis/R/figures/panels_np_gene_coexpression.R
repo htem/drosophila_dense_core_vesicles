@@ -94,7 +94,7 @@ build_np_gene_coexpression <- function(slot_in = PAGE_W) {
   # Short labels. "processing machinery" is wider than the 10-gene machinery block and would be
   # clipped by the panel edge; the full names are in the subtitle.
   .lab <- c(machinery = "machinery", neuropeptide = "precursors", discovery = "discovery",
-            S4e = "S5e hits", DCV = "DCV")
+            S4e = "S5E hits", DCV = "DCV")
   # Build the strip as a data frame, not with annotate(): `match(ord, fam$gene)` leaves NA for any ordered gene
   # missing from `fam`, and each NA splits a block, so rle() sees more runs than blocks. A frame makes that visible
   # and lets the NAs be dropped explicitly rather than silently colouring a gap.
@@ -213,8 +213,8 @@ build_np_gene_coexpression <- function(slot_in = PAGE_W) {
                           "set by the Cachero arm and clustered within each family, is applied to all four, so",
                           "the same cell compares the same gene pair. Blocks, named on the color bar along the",
                           "top: processing machinery, neuropeptide precursors and discovery genes (receptors,",
-                          "monoamine, gap junctions), the discovery block followed by the genes Figure S5e names",
-                          "as tracking vesicle load across nerve-cord hemilineages (S5e hits). The DCV row and",
+                          "monoamine, gap junctions), the discovery block followed by the genes Figure S5E names",
+                          "as tracking vesicle load across nerve-cord hemilineages (S5E hits). The DCV row and",
                           "column is the connectome measure, median cell body DCV density per population, where the",
                           "atlas's populations have one. Gray striped cells, genes absent from that atlas. Genes are",
                           "named on the outer edges only, and only where the pitch allows; the full order is in",

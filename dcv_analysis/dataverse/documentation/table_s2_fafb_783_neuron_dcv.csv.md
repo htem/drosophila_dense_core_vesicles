@@ -1,8 +1,8 @@
 ---
 filename: table_s2_fafb_783_neuron_dcv.csv
-size_bytes: 31177287
-size_human: 31.2 MB
-md5: 77424dcf5385af947c968c357b14746c
+size_bytes: 30962159
+size_human: 31.0 MB
+md5: 25d792ae0e43c0c9f3b7b45e3479c502
 nrows: 137992
 ncols: 22
 content_type: text/csv
@@ -48,7 +48,7 @@ Producer `R/process/build_supplemental_data.R`. Whole-cell counts come from `dat
 | `dcv_density` | double | DCV volume / `cell_volume`, whole cell. | fraction |
 | `soma_dcv_count` | double | Whole-cell DCV detections whose position falls in the soma mask, counted whichever neuron each detection is assigned to, so it can exceed `dcv_count`. Empty with no soma score, including afferents. | count |
 | `soma_dcv_density` | double | Volume of the DCVs in `soma_dcv_count` / `soma_volume`. Empty with no soma score. | fraction |
-| `soma_np_share` | double | Share of the neuron's sampled whole-cell DCVs that the triage network calls neuropeptidergic. Neurons of the network's training cell types are scored by the cross-validation model that did not see them. Empty with no sampled DCVs. | fraction |
+| `soma_np_share` | double | Share of the neuron's sampled whole-cell DCVs that the triage network calls neuropeptidergic. Neurons of the network's training cell types are scored by the cross-validation model that did not see them. Empty where the cell body has no DCV sample. | fraction |
 | `soma_np_share_source` | text | `soma` if the share is taken over the neuron's soma DCVs (10 or more sampled), `whole` if over all its sampled DCVs. | |
 | `soma_np_dcv_density` | double | Soma NP-DCV density, `soma_dcv_density` x `soma_np_share`: the density the DCV-rich threshold is set on (Table S3). Empty if either is empty. | fraction |
 | `soma_volume` | double | Soma mask volume, nucleus removed. | um3 |

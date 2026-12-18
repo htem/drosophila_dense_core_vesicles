@@ -1,9 +1,9 @@
 MANC MN*-named efferent types BANC still calls motor, above the fitted endocrine cut (rendered meshes)
 ------------------------------------------------------------------------------------------------------
-Date: 2026-12-06 00:57:09
+Date: 2026-12-18 12:17:44
 
 Producer: R/figures/panels_efferent_motor_candidates.R; selection from panels_efferent_identity_split.R (.eis_types, .eis_fit_cut).
-Fitted cut (Youden J on light-microscopy-known types): 0.0131358 soma DCV density.
+Fitted cut (Youden J on light-microscopy-known types): 0.0131358 cell body DCV density.
 MN*-named types with no LM evidence: 81; above the cut: 15; of those BANC calls motor: 5.
 Types drawn (median density, neurons): MNxm03 (0.0212, 2); EFFabg31 (0.01903, 2); EFFabg30 (0.01609, 2); sternal_adductor_MesoLN_dorsal_5 (0.01497, 1); EFFabg16 (0.01457, 4).
 Neurons drawn: 11, every scored member, both sides.

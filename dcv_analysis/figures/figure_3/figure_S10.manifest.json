@@ -1,11 +1,11 @@
 {
  "page": "figures/figure_3/figure_S10",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_3_supplement_placement()'",
- "builder_body_md5": "82804c7d9aea98baec21972256be7e59",
- "written": "2026-12-13T23:56:35",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-18T12:29:13",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_3/links/cell_dcv_v4_pn_transit_combined_main.pdf": "efb0b088af798375164ce16d4263d313",
+  "figures/figure_3/links/cell_dcv_v4_pn_transit_combined_main.pdf": "c3146e6da4ef48f835aedbe6e0612b6a",
   "figures/figure_3/links/cell_dcv_s13v3_size_distance_fafb_main.pdf": "dd51859ccaa5950439ce3f10851f19a9",
   "figures/figure_3/links/cell_dcv_s13v3_class_compartments_fafb_main.pdf": "e235b3844a24a010bcd0b66ed19c2978",
   "figures/figure_3/links/cell_dcv_s13v3_placement_axes_fafb_main.pdf": "e0d7ed2e4c942784604e05b7d83358d1",
