@@ -606,6 +606,15 @@ dcv_rich_cut <- function(dataset = c("fafb", "banc"), thr = NULL) {
 }
 dcv_rich_density_col <- function(dataset = c("fafb", "banc"), thr = NULL) dcv_rich_cut(dataset, thr)$col
 
+# Names in a cell_type column that are not cell types, so they get no DCV-rich call and are not counted as types: a cut nerve
+# (a nerve name ending "_cut", e.g. ventral_cervical_nerve_cut, the afferent fragments of one nerve) and a provisional FAFB name
+# ("auto:"). One rule for Table S1 (R/process/build_supplemental_data.R), its count in R/text/numbers.R and the Data S1 gallery
+# (R/figures/si_dcv_rich_gallery.R) (ASB 2026-12-19).
+dcv_rich_placeholder_type <- function(ct) {
+  ct <- as.character(ct)
+  !is.na(ct) & (grepl("_cut$", ct) | grepl("^auto:", ct))
+}
+
 # Type-level DCV-rich call on a neuron table: median of `col` over each type's neurons above the cut.
 # Stops if the table lacks the NP-DCV column (load it through the loaders, or attach_np_dcv_density()).
 dcv_rich_call_types <- function(d, dataset = c("fafb", "banc"), thr = NULL, type_col = "cell_type", pool_connectivity = TRUE) {

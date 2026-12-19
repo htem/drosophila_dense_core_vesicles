@@ -183,13 +183,15 @@ fr_b <- ct_rich_frac(banc.dcv, BD, thr$banc_threshold)
 # The DCV-rich BANC cell types the paper counts are Table S1's own call (R/process/build_supplemental_data.R, call_rich()): every
 # neuron carries its BANC cell type's call, connectivity subtypes pooled, afferent types on the axonal cut, every other type on the
 # median cell body NP-DCV density. One count everywhere (ASB 2026-12-18). The denominator is the cell types that call could be made
-# on: non-afferent types with a positive cell body NP-DCV density, and afferent types with an axonal measure.
+# on: non-afferent types with a positive cell body NP-DCV density, and afferent types with an axonal measure. Placeholder names
+# that are not cell types (a cut nerve, "_cut") are in neither count (ASB 2026-12-19).
 .s1_rich <- local({
   f <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
   if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- banc_dcv_rich_celltypes, _frac and banc_celltypes_scored will be NA", call. = FALSE); return(NULL) }
   s1 <- read_csv_robust(f, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "dcv_rich", "soma_np_dcv_density"))
   ct <- cell_type_from_connectivity(s1$cell_type)
-  typed <- !is.na(ct) & nzchar(ct)
+  # a placeholder name (a cut nerve, "_cut") is not a cell type: Table S1 gives it no call, and it is not counted (R/startup/theme.R)
+  typed <- !is.na(ct) & nzchar(ct) & !dcv_rich_placeholder_type(s1$cell_type) & !dcv_rich_placeholder_type(ct)
   aff <- s1$flow %in% "afferent"
   dens <- suppressWarnings(as.numeric(s1$soma_np_dcv_density))
   axonal <- readRDS("data/thresholds/cell_dcv_threshold_banc.rds")$sensory_types$cell_type
@@ -5495,7 +5497,7 @@ for (.n in c("dcv_presence_pn_dend_axon_p", "efferent_agreement_gap_p", "np_conn
 for (.n in c("srd_region_rho_spec_external_median", "erd_rho_spec_motor_median", "glom_lr_ge30_rho_az_fb_pooled", "dimm_dcv_rho"))
   df$value[df$variable_name == .n] <- sub("^-", intToUtf8(8722), as.character(df$value[df$variable_name == .n]))
 # Denominators of the DCV-rich fractions, and two S12 numbers the legends quote.
-df <- add_row(df, "banc_celltypes_scored", format(.s1_rich$n_tot %||% NA, big.mark = ","), "auto", "BANC cell types on which Table S1's DCV-rich call is made (connectivity subtypes pooled): cell types with a cell body NP-DCV density, and afferent cell types with an axonal DCV density. The denominator of banc_dcv_rich_celltypes_frac. Methods.")
+df <- add_row(df, "banc_celltypes_scored", format(.s1_rich$n_tot %||% NA, big.mark = ","), "auto", "BANC cell types on which Table S1's DCV-rich call is made (connectivity subtypes pooled): cell types with a cell body NP-DCV density, and afferent cell types with an axonal DCV density; placeholder names that are not cell types (a cut nerve, such as ventral_cervical_nerve_cut) are left out. The denominator of banc_dcv_rich_celltypes_frac. Methods.")
 df <- add_row(df, "fafb_celltypes_scored", format(fr_f$n_tot, big.mark = ","), "auto", "FAFB cell types with a somatic DCV score, the denominator of the DCV-rich cell-type fraction. Results.")
 # s-LNv_b fusion sites and docked DCVs by distance band from the neuron's own T-bars, against calibre-matched cable on the
 # same neurons (panel cell_dcv_s12v2_slnv_fusion_bands_fafb, on the membrane + fusion supplement). Read from the panel's
@@ -5639,7 +5641,7 @@ df$value[.sf2_do] <- vapply(df$value[.sf2_do], .sf2_num, "", USE.NAMES = FALSE)
 # The gallery's roster (si_gallery_roster() in R/figures/si_dcv_rich_gallery.R): one row per tile of Data S1.
 if (file.exists("data/derived/supplemental_information/si2_gallery_neurons.tsv"))
   df <- add_row(df, "dcv_rich_gallery_types", format(nrow(readr::read_tsv("data/derived/supplemental_information/si2_gallery_neurons.tsv", show_col_types = FALSE)), big.mark = ","), "auto",
-                "Cell types with a tile in Data S1, the gallery of DCV-rich BANC cell types (DCV-rich by the type median of somatic NP-DCV density, or for afferents by axonal DCV density), connectivity subtypes pooled. Data S1.")
+                "Cell types with a tile in Data S1, the gallery of DCV-rich BANC cell types: the cell types Table S1's dcv_rich call makes DCV-rich (type median of cell body NP-DCV density, or for afferents axonal DCV density), connectivity subtypes pooled; the same set as banc_dcv_rich_celltypes. Data S1.")
 for (.sd in list(list("supplemental_data_neurons_banc", "supplemental_data_file_1", "BANC", "Table S1"), list("supplemental_data_neurons_fafb", "supplemental_data_file_2", "FAFB", "Table S2"))) {
   .f <- file.path("manuscript/supplemental_data", paste0(.sd[[2]], ".csv"))
   if (file.exists(.f)) df <- add_row(df, .sd[[1]], format(nrow(read_csv_robust(.f)), big.mark = ","), "auto", paste0(.sd[[3]], if (.sd[[3]] == "BANC") " segments with a cell body" else " neurons", " with a row in ", .sd[[4]], ", the per-neuron table of DCV counts and densities. ", .sd[[4]], "."))

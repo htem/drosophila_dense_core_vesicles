@@ -1,8 +1,8 @@
 ---
 filename: table_s1_banc_888_neuron_dcv.csv
-size_bytes: 41405215
+size_bytes: 41404987
 size_human: 41.4 MB
-md5: a8fc5cd07ee65d95a25bd84b54f0d724
+md5: 5626640d96f516d8b284f344f01c935c
 nrows: 188507
 ncols: 23
 content_type: text/csv
@@ -45,7 +45,7 @@ Producer `R/process/build_supplemental_data.R`. Whole-cell counts come from `dat
 | `hemilineage` | text | Hemilineage. |  |
 | `neurotransmitter_predicted` | text | Predicted transmitter. |  |
 | `known_peptides` | text | Neuropeptides reported for the cell type in `drosophila_neuropeptides`. Empty if none. |  |
-| `dcv_rich` | boolean | TRUE if the neuron's cell type is called DCV-rich: on the axonal cut for afferent neurons, on the soma cut for all others. See Notes. | logical |
+| `dcv_rich` | boolean | TRUE if the neuron's cell type is called DCV-rich: on the axonal cut for afferent neurons, on the soma cut for all others. Empty with no cell type, or with a placeholder name that is not a cell type. See Notes. | logical |
 | `dcv_count` | integer | Whole-cell DCV detections of the neuron (`is_rep` rows). | count |
 | `dcv_density` | double | DCV volume / `cell_volume`, whole cell. | fraction |
 | `soma_dcv_count` | double | Whole-cell DCV detections whose position falls in the soma mask, counted whichever neuron each detection is assigned to, so it can exceed `dcv_count`. Empty with no soma score, including afferents. | count |
@@ -82,5 +82,5 @@ x = pd.read_csv("table_s1_banc_888_neuron_dcv.csv", dtype={"root_id": str, "nucl
 - `dcv_density` and `soma_dcv_density` are volume fractions, not counts per volume. The detector's `area` is in 8 nm-equivalent px and this connectome's sections are 45 nm.
 - The two detectors do not share a scale. Compare the connectomes by rank or percentile.
 - Neurons with detections but no row in the neuron table are left out.
-- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold_banc.rds`. All others take the soma cut: the median cell body NP-DCV density of the neurons of the neuron's own BANC `cell_type` (connectivity subtypes pooled) in this table. A neuron with no `cell_type` is empty (69,759 rows). 293 afferent neurons in 35 cell types read TRUE.
+- `dcv_rich` is the paper's call on the basis used for the neuron. Afferent neurons take the axonal cut, listed in `sensory_types` of `cell_dcv_threshold_banc.rds`. All others take the soma cut: the median cell body NP-DCV density of the neurons of the neuron's own BANC `cell_type` (connectivity subtypes pooled) in this table. A neuron with no `cell_type`, or with a placeholder name for the fragments of a cut nerve (`ventral_cervical_nerve_cut`, `anterior_dorsal_mesothoracic_nerve_cut`; 77 rows), is empty (69,836 rows). 290 afferent neurons in 34 cell types read TRUE. The paper's count of DCV-rich BANC cell types, 1,834, is the number of cell types (connectivity subtypes pooled) that read TRUE.
 - Read ids as text (README, "Identifiers").

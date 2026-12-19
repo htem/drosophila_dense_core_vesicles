@@ -1,8 +1,8 @@
 ---
 filename: data_s1_dcv_rich_cell_type_gallery.pdf
-size_bytes: 116547562
-size_human: 116.5 MB
-md5: d58f7e898f9c532a9efb40f9ac7abe66
+size_bytes: 116565159
+size_human: 116.6 MB
+md5: 81ec83cce0d6d1dbfdac6d89f54829e8
 nrows: null
 ncols: null
 content_type: application/octet-stream
@@ -39,7 +39,8 @@ Not a table. Open it in a PDF viewer.
 
 ## Related files
 
-- `table_s3_cell_type_census.csv`: the list of DCV-rich types.
+- `table_s1_banc_888_neuron_dcv.csv`: `dcv_rich`, the call that picks the tiles (cell types that read TRUE, connectivity subtypes pooled).
+- `table_s3_cell_type_census.csv`: the census of cell types.
 
 ## Notes
 

@@ -11,7 +11,8 @@
 # dcv_rich is a cell-type call: every neuron carries its own cell_type's call, so no type is split. BANC non-afferent
 #   neurons: the type's median soma NP-DCV density above the BANC cut of data/thresholds/peptidergic_threshold.rds, through
 #   dcv_rich_call_types() (R/startup/theme.R; connectivity subtypes pooled), on this table's own neurons. Afferents: the type's axonal call in
-#   data/thresholds/cell_dcv_threshold_banc.rds. A neuron with no cell_type has no call (NA). FAFB keeps the census call (below).
+#   data/thresholds/cell_dcv_threshold_banc.rds. A neuron with no cell_type, or with a placeholder name that is not a cell type (a cut
+#   nerve, "_cut"; dcv_rich_placeholder_type()), has no call (NA). FAFB keeps the census call (below).
 # soma_np_share and its source are NA where the cell body has no DCV sample (soma DCV count 0 or no soma DCV density), as soma_np_dcv_density is.
 # BANC cell volume is the 08-28 banc_888_metrics.feather, as the meta's volume_nm3 holds
 # the pre-fix values (9,815 negative).
@@ -77,8 +78,13 @@ call_rich <- function(x, ds, rds) {
   axonal_rich <- st$cell_type[st$dcv_rich %in% TRUE]
   out <- ifelse(x$flow %in% "afferent", ct %in% axonal_rich | x$cell_type %in% axonal_rich, ct %in% soma_rich)
   out[is.na(ct) | !nzchar(ct)] <- NA
+  # A placeholder name (a cut nerve, "_cut"; dcv_rich_placeholder_type() in R/startup/theme.R) is not a cell type, so it has no call.
+  ph <- dcv_rich_placeholder_type(x$cell_type) | dcv_rich_placeholder_type(ct)
+  if (any(ph)) message(ds, ": ", sum(ph), " neurons under a placeholder name that is not a cell type (", paste(sort(unique(x$cell_type[ph])), collapse = ", "),
+                       ") have no call")
+  out[ph] <- NA
   message(ds, ": DCV-rich types ", length(unique(ct[out %in% TRUE])), " (soma-rich ", length(soma_rich), ", axonal-rich ", length(axonal_rich),
-          "); ", sum(is.na(out)), " neurons with no cell_type have no call")
+          "); ", sum(is.na(out)), " neurons with no cell type have no call")
   out
 }
 # Row ids: a BANC root id carries its chunkedgraph layer in its top byte; a v888 root is layer 10. Anything else (a layer-2 chunk id) is not a neuron.

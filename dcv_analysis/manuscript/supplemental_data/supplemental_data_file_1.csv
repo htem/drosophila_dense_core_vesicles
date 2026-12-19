@@ -4852,9 +4852,9 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941585693535,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,146,6.035717872905884e-4,NA,NA,NA,NA,NA,NA,49.8917952,491.94
 720575941604156862,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,22,3.5993840452566163e-4,NA,NA,NA,NA,NA,NA,12.77018496,185.93
 720575941465867094,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,43,2.6248821616583167e-4,NA,NA,NA,NA,NA,NA,34.80293376,180.24
-720575941525691492,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,34,2.269477793159794e-4,NA,NA,NA,NA,NA,NA,30.4563456,205.53
+720575941525691492,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,34,2.269477793159794e-4,NA,NA,NA,NA,NA,NA,30.4563456,205.53
 720575941454016819,NA,sensory_fragment,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,25,2.0724740650797198e-4,NA,NA,NA,NA,NA,NA,22.84573824,169.21
-720575941462839309,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,24,2.3560737483358212e-4,NA,NA,NA,NA,NA,NA,21.415968,175.67
+720575941462839309,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,24,2.3560737483358212e-4,NA,NA,NA,NA,NA,NA,21.415968,175.67
 720575941484223177,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,277,4.8665831409134685e-4,NA,NA,NA,NA,NA,NA,109.03156992,540.79
 720575941437199167,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,192,6.880844767938158e-4,NA,NA,NA,NA,NA,NA,56.50468992,529.43
 720575941530233291,NA,SNpp07,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,357,6.035059704822176e-4,NA,NA,NA,NA,NA,NA,117.7376256,764.6
@@ -22579,34 +22579,34 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941548467380,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,363,0.0014104596882212636,NA,NA,NA,NA,NA,NA,56.44593792,473.19
 720575941520171767,NA,JO-F,JO-FDA,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,186,0.001098152605938116,NA,NA,NA,NA,NA,NA,36.16022016,275.97
 720575941411673233,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,55,2.2247391815661426e-4,NA,NA,NA,NA,NA,NA,56.28632832,221.2
-720575941461530125,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,29,1.5339755307251243e-4,NA,NA,NA,NA,NA,NA,34.0949376,235.78
-720575941530457035,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,33,2.2731106987151594e-4,NA,NA,NA,NA,NA,NA,32.434848,184.15
+720575941461530125,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,29,1.5339755307251243e-4,NA,NA,NA,NA,NA,NA,34.0949376,235.78
+720575941530457035,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,33,2.2731106987151594e-4,NA,NA,NA,NA,NA,NA,32.434848,184.15
 720575941628876838,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,327,0.001412387271590675,NA,NA,NA,NA,NA,NA,50.23528704,355.31
 720575941573255350,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,8,6.022162728191732e-5,NA,NA,NA,NA,NA,NA,19.70322048,195.16
-720575941447704413,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,33,2.0272929007484575e-4,NA,NA,NA,NA,NA,NA,33.69695616,218.64
-720575941518335159,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,28,1.991445711947665e-4,NA,NA,NA,NA,NA,NA,29.67572736,176.55
-720575941678938813,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,21,1.4131355189583384e-4,NA,NA,NA,NA,NA,NA,31.2224832,310.12
+720575941447704413,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,33,2.0272929007484575e-4,NA,NA,NA,NA,NA,NA,33.69695616,218.64
+720575941518335159,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,28,1.991445711947665e-4,NA,NA,NA,NA,NA,NA,29.67572736,176.55
+720575941678938813,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,21,1.4131355189583384e-4,NA,NA,NA,NA,NA,NA,31.2224832,310.12
 720575941440375637,NA,SNpp32,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,1670,0.0010624184391049727,NA,NA,NA,NA,NA,NA,301.63572864,1438.09
 720575941410573935,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,203,9.575099162855727e-4,NA,NA,NA,NA,NA,NA,42.12125568,379.84
 720575941668971185,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,56,2.660323377086059e-4,NA,NA,NA,NA,NA,NA,44.42888448,250.44
 720575941450780538,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,21,2.5508624183770016e-4,NA,NA,NA,NA,NA,NA,18.78705792,177.49
-720575941528174980,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,10,1.254824469869683e-4,NA,NA,NA,NA,NA,NA,17.44307712,200.82
+720575941528174980,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,10,1.254824469869683e-4,NA,NA,NA,NA,NA,NA,17.44307712,200.82
 720575941652517337,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,20,2.486596598465027e-4,NA,NA,NA,NA,NA,NA,17.83642752,172.21
-720575941689834715,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,16,2.5323057650204723e-4,NA,NA,NA,NA,NA,NA,13.73862528,206.06
-720575941474629425,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,6,1.1446362346046428e-4,NA,NA,NA,NA,NA,NA,9.05789952,170.9
+720575941689834715,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,16,2.5323057650204723e-4,NA,NA,NA,NA,NA,NA,13.73862528,206.06
+720575941474629425,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,6,1.1446362346046428e-4,NA,NA,NA,NA,NA,NA,9.05789952,170.9
 720575941608666698,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,21,4.1285769229933486e-4,NA,NA,NA,NA,NA,NA,10.60316928,174.87
-720575941514268563,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,15,2.4226156530985895e-4,NA,NA,NA,NA,NA,NA,10.74673152,180.62
+720575941514268563,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,15,2.4226156530985895e-4,NA,NA,NA,NA,NA,NA,10.74673152,180.62
 720575941562717703,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,23,2.1697782437321765e-4,NA,NA,NA,NA,NA,NA,23.36091264,179.32
-720575941605282413,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,35,3.4073940983508954e-4,NA,NA,NA,NA,NA,NA,21.67145856,178.56
+720575941605282413,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,35,3.4073940983508954e-4,NA,NA,NA,NA,NA,NA,21.67145856,178.56
 720575941415743121,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,431,5.646700121001818e-4,NA,NA,NA,NA,NA,NA,149.50069632,612.53
 720575941613422182,NA,SNpp11,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,666,4.356670576712144e-4,NA,NA,NA,NA,NA,NA,305.22243456,1005.44
 720575941627489388,NA,SNta11,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,422,5.796530033038583e-4,NA,NA,NA,NA,NA,NA,154.73864448,759.91
 720575941602612414,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,7,2.0472605650884217e-4,NA,NA,NA,NA,NA,NA,5.17686912,197.22
-720575941476587316,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,39,2.801270258251685e-4,NA,NA,NA,NA,NA,NA,30.80202624,214.74
-720575941593485937,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,11,2.0709912118967202e-4,NA,NA,NA,NA,NA,NA,9.73446912,173.21
-720575941531664101,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,22,3.0392377130159393e-4,NA,NA,NA,NA,NA,NA,14.97217536,212.4
+720575941476587316,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,39,2.801270258251685e-4,NA,NA,NA,NA,NA,NA,30.80202624,214.74
+720575941593485937,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,11,2.0709912118967202e-4,NA,NA,NA,NA,NA,NA,9.73446912,173.21
+720575941531664101,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,22,3.0392377130159393e-4,NA,NA,NA,NA,NA,NA,14.97217536,212.4
 720575941470946368,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,23,1.5111623818473213e-4,NA,NA,NA,NA,NA,NA,27.0626112,228.1
-720575941482347261,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,50,2.1060622523282757e-4,NA,NA,NA,NA,NA,NA,48.13532928,245
+720575941482347261,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,50,2.1060622523282757e-4,NA,NA,NA,NA,NA,NA,48.13532928,245
 720575941566823319,NA,SNta11,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,463,0.001007212021775732,NA,NA,NA,NA,NA,NA,90.07041024,608.89
 720575941559154926,NA,SNpp16,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,671,7.214432327884437e-4,NA,NA,NA,NA,NA,NA,183.61594368,762.48
 720575941516856280,NA,SNpp08,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,276,3.3128549049500877e-4,NA,NA,NA,NA,NA,NA,171.46878336,643.01
@@ -22626,7 +22626,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941457352262,NA,SNpp29,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,307,4.030130464737088e-4,NA,NA,NA,NA,NA,NA,134.11933056,732.34
 720575941478349361,NA,SNpp62,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,288,5.75636312317492e-4,NA,NA,NA,NA,NA,NA,94.19947776,664.18
 720575941488986828,NA,SNpp37,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,357,7.498578265177925e-4,NA,NA,NA,NA,NA,NA,94.62017664,635.01
-720575941458200479,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,11,3.038494756119512e-4,NA,NA,NA,NA,NA,NA,6.97608576,193.74
+720575941458200479,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,11,3.038494756119512e-4,NA,NA,NA,NA,NA,NA,6.97608576,193.74
 720575941574169704,NA,SNpp16,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,645,0.0011828265757813986,NA,NA,NA,NA,NA,NA,110.1231936,586.57
 720575941633260485,NA,SNpp16,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,873,0.0011359595850412311,NA,NA,NA,NA,NA,NA,161.9956224,829.11
 720575941469248064,NA,SNpp16,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,717,0.0015102713865215982,NA,NA,NA,NA,NA,NA,103.15793664,691.43
@@ -22655,11 +22655,11 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941487662658,NA,SNta06,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,603,6.508793065555759e-4,NA,NA,NA,NA,NA,NA,181.30992768,843.87
 720575941668335347,NA,SNpp10,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,238,2.744330328018326e-4,NA,NA,NA,NA,NA,NA,186.17000832,660.93
 720575941524409700,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,6,1.1562059041095039e-4,NA,NA,NA,NA,NA,NA,9.2661696,168.47
-720575941538189973,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,28,1.9188411744681654e-4,NA,NA,NA,NA,NA,NA,26.83619712,233.73
-720575941507445342,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,4,8.57615694367207e-5,NA,NA,NA,NA,NA,NA,8.5968576,177.91
+720575941538189973,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,28,1.9188411744681654e-4,NA,NA,NA,NA,NA,NA,26.83619712,233.73
+720575941507445342,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,4,8.57615694367207e-5,NA,NA,NA,NA,NA,NA,8.5968576,177.91
 720575941625259884,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,26,1.994436160156654e-4,NA,NA,NA,NA,NA,NA,23.50859904,189.08
-720575941495888763,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,33,3.032352872571202e-4,NA,NA,NA,NA,NA,NA,23.70594816,217.02
-720575941518613614,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,25,2.3061469921010193e-4,NA,NA,NA,NA,NA,NA,20.23114752,165.55
+720575941495888763,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,33,3.032352872571202e-4,NA,NA,NA,NA,NA,NA,23.70594816,217.02
+720575941518613614,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,25,2.3061469921010193e-4,NA,NA,NA,NA,NA,NA,20.23114752,165.55
 720575941469175830,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,202,5.718550871159692e-4,NA,NA,NA,NA,NA,NA,70.48722816,547.17
 720575941596530469,NA,SNpp62,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,234,3.402787031499151e-4,NA,NA,NA,NA,NA,NA,133.82724096,666.64
 720575941565586734,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,184,0.0010223516764872496,NA,NA,NA,NA,NA,NA,38.7398592,301.9
@@ -22693,7 +22693,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941540394133,NA,SNpp11,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,617,5.253292232540117e-4,NA,NA,NA,NA,NA,NA,232.3388736,914.7
 720575941479664490,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,315,0.0011410017698195924,NA,NA,NA,NA,NA,NA,55.01523456,443.15
 720575941590422340,NA,SNta11,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,231,0.001148764578552244,NA,NA,NA,NA,NA,NA,39.781728,471.2
-720575941536295922,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,35,2.303917488193409e-4,NA,NA,NA,NA,NA,NA,29.20104576,219.3
+720575941536295922,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,35,2.303917488193409e-4,NA,NA,NA,NA,NA,NA,29.20104576,219.3
 720575941623721580,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,18,2.923776523940753e-4,NA,NA,NA,NA,NA,NA,12.96296064,238.22
 720575941654525396,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,257,6.36032592463799e-4,NA,NA,NA,NA,NA,NA,82.1572992,637.13
 720575941567322100,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,13,1.854525960948706e-4,NA,NA,NA,NA,NA,NA,11.9267136,202.32
@@ -22709,10 +22709,10 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941550282558,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,189,0.0012258996778042044,NA,NA,NA,NA,NA,NA,31.54633344,397.77
 720575941575947784,NA,SNpp62,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,758,3.425464236292457e-4,NA,NA,NA,NA,NA,NA,434.57303808,1356.5
 720575941627410214,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,499,0.0014490928694202336,NA,NA,NA,NA,NA,NA,74.01264768,523.46
-720575941586875716,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,24,1.7929461245013686e-4,NA,NA,NA,NA,NA,NA,22.74513408,288.73
+720575941586875716,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,24,1.7929461245013686e-4,NA,NA,NA,NA,NA,NA,22.74513408,288.73
 720575941573114619,NA,SNxx25,NA,sensory,multidendritic_neuron,afferent,left,ventral_nerve_cord,NA,serotonin,NA,TRUE,15236,0.028825474529972504,NA,NA,NA,NA,NA,NA,156.33012096,1076.43
 720575941610967782,NA,SNpp07,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,325,7.65679633892756e-4,NA,NA,NA,NA,NA,NA,88.97883264,641.32
-720575941470585611,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,22,2.472138088139963e-4,NA,NA,NA,NA,NA,NA,18.87273216,241.08
+720575941470585611,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,22,2.472138088139963e-4,NA,NA,NA,NA,NA,NA,18.87273216,241.08
 720575941488789198,NA,SNpp08,NA,sensory,campaniform_sensillum_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,756,4.876366231296664e-4,NA,NA,NA,NA,NA,NA,316.58721408,870.69
 720575941552831233,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,322,0.0011717402548118954,NA,NA,NA,NA,NA,NA,55.37117952,342.81
 720575941504699671,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,259,8.913467583251387e-4,NA,NA,NA,NA,NA,NA,60.34338432,453.86
@@ -22743,7 +22743,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941505711410,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,164,7.631626574260283e-4,NA,NA,NA,NA,NA,NA,45.5116608,416.37
 720575941565118006,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,693,0.0010919521603498438,NA,NA,NA,NA,NA,NA,140.75693568,589.02
 720575941592697639,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,285,0.001019028341205119,NA,NA,NA,NA,NA,NA,62.2334016,364.55
-720575941535663898,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,21,2.2986022996418682e-4,NA,NA,NA,NA,NA,NA,19.94673024,208.86
+720575941535663898,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,21,2.2986022996418682e-4,NA,NA,NA,NA,NA,NA,19.94673024,208.86
 720575941474661918,NA,SNpp62,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,235,4.022304244445138e-4,NA,NA,NA,NA,NA,NA,109.63506816,660.73
 720575941598059561,NA,SNpp29,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,290,3.7870231038013237e-4,NA,NA,NA,NA,NA,NA,151.76374272,740.39
 720575941493120231,NA,SNpp62,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,297,4.682894315090906e-4,NA,NA,NA,NA,NA,NA,123.88646016,714.65
@@ -22751,11 +22751,11 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941526183449,NA,WG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,205,7.204668259131017e-4,NA,NA,NA,NA,NA,NA,57.93043968,560.58
 720575941580825425,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,371,0.0012281100343656136,NA,NA,NA,NA,NA,NA,64.3955328,537.96
 720575941433754912,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,133,7.557872313057174e-4,NA,NA,NA,NA,NA,NA,36.7189056,467.3
-720575941559113743,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,17,2.510227480884957e-4,NA,NA,NA,NA,NA,NA,16.9801344,201.34
-720575941654661076,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,29,2.7701730389374264e-4,NA,NA,NA,NA,NA,NA,21.99891456,232.04
+720575941559113743,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,17,2.510227480884957e-4,NA,NA,NA,NA,NA,NA,16.9801344,201.34
+720575941654661076,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,29,2.7701730389374264e-4,NA,NA,NA,NA,NA,NA,21.99891456,232.04
 720575941643079585,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,201,7.227432471723838e-4,NA,NA,NA,NA,NA,NA,55.54835712,551.29
 720575941461376838,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,150,7.965111089909115e-4,NA,NA,NA,NA,NA,NA,37.4304384,425.64
-720575941563854646,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,10,2.208497984745589e-4,NA,NA,NA,NA,NA,NA,10.22378112,252.34
+720575941563854646,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,10,2.208497984745589e-4,NA,NA,NA,NA,NA,NA,10.22378112,252.34
 720575941439426133,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,147,9.467812028968027e-4,NA,NA,NA,NA,NA,NA,31.13673984,439.47
 720575941604988857,NA,SNta11,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,604,9.095652006109025e-4,NA,NA,NA,NA,NA,NA,133.72121088,701.41
 720575941415463708,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,104,7.255535439148186e-4,NA,NA,NA,NA,NA,NA,32.12024832,451.39
@@ -22763,7 +22763,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941520965879,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,89,6.306731208206891e-4,NA,NA,NA,NA,NA,NA,27.45409536,481.18
 720575941442837674,NA,WG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,196,7.207773653000399e-4,NA,NA,NA,NA,NA,NA,58.33701504,528.96
 720575941506158882,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,158,8.63812346334783e-4,NA,NA,NA,NA,NA,NA,35.22098304,478.25
-720575941490805479,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,13,2.5299860850765317e-4,NA,NA,NA,NA,NA,NA,10.0174464,213.64
+720575941490805479,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,13,2.5299860850765317e-4,NA,NA,NA,NA,NA,NA,10.0174464,213.64
 720575941604990393,NA,SNta14,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,782,0.0026694615138153823,NA,NA,NA,NA,NA,NA,57.02471424,595.14
 720575941500272969,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,98,7.206831490926984e-4,NA,NA,NA,NA,NA,NA,25.19209728,351.49
 720575941543874140,NA,SNta18,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,236,0.0014219604050732424,NA,NA,NA,NA,NA,NA,35.40351744,394.19
@@ -22773,7 +22773,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941612182602,NA,WG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,137,6.85303126792594e-4,NA,NA,NA,NA,NA,NA,43.01699328,380.97
 720575941428888495,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,263,0.001189780976389342,NA,NA,NA,NA,NA,NA,44.34564096,388.8
 720575941498084321,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,112,3.918566178749624e-4,NA,NA,NA,NA,NA,NA,56.68032384,578.47
-720575941400682275,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,42,2.1003540835334465e-4,NA,NA,NA,NA,NA,NA,41.41016064,321.88
+720575941400682275,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,42,2.1003540835334465e-4,NA,NA,NA,NA,NA,NA,41.41016064,321.88
 720575941437031743,72902500943921267,l_NSC_ITP,l_NSC_ITP,visceral_circulatory,pars_lateralis_neurosecretory_cell,efferent,right,central_brain,putative_primary,NA,"itp, lk, snpf, tk",TRUE,26108,0.05441089494168567,1449,0.12630104355716879,0.972656,whole,0.12284746782214155,10.156032,348.59590272,799.94
 720575941511608273,73042964024132052,m-NSC,m_NSC_unknown,visceral_circulatory,pars_intercerebralis_neurosecretory_cell,efferent,right,central_brain,DILP__prim,NA,NA,TRUE,20146,0.03320746470183043,21329,0.06855798494471703,0.958333,soma,0.06570137938602551,93.38867712,187.34351616,780.31
 720575941654072537,73042895371763845,m_NSC_DH44,m_NSC_DH44,visceral_circulatory,pars_intercerebralis_neurosecretory_cell,efferent,left,central_brain,DILP__prim,octopamine,dh44,TRUE,45497,0.018478709451642632,59314,0.04537314805852845,0.863281,whole,0.03916977662911449,653.18971392,1024.36161408,3406.02
@@ -22847,7 +22847,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941595922801,NA,SNpp39,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,gaba,NA,FALSE,114,5.277101794616102e-4,NA,NA,NA,NA,NA,NA,45.90883584,326.79
 720575941472065911,NA,ORN_VA1v,ORN_VA1v,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,352,0.0014056283828576548,NA,NA,NA,NA,NA,NA,45.92827008,470.12
 720575941596463729,NA,ORN_VA1d,ORN_VA1v,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,151,0.0012827043733473276,NA,NA,NA,NA,NA,NA,23.22493056,285.71
-720575941580107345,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,10,2.2709665363348158e-4,NA,NA,NA,NA,NA,NA,8.87727744,159.31
+720575941580107345,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,10,2.2709665363348158e-4,NA,NA,NA,NA,NA,NA,8.87727744,159.31
 720575941450528334,NA,JO-E,JO-EVM,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,53,4.28470115440684e-4,NA,NA,NA,NA,NA,NA,23.3911296,261.29
 720575941496864967,NA,JO-E,JO-EVL,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,27,3.130711382465985e-4,NA,NA,NA,NA,NA,NA,19.28149632,122.47
 720575941507034903,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,gaba,NA,FALSE,58,0.0014515136036334277,NA,NA,NA,NA,NA,NA,7.69051008,43.46
@@ -22921,9 +22921,9 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941475187296,72972457371238536,PAM05,PAM05,central_brain_intrinsic,mushroom_body_dopaminergic_neuron,intrinsic,right,central_brain,CREa2_medial,dopamine,NA,FALSE,379,8.362114960880066e-4,124,0.0021514734702323714,0.857143,soma,0.0018441204246953855,15.14244096,90.51107328,875.84
 720575941687207542,73183838884334593,vDeltaA_b,vDeltaA_b,central_brain_intrinsic,central_complex_intrinsic_neuron,intrinsic,left,central_brain,DM2_CX_v,acetylcholine,NA,FALSE,1589,0.009890236786917804,240,0.008631758539416752,0.878049,soma,0.0075791069537763395,10.47932928,41.60029824,362.41
 720575941614424540,72761694668980757,SMP568,SMP568,central_brain_intrinsic,NA,intrinsic,right,central_brain,VLPl&p1_posterior,dopamine,NA,FALSE,1635,0.0018718878739855324,201,0.002988607188703466,0.708333,soma,0.002116929095795892,14.358528,149.86128384,1376.85
-720575941408677035,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,28,3.02551462523904e-4,NA,NA,NA,NA,NA,NA,21.01804416,200.55
+720575941408677035,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,28,3.02551462523904e-4,NA,NA,NA,NA,NA,NA,21.01804416,200.55
 720575941494993095,NA,SNpp29,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,349,3.7503073222701653e-4,NA,NA,NA,NA,NA,NA,177.1170048,821.73
-720575941496517705,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,8,1.4208702769725505e-4,NA,NA,NA,NA,NA,NA,9.48601728,189.14
+720575941496517705,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,8,1.4208702769725505e-4,NA,NA,NA,NA,NA,NA,9.48601728,189.14
 720575941553785223,72902225394926460,CB0021,CB0021,central_brain_intrinsic,NA,intrinsic,right,central_brain,putative_primary,gaba,NA,FALSE,6109,0.0017741278603143774,4091,0.005320053035205233,0.704545,soma,0.0037482167656886704,168.62773248,694.7085312,2685.06
 720575941480469984,73113538658304477,FB1G,FB1G,central_brain_intrinsic,central_complex_input_neuron,intrinsic,left,central_brain,DM4_dorsal,acetylcholine,NA,FALSE,23299,0.010785850308959498,2095,0.009242646669061825,0.75,whole,0.0069319850017963685,62.59027968,477.19373184,3273.89
 720575941586215558,72831994022592528,CB0788,CB0788,central_brain_intrinsic,NA,intrinsic,right,central_brain,putative_primary,glutamate,NA,FALSE,2501,0.001452250216571869,843,0.00457401872262698,0.578947,soma,0.002648114417408722,44.3999232,349.51464576,1808.36
@@ -23009,7 +23009,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941516726232,NA,SNta01,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,206,0.001548965717737863,NA,NA,NA,NA,NA,NA,27.42103296,410.08
 720575941513081187,NA,SNta09,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,71,2.0387869602263436e-4,NA,NA,NA,NA,NA,NA,65.88388224,513.95
 720575941575606454,73254069182922911,CB0757,CB0757,central_brain_intrinsic,NA,intrinsic,left,central_brain,putative_primary,glutamate,NA,FALSE,7045,0.001955750691756634,2795,0.006723328503880409,0.4375,whole,0.002941456220447679,98.46779904,747.523008,3910.23
-720575941614953625,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,28,6.481168425043666e-4,NA,NA,NA,NA,NA,NA,10.66474368,146.09
+720575941614953625,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,28,6.481168425043666e-4,NA,NA,NA,NA,NA,NA,10.66474368,146.09
 720575941485226502,72972732584692608,vDeltaE,vDeltaE,central_brain_intrinsic,central_complex_intrinsic_neuron,intrinsic,right,central_brain,DM3_CX_p,acetylcholine,"dh31, snpf",FALSE,998,0.0035373661314799603,208,0.0050987269420628735,0.772727,soma,0.003939923973759418,7.80392448,47.43651456,426.45
 720575941506427521,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,318,0.0015111210828027762,NA,NA,NA,NA,NA,NA,44.97852672,454.69
 720575941565520942,NA,SNpp61,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,424,6.468669574388008e-4,NA,NA,NA,NA,NA,NA,149.73737472,670.21
@@ -23260,7 +23260,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941552089855,73395013366580433,CB2131,CB2131,central_brain_intrinsic,NA,intrinsic,left,central_brain,VLPl&p1_posterior,dopamine,NA,FALSE,1839,0.0026408101342682193,353,0.003920906402936379,0.571429,soma,0.002240519624923532,18.0781056,119.30011776,1090.82
 720575941435514510,73465245208674877,CB3776,CB3776,central_brain_intrinsic,NA,intrinsic,left,central_brain,VLPd&p1_posterior,dopamine,NA,FALSE,2726,0.003356930163399641,357,0.0037021070089142687,0.758621,soma,0.0028084961212095512,19.56040704,133.0266816,1250.36
 720575941462142608,73395013433688192,AOTU060,AOTU060,central_brain_intrinsic,NA,intrinsic,left,central_brain,DL1_ventral,gaba,NA,FALSE,1129,0.0031784467043065945,384,0.0054789657905164445,0.774648,soma,0.004244269891691983,13.9548672,61.44827904,418.22
-720575941654710740,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,29,2.2614813290612108e-4,NA,NA,NA,NA,NA,NA,29.392416,262.28
+720575941654710740,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,29,2.2614813290612108e-4,NA,NA,NA,NA,NA,NA,29.392416,262.28
 720575941529822411,72761763187130601,PLP165,PLP165,central_brain_intrinsic,NA,intrinsic,right,central_brain,VLPl&p2_posterior,acetylcholine,NA,FALSE,217,9.301240637149624e-4,144,0.002701271186440678,0.821429,soma,0.0022189024894067795,11.0923776,47.21331456,369.78
 720575941506107159,73324507854537140,CL013,NA,central_brain_intrinsic,NA,intrinsic,left,central_brain,SLPav2,dopamine,NA,TRUE,11833,0.018255887369702087,12998,0.03539377351802367,1,soma,0.03539377351802367,108.15602688,172.64141568,680.37
 720575941612779740,72763275888034898,EFFabg46,NA,visceral_circulatory,ventral_nerve_cord_neurosecretory_cell,efferent,right,ventral_nerve_cord,06A,NA,NA,FALSE,1856,0.002333825094511718,2113,0.004920967991362591,0.590909,soma,0.0029078442748080775,129.91629312,210.77157888,784.12
@@ -29156,7 +29156,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941553646910,NA,SNabg14,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,252,0.0012438967742337745,NA,NA,NA,NA,NA,NA,44.34271488,279.98
 720575941536699658,NA,SNta20,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,140,7.660788733797143e-4,NA,NA,NA,NA,NA,NA,33.77448576,260.11
 720575941515654243,NA,LgLG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,66,5.987873579414662e-4,NA,NA,NA,NA,NA,NA,20.6433216,175.81
-720575941465893974,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,15,2.7407048948265803e-4,NA,NA,NA,NA,NA,NA,12.7359936,224.02
+720575941465893974,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,15,2.7407048948265803e-4,NA,NA,NA,NA,NA,NA,12.7359936,224.02
 720575941390798742,NA,SNabg31,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,96,9.844698788287359e-4,NA,NA,NA,NA,NA,NA,18.52383744,266.93
 720575941585007238,NA,TPMN2,TPMN2,sensory,taste_peg_tactile_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,119,0.0012411938818809051,NA,NA,NA,NA,NA,NA,17.75529216,261.03
 720575941518634606,NA,LgLG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,101,8.040321716559002e-4,NA,NA,NA,NA,NA,NA,26.66400768,350.09
@@ -29258,7 +29258,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941401390202,NA,sensory_fragment,NA,sensory,NA,afferent,right,central_brain,NA,NA,NA,FALSE,0,0,NA,NA,NA,NA,NA,NA,0.07567488,0.16
 720575941545546940,NA,JO-F,JO-F,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,NA,NA,FALSE,16,0.0037579189254383183,NA,NA,NA,NA,NA,NA,0.90739584,20.15
 720575941401994593,NA,unknown_sensory,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,FALSE,180,0.013849577087781775,NA,NA,NA,NA,NA,NA,4.87181952,37.42
-720575941402398832,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,34,1.9874879367243233e-4,NA,NA,NA,NA,NA,NA,34.1399808,280.01
+720575941402398832,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,34,1.9874879367243233e-4,NA,NA,NA,NA,NA,NA,34.1399808,280.01
 720575941537630474,72902569126527060,JO-E,JO-E,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,gaba,NA,FALSE,633,0.0012124634303786353,NA,NA,NA,NA,NA,19.60925184,116.24861952,704.6
 720575941641889567,NA,JO-A,JO-A,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,415,6.606597919795001e-4,NA,NA,NA,NA,NA,NA,145.75683456,351.74
 720575941561487342,NA,SNta21,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,130,0.0011294060755684015,NA,NA,NA,NA,NA,NA,21.72610944,206.37
@@ -29407,7 +29407,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941631120620,NA,LgLG7,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,178,0.002135743066982915,NA,NA,NA,NA,NA,NA,17.31983616,184.36
 720575941415729436,NA,ORN_DA1,ORN_DA1,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,285,0.0017871504775399955,NA,NA,NA,NA,NA,NA,34.76336256,609.89
 720575941583546975,NA,SNta30,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,98,8.520003325906178e-4,NA,NA,NA,NA,NA,NA,21.89069568,191.82
-720575941565249078,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,13,1.8634042251454032e-4,NA,NA,NA,NA,NA,NA,13.97184768,87.31
+720575941565249078,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,13,1.8634042251454032e-4,NA,NA,NA,NA,NA,NA,13.97184768,87.31
 720575941481012131,NA,HRN_VP4,HRN_VP4,sensory,hygrosensory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,1135,0.007826570562518646,NA,NA,NA,NA,NA,NA,43.78929408,460.25
 720575941440907471,NA,BM_Vt_PoOc,BM_Vt_PoOc,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,971,5.671952442462207e-4,NA,NA,NA,NA,NA,NA,351.71634816,818.36
 720575941470694519,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,left,central_brain,NA,octopamine,NA,FALSE,18,8.858507667315969e-4,NA,NA,NA,NA,NA,NA,4.77263232,64.28
@@ -29463,7 +29463,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941509286017,NA,SNta20,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,180,7.92258715787544e-4,NA,NA,NA,NA,NA,NA,45.8759232,362.48
 720575941413878044,NA,WG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,glutamate,NA,FALSE,202,0.0010711839251056057,NA,NA,NA,NA,NA,NA,40.361472,317.68
 720575941513488972,73113538658304427,OCC02a,OCC02a,visual_centrifugal,ocellar_centrifugal_neuron,intrinsic,left,central_brain,NA,NA,NA,FALSE,384,0.0011546316993082397,342,0.004215034491382365,0.769663,soma,0.0032441560917408248,17.68845312,67.86496512,410.02
-720575941400903203,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,FALSE,358,0.003645085225056228,NA,NA,NA,NA,NA,NA,20.52376704,106.7
+720575941400903203,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,NA,358,0.003645085225056228,NA,NA,NA,NA,NA,NA,20.52376704,106.7
 720575941625555402,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,386,0.005187172463115081,NA,NA,NA,NA,NA,NA,18.33100416,168.49
 720575941415308060,NA,LB1a,LB1a,sensory,taste_bristle_gustatory_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,1997,0.012531408933640709,NA,NA,NA,NA,NA,NA,41.54639616,309.7
 720575941568844276,NA,SNxx25,NA,sensory,multidendritic_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,TRUE,26945,0.03339552590630199,NA,NA,NA,NA,NA,NA,302.3898048,1584.3
@@ -29557,7 +29557,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941554595667,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,223,0.0044820452678663225,NA,NA,NA,NA,NA,NA,10.19620224,134.83
 720575941690650075,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,128,0.0031308266003729026,NA,NA,NA,NA,NA,NA,8.8971264,107.01
 720575941631136236,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,87,0.0025903544202747386,NA,NA,NA,NA,NA,NA,7.01334144,79.99
-720575941425373012,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,36,2.4645717806531114e-4,NA,NA,NA,NA,NA,NA,31.5043776,232.8
+720575941425373012,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,36,2.4645717806531114e-4,NA,NA,NA,NA,NA,NA,31.5043776,232.8
 720575941603290809,NA,ORN_VM6m,ORN_VM6l,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,289,0.003060749842040097,NA,NA,NA,NA,NA,NA,22.11599232,311.14
 720575941534384472,NA,SNta29,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,212,0.001258205366639078,NA,NA,NA,NA,NA,NA,35.15864832,227.77
 720575941614978323,NA,SNabg14,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,528,0.0023311419085217796,NA,NA,NA,NA,NA,NA,50.21346816,387.71
@@ -29577,7 +29577,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941428484015,NA,SNta09,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,126,2.762136994733507e-4,NA,NA,NA,NA,NA,NA,82.49612544,439.03
 720575941413645204,NA,SNta27,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,355,0.0015749202696613486,NA,NA,NA,NA,NA,NA,44.76569472,396.62
 720575941428522488,NA,SNta37,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,138,0.001304205177536766,NA,NA,NA,NA,NA,NA,21.17261952,173.05
-720575941428533496,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,20,1.4529948018702818e-4,NA,NA,NA,NA,NA,NA,28.22529024,245.03
+720575941428533496,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,20,1.4529948018702818e-4,NA,NA,NA,NA,NA,NA,28.22529024,245.03
 720575941575206326,NA,LgLG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,77,0.0011412332291786918,NA,NA,NA,NA,NA,NA,14.86896768,219.29
 720575941429016056,73113470073046224,NA,NA,central_brain_intrinsic,NA,intrinsic,left,central_brain,NA,NA,NA,NA,691,0.003202869170531916,820,0.006493511452713642,0.800781,whole,0.005199880594615483,30.16820736,49.13194752,65.58
 720575941485401741,NA,SNta01,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,148,4.5953958147986276e-4,NA,NA,NA,NA,NA,NA,66.58212096,402.87
@@ -29596,7 +29596,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941542385244,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,179,0.0034600566007965293,NA,NA,NA,NA,NA,NA,10.29458304,103.62
 720575941577491801,NA,SNta38,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,285,0.001070642543214291,NA,NA,NA,NA,NA,NA,56.25272448,374.47
 720575941566174871,NA,SNabg26,NA,sensory,orphan_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,790,0.0018589782380923796,NA,NA,NA,NA,NA,NA,95.75531136,447.56
-720575941429849559,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,21,1.5261323703702722e-4,NA,NA,NA,NA,NA,NA,26.11778688,220.45
+720575941429849559,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,21,1.5261323703702722e-4,NA,NA,NA,NA,NA,NA,26.11778688,220.45
 720575941485567554,NA,HRN_VP4,HRN_VP4,sensory,hygrosensory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,495,0.004663407959624973,NA,NA,NA,NA,NA,NA,33.94681344,369.66
 720575941505298263,NA,ORN_DP1l,ORN_DL2v,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,882,0.002735722430213679,NA,NA,NA,NA,NA,NA,77.78473344,641.38
 720575941548033672,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,174,0.0031257821565905935,NA,NA,NA,NA,NA,NA,12.15101952,119.18
@@ -29930,7 +29930,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941680274877,NA,ORN_DL2d,NA,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,142,0.001298487096060385,NA,NA,NA,NA,NA,NA,22.49017344,224.74
 720575941563440040,NA,ORN_VM2,ORN_VM2,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,286,0.0032985309297213538,NA,NA,NA,NA,NA,NA,18.25860096,221.78
 720575941407599790,NA,ORN_DM3,ORN_DM3,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,342,0.002248094730517463,NA,NA,NA,NA,NA,NA,31.30971264,550.16
-720575941439668943,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,12,1.1936815234404115e-4,NA,NA,NA,NA,NA,NA,19.78417152,241.95
+720575941439668943,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,12,1.1936815234404115e-4,NA,NA,NA,NA,NA,NA,19.78417152,241.95
 720575941581632121,NA,ORN_VM4,ORN_VM4,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,287,0.0028051000702426954,NA,NA,NA,NA,NA,NA,22.50118656,416.31
 720575941599597609,NA,LB4b,LB4b,sensory,taste_bristle_gustatory_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,358,0.0020762802447383904,NA,NA,NA,NA,NA,NA,41.2244928,308.66
 720575941596879729,NA,ORN_DA4m,ORN_VA1v,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,170,0.0015648858873323153,NA,NA,NA,NA,NA,NA,22.4822016,263.53
@@ -30660,7 +30660,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941478206513,NA,SNpp41,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,261,6.352862982304034e-4,NA,NA,NA,NA,NA,NA,90.23257728,430.32
 720575941442331343,NA,claw_tpGRN,claw_tpGRN,sensory,taste_peg_gustatory_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,113,0.0016000301490575962,NA,NA,NA,NA,NA,NA,14.06133504,128.42
 720575941434775438,NA,TPMN2,TPMN2,sensory,taste_peg_tactile_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,82,7.908217530424747e-4,NA,NA,NA,NA,NA,NA,20.52508032,198.94
-720575941611267686,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,16,2.6600531833299786e-4,NA,NA,NA,NA,NA,NA,12.99222144,227.75
+720575941611267686,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,16,2.6600531833299786e-4,NA,NA,NA,NA,NA,NA,12.99222144,227.75
 720575941545463401,NA,SNta23,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,185,0.0015911200901537403,NA,NA,NA,NA,NA,NA,23.67539712,258.34
 720575941452426921,NA,TPMN2,TPMN2,sensory,taste_peg_tactile_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,43,3.9672209617163176e-4,NA,NA,NA,NA,NA,NA,23.05613952,247.13
 720575941523188043,NA,TPMN2,TPMN2,sensory,taste_peg_tactile_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,129,5.492076674748503e-4,NA,NA,NA,NA,NA,NA,53.32015872,423.36
@@ -31212,7 +31212,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941519882862,NA,BM_Hau,BM_Hau,sensory,bristle_neuron,afferent,left,central_brain,NA,serotonin,NA,TRUE,1422,0.015977934514186224,NA,NA,NA,NA,NA,NA,25.9370496,251.75
 720575941392897796,NA,ORN_VL1,ORN_VL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,144,0.0013591598739961179,NA,NA,NA,NA,NA,NA,21.47773824,210.97
 720575941461959620,NA,ORN_VA1v,ORN_VA1v,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,783,0.004859941042321024,NA,NA,NA,NA,NA,NA,33.42025728,295.73
-720575941465864278,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,28,1.885569196515055e-4,NA,NA,NA,NA,NA,NA,26.75987712,146.89
+720575941465864278,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,28,1.885569196515055e-4,NA,NA,NA,NA,NA,NA,26.75987712,146.89
 720575941476226846,NA,sensory_fragment,NA,sensory,NA,afferent,left,central_brain,NA,NA,NA,FALSE,1,1.4689320863732068e-4,NA,NA,NA,NA,NA,NA,0.94109184,19.74
 720575941563219858,NA,sensory_fragment,NA,sensory,NA,afferent,left,central_brain,NA,NA,NA,FALSE,9,7.630332817163759e-4,NA,NA,NA,NA,NA,NA,2.5665984,24.73
 720575941566957154,NA,JO-E,JO-EVL,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,113,5.714812973816037e-4,NA,NA,NA,NA,NA,NA,38.7036288,245.25
@@ -31349,7 +31349,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941610893386,NA,ORN_D,ORN_D,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,669,0.00224699463322782,NA,NA,NA,NA,NA,NA,62.88079104,497.07
 720575941658121296,NA,SNta30,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,110,8.078854597948113e-4,NA,NA,NA,NA,NA,NA,25.92367488,204.76
 720575941638982773,NA,LgLG7,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,58,6.80736125468904e-4,NA,NA,NA,NA,NA,NA,16.83824256,170.28
-720575941515086585,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,8,1.5005057260039493e-4,NA,NA,NA,NA,NA,NA,12.43740672,227.24
+720575941515086585,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,8,1.5005057260039493e-4,NA,NA,NA,NA,NA,NA,12.43740672,227.24
 720575941506184101,NA,BM_vOcci_vPoOr,BM_vOcci_vPoOr,sensory,bristle_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,38,0.0012992821998338623,NA,NA,NA,NA,NA,NA,5.94937728,54.74
 720575941566198679,NA,JO-A,JO-A,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,337,5.121858877810214e-4,NA,NA,NA,NA,NA,NA,156.52067328,314.63
 720575941436428576,NA,aPhM5,aPhM5,sensory,internal_sensillum_tactile_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,76,2.4179544929718122e-4,NA,NA,NA,NA,NA,NA,61.46021376,393.47
@@ -31550,7 +31550,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941652750609,NA,ORN_VM1,ORN_VM1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,302,0.002189421169890778,NA,NA,NA,NA,NA,NA,30.51765504,399.59
 720575941549093236,NA,ORN_VM6m,ORN_VM6m,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,452,0.00421007132051005,NA,NA,NA,NA,NA,NA,25.318944,339.03
 720575941478027427,NA,SNpp51,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,173,5.764992433567335e-4,NA,NA,NA,NA,NA,NA,60.04795392,277.79
-720575941572581960,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,15,1.8187788606995408e-4,NA,NA,NA,NA,NA,NA,18.55838592,204.34
+720575941572581960,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,15,1.8187788606995408e-4,NA,NA,NA,NA,NA,NA,18.55838592,204.34
 720575941482830589,NA,ORN_VC5,ORN_VC5,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,318,0.002838469897443247,NA,NA,NA,NA,NA,NA,25.96238208,329.24
 720575941409103407,NA,ORN_V,ORN_V,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,479,0.0027345988138910175,NA,NA,NA,NA,NA,NA,40.25219328,244.97
 720575941498698619,NA,ORN_V,ORN_V,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,420,0.0027319087317288267,NA,NA,NA,NA,NA,NA,36.62740224,240.11
@@ -32010,7 +32010,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941644720741,NA,ORN_VC5,ORN_VC5,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,167,0.001253245566068594,NA,NA,NA,NA,NA,NA,27.78781824,270.92
 720575941667438835,NA,SNpp59,NA,sensory,chordotonal_organ_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,460,8.390625232650584e-4,NA,NA,NA,NA,NA,NA,109.86432768,671.83
 720575941352825904,NA,ORN_VA6,ORN_VA6,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,679,0.002660218422616305,NA,NA,NA,NA,NA,NA,54.3820608,468.1
-720575941482445242,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,217,8.357631539509043e-5,NA,NA,NA,NA,NA,NA,511.79284224,373.98
+720575941482445242,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,217,8.357631539509043e-5,NA,NA,NA,NA,NA,NA,511.79284224,373.98
 720575941435848846,NA,ORN_VM6l,ORN_VM6l,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,299,0.0024189849524582354,NA,NA,NA,NA,NA,NA,26.1213696,307.36
 720575941482561533,NA,SNabg13,NA,sensory,multidendritic_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,1093,0.0020853290096645768,NA,NA,NA,NA,NA,NA,117.04904064,645.89
 720575941583573599,NA,SNpp50,NA,sensory,chordotonal_organ_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,183,0.0012555115214328422,NA,NA,NA,NA,NA,NA,27.78354432,372.66
@@ -32118,7 +32118,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941488897742,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,left,central_brain,NA,gaba,NA,FALSE,46,0.001539179014963814,NA,NA,NA,NA,NA,NA,6.00257664,108.84
 720575941606689901,NA,WG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,214,0.0012990025054324186,NA,NA,NA,NA,NA,NA,34.71956352,343.87
 720575941487859718,NA,SNta21,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,226,6.162773314857219e-4,NA,NA,NA,NA,NA,NA,72.36014976,376.25
-720575941489031221,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,51,1.8331981399628808e-4,NA,NA,NA,NA,NA,NA,57.68803584,317.51
+720575941489031221,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,51,1.8331981399628808e-4,NA,NA,NA,NA,NA,NA,57.68803584,317.51
 720575941564156416,NA,JO-mz,JO-mz,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,66,4.547289454215314e-4,NA,NA,NA,NA,NA,NA,29.33650944,221.1
 720575941489088460,NA,sensory_fragment,NA,sensory,NA,afferent,right,central_brain,NA,NA,NA,FALSE,4,3.8030931824550634e-4,NA,NA,NA,NA,NA,NA,1.72659456,16.08
 720575941489091815,NA,SNta09,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,140,3.724671187921694e-4,NA,NA,NA,NA,NA,NA,74.19844224,480.45
@@ -32303,7 +32303,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941626259564,NA,ORN_VA5,ORN_DM5,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,335,0.0027517731554397556,NA,NA,NA,NA,NA,NA,27.80182656,236.76
 720575941535342570,NA,ORN_DM6,ORN_DM6,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,425,0.0026972050838566532,NA,NA,NA,NA,NA,NA,35.18095104,350.44
 720575941552797319,NA,ORN_DC3,ORN_DM6,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,341,0.002217109114193006,NA,NA,NA,NA,NA,NA,29.55979008,258.58
-720575941494533248,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,20,1.6567904841421815e-4,NA,NA,NA,NA,NA,NA,24.68386944,307.88
+720575941494533248,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,20,1.6567904841421815e-4,NA,NA,NA,NA,NA,NA,24.68386944,307.88
 720575941540434069,NA,ORN_DC3,ORN_DC3,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,420,0.002334351651467689,NA,NA,NA,NA,NA,NA,34.45115904,370.95
 720575941515928467,NA,ORN_DC3,ORN_DM6,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,355,0.0026532390120118706,NA,NA,NA,NA,NA,NA,28.68234624,313.97
 720575941612205926,NA,ORN_DC1,ORN_DC2,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,812,0.004248504482751282,NA,NA,NA,NA,NA,NA,41.67911808,338.32
@@ -32386,7 +32386,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941527874404,NA,ORN_DM5,ORN_DM5,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,429,0.003138177494632441,NA,NA,NA,NA,NA,NA,28.18532736,321.09
 720575941516317689,NA,ORN_DC1,ORN_DC1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,720,0.0035118403815709584,NA,NA,NA,NA,NA,NA,45.89511552,391.75
 720575941533109635,NA,SNta03,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,328,0.0014453898645835767,NA,NA,NA,NA,NA,NA,45.85237632,312.52
-720575941495765371,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,octopamine,NA,FALSE,401,0.0011217196376797124,NA,NA,NA,NA,NA,NA,97.49259648,291.22
+720575941495765371,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,octopamine,NA,NA,401,0.0011217196376797124,NA,NA,NA,NA,NA,NA,97.49259648,291.22
 720575941543955229,NA,SNabg06,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,368,0.0012928560462756777,NA,NA,NA,NA,NA,NA,54.85306752,364.63
 720575941563223954,NA,anterior_dorsal_mesothoracic_nerve,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,23,1.1081793186989973e-4,NA,NA,NA,NA,NA,NA,36.17609472,266.61
 720575941505630117,NA,ORN_VA3,ORN_VA3,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,816,0.002808317817061121,NA,NA,NA,NA,NA,NA,61.01053056,631.98
@@ -32836,8 +32836,8 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941559561587,NA,SNpp60,NA,sensory,chordotonal_organ_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,472,7.90294485285605e-4,NA,NA,NA,NA,NA,NA,121.39596288,733.19
 720575941691777176,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,134,7.473770908126182e-4,NA,NA,NA,NA,NA,NA,36.56178432,176.97
 720575941535378666,NA,ORN_DL4,auto:v2LN36,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,364,0.00418676851937704,NA,NA,NA,NA,NA,NA,19.2579264,227.56
-720575941508685522,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,39,2.188708316998336e-4,NA,NA,NA,NA,NA,NA,37.05418368,264.43
-720575941508778450,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,8,1.69213281059166e-4,NA,NA,NA,NA,NA,NA,8.44189056,182.95
+720575941508685522,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,39,2.188708316998336e-4,NA,NA,NA,NA,NA,NA,37.05418368,264.43
+720575941508778450,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,8,1.69213281059166e-4,NA,NA,NA,NA,NA,NA,8.44189056,182.95
 720575941512794834,NA,PhG13,PhG13,sensory,internal_taste_sensillum_gustatory_neuron,afferent,right,central_brain,NA,acetylcholine,NA,TRUE,3690,0.006922690576213136,NA,NA,NA,NA,NA,NA,146.40522624,802.38
 720575941508859346,NA,unknown_antennal_sensory,NA,sensory,NA,afferent,right,central_brain,NA,NA,NA,FALSE,20,0.0025075287321000552,NA,NA,NA,NA,NA,NA,1.8744192,14.7
 720575941631143660,NA,LgLG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,140,0.001407993209345742,NA,NA,NA,NA,NA,NA,17.69735808,297.46
@@ -32887,7 +32887,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941502741483,NA,ORN_VL2a,ORN_DL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,234,0.00271054684003938,NA,NA,NA,NA,NA,NA,18.92128896,221.2
 720575941544489245,NA,SNta04,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,300,0.0020813161224404937,NA,NA,NA,NA,NA,NA,31.02898176,210.86
 720575941400803875,NA,SNta44,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,197,0.0013967926119902868,NA,NA,NA,NA,NA,NA,29.04757632,242.46
-720575941505428901,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,15,2.1140454094017766e-4,NA,NA,NA,NA,NA,NA,15.69389184,256.75
+720575941505428901,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,15,2.1140454094017766e-4,NA,NA,NA,NA,NA,NA,15.69389184,256.75
 720575941559236078,NA,SNch07,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,112,7.086057058815345e-4,NA,NA,NA,NA,NA,NA,32.28695424,279.8
 720575941522247671,NA,SNta45,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,59,7.917859447652773e-4,NA,NA,NA,NA,NA,NA,13.9237632,123.13
 720575941455793901,NA,SNta37,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,110,0.0010294420424130121,NA,NA,NA,NA,NA,NA,23.72391936,246.72
@@ -33141,7 +33141,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941671605927,NA,ORN_VL1,ORN_VL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,151,0.0015209579302032574,NA,NA,NA,NA,NA,NA,20.65477248,204.51
 720575941573371208,NA,SNpp52,NA,sensory,hair_plate_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,688,6.589482062024071e-4,NA,NA,NA,NA,NA,NA,196.67706624,1019.61
 720575941516925550,NA,SNpp47,NA,sensory,chordotonal_organ_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,97,4.4050783444999557e-4,NA,NA,NA,NA,NA,NA,44.40547584,346.3
-720575941465870678,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,5,1.0672314784029292e-4,NA,NA,NA,NA,NA,NA,8.41954176,184.03
+720575941465870678,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,5,1.0672314784029292e-4,NA,NA,NA,NA,NA,NA,8.41954176,184.03
 720575941450095453,NA,ORN_VL1,ORN_VL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,94,0.0010471132053375218,NA,NA,NA,NA,NA,NA,18.39480192,140.83
 720575941688066799,NA,ORN_VL1,ORN_VL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,109,0.001125688527934562,NA,NA,NA,NA,NA,NA,18.97334784,157.05
 720575941533541507,NA,ORN_VL1,ORN_VL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,144,0.0013686784399102986,NA,NA,NA,NA,NA,NA,21.48829056,182.92
@@ -33441,7 +33441,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941549804916,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,left,central_brain,NA,gaba,NA,FALSE,45,0.0018925994853931875,NA,NA,NA,NA,NA,NA,5.11296768,68.51
 720575941515101177,NA,BM_Fr,BM_Fr,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,282,0.00100896953682271,NA,NA,NA,NA,NA,NA,52.94336256,344.65
 720575941449908317,NA,ENS3,ENS3,sensory,internal_taste_sensillum_gustatory_neuron,afferent,left,central_brain,NA,serotonin,NA,FALSE,380,0.002277381011836388,NA,NA,NA,NA,NA,NA,33.4464192,272.73
-720575941524619289,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,26,2.8346382626591064e-4,NA,NA,NA,NA,NA,NA,18.12548736,205.73
+720575941524619289,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,26,2.8346382626591064e-4,NA,NA,NA,NA,NA,NA,18.12548736,205.73
 720575941555743898,NA,ORN_DA1,ORN_DA1,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,219,0.002132653326741433,NA,NA,NA,NA,NA,NA,22.136256,258.61
 720575941689900918,NA,SNta02,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,159,7.245321401770121e-4,NA,NA,NA,NA,NA,NA,43.58166912,451.44
 720575941527698532,NA,SNta33,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,136,6.781930011562675e-4,NA,NA,NA,NA,NA,NA,46.91620224,400.91
@@ -33869,7 +33869,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941514149187,NA,SNta24,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,119,9.140168034919323e-4,NA,NA,NA,NA,NA,NA,24.93013248,237.02
 720575941533225767,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,151,0.003355642656411773,NA,NA,NA,NA,NA,NA,11.21568768,101.99
 720575941533226724,NA,SNpp19,NA,sensory,hair_plate_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,3016,0.001910179229790849,NA,NA,NA,NA,NA,NA,291.08489472,1020.55
-720575941533239562,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,39,2.2333242672557767e-4,NA,NA,NA,NA,NA,NA,35.28229248,251.43
+720575941533239562,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,39,2.2333242672557767e-4,NA,NA,NA,NA,NA,NA,35.28229248,251.43
 720575941534448216,NA,LgLG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,120,0.0011144418245889205,NA,NA,NA,NA,NA,NA,20.09515392,181.7
 720575941533301514,NA,SNta32,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,131,0.001442455756723544,NA,NA,NA,NA,NA,NA,19.03953024,176.32
 720575941615009945,NA,SNpp52,NA,sensory,hair_plate_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,336,8.204962697428188e-4,NA,NA,NA,NA,NA,NA,86.95147392,954.82
@@ -34293,7 +34293,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941545919412,NA,SNta09,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,140,3.710419387700576e-4,NA,NA,NA,NA,NA,NA,80.41355136,517.96
 720575941583543135,NA,BM_FrOr,BM_FrOr,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,131,6.462460847217838e-4,NA,NA,NA,NA,NA,NA,40.60768896,235.46
 720575941479670914,NA,SNta40,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,201,0.001520519956767476,NA,NA,NA,NA,NA,NA,25.28229888,259.61
-720575941415718940,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,14,2.3019987061759096e-4,NA,NA,NA,NA,NA,NA,13.7119104,132.9
+720575941415718940,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,14,2.3019987061759096e-4,NA,NA,NA,NA,NA,NA,13.7119104,132.9
 720575941507434274,NA,SNta38,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,23,2.946694457411858e-4,NA,NA,NA,NA,NA,NA,14.38683264,147.64
 720575941612518108,NA,SNta32,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,83,8.87225366909134e-4,NA,NA,NA,NA,NA,NA,18.76231296,209.11
 720575941570239476,NA,LgLG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,64,0.0011437987689623418,NA,NA,NA,NA,NA,NA,11.884608,173.3
@@ -34992,7 +34992,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941594346277,NA,SNta39,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,87,0.0011505282004962796,NA,NA,NA,NA,NA,NA,15.13934208,169.1
 720575941563294110,NA,SNta38,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,62,6.092139082849349e-4,NA,NA,NA,NA,NA,NA,18.47469312,149.74
 720575941507335458,NA,SNta38,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,gaba,NA,FALSE,72,8.289438781310395e-4,NA,NA,NA,NA,NA,NA,17.02407168,200.23
-720575941411767407,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,20,1.6515800582438573e-4,NA,NA,NA,NA,NA,NA,24.69199104,144.52
+720575941411767407,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,20,1.6515800582438573e-4,NA,NA,NA,NA,NA,NA,24.69199104,144.52
 720575941722278202,NA,SNch10,NA,sensory,taste_bristle_tactile_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,263,0.0032188817674906095,NA,NA,NA,NA,NA,NA,15.76139904,194.58
 720575941458879984,NA,SNpp34,NA,sensory,orphan_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,334,3.119853281698206e-4,NA,NA,NA,NA,NA,NA,227.16145152000001,327.1
 720575941614451609,NA,ORN_DL5,ORN_DL1,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,484,0.0033582149737891483,NA,NA,NA,NA,NA,NA,32.13936,300.65
@@ -35080,7 +35080,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941441306453,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,60,6.249772941945796e-4,NA,NA,NA,NA,NA,NA,20.29436928,148.07
 720575941501140875,NA,sensory_fragment,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,33,0.00927157143117361,NA,NA,NA,NA,NA,NA,1.26487296,10.01
 720575941646336968,NA,SNabg29,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,390,0.002835280412634346,NA,NA,NA,NA,NA,NA,28.78699392,264.26
-720575941567077882,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,18,1.5778752377455002e-4,NA,NA,NA,NA,NA,NA,20.29666176,159.51
+720575941567077882,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,18,1.5778752377455002e-4,NA,NA,NA,NA,NA,NA,20.29666176,159.51
 720575941567101042,NA,anterior_dorsal_mesothoracic_nerve_sensory,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,25,2.2490426541708723e-4,NA,NA,NA,NA,NA,NA,22.9985856,188.16
 720575941461390480,NA,SNabg27,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,149,0.0010658906971717673,NA,NA,NA,NA,NA,NA,28.7813376,317.48
 720575941572517192,NA,SNta30,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,54,4.776654693035005e-4,NA,NA,NA,NA,NA,NA,20.40323328,148.7
@@ -35264,7 +35264,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941405810544,NA,JO-E,JO-E,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,95,5.249758433810864e-4,NA,NA,NA,NA,NA,NA,34.27632,179.46
 720575941571890077,NA,WG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,154,0.001151552659482755,NA,NA,NA,NA,NA,NA,27.66074112,227.79
 720575941571900936,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,157,0.0025347860786286824,NA,NA,NA,NA,NA,NA,13.2797952,183.71
-720575941571909627,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,19,1.4853177739290299e-4,NA,NA,NA,NA,NA,NA,28.77444864,264.94
+720575941571909627,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,19,1.4853177739290299e-4,NA,NA,NA,NA,NA,NA,28.77444864,264.94
 720575941571926344,NA,WG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,303,0.0016801296664777892,NA,NA,NA,NA,NA,NA,38.46560256,312.77
 720575941571934024,NA,BM_Fr,BM_Fr,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,467,0.0013483304381519457,NA,NA,NA,NA,NA,NA,70.64096256,389.79
 720575941470305655,NA,BM_MaPa,BM_MaPa,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,339,0.0018546137402965465,NA,NA,NA,NA,NA,NA,39.64823424,278.1
@@ -35721,7 +35721,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941612454364,NA,LgLG6,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,92,9.585274446301363e-4,NA,NA,NA,NA,NA,NA,17.1983808,208.97
 720575941583223391,NA,SNta29,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,270,0.0020351838614883645,NA,NA,NA,NA,NA,NA,27.84927744,250.47
 720575941461358992,NA,SNta29,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,134,0.0011579064328666798,NA,NA,NA,NA,NA,NA,21.66890112,276.58
-720575941639606815,NA,ventral_cervical_nerve_cut,NA,sensory,NA,afferent,left,central_brain,NA,NA,NA,TRUE,3794,0.07706669219562051,NA,NA,NA,NA,NA,NA,29.72248704,154.46
+720575941639606815,NA,ventral_cervical_nerve_cut,NA,sensory,NA,afferent,left,central_brain,NA,NA,NA,NA,3794,0.07706669219562051,NA,NA,NA,NA,NA,NA,29.72248704,154.46
 720575941530941131,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,206,0.004231409678794907,NA,NA,NA,NA,NA,NA,11.94087168,137.24
 720575941583316358,NA,SNpp52,NA,sensory,hair_plate_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,190,4.4384272673425834e-4,NA,NA,NA,NA,NA,NA,87.67646208,712.24
 720575941583333766,NA,SNta41,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,322,0.002575739214460813,NA,NA,NA,NA,NA,NA,25.38145152,221.85
@@ -36297,7 +36297,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941442476495,NA,ORN_VC2,ORN_VC2,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,11,7.791729944411778e-4,NA,NA,NA,NA,NA,NA,3.19353984,69.96
 720575941580938229,72972732584691180,NA,NA,central_brain_intrinsic,NA,intrinsic,right,central_brain,NA,NA,NA,NA,1769,0.0030852125687662294,2205,0.005639786020027335,0.558594,whole,0.0031503506320711494,94.13259264,127.79784576,158.45
 720575941625598363,73043101395977682,NA,NA,central_brain_intrinsic,NA,intrinsic,right,central_brain,NA,NA,NA,NA,799,0.003452126417182976,868,0.00655380344979256,0.824219,whole,0.005401769325584575,31.01036544,49.96266624,97.44
-720575941596168128,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,11,1.9624511112995764e-4,NA,NA,NA,NA,NA,NA,11.68171776,228.4
+720575941596168128,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,11,1.9624511112995764e-4,NA,NA,NA,NA,NA,NA,11.68171776,228.4
 720575941505106994,NA,BM_Ant,BM_Ant,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,235,9.634815468258288e-4,NA,NA,NA,NA,NA,NA,51.55702272,329.08
 720575941605177017,NA,JO-F,NA,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,671,0.0010288909256629178,NA,NA,NA,NA,NA,NA,140.38199424,670.56
 720575941575982493,NA,ORN_VM5d,ORN_VM5d,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,482,0.0026672082399249648,NA,NA,NA,NA,NA,NA,38.34517248,421.04
@@ -36475,7 +36475,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941477649258,NA,SNta09,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,253,8.716211314342603e-4,NA,NA,NA,NA,NA,NA,54.94203648,461.23
 720575941510311634,NA,SNta44,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,134,0.0013322870211801168,NA,NA,NA,NA,NA,NA,20.93386752,209.04
 720575941605080034,NA,SNta44,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,148,0.0010397233794426763,NA,NA,NA,NA,NA,NA,25.96013568,268.73
-720575941545582185,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,734,0.0031955131636771552,NA,NA,NA,NA,NA,NA,80.26654464,221.43
+720575941545582185,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,734,0.0031955131636771552,NA,NA,NA,NA,NA,NA,80.26654464,221.43
 720575941657782808,NA,SNta45,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,89,9.719047645834152e-4,NA,NA,NA,NA,NA,NA,18.43143552,139.14
 720575941605121574,NA,SNta30,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,102,7.670060697059567e-4,NA,NA,NA,NA,NA,NA,26.91483264,160.84
 720575941506006807,NA,SNta44,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,114,0.0010053879125891483,NA,NA,NA,NA,NA,NA,22.88215296,235.16
@@ -36576,7 +36576,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941415716636,NA,JO-mz,JO-mz,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,149,0.0010373900736672754,NA,NA,NA,NA,NA,NA,23.808672,168.32
 720575941630735586,72831788468143192,CB2034,CB2034,central_brain_intrinsic,NA,intrinsic,right,central_brain,WEDd1,acetylcholine,NA,FALSE,965,0.0013051554746563523,500,0.004405797485811277,0.519531,whole,0.0022889483736010185,27.79987968,156.33558144,674.18
 720575941625313162,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,247,0.003700966895251184,NA,NA,NA,NA,NA,NA,14.68571904,150.54
-720575941609920998,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,24,1.9356838021427697e-4,NA,NA,NA,NA,NA,NA,25.05533184,232.89
+720575941609920998,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,24,1.9356838021427697e-4,NA,NA,NA,NA,NA,NA,25.05533184,232.89
 720575941609969226,NA,SNpp53,NA,sensory,campaniform_sensillum_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,654,2.2001733620732525e-4,NA,NA,NA,NA,NA,NA,620.35547904,1513.09
 720575941609977065,NA,LgLG2,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,204,0.0020521302157086047,NA,NA,NA,NA,NA,NA,19.61419392,211.33
 720575941595923333,NA,claw_tpGRN,claw_tpGRN,sensory,taste_peg_gustatory_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,699,0.006645256904844938,NA,NA,NA,NA,NA,NA,23.42049408,174.02
@@ -36703,7 +36703,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941505296293,NA,SNta24,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,133,4.884331037103076e-4,NA,NA,NA,NA,NA,NA,47.78447616,318.17
 720575941613431036,NA,SNta24,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,86,6.145346800742427e-4,NA,NA,NA,NA,NA,NA,27.72517248,268.69
 720575941612441820,NA,sensory_fragment,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,serotonin,NA,FALSE,15,0.001412687235392814,NA,NA,NA,NA,NA,NA,2.65026816,27.27
-720575941631211244,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,FALSE,35,0.001516920397796268,NA,NA,NA,NA,NA,NA,5.90079744,67.32
+720575941631211244,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,NA,35,0.001516920397796268,NA,NA,NA,NA,NA,NA,5.90079744,67.32
 720575941613588818,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,123,0.0021009233372144636,NA,NA,NA,NA,NA,NA,9.91381248,57.25
 720575941613589330,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,103,0.002037364275922569,NA,NA,NA,NA,NA,NA,10.05911424,36.13
 720575941442638683,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,96,0.0015656414191887115,NA,NA,NA,NA,NA,NA,12.71463552,79.95
@@ -36714,7 +36714,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941559233518,NA,sensory_fragment,NA,sensory,NA,afferent,right,central_brain,NA,NA,NA,FALSE,3,0.0010848643919510062,NA,NA,NA,NA,NA,NA,0.658368,10.39
 720575941452379817,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,8,7.218090266549637e-4,NA,NA,NA,NA,NA,NA,1.99498752,29.56
 720575941540195989,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,210,0.001114094116460997,NA,NA,NA,NA,NA,NA,40.45101696,163.51
-720575941563642112,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,FALSE,3125,0.025741371915675913,NA,NA,NA,NA,NA,NA,34.89111936,138.23
+720575941563642112,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,right,ventral_nerve_cord,NA,NA,NA,NA,3125,0.025741371915675913,NA,NA,NA,NA,NA,NA,34.89111936,138.23
 720575941539477965,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,103,8.654806924193997e-4,NA,NA,NA,NA,NA,NA,26.44800768,109.72
 720575941467826518,NA,SNabg26,NA,sensory,orphan_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,219,0.0010594427491845383,NA,NA,NA,NA,NA,NA,47.31121152,267.35
 720575941520210604,NA,SNta21,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,75,3.171906710151787e-4,NA,NA,NA,NA,NA,NA,44.417952,352.24
@@ -37580,7 +37580,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941531574501,NA,SNta29,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,108,9.81772064285232e-4,NA,NA,NA,NA,NA,NA,21.83675904,214.34
 720575941574097054,NA,BM_Hau,BM_Hau,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,TRUE,639,0.001361514485322654,NA,NA,NA,NA,NA,NA,99.5879232,449.79
 720575941554269953,NA,LgLG1a,NA,sensory,taste_bristle_gustatory_neuron,afferent,right,ventral_nerve_cord,NA,glutamate,NA,FALSE,114,6.61675804006375e-4,NA,NA,NA,NA,NA,NA,31.14709632,283.87
-720575941625056155,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,20,1.5561653552354562e-4,NA,NA,NA,NA,NA,NA,25.46567424,247.48
+720575941625056155,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,20,1.5561653552354562e-4,NA,NA,NA,NA,NA,NA,25.46567424,247.48
 720575941604034238,NA,SNabg21,NA,sensory,multidendritic_neuron,afferent,left,ventral_nerve_cord,NA,serotonin,NA,TRUE,3680,0.013365700451384434,NA,NA,NA,NA,NA,NA,61.78240512,414.28
 720575941544706077,NA,JO-E,JO-E,sensory,chordotonal_organ_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,121,7.229246769890025e-4,NA,NA,NA,NA,NA,NA,32.10956928,223.37
 720575941595691653,NA,SNta36,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,140,8.180573468905015e-4,NA,NA,NA,NA,NA,NA,33.3605952,358.68
@@ -37636,7 +37636,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941657871696,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,134,0.002816144546347781,NA,NA,NA,NA,NA,NA,10.24720128,98.1
 720575941659764280,NA,LgLG3,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,49,3.374834607860918e-4,NA,NA,NA,NA,NA,NA,29.66332032,210.21
 720575941470797175,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,glutamate,NA,FALSE,218,0.004082795993455682,NA,NA,NA,NA,NA,NA,12.44888064,161.08
-720575941660215608,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,25,2.275997484829898e-4,NA,NA,NA,NA,NA,NA,20.90406528,278.96
+720575941660215608,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,25,2.275997484829898e-4,NA,NA,NA,NA,NA,NA,20.90406528,278.96
 720575941536706787,NA,SNta24,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,91,7.978165022044929e-4,NA,NA,NA,NA,NA,NA,22.7709504,233.06
 720575941568940276,NA,SNta29,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,103,7.945418025083145e-4,NA,NA,NA,NA,NA,NA,29.49080832,261.26
 720575941575774824,NA,SNabg31,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,80,0.0011032982052296516,NA,NA,NA,NA,NA,NA,12.8116224,270.72
@@ -37814,7 +37814,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941392561558,NA,SNta44,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,155,0.0013993284055349364,NA,NA,NA,NA,NA,NA,22.1619456,198.99
 720575941680142269,NA,SNta44,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,274,0.0011209687599959377,NA,NA,NA,NA,NA,NA,48.54772224,250.23
 720575941461600912,NA,SNta44,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,133,0.0014274158728404857,NA,NA,NA,NA,NA,NA,19.18364544,203.69
-720575941680355567,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,22,2.612540487059509e-4,NA,NA,NA,NA,NA,NA,15.74191872,157.66
+720575941680355567,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,22,2.612540487059509e-4,NA,NA,NA,NA,NA,NA,15.74191872,157.66
 720575941481109699,NA,SNta27,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,112,0.0012832193494922391,NA,NA,NA,NA,NA,NA,16.77879936,185.4
 720575941683879576,NA,SNta39,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,95,9.657663458056132e-4,NA,NA,NA,NA,NA,NA,19.18078848,196.05
 720575941450199886,NA,LgLG4,NA,sensory,taste_bristle_gustatory_neuron,afferent,left,ventral_nerve_cord,NA,glutamate,NA,FALSE,52,0.0010450584649205172,NA,NA,NA,NA,NA,NA,10.85795712,145.12
@@ -37857,7 +37857,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941515906195,NA,ORN_VL2p,ORN_VL2p,sensory,olfactory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,468,0.002060676045429496,NA,NA,NA,NA,NA,NA,52.59446784,575.66
 720575941685977718,NA,SNta09,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,166,4.2480691127566274e-4,NA,NA,NA,NA,NA,NA,73.7343936,458.85
 720575941434973326,NA,SNta19,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,56,7.225892634170345e-4,NA,NA,NA,NA,NA,NA,15.59192832,152.46
-720575941530436299,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,5,1.9112304253726458e-4,NA,NA,NA,NA,NA,NA,6.50973312,120.71
+720575941530436299,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,5,1.9112304253726458e-4,NA,NA,NA,NA,NA,NA,6.50973312,120.71
 720575941426847316,NA,TRN_VP1m,TRN_VP1m,sensory,thermosensory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,1146,0.0040345802123282915,NA,NA,NA,NA,NA,NA,72.61353216,446.53
 720575941731745323,NA,HRN_VP1d,HRN_VP1d,sensory,hygrosensory_receptor_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,514,0.002372631813088666,NA,NA,NA,NA,NA,NA,45.67929984,475.93
 720575941619811455,NA,JO-C,JO-C,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,37,5.709389422847118e-4,NA,NA,NA,NA,NA,NA,13.01435136,141.99
@@ -37887,8 +37887,8 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941437490450,NA,BM_InOm,BM_InOm,sensory,bristle_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,287,0.004569301936489189,NA,NA,NA,NA,NA,NA,13.44037248,155.96
 720575941688339864,NA,ORN_VM7v,ORN_VM7v,sensory,olfactory_receptor_neuron,afferent,right,central_brain,NA,acetylcholine,NA,FALSE,848,0.002934580706298036,NA,NA,NA,NA,NA,NA,65.93836032,558.96
 720575941642629989,NA,SNta30,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,63,6.475668114604516e-4,NA,NA,NA,NA,NA,NA,17.11366272,143.53
-720575941535110666,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,31,1.80986634755924e-4,NA,NA,NA,NA,NA,NA,34.43524992,253.4
-720575941688501400,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,33,1.6346773322292192e-4,NA,NA,NA,NA,NA,NA,40.73317632,272.76
+720575941535110666,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,31,1.80986634755924e-4,NA,NA,NA,NA,NA,NA,34.43524992,253.4
+720575941688501400,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,33,1.6346773322292192e-4,NA,NA,NA,NA,NA,NA,40.73317632,272.76
 720575941661600056,NA,SNta14,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,523,8.265279650537801e-4,NA,NA,NA,NA,NA,NA,118.65268224,704.93
 720575941507528577,NA,SNta43,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,217,9.091570144912482e-4,NA,NA,NA,NA,NA,NA,55.44864,293.63
 720575941689290715,NA,SNta38,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,383,0.0021202085577431374,NA,NA,NA,NA,NA,NA,36.45830016,189.94
@@ -90119,7 +90119,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941613286246,NA,CS,NA,sensory,orphan_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,115,2.601939365979807e-4,NA,NA,NA,NA,NA,NA,91.29436416,431.95
 720575941448712629,73325538646687748,NA,NA,NA,NA,NA,left,ventral_nerve_cord,NA,octopamine,NA,NA,2677,0.005222391727321618,3158,0.007061814734701543,0.851562,whole,0.006013573079111916,113.84414208,125.91196416,55.81
 720575941448714165,73325538512470806,NA,NA,NA,NA,NA,left,ventral_nerve_cord,NA,NA,NA,NA,723,0.004113234299066655,NA,NA,NA,NA,NA,NA,39.2436288,5.63
-720575941448785589,NA,ventral_cervical_nerve_cut,NA,sensory_ascending,NA,afferent,left,central_brain,NA,NA,NA,TRUE,2691,0.09803377081763849,NA,NA,NA,NA,NA,NA,17.63127936,186.16
+720575941448785589,NA,ventral_cervical_nerve_cut,NA,sensory_ascending,NA,afferent,left,central_brain,NA,NA,NA,NA,2691,0.09803377081763849,NA,NA,NA,NA,NA,NA,17.63127936,186.16
 720575941480641615,72268975819457633,Mi9,Mi9,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,821,0.0031447302341577866,284,0.009981073257626363,0.75,soma,0.007485804943219772,8.2778112,58.51709568,381.96
 720575941449461838,72198607075279890,Mi4,auto:Mi9,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,gaba,NA,FALSE,740,0.0026587855087097777,227,0.006688023302175165,0.815385,soma,0.005453313880244097,8.32131072,64.61945856,363.39
 720575941515135820,72479944881473586,Mi13,auto:Mi15,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,263,0.0014078394427919677,126,0.00508006727113191,0.327273,soma,0.0016625688560251534,6.3019008,42.44393088,223.78
@@ -90628,7 +90628,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941462376915,NA,Mi4,Mi4,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,gaba,NA,FALSE,452,0.0021175081640500185,NA,NA,NA,NA,NA,NA,51.05230848,445.83
 720575941439697964,NA,Mi1,auto:Mi13,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,acetylcholine,NA,FALSE,478,0.0018737248164051893,NA,NA,NA,NA,NA,NA,49.17315456,367.92
 720575941500322889,72761626352157016,"FB8A,FB8H","FB8A,FB8H",central_brain_intrinsic,central_complex_input_neuron,intrinsic,right,central_brain,DL1_dorsal,glutamate,NA,FALSE,4573,0.005833383001756183,1344,0.011268531595021601,0.567568,soma,0.00639565794032322,26.49434112,149.60007936,1043.38
-720575941541538140,NA,ventral_cervical_nerve_cut,NA,sensory_ascending,NA,afferent,left,central_brain,NA,NA,NA,TRUE,422,0.02236006112562933,NA,NA,NA,NA,NA,NA,15.96669696,153.76
+720575941541538140,NA,ventral_cervical_nerve_cut,NA,sensory_ascending,NA,afferent,left,central_brain,NA,NA,NA,NA,422,0.02236006112562933,NA,NA,NA,NA,NA,NA,15.96669696,153.76
 720575941537176330,72409712636723406,Mi4,Mi4,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,gaba,NA,FALSE,454,0.0018817741085772324,81,0.002855509215659895,0.589286,soma,0.0016827116036593568,6.8502528,54.86431104,356.67
 720575941541662749,72409919264916357,T2a,auto:T2a,optic_lobe_intrinsic,transverse_neuron,intrinsic,right,optic_lobe,NA,acetylcholine,NA,FALSE,490,0.0019068459834328648,54,0.001941016708980339,0.666667,soma,0.0012940117863257956,6.24365568,45.92664576,341.28
 720575941496871879,NA,JO-B,JO-B,sensory,chordotonal_organ_neuron,afferent,left,central_brain,NA,acetylcholine,NA,FALSE,312,6.270805586666347e-4,NA,NA,NA,NA,NA,NA,97.87986432,207.13
@@ -90767,7 +90767,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941594708775,72550382546454522,Mi13,auto:Mi15,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,221,0.0012946430027628185,88,0.003840994229016908,0.64557,soma,0.002479630644426445,5.46158592,35.3169792,193.65
 720575941455970355,NA,Mi9,Mi9,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,431,0.002456060769260184,NA,NA,NA,NA,NA,NA,39.46534272,303.84
 720575941507495484,72409781356200400,Mi4,Mi4,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,gaba,NA,FALSE,302,0.0014971766501031204,98,0.0023838610533763764,0.544304,soma,0.0012975451067969751,8.33605632,43.35071616,225.02
-720575941597733312,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,39,1.5959712486525335e-4,NA,NA,NA,NA,NA,NA,54.06413184,222.86
+720575941597733312,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,39,1.5959712486525335e-4,NA,NA,NA,NA,NA,NA,54.06413184,222.86
 720575941441779919,72339550587847067,T2a,auto:Tm1,optic_lobe_intrinsic,transverse_neuron,intrinsic,right,optic_lobe,NA,acetylcholine,NA,FALSE,581,0.0022857137433047597,117,0.0036532494112986643,0.489362,soma,0.001787761438411937,8.37531648,48.54529152,358.16
 720575941603281593,72268976087892365,Mi13,Mi13,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,201,0.0010204059856094403,114,0.004250159880622469,0.292683,soma,0.0012439495443402262,6.91716096,37.78637184,225.51
 720575941607404397,NA,Mi9,auto:Mi4,optic_lobe_intrinsic,medulla_intrinsic,intrinsic,right,optic_lobe,NA,glutamate,NA,FALSE,517,0.0029237094804969855,NA,NA,NA,NA,NA,NA,43.62983424,283.02
@@ -119543,7 +119543,7 @@ root_id,nucleus_id,cell_type,fafb_cell_type,super_class,cell_class,flow,side,reg
 720575941564109154,NA,SNpp35,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,506,7.328262590161615e-4,NA,NA,NA,NA,NA,NA,146.73011328,640.53
 720575941548135048,NA,SNpp34,NA,sensory,chordotonal_organ_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,873,2.741061523743744e-4,NA,NA,NA,NA,NA,NA,638.60806656,571.52
 720575941515127642,NA,SNta04,NA,sensory,bristle_neuron,afferent,left,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,344,9.803221203215915e-4,NA,NA,NA,NA,NA,NA,72.72842112,400.81
-720575941521100023,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,19,1.7747275520172646e-4,NA,NA,NA,NA,NA,NA,21.09619584,172.68
+720575941521100023,NA,anterior_dorsal_mesothoracic_nerve_cut,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,NA,19,1.7747275520172646e-4,NA,NA,NA,NA,NA,NA,21.09619584,172.68
 720575941721764154,NA,anterior_dorsal_mesothoracic_nerve,NA,sensory,NA,afferent,left,ventral_nerve_cord,NA,NA,NA,FALSE,56,1.634896703965946e-4,NA,NA,NA,NA,NA,NA,72.78845184,290.38
 720575941483125245,NA,SNpp29,NA,sensory,chordotonal_organ_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,495,8.405723984263626e-4,NA,NA,NA,NA,NA,NA,111.61308672,758.21
 720575941689437558,NA,SNta14,NA,sensory,bristle_neuron,afferent,right,ventral_nerve_cord,NA,acetylcholine,NA,FALSE,257,5.511347749236293e-4,NA,NA,NA,NA,NA,NA,92.53460736,639.45

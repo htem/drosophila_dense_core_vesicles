@@ -8,11 +8,10 @@
 # its primary neurite and linker, or its soma where those run short, with the surround blurred as in figure
 # 2 (O2 script si_gallery_crops.py). Printed: super class, percentile of the type's soma NP-DCV density and median soma
 # DCV count (afferents: axonal density percentile and median axonal DCV count), known peptides.
-# Which types: the paper's DCV-rich call, dcv_rich_call_types() on banc.dcv (type median of soma NP-DCV density,
-# thr$density_col_banc, above the cut in data/thresholds/peptidergic_threshold.rds; connectivity subtypes pooled)
+# Which types: Table S1's dcv_rich call (R/process/build_supplemental_data.R), the call the paper counts: the type median of soma
+# NP-DCV density (thr$density_col_banc, above the cut in data/thresholds/peptidergic_threshold.rds; connectivity subtypes pooled)
 # for every type with an in-volume soma, and the axonal cut fitted for afferents (data/thresholds/cell_dcv_threshold_banc.rds)
-# for afferent types, whose somata lie outside the volume. So a tile says exactly what the paper's call
-# says, on the basis the paper uses for that type. The call and the printed facts are computed on the laptop
+# for afferent types, whose somata lie outside the volume; placeholder names (a cut nerve, "_cut") are not cell types and get no tile. The call and the printed facts are computed on the laptop
 # (si_gallery_roster()) and written into the roster, so the O2 tile array never recomputes them from its own checkout.
 #
 #   roster:     Rscript -e 'source("R/startup/startup.R"); source("R/startup/load_meta.R"); source("R/figures/si_dcv_rich_gallery.R"); si_gallery_roster()'
@@ -28,6 +27,7 @@ SI_NP      <- Sys.getenv("DCV_SI_NP", "data/si_gallery/si_gallery_np_final_banc.
 SI_CELL_COUNTS <- "data/derived/supplemental_data/supplemental_data_np_banc.csv.gz"   # whole-cell detections per neuron, v888 ids; O2 script supplemental_data_np_counts.py
 SI_NEURONS <- Sys.getenv("DCV_SI_NEURONS", "data/derived/supplemental_information/si2_gallery_neurons.tsv")   # si_gallery_roster(), in page order
 SI_AXON_CUT <- "data/thresholds/cell_dcv_threshold_banc.rds"   # the axonal cut S2 draws; afferents are called on it
+SI_TABLE_S1 <- "manuscript/supplemental_data/supplemental_data_file_1.csv"   # Table S1, whose dcv_rich call picks the types (si_gallery_types())
 
 si_dataset <- function() {
   # out_dir is relative to figures/figure_6/links, so this lands in the gitignored SI_DIR
@@ -42,18 +42,22 @@ si_collapse_types <- function(ct) unique(cell_type_from_connectivity(ct))
 #' grouping dcv_rich_call_types() uses), so a tile's members are the neurons the call was made on.
 si_type_rows <- function(ct, meta = banc.meta.all) cell_type_from_connectivity(as.character(meta$cell_type)) %in% ct
 
-#' Every type the gallery draws, and the basis of its call: the soma NP-DCV call for types with an in-volume soma,
-#' the axonal cut for afferent types not already called on the soma. Placeholder labels (a nerve name ending "_cut")
-#' and "auto:" names are not cell types and are dropped by name.
-si_gallery_types <- function() {
-  cut <- cell_dcv_sensory_threshold("banc")
-  assert_cell_dcv_model(cut, SI_AXON_CUT)
-  soma <- dcv_rich_call_types(banc.dcv, "banc")
-  soma <- sort(grep("^auto:", soma, invert = TRUE, value = TRUE))
-  aff <- cut$sensory_types$cell_type[cut$sensory_types$dcv_rich]
-  junk <- grep("_cut$", aff, value = TRUE)
-  if (length(junk)) warning("si_gallery_types: not a cell type, dropped: ", paste(junk, collapse = ", "), call. = FALSE)
-  aff <- setdiff(si_collapse_types(grep("^auto:", setdiff(aff, junk), invert = TRUE, value = TRUE)), soma)
+#' Every type the gallery draws, and the basis of its call: Table S1's dcv_rich call (R/process/build_supplemental_data.R, call_rich():
+#' every neuron carries its BANC cell type's call, connectivity subtypes pooled; afferents on the axonal cut, every other neuron on its
+#' type's median cell body NP-DCV density over the table's own neurons), so the gallery and the paper's count are one call (ASB 2026-12-19).
+#' A type is drawn on the soma basis when any of its non-afferent neurons is called rich, else on the axonal basis. Placeholder
+#' labels that are not cell types (a nerve name ending "_cut", and "auto:" names; dcv_rich_placeholder_type() in R/startup/theme.R)
+#' are dropped by name, whatever the table says.
+si_gallery_types <- function(table_s1 = SI_TABLE_S1) {
+  s1 <- read_csv_robust(table_s1, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "dcv_rich"))
+  s1 <- s1[s1$dcv_rich %in% "TRUE", ]
+  ph <- dcv_rich_placeholder_type(s1$cell_type)
+  if (any(ph)) warning("si_gallery_types: not a cell type, dropped: ", paste(sort(unique(s1$cell_type[ph])), collapse = ", "), call. = FALSE)
+  s1 <- s1[!ph, ]
+  s1$ct <- cell_type_from_connectivity(s1$cell_type)
+  s1 <- s1[!is.na(s1$ct) & nzchar(s1$ct) & !dcv_rich_placeholder_type(s1$ct), ]
+  soma <- sort(unique(s1$ct[!s1$flow %in% "afferent"]))
+  aff <- sort(setdiff(unique(s1$ct[s1$flow %in% "afferent"]), soma))
   data.frame(cell_type = c(soma, aff), basis = rep(c("soma", "axon"), c(length(soma), length(aff))))
 }
 
@@ -104,7 +108,9 @@ si_type_member_ids <- function(ct) as.character(banc.meta.all$root_id[si_type_ro
 #' The numbers printed on a tile. Soma types: the type median of soma NP-DCV density (the call's column, thr$density_col_banc),
 #' its percentile among the medians of every BANC type with a positive value (the population dcv_rich_call_types() ranks),
 #' and the median soma DCV count. Afferents: the axonal cut's type median and its percentile among BANC neurons with an
-#' axonal measure, and the median axonal DCV count.
+#' axonal measure, and the median axonal DCV count. The soma facts are on banc.dcv (annotated neurons), not on Table S1's neurons,
+#' so a type whose call rests on a neuron outside banc.dcv prints a lower percentile than its call: INXXX867 and INXXX874 print the
+#' 74.5th and 74.9th, where Table S1's own neurons put them at the 86.6th and 86.0th (2026-12-19; kept so the other 1,832 tiles stand).
 si_type_facts <- function(ct, afferent_types = NULL) {
   cut <- readRDS(SI_AXON_CUT)
   if (is.null(afferent_types)) afferent_types <- si_gallery_types()$cell_type[si_gallery_types()$basis == "axon"]
