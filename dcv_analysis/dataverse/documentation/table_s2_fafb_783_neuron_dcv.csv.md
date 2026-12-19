@@ -72,7 +72,7 @@ x = pd.read_csv("table_s2_fafb_783_neuron_dcv.csv", dtype={"root_id": str, "nucl
 - `fafb_783_cell_dcv_reannot_v2.parquet`: every detection.
 - `fafb_783_cell_dcv_triage_call.parquet`: the NP-DCV call per DCV.
 - `table_s3_cell_type_census.csv`: the same neurons summarized by cell type.
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.1, Zenodo doi:10.5281/zenodo.25422080): the literature annotation of neuropeptide expression. Not deposited here.
 
 ## Notes
 

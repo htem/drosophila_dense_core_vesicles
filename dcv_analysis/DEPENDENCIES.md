@@ -140,7 +140,7 @@ htem/drosophila_dense_core_vesicles (`dcv_segmentation/`, `dcv_gt/`). Settings k
 | wilson-lab/bancpipeline (mirror htem/bancpipeline) | BANC compartment-split SWC export | a53552f |
 | wilson-lab/connectome-agents | CX annotations (key `connectome_agents`), data skills | 9e1c3fa |
 | wilson-lab/drosophila_cell_functions | cell-type vault (key `cell_functions_root`) for `python/influence/efferent_lm_evidence.py` | 2c12aadbe |
-| flyconnectome/drosophila_neuropeptides | neuropeptide ground truth (`$DROSOPHILA_NEUROPEPTIDES` or key `np_ground_truth`) | 52dae5d |
+| flyconnectome/drosophila_neuropeptides | neuropeptide ground truth (`$DROSOPHILA_NEUROPEPTIDES` or key `np_ground_truth`) | 1a5515f (v1.2.1) |
 | flyconnectome/drosophila_neurotransmitters | `gt_data.csv` for `panels_dcv_vs_neurotransmitter.R` (key `nt_ground_truth`) | a941741 |
 
 ## How to run

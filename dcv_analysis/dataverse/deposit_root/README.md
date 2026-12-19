@@ -267,7 +267,7 @@ Each file's documentation names the script that made it. A path such as `R/proce
 | BANC connectome | Harvard Dataverse, [doi:10.7910/DVN/7WTH1N](https://doi.org/10.7910/DVN/7WTH1N); [Codex](https://codex.flywire.ai/banc) |
 | FAFB connectome | [FlyWire Codex](https://codex.flywire.ai) |
 | The DCV detector as a Python package, `dcvdetect`: runs the trained detectors on new EM, fine-tunes them, and runs the triage network on the detected DCVs | [GitHub](https://github.com/htem/dcvdetect); Zenodo [doi:10.5281/zenodo.24693670](https://doi.org/10.5281/zenodo.24693670) (all versions) |
-| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) (all versions). The paper read v1.2.0, [doi:10.5281/zenodo.24693672](https://doi.org/10.5281/zenodo.24693672) |
+| Literature annotation of neuropeptide expression, `drosophila_neuropeptides` | [GitHub](https://github.com/flyconnectome/drosophila_neuropeptides); Zenodo [doi:10.5281/zenodo.20818143](https://doi.org/10.5281/zenodo.20818143) (all versions). The paper read v1.2.1, [doi:10.5281/zenodo.25422080](https://doi.org/10.5281/zenodo.25422080) |
 | Single-cell atlases | Not deposited here. GEO and Zenodo accessions are in the code repository's `data/sources/single_cell_sources.csv`, and `python/fetch/fetch_single_cell_atlases.py` downloads them. A few authors' files are not public; the code names them and says to contact those authors |
 | BANC split skeletons | Not deposited here: they are BANC data (see "Skeletons") |
 

@@ -1,15 +1,15 @@
 ---
 filename: banc_888_peptide_map.csv
-size_bytes: 16905
-size_human: 16.9 KB
-md5: bf2790862e5d277a6423fd38446799fa
+size_bytes: 16979
+size_human: 17.0 KB
+md5: 35526cdfeef4f5f300e5dd92b0eec51f
 nrows: 170
 ncols: 10
 content_type: text/csv
 id_columns: cell_type
-description: 'Neuropeptide ground truth as applied to BANC cell types, 169 types, from the literature
-  annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; v1.2.0, Zenodo
-  doi:10.5281/zenodo.24693672). Serves Figure 2 and Methods, "Neuropeptide ground truth". Byte-identical
+description: 'Neuropeptide ground truth as applied to BANC cell types, 170 types, from the literature
+  annotation drosophila_neuropeptides (github.com/flyconnectome/drosophila_neuropeptides; v1.2.1, Zenodo
+  doi:10.5281/zenodo.25422080). Serves Figure 2 and Methods, "Neuropeptide ground truth". Byte-identical
   to fafb_783_peptide_map.csv by design: one map keyed on FAFB cell-type names, which the BANC loader
   joins on fafb_cell_type; it is written under both names so each loader reads its own dataset''s path.
   Producer: R/process/build_np_labels.R.'
@@ -58,7 +58,7 @@ x = pd.read_csv("banc_888_peptide_map.csv")
 
 ## Related files
 
-- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation of neuropeptide expression. Not deposited here. Edit or cite that, not this copy.
+- `drosophila_neuropeptides` (https://github.com/flyconnectome/drosophila_neuropeptides, v1.2.1, Zenodo doi:10.5281/zenodo.25422080): the literature annotation of neuropeptide expression. Not deposited here. Edit or cite that, not this copy.
 - `banc_888_peptide_map.csv`, `fafb_783_peptide_map.csv`: identical files.
 - `np_negative_types.csv`: cell types with no neuropeptide.
 - `table_s3_cell_type_census.csv`: this annotation beside the DCV calls.
@@ -67,4 +67,4 @@ x = pd.read_csv("banc_888_peptide_map.csv")
 
 - Join to BANC on `fafb_cell_type` for brain types, and BANC `cell_type` for nerve-cord types. BANC's own `cell_type` is not a safe key in the brain.
 - The FAFB and BANC files are byte-identical. Only the join differs.
-- Evidence: 96 types `protein_expression`, 69 `gene_expression`, 4 with no tier. Only protein-level evidence, Kenyon cells excluded, set the DCV-rich cut.
+- Evidence: 96 types `protein_expression`, 70 `gene_expression`, 4 with no tier. Only protein-level evidence, Kenyon cells excluded, set the DCV-rich cut.

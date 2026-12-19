@@ -70,7 +70,7 @@ This is an R object. Read it from R. In Python, the `rdata` or `pyreadr` package
 - `peptidergic_threshold.json`: the same cuts, readable without R.
 - `table_s3_cell_type_census.csv`: the calls per cell type.
 - `cell_dcv_threshold.rds`, `cell_dcv_threshold_banc.rds`: the axonal cuts for sensory types.
-- `drosophila_neuropeptides` (github.com/flyconnectome/drosophila_neuropeptides, v1.2.0, Zenodo doi:10.5281/zenodo.24693672): the literature annotation behind the positive set. Not deposited here.
+- `drosophila_neuropeptides` (github.com/flyconnectome/drosophila_neuropeptides, v1.2.1, Zenodo doi:10.5281/zenodo.25422080): the literature annotation behind the positive set. Not deposited here.
 
 ## Notes
 

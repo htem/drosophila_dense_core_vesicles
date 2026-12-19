@@ -1,8 +1,8 @@
 ---
 filename: gt_np_data.csv
-size_bytes: 45787
-size_human: 45.8 KB
-md5: 634af9d8162fad8ab5a6d7858a5eb36b
+size_bytes: 45929
+size_human: 45.9 KB
+md5: d25b0c10adb58b1b085e8d5649379380
 nrows: null
 ncols: null
 content_type: text/csv
@@ -24,8 +24,8 @@ This table lists, for each cell type and study, which neuropeptides the literatu
 
 ## Provenance
 
-- Producer: `R/organise_np_data.R` in github.com/flyconnectome/drosophila_neuropeptides, at commit `52dae5dc5f9e58e748d4ef59edf3e04ecad92443` (11 November 2026). The script pools curated calls from the studies under `gt_sources/` and removes withdrawn calls listed in `gt_sources/exclusions.csv`. The same commit is archived whole in `drosophila_neuropeptides.zip`.
-- This table is the same in release v1.2.0 of that repository (Zenodo, doi:10.5281/zenodo.24693672; all versions doi:10.5281/zenodo.20818143), which adds four commits that do not touch it.
+- Producer: `R/organise_np_data.R` in github.com/flyconnectome/drosophila_neuropeptides, at commit `1a5515f13a23c1daf09022b67b2b67a170bd3c73` (18 December 2026). The script pools curated calls from the studies under `gt_sources/` and removes withdrawn calls listed in `gt_sources/exclusions.csv`. The same commit is archived whole in `drosophila_neuropeptides.zip`.
+- That commit is release v1.2.1 of the repository (Zenodo, doi:10.5281/zenodo.25422080; all versions doi:10.5281/zenodo.20818143).
 - Ids and vintage: no neuron ids. Cell types are named as in FAFB (brain) or MANC (nerve cord); `inst/extdata/cell_type_cross_matching.csv` in the archive links names across connectomes.
 - The paper's analyses read it through `fafb_783_peptide_map.csv` and `banc_888_peptide_map.csv` (`dcv_data/derived/neuropeptide_ground_truth/`), made by `R/process/build_np_labels.R`.
 

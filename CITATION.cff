@@ -92,8 +92,8 @@ references:
         given-names: Wei-Chung Allen
   - type: data
     title: "drosophila_neuropeptides: A curated database of neuropeptide expression by Drosophila cell types"
-    version: "1.2.0"
-    doi: 10.5281/zenodo.24693672
+    version: "1.2.1"
+    doi: 10.5281/zenodo.25422080
     authors:
       - family-names: Bates
         given-names: Alexander Shakeel
