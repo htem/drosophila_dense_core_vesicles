@@ -615,27 +615,47 @@ dcv_rich_placeholder_type <- function(ct) {
   !is.na(ct) & (grepl("_cut$", ct) | grepl("^auto:", ct))
 }
 
-# Type-level DCV-rich call on a neuron table: median of `col` over each type's neurons above the cut.
+# The soma input of a neuron table's DCV-rich call: its cell_type and its soma NP-DCV density (`soma_np_dcv_density`, the
+# Supplemental Data column) under the name the cut was fitted on. Table S1's call (R/process/build_supplemental_data.R, call_rich())
+# and the facts the Data S1 gallery prints (R/figures/si_dcv_rich_gallery.R, read from Table S1) both go through it, so both rest
+# on the same neurons.
+dcv_rich_soma_input <- function(x, dataset = c("fafb", "banc"), thr = NULL) {
+  out <- data.frame(cell_type = as.character(x$cell_type))
+  out[[dcv_rich_density_col(match.arg(dataset), thr)]] <- suppressWarnings(as.numeric(x$soma_np_dcv_density))
+  out
+}
+
+# The per-type medians a DCV-rich call ranks: median of the cut's column over each type's neurons with a positive value
+# (connectivity subtypes pooled), named by type. `rows = TRUE` returns, instead, which rows of `d` enter a median.
 # Stops if the table lacks the NP-DCV column (load it through the loaders, or attach_np_dcv_density()).
-dcv_rich_call_types <- function(d, dataset = c("fafb", "banc"), thr = NULL, type_col = "cell_type", pool_connectivity = TRUE) {
+dcv_rich_type_medians <- function(d, dataset = c("fafb", "banc"), thr = NULL, type_col = "cell_type", pool_connectivity = TRUE, rows = FALSE) {
   rc <- dcv_rich_cut(match.arg(dataset), thr)
   if (!rc$col %in% names(d))
-    stop("dcv_rich_call_types(): the ", rc$dataset, " table has no `", rc$col, "` column (NP-DCV soma density, ",
+    stop("dcv_rich_type_medians(): the ", rc$dataset, " table has no `", rc$col, "` column (NP-DCV soma density, ",
          "R/startup/np_dcv_density.R). Load it through the meta loaders.", call. = FALSE)
   ct <- as.character(d[[type_col]])
   if (pool_connectivity) ct <- cell_type_from_connectivity(ct)
-  x <- data.frame(ct = ct, v = suppressWarnings(as.numeric(d[[rc$col]])))
-  x <- x[!is.na(x$ct) & nzchar(x$ct) & is.finite(x$v) & x$v > 0, , drop = FALSE]
-  if (!nrow(x)) {
+  v <- suppressWarnings(as.numeric(d[[rc$col]]))
+  ok <- !is.na(ct) & nzchar(ct) & is.finite(v) & v > 0
+  if (rows) return(ok)
+  if (!any(ok)) return(stats::setNames(numeric(0), character(0)))
+  m <- stats::aggregate(v ~ ct, data = data.frame(ct = ct[ok], v = v[ok]), FUN = stats::median)
+  stats::setNames(m$v, m$ct)
+}
+
+# Type-level DCV-rich call on a neuron table: median of `col` over each type's neurons above the cut (dcv_rich_type_medians()).
+dcv_rich_call_types <- function(d, dataset = c("fafb", "banc"), thr = NULL, type_col = "cell_type", pool_connectivity = TRUE) {
+  rc <- dcv_rich_cut(match.arg(dataset), thr)
+  m <- dcv_rich_type_medians(d, rc$dataset, thr, type_col, pool_connectivity)
+  if (!length(m)) {
     warning("dcv_rich_call_types(): no ", rc$dataset, " neuron has a typed, positive `", rc$col, "` -- returning NO ",
             "DCV-rich type. Check the NP-share join (R/startup/np_dcv_density.R) before reading any result.", call. = FALSE)
     return(character(0))
   }
-  m <- stats::aggregate(v ~ ct, data = x, FUN = stats::median)
-  out <- m$ct[m$v > rc$cut]
+  out <- names(m)[m > rc$cut]
   if (!length(out))
     warning(sprintf("dcv_rich_call_types(): none of %d %s types has a median `%s` above the cut %.4g -- returning NO DCV-rich type.",
-                    nrow(m), rc$dataset, rc$col, rc$cut), call. = FALSE)
+                    length(m), rc$dataset, rc$col, rc$cut), call. = FALSE)
   out
 }
 

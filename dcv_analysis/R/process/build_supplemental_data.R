@@ -71,9 +71,7 @@ if (any(banc$cell_volume <= 0, na.rm = TRUE)) warning("build_supplemental_data: 
 # NP-DCV density. Keyed on the neuron's own cell_type (connectivity subtypes pooled), never on a cross-dataset name, so one type carries one call.
 call_rich <- function(x, ds, rds) {
   ct <- cell_type_from_connectivity(as.character(x$cell_type))
-  soma <- x[, "cell_type", drop = FALSE]
-  soma[[dcv_rich_density_col(ds)]] <- x$soma_np_dcv_density
-  soma_rich <- dcv_rich_call_types(soma, ds)
+  soma_rich <- dcv_rich_call_types(dcv_rich_soma_input(x, ds), ds)   # the same input the Data S1 gallery's printed facts use
   st <- readRDS(rds)$sensory_types
   axonal_rich <- st$cell_type[st$dcv_rich %in% TRUE]
   out <- ifelse(x$flow %in% "afferent", ct %in% axonal_rich | x$cell_type %in% axonal_rich, ct %in% soma_rich)

@@ -7,7 +7,7 @@
 # the neck) with the whole type in both hemispheres, coloured by depth in magma; then a square of nine NP-DCV crops from
 # its primary neurite and linker, or its soma where those run short, with the surround blurred as in figure
 # 2 (O2 script si_gallery_crops.py). Printed: super class, percentile of the type's soma NP-DCV density and median soma
-# DCV count (afferents: axonal density percentile and median axonal DCV count), known peptides.
+# DCV count (afferents: axonal density percentile and median axonal DCV count), known peptides, all on Table S1's neurons (si_type_facts()).
 # Which types: Table S1's dcv_rich call (R/process/build_supplemental_data.R), the call the paper counts: the type median of soma
 # NP-DCV density (thr$density_col_banc, above the cut in data/thresholds/peptidergic_threshold.rds; connectivity subtypes pooled)
 # for every type with an in-volume soma, and the axonal cut fitted for afferents (data/thresholds/cell_dcv_threshold_banc.rds)
@@ -105,30 +105,45 @@ si_soma_nm <- function(id) {
 #' Every BANC neuron of a type, both hemispheres.
 si_type_member_ids <- function(ct) as.character(banc.meta.all$root_id[si_type_rows(ct)])
 
-#' The numbers printed on a tile. Soma types: the type median of soma NP-DCV density (the call's column, thr$density_col_banc),
-#' its percentile among the medians of every BANC type with a positive value (the population dcv_rich_call_types() ranks),
-#' and the median soma DCV count. Afferents: the axonal cut's type median and its percentile among BANC neurons with an
-#' axonal measure, and the median axonal DCV count. The soma facts are on banc.dcv (annotated neurons), not on Table S1's neurons,
-#' so a type whose call rests on a neuron outside banc.dcv prints a lower percentile than its call: INXXX867 and INXXX874 print the
-#' 74.5th and 74.9th, where Table S1's own neurons put them at the 86.6th and 86.0th (2026-12-19; kept so the other 1,832 tiles stand).
+#' Table S1's neurons, read once per session (the rows its DCV-rich call was made on), with each row's pooled type, the
+#' per-type medians the soma call ranks and which rows enter them.
+si_table_s1 <- local({
+  cache <- NULL
+  function(table_s1 = SI_TABLE_S1) {
+    if (is.null(cache)) {
+      s1 <- read_csv_robust(table_s1, col_types = readr::cols(.default = "c"),
+        col_select = c("root_id", "cell_type", "super_class", "known_peptides", "soma_dcv_count", "soma_np_dcv_density"))
+      soma <- dcv_rich_soma_input(s1, "banc")
+      cache <<- list(s1 = s1, pool = cell_type_from_connectivity(as.character(s1$cell_type)),
+                     dom = dcv_rich_type_medians(soma, "banc"), ok = dcv_rich_type_medians(soma, "banc", rows = TRUE))
+    }
+    cache
+  }
+})
+
+#' The numbers printed on a tile, on Table S1's neurons, so a tile prints the numbers its call rests on (ASB 2026-12-19).
+#' Soma types: the type median of soma NP-DCV density (the call's column, thr$density_col_banc), its percentile among the
+#' medians of every BANC type with a positive value, and the median soma DCV count over the same neurons; the medians are
+#' dcv_rich_type_medians() on dcv_rich_soma_input() (R/startup/theme.R), the input Table S1's call_rich() passes to
+#' dcv_rich_call_types(). Super class (the type's majority) and known peptides also come from Table S1's rows of the type.
+#' Afferents: the axonal cut's type median and its percentile among BANC neurons with an axonal measure, and the median
+#' axonal DCV count, from the axonal cut Table S1's afferent call reads.
 si_type_facts <- function(ct, afferent_types = NULL) {
   cut <- readRDS(SI_AXON_CUT)
   if (is.null(afferent_types)) afferent_types <- si_gallery_types()$cell_type[si_gallery_types()$basis == "axon"]
   afferent <- ct %in% afferent_types
-  bcol <- dcv_rich_density_col("banc")
-  sc <- stats::na.omit(banc.meta.all$super_class[si_type_rows(ct)])
+  t1 <- si_table_s1(); s1 <- t1$s1
+  mine <- !is.na(t1$pool) & t1$pool %in% ct
+  sc <- stats::na.omit(s1$super_class[mine])
   super_class <- if (afferent) "sensory" else if (length(sc)) names(sort(table(sc), decreasing = TRUE))[1] else NA_character_
-  pool <- cell_type_from_connectivity(as.character(banc.dcv$cell_type))
-  kp <- sort(unique(trimws(unlist(strsplit(stats::na.omit(banc.dcv$known_peptides[pool %in% ct]), "[,;]")))))
+  kp <- sort(unique(trimws(unlist(strsplit(stats::na.omit(s1$known_peptides[mine]), "[,;]")))))
   peps <- if (length(kp <- kp[nzchar(kp)])) paste(kp, collapse = ", ") else NA_character_
   if (!afferent) {
-    v <- suppressWarnings(as.numeric(banc.dcv[[bcol]]))
-    ok <- !is.na(pool) & nzchar(pool) & is.finite(v) & v > 0
-    dom <- tapply(v[ok], pool[ok], stats::median)
-    if (!ct %in% names(dom)) stop("si_type_facts: ", ct, " has no BANC neuron with a positive ", bcol)
-    cnt <- suppressWarnings(as.numeric(banc.dcv$banc_soma_dcv_count[pool %in% ct & ok]))
+    dom <- t1$dom; ok <- t1$ok
+    if (!ct %in% names(dom)) stop("si_type_facts: ", ct, " has no Table S1 neuron with a positive ", dcv_rich_density_col("banc"))
+    cnt <- suppressWarnings(as.numeric(s1$soma_dcv_count[mine & ok]))
     list(afferent = FALSE, density = unname(dom[ct]), super_class = super_class, pct = 100 * mean(dom <= dom[ct]),
-         count = stats::median(cnt[is.finite(cnt)]), n = sum(pool %in% ct & ok), what = "soma", peptides = peps)
+         count = stats::median(cnt[is.finite(cnt)]), n = sum(mine & ok), what = "soma", peptides = peps)
   } else {
     ax <- readr::read_csv(SI_AXON, show_col_types = FALSE, col_types = readr::cols(id = "c"))
     ax <- ax[is.finite(ax$dcv_per_um3_axon) & ax$axon_um > 0, ]

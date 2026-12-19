@@ -1,8 +1,8 @@
 ---
 filename: data_s1_dcv_rich_cell_type_gallery.pdf
-size_bytes: 116565159
+size_bytes: 116565214
 size_human: 116.6 MB
-md5: 81ec83cce0d6d1dbfdac6d89f54829e8
+md5: 51b9553837be1ef1252dc62ee0a0f204
 nrows: null
 ncols: null
 content_type: application/octet-stream
@@ -31,7 +31,7 @@ Tiles drawn by `R/figures/si_dcv_rich_gallery.R` and run by `O2 cluster script s
 
 A PDF of 1,834 tiles on 32 pages. Order: intrinsic (1,686), then efferent (115), then afferent (33) neurons, each by descending DCV density (soma NP-DCV median, or axonal median for types called on the axonal cut).
 
-Each tile has a subtitle (super class, percentile of the type's soma NP-DCV density or, for afferents, axonal DCV density, median DCV count, known neuropeptides); a main view of the member neuron with the most whole-cell detections (gray) and its NP-DCVs (amber; DCVs the triage network calls neuropeptidergic); an inset of all neurons of the type, colored by depth; and 9 NP-DCVs at 4 nm in a 256 nm field, with a 100 nm bar.
+Each tile has a subtitle (super class, percentile of the type's soma NP-DCV density among the type medians of every BANC cell type or, for afferents, axonal DCV density, median DCV count, known neuropeptides; all on the neurons of `table_s1_banc_888_neuron_dcv.csv`, whose `dcv_rich` call they restate); a main view of the member neuron with the most whole-cell detections (gray) and its NP-DCVs (amber; DCVs the triage network calls neuropeptidergic); an inset of all neurons of the type, colored by depth; and 9 NP-DCVs at 4 nm in a 256 nm field, with a 100 nm bar.
 
 ## Usage
 
