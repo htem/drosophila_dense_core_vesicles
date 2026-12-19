@@ -166,7 +166,7 @@ local({
   } else warning("numbers_presyn_placement: ", fg, " missing -- f3g_median_ratio rows SKIPPED")
 
   # Front matter (Highlights): the highlight's "96% newly reported"
-  sd1 <- "data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv"
+  sd1 <- "manuscript/supplemental_data/supplemental_data_file_3.csv"   # Table S3, the table the Results cite
   if (file.exists(sd1)) {
     cz <- utils::read.csv(sd1, stringsAsFactors = FALSE)
     rich <- cz$fafb_rich %in% c(TRUE, "TRUE") | cz$banc_rich %in% c(TRUE, "TRUE")

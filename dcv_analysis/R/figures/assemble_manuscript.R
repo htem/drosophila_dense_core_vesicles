@@ -2957,7 +2957,11 @@ figure_4 <- function() {
   fig <- Reduce(`+`, plots) +
     plot_layout(design = design, heights = hs) +
     plot_annotation(tag_levels = list(c(LETTERS[1:11], "")))   # the key strip carries no tag
-  .save(.tags(fig), 4, PAGE_W, sum(hs),
+  # G (the OK6 images) and H (brain-cord rho) start inside their cells, so their letters move right to sit by them.
+  fig <- .tags(fig)
+  fig[[7]] <- fig[[7]] + theme(plot.tag.position = c(0.012, 1))
+  fig[[8]] <- fig[[8]] + theme(plot.tag.position = c(0.07, 1))
+  .save(fig, 4, PAGE_W, sum(hs),
         title = "DCV-rich afferent and efferent neurons and shared sensory drive of neuroendocrine cells",
         lead = paste(
           "(A, B) Afferent (sensory) neurons in BANC: a few types, mostly internal-organ and nociceptive sensors,",

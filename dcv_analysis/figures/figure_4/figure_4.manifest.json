@@ -1,8 +1,8 @@
 {
  "page": "figures/figure_4/figure_4",
  "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_4()'",
- "builder_body_md5": "543a4e136e63dfef0089f7512e4201fc",
- "written": "2026-12-14T12:10:10",
+ "builder_body_md5": "a5e669d42466684a6c8ed2ec086fb649",
+ "written": "2026-12-19T10:58:41",
  "evidence": "assembled",
  "assets": {
   "figures/figure_1/links/cell_dcv_sensory_peptidergic_types_banc_main.pdf": "80cd89d1ed53066b27c6febb81ac59af",

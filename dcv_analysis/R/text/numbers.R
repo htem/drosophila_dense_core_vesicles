@@ -180,6 +180,25 @@ ct_rich_frac <- function(d, dens, thresh) {
 }
 fr_f <- ct_rich_frac(fafb.meta, FD, thr$threshold)
 fr_b <- ct_rich_frac(banc.dcv, BD, thr$banc_threshold)
+# The DCV-rich BANC cell types the paper counts are Table S1's own call (R/process/build_supplemental_data.R, call_rich()): every
+# neuron carries its BANC cell type's call, connectivity subtypes pooled, afferent types on the axonal cut, every other type on the
+# median cell body NP-DCV density. One count everywhere (ASB 2026-12-18). The denominator is the cell types that call could be made
+# on: non-afferent types with a positive cell body NP-DCV density, and afferent types with an axonal measure.
+.s1_rich <- local({
+  f <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
+  if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- banc_dcv_rich_celltypes, _frac and banc_celltypes_scored will be NA", call. = FALSE); return(NULL) }
+  s1 <- read_csv_robust(f, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "dcv_rich", "soma_np_dcv_density"))
+  ct <- cell_type_from_connectivity(s1$cell_type)
+  typed <- !is.na(ct) & nzchar(ct)
+  aff <- s1$flow %in% "afferent"
+  dens <- suppressWarnings(as.numeric(s1$soma_np_dcv_density))
+  axonal <- readRDS("data/thresholds/cell_dcv_threshold_banc.rds")$sensory_types$cell_type
+  measured <- union(unique(ct[typed & !aff & is.finite(dens) & dens > 0]),
+                    unique(ct[typed & aff & (ct %in% axonal | s1$cell_type %in% axonal)]))
+  rich <- unique(ct[typed & s1$dcv_rich %in% "TRUE"])
+  if (!all(rich %in% measured)) warning("numbers.R: ", sum(!rich %in% measured), " Table S1 DCV-rich BANC types have no measurement on their basis", call. = FALSE)
+  list(n_rich = length(rich), n_tot = length(measured), frac = length(rich) / length(measured))
+})
 # Where the (cell-type-calibrated) threshold falls in each distribution the figures draw.
 # These four numbers reconcile two readings: the threshold line sits
 # near the 90th percentile gridline of the per-neuron panels, yet only ~4/7% of intrinsic
@@ -196,8 +215,8 @@ df <- df |>
   # the descriptions. The type-level concordance is the objective the cut maximises and is not evidence
   # of replication; the independent cross-dataset quantity is `dcv_celltype_cross_dataset_spearman`.
   add_row("fafb_dcv_rich_celltypes_frac", fr_f$frac, "auto", "Percentage of FAFB cell types with a somatic DCV score that are DCV-rich (median somatic DCV density above the FAFB DCV-rich threshold).") |>
-  add_row("banc_dcv_rich_celltypes", fr_b$n_rich, "auto", "BANC cell types with median soma DCV above threshold (DCV-rich).") |>
-  add_row("banc_dcv_rich_celltypes_frac", fr_b$frac, "auto", "Percentage of BANC cell types with a somatic DCV score that are DCV-rich (median somatic DCV density above the BANC DCV-rich threshold).") 
+  add_row("banc_dcv_rich_celltypes", .s1_rich$n_rich %||% NA, "auto", "DCV-rich BANC cell types, the dcv_rich call of Table S1 (connectivity subtypes pooled): median cell body NP-DCV density above the BANC DCV-rich threshold, or for afferent cell types axonal DCV density above the BANC axonal threshold. Results; Methods; Table S1.") |>
+  add_row("banc_dcv_rich_celltypes_frac", .s1_rich$frac %||% NA, "auto", "Percentage of BANC cell types that are DCV-rich in Table S1 (banc_dcv_rich_celltypes over banc_celltypes_scored: cell types with a cell body NP-DCV density, or for afferent types an axonal DCV density). Results; Discussion; Methods.") 
 
 # --- Known-peptidergic validation --------------------------------------------
 
@@ -1932,11 +1951,18 @@ df <- add_row(df, "presyn_distance_cohort_neurons", format(.decay$n_neurons[.dec
 # --- Table S1: the DCV-rich census -------------------------------
 disc <- tryCatch(.rd_csv("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv",
                                  show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
+# The Results' counts cite Table S3 (manuscript/supplemental_data/supplemental_data_file_3.csv, the census without the auto: rows),
+# so they are counted on Table S3 itself and can be reproduced from it.
+.s3 <- tryCatch(.rd_csv("manuscript/supplemental_data/supplemental_data_file_3.csv", show_col_types = FALSE),
+                error = function(e) { warning("numbers.R: Table S3 unreadable (", conditionMessage(e), ") -- using NULL", call. = FALSE); NULL })
+if (is.null(.s3)) disc <- NULL else .s3_either <- .s3$fafb_rich %in% c(TRUE, "TRUE") | .s3$banc_rich %in% c(TRUE, "TRUE")
 if (is.null(disc)) {
-  warning("numbers.R: Table S1 ABSENT -- rows SKIPPED. Run R/process/discovery_table.R.")
+  warning("numbers.R: the cell-type census or Table S3 ABSENT -- rows SKIPPED. Run R/process/discovery_table.R and R/process/build_supplemental_data.R.")
 } else {
   df <- df |>
-    add_row("discovery_types_total", sum(disc$tier != "known"), "auto", "Number of DCV-rich cell types in FAFB or BANC (each called by its own dataset's threshold) with no neuropeptide annotation in the curated literature map. Results: estimation; Table S3.")
+    add_row("discovery_types_total", format(sum(.s3_either & .s3$tier != "known"), big.mark = ","), "auto", "Number of cell types DCV-rich in FAFB or BANC in Table S3 (each called by its own connectome's threshold) with no neuropeptide annotation in the curated literature map. Results; Table S3.") |>
+    add_row("table_s3_banc_rich_rows", format(sum(.s3$banc_rich %in% c(TRUE, "TRUE")), big.mark = ","), "auto", "Rows of Table S3 (the cell-type census, named by FAFB cell type) that are DCV-rich in BANC. Fewer than banc_dcv_rich_celltypes because Table S3 leaves out BANC cell types with only a provisional (auto:) FAFB name. Table S3 legend.") |>
+    add_row("table_s3_banc_rich_auto_left_out", sum(grepl("^auto:", disc$cell_type) & disc$banc_rich %in% c(TRUE, "TRUE")), "auto", "DCV-rich BANC cell types left out of Table S3 because they have only a provisional (auto:) FAFB name. Table S3 legend.")
 }
 
 # --- Within-neuron DCV placement (Phase 7) -----------------------------------
@@ -5421,11 +5447,12 @@ for (.r in names(.round_rows)) {
   .num <- suppressWarnings(as.numeric(sub("%$", "", df$value[.i])))
   if (!is.na(.num)) df$value[.i] <- paste0(formatC(.num, format = "f", digits = .round_rows[[.r]]), if (.pct) "%" else "")
 }
-# Table S1 also lists known-peptide types that are not DCV-rich, so the DCV-rich total is not its row count.
-census_sd1 <- read_csv_robust("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")
+# Table S3 also lists known-peptide types that are not DCV-rich, so the DCV-rich total is not its row count. Counted on Table S3
+# itself (no auto: rows), the table the Results cite.
+census_sd1 <- read_csv_robust("manuscript/supplemental_data/supplemental_data_file_3.csv")
 census_rich <- census_sd1[census_sd1$fafb_rich %in% c(TRUE, "TRUE") | census_sd1$banc_rich %in% c(TRUE, "TRUE"), ]
 df <- add_row(df, "census_rich_either", format(nrow(census_rich), big.mark = ","), "auto",
-              "Cell types DCV-rich in either connectome, BANC types named by their FAFB match. Results.")
+              "Cell types DCV-rich in either connectome in Table S3, BANC types named by their FAFB match (BANC types with only a provisional auto: FAFB name are not in Table S3). Results.")
 # Share of neurons with at least one neuropeptidergic DCV; python/single_cell/np_dcv_any_share.py writes the table.
 np_any <- read_csv_robust("data/derived/single_cell/np_dcv_any_share.csv")
 
@@ -5468,7 +5495,7 @@ for (.n in c("dcv_presence_pn_dend_axon_p", "efferent_agreement_gap_p", "np_conn
 for (.n in c("srd_region_rho_spec_external_median", "erd_rho_spec_motor_median", "glom_lr_ge30_rho_az_fb_pooled", "dimm_dcv_rho"))
   df$value[df$variable_name == .n] <- sub("^-", intToUtf8(8722), as.character(df$value[df$variable_name == .n]))
 # Denominators of the DCV-rich fractions, and two S12 numbers the legends quote.
-df <- add_row(df, "banc_celltypes_scored", format(fr_b$n_tot, big.mark = ","), "auto", "BANC cell types with a somatic DCV score, the denominator of the DCV-rich cell-type fraction. Results.")
+df <- add_row(df, "banc_celltypes_scored", format(.s1_rich$n_tot %||% NA, big.mark = ","), "auto", "BANC cell types on which Table S1's DCV-rich call is made (connectivity subtypes pooled): cell types with a cell body NP-DCV density, and afferent cell types with an axonal DCV density. The denominator of banc_dcv_rich_celltypes_frac. Methods.")
 df <- add_row(df, "fafb_celltypes_scored", format(fr_f$n_tot, big.mark = ","), "auto", "FAFB cell types with a somatic DCV score, the denominator of the DCV-rich cell-type fraction. Results.")
 # s-LNv_b fusion sites and docked DCVs by distance band from the neuron's own T-bars, against calibre-matched cable on the
 # same neurons (panel cell_dcv_s12v2_slnv_fusion_bands_fafb, on the membrane + fusion supplement). Read from the panel's
@@ -5615,7 +5642,7 @@ if (file.exists("data/derived/supplemental_information/si2_gallery_neurons.tsv")
                 "Cell types with a tile in Data S1, the gallery of DCV-rich BANC cell types (DCV-rich by the type median of somatic NP-DCV density, or for afferents by axonal DCV density), connectivity subtypes pooled. Data S1.")
 for (.sd in list(list("supplemental_data_neurons_banc", "supplemental_data_file_1", "BANC", "Table S1"), list("supplemental_data_neurons_fafb", "supplemental_data_file_2", "FAFB", "Table S2"))) {
   .f <- file.path("manuscript/supplemental_data", paste0(.sd[[2]], ".csv"))
-  if (file.exists(.f)) df <- add_row(df, .sd[[1]], format(nrow(read_csv_robust(.f)), big.mark = ","), "auto", paste0(.sd[[3]], " neurons with a row in ", .sd[[4]], ", the per-neuron table of DCV counts and densities. ", .sd[[4]], "."))
+  if (file.exists(.f)) df <- add_row(df, .sd[[1]], format(nrow(read_csv_robust(.f)), big.mark = ","), "auto", paste0(.sd[[3]], if (.sd[[3]] == "BANC") " segments with a cell body" else " neurons", " with a row in ", .sd[[4]], ", the per-neuron table of DCV counts and densities. ", .sd[[4]], "."))
 }
 # Methods numbers with no producer in this repository, typed once here with their source (consistency audit of 2026-12-17, C7).
 # They sit after the two-significant-figure pass, so the millions keep the precision the Methods quote.
