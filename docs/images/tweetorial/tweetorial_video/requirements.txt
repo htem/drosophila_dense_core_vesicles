@@ -1,0 +1,19 @@
+# fetch (steps 1-2)
+cloud-volume
+caveclient
+requests
+# prep (steps 3-4)
+fast-simplification
+scipy
+flybrains
+trimesh
+# render (step 5)
+pyvista
+imageio-ffmpeg
+opencv-python
+scikit-image
+matplotlib
+pillow
+numpy
+pandas
+pyarrow
