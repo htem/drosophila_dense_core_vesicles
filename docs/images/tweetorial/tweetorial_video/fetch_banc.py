@@ -301,9 +301,28 @@ def pick_sites(xyz, w, n, sep_um, excl=None, excl_r=0):
     return out
 
 
+# DNp32's DCV detections (27 MB) live in the paper's Harvard Dataverse deposit, not in git:
+# doi:10.7910/DVN/AJTJKJ, preprint_announcement_video/dnp32_banc_dcv_slim.parquet
+DCV_FILE = os.path.join(DATA, 'dnp32_banc_dcv_slim.parquet')
+DCV_URL = 'https://dataverse.harvard.edu/api/access/datafile/14567040'
+DCV_MD5 = 'fa3d320c3edbbd763f7284f50e996146'
+
+
+def get_dcv_file():
+    if os.path.exists(DCV_FILE): return
+    import hashlib
+    log('downloading', DCV_URL, '->', DCV_FILE)
+    tmp = DCV_FILE + '.part'
+    urllib.request.urlretrieve(DCV_URL, tmp)
+    md5 = hashlib.md5(open(tmp, 'rb').read()).hexdigest()
+    if md5 != DCV_MD5: sys.exit(f'{tmp}: md5 {md5}, expected {DCV_MD5}')
+    os.replace(tmp, DCV_FILE)
+
+
 def main():
     t0 = time.time()
-    dcv = pd.read_parquet(os.path.join(DATA, 'dnp32_banc_dcv_slim.parquet'))
+    get_dcv_file()
+    dcv = pd.read_parquet(DCV_FILE)
     dcv = dcv[(dcv.root_id == DNP32) & dcv.is_rep & ~dcv.low_purity]
     log('DNp32 (BANC) DCVs:', len(dcv))
     meta = get_meta()

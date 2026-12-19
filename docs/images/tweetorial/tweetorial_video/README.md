@@ -54,7 +54,7 @@ stopped. Delete that folder after changing `scenes.py`.
 
 | File | Contents |
 |---|---|
-| `dnp32_banc_dcv_slim.parquet` | DNp32's rows of the BANC 888 DCV table (`dcv_banc_888_cell_dcv_v2.parquet`) |
+| `dnp32_banc_dcv_slim.parquet` | DNp32's rows of the BANC 888 DCV table (`banc_888_cell_dcv_v2.parquet`). 27 MB, so not in git: step 1 downloads it from the paper's Harvard Dataverse deposit (doi:10.7910/DVN/AJTJKJ, `preprint_announcement_video/`) and checks its md5 |
 | `dnp32_banc_nuclei.csv` | DNp32 nucleus position (soma) |
 | `banc_neuron_clusters.csv`, `cluster_names.csv` | Figure 6d connectivity clusters of DCV-rich cell types and their names |
 | `cell_dcv_map_bins.csv`, `cell_dcv_map_totals.csv` | Figure 1 whole-CNS DCV map bins (BANC and FAFB) |
