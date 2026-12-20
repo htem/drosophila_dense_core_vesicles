@@ -218,7 +218,36 @@ df <- df |>
   # of replication; the independent cross-dataset quantity is `dcv_celltype_cross_dataset_spearman`.
   add_row("fafb_dcv_rich_celltypes_frac", fr_f$frac, "auto", "Percentage of FAFB cell types with a somatic DCV score that are DCV-rich (median somatic DCV density above the FAFB DCV-rich threshold).") |>
   add_row("banc_dcv_rich_celltypes", .s1_rich$n_rich %||% NA, "auto", "DCV-rich BANC cell types, the dcv_rich call of Table S1 (connectivity subtypes pooled): median cell body NP-DCV density above the BANC DCV-rich threshold, or for afferent cell types axonal DCV density above the BANC axonal threshold. Results; Methods; Table S1.") |>
-  add_row("banc_dcv_rich_celltypes_frac", .s1_rich$frac %||% NA, "auto", "Percentage of BANC cell types that are DCV-rich in Table S1 (banc_dcv_rich_celltypes over banc_celltypes_scored: cell types with a cell body NP-DCV density, or for afferent types an axonal DCV density). Results; Discussion; Methods.") 
+  add_row("banc_dcv_rich_celltypes_frac", .s1_rich$frac %||% NA, "auto", "Percentage of BANC cell types that are DCV-rich in Table S1 (banc_dcv_rich_celltypes over banc_celltypes_scored: cell types with a cell body NP-DCV density, or for afferent types an axonal DCV density). Results; Discussion; Methods.")
+
+# --- How DCV density is graded across cell types (Summary) -----------------------------------------------------------
+# The DCV-rich call's own basis: each cell type's median cell body NP-DCV density (dcv_rich_type_medians() on
+# dcv_rich_soma_input(), R/startup/theme.R) over Table S1 (BANC) / Table S2 (FAFB) neurons, connectivity subtypes pooled,
+# placeholder names and afferents (called on their axons) left out. Span: ratio of percentiles of the type medians.
+# Continuity: Hartigan's dip test on log10 type medians (unimodal null), the widest gap between adjacent sorted log10 medians
+# between the 5th and 99.9th percentiles, and the gap that straddles the DCV-rich threshold over the median adjacent spacing.
+for (.ds in c("banc", "fafb")) local({
+  f <- sprintf("manuscript/supplemental_data/supplemental_data_file_%d.csv", if (.ds == "banc") 1L else 2L)
+  if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- ", .ds, "_type_density_* rows NOT written", call. = FALSE); return(invisible()) }
+  if (!requireNamespace("diptest", quietly = TRUE)) stop("numbers.R: package diptest is needed for ", .ds, "_type_density_dip_p", call. = FALSE)
+  s <- read_csv_robust(f, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "soma_np_dcv_density"))
+  keep <- !dcv_rich_placeholder_type(s$cell_type) & !dcv_rich_placeholder_type(cell_type_from_connectivity(s$cell_type)) & !s$flow %in% "afferent"
+  m <- dcv_rich_type_medians(dcv_rich_soma_input(s[keep, ], .ds), .ds)
+  if (length(m) < 100) stop("numbers.R: only ", length(m), " ", .ds, " cell types with a cell body NP-DCV density in ", f, call. = FALSE)
+  q <- stats::quantile(m, c(0, 0.01, 0.05, 0.95, 0.99, 1), names = FALSE)
+  l <- sort(log10(m)); li <- l[l >= stats::quantile(l, 0.05) & l <= stats::quantile(l, 0.999)]
+  j <- findInterval(log10(dcv_rich_cut(.ds)$cut), l)
+  s2 <- function(x) sub("\\.$", "", formatC(signif(x, 2), digits = 2, format = "fg", flag = "#"))   # two significant figures ("1.0", "28")
+  D <- toupper(.ds)
+  df <<- df |>
+    add_row(paste0(.ds, "_type_density_types"), length(m), "auto", sprintf("%s cell types with a median cell body NP-DCV density (the basis of the DCV-rich call; connectivity subtypes pooled, afferent types and placeholder names left out): the population of the %s_type_density_* rows. Summary.", D, .ds)) |>
+    add_row(paste0(.ds, "_type_density_fold_span_p1_p99"), s2(q[5] / q[2]), "auto", sprintf("Fold range of %s cell-type median cell body NP-DCV density: the 99th percentile of the type medians divided by the 1st percentile. Summary.", D)) |>
+    add_row(paste0(.ds, "_type_density_fold_span_p5_p95"), s2(q[4] / q[3]), "auto", sprintf("Fold range of %s cell-type median cell body NP-DCV density: the 95th percentile of the type medians divided by the 5th percentile.", D)) |>
+    add_row(paste0(.ds, "_type_density_fold_span_min_max"), s2(q[6] / q[1]), "auto", sprintf("Fold range of %s cell-type median cell body NP-DCV density: the highest type median divided by the lowest.", D)) |>
+    add_row(paste0(.ds, "_type_density_dip_p"), s2(diptest::dip.test(l)$p.value), "auto", sprintf("P value of Hartigan's dip test of unimodality on log10 %s cell-type median cell body NP-DCV density (a small P would mean more than one mode).", D)) |>
+    add_row(paste0(.ds, "_type_density_max_gap_fold"), s2(10^max(diff(li))), "auto", sprintf("Widest gap between adjacent %s cell types ranked by median cell body NP-DCV density, between the 5th and 99.9th percentiles of the type medians, as a fold difference in density.", D)) |>
+    add_row(paste0(.ds, "_type_density_threshold_gap_ratio"), s2((l[j + 1] - l[j]) / stats::median(diff(li))), "auto", sprintf("Gap in log10 density between the two %s cell types on either side of the DCV-rich threshold, over the median gap between adjacent types ranked by median cell body NP-DCV density (about 1 means no gap at the threshold).", D))
+})
 
 # --- Known-peptidergic validation --------------------------------------------
 
