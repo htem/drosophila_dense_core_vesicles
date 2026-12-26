@@ -104,45 +104,45 @@ Some neurons carry NP-DCVs out of the cell body in cytonemes, thin cell body pro
 
 Page, legend and panels: `dcv_analysis/figures/figure_3/` (`figure_3.png`, `figure_3.txt`, `links/`). Code: `R/figures/panels_cytoneme_survey.R`, `panels_primary_neurite.R`, `panels_primary_neurite_vs_presyn.R`, `panels_within_neuron_placement.R`, `panels_two_pools_by_type.R`, `compartment_panels.R`, `tbar_bands_panels.R`; analyses in `R/analysis/` and `python/presynapse/`, `python/cytonemes/`.
 
-## Figure 4. DCV-rich afferent and efferent neurons, and the sensory drive that neuroendocrine cells share
-
-A few sensory cell types, mostly internal-organ and nociceptive sensors, carry many DCVs in their axons. The DCV density of a sensory axon predicts the cell body DCV density of its targets (Spearman ρ 0.64 across BANC afferent cell types). Visceral/circulatory cells share their input from across the neck: a small set of ascending and descending cell types carries a median 90% of a visceral/circulatory cell type's ascending and descending input. Motor neurons are neuropeptidergic too. Proctolin is the neuropeptide most enriched in their transcriptomes, and a proctolin reporter and antibody label motor neurons in the brain and nerve cord.
-
-<p align="center">
-<img src="dcv_analysis/figures/figure_4/figure_4.png" width="700" alt="Figure 4: axonal DCV density of BANC sensory neurons, afferent DCV density against that of their targets, the matrix of ascending and descending input shared by visceral/circulatory cell types and those neurons rendered in BANC, proctolin enrichment in motor neuron transcriptomes, light microscopy of a proctolin reporter and antibody, and three circuits that cross the neck">
-</p>
-
-Page, legend and panels: `dcv_analysis/figures/figure_4/` (`figure_4.png`, `figure_4.txt`, `links/`). Code: `R/figures/panels_afferent_wiring.R`, `panels_vc_andn_sharing.R`, `panels_vc_sensory_heatmap.R`, `panels_proc_motor_enrichment.R`, `panels_vignette_circuits.R`; transcriptome analyses in `python/single_cell/`. The light microscopy images are in `figures/figure_2/links/manual/`.
-
-## Figure 5. Wiring of DCV-rich neurons
-
-Neurons synapse onto neurons of similar DCV load. BANC neurons in the top 1% of cell body DCV density contact one another 2.2 times as often as the neuropils they occupy predict. Cell types that share a neuropeptide are more likely to have similar inputs and outputs than cell types that do not. Placed by their connectivity, the DCV-rich cell types of FAFB and BANC form 35 shared connectivity groups, and three example circuits run from sensor to effector through DCV-rich cell types.
-
-<p align="center">
-<img src="dcv_analysis/figures/figure_5/figure_5.png" width="700" alt="Figure 5: observed over expected synapses between BANC neurons binned by cell body DCV percentile, connectivity similarity of cell types that share a neuropeptide, the joint connectivity map of DCV-rich cell types in FAFB and BANC, a gallery of the shared connectivity groups with their neuropeptides and influence, and three circuits">
-</p>
-
-Page, legend and panels: `dcv_analysis/figures/figure_5/` (`figure_5.png`, `figure_5.txt`, `links/`). Code: `R/figures/panels_dcv_percentile_connectivity.R`, `panels_same_peptide_connectivity.R`, `panels_dcv_connectivity_umap.R`, `panels_cluster_influence_gallery.R`, `panels_vignette_circuits.R`; `python/connectivity/`.
-
-## Figure 6. DCV-rich neurons lie on internal-state pathways
-
-In BANC, the neurons most influenced by internal-organ sensory channels tend to be DCV-rich, and so do the neurons upstream of neuroendocrine cells. The lower panels are a model: influence is the steady state of a linear model of the connectome, a DCV-rich cell type raises the gain of its postsynaptic partners, and the readout is the share of a neuron's sensory drive that changes channel. Single cell types move little drive. 78% of the screened DCV-rich cell types move less than 0.1% of central-brain sensory drive.
-
-<p align="center">
-<img src="dcv_analysis/figures/figure_6/figure_6.png" width="700" alt="Figure 6: correlation between influence and cell body DCV density for each sensory channel and each efferent class, a toy network with the modulator off and on, sensory drive reallocated by each DCV-rich cell type, by each group of DCV-rich cell types at each readout, and the senses that lose and gain the most share">
-</p>
-
-Page, legend and panels: `dcv_analysis/figures/figure_6/` (`figure_6.png`, `figure_6.txt`, `links/`). Code: `R/figures/panels_sensory_rank_dcv.R`, `panels_efferent_rank_dcv.R`, `build_neuromodulation_panels.R`; `python/influence/`.
-
-## Figure 7. DCV appearance follows cell type and identifies a subset of neuropeptides
+## Figure 4. DCV appearance follows cell type and identifies a subset of neuropeptides
 
 A network trained without labels on EM crops of NP-DCVs recognizes cell type from a neuron's pooled DCVs: the nearest held-out neuron is of the same cell type for 38% of held-out BANC neurons. Placed by that network, BANC cell types fall into appearance clusters. A supervised network, tested on cell types it never saw, predicts 15 neuropeptides above chance.
 
 <p align="center">
-<img src="dcv_analysis/figures/figure_7/figure_7.png" width="700" alt="Figure 7: EM crops of NP-DCVs of labeled cell types, the map of BANC cell types placed by the label-free network and colored by appearance cluster, cell-type recognition against the number of NP-DCVs pooled, DCV measurements and embeddings of cell types with known neuropeptides, and the score of the supervised network for each neuropeptide">
+<img src="dcv_analysis/figures/figure_4/figure_4.png" width="700" alt="Figure 4: EM crops of NP-DCVs of labeled cell types, cell-type recognition against the number of NP-DCVs pooled, the map of BANC cell types placed by the label-free network and colored by appearance cluster, DCV measurements and embeddings of cell types with known neuropeptides, and the score of the supervised network for each neuropeptide">
 </p>
 
-Page, legend and panels: `dcv_analysis/figures/figure_7/` (`figure_7.png`, `figure_7.txt`, `links/`). Code: the networks were trained and the panels drawn on the computing cluster; the panels are committed in `links/`, their inputs are in `data/derived/dcv_appearance/` and `data/derived/supervised_classifier/`, and the network weights are in the Dataverse deposit (`dcv_detections/models/`).
+Page, legend and panels: `dcv_analysis/figures/figure_4/` (`figure_4.png`, `figure_4.txt`, `links/`). Code: the networks were trained and the panels drawn on the computing cluster; the panels are committed in `links/`, their inputs are in `data/derived/dcv_appearance/` and `data/derived/supervised_classifier/`, and the network weights are in the Dataverse deposit (`dcv_detections/models/`).
+
+## Figure 5. DCV-rich afferent and efferent neurons, and the sensory drive that neuroendocrine cells share
+
+A few sensory cell types, mostly internal-organ and nociceptive sensors, carry many DCVs in their axons. The DCV density of a sensory axon predicts the cell body DCV density of its targets (Spearman ρ 0.64 across BANC afferent cell types). Visceral/circulatory cells share their input from across the neck: a small set of ascending and descending cell types carries a median 90% of a visceral/circulatory cell type's ascending and descending input. Motor neurons are neuropeptidergic too. Proctolin is the neuropeptide most enriched in their transcriptomes, and a proctolin reporter and antibody label motor neurons in the brain and nerve cord.
+
+<p align="center">
+<img src="dcv_analysis/figures/figure_5/figure_5.png" width="700" alt="Figure 5: axonal DCV density of BANC sensory neurons, afferent DCV density against that of their targets, the matrix of ascending and descending input shared by visceral/circulatory cell types and those neurons rendered in BANC, proctolin enrichment in motor neuron transcriptomes, light microscopy of a proctolin reporter and antibody, and three circuits that cross the neck">
+</p>
+
+Page, legend and panels: `dcv_analysis/figures/figure_5/` (`figure_5.png`, `figure_5.txt`, `links/`). Code: `R/figures/panels_afferent_wiring.R`, `panels_vc_andn_sharing.R`, `panels_vc_sensory_heatmap.R`, `panels_proc_motor_enrichment.R`, `panels_vignette_circuits.R`; transcriptome analyses in `python/single_cell/`. The light microscopy images are in `figures/figure_2/links/manual/`.
+
+## Figure 6. Wiring of DCV-rich neurons
+
+Neurons synapse onto neurons of similar DCV load. BANC neurons in the top 1% of cell body DCV density contact one another 2.2 times as often as the neuropils they occupy predict. Cell types that share a neuropeptide are more likely to have similar inputs and outputs than cell types that do not. Placed by their connectivity, the DCV-rich cell types of FAFB and BANC form 35 shared connectivity groups, and three example circuits run from sensor to effector through DCV-rich cell types.
+
+<p align="center">
+<img src="dcv_analysis/figures/figure_6/figure_6.png" width="700" alt="Figure 6: observed over expected synapses between BANC neurons binned by cell body DCV percentile, connectivity similarity of cell types that share a neuropeptide, the joint connectivity map of DCV-rich cell types in FAFB and BANC, a gallery of the shared connectivity groups with their neuropeptides and influence, and three circuits">
+</p>
+
+Page, legend and panels: `dcv_analysis/figures/figure_6/` (`figure_6.png`, `figure_6.txt`, `links/`). Code: `R/figures/panels_dcv_percentile_connectivity.R`, `panels_same_peptide_connectivity.R`, `panels_dcv_connectivity_umap.R`, `panels_cluster_influence_gallery.R`, `panels_vignette_circuits.R`; `python/connectivity/`.
+
+## Figure 7. DCV-rich neurons lie on internal-state pathways
+
+In BANC, the neurons most influenced by internal-organ sensory channels tend to be DCV-rich, and so do the neurons upstream of neuroendocrine cells. The lower panels are a model: influence is the steady state of a linear model of the connectome, a DCV-rich cell type raises the gain of its postsynaptic partners, and the readout is the share of a neuron's sensory drive that changes channel. Single cell types move little drive. 78% of the screened DCV-rich cell types move less than 0.1% of central-brain sensory drive.
+
+<p align="center">
+<img src="dcv_analysis/figures/figure_7/figure_7.png" width="700" alt="Figure 7: correlation between influence and cell body DCV density for each sensory channel and each efferent class, a toy network with the modulator off and on, sensory drive reallocated by each DCV-rich cell type, by each group of DCV-rich cell types at each readout, and the senses that lose and gain the most share">
+</p>
+
+Page, legend and panels: `dcv_analysis/figures/figure_7/` (`figure_7.png`, `figure_7.txt`, `links/`). Code: `R/figures/panels_sensory_rank_dcv.R`, `panels_efferent_rank_dcv.R`, `build_neuromodulation_panels.R`; `python/influence/`.
 
 ## The Dataverse deposit
 
