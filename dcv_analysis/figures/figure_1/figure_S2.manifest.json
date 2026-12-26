@@ -1,6 +1,6 @@
 {
  "page": "figures/figure_1/figure_S2",
- "assembler": "assemble_pages.py --rebuild figure_7 figure_S2 figure_S20",
+ "assembler": "assemble_pages.py --rebuild figure_4 figure_S2 figure_S12",
  "assembler_src": "python/page_assembly/assemble_pages.py",
  "assembler_md5": "30f5a550ee4d584a6b7db418337288ba",
  "written": "2026-12-14T00:36:40",

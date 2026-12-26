@@ -1,8 +1,8 @@
 ---
 filename: figure_inputs.zip
-size_bytes: 639678310
+size_bytes: 639679808
 size_human: 639.7 MB
-md5: 29a43dbe01425fb0cc582dc45da823d9
+md5: bd951df8c7c7430eb2b09bb937678888
 nrows: null
 ncols: null
 content_type: application/zip
@@ -29,7 +29,7 @@ Written by the scripts of the code repository. A table's readers and writers can
 
 ## Schema
 
-A zip, about 0.85 GB, of many CSV, parquet, JSON and NPZ files, with every path starting `data/`. File names keep their code prefixes: `data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv`, `supplemental_data_2_cluster_membership.csv` and `supplemental_data_3_peptide_receptor_pairs.csv` hold or feed Table S3, 4 and 5.
+A zip, about 0.64 GB, of many CSV, parquet, JSON and NPZ files, with every path starting `data/`. File names keep their code prefixes: `data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv`, `supplemental_data_2_cluster_membership.csv` and `supplemental_data_3_peptide_receptor_pairs.csv` hold or feed Tables S3, S5 and S4.
 
 ## Usage
 
@@ -47,7 +47,7 @@ zipfile.ZipFile("figure_inputs.zip").extractall(".")
 ## Related files
 
 - The code repository: `build_paper.sh` runs the figure code.
-- `reproducibility/`: inputs too large for this zip.
+- `dcv_detections/` and `dcv_data/connectome_snapshots/`: inputs too large for this zip.
 - `supplemental_data/`: not repeated in this zip.
 
 ## Notes

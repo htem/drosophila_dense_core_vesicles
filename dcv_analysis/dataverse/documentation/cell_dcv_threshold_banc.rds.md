@@ -8,7 +8,7 @@ ncols: null
 content_type: application/octet-stream
 id_columns: null
 description: 'Axonal DCV-rich cut for BANC sensory cell types (R list): 29.1 DCVs per um3 of axon, with
-  its ROC and the sensory-type calls. Serves Figure 4 and Methods, "The DCV-rich threshold". Producer:
+  its ROC and the sensory-type calls. Serves Figure 5 and Methods, "The DCV-rich threshold". Producer:
   R/process/cell_dcv_threshold.R.'
 categories:
 - Data

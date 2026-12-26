@@ -1,7 +1,7 @@
 ---
 filename: fafb_783_dcv_probability_v6.zarr.zip
 size_bytes: null
-size_human: 548.1 GB (du -sb, job 60705343, 2026-11-25)
+size_human: 562.0 GB (13 parts)
 md5: null
 nrows: null
 ncols: null

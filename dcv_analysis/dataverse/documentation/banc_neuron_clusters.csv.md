@@ -7,8 +7,8 @@ nrows: 6664
 ncols: 8
 content_type: text/csv
 id_columns: root_id;nucleus_id
-description: 'BANC neuron to shared connectivity group (SCG) map, one row per neuron. Serves Figure 5
-  and Figures S17 and S18. Producer: R/process/cluster_names.R.'
+description: 'BANC neuron to shared connectivity group (SCG) map, one row per neuron. Serves Figure 6
+  and Figures S18 and S19. Producer: R/process/cluster_names.R.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/clusters

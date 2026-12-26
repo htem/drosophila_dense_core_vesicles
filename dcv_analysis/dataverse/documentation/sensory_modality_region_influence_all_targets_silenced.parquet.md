@@ -8,7 +8,7 @@ ncols: 6
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'Influence from each BANC sensory modality and body region onto every neuron, under the sensory-silencing
-  rule. Serves Figure 4 and Figure S16. Producer: R/process/sensory_modality_rank_influence.R with DCV_MODALITY_GROUPING=function_region.'
+  rule. Serves Figure 5 and Figure S17. Producer: R/process/sensory_modality_rank_influence.R with DCV_MODALITY_GROUPING=function_region.'
 categories:
 - Data
 directoryLabel: dcv_data/derived/influence

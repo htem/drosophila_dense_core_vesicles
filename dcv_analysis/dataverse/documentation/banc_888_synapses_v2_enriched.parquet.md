@@ -8,7 +8,7 @@ ncols: 21
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'BANC v888 enriched synapses (168,930,931 rows), the set the DCV-percentile wiring analysis
-  read. Serves Figure 5 and Methods, "DCV-percentile wiring and connectivity groups". Producer: bancpipeline;
+  read. Serves Figure 6 and Methods, "DCV-percentile wiring and connectivity groups". Producer: bancpipeline;
   read by python/connectivity/dcv_percentile_connectivity.py.'
 categories:
 - Data

@@ -10,7 +10,7 @@ Added
 - The cytoneme census and its rule: `dcv_data/derived/cytoneme_census/`.
 - The source of each BANC skeleton: `dcv_data/derived/skeletons/banc_888_skeleton_source.csv.gz`.
 - Weights of the triage network that makes the NP-DCV call, three networks per connectome: `dcv_detections/models/dcv_triage_checkpoints.zip`.
-- Weights of the appearance networks of Figure 7 and Figure S20, the contrastive network and the supervised neuropeptide network, per connectome: `dcv_detections/models/dcv_appearance_network_checkpoints.zip`.
+- Weights of the appearance networks of Figure 4 and Figure S12, the contrastive network and the supervised neuropeptide network, per connectome: `dcv_detections/models/dcv_appearance_network_checkpoints.zip`.
 - Mitochondrion to neuron tables for BANC and FAFB, created by Noah Pettit, who is now listed as a contributor: `dcv_data/derived/mitochondria/`.
 - The BANC simple edgelist that the paper's connection and influence analyses read: `dcv_data/connectome_snapshots/banc/banc_888_edgelist_simple_v3_dcv_paper.feather`. It differs from the file named `banc_888_edgelist_simple_v3.feather` in the BANC deposit (README, "Which BANC edgelist").
 
@@ -21,7 +21,7 @@ Changed
 - Data S1 (the gallery of DCV-rich cell types) is rebuilt on the revised DCV-rich calls.
 - The files of the supplemental items take the paper's item names: Tables S1 to S5, Methods S1 and Data S1 (README, "Names of the supplemental items"). Methods S1 holds the same bytes as in version 1.0.
 - The description and the documentation of every file name the revised figures and Methods sections.
-- Table S1 (`table_s1_banc_888_neuron_dcv.csv`): `dcv_rich` is the call of the neuron's own BANC cell type, connectivity subtypes pooled (the type's median cell body NP-DCV density above the BANC cut; afferents on the axonal cut; NA for a neuron with no cell type). One row whose id was not a BANC v888 root is dropped (188,507 rows), a `nucleus_id` of 1 is NA, and `soma_np_share` and its source are NA where the cell body has no DCV sample. 41,405,215 bytes.
+- Table S1 (`table_s1_banc_888_neuron_dcv.csv`): `dcv_rich` is the call of the neuron's own BANC cell type, connectivity subtypes pooled (the type's median cell body NP-DCV density above the BANC cut; afferents on the axonal cut; NA for a neuron with no cell type). One row whose id was not a BANC v888 root is dropped (188,507 rows), a `nucleus_id` of 1 is NA, and `soma_np_share` and its source are NA where the cell body has no DCV sample. 41,404,987 bytes.
 - Table S2 (`table_s2_fafb_783_neuron_dcv.csv`): `soma_np_share` and its source are NA where the cell body has no DCV sample (28,461 rows); `dcv_rich` and the other columns are unchanged. 30,962,159 bytes.
 - Table S3 (`table_s3_cell_type_census.csv`): 30 citation strings in `peptide_citation` and `peptide_evidence` corrected at their source (author names, years, punctuation). No call or number changed. 471,141 bytes.
 - Table S5 (`table_s5_shared_connectivity_groups.csv`), `banc_neuron_clusters.csv` and `cluster_names.csv` name the groups as the revised figures do ("neuroendocrine" where version 1.0 said "neurosecretory").

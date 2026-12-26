@@ -167,7 +167,7 @@ influence_sensory_function_matrix <- function(mode = "log", percentile = IFH_PER
   unit <- match.arg(unit)
   if (!identical(unit, "cluster"))
     stop("influence_sensory_function_matrix: the silenced producer aggregates onto DCV-rich ",
-         "CLUSTERS only; unit = '", unit, "' has no table. Figure 4's VC-type matrix is ",
+         "CLUSTERS only; unit = '", unit, "' has no table. Figure 5's VC-type matrix is ",
          "panels_vc_sensory_heatmap.R, on the efferent arm of the same producer.")
   if (!file.exists(IFH_SENSORY)) {
     warning("panels_influence_function_heatmap: ", IFH_SENSORY, " ABSENT -- sensory matrix ",

@@ -8,7 +8,7 @@ ncols: 11
 content_type: text/csv
 id_columns: dataset;cell_type
 description: 'Table S5. Membership of the shared connectivity groups (SCGs), one row per connectome and
-  cell type. Related to Figure 5. Methods, "DCV-percentile wiring and connectivity groups". Producer:
+  cell type. Related to Figure 6. Methods, "DCV-percentile wiring and connectivity groups". Producer:
   R/process/cluster_membership_table.R, copied by R/process/build_supplemental_data.R.'
 categories:
 - Data

@@ -1,7 +1,7 @@
 ---
 filename: banc_cell_dcv_instance_16nm_v6_thr0.8.zarr.zip
 size_bytes: null
-size_human: not measured (du timed out at 60 s, 2026-11-04)
+size_human: 185.6 GB (5 parts)
 md5: null
 nrows: null
 ncols: null

@@ -1,7 +1,7 @@
 # ==== The modeled neuromodulation: the single production script ================================
 #
-# Builds every model panel of the neuromodulation figure (Figure 6) and its supplement from the tracked tables in
-# data/derived/, then assembles both pages (figure_6() and the "6_supplement" page). The panels are stored in
+# Builds every model panel of the neuromodulation figure (Figure 7) and its supplement from the tracked tables in
+# data/derived/, then assembles both pages (figure_7() and the "7_supplement" page). The panels are stored in
 # figures/figure_7/links. Every panel is drawn by an R / ggplot2 builder;
 # python is used only upstream, for the influence solves listed below.
 #
@@ -86,5 +86,5 @@ source(file.path("R", "figures", "panels_scg_alignment.R"))   # builds f7scg_ali
 # Not saved: f7al_equations (in the Methods), f7al_flavour_gain, f7al_matrices / f7al_matgain (similarity matrices);
 # their builders stay in panels_al_neuromodulation.R.
 
-figure_6()
-build_one("6_supplement")     # its number is in FIGURE_ARGS, which changes when supplements are renumbered
+figure_7()
+build_one("7_supplement")     # its number is in FIGURE_ARGS, which changes when supplements are renumbered

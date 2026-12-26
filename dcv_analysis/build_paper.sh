@@ -414,8 +414,8 @@ if want 5; then
   else
     run_parallel "5 assemble"  env DCV_ASSEMBLY_ONLY=1 Rscript -e "$ASSEMBLE_PAGES_R" -- 1/3 2/3 3/3
   fi
-  # 5-lmem -- the LM-EM match galleries (supplement-4 and supplement-14) (kept out of assemble_manuscript.R; see that file's header)
-  run "5-lmem LM-EM galleries"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries(); source("R/figures/assemble_lmem_pages.R"); figure_2_supplement_lmem(); figure_4_supplement_mnad()'
+  # 5-lmem -- the LM-EM match galleries (supplement-4 and supplement-15) (kept out of assemble_manuscript.R; see that file's header)
+  run "5-lmem LM-EM galleries"  Rscript -e 'suppressMessages(library(patchwork)); source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R"); source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries(); source("R/figures/assemble_lmem_pages.R"); figure_2_supplement_lmem(); figure_5_supplement_mnad()'
 fi
 
 if want 5; then
@@ -423,9 +423,9 @@ if want 5; then
   # 5a0 -- the error-kind definition (data/derived/dcv_appearance/error_kinds.json), read by everything that
   # greys a kind. Cheap.
   run "5a0 error-kind definition"        python3 python/dcv_appearance/error_kinds.py
-  # 5d -- figures 2 and 7, S2 (written beside Figure 1) and S20: python/page_assembly/assemble_pages.py places the
+  # 5d -- figures 2 and 4, S2 (written beside Figure 1) and S12: python/page_assembly/assemble_pages.py places the
   # committed panels (built on O2) and recomputes nothing.
-  run "5d figures 2 and 7, S2, S20 (python assembler)"  python3 python/page_assembly/assemble_pages.py --rebuild
+  run "5d figures 2 and 4, S2, S12 (python assembler)"  python3 python/page_assembly/assemble_pages.py --rebuild
 fi
 
 if want 6; then

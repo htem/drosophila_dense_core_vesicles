@@ -1,8 +1,8 @@
 ---
 filename: figures.zip
-size_bytes: 339684534
-size_human: 339.7 MB
-md5: c834d9f861725f2e926bfee8d3cac96e
+size_bytes: 339623604
+size_human: 339.6 MB
+md5: 29ebffdfda7690915d700f0504d0c0ef
 nrows: null
 ncols: null
 content_type: application/zip
@@ -29,7 +29,7 @@ Written by `build_paper.sh` and the panel scripts in the code repository.
 
 ## Schema
 
-A zip, about 0.2 GB, laid out as `figures/figure_N/`. `figure_N.pdf` and `figure_SN.pdf` are the pages. `figure_N.txt` collects the panel text. `links/<name>.png/pdf` are draft panels; `links/<name>_main.png/pdf` are the versions on the page. `links/<name>.labs.tsv` holds a panel's title and subtitle. `links/<name>_stats.txt` holds its statistics where present.
+A zip, about 0.34 GB, laid out as `figures/figure_N/`. `figure_N.pdf` and `figure_SN.pdf` are the pages. `figure_N.txt` collects the panel text. `links/<name>.png/pdf` are draft panels; `links/<name>_main.png/pdf` are the versions on the page. `links/<name>.labs.tsv` holds a panel's title and subtitle. `links/<name>_stats.txt` holds its statistics where present.
 
 ## Usage
 

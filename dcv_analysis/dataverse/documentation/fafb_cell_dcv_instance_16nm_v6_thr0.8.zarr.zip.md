@@ -1,7 +1,7 @@
 ---
 filename: fafb_cell_dcv_instance_16nm_v6_thr0.8.zarr.zip
 size_bytes: null
-size_human: not measured
+size_human: 185.7 GB (5 parts)
 md5: null
 nrows: null
 ncols: null

@@ -1,13 +1,13 @@
 ---
 filename: dcv_appearance_network_checkpoints.zip
-size_bytes: 1617449790
+size_bytes: 1617449788
 size_human: 1.6 GB
-md5: a049d8c955381b5d92d5cea479567f87
+md5: 065c21a2334488179fd29551893ec9d1
 nrows: null
 ncols: null
 content_type: application/zip
 id_columns: null
-description: 'Appearance network weights of Figure 7 and Figure S20, per connectome: the contrastive network
+description: 'Appearance network weights of Figure 4 and Figure S12, per connectome: the contrastive network
   trained without labels (3 seeds) and the supervised neuropeptide network (3 x 6 fold models), with fold
   tables and a model card.'
 categories:
@@ -22,7 +22,7 @@ tabIngest: false
 
 ## Purpose
 
-These are the two kinds of network that describe the appearance of NP-DCVs in Figure 7 and Figure S20: a contrastive network trained without labels, and a supervised neuropeptide network. They let a reader recompute the embeddings and scores, or apply the networks to more NP-DCVs of the same connectome. Terms are defined in the glossary in `README.md`.
+These are the two kinds of network that describe the appearance of NP-DCVs in Figure 4 and Figure S12: a contrastive network trained without labels, and a supervised neuropeptide network. They let a reader recompute the embeddings and scores, or apply the networks to more NP-DCVs of the same connectome. Terms are defined in the glossary in `README.md`.
 
 ## Provenance
 
@@ -67,13 +67,13 @@ ckpt["outputs"], ckpt["test_cell_types"], ckpt["state"]["fc.1.weight"].shape
 
 - `dcv_triage_checkpoints.zip`: the triage network, which selects the NP-DCVs and defines the input.
 - `dcv_data/derived/dcv_appearance/`: the DCVs behind the contrastive network.
-- `figure_inputs.zip`: the tables behind Figure 7 and Figure S20.
+- `figure_inputs.zip`: the tables behind Figure 4 and Figure S12.
 
 ## Notes and limits
 
 - Contrastive training: no neuropeptide labels. Two sets of 64 NP-DCVs from two different neurons of one cell type are pulled together against the other cell types of the batch (symmetric InfoNCE, temperature 0.1). The cell-type name only pairs neurons. Test cell types were never read. BANC 3,675 training and 878 validation neurons; FAFB 4,039 and 923.
 - Supervised training: primary-neurite and linker NP-DCVs of DCV-rich neurons of cell types with protein-level neuropeptide evidence. BANC 18,494 DCVs of 254 neurons, 63 cell types; FAFB 30,593 DCVs of 217 neurons, 54 cell types. 6 folds by cell type, drawn 3 times; each file never saw the cell types of its fold.
-- Use in the paper: contrastive seed 42 for Figure 7A, 7B and 7D (BANC) and the FAFB panels of Figure S20; all three seeds for Figure 7C; the supervised fold networks for Figure 7E and Figure S20.
+- Use in the paper: contrastive seed 42 for Figure 4A, 4C and 4D (BANC) and the FAFB panels of Figure S12; all three seeds for Figure 4B; the supervised fold networks for Figure 4E and Figure S12.
 - Each network is for its own connectome; the staining of BANC and FAFB differs. The networks were trained on NP-DCVs only, with masks from the detector's instance labels, and are not validated on other DCVs, masks or EM.
 - A supervised score is evidence about the neuron that holds the DCV, because the labels are cell-type labels. It is not a measurement of the content of one DCV.
 - These networks are not part of `dcvdetect`.

@@ -60,7 +60,7 @@ main <- function() {
   fl <- grep("^Neurosecretory vs motor classes", est, value = TRUE); fs <- grep("^Same on specificity", est, value = TRUE)
   main_f <- ef %>% filter(n_seed >= 4)
   add("erd_classes", nrow(ef), "BANC efferent classes (cell_sub_class, cell_class where NA) solved for backward influence (>= 1 neuron in the graph).")
-  add("erd_classes_shown", nrow(main_f), "BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 6B.")
+  add("erd_classes_shown", nrow(main_f), "BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 7B.")
   add("erd_neurons_seeded", sum(ef$n_seed), "Efferent neurons seeding those classes.")
   add("erd_targets", sub("^Targets: ([0-9,]+) .*", "\\1", grep("^Targets:", est, value = TRUE)),
       "Intrinsic BANC neurons (not afferent, efferent or sensory) with a soma DCV score: the targets ranked in f.")

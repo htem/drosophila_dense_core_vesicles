@@ -198,7 +198,7 @@ panel_vc_andn_sharing <- function(x = vc_andn_sharing_data()) {
         "Rows: the %d AN/DN cell types supplying at least %.0f%% of the input of %d or more of the %d VC types",
         "together they carry a median %.0f%% of a VC type's AN/DN input.",
         "Columns: every VC type, by total AN/DN fraction. Fill, fraction of the column's input synapses (connections",
-        ">= 5 synapses). Bold, DCV-rich types. The types drawn in the circuit vignettes of Figure 4 are %s."),
+        ">= 5 synapses). Bold, DCV-rich types. The types drawn in the circuit vignettes of Figure 5 are %s."),
         nrow(x$rows), 100 * x$min_share, x$min_vc, x$n_vc, 100 * x$carried_median,
         paste(intersect(VC_VIGNETTES, x$rows$pre), collapse = ", ")))
   p

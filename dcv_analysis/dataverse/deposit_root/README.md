@@ -5,7 +5,7 @@
 **Code:** [github.com/htem/drosophila_dense_core_vesicles](https://github.com/htem/drosophila_dense_core_vesicles)
 **License:** CC BY 4.0 for this deposit. FAFB images are CC BY-NC 4.0 (see "Electron microscopy data").
 
-We detected dense core vesicles (DCVs) in two electron microscopy (EM) connectomes of the adult female fly: FAFB, a whole brain (FlyWire v783), and BANC, a brain and nerve cord (v888). This deposit holds the detections, the call on each whole-cell DCV as neuropeptidergic (NP-DCV) or not, per-neuron and per-cell-type tables, the compartment of each whole-cell DCV, mitochondrion to neuron tables for both connectomes, ground truth, the weights of the trained networks (detector, triage network and the appearance networks of Figure 7) and the tables needed to redraw the figures.
+We detected dense core vesicles (DCVs) in two electron microscopy (EM) connectomes of the adult female fly: FAFB, a whole brain (FlyWire v783), and BANC, a brain and nerve cord (v888). This deposit holds the detections, the call on each whole-cell DCV as neuropeptidergic (NP-DCV) or not, per-neuron and per-cell-type tables, the compartment of each whole-cell DCV, mitochondrion to neuron tables for both connectomes, ground truth, the weights of the trained networks (detector, triage network and the appearance networks of Figure 4) and the tables needed to redraw the figures.
 
 ## Where to start
 
@@ -220,10 +220,10 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure 1 | 13 | `fafb_783_synapses.parquet` | 44 |
 | Figure 2 | 12 | `fafb_783_synapses.parquet` | 11 |
 | Figure 3 | 12 | `fafb_783_meta.feather`, `fafb_783_synapses.parquet` | 95 |
-| Figure 4 | 12 | none | 27 |
-| Figure 5 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 13 |
-| Figure 6 | 6 | `banc_888_annotations_cache.feather`, `banc_influence_calculator.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 17 |
-| Figure 7 | 5 | none | 25 |
+| Figure 4 | 5 | none | 25 |
+| Figure 5 | 12 | none | 27 |
+| Figure 6 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 13 |
+| Figure 7 | 6 | `banc_888_annotations_cache.feather`, `banc_influence_calculator.rds`, `efferent_subclass_backward_influence_silenced.parquet`, `sensory_modality_region_influence_all_targets_silenced.parquet` | 17 |
 | Figure S1 | 7 | `banc_888_annotations_cache.feather` | 12 |
 | Figure S2 | 8 | none | 32 |
 | Figure S3 | 18 | `fafb_783_synapses.parquet` | 5 |
@@ -235,15 +235,15 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 | Figure S9 | 7 | none | 47 |
 | Figure S10 | 13 | none | 83 |
 | Figure S11 | 5 | none | 39 |
-| Figure S12 | 4 | none | 18 |
-| Figure S13 | 7 | `banc_888_annotations_cache.feather` | 9 |
-| Figure S14 | 2 | none | 4 |
-| Figure S15 | 4 | none | 1 |
-| Figure S16 | 6 | `banc_888_edgelist_simple_v3_dcv_paper.feather` | 6 |
-| Figure S17 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 8 |
-| Figure S18 | 8 | none | 9 |
-| Figure S19 | 7 | none | 25 |
-| Figure S20 | 12 | none | 25 |
+| Figure S12 | 12 | none | 25 |
+| Figure S13 | 4 | none | 18 |
+| Figure S14 | 7 | `banc_888_annotations_cache.feather` | 9 |
+| Figure S15 | 2 | none | 4 |
+| Figure S16 | 4 | none | 1 |
+| Figure S17 | 6 | `banc_888_edgelist_simple_v3_dcv_paper.feather` | 6 |
+| Figure S18 | 8 | `banc_888_edgelist_simple_v3_dcv_paper.feather`, `fafb_783_simple_edgelist.feather` | 8 |
+| Figure S19 | 8 | none | 9 |
+| Figure S20 | 7 | none | 25 |
 <!-- figure_files: end -->
 
 ## Trained networks
@@ -253,7 +253,7 @@ Every page and panel is in `dcv_data/derived/figures/figures.zip`. This table sa
 |---|---|---|
 | `dcv_unet_checkpoints.zip` | DCV detector: one 2.5D U-Net per connectome | Every detection |
 | `dcv_triage_checkpoints.zip` | Triage network: three ResNet-18 per connectome (seeds 42, 1, 2), probabilities averaged, on a 256 nm crop of one DCV | The NP-DCV call (`*_cell_dcv_triage_call.parquet`) |
-| `dcv_appearance_network_checkpoints.zip` | Contrastive network trained without labels (three seeds) and supervised neuropeptide network (3 x 6 fold models), per connectome | Figure 7 and Figure S20 |
+| `dcv_appearance_network_checkpoints.zip` | Contrastive network trained without labels (three seeds) and supervised neuropeptide network (3 x 6 fold models), per connectome | Figure 4 and Figure S12 |
 
 The detector and the triage network run on new EM with the Python package `dcvdetect` (`dcvdetect detect`, then `dcvdetect triage`). The NP-DCV call is enriched for neuropeptide DCVs and is not a pure set: neurons with known neuropeptides hold mostly, but not only, neuropeptide DCVs. The appearance networks are not part of `dcvdetect`; their model definitions are in the code repository.
 
@@ -279,7 +279,7 @@ Each file's documentation names the script that made it. A path such as `R/proce
 | `dcv_detections/banc/`, `dcv_detections/fafb/` | Every detection: soma per-vesicle tables, whole-cell detections (sub-pixel measurements, in parts), soma assignments, block-boundary merges, the NP-DCV call and the compartment of each whole-cell DCV, per-neuron NP-DCV counts, per-soma scores and axonal density per neuron |
 | `dcv_detections/<dataset>/volumes/` | Probability and instance volumes (zarr, zipped in parts) |
 | `dcv_detections/thresholds/` | DCV-rich cuts |
-| `dcv_detections/models/` | Weights of the trained networks: the detector, the triage network and the appearance networks of Figure 7 |
+| `dcv_detections/models/` | Weights of the trained networks: the detector, the triage network and the appearance networks of Figure 4 |
 | `dcv_data/ground_truth/` | Annotated EM cutouts (zarr, zipped) |
 | `dcv_data/derived/` | Tables S1 to S5, Methods S1 and Data S1, clusters, neuropeptide ground truth as applied, figure inputs, figures, `numbers.csv` (every statistic the paper quotes), and inputs that are slow to recompute |
 | `dcv_data/derived/compartments/`, `dcv_data/derived/cytoneme_census/`, `dcv_data/derived/skeletons/` | Per-neuron NP-DCVs and cable by compartment, the cytoneme census and its rule, and the source of each BANC skeleton |

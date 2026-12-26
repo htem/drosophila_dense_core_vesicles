@@ -1,23 +1,27 @@
 {
  "page": "figures/figure_6/figure_6",
- "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_6()'",
- "builder_body_md5": "8837eb7f1d8dba8c75900af2cace30e3",
- "written": "2026-12-13T23:57:05",
+ "assembler": "assemble_manuscript.R",
+ "builder_body_md5": {},
+ "written": "2026-12-18T12:30:46",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_5/links/sensory_rank_dcv_rho_banc_region_main.pdf": "c0fcc85cfe2364d9dcd4f4f8c5c2881d",
-  "figures/figure_5/links/efferent_rank_dcv_rho_banc_main.pdf": "5494be8263fdd4f00ceab87b5b700a8f",
-  "figures/figure_7/links/f7_schematic_main.pdf": "e531dd549c7d71cf306320adcbac833d",
-  "figures/figure_7/links/f7sd_distribution_main.pdf": "c64dcc2a824cd9593fdce6cdb52c34bf",
-  "figures/figure_7/links/f7ce_realloc_main.pdf": "1f8bb76680e8991a9bccb31b38b2f7ff",
-  "figures/figure_7/links/f7st_margin_main.pdf": "e8d6237553a1dbbc78ece6f4222dc38c"
+  "figures/figure_6/links/soma_dcv_percentile_connectivity_banc_main.pdf": "b9e402dc3d63fb075634195499a9a4a3",
+  "figures/figure_6/links/soma_dcv_same_peptide_cosine_banc_main.pdf": "60d8613f1c20cb5525b13a81f2970133",
+  "figures/figure_6/links/soma_dcv_connectivity_umap_combined_main.pdf": "e3eeb5d0fa8a1d7f57f201ac8d5f4609",
+  "figures/figure_6/links/soma_dcv_cluster_morphology_influence_combined_main.pdf": "f74bce644bdf6e588ff286b0b64af11b",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw_main.pdf": "854c3bef0eb3cc0a7f1fd1f65663558c",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw_main.pdf": "3dd2dd08578e6f53a31ab98aa8cc5773",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw_main.pdf": "ec8c1e323363c650f4b30145ec8c3d84",
+  "figures/figure_6/links/soma_dcv_vignette_circuit_key_cns_banc_main.pdf": "9654f1331102828a661a7b45118b56aa"
  },
  "slot_check": {
-  "efferent_rank_dcv_rho_banc": "declared 1.998 in, placed 1.998 in",
-  "f7_schematic": "declared 2.854 in, placed 2.854 in",
-  "f7ce_realloc": "declared 2.569 in, placed 2.569 in",
-  "f7sd_distribution": "declared 1.712 in, placed 1.712 in",
-  "f7st_margin": "declared 2.569 in, placed 2.569 in",
-  "sensory_rank_dcv_rho_banc_region": "declared 1.998 in, placed 1.998 in"
+  "soma_dcv_cluster_morphology_influence_combined": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_connectivity_umap_combined": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_percentile_connectivity_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_same_peptide_cosine_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_key_cns_banc": "declared 6.850 in, placed 6.850 in",
+  "soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw": "declared 2.283 in, placed 2.283 in"
  }
 }

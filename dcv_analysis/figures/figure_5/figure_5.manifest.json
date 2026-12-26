@@ -1,27 +1,33 @@
 {
  "page": "figures/figure_5/figure_5",
- "assembler": "assemble_manuscript.R",
- "builder_body_md5": {},
- "written": "2026-12-18T12:30:46",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_5()'",
+ "builder_body_md5": "a5e669d42466684a6c8ed2ec086fb649",
+ "written": "2026-12-19T10:58:41",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_6/links/soma_dcv_percentile_connectivity_banc_main.pdf": "b9e402dc3d63fb075634195499a9a4a3",
-  "figures/figure_6/links/soma_dcv_same_peptide_cosine_banc_main.pdf": "60d8613f1c20cb5525b13a81f2970133",
-  "figures/figure_6/links/soma_dcv_connectivity_umap_combined_main.pdf": "e3eeb5d0fa8a1d7f57f201ac8d5f4609",
-  "figures/figure_6/links/soma_dcv_cluster_morphology_influence_combined_main.pdf": "f74bce644bdf6e588ff286b0b64af11b",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw_main.pdf": "854c3bef0eb3cc0a7f1fd1f65663558c",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw_main.pdf": "3dd2dd08578e6f53a31ab98aa8cc5773",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw_main.pdf": "ec8c1e323363c650f4b30145ec8c3d84",
-  "figures/figure_6/links/soma_dcv_vignette_circuit_key_cns_banc_main.pdf": "9654f1331102828a661a7b45118b56aa"
+  "figures/figure_1/links/cell_dcv_sensory_peptidergic_types_banc_main.pdf": "80cd89d1ed53066b27c6febb81ac59af",
+  "figures/figure_5/links/afferent_wiring_targets_banc_main.pdf": "da45187ad701fd026fc3cb85cbbf7963",
+  "figures/figure_4/links/soma_dcv_vc_andn_sharing_banc_main.pdf": "9b0566805cfc082107c4cf64e568e409",
+  "figures/figure_4/links/soma_dcv_vc_andn_render_banc_main.pdf": "8155f95ad4c381312160d5511eb1cb41",
+  "figures/figure_2/links/np_proc_motor_enrichment_combined_main.pdf": "fec2fbf9cf7ef13be29acbecb631965a",
+  "figures/figure_2/links/manual/proctolin_reporter_cns_meet.png": "f84ce874ce3f9d34e4970a3e5ede182d",
+  "figures/figure_2/links/manual/ok6_antiproc_merge_meet.png": "97a0c16947dcaeae0f0d62997f92f6ed",
+  "figures/figure_4/links/soma_dcv_vc_sensory_influence_summary_banc_main.pdf": "55666cd98b172fda7f36d1b20607aaff",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw_main.pdf": "6051974dc9c78a76c6799cd762185526",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw_main.pdf": "c08fd3365995196761e30e02faf3db8f",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_EN3_DNp58_banc_draw_main.pdf": "ed41abc1a0834a54e91097d5c2f3fd7f",
+  "figures/figure_4/links/soma_dcv_vignette_circuit_key_efferent_banc_main.pdf": "381f936b91ec20960fdad7cd7576d42b"
  },
  "slot_check": {
-  "soma_dcv_cluster_morphology_influence_combined": "declared 6.850 in, placed 6.850 in",
-  "soma_dcv_connectivity_umap_combined": "declared 2.283 in, placed 2.283 in",
-  "soma_dcv_percentile_connectivity_banc": "declared 2.283 in, placed 2.283 in",
-  "soma_dcv_same_peptide_cosine_banc": "declared 2.283 in, placed 2.283 in",
-  "soma_dcv_vignette_circuit_CB1_CB0823_CB0809_banc_draw": "declared 2.283 in, placed 2.283 in",
-  "soma_dcv_vignette_circuit_key_cns_banc": "declared 6.850 in, placed 6.850 in",
-  "soma_dcv_vignette_circuit_OL2_MTe10_fafb_draw": "declared 2.283 in, placed 2.283 in",
-  "soma_dcv_vignette_circuit_VNC2_IN09A092_IN09A057_banc_draw": "declared 2.283 in, placed 2.283 in"
+  "afferent_wiring_targets_banc": "declared 2.283 in, placed 2.283 in",
+  "cell_dcv_sensory_peptidergic_types_banc": "declared 4.567 in, placed 4.567 in",
+  "np_proc_motor_enrichment_combined": "declared 1.712 in, placed 1.712 in",
+  "soma_dcv_vc_andn_render_banc": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vc_andn_sharing_banc": "declared 4.567 in, placed 4.567 in",
+  "soma_dcv_vc_sensory_influence_summary_banc": "declared 0.999 in, placed 0.999 in",
+  "soma_dcv_vignette_circuit_EN1_AN05B096_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_EN2_ANXXX202_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_EN3_DNp58_banc_draw": "declared 2.283 in, placed 2.283 in",
+  "soma_dcv_vignette_circuit_key_efferent_banc": "declared 6.850 in, placed 6.850 in"
  }
 }

@@ -8,7 +8,7 @@ ncols: 23
 content_type: application/vnd.apache.parquet
 id_columns: null
 description: 'FAFB v783 synapses as this paper read them, with neuropil, compartment and transmitter probabilities.
-  Serves figure 3, S11, S12 and Methods, "DCV position, function and synaptic loading". Producer: fafbpipeline,
+  Serves figure 3, S11, S13 and Methods, "DCV position, function and synaptic loading". Producer: fafbpipeline,
   flywire/flywire-sjcabs.R.'
 categories:
 - Data

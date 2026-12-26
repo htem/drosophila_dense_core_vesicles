@@ -314,7 +314,7 @@ def main():
         sys.exit(f"release ref {args.release_tag!r} does not exist")
     want = {"DEPOSIT"} | ({"HOLD"} if args.include_hold else set())
 
-    report, inventory, o2_plan = [], [], []
+    report, inventory, o2_plan, errors = [], [], [], []
     counts = Counter()
     for row in rows:
         res = dvlib.resolve(row, want_md5=not args.no_md5)
@@ -339,6 +339,8 @@ def main():
                 stage_status, dest = stage_one(row, res, stage, args.release_tag, args.fetch_gcs, o2_plan)
             except (subprocess.CalledProcessError, OSError) as e:
                 stage_status, dest = f"ERROR: {e}", None
+                errors.append(row["row_id"])
+                log(f"[stage] ERROR {row['row_id']} ({row['deposit_name']}) was NOT staged: {e}")
             dests = dest if isinstance(dest, list) else ([dest] if dest is not None else [])
             for k, d in enumerate(dests, start=1):
                 size, md5 = d.stat().st_size, dvlib.md5_file(d)
@@ -404,6 +406,8 @@ def main():
         plan.write_text("#!/bin/bash\n# Run on O2 (or a host with disk). STAGE = the staging dir there.\n"
                         "set -euo pipefail\nSTAGE=${STAGE:?set STAGE}\n" + "\n".join(o2_plan) + "\n")
         log(f"[stage] {len(o2_plan)} remote steps written to {plan} (NOT executed)")
+    if errors:
+        sys.exit(f"[stage] {len(errors)} row(s) FAILED to stage and have no inventory row: {', '.join(errors)}")
 
 
 if __name__ == "__main__":

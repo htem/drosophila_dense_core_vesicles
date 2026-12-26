@@ -1640,7 +1640,7 @@ FFFFFFFF
 
 #' Two pages of single-cell expression against EM measurements:
 #'   supplement-8 -- the per-gene heatmap np_gene_dcv_correlation_combined, alone (it needs a page);
-#'   supplement-15 -- motor sub-class strip and motor anatomy, then the FCA muscle-receptor and
+#'   supplement-16 -- motor sub-class strip and motor anatomy, then the FCA muscle-receptor and
 #'                    sensory heatmaps (related to figure 5).
 figure_2_supplement_2 <- function() {
   .seq_reset()
@@ -1692,8 +1692,8 @@ DDDDDDDDDDDD
   fig <- M + N + A + B +
     plot_layout(design = design, heights = hs) +
     .annot()
-  .save(.tags(fig), "4_supplement_fca", PAGE_W, sum(hs), file = "supplement-15",
-        parent = 4,   # related to figure 4
+  .save(.tags(fig), "5_supplement_fca", PAGE_W, sum(hs), file = "supplement-16",
+        parent = 5,   # related to figure 5
         # Pick and order this page's four panels from .SEQ.
         panels = c("soma_dcv_motor_subclass_banc", "soma_dcv_motor_anatomy_banc",
                    "fca_muscle_npr_expression_singlecell", "fca_sensory_np_expression_singlecell"),
@@ -1721,7 +1721,7 @@ DDDDDDDDDDDD
 }
 
 
-# Figures 2 and 7 and the supplements S2 and S20 are assembled by python/page_assembly/assemble_pages.py (build_paper.sh stage 5d).
+# Figures 2 and 4 and the supplements S2 and S12 are assembled by python/page_assembly/assemble_pages.py (build_paper.sh stage 5d).
 # soma_dcv_np_metrics_classifier_banc is built (stage 5b) but placed on no page.
 # The per-vesicle chip gallery page is not built.
 
@@ -1919,7 +1919,7 @@ figure_3 <- function() {
 # FAFB and BANC), and territory innervation (a co-location effect). The intrinsic-vs-
 # neuroendocrine result reaches the paper as text via numbers.R (intrinsic_vs_neuroendocrine.R).
 # =============================================================================
-figure_5 <- function() {
+figure_6 <- function() {
   .seq_reset()
   # Current letters, by asset:
   #   a soma_dcv_percentile_connectivity_banc (4/12, whole CNS only; the region matrices are in its sidecar)
@@ -1927,11 +1927,11 @@ figure_5 <- function() {
   #       known-neuropeptide markers are in d)
   #   d soma_dcv_cluster_morphology_influence_combined (panels_cluster_influence_gallery.R; cluster names and the
   #       known neuropeptides written out under each name, the nerve cord turned 180 degrees)
-  #   e-g three circuit vignettes, one per Results paragraph (the other six are on S18), ordered nerve
+  #   e-g three circuit vignettes, one per Results paragraph (the other six are on S19), ordered nerve
   #       cord first and vision last: e VNC2, f CB1, g OL2
   # Order in row 1: the map sits above the gallery that reads its clusters.
-  # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S18G, placed by
-  # figure_5_supplement_cut().
+  # soma_dcv_influence_merged_banc (the full cluster heatmap, sensory to cluster and cluster to effector) is S19G, placed by
+  # figure_6_supplement_cut().
   # (A) is the neuropil-composition panel, not the _degree asset: the
   # degree null (data/derived/connectivity/assortativity_matrix_degree_gcs.csv) agrees cell for cell and is cited in the legend.
   r1 <- c("soma_dcv_percentile_connectivity_banc", "soma_dcv_same_peptide_cosine_banc",
@@ -1955,11 +1955,11 @@ HHHHHHHHHHHH
     row_h("soma_dcv_cluster_morphology_influence_combined", 1),
     row_h(vnm, rep(4, 3) / 12),
     row_h("soma_dcv_vignette_circuit_key_cns_banc", 1)))
-  .check_design(design, 8, "figure_5")
+  .check_design(design, 8, "figure_6")
   fig <- R1[[1]] + R1[[2]] + R1[[3]] + C + V[[1]] + V[[2]] + V[[3]] + K + plot_layout(design = design, heights = hs) +
     plot_annotation(tag_levels = list(c(LETTERS[1:7], "")))   # the key strip carries no tag
-  .check_composition(fig, design, "figure_5")
-  .save(.tags(fig), 5, PAGE_W, sum(hs),
+  .check_composition(fig, design, "figure_6")
+  .save(.tags(fig), 6, PAGE_W, sum(hs),
         title = "Wiring of DCV-rich neurons",
         lead = paste(
           "How DCV-rich cell types are wired. (A) Whether a neuron's DCV load predicts its",
@@ -1984,17 +1984,17 @@ HHHHHHHHHHHH
           "circuits from sensor to effector through DCV-rich types; the unlettered key gives transmitter colors,",
           "the arrow-width scale, node shape, node fill (cell body DCV percentile, bright = high; one bar per connectome,",
           "whose middle tick is that connectome's DCV-rich threshold) and the black rings,",
-          "and Figure S18 holds six more circuits.",
-          "The ground-truth and super-class views of (C) are in Figure S17."))
+          "and Figure S19 holds six more circuits.",
+          "The ground-truth and super-class views of (C) are in Figure S18."))
 }
 
-figure_5_supplement <- function() {
+figure_6_supplement <- function() {
   .seq_reset()
   # S19: the connectivity-embedding panels and the same-peptide panels on one page. Current letters (panel() call order),
   # with the page letters:
-  #   a soma_dcv_connectivity_umap_datasets_combined (S17A) · b soma_dcv_connectivity_umap_groundtruth_combined (S17B)
-  #   c soma_dcv_connectivity_umap_superclass_combined (S17C) · d soma_dcv_matched_pair_distance_combined (S17D)
-  #   e soma_dcv_cluster_characterisation_banc (S17E; five strips, output connections / flow / known neuropeptide % dropped)
+  #   a soma_dcv_connectivity_umap_datasets_combined (S18A) · b soma_dcv_connectivity_umap_groundtruth_combined (S18B)
+  #   c soma_dcv_connectivity_umap_superclass_combined (S18C) · d soma_dcv_matched_pair_distance_combined (S18D)
+  #   e soma_dcv_cluster_characterisation_banc (S18E; five strips, output connections / flow / known neuropeptide % dropped)
   #   f soma_dcv_same_peptide_anatomy_banc (S22A; 5 x 3 tiles, S2 style: grey meshes, amber NP-DCVs)
   #   g soma_dcv_same_peptide_influence_banc (S22B, 8/24) · h soma_dcv_same_peptide_heterogeneity_banc (S22C, 16/24)
   # Not drawn: cell_dcv_afferent_partner_scatter_fafb and soma_dcv_effector_tiling_banc
@@ -2021,17 +2021,17 @@ GGGGGGGGHHHHHHHHHHHHHHHH
     row_h("soma_dcv_cluster_characterisation_banc", 1),
     row_h("soma_dcv_same_peptide_anatomy_banc", 1),
     row_h(c("soma_dcv_same_peptide_influence_banc", "soma_dcv_same_peptide_heterogeneity_banc"), c(8, 16) / 24)))
-  .check_design(design, 8, "figure_5_supplement", heights = hs)
+  .check_design(design, 8, "figure_6_supplement", heights = hs)
   fig <- UP[[1]] + UP[[2]] + UP[[3]] + UP[[4]] + B + PA + PB + PC +
     plot_layout(design = design, heights = hs) +
     .annot()
-  .check_composition(fig, design, "figure_5_supplement")
-  .save(.tags(fig), "5_supplement", PAGE_W, sum(hs), file = "supplement-17",
+  .check_composition(fig, design, "figure_6_supplement")
+  .save(.tags(fig), "6_supplement", PAGE_W, sum(hs), file = "supplement-18",
         title = "Properties of the shared connectivity groups (SCGs) and connectivity between cell types that share a neuropeptide",
         lead = paste(
-          "What separates the connectivity clusters of Figure 5, and whether cell types that share a neuropeptide",
+          "What separates the connectivity clusters of Figure 6, and whether cell types that share a neuropeptide",
           "wire alike. None of the measures in (A-E) entered the embedding, which was built on connectivity to",
-          "partner cell types alone. (A-C) The embedding of Figure 5C colored by connectome (the lower-right arm is",
+          "partner cell types alone. (A-C) The embedding of Figure 6C colored by connectome (the lower-right arm is",
           "nerve cord, present in BANC only), by protein-level ground-truth neuropeptide and by super class.",
           "Efferent cell types are placed by their input and output connectivity; their outputs are incomplete",
           "because their axons leave the dataset.",
@@ -2044,7 +2044,7 @@ GGGGGGGGHHHHHHHHHHHHHHHH
           "share a neuropeptide and pairs that do not; the dotted line is the pooled upper quartile. (H) Cosine",
           "similarity of input and output profiles within each neuropeptide group, groups ordered by their median",
           "input similarity. In the output profiles, efferent neurons are excluded: their axons leave the",
-          "dataset, so their own presynapses are incomplete. The direct-partner comparison is Figure 5B."))
+          "dataset, so their own presynapses are incomplete. The direct-partner comparison is Figure 6B."))
 }
 
 # SIFa case study: one peptidergic type followed from release to reach to receptor. Panels are
@@ -2449,12 +2449,12 @@ figure_3_supplement_membrane <- function() {
                      "granules by fusing them with lysosomes. Scale bar, 200 nm. FAFB NP-DCVs unless stated. Fusing and",
                      "docked DCVs were manually annotated."))
 }
-#' figure_6_supplement(n) -- supporting analyses for figure 6's model, written as
+#' figure_7_supplement(n) -- supporting analyses for figure 7's model, written as
 #' supplement-n. Rows: AL modulators (A-C), the screen (D-F), the sensitivity sweep (G-I). Panels
 #' are built by R/figures/build_neuromodulation_panels.R.
-figure_6_supplement <- function(n = NULL) {
+figure_7_supplement <- function(n = NULL) {
   if (is.null(n))
-    stop("figure_6_supplement(n): pass the supplement number this page takes")
+    stop("figure_7_supplement(n): pass the supplement number this page takes")
   # One supplement for the modeled neuromodulation. Letters:
   #   a f7sd_rejections (stability) · b cell_dcv_al_schematic · c f7al_realloc (FAFB olfactory modulators; the MIP row
   #   and its four glomeruli marked) · d f7al_flavour (time constant) · e f7op_offpath · f f7sens_effects
@@ -2476,17 +2476,17 @@ figure_6_supplement <- function(n = NULL) {
     row_h("f7al_realloc", 1),
     row_h(c("f7al_flavour", "f7op_offpath"), c(7, 5) / 12, align = FALSE),   # a heatmap beside bars: no shared x axis to meet
     row_h(c("f7sens_effects", "f7scg_alignment"), c(8, 4) / 12)))
-  .check_design(design, 7, "figure_6_supplement", heights = hs)
+  .check_design(design, 7, "figure_7_supplement", heights = hs)
   stopifnot(sum(hs) <= PAGE_H_MAX)
   fig <- A + B + C + D + E + FF + G + plot_layout(design = design, heights = hs) + .annot()
-  .check_composition(fig, design, "figure_6_supplement")
-  .save(.tags(fig), "6_supplement", PAGE_W, sum(hs), file = paste0("supplement-", n),
-        parent = 6,
+  .check_composition(fig, design, "figure_7_supplement")
+  .save(.tags(fig), "7_supplement", PAGE_W, sum(hs), file = paste0("supplement-", n),
+        parent = 7,
         panels = c("f7sd_rejections", "cell_dcv_al_schematic", "f7al_realloc", "f7al_flavour", "f7op_offpath",
                    "f7sens_effects", "f7scg_alignment"),
         title = "Model stability, parameterization, and sensitivity and modeled neuromodulation of the olfactory subnetwork",
         lead = paste(
-          "Conventions as in Figure 6: unsigned operator, other sensory channels silenced, largest eigenvalue pinned at",
+          "Conventions as in Figure 7: unsigned operator, other sensory channels silenced, largest eigenvalue pinned at",
           "0.852, gain x1.34 and time constant x3, except (A), which probes gain x1.8, and (F), which varies the largest",
           "eigenvalue (0.75-0.99) and the gain step (1.16-1.55). (A) Stability: the largest eigenvalue of the network",
           "when each DCV-rich cell type's partners take gain x1.8; types above the limit are named with the gain at",
@@ -2500,7 +2500,7 @@ figure_6_supplement <- function(n = NULL) {
           "read as the latency to half of each neuron's steady state. (E) Fraction of effects with the modulator, one of its",
           "partners or neither on the sensory-to-readout path (upper row, all fewest-hop paths; lower row, the single",
           "strongest path), for the top 10% of effects (T) and the rest (R), in three experiments. (F) Named effects at",
-          "the other combinations of largest eigenvalue and gain step, relative to the values used in Figure 6 (dashed line, 1); most keep their direction.",
+          "the other combinations of largest eigenvalue and gain step, relative to the values used in Figure 7 (dashed line, 1); most keep their direction.",
           "(G) BANC: for each of 35 groups of DCV-rich cell types, the Spearman correlation, across",
           "24 senses, between a sense's fraction of the group's sensory input and the change in that sense's fraction of",
           "drive (mean of 46 target groups) when the group raises its partners' gain, each relative to the mean of all",
@@ -2728,12 +2728,12 @@ GGGGGGGGHHHHHHIIIIIJJJJJ
 
 
 # =============================================================================
-# figure_5_supplement_vignettes -- the anatomy of every DCV-rich type in the circuit vignettes.
+# figure_6_supplement_vignettes -- the anatomy of every DCV-rich type in the circuit vignettes.
 # Renders come from panels_vignette_anatomy.R into figure_4/links/vignette_anatomy_{fafb,banc};
 # its index CSV is the one list of what was rendered. Grouped by region (optic lobe, nerve cord,
 # central brain), seven tiles per row -- the largest tile that fits the 9 in page.
 # =============================================================================
-figure_5_supplement_vignettes <- function() {
+figure_6_supplement_vignettes <- function() {
   .seq_reset()
   idx_path <- file.path(FIGROOT, "figure_6", "links", "vignette_anatomy_index.csv")
   if (!file.exists(idx_path)) stop("no vignette_anatomy_index.csv -- run panels_vignette_anatomy.R first")
@@ -2766,7 +2766,7 @@ figure_5_supplement_vignettes <- function() {
            paste("Nerve-cord vignettes (BANC): the DCV-rich types of the IN09A092/IN09A057, IN17A085 and INXXX390 circuits,",
                  "drawn over the nerve-cord surface and colored by their own cell body DCV density. Membership",
                  "is the census DCV-rich call; a node dark in a vignette but absent here (the abdominal motor neurons",
-                 "of Figure S18F) is a type the census does not score."), ncol = 7)
+                 "of Figure S19F) is a type the census does not score."), ncol = 7)
   C <- grp("cb", "vignette_anatomy_cb",
            paste("Central-brain vignettes (BANC): the DCV-rich types of the CB0823/CB0809, CB2506/CB1022 and DNg26 circuits, member neurons",
                  "drawn from segmentation meshes and colored by their own cell body DCV density."), ncol = 7)
@@ -2778,7 +2778,7 @@ figure_5_supplement_vignettes <- function() {
   .bar <- function(dir, lab) {
     f <- file.path(FIGROOT, "figure_6", "links", paste0(dir, "_scale.tsv"))
     if (!file.exists(f)) {
-      warning("figure_5_supplement_vignettes: ", f, " missing -- the ", lab, " color bar is OMITTED, so ",
+      warning("figure_6_supplement_vignettes: ", f, " missing -- the ", lab, " color bar is OMITTED, so ",
               "that row's colour has no key. Re-run R/figures/panels_vignette_anatomy.R.",
               call. = FALSE)
       return(placeholder(paste(lab, "color scale unavailable"), kind = "missing", record = FALSE))
@@ -2789,7 +2789,7 @@ figure_5_supplement_vignettes <- function() {
     pcts <- c(5, 50, 95, 99)                                          # one tick set for both bars
     at <- stats::quantile(log10(ref), pcts / 100, names = FALSE)
     keep <- at >= lo - 1e-6 & at <= hi + 1e-6
-    if (!all(keep)) warning("figure_5_supplement_vignettes: ", lab, " percentile tick(s) ", paste(pcts[!keep], collapse = ", "),
+    if (!all(keep)) warning("figure_6_supplement_vignettes: ", lab, " percentile tick(s) ", paste(pcts[!keep], collapse = ", "),
                             " fall outside the render limits -- DROPPED from the bar.", call. = FALSE)
     x0 <- 1.62; bw <- 1.0                                             # bar start and length, inches on the page
     n <- 128; v <- seq(lo, hi, length.out = n)
@@ -2817,12 +2817,12 @@ DDDDEEEE
 "
   hs <- rows_in(c(row_h("vignette_anatomy_ol", 1), row_h("vignette_anatomy_vnc", 1),
                   row_h("vignette_anatomy_cb", 1), 0.23 / PAGE_W))   # the key row, 0.23 in (rows_in() takes page-width fractions)
-  .check_design(design, 5, "5_supplement_vignettes")
+  .check_design(design, 5, "6_supplement_vignettes")
   fig <- A + B + C + D + E + plot_layout(design = design, heights = hs) +
     plot_annotation(tag_levels = list(c("A", "B", "C", "", "")))   # the two keys carry no letter
   # Parked: out of ALL_FIGURES; the Methods sentence about vignette anatomy points to Data S1.
-  .save(.tags(fig), "5_supplement_vignettes", PAGE_W, sum(hs), file = "supplement-vignettes-parked",
-        parent = 5,
+  .save(.tags(fig), "6_supplement_vignettes", PAGE_W, sum(hs), file = "supplement-vignettes-parked",
+        parent = 6,
         title = "The neurons behind the circuit vignettes",
         lead = paste("Every DCV-rich cell type drawn in the circuit vignettes, rendered from its segmentation meshes",
                      "over the neuropil surface of the connectome its vignette is drawn from. (A) Optic",
@@ -2836,11 +2836,11 @@ DDDDEEEE
 }
 
 # =============================================================================
-# figure_5_supplement_cut -- six further circuit vignettes (the three on figure 5 are E-G), the
+# figure_6_supplement_cut -- six further circuit vignettes (the three on figure 6 are E-G), the
 # unlettered key, and the full cluster influence matrix (G). Each circuit is drawn in its own
 # connectome. The cross-connectome `_other` redraws still build but are on no page.
 # =============================================================================
-figure_5_supplement_cut <- function() {
+figure_6_supplement_cut <- function() {
   # In the order the text cites them: nerve cord (a IN17A085,
   # b INXXX390), central brain (c the DH44 circuit, CB2506/CB1022; d DNg26), optic lobe (e aMe4, f cM08b).
   .seq_reset()
@@ -2861,16 +2861,16 @@ HHHHHHHHHHHH
   hs <- rows_in(c(row_h(nm[1:3], rep(4, 3) / 12), row_h(nm[4:6], rep(4, 3) / 12),
                   row_h("soma_dcv_vignette_circuit_legend", 1),
                   row_h("soma_dcv_influence_merged_banc", 1)))
-  .check_design(design, 8, "figure_5_supplement_cut")
+  .check_design(design, 8, "figure_6_supplement_cut")
   fig <- P[[1]] + P[[2]] + P[[3]] + P[[4]] + P[[5]] + P[[6]] + L + H +
     plot_layout(design = design, heights = hs) +
     plot_annotation(tag_levels = list(c(LETTERS[1:6], "", "G")))
-  .save(.tags(fig), "5_supplement_cut", PAGE_W, sum(hs), file = "supplement-18",
+  .save(.tags(fig), "6_supplement_cut", PAGE_W, sum(hs), file = "supplement-19",
         title = "Additional DCV-rich circuit motifs and the SCG influence matrix",
         lead = paste(
-          "Six DCV-rich circuits beyond the three of Figure 5E-G, drawn the same way and in the",
+          "Six DCV-rich circuits beyond the three of Figure 6E-G, drawn the same way and in the",
           "connectome each was built from: nerve cord (A, B, BANC), central brain (C, D, BANC)",
-          "and optic lobe (E, F, FAFB). The unlettered key also decodes Figure 5E-G. Nodes are",
+          "and optic lobe (E, F, FAFB). The unlettered key also decodes Figure 6E-G. Nodes are",
           "cell types and some pool several types under one label; arrows are summed synapses over",
           "both hemispheres.",
           "Node fill is the cell type's cell body DCV percentile and its ramp steps at the DCV-rich",
@@ -2879,7 +2879,7 @@ HHHHHHHHHHHH
           "FAFB-only measurement applied to shared type names. The rows are a hand-drawn",
           "schematic rather than a computed hierarchy, so an arrow may run upward. (G) Every",
           "DCV-rich cluster by every sensory group and effector group, seed-normalized adjusted",
-          "influence, the matrix that Figure 5D summarizes. In the cluster-to-effector block, efferent neurons",
+          "influence, the matrix that Figure 6D summarizes. In the cluster-to-effector block, efferent neurons",
           "are excluded as seeds but kept as targets: their axons leave the dataset, so their own presynapses are incomplete. Color keys of (G): the two blocks carry separate",
           "scales because they measure different quantities. Left block (viridis, 'from sensory'): influence",
           "of each sensory source group on the cluster; right block (magma, 'to effectors'): influence of",
@@ -2890,12 +2890,12 @@ HHHHHHHHHHHH
           "central brain; teal, optic lobe; green, ventral nerve cord)."))
 }
 
-# figure_4 -- DCV-rich afferents and efferents: the afferent types and their partners, the neuropeptide of
+# figure_5 -- DCV-rich afferents and efferents: the afferent types and their partners, the neuropeptide of
 # motor neurons, and the sensory drive that neuroendocrine cells of brain and cord share.
-figure_4 <- function() {
+figure_5 <- function() {
   .seq_reset()
-  # Current letters, by asset (re-cut 2026-12-06: the afferent examples went to S12 A, the AN/DN matrix and its
-  # rendering came up from S12 into the old examples row):
+  # Current letters, by asset (re-cut 2026-12-06: the afferent examples went to S13 A, the AN/DN matrix and its
+  # rendering came up from S13 into the old examples row):
   #   a cell_dcv_sensory_peptidergic_types_banc · b afferent_wiring_targets_banc
   #   c soma_dcv_vc_andn_sharing_banc (AN/DN inputs to visceral / circulatory cell types)
   #   d soma_dcv_vc_andn_render_banc (its rows and columns as anatomy)
@@ -2953,7 +2953,7 @@ figure_4 <- function() {
             "soma_dcv_vignette_circuit_EN3_DNp58_banc_draw"), c(4, 4, 4) / 12),
     row_h("soma_dcv_vignette_circuit_key_efferent_banc", 1)))
   plots <- list(A_, B_, C_, D_, F_, G_, H_, I_, L_, M_, N_, K_)
-  .check_design(design, length(plots), "figure 4", heights = hs)
+  .check_design(design, length(plots), "figure 5", heights = hs)
   fig <- Reduce(`+`, plots) +
     plot_layout(design = design, heights = hs) +
     plot_annotation(tag_levels = list(c(LETTERS[1:11], "")))   # the key strip carries no tag
@@ -2961,7 +2961,7 @@ figure_4 <- function() {
   fig <- .tags(fig)
   fig[[7]] <- fig[[7]] + theme(plot.tag.position = c(0.012, 1))
   fig[[8]] <- fig[[8]] + theme(plot.tag.position = c(0.07, 1))
-  .save(fig, 4, PAGE_W, sum(hs),
+  .save(fig, 5, PAGE_W, sum(hs),
         title = "DCV-rich afferent and efferent neurons and shared sensory drive of neuroendocrine cells",
         lead = paste(
           "(A, B) Afferent (sensory) neurons in BANC: a few types, mostly internal-organ and nociceptive sensors,",
@@ -2981,14 +2981,14 @@ figure_4 <- function() {
           "transmitter colors, the arrow-width scale, node shape (afferent, intrinsic, efferent), node fill",
           "(the type's cell body DCV percentile, bright = high, stepping at the DCV-rich threshold), and the two black",
           "rings: a cell type of focus, and a sensory type whose axon is DCV-rich in the FAFB whole-cell model.",
-          "Four of the DCV-rich afferents, with EM at one bouton each, are in Figure S12."))
+          "Four of the DCV-rich afferents, with EM at one bouton each, are in Figure S13."))
 }
 
-# figure_4_supplement_afferent -- example DCV-rich afferents with EM at a bouton, and the afferent-partner scatters
+# figure_5_supplement_afferent -- example DCV-rich afferents with EM at a bouton, and the afferent-partner scatters
 # the main figure does not draw.
-figure_4_supplement_afferent <- function() {
+figure_5_supplement_afferent <- function() {
   .seq_reset()
-  # Letters, by asset (re-cut 2026-12-06: a came down from Figure 4; the AN/DN matrix and rendering went up to it):
+  # Letters, by asset (re-cut 2026-12-06: a came down from Figure 5; the AN/DN matrix and rendering went up to it):
   #   a cell_dcv_sensory_examples_banc (a strip of four afferents, each with its EM inset; full width)
   #   b afferent_wiring_inputs_banc · c afferent_wiring_targets_fafb · d afferent_wiring_inputs_fafb   (4/12 each)
   A <- panel("cell_dcv_sensory_examples_banc", dir = "figure_1", slot_in = PAGE_W,
@@ -2998,7 +2998,7 @@ figure_4_supplement_afferent <- function() {
   B <- panel("afferent_wiring_inputs_banc", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
              text = "Afferent DCV density against that of its intrinsic presynaptic inputs (BANC).")
   C <- panel("afferent_wiring_targets_fafb", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
-             text = "Afferent DCV density against that of its intrinsic targets (FAFB; as Figure 4B).")
+             text = "Afferent DCV density against that of its intrinsic targets (FAFB; as Figure 5B).")
   D <- panel("afferent_wiring_inputs_fafb", dir = "figure_5", slot_in = 4 / 12 * PAGE_W,
              text = "Afferent DCV density against that of its intrinsic presynaptic inputs (FAFB; as B).")
   design <- "
@@ -3008,14 +3008,14 @@ BBBBCCCCDDDD
   hs <- rows_in(c(row_h("cell_dcv_sensory_examples_banc", 1),
                   row_h(c("afferent_wiring_inputs_banc", "afferent_wiring_targets_fafb", "afferent_wiring_inputs_fafb"), 4 / 12)))
   plots <- list(A, B, C, D)
-  .check_design(design, length(plots), "figure_4_supplement_afferent", heights = hs)
+  .check_design(design, length(plots), "figure_5_supplement_afferent", heights = hs)
   fig <- Reduce(`+`, plots) + plot_layout(design = design, heights = hs) + .annot()
-  .check_composition(fig, design, "figure_4_supplement_afferent")
-  .save(.tags(fig), "4_supplement_afferent", PAGE_W, sum(hs), file = "supplement-12", parent = 4,
+  .check_composition(fig, design, "figure_5_supplement_afferent")
+  .save(.tags(fig), "5_supplement_afferent", PAGE_W, sum(hs), file = "supplement-13", parent = 5,
         title = "DCV-rich afferent neurons and their synaptic partners",
         lead = paste("(A) Four DCV-rich afferent types in BANC: the neuron's mesh (gray), its NP-DCVs (amber) and its presynapses",
                      "(red), with EM at one axonal bouton each. (B-D) Afferent axonal DCV density vs. the",
-                     "cell body NP-DCV density of the afferent's partners, as Figure 4B: its presynaptic inputs in BANC (B), and its",
+                     "cell body NP-DCV density of the afferent's partners, as Figure 5B: its presynaptic inputs in BANC (B), and its",
                      "targets (C) and inputs (D) in FAFB."))
   invisible(hs)
 }
@@ -3023,34 +3023,34 @@ BBBBCCCCDDDD
 # builder (via TAG_BUILDER where the function name differs). Figure 2 and the python-assembled
 # figure-5 supplements are deliberately absent. Page numbers below were read off each builder's
 # `file = "supplement-N"`; re-read them after any renumber.
-ALL_FIGURES <- c("1", "3", "4", "5", "6",
+ALL_FIGURES <- c("1", "3", "5", "6", "7",
                  "1_supplement",              # S1  ground truth
                  "2_supplement_gallery",      # S3  exemplar cell types
                  "2_supplement_rule",         # S5 and S6 (one builder, two pages)
                  "2_supplement_coexpression", # S7  gene-gene co-expression
-                 "2_supplement_genes",        # S8 and S15 (one builder, two pages)
+                 "2_supplement_genes",        # S8 and S16 (one builder, two pages)
                  "3_supplement",              # S9  soma cytonemes
                  "3_supplement_placement",    # S10 where DCVs sit along the arbour + antennal-lobe synapses
                  "3_supplement_membrane",     # S11 fusion and probable multivesicular bodies
-                 "4_supplement",              # S13 and S16; numbers in FIGURE_ARGS
-                 "5_supplement",              # S17 the DCV-rich groups + same-neuropeptide wiring
-                 "5_supplement_cut",          # S18 further circuits + influence matrix
-                 "4_supplement_afferent",     # S12 shared ascending / descending neurons + afferent-partner scatters
-                 "6_supplement")              # S19; number in FIGURE_ARGS
+                 "5_supplement",              # S14 and S17; numbers in FIGURE_ARGS
+                 "6_supplement",              # S18 the DCV-rich groups + same-neuropeptide wiring
+                 "6_supplement_cut",          # S19 further circuits + influence matrix
+                 "5_supplement_afferent",     # S13 shared ascending / descending neurons + afferent-partner scatters
+                 "7_supplement")              # S20; number in FIGURE_ARGS
 # Pages taken out of the paper but kept buildable by hand (their builders stay, so they can come back).
 PARKED_PAGES <- c("3_supplement_sifa",       # SIFa reach
                   "1_supplement_optic",      # optic-lobe DCV-rich types
-                  "5_supplement_gallery",    # cluster anatomy (the clusters are in figure 5)
-                  "5_supplement_vignettes",  # vignette-neuron anatomy
+                  "6_supplement_gallery",    # cluster anatomy (the clusters are in figure 6)
+                  "6_supplement_vignettes",  # vignette-neuron anatomy
                   "3_supplement_al")         # antennal lobe
 # =============================================================================
 # =============================================================================
-figure_6 <- function() {
+figure_7 <- function() {
   .seq_reset()
   # From where DCV-rich neurons sit to what they could do. Row 1: the two measured rank panels (a sensory channels,
   # b efferent classes; R/figures/panels_efferent_rank_dcv.R build_rank_dcv_twins()) beside the toy network (C), which
   # opens the model. Row 2: the model on BANC (D-F). The FAFB olfactory subnetwork, the time constant and the other
-  # measures are on the supplement (figure_6_supplement). Panels: panels_neuromod_realloc.R (C),
+  # measures are on the supplement (figure_7_supplement). Panels: panels_neuromod_realloc.R (C),
   # panels_neuromod_screen_distribution.R (D), panels_neuromod_cluster_effector.R (E, F). Letters:
   #   a sensory_rank_dcv_rho_banc_region · b efferent_rank_dcv_rho_banc · c f7_schematic
   #   d f7sd_distribution · e f7ce_realloc · f f7st_margin
@@ -3070,10 +3070,10 @@ figure_6 <- function() {
   hs <- rows_in(c(
     row_h(c("sensory_rank_dcv_rho_banc_region", "efferent_rank_dcv_rho_banc", "f7_schematic"), c(3.5, 3.5, 5) / 12),
     row_h(c("f7sd_distribution", "f7ce_realloc", "f7st_margin"), c(3, 4.5, 4.5) / 12)))
-  .check_design(design, 6, "figure_6", heights = hs)
+  .check_design(design, 6, "figure_7", heights = hs)
   fig <- A + B + C + E + FF + G + plot_layout(design = design, heights = hs) + .annot()
-  # Bare-number tag "6": a figure_N rename sweep cannot see it, so check it by hand.
-  .save(.tags(fig), "6", PAGE_W, sum(hs),
+  # Bare-number tag "7": a figure_N rename sweep cannot see it, so check it by hand.
+  .save(.tags(fig), "7", PAGE_W, sum(hs),
         title = "DCV-rich neurons are enriched in internal-state pathways and can modulate sensory influence",
         lead = paste(
           "(A, B) Measured in BANC. (A) For each sensory channel (the afferents of one function in one body region),",
@@ -3086,19 +3086,19 @@ figure_6 <- function() {
           "model, modulator off (top) and on (bottom). (D-F) BANC: (D) drive reallocated by each DCV-rich cell type,",
           "ranked; (E) by each group of DCV-rich cell types at each readout; (F) the senses that lose and gain the",
           "largest fraction of drive at each readout. In (D-F), efferent neurons are excluded as modulators: their axons leave the",
-          "dataset, so their own presynapses are incomplete. The FAFB olfactory subnetwork is in Figure S19."))
+          "dataset, so their own presynapses are incomplete. The FAFB olfactory subnetwork is in Figure S20."))
   invisible(TRUE)
 }
 
-# The same-peptide panels are S17 F-H (figure_5_supplement()).
+# The same-peptide panels are S18 F-H (figure_6_supplement()).
 
-#' figure_4_supplement(n) -- the panels figure 5 drops, over two pages (they need 14.75 in of
+#' figure_5_supplement(n) -- the panels figure 5 drops, over two pages (they need 14.75 in of
 #' ink against the 9 in cap). n = c(first, second) supplement numbers (or one number; the second
 #' page then takes n + 1). No default: a guessed number would overwrite a live page.
-figure_4_supplement <- function(n = NULL) {
+figure_5_supplement <- function(n = NULL) {
   if (is.null(n))
-    stop("figure_4_supplement(): pass the FIRST page's supplement number; the second takes n + 1. ",
-         "Read the pair from FIGURE_ARGS[[\"4_supplement\"]] -- it moves at every renumber. No default -- a ",
+    stop("figure_5_supplement(): pass the FIRST page's supplement number; the second takes n + 1. ",
+         "Read the pair from FIGURE_ARGS[[\"5_supplement\"]] -- it moves at every renumber. No default -- a ",
          "guess overwrites a live page with one that looks finished.")
 
   # ---- page one: what the efferent cells are -------------------------------
@@ -3128,10 +3128,10 @@ GGGGGGGGGGGG
                   row_h(c("soma_dcv_efferent_cns_output_banc",
                           "soma_dcv_nsc_ascending_input_share_banc"), c(5, 7) / 12, align = TRUE),
                   row_h(c("cell_dcv_efferent_motor_candidates_banc"), 1)))
-  .check_design(d1, 7, "figure 4 supplement, page 1", heights = h1)
+  .check_design(d1, 7, "figure 5 supplement, page 1", heights = h1)
   f1 <- A + IS + TR + C + B + D + E + plot_layout(design = d1, heights = h1) + .annot()
-  .save(.tags(f1), "4_supplement", PAGE_W, sum(h1), file = paste0("supplement-", n[1]),
-        parent = 4,
+  .save(.tags(f1), "5_supplement", PAGE_W, sum(h1), file = paste0("supplement-", n[1]),
+        parent = 5,
         panels = c("cell_dcv_vnc_endocrine_gallery_banc", "soma_dcv_efferent_identity_split_banc",
                    "cell_dcv_trio_rule_by_class_banc_rna",
                    "soma_dcv_efferent_motor_vs_visceral_banc", "soma_dcv_efferent_cns_output_banc",
@@ -3185,10 +3185,10 @@ DDDDDDEEEEEEEEEFFFFFFFFF
                   row_h(c("soma_dcv_efferent_agreement_test_banc",
                           "soma_dcv_visceral_control_output_budget_banc",
                           "soma_dcv_visceral_control_input_budget_banc"), c(3, 4.5, 4.5) / 12))) # aligned: the page sits well under 9.0 in, so alignment costs nothing
-  .check_design(d2, 6, "figure 4 supplement, page 2", heights = h2)
+  .check_design(d2, 6, "figure 5 supplement, page 2", heights = h2)
   f2 <- A + B + E + AT + C + D + plot_layout(design = d2, heights = h2) + .annot()
-  .save(.tags(f2), "4_supplement_b", PAGE_W, sum(h2), file = paste0("supplement-", if (length(n) == 2) n[2] else n + 1),
-        parent = 4,
+  .save(.tags(f2), "5_supplement_b", PAGE_W, sum(h2), file = paste0("supplement-", if (length(n) == 2) n[2] else n + 1),
+        parent = 5,
         panels = c("soma_dcv_nsc_cocontrol_direct_banc",
                    "soma_dcv_nsc_cocontrol_influence_banc",
                    "soma_dcv_vc_sensory_influence_umap_banc",
@@ -3217,22 +3217,22 @@ DDDDDDEEEEEEEEEFFFFFFFFF
 }
 
 
-# figure_5_supplement_gallery -- the per-cluster anatomy gallery (one panel).
-figure_5_supplement_gallery <- function() {
+# figure_6_supplement_gallery -- the per-cluster anatomy gallery (one panel).
+figure_6_supplement_gallery <- function() {
   .seq_reset()
   A <- panel("soma_dcv_cluster_anatomy_gallery_combined",  dir = "figure_6", slot_in = PAGE_W)
   design <- "
 AAAAAAAAAAAA
 "
   hs <- rows_in(row_h("soma_dcv_cluster_anatomy_gallery_combined", 1))
-  .check_design(design, 1, "figure_5_supplement_gallery")
+  .check_design(design, 1, "figure_6_supplement_gallery")
   fig <- A + plot_layout(design = design, heights = hs) + .annot()
-  # Parked: the clusters are in figure 5. Out of ALL_FIGURES; its file is named so it cannot collide with a numbered page.
-  .save(.tags(fig), "5_supplement_gallery", PAGE_W, sum(hs), file = "supplement-gallery-parked",
+  # Parked: the clusters are in figure 6. Out of ALL_FIGURES; its file is named so it cannot collide with a numbered page.
+  .save(.tags(fig), "6_supplement_gallery", PAGE_W, sum(hs), file = "supplement-gallery-parked",
         title = "The anatomy of every DCV-rich connectivity cluster",
         # In legends-style form;
         # the tile counts left the panel for the stats sidecar and Table S5.
-        lead = paste("(A) Each connectivity cluster of Figure 5C, headed by its number and name: brain clusters",
+        lead = paste("(A) Each connectivity cluster of Figure 6C, headed by its number and name: brain clusters",
                      "first, then C35, the one cluster that spans brain and nerve cord (29% of its neurons in the",
                      "cord), then the nerve-cord clusters, then the DCV-rich afferent (brain) and efferent (brain;",
                      "nerve cord) types that the embedding does not contain. Each is drawn once, from FAFB for the",
@@ -3243,8 +3243,8 @@ AAAAAAAAAAAA
 
 # Supplement numbers for the builders that take one. Both stop() without a number on purpose (a
 # default could overwrite a live page), so the number is declared here, beside the build order.
-FIGURE_ARGS <- list("4_supplement"         = c(13L, 16L),   # S13 and S16 (S14 MNad gallery, S15 FCA between them)
-                    "6_supplement"         = 19L)   # S19
+FIGURE_ARGS <- list("5_supplement"         = c(14L, 17L),   # S14 and S17 (S15 MNad gallery, S16 FCA between them)
+                    "7_supplement"         = 20L)   # S20
 
 build_figures <- function(todo = ALL_FIGURES) {
   # Coverage check on every build, against ALL_FIGURES (not `todo`). Warns, never stops.
@@ -3256,7 +3256,7 @@ build_figures <- function(todo = ALL_FIGURES) {
 # Page tags whose builder function has a different name (the tags moved, the function names stayed).
 TAG_BUILDER <- c("2_supplement_gallery"      = "figure_2_supplement_gallery",       # S3
                  "2_supplement_rule"         = "figure_2_supplement",               # S5, S6
-                 "2_supplement_genes"        = "figure_2_supplement_2",             # S8, S15
+                 "2_supplement_genes"        = "figure_2_supplement_2",             # S8, S16
                  "2_supplement_coexpression" = "figure_2_supplement_coexpression")  # S7
 
 #' Build one ALL_FIGURES entry: resolve its builder through TAG_BUILDER, pass its FIGURE_ARGS.
@@ -3285,7 +3285,7 @@ check_build_coverage <- function() {
             paste(gap, collapse = ", "), ". A page outside the build is not stale, not missing a ",
             "manifest and not orphaned, so no other check here can see it.", call. = FALSE)
   else message("build coverage: all ", length(tags), " saveable page tag(s) are in ALL_FIGURES ",
-               "(", length(ALL_FIGURES), " entries; the python-assembled pages (Figures 2 and 7, S2, S20) are ",
+               "(", length(ALL_FIGURES), " entries; the python-assembled pages (Figures 2 and 4, S2, S12) are ",
                "deliberately outside this file).")
   invisible(gap)
 }

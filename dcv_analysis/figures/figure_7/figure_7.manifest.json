@@ -1,15 +1,23 @@
 {
  "page": "figures/figure_7/figure_7",
- "assembler": "assemble_pages.py --rebuild figure_7",
- "assembler_src": "python/page_assembly/assemble_pages.py",
- "assembler_md5": "f94831436b051719fe36733754abd73a",
- "written": "2026-12-18T12:47:05",
+ "assembler": "Rscript -e 'source(\"R/startup/load_light.R\"); source(\"R/figures/assemble_manuscript.R\"); figure_7()'",
+ "builder_body_md5": "8837eb7f1d8dba8c75900af2cace30e3",
+ "written": "2026-12-13T23:57:05",
  "evidence": "assembled",
  "assets": {
-  "figures/figure_2/links/cell_dcv_celltype_profile_banc_sp_main.pdf": "af0f2e990b4c52263d69b926815694e0",
-  "figures/figure_2/links/cell_dcv_peptide_cnn_s26_f1_banc_main.png": "39bec1b0ae0b51dcb8b58c761e6a92c9",
-  "figures/figure_2/links/cell_dcv_rd_exemplars_banc_main.pdf": "4ef1ea841e3f4186b535aedb8c1a4839",
-  "figures/figure_2/links/cell_dcv_rd_pooling_banc_main.pdf": "258a4dfe1ec07e65ec22f4d62da7e6ee",
-  "figures/figure_2/links/cell_dcv_rd_type_map_banc_main.pdf": "a714a13894bb222327e64ce3282c3365"
+  "figures/figure_5/links/sensory_rank_dcv_rho_banc_region_main.pdf": "c0fcc85cfe2364d9dcd4f4f8c5c2881d",
+  "figures/figure_5/links/efferent_rank_dcv_rho_banc_main.pdf": "5494be8263fdd4f00ceab87b5b700a8f",
+  "figures/figure_7/links/f7_schematic_main.pdf": "e531dd549c7d71cf306320adcbac833d",
+  "figures/figure_7/links/f7sd_distribution_main.pdf": "c64dcc2a824cd9593fdce6cdb52c34bf",
+  "figures/figure_7/links/f7ce_realloc_main.pdf": "1f8bb76680e8991a9bccb31b38b2f7ff",
+  "figures/figure_7/links/f7st_margin_main.pdf": "e8d6237553a1dbbc78ece6f4222dc38c"
+ },
+ "slot_check": {
+  "efferent_rank_dcv_rho_banc": "declared 1.998 in, placed 1.998 in",
+  "f7_schematic": "declared 2.854 in, placed 2.854 in",
+  "f7ce_realloc": "declared 2.569 in, placed 2.569 in",
+  "f7sd_distribution": "declared 1.712 in, placed 1.712 in",
+  "f7st_margin": "declared 2.569 in, placed 2.569 in",
+  "sensory_rank_dcv_rho_banc_region": "declared 1.998 in, placed 1.998 in"
  }
 }

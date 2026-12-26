@@ -1,9 +1,9 @@
 ---
 filename: numbers.csv
-size_bytes: 259214
-size_human: 259.2 KB
-md5: 5ff9c2d23c50fddb23b57f2cc82fe3ff
-nrows: 1019
+size_bytes: 260143
+size_human: 260.1 KB
+md5: 9befa8dc67bd3625649c53c0017f6c9a
+nrows: 1022
 ncols: 4
 content_type: text/csv
 id_columns: variable_name

@@ -234,7 +234,7 @@ build_f7sens_effects <- function() {
     # the title states the finding (kept in the labs sidecar and the legend; the page asset carries no title)
     # drawn row names say "fraction"; the claim key in the tracked tables keeps its wording, so no table is rewritten
     ggplot2::scale_y_discrete(labels = function(x) sub("antenna share up", "antenna fraction up", x, fixed = TRUE)) +
-    ggplot2::labs(x = "effect relative to the values used in Figure 6", y = NULL,
+    ggplot2::labs(x = "effect relative to the values used in Figure 7", y = NULL,
                   title = sprintf("Named effects keep their direction at %d of %d other settings solved",
                                   sum(d$same_sign %in% TRUE & !is.na(d$ratio_to_main)), sum(!is.na(d$ratio_to_main)))) +
     theme_house(legend = "bottom")

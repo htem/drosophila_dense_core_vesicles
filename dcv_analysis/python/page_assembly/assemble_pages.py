@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Figure 2, Figure 7, figure S2 and figure S20, assembled from their panel assets.
+"""Figure 2, Figure 4, figure S2 and figure S12, assembled from their panel assets.
 
   figure 2   the DCV-rich cell types: the known-peptide cell types with medians coloured by super class, the separation at the
              threshold, the super classes (BANC), and BANC exemplar cell types, one row per class (known, undescribed, DCV-poor).
-  figure 7   DCV appearance: exemplars, the all-types map, retrieval, the cell-type profiles and the supervised neuropeptide
-             network (BANC). Written to figures/figure_7/; its panels live in figures/figure_2/links.
+  figure 4   DCV appearance: exemplars, the all-types map, retrieval, the cell-type profiles and the supervised neuropeptide
+             network (BANC). Written to figures/figure_4/; its panels live in figures/figure_2/links.
   S2         the per-DCV triage supplement (related to Figure 1; written to figures/figure_1/).
-  S20        the methods and FAFB supplement of Figure 7 (written to figures/figure_7/).
+  S12        the methods and FAFB supplement of Figure 4 (written to figures/figure_4/).
 The rows of each page are in PAGES below.
 
 PANEL_SCALE CONTRACT (assemble_manuscript.R): every panel's trimmed ink is drawn at exactly 0.625 x its saved
 size, top-left in its slot; a panel wider than its slot is shrunk and WARNS; a page over 9.0 in WARNS. Each page writes
 <page>.pdf/.png (300 dpi), <page>.txt (draft legend from the panels' labs.tsv), <page>.manifest.json.
-Run: python3 python/page_assembly/assemble_pages.py [--rebuild] [figure_2 figure_7 figure_S2 figure_S20]   (default: all)
+Run: python3 python/page_assembly/assemble_pages.py [--rebuild] [figure_2 figure_4 figure_S2 figure_S12]   (default: all)
 
 WHICH FILE A PANEL IS READ FROM. Without --rebuild a page is REPRODUCED: each panel is read from the exact file its tracked
 <page>.manifest.json names (a `_main.png`, or a `_main.pdf` rasterised at 600 dpi), and the run stops if that file is absent
@@ -53,7 +53,7 @@ VGAP = 0.08
 # rows of (letter, asset stem, slot fraction of the usable width). A letter with a suffix ("a_right") is an unlettered part of panel (A):
 # it draws no tag of its own, so later letters do not shift, and its legend line reads "(A, right)".
 # ---------------------------------------------------------------------------------------------------------------------------------
-# THE PAGES: figure 2, figure 7, figure_S2 (written beside Figure 1) and figure_S20 (beside Figure 7).
+# THE PAGES: figure 2, figure 4, figure_S2 (written beside Figure 1) and figure_S12 (beside Figure 4).
 # SAVED WIDTHS (the PANEL_SCALE contract: save at slot_in / 0.625). Usable width 6.54 in; a row of 2 gives up 0.18 in per slot, of 3
 # 0.24 in, of 4 or more 0.12 in (build()). The widths each producer must use:
 #   figure 2   (A) soma_dcv_known_peptides_superclass_banc, full width, saved 10.45 in (R: panels_soma_dcv_validation.R
@@ -61,20 +61,20 @@ VGAP = 0.08
 #              (D-F) exemplars_banc/cell_dcv_exemplar_<type>_banc, three per row at 1/3 each, slot 1.94 in -> saved 3.11 in
 #              (panels_chosen_cell_types.R build_figure2_exemplars(), FIG2_TILE_SLOT_IN; rows and types in
 #              data/derived/dcv_appearance/chosen_exemplars_fig2_banc.csv).
-#   figure 7   row 1, three across at a 1.54 in drawn height: (A) cell_dcv_rd_exemplars_<ds> frac 0.25, slot 1.40 in -> saved <= 2.23 in
-#              (panels_rd.py EX_TILE_IN); (B) cell_dcv_rd_type_map_<ds> frac 0.48, slot 2.90 in -> saved <= 4.64 in (panels_rd.py type map
-#              figsize 5.0 x 2.60); (C) cell_dcv_rd_pooling_<ds> frac 0.27, slot 1.53 in -> saved <= 2.45 in (pool_rd.py v2 figsize 2.35 x 2.50).
+#   figure 4   row 1, three across at a 1.54 in drawn height: (A) cell_dcv_rd_exemplars_<ds> frac 0.25, slot 1.40 in -> saved <= 2.23 in
+#              (panels_rd.py EX_TILE_IN); (B) cell_dcv_rd_pooling_<ds> frac 0.27, slot 1.53 in -> saved <= 2.45 in (pool_rd.py v2 figsize
+#              2.35 x 2.50); (C) cell_dcv_rd_type_map_<ds> frac 0.48, slot 2.90 in -> saved <= 4.64 in (panels_rd.py type map figsize 5.0 x 2.60).
 #              Row 2: the matrix (4.78 in drawn) and the supervised F1 panel (1.58 in), FRAC_C and FRAC_D above.
 #   S2         (A, B) plane choice over metric anatomy, stacked in 5/24, slot 1.12 in -> saved <= 1.80 in; (C) 7/24; (D)
 #              cell_dcv_triage_decile_test_banc 12/24, slot 3.03 in -> saved <= 4.85 in; (E-H) at the fracs in PAGES.
-#   S20        rows 2 and 3 are declared row_gutter 0 (the slot IS the advance): each frac = (drawn width + the 0.14-0.16 in gap that
+#   S12        rows 2 and 3 are declared row_gutter 0 (the slot IS the advance): each frac = (drawn width + the 0.14-0.16 in gap that
 #              holds the next letter) / usable, so the full row fits the usable width. Drawn widths: (G, H) stack 3.22 in, (I) 1.37,
 #              (J) 1.67, (K) 2.45, (L) 3.88 (assemble_s26.py BREADTH_W).
 FRAC_SUP_GH, FRAC_SUP_F1 = 0.5136, 0.2308
 FRAC_SUP_COEXP = 1.0 - FRAC_SUP_GH - FRAC_SUP_F1
 FRAC_SUP_RNA = 0.4000
 FRAC_SUP_BREADTH = 1.0 - FRAC_SUP_RNA
-# Figure 7 row 1: exemplars, the cell-type map, pooling (input, space, then the test of the space)
+# Figure 4 row 1: exemplars, the cell-type map, pooling (input, space, then the test of the space)
 FRAC_EX_R, FRAC_POOL_R, FRAC_MAP_R = 0.25, 0.27, 0.48
 
 
@@ -128,30 +128,30 @@ PAGES = {
         rows=[[("a", "soma_dcv_known_peptides_superclass_banc", 1.0)],
               [("b", "soma_dcv_threshold_separation", 0.44), ("c", "soma_dcv_density_by_superclass_banc", 0.56)]]
              + [_fig2_exemplar_rows]),   # a callable: resolved in build(), so a bad exemplar table fails Figure 2 only
-    "figure_7": dict(
-        dir="figure_7",
-        title="Figure 7. DCV appearance predicts cell type and identifies a subset of neuropeptides.",
-        # the exemplars, the all-types map and the retrieval (input, space, then the test of the space), the profiles and the
+    "figure_4": dict(
+        dir="figure_4",
+        title="Figure 4. DCV appearance predicts cell type and identifies a subset of neuropeptides.",
+        # the exemplars, the retrieval and the all-types map (input, the test of the space, then the space), the profiles and the
         # supervised network; the panels are those of the appearance rows the DCV-rich figure gave up, at the same slots
-        lead=("BANC NP-DCVs. (A) The five NP-DCVs nearest the mean contrastive-network output of each cell type labeled in (B) and of"
-              " held-out motor neurons. Tiles, 256 × 256 nm. (B) UMAP of the mean network embeddings of all 9,881 cell types with at "
-              "least 2 neurons (1,696 of them DCV-rich), colored by appearance cluster (A1–A8). Black squares, neuroendocrine. "
-              "Triangles, motor neurons. Open circles, labeled cell types. (C) Fraction of neurons whose most similar neuron is of "
-              "the same cell type, as a function of the number of NP-DCVs sampled per neuron (1,492 neurons of 399 held-out cell "
-              "types). Black line, the contrastive network, trained so that sets of 64 NP-DCVs from two neurons of the same cell type"
-              " give similar outputs (shaded band, range over random draws of NP-DCVs). Amber line, 13 measured features of each DCV "
-              "(mask features). Gray line, the untrained network. Dotted line, chance. (D) Cell types with protein-level neuropeptide"
+        lead=("BANC NP-DCVs. (A) The five NP-DCVs nearest the mean contrastive-network output of each cell type labeled in (C) and of"
+              " held-out motor neurons. Tiles, 256 × 256 nm. (B) Fraction of neurons whose most similar neuron is of the same cell "
+              "type, as a function of the number of NP-DCVs sampled per neuron (1,492 neurons of 399 held-out cell types). Black "
+              "line, the contrastive network, trained so that sets of 64 NP-DCVs from two neurons of the same cell type give similar"
+              " outputs (shaded band, range over random draws of NP-DCVs). Amber line, 13 measured features of each DCV (mask "
+              "features). Gray line, the untrained network. Dotted line, chance. (C) UMAP of the mean network embeddings of all "
+              "9,881 cell types with at least 2 neurons (1,696 of them DCV-rich), colored by appearance cluster (A1–A8). Black "
+              "squares, neuroendocrine. Triangles, motor neurons. Open circles, labeled cell types. (D) Cell types with protein-level neuropeptide"
               " evidence (columns, neuropeptides in parentheses) and motor neurons. Top, median of six of the 19 measurements used "
               "for metric classes. Bottom, mean 64-dimensional embedding. Both as robust z-scores. Cell types are grouped by cluster "
-              "in (B) (strip) and ordered by hierarchical clustering within each group. Bold, labeled in (A) and (B). After the gap, "
-              "the mean of each appearance cluster of (B) over all its cell types. (E) Maximum F1 score per neuropeptide over "
+              "in (C) (strip) and ordered by hierarchical clustering within each group. Bold, labeled in (A) and (C). After the gap, "
+              "the mean of each appearance cluster of (C) over all its cell types. (E) Maximum F1 score per neuropeptide over "
               "held-out neurons (305 neurons, 72 cell types with protein-level evidence) for a supervised network trained on "
               "primary-neurite and linker NP-DCVs of 63 cell types (in parentheses, neurons with each neuropeptide). Gray bar, 95th "
               "percentile of a cell-type permutation null. Gold, Benjamini–Hochberg q < 0.05 on held-out cell types (15 of 21 "
               "neuropeptides). Red, neuropeptides found in a single cell type, tested on held-out neurons. Blue diamonds, AUC over "
-              "cell types with RNA-level evidence. See also Figure S20."),
-        rows=[[("a", "cell_dcv_rd_exemplars_banc", FRAC_EX_R), ("b", "cell_dcv_rd_type_map_banc", FRAC_MAP_R),
-               ("c", "cell_dcv_rd_pooling_banc", FRAC_POOL_R)],
+              "cell types with RNA-level evidence. See also Figure S12."),
+        rows=[[("a", "cell_dcv_rd_exemplars_banc", FRAC_EX_R), ("b", "cell_dcv_rd_pooling_banc", FRAC_POOL_R),
+               ("c", "cell_dcv_rd_type_map_banc", FRAC_MAP_R)],
               # the matrix and the supervised F1 share a row, up to the page's right edge
               [("d", "cell_dcv_celltype_profile_banc_sp", FRAC_C), ("e", "cell_dcv_peptide_cnn_s26_f1_banc", FRAC_D)]]),
     "figure_S2": dict(
@@ -180,23 +180,26 @@ PAGES = {
               [("e", "cell_dcv_triage_test_full_banc", 1.0)],
               [("f", "cell_dcv_triage_map_fafb", 0.686), ("g", "cell_dcv_triage_class_agreement_combined", 0.314)],
               [("h", "cell_dcv_triage_test_fafb", 1.0)]]),
-    "figure_S20": dict(
-        dir="figure_7",
+    "figure_S12": dict(
+        dir="figure_4",
         # ONE page (no figure spans two pages): the region / density maps re-saved two to a row
         # (npshare_rd.py NPSHARE_OVL_W), the FAFB type map at half width (panels_rd.py DCV_RD_TYPE_MAP_IN) beside the per-peptide maps
         # wrapped into two rows (NPSHARE_PEP_ROW_W / NPSHARE_PEP_NCOL); then the supervised network's panels
-        title="Figure S20. The contrastive DCV network, the cell-type map and the supervised network. Related to Figure 7.",
-        lead=("(A) As Figure 7C, BANC and FAFB, for the network of Figure 7. (B) Spearman correlation of cell-type medians of the 13 "
+        title="Figure S12. The contrastive DCV network, the cell-type map and the supervised network. Related to Figure 4.",
+        lead=("(A) As Figure 4B, for BANC and FAFB, comparing representations of a neuron's NP-DCVs. Black, the network of Figure 4. "
+              "Blue, contrastive networks trained on sets of 32 or 64 NP-DCVs from two compartments of the same neuron (far). "
+              "Magenta, features of the supervised network of Figure 4E. Dotted line, mask features. Dashed line, the untrained "
+              "network. (B) Spearman correlation of cell-type medians of the 13 "
               "mask features between hemispheres (BANC 1,420, FAFB 1,814 cell types) and connectomes (1,105). Gray ticks, shuffle 95th "
               "percentile. (C) Cosine similarity (contrastive-network output) of a DCV to a neighbor in its own neuron minus that to a "
               "neighbor in another neuron, by physical distance. (D) How varied a neuron's NP-DCVs are in appearance, as the effective "
               "number of groups of similar-looking DCVs (regions of the network's DCV space) that they fall into. Dots, cell types not "
-              "used in training (median over neurons), left vs. right side. (E, F) UMAP from Figure 7B colored by main region (E) and "
-              "by median cell body NP-DCV density (F, gray if no cell body was scored). (G) As Figure 7B, but for FAFB, from a network "
-              "trained on FAFB alone (8,568 cell types). (H) The map of Figure 7B once per neuropeptide expressed by at least 4 cell "
+              "used in training (median over neurons), left vs. right side. (E, F) UMAP from Figure 4C colored by main region (E) and "
+              "by median cell body NP-DCV density (F, gray if no cell body was scored). (G) As Figure 4C, but for FAFB, from a network "
+              "trained on FAFB alone (8,568 cell types). (H) The map of Figure 4C once per neuropeptide expressed by at least 4 cell "
               "types. Color, cell types with protein-level evidence for it. Dark gray, other cell types with neuropeptide evidence. q, "
-              "Benjamini–Hochberg q for clustering of these cell types. (I) As Figure 7E, for a network trained on FAFB alone (306 "
-              "neurons, 60 cell types, with 5 of 20 outputs passing). (J–L) The network of Figure 7E. (J) Fraction of a cell type's "
+              "Benjamini–Hochberg q for clustering of these cell types. (I) As Figure 4E, for a network trained on FAFB alone (306 "
+              "neurons, 60 cell types, with 5 of 20 outputs passing). (J–L) The network of Figure 4E. (J) Fraction of a cell type's "
               "neurons that score above threshold on each neuropeptide output (shading), for outputs that were significant on held-out "
               "cell types and for cell types that express 2 or more of those neuropeptides. Black outline, a neuropeptide that the cell "
               "type expresses. (K) Cell types with RNA-level (circle) or other non-protein (diamond) evidence, not used in training (17 "

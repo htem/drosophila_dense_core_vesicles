@@ -1,7 +1,7 @@
 ---
 filename: banc_888_dcv_probability_v6.zarr.zip
 size_bytes: null
-size_human: ''
+size_human: 326.4 GB (8 parts)
 md5: null
 nrows: null
 ncols: null

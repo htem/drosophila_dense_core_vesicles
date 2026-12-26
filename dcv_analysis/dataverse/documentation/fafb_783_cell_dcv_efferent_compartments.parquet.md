@@ -9,7 +9,7 @@ content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
 description: 'Compartments of the whole-cell DCV detections of 190 FAFB efferent neurons, whose split
   skeletons have no primary neurite or linker; read on top of the main compartment table. Used to select
-  the DCVs of fafb_783_population_rows.parquet (Figure 7; Methods, "Contrastive network of NP-DCVs").
+  the DCVs of fafb_783_population_rows.parquet (Figure 4; Methods, "Contrastive network of NP-DCVs").
   Producer: O2 cluster script fig2_step2p/fafb_efferent_compartments.py.'
 categories:
 - Data

@@ -167,7 +167,7 @@ Without the private Sheet key it writes the CSV only.
 ## Cluster computations
 
 The per-detection work ran on a computing cluster: the whole-cell DCV tables, the neuropeptide (NP-DCV) call of each
-detection, the networks and panels of Figures 2 and 7 and of Figures S2 and S20, and the per-neuron measurements on
+detection, the networks and panels of Figures 2 and 4 and of Figures S2 and S12, and the per-neuron measurements on
 skeletons. **Those cluster scripts are not part of this release.** Their outputs are committed here or deposited on
 Dataverse. `data/PROVENANCE.tsv`, `figures/panel_producers.tsv` and the Dataverse documentation name such a producer
 as "O2 cluster script <path>"; the path identifies the script to the authors and is not a file in this repository.

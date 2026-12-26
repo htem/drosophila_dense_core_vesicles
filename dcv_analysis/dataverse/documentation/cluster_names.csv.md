@@ -8,7 +8,7 @@ ncols: 4
 content_type: text/csv
 id_columns: null
 description: Names of the 35 shared connectivity groups (SCGs), with confidence and evidence. Serves Figure
-  5, Figures S17 and S18 and Methods, "DCV-percentile wiring and connectivity groups". Hand-written from
+  6, Figures S18 and S19 and Methods, "DCV-percentile wiring and connectivity groups". Hand-written from
   each group's network, transmitters, neuropeptides, influence and member types.
 categories:
 - Data

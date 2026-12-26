@@ -1,11 +1,11 @@
 # Pages for the LM-EM matches, kept separate from assemble_manuscript.R; uses that file's helpers.
 #
 # Figure S4: (A) FAFB, (B) BANC neuropeptide cell types with LM images.
-#   Figure S14: the 11 MANC MNad types, skeleton + soma EM field.
+#   Figure S15: the 11 MANC MNad types, skeleton + soma EM field.
 #
 #   Rscript -e 'source("R/startup/load_light.R"); source("R/figures/assemble_manuscript.R");
 #               source("R/figures/panels_lmem_galleries.R"); build_lmem_galleries();
-#               source("R/figures/assemble_lmem_pages.R"); figure_2_supplement_lmem(); figure_4_supplement_mnad()'
+#               source("R/figures/assemble_lmem_pages.R"); figure_2_supplement_lmem(); figure_5_supplement_mnad()'
 #
 # Built by build_paper.sh stage 5 ("5-lmem"). Inputs: the curated
 # pages in data/external/meet_galleries/ -> python/em_panels/extract_lm_images.py -> data/derived/lm_images/ -> R/figures/panels_lmem_galleries.R.
@@ -39,7 +39,7 @@ figure_2_supplement_lmem <- function() {
                      "scale bars, 50 \u00b5m."))
 }
 
-figure_4_supplement_mnad <- function() {
+figure_5_supplement_mnad <- function() {
   .seq_reset()
   A <- panel("lmem_mnad_gallery_manc", dir = "figure_4", slot_in = PAGE_W,
              text = "MNad types: BANC meshes on the nerve cord and one MANC soma EM field.")
@@ -48,10 +48,10 @@ figure_4_supplement_mnad <- function() {
   design <- "\nAAAAAAAAAAAA\nBBBBBBBBBBBB\n"
   hs <- rows_in(c(row_h("lmem_mnad_gallery_manc", 1), row_h("cell_dcv_proctolin_motor_meshes_banc", 1)))
   plots <- list(A, B)
-  .check_design(design, length(plots), "figure_4_supplement_mnad", heights = hs)
+  .check_design(design, length(plots), "figure_5_supplement_mnad", heights = hs)
   fig <- Reduce(`+`, plots) + plot_layout(design = design, heights = hs) + .annot()
-  .check_composition(fig, design, "figure_4_supplement_mnad")
-  .save(.tags(fig), "4_supplement_mnad", PAGE_W, sum(hs), file = "supplement-14",
+  .check_composition(fig, design, "figure_5_supplement_mnad")
+  .save(.tags(fig), "5_supplement_mnad", PAGE_W, sum(hs), file = "supplement-15",
         title = "Putative abdominal leucokinin (ABLK) neuroendocrine neurons matched to light microscopy, and DCV-rich motor neuron types",
         lead = paste("(A) The 11 MNad types matched by M. Zandawala's lab. Left of each tile, the BANC neurons matched to that",
                      "type by their MANC, male CNS or BANC cell type (BANC meshes in dark gray on the posterior nerve cord neuropil, metathoracic and abdominal",

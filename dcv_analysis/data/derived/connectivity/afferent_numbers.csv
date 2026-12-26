@@ -40,7 +40,7 @@
 "srd_region_rho_spec_aorta","0.28","auto","Its specificity rho."
 "srd_region_rho_isn","0.18","auto","Type-level rho for the ISN channel (4 seeds)."
 "erd_classes","44","auto","BANC efferent classes (cell_sub_class, cell_class where NA) solved for backward influence (>= 1 neuron in the graph)."
-"erd_classes_shown","30","auto","BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 6B."
+"erd_classes_shown","30","auto","BANC efferent classes (cell sub-class, or cell class where sub-class is missing) with at least 4 neurons in the influence graph, drawn in Figure 7B."
 "erd_neurons_seeded","1012","auto","Efferent neurons seeding those classes."
 "erd_targets","87,121","auto","Intrinsic BANC neurons (not afferent, efferent or sensory) with a soma DCV score: the targets ranked in f."
 "erd_rho_top_class","corpus allatum NSC","auto","Efferent class (>= 4 neurons) with the highest backward rho in f."

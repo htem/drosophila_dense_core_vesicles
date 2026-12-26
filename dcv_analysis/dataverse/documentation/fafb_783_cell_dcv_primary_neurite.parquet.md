@@ -9,7 +9,7 @@ content_type: application/vnd.apache.parquet
 id_columns: root_id;group_id
 description: 'Compartments of the whole-cell DCV detections of 131 FAFB neurons on skeletons with a primary-neurite
   path added; read on top of the main compartment table and the efferent table. Used to select the DCVs
-  of fafb_783_population_rows.parquet (Figure 7; Methods, "Contrastive network of NP-DCVs"). Producer:
+  of fafb_783_population_rows.parquet (Figure 4; Methods, "Contrastive network of NP-DCVs"). Producer:
   O2 cluster script fig2_final/fafb_trunk_overlay.py.'
 categories:
 - Data

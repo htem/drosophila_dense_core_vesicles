@@ -1,4 +1,4 @@
-Figure S15. Efferent DCV density, DCV-rich motor neurons, and neuropeptide signaling genes in muscle and sensory cells. Related to Figure 4.
+Figure S16. Efferent DCV density, DCV-rich motor neurons, and neuropeptide signaling genes in muscle and sensory cells. Related to Figure 5.
 
 Efferent neurons measured in EM, then the peptide signaling genes of muscle and sensory cells
 measured by scRNA-seq. (A) Cell body NP-DCV density of every BANC efferent neuron by cell

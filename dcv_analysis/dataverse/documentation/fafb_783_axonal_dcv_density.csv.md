@@ -8,7 +8,7 @@ ncols: 13
 content_type: text/csv
 id_columns: id
 description: 'FAFB whole-cell DCV counts and densities in the axon, per neuron, for neurons of DCV-rich
-  and DCV-poor types and sensory neurons. Input to the FAFB axonal cut. Serves Figure 4 and Methods, "The
+  and DCV-poor types and sensory neurons. Input to the FAFB axonal cut. Serves Figure 5 and Methods, "The
   DCV-rich threshold". Producer: R/process/axonal_dcv_density.R.'
 categories:
 - Data

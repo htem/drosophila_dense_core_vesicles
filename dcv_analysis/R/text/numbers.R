@@ -4780,9 +4780,9 @@ local({
     "Bootstrap P for the difference: share of the 2,000 draws in which the motor rho is at least the visceral / circulatory rho (0 of 2,000 is written < 0.0005, as on the panel).")
   # n of each rho: the sensory channels (retained source groups) the brain and nerve cord means are correlated over
   df <<- add_row(df, "brain_cord_agreement_channels_neuroendocrine", if (length(m) == 5) as.integer(g(3)) else NA, "auto",
-    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the visceral / circulatory influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord neuroendocrine cell types is computed (other sensory channels silenced). Figure 4 legend.")
+    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the visceral / circulatory influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord neuroendocrine cell types is computed (other sensory channels silenced). Figure 5 legend.")
   df <<- add_row(df, "brain_cord_agreement_channels_motor", if (length(m) == 5) as.integer(g(5)) else NA, "auto",
-    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the motor influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord motor cell types is computed (other sensory channels silenced). Figure 4 legend.")
+    "Number of sensory channels (BANC sensory source groups, detailed function by body part, retained for the motor influence matrix) over which the Spearman rho between mean sensory influence on brain and on nerve cord motor cell types is computed (other sensory channels silenced). Figure 5 legend.")
 })
 
 # ---- S4(c): mitochondria per um of cable and the size-controlled mitochondria excess against soma DCV density ------
@@ -5486,6 +5486,12 @@ df <- add_row(df, "census_rich_either", format(nrow(census_rich), big.mark = ","
               "Cell types DCV-rich in either connectome in Table S3, BANC types named by their FAFB match (BANC types with only a provisional auto: FAFB name are not in Table S3). Results.")
 # Share of neurons with at least one neuropeptidergic DCV; python/single_cell/np_dcv_any_share.py writes the table.
 np_any <- read_csv_robust("data/derived/single_cell/np_dcv_any_share.csv")
+# At least 10 NP-DCVs per neuron: the Results sentence (and the cover letter) on how widely NP-DCVs are found. Glia beside it.
+.np10 <- function(grp) np_any$pct_with_10_np_dcvs[np_any$dataset == "banc" & np_any$group == grp]
+df <- add_row(df, "np_dcv_ge10_neurons_pct_banc", sprintf("%.0f%%", .np10("neurons")), "auto",
+              sprintf("Percent of BANC neurons (glia excluded; every neuron in the meta table, a neuron absent from the NP-DCV flags counting as zero) with at least 10 NP-DCVs on the triage NP-DCV call (exact %.2f%%). Results. data/derived/single_cell/np_dcv_any_share.csv (python/single_cell/np_dcv_any_share.py).", .np10("neurons")))
+df <- add_row(df, "np_dcv_ge10_glia_pct_banc", sprintf("%.0f%%", .np10("glia")), "auto",
+              sprintf("Percent of BANC glia with at least 10 NP-DCVs on the same call (exact %.2f%%), the reference for np_dcv_ge10_neurons_pct_banc. data/derived/single_cell/np_dcv_any_share.csv.", .np10("glia")))
 
 # The share of neurons whose NP-DCV count is too large to be detector error alone. If each detection is
 # false with probability 1 - precision, a neuron's detections are ALL false with probability (1 - precision)^k; k is

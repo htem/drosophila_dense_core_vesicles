@@ -8,7 +8,7 @@ ncols: null
 content_type: application/octet-stream
 id_columns: null
 description: 'Joint BANC and FAFB connectivity embedding of 3,531 DCV-rich cell types, with the 35 shared
-  connectivity groups (SCGs) every panel names (R list). Serves Figure 5, Figure S17 and Methods, "DCV-percentile
+  connectivity groups (SCGs) every panel names (R list). Serves Figure 6, Figure S18 and Methods, "DCV-percentile
   wiring and connectivity groups". Producer: R/figures/panels_dcv_connectivity_umap.R.'
 categories:
 - Data
