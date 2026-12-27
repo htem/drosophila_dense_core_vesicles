@@ -2,7 +2,7 @@
 # Refresh the DCV columns of the FAFB neuron table (data/fafb/fafb_783_meta_np.csv) to the paper's values, so the
 # full table can be deposited (manifest row B2). Every other column is copied through as text, unchanged.
 #
-# Replaced, per neuron (root_783), from Table S2 (manuscript/supplemental_data/supplemental_data_file_2.csv,
+# Replaced, per neuron (root_783), from Table S2 (manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv,
 # built by R/process/build_supplemental_data.R from the v2 exports with the loader's exclusions):
 #   soma_dcv_density  DCV volume / soma volume (the cell-body subset of the whole-cell detections); blank for afferent and ascending neurons
 #   soma_dcv_count    3D soma DCV count
@@ -24,11 +24,11 @@
 # Neurons absent from Table S2 get NA in the replaced columns.
 #
 # Reads : data/fafb/fafb_783_meta_np_annotation_20260322.csv (the 22 Mar 2026 annotation snapshot, local only)
-#         manuscript/supplemental_data/supplemental_data_file_2.csv
+#         manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv
 # Writes: data/fafb/fafb_783_meta_np.csv (the deposited file; data/sources/data_sources.csv holds its size and md5)
 #   Rscript R/process/refresh_fafb_meta_dcv.R
 SRC <- "data/fafb/fafb_783_meta_np_annotation_20260322.csv"
-SD2 <- "manuscript/supplemental_data/supplemental_data_file_2.csv"
+SD2 <- "manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv"
 OUT <- "data/fafb/fafb_783_meta_np.csv"
 for (f in c(SRC, SD2)) if (!file.exists(f)) stop("refresh_fafb_meta_dcv: ", f, " is absent")
 

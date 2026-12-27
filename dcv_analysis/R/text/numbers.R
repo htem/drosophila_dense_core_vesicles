@@ -186,7 +186,7 @@ fr_b <- ct_rich_frac(banc.dcv, BD, thr$banc_threshold)
 # on: non-afferent types with a positive cell body NP-DCV density, and afferent types with an axonal measure. Placeholder names
 # that are not cell types (a cut nerve, "_cut") are in neither count (ASB 2026-12-19).
 .s1_rich <- local({
-  f <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
+  f <- "manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv"
   if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- banc_dcv_rich_celltypes, _frac and banc_celltypes_scored will be NA", call. = FALSE); return(NULL) }
   s1 <- read_csv_robust(f, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "dcv_rich", "soma_np_dcv_density"))
   ct <- cell_type_from_connectivity(s1$cell_type)
@@ -227,7 +227,7 @@ df <- df |>
 # Continuity: Hartigan's dip test on log10 type medians (unimodal null), the widest gap between adjacent sorted log10 medians
 # between the 5th and 99.9th percentiles, and the gap that straddles the DCV-rich threshold over the median adjacent spacing.
 for (.ds in c("banc", "fafb")) local({
-  f <- sprintf("manuscript/supplemental_data/supplemental_data_file_%d.csv", if (.ds == "banc") 1L else 2L)
+  f <- if (.ds == "banc") "manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv" else "manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv"
   if (!file.exists(f)) { warning("numbers.R: ", f, " ABSENT -- ", .ds, "_type_density_* rows NOT written", call. = FALSE); return(invisible()) }
   if (!requireNamespace("diptest", quietly = TRUE)) stop("numbers.R: package diptest is needed for ", .ds, "_type_density_dip_p", call. = FALSE)
   s <- read_csv_robust(f, col_types = readr::cols(.default = "c"), col_select = c("cell_type", "flow", "soma_np_dcv_density"))
@@ -1982,9 +1982,9 @@ df <- add_row(df, "presyn_distance_cohort_neurons", format(.decay$n_neurons[.dec
 # --- Table S1: the DCV-rich census -------------------------------
 disc <- tryCatch(.rd_csv("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv",
                                  show_col_types = FALSE), error = function(e) { warning("numbers.R: ", conditionMessage(e), " -- using NULL", call. = FALSE); NULL })
-# The Results' counts cite Table S3 (manuscript/supplemental_data/supplemental_data_file_3.csv, the census without the auto: rows),
+# The Results' counts cite Table S3 (manuscript/supplemental_data/table_s3_cell_type_census.csv, the census without the auto: rows),
 # so they are counted on Table S3 itself and can be reproduced from it.
-.s3 <- tryCatch(.rd_csv("manuscript/supplemental_data/supplemental_data_file_3.csv", show_col_types = FALSE),
+.s3 <- tryCatch(.rd_csv("manuscript/supplemental_data/table_s3_cell_type_census.csv", show_col_types = FALSE),
                 error = function(e) { warning("numbers.R: Table S3 unreadable (", conditionMessage(e), ") -- using NULL", call. = FALSE); NULL })
 if (is.null(.s3)) disc <- NULL else .s3_either <- .s3$fafb_rich %in% c(TRUE, "TRUE") | .s3$banc_rich %in% c(TRUE, "TRUE")
 if (is.null(disc)) {
@@ -5480,7 +5480,7 @@ for (.r in names(.round_rows)) {
 }
 # Table S3 also lists known-peptide types that are not DCV-rich, so the DCV-rich total is not its row count. Counted on Table S3
 # itself (no auto: rows), the table the Results cite.
-census_sd1 <- read_csv_robust("manuscript/supplemental_data/supplemental_data_file_3.csv")
+census_sd1 <- read_csv_robust("manuscript/supplemental_data/table_s3_cell_type_census.csv")
 census_rich <- census_sd1[census_sd1$fafb_rich %in% c(TRUE, "TRUE") | census_sd1$banc_rich %in% c(TRUE, "TRUE"), ]
 df <- add_row(df, "census_rich_either", format(nrow(census_rich), big.mark = ","), "auto",
               "Cell types DCV-rich in either connectome in Table S3, BANC types named by their FAFB match (BANC types with only a provisional auto: FAFB name are not in Table S3). Results.")
@@ -5677,7 +5677,7 @@ df$value[.sf2_do] <- vapply(df$value[.sf2_do], .sf2_num, "", USE.NAMES = FALSE)
 if (file.exists("data/derived/supplemental_information/si2_gallery_neurons.tsv"))
   df <- add_row(df, "dcv_rich_gallery_types", format(nrow(readr::read_tsv("data/derived/supplemental_information/si2_gallery_neurons.tsv", show_col_types = FALSE)), big.mark = ","), "auto",
                 "Cell types with a tile in Data S1, the gallery of DCV-rich BANC cell types: the cell types Table S1's dcv_rich call makes DCV-rich (type median of cell body NP-DCV density, or for afferents axonal DCV density), connectivity subtypes pooled; the same set as banc_dcv_rich_celltypes. Data S1.")
-for (.sd in list(list("supplemental_data_neurons_banc", "supplemental_data_file_1", "BANC", "Table S1"), list("supplemental_data_neurons_fafb", "supplemental_data_file_2", "FAFB", "Table S2"))) {
+for (.sd in list(list("supplemental_data_neurons_banc", "table_s1_banc_888_neuron_dcv", "BANC", "Table S1"), list("supplemental_data_neurons_fafb", "table_s2_fafb_783_neuron_dcv", "FAFB", "Table S2"))) {
   .f <- file.path("manuscript/supplemental_data", paste0(.sd[[2]], ".csv"))
   if (file.exists(.f)) df <- add_row(df, .sd[[1]], format(nrow(read_csv_robust(.f)), big.mark = ","), "auto", paste0(.sd[[3]], if (.sd[[3]] == "BANC") " segments with a cell body" else " neurons", " with a row in ", .sd[[4]], ", the per-neuron table of DCV counts and densities. ", .sd[[4]], "."))
 }

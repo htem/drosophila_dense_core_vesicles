@@ -102,7 +102,7 @@ if (any(bad_nuc)) {
 }
 banc$dcv_rich <- call_rich(banc, "banc", "data/thresholds/cell_dcv_threshold_banc.rds")
 banc <- check(finish(banc, "banc"), "banc")
-readr::write_csv(banc, file.path(OUT, "supplemental_data_file_1.csv"))
+readr::write_csv(banc, file.path(OUT, "table_s1_banc_888_neuron_dcv.csv"))
 
 # FAFB
 fafb <- fafb.meta %>% dplyr::transmute(root_id = as.character(root_783), nucleus_id = as.character(nucleus_id), cell_type, super_class, cell_class, flow, side, region, hemilineage,
@@ -120,15 +120,15 @@ rich_type <- function(ct, rich) {
 }
 fafb$dcv_rich <- ifelse(fafb$flow %in% "afferent", rich_type(fafb$cell_type, st_fafb$cell_type[st_fafb$dcv_rich %in% TRUE]), rich_type(fafb$cell_type, census_rich))
 fafb <- check(finish(fafb, "fafb"), "fafb")
-readr::write_csv(fafb, file.path(OUT, "supplemental_data_file_2.csv"))
+readr::write_csv(fafb, file.path(OUT, "table_s2_fafb_783_neuron_dcv.csv"))
 
 # 3: the census without BANC's provisional "auto:" FAFB names. Lines are filtered as text so the
 # remaining rows keep the census's bytes; cell_type is the first column.
 census_lines <- readLines("data/derived/supplemental_data/supplemental_data_1_dcv_rich_census.csv")
 auto_rows <- grepl('^"?auto:', census_lines)
 message("Table S3: ", sum(auto_rows), " auto: rows left out, ", length(census_lines) - 1 - sum(auto_rows), " rows written")
-writeLines(census_lines[!auto_rows], file.path(OUT, "supplemental_data_file_3.csv"))
-file.copy("data/derived/supplemental_data/supplemental_data_2_cluster_membership.csv", file.path(OUT, "supplemental_data_file_4.csv"), overwrite = TRUE)
+writeLines(census_lines[!auto_rows], file.path(OUT, "table_s3_cell_type_census.csv"))
+file.copy("data/derived/supplemental_data/supplemental_data_2_cluster_membership.csv", file.path(OUT, "table_s5_shared_connectivity_groups.csv"), overwrite = TRUE)
 
 # 5: everything we hold on neuropeptides: the transcriptomic gene panel, the curated neuropeptide table and the cited receptor pairs.
 meta <- as.data.frame(readxl::read_excel("data/external/Neuropeptide_meta.xlsx", sheet = "Sheet1"), check.names = FALSE)
@@ -156,5 +156,5 @@ np5 <- dplyr::left_join(np5, dplyr::rename(as.data.frame(pairs), gene = neuropep
                                            receptor_reference = reference, receptor_comment = comment), by = "gene")
 message("Table S4: ", nrow(np5), " rows, ", length(unique(np5$gene)), " genes; in the panel ", length(unique(np5$gene[np5$in_transcriptomic_panel])),
         ", in the table ", length(unique(np5$gene[!is.na(np5$annotation_id)])), "; ", sum(np5$receptor_status %in% "established"), " established pairs")
-readr::write_csv(np5, file.path(OUT, "supplemental_data_file_5.csv"))
+readr::write_csv(np5, file.path(OUT, "table_s4_neuropeptide_receptor_pairs.csv"))
 print(file.info(list.files(OUT, full.names = TRUE))[, "size", drop = FALSE])

@@ -18,11 +18,11 @@ in the paper is built from this repository.
 | item | file |
 |---|---|
 | Manuscript (bioRxiv version 2), text, Figures 1-7 and S1-S20 with legends | `manuscript/preprint/dcv_preprint_compressed.pdf` |
-| Table S1, BANC neurons and their DCV scores | `manuscript/supplemental_data/supplemental_data_file_1.csv` |
-| Table S2, FAFB neurons and their DCV scores | `manuscript/supplemental_data/supplemental_data_file_2.csv` |
-| Table S3, census of DCV-rich cell types | `manuscript/supplemental_data/supplemental_data_file_3.csv` |
-| Table S4, neuropeptide and receptor pairs | `manuscript/supplemental_data/supplemental_data_file_5.csv` |
-| Table S5, shared connectivity groups | `manuscript/supplemental_data/supplemental_data_file_4.csv` |
+| Table S1, BANC neurons and their DCV scores | `manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv` |
+| Table S2, FAFB neurons and their DCV scores | `manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv` |
+| Table S3, census of DCV-rich cell types | `manuscript/supplemental_data/table_s3_cell_type_census.csv` |
+| Table S4, neuropeptide and receptor pairs | `manuscript/supplemental_data/table_s4_neuropeptide_receptor_pairs.csv` |
+| Table S5, shared connectivity groups | `manuscript/supplemental_data/table_s5_shared_connectivity_groups.csv` |
 | Methods S1, guide to annotating DCVs | `manuscript/supplemental_information/methods_s1_dcv_annotation_guide.pdf` |
 | Data S1, gallery of DCV-rich cell types (compressed copy) | `manuscript/supplemental_information/data_s1_dcv_rich_cell_type_gallery_compressed.pdf` |
 

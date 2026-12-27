@@ -54,7 +54,7 @@ ECO_LABEL <- c("MNx01", "EA06B010", "EFFabg43", "EFFabg40", "MN11V", "PSI",
 
 # Soma DCV density per neuron (the paper's one metric): the BANC table of Table S1, written by
 # R/process/build_supplemental_data.R. Joined on root_id, the key both tables share.
-ECO_SD_SRC <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
+ECO_SD_SRC <- "manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv"
 .eco_read_soma <- function(d = .eco_read()) {
   if (!file.exists(ECO_SD_SRC)) stop("panels_efferent_cns_output: ", ECO_SD_SRC, " ABSENT -- run R/process/build_supplemental_data.R")
   np <- utils::read.csv(ECO_SD_SRC, colClasses = c(root_id = "character"), check.names = FALSE)[, c("root_id", "soma_dcv_density")]
@@ -74,7 +74,7 @@ ECO_SD_SRC <- "manuscript/supplemental_data/supplemental_data_file_1.csv"
   ascending_visceral_circulatory = unname(paper.cols[["ascending_visceral_circulatory"]]))
 
 #' (3.7) CNS output against somatic DCV density, for the efferents that make any.
-#' y is soma NP-DCV density: the soma DCV density of manuscript/supplemental_data/supplemental_data_file_1.csv
+#' y is soma NP-DCV density: the soma DCV density of manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv
 #' (ECO_SD_SRC), joined on root_id, x the neuron's triage NP share. The BANC NP-DCV threshold is drawn (dashed gold-brown,
 #' keyed). Bold names mark DCV-rich cell types.
 panel_efferent_cns_output <- function(d = NULL) {

@@ -18,8 +18,8 @@
 # Output: data/derived/codex/codex_{fafb,banc}_dcv_scores.csv (tracked), copied to
 #   gs://brain-and-nerve-cord_exports/dcv/ for Codex.
 #   Rscript R/process/build_codex_dcv_scores.R
-SD <- c(banc = "manuscript/supplemental_data/supplemental_data_file_1.csv",
-        fafb = "manuscript/supplemental_data/supplemental_data_file_2.csv")
+SD <- c(banc = "manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv",
+        fafb = "manuscript/supplemental_data/table_s2_fafb_783_neuron_dcv.csv")
 ROOT <- c(banc = "root_888", fafb = "root_783")
 AXON <- c(banc = "data/banc/banc_888_axonal_dcv_density.csv", fafb = "data/fafb/fafb_783_axonal_dcv_density.csv")
 OUT <- "data/derived/codex"

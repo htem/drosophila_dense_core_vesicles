@@ -27,7 +27,7 @@ SI_NP      <- Sys.getenv("DCV_SI_NP", "data/si_gallery/si_gallery_np_final_banc.
 SI_CELL_COUNTS <- "data/derived/supplemental_data/supplemental_data_np_banc.csv.gz"   # whole-cell detections per neuron, v888 ids; O2 script supplemental_data_np_counts.py
 SI_NEURONS <- Sys.getenv("DCV_SI_NEURONS", "data/derived/supplemental_information/si2_gallery_neurons.tsv")   # si_gallery_roster(), in page order
 SI_AXON_CUT <- "data/thresholds/cell_dcv_threshold_banc.rds"   # the axonal cut S2 draws; afferents are called on it
-SI_TABLE_S1 <- "manuscript/supplemental_data/supplemental_data_file_1.csv"   # Table S1, whose dcv_rich call picks the types (si_gallery_types())
+SI_TABLE_S1 <- "manuscript/supplemental_data/table_s1_banc_888_neuron_dcv.csv"   # Table S1, whose dcv_rich call picks the types (si_gallery_types())
 
 si_dataset <- function() {
   # out_dir is relative to figures/figure_6/links, so this lands in the gitignored SI_DIR
